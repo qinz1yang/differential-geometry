@@ -1,18 +1,13 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Family
-import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FirstOrderExistence
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.LinearMapSmoothness
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.KernelRigidity
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.KernelTimeConstancy
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.RankSpreading
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Kernel
-import DifferentialGeometry.Analysis.Sobolev.Tools.Translation
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.ChartGeometry.GoodSetMeasure
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
-import DifferentialGeometry.Geometry.Boundary.Orientation
-import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.KernelRigidity
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.KernelTimeConstancy
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Topology.Metric.CompactUniformity
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,8 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartBallFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartBallFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartComplexPiece
+
+@[expose] public section
 
 open Set
 open scoped Manifold

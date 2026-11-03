@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
-import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
-import DifferentialGeometry.Geometry.Coordinates.Frame.ChangeOfBasis
+module
+
+public import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
+public import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
+public import DifferentialGeometry.Geometry.Coordinates.Frame.ChangeOfBasis
+
+@[expose] public section
 
 noncomputable section
 

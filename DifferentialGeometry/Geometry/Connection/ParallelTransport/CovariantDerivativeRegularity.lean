@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.AlongCurveRegularity
-import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
+module
+
+public import DifferentialGeometry.Geometry.Connection.AlongCurveRegularity
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
+
+@[expose] public section
 
 noncomputable section
 

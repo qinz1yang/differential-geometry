@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
+
+@[expose] public section
 
 noncomputable section
 

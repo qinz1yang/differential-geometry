@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimThresholdInputs
-import DifferentialGeometry.Geometry.Collapse.SlimFibreChartApplications
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompact
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FiniteLimitSplitting
-import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimThresholdInputs
+public import DifferentialGeometry.Geometry.Collapse.SlimFibreChartApplications
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompact
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

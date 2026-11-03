@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.TensorField.Defs
+module
+
+public import DifferentialGeometry.Geometry.TensorField.Defs
+import all DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 noncomputable section
 
@@ -69,7 +74,7 @@ private theorem tensor0S_one_apply_smul
   rw [← hleft, ← hX]
   exact h
 
-private noncomputable def bilinearCovectorCompSlot
+noncomputable def bilinearCovectorCompSlot
     (A :
       TangentSpace I x →L[Real]
         TangentSpace I x →L[Real] TangentSpace I x)
@@ -194,7 +199,7 @@ theorem bilinearToTensor_apply
   change Tensor0SSpace.eval (bilinearCovectorComp (I := I) A α) v = _
   rw [bilinearCovectorComp_apply]
 
-private def lowerBilinOut (q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
+def lowerBilinOut (q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (A : TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x) :
     Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x :=
   (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 3 x).symm
@@ -240,7 +245,7 @@ private theorem lowerBilinOut_apply
   funext a
   fin_cases a <;> simp [Fin.tail]
 
-private def lowerStdPerm : Equiv.Perm (Fin 3) where
+def lowerStdPerm : Equiv.Perm (Fin 3) where
   toFun i := if i = 0 then 2 else if i = 1 then 0 else 1
   invFun i := if i = 0 then 1 else if i = 1 then 2 else 0
   left_inv i := by fin_cases i <;> simp
@@ -413,7 +418,7 @@ private theorem lowerBilin_smul
   have hA : ((c • A) (v 1)) (v 0) = c • ((A (v 1)) (v 0)) := rfl
   rw [hA, tensor02_smul_left, smul_eq_mul]
 
-private def lowerTriOut
+def lowerTriOut
     (q : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x)
     (A : TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x →L[Real]
       TangentSpace I x) :

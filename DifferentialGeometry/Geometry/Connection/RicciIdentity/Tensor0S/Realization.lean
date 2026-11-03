@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm.Realization
+module
+
+public import DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm.Realization
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity

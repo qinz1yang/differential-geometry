@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.CylinderCollar.Compression
-import DifferentialGeometry.Topology.Manifold.CylinderCollar.Germ
+module
+
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Compression
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Germ
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +13,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
+abbrev Extension.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 theorem exists_supported_diffeomorph_eq_on_compact_cylinder_collar_of_germ
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
@@ -80,16 +84,16 @@ theorem exists_supported_diffeomorph_eq_on_compact_cylinder_collar
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
     {r R l u : ℝ} (hr : 0 < r) (hrR : r < R) (hlR : l < -R) (hRu : R < u)
     (hsource : univ ×ˢ Icc (-R) R ⊆ A.source)
-    (hfixed : ∀ p : S2, A (p, 0) = (p, 0))
+    (hfixed : ∀ p : Extension.S2, A (p, 0) = (p, 0))
     (hside : ∀ q ∈ A.source, q.2 ≤ 0 → (A q).2 ≤ 0)
     (himage : A '' (univ ×ˢ Icc (-R) R) ⊆ univ ×ˢ Ioo l u) :
     ∃ F : SphereCylinder ≃ₘ⟮SphereCylinderModel, SphereCylinderModel⟯ SphereCylinder,
       (∀ q : SphereCylinder, |q.2| ≤ r → F q = A q) ∧
-      (∀ p : S2, F (p, 0) = (p, 0)) ∧
+      (∀ p : Extension.S2, F (p, 0) = (p, 0)) ∧
       ∃ K : Set SphereCylinder, IsCompact K ∧ K ⊆ univ ×ˢ Ioo l u ∧
         EqOn F id Kᶜ ∧ EqOn F.symm id Kᶜ := by
   have hR : 0 < R := hr.trans hrR
-  have hzsource (p : S2) : (p, (0 : ℝ)) ∈ A.source :=
+  have hzsource (p : Extension.S2) : (p, (0 : ℝ)) ∈ A.source :=
     hsource ⟨mem_univ _,by constructor <;> linarith⟩
   obtain ⟨ε,hε,G,hG,hGzero,hGtail,K₀,hK₀,hK₀band,hGfix,_⟩ :=
     exists_supported_diffeomorph_eq_on_cylinder_collar A hzsource hfixed hside l u

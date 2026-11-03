@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Stellar.GridSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.GridSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.SimplicialComplex
 

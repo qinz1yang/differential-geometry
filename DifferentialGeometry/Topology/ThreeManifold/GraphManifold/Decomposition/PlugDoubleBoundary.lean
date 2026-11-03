@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryReversalFoldTransport
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawBoundary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawClosedBoundaryGluing
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreExcisionConnectedData
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryReversalFoldTransport
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawBoundary
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawClosedBoundaryGluing
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreExcisionConnectedData
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

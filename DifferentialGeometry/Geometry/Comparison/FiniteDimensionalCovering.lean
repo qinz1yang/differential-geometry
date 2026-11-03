@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalLocalCompactness
-import DifferentialGeometry.Geometry.Comparison.LocalChartCovering
-import DifferentialGeometry.Geometry.Comparison.NearbyPairedChart
-import DifferentialGeometry.Topology.MetricSpace.ChartNetBound
-import DifferentialGeometry.Geometry.Comparison.BoundedCurvatureCovering
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BoundedCurvatureCovering
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereCoordinates
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Metric
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.HorosphereCoordinates
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Metric
+
+@[expose] public section
 
 namespace DifferentialGeometry.Hyperboloid
 

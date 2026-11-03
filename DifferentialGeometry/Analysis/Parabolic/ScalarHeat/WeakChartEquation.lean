@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Distribution.WeakEquation
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.ChartBalance
+module
+
+public import DifferentialGeometry.Analysis.Distribution.WeakEquation
+public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.ChartBalance
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+
+@[expose] public section
 
 noncomputable section
 

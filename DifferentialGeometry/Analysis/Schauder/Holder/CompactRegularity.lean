@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import DifferentialGeometry.Analysis.Schauder.Holder.Compactness
-import DifferentialGeometry.Analysis.Schauder.Holder.Composition
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import DifferentialGeometry.Analysis.Schauder.Holder.Compactness
+public import DifferentialGeometry.Analysis.Schauder.Holder.Composition
+
+@[expose] public section
 
 noncomputable section
 

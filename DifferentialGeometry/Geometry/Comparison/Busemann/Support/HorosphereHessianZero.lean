@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Support.HessianEnergyDecay
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
-import DifferentialGeometry.Analysis.Calculus.MonotoneEnergyDecay
-import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.Trace
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.HessianEnergyDecay
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
+public import DifferentialGeometry.Analysis.Calculus.MonotoneEnergyDecay
+
+@[expose] public section
 
 set_option autoImplicit false
 

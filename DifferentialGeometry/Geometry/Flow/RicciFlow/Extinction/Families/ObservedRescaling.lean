@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ObservedComparison
-import DifferentialGeometry.Analysis.ODE.ScalarRescaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRescaling
-import DifferentialGeometry.Analysis.ODE.ScalarThreshold
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ObservedComparison
+public import DifferentialGeometry.Analysis.ODE.ScalarRescaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRescaling
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingComponentTrapping
-import DifferentialGeometry.Topology.Connected.ComponentClosure
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingComponentTrapping
+public import DifferentialGeometry.Topology.Connected.ComponentClosure
+
+@[expose] public section
 
 open Set Topology
 

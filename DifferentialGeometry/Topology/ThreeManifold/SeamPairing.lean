@@ -1,5 +1,9 @@
-import Mathlib.Data.Set.Image
-import Mathlib.Logic.Function.Basic
+module
+
+public import Mathlib.Data.Set.Image
+public import Mathlib.Logic.Function.Basic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
-import DifferentialGeometry.Geometry.Exponential.Cartan.Norm
-import DifferentialGeometry.Geometry.Metric.Polarization
-import DifferentialGeometry.Geometry.Metric.Sphere.Polar.RadialLog
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
+public import DifferentialGeometry.Geometry.Exponential.Cartan.Norm
+public import DifferentialGeometry.Geometry.Metric.Polarization
+public import DifferentialGeometry.Geometry.Metric.Sphere.Polar.RadialLog
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -22,7 +26,7 @@ variable {A : Type*} [NormedAddCommGroup A] [InnerProductSpace ℝ A]
   [FiniteDimensional ℝ A]
 variable {n : ℕ} [Fact (Module.finrank ℝ A = n + 1)] [NeZero n]
 
-private instance sphereModel_neZero :
+instance PuncturedCartan.sphereModel_neZero :
     NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) := by
   rw [finrank_euclideanSpace_fin]
   infer_instance

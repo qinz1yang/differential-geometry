@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Topology.Manifold.SublevelCutoff
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDerivative
+public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+public import DifferentialGeometry.Topology.Manifold.SublevelCutoff
+
+@[expose] public section
 
 noncomputable section
 

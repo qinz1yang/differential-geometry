@@ -1,8 +1,12 @@
-import Mathlib.Topology.MetricSpace.Cauchy
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.MetricSpace.Cauchy
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 noncomputable section
 

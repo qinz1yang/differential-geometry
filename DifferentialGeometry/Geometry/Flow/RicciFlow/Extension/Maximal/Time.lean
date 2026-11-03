@@ -1,6 +1,9 @@
-import Mathlib.Analysis.Calculus.FDeriv.Extend
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.SolutionBounds
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.SolutionBounds
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Nabla0SFunAgreement
-import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Nabla0SFunAgreement
+public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+
+@[expose] public section
 
 noncomputable section
 

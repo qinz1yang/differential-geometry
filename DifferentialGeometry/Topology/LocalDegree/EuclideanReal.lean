@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.LocalDegree.Euclidean
-import DifferentialGeometry.Topology.LocalDegree.IsometricCoordinate
-import DifferentialGeometry.Topology.LocalDegree.Real
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.Euclidean
+public import DifferentialGeometry.Topology.LocalDegree.IsometricCoordinate
+public import DifferentialGeometry.Topology.LocalDegree.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory Metric Set

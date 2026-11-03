@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Components.Christoffel
+module
+
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
+public import DifferentialGeometry.Geometry.Connection.Coordinates.ChristoffelCurvature
+
+@[expose] public section
 
 set_option autoImplicit false
 

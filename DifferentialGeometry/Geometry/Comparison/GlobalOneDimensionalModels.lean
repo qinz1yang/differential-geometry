@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.CompactRecognition
-import DifferentialGeometry.Geometry.Comparison.NoncompactRecognition
-import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
-import DifferentialGeometry.Geometry.Comparison.LocalUnitComparisonClassification
+module
+
+public import DifferentialGeometry.Geometry.Comparison.LocalUnitComparisonClassification
+
+@[expose] public section
 
 set_option autoImplicit false
 

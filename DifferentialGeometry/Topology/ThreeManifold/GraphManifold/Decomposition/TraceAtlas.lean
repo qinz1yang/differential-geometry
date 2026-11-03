@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceRows
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Corner
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceRows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Corner
+
+@[expose] public section
 
 set_option autoImplicit false
 

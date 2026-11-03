@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+module
+
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+
+@[expose] public section
 
 noncomputable section
 open scoped ContDiff Manifold
@@ -10,7 +14,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
 
-private def translation (a : E) : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞ where
+def translation (a : E) : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞ where
   toPartialEquiv := (Equiv.addLeft a).toPartialEquiv
   open_source := isOpen_univ
   open_target := isOpen_univ

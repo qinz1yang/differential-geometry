@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthSupply
-import DifferentialGeometry.Analysis.Estimates.ParabolicWindow
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthSupply
+public import DifferentialGeometry.Analysis.Estimates.ParabolicWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

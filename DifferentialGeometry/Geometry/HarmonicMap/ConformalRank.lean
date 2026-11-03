@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.Complex.Module
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientCriticalSet
+module
+
+public import Mathlib.LinearAlgebra.Complex.Module
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientCriticalSet
+
+@[expose] public section
 
 noncomputable section
 

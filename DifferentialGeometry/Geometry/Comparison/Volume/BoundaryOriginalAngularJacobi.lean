@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseMatching
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiVariation
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseMatching
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiVariation
+
+@[expose] public section
 
 set_option autoImplicit false
 

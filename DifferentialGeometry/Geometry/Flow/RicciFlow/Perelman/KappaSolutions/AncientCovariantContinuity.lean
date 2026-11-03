@@ -1,4 +1,20 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientLeviCivitaLimit
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientLeviCivitaLimit
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.UniformMulAction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -16,10 +32,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
-private local instance ancientCovariantC1 : IsManifold I 1 M :=
+local instance ancientCovariantC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance ancientCovariantC2 : IsManifold I 2 M :=
+local instance ancientCovariantC2 : IsManifold I 2 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem solution_connectionEndomorphism_continuousWithinAt

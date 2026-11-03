@@ -1,22 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.FiniteZeroModelClassification
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.TwistedSurfaceSoul
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.DiscCoreSurfaceTypes
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRow
-import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
-import DifferentialGeometry.Topology.Attachment.Defs
-import DifferentialGeometry.Topology.Handle.Manifold
-import DifferentialGeometry.Topology.Manifold.SmoothOrientation
-import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
-import DifferentialGeometry.Topology.VectorBundle.CircleBase.SolidTorusDiscApplications
-import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
-import DifferentialGeometry.Topology.VectorBundle.Homotopy
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.UnitSphereCover
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.FiniteZeroModelClassification
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

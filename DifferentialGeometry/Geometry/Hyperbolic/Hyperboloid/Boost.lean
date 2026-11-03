@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.LorentzIsometry
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.LorentzIsometry
+
+@[expose] public section
 
 noncomputable section
 
@@ -6,7 +10,7 @@ namespace DifferentialGeometry.Hyperboloid
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-private def boostLinear (x : Hyperboloid E) : (ℝ × E) →ₗ[ℝ] ℝ × E :=
+def boostLinear (x : Hyperboloid E) : (ℝ × E) →ₗ[ℝ] ℝ × E :=
   let t := LinearMap.fst ℝ ℝ E
   let v := LinearMap.snd ℝ ℝ E
   let i := (innerₗ E x.space).comp v
@@ -20,7 +24,7 @@ private theorem boostLinear_apply (x : Hyperboloid E) (z : ℝ × E) :
     z.2 + (z.1 + (x.time + 1)⁻¹ * inner ℝ x.space z.2) • x.space) = _
   rw [div_eq_mul_inv, mul_comm (x.time + 1)⁻¹]
 
-private theorem boostLinear_preserves (x : Hyperboloid E) (z w : ℝ × E) :
+theorem boostLinear_preserves (x : Hyperboloid E) (z w : ℝ × E) :
     lorentzForm E (boostLinear x z) (boostLinear x w) = lorentzForm E z w := by
   have hd : x.time + 1 ≠ 0 := ne_of_gt (by linarith [x.time_pos])
   have hs : inner ℝ x.space x.space = x.time ^ 2 - 1 := by
@@ -35,7 +39,7 @@ private theorem time_ofSpace_neg (x : Hyperboloid E) :
     (ofSpace (-x.space)).time = x.time := by
   simp only [time_ofSpace, norm_neg, x.time_eq_sqrt]
 
-private theorem boostLinear_neg_leftInverse (x : Hyperboloid E) (z : ℝ × E) :
+theorem boostLinear_neg_leftInverse (x : Hyperboloid E) (z : ℝ × E) :
     boostLinear (ofSpace (-x.space)) (boostLinear x z) = z := by
   have hd : x.time + 1 ≠ 0 := ne_of_gt (by linarith [x.time_pos])
   have hs : inner ℝ x.space x.space = x.time ^ 2 - 1 := by
@@ -80,7 +84,7 @@ theorem lorentzBoost_apply (x : Hyperboloid E) (z : ℝ × E) :
   intro z
   rfl
 
-private theorem lorentzBoost_origin_time_pos (x : Hyperboloid E) :
+theorem lorentzBoost_origin_time_pos (x : Hyperboloid E) :
     0 < (lorentzBoost x (1, 0)).1 := by
   change 0 < (boostLinear x (1, 0)).1
   simpa only [boostLinear_apply, inner_zero_right, mul_one, add_zero] using x.time_pos

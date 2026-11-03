@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.EuclideanFlow
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Extension
-import DifferentialGeometry.Analysis.ODE.Flow.HalfSpace
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.EuclideanFlow
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Extension
+public import DifferentialGeometry.Analysis.ODE.Flow.HalfSpace
+
+@[expose] public section
 
 open Set Function Manifold Filter
 open scoped Topology ContDiff

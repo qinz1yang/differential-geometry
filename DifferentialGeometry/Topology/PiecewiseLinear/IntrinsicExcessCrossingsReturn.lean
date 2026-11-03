@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceCrossing
-import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceLocalization
-import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceLongitude
-import DifferentialGeometry.Topology.PiecewiseLinear.MouthConnectivity
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.TorusMeridianReturnCharts
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceCrossing
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceLocalization
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicTraceLongitude
+public import DifferentialGeometry.Topology.PiecewiseLinear.MouthConnectivity
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusMeridianReturnCharts
+
+@[expose] public section
 
 open Set Topology
 open scoped ContinuousMap

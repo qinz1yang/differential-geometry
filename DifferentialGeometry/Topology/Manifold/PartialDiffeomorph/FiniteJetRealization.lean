@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.FiniteTaylorPolynomial
-import DifferentialGeometry.Topology.Manifold.InteriorChart
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.FiniteTaylorPolynomial
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

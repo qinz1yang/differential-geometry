@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.DeTurck.Smoothness
+module
+
+public import DifferentialGeometry.Geometry.Metric.DeTurck.Smoothness
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

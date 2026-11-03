@@ -2,9 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Affine.Crystallographic.CocompactActions
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.TranslationLattices
-import DifferentialGeometry.Geometry.Metric.AffineIsometry
+module
+
+public import DifferentialGeometry.Geometry.Affine.Crystallographic.CocompactActions
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.TranslationLattices
+
+@[expose] public section
 
 noncomputable section
 

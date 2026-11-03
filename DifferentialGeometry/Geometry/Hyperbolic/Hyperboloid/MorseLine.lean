@@ -1,7 +1,11 @@
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.AsymptoticRays
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinGeodesic
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.QuasiGeodesicBoundary
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.AsymptoticRays
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinGeodesic
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.QuasiGeodesicBoundary
+
+@[expose] public section
 
 noncomputable section
 

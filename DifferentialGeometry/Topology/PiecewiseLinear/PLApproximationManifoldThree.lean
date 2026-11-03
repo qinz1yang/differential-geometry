@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ApproximationManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.PLApproximationOfOpen
-import DifferentialGeometry.Topology.PiecewiseLinear.PLSmoothingCompact
-import DifferentialGeometry.Topology.PiecewiseLinear.Terminal
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ApproximationManifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLApproximationOfOpen
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSmoothingCompact
+public import DifferentialGeometry.Topology.PiecewiseLinear.Terminal
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 

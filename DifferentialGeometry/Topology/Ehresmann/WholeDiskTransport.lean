@@ -1,12 +1,11 @@
-import DifferentialGeometry.Topology.Ehresmann.BandMargin
-import DifferentialGeometry.Topology.Ehresmann.FaceTransportField
-import DifferentialGeometry.Topology.Ehresmann.FaceTransportInvariance
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Handle.Manifold
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
-import DifferentialGeometry.Topology.FiberBundle.DiskFibre
+module
+
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
+public import DifferentialGeometry.Topology.FiberBundle.DiskFibre
+
+@[expose] public section
 
 set_option autoImplicit false
 

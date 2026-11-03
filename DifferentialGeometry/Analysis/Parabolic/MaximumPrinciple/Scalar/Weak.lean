@@ -1,12 +1,15 @@
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Topology.Order.Compact
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.Parabolic.Operator
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
-import DifferentialGeometry.Analysis.ODE.Comparison
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Parabolic.Operator
+public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
+
+@[expose] public section
 
 set_option autoImplicit false
 

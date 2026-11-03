@@ -1,8 +1,24 @@
-import DifferentialGeometry.Topology.Homeomorph.ChartExtension
-import DifferentialGeometry.Topology.Manifold.ComplementarySectorRounding
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.SectorRoundingComparison
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.ChartExtension
+public import DifferentialGeometry.Topology.Manifold.ComplementarySectorRounding
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SectorRoundingComparison
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BooleanAlgebra.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold Topology

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.CoordinateBounds
-import DifferentialGeometry.Geometry.TensorField.Coordinates.PolynomialPerturbation
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.CoordinateBounds
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.PolynomialPerturbation
+
+@[expose] public section
 
 noncomputable section
 

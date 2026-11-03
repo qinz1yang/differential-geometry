@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionEdgeSides
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReparametrizedFoldCompetitor
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VertexCollisionPairsDescent
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionEdgeSides
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReparametrizedFoldCompetitor
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VertexCollisionPairsDescent
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

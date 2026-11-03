@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHorizontalDisks
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageHprim
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHorizontalDisks
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageHprim
+
+@[expose] public section
 
 set_option autoImplicit false
 

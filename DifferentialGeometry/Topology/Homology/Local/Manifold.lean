@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.Local.Euclidean
-import DifferentialGeometry.Topology.Homology.Local.HalfSpace
-import DifferentialGeometry.Topology.Manifold.InteriorChart
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.Euclidean
+public import DifferentialGeometry.Topology.Homology.Local.HalfSpace
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

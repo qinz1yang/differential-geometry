@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateComparisonSliceDichotomy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowContracts
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateComparisonSliceDichotomy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowContracts
+
+@[expose] public section
 
 set_option autoImplicit false
 

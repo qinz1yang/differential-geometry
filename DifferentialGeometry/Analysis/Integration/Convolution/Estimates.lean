@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Convolution
+module
+
+public import Mathlib.Analysis.Convolution
+
+@[expose] public section
 
 noncomputable section
 

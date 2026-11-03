@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainE
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainE
+public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+
+@[expose] public section
 
 set_option autoImplicit false
 

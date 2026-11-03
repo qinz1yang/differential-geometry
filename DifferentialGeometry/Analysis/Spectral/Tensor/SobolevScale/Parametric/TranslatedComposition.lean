@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.FunctionalAnalysis.ClosedBall
-import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.ClosedBall
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.SimultaneousComposition
+module
+
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.ClosedBall
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.ClosedBall
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.SimultaneousComposition
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff NNReal

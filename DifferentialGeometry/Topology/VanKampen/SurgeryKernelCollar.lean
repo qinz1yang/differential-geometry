@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.Contractible
-import DifferentialGeometry.Topology.VanKampen.SurgeryKernelThin
-import DifferentialGeometry.Topology.VanKampen.FreeFactors.SeparatedCollarGroups
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Topology.VanKampen.SurgeryKernelThin
+public import DifferentialGeometry.Topology.VanKampen.FreeFactors.SeparatedCollarGroups
+
+@[expose] public section
 
 set_option autoImplicit false
 

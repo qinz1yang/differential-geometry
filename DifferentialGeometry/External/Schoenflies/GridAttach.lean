@@ -6,10 +6,14 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.LocalGrid
-import DifferentialGeometry.External.Schoenflies.Graph.Ear
-import DifferentialGeometry.External.Schoenflies.Line
-import DifferentialGeometry.External.Schoenflies.PolygonalCarrier
+module
+
+public import DifferentialGeometry.External.Schoenflies.LocalGrid
+public import DifferentialGeometry.External.Schoenflies.Graph.Ear
+public import DifferentialGeometry.External.Schoenflies.Line
+public import DifferentialGeometry.External.Schoenflies.PolygonalCarrier
+
+@[expose] public section
 
 /-!
 # Attaching a local source grid — `prop:local-grid-attachment`

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.Cartan.NormComparison
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Exponential
-import DifferentialGeometry.Geometry.Metric.Polarization
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Cartan.NormComparison
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Exponential
+public import DifferentialGeometry.Geometry.Metric.Polarization
+
+@[expose] public section
 
 noncomputable section
 

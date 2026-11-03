@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTracedRegionConstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedBallPath
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTracedRegionConstruction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedBallPath
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Bundle.LocalFrameOpenRestriction
-import DifferentialGeometry.Geometry.Metric.Family.Continuity
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenCover
+module
+
+public import DifferentialGeometry.Geometry.Bundle.LocalFrameOpenRestriction
+public import DifferentialGeometry.Geometry.Metric.Family.Continuity
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenCover
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

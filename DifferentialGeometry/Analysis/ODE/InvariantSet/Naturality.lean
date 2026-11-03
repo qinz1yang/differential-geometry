@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import DifferentialGeometry.Analysis.ODE.InvariantSet.Basic
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import DifferentialGeometry.Analysis.ODE.InvariantSet.Basic
+
+@[expose] public section
 
 open Filter Set
 open scoped Topology NNReal

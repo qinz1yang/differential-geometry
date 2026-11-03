@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Attachment.Union
-import DifferentialGeometry.Topology.ThreeManifold.CapAnnulus
-import DifferentialGeometry.Topology.ThreeManifold.CoreCapOppositeSides
+module
+
+public import DifferentialGeometry.Topology.Attachment.Union
+public import DifferentialGeometry.Topology.ThreeManifold.CapAnnulus
+public import DifferentialGeometry.Topology.ThreeManifold.CoreCapOppositeSides
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -81,7 +85,7 @@ private theorem capAnnulusMap_mem_core_iff (b : T.Boundary) (q : Annulus) :
     rw [hq, C.capAnnulusMap_outer]
     exact mem_range_self _
 
-private theorem capAnnuliMap_mem_core_boundary (q : Σ _b : T.Boundary, Annulus)
+theorem capAnnuliMap_mem_core_boundary (q : Σ _b : T.Boundary, Annulus)
     (hq : C.capAnnuliMap q ∈ range C.coreInclusion) : q ∈ range (capAnnuliBoundaryInclusion (T := T)) := by
   have ht := (C.capAnnulusMap_mem_core_iff q.1 q.2).mp hq
   refine ⟨⟨q.1, q.2.1⟩, ?_⟩
@@ -91,7 +95,7 @@ private theorem capAnnuliMap_mem_core_boundary (q : Σ _b : T.Boundary, Annulus)
       Prod.ext rfl (Subtype.ext ht.symm)
     exact congrArg (fun r : Annulus => (⟨b, r⟩ : Σ _b : T.Boundary, Annulus)) he
 
-private theorem isClosed_coreImage : IsClosed (range C.coreInclusion) := by
+theorem isClosed_coreImage : IsClosed (range C.coreInclusion) := by
   have hi : IsCompact (range C.coreInclusion) := by
     let _ : CompactSpace T.core := isCompact_iff_compactSpace.mp C.core_compact
     exact isCompact_range C.coreInclusion.continuous

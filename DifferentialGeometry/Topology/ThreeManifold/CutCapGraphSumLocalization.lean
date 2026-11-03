@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapFrontierCanonicalReduction
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapFrontierCanonicalReduction
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,10 @@
-import Mathlib
-import DifferentialGeometry.Topology.VectorBundle.ProjectiveSpace.Tautological
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient
-import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.ProjectiveSpace.Tautological
+public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotient
+public import DifferentialGeometry.Topology.Covering.NonSimplyConnectedQuotient
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -63,7 +66,7 @@ private noncomputable def cylinderDiagonalTautologicalGeneralHomeomorph :
       (A := EuclideanSpace Real (Fin 3)))).trans
     realProjectiveTautologicalTotalSpaceHomeomorph
 
-private def cylinderDiagonalToTautological :
+def cylinderDiagonalToTautological :
     CylinderDiagonalQuotient → RealProjectiveTautologicalSpace (EuclideanSpace Real (Fin 3)) :=
   Quotient.lift realProjectiveTautologicalQuotientMap (by
     intro x y hxy
@@ -82,12 +85,12 @@ private theorem cylinderDiagonalToTautological_eq_general :
       Homeomorph.trans_apply, cylinderDiagonalQuotientHomeomorphAntipodal_apply,
       realProjectiveTautologicalQuotientHomeomorph_mk, Homeomorph.apply_symm_apply]
 
-private theorem cylinderDiagonalToTautological_bijective :
+theorem cylinderDiagonalToTautological_bijective :
     Function.Bijective cylinderDiagonalToTautological := by
   rw [cylinderDiagonalToTautological_eq_general]
   exact cylinderDiagonalTautologicalGeneralHomeomorph.bijective
 
-private def cylinderDiagonalTautologicalEquiv :
+def cylinderDiagonalTautologicalEquiv :
     CylinderDiagonalQuotient ≃ RealProjectiveTautologicalSpace (EuclideanSpace Real (Fin 3)) :=
   Equiv.ofBijective cylinderDiagonalToTautological cylinderDiagonalToTautological_bijective
 
@@ -98,12 +101,12 @@ private theorem cylinderDiagonalTautologicalEquiv_eq_general :
   intro q
   exact congrFun cylinderDiagonalToTautological_eq_general q
 
-private theorem cylinderDiagonalToTautological_continuous :
+theorem cylinderDiagonalToTautological_continuous :
     Continuous cylinderDiagonalToTautological := by
   rw [cylinderDiagonalToTautological_eq_general]
   exact cylinderDiagonalTautologicalGeneralHomeomorph.continuous
 
-private theorem cylinderDiagonalTautologicalEquiv_symm_continuous :
+theorem cylinderDiagonalTautologicalEquiv_symm_continuous :
     Continuous cylinderDiagonalTautologicalEquiv.symm := by
   rw [cylinderDiagonalTautologicalEquiv_eq_general]
   exact cylinderDiagonalTautologicalGeneralHomeomorph.continuous_invFun

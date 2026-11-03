@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.FiniteMetricCurvatureSign
-import DifferentialGeometry.Topology.Manifold.SmoothCarrier.ContDiffAtlas
-import DifferentialGeometry.Topology.Manifold.SmoothCarrier.IntrinsicSectional
-import DifferentialGeometry.Topology.Manifold.SmoothCarrier.SectionalTransport
-import DifferentialGeometry.Geometry.Comparison.CheegerGromov.Limit.NonnegativeCurvatureLimit
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromov.Limit.NonnegativeCurvatureLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 

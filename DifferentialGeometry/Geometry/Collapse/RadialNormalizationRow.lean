@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunction
-import DifferentialGeometry.Geometry.Collapse.RadialNormalization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.RadialFunction
+public import DifferentialGeometry.Geometry.Collapse.RadialNormalization
+
+@[expose] public section
 
 set_option autoImplicit false
 

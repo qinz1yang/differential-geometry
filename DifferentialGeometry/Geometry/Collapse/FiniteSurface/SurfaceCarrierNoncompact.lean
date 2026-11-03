@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactorNoncompact
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientationNoncompact
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactorNoncompact
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientationNoncompact
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

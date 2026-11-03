@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletVariationalLaplacian
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakFormChart
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletVariationalLaplacian
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakFormChart
+
+@[expose] public section
 
 noncomputable section
 

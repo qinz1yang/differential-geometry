@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimBundleRestrict
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRoundApplications
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimBundleRestrict
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRoundApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

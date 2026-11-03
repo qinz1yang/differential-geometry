@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

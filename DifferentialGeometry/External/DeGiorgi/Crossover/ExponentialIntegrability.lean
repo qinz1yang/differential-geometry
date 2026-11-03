@@ -1,8 +1,11 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-08-20: made the small-ball average triangle estimate explicit
 -- Modified 2026-08-23: migrated Mathlib APIs and made coercion and rescaling bridges explicit
-import DifferentialGeometry.External.DeGiorgi.Crossover.LogGradient
+module
 
+public import DifferentialGeometry.External.DeGiorgi.Crossover.LogGradient
+
+@[expose] public section
 
 /-!
 # Crossover Exponential Integrability

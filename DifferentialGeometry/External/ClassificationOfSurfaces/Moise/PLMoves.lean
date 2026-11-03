@@ -3,9 +3,13 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ClassificationOfSurfaces contributors
 -/
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.FinitePLHomeomorph
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.ConeExtension
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.FreeTriangleMove
+module
+
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.FinitePLHomeomorph
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.ConeExtension
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.FreeTriangleMove
+
+@[expose] public section
 
 /-!
 # PL certificates for the elementary Schoenflies moves

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Cobordism.HomotopySphere
-import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
+module
+
+public import DifferentialGeometry.Topology.Homology.Punctures.DiskComplement
+public import DifferentialGeometry.Topology.Manifold.GeneralPosition.PushOff
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

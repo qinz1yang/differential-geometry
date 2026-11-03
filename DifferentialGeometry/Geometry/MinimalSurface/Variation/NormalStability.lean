@@ -1,19 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import DifferentialGeometry.Geometry.Comparison.Variation.SmoothEnergy
-import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
-import DifferentialGeometry.Geometry.Connection.SourceSectionRestriction
-import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
-import DifferentialGeometry.Geometry.Measure.Area.ChangeOfFrame
-import DifferentialGeometry.Geometry.Measure.Area.InducedVolume
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Metric.SourceTangent
-import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalEnergy
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle.DiskWeingartenNorm
-import DifferentialGeometry.Geometry.Submanifold.Variation.NormalMetricDerivative
-import DifferentialGeometry.Geometry.Submanifold.Variation.SecondMetricDerivative
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import DifferentialGeometry.Geometry.Measure.Area.ChangeOfFrame
+public import DifferentialGeometry.Geometry.Submanifold.NormalBundle.DiskWeingartenNorm
+public import DifferentialGeometry.Geometry.Submanifold.Variation.NormalMetricDerivative
+public import DifferentialGeometry.Geometry.Submanifold.Variation.SecondMetricDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceStayDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitStayEstimate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowNeckScale
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Asymptotics.CoerciveProducts
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceStayDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitStayEstimate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowNeckScale
+public import DifferentialGeometry.Analysis.Asymptotics.CoerciveProducts
+
+@[expose] public section
 
 set_option autoImplicit false
 

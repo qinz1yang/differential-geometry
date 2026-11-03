@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeCompactDomain
-import DifferentialGeometry.Topology.Manifold.LinearChartMaps
-import DifferentialGeometry.Analysis.FiniteDimensional.Rank
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeCompactDomain
+public import DifferentialGeometry.Topology.Manifold.LinearChartMaps
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import DifferentialGeometry.Geometry.Operator.GradientPerturbation
-import DifferentialGeometry.Geometry.Operator.JetComparison
-import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
-import DifferentialGeometry.Geometry.Operator.MetricComparison
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import DifferentialGeometry.Geometry.Operator.GradientPerturbation
+public import DifferentialGeometry.Geometry.Operator.JetComparison
+public import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +18,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [I.Boundaryless] [BoundarylessManifold I M]
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance ParallelPotential.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem abs_laplacian_le_of_parallel_unit_gradient
     (g h : SmoothRiemannianMetric I M) (u : M → ℝ) (hu : ContMDiff I 𝓘(ℝ) ∞ u)

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainPbr
-import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainNumbers
+public import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

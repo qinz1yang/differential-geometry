@@ -1,6 +1,10 @@
-import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
-import DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
-import DifferentialGeometry.Topology.SimplicialSet.FiniteCellInduction
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
+public import DifferentialGeometry.Topology.SimplicialComplex.OrderedSimplicialSet
+public import DifferentialGeometry.Topology.SimplicialSet.FiniteCellInduction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

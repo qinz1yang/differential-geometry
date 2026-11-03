@@ -1,8 +1,31 @@
-import Mathlib.Analysis.InnerProductSpace.LinearMap
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import DifferentialGeometry.Geometry.Bundle.Associated.Smooth
-import DifferentialGeometry.Geometry.Metric.BundlePullback
-import DifferentialGeometry.Topology.GroupAction.Module
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import DifferentialGeometry.Geometry.Bundle.Associated.Smooth
+public import DifferentialGeometry.Geometry.Metric.BundlePullback
+public import DifferentialGeometry.Topology.GroupAction.Module
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Notation.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.VectorBundle.Constructions
+
+@[expose] public section
 
 noncomputable section
 
@@ -13,7 +36,7 @@ namespace Representation
 
 variable {G W : Type*} [Group G] [NormedAddCommGroup W] [InnerProductSpace ℝ W]
 
-private theorem continuous_representation_of_inner_map (ρ : Representation ℝ G W)
+theorem continuous_representation_of_inner_map (ρ : Representation ℝ G W)
     (hρ : ∀ g v w, inner ℝ (ρ g v) (ρ g w) = inner ℝ v w) (g : G) :
     Continuous (ρ g) :=
   ((ρ g).isometryOfInner (hρ g)).continuous
@@ -123,12 +146,14 @@ def associatedContMDiffRiemannianMetric
       ((trivializationAt W (fun x => P x →ₑ[ρ.toRepresentation] W) x).symm y v)
       ((trivializationAt W (fun x => P x →ₑ[ρ.toRepresentation] W) x).symm y w) = inner ℝ v w
   rw [ρ.toRepresentation.associatedRiemannianMetric_inner horth P y ((e₀ x).principalSection y)]
+  have hbase : (trivializationAt W (fun x => P x →ₑ[ρ.toRepresentation] W) x).baseSet =
+      (e₀ x).baseSet := rfl
   have heval (u : W) :
       ((trivializationAt W (fun x => P x →ₑ[ρ.toRepresentation] W) x).symm y u)
         ((e₀ x).principalSection y) = u := by
     have h := congrArg Prod.snd
       ((trivializationAt W (fun x => P x →ₑ[ρ.toRepresentation] W) x).apply_mk_symm
-        (by exact hy) u)
+        (hbase ▸ hy) u)
     exact h
   rw [heval v, heval w]
 

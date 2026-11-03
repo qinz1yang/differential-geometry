@@ -1,10 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Topology.MetricSpace.Completion
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleOrder
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornDefs
-import DifferentialGeometry.Topology.MetricSpace.TotallyBounded
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Topology.MetricSpace.Completion
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleOrder
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornDefs
+public import DifferentialGeometry.Topology.MetricSpace.TotallyBounded
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

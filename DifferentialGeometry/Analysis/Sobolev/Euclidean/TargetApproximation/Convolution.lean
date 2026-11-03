@@ -1,10 +1,15 @@
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
-import DifferentialGeometry.Analysis.Integration.BallBoundary
-import DifferentialGeometry.Analysis.Integration.Convolution.Range
-import DifferentialGeometry.Analysis.Integration.Measure.UniformIntegrability
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Retraction
-import DifferentialGeometry.External.DeGiorgi.Localization
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+public import DifferentialGeometry.Analysis.Integration.BallBoundary
+public import DifferentialGeometry.Analysis.Integration.Convolution.Range
+public import DifferentialGeometry.Analysis.Integration.Measure.UniformIntegrability
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Retraction
+public import DifferentialGeometry.External.DeGiorgi.Localization
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+
+@[expose] public section
 
 noncomputable section
 

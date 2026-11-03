@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.NonvanishingPlanarFlow
-import DifferentialGeometry.Topology.Flow.FirstReturn
-import DifferentialGeometry.Topology.PlanarJordan.ReturnDisk
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.NonvanishingPlanarFlow
+public import DifferentialGeometry.Topology.Flow.FirstReturn
+public import DifferentialGeometry.Topology.PlanarJordan.ReturnDisk
+
+@[expose] public section
 
 open Set
 

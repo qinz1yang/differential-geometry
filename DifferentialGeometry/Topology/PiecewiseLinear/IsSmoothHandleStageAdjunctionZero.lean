@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Attachment.Basic
-import DifferentialGeometry.Topology.Cell.Coordinates
-import DifferentialGeometry.Topology.Handle.SmoothStage
-import DifferentialGeometry.Topology.Manifold.ClosedBall
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
+module
+
+public import DifferentialGeometry.Topology.Attachment.Basic
+public import DifferentialGeometry.Topology.Cell.Coordinates
+public import DifferentialGeometry.Topology.Handle.SmoothStage
+public import DifferentialGeometry.Topology.Manifold.ClosedBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
+
+@[expose] public section
 
 open Set Topology
 open scoped Manifold ContDiff

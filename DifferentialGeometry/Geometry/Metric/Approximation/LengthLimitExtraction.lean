@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfer
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedPrecompactness
-import DifferentialGeometry.Topology.MetricSpace.FiniteNets
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfer
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedPrecompactness
+public import DifferentialGeometry.Topology.MetricSpace.FiniteNets
+
+@[expose] public section
 
 namespace DifferentialGeometry.MetricGeometry
 

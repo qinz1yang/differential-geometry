@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Order.Filter.Cofinite
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Order.Filter.Cofinite
+
+@[expose] public section
 
 set_option autoImplicit false
 

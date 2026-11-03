@@ -1,5 +1,11 @@
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Basic
-import DifferentialGeometry.Geometry.Metric.L2Product
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import DifferentialGeometry.Geometry.Metric.L2Product
+
+@[expose] public section
 
 set_option autoImplicit false
 

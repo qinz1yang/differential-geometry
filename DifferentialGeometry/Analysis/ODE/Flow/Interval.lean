@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Flow.ClosedInterval
-import DifferentialGeometry.Topology.Order.Interval
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.ClosedInterval
+public import DifferentialGeometry.Topology.Order.Interval
+
+@[expose] public section
 
 noncomputable section
 

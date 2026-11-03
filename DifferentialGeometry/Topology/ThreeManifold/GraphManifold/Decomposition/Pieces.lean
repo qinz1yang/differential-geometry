@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RegularSublevelAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

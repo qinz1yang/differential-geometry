@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessPerturbation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCloseness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFamilyCompactness
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessPerturbation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCloseness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardFamilyCompactness
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,7 +17,7 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.RicciFlow
 
-private local instance windowSigmaCompact (V : TopologicalSpace.Opens ThreeSpace) :
+local instance StandardClosenessEndpointWitness.windowSigmaCompact (V : TopologicalSpace.Opens ThreeSpace) :
     SigmaCompactSpace V :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) V.isOpen)
@@ -30,7 +33,7 @@ private theorem scaleMetric_one_eq {E H : Type*} [NormedAddCommGroup E] [NormedS
     scaleMetric 1 one_pos g = g :=
   SmoothRiemannianMetric.ext_inner fun x v w => by rw [scaleMetric_one]
 
-private theorem eventually_orientedWitness_of_strict_standard_witness_endpoint
+theorem eventually_orientedWitness_of_strict_standard_witness_endpoint
     {δ Θ D T₀ : ℝ} (hδ : 0 < δ) (hΘ : Θ < 1)
     {Q : ℕ → StandardSolution} {Q' : StandardSolution}
     (hQ : ∀ K : Set (standardCapWindow D), IsCompact K → ∀ p : ℕ, ∀ e : ℝ, 0 < e →

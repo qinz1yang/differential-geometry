@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+
+@[expose] public section
 
 noncomputable section
 

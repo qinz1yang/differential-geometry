@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.CellulationInvariants
-import DifferentialGeometry.External.Schoenflies.Subarc
+module
+
+public import DifferentialGeometry.External.Schoenflies.CellulationInvariants
+public import DifferentialGeometry.External.Schoenflies.Subarc
+
+@[expose] public section
 
 /-!
 # Realizing an edge subdivision

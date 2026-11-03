@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.SphereGenerator
+module
+
+public import DifferentialGeometry.Topology.Homology.SphereGenerator
+
+@[expose] public section
 
 noncomputable section
 

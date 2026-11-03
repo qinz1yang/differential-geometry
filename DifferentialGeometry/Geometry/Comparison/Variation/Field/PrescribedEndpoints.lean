@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.PairRealization
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
-import DifferentialGeometry.Topology.Manifold.CurveExtension
-import DifferentialGeometry.Topology.Manifold.SmoothInterval
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.LocalModification
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.PrescribedVelocityHomotopy
+module
+
+public import DifferentialGeometry.Topology.Manifold.CurveExtension
+public import DifferentialGeometry.Topology.Manifold.SmoothInterval
+public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.LocalModification
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.PrescribedVelocityHomotopy
+public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
+
+@[expose] public section
 
 noncomputable section
 

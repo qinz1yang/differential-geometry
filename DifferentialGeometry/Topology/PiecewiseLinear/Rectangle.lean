@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.Prism
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.Prism
+
+@[expose] public section
 
 open Set
 

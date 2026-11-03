@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescale
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Footprint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedStageTransfer
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescale
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Footprint
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

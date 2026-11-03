@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.FixedBoundary.InducedDiskMetric
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryTraceInjectivity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.InteriorBranchExclusion
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.FixedBoundary.InducedDiskMetric
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryTraceInjectivity
+
+@[expose] public section
 
 set_option autoImplicit false
 

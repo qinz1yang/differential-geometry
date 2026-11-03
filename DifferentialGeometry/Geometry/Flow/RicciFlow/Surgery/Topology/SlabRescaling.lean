@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.MetricJetScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.IntervalTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.IntervalTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+public import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
+
+@[expose] public section
 
 noncomputable section
 open Bundle Set Filter
@@ -24,7 +26,7 @@ private theorem rescale_time (a μ t : ℝ) (hμ : 0 < μ) :
   field_simp [hμ.ne']
   ring
 
-private def scaledFlow {D : RealTimeInterval}
+def scaledFlow {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
     (μ : ℝ) (hμ : 0 < μ) (D' : RealTimeInterval) :
     SolutionOn (I := ThreeModel) (M := P.Carrier) D' :=
@@ -46,7 +48,7 @@ private theorem scaledFlow_metric_eq {D : RealTimeInterval}
       fun t => scaleMetric μ⁻¹ (inv_pos.mpr hμ) (S.base.metric (μ * t)) :=
   funext (scaledFlow_metric S μ hμ D')
 
-private theorem scaledFlow_equation {D D' : RealTimeInterval}
+theorem scaledFlow_equation {D D' : RealTimeInterval}
     {S : SolutionOn (I := ThreeModel) (M := P.Carrier) D}
     (hS : IsSolutionOn S) (μ : ℝ) (hμ : 0 < μ)
     (hcarrier : D'.carrier = {t | μ * t ∈ D.carrier})
@@ -83,17 +85,17 @@ theorem MetricSmoothUpTo.rescale {g : ℝ → P.Metric} {J J' : Set ℝ}
     change μ⁻¹ * A (μ * s, x) i j = _
     rw [hEq (μ * s) ⟨hs.1, hJ hs.2⟩ x hx i j, scaleMetric_inner]
 
-private theorem preimage_Ico_scale (a b μ : ℝ) (hμ : 0 < μ) :
+theorem preimage_Ico_scale (a b μ : ℝ) (hμ : 0 < μ) :
     Ico (a / μ) (b / μ) = {t | μ * t ∈ Ico a b} := by
   ext t
   simp only [mem_Ico, mem_ofPred_eq, div_le_iff₀ hμ, lt_div_iff₀ hμ, mul_comm t μ]
 
-private theorem preimage_Ioo_scale (a b μ : ℝ) (hμ : 0 < μ) :
+theorem preimage_Ioo_scale (a b μ : ℝ) (hμ : 0 < μ) :
     Ioo (a / μ) (b / μ) = {t | μ * t ∈ Ioo a b} := by
   ext t
   simp only [mem_Ioo, mem_ofPred_eq, div_lt_iff₀ hμ, lt_div_iff₀ hμ, mul_comm t μ]
 
-private theorem preimage_Icc_scale (a b μ : ℝ) (hμ : 0 < μ) :
+theorem preimage_Icc_scale (a b μ : ℝ) (hμ : 0 < μ) :
     Icc (a / μ) (b / μ) = {t | μ * t ∈ Icc a b} := by
   ext t
   simp only [mem_Icc, mem_ofPred_eq, div_le_iff₀ hμ, le_div_iff₀ hμ, mul_comm t μ]

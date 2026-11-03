@@ -1,8 +1,11 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import DifferentialGeometry.Geometry.Bundle.Hom
-import DifferentialGeometry.Geometry.Boundary.Metric.Induced
-import DifferentialGeometry.Geometry.Boundary.ModelCoordinates
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+public import DifferentialGeometry.Geometry.Boundary.Metric.Induced
+public import DifferentialGeometry.Geometry.Boundary.ModelCoordinates
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Topology Manifold

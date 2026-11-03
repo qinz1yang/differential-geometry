@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBorderLifts
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgeHeight
-import DifferentialGeometry.Geometry.Metric.CoarseClosure
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeBorderLifts
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeHeight
+public import DifferentialGeometry.Geometry.Metric.CoarseClosure
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric

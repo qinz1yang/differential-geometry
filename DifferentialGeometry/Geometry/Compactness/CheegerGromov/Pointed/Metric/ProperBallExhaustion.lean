@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Basic
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
+public import DifferentialGeometry.Geometry.Exponential.GaussLemma.RadialMinimizer
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

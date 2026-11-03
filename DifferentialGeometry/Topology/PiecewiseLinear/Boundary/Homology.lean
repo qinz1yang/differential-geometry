@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BettiPolyhedra
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryOfBall
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldFaces
-import DifferentialGeometry.Topology.PiecewiseLinear.OrderedChainCoordinates
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldFaces
+public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedChainCoordinates
+public import DifferentialGeometry.Topology.Homology.BettiNumber
+public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+import all DifferentialGeometry.Topology.PiecewiseLinear.OrderedChainCoordinates
+
+@[expose] public section
 
 noncomputable section
 

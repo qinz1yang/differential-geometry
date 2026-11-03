@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FarBallVolumeLowerBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceWindowEstimate
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FarBallVolumeLowerBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceWindowEstimate
+
+@[expose] public section
 
 set_option autoImplicit false
 

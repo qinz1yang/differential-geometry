@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
-import DifferentialGeometry.Topology.Manifold.IntervalExtension
+module
+
+public import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
+public import DifferentialGeometry.Topology.Manifold.IntervalExtension
+
+@[expose] public section
 
 noncomputable section
 open Set

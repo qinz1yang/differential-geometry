@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.TangentCone.Prod
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Algebra.Group.Pointwise.Set.Scalar
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.UniformSpace.HeineCantor
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.TangentCone.Prod
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.UniformSpace.HeineCantor
+
+@[expose] public section
 
 noncomputable section
 

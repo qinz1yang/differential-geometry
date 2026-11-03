@@ -1,10 +1,14 @@
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Connected.TotallyDisconnected
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import Mathlib.Topology.OpenPartialHomeomorph.Continuity
-import Mathlib.Analysis.Normed.Module.Convex
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+public import Mathlib.Analysis.Normed.Module.Convex
+
+@[expose] public section
 
 set_option autoImplicit false
 

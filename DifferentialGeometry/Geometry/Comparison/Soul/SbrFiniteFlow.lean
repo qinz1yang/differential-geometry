@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientSpeed
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrMetricVelocity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientSpeed
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrMetricVelocity
+
+@[expose] public section
 
 set_option autoImplicit false
 

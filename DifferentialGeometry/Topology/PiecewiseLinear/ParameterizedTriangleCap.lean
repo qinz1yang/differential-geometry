@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightGermTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.ParameterizedDiskUnion
-import DifferentialGeometry.Topology.PiecewiseLinear.TriangleBoundaryNonsingular
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightGermTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.ParameterizedDiskUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.TriangleBoundaryNonsingular
+
+@[expose] public section
 
 open Set Topology
 

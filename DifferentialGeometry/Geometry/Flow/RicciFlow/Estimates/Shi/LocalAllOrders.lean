@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.HigherDerivativeReaction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalTower
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.HigherDerivativeReaction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalTower
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

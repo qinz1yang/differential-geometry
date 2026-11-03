@@ -1,7 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.RectangleArcPair
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionPlacementArcs
-import DifferentialGeometry.Topology.PiecewiseLinear.SquareChart
+module
+
+public import DifferentialGeometry.Topology.Order.Interval
+
+@[expose] public section
 
 open Set Topology
 

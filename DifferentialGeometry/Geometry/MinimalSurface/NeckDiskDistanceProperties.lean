@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.NeckDiskDistance
-import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.NeckDiskDistance
+public import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

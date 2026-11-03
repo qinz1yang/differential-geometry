@@ -1,13 +1,17 @@
-import Mathlib.Topology.MetricSpace.Cauchy
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.UniformSpace.UniformApproximation
-import Mathlib.Topology.Maps.Basic
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.UniformSpace.Compact
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
-import Mathlib.Topology.MetricSpace.Pseudo.Constructions
-import Mathlib.Topology.UniformSpace.Pi
+module
+
+public import Mathlib.Topology.MetricSpace.Cauchy
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import Mathlib.Topology.UniformSpace.UniformApproximation
+public import Mathlib.Topology.Maps.Basic
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.UniformSpace.Compact
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
+public import Mathlib.Topology.MetricSpace.Pseudo.Constructions
+public import Mathlib.Topology.UniformSpace.Pi
+
+@[expose] public section
 
 set_option autoImplicit false
 

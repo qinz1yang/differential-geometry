@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.ChartTransition
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteLocality
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.SupportedProduct
-import DifferentialGeometry.Topology.Manifold.ChartPatch.ProtectedGerms
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.CompactLocalization
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.ChartTransition
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.SupportedProduct
+public import DifferentialGeometry.Topology.Manifold.ChartPatch.ProtectedGerms
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.CompactLocalization
+
+@[expose] public section
 
 set_option autoImplicit false
 

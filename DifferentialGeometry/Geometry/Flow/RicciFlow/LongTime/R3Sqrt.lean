@@ -1,4 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.R3Defect
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.R3Defect
+public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
+
+@[expose] public section
 
 set_option autoImplicit false
 

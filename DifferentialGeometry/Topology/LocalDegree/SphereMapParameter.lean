@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.LocalDegree.SphereMap
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.SphereMap
+
+@[expose] public section
 
 set_option autoImplicit false
 open Metric Set
@@ -28,7 +32,7 @@ theorem sphereMapParameter_const (r : Ioc (0 : ℝ) R) (v : C(K, sphere (0 : E) 
     sphereMapParameter f x R hf hz (ContinuousMap.const K r) v =
       (sphereMap f x R hf hz r).comp v := rfl
 
-private def interpolatedRadius (r₀ r₁ : C(K, Ioc (0 : ℝ) R)) :
+def interpolatedRadius (r₀ r₁ : C(K, Ioc (0 : ℝ) R)) :
     C(I × K, Ioc (0 : ℝ) R) where
   toFun p := ⟨(1 - (p.1 : ℝ)) * (r₀ p.2 : ℝ) + (p.1 : ℝ) * (r₁ p.2 : ℝ),
     (convex_Ioc (0 : ℝ) R) (r₀ p.2).property (r₁ p.2).property

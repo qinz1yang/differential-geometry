@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
-import DifferentialGeometry.Geometry.Exponential.Flat.TorusType
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+public import DifferentialGeometry.Geometry.Exponential.Flat.TorusType
+
+@[expose] public section
 
 set_option autoImplicit false
 

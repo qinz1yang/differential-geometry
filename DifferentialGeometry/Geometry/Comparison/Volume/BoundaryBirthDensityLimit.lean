@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthMetricFrame
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleGramLimit
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthMetricFrame
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleGramLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 

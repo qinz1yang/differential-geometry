@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import DifferentialGeometry.Analysis.ODE.Comparison.Scalar
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import DifferentialGeometry.Analysis.ODE.Comparison.Scalar
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

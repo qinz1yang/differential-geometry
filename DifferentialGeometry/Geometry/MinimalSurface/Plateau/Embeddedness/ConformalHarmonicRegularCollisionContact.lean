@@ -1,10 +1,16 @@
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedCoefficient
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedGauge
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeApproximation
-import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
-import DifferentialGeometry.Analysis.Elliptic.Planar.IsothermalPrincipal
-import DifferentialGeometry.Geometry.HarmonicMap.TangentGraphContact
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.ConformalHarmonicTangentGraphDifference
+module
+
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedCoefficient
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedGauge
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeApproximation
+public import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
+public import DifferentialGeometry.Analysis.Elliptic.Planar.IsothermalPrincipal
+public import DifferentialGeometry.Geometry.HarmonicMap.TangentGraphContact
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.ConformalHarmonicTangentGraphDifference
+public import Mathlib.RingTheory.Coalgebra.IsFrobenius
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

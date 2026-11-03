@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Complex.Basic
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
+
+@[expose] public section
 
 open Filter
 open scoped Topology

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Geometry.Operator.Laplacian.TimeDerivative
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianIdentity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+public import DifferentialGeometry.Geometry.Operator.Laplacian.TimeDerivative
+public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowLaplacianIdentity
+
+@[expose] public section
 
 set_option autoImplicit false
 

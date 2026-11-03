@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.FaceCyclesProof
-import DifferentialGeometry.External.Schoenflies.PrePolygonArc
+module
+
+public import DifferentialGeometry.External.Schoenflies.FaceCyclesProof
+public import DifferentialGeometry.External.Schoenflies.PrePolygonArc
+
+@[expose] public section
 
 /-!
 # `lem:face-cycles`, with nothing assumed

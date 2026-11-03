@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.AllOrderContractionGraphJets
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphSheetExclusion
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionZeroEquivalence
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.AllOrderContractionGraphJets
+public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphSheetExclusion
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionZeroEquivalence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

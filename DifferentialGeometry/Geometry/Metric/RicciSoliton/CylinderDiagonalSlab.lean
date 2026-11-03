@@ -1,9 +1,12 @@
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
+module
+
+public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
+import all DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
+
+@[expose] public section
 
 section
-open private closedSlab closedSlab_eq_image exists_normalized_slab_collar
-  frontier_image_positive_tube disjoint_frontier_image_closedSlab
-  from DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient (closedSlab closedSlab_eq_image exists_normalized_slab_collar frontier_image_positive_tube disjoint_frontier_image_closedSlab)
 
 noncomputable section
 
@@ -60,8 +63,7 @@ end
 end
 
 section
-open private closedSlab closedSlab_eq_image preimage_interior_closedSlab
-  from DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient (closedSlab closedSlab_eq_image preimage_interior_closedSlab)
 
 noncomputable section
 

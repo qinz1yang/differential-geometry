@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.ScaleComparison
-import DifferentialGeometry.Geometry.Neck.SpatialNormalization
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Neck.ScaleComparison
+public import DifferentialGeometry.Geometry.Neck.SpatialNormalization
+
+@[expose] public section
 
 set_option autoImplicit false
 

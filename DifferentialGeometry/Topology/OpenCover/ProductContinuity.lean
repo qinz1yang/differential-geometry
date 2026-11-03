@@ -1,6 +1,10 @@
-import Mathlib.Topology.ContinuousOn
-import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Topology.Sets.Opens
+module
+
+public import Mathlib.Topology.ContinuousOn
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Topology.Sets.Opens
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set TopologicalSpace Filter

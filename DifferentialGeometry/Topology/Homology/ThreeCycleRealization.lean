@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.SimplexFilling
-import DifferentialGeometry.Topology.Homology.TwoCycleRealization
+module
+
+public import DifferentialGeometry.Topology.Homology.SimplexFilling
+public import DifferentialGeometry.Topology.Homology.TwoCycleRealization
+
+@[expose] public section
 
 noncomputable section
 
@@ -210,7 +214,7 @@ theorem integralSingularConeThreeFaces_compatible (σ : integralSingularSimplex 
     change integralSingularConeTriangle x ((TopCat.toSSet.obj (TopCat.of X)).δ 2 ((TopCat.toSSet.obj (TopCat.of X)).δ 3 σ)) = integralSingularConeTriangle x ((TopCat.toSSet.obj (TopCat.of X)).δ 2 ((TopCat.toSSet.obj (TopCat.of X)).δ 2 σ))
     rw [h22]
 
-private def integralSingularConeThreeBoundaryMap (σ : integralSingularSimplex 3 X) :
+def integralSingularConeThreeBoundaryMap (σ : integralSingularSimplex 3 X) :
     C(DifferentialGeometry.Simplex.boundary (Fin 5), X) :=
   DifferentialGeometry.Simplex.boundaryDesc
     (fun i => (integralSingularSimplexEquiv 3 X (integralSingularConeThreeFaces x σ i)).comp

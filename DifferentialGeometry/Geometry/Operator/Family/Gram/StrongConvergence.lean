@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.StrongConvergence
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.StrongConvergence
+public import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

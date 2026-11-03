@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingProductCoordinates
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingTaylor
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelConstructionInputs
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

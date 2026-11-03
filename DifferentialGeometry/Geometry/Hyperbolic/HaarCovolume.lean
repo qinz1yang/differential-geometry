@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Hyperbolic.DeckGroup
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Haar
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveOrthogonalGroup
-import DifferentialGeometry.Geometry.Hyperbolic.NormalizedFundamentalDomain
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.DeckGroup
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Haar
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveOrthogonalGroup
+public import DifferentialGeometry.Geometry.Hyperbolic.NormalizedFundamentalDomain
+
+@[expose] public section
 
 noncomputable section
 

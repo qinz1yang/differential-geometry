@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialLipschitzPasting
-import DifferentialGeometry.Topology.LoopSpace.CircleMetric
-import DifferentialGeometry.Topology.LoopSpace.Lipschitz
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialLipschitzPasting
+public import DifferentialGeometry.Topology.LoopSpace.CircleMetric
+public import DifferentialGeometry.Topology.LoopSpace.Lipschitz
+
+@[expose] public section
 
 noncomputable section
 

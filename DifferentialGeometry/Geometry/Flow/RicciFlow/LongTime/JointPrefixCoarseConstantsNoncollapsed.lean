@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSegmentExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKernelEventContradiction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalTimeControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPositionObstruction
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSegmentExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKernelEventContradiction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalTimeControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPositionObstruction
+
+@[expose] public section
 
 set_option autoImplicit false
 

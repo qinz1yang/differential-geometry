@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainNumbers
-import DifferentialGeometry.Geometry.Fibration.StageChainEJA
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainNumbers
+public import DifferentialGeometry.Geometry.Fibration.StageChainEJA
+
+@[expose] public section
 
 set_option autoImplicit false
 

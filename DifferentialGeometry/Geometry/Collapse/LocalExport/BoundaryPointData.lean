@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
-import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
-import DifferentialGeometry.Geometry.Metric.MetricAgreement
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Comparison.Distance.DistanceSpeed
-import DifferentialGeometry.Topology.Manifold.CurveExtension
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Geometry.Comparison.Distance.DistanceSpeed
+public import DifferentialGeometry.Topology.Manifold.CurveExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

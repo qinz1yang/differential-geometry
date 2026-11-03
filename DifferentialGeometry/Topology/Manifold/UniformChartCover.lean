@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Operator.Banach
-import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
-import DifferentialGeometry.Topology.Manifold.AffineCharts
-import DifferentialGeometry.Topology.Manifold.FiniteChartBalls
+module
+
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+public import DifferentialGeometry.Topology.Manifold.AffineCharts
+public import DifferentialGeometry.Topology.Manifold.FiniteChartBalls
+
+@[expose] public section
 
 open Set Manifold
 open scoped ContDiff Manifold

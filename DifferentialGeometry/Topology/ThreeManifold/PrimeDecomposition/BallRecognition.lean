@@ -1,8 +1,13 @@
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.CutCapExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapCoreComponent
-import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
-import DifferentialGeometry.Topology.ThreeManifold.SmoothUncapping
-import DifferentialGeometry.Topology.ThreeManifold.SphereBallAvoidingPoint
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.CutCapExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapCoreComponent
+public import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
+public import DifferentialGeometry.Topology.ThreeManifold.SphereBallAvoidingPoint
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Pointwise
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

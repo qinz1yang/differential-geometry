@@ -1,8 +1,39 @@
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-import Mathlib.Topology.Instances.NNReal.Lemmas
-import Mathlib.Topology.Semicontinuity.Basic
-import Mathlib.Topology.Order.DenselyOrdered
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import Mathlib.Topology.Instances.NNReal.Lemmas
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Topology.Order.DenselyOrdered
+public import Mathlib.Topology.Order.IntermediateValue
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Order.MinMax
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Bornology.Real
+import all Mathlib.Topology.Compactness.CompactlyCoherentSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.DenselyOrdered
+import all Mathlib.Topology.Order.IntermediateValue
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Filter
@@ -84,13 +115,15 @@ theorem range_sdiff_image_positive_half_cylinder
   · rintro ⟨⟨⟨x, t⟩, rfl⟩, hy⟩
     have ht : t = 0 := by
       by_contra h
-      exact hy ⟨(x, t), ⟨mem_univ _, lt_of_le_of_ne zero_le (Ne.symm h)⟩, rfl⟩
+      have hpos : (0 : ℝ≥0) < t :=
+        lt_of_le_of_ne (zero_le : (0 : ℝ≥0) ≤ t) (Ne.symm h)
+      exact hy ⟨(x, t), ⟨mem_univ _, hpos⟩, rfl⟩
     exact ⟨x, by rw [ht]⟩
   · rintro ⟨x, rfl⟩
     refine ⟨mem_range_self (x, 0), ?_⟩
     rintro ⟨⟨z, t⟩, ht, heq⟩
     have hz := congrArg Prod.snd (hf heq)
-    exact ht.2.ne' hz
+    exact ne_of_gt (show (0 : ℝ≥0) < t from ht.2) hz
 
 omit [TopologicalSpace N] [TopologicalSpace M] in
 theorem range_prodNNReal_eq_range_halfCylinder (f : N × ℝ → M) :

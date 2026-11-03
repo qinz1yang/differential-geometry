@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.CompactSupportFlow
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Global.InteriorInterval
-import DifferentialGeometry.Topology.Manifold.FamilyIsotopyField
+module
+
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.CompactSupportFlow
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Global.InteriorInterval
+public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyField
+
+@[expose] public section
 
 set_option autoImplicit false
 open scoped Manifold ContDiff Topology

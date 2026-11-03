@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomain
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
+module
+
+public import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomain
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
+
+@[expose] public section
 
 set_option autoImplicit false
 

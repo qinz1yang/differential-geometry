@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Diffeomorph.SphereGerm
-import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.SphereGerm
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,18 +13,18 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev RadialGerm.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev RadialGerm.S2 := Metric.sphere (0 : RadialGerm.E3) 1
+private local instance : Fact (Module.finrank ℝ RadialGerm.E3 = 2 + 1) := ⟨by simp⟩
 
-def cylinderRadialGerm (v : S2)
+def cylinderRadialGerm (v : RadialGerm.S2)
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞) :
-    PartialDiffeomorph (𝓡 3) (𝓡 3) E3 E3 ∞ :=
+    PartialDiffeomorph (𝓡 3) (𝓡 3) RadialGerm.E3 RadialGerm.E3 ∞ :=
   ((cylinderExponentialChart v).symm.trans A).trans (cylinderExponentialChart v)
 
-theorem cylinderRadialGerm_source (v : S2)
+theorem cylinderRadialGerm_source (v : RadialGerm.S2)
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
-    (x : E3) :
+    (x : RadialGerm.E3) :
     x ∈ (cylinderRadialGerm v A).source ↔ x ≠ 0 ∧ (cylinderExponentialChart v).symm x ∈ A.source := by
   change ((x ∈ (cylinderExponentialChart v).target ∧ _ ∈ A.source) ∧ _ ∈ (cylinderExponentialChart v).source) ↔ _
   rw [cylinderExponentialChart_target, cylinderExponentialChart_source]
@@ -29,29 +33,29 @@ theorem cylinderRadialGerm_source (v : S2)
   intro _
   rfl
 
-theorem cylinderRadialGerm_sphere_source (v : S2)
+theorem cylinderRadialGerm_sphere_source (v : RadialGerm.S2)
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
-    (hsource : ∀ p : S2, (p, 0) ∈ A.source) :
-    sphere (0 : E3) 1 ⊆ (cylinderRadialGerm v A).source := by
+    (hsource : ∀ p : RadialGerm.S2, (p, 0) ∈ A.source) :
+    sphere (0 : RadialGerm.E3) 1 ⊆ (cylinderRadialGerm v A).source := by
   intro x hx
   rw [cylinderRadialGerm_source]
   refine ⟨ne_zero_of_mem_unit_sphere ⟨x, hx⟩, ?_⟩
   rw [cylinderExponentialChart_symm_sphere v ⟨x, hx⟩]
   exact hsource _
 
-theorem cylinderRadialGerm_sphere_fixed (v : S2)
+theorem cylinderRadialGerm_sphere_fixed (v : RadialGerm.S2)
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
-    (hfixed : ∀ p : S2, A (p, 0) = (p, 0)) :
-    EqOn (cylinderRadialGerm v A) id (sphere (0 : E3) 1) := by
+    (hfixed : ∀ p : RadialGerm.S2, A (p, 0) = (p, 0)) :
+    EqOn (cylinderRadialGerm v A) id (sphere (0 : RadialGerm.E3) 1) := by
   intro x hx
   change cylinderExponentialChart v (A ((cylinderExponentialChart v).symm x)) = x
   rw [cylinderExponentialChart_symm_sphere v ⟨x, hx⟩, hfixed, cylinderExponentialChart_zero]
 
-theorem cylinderRadialGerm_mapsTo_closedBall (v : S2)
+theorem cylinderRadialGerm_mapsTo_closedBall (v : RadialGerm.S2)
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
     (hside : ∀ q ∈ A.source, q.2 ≤ 0 → (A q).2 ≤ 0) :
     MapsTo (cylinderRadialGerm v A)
-      (closedBall (0 : E3) 1 ∩ (cylinderRadialGerm v A).source) (closedBall (0 : E3) 1) := by
+      (closedBall (0 : RadialGerm.E3) 1 ∩ (cylinderRadialGerm v A).source) (closedBall (0 : RadialGerm.E3) 1) := by
   intro x hx
   obtain ⟨hx0, hxA⟩ := (cylinderRadialGerm_source v A x).mp hx.2
   have hq : ((cylinderExponentialChart v).symm x).2 ≤ 0 := by
@@ -62,21 +66,21 @@ theorem cylinderRadialGerm_mapsTo_closedBall (v : S2)
   exact Real.exp_le_one_iff.mpr (hside _ hxA hq)
 
 theorem exists_supported_radial_diffeomorph_eq_cylinder_germ
-    (v : S2)
+    (v : RadialGerm.S2)
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
-    (hsource : ∀ p : S2, (p, 0) ∈ A.source)
-    (hfixed : ∀ p : S2, A (p, 0) = (p, 0))
+    (hsource : ∀ p : RadialGerm.S2, (p, 0) ∈ A.source)
+    (hfixed : ∀ p : RadialGerm.S2, A (p, 0) = (p, 0))
     (hside : ∀ q ∈ A.source, q.2 ≤ 0 → (A q).2 ≤ 0)
     (l u : ℝ) (hl : l < 0) (hu : 0 < u) :
-    ∃ F : E3 ≃ₘ[ℝ] E3,
-      ∃ V : Set E3, IsOpen V ∧ sphere (0 : E3) 1 ⊆ V ∧ V ⊆ (cylinderRadialGerm v A).source ∧
+    ∃ F : RadialGerm.E3 ≃ₘ[ℝ] RadialGerm.E3,
+      ∃ V : Set RadialGerm.E3, IsOpen V ∧ sphere (0 : RadialGerm.E3) 1 ⊆ V ∧ V ⊆ (cylinderRadialGerm v A).source ∧
         EqOn F (cylinderRadialGerm v A) V ∧ F 0 = 0 ∧
-        ∃ K : Set E3, IsCompact K ∧ K ⊆ {x : E3 | Real.exp l < ‖x‖ ∧ ‖x‖ < Real.exp u} ∧
+        ∃ K : Set RadialGerm.E3, IsCompact K ∧ K ⊆ {x : RadialGerm.E3 | Real.exp l < ‖x‖ ∧ ‖x‖ < Real.exp u} ∧
           EqOn F id Kᶜ ∧ EqOn F.symm id Kᶜ := by
-  let O : Set E3 := {x | Real.exp l < ‖x‖ ∧ ‖x‖ < Real.exp u}
+  let O : Set RadialGerm.E3 := {x | Real.exp l < ‖x‖ ∧ ‖x‖ < Real.exp u}
   have hO : IsOpen O := (isOpen_lt continuous_const continuous_norm).inter
     (isOpen_lt continuous_norm continuous_const)
-  have hSO : sphere (0 : E3) 1 ⊆ O := by
+  have hSO : sphere (0 : RadialGerm.E3) 1 ⊆ O := by
     intro x hx
     change Real.exp l < ‖x‖ ∧ ‖x‖ < Real.exp u
     rw [mem_sphere_zero_iff_norm.mp hx]

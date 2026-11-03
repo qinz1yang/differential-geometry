@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.Convex
-import DifferentialGeometry.Topology.PiecewiseLinear.Cone
+module
+
+public import Mathlib.Analysis.Normed.Module.Convex
+public import DifferentialGeometry.Topology.PiecewiseLinear.Cone
+
+@[expose] public section
 
 open Set
 

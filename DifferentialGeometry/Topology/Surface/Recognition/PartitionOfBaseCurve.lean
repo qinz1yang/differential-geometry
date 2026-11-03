@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Surface.Recognition.BaseCurvePieces
-import DifferentialGeometry.Topology.Surface.Recognition.DiskRimBase
-import DifferentialGeometry.Topology.Surface.Recognition.EmbeddedFacePartitionOfFamily
+module
+
+public import DifferentialGeometry.Topology.Surface.Recognition.BaseCurvePieces
+public import DifferentialGeometry.Topology.Surface.Recognition.DiskRimBase
+public import DifferentialGeometry.Topology.Surface.Recognition.EmbeddedFacePartitionOfFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

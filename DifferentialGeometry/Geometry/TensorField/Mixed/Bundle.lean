@@ -1,9 +1,12 @@
 /-
 Authors: Jack McCarthy
 -/
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import DifferentialGeometry.Analysis.Multilinear.Mixed.Fiber
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Fiber
+
+@[expose] public section
 
 noncomputable section
 

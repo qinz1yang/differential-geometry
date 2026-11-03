@@ -1,5 +1,9 @@
-import Mathlib.Order.Filter.AtTopBot.Archimedean
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
+module
+
+public import Mathlib.Order.Filter.AtTopBot.Archimedean
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundaryDerivLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDerivation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTensorContinuity
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.Scalar
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundaryDerivLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDerivation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTensorContinuity
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.Scalar
+
+@[expose] public section
 
 set_option autoImplicit false
 

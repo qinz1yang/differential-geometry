@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.VectorField.IndexSumAddedZeros
-import DifferentialGeometry.Topology.VectorField.InwardCollarIndex
+module
+
+public import DifferentialGeometry.Topology.VectorField.IndexSumAddedZeros
+public import DifferentialGeometry.Topology.VectorField.InwardCollarIndex
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

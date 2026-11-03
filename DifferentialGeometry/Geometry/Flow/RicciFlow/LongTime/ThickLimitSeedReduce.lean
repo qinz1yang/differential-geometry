@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterfaceProps
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterfaceProps
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

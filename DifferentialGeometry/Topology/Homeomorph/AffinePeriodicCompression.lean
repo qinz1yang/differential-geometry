@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Homeomorph.AffinePeriodic
-import DifferentialGeometry.Topology.LoopSpace.PeriodicExtension
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.AffinePeriodic
+
+@[expose] public section
 
 section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiffeomorphismTransport
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CompactConformalDisk
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiffeomorphismTransport
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CompactConformalDisk
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import Mathlib.Topology.UniformSpace.UniformEmbedding
-import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.Banach
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevBanach
+module
+
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import Mathlib.Topology.UniformSpace.UniformEmbedding
+public import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.Banach
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevCauchy
+
+@[expose] public section
 
 noncomputable section
 

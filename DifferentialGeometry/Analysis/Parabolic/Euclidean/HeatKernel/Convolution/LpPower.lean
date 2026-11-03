@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
-import DifferentialGeometry.Analysis.SpecialFunctions.Gaussian.Lp
+module
+
+public import DifferentialGeometry.Analysis.SpecialFunctions.Gaussian.Lp
+
+@[expose] public section
 
 noncomputable section
 

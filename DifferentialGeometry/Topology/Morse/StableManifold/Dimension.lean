@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.StableManifold.Capture
-import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerDefs
+module
+
+public import DifferentialGeometry.Topology.Morse.StableManifold.Capture
+public import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerDefs
+
+@[expose] public section
 
 set_option autoImplicit false
 

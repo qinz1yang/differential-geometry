@@ -1,9 +1,13 @@
-import Mathlib.MeasureTheory.Function.Holder
-import Mathlib.Topology.Algebra.IsUniformGroup.Basic
-import DifferentialGeometry.Analysis.Integration.Lp.BoundedConvergence
-import DifferentialGeometry.Analysis.Integration.Lp.PiLp
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleIteratedDerivativeSource
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleSecondDerivativeSource
+module
+
+public import Mathlib.MeasureTheory.Function.Holder
+public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
+public import DifferentialGeometry.Analysis.Integration.Lp.BoundedConvergence
+public import DifferentialGeometry.Analysis.Integration.Lp.PiLp
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleIteratedDerivativeSource
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleSecondDerivativeSource
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,7 +21,7 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+local instance AddCircleSourceContinuity.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem tendsto_lp_iteratedParameterDerivativeSourceHs
     {Ω X : Type*} [MeasurableSpace Ω] (μ : Measure Ω)

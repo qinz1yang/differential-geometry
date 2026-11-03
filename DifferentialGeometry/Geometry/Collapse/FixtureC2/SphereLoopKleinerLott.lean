@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Order.ToIntervalMod
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopRechart
+module
+
+public import Mathlib.Algebra.Order.ToIntervalMod
+public import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopRechart
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

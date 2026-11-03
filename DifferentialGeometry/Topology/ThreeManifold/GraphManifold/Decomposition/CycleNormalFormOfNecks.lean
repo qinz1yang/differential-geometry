@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallHandleCycle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NeckBox
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallHandleCycle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NeckBox
+
+@[expose] public section
 
 set_option autoImplicit false
 

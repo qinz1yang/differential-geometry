@@ -1,8 +1,14 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecordOfFineCutNecks
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecordOfFineCutNecksDistance
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollarsReordered
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecordOfFineCutNecks
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecordOfFineCutNecksDistance
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollarsReordered
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecord
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecordOfFineCutNecks
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecordOfFineCutNecksDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -21,20 +27,15 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-open private
-  exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_with_distance_scalars from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecordOfFineCutNecksDistance
+open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_with_distance_scalars)
 
-open private
-  exists_poincareStandardDiscarded_of_retainedEvent_heq_of_spatiallyCanonical from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecordOfFineCutNecks
+open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_poincareStandardDiscarded_of_retainedEvent_heq_of_spatiallyCanonical)
 
-open private RetainedCoreHistory.hasCanonicalCutoffRecords_of_appendEvent_eq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.PoincareHornCutoffRecord
+open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (hasCanonicalCutoffRecords_of_appendEvent_eq)
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
+local instance UniformFineCutoffScaffoldPort.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)

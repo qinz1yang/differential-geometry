@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.ContractionGraphJets
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Rescaling
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ContractionGraphJets
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Rescaling
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Measure.Area.RegularLeastArea
-import DifferentialGeometry.Geometry.Metric.LoopLengthReparametrization
-import DifferentialGeometry.Topology.LoopSpace.CoherentSmoothing
-import DifferentialGeometry.Topology.LoopSpace.FiniteRegularOne
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.RegularLeastArea
+public import DifferentialGeometry.Geometry.Metric.LoopLengthReparametrization
+public import DifferentialGeometry.Topology.LoopSpace.CoherentSmoothing
+public import DifferentialGeometry.Topology.LoopSpace.FiniteRegularOne
+
+@[expose] public section
 
 noncomputable section
 

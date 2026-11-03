@@ -1,5 +1,28 @@
-import DifferentialGeometry.Topology.Manifold.HalfSpaceInteriorChart
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapBallCollar
+module
+
+public import DifferentialGeometry.Topology.Manifold.HalfSpaceInteriorChart
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapBallCollar
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,7 +43,7 @@ local instance sphereCapTransitionBallCharts :
 local instance sphereCapTransitionBallSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   Handle.closedCellIsManifold 2
 
-private def sphereCapPositiveHeight :
+def sphereCapPositiveHeight :
     PartialDiffeomorph 𝓘(ℝ) (𝓡∂ 1) ℝ (EuclideanHalfSpace 1) ∞ where
   __ := halfSpaceInteriorChart 0
   contMDiffOn_toFun := halfSpaceInteriorChart_contMDiffOn 0

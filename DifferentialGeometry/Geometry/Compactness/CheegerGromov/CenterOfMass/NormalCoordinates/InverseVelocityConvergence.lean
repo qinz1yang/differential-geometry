@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.Hessian
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.WeightedComposition
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.Hessian
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.WeightedComposition
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

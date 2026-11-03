@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
-import DifferentialGeometry.Geometry.Metric.Approximation.LimitVolumeLowerBound
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
+public import DifferentialGeometry.Geometry.Metric.Approximation.LimitVolumeLowerBound
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -75,7 +78,7 @@ theorem lengthMetric_normalizedHausdorffMeasure_comparison_sixtyFour
   exact ⟨normalizedHausdorffMeasure_le_sixtyFour_riemannianVolumeMeasure' g hEnorm hdim s,
     riemannianVolumeMeasure_le_sixtyFour_normalizedHausdorffMeasure' g hEnorm hdim s⟩
 
-private instance roundThreeSphereDimension :
+instance roundThreeSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
 theorem roundThreeSphere_normalizedHausdorffMeasure_comparison_sixtyFour

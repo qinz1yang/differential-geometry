@@ -1,13 +1,14 @@
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.Analysis.Complex.TaylorSeries
-import DifferentialGeometry.Analysis.Fourier.PeriodicVariations
-import DifferentialGeometry.Analysis.Integration.PolarDisk
-import DifferentialGeometry.Analysis.Complex.RadialMoments
+module
+
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Mathlib.Analysis.Complex.TaylorSeries
+
+@[expose] public section
 
 noncomputable section
 

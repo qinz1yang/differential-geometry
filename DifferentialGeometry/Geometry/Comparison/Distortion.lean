@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

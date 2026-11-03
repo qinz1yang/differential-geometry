@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarProjection
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarTopology
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ProfileConfinement
-import DifferentialGeometry.Geometry.Operator.HessianAlgebra
-import DifferentialGeometry.Geometry.Operator.Restriction
+module
+
+public import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomain
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarProjection
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarTopology
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ProfileConfinement
+public import DifferentialGeometry.Geometry.Operator.HessianAlgebra
+public import DifferentialGeometry.Geometry.Operator.Restriction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

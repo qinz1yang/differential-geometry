@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Asymptotics.PowerDecay
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparison
+module
+
+public import DifferentialGeometry.Analysis.Asymptotics.PowerDecay
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparison
+
+@[expose] public section
 
 section
 

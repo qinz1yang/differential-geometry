@@ -1,6 +1,10 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Tactic
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.Calculus
 

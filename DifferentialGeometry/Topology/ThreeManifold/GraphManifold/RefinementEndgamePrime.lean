@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeStructureCappedSolidTori
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModel
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeStructureCappedSolidTori
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

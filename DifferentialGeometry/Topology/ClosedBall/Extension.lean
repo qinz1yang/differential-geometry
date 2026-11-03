@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ClosedBall.Retraction
+module
+
+public import DifferentialGeometry.Topology.ClosedBall.Retraction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

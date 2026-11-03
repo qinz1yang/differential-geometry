@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeRawAlignment
-import DifferentialGeometry.Geometry.Geodesic.Rescaling
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeRawAlignment
+public import DifferentialGeometry.Geometry.Geodesic.Rescaling
+
+@[expose] public section
 
 set_option autoImplicit false
 

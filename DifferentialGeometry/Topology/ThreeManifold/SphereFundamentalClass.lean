@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartPointPushing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassExistenceReduction
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.Homology.IntegralChainMaps
-import DifferentialGeometry.Topology.Manifold.Background
-import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
-import DifferentialGeometry.Topology.Manifold.Orientation.LocalClassTransport
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FundamentalClassExistenceReduction
+public import DifferentialGeometry.Topology.Manifold.Orientation.LocalClassTransport
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+@[expose] public section
 
 noncomputable section
 

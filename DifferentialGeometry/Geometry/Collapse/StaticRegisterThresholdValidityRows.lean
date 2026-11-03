@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterBranchOuts
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowOuts
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterThresholdValidity
-import DifferentialGeometry.Geometry.Fibration.StageClouds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterBranchOuts
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowOuts
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterThresholdValidity
+public import DifferentialGeometry.Geometry.Fibration.StageClouds
+
+@[expose] public section
 
 set_option autoImplicit false
 

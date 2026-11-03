@@ -1,11 +1,12 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import DifferentialGeometry.Analysis.Integration.CauchyPeak
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.CompactSupport
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import DifferentialGeometry.Topology.Morse.Defs
-import Mathlib.Analysis.InnerProductSpace.NormDet
-import DifferentialGeometry.Geometry.Metric.MorseGradientNormalForm
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import DifferentialGeometry.Analysis.Integration.CauchyPeak
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.CompactSupport
+public import Mathlib.Analysis.InnerProductSpace.NormDet
+public import DifferentialGeometry.Geometry.Metric.MorseGradientNormalForm
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -135,7 +136,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance instMeasurableSpaceRiemannian : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 private def planeGram (hdim : Module.finrank Real E = 2)

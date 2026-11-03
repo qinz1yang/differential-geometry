@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
+module
+
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
+
+@[expose] public section
 
 noncomputable section
 

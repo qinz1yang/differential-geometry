@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.ChartedSpace
-import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.Logic.Small.Set
-import Mathlib.Basic.Countable.Small
+module
+
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.Topology.Compactness.Lindelof
+public import Mathlib.Logic.Small.Set
+public import Mathlib.Basic.Countable.Small
+
+@[expose] public section
 
 universe u v w
 

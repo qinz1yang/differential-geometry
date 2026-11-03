@@ -4,11 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury Kudryashov
 Coauthors: Jack McCarthy
 -/
-import Mathlib.Analysis.Calculus.DifferentialForm.Basic
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Geometry.Bundle.TangentCoordChange
-import DifferentialGeometry.Geometry.DifferentialForm.Defs
+module
+
+public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Geometry.Bundle.TangentCoordChange
+public import DifferentialGeometry.Geometry.DifferentialForm.Defs
+
+@[expose] public section
 
 noncomputable section
 
@@ -196,7 +200,7 @@ private lemma rep_eqOn_pullback (α : DifferentialForm IM M k) {x₀ x : M}
   exact (localRep_eq_pullback (IM := IM) (M := M) (x₀ := x) (x := x₀) (z := z)
     (hx := hy₀s) (hx₀ := hy₀s₁) (m := k) (L := α z))
 
-private noncomputable def exteriorDerivativeAtRaw (α : DifferentialForm IM M k)
+noncomputable def exteriorDerivativeAtRaw (α : DifferentialForm IM M k)
     (x : {x : M // ModelWithCorners.IsInteriorPoint IM x}) :
     Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
       (Bundle.Trivial M ℝ) x.1 :=

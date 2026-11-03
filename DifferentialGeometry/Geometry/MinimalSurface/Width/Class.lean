@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Width.Family
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Width.Family
+
+@[expose] public section
 
 noncomputable section
 

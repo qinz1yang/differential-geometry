@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
+module
+
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory

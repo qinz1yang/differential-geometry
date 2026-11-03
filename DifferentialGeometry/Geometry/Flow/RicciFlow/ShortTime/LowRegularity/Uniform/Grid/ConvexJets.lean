@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.ActionZero
-import Mathlib.Analysis.Normed.Module.Convex
-import DifferentialGeometry.Geometry.Curvature.UniformActionBounds
+module
+
+public import Mathlib.Analysis.Normed.Module.Convex
+public import DifferentialGeometry.Geometry.Curvature.UniformActionBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -30,7 +33,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance ConvexJets.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 structure CurvatureActionParameters where
   rankTwo : ℝ

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.MetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SlopeEstimateReduction
-import DifferentialGeometry.Geometry.Metric.CompactConvexSourceLipschitz
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.MetricComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.SlopeEstimateReduction
+public import DifferentialGeometry.Geometry.Metric.CompactConvexSourceLipschitz
+
+@[expose] public section
 
 noncomputable section
 

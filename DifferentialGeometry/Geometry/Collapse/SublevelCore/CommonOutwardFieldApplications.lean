@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardField
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonOutwardField
+
+@[expose] public section
 
 set_option autoImplicit false
 

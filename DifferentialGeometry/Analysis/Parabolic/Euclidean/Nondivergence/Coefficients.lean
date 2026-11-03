@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Estimates.Absorption
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.PositiveDefinite
-import DifferentialGeometry.Analysis.Schauder.Holder.Localization
+module
+
+public import DifferentialGeometry.Analysis.Estimates.Absorption
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.PositiveDefinite
+public import DifferentialGeometry.Analysis.Schauder.Holder.Localization
+
+@[expose] public section
 
 noncomputable section
 
@@ -11,44 +15,44 @@ namespace DifferentialGeometry.Analysis.Parabolic.Euclidean
 
 open DifferentialGeometry.Analysis.Schauder
 
-private abbrev Euc (n : Type*) := EuclideanSpace Real n
+abbrev Coefficients.Euc (n : Type*) := EuclideanSpace Real n
 
 variable {n F : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
   [NormedAddCommGroup F] [NormedSpace Real F]
 
 def parabolicHessianComponent
-    (u : Real → Euc n → F) (i j : n) : ParabolicPoint (Euc n) → F :=
+    (u : Real → Coefficients.Euc n → F) (i j : n) : ParabolicPoint (Coefficients.Euc n) → F :=
   fun p ↦
-    hessianCurryEquiv (Euc n) F (parabolicSpatialJet 2 u p)
+    hessianCurryEquiv (Coefficients.Euc n) F (parabolicSpatialJet 2 u p)
       (EuclideanSpace.basisFun n Real i)
       (EuclideanSpace.basisFun n Real j)
 
 def parabolicVariableMatrixLap
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) : ParabolicPoint (Euc n) → F :=
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real)
+    (u : Real → Coefficients.Euc n → F) : ParabolicPoint (Coefficients.Euc n) → F :=
   fun p ↦ matrixLap (fun i j ↦ a i j p)
-    (hessianCurryEquiv (Euc n) F (parabolicSpatialJet 2 u p))
+    (hessianCurryEquiv (Coefficients.Euc n) F (parabolicSpatialJet 2 u p))
 
 def parabolicFrozenMatrixLap
-    (A : Matrix n n Real) (u : Real → Euc n → F) :
-    ParabolicPoint (Euc n) → F :=
+    (A : Matrix n n Real) (u : Real → Coefficients.Euc n → F) :
+    ParabolicPoint (Coefficients.Euc n) → F :=
   fun p ↦ matrixLap A
-    (hessianCurryEquiv (Euc n) F (parabolicSpatialJet 2 u p))
+    (hessianCurryEquiv (Coefficients.Euc n) F (parabolicSpatialJet 2 u p))
 
 def parabolicVariableMatrixOperator
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) : ParabolicPoint (Euc n) → F :=
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real)
+    (u : Real → Coefficients.Euc n → F) : ParabolicPoint (Coefficients.Euc n) → F :=
   fun p ↦ parabolicTimeDerivative u p - parabolicVariableMatrixLap a u p
 
 def parabolicFrozenMatrixOperator
-    (A : Matrix n n Real) (u : Real → Euc n → F) :
-    ParabolicPoint (Euc n) → F :=
+    (A : Matrix n n Real) (u : Real → Coefficients.Euc n → F) :
+    ParabolicPoint (Coefficients.Euc n) → F :=
   fun p ↦ parabolicTimeDerivative u p - parabolicFrozenMatrixLap A u p
 
 def parabolicMatrixLapFreezeDefect
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (p0 : ParabolicPoint (Euc n)) (u : Real → Euc n → F) :
-    ParabolicPoint (Euc n) → F :=
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real)
+    (p0 : ParabolicPoint (Coefficients.Euc n)) (u : Real → Coefficients.Euc n → F) :
+    ParabolicPoint (Coefficients.Euc n) → F :=
   fun p ↦ ∑ i, ∑ j, (a i j p0 - a i j p) • parabolicHessianComponent u i j p
 
 def parabolicMatrixFreezeHolderConst
@@ -66,24 +70,24 @@ def spdParabolicSchauderDefectConst
     (parabolicMatrixFreezeSupConst omega) T
 
 def parabolicMatrixCoefficientRescale
-    (r : NNReal) (p0 : ParabolicPoint (Euc n))
-    (a : n → n → ParabolicPoint (Euc n) → Real) :
-    n → n → ParabolicPoint (Euc n) → Real :=
+    (r : NNReal) (p0 : ParabolicPoint (Coefficients.Euc n))
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real) :
+    n → n → ParabolicPoint (Coefficients.Euc n) → Real :=
   fun i j p ↦ a i j (parabolicDilationAt r p0 p)
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] in
 @[simp]
 theorem parabolicMatrixCoefficientRescale_apply
-    (r : NNReal) (p0 : ParabolicPoint (Euc n))
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (i j : n) (p : ParabolicPoint (Euc n)) :
+    (r : NNReal) (p0 : ParabolicPoint (Coefficients.Euc n))
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real)
+    (i j : n) (p : ParabolicPoint (Coefficients.Euc n)) :
     parabolicMatrixCoefficientRescale r p0 a i j p =
       a i j (parabolicDilationAt r p0 p) := rfl
 
 omit [Fintype n] [DecidableEq n] [Nonempty n] in
 theorem parabolicMatrixCoefficientRescale_origin
-    (r : NNReal) (p0 : ParabolicPoint (Euc n))
-    (a : n → n → ParabolicPoint (Euc n) → Real) (i j : n) :
+    (r : NNReal) (p0 : ParabolicPoint (Coefficients.Euc n))
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real) (i j : n) :
     parabolicMatrixCoefficientRescale r p0 a i j
         (parabolicPoint 0 0) = a i j p0 := by
   simp [parabolicMatrixCoefficientRescale, parabolicDilationAt,
@@ -92,8 +96,8 @@ theorem parabolicMatrixCoefficientRescale_origin
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicMatrixCoefficientRescale_holderWith_unitBall
     {alpha : NNReal} (r : NNReal) (hr : 0 < r)
-    (p0 : ParabolicPoint (Euc n))
-    (a : n → n → ParabolicPoint (Euc n) → Real)
+    (p0 : ParabolicPoint (Coefficients.Euc n))
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real)
     (Ka : n → n → NNReal)
     (ha : ∀ i j, HolderWith (Ka i j) alpha
       ((Metric.ball p0 r).domRestrict (a i j))) :
@@ -110,12 +114,12 @@ theorem parabolicMatrixCoefficientRescale_holderWith_unitBall
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicMatrixCoefficientRescale_norm_sub_le_of_mem_unitBall
     {alpha : NNReal} (r : NNReal) (hr : 0 < r)
-    (p0 : ParabolicPoint (Euc n))
-    (a : n → n → ParabolicPoint (Euc n) → Real)
+    (p0 : ParabolicPoint (Coefficients.Euc n))
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real)
     (Ka : n → n → NNReal)
     (ha : ∀ i j, HolderWith (Ka i j) alpha
       ((Metric.ball p0 r).domRestrict (a i j)))
-    (i j : n) (p : ParabolicPoint (Euc n))
+    (i j : n) (p : ParabolicPoint (Coefficients.Euc n))
     (hp : p ∈ Metric.ball (parabolicPoint 0 0) 1) :
     ‖a i j p0 - parabolicMatrixCoefficientRescale r p0 a i j p‖ ≤
       Ka i j * r ^ (alpha : Real) := by
@@ -269,8 +273,8 @@ theorem exists_pos_le_rescale_spdParabolicSchauderDefectConst_lt_one
 
 omit [Nonempty n] [NormedSpace Real F] in
 theorem exists_parabolicMatrixCoefficientRescale_schauder_bounds_of_holderWith
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (p0 : ParabolicPoint (Euc n))
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real)
+    (p0 : ParabolicPoint (Coefficients.Euc n))
     (hA : (Matrix.of fun i j ↦ a i j p0).PosDef)
     (alpha : NNReal) (halpha : 0 < alpha) (Ka : n → n → NNReal)
     (T : Real) (R : NNReal) (hR : 0 < R)
@@ -306,10 +310,10 @@ theorem exists_parabolicMatrixCoefficientRescale_schauder_bounds_of_holderWith
 
 omit [Nonempty n] [NormedSpace Real F] in
 theorem exists_parabolicMatrixCoefficientRescale_schauder_bounds_of_holderWith_on_parabolicCylinder
-    (coeff : n → n → ParabolicPoint (Euc n) → Real)
+    (coeff : n → n → ParabolicPoint (Coefficients.Euc n) → Real)
     {a t₀ t₁ b r R : Real}
     (hat₀ : a < t₀) (ht₁b : t₁ < b) (hrR : r < R)
-    {center : Euc n} {p0 : ParabolicPoint (Euc n)}
+    {center : Coefficients.Euc n} {p0 : ParabolicPoint (Coefficients.Euc n)}
     (hp0 : p0 ∈ parabolicCylinder (Set.Icc t₀ t₁)
       (Metric.closedBall center r))
     (hA : (Matrix.of fun i j ↦ coeff i j p0).PosDef)
@@ -361,8 +365,8 @@ theorem exists_parabolicMatrixCoefficientRescale_schauder_bounds_of_holderWith_o
 omit [DecidableEq n] [Nonempty n] in
 @[simp]
 theorem parabolicVariableMatrixLap_apply
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (p : ParabolicPoint (Euc n)) :
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real)
+    (u : Real → Coefficients.Euc n → F) (p : ParabolicPoint (Coefficients.Euc n)) :
     parabolicVariableMatrixLap a u p =
       ∑ i, ∑ j, a i j p • parabolicHessianComponent u i j p := by
   rfl
@@ -370,16 +374,16 @@ theorem parabolicVariableMatrixLap_apply
 omit [DecidableEq n] [Nonempty n] in
 @[simp]
 theorem parabolicFrozenMatrixLap_apply
-    (A : Matrix n n Real) (u : Real → Euc n → F)
-    (p : ParabolicPoint (Euc n)) :
+    (A : Matrix n n Real) (u : Real → Coefficients.Euc n → F)
+    (p : ParabolicPoint (Coefficients.Euc n)) :
     parabolicFrozenMatrixLap A u p =
       ∑ i, ∑ j, A i j • parabolicHessianComponent u i j p := by
   rfl
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicHessianComponent_rescaleAt
-    (r : NNReal) (p0 : ParabolicPoint (Euc n))
-    (u : Real → Euc n → F) (i j : n) (p : ParabolicPoint (Euc n))
+    (r : NNReal) (p0 : ParabolicPoint (Coefficients.Euc n))
+    (u : Real → Coefficients.Euc n → F) (i j : n) (p : ParabolicPoint (Coefficients.Euc n))
     (hspace : ContDiff Real 2
       (u (p0.time + (r : Real) ^ 2 * p.time))) :
     parabolicHessianComponent (parabolicRescaleAt r p0 u) i j p =
@@ -391,9 +395,9 @@ theorem parabolicHessianComponent_rescaleAt
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicVariableMatrixLap_rescaleAt
-    (r : NNReal) (p0 : ParabolicPoint (Euc n))
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (p : ParabolicPoint (Euc n))
+    (r : NNReal) (p0 : ParabolicPoint (Coefficients.Euc n))
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real)
+    (u : Real → Coefficients.Euc n → F) (p : ParabolicPoint (Coefficients.Euc n))
     (hspace : ContDiff Real 2
       (u (p0.time + (r : Real) ^ 2 * p.time))) :
     parabolicVariableMatrixLap
@@ -413,9 +417,9 @@ theorem parabolicVariableMatrixLap_rescaleAt
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicVariableMatrixOperator_rescaleAt
-    (r : NNReal) (p0 : ParabolicPoint (Euc n))
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (p : ParabolicPoint (Euc n))
+    (r : NNReal) (p0 : ParabolicPoint (Coefficients.Euc n))
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real)
+    (u : Real → Coefficients.Euc n → F) (p : ParabolicPoint (Coefficients.Euc n))
     (hspace : ContDiff Real 2
       (u (p0.time + (r : Real) ^ 2 * p.time))) :
     parabolicVariableMatrixOperator
@@ -431,9 +435,9 @@ theorem parabolicVariableMatrixOperator_rescaleAt
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicVariableMatrixOperator_rescaleAt_holderWith_unitBall
     {alpha K : NNReal} (r : NNReal) (hr : 0 < r)
-    (p0 : ParabolicPoint (Euc n))
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (hspace : ∀ t, ContDiff Real 2 (u t))
+    (p0 : ParabolicPoint (Coefficients.Euc n))
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real)
+    (u : Real → Coefficients.Euc n → F) (hspace : ∀ t, ContDiff Real 2 (u t))
     (hoperator : HolderWith K alpha
       ((Metric.ball p0 r).domRestrict (parabolicVariableMatrixOperator a u))) :
     HolderWith (K * r ^ (alpha : Real) * r ^ 2) alpha
@@ -457,13 +461,13 @@ theorem parabolicVariableMatrixOperator_rescaleAt_holderWith_unitBall
 
 omit [DecidableEq n] [Nonempty n] in
 theorem norm_parabolicVariableMatrixOperator_rescaleAt_le_of_mem_unitBall
-    (r : NNReal) (hr : 0 < r) (p0 : ParabolicPoint (Euc n))
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (u : Real → Euc n → F) (hspace : ∀ t, ContDiff Real 2 (u t))
+    (r : NNReal) (hr : 0 < r) (p0 : ParabolicPoint (Coefficients.Euc n))
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real)
+    (u : Real → Coefficients.Euc n → F) (hspace : ∀ t, ContDiff Real 2 (u t))
     (B : NNReal)
     (hoperator : ∀ p, p ∈ Metric.ball p0 r →
       ‖parabolicVariableMatrixOperator a u p‖ ≤ B)
-    (p : ParabolicPoint (Euc n))
+    (p : ParabolicPoint (Coefficients.Euc n))
     (hp : p ∈ Metric.ball (parabolicPoint 0 0) 1) :
     ‖parabolicVariableMatrixOperator
         (parabolicMatrixCoefficientRescale r p0 a)
@@ -474,9 +478,9 @@ theorem norm_parabolicVariableMatrixOperator_rescaleAt_le_of_mem_unitBall
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicFrozenMatrixLap_eq_variable_add_defect
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (p0 : ParabolicPoint (Euc n)) (u : Real → Euc n → F)
-    (p : ParabolicPoint (Euc n)) :
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real)
+    (p0 : ParabolicPoint (Coefficients.Euc n)) (u : Real → Coefficients.Euc n → F)
+    (p : ParabolicPoint (Coefficients.Euc n)) :
     parabolicFrozenMatrixLap (fun i j ↦ a i j p0) u p =
       parabolicVariableMatrixLap a u p +
         parabolicMatrixLapFreezeDefect a p0 u p := by
@@ -493,9 +497,9 @@ theorem parabolicFrozenMatrixLap_eq_variable_add_defect
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicTimeDerivative_sub_frozenMatrixLap
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (p0 : ParabolicPoint (Euc n)) (u : Real → Euc n → F)
-    (p : ParabolicPoint (Euc n)) :
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real)
+    (p0 : ParabolicPoint (Coefficients.Euc n)) (u : Real → Coefficients.Euc n → F)
+    (p : ParabolicPoint (Coefficients.Euc n)) :
     parabolicTimeDerivative u p -
         parabolicFrozenMatrixLap (fun i j ↦ a i j p0) u p =
       (parabolicTimeDerivative u p - parabolicVariableMatrixLap a u p) -
@@ -505,9 +509,9 @@ theorem parabolicTimeDerivative_sub_frozenMatrixLap
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicFrozenMatrixOperator_eq_variable_sub_defect
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (p0 : ParabolicPoint (Euc n)) (u : Real → Euc n → F)
-    (p : ParabolicPoint (Euc n)) :
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real)
+    (p0 : ParabolicPoint (Coefficients.Euc n)) (u : Real → Coefficients.Euc n → F)
+    (p : ParabolicPoint (Coefficients.Euc n)) :
     parabolicFrozenMatrixOperator (fun i j ↦ a i j p0) u p =
       parabolicVariableMatrixOperator a u p -
         parabolicMatrixLapFreezeDefect a p0 u p := by
@@ -515,9 +519,9 @@ theorem parabolicFrozenMatrixOperator_eq_variable_sub_defect
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicHessianComponent_norm_le
-    (u : Real → Euc n → F) (i j : n) (p : ParabolicPoint (Euc n)) :
+    (u : Real → Coefficients.Euc n → F) (i j : n) (p : ParabolicPoint (Coefficients.Euc n)) :
     ‖parabolicHessianComponent u i j p‖ ≤ ‖parabolicSpatialJet 2 u p‖ := by
-  let H := hessianCurryEquiv (Euc n) F (parabolicSpatialJet 2 u p)
+  let H := hessianCurryEquiv (Coefficients.Euc n) F (parabolicSpatialJet 2 u p)
   calc
     ‖parabolicHessianComponent u i j p‖ =
         ‖H (EuclideanSpace.basisFun n Real i)
@@ -534,12 +538,12 @@ theorem parabolicHessianComponent_norm_le
         (EuclideanSpace.basisFun n Real).orthonormal.norm_eq_one j,
         mul_one, mul_one]
     _ = ‖parabolicSpatialJet 2 u p‖ :=
-      (hessianCurryEquiv (Euc n) F).norm_map _
+      (hessianCurryEquiv (Coefficients.Euc n) F).norm_map _
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicHessianComponent_holderWith_restrict
-    {alpha X : NNReal} {Q : Set (ParabolicPoint (Euc n))}
-    {u : Real → Euc n → F}
+    {alpha X : NNReal} {Q : Set (ParabolicPoint (Coefficients.Euc n))}
+    {u : Real → Coefficients.Euc n → F}
     (h : eParabolicC2HolderGaugeOn alpha Q u ≤ X) (i j : n) :
     HolderWith X alpha (Q.domRestrict (parabolicHessianComponent u i j)) := by
   have hjet := parabolicSpatialJet_holderWith_restrict h
@@ -550,22 +554,22 @@ theorem parabolicHessianComponent_holderWith_restrict
           (parabolicHessianComponent u i j q.1) ≤
         (X : Real) * dist p q ^ (alpha : Real) := by
     rw [dist_eq_norm]
-    change ‖hessianCurryEquiv (Euc n) F (parabolicSpatialJet 2 u p.1)
+    change ‖hessianCurryEquiv (Coefficients.Euc n) F (parabolicSpatialJet 2 u p.1)
           (EuclideanSpace.basisFun n Real i)
           (EuclideanSpace.basisFun n Real j) -
-        hessianCurryEquiv (Euc n) F (parabolicSpatialJet 2 u q.1)
+        hessianCurryEquiv (Coefficients.Euc n) F (parabolicSpatialJet 2 u q.1)
           (EuclideanSpace.basisFun n Real i)
           (EuclideanSpace.basisFun n Real j)‖ ≤ _
     rw [← _root_.sub_apply, ← _root_.sub_apply,
       ← map_sub]
     calc
-      ‖hessianCurryEquiv (Euc n) F
+      ‖hessianCurryEquiv (Coefficients.Euc n) F
           (parabolicSpatialJet 2 u p.1 - parabolicSpatialJet 2 u q.1)
           (EuclideanSpace.basisFun n Real i)
           (EuclideanSpace.basisFun n Real j)‖ ≤
-          ‖hessianCurryEquiv (Euc n) F
+          ‖hessianCurryEquiv (Coefficients.Euc n) F
             (parabolicSpatialJet 2 u p.1 - parabolicSpatialJet 2 u q.1)‖ := by
-        let H := hessianCurryEquiv (Euc n) F
+        let H := hessianCurryEquiv (Coefficients.Euc n) F
           (parabolicSpatialJet 2 u p.1 - parabolicSpatialJet 2 u q.1)
         calc
           ‖H (EuclideanSpace.basisFun n Real i)
@@ -582,7 +586,7 @@ theorem parabolicHessianComponent_holderWith_restrict
               (EuclideanSpace.basisFun n Real).orthonormal.norm_eq_one j,
               mul_one, mul_one]
       _ = ‖parabolicSpatialJet 2 u p.1 - parabolicSpatialJet 2 u q.1‖ :=
-        (hessianCurryEquiv (Euc n) F).norm_map _
+        (hessianCurryEquiv (Coefficients.Euc n) F).norm_map _
       _ = dist (parabolicSpatialJet 2 u p.1)
           (parabolicSpatialJet 2 u q.1) :=
         (dist_eq_norm _ _).symm
@@ -602,13 +606,13 @@ theorem parabolicHessianComponent_holderWith_restrict
 
 omit [DecidableEq n] [Nonempty n] in
 theorem norm_parabolicMatrixLapFreezeDefect_le
-    {alpha X : NNReal} {Q : Set (ParabolicPoint (Euc n))}
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (p0 : ParabolicPoint (Euc n)) (u : Real → Euc n → F)
+    {alpha X : NNReal} {Q : Set (ParabolicPoint (Coefficients.Euc n))}
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real)
+    (p0 : ParabolicPoint (Coefficients.Euc n)) (u : Real → Coefficients.Euc n → F)
     (omega : n → n → NNReal)
     (homega : ∀ i j p, p ∈ Q → ‖a i j p0 - a i j p‖ ≤ omega i j)
     (hu : eParabolicC2HolderGaugeOn alpha Q u ≤ X)
-    (p : ParabolicPoint (Euc n)) (hp : p ∈ Q) :
+    (p : ParabolicPoint (Coefficients.Euc n)) (hp : p ∈ Q) :
     ‖parabolicMatrixLapFreezeDefect a p0 u p‖ ≤
       (∑ i, ∑ j, omega i j * X : NNReal) := by
   unfold parabolicMatrixLapFreezeDefect
@@ -635,9 +639,9 @@ theorem norm_parabolicMatrixLapFreezeDefect_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem eSupNormOn_parabolicMatrixLapFreezeDefect_le
-    {alpha X : NNReal} {Q : Set (ParabolicPoint (Euc n))}
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (p0 : ParabolicPoint (Euc n)) (u : Real → Euc n → F)
+    {alpha X : NNReal} {Q : Set (ParabolicPoint (Coefficients.Euc n))}
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real)
+    (p0 : ParabolicPoint (Coefficients.Euc n)) (u : Real → Coefficients.Euc n → F)
     (omega : n → n → NNReal)
     (homega : ∀ i j p, p ∈ Q → ‖a i j p0 - a i j p‖ ≤ omega i j)
     (hu : eParabolicC2HolderGaugeOn alpha Q u ≤ X) :
@@ -651,9 +655,9 @@ theorem eSupNormOn_parabolicMatrixLapFreezeDefect_le
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicMatrixLapFreezeDefect_holderWith_restrict
-    {alpha X : NNReal} {Q : Set (ParabolicPoint (Euc n))}
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (p0 : ParabolicPoint (Euc n)) (u : Real → Euc n → F)
+    {alpha X : NNReal} {Q : Set (ParabolicPoint (Coefficients.Euc n))}
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real)
+    (p0 : ParabolicPoint (Coefficients.Euc n)) (u : Real → Coefficients.Euc n → F)
     (Ka omega : n → n → NNReal)
     (ha : ∀ i j, HolderWith (Ka i j) alpha (Q.domRestrict (a i j)))
     (homega : ∀ i j p, p ∈ Q → ‖a i j p0 - a i j p‖ ≤ omega i j)
@@ -701,9 +705,9 @@ theorem parabolicMatrixLapFreezeDefect_holderWith_restrict
 
 omit [DecidableEq n] [Nonempty n] in
 theorem parabolicFrozenMatrixOperator_source_estimate
-    {alpha Kf Bf X : NNReal} {Q : Set (ParabolicPoint (Euc n))}
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (p0 : ParabolicPoint (Euc n)) (u : Real → Euc n → F)
+    {alpha Kf Bf X : NNReal} {Q : Set (ParabolicPoint (Coefficients.Euc n))}
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real)
+    (p0 : ParabolicPoint (Coefficients.Euc n)) (u : Real → Coefficients.Euc n → F)
     (Ka omega : n → n → NNReal)
     (hsourceBound :
       eSupNormOn Q (parabolicVariableMatrixOperator a u) ≤ Bf)
@@ -741,9 +745,9 @@ variable [CompleteSpace F]
 
 theorem spdHeatDuhamel_parabolicFrozenMatrixOperator_eq
     {alpha K B : NNReal} (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
-    {S : Real} (p : ParabolicPoint (Euc n)) (hp : p.time ∈ Ioo (0 : Real) S)
+    {S : Real} (p : ParabolicPoint (Coefficients.Euc n)) (hp : p.time ∈ Ioo (0 : Real) S)
     (A : Matrix n n Real) (hA : A.PosDef)
-    (f : Real → BoundedContinuousFunction (Euc n) F)
+    (f : Real → BoundedContinuousFunction (Coefficients.Euc n) F)
     (hbound : ∀ r ∈ Icc (0 : Real) S, ‖f r‖ ≤ B)
     (hsource : HolderWith K alpha
       ((parabolicCylinder (Icc (0 : Real) S) Set.univ).domRestrict
@@ -751,12 +755,12 @@ theorem spdHeatDuhamel_parabolicFrozenMatrixOperator_eq
     parabolicFrozenMatrixOperator A
         (fun t x ↦ spdHeatDuhamel A hA t f x) p =
       f p.time p.space := by
-  let w : Euc n → F := spdHeatDuhamel A hA p.time f
-  let dw : Euc n → Euc n →L[Real] F :=
+  let w : Coefficients.Euc n → F := spdHeatDuhamel A hA p.time f
+  let dw : Coefficients.Euc n → Coefficients.Euc n →L[Real] F :=
     spdHeatDuhamelGradient A hA p.time f
-  let d2w : Euc n → Euc n →L[Real] Euc n →L[Real] F :=
+  let d2w : Coefficients.Euc n → Coefficients.Euc n →L[Real] Coefficients.Euc n →L[Real] F :=
     spdHeatDuhamelHessian A hA p.time f
-  have hpde : ∀ x : Euc n,
+  have hpde : ∀ x : Coefficients.Euc n,
       HasFDerivAt w (dw x) x ∧
         HasFDerivAt dw (d2w x) x ∧
         HasDerivAt (fun t : Real ↦ spdHeatDuhamel A hA t f x)
@@ -764,7 +768,7 @@ theorem spdHeatDuhamel_parabolicFrozenMatrixOperator_eq
     intro x
     exact spdHeatDuhamel_pde halpha0 halpha1 hp A hA f hbound hsource x
   have hhess :
-      hessianCurryEquiv (Euc n) F
+      hessianCurryEquiv (Coefficients.Euc n) F
           (parabolicSpatialJet 2
             (fun t x ↦ spdHeatDuhamel A hA t f x) p) =
         d2w p.space := by
@@ -785,7 +789,7 @@ theorem spdHeatDuhamel_parabolic_schauder_solution
     {alpha K B : NNReal} (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
     {S T : Real} (hT : 0 ≤ T) (hTS : T < S)
     (A : Matrix n n Real) (hA : A.PosDef)
-    (f : Real → BoundedContinuousFunction (Euc n) F)
+    (f : Real → BoundedContinuousFunction (Coefficients.Euc n) F)
     (hbound : ∀ r ∈ Icc (0 : Real) S, ‖f r‖ ≤ B)
     (hsource : HolderWith K alpha
       ((parabolicCylinder (Icc (0 : Real) S) Set.univ).domRestrict
@@ -810,11 +814,11 @@ theorem parabolic_variable_coefficient_schauder_estimate_of_frozen_representatio
     {alpha Kf Bf X : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
     {S T : Real} (hT : 0 ≤ T) (hTS : T < S)
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (p0 : ParabolicPoint (Euc n))
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real)
+    (p0 : ParabolicPoint (Coefficients.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (u : Real → Euc n → F)
-    (g : Real → BoundedContinuousFunction (Euc n) F)
+    (u : Real → Coefficients.Euc n → F)
+    (g : Real → BoundedContinuousFunction (Coefficients.Euc n) F)
     (hrep : Set.EqOn (fun p ↦ u p.time p.space)
       (fun p ↦ spdHeatDuhamel (fun i j ↦ a i j p0) hA
         p.time g p.space)
@@ -841,7 +845,7 @@ theorem parabolic_variable_coefficient_schauder_estimate_of_frozen_representatio
       spdHeatPotentialSchauderConst (fun i j ↦ a i j p0) hA alpha
         (Kf + X * parabolicMatrixFreezeHolderConst Ka omega)
         (Bf + X * parabolicMatrixFreezeSupConst omega) T := by
-  let Q : Set (ParabolicPoint (Euc n)) :=
+  let Q : Set (ParabolicPoint (Coefficients.Euc n)) :=
     parabolicCylinder (Icc (0 : Real) S) Set.univ
   let A : Matrix n n Real := fun i j ↦ a i j p0
   let Kdefect := X * parabolicMatrixFreezeHolderConst Ka omega
@@ -854,7 +858,7 @@ theorem parabolic_variable_coefficient_schauder_estimate_of_frozen_representatio
     intro r hr
     rw [BoundedContinuousFunction.norm_le (by positivity)]
     intro x
-    let p : ParabolicPoint (Euc n) := parabolicPoint r x
+    let p : ParabolicPoint (Coefficients.Euc n) := parabolicPoint r x
     have hp : p ∈ Q := ⟨hr, Set.mem_univ x⟩
     have heq := hgfrozen hp
     calc
@@ -895,11 +899,11 @@ theorem parabolic_variable_coefficient_schauder_estimate_of_frozen_representatio
     {alpha Kf Bf X : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
     {S T : Real} (hT : 0 ≤ T) (hTS : T < S)
-    (a : n → n → ParabolicPoint (Euc n) → Real)
-    (p0 : ParabolicPoint (Euc n))
+    (a : n → n → ParabolicPoint (Coefficients.Euc n) → Real)
+    (p0 : ParabolicPoint (Coefficients.Euc n))
     (hA : Matrix.PosDef (fun i j ↦ a i j p0))
-    (u : Real → Euc n → F)
-    (g : Real → BoundedContinuousFunction (Euc n) F)
+    (u : Real → Coefficients.Euc n → F)
+    (g : Real → BoundedContinuousFunction (Coefficients.Euc n) F)
     (hrep : u = fun t x ↦
       spdHeatDuhamel (fun i j ↦ a i j p0) hA t g x)
     (hgfrozen : Set.EqOn (fun p ↦ g p.time p.space)
@@ -941,7 +945,7 @@ theorem parabolic_schauder_estimate_of_small_freeze_defect
     {T : Real} (hT : 0 ≤ T)
     (A : Matrix n n Real) (hA : A.PosDef)
     (Ka omega : n → n → NNReal)
-    (u : Real → Euc n → F)
+    (u : Real → Coefficients.Euc n → F)
     (hraw : eParabolicC2HolderGaugeOn alpha
         (parabolicCylinder (Ioc (0 : Real) T) Set.univ) u ≤
       spdHeatPotentialSchauderConst A hA alpha

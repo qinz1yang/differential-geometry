@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletion
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterWithDetailedErrors
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletion
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterWithDetailedErrors
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

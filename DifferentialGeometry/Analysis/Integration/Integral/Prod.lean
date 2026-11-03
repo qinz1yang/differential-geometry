@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Analysis.Normed.Module.Dual
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Analysis.Normed.Module.Dual
+
+@[expose] public section
 
 namespace MeasureTheory
 

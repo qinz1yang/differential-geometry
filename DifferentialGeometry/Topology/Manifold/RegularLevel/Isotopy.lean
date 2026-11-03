@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.BufferedFibreStability
+module
+
+public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.BufferedFibreStability
+
+@[expose] public section
 
 set_option autoImplicit false
 

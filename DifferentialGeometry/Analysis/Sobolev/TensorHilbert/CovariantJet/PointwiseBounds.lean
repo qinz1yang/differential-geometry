@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.OperatorComposition
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.SobolevBounds
-import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Pointwise
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.OperatorComposition
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Pointwise
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)

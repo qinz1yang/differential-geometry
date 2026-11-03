@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
-import DifferentialGeometry.Geometry.Fibration.FirstGraphTags
+module
+
+public import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
+public import DifferentialGeometry.Geometry.Fibration.FirstGraphTags
+
+@[expose] public section
 
 set_option autoImplicit false
 

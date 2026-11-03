@@ -2,8 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.MeasureTheory.Group.AEStabilizer
-import Mathlib.MeasureTheory.Measure.ContinuousPreimage
+module
+
+public import Mathlib.MeasureTheory.Group.AEStabilizer
+public import Mathlib.MeasureTheory.Measure.ContinuousPreimage
+
+@[expose] public section
 
 open Set Filter MeasureTheory
 open scoped Pointwise symmDiff Topology

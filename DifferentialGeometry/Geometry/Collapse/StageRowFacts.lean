@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeCutBaseDomain
-import DifferentialGeometry.Geometry.Collapse.ClosedCutCover
-import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomainExit
-import DifferentialGeometry.Geometry.Fibration.ZeroSlimEdgePieces
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.ZeroSublevelEdgePieces
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeCutBaseDomain
+public import DifferentialGeometry.Geometry.Collapse.ClosedCutCover
+public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomainExit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.ZeroSublevelEdgePieces
+
+@[expose] public section
 
 set_option autoImplicit false
 

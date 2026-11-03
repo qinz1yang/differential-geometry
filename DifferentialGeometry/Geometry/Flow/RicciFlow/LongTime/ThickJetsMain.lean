@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsDefect
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsSeed
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsDefect
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsSeed
+
+@[expose] public section
 
 set_option autoImplicit false
 

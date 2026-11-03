@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.IsometryTransport
-import DifferentialGeometry.Geometry.Comparison.FactorGeometry
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.IsometryTransport
+public import DifferentialGeometry.Geometry.Comparison.FactorGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

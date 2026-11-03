@@ -1,7 +1,11 @@
-import Mathlib.Topology.EMetricSpace.BoundedVariation
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Algebra.Ring.Periodic
+module
+
+public import Mathlib.Topology.EMetricSpace.BoundedVariation
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Algebra.Ring.Periodic
+
+@[expose] public section
 
 noncomputable section
 

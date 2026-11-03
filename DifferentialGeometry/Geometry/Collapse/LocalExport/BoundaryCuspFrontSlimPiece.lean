@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRemovedRegionBuffer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreEquality
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRemovedRegionBuffer
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreEquality
+
+@[expose] public section
 
 set_option autoImplicit false
 

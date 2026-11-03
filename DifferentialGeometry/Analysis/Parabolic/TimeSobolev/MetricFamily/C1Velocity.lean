@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.MetricFamily.Velocity
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.C1Regularity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.MetricFamily.Velocity
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.C1Regularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

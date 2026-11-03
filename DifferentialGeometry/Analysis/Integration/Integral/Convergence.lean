@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Topology.UniformSpace.UniformConvergence
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory

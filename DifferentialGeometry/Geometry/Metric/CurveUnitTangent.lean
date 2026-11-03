@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
-import DifferentialGeometry.Geometry.Metric.SmoothTangentScaling
-import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
+public import DifferentialGeometry.Geometry.Metric.SmoothTangentScaling
+public import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
+
+@[expose] public section
 
 noncomputable section
 

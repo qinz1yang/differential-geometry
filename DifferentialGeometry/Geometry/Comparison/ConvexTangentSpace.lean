@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.ConvexTangentCone
-import DifferentialGeometry.Geometry.Comparison.Soul.SliceTangent
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConvexTangentCone
+public import DifferentialGeometry.Geometry.Comparison.Soul.SliceTangent
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

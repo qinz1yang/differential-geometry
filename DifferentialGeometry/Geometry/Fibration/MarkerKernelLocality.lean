@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChain
-import DifferentialGeometry.Geometry.Metric.CloudManifoldLocality
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChain
+public import DifferentialGeometry.Geometry.Metric.CloudManifoldLocality
+
+@[expose] public section
 
 set_option autoImplicit false
 

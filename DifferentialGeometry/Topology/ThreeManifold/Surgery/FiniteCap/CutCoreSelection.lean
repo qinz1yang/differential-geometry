@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreComponents
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreComponents
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,8 +11,8 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev SelectionE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev SelectionS2 := Metric.sphere (0 : SelectionE3) 1
+abbrev SelectionE3 := EuclideanSpace ℝ (Fin 3)
+abbrev SelectionS2 := Metric.sphere (0 : SelectionE3) 1
 variable {ι M : Type*} [TopologicalSpace M] {precision : ι → ℝ}
 
 def retainedCore (f : ∀ i : ι, bufferedCylinder (precision i) → M)

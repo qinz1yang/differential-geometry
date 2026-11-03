@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.VectorField.CollarIndexZeroDimensional
-import DifferentialGeometry.Topology.VectorField.ContinuousIsolatedZeroGerm
-import DifferentialGeometry.Topology.VectorField.DiffeomorphPatchGerm
-import DifferentialGeometry.Topology.VectorField.InteriorIndexTransport
-import DifferentialGeometry.Topology.VectorField.InwardCollarIndexGerm
+module
+
+public import DifferentialGeometry.Topology.VectorField.CollarIndexZeroDimensional
+public import DifferentialGeometry.Topology.VectorField.ContinuousIsolatedZeroGerm
+public import DifferentialGeometry.Topology.VectorField.DiffeomorphPatchGerm
+public import DifferentialGeometry.Topology.VectorField.InteriorIndexTransport
+public import DifferentialGeometry.Topology.VectorField.InwardCollarIndexGerm
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

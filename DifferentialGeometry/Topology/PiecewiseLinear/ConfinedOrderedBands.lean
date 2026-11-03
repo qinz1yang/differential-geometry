@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.InternalBandTrapping
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingOrderedBands
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.InternalBandTrapping
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingOrderedBands
+
+@[expose] public section
 
 open Set Topology
 

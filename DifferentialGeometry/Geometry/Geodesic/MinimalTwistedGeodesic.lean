@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.LocalFirstVariation
-import DifferentialGeometry.Geometry.Comparison.Variation.TwistedEnergy
-import DifferentialGeometry.Geometry.Comparison.Variation.TwistedExponential
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.LocalFirstVariation
+public import DifferentialGeometry.Geometry.Comparison.Variation.TwistedEnergy
+public import DifferentialGeometry.Geometry.Comparison.Variation.TwistedExponential
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Filter

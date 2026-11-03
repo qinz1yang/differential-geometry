@@ -1,11 +1,15 @@
-import Mathlib.GroupTheory.Abelianization.Finite
-import Mathlib.GroupTheory.CoprodI
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.Analysis.Convex.Cone.InnerDual
-import Mathlib.Analysis.Convex.Exposed
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSumSummandCountUnique
-import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountTopological
+module
+
+public import Mathlib.GroupTheory.Abelianization.Finite
+public import Mathlib.GroupTheory.CoprodI
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+public import Mathlib.Analysis.Convex.Exposed
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSumSummandCountUnique
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountTopological
+
+@[expose] public section
 
 set_option autoImplicit false
 

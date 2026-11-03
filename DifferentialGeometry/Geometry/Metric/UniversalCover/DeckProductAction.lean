@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometry
-import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckProductConjugation
+module
+
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometry
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckProductConjugation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.UniformComparison
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ManifoldUniformComparison
+module
+
+public import DifferentialGeometry.Geometry.Metric.UniformComparison
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ManifoldUniformComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,12 @@
-import Mathlib.Analysis.Matrix.Normed
-import DifferentialGeometry.Analysis.Complex.PowerConjugation
-import DifferentialGeometry.Analysis.Elliptic.Planar.PowerPullback
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientRootConductivity
+module
+
+public import Mathlib.Analysis.Matrix.Normed
+public import DifferentialGeometry.Analysis.Complex.PowerConjugation
+public import DifferentialGeometry.Analysis.Elliptic.Planar.PowerPullback
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientRootConductivity
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+
+@[expose] public section
 
 set_option autoImplicit false
 

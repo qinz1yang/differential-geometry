@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.ConnectionLaplacian.CommutatorCoefficientTame
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.SobolevBounds
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.ConnectionLaplacian.CommutatorCoefficientTame
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold DifferentialGeometry.Tensor0SBundle

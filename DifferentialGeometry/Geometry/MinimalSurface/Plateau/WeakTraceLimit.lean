@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimRegularity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeaklyMonotoneLimit
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimRegularity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeaklyMonotoneLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

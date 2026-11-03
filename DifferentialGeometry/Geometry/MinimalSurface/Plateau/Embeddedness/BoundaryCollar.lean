@@ -1,9 +1,12 @@
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.Topology.SeparatedMap
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
-import DifferentialGeometry.Geometry.Boundary.Collar
+module
+
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import Mathlib.Topology.SeparatedMap
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
+public import DifferentialGeometry.Geometry.Boundary.Collar
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Topology.InvarianceOfDomain
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

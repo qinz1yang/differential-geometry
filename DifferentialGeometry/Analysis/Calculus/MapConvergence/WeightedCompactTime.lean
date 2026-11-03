@@ -1,7 +1,11 @@
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Order.Filter.Finite
-import Mathlib.Tactic
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Order.Filter.Finite
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutReal
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutReal
+
+@[expose] public section
 
 set_option autoImplicit false
 

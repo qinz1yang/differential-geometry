@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.BackgroundBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Descent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductLine
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Product.Background
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.BackgroundBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Product.Background
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set

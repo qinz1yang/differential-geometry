@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRows
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterWholeSupportCount
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterWholeSupportCountInstance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterRows
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterWholeSupportCountInstance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterRows
+
+@[expose] public section
 
 set_option autoImplicit false
 

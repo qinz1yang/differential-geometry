@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessComparisonConstruction
-import DifferentialGeometry.Geometry.Metric.Construction.TensorOpenExtension
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessComparisonConstruction
+public import DifferentialGeometry.Geometry.Metric.Construction.TensorOpenExtension
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessBallCapture
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,7 +21,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
 
-private def pullbackOrientationAt (o : TangentOrientationSection M) {f : N → M}
+def pullbackOrientationAt (o : TangentOrientationSection M) {f : N → M}
     (hf : IsLocalDiffeomorph ThreeModel ThreeModel ∞ f) (y : N) :
     Orientation ℝ (TangentSpace ThreeModel y) (Fin 3) :=
   Orientation.map (Fin 3) (hf.mfderivToContinuousLinearEquiv (by simp) y).toLinearEquiv.symm
@@ -146,7 +151,7 @@ variable {P : Type*} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifol
   {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
 omit [SigmaCompactSpace L] in
-private theorem exists_tensor0SField_eq_partialPullback (G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L M ∞)
+theorem WindowedModelLocalPull.exists_tensor0SField_eq_partialPullback (G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L M ∞)
     {K : Set L} (hK : IsCompact K) (hKG : K ⊆ G.source)
     (A : Tensor0SField (I := ThreeSpaceModel) (M := M) (n := ∞) 2) :
     ∃ B : Tensor0SField (I := ThreeSpaceModel) (M := L) (n := ∞) 2, ∀ y ∈ K,
@@ -166,7 +171,7 @@ private theorem exists_tensor0SField_eq_partialPullback (G : PartialDiffeomorph 
   funext j
   exact DifferentialGeometry.PartialDiffeomorph.mfderiv_toOpensDiffeo G subset_rfl _ (v j)
 
-private def MetricComparisonOn.transportLocalIsometry {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
+def MetricComparisonOn.transportLocalIsometry {h : ℝ → SmoothRiemannianMetric ThreeSpaceModel P}
     {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel Q} {F : P → Q} {U : Set P} {times : Set ℝ} {order : ℕ}
     {eps : ℝ} (C : MetricComparisonOn h g F U times order eps) (Ψ : L ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ P)
     (g' : ℝ → SmoothRiemannianMetric ThreeSpaceModel M) (G : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L M ∞)
@@ -178,7 +183,7 @@ private def MetricComparisonOn.transportLocalIsometry {h : ℝ → SmoothRiemann
     MetricComparisonOn (fun s => DifferentialGeometry.Diffeomorph.pullbackMetricCross (h s) Ψ)
       g' G (Ψ ⁻¹' U) times order eps := by
   classical
-  have hB := fun s => exists_tensor0SField_eq_partialPullback G hK hKG
+  have hB := fun s => WindowedModelLocalPull.exists_tensor0SField_eq_partialPullback G hK hKG
     (metricTensorField (I := ThreeSpaceModel) (g' s))
   choose B hB using hB
   refine
@@ -225,7 +230,7 @@ private def MetricComparisonOn.transportLocalIsometry {h : ℝ → SmoothRiemann
     exact C.close a b hab s hs (Ψ y) hy
 
 omit [SigmaCompactSpace L] [T2Space P] [SigmaCompactSpace P] in
-private theorem riemannianClosedBallOf_pullbackMetricCross_symm
+theorem riemannianClosedBallOf_pullbackMetricCross_symm
     (g : SmoothRiemannianMetric ThreeSpaceModel P) (Ψ : L ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ P) (p : P) (r : ℝ) :
     riemannianClosedBallOf (DifferentialGeometry.Diffeomorph.pullbackMetricCross g Ψ)
         (Ψ.symm p) r = Ψ ⁻¹' riemannianClosedBallOf g p r := by
@@ -323,10 +328,11 @@ def WindowedModelWitness.ofLocalPull (W : WindowedModelWitness eps kappa S x t)
       Ψ ⁻¹' riemannianClosedBallOf (P.S.base.metric 0) P.basepoint r := fun r =>
     riemannianClosedBallOf_pullbackMetricCross_symm (P.S.base.metric 0) Ψ P.basepoint r
   have hGsrc : ∀ y, y ∈ G.source ↔ Ψ y ∈ W.embedding.source := by
-    intro y
-    change (y ∈ univ ∧ Ψ y ∈ W.embedding.source ∧ W.embedding (Ψ y) ∈ Φ.source) ↔ _
-    rw [hΦ]
-    simp only [mem_univ, and_true, true_and]
+    exact (by
+      intro y
+      change (y ∈ univ ∧ Ψ y ∈ W.embedding.source ∧ W.embedding (Ψ y) ∈ Φ.source) ↔ _
+      rw [hΦ]
+      simp only [mem_univ, and_true, true_and])
   have hsmall : riemannianClosedBallOf (P.S.base.metric 0) P.basepoint (modelRadius eps) ⊆
       W.embedding.source :=
     (riemannianClosedBallOf_mono _ _ (by linarith)).trans W.buffered_ball
@@ -358,16 +364,17 @@ def WindowedModelWitness.ofLocalPull (W : WindowedModelWitness eps kappa S x t)
     have hGd : mfderiv ThreeSpaceModel ThreeSpaceModel G y =
         (mfderiv ThreeSpaceModel ThreeSpaceModel Φ (W.embedding (Ψ y))).comp
           ((mfderiv ThreeSpaceModel ThreeSpaceModel W.embedding (Ψ y)).comp (mfderiv ThreeSpaceModel ThreeSpaceModel Ψ y)) := by
-      rw [show (G : ULift.{u} P.M → M) = Φ ∘ (W.embedding ∘ Ψ) from rfl,
+      rw [show (G : ULift.{u} P.M → M) = Φ ∘ (W.embedding ∘ Ψ) from by rfl,
         mfderiv_comp y hΦd (hFd.comp y hΨd), mfderiv_comp y hFd hΨd]
       rfl
     rw [hGd]
     simp only [g', rescaledMetric, scaleMetric_inner, hsc]
     rw [hmetric _ (hpara s hs)]
-    rfl
+    exact (by rfl)
   have hbase : G P'.basepoint = Φ x := by
-    change Φ (W.embedding (Ψ (Ψ.symm P.basepoint))) = Φ x
-    rw [Diffeomorph.apply_symm_apply, W.base_map]
+    exact (by
+      change Φ (W.embedding (Ψ (Ψ.symm P.basepoint))) = Φ x
+      rw [Diffeomorph.apply_symm_apply, W.base_map])
   exact
     { eps_pos := W.eps_pos
       eps_lt_one := W.eps_lt_one

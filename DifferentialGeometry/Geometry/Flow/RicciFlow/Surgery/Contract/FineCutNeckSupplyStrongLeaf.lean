@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.FineCutNeckSupplyStrong
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPinchingOfCutoffRecords
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalHornBlowupSequence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalHornSliceSelection
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.FineCutNeckSupplyStrong
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPinchingOfCutoffRecords
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalHornBlowupSequence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalHornSliceSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 

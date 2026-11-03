@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.Schoenflies.ArcComplementPrep
-import DifferentialGeometry.External.Schoenflies.Subarc
-import DifferentialGeometry.Topology.PlanarJordan.ArcFamilyDrawing
+module
+
+public import DifferentialGeometry.External.Schoenflies.ArcComplementPrep
+public import DifferentialGeometry.External.Schoenflies.Subarc
+public import DifferentialGeometry.Topology.PlanarJordan.ArcFamilyDrawing
+
+@[expose] public section
 
 open Set Schoenflies
 open scoped Graph

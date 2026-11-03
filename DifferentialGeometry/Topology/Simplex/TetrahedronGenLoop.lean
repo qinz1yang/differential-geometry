@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Sigmoid
-import Mathlib.Topology.Compactification.OnePoint.Sphere
-import DifferentialGeometry.Topology.Homotopy.CoordinateSwap
-import DifferentialGeometry.Topology.Simplex.TetrahedronConeHomotopy
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import DifferentialGeometry.Topology.Homotopy.CoordinateSwap
+public import DifferentialGeometry.Topology.Simplex.TetrahedronConeHomotopy
+
+@[expose] public section
 
 noncomputable section
 open ContinuousMap

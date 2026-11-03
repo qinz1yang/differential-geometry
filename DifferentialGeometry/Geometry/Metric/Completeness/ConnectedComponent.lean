@@ -1,8 +1,12 @@
-import Mathlib.Topology.UniformSpace.UniformEmbedding
-import Mathlib.Topology.EMetricSpace.Paracompact
-import DifferentialGeometry.Geometry.Metric.Completeness.PseudoEMetric
-import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
-import DifferentialGeometry.Topology.Compactness.Connected
+module
+
+public import Mathlib.Topology.UniformSpace.UniformEmbedding
+public import Mathlib.Topology.EMetricSpace.Paracompact
+public import DifferentialGeometry.Geometry.Metric.Completeness.PseudoEMetric
+public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
+public import DifferentialGeometry.Topology.Compactness.Connected
+
+@[expose] public section
 
 section
 

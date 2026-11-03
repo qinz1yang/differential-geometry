@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcExit
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcCover
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimNeighbourFaces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimExitOfArcPieces
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcExit
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcCover
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimNeighbourFaces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimExitOfArcPieces
+
+@[expose] public section
 
 set_option autoImplicit false
 

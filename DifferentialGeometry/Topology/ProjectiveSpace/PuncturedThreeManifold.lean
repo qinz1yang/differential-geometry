@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Geometry.Manifold.Instances.Quotient
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
-import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
+public import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -42,7 +46,7 @@ instance threeSphereAwayFromRealProjectivePunctureIsManifold :
       isOpen_threeSphereAwayFromRealProjectivePuncture⟩ :
       Opens (Metric.sphere (0 : EuclideanSpace Real (Fin 4)) 1)))
 
-private theorem twoSphereProdRealToThreeSphere_contMDiff :
+theorem twoSphereProdRealToThreeSphere_contMDiff :
     ContMDiff ((𝓡 2).prod 𝓘(Real, Real)) (𝓡 3) ∞
       (fun x => (twoSphereProdRealHomeomorphThreeSphereAwayFromRealProjectivePuncture x).1) := by
   let split : EuclideanSpace Real (Fin 4) ≃L[Real]
@@ -87,7 +91,7 @@ private theorem twoSphereProdRealToThreeSphere_contMDiff :
   change 1 • ‖v x‖⁻¹ • v x = ‖v x‖⁻¹ • v x
   rw [one_smul]
 
-private theorem threeSphereAwayFromRealProjectivePunctureToTwoSphereProdReal_contMDiff :
+theorem threeSphereAwayFromRealProjectivePunctureToTwoSphereProdReal_contMDiff :
     ContMDiff (𝓡 3) ((𝓡 2).prod 𝓘(Real, Real)) ∞
       twoSphereProdRealHomeomorphThreeSphereAwayFromRealProjectivePuncture.symm := by
   let split : EuclideanSpace Real (Fin 4) ≃L[Real]

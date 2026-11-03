@@ -1,7 +1,11 @@
-import Mathlib.Order.Interval.Set.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Order.Interval.Set.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening
 

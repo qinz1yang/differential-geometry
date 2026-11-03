@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Boundary.EmbeddedParametrization
-import DifferentialGeometry.Topology.Ehresmann.ProductEnds
-import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
-import DifferentialGeometry.Topology.Connected.ProductBoundary
-import DifferentialGeometry.Topology.Ehresmann.ProductHeight
+module
+
+public import DifferentialGeometry.Geometry.Boundary.EmbeddedParametrization
+public import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
+public import DifferentialGeometry.Topology.Connected.ProductBoundary
+public import DifferentialGeometry.Topology.Ehresmann.ProductHeight
+
+@[expose] public section
 
 noncomputable section
 open Set Topology Manifold

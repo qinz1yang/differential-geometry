@@ -1,13 +1,15 @@
-import Mathlib.Analysis.InnerProductSpace.Defs
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.Topology.ContinuousOn
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivSupport
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.FrameInvariance
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Riemannian
-import DifferentialGeometry.Analysis.Calculus.Manifold.FiniteDimensional
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.Topology.ContinuousOn
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivSupport
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.FrameInvariance
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.MetricLowering
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (lowerAllUpperIndices

@@ -1,14 +1,18 @@
 /-
 Authors: Jack McCarthy
 -/
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Analysis.Normed.Module.Alternating.Basic
-import Mathlib.LinearAlgebra.Dual.Basis
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.MultiKroneckerDelta
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Curry
-import DifferentialGeometry.Analysis.Multilinear.PredualBasis
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Analysis.Normed.Module.Alternating.Basic
+public import Mathlib.LinearAlgebra.Dual.Basis
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.MultiKroneckerDelta
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Curry
+public import DifferentialGeometry.Analysis.Multilinear.PredualBasis
+
+@[expose] public section
 
 noncomputable section
 

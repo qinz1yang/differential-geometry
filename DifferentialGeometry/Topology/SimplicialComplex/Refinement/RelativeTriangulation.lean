@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Convex.Join
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PiecewiseLinear
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricWeights
-import DifferentialGeometry.Topology.SimplicialComplex.Expansion.PrincipalFaces
+module
+
+public import Mathlib.Analysis.Convex.Join
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PiecewiseLinear
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricWeights
+public import DifferentialGeometry.Topology.SimplicialComplex.Expansion.PrincipalFaces
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

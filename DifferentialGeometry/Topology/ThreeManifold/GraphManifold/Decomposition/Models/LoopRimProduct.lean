@@ -1,10 +1,13 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallHandleCycle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskOrientedIsotopy
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelNormalForm
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProduct
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRim
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallHandleCycleOfBallAndHandle
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskOrientedIsotopy
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelNormalForm
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProduct
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRim
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallHandleCycleOfBallAndHandle
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -24,28 +27,28 @@ local instance loopBallConnected : ConnectedSpace (ClosedCell 3) :=
 local instance loopSphereSecond : SecondCountableTopology SphereCarrier.{0} :=
   secondCountableTopology_sphereCarrier
 
-private def loopForm : ModelCycleNormalForm.{0} 1 (1 / 16) :=
+def loopForm : ModelCycleNormalForm.{0} 1 (1 / 16) :=
   modelCycleNormalForm (by norm_num) (by norm_num) (by norm_num)
 
-private def loopBall : PieceEmbedding (NoCuts.carrier standardThreeSphereLift.{0}) where
+def loopBall : PieceEmbedding (NoCuts.carrier standardThreeSphereLift.{0}) where
   Piece := ClosedCell 3
   map := loopForm.ball 0
   smooth := loopForm.ball_smooth 0
   mfderiv_bijective := loopForm.ball_mfderiv 0
   injective := loopForm.ball_injective 0
 
-private def loopHandle : EdgeHandle (NoCuts.carrier standardThreeSphereLift.{0}) where
+def loopHandle : EdgeHandle (NoCuts.carrier standardThreeSphereLift.{0}) where
   map := loopForm.handle 0
   smooth := loopForm.handle_smooth 0
   mfderiv_bijective := loopForm.handle_mfderiv 0
   injective := loopForm.handle_injective 0
   interior _q _hq := BoundarylessManifold.isInteriorPoint
 
-private def loopRim (b : Bool) : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ))
+def loopRim (b : Bool) : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ))
     (𝓡 3) (Circle × (ℝ × ℝ)) SphereCarrier.{0} ∞ :=
   standardCycleRim.trans (loopForm.neck 0 b)
 
-private def loopUnion : PieceEmbedding (NoCuts.carrier standardThreeSphereLift.{0}) where
+def loopUnion : PieceEmbedding (NoCuts.carrier standardThreeSphereLift.{0}) where
   Piece := solidTorusSet.{0}
   map := Subtype.val
   smooth := contMDiff_solidTorus_val
@@ -65,7 +68,7 @@ private theorem loopRim_source (b : Bool) : (loopRim b).source = univ ×ˢ rimBo
     exact ⟨by change ‖(standardCycleRim p).1‖ < 1 + 2 * (1 / 16 : ℝ); linarith [ht.2.1],
       by change |(standardCycleRim p).2| < 2 * (1 / 16 : ℝ); linarith [ht.2.2]⟩
 
-private theorem loopRim_disjoint : Disjoint (loopRim false).target (loopRim true).target :=
+theorem loopRim_disjoint : Disjoint (loopRim false).target (loopRim true).target :=
   (loopForm.neck_disjoint 0 false 0 true (by decide)).mono
     (fun x hx => hx.1) (fun x hx => hx.1)
 
@@ -83,7 +86,7 @@ private theorem loopRim_coordinates {b : Bool} {p : Circle × (ℝ × ℝ)}
     rw [norm_smul, Real.norm_of_nonneg hpos, planeOfCircle,
       LinearIsometryEquiv.norm_map, Circle.norm_coe, mul_one]
 
-private theorem loopRim_ball {b : Bool} {p : Circle × (ℝ × ℝ)}
+theorem loopRim_ball {b : Bool} {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ (loopRim b).source) : loopRim b p ∈ range loopBall.map ↔ p.2.2 ≤ 0 := by
   have hh := loopForm.neck_ball 0 b (loopRim_coordinates hp).1
   have he : rimBall 1 0 b = 0 := Subsingleton.elim _ _
@@ -93,7 +96,7 @@ private theorem loopRim_ball {b : Bool} {p : Circle × (ℝ × ℝ)}
   change (1 / 16 : ℝ) * p.2.2 ≤ 0 ↔ p.2.2 ≤ 0
   constructor <;> intro h <;> linarith
 
-private theorem loopRim_handle {b : Bool} {p : Circle × (ℝ × ℝ)}
+theorem loopRim_handle {b : Bool} {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ (loopRim b).source) : loopRim b p ∈ range loopHandle.map ↔
       0 ≤ p.2.2 ∧ p.2.1 ≤ 0 := by
   change loopForm.neck 0 b (standardCycleRim p) ∈ range (loopForm.handle 0) ↔ _
@@ -101,7 +104,7 @@ private theorem loopRim_handle {b : Bool} {p : Circle × (ℝ × ℝ)}
   change (0 ≤ (1 / 16 : ℝ) * p.2.2 ∧ 1 + (1 / 16 : ℝ) * p.2.1 ≤ 1) ↔ _
   constructor <;> intro h <;> constructor <;> linarith [h.1, h.2]
 
-private theorem loopEnd_boundary (b : Bool) : loopHandle.endDisk b ⊆
+theorem loopEnd_boundary (b : Bool) : loopHandle.endDisk b ⊆
     loopBall.map '' (𝓡∂ 3).boundary loopBall.Piece := by
   intro z hz
   obtain ⟨w, rfl⟩ := hz
@@ -130,7 +133,7 @@ private theorem loopEnd_boundary (b : Bool) : loopHandle.endDisk b ⊆
   congr 1
   cases b <;> simp [handleEnd, endCoord, iccEnd]
 
-private theorem loopRim_label (b : Bool) : loopRim b '' {p | p.2 = (0, 0)} =
+theorem loopRim_label (b : Bool) : loopRim b '' {p | p.2 = (0, 0)} =
     (fun w : ClosedCell 2 => loopHandle.map (w, iccEnd b)) '' diskRim := by
   have hθ (θ : Circle) : loopRim b (θ, (0, 0)) =
       loopHandle.map (circleRimPoint θ, iccEnd b) := by
@@ -149,7 +152,7 @@ private theorem loopRim_label (b : Bool) : loopRim b '' {p | p.2 = (0, 0)} =
     obtain ⟨θ, hθw⟩ := exists_circleRimPoint_eq hw
     exact ⟨(θ, (0, 0)), rfl, hθw ▸ hθ θ⟩
 
-private def loopRounding (z : SphereCarrier.{0}) : ℝ := by
+def loopRounding (z : SphereCarrier.{0}) : ℝ := by
   classical
   exact if z ∈ (loopRim false).target then standardRimRounding ((loopRim false).symm z).2
   else standardRimRounding ((loopRim true).symm z).2
@@ -168,7 +171,7 @@ private theorem loopRounding_pullback (b : Bool) (p : Circle × (ℝ × ℝ))
     exact congrArg (fun q : Circle × (ℝ × ℝ) => standardRimRounding q.2)
       ((loopRim true).left_inv hp)
 
-private theorem loopRim_union {b : Bool} {p : Circle × (ℝ × ℝ)}
+theorem loopRim_union {b : Bool} {p : Circle × (ℝ × ℝ)}
     (hp : p ∈ (loopRim b).source) :
     loopRim b p ∈ range loopUnion.map ↔ standardRimRounding p.2 ≤ 0 := by
   rw [show range loopUnion.map = solidTorusSet.{0} from Subtype.range_coe]
@@ -191,7 +194,7 @@ private theorem loop_singleton_union (f : Fin 1 → Set SphereCarrier.{0}) :
     exact he ▸ hk
   · exact fun hz => mem_iUnion.mpr ⟨0, hz⟩
 
-private theorem loopUnion_away : range loopUnion.map \ (⋃ b, (loopRim b).target) =
+theorem loopUnion_away : range loopUnion.map \ (⋃ b, (loopRim b).target) =
     (range loopBall.map ∪ range loopHandle.map) \ (⋃ b, (loopRim b).target) := by
   ext z
   constructor
@@ -237,7 +240,7 @@ private theorem loopUnion_away : range loopUnion.map \ (⋃ b, (loopRim b).targe
     rw [loop_singleton_union, loop_singleton_union]
     exact hu
 
-private theorem loopHandle_inter : range loopHandle.map ∩ range loopBall.map =
+theorem loopHandle_inter : range loopHandle.map ∩ range loopBall.map =
     loopHandle.endDisk false ∪ loopHandle.endDisk true := by
   have hends (b : Bool) : loopForm.handle 0 '' {q | q.2 = iccEnd b} = loopHandle.endDisk b := by
     ext z

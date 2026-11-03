@@ -2,9 +2,13 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.HorosphericalGroups
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegions
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.HorosphericalGroups
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegions
+
+@[expose] public section
 
 noncomputable section
 

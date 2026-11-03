@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.OneDimensionalSegments
-import DifferentialGeometry.Topology.MetricSpace.EndpointCoordinate
-import DifferentialGeometry.Topology.MetricSpace.EndpointModel
-import DifferentialGeometry.Topology.MetricSpace.HalfIntervalEndpoint
-import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
+module
+
+public import DifferentialGeometry.Geometry.Comparison.OneDimensionalSegments
+public import DifferentialGeometry.Topology.MetricSpace.EndpointCoordinate
+public import DifferentialGeometry.Topology.MetricSpace.EndpointModel
+public import DifferentialGeometry.Topology.MetricSpace.HalfIntervalEndpoint
+public import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
+
+@[expose] public section
 
 set_option autoImplicit false
 

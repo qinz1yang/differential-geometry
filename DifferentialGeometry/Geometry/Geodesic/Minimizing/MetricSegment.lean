@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteMetricSegment
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteMetricSegment
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry.Riemannian
 

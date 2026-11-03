@@ -1,10 +1,14 @@
-import Mathlib.Geometry.Manifold.WhitneyEmbedding
-import DifferentialGeometry.Topology.Manifold.Boundary.DefiningCollar
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.DiffeomorphismGluing
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.BoundaryPiece
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Normal
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Projection
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.EuclideanValued
+module
+
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import DifferentialGeometry.Topology.Manifold.Boundary.DefiningCollar
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.DiffeomorphismGluing
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.BoundaryPiece
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Normal
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Projection
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.EuclideanValued
+
+@[expose] public section
 
 set_option autoImplicit false
 

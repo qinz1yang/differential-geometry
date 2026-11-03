@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

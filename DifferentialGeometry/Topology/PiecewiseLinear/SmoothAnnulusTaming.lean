@@ -3,14 +3,18 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.Manifold.AnnulusCoreSmoothing
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusTamingSteps
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryAnnulusEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryIsotopyExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereBandChart
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceAnnulusShrink
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Manifold.AnnulusCoreSmoothing
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusTamingSteps
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryAnnulusEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryIsotopyExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereBandChart
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceAnnulusShrink
+
+@[expose] public section
 
 open Set Topology Manifold
 open scoped Manifold ContDiff

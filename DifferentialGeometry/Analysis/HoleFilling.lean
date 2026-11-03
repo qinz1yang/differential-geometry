@@ -1,5 +1,9 @@
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Analysis.SpecificLimits.Normed
+
+@[expose] public section
 
 noncomputable section
 

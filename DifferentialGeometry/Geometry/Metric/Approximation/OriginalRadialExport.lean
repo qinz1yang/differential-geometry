@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialSplitting
-import DifferentialGeometry.Geometry.Metric.Approximation.ZeroStratumSmallCoreCover
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialSplitting
+public import DifferentialGeometry.Geometry.Metric.Approximation.ZeroStratumSmallCoreCover
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

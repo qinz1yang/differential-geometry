@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Normed.Module.Convex
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeHalfSpace
-import DifferentialGeometry.Topology.PiecewiseLinear.OpenStar
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexAvoiding
+module
+
+public import Mathlib.Analysis.Normed.Module.Convex
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeHalfSpace
+public import DifferentialGeometry.Topology.PiecewiseLinear.OpenStar
+
+@[expose] public section
 
 open Set
 

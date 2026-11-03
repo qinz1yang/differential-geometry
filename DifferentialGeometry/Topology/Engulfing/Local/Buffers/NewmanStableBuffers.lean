@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Buffers.RestorationBuffers
-import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Local.Buffers.RestorationBuffers
+public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

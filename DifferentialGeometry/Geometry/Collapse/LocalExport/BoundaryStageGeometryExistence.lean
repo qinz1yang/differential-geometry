@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsOfBufferedDecomposition
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjectionExistence
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SubmersionRestriction
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsOfBufferedDecomposition
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjectionExistence
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SubmersionRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 

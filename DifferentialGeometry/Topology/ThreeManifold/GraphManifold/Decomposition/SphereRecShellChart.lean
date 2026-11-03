@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Topology.Manifold.CompactLocalDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCellChart
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecLift
-import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCellChart
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecLift
+public import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -372,7 +376,7 @@ def homothetyTwo : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin
       contMDiff_toFun := (contDiff_const_smul (2 : ℝ)).contMDiff
       contMDiff_invFun := (contDiff_const_smul (1 / 2 : ℝ)).contMDiff }
 
-theorem homothetyTwo_apply (x : EuclideanSpace ℝ (Fin 3)) : homothetyTwo x = (2 : ℝ) • x :=
+theorem homothetyTwo_apply (x : EuclideanSpace ℝ (Fin 3)) : homothetyTwo x = (2 : ℝ) • x := by
   rfl
 
 theorem exists_ballChart_of_shell_cap

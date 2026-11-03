@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Topology.PlanarJordan.ParabolicLens
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonFlow
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonGerm
-import DifferentialGeometry.Topology.MetricSpace.Annulus
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Topology.PlanarJordan.ParabolicLens
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonFlow
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonGerm
+public import DifferentialGeometry.Topology.MetricSpace.Annulus
+
+@[expose] public section
 
 set_option autoImplicit false
 

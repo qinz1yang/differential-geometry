@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Analysis.InnerProductSpace.Laplacian
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.InnerProductSpace.Laplacian
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set InnerProductSpace

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.CollarFamily
+module
+
+public import DifferentialGeometry.Topology.Manifold.CollarFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

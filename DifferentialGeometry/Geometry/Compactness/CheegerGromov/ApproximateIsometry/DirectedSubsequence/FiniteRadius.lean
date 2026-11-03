@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Estimates.GeometricTail
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence.ChainEstimates
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence.FiniteRadiusBounds
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence.PrescribedRadii
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence.Tail
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Balls
+module
+
+public import DifferentialGeometry.Analysis.Estimates.GeometricTail
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence.ChainEstimates
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence.FiniteRadiusBounds
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence.PrescribedRadii
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence.Tail
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Balls
+
+@[expose] public section
 
 set_option autoImplicit false
 

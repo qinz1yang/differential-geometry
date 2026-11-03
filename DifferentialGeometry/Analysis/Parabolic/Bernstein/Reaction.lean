@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.TimeInterval
-import DifferentialGeometry.Analysis.Calculus.PowerSqrt
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.TimeInterval
+public import DifferentialGeometry.Analysis.Calculus.PowerSqrt
+
+@[expose] public section
 
 set_option autoImplicit false
 

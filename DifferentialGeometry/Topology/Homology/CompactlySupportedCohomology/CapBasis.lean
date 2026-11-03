@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CapCover
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CapDirectedUnion
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CapHomeomorph
-import DifferentialGeometry.Topology.OpenCoverInduction
+module
+
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CapCover
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CapDirectedUnion
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CapHomeomorph
+public import DifferentialGeometry.Topology.OpenCoverInduction
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.Order.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

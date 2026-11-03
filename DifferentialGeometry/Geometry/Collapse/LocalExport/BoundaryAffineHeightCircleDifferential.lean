@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightNormalized
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightNormalized
+
+@[expose] public section
 
 set_option autoImplicit false
 

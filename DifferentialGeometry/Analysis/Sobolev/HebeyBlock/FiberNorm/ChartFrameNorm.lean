@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedSobolevNorm
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedSobolevNorm
+
+@[expose] public section
 
 namespace DifferentialGeometry
 namespace Analysis

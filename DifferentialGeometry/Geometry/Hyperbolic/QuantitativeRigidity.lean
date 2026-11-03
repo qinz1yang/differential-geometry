@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Hyperbolic.MostowPrasadRigidity
-import DifferentialGeometry.Geometry.Metric.Approximation.Isometry
-import DifferentialGeometry.Geometry.Metric.Approximation.TargetDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.MostowPrasadRigidity
+public import DifferentialGeometry.Geometry.Metric.Approximation.Isometry
+public import DifferentialGeometry.Geometry.Metric.Approximation.TargetDiffeomorph
+import all DifferentialGeometry.Geometry.Hyperbolic.ThickPart
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

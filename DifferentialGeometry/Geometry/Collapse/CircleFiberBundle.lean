@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CircleFiberLocalModel
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
-import DifferentialGeometry.Geometry.Metric.Approximation.Enclosure
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CircleFiberLocalModel
+public import DifferentialGeometry.Geometry.Metric.Approximation.Enclosure
+
+@[expose] public section
 
 set_option autoImplicit false
 

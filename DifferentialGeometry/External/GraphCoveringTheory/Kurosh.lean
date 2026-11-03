@@ -1,11 +1,16 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC revision197 compatibility port: explicit product eta; fixed initial path vertex; legacy definitional transparency. Original commit c918a72c5170503c98fd66a0f3116b7bfcd1250c; Apache-2.0, see ../LICENSE-GraphCoveringTheory. -/
-import Mathlib.GroupTheory.CoprodI
-import Mathlib.GroupTheory.DoubleCoset
-import Mathlib.GroupTheory.FreeGroup.NielsenSchreier
-import Mathlib.CategoryTheory.Groupoid.FreeGroupoid
-import Mathlib.Algebra.Group.ULift
+module
+
+public import Mathlib.GroupTheory.CoprodI
+public import Mathlib.GroupTheory.DoubleCoset
+public import Mathlib.GroupTheory.FreeGroup.NielsenSchreier
+public import Mathlib.CategoryTheory.Groupoid.FreeGroupoid
+public import Mathlib.Algebra.Group.ULift
+public import Mathlib.Algebra.Notation
+
+@[expose] public section
 
 -- Preserve the original standalone port elaboration setting.
 set_option autoImplicit true
@@ -1583,7 +1588,7 @@ def quotientGraphLabelPrefunctor {ι : Type v} (G : ι → Type u)
   obj := fun _ => ()
   map := fun e => quotientEdgeLabel G H e
 
-private def freeGroupoidPathHom {V : Type u} [q : Quiver.{v} V] {a : V} :
+def freeGroupoidPathHom {V : Type u} [q : Quiver.{v} V] {a : V} :
     ∀ {b : V},
       @Quiver.Path (Quiver.Symmetrify V) _ a b →
         @Quiver.Hom (Quiver.FreeGroupoid V)
@@ -1649,22 +1654,22 @@ private theorem freeGroupoid_isConnected_of_rootedConnected
   rcases hb with ⟨pb⟩
   exact Zigzag.of_inv_hom (freeGroupoidPathHom pa) (freeGroupoidPathHom pb)
 
-private def freeGroupoidBaseObj {V : Type u} [q : Quiver.{v} V]
+def freeGroupoidBaseObj {V : Type u} [q : Quiver.{v} V]
     (a : Quiver.FreeGroupoid V) : V := by
   exact a.as
 
-private def freeGroupoidCategoryQuiver {V : Type u} [q : Quiver.{v} V] :
+def freeGroupoidCategoryQuiver {V : Type u} [q : Quiver.{v} V] :
     Quiver (Quiver.FreeGroupoid V) := by
   letI : CategoryTheory.Category (Quiver.FreeGroupoid V) :=
     Quiver.FreeGroupoid.instCategory
   infer_instance
 
-private def freeGroupoidGeneratorQuiver {V : Type u} [q : Quiver.{v} V] :
+def freeGroupoidGeneratorQuiver {V : Type u} [q : Quiver.{v} V] :
     Quiver.{max u v} (Quiver.FreeGroupoid V) :=
   { Hom := fun a b => ULift.{u}
       (@Quiver.Hom V q (freeGroupoidBaseObj a) (freeGroupoidBaseObj b)) }
 
-private def freeGroupoidGeneratorArrow {V : Type u} [q : Quiver.{v} V]
+def freeGroupoidGeneratorArrow {V : Type u} [q : Quiver.{v} V]
     {a b : Quiver.FreeGroupoid V}
     (e : ULift.{u}
       (@Quiver.Hom V q (freeGroupoidBaseObj a) (freeGroupoidBaseObj b))) :

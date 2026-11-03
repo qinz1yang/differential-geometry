@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevel
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.ProperSublevel
+
+@[expose] public section
 
 set_option autoImplicit false
 

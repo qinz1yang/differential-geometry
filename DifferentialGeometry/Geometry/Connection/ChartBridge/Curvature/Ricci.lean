@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Riemann
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.Riemann
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

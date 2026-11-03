@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Matrix.Order
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
-import DifferentialGeometry.Analysis.Matrix.LoewnerDeterminant
+module
+
+public import Mathlib.Analysis.Matrix.Order
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.LinearAlgebra.Matrix.BilinearForm
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
+public import DifferentialGeometry.Analysis.Matrix.LoewnerDeterminant
+
+@[expose] public section
 
 set_option autoImplicit false
 

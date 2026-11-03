@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+public import DifferentialGeometry.Geometry.Connection.Coordinates.IteratedComponents
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -16,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {Idx : Type*} [Fintype Idx]
 
-private def constFrame (e : Idx → E) :
+def constFrame (e : Idx → E) :
     Idx → (x : E) → TangentSpace 𝓘(Real, E) x :=
   fun i _ ↦ e i
 

@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.SelfAdjointScaling
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
-import DifferentialGeometry.Geometry.Connection.PullbackScaling
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorScaling
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.SelfAdjointScaling
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Pullback
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.ExteriorPower
+public import DifferentialGeometry.Geometry.Connection.PullbackScaling
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorScaling
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorSmooth
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.Polarization
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.PathIntegral
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.Pairing
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.Polarization
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Decomposition.PathIntegral
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (
   tensorInnerPointwise)
@@ -36,7 +39,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete Real E
 
-private abbrev JointRS
+abbrev JointRS
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (S : Set Real)
     (A : Real → SmoothCcTensor g r s) : Prop :=
   ContMDiffOn (I.prod 𝓘(Real, Real))
@@ -48,7 +51,7 @@ private abbrev JointRS
 
 omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem joint_const
+theorem joint_const
     (g : SmoothRiemannianMetric I M) {r s : ℕ} {S : Set Real}
     (A : SmoothCcTensor g r s) :
     JointRS (I := I) g r s S (fun _ => A) := by
@@ -151,7 +154,7 @@ private theorem joint_param_smul
         p.2 ((A p.2).toSection p.1)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem joint_app
+theorem joint_app
     (g : SmoothRiemannianMetric I M) {a b c : ℕ} {S : Set Real}
     (A : Real → SmoothCcTensor g b c) (B : Real → SmoothCcTensor g a b)
     (hA : JointRS (I := I) g b c S A)
@@ -500,7 +503,7 @@ private theorem edgeTopPartner_combination_joint
   simp only [K, L, Fin.sum_univ_three]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem edgeTopPartner_joint
+theorem edgeTopPartner_joint
     (g : SmoothRiemannianMetric I M) (T P V : SmoothCcTensor g 0 2)
     {delta : Real}
     (hdelta : gFibreOpBound (I := I) (M := M) g

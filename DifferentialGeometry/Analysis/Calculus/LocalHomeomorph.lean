@@ -1,5 +1,9 @@
-import Mathlib.Topology.IsLocalHomeomorph
-import Mathlib.Analysis.Calculus.Deriv.Basic
+module
+
+public import Mathlib.Topology.IsLocalHomeomorph
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+
+@[expose] public section
 
 section
 

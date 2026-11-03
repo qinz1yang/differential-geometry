@@ -1,13 +1,26 @@
-import DifferentialGeometry.Geometry.Curvature.PositiveSectionalRicci
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCurvatureEstimates
-import DifferentialGeometry.Geometry.Thurston.FlatPrime
-import DifferentialGeometry.Geometry.Thurston.FoldDescent
-import DifferentialGeometry.Geometry.Thurston.ModelAtlas.Descent
-import DifferentialGeometry.Geometry.Thurston.NonnegativeGeometrizes
-import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
-import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCover
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Geometry.Metric.Quotient
+public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedralProfile
+public import DifferentialGeometry.Topology.Morse.NormalForm.Local
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 noncomputable section
 
@@ -36,14 +49,14 @@ theorem metricFiberCompatible_proj_of_deck_invariant {E H : Type*} [NormedAddCom
     [Inhabited M] (g : SmoothRiemannianMetric I (UniversalCover M))
     (hinv : ∀ a : FundamentalGroup M (default : M),
       Diffeomorph.pullbackMetric g (deckDiffeo (I := I) a) = g) :
-    metricFiberCompatible g proj (proj_localDiffeo (I := I)) := by
+    metricFiberCompatible g UniversalCover.proj (proj_localDiffeo (I := I)) := by
   intro x y hxy
   obtain ⟨a, rfl⟩ := (proj_eq_iff_smul y x).mp hxy.symm
-  exact localPushInner_eq_of_fiber_preserving_isometry g proj (proj_localDiffeo (I := I))
+  exact localPushInner_eq_of_fiber_preserving_isometry g UniversalCover.proj (proj_localDiffeo (I := I))
     (deckDiffeo (I := I) a) (funext fun _ => rfl) (hinv a) y
 
 theorem proj_surjective_of_pathConnected {X : Type*} [TopologicalSpace X] [Inhabited X]
-    [PathConnectedSpace X] : Function.Surjective (proj : UniversalCover X → X) :=
+    [PathConnectedSpace X] : Function.Surjective (UniversalCover.proj : UniversalCover X → X) :=
   fun x => ⟨⟨x, Path.Homotopic.Quotient.mk (PathConnectedSpace.somePath default x)⟩, rfl⟩
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E3 M]

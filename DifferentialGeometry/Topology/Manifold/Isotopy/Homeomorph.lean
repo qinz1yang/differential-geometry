@@ -1,7 +1,11 @@
-import Mathlib.Topology.Homeomorph.Defs
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
-import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Tactic.FunProp
+module
+
+public import Mathlib.Topology.Homeomorph.Defs
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Tactic.FunProp
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Lp.lpSpace
-import Mathlib.Topology.ContinuousMap.Bounded.Normed
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Spaces
+module
+
+public import Mathlib.Analysis.Normed.Lp.lpSpace
+public import Mathlib.Topology.ContinuousMap.Bounded.Normed
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Spaces
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,13 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningJunction
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapCollar
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapMap
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapPrism
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSide
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSource
-import DifferentialGeometry.Topology.Compactness.UniformTube
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningJunction
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapCollar
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapMap
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapPrism
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSide
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSource
+
+@[expose] public section
 
 open Set Topology
 

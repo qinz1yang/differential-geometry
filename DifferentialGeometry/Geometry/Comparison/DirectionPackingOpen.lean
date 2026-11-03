@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.DirectionPackingStrut
-import DifferentialGeometry.Geometry.Comparison.IntrinsicStrutDirections
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DirectionPackingStrut
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicStrutDirections
+
+@[expose] public section
 
 set_option autoImplicit false
 

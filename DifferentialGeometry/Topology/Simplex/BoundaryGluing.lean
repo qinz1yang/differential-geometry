@@ -1,7 +1,11 @@
-import Mathlib.Topology.LocallyFinite
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Topology.Simplex.Face
-import DifferentialGeometry.Topology.Simplex.NormedBall
+module
+
+public import Mathlib.Topology.LocallyFinite
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Topology.Simplex.Face
+public import DifferentialGeometry.Topology.Simplex.NormedBall
+
+@[expose] public section
 
 noncomputable section
 
@@ -54,7 +58,7 @@ private theorem face_values_eq
   rw [← hz]
   exact h i j z
 
-private def boundaryDescFun
+def boundaryDescFun
     (f : Fin (n + 3) → C(coordinateSet ℝ (Fin (n + 2)), X))
     (p : boundary (Fin (n + 3))) : X :=
   f p.property.choose (faceDelete p.property.choose ⟨p.val, p.property.choose_spec⟩)

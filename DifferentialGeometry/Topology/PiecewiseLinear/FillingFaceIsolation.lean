@@ -1,5 +1,9 @@
-import Mathlib.Topology.Separation.Regular
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceAlignedBandFilling
+module
+
+public import Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceAlignedBandFilling
+
+@[expose] public section
 
 open Set Topology
 

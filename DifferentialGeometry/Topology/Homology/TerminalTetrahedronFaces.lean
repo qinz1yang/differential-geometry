@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.ConeSphereHomotopy
-import DifferentialGeometry.Topology.Homology.TetrahedronConeHomotopy
+module
+
+public import DifferentialGeometry.Topology.Homology.ConeSphereHomotopy
+public import DifferentialGeometry.Topology.Homology.TetrahedronConeHomotopy
+
+@[expose] public section
 
 noncomputable section
 namespace DifferentialGeometry.Topology

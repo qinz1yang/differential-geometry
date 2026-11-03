@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.GaussBonnetMorrey
+module
+
+public import DifferentialGeometry.Geometry.Curvature.GaussBonnetMorrey
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,13 @@
-import Mathlib.Topology.EMetricSpace.BoundedVariation
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryInverse
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductLowerLength
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import Mathlib.Topology.EMetricSpace.BoundedVariation
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryInverse
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductLowerLength
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

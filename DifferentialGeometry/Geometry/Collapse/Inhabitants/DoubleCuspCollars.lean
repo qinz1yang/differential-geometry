@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspBoundaryModel
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspProfile
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
-import DifferentialGeometry.Geometry.Connection.CovariantDerivative.ZeroOnOpen
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspBoundaryModel
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspProfile
+public import DifferentialGeometry.Geometry.Connection.CovariantDerivative.ZeroOnOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 

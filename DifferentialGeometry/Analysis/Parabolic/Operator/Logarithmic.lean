@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import DifferentialGeometry.Analysis.Parabolic.Operator
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import DifferentialGeometry.Analysis.Parabolic.Operator
+
+@[expose] public section
 
 set_option autoImplicit false
 

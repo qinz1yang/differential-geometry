@@ -1,12 +1,14 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.MeasureTheory.Measure.Prod
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Product
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Geometry.Coordinates.Frame.TangentProduct
-import DifferentialGeometry.Geometry.Metric.Product
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.MeasureTheory.Measure.Prod
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Product
+public import DifferentialGeometry.Geometry.Coordinates.Frame.TangentProduct
+
+@[expose] public section
 
 noncomputable section
 
@@ -41,7 +43,7 @@ lemma inner_sum_sum (g : SmoothRiemannianMetric I M) (x : M)
   rw [Finset.mul_sum]
   exact Finset.sum_congr rfl (fun j _ => by ring)
 
-private noncomputable def prodChartGramCoeff (i : Fin (Module.finrank ℝ (E × ℝ))) :
+noncomputable def prodChartGramCoeff (i : Fin (Module.finrank ℝ (E × ℝ))) :
     Fin (Module.finrank ℝ E) ⊕ Fin (Module.finrank ℝ ℝ) → ℝ :=
   fun r => Sum.elim
     (fun a => (Tensor.Coordinates.chartModelBasis E).repr ((Tensor.Coordinates.chartModelBasis (E × ℝ) i).1) a)
@@ -186,8 +188,8 @@ section Volume
 
 variable [T2Space M] [SigmaCompactSpace M]
 
-private local instance upstreamRiemannianProductMeasurable : MeasurableSpace M := borel M
-private local instance upstreamRiemannianProductBorel : BorelSpace M := ⟨rfl⟩
+local instance upstreamRiemannianProductMeasurable : MeasurableSpace M := borel M
+local instance upstreamRiemannianProductBorel : BorelSpace M := ⟨rfl⟩
 private local instance upstreamRiemannianProductModelMeasurable : MeasurableSpace (E × ℝ) :=
   borel (E × ℝ)
 private local instance upstreamRiemannianProductModelBorel : BorelSpace (E × ℝ) := ⟨rfl⟩

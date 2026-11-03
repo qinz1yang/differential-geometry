@@ -1,5 +1,14 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RelativeCaps
-import DifferentialGeometry.Topology.Quotient.SecondCountable
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RelativeCaps
+public import DifferentialGeometry.Topology.Quotient.SecondCountable
+public import Mathlib.Topology.Connected.Separation
+public import Mathlib.Topology.Separation.Lemmas
+public import DifferentialGeometry.Geometry.Metric.Gluing
+public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -46,11 +55,11 @@ theorem sphereCapRight_injective (i : Fin B.sphereCount) : Injective (B.sphereCa
   exact congrArg (fun x : Fin B.sphereCount × ClosedCell 3 => x.2.val)
     (Sum.inr_injective h)
 
-private theorem sphereCapLeft_embedding (i : Fin B.sphereCount) :
+theorem sphereCapLeft_embedding (i : Fin B.sphereCount) :
     Topology.IsEmbedding (B.sphereCapLeft i) :=
   (B.sphereCapLeft_continuous i).isClosedEmbedding (B.sphereCapLeft_injective i) |>.isEmbedding
 
-private theorem sphereCapRight_embedding (i : Fin B.sphereCount) :
+theorem sphereCapRight_embedding (i : Fin B.sphereCount) :
     Topology.IsEmbedding (B.sphereCapRight i) :=
   (B.sphereCapRight_continuous i).isClosedEmbedding (B.sphereCapRight_injective i) |>.isEmbedding
 

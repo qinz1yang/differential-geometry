@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Strip.TrajectoryCutoff
-import DifferentialGeometry.Topology.Morse.Rearrangement.EqualIndexPosition
-import DifferentialGeometry.Topology.Morse.Cancellation.Setup.Isolate
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.Isolate
+
+@[expose] public section
 
 set_option autoImplicit false
 

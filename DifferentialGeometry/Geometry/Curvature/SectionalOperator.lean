@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.TraceNormalizedOperator
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalOperator
+module
+
+public import DifferentialGeometry.Geometry.Curvature.TraceNormalizedOperator
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.SectionalOperator
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +12,7 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff InnerProductSpace BigOperators
 namespace DifferentialGeometry.Geometry.Curvature
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev SectionalOperator.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem exists_pair_of_bivector_coordinates (c : Fin 3 → ℝ) :
     ∃ u v : Fin 3 → ℝ, ∀ i : Fin 3,
@@ -21,7 +25,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [BoundarylessManifold I M]
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance SectionalOperator.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [BoundarylessManifold I M] in
@@ -69,7 +73,7 @@ theorem traceNormalizedCurvatureOperatorAt_inner_self_nonneg_of_sectionalCurvatu
     (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (hB : OrthonormalBasisAt g x B)
     (hsec : ∀ u v : TangentSpace I x,
       g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2 ≠ 0 →
-      0 ≤ sectionalCurvature g x u v) (c : E3) :
+      0 ≤ sectionalCurvature g x u v) (c : SectionalOperator.E3) :
     0 ≤ ⟪traceNormalizedCurvatureOperatorAt g x B c, c⟫_ℝ := by
   let : RiemannianBundle (fun y : M => TangentSpace I y) := ⟨g.toRiemannianMetric⟩
   let : NormedAddCommGroup (TangentSpace I x) :=
@@ -121,7 +125,7 @@ theorem iInf_rayleigh_traceNormalizedCurvatureOperatorAt_nonneg_of_sectionalCurv
     (hsec : ∀ u v : TangentSpace I x,
       g.inner x u u * g.inner x v v - (g.inner x u v) ^ 2 ≠ 0 →
       0 ≤ sectionalCurvature g x u v) :
-    0 ≤ ⨅ c : {c : E3 // c ≠ 0}, (traceNormalizedCurvatureOperatorAt g x B).rayleighQuotient c := by
+    0 ≤ ⨅ c : {c : SectionalOperator.E3 // c ≠ 0}, (traceNormalizedCurvatureOperatorAt g x B).rayleighQuotient c := by
   apply Real.iInf_nonneg
   intro c
   change 0 ≤ ⟪traceNormalizedCurvatureOperatorAt g x B c.val, c.val⟫_ℝ / ‖c.val‖ ^ 2

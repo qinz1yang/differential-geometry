@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.VectorBundle.LineSurfaceRows
-import DifferentialGeometry.Topology.VectorBundle.UnitTangentCover
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.LineSurfaceRows
+public import DifferentialGeometry.Topology.VectorBundle.UnitTangentCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.ConvexTangentSpace
-import DifferentialGeometry.Geometry.Comparison.Nonnegative.FocalJacobi
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
-import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConvexTangentSpace
+public import DifferentialGeometry.Geometry.Comparison.Nonnegative.FocalJacobi
+
+@[expose] public section
 
 set_option autoImplicit false
 

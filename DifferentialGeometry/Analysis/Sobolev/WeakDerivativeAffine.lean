@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
-import Mathlib.Analysis.Calculus.FDeriv.Affine
-import DifferentialGeometry.Analysis.Integration.Measure.Affine
+module
+
+public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+public import Mathlib.Analysis.Calculus.FDeriv.Affine
+public import DifferentialGeometry.Analysis.Integration.Measure.Affine
+
+@[expose] public section
 
 noncomputable section
 

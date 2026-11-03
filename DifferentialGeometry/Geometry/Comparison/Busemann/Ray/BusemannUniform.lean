@@ -1,6 +1,10 @@
-import Mathlib.Topology.UniformSpace.Dini
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.Busemann
+module
+
+public import Mathlib.Topology.UniformSpace.Dini
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.Busemann
+
+@[expose] public section
 
 set_option autoImplicit false
 

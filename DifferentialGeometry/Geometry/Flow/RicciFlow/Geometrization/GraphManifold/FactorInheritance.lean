@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereInstances
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FactorInheritance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.SphereInstances
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition.Splitting
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FactorInheritance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.SphereInstances
+
+@[expose] public section
 
 set_option autoImplicit false
 

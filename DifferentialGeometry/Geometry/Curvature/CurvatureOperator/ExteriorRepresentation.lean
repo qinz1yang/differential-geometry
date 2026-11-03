@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
-import DifferentialGeometry.Geometry.Metric.ExteriorEndomorphism
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
+public import DifferentialGeometry.Geometry.Metric.ExteriorEndomorphism
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

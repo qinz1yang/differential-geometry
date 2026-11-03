@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
+
+@[expose] public section
 
 noncomputable section
 

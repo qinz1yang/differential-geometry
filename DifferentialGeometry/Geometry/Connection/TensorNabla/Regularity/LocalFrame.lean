@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
+
+@[expose] public section
 
 set_option autoImplicit false
 

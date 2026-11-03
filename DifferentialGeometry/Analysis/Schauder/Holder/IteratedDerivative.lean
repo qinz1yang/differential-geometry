@@ -1,12 +1,15 @@
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.ContDiff.WithLp
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Regularity
-import DifferentialGeometry.Analysis.Schauder.Holder.HigherOrderComposition
-import DifferentialGeometry.Analysis.Schauder.Holder.Localization
-import DifferentialGeometry.Analysis.Schauder.Holder.Multilinear
-import DifferentialGeometry.Analysis.Calculus.HolderProduct
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Regularity
+public import DifferentialGeometry.Analysis.Schauder.Holder.HigherOrderComposition
+public import DifferentialGeometry.Analysis.Schauder.Holder.Localization
+public import DifferentialGeometry.Analysis.Schauder.Holder.Multilinear
+
+@[expose] public section
 
 noncomputable section
 open Set

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthPhaseInitial
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthRadialPairing
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseWronskian
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthPhaseInitial
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthRadialPairing
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseWronskian
+
+@[expose] public section
 
 set_option autoImplicit false
 

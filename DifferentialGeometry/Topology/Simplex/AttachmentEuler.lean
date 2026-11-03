@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Algebra.FiniteTypeMap
-import DifferentialGeometry.Topology.Simplex.BoundaryEuler
+module
+
+public import DifferentialGeometry.Topology.Homology.Algebra.FiniteTypeMap
+public import DifferentialGeometry.Topology.Simplex.BoundaryEuler
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

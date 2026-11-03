@@ -1,10 +1,14 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import DifferentialGeometry.Geometry.Metric.LipschitzCurves
-import DifferentialGeometry.Geometry.Metric.ScalarCurveComparison
-import DifferentialGeometry.Topology.EMetricSpace.FiniteDistanceLipschitz
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.EnergyDistance
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import DifferentialGeometry.Geometry.Metric.LipschitzCurves
+public import DifferentialGeometry.Geometry.Metric.ScalarCurveComparison
+public import DifferentialGeometry.Topology.EMetricSpace.FiniteDistanceLipschitz
+public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.EnergyDistance
+
+@[expose] public section
 
 section
 

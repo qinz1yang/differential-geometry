@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.CylinderCollar.AttachedSlab
-import DifferentialGeometry.Topology.Manifold.FiniteCollarBoundaryAtlas
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
+module
+
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.AttachedSlab
+public import DifferentialGeometry.Topology.Manifold.FiniteCollarBoundaryAtlas
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

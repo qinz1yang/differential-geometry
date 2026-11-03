@@ -1,7 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroWitnesses
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
-import DifferentialGeometry.Geometry.Collapse.SmallGeometry
-import DifferentialGeometry.Geometry.Collapse.SmallRadial
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroWitnesses
+public import DifferentialGeometry.Geometry.Collapse.SmallGeometry
+public import DifferentialGeometry.Geometry.Collapse.SmallRadial
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Collapse.ClosedCutComponent
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

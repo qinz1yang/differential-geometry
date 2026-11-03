@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOfTracedTower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedFromQuarterBall
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOfTracedTower
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedFromQuarterBall
+
+@[expose] public section
 
 set_option autoImplicit false
 

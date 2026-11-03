@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.BudgetInteriorComparison
-import DifferentialGeometry.Geometry.Comparison.MetricTransfer
-import DifferentialGeometry.Geometry.Comparison.RegionFourPoint
-import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallCompleteness
-import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallGeometry
-import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallLength
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BudgetInteriorComparison
+public import DifferentialGeometry.Geometry.Comparison.MetricTransfer
+public import DifferentialGeometry.Geometry.Comparison.RegionFourPoint
+public import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallCompleteness
+public import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallGeometry
+public import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallLength
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleTransfer
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleReduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 

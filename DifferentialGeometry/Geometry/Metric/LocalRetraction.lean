@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.ContMDiffMap
-import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.ContMDiffMap
+public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
+
+@[expose] public section
 
 noncomputable section
 

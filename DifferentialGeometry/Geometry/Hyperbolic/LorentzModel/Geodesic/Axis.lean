@@ -2,9 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.Deformation
-import DifferentialGeometry.Geometry.Comparison.ConvexProjection
-import DifferentialGeometry.Geometry.Comparison.ConvexDisplacement
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.Deformation
+public import DifferentialGeometry.Geometry.Comparison.ConvexDisplacement
+
+@[expose] public section
 
 noncomputable section
 

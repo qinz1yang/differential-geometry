@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeLowSmoothingCharts
-import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarSection
-import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeLowSmoothingCharts
+public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarSection
+
+@[expose] public section
 
 set_option autoImplicit false
 

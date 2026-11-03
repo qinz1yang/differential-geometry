@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunction
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeCutSublevel
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunction
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedRegionMargin
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FixedRegionMargin
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,17 +16,17 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric Dif
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev Cap := {x : E3 // ‖x‖ ≤ transitionEnd}
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
-private local instance : ChartedSpace (EuclideanHalfSpace 3) Cap := closedBallChartedSpace transitionEnd_pos
-private local instance : IsManifold (𝓡∂ 3) ∞ Cap := closedBall_isManifold transitionEnd_pos
-private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
-    ChartedSpace E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
+abbrev StaticPinchingInsertion.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StaticPinchingInsertion.Cap := {x : StaticPinchingInsertion.E3 // ‖x‖ ≤ transitionEnd}
+private local instance : Fact (Module.finrank ℝ StaticPinchingInsertion.E3 = 2 + 1) := ⟨by simp⟩
+private local instance : NeZero (Module.finrank ℝ StaticPinchingInsertion.E3) := ⟨by simp⟩
+local instance StaticPinchingInsertion.instChartedSpaceEuclideanHalfSpaceOfNatNatCap : ChartedSpace (EuclideanHalfSpace 3) StaticPinchingInsertion.Cap := closedBallChartedSpace transitionEnd_pos
+private local instance : IsManifold (𝓡∂ 3) ∞ StaticPinchingInsertion.Cap := closedBall_isManifold transitionEnd_pos
+local instance StaticPinchingInsertion.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
+    ChartedSpace StaticPinchingInsertion.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
+local instance StaticPinchingInsertion.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance quotientT2Space {B : ℝ} {hB : 0 < B} :
+local instance StaticPinchingInsertion.quotientT2Space {B : ℝ} {hB : 0 < B} :
     T2Space (InsertionQuotient hB) := radialCapAttachment_t2Space transitionEnd_pos hB
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -32,13 +37,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 structure StaticInsertionAdditionalProperties (C : ℕ → ℝ)
     {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A} {D : ℝ} {m : ℕ} {ε : ℝ}
     (w : CanonicalStaticInsertionWitness d A hA D m ε) : Prop where
-  deep_metric : ∀ (x : Cap), x.val ∈ deepRegion A → ∀ v u : TangentSpace (𝓡∂ 3) x,
+  deep_metric : ∀ (x : StaticPinchingInsertion.Cap), x.val ∈ deepRegion A → ∀ v u : TangentSpace (𝓡∂ 3) x,
     (scaleMetric (metricScalarAt g x₀) d.scalar_pos w.data.outMetric).inner (w.data.capMap x)
       (mfderiv (𝓡∂ 3) (𝓡 3) w.data.capMap x v) (mfderiv (𝓡∂ 3) (𝓡 3) w.data.capMap x u) =
     (1 - Real.sqrt δ) * metric.inner x.val
-      (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : Cap → E3) x v)
-      (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : Cap → E3) x u)
-  positive_region : ∀ (x : Cap), x.val ∈ positiveRegion A →
+      (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : StaticPinchingInsertion.Cap → StaticPinchingInsertion.E3) x v)
+      (mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : StaticPinchingInsertion.Cap → StaticPinchingInsertion.E3) x u)
+  positive_region : ∀ (x : StaticPinchingInsertion.Cap), x.val ∈ positiveRegion A →
     ∀ u v : TangentSpace (𝓡 3) (w.data.capMap x),
       w.data.outMetric.inner (w.data.capMap x) u u * w.data.outMetric.inner (w.data.capMap x) v v -
         w.data.outMetric.inner (w.data.capMap x) u v ^ 2 ≠ 0 →

@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
-import DifferentialGeometry.Geometry.Metric.TruncatedRange
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
+public import DifferentialGeometry.Geometry.Metric.TruncatedRange
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

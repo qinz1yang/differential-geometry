@@ -1,15 +1,19 @@
-import Mathlib.Analysis.Complex.Convex
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianRegularity
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpace
-import DifferentialGeometry.Analysis.Integration.Integral.Laplacian
+module
+
+public import Mathlib.Analysis.Complex.Convex
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianRegularity
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpace
+public import DifferentialGeometry.Analysis.Integration.Integral.Laplacian
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter InnerProductSpace

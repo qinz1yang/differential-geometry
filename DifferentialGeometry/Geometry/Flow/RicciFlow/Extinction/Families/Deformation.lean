@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.GapComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.PreparedFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampAngleWindows
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampAreaEvolution
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.GapComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.PreparedFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampAngleWindows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampAreaEvolution
+
+@[expose] public section
 
 noncomputable section
 
@@ -488,14 +492,14 @@ theorem rfs_family_deformation_of_prepared_family
         _ ≤ affineComparison B.family a b (regularLeastArea (B.family.metric a) (Γ p)) + epsilon := by
             linarith [haff]
 
-private def rampLen (B₀ L a b : ℝ) : ℝ := Real.exp (B₀ * (b - a)) * L
+def rampLen (B₀ L a b : ℝ) : ℝ := Real.exp (B₀ * (b - a)) * L
 
-private def rampCurv (B₀ C L T a b : ℝ) : ℝ := (T + L) * Real.exp ((C + B₀) * (b - a))
+def rampCurv (B₀ C L T a b : ℝ) : ℝ := (T + L) * Real.exp ((C + B₀) * (b - a))
 
-private def rampArea (B₀ C L T A a b : ℝ) : ℝ :=
+def rampArea (B₀ C L T A a b : ℝ) : ℝ :=
   Real.exp (2 * B₀ * (b - a)) * (A + (b - a) * rampCurv B₀ C L T a b)
 
-private def rampRate (B₀ C L T A a b : ℝ) : ℝ :=
+def rampRate (B₀ C L T A a b : ℝ) : ℝ :=
   Real.exp (2 * B₀ * (b - a)) * (2 * B₀ * rampArea B₀ C L T A a b + rampCurv B₀ C L T a b)
 
 omit [SigmaCompactSpace Q] hBoundary in

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.ParabolicTowerEstimate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RiemannComponentRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureBounds
+module
+
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.ParabolicTowerEstimate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RiemannComponentRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -104,16 +108,16 @@ theorem curvature_bound_on_slab_of_complete (T : ℝ) (hT : 0 ≤ T)
     exact ((hinit k hk x).trans (le_abs_self _)).trans
       (hsum.trans (le_add_of_nonneg_left (Real.sqrt_nonneg _)))
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev CompleteCurvatureBounds.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem PartialStandardSolution.curvature_derivative_bound_closed (S : PartialStandardSolution)
     {θ K : ℝ} (hθ : 0 ≤ θ) (hK : 0 ≤ K)
     (hθT : ENNReal.ofReal θ < S.lifetime)
-    (hRm : ∀ t ∈ Icc 0 θ, ∀ x : E3,
+    (hRm : ∀ t ∈ Icc 0 θ, ∀ x : CompleteCurvatureBounds.E3,
       Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K)
     (N : ℕ) (A : ℕ → ℝ)
-    (hinit : ∀ k ≤ N, ∀ x : E3, Real.sqrt (nablaKRm04NormSqIntrinsic S.toSolutionOn k 0 x) ≤ A k) :
-    ∀ k ≤ N, ∀ t ∈ Icc 0 θ, ∀ x : E3,
+    (hinit : ∀ k ≤ N, ∀ x : CompleteCurvatureBounds.E3, Real.sqrt (nablaKRm04NormSqIntrinsic S.toSolutionOn k 0 x) ≤ A k) :
+    ∀ k ≤ N, ∀ t ∈ Icc 0 θ, ∀ x : CompleteCurvatureBounds.E3,
       Real.sqrt (nablaKRm04NormSqIntrinsic S.toSolutionOn k t x) ≤
         completeCurvatureBoundOnSlab 3 N θ K A := by
   have hslab : Icc 0 θ ⊆ S.domain := fun s hs =>
@@ -131,7 +135,7 @@ theorem PartialStandardSolution.curvature_derivative_bound_closed (S : PartialSt
 theorem uniformStandardLifetime_curvature_derivative_bounds_closed (θ : ℝ) (hθ : 0 ≤ θ)
     (hlt : ENNReal.ofReal θ < uniformStandardLifetime) (N : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ S : StandardSolution, ∀ k : ℕ, k ≤ N →
-      ∀ t ∈ Icc 0 θ, ∀ x : E3, Real.sqrt (nablaKRm04NormSqIntrinsic S.val.toSolutionOn k t x) ≤ C := by
+      ∀ t ∈ Icc 0 θ, ∀ x : CompleteCurvatureBounds.E3, Real.sqrt (nablaKRm04NormSqIntrinsic S.val.toSolutionOn k t x) ≤ C := by
   obtain ⟨hT, K, hK, hRm⟩ := uniformStandardLifetime_slab θ hθ hlt
   obtain ⟨A, _, hinit⟩ := standard_initial_curvature_derivative_bounds
   refine ⟨completeCurvatureBoundOnSlab 3 N θ K A, completeCurvatureBoundOnSlab_nonneg _ _ _ _ _, ?_⟩

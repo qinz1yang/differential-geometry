@@ -1,7 +1,11 @@
-import Mathlib.Data.Matrix.Mul
-import Mathlib.LinearAlgebra.Dual.Basis
-import DifferentialGeometry.Geometry.Metric.Duality
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
+module
+
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.LinearAlgebra.Dual.Basis
+public import DifferentialGeometry.Geometry.Metric.Duality
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.Riemannian
+
+@[expose] public section
 
 set_option autoImplicit false
 

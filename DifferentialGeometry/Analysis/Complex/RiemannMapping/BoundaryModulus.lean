@@ -1,9 +1,13 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Topology.Piecewise
-import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Frontier
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Topology.Piecewise
+public import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Frontier
+
+@[expose] public section
 
 section
 

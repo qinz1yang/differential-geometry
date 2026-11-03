@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SequentialCompactness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricReference
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardPositiveCurvature
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciLowerBound
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.SequentialCompactness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricReference
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardPositiveCurvature
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciLowerBound
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,12 +13,12 @@ open Set Filter Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev UniformTipCurvature.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem exists_uniform_positive_standard_tip_ricci_bound
     {T : ℝ} (hT : 0 ≤ T) (hTl : ENNReal.ofReal T < uniformStandardLifetime) :
     ∃ c : ℝ, 0 < c ∧ ∀ S : StandardSolution, ∀ t ∈ Set.Icc 0 T,
-      ∀ v : TangentSpace (𝓡 3) (0 : E3),
+      ∀ v : TangentSpace (𝓡 3) (0 : UniformTipCurvature.E3),
         c * (S.val.metric t).inner 0 v v ≤ Geometry.Curvature.ricciTensor (S.val.metric t) 0 v v := by
   classical
   by_contra! hnot
@@ -78,7 +82,7 @@ theorem exists_uniform_standard_tip_ricci_lower_bound_of_metric_close
     (θ : ℝ) (hθ : 0 ≤ θ) (hθ1 : θ < 1) :
     ∃ ε c : ℝ, 0 < ε ∧ 0 < c ∧
       ∀ (S : StandardSolution) (t : ℝ), t ∈ Icc 0 θ →
-      ∀ (U : TopologicalSpace.Opens E3) (g : SmoothRiemannianMetric (𝓡 3) U)
+      ∀ (U : TopologicalSpace.Opens UniformTipCurvature.E3) (g : SmoothRiemannianMetric (𝓡 3) U)
         (x : U), x.val = 0 →
       (∀ k : ℕ, k ≤ 2 → metricDerivNorm k g ((S.val.metric t).restrictOpen U)
         (StandardCap.metric.restrictOpen U) x ≤ ε) →
@@ -123,7 +127,7 @@ theorem exists_uniform_standard_tip_ricci_lower_bound_of_metric_close
     exact htip S t ht w
   apply ricciTensor_lower_bound_of_small_metric_derivatives g G x
     (min_le_left _ _) (by positivity) hsmall hRic ?_ v
-  have hdim : (Module.finrank ℝ E3 : ℝ) = 3 := by simp [E3]
+  have hdim : (Module.finrank ℝ UniformTipCurvature.E3 : ℝ) = 3 := by simp [UniformTipCurvature.E3]
   rw [hdim]
   convert hbudget using 1
   ring

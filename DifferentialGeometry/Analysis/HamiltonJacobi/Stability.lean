@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
-import DifferentialGeometry.Topology.Compactness.ExtremaConvergence
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+public import DifferentialGeometry.Topology.Compactness.ExtremaConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

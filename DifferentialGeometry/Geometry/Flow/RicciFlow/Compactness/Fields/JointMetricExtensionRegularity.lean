@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.TimeRegularity
-import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.MetricExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.TimeRegularity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.PointwiseLipschitz
-import DifferentialGeometry.Geometry.Metric.Coordinates.LieDerivativeBounds
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.PointwiseLipschitz
+public import DifferentialGeometry.Geometry.Metric.Coordinates.LieDerivativeBounds
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

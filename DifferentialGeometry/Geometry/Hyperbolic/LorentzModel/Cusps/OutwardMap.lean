@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Core
-import DifferentialGeometry.Topology.Ends.CylindricalCoreBoundary
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Core
+public import DifferentialGeometry.Topology.Ends.CylindricalCoreBoundary
+
+@[expose] public section
 
 noncomputable section
 

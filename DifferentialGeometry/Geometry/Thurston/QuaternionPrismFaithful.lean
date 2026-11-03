@@ -1,5 +1,9 @@
-import Mathlib.Tactic
-import DifferentialGeometry.Geometry.Thurston.QuaternionPrismActions
+module
+
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismActions
+
+@[expose] public section
 
 set_option autoImplicit false
 

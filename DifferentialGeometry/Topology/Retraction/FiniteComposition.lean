@@ -1,5 +1,9 @@
-import Mathlib.Topology.ContinuousOn
-import Mathlib.Data.Finset.Basic
+module
+
+public import Mathlib.Topology.ContinuousOn
+public import Mathlib.Data.Finset.Basic
+
+@[expose] public section
 
 open Set
 

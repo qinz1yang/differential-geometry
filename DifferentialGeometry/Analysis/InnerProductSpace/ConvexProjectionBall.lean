@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.Convex
-import DifferentialGeometry.Geometry.Metric.ConvexProjection
+module
+
+public import Mathlib.Analysis.Normed.Module.Convex
+public import DifferentialGeometry.Geometry.Metric.ConvexProjection
+
+@[expose] public section
 
 noncomputable section
 

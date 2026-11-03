@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.EffectiveSource
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.LeibnizCommutator
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.EffectiveSource
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -533,20 +536,20 @@ private lemma chosenFirstPartial_chartPushed_ae_zero_off_chartImagePOUTsupport
   exact DeGiorgi.HasWeakPartialDeriv.ae_eq_zero_on_open_of_ae_eq_zero hΩ_open hU_open hU_sub (i := i)
     h_isWeak hw_li h_pushed_zero
 
-private noncomputable def twiceDerived_u_chart
+noncomputable def twiceDerived_u_chart
     (g : SmoothRiemannianMetric I M) (α : M)
     (l₁ l₂ : Fin (Module.finrank ℝ E))
     (u_h : H1Compl (I := I) (M := M) g) : EuclN → ℝ :=
   chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h l₁ l₂
 
-private noncomputable def twiceDerived_f_chart
+noncomputable def twiceDerived_f_chart
     (g : SmoothRiemannianMetric I M) (α : M)
     (l₁ l₂ : Fin (Module.finrank ℝ E))
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) : EuclN → ℝ :=
   effectiveSourceChartSecondOrder (I := I) (M := M) g α l₁ l₂ hu_h
 
-private noncomputable def twiceDerived_weak_partial
+noncomputable def twiceDerived_weak_partial
     (g : SmoothRiemannianMetric I M) (α : M)
     (l₁ l₂ : Fin (Module.finrank ℝ E))
     (u_h : H1Compl (I := I) (M := M) g)
@@ -555,7 +558,7 @@ private noncomputable def twiceDerived_weak_partial
     (twiceDerived_u_chart (I := I) (M := M) g α l₁ l₂ u_h)
     (chartTargetEuclid (I := I) (M := M) α)
 
-private lemma twiceDerived_u_chart_memLp_weighted
+lemma twiceDerived_u_chart_memLp_weighted
     (g : SmoothRiemannianMetric I M) (α : M)
     (l₁ l₂ : Fin (Module.finrank ℝ E))
     {u_h : H1Compl (I := I) (M := M) g}
@@ -655,7 +658,7 @@ private lemma twiceDerived_u_chart_memLp_weighted
     h_absCont.ae_eq h_u_eq_ind
   exact (memLp_congr_ae h_u_eq_ind_weighted).mpr h_indicator_memLp_weighted
 
-private lemma twiceDerived_f_chart_memLp_weighted
+lemma twiceDerived_f_chart_memLp_weighted
     (g : SmoothRiemannianMetric I M) (α : M)
     (l₁ l₂ : Fin (Module.finrank ℝ E))
     {u_h : H1Compl (I := I) (M := M) g}
@@ -667,7 +670,7 @@ private lemma twiceDerived_f_chart_memLp_weighted
   exact fChartEffectiveTwice_memLp_two_weighted (I := I) (M := M)
     (g := g) (α := α) (l₁ := l₁) (l₂ := l₂) (u_h := u_h) (hu_h := hu_h)
 
-private lemma twiceDerived_weak_partial_locally_memLp
+lemma twiceDerived_weak_partial_locally_memLp
     (g : SmoothRiemannianMetric I M) (α : M)
     (l₁ l₂ : Fin (Module.finrank ℝ E))
     {u_h : H1Compl (I := I) (M := M) g}
@@ -699,7 +702,7 @@ private lemma twiceDerived_weak_partial_locally_memLp
   rw [← h_eq]
   exact h_global.restrict K
 
-private lemma twiceDerived_weak_partial_isWeakPartial
+lemma twiceDerived_weak_partial_isWeakPartial
     (g : SmoothRiemannianMetric I M) (α : M)
     (l₁ l₂ : Fin (Module.finrank ℝ E))
     {u_h : H1Compl (I := I) (M := M) g}

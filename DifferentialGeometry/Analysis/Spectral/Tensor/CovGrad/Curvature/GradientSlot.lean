@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.TensorRS
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.Linearization
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.TensorRS
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Weitzenbock
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.SlotFree
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.Linearization
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.TensorRS
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Weitzenbock
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.SlotFree
+public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature

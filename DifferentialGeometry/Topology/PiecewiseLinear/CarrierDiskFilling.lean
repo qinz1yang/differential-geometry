@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.InteriorDiskRemoval
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorDiskRemoval
+
+@[expose] public section
 
 open Set Topology
 

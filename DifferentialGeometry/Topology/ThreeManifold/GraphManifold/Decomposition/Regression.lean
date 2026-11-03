@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleHalfSpace
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskSmale
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Corners
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Faces
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleHalfSpace
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskSmale
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Corners
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Faces
+
+@[expose] public section
 
 set_option autoImplicit false
 

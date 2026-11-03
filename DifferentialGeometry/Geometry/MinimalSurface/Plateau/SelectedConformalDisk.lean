@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryRegularity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExactAttainment
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PositiveTrace
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BoundaryRegularity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExactAttainment
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PositiveTrace
+
+@[expose] public section
 
 noncomputable section
 

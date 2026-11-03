@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.InitialPair
-import DifferentialGeometry.External.Schoenflies.JordanClosed
-import DifferentialGeometry.External.Schoenflies.BoundaryCycles
+module
+
+public import DifferentialGeometry.External.Schoenflies.InitialPair
+public import DifferentialGeometry.External.Schoenflies.JordanClosed
+public import DifferentialGeometry.External.Schoenflies.BoundaryCycles
+
+@[expose] public section
 
 /-!
 # The complete construction of `prop:initial-pair`

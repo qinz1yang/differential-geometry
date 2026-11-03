@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
-import DifferentialGeometry.Geometry.Metric.Approximation.Transport
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+public import DifferentialGeometry.Geometry.Metric.Approximation.Transport
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 open Filter

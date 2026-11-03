@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.FiniteDimensional.Rank
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Tactic.NormNum
+module
+
+public import DifferentialGeometry.Analysis.FiniteDimensional.Rank
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 set_option autoImplicit false
 

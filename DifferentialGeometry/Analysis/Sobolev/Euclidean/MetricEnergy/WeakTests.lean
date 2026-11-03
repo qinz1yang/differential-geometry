@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Approximation.ContinuousTests
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Variation
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Approximation.ContinuousTests
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Variation
+
+@[expose] public section
 
 noncomputable section
 

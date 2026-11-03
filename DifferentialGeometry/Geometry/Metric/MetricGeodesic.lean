@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.WhitneyEmbedding
-import DifferentialGeometry.Geometry.Metric.ShortGeodesic
+module
+
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import DifferentialGeometry.Geometry.Metric.ShortGeodesic
+
+@[expose] public section
 
 noncomputable section
 

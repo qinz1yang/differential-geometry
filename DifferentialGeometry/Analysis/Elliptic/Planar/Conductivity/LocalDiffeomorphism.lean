@@ -1,7 +1,10 @@
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.StreamFunction
+module
+
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.StreamFunction
+
+@[expose] public section
 
 section
 

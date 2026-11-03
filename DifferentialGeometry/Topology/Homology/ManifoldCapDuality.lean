@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldHomologyGenerator
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CompactCap
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Manifold
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ManifoldHomologyGenerator
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.CompactCap
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Manifold
+
+@[expose] public section
 
 noncomputable section
 

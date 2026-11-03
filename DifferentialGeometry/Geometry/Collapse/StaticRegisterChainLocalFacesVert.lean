@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCornerDescent
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdgeRegion
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesVert
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCornerDescent
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdgeRegion
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesVert
+
+@[expose] public section
 
 set_option autoImplicit false
 

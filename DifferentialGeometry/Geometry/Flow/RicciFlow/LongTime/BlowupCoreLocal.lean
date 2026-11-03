@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRicciShift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupCore
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupCore
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,7 +25,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
   (isAncientKappaSolution_flowOfMetric_of_curvatureOperator_nonnegative)
 open scoped Manifold ContDiff Topology NNReal ENNReal
 
-open private ObservedHistory.isScaledSurvivor ObservedHistory.riemannianBallOf_scaleMetric_eq ObservedHistory.mem_Icc_of_mem_window ObservedHistory.exists_isScaledSurvivor_of_isTracedRegion ObservedHistory.exists_curvDerivNorm_bound_of_window ObservedHistory.comp_inclusion_eq_of_backward_maps ObservedHistory.scaleMetric_restrictOpenOfSubset from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ObservedHistory.isScaledSurvivor ObservedHistory.riemannianBallOf_scaleMetric_eq ObservedHistory.mem_Icc_of_mem_window ObservedHistory.exists_isScaledSurvivor_of_isTracedRegion ObservedHistory.exists_curvDerivNorm_bound_of_window ObservedHistory.comp_inclusion_eq_of_backward_maps ObservedHistory.scaleMetric_restrictOpenOfSubset)
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 

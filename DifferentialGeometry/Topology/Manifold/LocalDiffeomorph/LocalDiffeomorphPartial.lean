@@ -1,4 +1,12 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -32,19 +40,16 @@ def partialDiffeomorphOfInjectiveLocalDiffeomorph (f : M → N)
   have hyrange : y ∈ range f := by
     simpa only [e, IsOpenEmbedding.toOpenPartialHomeomorph_target] using hy
   obtain ⟨x, rfl⟩ := hyrange
-  obtain ⟨Ψ, hx, hagree⟩ := hf x
-  have htarget : f x ∈ Ψ.target := by
-    rw [hagree hx]
-    exact Ψ.toPartialEquiv.map_source hx
-  have heq : (e.symm : N → M) =ᶠ[nhds (f x)] (Ψ.symm : N → M) := by
-    filter_upwards [Ψ.open_target.mem_nhds htarget] with q hq
-    have hright : f (Ψ.symm q) = q :=
-      (hagree (Ψ.toPartialEquiv.map_target hq)).trans (Ψ.toPartialEquiv.right_inv hq)
-    have hqrange : q ∈ range f := ⟨Ψ.symm q, hright⟩
+  have heq : (e.symm : N → M) =ᶠ[nhds (f x)] (hf x).localInverse := by
+    filter_upwards [e.open_target.mem_nhds hy,
+      (hf x).localInverse_open_source.mem_nhds (hf x).localInverse_mem_source]
+      with q hq hqsrc
+    have hqrange : q ∈ range f := by
+      simpa only [e, IsOpenEmbedding.toOpenPartialHomeomorph_target] using hq
     apply hinj
-    exact (hopen.toOpenPartialHomeomorph_right_inv f hqrange).trans hright.symm
-  have hInv := Ψ.contMDiffOn_invFun.contMDiffAt (Ψ.open_target.mem_nhds htarget)
-  exact (hInv.congr_of_eventuallyEq heq).contMDiffWithinAt
+    rw [hopen.toOpenPartialHomeomorph_right_inv f hqrange,
+      (hf x).localInverse_right_inv hqsrc]
+  exact ((hf x).contMDiffAt_localInverse.congr_of_eventuallyEq heq).contMDiffWithinAt
 
 @[simp] theorem partialDiffeomorphOfInjectiveLocalDiffeomorph_apply (f : M → N)
     (hf : IsLocalDiffeomorph I J ∞ f) (hinj : Function.Injective f) (x : M) :

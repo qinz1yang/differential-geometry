@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Algebra.QuadraticDiscriminant
-import Mathlib.Tactic
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Curvature
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Pinching
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Algebra.QuadraticDiscriminant
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Curvature
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.Pinching
+
+@[expose] public section
 
 set_option autoImplicit false
 

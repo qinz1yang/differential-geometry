@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Gradient
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Gradient
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
+
+@[expose] public section
 
 noncomputable section
 

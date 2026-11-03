@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Calculus
 

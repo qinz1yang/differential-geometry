@@ -1,16 +1,20 @@
-import Mathlib.Topology.UrysohnsLemma
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.OpenPartialHomeomorph.Defs
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Convex.Join
-import Mathlib.Analysis.Convex.Radon
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Affine.Convex
-import Mathlib.Tactic
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.FineSubdivision
-import DifferentialGeometry.Topology.ContinuousMap.Cutoff
-import DifferentialGeometry.Topology.ContinuousMap.ClosedReplacement
+module
+
+public import Mathlib.Topology.UrysohnsLemma
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.OpenPartialHomeomorph.Defs
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Radon
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Tactic
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.FineSubdivision
+public import DifferentialGeometry.Topology.ContinuousMap.Cutoff
+public import DifferentialGeometry.Topology.ContinuousMap.ClosedReplacement
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

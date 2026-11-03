@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

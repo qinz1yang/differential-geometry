@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
+
+@[expose] public section
 
 noncomputable section
 

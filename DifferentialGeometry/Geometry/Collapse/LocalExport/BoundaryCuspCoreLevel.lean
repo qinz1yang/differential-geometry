@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightGeometry
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
-import DifferentialGeometry.Geometry.Manifold.MFDeriv.Fermat
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightGeometry
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
+public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Fermat
+
+@[expose] public section
 
 set_option autoImplicit false
 

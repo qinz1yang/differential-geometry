@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.OrthonormalTrace
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.OrthonormalTrace
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
+
+@[expose] public section
 
 noncomputable section
 
@@ -138,7 +142,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {x : M}
 
-private def tangentBilin (K : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :
+def tangentBilin (K : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ :=
   (ContinuousLinearMap.coeLM ℝ).comp K.toLinearMap
 

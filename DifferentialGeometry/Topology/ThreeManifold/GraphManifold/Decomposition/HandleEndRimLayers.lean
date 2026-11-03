@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HandleEndRim
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HandleEndOwner
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HandleEndRim
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HandleEndOwner
+
+@[expose] public section
 
 set_option autoImplicit false
 

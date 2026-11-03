@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.CenteredPairedChart
-import DifferentialGeometry.Geometry.Comparison.RadialEuclideanPacking
-import DifferentialGeometry.Topology.MetricSpace.BilipschitzBallPacking
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CenteredPairedChart
+public import DifferentialGeometry.Geometry.Comparison.RadialEuclideanPacking
+public import DifferentialGeometry.Topology.MetricSpace.BilipschitzBallPacking
+
+@[expose] public section
 
 set_option autoImplicit false
 

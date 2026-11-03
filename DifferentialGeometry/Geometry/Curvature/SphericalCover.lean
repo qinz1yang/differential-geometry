@@ -1,14 +1,13 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveCover
-import DifferentialGeometry.Topology.Covering.FiniteFundamentalGroup
-import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.ThreeManifold.Closed
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Covering
-import DifferentialGeometry.Geometry.Metric.Scaling
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
-import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.Conditions
+public import DifferentialGeometry.Topology.Covering.FiniteFundamentalGroup
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+public import DifferentialGeometry.Topology.ThreeManifold.Closed
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Covering
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
+
+@[expose] public section
 
 noncomputable section
 open Metric Manifold MeasureTheory Set

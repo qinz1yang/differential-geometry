@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.Nullhomotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleBicollar
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCompressionSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCutKernel
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.Nullhomotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleBicollar
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCompressionSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCutKernel
+
+@[expose] public section
 
 open Set Topology
 

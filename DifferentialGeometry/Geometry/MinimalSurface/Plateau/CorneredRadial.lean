@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Complex.Basic
-import DifferentialGeometry.Geometry.Metric.RadialExtension
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import DifferentialGeometry.Geometry.Metric.RadialExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

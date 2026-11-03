@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Laplacian
-import Mathlib.Topology.ContinuousMap.CompactlySupported
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Laplacian
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Estimate
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Laplacian
+public import Mathlib.Topology.ContinuousMap.CompactlySupported
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Laplacian
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Estimate
+
+@[expose] public section
 
 open MeasureTheory Set
 open scoped NNReal

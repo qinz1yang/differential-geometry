@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.Euclidean
-import DifferentialGeometry.Geometry.Connection.ProductAlongCurve
-import DifferentialGeometry.Geometry.Metric.Product
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.Euclidean
+public import DifferentialGeometry.Geometry.Connection.ProductAlongCurve
+
+@[expose] public section
 
 noncomputable section
 

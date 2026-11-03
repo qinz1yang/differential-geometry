@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.Nilpotent
-import Mathlib.GroupTheory.Subgroup.Centralizer
+module
+
+public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+
+@[expose] public section
 
 open scoped commutatorElement
 

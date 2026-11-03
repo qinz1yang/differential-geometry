@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphRescaledCoverage
-import DifferentialGeometry.Geometry.Metric.LargeCloudBufferedGraphProximity
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphRescaledCoverage
+public import DifferentialGeometry.Geometry.Metric.LargeCloudBufferedGraphProximity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

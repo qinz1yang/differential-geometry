@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.RatioCompatibleDefiner
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+module
+
+public import DifferentialGeometry.Topology.Manifold.RatioCompatibleDefiner
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

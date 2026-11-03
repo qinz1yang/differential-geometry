@@ -1,11 +1,15 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import DifferentialGeometry.Analysis.Calculus.LocalExtrema
-import DifferentialGeometry.External.Schoenflies.JordanClosed
-import DifferentialGeometry.Topology.Manifold.CircleComponents
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Tangent
-import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
-import DifferentialGeometry.Topology.PlanarJordan.LocalSides
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
+public import DifferentialGeometry.External.Schoenflies.JordanClosed
+public import DifferentialGeometry.Topology.Manifold.CircleComponents
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Tangent
+public import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
+public import DifferentialGeometry.Topology.PlanarJordan.LocalSides
+
+@[expose] public section
 
 open Set Filter Manifold Schoenflies
 open scoped ContDiff Topology

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.InverseH2
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Application.IteratedCovariantDerivative
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.FirstOrderExtensions
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.InverseH2
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Application.IteratedCovariantDerivative
+import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.H2
+import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.InverseH2
+
+@[expose] public section
 
 noncomputable section
 
@@ -28,23 +32,23 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private abbrev metricH2 (g : SmoothRiemannianMetric I M) :=
+abbrev PrincipalOperatorH2.metricH2 (g : SmoothRiemannianMetric I M) :=
   DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g
 
-private abbrev rank2H4 (g : SmoothRiemannianMetric I M) :=
+abbrev PrincipalOperatorH2.rank2H4 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (4 : ℝ)
 
-private abbrev rank2H2 (g : SmoothRiemannianMetric I M) :=
+abbrev PrincipalOperatorH2.rank2H2 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)
 
-private abbrev rank4H2 (g : SmoothRiemannianMetric I M) :=
+abbrev PrincipalOperatorH2.rank4H2 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 4 (2 : ℝ)
 
 noncomputable def secondCovariantDerivativeH4ToH2
     (g : SmoothRiemannianMetric I M) :
-    rank2H4 (I := I) (M := M) g →L[ℝ]
-      rank4H2 (I := I) (M := M) g := by
-  let J : rank2H4 (I := I) (M := M) g →L[ℝ]
+    PrincipalOperatorH2.rank2H4 (I := I) (M := M) g →L[ℝ]
+      PrincipalOperatorH2.rank4H2 (I := I) (M := M) g := by
+  let J : PrincipalOperatorH2.rank2H4 (I := I) (M := M) g →L[ℝ]
       TensorHs (I := I) (M := M) g 0 2 ((2 : ℝ) + (2 : ℝ)) :=
     (TensorHs.castEquiv (I := I) (M := M)
       (by norm_num : (4 : ℝ) = (2 : ℝ) + (2 : ℝ))).toContinuousLinearEquiv.toContinuousLinearMap
@@ -52,8 +56,8 @@ noncomputable def secondCovariantDerivativeH4ToH2
 
 noncomputable def cometricDoubleTraceH2
     (g : SmoothRiemannianMetric I M) :
-    rank4H2 (I := I) (M := M) g →L[ℝ]
-      rank2H2 (I := I) (M := M) g :=
+    PrincipalOperatorH2.rank4H2 (I := I) (M := M) g →L[ℝ]
+      PrincipalOperatorH2.rank2H2 (I := I) (M := M) g :=
   appHs (I := I) (M := M) g 4 2 2
     (cometricDoubleTraceField (I := I) g 2)
 
@@ -93,9 +97,9 @@ theorem cometricDoubleTraceH2_apply_ccTensorToHs
 
 noncomputable def lowRegularityPrincipalOperatorH2
     (g : SmoothRiemannianMetric I M)
-    (T : metricH2 (I := I) (M := M) g) :
-    rank2H4 (I := I) (M := M) g →L[ℝ]
-      rank2H2 (I := I) (M := M) g :=
+    (T : PrincipalOperatorH2.metricH2 (I := I) (M := M) g) :
+    PrincipalOperatorH2.rank2H4 (I := I) (M := M) g →L[ℝ]
+      PrincipalOperatorH2.rank2H2 (I := I) (M := M) g :=
   (cometricDoubleTraceH2 (I := I) (M := M) g).comp
     ((inverseMetricPerturbationCorrectionH2 (I := I) (M := M) g T).comp
       (secondCovariantDerivativeH4ToH2 (I := I) (M := M) g))
@@ -104,7 +108,7 @@ theorem lowRegularityPrincipalOperatorH2_norm_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
-      ∀ T : metricH2 (I := I) (M := M) g, ‖T‖ ≤ ρ →
+      ∀ T : PrincipalOperatorH2.metricH2 (I := I) (M := M) g, ‖T‖ ≤ ρ →
         ‖lowRegularityPrincipalOperatorH2 (I := I) (M := M) g T‖ ≤ C * ‖T‖ := by
   obtain ⟨ρ, Cinv, hρ, hCinv, hinv⟩ :=
     exists_inverseMetricPerturbationCorrectionH2_norm_bound (I := I) (M := M) hDim g
@@ -141,7 +145,7 @@ theorem lowRegularityPrincipalOperatorH2_lipschitz_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
-      ∀ T U : metricH2 (I := I) (M := M) g,
+      ∀ T U : PrincipalOperatorH2.metricH2 (I := I) (M := M) g,
         ‖T‖ ≤ ρ → ‖U‖ ≤ ρ →
           ‖lowRegularityPrincipalOperatorH2 (I := I) (M := M) g T -
               lowRegularityPrincipalOperatorH2 (I := I) (M := M) g U‖ ≤

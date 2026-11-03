@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteNormalChart
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderImage
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvexSegments
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteNormalChart
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderImage
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvexSegments
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
+
+@[expose] public section
 
 set_option autoImplicit false
 

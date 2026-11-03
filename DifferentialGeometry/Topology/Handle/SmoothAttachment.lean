@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Handle.SmoothStage
-import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionSeparation
-import DifferentialGeometry.Topology.Manifold.Gluing.ChartFamily
-import DifferentialGeometry.Topology.PiecewiseLinear.ConcaveCornerChart
+module
+
+public import DifferentialGeometry.Topology.Handle.SmoothStage
+public import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionSeparation
+public import DifferentialGeometry.Topology.Manifold.Gluing.ChartFamily
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConcaveCornerChart
+
+@[expose] public section
 
 open Set Topology Manifold
 open scoped Manifold ContDiff

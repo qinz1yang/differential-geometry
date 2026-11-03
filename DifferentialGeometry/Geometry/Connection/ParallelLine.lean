@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ExteriorDerivative
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Subbundle
-import DifferentialGeometry.Geometry.DifferentialForm.Poincare
-import DifferentialGeometry.Geometry.Connection.ParallelSectionPotential
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Subbundle
+public import DifferentialGeometry.Geometry.DifferentialForm.Poincare
+public import DifferentialGeometry.Geometry.Connection.ParallelSectionPotential
+
+@[expose] public section
 
 set_option autoImplicit false
 

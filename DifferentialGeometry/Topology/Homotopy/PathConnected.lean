@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Topology.Homotopy.Contractible
-import Mathlib.Topology.Homotopy.Path
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Topology.Homotopy.Contractible
+public import Mathlib.Topology.Homotopy.Path
+
+@[expose] public section
 
 open Set Topology Metric
 

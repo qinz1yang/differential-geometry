@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Measure.Area.FlowFrameDensity
-import DifferentialGeometry.Geometry.Measure.Area.GramFirstDerivative
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
-import DifferentialGeometry.Geometry.Submanifold.Variation.NormalMetricDerivative
+module
+
+public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

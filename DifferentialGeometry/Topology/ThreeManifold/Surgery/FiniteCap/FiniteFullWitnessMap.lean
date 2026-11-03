@@ -1,6 +1,21 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapFullInsertion
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapPatchSelection
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSelectedManifolds
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapFullInsertion
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapPatchSelection
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSelectedManifolds
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,11 +24,11 @@ open DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev FullWE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev FullWIC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev FullWAttachment {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :=
+abbrev FullWE3 := EuclideanSpace ℝ (Fin 3)
+abbrev FullWIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev FullWAttachment {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :=
   AdjunctionSpace (radialCapBoundary hL) (retainedBoundary hB)
-private local instance {L B : ℝ} {hL : 0 < L} {hB : 0 < B} : ChartedSpace FullWE3 (FullWAttachment hL hB) :=
+local instance instChartedSpaceFiniteFullWitnessMap {L B : ℝ} {hL : 0 < L} {hB : 0 < B} : ChartedSpace FullWE3 (FullWAttachment hL hB) :=
   radialCapAttachmentChartedSpace hL hB
 private local instance {L B : ℝ} {hL : 0 < L} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (FullWAttachment hL hB) :=
   radialCapAttachment_isManifold hL hB

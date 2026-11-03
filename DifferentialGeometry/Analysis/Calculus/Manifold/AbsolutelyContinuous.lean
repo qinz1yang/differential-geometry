@@ -1,13 +1,18 @@
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
-import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.Topology.Piecewise
-import Mathlib.Geometry.Manifold.HasGroupoid
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
-import DifferentialGeometry.Topology.Manifold.CurveChart.Subdivision
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Topology.Compactness.Lindelof
+public import Mathlib.Topology.Piecewise
+public import Mathlib.Geometry.Manifold.HasGroupoid
+public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
+public import DifferentialGeometry.Topology.Manifold.CurveChart.Subdivision
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

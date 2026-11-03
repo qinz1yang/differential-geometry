@@ -1,5 +1,9 @@
-import Mathlib.Tactic.FinCases
-import DifferentialGeometry.Geometry.TensorField.Evaluation
+module
+
+public import Mathlib.Tactic.FinCases
+public import DifferentialGeometry.Geometry.TensorField.Evaluation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,7 +21,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I 1 M]
 
-private noncomputable def tensor0SPullbackModelEquiv {x y : M}
+noncomputable def tensor0SPullbackModelEquiv {x y : M}
     (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y) : E ≃L[Real] E :=
   ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm.trans
     e.toContinuousLinearEquiv).trans

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.Cutoff.Finite
+module
+
+public import DifferentialGeometry.Topology.Manifold.Cutoff.Finite
+
+@[expose] public section
 
 set_option autoImplicit false
 

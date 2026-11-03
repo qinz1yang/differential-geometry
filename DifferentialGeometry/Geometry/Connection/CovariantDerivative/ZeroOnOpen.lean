@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

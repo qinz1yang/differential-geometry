@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.Complex.Isometry
-import DifferentialGeometry.Geometry.Metric.CurveEnergy.Lipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicCrosscut
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.Complex.Isometry
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy.Lipschitz
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicCrosscut
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

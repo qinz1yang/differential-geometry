@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Data.Nat.Find
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Data.Nat.Find
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.Real
 

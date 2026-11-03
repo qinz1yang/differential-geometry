@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.FiniteDimension
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Mul
+module
+
+public import DifferentialGeometry.Analysis.Calculus.FiniteDimension
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+
+@[expose] public section
 
 set_option autoImplicit false
 

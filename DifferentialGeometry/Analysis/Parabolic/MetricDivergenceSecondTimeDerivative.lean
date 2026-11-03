@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceHigherRegularity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceHigherRegularity
+
+@[expose] public section
 
 noncomputable section
 

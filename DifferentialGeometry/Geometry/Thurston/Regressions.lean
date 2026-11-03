@@ -1,13 +1,19 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
-import DifferentialGeometry.Geometry.Metric.CurveSpeed
-import DifferentialGeometry.Geometry.Thurston.Descent
-import DifferentialGeometry.Geometry.Thurston.ModelAtlas.LocalPullback
-import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
-import DifferentialGeometry.Geometry.Thurston.Transport
-import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
-import DifferentialGeometry.Analysis.Integration.Measure.AddHaar.HalfSpace
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+public import DifferentialGeometry.Geometry.Metric.CurveSpeed
+public import DifferentialGeometry.Geometry.Thurston.Descent
+public import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
+public import DifferentialGeometry.Geometry.Thurston.Transport
+public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
+public import DifferentialGeometry.Analysis.Integration.Measure.AddHaar.HalfSpace
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -152,7 +158,7 @@ theorem torusThreeGeometry_metric :
         TorusLattice.translationPart TorusLattice.smul_def) :=
   rfl
 
-private abbrev axisProj (i : Fin 3) : E3 →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
+abbrev axisProj (i : Fin 3) : E3 →L[ℝ] ℝ := PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
 
 def fibreFlipLinear : E3 →L[ℝ] E3 :=
   (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 3 => ℝ)).symm.toContinuousLinearMap.comp
@@ -420,7 +426,7 @@ section SphericalProduct
 
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+local instance instFactRegressions : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 def neckPole : SpatialNeckSphere := ⟨EuclideanSpace.single 0 1, by simp⟩
 
@@ -494,7 +500,7 @@ section Spherical
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 
-local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+local instance instFactRegressions2 : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
 
 def sphereAngle (t : ℝ) : ℝ := Real.arctan (Real.exp t)
 

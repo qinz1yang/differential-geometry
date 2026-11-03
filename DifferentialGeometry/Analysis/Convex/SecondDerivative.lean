@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Analysis.Convex.Continuous
-import Mathlib.Analysis.Calculus.Monotone
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
+module
+
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Calculus.Monotone
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+
+@[expose] public section
 
 open Set Filter Asymptotics
 open scoped Topology

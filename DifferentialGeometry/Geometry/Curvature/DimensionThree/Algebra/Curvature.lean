@@ -1,8 +1,12 @@
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Fin3Components
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.LinearAlgebra.Multilinear.Basic
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
+module
+
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Fin3Components
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Multilinear.Basic
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
+
+@[expose] public section
 
 noncomputable section
 

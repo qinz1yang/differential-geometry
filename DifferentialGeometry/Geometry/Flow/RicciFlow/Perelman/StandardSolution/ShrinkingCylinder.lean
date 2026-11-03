@@ -1,8 +1,9 @@
-import Mathlib.Topology.Sequences
-import DifferentialGeometry.Geometry.Curvature.RoundCylinder
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
-import DifferentialGeometry.Geometry.Metric.Completeness.Cylinder
+module
+
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -24,7 +25,7 @@ section ShrinkingCylinder
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2 + 1)]
 
-private local instance : FiniteDimensional ℝ E :=
+local instance ShrinkingCylinder.instFiniteDimensionalReal_differentialGeometry : FiniteDimensional ℝ E :=
   FiniteDimensional.of_fact_finrank_eq_succ 2
 
 theorem shrinkingCylinderMetric_eq_prod {t : ℝ} (ht : t < 1) :

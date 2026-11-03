@@ -1,5 +1,9 @@
-import Mathlib.Basic.ExistsUnique
-import Mathlib.Data.Fin.Basic
+module
+
+public import Mathlib.Basic.ExistsUnique
+public import Mathlib.Data.Fin.Basic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

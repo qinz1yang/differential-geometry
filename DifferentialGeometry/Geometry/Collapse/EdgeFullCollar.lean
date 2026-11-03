@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartUniform
-import DifferentialGeometry.Geometry.Collapse.EdgeTangentialPinning
-import DifferentialGeometry.Geometry.Collapse.RankTwoAdaptedCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartUniform
+public import DifferentialGeometry.Geometry.Collapse.EdgeTangentialPinning
+
+@[expose] public section
 
 set_option autoImplicit false
 

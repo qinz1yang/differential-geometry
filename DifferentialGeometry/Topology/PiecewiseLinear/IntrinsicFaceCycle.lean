@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceVertexCycle
-import DifferentialGeometry.Topology.PiecewiseLinear.SourceVertexAdjacency
-import DifferentialGeometry.Topology.PiecewiseLinear.TargetCells
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceVertexCycle
+public import DifferentialGeometry.Topology.PiecewiseLinear.SourceVertexAdjacency
+public import DifferentialGeometry.Topology.PiecewiseLinear.TargetCells
+
+@[expose] public section
 
 open Set
 

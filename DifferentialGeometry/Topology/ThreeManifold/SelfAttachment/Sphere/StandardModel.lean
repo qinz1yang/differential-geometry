@@ -1,7 +1,11 @@
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
-import Mathlib.Order.Interval.Set.IsoIoo
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.RetainedChart
+module
+
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
+public import Mathlib.Order.Interval.Set.IsoIoo
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.RetainedChart
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,15 +14,15 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E4 := EuclideanSpace ℝ (Fin 4)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev S3 := Metric.sphere (0 : E4) 1
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+abbrev StandardModel.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardModel.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev StandardModel.S2 := Metric.sphere (0 : StandardModel.E3) 1
+abbrev StandardModel.S3 := Metric.sphere (0 : StandardModel.E4) 1
+abbrev StandardModel.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
+private local instance : Fact (Module.finrank ℝ StandardModel.E3 = 2 + 1) := ⟨by simp⟩
+private local instance : Fact (Module.finrank ℝ StandardModel.E4 = 3 + 1) := ⟨by simp⟩
 
-variable (P : S3) (a : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2)
+variable (P : StandardModel.S3) (a : StandardModel.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ StandardModel.S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
   (h0 : D 0 = 0) (h1 : D 1 = 1)
   (J : SphereMappingTorusIsotopy) (hJtarget : J.target = sphereSelfAttachmentMonodromy a)
@@ -26,12 +30,12 @@ variable (P : S3) (a : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2)
 def sphereSelfAttachmentStandardHomeomorph :
     SphereSelfAttachment P a ≃ₜ sphereTwoTimesCircleLift.Carrier := by
   let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
-  let F : Diffeomorph IC ((𝓡 2).prod (𝓡 1)) (SphereSelfAttachment P a) SphereTwoTimesCircle ∞ :=
+  let F : Diffeomorph StandardModel.IC ((𝓡 2).prod (𝓡 1)) (SphereSelfAttachment P a) SphereTwoTimesCircle ∞ :=
     sphereSelfAttachmentDiffeomorphSphereTwoTimesCircle P a D hI h0 h1 J hJtarget
   exact F.toHomeomorph.trans sphereTwoTimesCircleModelCopy.equiv.toHomeomorph
 
 @[instance_reducible]
-def sphereSelfAttachmentStandardCharts : ChartedSpace E3 (SphereSelfAttachment P a) :=
+def sphereSelfAttachmentStandardCharts : ChartedSpace StandardModel.E3 (SphereSelfAttachment P a) :=
   DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace
     (sphereSelfAttachmentStandardHomeomorph P a D hI h0 h1 J hJtarget)
 
@@ -60,11 +64,11 @@ private theorem identity_change_model_isLocalDiffeomorph
     (f : DoubleCylinder.seamDomain → SphereSelfAttachment P a)
     (x : DoubleCylinder.seamDomain)
     (hf : let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
-      IsLocalDiffeomorphAt IC IC ∞ f x) :
+      IsLocalDiffeomorphAt StandardModel.IC StandardModel.IC ∞ f x) :
     let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget
-    IsLocalDiffeomorphAt IC (𝓡 3) ∞ f x := by
+    IsLocalDiffeomorphAt StandardModel.IC (𝓡 3) ∞ f x := by
   let _ := sphereSelfAttachmentChartedSpace P a D hI h0 h1 J hJtarget
-  let F : Diffeomorph IC ((𝓡 2).prod (𝓡 1)) (SphereSelfAttachment P a) SphereTwoTimesCircle ∞ :=
+  let F : Diffeomorph StandardModel.IC ((𝓡 2).prod (𝓡 1)) (SphereSelfAttachment P a) SphereTwoTimesCircle ∞ :=
     sphereSelfAttachmentDiffeomorphSphereTwoTimesCircle P a D hI h0 h1 J hJtarget
   have h1loc := hf.comp (K := (𝓡 2).prod (𝓡 1)) (P := SphereTwoTimesCircle) (F.isLocalDiffeomorph _)
   have h2loc := h1loc.comp (K := 𝓡 3) (P := sphereTwoTimesCircleLift.Carrier)
@@ -79,26 +83,26 @@ private theorem identity_change_model_isLocalDiffeomorph
   rwa [heq] at h3
 
 theorem sphereSelfAttachmentStandard_lowerCollar_isLocalDiffeomorphAt
-    (hlow : (D : ℝ → ℝ) =ᶠ[𝓝 0] (fun t => t / 15)) (z : S2) :
+    (hlow : (D : ℝ → ℝ) =ᶠ[𝓝 0] (fun t => t / 15)) (z : StandardModel.S2) :
     let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget
-    IsLocalDiffeomorphAt IC (𝓡 3) ∞ (sphereSelfAttachmentLowerCollar P a)
+    IsLocalDiffeomorphAt StandardModel.IC (𝓡 3) ∞ (sphereSelfAttachmentLowerCollar P a)
       (⟨(z, 0), mem_univ _, by norm_num⟩ : DoubleCylinder.seamDomain) :=
   identity_change_model_isLocalDiffeomorph P a D hI h0 h1 J hJtarget _ _
     (sphereSelfAttachmentLowerCollar_isLocalDiffeomorphAt P a D hI h0 h1 J hJtarget hlow z)
 
 theorem sphereSelfAttachmentStandard_upperCollar_isLocalDiffeomorphAt
-    (hJ : ContMDiff IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
-    (hJi : ContMDiff IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
-    (hupp : (D : ℝ → ℝ) =ᶠ[𝓝 1] (fun t => (16 / (2 - t) - 1) / 15)) (z : S2) :
+    (hJ : ContMDiff StandardModel.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
+    (hJi : ContMDiff StandardModel.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
+    (hupp : (D : ℝ → ℝ) =ᶠ[𝓝 1] (fun t => (16 / (2 - t) - 1) / 15)) (z : StandardModel.S2) :
     let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget
-    IsLocalDiffeomorphAt IC (𝓡 3) ∞ (sphereSelfAttachmentUpperCollar P a)
+    IsLocalDiffeomorphAt StandardModel.IC (𝓡 3) ∞ (sphereSelfAttachmentUpperCollar P a)
       (⟨(z, 0), mem_univ _, by norm_num⟩ : DoubleCylinder.seamDomain) :=
   identity_change_model_isLocalDiffeomorph P a D hI h0 h1 J hJtarget _ _
     (sphereSelfAttachmentUpperCollar_isLocalDiffeomorphAt P a D hI h0 h1 J hJtarget hJ hJi hupp z)
 
 theorem sphereSelfAttachmentStandard_core_isLocalDiffeomorph
-    (hJ : ContMDiff IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
-    (hJi : ContMDiff IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1)) :
+    (hJ : ContMDiff StandardModel.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
+    (hJi : ContMDiff StandardModel.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1)) :
     let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (sphereSelfAttachmentCoreMap P a D hI) := by
   let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget

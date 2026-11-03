@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Basic
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

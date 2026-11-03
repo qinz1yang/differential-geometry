@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Basic
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.InverseDistance
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Smoothness
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.MovingImplicit
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Basic
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.NormalCoordinates.InverseDistance
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Smoothness
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

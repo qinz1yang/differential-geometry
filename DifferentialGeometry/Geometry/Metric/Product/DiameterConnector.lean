@@ -1,11 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Curve.Reparametrization
-import DifferentialGeometry.Geometry.Curve.VelocityScaling
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Geometry.Metric.PathLength
-import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Metric.Completeness
+module
+
+public import DifferentialGeometry.Geometry.Curve.VelocityScaling
+public import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

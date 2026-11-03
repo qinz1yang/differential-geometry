@@ -1,8 +1,11 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
-import DifferentialGeometry.Geometry.Neck.SpatialLevelOverlap
-import DifferentialGeometry.Topology.Connected.LastIntersection
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.SegmentSide
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import DifferentialGeometry.Geometry.Neck.SpatialLevelOverlap
+public import DifferentialGeometry.Topology.Connected.LastIntersection
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.SegmentSide
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

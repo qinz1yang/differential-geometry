@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.Basis.Bilinear
-import Mathlib.Algebra.Module.BigOperators
+module
+
+public import Mathlib.LinearAlgebra.Basis.Bilinear
+public import Mathlib.Algebra.Module.BigOperators
+
+@[expose] public section
 
 open scoped BigOperators
 

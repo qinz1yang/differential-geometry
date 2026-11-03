@@ -1,8 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.HalfProductRatio
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovModelChange
-import DifferentialGeometry.Geometry.Curvature.SectionalRicciBound
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleDensity
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.HalfProductRatio
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovModelChange
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspAngleDensity
+
+@[expose] public section
 
 set_option autoImplicit false
 

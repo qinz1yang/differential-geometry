@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.MetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MeridianTop
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Length
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MeridianTop
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Length
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

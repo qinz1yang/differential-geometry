@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.LocalSecondVariation
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
-import DifferentialGeometry.Geometry.Comparison.Variation.SmoothEnergy
-import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
-import DifferentialGeometry.Geometry.Metric.SourceTangent
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.LocalSecondVariation
+public import DifferentialGeometry.Geometry.Metric.SourceTangent
+
+@[expose] public section
 
 set_option autoImplicit false
 

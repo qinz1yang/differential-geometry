@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.InwardField
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ManifoldLocalFlow
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.InwardField
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ManifoldLocalFlow
+
+@[expose] public section
 
 open Set Function Topology Manifold
 open scoped ContDiff

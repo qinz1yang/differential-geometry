@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBlockDerivativeBounds
-import DifferentialGeometry.Geometry.Fibration.BlockBudgetsApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBlockDerivativeBounds
+public import DifferentialGeometry.Geometry.Fibration.BlockBudgetsApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

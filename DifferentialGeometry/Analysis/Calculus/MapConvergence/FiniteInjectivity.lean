@@ -1,7 +1,11 @@
-import Mathlib.Tactic.NormNum
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbation
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
+module
+
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbation
+public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

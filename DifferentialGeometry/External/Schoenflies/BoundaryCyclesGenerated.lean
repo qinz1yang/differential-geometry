@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.BoundaryCycles
-import DifferentialGeometry.External.Schoenflies.CellulationInvariants
+module
+
+public import DifferentialGeometry.External.Schoenflies.BoundaryCycles
+public import DifferentialGeometry.External.Schoenflies.CellulationInvariants
+
+@[expose] public section
 
 /-!
 # Boundary cycles under the elementary cellulation operations

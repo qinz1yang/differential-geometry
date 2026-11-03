@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.PathConnected
-import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
+module
+
+public import Mathlib.Analysis.Convex.PathConnected
+public import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
+
+@[expose] public section
 
 open Set Topology
 

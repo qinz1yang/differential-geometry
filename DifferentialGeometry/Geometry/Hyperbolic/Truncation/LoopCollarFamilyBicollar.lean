@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.LoopCollarFamilyMain
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.LoopCollarFamilyMain
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

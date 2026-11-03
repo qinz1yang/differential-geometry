@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CutRawApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusBundleCut
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CutRawApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusBundleCut
+
+@[expose] public section
 
 set_option autoImplicit false
 

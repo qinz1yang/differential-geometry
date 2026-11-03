@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Buffers.NewmanStableBuffers
-import DifferentialGeometry.Topology.Engulfing.Local.Buffers.StaticProtectedSubcomplex
-import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerModel
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Local.Buffers.NewmanStableBuffers
+public import DifferentialGeometry.Topology.Engulfing.Local.Buffers.StaticProtectedSubcomplex
+public import DifferentialGeometry.Topology.Engulfing.Newman.Inner.NewmanInnerModel
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

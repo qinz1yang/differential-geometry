@@ -1,7 +1,48 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Analysis.InnerProductSpace.Completion
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component.PartitionOfUnityBridge
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation.TensorReprFromFrame
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component.PartitionOfUnityBridge
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation.TensorReprFromFrame
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.InnerProductSpace.Completion
+import all Mathlib.Analysis.Normed.Group.Completion
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Basic
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.ENNReal.Holder
+import all Mathlib.Basic.Finite.Prod
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.Fintype.Prod
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.MeasureTheory.Function.L2Space
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Separation.CompletelyRegular
+import all Mathlib.Topology.Separation.Regular
+import all Mathlib.Topology.UniformSpace.Uniformizable
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise
@@ -68,10 +109,19 @@ private lemma tensorInnerPointwise_chart_eq_component_sum
         (tensorChartBasisElement (E := E) r s Q.1 Q.2) =
       covChartMetricGram (I := I) (M := M) g r s α P Q y from by
     rw [covChartMetricGram_def, ← hb_def]]
-  rw [wrappedComponentProj_section_eq_tensorChartComponentRaw
-    (I := I) (M := M) g r s Sg α b P.1 P.2,
-    wrappedComponentProj_section_eq_tensorChartComponentRaw
-      (I := I) (M := M) g r s T α b Q.1 Q.2]
+  have hSg_raw :
+      wrappedComponentProj (I := I) (M := M) r s α b P.1 P.2
+          (Sg.toSection b) =
+        tensorChartComponentRaw (I := I) (M := M) g r s Sg α P.1 P.2 b := by
+    rw [wrappedComponentProj_apply, tensorChartComponentRaw_def]
+    rfl
+  have hT_raw :
+      wrappedComponentProj (I := I) (M := M) r s α b Q.1 Q.2
+          (T.toSection b) =
+        tensorChartComponentRaw (I := I) (M := M) g r s T α Q.1 Q.2 b := by
+    rw [wrappedComponentProj_apply, tensorChartComponentRaw_def]
+    rfl
+  rw [hSg_raw, hT_raw]
   rw [show tensorChartComponentRaw (I := I) (M := M) g r s Sg α P.1 P.2 b =
       tensorComponentEuclid (I := I) (M := M) g r s Sg α P y from by
     rw [tensorComponentEuclid_apply_of_mem (I := I) (M := M) g r s Sg α P hy,

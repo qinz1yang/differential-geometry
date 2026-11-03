@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryFacets
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryFacets
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplement
+
+@[expose] public section
 
 open Set
 

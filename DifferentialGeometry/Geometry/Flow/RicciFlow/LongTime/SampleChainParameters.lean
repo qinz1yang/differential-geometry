@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SuppliesNonempty
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SuppliesNonempty
+
+@[expose] public section
 
 set_option autoImplicit false
 

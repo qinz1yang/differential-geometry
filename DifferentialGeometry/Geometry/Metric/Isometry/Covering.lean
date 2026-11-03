@@ -1,7 +1,11 @@
-import Mathlib.Topology.Algebra.Group.Subgroup
-import Mathlib.Topology.Covering.Basic
-import Mathlib.Topology.MetricSpace.IsometricSMul
-import DifferentialGeometry.Geometry.Metric.Isometry.Topology
+module
+
+public import Mathlib.Topology.Algebra.Group.Subgroup
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Topology.MetricSpace.IsometricSMul
+public import DifferentialGeometry.Geometry.Metric.Isometry.Topology
+
+@[expose] public section
 
 namespace IsometryEquiv
 

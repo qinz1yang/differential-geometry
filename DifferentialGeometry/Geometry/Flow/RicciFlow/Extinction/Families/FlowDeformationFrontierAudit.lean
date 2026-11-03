@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlowReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampFrontierData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.FlowReduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.RampFrontierData
+
+@[expose] public section
 
 noncomputable section
 

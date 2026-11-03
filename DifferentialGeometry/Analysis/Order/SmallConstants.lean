@@ -1,8 +1,12 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Data.Finset.BooleanAlgebra
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Data.Finset.BooleanAlgebra
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 set_option autoImplicit false
 

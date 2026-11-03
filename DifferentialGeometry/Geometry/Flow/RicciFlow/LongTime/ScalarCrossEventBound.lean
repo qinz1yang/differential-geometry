@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarSameSlabBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedBallSurvival
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarSameSlabBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedBallSurvival
+
+@[expose] public section
 
 set_option autoImplicit false
 

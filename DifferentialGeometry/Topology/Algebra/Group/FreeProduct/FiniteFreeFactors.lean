@@ -1,7 +1,11 @@
-import Mathlib.GroupTheory.CoprodI
-import Mathlib.GroupTheory.Finiteness
-import Mathlib.SetTheory.Cardinal.Finite
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreeFactor
+module
+
+public import Mathlib.GroupTheory.CoprodI
+public import Mathlib.GroupTheory.Finiteness
+public import Mathlib.SetTheory.Cardinal.Finite
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreeFactor
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

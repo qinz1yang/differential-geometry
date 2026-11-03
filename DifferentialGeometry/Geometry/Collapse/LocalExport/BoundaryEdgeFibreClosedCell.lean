@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesFromEdgeAndSlimCharts
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

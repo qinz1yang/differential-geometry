@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Punctures.PuncturedFilling
-import DifferentialGeometry.Topology.Manifold.GeneralPosition.HigherPushOff
+module
+
+public import DifferentialGeometry.Topology.Homology.Punctures.PuncturedFilling
+public import DifferentialGeometry.Topology.Manifold.GeneralPosition.HigherPushOff
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

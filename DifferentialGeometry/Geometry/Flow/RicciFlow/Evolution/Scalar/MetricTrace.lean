@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Geometry.Operator.MetricTraceTimeDerivative
-import DifferentialGeometry.Analysis.Calculus.DifferentialInequalities
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+public import DifferentialGeometry.Geometry.Operator.MetricTraceTimeDerivative
+public import DifferentialGeometry.Analysis.Calculus.DifferentialInequalities
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

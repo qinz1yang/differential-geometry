@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientLipschitz
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientLipschitz
+
+@[expose] public section
 
 noncomputable section
 

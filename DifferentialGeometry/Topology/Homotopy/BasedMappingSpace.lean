@@ -1,6 +1,10 @@
-import Mathlib.Topology.Homotopy.Contractible
-import Mathlib.Topology.Homotopy.HomotopyGroup
-import Mathlib.Topology.Instances.AddCircle.Real
+module
+
+public import Mathlib.Topology.Homotopy.Contractible
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Instances.AddCircle.Real
+
+@[expose] public section
 
 noncomputable section
 

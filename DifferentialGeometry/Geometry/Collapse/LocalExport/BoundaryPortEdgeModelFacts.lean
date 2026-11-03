@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTransport
-import DifferentialGeometry.Geometry.Fibration.StagePlaneFullMarker
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTransport
+public import DifferentialGeometry.Geometry.Fibration.StagePlaneFullMarker
+
+@[expose] public section
 
 set_option autoImplicit false
 

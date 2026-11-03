@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Normed.Group.AddCircle
-import Mathlib.Topology.Instances.AddCircle.Real
-import DifferentialGeometry.Topology.Compactness.Nonvanishing
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Normed.Group.AddCircle
+public import Mathlib.Topology.Instances.AddCircle.Real
+public import DifferentialGeometry.Topology.Compactness.Nonvanishing
+
+@[expose] public section
 
 set_option autoImplicit false
 

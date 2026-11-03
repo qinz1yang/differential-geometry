@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedFamilyParabolicSeeds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionMonotonicity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlicePinching
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedFamilyParabolicSeeds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlicePinching
+
+@[expose] public section
 
 set_option autoImplicit false
 

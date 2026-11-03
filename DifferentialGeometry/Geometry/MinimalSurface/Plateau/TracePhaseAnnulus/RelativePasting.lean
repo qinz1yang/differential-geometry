@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.RadialProfile
-import DifferentialGeometry.Topology.LoopSpace.RelativePhaseWidth
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.RadialProfile
+public import DifferentialGeometry.Topology.LoopSpace.RelativePhaseWidth
+
+@[expose] public section
 
 noncomputable section
 open Set Metric

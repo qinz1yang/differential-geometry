@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFaceSaturation
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFaceSaturation
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
+
+@[expose] public section
 
 set_option autoImplicit false
 

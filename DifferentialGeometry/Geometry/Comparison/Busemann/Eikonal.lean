@@ -1,8 +1,11 @@
-import Mathlib.Topology.Separation.Connected
-import DifferentialGeometry.Geometry.Comparison.Busemann.Asymptotic
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
+module
+
+public import Mathlib.Topology.Separation.Connected
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Asymptotic
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

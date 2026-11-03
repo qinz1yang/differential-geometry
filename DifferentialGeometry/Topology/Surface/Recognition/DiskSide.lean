@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Topology.Connected.Basic
-import DifferentialGeometry.Topology.Attachment.Defs
+module
+
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Topology.Connected.Basic
+public import DifferentialGeometry.Topology.Attachment.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

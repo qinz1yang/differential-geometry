@@ -1,5 +1,9 @@
-import Mathlib.Topology.EMetricSpace.Defs
-import Mathlib.Order.Filter.Basic
+module
+
+public import Mathlib.Topology.EMetricSpace.Defs
+public import Mathlib.Order.Filter.Basic
+
+@[expose] public section
 
 section
 

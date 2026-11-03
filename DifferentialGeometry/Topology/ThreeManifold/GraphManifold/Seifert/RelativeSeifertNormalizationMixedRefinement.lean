@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativePiece
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationLedger
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativePiece
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationLedger
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
+
+@[expose] public section
 
 noncomputable section
 open Set Function
@@ -29,7 +31,7 @@ def pieceOfCertificateData (S : EmbeddedCutSystem W k) (j : Fin S.count)
     apply Subtype.ext
     refine (TorusPresentation.pieceCollar_apply S.toTorusPresentation j (S.port j l) hp).trans ?_
     rw [S.sideCollar_eq, S.sideOf_port, S.sideCollar_apply, hcol l p hp]
-    rfl
+    exact (S.pieceDiffeomorph_apply j _).symm
 
 def nativeHyperbolicGeometry (S : EmbeddedCutSystem W k) (j : Fin S.count)
     {C : CompactCarrier.{u}}

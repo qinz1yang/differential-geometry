@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionExtraction
-import DifferentialGeometry.Geometry.Metric.Approximation.OriginalOrientedProduct
-import DifferentialGeometry.Geometry.Metric.Approximation.ScalarPrescribedCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.GrowingRegionExtraction
+public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalOrientedProduct
+public import DifferentialGeometry.Geometry.Metric.Approximation.ScalarPrescribedCoordinates
+
+@[expose] public section
 
 open Set Filter Metric
 open scoped Topology

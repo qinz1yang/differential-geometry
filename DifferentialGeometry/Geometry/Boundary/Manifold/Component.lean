@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
+
+@[expose] public section
 
 open Set Function Topology
 open scoped Manifold ContDiff

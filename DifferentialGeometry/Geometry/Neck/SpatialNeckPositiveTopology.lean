@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.PositiveSoulDiffeomorph
-import DifferentialGeometry.Geometry.Neck.SpatialNeckTopology
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.PositiveSoulDiffeomorph
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckTopology
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N] [T2Space (TangentBundle I N)] [SigmaCompactSpace N]
   [ConnectedSpace N] [NoncompactSpace N]
 
-private local instance spatialPositiveC1 : IsManifold I 1 N :=
+local instance spatialPositiveC1 : IsManifold I 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 namespace SpatialNeckWitness

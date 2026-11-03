@@ -1,7 +1,11 @@
-import Mathlib.Topology.ContinuousMap.Basic
-import DifferentialGeometry.Topology.Attachment.AdjunctionHomeomorph
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FactorBallImage
-import DifferentialGeometry.Topology.Quotient.Closed
+module
+
+public import Mathlib.Topology.ContinuousMap.Basic
+public import DifferentialGeometry.Topology.Attachment.AdjunctionHomeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FactorBallImage
+public import DifferentialGeometry.Topology.Quotient.Closed
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +16,7 @@ namespace DifferentialGeometry.Topology.ConnectedSumQuotient
 
 universe u v
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev PuncturedQuotient.E3 := EuclideanSpace ℝ (Fin 3)
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3}
   {N : ConnectedClosedOrientedManifold.{v} 3}
@@ -107,38 +111,38 @@ private theorem exists_restricted_sum_quotientMap
 private theorem exists_orientedBallChart_sum_family_with_complement_quotient {ι κ : Type*}
     (e : ι → OrientedBallChart M.toClosedOrientedManifold)
     (f : κ → OrientedBallChart N.toClosedOrientedManifold)
-    (hec : ∀ i x, x ∈ closedBall (0 : E3) 2 →
-      (e i).chart x ∉ c.chart '' closedBall (0 : E3) 1)
-    (hfd : ∀ i x, x ∈ closedBall (0 : E3) 2 →
-      (f i).chart x ∉ d.chart '' closedBall (0 : E3) 1)
-    (he : Pairwise fun i j => Disjoint ((e i).chart '' closedBall (0 : E3) 2)
-      ((e j).chart '' closedBall (0 : E3) 2))
-    (hf : Pairwise fun i j => Disjoint ((f i).chart '' closedBall (0 : E3) 2)
-      ((f j).chart '' closedBall (0 : E3) 2)) :
+    (hec : ∀ i x, x ∈ closedBall (0 : PuncturedQuotient.E3) 2 →
+      (e i).chart x ∉ c.chart '' closedBall (0 : PuncturedQuotient.E3) 1)
+    (hfd : ∀ i x, x ∈ closedBall (0 : PuncturedQuotient.E3) 2 →
+      (f i).chart x ∉ d.chart '' closedBall (0 : PuncturedQuotient.E3) 1)
+    (he : Pairwise fun i j => Disjoint ((e i).chart '' closedBall (0 : PuncturedQuotient.E3) 2)
+      ((e j).chart '' closedBall (0 : PuncturedQuotient.E3) 2))
+    (hf : Pairwise fun i j => Disjoint ((f i).chart '' closedBall (0 : PuncturedQuotient.E3) 2)
+      ((f j).chart '' closedBall (0 : PuncturedQuotient.E3) 2)) :
     ∃ b : ι ⊕ κ → OrientedBallChart
         (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.toClosedOrientedManifold,
-      (∀ i x, x ∈ closedBall (0 : E3) 2 →
-        ∃ hx : (e i).chart x ∉ c.chart '' ball (0 : E3) 1,
+      (∀ i x, x ∈ closedBall (0 : PuncturedQuotient.E3) 2 →
+        ∃ hx : (e i).chart x ∉ c.chart '' ball (0 : PuncturedQuotient.E3) 1,
           (b (Sum.inl i)).chart x = inl c.toBallChart d.toBallChart a.1.toHomeomorph
             ⟨(e i).chart x, hx⟩) ∧
-      (∀ i x, x ∈ closedBall (0 : E3) 2 →
-        ∃ hx : (f i).chart x ∉ d.chart '' ball (0 : E3) 1,
+      (∀ i x, x ∈ closedBall (0 : PuncturedQuotient.E3) 2 →
+        ∃ hx : (f i).chart x ∉ d.chart '' ball (0 : PuncturedQuotient.E3) 1,
           (b (Sum.inr i)).chart x = inr c.toBallChart d.toBallChart a.1.toHomeomorph
             ⟨(f i).chart x, hx⟩) ∧
-      (Pairwise fun i j => Disjoint ((b i).chart '' closedBall (0 : E3) 2)
-        ((b j).chart '' closedBall (0 : E3) 2)) ∧
-      (∀ (S : Set E3), S ⊆ closedBall (0 : E3) 2 →
+      (Pairwise fun i j => Disjoint ((b i).chart '' closedBall (0 : PuncturedQuotient.E3) 2)
+        ((b j).chart '' closedBall (0 : PuncturedQuotient.E3) 2)) ∧
+      (∀ (S : Set PuncturedQuotient.E3), S ⊆ closedBall (0 : PuncturedQuotient.E3) 2 →
         (inl c.toBallChart d.toBallChart a.1.toHomeomorph) ⁻¹'
             (⋃ i, (b i).chart '' S) =
           {x : c.Punctured | x.val ∈ ⋃ i, (e i).chart '' S}) ∧
-      (∀ (S : Set E3), S ⊆ closedBall (0 : E3) 2 →
+      (∀ (S : Set PuncturedQuotient.E3), S ⊆ closedBall (0 : PuncturedQuotient.E3) 2 →
         (inr c.toBallChart d.toBallChart a.1.toHomeomorph) ⁻¹'
             (⋃ i, (b i).chart '' S) =
           {x : d.Punctured | x.val ∈ ⋃ i, (f i).chart '' S}) ∧
-      ∃ F : C(({x : c.Punctured | x.val ∉ ⋃ i, (e i).chart '' ball (0 : E3) 1} ⊕
-          {x : d.Punctured | x.val ∉ ⋃ i, (f i).chart '' ball (0 : E3) 1}),
+      ∃ F : C(({x : c.Punctured | x.val ∉ ⋃ i, (e i).chart '' ball (0 : PuncturedQuotient.E3) 1} ⊕
+          {x : d.Punctured | x.val ∉ ⋃ i, (f i).chart '' ball (0 : PuncturedQuotient.E3) 1}),
           {x : ConnectedSumQuotient c.toBallChart d.toBallChart a.1.toHomeomorph |
-            x ∉ ⋃ i, (b i).chart '' ball (0 : E3) 1}),
+            x ∉ ⋃ i, (b i).chart '' ball (0 : PuncturedQuotient.E3) 1}),
         (∀ x, (F (Sum.inl x)).val = inl c.toBallChart d.toBallChart a.1.toHomeomorph x.val) ∧
         (∀ y, (F (Sum.inr y)).val = inr c.toBallChart d.toBallChart a.1.toHomeomorph y.val) ∧
         (∀ x y, F (Sum.inl x) = F (Sum.inl y) ↔ x = y) ∧
@@ -148,13 +152,13 @@ private theorem exists_orientedBallChart_sum_family_with_complement_quotient {ι
         _root_.Topology.IsQuotientMap F := by
   obtain ⟨b, hbL, hbR, hbdisj, hL, hR⟩ :=
     exists_orientedBallChart_sum_family_preimage c d a e f hec hfd he hf
-  have hball : ball (0 : E3) 1 ⊆ closedBall (0 : E3) 2 :=
+  have hball : ball (0 : PuncturedQuotient.E3) 1 ⊆ closedBall (0 : PuncturedQuotient.E3) 2 :=
     ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num))
   obtain ⟨F, hFL, hFR, hquot⟩ := exists_restricted_sum_quotientMap c d a
-    (⋃ i, (e i).chart '' ball (0 : E3) 1) (⋃ i, (f i).chart '' ball (0 : E3) 1)
+    (⋃ i, (e i).chart '' ball (0 : PuncturedQuotient.E3) 1) (⋃ i, (f i).chart '' ball (0 : PuncturedQuotient.E3) 1)
     (isOpen_iUnion fun i => (e i).toBallChart.isOpen_chart_image_ball)
     (isOpen_iUnion fun i => (f i).toBallChart.isOpen_chart_image_ball)
-    (⋃ i, (b i).chart '' ball (0 : E3) 1)
+    (⋃ i, (b i).chart '' ball (0 : PuncturedQuotient.E3) 1)
     (isOpen_iUnion fun i => (b i).toBallChart.isOpen_chart_image_ball)
     (hL _ hball) (hR _ hball)
   refine ⟨b, hbL, hbR, hbdisj, hL, hR, F, hFL, hFR, ?_, ?_, ?_, hquot⟩
@@ -188,64 +192,64 @@ private theorem exists_orientedBallChart_sum_family_with_complement_quotient {ι
 theorem exists_orientedBallChart_sum_family_complement_homeomorph {ι κ : Type*}
     (e : ι → OrientedBallChart M.toClosedOrientedManifold)
     (f : κ → OrientedBallChart N.toClosedOrientedManifold)
-    (hec : ∀ i x, x ∈ closedBall (0 : E3) 2 →
-      (e i).chart x ∉ c.chart '' closedBall (0 : E3) 1)
-    (hfd : ∀ i x, x ∈ closedBall (0 : E3) 2 →
-      (f i).chart x ∉ d.chart '' closedBall (0 : E3) 1)
-    (he : Pairwise fun i j => Disjoint ((e i).chart '' closedBall (0 : E3) 2)
-      ((e j).chart '' closedBall (0 : E3) 2))
-    (hf : Pairwise fun i j => Disjoint ((f i).chart '' closedBall (0 : E3) 2)
-      ((f j).chart '' closedBall (0 : E3) 2)) :
+    (hec : ∀ i x, x ∈ closedBall (0 : PuncturedQuotient.E3) 2 →
+      (e i).chart x ∉ c.chart '' closedBall (0 : PuncturedQuotient.E3) 1)
+    (hfd : ∀ i x, x ∈ closedBall (0 : PuncturedQuotient.E3) 2 →
+      (f i).chart x ∉ d.chart '' closedBall (0 : PuncturedQuotient.E3) 1)
+    (he : Pairwise fun i j => Disjoint ((e i).chart '' closedBall (0 : PuncturedQuotient.E3) 2)
+      ((e j).chart '' closedBall (0 : PuncturedQuotient.E3) 2))
+    (hf : Pairwise fun i j => Disjoint ((f i).chart '' closedBall (0 : PuncturedQuotient.E3) 2)
+      ((f j).chart '' closedBall (0 : PuncturedQuotient.E3) 2)) :
     ∃ b : ι ⊕ κ → OrientedBallChart
         (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.toClosedOrientedManifold,
-      (∀ i x, x ∈ closedBall (0 : E3) 2 →
-        ∃ hx : (e i).chart x ∉ c.chart '' ball (0 : E3) 1,
+      (∀ i x, x ∈ closedBall (0 : PuncturedQuotient.E3) 2 →
+        ∃ hx : (e i).chart x ∉ c.chart '' ball (0 : PuncturedQuotient.E3) 1,
           (b (Sum.inl i)).chart x = inl c.toBallChart d.toBallChart a.1.toHomeomorph
             ⟨(e i).chart x, hx⟩) ∧
-      (∀ i x, x ∈ closedBall (0 : E3) 2 →
-        ∃ hx : (f i).chart x ∉ d.chart '' ball (0 : E3) 1,
+      (∀ i x, x ∈ closedBall (0 : PuncturedQuotient.E3) 2 →
+        ∃ hx : (f i).chart x ∉ d.chart '' ball (0 : PuncturedQuotient.E3) 1,
           (b (Sum.inr i)).chart x = inr c.toBallChart d.toBallChart a.1.toHomeomorph
             ⟨(f i).chart x, hx⟩) ∧
-      (Pairwise fun i j => Disjoint ((b i).chart '' closedBall (0 : E3) 2)
-        ((b j).chart '' closedBall (0 : E3) 2)) ∧
-      (∀ (S : Set E3), S ⊆ closedBall (0 : E3) 2 →
+      (Pairwise fun i j => Disjoint ((b i).chart '' closedBall (0 : PuncturedQuotient.E3) 2)
+        ((b j).chart '' closedBall (0 : PuncturedQuotient.E3) 2)) ∧
+      (∀ (S : Set PuncturedQuotient.E3), S ⊆ closedBall (0 : PuncturedQuotient.E3) 2 →
         (inl c.toBallChart d.toBallChart a.1.toHomeomorph) ⁻¹'
             (⋃ i, (b i).chart '' S) =
           {x : c.Punctured | x.val ∈ ⋃ i, (e i).chart '' S}) ∧
-      (∀ (S : Set E3), S ⊆ closedBall (0 : E3) 2 →
+      (∀ (S : Set PuncturedQuotient.E3), S ⊆ closedBall (0 : PuncturedQuotient.E3) 2 →
         (inr c.toBallChart d.toBallChart a.1.toHomeomorph) ⁻¹'
             (⋃ i, (b i).chart '' S) =
           {x : d.Punctured | x.val ∈ ⋃ i, (f i).chart '' S}) ∧
-      ∃ (l : C(sphere (0 : E3) 1,
-          {x : c.Punctured | x.val ∉ ⋃ i, (e i).chart '' ball (0 : E3) 1}))
-        (r : C(sphere (0 : E3) 1,
-          {x : d.Punctured | x.val ∉ ⋃ i, (f i).chart '' ball (0 : E3) 1})),
+      ∃ (l : C(sphere (0 : PuncturedQuotient.E3) 1,
+          {x : c.Punctured | x.val ∉ ⋃ i, (e i).chart '' ball (0 : PuncturedQuotient.E3) 1}))
+        (r : C(sphere (0 : PuncturedQuotient.E3) 1,
+          {x : d.Punctured | x.val ∉ ⋃ i, (f i).chart '' ball (0 : PuncturedQuotient.E3) 1})),
         (∀ z, (l z).val = c.boundaryMap z) ∧
         (∀ z, (r z).val = d.boundaryMap z) ∧
         ∃ H : AdjunctionSpace l (r ∘ a.1) ≃ₜ
             {x : ConnectedSumQuotient c.toBallChart d.toBallChart a.1.toHomeomorph |
-              x ∉ ⋃ i, (b i).chart '' ball (0 : E3) 1},
+              x ∉ ⋃ i, (b i).chart '' ball (0 : PuncturedQuotient.E3) 1},
           (∀ x, (H (adjunctionCell l (r ∘ a.1) x)).val =
             inl c.toBallChart d.toBallChart a.1.toHomeomorph x.val) ∧
           (∀ y, (H (adjunctionLower (i := l) (r ∘ a.1) y)).val =
             inr c.toBallChart d.toBallChart a.1.toHomeomorph y.val) := by
   obtain ⟨b, hbL, hbR, hbdisj, hL, hR, F, hFL, hFR, hLL, hRR, hLR, hquot⟩ :=
     exists_orientedBallChart_sum_family_with_complement_quotient c d a e f hec hfd he hf
-  let L := {x : c.Punctured | x.val ∉ ⋃ i, (e i).chart '' ball (0 : E3) 1}
-  let R := {x : d.Punctured | x.val ∉ ⋃ i, (f i).chart '' ball (0 : E3) 1}
-  have hball : ball (0 : E3) 1 ⊆ closedBall (0 : E3) 2 :=
+  let L := {x : c.Punctured | x.val ∉ ⋃ i, (e i).chart '' ball (0 : PuncturedQuotient.E3) 1}
+  let R := {x : d.Punctured | x.val ∉ ⋃ i, (f i).chart '' ball (0 : PuncturedQuotient.E3) 1}
+  have hball : ball (0 : PuncturedQuotient.E3) 1 ⊆ closedBall (0 : PuncturedQuotient.E3) 2 :=
     ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num))
-  have hl (z : sphere (0 : E3) 1) : c.boundaryMap z ∈ L := by
+  have hl (z : sphere (0 : PuncturedQuotient.E3) 1) : c.boundaryMap z ∈ L := by
     intro hz
     obtain ⟨i, x, hx, hxeq⟩ := mem_iUnion.mp hz
     exact hec i x (hball hx) ⟨z, sphere_subset_closedBall z.property, hxeq.symm⟩
-  have hr (z : sphere (0 : E3) 1) : d.boundaryMap z ∈ R := by
+  have hr (z : sphere (0 : PuncturedQuotient.E3) 1) : d.boundaryMap z ∈ R := by
     intro hz
     obtain ⟨i, x, hx, hxeq⟩ := mem_iUnion.mp hz
     exact hfd i x (hball hx) ⟨z, sphere_subset_closedBall z.property, hxeq.symm⟩
-  let l : C(sphere (0 : E3) 1, L) :=
+  let l : C(sphere (0 : PuncturedQuotient.E3) 1, L) :=
     ⟨fun z => ⟨c.boundaryMap z, hl z⟩, c.continuous_boundaryMap.subtype_mk hl⟩
-  let r : C(sphere (0 : E3) 1, R) :=
+  let r : C(sphere (0 : PuncturedQuotient.E3) 1, R) :=
     ⟨fun z => ⟨d.boundaryMap z, hr z⟩, d.continuous_boundaryMap.subtype_mk hr⟩
   have hcross (x : L) (y : R) : F (Sum.inl x) = F (Sum.inr y) ↔
       ∃ z, l z = x ∧ (r ∘ a.1) z = y := by

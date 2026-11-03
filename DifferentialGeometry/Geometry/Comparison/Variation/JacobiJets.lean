@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.TimeDerivative
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
-import DifferentialGeometry.Geometry.Connection.AlongCurveHom
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
+
+@[expose] public section
 
 noncomputable section
 

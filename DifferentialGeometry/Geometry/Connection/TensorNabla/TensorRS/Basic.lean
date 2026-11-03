@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Basic
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Basic
+
+@[expose] public section
 
 noncomputable section
 

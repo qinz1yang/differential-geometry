@@ -1,13 +1,18 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open scoped ContDiff
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private def handleProfileRadial (s : ℝ) : ℝ := Real.smoothTransition (8 * (5 / 4 - s))
+def handleProfileRadial (s : ℝ) : ℝ := Real.smoothTransition (8 * (5 / 4 - s))
 
-private def handleProfileTime (t : ℝ) : ℝ :=
+def handleProfileTime (t : ℝ) : ℝ :=
   Real.smoothTransition (16 * (t + 3 / 16)) * Real.smoothTransition (16 * (19 / 16 - t))
 
 private theorem handleProfileRadial_small {s : ℝ} (hs : s ≤ 9 / 8) :

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopShellRound
-import DifferentialGeometry.Analysis.Calculus.Derivative.Radial
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopShellRound
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Radial
+
+@[expose] public section
 
 set_option autoImplicit false
 

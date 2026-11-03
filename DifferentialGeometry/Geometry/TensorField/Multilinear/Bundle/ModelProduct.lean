@@ -1,8 +1,12 @@
 /-
 Authors: Jack McCarthy
 -/
-import Mathlib.Analysis.Calculus.FDeriv.Bilinear
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.TensorProduct
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Bilinear
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.TensorProduct
+
+@[expose] public section
 
 noncomputable section
 

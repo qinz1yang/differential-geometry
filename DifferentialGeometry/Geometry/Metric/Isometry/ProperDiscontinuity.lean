@@ -1,7 +1,11 @@
-import Mathlib.Topology.Algebra.OpenSubgroup
-import DifferentialGeometry.Geometry.Metric.Isometry.Compactness
-import DifferentialGeometry.Topology.Covering.Quotient
-import DifferentialGeometry.Topology.GroupAction.Displacement
+module
+
+public import Mathlib.Topology.Algebra.OpenSubgroup
+public import DifferentialGeometry.Geometry.Metric.Isometry.Compactness
+public import DifferentialGeometry.Topology.Covering.Quotient
+public import DifferentialGeometry.Topology.GroupAction.Displacement
+
+@[expose] public section
 
 namespace IsometryEquiv
 

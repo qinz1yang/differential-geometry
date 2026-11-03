@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Normed.Affine.MazurUlam
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Geometry.Group.WordMetric
-import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
-import Mathlib.Topology.Algebra.Group.Units
-import Mathlib.Topology.UniformSpace.Ascoli
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.Margulis
+module
+
+public import Mathlib.Analysis.Normed.Affine.MazurUlam
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Geometry.Group.WordMetric
+public import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
+public import Mathlib.Topology.Algebra.Group.Units
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Lattices.Margulis
+
+@[expose] public section
 
 set_option autoImplicit false
 

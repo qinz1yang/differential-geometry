@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CuspBoundary
-import DifferentialGeometry.Geometry.Hyperbolic.ThinBoundaryDensity
-import DifferentialGeometry.Geometry.Collapse.CuspNaturality
-import DifferentialGeometry.Geometry.Metric.Quotient
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.ThinBoundaryDensity
+public import DifferentialGeometry.Geometry.Collapse.CuspNaturality
+
+@[expose] public section
 
 set_option autoImplicit false
 

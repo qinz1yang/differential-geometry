@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSmoothManifold
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSmoothManifold
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -6,8 +10,8 @@ open Set Function TopologicalSpace Manifold IsManifold
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev SmoothE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev SmoothIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev FiniteCapNeighborhoodSmooth.SmoothE3 := EuclideanSpace ℝ (Fin 3)
+abbrev FiniteCapNeighborhoodSmooth.SmoothIC := (𝓡 2).prod 𝓘(ℝ)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
@@ -16,28 +20,28 @@ variable (hdim : Module.finrank ℝ E = 3) (hL : 0 < L) (hδ : ∀ i, 0 < precis
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph SmoothIC I ∞ (f i)) (b : ι × Bool)
+variable (hs : ∀ i, IsLocalDiffeomorph FiniteCapNeighborhoodSmooth.SmoothIC I ∞ (f i)) (b : ι × Bool)
 local notation "NeighborhoodQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 
 def finiteCapNeighborhoodOpens : Opens NeighborhoodQ :=
   ⟨finiteCapNeighborhood hL hδ f (fun i => (hf i).injective) hdisj b,
     isOpen_finiteCapNeighborhood hL hδ f hf hdisj b⟩
 
-def finiteCapRadialBall : Opens SmoothE3 :=
+def finiteCapRadialBall : Opens FiniteCapNeighborhoodSmooth.SmoothE3 :=
   ⟨{x | ‖x‖ < L + cuttingCollarWidth (precision b.1)}, isOpen_lt continuous_norm continuous_const⟩
 
 def finiteCapNeighborhoodDiffeomorph :
-    let : ChartedSpace SmoothE3 NeighborhoodQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace FiniteCapNeighborhoodSmooth.SmoothE3 NeighborhoodQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     Diffeomorph (𝓡 3) (𝓡 3) (finiteCapNeighborhoodOpens hL hδ f hf hdisj b)
       (finiteCapRadialBall (L := L) (precision := precision) b) ∞ := by
-  let : ChartedSpace SmoothE3 NeighborhoodQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace FiniteCapNeighborhoodSmooth.SmoothE3 NeighborhoodQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ NeighborhoodQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
   let U := finiteCapNeighborhoodOpens hL hδ f hf hdisj b
   let V := finiteCapRadialBall (L := L) (precision := precision) b
   let e : U ≃ₜ V := finiteCapNeighborhoodHomeomorph hL hδ f hf hdisj b
   let c := finiteCapOpenChart hL hδ f hf hdisj b
   have hc : c ∈ maximalAtlas (𝓡 3) ∞ NeighborhoodQ :=
-    StructureGroupoid.subset_maximalAtlas _ (show c ∈ @ChartedSpace.atlas SmoothE3 _ NeighborhoodQ _ (finiteCapChartedSpace I hdim hL hδ f hf hdisj) from Or.inr ⟨b, rfl⟩)
+    StructureGroupoid.subset_maximalAtlas _ (show c ∈ @ChartedSpace.atlas FiniteCapNeighborhoodSmooth.SmoothE3 _ NeighborhoodQ _ (finiteCapChartedSpace I hdim hL hδ f hf hdisj) from Or.inr ⟨b, rfl⟩)
   have hsource (p : U) : p.val ∈ c.source := by
     rw [finiteCapOpenChart_source]
     exact p.property
@@ -71,7 +75,7 @@ theorem finiteCapNeighborhoodDiffeomorph_apply (p : finiteCapNeighborhoodOpens h
 
 theorem finiteCapNeighborhoodDiffeomorph_symm_apply
     (x : finiteCapRadialBall (L := L) (precision := precision) b) :
-    let : ChartedSpace SmoothE3 NeighborhoodQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace FiniteCapNeighborhoodSmooth.SmoothE3 NeighborhoodQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     (finiteCapNeighborhoodDiffeomorph I hdim hL hδ f hf hdisj hs b).symm x =
       (finiteCapNeighborhoodHomeomorph hL hδ f hf hdisj b).symm x := rfl
 end DifferentialGeometry.Topology.ThreeManifold.Surgery

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
-import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
-import DifferentialGeometry.Analysis.InnerProductSpace.BilinearForm.Nullspace
-import DifferentialGeometry.Geometry.TensorField.Functoriality.Pullback
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
+public import DifferentialGeometry.Analysis.InnerProductSpace.BilinearForm.Nullspace
+public import DifferentialGeometry.Geometry.TensorField.Functoriality.Pullback
+
+@[expose] public section
 
 set_option autoImplicit false
 

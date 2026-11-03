@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Homotopy.SphereNaturality
-import DifferentialGeometry.Topology.LoopSpace.Family
-import DifferentialGeometry.Topology.LoopSpace.FiberNaturality
-import DifferentialGeometry.Topology.LoopSpace.HigherConnectivity
+module
+
+public import DifferentialGeometry.Topology.Homotopy.SphereNaturality
+public import DifferentialGeometry.Topology.LoopSpace.Family
+public import DifferentialGeometry.Topology.LoopSpace.FiberNaturality
+public import DifferentialGeometry.Topology.LoopSpace.HigherConnectivity
+
+@[expose] public section
 
 noncomputable section
 

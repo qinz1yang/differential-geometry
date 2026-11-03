@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.MeridianPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.MeridianSlideInvariants
-import DifferentialGeometry.Topology.PiecewiseLinear.NullMeridianEmptyBigon
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianPosition
+public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianSlideInvariants
+public import DifferentialGeometry.Topology.PiecewiseLinear.NullMeridianEmptyBigon
+
+@[expose] public section
 
 open Set
 

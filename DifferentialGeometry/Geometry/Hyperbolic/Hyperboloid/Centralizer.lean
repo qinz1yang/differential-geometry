@@ -1,12 +1,14 @@
-import Mathlib.GroupTheory.Torsion
-import Mathlib.Topology.Covering.Quotient
-import Mathlib.Topology.UniformSpace.Ascoli
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryOrbit
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Geodesic
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
-import DifferentialGeometry.Geometry.Metric.Isometry.ProperDiscontinuity
-import DifferentialGeometry.Topology.GroupAction.CompactLifting
-import DifferentialGeometry.Geometry.Hyperbolic.Isometry.Axis
+module
+
+public import Mathlib.GroupTheory.Torsion
+public import Mathlib.Topology.Covering.Quotient
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryOrbit
+public import DifferentialGeometry.Geometry.Metric.Isometry.ProperDiscontinuity
+public import DifferentialGeometry.Topology.GroupAction.CompactLifting
+public import DifferentialGeometry.Geometry.Hyperbolic.Isometry.Axis
+
+@[expose] public section
 
 noncomputable section
 

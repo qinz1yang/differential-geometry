@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.ChristoffelDecomp
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivativeAgreement
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TrivializationDerivative
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.ChristoffelDecomp
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivativeAgreement
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TrivializationDerivative
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection
 

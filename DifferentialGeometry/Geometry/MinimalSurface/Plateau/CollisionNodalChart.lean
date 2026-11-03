@@ -1,22 +1,12 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LogKernel
-import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularity
-import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityChart
-import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportParametric
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.LinearChangeOfVariables
-import DifferentialGeometry.Geometry.HarmonicMap.ChartTension
-import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
-import DifferentialGeometry.Geometry.Metric.CompactSourceCurves
-import DifferentialGeometry.Geometry.Metric.SourceTangent
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalMetric
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.FirstVariation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.ConductivityStream
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.RegularizedMetric
-import DifferentialGeometry.Topology.LoopSpace.ManifoldComponent
-import DifferentialGeometry.Topology.LoopSpace.UniformSmoothing
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
-import DifferentialGeometry.Geometry.Connection.Christoffel
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityChart
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalMetric
+public import DifferentialGeometry.Geometry.Connection.Christoffel
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskConormal
+
+@[expose] public section
 
 set_option autoImplicit false
 

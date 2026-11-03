@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import DifferentialGeometry.Geometry.Metric.Comparison.ActionCoercivity
-import DifferentialGeometry.Geometry.Metric.CurveEnergy
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import DifferentialGeometry.Geometry.Metric.Comparison.ActionCoercivity
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy
+
+@[expose] public section
 
 set_option autoImplicit false
 

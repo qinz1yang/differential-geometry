@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Hs.HeatSemigroup.Basic
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Hs.HeatSemigroup.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

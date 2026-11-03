@@ -1,9 +1,13 @@
-import Mathlib.Topology.VectorBundle.FiniteDimensional
-import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
-import DifferentialGeometry.Geometry.Metric.BundleHom
-import DifferentialGeometry.Geometry.Metric.BundlePullbackSmooth
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Dual
-import DifferentialGeometry.Geometry.TensorField.Multilinear.BundleCurry
+module
+
+public import Mathlib.Topology.VectorBundle.FiniteDimensional
+public import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
+public import DifferentialGeometry.Geometry.Metric.BundleHom
+public import DifferentialGeometry.Geometry.Metric.BundlePullbackSmooth
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Dual
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.BundleCurry
+
+@[expose] public section
 
 noncomputable section
 

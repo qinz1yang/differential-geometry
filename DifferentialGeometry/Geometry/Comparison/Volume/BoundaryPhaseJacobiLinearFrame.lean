@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiVariation
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiVariation
+
+@[expose] public section
 
 set_option autoImplicit false
 

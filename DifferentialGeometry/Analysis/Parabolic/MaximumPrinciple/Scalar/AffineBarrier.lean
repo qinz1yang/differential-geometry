@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
-import DifferentialGeometry.Analysis.ODE.Comparison.Scalar
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

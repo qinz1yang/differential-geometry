@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Lp
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Lp
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+
+@[expose] public section
 
 noncomputable section
 

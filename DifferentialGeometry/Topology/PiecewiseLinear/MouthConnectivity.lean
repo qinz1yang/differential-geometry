@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellIntersectionBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkPropagation
-import DifferentialGeometry.Topology.PiecewiseLinear.PuncturedLink
-import DifferentialGeometry.Topology.PiecewiseLinear.TargetCells
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellIntersectionBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkPropagation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PuncturedLink
+public import DifferentialGeometry.Topology.PiecewiseLinear.TargetCells
+
+@[expose] public section
 
 open Set
 

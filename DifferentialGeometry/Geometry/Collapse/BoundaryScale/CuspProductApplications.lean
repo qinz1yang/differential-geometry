@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductUpperDistance
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductComparisonSplitting
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductUpperDistance
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductComparisonSplitting
+
+@[expose] public section
 
 set_option autoImplicit false
 

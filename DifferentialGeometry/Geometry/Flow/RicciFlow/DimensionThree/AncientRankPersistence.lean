@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankPersistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Locality
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.RankPersistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Locality
+
+@[expose] public section
 
 noncomputable section
 

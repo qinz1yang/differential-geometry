@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimFibres
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFibres
+public import DifferentialGeometry.Geometry.Fibration.StageChainCircleCharts
+
+@[expose] public section
 
 noncomputable section
 
@@ -51,8 +54,14 @@ theorem edge_stage_plateau (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     (ht : cgpHeight P.toLocalChartFamily p < 6 * Δ) :
     gafEdgeMarker P.toLocalChartFamily P.zero i (C.toChain.stageMap 1 p) = ρ i.1 ∧
       gafEdgeMarker P.toLocalChartFamily P.zero i (C.toChain.E p) = ρ i.1 := by
-  obtain ⟨-, -, h2, h3⟩ := C.toChain.edge_plateau C.planes₁ C.x₀ C.sel_eq.2.1
-    C.plane_eq.2.1 (C.rough.sigma_le 1).le i hp hη ht
+  have h3 : gafEdgeMarker P.toLocalChartFamily P.zero i (C.toChain.E p) = ρ i.1 :=
+    C.edge_plateau i hp hη ht
+  have hk : C.toChain.E p (.inr (.inr (.inl i)) : GlobalBlockIndex P.toLocalChartFamily P.zero) =
+      C.toChain.g₂ p (.inr (.inr (.inl i)) : GlobalBlockIndex P.toLocalChartFamily P.zero) :=
+    (C.toChain.keeps_earlier_family_blocks p).2.2.2 i
+  have h2 : gafEdgeMarker P.toLocalChartFamily P.zero i (C.toChain.g₂ p) = ρ i.1 := by
+    rw [gafEdgeMarker, blockMarkerCLM_apply, ← hk, ← blockMarkerCLM_apply]
+    exact h3
   rw [C.edge_marker_stageMap]
   exact ⟨h2, h3⟩
 

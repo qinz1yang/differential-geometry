@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Tower
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Tower
+
+@[expose] public section
 
 set_option autoImplicit false
 

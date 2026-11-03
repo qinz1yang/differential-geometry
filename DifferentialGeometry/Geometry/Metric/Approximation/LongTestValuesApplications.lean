@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.LongTestValues
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.LongTestValues
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,14 @@
-import Mathlib.Analysis.InnerProductSpace.Defs
-import Mathlib.Topology.UniformSpace.Completion
-import Mathlib.Topology.Algebra.GroupCompletion
-import Mathlib.Analysis.Normed.Group.Completion
-import Mathlib.Analysis.Normed.Module.Completion
-import Mathlib.Analysis.InnerProductSpace.Completion
-import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedSobolevNorm
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.Topology.UniformSpace.Completion
+public import Mathlib.Topology.Algebra.GroupCompletion
+public import Mathlib.Analysis.Normed.Group.Completion
+public import Mathlib.Analysis.Normed.Module.Completion
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.WeightedSobolevNorm
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -139,7 +143,7 @@ instance : Module ℝ (SmoothCcTensorHs g r s k) :=
 
 end SmoothCcTensorHs
 
-private noncomputable def hkIntegrand
+noncomputable def hkIntegrand
     {g : SmoothRiemannianMetric I M} {r s k : ℕ}
     (T S : SmoothCcTensorHs g r s k) (α : M)
     (IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
@@ -163,7 +167,7 @@ private noncomputable def hkIntegrand
           (fun i => EuclideanSpace.basisFun
             (Fin (Module.finrank ℝ E)) ℝ (basisIdx i)))
 
-private noncomputable def hkOneTerm
+noncomputable def hkOneTerm
     {g : SmoothRiemannianMetric I M} {r s k : ℕ}
     (T S : SmoothCcTensorHs g r s k) (α : M)
     (IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
@@ -174,7 +178,7 @@ private noncomputable def hkOneTerm
     ∂(volume :
       Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))
 
-private noncomputable def sobolevHkInner
+noncomputable def sobolevHkInner
     {g : SmoothRiemannianMetric I M} {r s k : ℕ}
     (T S : SmoothCcTensorHs g r s k) : ℝ :=
   ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),

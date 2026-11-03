@@ -1,13 +1,17 @@
-import Mathlib.Algebra.Homology.HomologicalComplexLimits
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-import Mathlib.Algebra.Homology.HomologySequence
-import Mathlib.Algebra.Homology.HomologySequenceLemmas
-import Mathlib.Algebra.Homology.ShortComplex.Abelian
-import Mathlib.Topology.Category.TopCat.EpiMono
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import DifferentialGeometry.Topology.Simplex.Coordinates
-import DifferentialGeometry.Topology.SphereSeparation.AlexanderDuality
-import DifferentialGeometry.Topology.Homology.Relative
+module
+
+public import Mathlib.Algebra.Homology.HomologicalComplexLimits
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.Algebra.Homology.HomologySequence
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.ShortComplex.Abelian
+public import Mathlib.Topology.Category.TopCat.EpiMono
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import DifferentialGeometry.Topology.Simplex.Coordinates
+public import DifferentialGeometry.Topology.SphereSeparation.AlexanderDuality
+public import DifferentialGeometry.Topology.Homology.Relative
+
+@[expose] public section
 
 set_option autoImplicit false
 

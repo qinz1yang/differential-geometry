@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.FDeriv.Extend
-import Mathlib.Topology.Algebra.MvPolynomial
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.InverseSmooth
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import DifferentialGeometry.Analysis.Calculus.Matrix.Inverse
-import DifferentialGeometry.Analysis.LinearAlgebra.MatrixInverseDerivative
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Inverse
+public import DifferentialGeometry.Analysis.LinearAlgebra.MatrixInverseDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -20,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-private local instance metricCoefficientC1 : IsManifold I 1 M :=
+local instance metricCoefficientC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 theorem ancient_metric_hasDerivWithinAt

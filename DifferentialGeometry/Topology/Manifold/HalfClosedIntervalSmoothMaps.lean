@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.HalfClosedInterval
+module
+
+public import DifferentialGeometry.Topology.Manifold.HalfClosedInterval
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

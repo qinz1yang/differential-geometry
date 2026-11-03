@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Topology.Homotopy.Equiv
+module
+
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Topology.Homotopy.Equiv
+
+@[expose] public section
 
 noncomputable section
 open Set Metric

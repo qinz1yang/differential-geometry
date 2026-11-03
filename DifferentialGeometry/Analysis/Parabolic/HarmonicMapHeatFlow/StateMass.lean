@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactIntegral
-import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.CoefficientRegularity
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactIntegral
+public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.CoefficientRegularity
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -14,22 +18,22 @@ namespace DifferentialGeometry.RicciFlow.Pullback
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Integral.Measure
 
-private noncomputable local instance harmonicMapFlowRealDualNormedAddCommGroup
+noncomputable local instance harmonicMapFlowRealDualNormedAddCommGroup
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] :
     NormedAddCommGroup (V →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private noncomputable local instance harmonicMapFlowRealDualNormedSpace
+noncomputable local instance harmonicMapFlowRealDualNormedSpace
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] :
     NormedSpace ℝ (V →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-private noncomputable local instance harmonicMapFlowRealBilinearNormedAddCommGroup
+noncomputable local instance harmonicMapFlowRealBilinearNormedAddCommGroup
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] :
     NormedAddCommGroup (V →L[ℝ] V →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private noncomputable local instance harmonicMapFlowRealBilinearNormedSpace
+noncomputable local instance harmonicMapFlowRealBilinearNormedSpace
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] :
     NormedSpace ℝ (V →L[ℝ] V →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace

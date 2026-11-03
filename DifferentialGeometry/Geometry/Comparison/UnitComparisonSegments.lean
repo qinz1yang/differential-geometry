@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.PairedAngleDimension
-import DifferentialGeometry.Geometry.Comparison.RankExclusionChart
-import DifferentialGeometry.Topology.MetricSpace.SegmentNeighborhood
+module
+
+public import DifferentialGeometry.Geometry.Comparison.PairedAngleDimension
+public import DifferentialGeometry.Geometry.Comparison.RankExclusionChart
+public import DifferentialGeometry.Topology.MetricSpace.SegmentNeighborhood
+
+@[expose] public section
 
 set_option autoImplicit false
 

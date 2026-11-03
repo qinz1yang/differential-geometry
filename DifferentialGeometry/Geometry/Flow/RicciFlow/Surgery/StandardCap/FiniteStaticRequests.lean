@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.StaticRequests
+module
+
+public import DifferentialGeometry.Geometry.Metric.StaticRequests
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -78,12 +82,12 @@ theorem norm_lt_error_of_le_mul_of_lt_withLoss (P : StaticRequest) (A : ℝ) (hA
   rw [← ENNReal.ofReal_mul hA.le] at hs
   exact (hcomparison.trans_lt hs).trans_le (ENNReal.ofReal_le_ofReal (withLoss_mul_error_le P A))
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev FiniteStaticRequests.E3 := EuclideanSpace ℝ (Fin 3)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   (g : SmoothRiemannianMetric I M) (Q : ℝ) (hQ : 0 < Q)
-  (U : Opens E3) (J : U → M) (hJ : IsLocalDiffeomorph (𝓡 3) I ∞ J)
+  (U : Opens FiniteStaticRequests.E3) (J : U → M) (hJ : IsLocalDiffeomorph (𝓡 3) I ∞ J)
   (hinj : Injective J) (p : M)
 
 theorem IsSatisfied.of_mem_combine {ps : List StaticRequest}

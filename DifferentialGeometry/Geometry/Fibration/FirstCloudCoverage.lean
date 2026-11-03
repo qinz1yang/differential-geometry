@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Fibration.CircleGram
-import DifferentialGeometry.Geometry.Fibration.FirstCloudRank
-import DifferentialGeometry.Geometry.Fibration.FirstGraphTagsScalar
-import DifferentialGeometry.Geometry.Fibration.InnerSections
-import DifferentialGeometry.Geometry.Fibration.SlimCloud
+module
+
+public import DifferentialGeometry.Geometry.Fibration.FirstCloudRank
+public import DifferentialGeometry.Geometry.Fibration.FirstGraphTagsScalar
+public import DifferentialGeometry.Geometry.Fibration.InnerSections
+public import DifferentialGeometry.Geometry.Fibration.SlimCloud
+
+@[expose] public section
 
 set_option autoImplicit false
 

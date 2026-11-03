@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
+
+@[expose] public section
 
 set_option autoImplicit false
 

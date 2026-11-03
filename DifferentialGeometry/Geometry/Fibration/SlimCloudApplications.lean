@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
-import DifferentialGeometry.Geometry.Fibration.CloudPlaneCoherence
-import DifferentialGeometry.Geometry.Fibration.SlimCloud
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
+public import DifferentialGeometry.Geometry.Fibration.CloudPlaneCoherence
+public import DifferentialGeometry.Geometry.Fibration.SlimCloud
+
+@[expose] public section
 
 set_option autoImplicit false
 

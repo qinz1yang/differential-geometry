@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCapMatching
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCapMatching
+
+@[expose] public section
 
 open Set
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.OpenSubsetDiskExtension
-import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskWeakJordan
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.OpenSubsetDiskExtension
+public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskWeakJordan
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

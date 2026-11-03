@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.ConeDirectionDichotomy
-import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalPiDirections
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConeDirectionDichotomy
+public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalPiDirections
+
+@[expose] public section
 
 set_option autoImplicit false
 

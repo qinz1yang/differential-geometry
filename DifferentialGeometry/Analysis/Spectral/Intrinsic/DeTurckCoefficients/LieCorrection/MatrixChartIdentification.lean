@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.SummandLipschitz
-import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Formula
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.SummandLipschitz
+public import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Formula
+public import DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNullity
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciNullity
+
+@[expose] public section
 
 set_option autoImplicit false
 

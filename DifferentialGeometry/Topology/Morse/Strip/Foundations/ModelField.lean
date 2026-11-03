@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+
+@[expose] public section
 
 open scoped ContDiff _root_.Topology RealInnerProductSpace
 open Set DifferentialGeometry.Topology.Morse.CellAttachment

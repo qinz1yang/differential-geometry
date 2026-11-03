@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ChartFrame.OrthonormalBasis
-import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
-import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.OrthonormalBasis
+public import DifferentialGeometry.Geometry.Operator.Hessian.TraceFormula
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

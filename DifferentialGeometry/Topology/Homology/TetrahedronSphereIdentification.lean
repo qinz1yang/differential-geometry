@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.TetrahedronSphereConstant
-import DifferentialGeometry.Topology.Simplex.BoundarySphereReplacement
-import DifferentialGeometry.Topology.Simplex.Extension
+module
+
+public import DifferentialGeometry.Topology.Homology.TetrahedronSphereConstant
+public import DifferentialGeometry.Topology.Simplex.BoundarySphereReplacement
+public import DifferentialGeometry.Topology.Simplex.Extension
+
+@[expose] public section
 
 noncomputable section
 

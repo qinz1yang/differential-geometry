@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Aligned
-import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
-import DifferentialGeometry.Geometry.Metric.Approximation.UniformPairedConfiguration
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Aligned
+public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
+public import DifferentialGeometry.Geometry.Metric.Approximation.UniformPairedConfiguration
+
+@[expose] public section
 
 set_option autoImplicit false
 

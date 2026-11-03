@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Topology.Algebra.Support
-import DifferentialGeometry.Analysis.Calculus.BilinearBounds
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Topology.Algebra.Support
+public import DifferentialGeometry.Analysis.Calculus.BilinearBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Analysis.Complex.Conformal
-import DifferentialGeometry.Analysis.Complex.LocalPower
-import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism.AngularCompression
+module
+
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Complex.Conformal
+public import DifferentialGeometry.Analysis.Complex.LocalPower
+public import DifferentialGeometry.Topology.LoopSpace.RadialHomeomorphism.AngularCompression
+
+@[expose] public section
 
 section
 

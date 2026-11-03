@@ -1,7 +1,10 @@
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenpairTransport
-import DifferentialGeometry.Geometry.Metric.Variation.ParabolicScaling
+module
+
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenpairTransport
+public import DifferentialGeometry.Geometry.Metric.Variation.ParabolicScaling
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff

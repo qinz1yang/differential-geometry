@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedGraphRank
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedGraphRank
+
+@[expose] public section
 
 set_option autoImplicit false
 

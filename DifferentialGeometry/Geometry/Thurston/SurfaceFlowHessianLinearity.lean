@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowHessianTimeDerivative
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowTimeShift
+module
+
+public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
+public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCovariantCommutator
+
+@[expose] public section
 
 set_option autoImplicit false
 

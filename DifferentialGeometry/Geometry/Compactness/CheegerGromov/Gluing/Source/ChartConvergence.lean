@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Proper
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Proper
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.IsometricSMul
-import DifferentialGeometry.Geometry.Metric.Isometry.Topology
-import DifferentialGeometry.Topology.GroupAction.CompactLifting
+module
+
+public import Mathlib.Topology.MetricSpace.IsometricSMul
+public import DifferentialGeometry.Geometry.Metric.Isometry.Topology
+public import DifferentialGeometry.Topology.GroupAction.CompactLifting
+
+@[expose] public section
 
 namespace DifferentialGeometry.GroupAction
 

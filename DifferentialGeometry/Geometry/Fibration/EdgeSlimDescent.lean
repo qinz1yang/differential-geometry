@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeZeroFaceLocal
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimEndFace
-import DifferentialGeometry.Topology.Ehresmann.ArcEndDescent
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeZeroFaceLocal
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimEndFace
+public import DifferentialGeometry.Topology.Ehresmann.ArcEndDescent
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryOpenness
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.InvFunOnSmooth
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryOpenness
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph.InvFunOnSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 

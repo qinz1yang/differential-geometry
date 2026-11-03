@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Asymptotics.RadiusEscape
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup
+module
+
+public import DifferentialGeometry.Analysis.Asymptotics.RadiusEscape
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardLifetime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarBlowup
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,10 +14,10 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardScalarEscape.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem exists_standard_terminal_radius_escape
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → E3)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → StandardScalarEscape.E3)
     {tau : ℝ} (htau : 0 < tau)
     (htime : ∀ i, time i ∈ (S i).domain ∧ tau ≤ time i ∧ time i < 1)
     {A : ℝ} (hbase : ∀ i, metricScalarAt ((S i).metric (time i)) (point i) ≤ A)
@@ -24,7 +28,7 @@ theorem exists_standard_terminal_radius_escape
       (∀ r : ℝ, 0 < r → r < R → ∃ C : ℝ,
         ∀ᶠ i in atTop, ∀ y ∈ riemannianClosedBallOf ((S i).metric (time i)) (point i) r,
           metricScalarAt ((S i).metric (time i)) y ≤ C) ∧
-      ∃ y : ℕ → E3,
+      ∃ y : ℕ → StandardScalarEscape.E3,
         Tendsto (fun i => (riemannianEDistOf ((S (ind i)).metric (time (ind i)))
           (point (ind i)) (y i)).toReal) atTop (𝓝 R) ∧
         Tendsto (fun i => metricScalarAt ((S (ind i)).metric (time (ind i))) (y i)) atTop atTop := by
@@ -48,7 +52,7 @@ theorem standard_scalar_limit_tendsto_atTop_of_endpoint_blowup
     {tau : ℝ} (htau : 0 < tau)
     (htime : ∀ᶠ i in atTop, time i ∈ (S i).domain ∧ tau ≤ time i ∧ time i < 1)
     (rho : ℝ) (ell : ℕ → ℝ) (hell : Tendsto ell atTop (𝓝 rho))
-    (γ : ℕ → ℝ → E3)
+    (γ : ℕ → ℝ → StandardScalarEscape.E3)
     (hendpoint : Tendsto (fun i => metricScalarAt ((S i).metric (time i)) (γ i (ell i)))
       atTop atTop)
     (hdist : ∀ s : Ico 0 rho, ∀ᶠ i in atTop,
@@ -80,7 +84,7 @@ theorem standard_scalar_limit_tendsto_atTop_of_endpoint_blowup
     (γ i (ell i)) hball)
 
 theorem standard_scalar_time_tendsto_one_of_scalar_tendsto_atTop
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → E3)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → StandardScalarEscape.E3)
     (htime : ∀ i, time i ∈ (S i).domain ∧ time i < 1)
     (hscalar : Tendsto (fun i => metricScalarAt ((S i).metric (time i)) (point i)) atTop atTop) :
     Tendsto time atTop (𝓝 1) := by
@@ -103,7 +107,7 @@ theorem standard_scalar_time_tendsto_one_of_scalar_tendsto_atTop
     rw [hm] at hrm
     have hsc := scalar_abs_le_rm ((S i).metric (time i)) (point i)
     change |metricScalarAt ((S i).metric (time i)) (point i)| ≤
-      (Module.finrank ℝ E3 : ℝ) ^ 2 * _ at hsc
+      (Module.finrank ℝ StandardScalarEscape.E3 : ℝ) ^ 2 * _ at hsc
     norm_num only [finrank_euclideanSpace, Fintype.card_fin, Nat.cast_ofNat] at hsc
     have hb := (le_abs_self _).trans (hsc.trans
       (mul_le_mul_of_nonneg_left hrm (by norm_num)))

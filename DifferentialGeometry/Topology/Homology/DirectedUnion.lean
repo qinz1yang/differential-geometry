@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
-import DifferentialGeometry.Topology.Homology.ChainSupportCompact
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
+public import DifferentialGeometry.Topology.Homology.ChainSupportCompact
+
+@[expose] public section
 
 noncomputable section
 

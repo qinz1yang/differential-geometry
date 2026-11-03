@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCircleOrderTransport
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCircleOrderTransport
+
+@[expose] public section
 
 open Set
 

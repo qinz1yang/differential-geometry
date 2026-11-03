@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Double.NegativeTransition
-import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
+module
+
+public import DifferentialGeometry.Topology.Double.NegativeTransition
+public import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

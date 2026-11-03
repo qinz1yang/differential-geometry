@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredQuotientSeamOpen
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredQuotientSeamOpen
+
+@[expose] public section
 
 open Set Function Topology
 open scoped Manifold ContDiff
@@ -101,7 +105,7 @@ abbrev seamStrip (G : CollaredGluing I X ι) (i : ι) :
     TopologicalSpace.Opens (↥(G.left i).carrier × ℝ) :=
   ⟨univ ×ˢ Ioo (-(G.ε i)) (G.ε i), isOpen_univ.prod isOpen_Ioo⟩
 
-private instance seamStripNonempty (G : CollaredGluing I X ι) (i : ι) :
+instance seamStripNonempty (G : CollaredGluing I X ι) (i : ι) :
     Nonempty ↥(G.seamStrip i) :=
   let z : ↥(G.left i).carrier :=
     ⟨(BoundaryComponent.carrier_nonempty (G.left i)).choose,

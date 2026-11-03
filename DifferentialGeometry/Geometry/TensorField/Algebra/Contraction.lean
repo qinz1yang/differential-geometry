@@ -2,12 +2,44 @@
 Authors: Yuan Liao, Jack McCarthy
 Modified by: Ziyang Qin
 -/
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Topology.VectorBundle.Basic
-import Mathlib.LinearAlgebra.Trace
-import DifferentialGeometry.Analysis.Multilinear.PredualBasis
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
-import DifferentialGeometry.Geometry.TensorField.Algebra.Trace
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Topology.VectorBundle.Basic
+public import Mathlib.LinearAlgebra.Trace
+public import DifferentialGeometry.Analysis.Multilinear.PredualBasis
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Field
+public import DifferentialGeometry.Geometry.TensorField.Algebra.Trace
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.LinearAlgebra.InvariantBasisNumber
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.LocalRing.Basic
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 namespace DifferentialGeometry
 namespace Tensor0SBundle
@@ -672,7 +704,7 @@ noncomputable def contractCovariantFieldFun (r s : ℕ)
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] [IsManifold I 1 M]
   [IsManifold I ω M] in
-private theorem contMDiffAt_clm_apply₂
+theorem contMDiffAt_clm_apply₂
     {A B C : Type*}
     [NormedAddCommGroup A] [NormedSpace 𝕜 A]
     [NormedAddCommGroup B] [NormedSpace 𝕜 B]
@@ -683,7 +715,7 @@ private theorem contMDiffAt_clm_apply₂
     ContMDiffAt I 𝓘(𝕜, C) n (fun y => L (f y) (g y)) x :=
   ((contMDiffAt_const (c := L)).clm_apply hf).clm_apply hg
 
-private noncomputable def model_tensorWithCovector_bilinear (r : ℕ) :
+noncomputable def model_tensorWithCovector_bilinear (r : ℕ) :
     Tensor0SModel 1 𝕜 E →L[𝕜] (Tensor0SModel r 𝕜 E →L[𝕜] Tensor0SModel (r + 1) 𝕜 E) :=
   LinearMap.toContinuousLinearMap
     { toFun := fun a => modelTensorWithCovector r a
@@ -723,7 +755,7 @@ private theorem tensor0STrivialization_continuousLinearMapAt_apply (k : ℕ) (x�
   rfl
 
 omit [CompleteSpace 𝕜] [IsManifold I ω M] in
-private theorem tensor0STrivialization_symmL_apply (k : ℕ) (x₀ x : M)
+theorem tensor0STrivialization_symmL_apply (k : ℕ) (x₀ x : M)
     (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet)
     (T : Tensor0SModel k 𝕜 E) (u : Fin k → E) :
     letI := tensor0SBundleTopology

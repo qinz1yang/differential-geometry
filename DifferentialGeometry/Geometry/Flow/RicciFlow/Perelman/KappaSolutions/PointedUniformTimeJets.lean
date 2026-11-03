@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalExtensionUniformTimeJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedUniformSpatialJets
-import DifferentialGeometry.Geometry.Metric.Coordinates.OpenChartTimeJets
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalExtensionUniformTimeJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedUniformSpatialJets
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -27,7 +30,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-private local instance pointedUniformTimeC1 {D : RealTimeInterval}
+local instance pointedUniformTimeC1 {D : RealTimeInterval}
     (L : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 L.M :=
   IsManifold.of_le (I := I) (M := L.M) (n := ∞) (by decide)
 

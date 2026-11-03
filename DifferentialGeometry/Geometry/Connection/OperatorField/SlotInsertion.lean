@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
-import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Field
-import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Tensor0S
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Field
+
+@[expose] public section
 
 noncomputable section
 

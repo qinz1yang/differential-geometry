@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Lifting.LowerScaleCoefficientBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderCoefficientRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.LowOrderCoefficientRegularity
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.FirstOrderExtensions
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Time.FirstOrderCoefficientRegularity
+
+@[expose] public section
 
 noncomputable section
 
@@ -598,26 +599,26 @@ theorem combinedLowerScaleActionCoefficientsBackground_firstOrderActionSecondToF
       (radialFirstOrderActionCoefficientsBackground (I := I) (M := M) g gB hρ hδ0 hδ_le hreal T)
       rfl rfl]
 
-private abbrev metricThirdOrderSobolev (g : SmoothRiemannianMetric I M) :=
+abbrev Decomposition.metricThirdOrderSobolev (g : SmoothRiemannianMetric I M) :=
   DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g
 
-private abbrev metricH2 (g : SmoothRiemannianMetric I M) :=
+abbrev Decomposition.metricH2 (g : SmoothRiemannianMetric I M) :=
   DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g
 
-private abbrev metricH1 (g : SmoothRiemannianMetric I M) :=
+abbrev Decomposition.metricH1 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (1 : ℝ)
 
-private noncomputable abbrev incl32
+noncomputable abbrev Decomposition.incl32
     (g : SmoothRiemannianMetric I M) :
-    metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
-      metricH2 (I := I) (M := M) g :=
+    Decomposition.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
+      Decomposition.metricH2 (I := I) (M := M) g :=
   tensorHsInclusion (I := I) (M := M) (g := g)
     (r := 0) (s := 2) (by norm_num)
 
-private noncomputable abbrev incl12
+noncomputable abbrev Decomposition.incl12
     (g : SmoothRiemannianMetric I M) :
-    metricH2 (I := I) (M := M) g →L[ℝ]
-      metricH1 (I := I) (M := M) g :=
+    Decomposition.metricH2 (I := I) (M := M) g →L[ℝ]
+      Decomposition.metricH1 (I := I) (M := M) g :=
   tensorHsInclusion (I := I) (M := M) (g := g)
     (r := 0) (s := 2) (by norm_num)
 
@@ -632,12 +633,12 @@ theorem exists_background_first_order_continuous_operator_extensions
             gFibreOpBound (I := I) (M := M) g
               (ccTensorBilinSymm (I := I) g S) δ),
       ∃ Z L : ℝ, 0 ≤ Z ∧ 0 ≤ L ∧
-        ∃ FHi : metricThirdOrderSobolev (I := I) (M := M) g →
-              (metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
-                metricH2 (I := I) (M := M) g),
-          ∃ FLo : metricThirdOrderSobolev (I := I) (M := M) g →
-              (metricH2 (I := I) (M := M) g →L[ℝ]
-                metricH1 (I := I) (M := M) g),
+        ∃ FHi : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g →
+              (Decomposition.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
+                Decomposition.metricH2 (I := I) (M := M) g),
+          ∃ FLo : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g →
+              (Decomposition.metricH2 (I := I) (M := M) g →L[ℝ]
+                Decomposition.metricH1 (I := I) (M := M) g),
             Continuous FHi ∧ Continuous FLo ∧
             (∀ S : SmoothCcTensor g 0 2,
               FHi (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) S) =
@@ -655,13 +656,13 @@ theorem exists_background_first_order_continuous_operator_extensions
                 (firstOrderCoreActionCoefficientsBackground (I := I) (M := M)
                   g gB hρ.le hδ0 hδ_le hreal S).firstOrderActionSecondToFirstOrder
                     (I := I) (M := M)) ∧
-            (∀ x : metricThirdOrderSobolev (I := I) (M := M) g,
+            (∀ x : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g,
               ‖FHi x‖ ≤ Z + L * ‖x‖) ∧
-            (∀ x : metricThirdOrderSobolev (I := I) (M := M) g,
+            (∀ x : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g,
               ‖FLo x‖ ≤ Z + L * ‖x‖) ∧
-            (∀ x : metricThirdOrderSobolev (I := I) (M := M) g,
-              (incl12 (I := I) (M := M) g).comp (FHi x) =
-                (FLo x).comp (incl32 (I := I) (M := M) g)) := by
+            (∀ x : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g,
+              (Decomposition.incl12 (I := I) (M := M) g).comp (FHi x) =
+                (FLo x).comp (Decomposition.incl32 (I := I) (M := M) g)) := by
   obtain ⟨ρc, hρc, hc⟩ := exists_radialLowerScaleActionCoefficients_continuous_operator_extensions (I := I) (M := M) hDim g
   obtain ⟨ρo, hρo, ho⟩ := exists_backgroundFirstOrderCoefficient_continuous_operator_extensions (I := I) (M := M) hDim g gB
   let ρ0 : ℝ := min ρc ρo
@@ -678,17 +679,17 @@ theorem exists_background_first_order_continuous_operator_extensions
     ho hρ hρo' hδ0 hδ_le hreal
   let Z : ℝ := Zc + Zo
   let L : ℝ := Lc + Lo
-  let FHi : metricThirdOrderSobolev (I := I) (M := M) g →
-      (metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
-        metricH2 (I := I) (M := M) g) := fun x => FcHi x + FoHi x
-  let FLo : metricThirdOrderSobolev (I := I) (M := M) g →
-      (metricH2 (I := I) (M := M) g →L[ℝ]
-        metricH1 (I := I) (M := M) g) := fun x => FcLo x + FoLo x
+  let FHi : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g →
+      (Decomposition.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
+        Decomposition.metricH2 (I := I) (M := M) g) := fun x => FcHi x + FoHi x
+  let FLo : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g →
+      (Decomposition.metricH2 (I := I) (M := M) g →L[ℝ]
+        Decomposition.metricH1 (I := I) (M := M) g) := fun x => FcLo x + FoLo x
   have hZ : 0 ≤ Z := add_nonneg hZc hZo
   have hL : 0 ≤ L := add_nonneg hLc hLo
   have hFHi : Continuous FHi := hFcHi.add hFoHi
   have hFLo : Continuous FLo := hFcLo.add hFoLo
-  have hFHiBd : ∀ x : metricThirdOrderSobolev (I := I) (M := M) g,
+  have hFHiBd : ∀ x : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g,
       ‖FHi x‖ ≤ Z + L * ‖x‖ := by
     intro x
     calc
@@ -699,7 +700,7 @@ theorem exists_background_first_order_continuous_operator_extensions
       _ = Z + L * ‖x‖ := by
         simp only [Z, L]
         ring
-  have hFLoBd : ∀ x : metricThirdOrderSobolev (I := I) (M := M) g,
+  have hFLoBd : ∀ x : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g,
       ‖FLo x‖ ≤ Z + L * ‖x‖ := by
     intro x
     calc
@@ -734,9 +735,9 @@ theorem exists_background_first_order_continuous_operator_extensions
           FoLo (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) S) by rfl,
       hcLoCore S, hoLoCore S]
     rfl
-  have hcomm : ∀ x : metricThirdOrderSobolev (I := I) (M := M) g,
-      (incl12 (I := I) (M := M) g).comp (FHi x) =
-        (FLo x).comp (incl32 (I := I) (M := M) g) := by
+  have hcomm : ∀ x : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g,
+      (Decomposition.incl12 (I := I) (M := M) g).comp (FHi x) =
+        (FLo x).comp (Decomposition.incl32 (I := I) (M := M) g) := by
     intro x
     apply ContinuousLinearMap.ext
     intro v
@@ -744,9 +745,9 @@ theorem exists_background_first_order_continuous_operator_extensions
     have h2 := DFunLike.congr_fun (hoComm x) v
     simp only [ContinuousLinearMap.comp_apply] at h1 h2
     have hv : FHi x v = FcHi x v + FoHi x v := rfl
-    have hw : FLo x (incl32 (I := I) (M := M) g v) =
-        FcLo x (incl32 (I := I) (M := M) g v) +
-          FoLo x (incl32 (I := I) (M := M) g v) := rfl
+    have hw : FLo x (Decomposition.incl32 (I := I) (M := M) g v) =
+        FcLo x (Decomposition.incl32 (I := I) (M := M) g v) +
+          FoLo x (Decomposition.incl32 (I := I) (M := M) g v) := rfl
     simp only [ContinuousLinearMap.comp_apply, hv, hw, map_add, h1, h2]
   exact ⟨Z, L, hZ, hL, FHi, FLo, hFHi, hFLo,
     hHiCore, hLoCore, hFHiBd, hFLoBd, hcomm⟩
@@ -762,12 +763,12 @@ theorem exists_first_order_continuous_operator_extensions
             gFibreOpBound (I := I) (M := M) g
               (ccTensorBilinSymm (I := I) g S) δ),
       ∃ Z L : ℝ, 0 ≤ Z ∧ 0 ≤ L ∧
-        ∃ FHi : metricThirdOrderSobolev (I := I) (M := M) g →
-              (metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
-                metricH2 (I := I) (M := M) g),
-          ∃ FLo : metricThirdOrderSobolev (I := I) (M := M) g →
-              (metricH2 (I := I) (M := M) g →L[ℝ]
-                metricH1 (I := I) (M := M) g),
+        ∃ FHi : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g →
+              (Decomposition.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
+                Decomposition.metricH2 (I := I) (M := M) g),
+          ∃ FLo : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g →
+              (Decomposition.metricH2 (I := I) (M := M) g →L[ℝ]
+                Decomposition.metricH1 (I := I) (M := M) g),
             Continuous FHi ∧ Continuous FLo ∧
             (∀ S : SmoothCcTensor g 0 2,
               FHi (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) S) =
@@ -785,13 +786,13 @@ theorem exists_first_order_continuous_operator_extensions
                 (firstOrderCoreActionCoefficients (I := I) (M := M)
                   g hρ.le hδ0 hδ_le hreal S).firstOrderActionSecondToFirstOrder
                     (I := I) (M := M)) ∧
-            (∀ x : metricThirdOrderSobolev (I := I) (M := M) g,
+            (∀ x : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g,
               ‖FHi x‖ ≤ Z + L * ‖x‖) ∧
-            (∀ x : metricThirdOrderSobolev (I := I) (M := M) g,
+            (∀ x : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g,
               ‖FLo x‖ ≤ Z + L * ‖x‖) ∧
-            (∀ x : metricThirdOrderSobolev (I := I) (M := M) g,
-              (incl12 (I := I) (M := M) g).comp (FHi x) =
-                (FLo x).comp (incl32 (I := I) (M := M) g)) :=
+            (∀ x : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g,
+              (Decomposition.incl12 (I := I) (M := M) g).comp (FHi x) =
+                (FLo x).comp (Decomposition.incl32 (I := I) (M := M) g)) :=
   exists_background_first_order_continuous_operator_extensions (I := I) (M := M) hDim g g
 
 def HasBackgroundDifferenceContinuousOperatorExtensions (g gB : SmoothRiemannianMetric I M) : Prop :=
@@ -803,12 +804,12 @@ def HasBackgroundDifferenceContinuousOperatorExtensions (g gB : SmoothRiemannian
           gFibreOpBound (I := I) (M := M) g
             (ccTensorBilinSymm (I := I) g S) δ),
     ∃ Z L : ℝ, 0 ≤ Z ∧ 0 ≤ L ∧
-      ∃ GHi : metricThirdOrderSobolev (I := I) (M := M) g →
-            (metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
-              metricH2 (I := I) (M := M) g),
-        ∃ GLo : metricThirdOrderSobolev (I := I) (M := M) g →
-            (metricH2 (I := I) (M := M) g →L[ℝ]
-              metricH1 (I := I) (M := M) g),
+      ∃ GHi : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g →
+            (Decomposition.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
+              Decomposition.metricH2 (I := I) (M := M) g),
+        ∃ GLo : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g →
+            (Decomposition.metricH2 (I := I) (M := M) g →L[ℝ]
+              Decomposition.metricH1 (I := I) (M := M) g),
           Continuous GHi ∧ Continuous GLo ∧
           (∀ S : SmoothCcTensor g 0 2,
             GHi (ccToHsLin (I := I) (M := M) g 2 (3 : ℝ) S) =
@@ -820,13 +821,13 @@ def HasBackgroundDifferenceContinuousOperatorExtensions (g gB : SmoothRiemannian
               (backgroundDifferenceLowerScaleActionCoefficients (I := I) (M := M)
                 g gB hρ.le hδ0 hδ_le hreal S).firstOrderActionSecondToFirstOrder
                   (I := I) (M := M)) ∧
-          (∀ x : metricThirdOrderSobolev (I := I) (M := M) g,
+          (∀ x : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g,
             ‖GHi x‖ ≤ Z + L * ‖x‖) ∧
-          (∀ x : metricThirdOrderSobolev (I := I) (M := M) g,
+          (∀ x : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g,
             ‖GLo x‖ ≤ Z + L * ‖x‖) ∧
-          (∀ x : metricThirdOrderSobolev (I := I) (M := M) g,
-            (incl12 (I := I) (M := M) g).comp (GHi x) =
-              (GLo x).comp (incl32 (I := I) (M := M) g))
+          (∀ x : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g,
+            (Decomposition.incl12 (I := I) (M := M) g).comp (GHi x) =
+              (GLo x).comp (Decomposition.incl32 (I := I) (M := M) g))
 
 private noncomputable def zeroBundle
     (g : SmoothRiemannianMetric I M) : LowerScaleActionCoefficients g where
@@ -1315,13 +1316,13 @@ theorem hasBackgroundDifferenceContinuousOperatorExtensions
   obtain ⟨Z, L, hZ, hL, hbd⟩ :=
     haff hρ hρa' hδ0 hδ_le hreal
   let fHi : SmoothCcTensor g 0 2 →
-      (metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
-        metricH2 (I := I) (M := M) g) := fun T =>
+      (Decomposition.metricThirdOrderSobolev (I := I) (M := M) g →L[ℝ]
+        Decomposition.metricH2 (I := I) (M := M) g) := fun T =>
     (backgroundDifferenceLowerScaleActionCoefficients (I := I) (M := M)
       g gB hρ.le hδ0 hδ_le hreal T).firstOrderActionThirdToSecondOrder (I := I) (M := M)
   let fLo : SmoothCcTensor g 0 2 →
-      (metricH2 (I := I) (M := M) g →L[ℝ]
-        metricH1 (I := I) (M := M) g) := fun T =>
+      (Decomposition.metricH2 (I := I) (M := M) g →L[ℝ]
+        Decomposition.metricH1 (I := I) (M := M) g) := fun T =>
     (backgroundDifferenceLowerScaleActionCoefficients (I := I) (M := M)
       g gB hρ.le hδ0 hδ_le hreal T).firstOrderActionSecondToFirstOrder (I := I) (M := M)
   have hpairHi : ∀ r : ℝ, ∃ K : ℝ,
@@ -1371,28 +1372,28 @@ theorem hasBackgroundDifferenceContinuousOperatorExtensions
     DifferentialGeometry.Analysis.exists_extend_le
       (j := ccToHsLin (I := I) (M := M) g 2 (3 : ℝ))
       hdense fLo hΦ hpairLo hbdLo
-  have hleft : Continuous (fun x : metricThirdOrderSobolev (I := I) (M := M) g =>
-      (incl12 (I := I) (M := M) g).comp (GHi x)) :=
+  have hleft : Continuous (fun x : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g =>
+      (Decomposition.incl12 (I := I) (M := M) g).comp (GHi x)) :=
     (ContinuousLinearMap.compL ℝ
-      (metricThirdOrderSobolev (I := I) (M := M) g)
-      (metricH2 (I := I) (M := M) g)
-      (metricH1 (I := I) (M := M) g)).continuous₂.comp
+      (Decomposition.metricThirdOrderSobolev (I := I) (M := M) g)
+      (Decomposition.metricH2 (I := I) (M := M) g)
+      (Decomposition.metricH1 (I := I) (M := M) g)).continuous₂.comp
         (continuous_const.prodMk hGHi)
-  have hright : Continuous (fun x : metricThirdOrderSobolev (I := I) (M := M) g =>
-      (GLo x).comp (incl32 (I := I) (M := M) g)) :=
+  have hright : Continuous (fun x : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g =>
+      (GLo x).comp (Decomposition.incl32 (I := I) (M := M) g)) :=
     (ContinuousLinearMap.compL ℝ
-      (metricThirdOrderSobolev (I := I) (M := M) g)
-      (metricH2 (I := I) (M := M) g)
-      (metricH1 (I := I) (M := M) g)).continuous₂.comp
+      (Decomposition.metricThirdOrderSobolev (I := I) (M := M) g)
+      (Decomposition.metricH2 (I := I) (M := M) g)
+      (Decomposition.metricH1 (I := I) (M := M) g)).continuous₂.comp
         (hGLo.prodMk continuous_const)
-  have hcomm : ∀ x : metricThirdOrderSobolev (I := I) (M := M) g,
-      (incl12 (I := I) (M := M) g).comp (GHi x) =
-        (GLo x).comp (incl32 (I := I) (M := M) g) := by
+  have hcomm : ∀ x : Decomposition.metricThirdOrderSobolev (I := I) (M := M) g,
+      (Decomposition.incl12 (I := I) (M := M) g).comp (GHi x) =
+        (GLo x).comp (Decomposition.incl32 (I := I) (M := M) g) := by
     intro x
     refine hdense.induction_on x (isClosed_eq hleft hright) ?_
     intro T
     rw [hGHiCore T, hGLoCore T]
-    simpa only [incl12, incl32] using
+    simpa only [Decomposition.incl12, Decomposition.incl32] using
       first_order_action_sobolev_extensions_commute (I := I) (M := M) hDim g
         (backgroundDifferenceLowerScaleActionCoefficients (I := I) (M := M)
           g gB hρ.le hδ0 hδ_le hreal T)

@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.ExpandedIntrinsicEightRadialComparison
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ExpandedIntrinsicEightRadialComparison
+import all DifferentialGeometry.Geometry.Comparison.ExpandedIntrinsicEightRadialComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

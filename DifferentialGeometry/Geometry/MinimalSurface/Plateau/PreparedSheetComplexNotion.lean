@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionEdgeSides
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexNodal
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionEdgeSides
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexNodal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

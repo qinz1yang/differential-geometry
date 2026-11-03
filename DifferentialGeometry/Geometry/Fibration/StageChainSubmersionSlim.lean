@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.StageRankComparison
-import DifferentialGeometry.Geometry.Fibration.StageChainChartSlim
-import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
-import DifferentialGeometry.Geometry.Fibration.StageChainLater
-import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputsApplications
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Composition
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.StageRankComparison
+public import DifferentialGeometry.Geometry.Fibration.StageChainChartSlim
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
+public import DifferentialGeometry.Geometry.Fibration.StageChainLater
+public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersionInputsApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

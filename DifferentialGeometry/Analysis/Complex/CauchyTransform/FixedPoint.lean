@@ -1,8 +1,11 @@
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Topology.MetricSpace.Contracting
-import Mathlib.Topology.UniformSpace.CompactConvergence
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.Disk
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedFixedPoint
+module
+
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Topology.MetricSpace.Contracting
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedFixedPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryWiringG2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Derivative
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryWiringG2
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Derivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutBoundaryDerivativeBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

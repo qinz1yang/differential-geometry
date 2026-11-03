@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalLocalCompactness
-import DifferentialGeometry.Geometry.Comparison.LocalDimensionPropagation
-import DifferentialGeometry.Geometry.Comparison.NearbyIntegerDimension
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalLocalCompactness
+public import DifferentialGeometry.Geometry.Comparison.LocalDimensionPropagation
+public import DifferentialGeometry.Geometry.Comparison.NearbyIntegerDimension
+import all DifferentialGeometry.Geometry.Comparison.LocalDimensionPropagation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.EuclideanValued
-import DifferentialGeometry.Topology.UniformConvergence
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
+public import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.EuclideanValued
+public import DifferentialGeometry.Topology.UniformConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

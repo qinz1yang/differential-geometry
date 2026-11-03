@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
-import DifferentialGeometry.Geometry.Exponential.Flat.DihedralFourPeriodCorrection
-import DifferentialGeometry.Geometry.Exponential.Flat.ParallelLatticePeriods
-import DifferentialGeometry.Geometry.Exponential.Flat.QuarterTurnPlane
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
+public import DifferentialGeometry.Geometry.Exponential.Flat.DihedralFourPeriodCorrection
+public import DifferentialGeometry.Geometry.Exponential.Flat.ParallelLatticePeriods
+public import DifferentialGeometry.Geometry.Exponential.Flat.QuarterTurnPlane
+
+@[expose] public section
 
 set_option autoImplicit false
 

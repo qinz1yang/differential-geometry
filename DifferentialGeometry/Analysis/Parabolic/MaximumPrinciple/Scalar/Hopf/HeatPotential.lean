@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Hopf.CompactAnnulus
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Hopf.CompactAnnulus
+
+@[expose] public section
 
 set_option autoImplicit false
 

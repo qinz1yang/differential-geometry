@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homology.Algebra.PushoutHomologyDifference
-import DifferentialGeometry.Topology.Homology.SmallChains.QuasiIso
-import DifferentialGeometry.Topology.Homology.SmallChains.Union
+module
+
+public import DifferentialGeometry.Topology.Homology.Algebra.PushoutHomologyDifference
+public import DifferentialGeometry.Topology.Homology.SmallChains.QuasiIso
+public import DifferentialGeometry.Topology.Homology.SmallChains.Union
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology
 

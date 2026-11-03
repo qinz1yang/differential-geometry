@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.TensorProduct
-import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
+module
+
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.TensorProduct
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.CoordinateBasis
+
+@[expose] public section
 
 noncomputable section
 

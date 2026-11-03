@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.RawMetricDerivative
-import DifferentialGeometry.Geometry.Connection.CovariantDerivativeRegularity
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.CovariantDerivativeRegularity
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance FiniteMetricRegularity.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem contMDiffAt_tensor0S_iff_contDiffWithinAt_model
     (n s : ℕ) (A : (p : M) → Tensor0SSpace s I p) (x : M) :

@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchPreimage
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubePages
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchPreimage
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamTubePages
+
+@[expose] public section
 
 open Set
 

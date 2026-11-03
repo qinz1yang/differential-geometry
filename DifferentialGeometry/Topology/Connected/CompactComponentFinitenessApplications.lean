@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import DifferentialGeometry.Topology.Connected.CompactComponentFiniteness
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Topology.Connected.CompactComponentFiniteness
+
+@[expose] public section
 
 set_option autoImplicit false
 

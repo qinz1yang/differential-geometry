@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartJets
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartJets
+
+@[expose] public section
 
 noncomputable section
 

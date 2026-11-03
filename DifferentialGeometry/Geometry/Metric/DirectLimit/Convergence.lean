@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
-import DifferentialGeometry.Geometry.Metric.DirectLimit.Defs
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.QuadraticBounds
+public import DifferentialGeometry.Geometry.Metric.DirectLimit.Defs
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 set_option autoImplicit false
 

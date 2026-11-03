@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainParameterRow
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainParameterRow
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -44,7 +48,7 @@ local instance instMetricCC14_GAFCA {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-private def selVec_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+def selVec_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -57,7 +61,7 @@ private def selVec_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²) → X :=
   ![A₀.rsel x₀, A₁.rsel x₀, A₂.rsel x₀]
 
-private def planeVec_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+def planeVec_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -69,7 +73,7 @@ private def planeVec_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     Fin 3 → BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²) → Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²)) :=
   ![A₀.plane, A₁.plane, A₂.plane]
 
-private theorem selVec_mem_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem selVec_mem_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -193,7 +197,7 @@ private theorem test0PP_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
             BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²) →ₗ[ℝ] ℝ)) := by
   exact A₀.small_pp
 
-private theorem test0OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem test0OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -344,7 +348,7 @@ private theorem test1PP_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
             BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²) →ₗ[ℝ] ℝ)) := by
   exact A₁.small_pp
 
-private theorem test1OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem test1OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -489,7 +493,7 @@ private theorem test2PP_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
             BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartAtlas.toLocalChartFamily P.toLocalChartAtlas.zero => ℝ²) →ₗ[ℝ] ℝ)) := by
   exact A₂.small_pp
 
-private theorem test2OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem test2OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -538,7 +542,7 @@ private theorem test2OfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X
   ⟨test2Dim_GAFC Γ S eg A₀ A₁ A₂, test2Cloudy_GAFC Γ S eg A₀ A₁ A₂,
     test2Normal_GAFC Γ S eg A₀ A₁ A₂, test2PP_GAFC Γ S eg A₀ A₁ A₂⟩
 
-private def outputsOfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+def outputsOfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -564,7 +568,7 @@ private def outputsOfPlanes_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     | ⟨2, _⟩ => O₂
     | ⟨k + 3, hk⟩ => absurd hk (Nat.not_lt.mpr (Nat.le_add_left 3 k))
 
-private def chainOfOutputs_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+def chainOfOutputs_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -761,8 +765,9 @@ def StageChainWithAdjustmentBound.ofOutputs {X : Type} [MetricSpace X] [ChartedS
     (hsig : ∀ j, S j < Ξ j / 10000) (hcw : ∀ j, 0 ≤ cw j) {cadj : ℝ}
     (hca : c 2 < cadj) (h1000 : c 2 < 1 / 1000)
     : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj :=
-  { StageChainWithPlanes.ofOutputs P hstd hnum x₀ A₀ A₁ A₂ O₀ O₁ O₂ hT05 hE06 hS04 hos hone hrank hsig
-      hcw with c_lt_adj := hca, c_two_lt := h1000 }
+  StageChainWithAdjustmentBound.mk
+    (StageChainWithPlanes.ofOutputs P hstd hnum x₀ A₀ A₁ A₂ O₀ O₁ O₂ hT05 hE06 hS04 hos hone hrank hsig
+      hcw) hca h1000
 
 theorem StageChainWithAdjustmentBound.ofOutputs_toChainWithPlanes {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

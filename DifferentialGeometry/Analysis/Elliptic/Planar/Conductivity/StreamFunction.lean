@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Complex.Beltrami.Coefficient
-import DifferentialGeometry.Analysis.Complex.Beltrami.LinearParts
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Dirichlet.AffineBoundary
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Coefficients
-import DifferentialGeometry.Analysis.Elliptic.Planar.StreamFunction
+module
+
+public import DifferentialGeometry.Analysis.Complex.Beltrami.Coefficient
+public import DifferentialGeometry.Analysis.Complex.Beltrami.LinearParts
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Dirichlet.AffineBoundary
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Coefficients
+public import DifferentialGeometry.Analysis.Elliptic.Planar.StreamFunction
+
+@[expose] public section
 
 section
 

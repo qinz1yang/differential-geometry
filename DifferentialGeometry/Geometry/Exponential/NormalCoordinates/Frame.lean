@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Algebra.Structures
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.Structures
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
+
+@[expose] public section
 
 set_option autoImplicit false
 

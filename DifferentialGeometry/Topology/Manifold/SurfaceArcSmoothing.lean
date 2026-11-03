@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Manifold.AnnulusCoreSteps
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Determinant
-import DifferentialGeometry.Topology.PlanarJordan.PlaneRectNeighborhood
+module
+
+public import DifferentialGeometry.Topology.Manifold.AnnulusCoreSteps
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Determinant
+public import DifferentialGeometry.Topology.PlanarJordan.PlaneRectNeighborhood
+
+@[expose] public section
 
 open Set Metric Filter Topology Manifold
 open scoped ContDiff Manifold

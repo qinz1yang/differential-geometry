@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PresentationUniverseLift
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PresentationUniverseLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
+
+@[expose] public section
 
 set_option autoImplicit false
 

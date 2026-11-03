@@ -1,15 +1,19 @@
-import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.Topology.Connected.PathConnected
-import Mathlib.Topology.Homotopy.Path
-import Mathlib.Topology.Homotopy.Contractible
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Geometry.Manifold.IsManifold.Basic
-import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
-import Mathlib.Topology.Homotopy.LocallyContractible
-import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.FiniteLocalCover
+module
+
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.Connected.PathConnected
+public import Mathlib.Topology.Homotopy.Path
+public import Mathlib.Topology.Homotopy.Contractible
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
+public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+public import Mathlib.Topology.Homotopy.LocallyContractible
+public import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.FiniteLocalCover
+
+@[expose] public section
 
 open Set Function Filter Metric Bundle Manifold
 open scoped Topology Manifold ContDiff

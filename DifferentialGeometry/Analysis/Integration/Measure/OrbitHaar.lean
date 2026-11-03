@@ -1,9 +1,13 @@
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import Mathlib.MeasureTheory.Measure.Prod
-import Mathlib.MeasureTheory.Group.Action
-import Mathlib.Tactic.Group
-import DifferentialGeometry.Topology.GroupAction.OrbitSection
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.MeasureTheory.Group.Action
+public import Mathlib.Tactic.Group
+public import DifferentialGeometry.Topology.GroupAction.OrbitSection
+
+@[expose] public section
 
 noncomputable section
 

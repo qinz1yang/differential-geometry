@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus
-import DifferentialGeometry.Topology.LoopSpace.RegularDerivativeBounds
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TraceReparametrization
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus
+public import DifferentialGeometry.Topology.LoopSpace.RegularDerivativeBounds
+
+@[expose] public section
 
 noncomputable section
 

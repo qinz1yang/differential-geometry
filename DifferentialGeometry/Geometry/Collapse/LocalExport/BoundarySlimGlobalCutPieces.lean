@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCover
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcExitInterval
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFaceEnd
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimNeighbourFaces
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSubArcs
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimExitEnds
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimExitOfArcPieces
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCover
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcExitInterval
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFaceEnd
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimNeighbourFaces
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSubArcs
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimExitEnds
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimExitOfArcPieces
+
+@[expose] public section
 
 set_option autoImplicit false
 

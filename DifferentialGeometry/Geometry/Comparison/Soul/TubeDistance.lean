@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalTube
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalTube
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

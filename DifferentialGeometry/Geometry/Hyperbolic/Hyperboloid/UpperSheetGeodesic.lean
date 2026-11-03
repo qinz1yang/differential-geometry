@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianGeodesic
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.UpperSheet
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.AsymptoticRays
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianGeodesic
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.UpperSheet
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.AsymptoticRays
+
+@[expose] public section
 
 noncomputable section
 
@@ -27,28 +31,28 @@ private theorem lorentzForm_upper_coordinate_pair (x : HUpper n) (v : LorVec n) 
       (tc v, WithLp.toLp 2 (fun i : Fin n => v (Sum.inl i))) = lorB x.val v := by
   exact lorentzForm_coordinate_pair x.val v
 
-private theorem dirVec_coordinate_unit {x y : HUpper n} (hxy : x ≠ y) :
+theorem dirVec_coordinate_unit {x y : HUpper n} (hxy : x ≠ y) :
     lorentzForm (EuclideanSpace ℝ (Fin n))
       (tc (dirVec x y), WithLp.toLp 2 (fun i : Fin n => dirVec x y (Sum.inl i)))
       (tc (dirVec x y), WithLp.toLp 2 (fun i : Fin n => dirVec x y (Sum.inl i))) = 1 := by
   rw [lorentzForm_coordinate_pair]
   exact HyperbolicConvexity.lorB_dirVec_self hxy
 
-private theorem dirVec_coordinate_orthogonal (x y : HUpper n) :
+theorem dirVec_coordinate_orthogonal (x y : HUpper n) :
     lorentzForm (EuclideanSpace ℝ (Fin n))
       ((hUpperIsometryEquiv n x).time, (hUpperIsometryEquiv n x).space)
       (tc (dirVec x y), WithLp.toLp 2 (fun i : Fin n => dirVec x y (Sum.inl i))) = 0 := by
   rw [lorentzForm_upper_coordinate_pair, Hyperbolic.lorB_comm]
   exact HyperbolicConvexity.lorB_dirVec_left x y
 
-private theorem dirTo_coordinate_unit (x : HUpper n) (ξ : BoundaryH n) :
+theorem dirTo_coordinate_unit (x : HUpper n) (ξ : BoundaryH n) :
     lorentzForm (EuclideanSpace ℝ (Fin n))
       (tc (dirTo x ξ), WithLp.toLp 2 (fun i : Fin n => dirTo x ξ (Sum.inl i)))
       (tc (dirTo x ξ), WithLp.toLp 2 (fun i : Fin n => dirTo x ξ (Sum.inl i))) = 1 := by
   rw [lorentzForm_coordinate_pair]
   exact AsymptoticRays.lorB_dirTo_self x ξ
 
-private theorem dirTo_coordinate_orthogonal (x : HUpper n) (ξ : BoundaryH n) :
+theorem dirTo_coordinate_orthogonal (x : HUpper n) (ξ : BoundaryH n) :
     lorentzForm (EuclideanSpace ℝ (Fin n))
       ((hUpperIsometryEquiv n x).time, (hUpperIsometryEquiv n x).space)
       (tc (dirTo x ξ), WithLp.toLp 2 (fun i : Fin n => dirTo x ξ (Sum.inl i))) = 0 := by

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Basic
+
+@[expose] public section
 
 noncomputable section
 

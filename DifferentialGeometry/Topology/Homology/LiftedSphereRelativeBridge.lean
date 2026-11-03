@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.Homology.LiftedSquareBoundaryDegree
-import DifferentialGeometry.Topology.Homology.SphereGeneratorCriterion
-import Mathlib.Analysis.Convex.Contractible
-import DifferentialGeometry.Topology.Homology.HurewiczTwoAdditivity
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Topology.Homology.HurewiczTwoAdditivity
+
+@[expose] public section
 
 noncomputable section
 

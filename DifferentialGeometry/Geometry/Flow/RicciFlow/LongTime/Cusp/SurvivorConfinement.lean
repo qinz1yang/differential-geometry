@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConformalDiskRadiusBound
-import DifferentialGeometry.Geometry.MinimalSurface.SurvivorConfinement
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConformalDiskRadiusBound
+public import DifferentialGeometry.Geometry.MinimalSurface.SurvivorConfinement
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

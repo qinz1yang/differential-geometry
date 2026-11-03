@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardDistanceBoundOfTracedCover
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardDistanceBoundOfTracedCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelTypesPEmpty
-import DifferentialGeometry.Geometry.Collapse.LocalExport.OriginalSlabCompactness
-import DifferentialGeometry.Geometry.Fibration.BlockBudgets
-import DifferentialGeometry.Geometry.Fibration.SlimSlabs
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelTypesPEmpty
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.OriginalSlabCompactness
+public import DifferentialGeometry.Geometry.Fibration.BlockBudgets
+public import DifferentialGeometry.Geometry.Fibration.SlimSlabs
+
+@[expose] public section
 
 set_option autoImplicit false
 

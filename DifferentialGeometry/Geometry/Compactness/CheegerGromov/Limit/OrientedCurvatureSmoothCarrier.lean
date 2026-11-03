@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.OrientedCurvatureAtlas
-import DifferentialGeometry.Topology.Manifold.SmoothCarrier.OrientedContDiffAtlas
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.OrientedCurvatureAtlas
+public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.OrientedContDiffAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

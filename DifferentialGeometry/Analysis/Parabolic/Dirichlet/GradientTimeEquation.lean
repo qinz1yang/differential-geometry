@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceIdentification
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientMassPairing
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTensorEquation
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTimeDual
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceIdentification
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientMassPairing
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTensorEquation
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTimeDual
+
+@[expose] public section
 
 noncomputable section
 
@@ -32,7 +36,7 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance GradientTimeEquation.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem deriv_ae_eq_of_cutoff_gradient_tensor_identity

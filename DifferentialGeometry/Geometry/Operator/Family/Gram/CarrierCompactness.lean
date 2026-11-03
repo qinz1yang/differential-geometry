@@ -1,8 +1,12 @@
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Carrier
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.EnergyBounds
+module
+
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
+public import DifferentialGeometry.Geometry.Operator.Family.Gram.Carrier
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.EnergyBounds
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
-import DifferentialGeometry.Topology.Homology.HurewiczCube
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
+public import DifferentialGeometry.Topology.Homology.HurewiczCube
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 abbrev cube3 : Type := Fin 3 → unitInterval
 
-private def cubeFace (k : Fin 4) : C(Convexity.StdSimplex ℝ (Fin 3), Convexity.StdSimplex ℝ (Fin 4)) :=
+def cubeFace (k : Fin 4) : C(Convexity.StdSimplex ℝ (Fin 3), Convexity.StdSimplex ℝ (Fin 4)) :=
   ⟨Convexity.StdSimplex.map (SimplexCategory.δ k).toOrderHom,
     Convexity.StdSimplex.continuous_map ℝ (SimplexCategory.δ k).toOrderHom⟩
 

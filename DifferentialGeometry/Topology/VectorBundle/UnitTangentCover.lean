@@ -1,11 +1,14 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryOrientationFrameChange
-import DifferentialGeometry.Topology.Manifold.BoundaryOrientationVariation
-import DifferentialGeometry.Topology.Manifold.OrientationCoverComponents
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
-import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
-import DifferentialGeometry.Topology.VectorBundle.ZeroSectionSplit
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryOrientationFrameChange
+public import DifferentialGeometry.Topology.Manifold.BoundaryOrientationVariation
+public import DifferentialGeometry.Topology.Manifold.OrientationCoverComponents
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+public import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
+public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
+public import DifferentialGeometry.Topology.VectorBundle.ZeroSectionSplit
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -30,7 +33,7 @@ variable {EB F : Type*} [baseNormGroup : NormedAddCommGroup EB] [baseNormSpace :
   [fibreBundle : FiberBundle F V] [vectorBundle : VectorBundle ℝ F V] [smoothBundle :
     ContMDiffVectorBundle ∞ F V 𝓘(ℝ, EB)]
 
-private def unitLineEquiv (h1 : finrank ℝ F = 1) (b : B) (u : {u : V b // ‖u‖ = 1}) :
+def unitLineEquiv (h1 : finrank ℝ F = 1) (b : B) (u : {u : V b // ‖u‖ = 1}) :
     ℝ ≃L[ℝ] V b := by
   let fibreFinite : FiniteDimensional ℝ (V b) :=
     ((trivializationAt F V b).continuousLinearEquivAt ℝ b
@@ -62,7 +65,7 @@ private theorem unitLineEquiv_apply (h1 : finrank ℝ F = 1) (b : B)
     unitLineEquiv h1 b u a = unitLineEquiv h1 b u (a • (1 : ℝ)) := by simp
     _ = a • u.val := by rw [map_smul, he]
 
-private def unitSplitEquiv (h1 : finrank ℝ F = 1) (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
+def unitSplitEquiv (h1 : finrank ℝ F = 1) (z : {z : TotalSpace F V // ‖z.2‖ = 1}) :
     (ℝ × EB) ≃L[ℝ] (EB × F) := by
   let fibreFinite : FiniteDimensional ℝ (V z.val.proj) :=
     ((trivializationAt F V z.val.proj).continuousLinearEquivAt ℝ z.val.proj
@@ -82,7 +85,7 @@ private theorem unitSplitEquiv_apply (h1 : finrank ℝ F = 1)
     (unitLineEquiv h1 z.val.proj ⟨z.val.2, z.property⟩ a, w) = _
   rw [unitLineEquiv_apply]
 
-private def zeroAmbientOrientation
+def zeroAmbientOrientation
     (o : ManifoldOrientation (𝓘(ℝ, EB).prod 𝓘(ℝ, F)) (TotalSpace F V) 3) (b : B) :
     Orientation ℝ (EB × F) (Fin 3) := o.orientation (zeroSection F V b)
 

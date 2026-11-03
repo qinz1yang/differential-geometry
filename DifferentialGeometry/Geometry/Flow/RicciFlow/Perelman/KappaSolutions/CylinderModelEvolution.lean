@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderMetric
-import DifferentialGeometry.Geometry.Curvature.AffinePullback
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotients
-import DifferentialGeometry.Geometry.Metric.RoundCylinder
-import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Metric.Cylinder.ShrinkingCylinderMetric
+public import DifferentialGeometry.Geometry.Curvature.AffinePullback
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotients
+public import DifferentialGeometry.Geometry.Metric.RoundCylinder
+
+@[expose] public section
 
 section
 set_option autoImplicit false
@@ -18,7 +21,7 @@ open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 
 universe u
 
-private local instance sphereTwoDimension :
+local instance sphereTwoDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem doubleSphereCylinderMetric_eq_roundThreeCylinderShrinkerMetric :

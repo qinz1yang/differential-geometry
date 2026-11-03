@@ -1,7 +1,11 @@
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Asymptotics.PowerDecay
+module
+
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Asymptotics.PowerDecay
+
+@[expose] public section
 
 noncomputable section
 

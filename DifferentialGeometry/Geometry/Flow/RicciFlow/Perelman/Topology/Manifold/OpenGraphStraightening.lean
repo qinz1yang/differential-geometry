@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.OpenSubgraph
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.OpenSubgraph
+
+@[expose] public section
 
 set_option autoImplicit false
 

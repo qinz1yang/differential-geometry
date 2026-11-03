@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedProfile
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.Algebra.Order.Positive.Field
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedProfile
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Algebra.Order.Positive.Field
+import all Mathlib.Data.Nat.Find
+
+@[expose] public section
 
 set_option autoImplicit false
 

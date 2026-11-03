@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Surface.Recognition.DiskParametrizationOfFibre
+module
+
+public import DifferentialGeometry.Topology.Surface.Recognition.DiskParametrizationOfFibre
+
+@[expose] public section
 
 set_option autoImplicit false
 

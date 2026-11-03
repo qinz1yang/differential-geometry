@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Inhomogeneous
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Inhomogeneous
+
+@[expose] public section
 
 noncomputable section
 

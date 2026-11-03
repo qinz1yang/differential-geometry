@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionIndex
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCollarScaleTolerances
-import DifferentialGeometry.Geometry.Collapse.BoundaryRequestParameters
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseRankTwoIndex
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRequestParameters
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseRankTwoIndex
+
+@[expose] public section
 
 set_option autoImplicit false
 

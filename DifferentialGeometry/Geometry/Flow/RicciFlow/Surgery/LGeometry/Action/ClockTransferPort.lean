@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.LocalClockTransferPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Joining
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.StageSolution
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.LocalClockTransferPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Joining
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.StageSolution
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.LocalClockTransferPort
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Joining
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,12 +19,9 @@ open scoped Manifold ContDiff Topology Interval BigOperators
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-open private regularizedStageEnd_eq_of_same_stage from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Joining
-open private sum_stageInterval_self from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
-open private DifferentialGeometry.RicciFlow.Perelman.eventually_exists_contDiff_clock_warp_action_le from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.LocalClockTransferPort
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (regularizedStageEnd_eq_of_same_stage)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (sum_stageInterval_self)
+open DifferentialGeometry.RicciFlow.Perelman (eventually_exists_contDiff_clock_warp_action_le)
 
 universe u
 variable (H : ObservedHistory.{u})

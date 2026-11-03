@@ -1,8 +1,13 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlugCut
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlugData
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugConnected
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugMarkedRestoration
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugComponentCapCollarGerm
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlugCut
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlugData
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugConnected
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugMarkedRestoration
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugComponentCapCollarGerm
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -65,7 +70,8 @@ def fibrePlugCapChart (i : Fin 2) :
 theorem fibrePlugCapChart_apply (i : Fin 2) (x : E3) :
     E.fibrePlugCapChart h hlin d hs hI heq hρ hρ1 havρ i x =
       E.plugCapAmbientChart h hlin d hs hI heq hρ hρ1 havρ i
-        ((E.fibrePlugCutBoundary d hs hρ hρ1 hI havρ).capBallAmbientExtension i x) := rfl
+        ((E.fibrePlugCutBoundary d hs hρ hρ1 hI havρ).capBallAmbientExtension i x) := by
+  rfl
 
 theorem fibrePlugCapChart_source (i : Fin 2) :
     closedBall (0 : E3) 2 ⊆ (E.fibrePlugCapChart h hlin d hs hI heq hρ hρ1 havρ i).source := by

@@ -1,5 +1,51 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedAsymptoticVolumeRatio
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.Construction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedAsymptoticVolumeRatio
+import all Mathlib.Algebra.Algebra.Rat
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Rat
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Algebra.Ring.Rat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.CompleteLattice.Basic
+import all Mathlib.Order.Filter.AtTopBot.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Instances.Rat
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -90,24 +136,24 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
   {subseq : ℕ → ℕ} {Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq}
 
-private local instance pointedBallLimitTopology : TopologicalSpace L.M := L.topology
-private local instance pointedBallLimitCharted : ChartedSpace H L.M := L.charted
-private local instance pointedBallLimitSmooth : IsManifold I ∞ L.M := L.smooth
-private local instance pointedBallLimitT2 : T2Space L.M := L.t2
-private local instance pointedBallLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
+local instance pointedBallLimitTopology : TopologicalSpace L.M := L.topology
+local instance pointedBallLimitCharted : ChartedSpace H L.M := L.charted
+local instance pointedBallLimitSmooth : IsManifold I ∞ L.M := L.smooth
+local instance pointedBallLimitT2 : T2Space L.M := L.t2
+local instance pointedBallLimitSigma : SigmaCompactSpace L.M := L.sigmaCompact
 private local instance pointedBallLimitMeasurable : MeasurableSpace L.M := borel L.M
 private local instance pointedBallLimitBorel : BorelSpace L.M := ⟨rfl⟩
 
-private local instance pointedBallSourceTopology (i : ℕ) : TopologicalSpace (X.obj i).M :=
+local instance pointedBallSourceTopology (i : ℕ) : TopologicalSpace (X.obj i).M :=
   (X.obj i).topology
-private local instance pointedBallSourceCharted (i : ℕ) : ChartedSpace H (X.obj i).M :=
+local instance pointedBallSourceCharted (i : ℕ) : ChartedSpace H (X.obj i).M :=
   (X.obj i).charted
-private local instance pointedBallSourceSmooth (i : ℕ) : IsManifold I ∞ (X.obj i).M :=
+local instance pointedBallSourceSmooth (i : ℕ) : IsManifold I ∞ (X.obj i).M :=
   (X.obj i).smooth
 private local instance pointedBallSourceOne (i : ℕ) : IsManifold I 1 (X.obj i).M :=
   IsManifold.of_le (I := I) (M := (X.obj i).M) (n := ∞) (by decide)
-private local instance pointedBallSourceT2 (i : ℕ) : T2Space (X.obj i).M := (X.obj i).t2
-private local instance pointedBallSourceSigma (i : ℕ) : SigmaCompactSpace (X.obj i).M :=
+local instance pointedBallSourceT2 (i : ℕ) : T2Space (X.obj i).M := (X.obj i).t2
+local instance pointedBallSourceSigma (i : ℕ) : SigmaCompactSpace (X.obj i).M :=
   (X.obj i).sigmaCompact
 private local instance pointedBallSourceTangentT2 (i : ℕ) :
     T2Space (TangentBundle I (X.obj i).M) := (X.obj i).t2TangentBundle

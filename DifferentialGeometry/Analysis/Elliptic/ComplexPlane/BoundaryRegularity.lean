@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryGradient
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryLifting
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Reflection
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacianRegularity
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryGradient
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.BoundaryLifting
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Reflection
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacianRegularity
+
+@[expose] public section
 
 noncomputable section
 open Set Filter MeasureTheory Metric InnerProductSpace

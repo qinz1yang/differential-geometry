@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageCircleTrivialization
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryJunctionFaces
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsFromFaces
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimGlobalEdgeModels
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryEmbedded
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageCircleTrivialization
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryJunctionFaces
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsFromFaces
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimGlobalEdgeModels
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryEmbedded
+
+@[expose] public section
 
 set_option autoImplicit false
 

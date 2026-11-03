@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronLocalConnectedness
-import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphTopology
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronLocalConnectedness
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+public import Mathlib.RingTheory.Finiteness.Prod
+
+@[expose] public section
 
 open Set Topology
 

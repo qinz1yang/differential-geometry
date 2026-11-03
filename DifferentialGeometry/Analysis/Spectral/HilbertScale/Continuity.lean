@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Normed.Group.FunctionSeries
+module
+
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
+
+@[expose] public section
 
 namespace DifferentialGeometry
 namespace Analysis

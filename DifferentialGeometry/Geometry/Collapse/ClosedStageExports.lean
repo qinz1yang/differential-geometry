@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedModelCusp
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutRowsLink
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStageGlobal
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedModelCusp
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutRowsLink
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RowsLinkOfStageGlobal
+
+@[expose] public section
 
 set_option autoImplicit false
 

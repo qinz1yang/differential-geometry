@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BallHomotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallHomotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
+
+@[expose] public section
 
 open Set Topology
 

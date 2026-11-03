@@ -3,15 +3,19 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnStabilityScales
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularGenerators
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartLocalEnlargements
-import DifferentialGeometry.Topology.PiecewiseLinear.LocalMargins
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedNestedAnnuli
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercedVertexCells
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingCircleNeighborhoods
-import DifferentialGeometry.Topology.PiecewiseLinear.SeparationMargins
-import DifferentialGeometry.Topology.PiecewiseLinear.SplitDiskNeighborhoods
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnStabilityScales
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularGenerators
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartLocalEnlargements
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocalMargins
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedNestedAnnuli
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercedVertexCells
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingCircleNeighborhoods
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeparationMargins
+public import DifferentialGeometry.Topology.PiecewiseLinear.SplitDiskNeighborhoods
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Convex.PathConnected
-import DifferentialGeometry.Topology.Manifold.Components
-import DifferentialGeometry.Topology.Manifold.InteriorBoundary
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
+module
+
+public import Mathlib.Analysis.Convex.PathConnected
+public import DifferentialGeometry.Topology.Manifold.Components
+public import DifferentialGeometry.Topology.Manifold.InteriorBoundary
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+
+@[expose] public section
 
 noncomputable section
 

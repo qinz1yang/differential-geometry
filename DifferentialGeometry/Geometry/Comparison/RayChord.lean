@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FourPoint
-import DifferentialGeometry.Geometry.Metric.RadialConeData
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FourPoint
+public import DifferentialGeometry.Geometry.Metric.RadialConeData
+
+@[expose] public section
 
 set_option autoImplicit false
 

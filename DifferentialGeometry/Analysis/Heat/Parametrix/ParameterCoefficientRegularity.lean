@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Heat.Parametrix.CoordinateCoefficient
-import DifferentialGeometry.Geometry.Comparison.Volume.ExponentialDensity
-import DifferentialGeometry.Geometry.Exponential.BranchTrivialization
+module
+
+public import DifferentialGeometry.Analysis.Heat.Parametrix.CoordinateCoefficient
+public import DifferentialGeometry.Geometry.Comparison.Volume.ExponentialDensity
+public import DifferentialGeometry.Geometry.Exponential.BranchTrivialization
+
+@[expose] public section
 
 noncomputable section
 

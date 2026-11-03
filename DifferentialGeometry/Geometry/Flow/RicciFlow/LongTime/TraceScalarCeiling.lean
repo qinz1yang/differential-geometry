@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDifferentialInequality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceDerivativeBound
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDifferentialInequality
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceDerivativeBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

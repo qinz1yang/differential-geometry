@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Peripheral
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Peripheral
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusMeridianReturn
+
+@[expose] public section
 
 set_option autoImplicit false
 

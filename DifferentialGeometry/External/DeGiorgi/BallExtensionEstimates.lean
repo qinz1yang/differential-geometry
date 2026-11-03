@@ -1,7 +1,11 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.BallExtension
-import DifferentialGeometry.External.DeGiorgi.LpFunctionToolkit
+module
+
+public import DifferentialGeometry.External.DeGiorgi.BallExtension
+public import DifferentialGeometry.External.DeGiorgi.LpFunctionToolkit
+
+@[expose] public section
 
 /-!
 # Chapter 02: Ball Extension Estimates

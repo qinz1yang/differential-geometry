@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Punctures.DiskExcision
-import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClass
+module
+
+public import DifferentialGeometry.Topology.Homology.Punctures.DiskExcision
+public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClass
+
+@[expose] public section
 
 open CategoryTheory Limits Set
 open scoped ContinuousMap

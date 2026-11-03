@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Estimates.ProductBounds
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+module
+
+public import DifferentialGeometry.Analysis.Estimates.ProductBounds
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff BigOperators

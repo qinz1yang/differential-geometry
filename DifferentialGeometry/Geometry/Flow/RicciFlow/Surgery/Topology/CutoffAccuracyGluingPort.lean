@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordAccuracy
-import DifferentialGeometry.Analysis.Calculus.PrefixCompatibility
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordAccuracy
+public import DifferentialGeometry.Analysis.Calculus.PrefixCompatibility
+
+@[expose] public section
 
 set_option autoImplicit false
 

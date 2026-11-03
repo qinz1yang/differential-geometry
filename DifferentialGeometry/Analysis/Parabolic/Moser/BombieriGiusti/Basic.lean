@@ -1,7 +1,12 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Iteration
-import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Tail
-import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Measure
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Iteration
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Tail
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Measure
+public import DifferentialGeometry.Analysis.HoleFilling
+
+@[expose] public section
 
 noncomputable section
 

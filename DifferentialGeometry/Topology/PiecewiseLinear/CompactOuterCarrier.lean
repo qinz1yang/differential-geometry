@@ -3,11 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodResidualRestriction
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnEndpoints
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualOuterSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualVertexBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.CutExhaustion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodResidualRestriction
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnEndpoints
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualOuterSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualVertexBoundary
+
+@[expose] public section
 
 open Set Topology
 

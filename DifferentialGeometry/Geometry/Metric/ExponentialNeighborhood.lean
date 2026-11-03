@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
-import DifferentialGeometry.Geometry.Exponential.Smoothness
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Smoothness
+
+@[expose] public section
 
 noncomputable section
 

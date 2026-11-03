@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Trace
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Geometry.Operator.Hessian.TimeDerivative
-import DifferentialGeometry.Geometry.Operator.MetricTraceTimeDerivative
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Trace
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+public import DifferentialGeometry.Geometry.Operator.Hessian.TimeDerivative
+public import DifferentialGeometry.Geometry.Operator.MetricTraceTimeDerivative
+
+@[expose] public section
 
 noncomputable section
 

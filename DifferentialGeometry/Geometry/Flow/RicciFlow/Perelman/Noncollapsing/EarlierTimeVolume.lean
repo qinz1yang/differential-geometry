@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.LocalDistanceComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Parabolic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.VolumeDistortion
+module
+
+public import DifferentialGeometry.Geometry.Comparison.LocalDistanceComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Parabolic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.VolumeDistortion
+public import Mathlib.Topology.Separation.CompletelyRegular
+
+@[expose] public section
 
 set_option autoImplicit false
 

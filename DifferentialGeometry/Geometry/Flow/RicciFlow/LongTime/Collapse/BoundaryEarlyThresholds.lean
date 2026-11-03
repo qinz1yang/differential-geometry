@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollarLinearCompletion
-import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevelThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseAugmented
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyThresholds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevelThresholds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseAugmented
+
+@[expose] public section
 
 set_option autoImplicit false
 

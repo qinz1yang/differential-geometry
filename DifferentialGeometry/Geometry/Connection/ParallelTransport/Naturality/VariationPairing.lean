@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Regularity
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
+module
+
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Regularity
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
+
+@[expose] public section
 
 noncomputable section
 

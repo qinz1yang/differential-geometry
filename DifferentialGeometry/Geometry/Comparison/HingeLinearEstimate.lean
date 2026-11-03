@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.ModelAngleFiniteDifference
-import DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
-import DifferentialGeometry.Geometry.Comparison.Toponogov.BufferedRiemannianHinge
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ModelAngleFiniteDifference
+public import DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.BufferedRiemannianHinge
+
+@[expose] public section
 
 set_option autoImplicit false
 

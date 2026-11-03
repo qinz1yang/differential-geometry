@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.ChartGluing
+module
+
+public import DifferentialGeometry.Geometry.Metric.ChartGluing
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

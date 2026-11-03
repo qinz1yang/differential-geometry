@@ -1,5 +1,9 @@
-import Mathlib.GroupTheory.FiniteAbelian.Basic
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.GroupTheory.FiniteAbelian.Basic
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 noncomputable section
 

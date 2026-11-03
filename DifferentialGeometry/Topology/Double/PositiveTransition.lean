@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Topology.Double.InteriorPatches
-import DifferentialGeometry.Topology.Double.SeamPatch
-import DifferentialGeometry.Topology.Manifold.ContMDiff.DomainOpenSubtype
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.Double.InteriorPatches
+public import DifferentialGeometry.Topology.Double.SeamPatch
+public import DifferentialGeometry.Topology.Manifold.ContMDiff.DomainOpenSubtype
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

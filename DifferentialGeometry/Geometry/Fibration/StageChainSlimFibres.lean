@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.BaseImages
-import DifferentialGeometry.Geometry.Fibration.CircleFibreType
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.BaseImages
+public import DifferentialGeometry.Geometry.Fibration.SlimLevelSet
+public import DifferentialGeometry.Geometry.Fibration.StageChainMarkerPlateaus
+
+@[expose] public section
 
 noncomputable section
 
@@ -85,7 +88,11 @@ theorem slim_fibre_mem_Y (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (hc : c
       blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) (.inr (.inl i)) w)
     (p : X) (hp : (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) = w) :
     p ∈ slimChartDomain P.toLocalChartAtlas i := by
-  obtain ⟨-, hΔ1, -⟩ := C.toChain.std
+  have hstd : 0 ≤ Λ ∧ 1 ≤ Δ ∧ μ ≤ 1 / 100 ∧ τ ≤ 1 / 100 ∧ 1000000 * Δ * Λ < 1 / 100000 ∧
+      4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax ∧ e < 1 / 40 ∧ 1600 * (1000000 * Δ) ≤ T ∧
+      0 ≤ σs ∧ σs ≤ 1 / 100 ∧ σc ∈ Icc (0 : ℝ) 1 ∧ γc ∈ Icc (0 : ℝ) 1 ∧ εr ∈ Icc (0 : ℝ) 1 :=
+    StageChain.casesOn C.toChain (fun std _ _ _ _ _ _ _ _ => std)
+  obtain ⟨-, hΔ1, -⟩ := hstd
   have ht := slim_marker_mem_cgpSlimProjectionTags P.toLocalChartFamily P.zero i
   have hmk := marker_stageQ P.toLocalChartFamily P.zero (st := 2) (t := .inr (.inl i)) ht
     (C.toChain.E p)

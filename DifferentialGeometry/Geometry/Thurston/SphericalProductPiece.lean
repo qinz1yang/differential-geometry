@@ -1,8 +1,41 @@
-import DifferentialGeometry.Geometry.Metric.AddCircle
-import DifferentialGeometry.Geometry.Thurston.ElementaryModels
-import DifferentialGeometry.Topology.Diffeomorph.Product
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorusTrivialization
+module
+
+public import DifferentialGeometry.Geometry.Metric.AddCircle
+public import DifferentialGeometry.Geometry.Thurston.ElementaryModels
+public import DifferentialGeometry.Topology.Diffeomorph.Product
+public import DifferentialGeometry.Topology.ThreeManifold.SphereMappingTorusTrivialization
+public import Mathlib.Topology.Algebra.ProperAction.Basic
+import all DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.ProperAction.Basic
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.Instances.ZMultiples
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Separation.GDelta
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry DifferentialGeometry.Geometry
@@ -10,7 +43,7 @@ open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped _root_.Manifold ContDiff _root_.Topology
 set_option autoImplicit false
 noncomputable section
-local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
+local instance instFactSphericalProductPiece : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem flatCircle_model_atlas :
     ModelAtlas AddCircle.flatMetric (DifferentialGeometry.euclideanMetric (E := ℝ)) := by

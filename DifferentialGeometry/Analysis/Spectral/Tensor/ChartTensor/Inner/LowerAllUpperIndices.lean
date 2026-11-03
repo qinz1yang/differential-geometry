@@ -1,15 +1,16 @@
-import Mathlib.Analysis.Normed.Module.Multilinear.Basic
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Measure.WithDensity
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Bundle.SectionRegularity
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Analysis.Calculus.Manifold.FiniteDimensional
+module
+
+public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+public import DifferentialGeometry.Analysis.Calculus.Manifold.FiniteDimensional
+
+@[expose] public section
 
 noncomputable section
 
@@ -48,7 +49,7 @@ lemma chartSeparableFormAt_apply
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply,
     ContinuousMultilinearMap.mkPiAlgebra_apply]
 
-private lemma chartSeparableFormAt_update_add
+lemma chartSeparableFormAt_update_add
     (g : SmoothRiemannianMetric I M) (α b : M) (r : ℕ)
     (v : Fin r → E) (i : Fin r) (a c : E) :
     chartSeparableFormAt (I := I) (M := M) g α b r
@@ -83,7 +84,7 @@ private lemma chartSeparableFormAt_update_add
   rw [h_bilin_add]
   ring
 
-private lemma chartSeparableFormAt_update_smul
+lemma chartSeparableFormAt_update_smul
     (g : SmoothRiemannianMetric I M) (α b : M) (r : ℕ)
     (v : Fin r → E) (i : Fin r) (c : ℝ) (a : E) :
     chartSeparableFormAt (I := I) (M := M) g α b r
@@ -116,14 +117,14 @@ private lemma chartSeparableFormAt_update_smul
   rw [h_bilin_smul]
   ring
 
-private def chartLowerAllUpperIndices_modelFn
+def chartLowerAllUpperIndices_modelFn
     (r s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M)
     (T : TensorRSModel r s ℝ E) (v : Fin (r + s) → E) : ℝ :=
   T (chartSeparableFormAt (I := I) (M := M) g α b r
       (fun i : Fin r => v (Fin.castAdd s i)))
     (fun j : Fin s => v (Fin.natAdd r j))
 
-private noncomputable def chartLowerAllUpperIndices_modelML
+noncomputable def chartLowerAllUpperIndices_modelML
     (r s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M)
     (T : TensorRSModel r s ℝ E) :
     MultilinearMap ℝ (fun _ : Fin (r + s) => E) ℝ := by
@@ -182,7 +183,7 @@ private lemma chartLowerAllUpperIndices_modelML_apply
   unfold chartLowerAllUpperIndices_modelML
   rfl
 
-private lemma chartLowerAllUpperIndices_modelML_norm_bound
+lemma chartLowerAllUpperIndices_modelML_norm_bound
     (r s : ℕ) (g : SmoothRiemannianMetric I M) (α b : M)
     (T : TensorRSModel r s ℝ E) (v : Fin (r + s) → E) :
     ‖chartLowerAllUpperIndices_modelML (I := I) (M := M) r s g α b T v‖ ≤

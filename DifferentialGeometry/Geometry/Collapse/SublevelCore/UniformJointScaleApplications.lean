@@ -1,6 +1,9 @@
-import Mathlib.Topology.MetricSpace.Sequences
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScale
-import DifferentialGeometry.Analysis.Calculus.UniformParameter
+module
+
+public import Mathlib.Topology.MetricSpace.Sequences
+public import DifferentialGeometry.Analysis.Calculus.UniformParameter
+
+@[expose] public section
 
 set_option autoImplicit false
 

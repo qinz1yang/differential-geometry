@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdge
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelForget
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightEdge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelForget
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
+
+@[expose] public section
 
 set_option autoImplicit false
 

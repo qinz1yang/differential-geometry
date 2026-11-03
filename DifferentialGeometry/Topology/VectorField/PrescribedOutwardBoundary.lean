@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalSign
-import DifferentialGeometry.Topology.VectorField.BoundarySectionExtension
-import DifferentialGeometry.Topology.VectorField.OutwardPoincareHopf
-import DifferentialGeometry.Topology.VectorField.PrescribedBoundaryComponents
+module
+
+public import DifferentialGeometry.Topology.VectorField.PrescribedBoundaryComponents
+public import Mathlib.Algebra.Order.Star.Real
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+public import DifferentialGeometry.Topology.Order.FiniteSeparation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

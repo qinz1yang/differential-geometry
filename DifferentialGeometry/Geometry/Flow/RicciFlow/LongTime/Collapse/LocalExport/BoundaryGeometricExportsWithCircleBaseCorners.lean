@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimChoiceApplications
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerCuspReduction
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.SlimCorner
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.Corners
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryDecompositionWithGeometricExports
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.Corners
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryDecompositionWithGeometricExports
+
+@[expose] public section
 
 set_option autoImplicit false
 

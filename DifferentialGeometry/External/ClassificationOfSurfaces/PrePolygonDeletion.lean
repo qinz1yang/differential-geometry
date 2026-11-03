@@ -8,13 +8,17 @@ Adapted compact-frontier recognition from PolygonalSchoenflies.lean at
  e3c7230fe78d7b056a415d9ecae6f77887046b32 to the native separating-curve API.
 See MODIFICATIONS.md and DELETION_PROVENANCE.json for source and local changes.
 -/
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.PolygonalSchoenflies
-import DifferentialGeometry.External.Schoenflies.FaceCyclesProof
-import DifferentialGeometry.External.Schoenflies.RealizeSubdiv
-import DifferentialGeometry.External.Schoenflies.TwoArcs
-import DifferentialGeometry.External.Schoenflies.PrePolygonSep
-import DifferentialGeometry.External.Schoenflies.Graph.K33Land
-import DifferentialGeometry.External.Schoenflies.JordanClosed
+module
+
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.PolygonalSchoenflies
+public import DifferentialGeometry.External.Schoenflies.FaceCyclesProof
+public import DifferentialGeometry.External.Schoenflies.RealizeSubdiv
+public import DifferentialGeometry.External.Schoenflies.TwoArcs
+public import DifferentialGeometry.External.Schoenflies.PrePolygonSep
+public import DifferentialGeometry.External.Schoenflies.Graph.K33Land
+public import DifferentialGeometry.External.Schoenflies.JordanClosed
+
+@[expose] public section
 
 /-! Pre Polygon Deletion. -/
 

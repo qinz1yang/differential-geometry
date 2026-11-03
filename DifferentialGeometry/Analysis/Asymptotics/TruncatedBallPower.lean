@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.Normalize
-import DifferentialGeometry.Analysis.Asymptotics.GeometricDecay
+module
+
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import DifferentialGeometry.Analysis.Asymptotics.GeometricDecay
+
+@[expose] public section
 
 section
 

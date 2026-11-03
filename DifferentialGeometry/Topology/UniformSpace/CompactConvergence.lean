@@ -1,5 +1,9 @@
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.UniformSpace.CompactConvergence
+module
+
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+
+@[expose] public section
 
 noncomputable section
 

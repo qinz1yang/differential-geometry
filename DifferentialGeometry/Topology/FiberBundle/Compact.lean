@@ -1,5 +1,9 @@
-import Mathlib.Topology.FiberBundle.Basic
-import Mathlib.Topology.Compactness.LocallyCompact
+module
+
+public import Mathlib.Topology.FiberBundle.Basic
+public import Mathlib.Topology.Compactness.LocallyCompact
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainPatches
-import DifferentialGeometry.Geometry.Metric.UniformCutoffConsumer
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainPatches
+public import DifferentialGeometry.Geometry.Metric.UniformCutoffConsumer
+
+@[expose] public section
 
 set_option autoImplicit false
 

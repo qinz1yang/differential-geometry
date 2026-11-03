@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FrameSlotSupply
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarMismatchExclusion
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FrameSlotSupply
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarMismatchExclusion
+
+@[expose] public section
 
 set_option autoImplicit false
 

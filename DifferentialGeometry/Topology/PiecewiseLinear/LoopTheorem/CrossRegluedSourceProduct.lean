@@ -3,7 +3,11 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamReadingWitness
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossSeamReadingWitness
+
+@[expose] public section
 
 open Set Topology
 
@@ -15,11 +19,11 @@ private lemma two_mul_sub_seven_nonneg {a : ℝ} (h : 7 / 2 ≤ a) : 0 ≤ 2 * a
     simpa only [h2] using mul_le_mul_of_nonneg_left h (by norm_num : (0 : ℝ) ≤ 2)
   exact sub_nonneg.mpr h'
 
-private noncomputable def stripCurlX (p : ℝ × ℝ) : ℝ :=
+noncomputable def stripCurlX (p : ℝ × ℝ) : ℝ :=
   seamRamp 5 (21 / 5) p + seamRamp (-5) (22 / 5) p +
     seamRamp (-10) (23 / 5) p + seamRamp 10 (24 / 5) p
 
-private noncomputable def stripCurlY (p : ℝ × ℝ) : ℝ :=
+noncomputable def stripCurlY (p : ℝ × ℝ) : ℝ :=
   seamRamp 14 4 p + seamRamp (-15) (21 / 5) p + seamRamp (-5) (22 / 5) p +
     seamRamp 5 (23 / 5) p + seamRamp 10 (24 / 5) p
 
@@ -269,7 +273,7 @@ theorem crossRegluedProductCell_curl_notMem_tube (t : ℝ) :
   have h := (mem_spliceSquare.mp hp.1).2.2
   norm_num at h
 
-private noncomputable def stripSwitch (p : ℝ × ℝ) : ℝ :=
+noncomputable def stripSwitch (p : ℝ × ℝ) : ℝ :=
   seamRamp (-2) (3 / 2) p + seamRamp 4 2 p + seamRamp (-4) 3 p +
     seamRamp 2 (7 / 2) p
 

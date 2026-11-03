@@ -1,5 +1,9 @@
-import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.Topology.Separation.Basic
+module
+
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.Separation.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

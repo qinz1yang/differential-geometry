@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePieceCellModel
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceVertexCycle
-import DifferentialGeometry.Topology.PiecewiseLinear.SourceVertexAdjacency
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFinitePieceCellModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceVertexCycle
+public import DifferentialGeometry.Topology.PiecewiseLinear.SourceVertexAdjacency
+
+@[expose] public section
 
 open Set
 

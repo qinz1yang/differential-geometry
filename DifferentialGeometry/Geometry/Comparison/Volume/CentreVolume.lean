@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.KcanVolumeChain
-import DifferentialGeometry.Geometry.Comparison.Volume.RecenteredBall
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.KcanVolumeChain
+public import DifferentialGeometry.Geometry.Comparison.Volume.RecenteredBall
+public import DifferentialGeometry.Topology.Manifold.Background
+import all DifferentialGeometry.Geometry.Comparison.Volume.RecenteredBall
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,8 +22,7 @@ namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 universe u
 
-open private ballVolume_small_of_sectionalBoundedBelow from
-  DifferentialGeometry.Geometry.Comparison.Volume.RecenteredBall
+open DifferentialGeometry.Geometry.Comparison.Volume (ballVolume_small_of_sectionalBoundedBelow)
 
 private theorem ball_subset_of_edist {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (g : SmoothRiemannianMetric ThreeModel M) {x y : M} {a r R : ℝ}

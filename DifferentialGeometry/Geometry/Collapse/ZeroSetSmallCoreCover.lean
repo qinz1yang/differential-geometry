@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Topology.MetricSpace.ZeroSetSmallCoreCover
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+public import DifferentialGeometry.Topology.MetricSpace.ZeroSetSmallCoreCover
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

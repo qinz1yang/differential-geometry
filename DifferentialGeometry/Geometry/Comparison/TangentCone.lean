@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.OriginalFactorGeometry
-import DifferentialGeometry.Geometry.Comparison.OrthogonalLineSplitting
-import DifferentialGeometry.Geometry.Metric.ConeAntipodalLine
+module
+
+public import DifferentialGeometry.Geometry.Comparison.OriginalFactorGeometry
+public import DifferentialGeometry.Geometry.Comparison.OrthogonalLineSplitting
+public import DifferentialGeometry.Geometry.Metric.ConeAntipodalLine
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,9 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homotopy.ConvexPlaneExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.OpenTargetApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.Prism
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homotopy.ConvexPlaneExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.OpenTargetApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.Prism
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
+
+@[expose] public section
 
 open Set
 

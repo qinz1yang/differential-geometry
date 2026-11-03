@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Geometry.Manifold.MFDeriv.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.DerivativeDecomposition
-import DifferentialGeometry.Analysis.Calculus.Derivative.BilinearForm
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import DifferentialGeometry.Geometry.Metric.Pullback.Evaluation.DerivativeDecomposition
+public import DifferentialGeometry.Analysis.Calculus.Derivative.BilinearForm
+
+@[expose] public section
 
 noncomputable section
 

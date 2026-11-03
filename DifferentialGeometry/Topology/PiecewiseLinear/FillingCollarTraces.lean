@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.FillingBoundaryCollar
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarSheetLocalization
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FillingBoundaryCollar
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollarSheetLocalization
+
+@[expose] public section
 
 open Set Topology
 

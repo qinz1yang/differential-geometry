@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import DifferentialGeometry.Geometry.Comparison.Soul.DistanceEscape
+module
+
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceEscape
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

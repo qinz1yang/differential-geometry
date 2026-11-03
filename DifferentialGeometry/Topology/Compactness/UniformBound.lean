@@ -1,7 +1,11 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Topology.Compactness.Compact
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Topology.Compactness.Compact
+
+@[expose] public section
 
 noncomputable section
 

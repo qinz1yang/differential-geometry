@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersRim
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersTube
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerOpen
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcFaces
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersRim
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersTube
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerOpen
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcFaces
+
+@[expose] public section
 
 set_option autoImplicit false
 

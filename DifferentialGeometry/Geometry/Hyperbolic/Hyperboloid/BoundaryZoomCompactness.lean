@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryZoom
-import DifferentialGeometry.Geometry.Metric.Isometry.OrbitCompactness
-import DifferentialGeometry.Topology.GroupAction.CompactLifting
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryZoom
+public import DifferentialGeometry.Geometry.Metric.Isometry.OrbitCompactness
+public import DifferentialGeometry.Topology.GroupAction.CompactLifting
+
+@[expose] public section
 
 noncomputable section
 

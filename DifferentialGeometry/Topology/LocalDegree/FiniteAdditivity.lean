@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.ClosedBall.Extension
-import DifferentialGeometry.Topology.Homology.Local.ClosedBallFiniteSet
-import DifferentialGeometry.Topology.LocalDegree.ClosedBall
-import DifferentialGeometry.Topology.LocalDegree.FiniteSetLocal
-import DifferentialGeometry.Topology.LocalDegree.FiniteZeros
+module
+
+public import DifferentialGeometry.Topology.ClosedBall.Extension
+public import DifferentialGeometry.Topology.Homology.Local.ClosedBallFiniteSet
+public import DifferentialGeometry.Topology.LocalDegree.ClosedBall
+public import DifferentialGeometry.Topology.LocalDegree.FiniteSetLocal
+public import DifferentialGeometry.Topology.LocalDegree.FiniteZeros
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

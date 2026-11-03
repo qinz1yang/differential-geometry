@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
-import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
-import DifferentialGeometry.Topology.SigmaCompactOpen
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
+public import DifferentialGeometry.Topology.SigmaCompactOpen
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,7 +28,7 @@ variable {E F H H' M N : Type*}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace N := borel N
+local instance PartialDiffeomorphComparison.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace N := borel N
 private local instance : BorelSpace N := ⟨rfl⟩
 
 theorem riemannianVolumeMeasure_image_le_of_partialDiffeomorph_metric_le

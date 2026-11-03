@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Derived
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialMap
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Derived
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialMap
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

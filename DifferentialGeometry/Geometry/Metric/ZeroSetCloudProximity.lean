@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Geometry.Euclidean.Projection
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Geometry.Euclidean.Projection
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

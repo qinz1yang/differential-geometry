@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreJointGap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelConstants
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KernelAlternativeContradictions
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreJointGap
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelConstants
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KernelAlternativeContradictions
+
+@[expose] public section
 
 set_option autoImplicit false
 

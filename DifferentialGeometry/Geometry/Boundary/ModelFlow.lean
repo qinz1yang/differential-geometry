@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
-import DifferentialGeometry.Geometry.Boundary.ModelDefiningFunction
-import DifferentialGeometry.Geometry.Boundary.ModelExtension
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
+public import DifferentialGeometry.Geometry.Boundary.ModelDefiningFunction
+public import DifferentialGeometry.Geometry.Boundary.ModelExtension
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

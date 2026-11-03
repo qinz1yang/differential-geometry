@@ -1,6 +1,9 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Defs
-import DifferentialGeometry.Analysis.Calculus.Variation.AffinePathAction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Defs
+public import DifferentialGeometry.Analysis.Calculus.Variation.AffinePathAction
+
+@[expose] public section
 
 set_option autoImplicit false
 

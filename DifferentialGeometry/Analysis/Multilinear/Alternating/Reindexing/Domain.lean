@@ -1,8 +1,12 @@
 /-
 Authors: Jack McCarthy
 -/
-import Mathlib.Analysis.Normed.Module.Alternating.Basic
-import Mathlib.LinearAlgebra.Alternating.Basic
+module
+
+public import Mathlib.Analysis.Normed.Module.Alternating.Basic
+public import Mathlib.LinearAlgebra.Alternating.Basic
+
+@[expose] public section
 
 noncomputable section
 

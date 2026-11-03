@@ -1,7 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.ContinuousFilling
-import DifferentialGeometry.Geometry.Measure.Area.GeodesicAnnulus
-import DifferentialGeometry.Geometry.Metric.ManifoldApproximation
-import DifferentialGeometry.Topology.LoopSpace.AttachAnnulus
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.ContinuousFilling
+public import DifferentialGeometry.Geometry.Measure.Area.GeodesicAnnulus
+public import DifferentialGeometry.Geometry.Metric.ManifoldApproximation
+public import DifferentialGeometry.Topology.LoopSpace.AttachAnnulus
+
+@[expose] public section
 
 noncomputable section
 

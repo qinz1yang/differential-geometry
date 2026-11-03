@@ -1,7 +1,30 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteReferenceLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteReferenceLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderPointedMaps
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
+
 noncomputable section
 
 open Set Filter Function Bundle Manifold DifferentialGeometry
@@ -13,28 +36,28 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : TopologicalSpace cylinderPointedReference.M := cylinderPointedReference.topology
-private local instance : ChartedSpace E3 cylinderPointedReference.M := cylinderPointedReference.charted
-private local instance : T2Space cylinderPointedReference.M := cylinderPointedReference.t2
-private local instance : IsManifold (𝓡 3) ∞ cylinderPointedReference.M := cylinderPointedReference.smooth
-private local instance : SigmaCompactSpace cylinderPointedReference.M := cylinderPointedReference.sigmaCompact
-private abbrev Q := cylinderReferenceCopy.Q
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev StandardCylinderClosedLimit.E3 := EuclideanSpace ℝ (Fin 3)
+local instance StandardCylinderClosedLimit.instTopologicalSpaceMEuclideanSpaceRealFinOfNatNatCylinderPointedReference : TopologicalSpace cylinderPointedReference.M := cylinderPointedReference.topology
+local instance instChartedSpaceStandardCylinderClosedLimit : ChartedSpace StandardCylinderClosedLimit.E3 cylinderPointedReference.M := cylinderPointedReference.charted
+local instance StandardCylinderClosedLimit.instT2SpaceMEuclideanSpaceRealFinOfNatNatCylinderPointedReference : T2Space cylinderPointedReference.M := cylinderPointedReference.t2
+local instance instIsManifoldStandardCylinderClosedLimit : IsManifold (𝓡 3) ∞ cylinderPointedReference.M := cylinderPointedReference.smooth
+local instance instSigmaCompactSpaceStandardCylinderClosedLimit : SigmaCompactSpace cylinderPointedReference.M := cylinderPointedReference.sigmaCompact
+abbrev StandardCylinderClosedLimit.Q := cylinderReferenceCopy.Q
+local instance StandardCylinderClosedLimit.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ StandardCylinderClosedLimit.E3 = 2 + 1) := ⟨by simp⟩
 
 private theorem interior_solution_of_closed_gram
-    (τ : ℝ) (g : ℝ → SmoothRiemannianMetric (𝓡 3) Q)
-    (hgram : ∀ (q : Q) (i j : Fin (Module.finrank ℝ E3)),
+    (τ : ℝ) (g : ℝ → SmoothRiemannianMetric (𝓡 3) StandardCylinderClosedLimit.Q)
+    (hgram : ∀ (q : StandardCylinderClosedLimit.Q) (i j : Fin (Module.finrank ℝ StandardCylinderClosedLimit.E3)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × Q => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) q p.2 i j)
-        (Icc 0 τ ×ˢ (trivializationAt E3 (TangentSpace (𝓡 3)) q).baseSet))
-    (hpde : ∀ t ∈ Ioo 0 τ, ∀ (q : Q) (v w : TangentSpace (𝓡 3) q),
+        (fun p : ℝ × StandardCylinderClosedLimit.Q => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) q p.2 i j)
+        (Icc 0 τ ×ˢ (trivializationAt StandardCylinderClosedLimit.E3 (TangentSpace (𝓡 3)) q).baseSet))
+    (hpde : ∀ t ∈ Ioo 0 τ, ∀ (q : StandardCylinderClosedLimit.Q) (v w : TangentSpace (𝓡 3) q),
       HasDerivAt (fun s => (g s).inner q v w)
         (-2 * ricciTensor (g t) q v w) t)
     (a b : ℝ) (ha : 0 < a) (hab : a < b) (hb : b ≤ τ) :
     IsSolutionOn
       ({ base := { metric := g } } :
-        SolutionOn (I := 𝓡 3) (M := Q) (RealTimeInterval.closedOpen a b hab)) := by
+        SolutionOn (I := 𝓡 3) (M := StandardCylinderClosedLimit.Q) (RealTimeInterval.closedOpen a b hab)) := by
   apply solutionOn_of_joint hab g
   · intro q i j
     exact (hgram q i j).mono (Set.prod_mono_left (by
@@ -45,7 +68,7 @@ private theorem interior_solution_of_closed_gram
 
 theorem exists_standard_cylinder_closed_limit (τ : ℝ) (hτ : 0 < τ)
     (hlt : ENNReal.ofReal τ < uniformStandardLifetime) :
-    ∀ (S : ℕ → StandardSolution) (x : ℕ → E3),
+    ∀ (S : ℕ → StandardSolution) (x : ℕ → StandardCylinderClosedLimit.E3),
       Tendsto (fun i => (riemannianEDistOf ((S i).val.metric 0) 0 (x i)).toReal)
         atTop atTop →
       ∃ φ : ℕ → ℕ, StrictMono φ ∧
@@ -68,32 +91,32 @@ theorem exists_standard_cylinder_closed_limit (τ : ℝ) (hτ : 0 < τ)
                     ‖x ((φ ∘ co.φ) k)‖ ((co.φ k : ℝ) + 1) hfit) ∧
             co.gInf 0 = cylinderReferenceMetric ∧
             Diffeomorph.pullbackMetricCross (co.gInf 0) cylinderReferenceCopy.equiv =
-              roundCylinderMetric (E := E3) (n := 2) ∧
+              roundCylinderMetric (E := StandardCylinderClosedLimit.E3) (n := 2) ∧
             (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (co.gInf t)) ∧
-            (∀ (r : ℕ) (q : Q) (i j : Fin (Module.finrank ℝ E3)),
+            (∀ (r : ℕ) (q : StandardCylinderClosedLimit.Q) (i j : Fin (Module.finrank ℝ StandardCylinderClosedLimit.E3)),
               ContinuousOn
-                (fun p : ℝ × E3 => iteratedFDeriv ℝ r
+                (fun p : ℝ × StandardCylinderClosedLimit.E3 => iteratedFDeriv ℝ r
                   (chartGramOnE (co.gInf p.1) q i j) p.2)
                 (Icc 0 τ ×ˢ interior (extChartAt (𝓡 3) q).target)) ∧
-            (∀ (q : Q) (i j : Fin (Module.finrank ℝ E3)),
+            (∀ (q : StandardCylinderClosedLimit.Q) (i j : Fin (Module.finrank ℝ StandardCylinderClosedLimit.E3)),
               ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-                (fun p : ℝ × Q => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (co.gInf p.1) q p.2 i j)
-                (Icc 0 τ ×ˢ (trivializationAt E3 (TangentSpace (𝓡 3)) q).baseSet)) ∧
-            (∀ t ∈ Ioo 0 τ, ∀ (q : Q) (v w : TangentSpace (𝓡 3) q),
+                (fun p : ℝ × StandardCylinderClosedLimit.Q => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (co.gInf p.1) q p.2 i j)
+                (Icc 0 τ ×ˢ (trivializationAt StandardCylinderClosedLimit.E3 (TangentSpace (𝓡 3)) q).baseSet)) ∧
+            (∀ t ∈ Ioo 0 τ, ∀ (q : StandardCylinderClosedLimit.Q) (v w : TangentSpace (𝓡 3) q),
               HasDerivAt (fun s => (co.gInf s).inner q v w)
                 (-2 * ricciTensor (co.gInf t) q v w) t) ∧
             (∀ (a b : ℝ) (_ha : 0 < a) (hab : a < b), b ≤ τ →
               IsSolutionOn
                 ({ base := { metric := co.gInf } } :
-                  SolutionOn (I := 𝓡 3) (M := Q) (RealTimeInterval.closedOpen a b hab))) ∧
-            (∀ K : Set Q, IsCompact K → ∀ p : ℕ, ∀ ε : ℝ, 0 < ε →
+                  SolutionOn (I := 𝓡 3) (M := StandardCylinderClosedLimit.Q) (RealTimeInterval.closedOpen a b hab))) ∧
+            (∀ K : Set StandardCylinderClosedLimit.Q, IsCompact K → ∀ p : ℕ, ∀ ε : ℝ, 0 < ε →
               ∃ k₀ : ℕ, ∀ k ≥ k₀,
                 K ⊆ Φ.source (co.φ k) ∧
                 ∀ t ∈ Icc 0 τ,
                   (SourceDomainMetricData.ofRestrictPullback
                     (Φ := Φ) (k := co.φ k) (hsrc (co.φ k))
                     (fun _ => sourceMetricRestriction Φ cylinderReferenceMetric (co.φ k)) co.gInf).derivNormSupOn (I := 𝓡 3) K p t < ε) ∧
-            (∀ K : Set Q, IsCompact K → ∀ p : ℕ, ∃ Lp : ℝ, 0 ≤ Lp ∧
+            (∀ K : Set StandardCylinderClosedLimit.Q, IsCompact K → ∀ p : ℕ, ∃ Lp : ℝ, 0 ≤ Lp ∧
               ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ a : ℕ, a ≤ p → ∀ q ∈ K,
                 metricDerivNorm a (co.gInf s) (co.gInf t) cylinderReferenceMetric q ≤
                   Lp * |s - t|) := by

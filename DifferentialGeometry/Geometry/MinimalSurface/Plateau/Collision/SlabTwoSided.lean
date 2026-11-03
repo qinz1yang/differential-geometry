@@ -1,6 +1,9 @@
-import Mathlib.Analysis.Complex.Convex
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Collision.BlockedThickening
-import DifferentialGeometry.Topology.GraphSlab
+module
+
+public import Mathlib.Analysis.Complex.Convex
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Collision.BlockedThickening
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

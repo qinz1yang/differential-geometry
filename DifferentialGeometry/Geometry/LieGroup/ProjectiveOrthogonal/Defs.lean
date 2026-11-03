@@ -2,10 +2,14 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Definitions from leanprover/lean-eval at commit 4ae7061fe4b0b70dcb7fe24fdee067b68636226b.
 -/
-import Mathlib.Algebra.Star.Unitary
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.Topology.Algebra.Star.Real
-import Mathlib.Topology.Instances.Matrix
+module
+
+public import Mathlib.Algebra.Star.Unitary
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
+public import Mathlib.Topology.Algebra.Star.Real
+public import Mathlib.Topology.Instances.Matrix
+
+@[expose] public section
 
 namespace DifferentialGeometry.ProjectiveOrthogonalGroup
 

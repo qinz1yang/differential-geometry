@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.MarkedSeams
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.MarkedSeams
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 noncomputable section

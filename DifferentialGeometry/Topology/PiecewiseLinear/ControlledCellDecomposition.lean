@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Terminal
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Terminal
+
+@[expose] public section
 
 open Set Topology
 

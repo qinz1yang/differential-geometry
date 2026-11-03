@@ -3,10 +3,14 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.LoopSpace.CircleLiftOrientation
-import DifferentialGeometry.Topology.LoopSpace.InjectiveLoop
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleAnnulusIsotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.CircleLiftOrientation
+public import DifferentialGeometry.Topology.LoopSpace.InjectiveLoop
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleAnnulusIsotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
+
+@[expose] public section
 
 open Set
 

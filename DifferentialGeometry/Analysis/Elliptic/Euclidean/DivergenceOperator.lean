@@ -1,7 +1,13 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Basic
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import DifferentialGeometry.Analysis.Calculus.SecondDerivative.TraceHessian
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Basic
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.TraceHessian
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 section
 

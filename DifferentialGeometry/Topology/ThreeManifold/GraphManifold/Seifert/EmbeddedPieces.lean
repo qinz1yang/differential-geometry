@@ -1,10 +1,67 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordReversal
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingDisc
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MergedSolidTorus
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Push
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.NhdsWithin
+import all Mathlib.Topology.Order.DenselyOrdered
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -1239,7 +1296,10 @@ def toTorusPresentation : TorusPresentation W where
       S.mfderiv_fold_bijective x).toLinearEquiv, fun _ => rfl, S.orientation_map_cutOrientation x⟩
   interiorImage := S.interiorImage
   interiorDiffeomorph := S.interiorDiffeomorph
-  interior_map _ := rfl
+  interior_map x := by
+    unfold interiorDiffeomorph
+    rw [IsLocalDiffeomorph.diffeomorphOfBijective.eq_1]
+    rfl
   seam := S.seam
   seam_source := S.seam_source
   seam_zero c t := (S.fold_leftPt c t).symm
@@ -1373,7 +1433,9 @@ def pieceDiffeomorph (j : Fin S.count) :
   (S.isLocalDiffeomorph_pieceMap j).diffeomorphOfBijective (S.bijective_pieceMap j)
 
 theorem pieceDiffeomorph_apply (j : Fin S.count) (q : S.Piece j) :
-    (S.pieceDiffeomorph j q : S.Cut) = ⟨j, q⟩ :=
+    (S.pieceDiffeomorph j q : S.Cut) = ⟨j, q⟩ := by
+  unfold pieceDiffeomorph
+  rw [IsLocalDiffeomorph.diffeomorphOfBijective.eq_1]
   rfl
 
 structure ProductCertificate where
@@ -1709,7 +1771,7 @@ def certificate : P.toCutSystem.ProductCertificate where
   kind_mem := P.kind_mem
   base := P.base
   trivialization := P.theta
-  collar_eq _ _ _ _ := rfl
+  collar_eq j l p _ := trivCollar_apply ((P.base j).collar l) (P.theta j) p
 
 def toElementaryPresentation : ElementaryPresentation W :=
   P.toCutSystem.toElementaryPresentation P.certificate

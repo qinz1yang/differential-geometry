@@ -1,11 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain.Cutoff
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain.WeakPartialDerivativeBound
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartHk.H2NonSmooth
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.H2
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.VariationalData
-import DifferentialGeometry.Analysis.Elliptic.Regularity.ManifoldH2.NonSmooth
-import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.Smooth
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.UniformDiffQuotBoundFromDomain.WeakPartialDerivativeBound
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartHk.H2NonSmooth
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.H2
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.VariationalData
+
+@[expose] public section
 
 noncomputable section
 

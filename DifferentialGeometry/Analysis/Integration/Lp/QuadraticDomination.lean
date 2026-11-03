@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
+
+@[expose] public section
 
 noncomputable section
 

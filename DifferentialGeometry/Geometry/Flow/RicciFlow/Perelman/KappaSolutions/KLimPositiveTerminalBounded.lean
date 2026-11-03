@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.PositiveEuclidean
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimSelectedFlowCompactness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimSelectedLimitGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckHighCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalNormalizedNeck
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.PositiveEuclidean
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimSelectedFlowCompactness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimSelectedLimitGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckHighCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalNormalizedNeck
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -26,10 +30,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-private local instance klimPositiveTopology : TopologicalSpace F.M := F.topology
-private local instance klimPositiveCharted : ChartedSpace H F.M := F.charted
-private local instance klimPositiveSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance klimPositiveC1 : IsManifold I 1 F.M :=
+local instance klimPositiveTopology : TopologicalSpace F.M := F.topology
+local instance klimPositiveCharted : ChartedSpace H F.M := F.charted
+local instance KLimPositiveTerminalBounded.klimPositiveSmooth : IsManifold I ∞ F.M := F.smooth
+local instance klimPositiveC1 : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance klimPositiveT2 : T2Space F.M := F.t2
 private local instance klimPositiveSigma : SigmaCompactSpace F.M := F.sigmaCompact

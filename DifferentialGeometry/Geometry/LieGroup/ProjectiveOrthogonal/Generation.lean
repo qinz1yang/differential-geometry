@@ -2,8 +2,11 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.HorosphericalGenerators
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Generation
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Generation
+
+@[expose] public section
 
 noncomputable section
 

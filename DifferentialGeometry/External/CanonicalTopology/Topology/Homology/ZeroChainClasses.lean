@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyMaps
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathChains
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyMaps
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathChains
+
+@[expose] public section
 
 /-! # Original zero-chain representatives and their actual homology classes -/
 

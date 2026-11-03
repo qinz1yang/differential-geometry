@@ -1,5 +1,20 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,7 +34,7 @@ def relativeCapNativePieceCarrier (S : EmbeddedCutSystem W kind) (i : Fin S.coun
   compact := inferInstance
   orientation := Manifold.manifoldOrientationPullback kind.model kind.model
     finrank_euclideanSpace_fin (S.pieceDiffeomorph i) (S.pieceDiffeomorph i).contMDiff
-    (fun q => ((S.pieceDiffeomorph i).mfderivToContinuousLinearEquiv (by simp) q).bijective)
+    (fun q => (Diffeomorph.isInvertible_mfderiv (S.pieceDiffeomorph i) (by simp)).bijective)
     (componentCarrier S.cutCarrier S.components i).orientation
 
 def relativeCapNativePieceDiffeomorph (S : EmbeddedCutSystem W kind) (i : Fin S.count) :
@@ -38,7 +53,7 @@ theorem relativeCapNativePieceDiffeomorph_positive (S : EmbeddedCutSystem W kind
   intro q
   let f := S.pieceDiffeomorph i
   let hb : ∀ z, Bijective (mfderiv kind.model kind.model f z) :=
-    fun z => (f.mfderivToContinuousLinearEquiv (by simp) z).bijective
+    fun z => (Diffeomorph.isInvertible_mfderiv (x := z) f (by simp)).bijective
   have he : (f.mfderivToContinuousLinearEquiv (by simp) q).toLinearEquiv =
       (Manifold.differentialEquivOfBijective kind.model kind.model f hb q).toLinearEquiv := by
     ext v
@@ -53,7 +68,8 @@ theorem relativeCapNativePieceDiffeomorph_positive (S : EmbeddedCutSystem W kind
 
 theorem relativeCapNativePieceDiffeomorph_apply (S : EmbeddedCutSystem W kind)
     (i : Fin S.count) (q : (relativeCapNativePieceCarrier S i).Carrier) :
-    (relativeCapNativePieceDiffeomorph S i q).val = ⟨i, q⟩ := rfl
+    (relativeCapNativePieceDiffeomorph S i q).val = ⟨i, q⟩ :=
+  S.pieceDiffeomorph_apply i q
 
 def relativeCapProductFibration (S : EmbeddedCutSystem W kind) (i : Fin S.count)
     (B : CompactSurface.{u})

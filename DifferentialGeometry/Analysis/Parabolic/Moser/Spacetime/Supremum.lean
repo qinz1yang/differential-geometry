@@ -1,5 +1,8 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
+
+@[expose] public section
 
 set_option autoImplicit false
 

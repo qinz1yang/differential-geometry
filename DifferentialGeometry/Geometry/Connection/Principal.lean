@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Topology.FiberBundle.Principal.Defs
-import DifferentialGeometry.Topology.FiberBundle.TotalSpace
-import DifferentialGeometry.Geometry.LieGroup.Representation
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Topology.FiberBundle.Principal.Defs
+public import DifferentialGeometry.Topology.FiberBundle.TotalSpace
+public import DifferentialGeometry.Geometry.LieGroup.Representation
+
+@[expose] public section
 
 noncomputable section
 

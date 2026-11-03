@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.CompactBounds
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.CompactBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecWithComparableRadii
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceChain
-import DifferentialGeometry.Geometry.Fibration.SelectionMeanBounds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecWithComparableRadii
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceChain
+public import DifferentialGeometry.Geometry.Fibration.SelectionMeanBounds
+import all Mathlib.Geometry.Manifold.Submersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Manifold.SphereOutwardOrientation
-import DifferentialGeometry.Topology.Manifold.SphereOutwardFrameDictionary
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Manifold.SphereOutwardOrientation
+public import DifferentialGeometry.Topology.Manifold.SphereOutwardFrameDictionary
+
+@[expose] public section
 
 noncomputable section
 
@@ -8,7 +12,7 @@ open scoped Manifold
 
 namespace DifferentialGeometry.Topology
 
-private instance sphere_euclidean_finrank (n : ℕ) :
+instance sphere_euclidean_finrank (n : ℕ) :
     Fact (finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) :=
   ⟨finrank_euclideanSpace_fin⟩
 

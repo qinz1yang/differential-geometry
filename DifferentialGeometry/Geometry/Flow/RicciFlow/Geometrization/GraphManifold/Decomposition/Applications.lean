@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
-import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawGraphPresentationOfRimProduct
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Applications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
+public import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawGraphPresentationOfRimProduct
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Applications
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
+
+@[expose] public section
 
 set_option autoImplicit false
 

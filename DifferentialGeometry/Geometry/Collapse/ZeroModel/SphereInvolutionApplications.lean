@@ -1,5 +1,14 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.SphereInvolution
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.UnitSphereMetric
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Analysis.Multilinear.PredualBasis
+public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.UnitSphereCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

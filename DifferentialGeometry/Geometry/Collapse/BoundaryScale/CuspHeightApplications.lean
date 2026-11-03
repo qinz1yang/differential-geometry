@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightDifferential
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightOnePoint
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightOnePoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

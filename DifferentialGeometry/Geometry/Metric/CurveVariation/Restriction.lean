@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
-import DifferentialGeometry.Geometry.Metric.RestrictionDistance
-import DifferentialGeometry.Topology.LocalLipschitzVariation
+module
+
+public import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
+public import DifferentialGeometry.Geometry.Metric.RestrictionDistance
+public import DifferentialGeometry.Topology.LocalLipschitzVariation
+
+@[expose] public section
 
 noncomputable section
 open Set Filter MeasureTheory Bundle Manifold

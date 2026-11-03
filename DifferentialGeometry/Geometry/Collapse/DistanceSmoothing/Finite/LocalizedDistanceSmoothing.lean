@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.FiniteOrderSmoothing
-import DifferentialGeometry.Geometry.Comparison.Distance.GradientEstimate
+module
+
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.FiniteOrderSmoothing
+public import DifferentialGeometry.Geometry.Comparison.Distance.GradientEstimate
+
+@[expose] public section
 
 set_option autoImplicit false
 

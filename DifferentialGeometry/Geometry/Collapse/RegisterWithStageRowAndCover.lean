@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StageRowAndCutCover
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutDecomposition
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StageRowAndCutCover
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutDecomposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

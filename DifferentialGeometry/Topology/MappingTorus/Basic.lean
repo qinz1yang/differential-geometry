@@ -1,5 +1,9 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Instances.AddCircle.Real
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Instances.AddCircle.Real
+
+@[expose] public section
 
 noncomputable section
 

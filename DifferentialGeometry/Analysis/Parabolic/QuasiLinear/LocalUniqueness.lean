@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.TimeDependentForcing
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Classical
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.TimeDependentForcing
+
+@[expose] public section
 
 noncomputable section
 

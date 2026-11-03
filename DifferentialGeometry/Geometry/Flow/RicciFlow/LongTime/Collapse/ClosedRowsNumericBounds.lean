@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CutChoiceErrorBound
-import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsNumericsOfRegister
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedCutChoiceDecomposition
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsNumericsOfRegister
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedCutChoiceDecomposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

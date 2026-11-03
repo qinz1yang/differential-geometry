@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.MeasureTheory.Function.UniformIntegrable
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Slice
+module
+
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.MeasureTheory.Function.UniformIntegrable
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Slice
+
+@[expose] public section
 
 open MeasureTheory Set
 open scoped ENNReal NNReal

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Analysis.Normed.Module.Multilinear.Curry
-import DifferentialGeometry.Analysis.Calculus.Derivative.Product
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.IndexRaising
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Product
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.IndexRaising
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,19 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncestryCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildSimplyConnected
-import DifferentialGeometry.Topology.LoopSpace.FreeLoopClass
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncestryCore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildSimplyConnected
+public import DifferentialGeometry.Topology.LoopSpace.FreeLoopClass
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Quotient
+
+@[expose] public section
 
 noncomputable section
 

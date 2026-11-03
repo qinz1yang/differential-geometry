@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.AnnularDirections
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
-import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
-import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
+module
+
+public import DifferentialGeometry.Geometry.Collapse.AnnularDirections
+public import DifferentialGeometry.Geometry.Comparison.TriangleExcessAngle
+public import DifferentialGeometry.Geometry.Metric.Approximation.CoarseBorderDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

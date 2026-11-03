@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PlanarJordan.GraphStraightening
-import DifferentialGeometry.Topology.PlanarJordan.GraphSubdivision
+module
+
+public import DifferentialGeometry.Topology.PlanarJordan.GraphStraightening
+public import DifferentialGeometry.Topology.PlanarJordan.GraphSubdivision
+
+@[expose] public section
 
 open Set Schoenflies
 open DifferentialGeometry.Topology.PlanarJordan DifferentialGeometry.Topology.PiecewiseLinear

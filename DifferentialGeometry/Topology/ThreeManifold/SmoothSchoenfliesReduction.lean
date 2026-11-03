@@ -1,7 +1,28 @@
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import DifferentialGeometry.Topology.Handle.DiffeomorphExtension
-import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesCore
-import DifferentialGeometry.Topology.ThreeManifold.schoenflies
+module
+
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import DifferentialGeometry.Topology.Handle.DiffeomorphExtension
+public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesCore
+public import DifferentialGeometry.Topology.ThreeManifold.schoenflies
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Module.RCLike.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Separation.GDelta
+
+@[expose] public section
 
 open scoped ContDiff Manifold
 open Set Metric Manifold

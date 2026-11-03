@@ -1,7 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactlySupportedCohomology.CapNaturality
-import DifferentialGeometry.Topology.Homology.CompactHomologyLocalGenerators
-import DifferentialGeometry.Topology.Homology.CompactHomologyOpenEmbedding
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Homeomorph
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CompactlySupportedCohomology.CapNaturality
+public import DifferentialGeometry.Topology.Homology.CompactHomologyLocalGenerators
+public import DifferentialGeometry.Topology.Homology.CompactHomologyOpenEmbedding
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Homeomorph
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,11 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Curvature.QuadraticTensor
-import DifferentialGeometry.Geometry.Operator.Laplacian.Bounds
-import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+module
+
+public import DifferentialGeometry.Geometry.Curvature.QuadraticTensor
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Bounds
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+
+@[expose] public section
 
 set_option autoImplicit false
 

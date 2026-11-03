@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Definitions
-import DifferentialGeometry.Analysis.Parabolic.TraceFreeEvolution
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Definitions
+public import DifferentialGeometry.Analysis.Parabolic.TraceFreeEvolution
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

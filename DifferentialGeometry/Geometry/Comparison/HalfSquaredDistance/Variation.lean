@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
-import DifferentialGeometry.Geometry.Metric.VectorField.SmoothGlobalExtension
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
+public import DifferentialGeometry.Geometry.Metric.VectorField.SmoothGlobalExtension
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

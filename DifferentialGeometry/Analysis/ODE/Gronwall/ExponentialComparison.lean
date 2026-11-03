@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.DiniComparison
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import DifferentialGeometry.Analysis.ODE.DiniComparison
+public import Mathlib.Analysis.SpecialFunctions.Exp
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.CoveringTransfer
+module
+
+public import DifferentialGeometry.Topology.Homology.CoveringTransfer
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Simplicial
 

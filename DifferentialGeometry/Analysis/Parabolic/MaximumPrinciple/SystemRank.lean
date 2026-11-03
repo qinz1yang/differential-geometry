@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.RankSpreading
-import DifferentialGeometry.Analysis.Spectral.BundleLowerKyFan
-import DifferentialGeometry.Topology.VectorBundle.HomNorm
-import DifferentialGeometry.Geometry.Metric.BundleContinuity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.RankSpreading
+public import DifferentialGeometry.Analysis.Spectral.BundleLowerKyFan
+public import DifferentialGeometry.Topology.VectorBundle.HomNorm
+public import DifferentialGeometry.Geometry.Metric.BundleContinuity
+
+@[expose] public section
 
 set_option autoImplicit false
 

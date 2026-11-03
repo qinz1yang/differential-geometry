@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreNeighborhood
-import DifferentialGeometry.Topology.ClosedBall.OpenAnnulus
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreNeighborhood
+public import DifferentialGeometry.Topology.ClosedBall.OpenAnnulus
+
+@[expose] public section
 
 noncomputable section
 
@@ -63,7 +66,7 @@ theorem childCoreNeighborhood_union_iUnion_childCapInterior
     obtain ⟨b, hb⟩ := Set.mem_iUnion.mp (hcov.resolve_left hcore)
     exact Or.inr (Set.mem_iUnion.mpr ⟨b, hb, hcore⟩)
 
-private theorem childCap_not_mem_core_iff (c : ConnectedComponents Q.Carrier)
+theorem childCap_not_mem_core_iff (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) (x : ThreeBall) :
     E.childCap c b x ∉ Set.range (E.childCoreInclusion c) ↔ ‖x.1‖ < 1 := by
   have hxle : ‖x.1‖ ≤ 1 := by simpa only [Metric.mem_closedBall, dist_zero_right] using x.2
@@ -94,7 +97,7 @@ theorem childCap_mem_childCapInterior_iff (c : ConnectedComponents Q.Carrier)
   change (_ ∈ Set.range (E.childCap c b) ∧ _) ↔ _
   simp only [Set.mem_range_self, true_and, E.childCap_not_mem_core_iff]
 
-private def childCapInteriorMap (c : ConnectedComponents Q.Carrier)
+def childCapInteriorMap (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) :
     C(Metric.ball (0 : ThreeSpace) 1,
       E.childCapInterior c b) where
@@ -132,12 +135,12 @@ theorem simplyConnectedSpace_childCapInterior (c : ConnectedComponents Q.Carrier
     ((E.childCapInteriorHomeomorph c b x : E.childCapInterior c b) : E.ChildCarrier c) =
       E.childCap c b ⟨x.1, Metric.ball_subset_closedBall x.2⟩ := rfl
 
-private def annulusToThreeBall (r : ℝ) :
+def annulusToThreeBall (r : ℝ) :
     C({x : ThreeSpace // r < ‖x‖ ∧ ‖x‖ < 1}, ThreeBall) where
   toFun x := ⟨x.1, mem_closedBall_zero_iff.mpr x.2.2.le⟩
   continuous_toFun := continuous_subtype_val.subtype_mk _
 
-private def childCapOpenAnnulusMap (c : ConnectedComponents Q.Carrier)
+def childCapOpenAnnulusMap (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) (r : ℝ) :
     C({x : ThreeSpace // r < ‖x‖ ∧ ‖x‖ < 1},
       ↥(E.childCoreNeighborhood c r ∩ E.childCapInterior c b)) where

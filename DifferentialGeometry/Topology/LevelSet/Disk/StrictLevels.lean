@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Connected.BallInterior
-import DifferentialGeometry.Topology.Connected.CircleCaps
-import DifferentialGeometry.Topology.Connected.MaximumPrinciple
+module
+
+public import DifferentialGeometry.Topology.Connected.BallInterior
+public import DifferentialGeometry.Topology.Connected.CircleCaps
+public import DifferentialGeometry.Topology.Connected.MaximumPrinciple
+
+@[expose] public section
 
 section
 

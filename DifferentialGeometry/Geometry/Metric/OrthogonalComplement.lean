@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalBasis
+module
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalBasis
+
+@[expose] public section
 
 noncomputable section
 

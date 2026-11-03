@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CurrentCollaredFillingCylinder
-import DifferentialGeometry.Topology.PiecewiseLinear.CurrentPairedFillingSeamNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.SeamMarkedBandFilling
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentCollaredFillingCylinder
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentPairedFillingSeamNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeamMarkedBandFilling
+
+@[expose] public section
 
 open Set Topology
 

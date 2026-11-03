@@ -1,6 +1,10 @@
-import Mathlib.Topology.Separation.Regular
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Analysis.Normed.Module.Convex
+module
+
+public import Mathlib.Topology.Separation.Regular
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Analysis.Normed.Module.Convex
+
+@[expose] public section
 
 set_option autoImplicit false
 

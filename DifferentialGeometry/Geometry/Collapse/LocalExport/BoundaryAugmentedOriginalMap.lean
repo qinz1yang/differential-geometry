@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCompletion
-import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
-import DifferentialGeometry.Topology.Manifold.InteriorZeroExtension
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCompletion
+public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.ActionDensity
-import DifferentialGeometry.Topology.Manifold.CurveChart.Subdivision
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.ActionDensity
+public import DifferentialGeometry.Topology.Manifold.CurveChart.Subdivision
+
+@[expose] public section
 
 set_option autoImplicit false
 

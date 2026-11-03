@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.EnergyEstimate
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.EnergyEstimate
+
+@[expose] public section
 
 set_option autoImplicit false
 

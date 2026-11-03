@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
-import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
+public import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

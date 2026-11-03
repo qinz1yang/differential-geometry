@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Scalar.Enumeration
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Scalar.Enumeration
+
+@[expose] public section
 
 set_option autoImplicit false
 

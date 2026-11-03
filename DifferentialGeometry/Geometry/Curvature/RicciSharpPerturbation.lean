@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.SharpCovectorPerturbation
+module
+
+public import DifferentialGeometry.Geometry.Metric.SharpCovectorPerturbation
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff BigOperators

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Tactic.Module
+module
+
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 
 noncomputable section
 

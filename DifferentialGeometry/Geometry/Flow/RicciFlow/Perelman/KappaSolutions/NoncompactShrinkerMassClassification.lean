@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerModelMasses
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.ClassificationNonnegative
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ShrinkerModelMasses
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.ClassificationNonnegative
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

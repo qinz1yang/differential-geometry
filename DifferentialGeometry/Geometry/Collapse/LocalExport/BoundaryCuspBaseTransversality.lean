@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+
+@[expose] public section
 
 set_option autoImplicit false
 

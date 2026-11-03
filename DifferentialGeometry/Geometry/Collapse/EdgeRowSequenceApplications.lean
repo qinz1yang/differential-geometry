@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
+
+@[expose] public section
 
 set_option autoImplicit false
 

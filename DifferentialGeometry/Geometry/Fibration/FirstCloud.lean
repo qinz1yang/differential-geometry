@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.FirstCloudCoverage
-import DifferentialGeometry.Geometry.Fibration.FirstGraph
+module
+
+public import DifferentialGeometry.Geometry.Fibration.FirstCloudCoverage
+public import DifferentialGeometry.Geometry.Fibration.FirstGraph
+
+@[expose] public section
 
 set_option autoImplicit false
 

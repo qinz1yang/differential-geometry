@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.L2.Parametric.FiniteOrderRegularity
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.DeTurckRemainderPathTimeJet.FiniteOrderPairing
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.TimeDerivativeWithin
-import DifferentialGeometry.Geometry.Bundle.Section.Evaluation
+module
+
+public import DifferentialGeometry.Analysis.Integration.L2.Parametric.FiniteOrderRegularity
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.DeTurckRemainderPathTimeJet.FiniteOrderPairing
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.TimeDerivativeWithin
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (lowerAllUpperIndices_apply)
 open DifferentialGeometry.Analysis.Integration DifferentialGeometry.Analysis.Sobolev.CSupTensor
@@ -40,11 +43,11 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private local instance tensorRSModelNormedAddCommGroup_local :
+local instance EigenPairingBounds.tensorRSModelNormedAddCommGroup_local :
     NormedAddCommGroup (Tensor0SBundle.TensorRSModel 0 2 ℝ E) :=
   Tensor0SBundle.tensorRSModelNormedAddCommGroup 0 2
 
-private local instance tensorRSModelNormedSpace_local :
+local instance EigenPairingBounds.tensorRSModelNormedSpace_local :
     NormedSpace ℝ (Tensor0SBundle.TensorRSModel 0 2 ℝ E) :=
   Tensor0SBundle.tensorRSModelNormedSpace 0 2
 

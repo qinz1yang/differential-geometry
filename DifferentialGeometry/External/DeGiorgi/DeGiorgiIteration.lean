@@ -1,5 +1,9 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.DeGiorgiIteration.Linfty
+module
+
+public import DifferentialGeometry.External.DeGiorgi.DeGiorgiIteration.Linfty
+
+@[expose] public section
 
 /-!
 # Chapter 05: De Giorgi Theory

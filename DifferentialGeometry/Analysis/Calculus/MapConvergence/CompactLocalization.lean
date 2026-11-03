@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteLocality
-import Mathlib.Topology.Separation.Regular
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteLocality
+public import Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 set_option autoImplicit false
 

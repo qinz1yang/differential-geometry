@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.MetricSpace.Pseudo.Pi
-import DifferentialGeometry.Geometry.Comparison.NonnegativeSegmentLog
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.MetricSpace.Pseudo.Pi
+public import DifferentialGeometry.Geometry.Comparison.NonnegativeSegmentLog
+
+@[expose] public section
 
 set_option autoImplicit false
 

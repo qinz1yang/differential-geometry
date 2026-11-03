@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedWindowMetricFields
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BumpMetricTimeJets
-import DifferentialGeometry.Geometry.Metric.Construction.BumpTimeJets
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedWindowMetricFields
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BumpMetricTimeJets
+public import DifferentialGeometry.Geometry.Metric.Construction.BumpTimeJets
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,13 +23,13 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private local instance pointedJetTopology
+local instance pointedJetTopology
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : TopologicalSpace P.M := P.topology
-private local instance pointedJetCharted
+local instance pointedJetCharted
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : ChartedSpace H P.M := P.charted
-private local instance pointedJetSmooth
+local instance pointedJetSmooth
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ P.M := P.smooth
-private local instance pointedJetC1
+local instance pointedJetC1
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I 1 P.M :=
   IsManifold.of_le (I := I) (M := P.M) (n := ∞) (by decide)
 private local instance pointedJetT2
@@ -33,11 +37,11 @@ private local instance pointedJetT2
 private local instance pointedJetSigma
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : SigmaCompactSpace P.M := P.sigmaCompact
 
-private local instance pointedJetFlowTopology {D : RealTimeInterval}
+local instance pointedJetFlowTopology {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-private local instance pointedJetFlowCharted {D : RealTimeInterval}
+local instance pointedJetFlowCharted {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-private local instance pointedJetFlowSmooth {D : RealTimeInterval}
+local instance pointedJetFlowSmooth {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
 private local instance pointedJetFlowSigma {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact

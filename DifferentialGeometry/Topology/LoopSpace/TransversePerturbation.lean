@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Compactness.Perturbation
-import DifferentialGeometry.Topology.LoopSpace.FamilyDerivatives
-import DifferentialGeometry.Topology.Manifold.TransversePerturbation
-import DifferentialGeometry.Topology.Combinatorics.FiniteLocalPerturbation
+module
+
+public import DifferentialGeometry.Topology.Compactness.Perturbation
+public import DifferentialGeometry.Topology.LoopSpace.FamilyDerivatives
+public import DifferentialGeometry.Topology.Manifold.TransversePerturbation
+public import DifferentialGeometry.Topology.Combinatorics.FiniteLocalPerturbation
+
+@[expose] public section
 
 noncomputable section
 

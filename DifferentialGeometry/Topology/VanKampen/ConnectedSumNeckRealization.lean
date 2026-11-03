@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Collar.Rescaling
-import DifferentialGeometry.Topology.Order.IntervalPush
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
-import DifferentialGeometry.Topology.VanKampen.BallChartEmbeddedCellCollar
+module
+
+public import DifferentialGeometry.Topology.Collar.Rescaling
+public import DifferentialGeometry.Topology.Order.IntervalPush
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
+public import DifferentialGeometry.Topology.VanKampen.BallChartEmbeddedCellCollar
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,12 +1,16 @@
-import Mathlib.Topology.Closure
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.Maps.Proper.Basic
-import DifferentialGeometry.Topology.Combinatorics.BranchUpdates
-import Mathlib.Basic.Real.Basic
-import Mathlib.Order.Filter.AtTopBot.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Order.Monotone
+module
+
+public import Mathlib.Topology.Closure
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Maps.Proper.Basic
+public import DifferentialGeometry.Topology.Combinatorics.BranchUpdates
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Order.Monotone
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Neck.OverlapBand
+module
+
+public import DifferentialGeometry.Geometry.Neck.OverlapBand
+
+@[expose] public section
 
 noncomputable section
 open Set DifferentialGeometry

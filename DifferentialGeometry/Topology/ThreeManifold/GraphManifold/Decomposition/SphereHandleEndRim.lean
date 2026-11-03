@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HandleEndRim
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HandleFaceResidualSphere
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HandleEndRim
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HandleFaceResidualSphere
+
+@[expose] public section
 
 set_option autoImplicit false
 

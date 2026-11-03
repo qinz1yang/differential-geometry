@@ -3,14 +3,21 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation
-import DifferentialGeometry.Geometry.Operator.GradientPullback
-import DifferentialGeometry.Geometry.Operator.Hessian.Collar
-import DifferentialGeometry.Geometry.Operator.Hessian.MetricClosure
-import DifferentialGeometry.Geometry.Operator.Hessian.WarpedProduct
-import DifferentialGeometry.Geometry.Operator.Pullback
-import DifferentialGeometry.Topology.Manifold.HalfCollarExtension
-import DifferentialGeometry.Topology.Manifold.HalfLine
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
+public import DifferentialGeometry.Geometry.Operator.GradientPullback
+public import DifferentialGeometry.Geometry.Operator.Hessian.Collar
+public import DifferentialGeometry.Geometry.Operator.Hessian.MetricClosure
+public import DifferentialGeometry.Geometry.Operator.Hessian.WarpedProduct
+public import DifferentialGeometry.Geometry.Operator.Pullback
+public import DifferentialGeometry.Topology.Manifold.HalfCollarExtension
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

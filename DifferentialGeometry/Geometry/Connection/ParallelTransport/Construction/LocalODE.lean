@@ -1,7 +1,11 @@
-import Mathlib.Analysis.ODE.PicardLindelof
-import Mathlib.Analysis.ODE.Gronwall
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
-import DifferentialGeometry.Analysis.ODE.Flow.ClosedInterval
+module
+
+public import Mathlib.Analysis.ODE.PicardLindelof
+public import Mathlib.Analysis.ODE.Gronwall
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
+public import DifferentialGeometry.Analysis.ODE.Flow.ClosedInterval
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

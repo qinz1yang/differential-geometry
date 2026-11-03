@@ -1,5 +1,9 @@
-import Mathlib.Data.ENat.Lattice
-import DifferentialGeometry.Topology.Ends.FiniteEnds
+module
+
+public import Mathlib.Data.ENat.Lattice
+public import DifferentialGeometry.Topology.Ends.FiniteEnds
+
+@[expose] public section
 
 noncomputable section
 

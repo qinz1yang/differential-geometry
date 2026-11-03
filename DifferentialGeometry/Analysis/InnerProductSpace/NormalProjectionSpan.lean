@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.Basic
-import DifferentialGeometry.Analysis.LinearAlgebra.Dimension.FiniteSup
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.Dimension.FiniteSup
+
+@[expose] public section
 
 set_option autoImplicit false
 

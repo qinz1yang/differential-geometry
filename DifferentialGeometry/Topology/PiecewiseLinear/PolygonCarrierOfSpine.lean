@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.FrontierCycleCut
-import DifferentialGeometry.Topology.PiecewiseLinear.MaximalPolygonHomologyImage
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonCycleResolution
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusHurewiczOne
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusInteriorHomology
-import DifferentialGeometry.Topology.PiecewiseLinear.NullMeridianComplementHomology
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FrontierCycleCut
+public import DifferentialGeometry.Topology.PiecewiseLinear.MaximalPolygonHomologyImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonCycleResolution
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusHurewiczOne
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusInteriorHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.NullMeridianComplementHomology
+
+@[expose] public section
 
 open Set Topology
 open scoped BigOperators ContinuousMap

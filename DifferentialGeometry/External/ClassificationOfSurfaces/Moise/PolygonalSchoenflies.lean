@@ -3,10 +3,14 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ClassificationOfSurfaces contributors
 -/
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.PLMoves
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.PolygonalPolyhedron
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.PolygonalCrosscut
-import Mathlib.Analysis.LocallyConvex.Separation
+module
+
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.PLMoves
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.PolygonalPolyhedron
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.PolygonalCrosscut
+public import Mathlib.Analysis.LocallyConvex.Separation
+
+@[expose] public section
 
 /-!
 # The Schoenflies theorem for polygons

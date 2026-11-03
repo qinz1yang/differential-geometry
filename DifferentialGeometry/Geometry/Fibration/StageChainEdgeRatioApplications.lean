@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseApplications
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRatio
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseApplications
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRatio
+
+@[expose] public section
 
 set_option autoImplicit false
 

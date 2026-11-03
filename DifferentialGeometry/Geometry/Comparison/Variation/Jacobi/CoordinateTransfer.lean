@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Coordinates
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Coordinates
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

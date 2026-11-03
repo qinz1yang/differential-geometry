@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.RadiusProfile
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.VolumeComparison
-import DifferentialGeometry.Analysis.Asymptotics.ExponentialDecay
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.RadiusProfile
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.VolumeComparison
+public import DifferentialGeometry.Analysis.Asymptotics.ExponentialDecay
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

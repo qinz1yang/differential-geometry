@@ -1,6 +1,10 @@
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.LocallyFinite
-import Mathlib.Topology.Homeomorph.Defs
+module
+
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.LocallyFinite
+public import Mathlib.Topology.Homeomorph.Defs
+
+@[expose] public section
 
 open Set
 

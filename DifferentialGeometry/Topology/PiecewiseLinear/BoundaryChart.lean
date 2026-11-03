@@ -1,8 +1,10 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
-import DifferentialGeometry.Topology.PiecewiseLinear.Product
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexChart
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+public import DifferentialGeometry.Topology.PiecewiseLinear.Product
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexChart
+
+@[expose] public section
 
 open Set Topology
 

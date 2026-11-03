@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.FirstComparisonList
-import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
-import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
+module
+
+public import DifferentialGeometry.Geometry.Fibration.FirstComparisonList
+public import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
+public import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
+
+@[expose] public section
 
 set_option autoImplicit false
 

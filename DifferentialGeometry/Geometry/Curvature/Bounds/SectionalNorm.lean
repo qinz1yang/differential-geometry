@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalLowerBound
+module
+
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalLowerBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

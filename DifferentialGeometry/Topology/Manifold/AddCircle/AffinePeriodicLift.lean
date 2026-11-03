@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Covering.AddCircleLift
-import DifferentialGeometry.Topology.Manifold.AddCircle.LocalLift
+module
+
+public import DifferentialGeometry.Topology.Covering.AddCircleLift
+public import DifferentialGeometry.Topology.Manifold.AddCircle.LocalLift
+
+@[expose] public section
 
 noncomputable section
 

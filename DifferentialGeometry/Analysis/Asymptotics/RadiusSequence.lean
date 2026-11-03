@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Order.Filter.AtTopBot.Field
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Order.Filter.AtTopBot.Field
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 noncomputable section
 

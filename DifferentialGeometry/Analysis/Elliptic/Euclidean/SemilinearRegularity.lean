@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacian.HolderRegularity
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacian.HolderRegularity
+
+@[expose] public section
 
 noncomputable section
 open Set Metric MeasureTheory

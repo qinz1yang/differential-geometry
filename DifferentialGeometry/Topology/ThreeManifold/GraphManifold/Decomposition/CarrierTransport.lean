@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertRestrict
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
-import DifferentialGeometry.Analysis.Calculus.Manifold.DiffeomorphPullback
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleRestriction
+module
+
+public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertRestrict
+public import DifferentialGeometry.Analysis.Calculus.Manifold.DiffeomorphPullback
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 

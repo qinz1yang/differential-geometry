@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Diffeomorph.Collar
-import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
-import DifferentialGeometry.Topology.Manifold.Collar.UniformWidth
+module
+
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
+public import DifferentialGeometry.Topology.Manifold.Collar.UniformWidth
+import all DifferentialGeometry.Topology.Diffeomorph.Collar
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,9 +14,9 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
+abbrev NormalDerivative.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-open private contMDiffOn_deriv_snd from DifferentialGeometry.Topology.Diffeomorph.Collar
+
 
 private theorem cylinderAxialDerivative_continuousOn
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞) :
@@ -22,9 +26,9 @@ private theorem cylinderAxialDerivative_continuousOn
 
 theorem exists_uniform_cylinder_width_of_positive_axial_derivative
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
-    (hsource : ∀ p : S2, (p, 0) ∈ A.source)
-    (hzero : ∀ p : S2, (A (p, 0)).2 = 0)
-    (hpos : ∀ p : S2, 0 < deriv (fun t => (A (p, t)).2) 0)
+    (hsource : ∀ p : NormalDerivative.S2, (p, 0) ∈ A.source)
+    (hzero : ∀ p : NormalDerivative.S2, (A (p, 0)).2 = 0)
+    (hpos : ∀ p : NormalDerivative.S2, 0 < deriv (fun t => (A (p, t)).2) 0)
     (l u : ℝ) (hl : l < 0) (hu : 0 < u) :
     ∃ R : ℝ, 0 < R ∧ R < min (-l) u ∧
       (univ ×ˢ Icc (-R) R ⊆ A.source) ∧

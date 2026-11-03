@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortConstantComparison
-import DifferentialGeometry.Geometry.Fibration.CircleGramExternal
-import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleGram
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortConstantComparison
+public import DifferentialGeometry.Geometry.Fibration.CircleGramExternal
+public import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
+
+@[expose] public section
 
 set_option autoImplicit false
 

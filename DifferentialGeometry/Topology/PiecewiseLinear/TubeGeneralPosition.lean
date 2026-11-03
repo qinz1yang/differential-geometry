@@ -3,28 +3,33 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Convex.Caratheodory
-import Mathlib.Analysis.Normed.Module.HahnBanach
-import Mathlib.CategoryTheory.Groupoid.Subgroupoid
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Combinatorics.SimpleGraph.Matching
-import Mathlib.Data.ENat.BigOperators
-import Mathlib.Geometry.Euclidean.Inversion.Basic
-import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
-import Mathlib.GroupTheory.PushoutI
-import Mathlib.LinearAlgebra.CrossProduct
-import Mathlib.Tactic
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.Instances.ENat
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import Mathlib.Topology.MetricSpace.PartitionOfUnity
-import Mathlib.Topology.NatEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.CompressionPocket
-import Mathlib.Topology.GDelta.Basic
-import DifferentialGeometry.Analysis.Normed.Affine.AffineSubspace
-import DifferentialGeometry.Topology.Metric.LocalHalfSpace
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Geometry.Euclidean.Inversion.Basic
+public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+public import Mathlib.GroupTheory.PushoutI
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.Tactic
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import Mathlib.Topology.MetricSpace.PartitionOfUnity
+public import Mathlib.Topology.NatEmbedding
+public import Mathlib.Topology.GDelta.Basic
+public import DifferentialGeometry.Analysis.Normed.Affine.AffineSubspace
+public import DifferentialGeometry.Topology.Metric.LocalHalfSpace
+public import DifferentialGeometry.Topology.PiecewiseLinear.Derived
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
+
+@[expose] public section
 
 open Set Topology Metric
 

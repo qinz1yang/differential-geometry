@@ -1,4 +1,8 @@
-import Mathlib.MeasureTheory.Measure.Restrict
+module
+
+public import Mathlib.MeasureTheory.Measure.Restrict
+
+@[expose] public section
 
 open MeasureTheory Filter
 

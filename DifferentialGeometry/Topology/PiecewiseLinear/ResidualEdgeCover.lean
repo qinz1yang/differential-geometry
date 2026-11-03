@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryConnected
-import DifferentialGeometry.Topology.PiecewiseLinear.ResidualCoverLocal
-import DifferentialGeometry.Topology.PiecewiseLinear.ResidualUnion
-import DifferentialGeometry.Topology.PiecewiseLinear.TetraCofaces
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryConnected
+public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualCoverLocal
+public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.TetraCofaces
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
-import DifferentialGeometry.Geometry.Curvature.Coordinates.CurvatureRegularity
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.CurvatureRegularity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

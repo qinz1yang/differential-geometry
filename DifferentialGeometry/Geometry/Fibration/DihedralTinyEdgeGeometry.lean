@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExactApplications
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeInteriorInhabitant
-import DifferentialGeometry.Geometry.Fibration.EdgeHeightProperties
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeHeightProperties
+public import DifferentialGeometry.Geometry.Fibration.StageChainRowsInhabitant
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -46,9 +49,18 @@ theorem exists_dihedralTiny_edge_coordinate_and_fibre_properties (Kj : ℕ) :
         (dihedralRowZ β₂ γc Lmax σs ζ h).slim.centres = ∅ ∧
         type_of% (C.toStageChainWithPlanes.itemB_row (by norm_num : (2 : ℝ) ≤ 1200)) := by
   exact (exists_dihedralTiny_chain Kj).imp fun _ h => h.imp fun _ h =>
-    h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h =>
-    h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h =>
-    h.imp fun C _ => ⟨rfl, rfl, rfl,
+    h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun β₂ h =>
+    h.imp fun γc h => h.imp fun Lmax h => h.imp fun σs h => h.imp fun ζ h => h.imp fun hβ₂ h =>
+    h.imp fun C _ => ⟨
+      Set.eq_empty_of_forall_notMem fun p hp =>
+        dihedralTiny_not_mem_stratum (dihedralTinyRowBeta_le hβ₂) (k := 2) (by decide) p
+          ((dihedralRowZ β₂ γc Lmax σs ζ hβ₂).circle.centres_subset hp),
+      Set.eq_empty_of_forall_notMem fun p hp =>
+        dihedralTiny_not_isEdgePoint (by norm_num : (0 : ℝ) ≤ 1 / 4) p
+          ((dihedralRowZ β₂ γc Lmax σs ζ hβ₂).edge.strong p hp),
+      Set.eq_empty_of_forall_notMem fun p hp =>
+        dihedralTiny_not_mem_stratum (dihedralTinyRowBeta_le hβ₂) (k := 1) (by decide) p
+          (((dihedralRowZ β₂ γc Lmax σs ζ hβ₂).slim.centres_subset hp).1),
       C.toStageChainWithPlanes.itemB_row (by norm_num : (2 : ℝ) ≤ 1200)⟩
 
 end Dihedral

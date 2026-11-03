@@ -3,8 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdgeFinite
-import DifferentialGeometry.Topology.Combinatorics.VertexScales
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdgeFinite
+public import DifferentialGeometry.Topology.Combinatorics.VertexScales
+
+@[expose] public section
 
 open Set
 

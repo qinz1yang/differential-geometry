@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.LeastEigenvector
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.LeastEigenvector
+
+@[expose] public section
 
 noncomputable section
 open Set Metric
@@ -32,7 +36,7 @@ theorem exists_unit_eigenvector_iInf_rayleigh
       one_pow, div_one, RCLike.re_to_real] using hmin x (mem_sphere_zero_iff_norm.mp hx)
   exact ⟨w, hw, hinf.symm ▸ heig, hinf.symm ▸ hmin⟩
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev LowSpectralCluster.E3 := EuclideanSpace ℝ (Fin 3)
 
 namespace Spectral
 namespace FiniteDimensional
@@ -140,28 +144,28 @@ end FiniteDimensional
 end Spectral
 
 theorem exists_unit_least_eigenvector_low_cluster
-    (B : E3 →L[ℝ] E3) (hB : IsSelfAdjoint B)
-    {v : E3} (hv : ‖v‖ = 1) {ε : ℝ}
-    (hclose : ∀ x : E3,
+    (B : LowSpectralCluster.E3 →L[ℝ] LowSpectralCluster.E3) (hB : IsSelfAdjoint B)
+    {v : LowSpectralCluster.E3} (hv : ‖v‖ = 1) {ε : ℝ}
+    (hclose : ∀ x : LowSpectralCluster.E3,
       ‖(B - InnerProductSpace.rankOne ℝ v v) x‖ ≤ ε * ‖x‖) :
-    ∃ w : E3, ‖w‖ = 1 ∧
-      B w = (⨅ x : {x : E3 // x ≠ 0}, B.rayleighQuotient x) • w ∧
-      |⨅ x : {x : E3 // x ≠ 0}, B.rayleighQuotient x| ≤ ε ∧
+    ∃ w : LowSpectralCluster.E3, ‖w‖ = 1 ∧
+      B w = (⨅ x : {x : LowSpectralCluster.E3 // x ≠ 0}, B.rayleighQuotient x) • w ∧
+      |⨅ x : {x : LowSpectralCluster.E3 // x ≠ 0}, B.rayleighQuotient x| ≤ ε ∧
       ⟪v, w⟫_ℝ ^ 2 ≤ 2 * ε ∧ |⟪v, w⟫_ℝ| ≤ 2 * ε := by
   exact Spectral.FiniteDimensional.exists_unit_least_eigenvector_low_cluster
-    (by norm_num : 2 ≤ Module.finrank ℝ E3) B hB hv hclose
+    (by norm_num : 2 ≤ Module.finrank ℝ LowSpectralCluster.E3) B hB hv hclose
 
 theorem iInf_rayleigh_ge_relative_low_cluster
-    (A B : E3 →L[ℝ] E3) (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B)
-    {v : E3} (hv : ‖v‖ = 1) {ε : ℝ}
-    (hclose : ∀ x : E3,
+    (A B : LowSpectralCluster.E3 →L[ℝ] LowSpectralCluster.E3) (hA : IsSelfAdjoint A) (hB : IsSelfAdjoint B)
+    {v : LowSpectralCluster.E3} (hv : ‖v‖ = 1) {ε : ℝ}
+    (hclose : ∀ x : LowSpectralCluster.E3,
       ‖(B - InnerProductSpace.rankOne ℝ v v) x‖ ≤ ε * ‖x‖)
     {t α η : ℝ} (ht : 0 ≤ t) (hα : 0 ≤ α)
-    (hincrement : ∀ x : E3,
+    (hincrement : ∀ x : LowSpectralCluster.E3,
       α * (‖x‖ ^ 2 - ⟪v, x⟫_ℝ ^ 2) - η * ‖x‖ ^ 2 ≤ ⟪(B - t • A) x, x⟫_ℝ) :
-    t * (⨅ x : {x : E3 // x ≠ 0}, A.rayleighQuotient x) + α * (1 - 2 * ε) - η ≤
-      (⨅ x : {x : E3 // x ≠ 0}, B.rayleighQuotient x) := by
+    t * (⨅ x : {x : LowSpectralCluster.E3 // x ≠ 0}, A.rayleighQuotient x) + α * (1 - 2 * ε) - η ≤
+      (⨅ x : {x : LowSpectralCluster.E3 // x ≠ 0}, B.rayleighQuotient x) := by
   exact Spectral.FiniteDimensional.iInf_rayleigh_ge_relative_low_cluster
-    (by norm_num : 2 ≤ Module.finrank ℝ E3) A B hA hB hv hclose ht hα hincrement
+    (by norm_num : 2 ≤ Module.finrank ℝ LowSpectralCluster.E3) A B hA hB hv hclose ht hα hincrement
 
 end DifferentialGeometry.Analysis

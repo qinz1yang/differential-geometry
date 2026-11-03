@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CutChoiceErrorBound
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdpE
-import DifferentialGeometry.Geometry.Fibration.GoodCutChoice
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGoodCut
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedCutChoiceDecomposition
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGoodCut
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedCutChoiceDecomposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.Data.Nat.Nth
+module
+
+public import Mathlib.Data.Fintype.Pigeonhole
+public import Mathlib.Data.Nat.Nth
+
+@[expose] public section
 
 open Set
 

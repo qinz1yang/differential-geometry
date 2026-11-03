@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
-import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpMap
+module
+
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpMap
+
+@[expose] public section
 
 open scoped ENNReal
 

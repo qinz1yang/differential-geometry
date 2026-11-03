@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRounding
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimCornerScale
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRounding
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimCornerScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

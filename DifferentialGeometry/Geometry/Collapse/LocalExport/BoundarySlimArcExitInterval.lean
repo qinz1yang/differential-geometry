@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcEnds
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcProductEmbedding
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcEnds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcProductEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.DenseExtension
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormBounds
+module
+
+public import DifferentialGeometry.Analysis.DenseExtension
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormBounds
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,41 +23,41 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev FormCompletion.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
-private local instance smoothDualSeminormedAddCommGroup (q : SmoothRiemannianMetric (I_half n) M) :
+local instance FormCompletion.smoothDualSeminormedAddCommGroup (q : SmoothRiemannianMetric (FormCompletion.I_half n) M) :
     SeminormedAddCommGroup (SmoothScalarDirichlet q →L[ℝ] ℝ) :=
   ContinuousLinearMap.toSeminormedAddCommGroup (𝕜 := ℝ) (E := SmoothScalarDirichlet q) (F := ℝ)
 
-private local instance smoothBilinearNorm (q : SmoothRiemannianMetric (I_half n) M) :
+local instance FormCompletion.smoothBilinearNorm (q : SmoothRiemannianMetric (FormCompletion.I_half n) M) :
     Norm (SmoothScalarDirichlet q →L[ℝ] SmoothScalarDirichlet q →L[ℝ] ℝ) :=
   ContinuousLinearMap.hasOpNorm (𝕜 := ℝ) (𝕜₂ := ℝ) (σ₁₂ := RingHom.id ℝ) (E := SmoothScalarDirichlet q) (F := SmoothScalarDirichlet q →L[ℝ] ℝ)
 
-private local instance completedDualSeminormedAddCommGroup (q : SmoothRiemannianMetric (I_half n) M) :
+local instance FormCompletion.completedDualSeminormedAddCommGroup (q : SmoothRiemannianMetric (FormCompletion.I_half n) M) :
     SeminormedAddCommGroup (H1ComplDirichlet q →L[ℝ] ℝ) :=
   ContinuousLinearMap.toSeminormedAddCommGroup (𝕜 := ℝ) (E := H1ComplDirichlet q) (F := ℝ)
 
-private local instance completedBilinearNorm (q : SmoothRiemannianMetric (I_half n) M) :
+local instance FormCompletion.completedBilinearNorm (q : SmoothRiemannianMetric (FormCompletion.I_half n) M) :
     Norm (H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ) :=
   ContinuousLinearMap.hasOpNorm (𝕜 := ℝ) (𝕜₂ := ℝ) (σ₁₂ := RingHom.id ℝ) (E := H1ComplDirichlet q) (F := H1ComplDirichlet q →L[ℝ] ℝ)
 
 noncomputable def dirichletMassVariationSmooth
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (FormCompletion.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := FormCompletion.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := FormCompletion.I_half n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular) (B : ℝ)
     (htrace : ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ B)
+      |traceTimeDerivMetric (I := FormCompletion.I_half n) G.metric t x| ≤ B)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (I_half n) x,
+    (hequiv : ∀ x : M, ∀ v : TangentSpace (FormCompletion.I_half n) x,
       Cg⁻¹ * q.inner x v v ≤ (G.metric t).inner x v v ∧
         (G.metric t).inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := I_half n) (M := M) (G.metric t) ≤
-      Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q) :
+    (hvol : riemannianVolumeMeasure (I := FormCompletion.I_half n) (M := M) (G.metric t) ≤
+      Cv • riemannianVolumeMeasure (I := FormCompletion.I_half n) (M := M) q) :
     SmoothScalarDirichlet q →L[ℝ] SmoothScalarDirichlet q →L[ℝ] ℝ := by
   refine LinearMap.mkContinuous₂
     (LinearMap.mk₂ ℝ
@@ -69,40 +73,40 @@ noncomputable def dirichletMassVariationSmooth
     hCg hequiv Cv hCv0 hCvtop hvol u v
 
 theorem dirichletMassVariationSmooth_apply
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (FormCompletion.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := FormCompletion.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := FormCompletion.I_half n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular) (B : ℝ)
     (htrace : ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ B)
+      |traceTimeDerivMetric (I := FormCompletion.I_half n) G.metric t x| ≤ B)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (I_half n) x,
+    (hequiv : ∀ x : M, ∀ v : TangentSpace (FormCompletion.I_half n) x,
       Cg⁻¹ * q.inner x v v ≤ (G.metric t).inner x v v ∧
         (G.metric t).inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := I_half n) (M := M) (G.metric t) ≤
-      Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q)
+    (hvol : riemannianVolumeMeasure (I := FormCompletion.I_half n) (M := M) (G.metric t) ≤
+      Cv • riemannianVolumeMeasure (I := FormCompletion.I_half n) (M := M) q)
     (u v : SmoothScalarDirichlet q) :
     dirichletMassVariationSmooth hG ht B htrace hCg hequiv
         Cv hCv0 hCvtop hvol u v =
       dirichletMassVariation G.metric t u v := rfl
 
 theorem norm_dirichletMassVariationSmooth_le
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (FormCompletion.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := FormCompletion.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := FormCompletion.I_half n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular) (B : ℝ)
     (htrace : ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ B)
+      |traceTimeDerivMetric (I := FormCompletion.I_half n) G.metric t x| ≤ B)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (I_half n) x,
+    (hequiv : ∀ x : M, ∀ v : TangentSpace (FormCompletion.I_half n) x,
       Cg⁻¹ * q.inner x v v ≤ (G.metric t).inner x v v ∧
         (G.metric t).inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := I_half n) (M := M) (G.metric t) ≤
-      Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q) :
+    (hvol : riemannianVolumeMeasure (I := FormCompletion.I_half n) (M := M) (G.metric t) ≤
+      Cv • riemannianVolumeMeasure (I := FormCompletion.I_half n) (M := M) q) :
     ‖dirichletMassVariationSmooth hG ht B htrace hCg hequiv
       Cv hCv0 hCvtop hvol‖ ≤
         (1 / 2) * max B 0 * (Cv.toReal * Cg) := by
@@ -112,40 +116,40 @@ theorem norm_dirichletMassVariationSmooth_le
     (mul_nonneg ENNReal.toReal_nonneg (zero_le_one.trans hCg))
 
 noncomputable def dirichletMassVariationCompl
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (FormCompletion.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := FormCompletion.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := FormCompletion.I_half n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular) (B : ℝ)
     (htrace : ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ B)
+      |traceTimeDerivMetric (I := FormCompletion.I_half n) G.metric t x| ≤ B)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (I_half n) x,
+    (hequiv : ∀ x : M, ∀ v : TangentSpace (FormCompletion.I_half n) x,
       Cg⁻¹ * q.inner x v v ≤ (G.metric t).inner x v v ∧
         (G.metric t).inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := I_half n) (M := M) (G.metric t) ≤
-      Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q) :
+    (hvol : riemannianVolumeMeasure (I := FormCompletion.I_half n) (M := M) (G.metric t) ≤
+      Cv • riemannianVolumeMeasure (I := FormCompletion.I_half n) (M := M) q) :
     H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ :=
   DifferentialGeometry.Analysis.bilinearFromCompletion (X := SmoothScalarDirichlet q)
     (dirichletMassVariationSmooth hG ht B htrace hCg hequiv
       Cv hCv0 hCvtop hvol)
 
 theorem dirichletMassVariationCompl_apply_smooth
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (FormCompletion.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := FormCompletion.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := FormCompletion.I_half n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular) (B : ℝ)
     (htrace : ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ B)
+      |traceTimeDerivMetric (I := FormCompletion.I_half n) G.metric t x| ≤ B)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (I_half n) x,
+    (hequiv : ∀ x : M, ∀ v : TangentSpace (FormCompletion.I_half n) x,
       Cg⁻¹ * q.inner x v v ≤ (G.metric t).inner x v v ∧
         (G.metric t).inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := I_half n) (M := M) (G.metric t) ≤
-      Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q)
+    (hvol : riemannianVolumeMeasure (I := FormCompletion.I_half n) (M := M) (G.metric t) ≤
+      Cv • riemannianVolumeMeasure (I := FormCompletion.I_half n) (M := M) q)
     (u v : SmoothScalarDirichlet q) :
     dirichletMassVariationCompl hG ht B htrace hCg hequiv
         Cv hCv0 hCvtop hvol
@@ -159,20 +163,20 @@ theorem dirichletMassVariationCompl_apply_smooth
     dirichletMassVariationSmooth_apply]
 
 theorem norm_dirichletMassVariationCompl_le
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (FormCompletion.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := FormCompletion.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := FormCompletion.I_half n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular) (B : ℝ)
     (htrace : ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ B)
+      |traceTimeDerivMetric (I := FormCompletion.I_half n) G.metric t x| ≤ B)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (I_half n) x,
+    (hequiv : ∀ x : M, ∀ v : TangentSpace (FormCompletion.I_half n) x,
       Cg⁻¹ * q.inner x v v ≤ (G.metric t).inner x v v ∧
         (G.metric t).inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := I_half n) (M := M) (G.metric t) ≤
-      Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q) :
+    (hvol : riemannianVolumeMeasure (I := FormCompletion.I_half n) (M := M) (G.metric t) ≤
+      Cv • riemannianVolumeMeasure (I := FormCompletion.I_half n) (M := M) q) :
     ‖dirichletMassVariationCompl hG ht B htrace hCg hequiv
       Cv hCv0 hCvtop hvol‖ ≤
         (1 / 2) * max B 0 * (Cv.toReal * Cg) := by

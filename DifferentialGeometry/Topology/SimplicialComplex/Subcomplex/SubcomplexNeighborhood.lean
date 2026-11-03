@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalReplacement
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalReplacement
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

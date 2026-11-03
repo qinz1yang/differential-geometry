@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryClassification
-import DifferentialGeometry.Geometry.Lorentz.Isometry
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryClassification
+public import DifferentialGeometry.Geometry.Lorentz.Isometry
+
+@[expose] public section
 
 noncomputable section
 
@@ -47,7 +51,7 @@ private theorem boundary_norm (f : Hyperboloid E ≃ᵢ Hyperboloid F)
   apply (sq_eq_sq₀ (norm_nonneg _) (lorentzExtension_sphere_time_pos f ξ).le).mp
   nlinarith only [h]
 
-private def boundaryPoint (f : Hyperboloid E ≃ᵢ Hyperboloid F)
+def boundaryPoint (f : Hyperboloid E ≃ᵢ Hyperboloid F)
     (ξ : Metric.sphere (0 : E) 1) : Metric.sphere (0 : F) 1 :=
   ⟨(lorentzExtension f (1, (ξ : E))).1⁻¹ • (lorentzExtension f (1, (ξ : E))).2, by
     have ht := lorentzExtension_sphere_time_pos f ξ
@@ -64,7 +68,7 @@ private theorem boundaryPoint_lift (f : Hyperboloid E ≃ᵢ Hyperboloid F)
     exact (inv_mul_cancel₀ (lorentzExtension_sphere_time_pos f ξ).ne').symm
   · rfl
 
-private theorem boundaryPoint_symm (f : Hyperboloid E ≃ᵢ Hyperboloid F)
+theorem boundaryPoint_symm (f : Hyperboloid E ≃ᵢ Hyperboloid F)
     (ξ : Metric.sphere (0 : E) 1) : boundaryPoint f.symm (boundaryPoint f ξ) = ξ := by
   have ha := (lorentzExtension_sphere_time_pos f ξ).ne'
   have hi : (lorentzExtension f).symm (lorentzExtension f (1, (ξ : E))) = (1, (ξ : E)) :=
@@ -78,7 +82,7 @@ private theorem boundaryPoint_symm (f : Hyperboloid E ≃ᵢ Hyperboloid F)
   rw [h]
   simp [smul_smul, ha]
 
-private theorem continuous_boundaryPoint (f : Hyperboloid E ≃ᵢ Hyperboloid F) :
+theorem continuous_boundaryPoint (f : Hyperboloid E ≃ᵢ Hyperboloid F) :
     Continuous (boundaryPoint f) := by
   have h : Continuous (fun ξ : Metric.sphere (0 : E) 1 =>
       lorentzExtension f (1, (ξ : E))) := by

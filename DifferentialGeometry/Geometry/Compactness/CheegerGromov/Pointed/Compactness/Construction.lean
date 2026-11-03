@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence.Existence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.CompatibleChainLimits
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.Completeness
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.Convergence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.DirectedSubsequence.Existence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.CompatibleChainLimits
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.Completeness
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.Convergence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -154,7 +158,7 @@ theorem ConvergentMetricChain.tail_metric_derivatives_converge
               (D.limitMetric n) (D.limitMetric n) q x
     _ ≤ ε := hbig
 
-private def tailCollar
+def tailCollar
     {M : ℕ → Type u} [∀ j, MetricSpace (M j)]
     (b : ∀ j, M j) (j₀ n : ℕ) :
     Set (ballOpen b (fun s => (2 : ℝ) ^ s) (j₀ + n)) :=
@@ -212,7 +216,7 @@ def HasUniformMetricChainBounds
 
 omit [I.Boundaryless] in
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private theorem alignedProper
+theorem alignedProper
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)} (k : ℕ)
     (P : ProperMetricOn (I := I) (X.obj k)) :
     letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -521,7 +525,7 @@ omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [CompleteSpace E] in
-private theorem chain_limit_metric_eq_pullback
+theorem chain_limit_metric_eq_pullback
     {M : ℕ → Type u} [∀ j, MetricSpace (M j)] [∀ j, ChartedSpace H (M j)]
     [∀ j, IsManifold I ∞ (M j)] [∀ j, SigmaCompactSpace (M j)] [∀ j, T2Space (M j)]
     (j₀ : ℕ) (U : ∀ n, TopologicalSpace.Opens (M (j₀ + n))) [∀ n, Nonempty (U n)]
@@ -1258,7 +1262,7 @@ noncomputable def connectedCanonicalMetricCompactnessOfConvergentChain
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private opaque connectedCanonicalMetricCompactness
+opaque connectedCanonicalMetricCompactness
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (P : ∀ k, ProperMetricOn (I := I) (X.obj k))
     (B : HasPairwiseApproximateIsometries (X := X) P) :

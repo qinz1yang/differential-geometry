@@ -1,8 +1,13 @@
-import Mathlib.MeasureTheory.Integral.MeanInequalities
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.GaussianBounds
-import DifferentialGeometry.External.DeGiorgi.FiniteCover
+module
+
+public import Mathlib.MeasureTheory.Integral.MeanInequalities
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.GaussianBounds
+public import DifferentialGeometry.External.DeGiorgi.FiniteCover
+public import Mathlib.Algebra.Order.Ring.Star
+
+@[expose] public section
 
 noncomputable section
 

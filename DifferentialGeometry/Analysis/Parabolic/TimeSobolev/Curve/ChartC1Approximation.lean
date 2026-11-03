@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.Density
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.Density
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.Partition
+
+@[expose] public section
 
 set_option autoImplicit false
 

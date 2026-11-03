@@ -1,11 +1,12 @@
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.ManifoldIntegralFlow
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.ChartConstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Regularity.Joint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Reparametrization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Variation.First
-import DifferentialGeometry.Geometry.Geodesic.Flow.ChartPhase
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+public import DifferentialGeometry.Geometry.Comparison.Variation.Field.ChartConstruction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Variation.First
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

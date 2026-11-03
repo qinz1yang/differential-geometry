@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricRestriction
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricRestriction
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

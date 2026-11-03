@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientAscrInfinite
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AscrPointSelection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackPointSelection
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientAscrInfinite
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AscrPointSelection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.HarnackPointSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 

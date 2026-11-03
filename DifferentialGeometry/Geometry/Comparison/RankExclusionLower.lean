@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.PairedRankIncrease
-import DifferentialGeometry.Topology.MetricSpace.DistanceCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Comparison.PairedRankIncrease
+public import DifferentialGeometry.Topology.MetricSpace.DistanceCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 

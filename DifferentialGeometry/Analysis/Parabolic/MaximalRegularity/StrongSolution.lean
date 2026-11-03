@@ -1,4 +1,8 @@
-import Mathlib.Algebra.Group.Basic
+module
+
+public import Mathlib.Algebra.Group.Basic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 

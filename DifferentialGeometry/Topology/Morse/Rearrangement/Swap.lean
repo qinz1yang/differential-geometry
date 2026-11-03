@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Morse.Rearrangement.Rearrange
-import DifferentialGeometry.Topology.Morse.Rearrangement.Transversality
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.CriticalFinite
-import DifferentialGeometry.Topology.Morse.Strip.TrajectoryCutoff
+module
+
+public import DifferentialGeometry.Topology.Morse.Rearrangement.Rearrange
+public import DifferentialGeometry.Topology.Morse.Rearrangement.Transversality
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.CriticalFinite
+public import DifferentialGeometry.Topology.Morse.Strip.TrajectoryCutoff
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

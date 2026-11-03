@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCollarScaleTolerances
-import DifferentialGeometry.Geometry.Collapse.ZeroSublevelTypesWithEdgeDensity
-import DifferentialGeometry.Geometry.Collapse.ZeroSublevelTypesWithEarlyCollarTolerances
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesProducer
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCollarScaleTolerances
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsC14ZeroTypesProducer
+
+@[expose] public section
 
 set_option autoImplicit false
 

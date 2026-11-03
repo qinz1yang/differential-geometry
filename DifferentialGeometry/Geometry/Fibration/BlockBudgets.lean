@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitativeApplications
-import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
-import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
-import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitativeApplications
+public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
+public import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridge
+public import DifferentialGeometry.Geometry.Fibration.ManifoldBlockDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

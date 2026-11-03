@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastStageFirstExitDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceEstimateOfRicciLowerBound
-import DifferentialGeometry.Analysis.Order.FirstExitWindow
-import DifferentialGeometry.Topology.Metric.FirstExit
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastStageFirstExitDistance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceEstimateOfRicciLowerBound
+public import DifferentialGeometry.Topology.Metric.FirstExit
+
+@[expose] public section
 
 set_option autoImplicit false
 

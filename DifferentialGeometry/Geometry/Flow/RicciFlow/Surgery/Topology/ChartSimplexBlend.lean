@@ -1,9 +1,14 @@
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import DifferentialGeometry.Geometry.Bundle.TangentSpace
-import DifferentialGeometry.Topology.Manifold.Background
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinearOrientation
+module
+
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import DifferentialGeometry.Geometry.Bundle.TangentSpace
+public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinearOrientation
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set
@@ -181,7 +186,7 @@ universe u
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] {o : TangentOrientationSection M} {x : M}
 
-private def simplexDerivativeEquiv (S : OrientedChartSimplex o x) :
+def simplexDerivativeEquiv (S : OrientedChartSimplex o x) :
     TangentSpace ThreeModel x ≃L[ℝ] ThreeSpace := by
   letI : T2Space (TangentSpace ThreeModel x) := inferInstanceAs (T2Space ThreeSpace)
   letI : T2Space (TangentSpace ThreeModel (S.chart x)) :=
@@ -192,7 +197,7 @@ private def simplexDerivativeEquiv (S : OrientedChartSimplex o x) :
     S.derivative_bijective).toContinuousLinearEquiv |>.trans
       (tangentSpaceModelContinuousLinearEquiv (I := ThreeModel) (S.chart x))
 
-private def simplexDerivativeTransition (S T : OrientedChartSimplex o x) :
+def simplexDerivativeTransition (S T : OrientedChartSimplex o x) :
     ThreeSpace ≃L[ℝ] ThreeSpace :=
   (simplexDerivativeEquiv S).symm.trans (simplexDerivativeEquiv T)
 

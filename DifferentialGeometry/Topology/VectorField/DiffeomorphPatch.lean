@@ -1,6 +1,18 @@
-import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
-import DifferentialGeometry.Topology.VectorField.OpenPatch
-import DifferentialGeometry.Topology.VectorField.Pushforward
+module
+
+public import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
+public import DifferentialGeometry.Topology.VectorField.OpenPatch
+public import DifferentialGeometry.Topology.VectorField.Pushforward
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

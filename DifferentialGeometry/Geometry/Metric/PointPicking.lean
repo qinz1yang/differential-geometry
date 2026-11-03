@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 noncomputable section
 

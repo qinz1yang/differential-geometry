@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.LowOrderOperators
-import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Invariance
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Time.LowOrderOperators
+public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Invariance
+
+@[expose] public section
 
 noncomputable section
 

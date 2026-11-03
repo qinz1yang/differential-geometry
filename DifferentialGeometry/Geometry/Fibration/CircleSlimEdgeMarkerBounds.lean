@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
-import DifferentialGeometry.Geometry.Fibration.StageChain
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+public import DifferentialGeometry.Geometry.Fibration.StageChain
+
+@[expose] public section
+
 
 noncomputable section
 
@@ -34,7 +37,10 @@ variable {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
 theorem small_scale_bound (C : StageChain P Kj Ξ Γ S eg c cw) : Λ * (1000000 * Δ) ≤ 1 / 4 := by
-  obtain ⟨-, -, -, -, hLΛ, -⟩ := C.std
+  have hstd := by
+    rcases C with ⟨hstd0, -, -, -, -, -, -, -, -⟩
+    exact hstd0
+  obtain ⟨-, -, -, -, hLΛ, -⟩ := hstd
   have h' : Λ * (1000000 * Δ) = 1000000 * Δ * Λ := by ring
   linarith
 
@@ -67,7 +73,10 @@ theorem coordinate_lt_of_ratio_on_segment (C : StageChain P Kj Ξ Γ S eg c cw) 
         ‖cgpCoord P.toLocalChartFamily P.zero (cgpMarkerTag P.toLocalChartFamily P.zero i) p‖ <
           401 / 100 * ℓ := by
   intro p t ht hmark hratio
-  obtain ⟨hΛ, hΔ, -, -, -, -, -, -, hσs, hσs1, -, -, -⟩ := C.std
+  have hstd := by
+    rcases C with ⟨hstd0, -, -, -, -, -, -, -, -⟩
+    exact hstd0
+  obtain ⟨hΛ, hΔ, -, -, -, -, -, -, hσs, hσs1, -, -, -⟩ := hstd
   have hΔ0 : 0 < Δ := by linarith
   obtain ⟨hpos, hη⟩ := segment_localization P.toLocalChartFamilyQ P.zero hΔ hσs hσs1 hΛ
     C.small_scale_bound C.E hc hℓ i (C.segment_am0_param i) C.stage_error_lt.2.2 p t ht hmark
@@ -110,7 +119,10 @@ theorem slim_cutoff_and_coordinate_of_marker_ratio (C : StageChain P Kj Ξ Γ S 
           401 / 100 * (10 ^ 5 * Δ) ∧
         P.slim.cutoff j.1 p = 1 := by
   intro p t ht hmark hratio
-  obtain ⟨-, hΔ, -⟩ := C.std
+  have hstd := by
+    rcases C with ⟨hstd0, -, -, -, -, -, -, -, -⟩
+    exact hstd0
+  obtain ⟨-, hΔ, -⟩ := hstd
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hℓ : (1 : ℝ) ≤ 10 ^ 5 * Δ := by nlinarith
   obtain ⟨-, hdom, hη⟩ := C.coordinate_lt_of_ratio_on_segment hc hℓ (.inr (.inl j)) p t ht hmark hratio
@@ -139,7 +151,10 @@ theorem edge_cutoff_and_coordinate_of_marker_ratio (C : StageChain P Kj Ξ Γ S 
       0 < P.edge.cutoff j.1 p ∧ p ∈ ball j.1 (100 * Δ * ρ j.1) ∧
         |P.edge.coord j.1 p| < 401 / 100 * Δ := by
   intro p t ht hmark hratio
-  obtain ⟨-, hΔ, -⟩ := C.std
+  have hstd := by
+    rcases C with ⟨hstd0, -, -, -, -, -, -, -, -⟩
+    exact hstd0
+  obtain ⟨-, hΔ, -⟩ := hstd
   obtain ⟨hpos, hdom, hη⟩ := C.coordinate_lt_of_ratio_on_segment hc hΔ (.inr (.inr j)) p t ht hmark hratio
   change ‖planeAxis (P.edge.coord j.1 p)‖ < 401 / 100 * Δ at hη
   rw [norm_planeAxis] at hη

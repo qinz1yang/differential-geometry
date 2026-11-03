@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
-import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
-import DifferentialGeometry.Analysis.Calculus.AffineFiber
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
+public import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
+public import DifferentialGeometry.Analysis.Calculus.AffineFiber
+
+@[expose] public section
 
 open Set
 

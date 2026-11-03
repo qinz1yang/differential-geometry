@@ -1,6 +1,36 @@
-import Mathlib.GroupTheory.OrderOfElement
-import DifferentialGeometry.Geometry.Measure.LocalIsometrySection
-import DifferentialGeometry.Geometry.Metric.Covering.BallImage
+module
+
+public import Mathlib.GroupTheory.OrderOfElement
+public import DifferentialGeometry.Geometry.Measure.LocalIsometrySection
+public import DifferentialGeometry.Geometry.Metric.Covering.BallImage
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.ENNReal.Operations
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 noncomputable section
 
@@ -21,7 +51,7 @@ variable {E F H H' X Y : Type*}
   [TopologicalSpace Y] [ChartedSpace H' Y] [IsManifold J ∞ Y]
   [T2Space Y] [SigmaCompactSpace Y]
 
-private local instance : MeasurableSpace X := borel X
+local instance instMeasurableSpaceCoveringCollapse : MeasurableSpace X := borel X
 private local instance : BorelSpace X := ⟨rfl⟩
 private local instance : MeasurableSpace Y := borel Y
 private local instance : BorelSpace Y := ⟨rfl⟩

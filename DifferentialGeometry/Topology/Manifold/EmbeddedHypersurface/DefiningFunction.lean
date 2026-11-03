@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.CompactDefining
-import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.RegularDefiningNeighborhood
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.CompactDefining
+public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.RegularDefiningNeighborhood
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+@[expose] public section
 
 open Set DifferentialGeometry.Topology.Morse
 open scoped Manifold ContDiff Topology

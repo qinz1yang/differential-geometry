@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Rank
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.UniversalCover
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientRankPersistence
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Rank
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.UniversalCover
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientRankPersistence
+
+@[expose] public section
 
 noncomputable section
 

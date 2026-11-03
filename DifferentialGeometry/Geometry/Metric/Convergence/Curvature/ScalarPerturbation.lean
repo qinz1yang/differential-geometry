@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
+
+@[expose] public section
 
 set_option autoImplicit false
 

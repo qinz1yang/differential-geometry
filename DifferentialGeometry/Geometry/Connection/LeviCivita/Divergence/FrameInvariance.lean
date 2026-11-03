@@ -1,6 +1,12 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Tangent
-import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
+public import DifferentialGeometry.Geometry.Connection.DivergenceCovariantTrace
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

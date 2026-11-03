@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Identity
+module
+
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Identity
+
+@[expose] public section
 
 noncomputable section
 open Set

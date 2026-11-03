@@ -1,8 +1,11 @@
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Lift
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Metric.Path.Reparametrization
+module
+
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Lift
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+
+@[expose] public section
 
 set_option autoImplicit false
 

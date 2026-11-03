@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeHalfSpace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeHalfSpace
+
+@[expose] public section
 
 open Set
 

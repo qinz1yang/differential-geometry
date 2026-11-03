@@ -1,6 +1,9 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product
+module
+
+public import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Product
+
+@[expose] public section
 
 noncomputable section
 

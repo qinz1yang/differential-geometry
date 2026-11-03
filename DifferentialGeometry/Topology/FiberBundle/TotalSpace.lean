@@ -1,5 +1,9 @@
-import Mathlib.Data.Bundle
-import Mathlib.Algebra.Group.Action.Defs
+module
+
+public import Mathlib.Data.Bundle
+public import Mathlib.Algebra.Group.Action.Defs
+
+@[expose] public section
 
 namespace Bundle.TotalSpace
 

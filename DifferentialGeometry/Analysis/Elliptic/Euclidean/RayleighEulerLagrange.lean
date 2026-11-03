@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighBasics
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.WeakLowerSemicontinuity
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighBasics
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.WeakLowerSemicontinuity
+
+@[expose] public section
 
 set_option autoImplicit false
 

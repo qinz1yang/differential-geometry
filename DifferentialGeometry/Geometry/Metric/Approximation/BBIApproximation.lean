@@ -1,5 +1,9 @@
-import Mathlib.Basic.ENNReal.Real
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+module
+
+public import Mathlib.Basic.ENNReal.Real
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+
+@[expose] public section
 
 open Filter
 open scoped ENNReal

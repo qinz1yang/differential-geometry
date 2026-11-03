@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientGlobalSection
+module
+
+public import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientGlobalSection
+
+@[expose] public section
 
 noncomputable section
 open scoped ContDiff Manifold

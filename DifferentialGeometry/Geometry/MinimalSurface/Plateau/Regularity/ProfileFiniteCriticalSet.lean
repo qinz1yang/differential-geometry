@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.HarmonicMap.ConformalRank
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.BoundaryCollar
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryTraceInjectivity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileBoundaryRank
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.ConformalRank
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.BoundaryCollar
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryTraceInjectivity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileBoundaryRank
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

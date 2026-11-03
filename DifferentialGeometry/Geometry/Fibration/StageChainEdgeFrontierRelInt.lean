@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimRelInt
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerRegular
-import DifferentialGeometry.Topology.Manifold.SubmersionOpenMap
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRimRelInt
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCornerRegular
+
+@[expose] public section
 
 set_option autoImplicit false
 

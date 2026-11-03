@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.HyperbolicSpaceForm
-import DifferentialGeometry.Geometry.Measure.LocalIsometry
+module
+
+public import DifferentialGeometry.Geometry.Exponential.HyperbolicSpaceForm
+public import DifferentialGeometry.Geometry.Measure.LocalIsometry
+
+@[expose] public section
 
 open scoped Manifold ContDiff Bundle
 open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)

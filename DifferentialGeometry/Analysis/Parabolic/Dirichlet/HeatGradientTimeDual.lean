@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTimeDual
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatTimeRegularity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTimeDual
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatTimeRegularity
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Analysis.Convex.NormalCone
-import DifferentialGeometry.Analysis.ODE.Flow.Defs
-import DifferentialGeometry.Analysis.ODE.InvariantSet.Basic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Analysis.Convex.NormalCone
+public import DifferentialGeometry.Analysis.ODE.Flow.Defs
+public import DifferentialGeometry.Analysis.ODE.InvariantSet.Basic
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

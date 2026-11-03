@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodNormalizedSeed
-import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QuarterBallScalarVolumeBound
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodNormalizedSeed
+public import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QuarterBallScalarVolumeBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.ExteriorPower
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerBundleMaps
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.ExteriorPower
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,12 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {V₂ : M → Type*} [TopologicalSpace (Bundle.TotalSpace F₂ V₂)]
   [∀ x, NormedAddCommGroup (V₂ x)] [∀ x, InnerProductSpace ℝ (V₂ x)]
   [FiberBundle F₂ V₂] [VectorBundle ℝ F₂ V₂] [ContMDiffVectorBundle ∞ F₂ V₂ I]
-
-private instance alternatingFiniteDimensional
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] (k : ℕ) :
-    FiniteDimensional ℝ (F [⋀^Fin k]→L[ℝ] ℝ) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
-    (Module.finBasis ℝ F)).finiteDimensional_of_finite
 
 theorem exteriorPower_map
     (φ : ∀ x, V₁ x ≃L[ℝ] V₂ x)

@@ -1,11 +1,17 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
-import DifferentialGeometry.Topology.Manifold.ThinBoundaryPreimage
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
-import DifferentialGeometry.Topology.Manifold.ImmersionInterior
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Geometry.Metric.Quotient
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
+public import DifferentialGeometry.Topology.Manifold.ImmersionInterior
+public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
+public import DifferentialGeometry.Geometry.Metric.Gluing
+public import DifferentialGeometry.Topology.Order.Interval
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.FiniteWeakPartialSource
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeightedDivergence
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.FiniteWeakPartialSource
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeightedDivergence
+
+@[expose] public section
 
 noncomputable section
 

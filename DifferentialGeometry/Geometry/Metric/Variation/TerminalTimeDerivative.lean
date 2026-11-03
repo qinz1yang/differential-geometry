@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.FDeriv.Extend
-import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+public import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

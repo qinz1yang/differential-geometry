@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.AnalyticData
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CurvatureBuffers
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleInterior
-import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalPerturbationUpper
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.AnalyticData
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CurvatureBuffers
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleInterior
+public import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalPerturbationUpper
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

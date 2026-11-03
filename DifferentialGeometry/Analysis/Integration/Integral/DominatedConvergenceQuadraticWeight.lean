@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Tauto
+module
+
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Tauto
+
+@[expose] public section
 
 open Filter
 open scoped Topology

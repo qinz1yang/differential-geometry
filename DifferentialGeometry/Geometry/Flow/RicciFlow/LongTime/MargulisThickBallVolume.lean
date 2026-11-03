@@ -1,4 +1,11 @@
-import DifferentialGeometry.Geometry.Hyperbolic.ThickBallVolume
+module
+
+public import DifferentialGeometry.Analysis.Asymptotics.AffineContraction
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
+public import DifferentialGeometry.Geometry.Hyperbolic.CuspCurvatureFields
+
+@[expose] public section
 
 set_option autoImplicit false
 

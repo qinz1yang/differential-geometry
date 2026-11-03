@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.ContinuousEvaluation
-import DifferentialGeometry.Geometry.Curvature.PositiveSectional
-import DifferentialGeometry.Geometry.Metric.UnitTangentPair
+module
+
+public import DifferentialGeometry.Geometry.Curvature.ContinuousEvaluation
+public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
+public import DifferentialGeometry.Geometry.Metric.UnitTangentPair
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set

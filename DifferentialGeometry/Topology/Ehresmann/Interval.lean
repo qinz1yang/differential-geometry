@@ -1,6 +1,9 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
-import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
+
+@[expose] public section
 
 set_option autoImplicit false
 

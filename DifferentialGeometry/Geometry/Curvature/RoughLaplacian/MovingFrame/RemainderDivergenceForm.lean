@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.MovingFrameBracketDivergence
+module
+
+public import DifferentialGeometry.Analysis.Integration.L2.Pairing.MovingFrameBracketDivergence
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (tensorInnerPointwise)

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
+module
+
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
+
+@[expose] public section
 
 section
 
@@ -10,7 +14,7 @@ open Set Metric
 namespace DifferentialGeometry.Topology.ConnectedSumQuotient
 
 universe u v
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev SurvivingChartPreimages.E3 := EuclideanSpace ℝ (Fin 3)
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3}
   {N : ConnectedClosedOrientedManifold.{v} 3}
@@ -21,18 +25,18 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3}
   (f : R → OrientedBallChart N.toClosedOrientedManifold)
   (b : L ⊕ R → OrientedBallChart
     (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.toClosedOrientedManifold)
-  (hbL : ∀ i x, x ∈ closedBall (0 : E3) 2 →
-    ∃ hx : (e i).chart x ∉ c.chart '' ball (0 : E3) 1,
+  (hbL : ∀ i x, x ∈ closedBall (0 : SurvivingChartPreimages.E3) 2 →
+    ∃ hx : (e i).chart x ∉ c.chart '' ball (0 : SurvivingChartPreimages.E3) 1,
       (b (Sum.inl i)).chart x = inl c.toBallChart d.toBallChart a.1.toHomeomorph ⟨(e i).chart x, hx⟩)
-  (hbR : ∀ i x, x ∈ closedBall (0 : E3) 2 →
-    ∃ hx : (f i).chart x ∉ d.chart '' ball (0 : E3) 1,
+  (hbR : ∀ i x, x ∈ closedBall (0 : SurvivingChartPreimages.E3) 2 →
+    ∃ hx : (f i).chart x ∉ d.chart '' ball (0 : SurvivingChartPreimages.E3) 1,
       (b (Sum.inr i)).chart x = inr c.toBallChart d.toBallChart a.1.toHomeomorph ⟨(f i).chart x, hx⟩)
 
 include hbL hbR in
 theorem inl_mem_surviving_image_iff_of_avoids_boundary
-    (hfd : ∀ i x, x ∈ closedBall (0 : E3) 2 →
-      (f i).chart x ∉ d.chart '' closedBall (0 : E3) 1)
-    (S : Set E3) (hS : S ⊆ closedBall (0 : E3) 2) (x : c.Punctured) :
+    (hfd : ∀ i x, x ∈ closedBall (0 : SurvivingChartPreimages.E3) 2 →
+      (f i).chart x ∉ d.chart '' closedBall (0 : SurvivingChartPreimages.E3) 1)
+    (S : Set SurvivingChartPreimages.E3) (hS : S ⊆ closedBall (0 : SurvivingChartPreimages.E3) 2) (x : c.Punctured) :
     inl c.toBallChart d.toBallChart a.1.toHomeomorph x ∈ ⋃ i, (b i).chart '' S ↔
       x.val ∈ ⋃ i, (e i).chart '' S := by
   constructor
@@ -58,9 +62,9 @@ theorem inl_mem_surviving_image_iff_of_avoids_boundary
 
 include hbL hbR in
 theorem inr_mem_surviving_image_iff_of_avoids_boundary
-    (hec : ∀ i x, x ∈ closedBall (0 : E3) 2 →
-      (e i).chart x ∉ c.chart '' closedBall (0 : E3) 1)
-    (S : Set E3) (hS : S ⊆ closedBall (0 : E3) 2) (x : d.Punctured) :
+    (hec : ∀ i x, x ∈ closedBall (0 : SurvivingChartPreimages.E3) 2 →
+      (e i).chart x ∉ c.chart '' closedBall (0 : SurvivingChartPreimages.E3) 1)
+    (S : Set SurvivingChartPreimages.E3) (hS : S ⊆ closedBall (0 : SurvivingChartPreimages.E3) 2) (x : d.Punctured) :
     inr c.toBallChart d.toBallChart a.1.toHomeomorph x ∈ ⋃ i, (b i).chart '' S ↔
       x.val ∈ ⋃ i, (f i).chart '' S := by
   constructor
@@ -110,24 +114,24 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3}
   (f : R → OrientedBallChart N.toClosedOrientedManifold)
   (b : L ⊕ R → OrientedBallChart
     (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.toClosedOrientedManifold)
-  (hbL : ∀ i x, x ∈ closedBall (0 : E3) 2 →
-    ∃ hx : (e i).chart x ∉ c.chart '' ball (0 : E3) 1,
+  (hbL : ∀ i x, x ∈ closedBall (0 : SurvivingChartPreimages.E3) 2 →
+    ∃ hx : (e i).chart x ∉ c.chart '' ball (0 : SurvivingChartPreimages.E3) 1,
       (b (Sum.inl i)).chart x = inl c.toBallChart d.toBallChart a.1.toHomeomorph ⟨(e i).chart x, hx⟩)
-  (hbR : ∀ i x, x ∈ closedBall (0 : E3) 2 →
-    ∃ hx : (f i).chart x ∉ d.chart '' ball (0 : E3) 1,
+  (hbR : ∀ i x, x ∈ closedBall (0 : SurvivingChartPreimages.E3) 2 →
+    ∃ hx : (f i).chart x ∉ d.chart '' ball (0 : SurvivingChartPreimages.E3) 1,
       (b (Sum.inr i)).chart x = inr c.toBallChart d.toBallChart a.1.toHomeomorph ⟨(f i).chart x, hx⟩)
-  (hec : ∀ i, Disjoint ((e i).chart '' closedBall (0 : E3) 2) (c.chart '' closedBall (0 : E3) 2))
-  (hfd : ∀ i, Disjoint ((f i).chart '' closedBall (0 : E3) 2) (d.chart '' closedBall (0 : E3) 2))
+  (hec : ∀ i, Disjoint ((e i).chart '' closedBall (0 : SurvivingChartPreimages.E3) 2) (c.chart '' closedBall (0 : SurvivingChartPreimages.E3) 2))
+  (hfd : ∀ i, Disjoint ((f i).chart '' closedBall (0 : SurvivingChartPreimages.E3) 2) (d.chart '' closedBall (0 : SurvivingChartPreimages.E3) 2))
 
 include hbL hbR hec hfd in
 theorem collarMap_not_mem_surviving_closed_balls (p : CollarDomain) :
-    collarMap c.toBallChart d.toBallChart a.1 p ∉ ⋃ i, (b i).chart '' closedBall (0 : E3) 1 := by
-  have he (i : L) (x : E3) (hx : x ∈ closedBall (0 : E3) 2) :
-      (e i).chart x ∉ c.chart '' closedBall (0 : E3) 1 :=
+    collarMap c.toBallChart d.toBallChart a.1 p ∉ ⋃ i, (b i).chart '' closedBall (0 : SurvivingChartPreimages.E3) 1 := by
+  have he (i : L) (x : SurvivingChartPreimages.E3) (hx : x ∈ closedBall (0 : SurvivingChartPreimages.E3) 2) :
+      (e i).chart x ∉ c.chart '' closedBall (0 : SurvivingChartPreimages.E3) 1 :=
     fun h => disjoint_left.mp (hec i) ⟨x,hx,rfl⟩
       (image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num)) h)
-  have hf (i : R) (x : E3) (hx : x ∈ closedBall (0 : E3) 2) :
-      (f i).chart x ∉ d.chart '' closedBall (0 : E3) 1 :=
+  have hf (i : R) (x : SurvivingChartPreimages.E3) (hx : x ∈ closedBall (0 : SurvivingChartPreimages.E3) 2) :
+      (f i).chart x ∉ d.chart '' closedBall (0 : SurvivingChartPreimages.E3) 1 :=
     fun h => disjoint_left.mp (hfd i) ⟨x,hx,rfl⟩
       (image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num)) h)
   by_cases ht : 0 ≤ (p.2 : ℝ)
@@ -138,7 +142,7 @@ theorem collarMap_not_mem_surviving_closed_balls (p : CollarDomain) :
     obtain ⟨i,z,hz,hzq⟩ := mem_iUnion.mp h
     apply disjoint_left.mp (hec i)
       ⟨z,_root_.Metric.closedBall_subset_closedBall (by norm_num) hz,hzq⟩
-    refine ⟨(1 + (p.2 : ℝ)) • (p.1 : E3), ?_, rfl⟩
+    refine ⟨(1 + (p.2 : ℝ)) • (p.1 : SurvivingChartPreimages.E3), ?_, rfl⟩
     rw [mem_closedBall,dist_zero_right,BallChart.norm_radial p.1 (by linarith)]
     exact (collar_left_radius p.2 ht).2.le.trans (by norm_num)
   · have htt := lt_of_not_ge ht
@@ -149,7 +153,7 @@ theorem collarMap_not_mem_surviving_closed_balls (p : CollarDomain) :
     obtain ⟨i,z,hz,hzq⟩ := mem_iUnion.mp h
     apply disjoint_left.mp (hfd i)
       ⟨z,_root_.Metric.closedBall_subset_closedBall (by norm_num) hz,hzq⟩
-    refine ⟨(1 - (p.2 : ℝ)) • ((a.1 p.1) : E3), ?_, rfl⟩
+    refine ⟨(1 - (p.2 : ℝ)) • ((a.1 p.1) : SurvivingChartPreimages.E3), ?_, rfl⟩
     rw [mem_closedBall,dist_zero_right,BallChart.norm_radial (a.1 p.1) (by linarith)]
     exact (collar_right_radius p.2 htt.le).2.le.trans (by norm_num)
 
@@ -158,11 +162,11 @@ variable [Finite L] [Finite R]
 include hbL hbR hec hfd in
 theorem collarMap_mem_interior_surviving_complement (p : CollarDomain) :
     collarMap c.toBallChart d.toBallChart a.1 p ∈
-      interior (⋃ i, (b i).chart '' ball (0 : E3) 1)ᶜ := by
-  have hopen : IsOpen (⋃ i, (b i).chart '' closedBall (0 : E3) 1)ᶜ :=
+      interior (⋃ i, (b i).chart '' ball (0 : SurvivingChartPreimages.E3) 1)ᶜ := by
+  have hopen : IsOpen (⋃ i, (b i).chart '' closedBall (0 : SurvivingChartPreimages.E3) 1)ᶜ :=
     (isClosed_iUnion_of_finite (fun i => (b i).isCompact_closedBall_image.isClosed)).isOpen_compl
   apply mem_interior.mpr
-  refine ⟨(⋃ i, (b i).chart '' closedBall (0 : E3) 1)ᶜ, ?_, hopen,
+  refine ⟨(⋃ i, (b i).chart '' closedBall (0 : SurvivingChartPreimages.E3) 1)ᶜ, ?_, hopen,
     collarMap_not_mem_surviving_closed_balls c d a e f b hbL hbR hec hfd p⟩
   intro x hx h
   obtain ⟨i,z,hz,hzx⟩ := mem_iUnion.mp h

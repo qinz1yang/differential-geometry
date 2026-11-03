@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.RicciSharpUniformPerturbation
-import DifferentialGeometry.Geometry.Curvature.ScalarTrace
-import DifferentialGeometry.Analysis.InnerProductSpace.TraceNorm
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RicciSharpUniformPerturbation
+public import DifferentialGeometry.Geometry.Curvature.ScalarTrace
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff BigOperators

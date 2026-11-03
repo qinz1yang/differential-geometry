@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeComparisonDeriv
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelClosed
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
+
+@[expose] public section
 
 set_option autoImplicit false
 

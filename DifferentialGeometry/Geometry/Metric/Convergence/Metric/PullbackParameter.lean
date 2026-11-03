@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Parameter
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Parameter
+public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

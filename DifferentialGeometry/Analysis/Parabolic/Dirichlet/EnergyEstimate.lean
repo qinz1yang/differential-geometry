@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakUniqueness
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakUniqueness
+
+@[expose] public section
 
 noncomputable section
 

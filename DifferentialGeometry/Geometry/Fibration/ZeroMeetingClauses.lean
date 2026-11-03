@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithScaleComparison
-import DifferentialGeometry.Geometry.Fibration.EdgeComparisonList
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithScaleComparison
+public import DifferentialGeometry.Geometry.Fibration.EdgeComparisonList
+
+@[expose] public section
 
 set_option autoImplicit false
 

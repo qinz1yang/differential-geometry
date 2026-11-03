@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.LocalDegree.EmbeddingParity
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.EmbeddingParity
+
+@[expose] public section
 
 set_option autoImplicit false
 

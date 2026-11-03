@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Pairing.Parametric
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing.FiniteSpectral
-import DifferentialGeometry.Analysis.Sobolev.Absorption
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Pairing.FiniteSpectral
+public import DifferentialGeometry.Analysis.Sobolev.Absorption
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Curvature

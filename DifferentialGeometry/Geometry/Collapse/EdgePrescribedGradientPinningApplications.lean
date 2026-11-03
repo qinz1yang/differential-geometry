@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.EdgePrescribedGradientPinning
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgePrescribedGradientPinning
+
+@[expose] public section
 
 set_option autoImplicit false
 

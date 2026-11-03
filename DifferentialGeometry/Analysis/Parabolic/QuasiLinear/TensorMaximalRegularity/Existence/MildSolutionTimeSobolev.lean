@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LocallyLipschitz
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Lipschitz
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.LocallyLipschitz
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Lipschitz
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

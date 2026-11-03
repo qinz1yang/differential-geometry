@@ -1,9 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.TailRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Connection.Difference
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Criterion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Curvature.AlgebraicBridge
-import DifferentialGeometry.Analysis.Calculus.Derivative.TrilinearBasis
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.TailRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Connection.Difference
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Criterion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Curvature.AlgebraicBridge
+public import DifferentialGeometry.Analysis.Calculus.Derivative.TrilinearBasis
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -361,7 +366,7 @@ theorem chartFrame_isFrameTop (x₀ : M) :
   (trivializationAt E (TangentSpace I) x₀).isLocalFrameOn_localFrame_baseSet I ∞
     (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
 
-private def refInterval : DifferentialGeometry.Geometry.Curvature.RealTimeInterval :=
+def refInterval : DifferentialGeometry.Geometry.Curvature.RealTimeInterval :=
   DifferentialGeometry.Geometry.Curvature.RealTimeInterval.univ 0
 
 def chartFrameInv (g : Real -> SmoothRiemannianMetric I M) (x₀ : M) :

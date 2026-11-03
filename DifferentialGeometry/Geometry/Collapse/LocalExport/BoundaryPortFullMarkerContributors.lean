@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryMarkerCloud
-import DifferentialGeometry.Geometry.Metric.FullMarkerContributors
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryMarkerCloud
+public import DifferentialGeometry.Geometry.Metric.FullMarkerContributors
+
+@[expose] public section
 
 set_option autoImplicit false
 

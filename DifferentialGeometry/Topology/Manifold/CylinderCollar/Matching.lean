@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.CylinderCollar.ParametrizedExtension
+module
+
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.ParametrizedExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,30 +12,30 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
+abbrev Matching.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 theorem exists_supported_diffeomorph_matching_original_collar
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
     [TopologicalSpace M] [ChartedSpace H M]
     (φ ψ : PartialDiffeomorph SphereCylinderModel I SphereCylinder M ∞)
-    (η : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2) (hη : sphereDiffeomorphDegree η = 1)
+    (η : Matching.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Matching.S2) (hη : sphereDiffeomorphDegree η = 1)
     {r R l u : ℝ} (hr : 0 < r) (hrR : r < R) (hlR : l < -R) (hRu : R < u)
     (hsource : univ ×ˢ Icc (-R) R ⊆ φ.source)
     (hoverlap : φ '' (univ ×ˢ Icc (-R) R) ⊆ ψ.target)
-    (hψzero : ∀ p : S2, (η p, 0) ∈ ψ.source)
-    (hzero : ∀ p : S2, φ (p, 0) = ψ (η p, 0))
+    (hψzero : ∀ p : Matching.S2, (η p, 0) ∈ ψ.source)
+    (hzero : ∀ p : Matching.S2, φ (p, 0) = ψ (η p, 0))
     (hside : ∀ q ∈ φ.source, φ q ∈ ψ.target → q.2 ≤ 0 → (ψ.symm (φ q)).2 ≤ 0)
     (himage : ∀ q ∈ univ ×ˢ Icc (-R) R, ψ.symm (φ q) ∈ univ ×ˢ Ioo l u) :
     ∃ F : SphereCylinder ≃ₘ⟮SphereCylinderModel, SphereCylinderModel⟯ SphereCylinder,
       (∀ q : SphereCylinder, |q.2| ≤ r → F q ∈ ψ.source ∧ ψ (F q) = φ q) ∧
-      (∀ p : S2, F (p, 0) = (η p, 0)) ∧
+      (∀ p : Matching.S2, F (p, 0) = (η p, 0)) ∧
       ∃ K : Set SphereCylinder, IsCompact K ∧ K ⊆ univ ×ˢ Ioo l u ∧
         EqOn F id Kᶜ ∧ EqOn F.symm id Kᶜ := by
   let A := φ.trans ψ.symm
   have hAsource : univ ×ˢ Icc (-R) R ⊆ A.source :=
     fun q hq => ⟨hsource hq, hoverlap ⟨q, hq, rfl⟩⟩
-  have hAzero (p : S2) : A (p, 0) = (η p, 0) := by
+  have hAzero (p : Matching.S2) : A (p, 0) = (η p, 0) := by
     change ψ.symm (φ (p, 0)) = _
     rw [hzero p]
     exact ψ.left_inv (hψzero p)

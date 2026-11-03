@@ -1,12 +1,16 @@
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import DifferentialGeometry.Analysis.Calculus.Comparison.DiniIntegral
-import DifferentialGeometry.Analysis.Integration.WeightedBadSet
-import DifferentialGeometry.Analysis.Integration.IntervalUnion
+module
+
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import DifferentialGeometry.Analysis.Calculus.Comparison.DiniIntegral
+public import DifferentialGeometry.Analysis.Integration.WeightedBadSet
+public import DifferentialGeometry.Analysis.Integration.IntervalUnion
+
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory Filter intervalIntegral

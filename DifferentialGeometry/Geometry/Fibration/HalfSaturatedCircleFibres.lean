@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeRimFibre
-import DifferentialGeometry.Geometry.Fibration.CircleRemainderHalfSaturation
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeRimFibre
+public import DifferentialGeometry.Geometry.Fibration.CircleRemainderHalfSaturation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,13 @@
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import DifferentialGeometry.Analysis.Complex.CircleArc
-import DifferentialGeometry.Analysis.Integration.Integral.LogRadiusSelection
-import DifferentialGeometry.Analysis.Integration.PolarAnnulus.Centered
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicPolar
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import DifferentialGeometry.Analysis.Complex.CircleArc
+public import DifferentialGeometry.Analysis.Integration.Integral.LogRadiusSelection
+public import DifferentialGeometry.Analysis.Integration.PolarAnnulus.Centered
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicPolar
+
+@[expose] public section
 
 section
 

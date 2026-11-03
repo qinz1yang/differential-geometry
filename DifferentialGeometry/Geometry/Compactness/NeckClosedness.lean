@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseCapture
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.InverseSpatialNeckTransfer
-import DifferentialGeometry.Geometry.Neck.ScalarSeparation
-import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
-import DifferentialGeometry.Geometry.Neck.SpatialTolerance
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.InverseSpatialNeckTransfer
+public import DifferentialGeometry.Geometry.Neck.ScalarSeparation
+public import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
+public import DifferentialGeometry.Geometry.Neck.SpatialTolerance
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciNaturalityCross
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Metric.Pullback.Euclidean
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciNaturalityCross
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
+public import DifferentialGeometry.Geometry.Curvature.Product
+public import DifferentialGeometry.Geometry.Metric.Pullback.Euclidean
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,31 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import DifferentialGeometry.Topology.Manifold.Attachment.RadialCap
-import DifferentialGeometry.Topology.Manifold.ScaledClosedBall
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Topology.Manifold.Attachment.RadialCap
+public import DifferentialGeometry.Topology.Manifold.ScaledClosedBall
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,24 +34,24 @@ open DifferentialGeometry.Topology DifferentialGeometry.Topology.Handle Differen
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.Manifold.Attachment
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E2 := EuclideanSpace ℝ (Fin 2)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev Cap (L : ℝ) := {x : E3 // ‖x‖ ≤ L}
-private abbrev Retained (B : ℝ) := S2 × Ico (0 : ℝ) B
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev RadialWitness.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev RadialWitness.E2 := EuclideanSpace ℝ (Fin 2)
+abbrev RadialWitness.S2 := Metric.sphere (0 : RadialWitness.E3) 1
+abbrev RadialWitness.Cap (L : ℝ) := {x : RadialWitness.E3 // ‖x‖ ≤ L}
+abbrev RadialWitness.Retained (B : ℝ) := RadialWitness.S2 × Ico (0 : ℝ) B
+private local instance : Fact (Module.finrank ℝ RadialWitness.E3 = 2 + 1) := ⟨by simp⟩
 private local instance : Nonempty (HasSmoothBoundary.boundaryH (𝓡∂ 3)) :=
-  show Nonempty E2 from inferInstance
-private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
-    [IsManifold (𝓡∂ 3) ∞ M] : ChartedSpace E2 (BoundaryManifold (𝓡∂ 3) M) :=
+  show Nonempty RadialWitness.E2 from inferInstance
+local instance {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
+    [IsManifold (𝓡∂ 3) ∞ M] : ChartedSpace RadialWitness.E2 (BoundaryManifold (𝓡∂ 3) M) :=
   BoundaryManifold.chartedSpace (I := 𝓡∂ 3)
 private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
     [IsManifold (𝓡∂ 3) ∞ M] : IsManifold (𝓡 2) ∞ (BoundaryManifold (𝓡∂ 3) M) :=
   BoundaryManifold.isManifold (I := 𝓡∂ 3)
 
-abbrev retainedFace (B : ℝ) := {q : Retained B // q.2.val = 0}
+abbrev retainedFace (B : ℝ) := {q : RadialWitness.Retained B // q.2.val = 0}
 
-def retainedFaceHomeomorph {B : ℝ} (hB : 0 < B) : S2 ≃ₜ retainedFace B where
+def retainedFaceHomeomorph {B : ℝ} (hB : 0 < B) : RadialWitness.S2 ≃ₜ retainedFace B where
   toFun y := ⟨retainedBoundary hB y, rfl⟩
   invFun q := q.val.1
   left_inv _ := rfl
@@ -41,19 +65,19 @@ def retainedFaceHomeomorph {B : ℝ} (hB : 0 < B) : S2 ≃ₜ retainedFace B whe
   continuous_invFun := continuous_fst.comp continuous_subtype_val
 
 @[reducible] def retainedFaceChartedSpace {B : ℝ} (hB : 0 < B) :
-    ChartedSpace E2 (retainedFace B) :=
-  chartedSpaceOfHomeomorph (M := S2) (retainedFaceHomeomorph hB).symm
+    ChartedSpace RadialWitness.E2 (retainedFace B) :=
+  chartedSpaceOfHomeomorph (M := RadialWitness.S2) (retainedFaceHomeomorph hB).symm
 
 theorem retainedFace_isManifold {B : ℝ} (hB : 0 < B) :
     letI := retainedFaceChartedSpace hB
     IsManifold (𝓡 2) ∞ (retainedFace B) := by
   let := retainedFaceChartedSpace hB
-  exact @isManifoldOfHomeomorph ℝ _ E2 E2 _ _ _ (𝓡 2) S2 _
+  exact @isManifoldOfHomeomorph ℝ _ RadialWitness.E2 RadialWitness.E2 _ _ _ (𝓡 2) RadialWitness.S2 _
     inferInstance ∞ (retainedFace B) _ (retainedFaceHomeomorph hB).symm inferInstance
 
 def retainedFaceDiffeomorph {B : ℝ} (hB : 0 < B) :
     letI := retainedFaceChartedSpace hB
-    S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ retainedFace B := by
+    RadialWitness.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ retainedFace B := by
   let := retainedFaceChartedSpace hB
   let e := retainedFaceHomeomorph hB
   exact
@@ -65,7 +89,7 @@ def radialCapGluingDiffeomorph {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
     letI := closedBallChartedSpace hL
     letI := closedBall_isManifold hL
     letI := retainedFaceChartedSpace hB
-    BoundaryManifold (𝓡∂ 3) (Cap L) ≃ₘ⟮𝓡 2, 𝓡 2⟯ retainedFace B := by
+    BoundaryManifold (𝓡∂ 3) (RadialWitness.Cap L) ≃ₘ⟮𝓡 2, 𝓡 2⟯ retainedFace B := by
   let := closedBallChartedSpace hL
   let := closedBall_isManifold hL
   let := retainedFaceChartedSpace hB
@@ -75,7 +99,7 @@ theorem radialCapGluingDiffeomorph_coherence {L B : ℝ} (hL : 0 < L) (hB : 0 < 
     letI := closedBallChartedSpace hL
     letI := closedBall_isManifold hL
     letI := retainedFaceChartedSpace hB
-    ∀ b : BoundaryManifold (𝓡∂ 3) (Cap L),
+    ∀ b : BoundaryManifold (𝓡∂ 3) (RadialWitness.Cap L),
       adjunctionCell (radialCapBoundary hL) (retainedBoundary hB) b.val =
         adjunctionLower (i := radialCapBoundary hL) (retainedBoundary hB)
           (radialCapGluingDiffeomorph hL hB b).val := by
@@ -104,13 +128,13 @@ theorem radialCapAttachment_inclusions_cover {L B : ℝ} (hL : 0 < L) (hB : 0 < 
     · exact Or.inr ⟨y, rfl⟩
 
 theorem radialCapAttachment_cap_eq_retained_iff {L B : ℝ} (hL : 0 < L) (hB : 0 < B)
-    (x : Cap L) (q : Retained B) :
+    (x : RadialWitness.Cap L) (q : RadialWitness.Retained B) :
     adjunctionCell (radialCapBoundary hL) (retainedBoundary hB) x =
       adjunctionLower (i := radialCapBoundary hL) (retainedBoundary hB) q ↔
       x = radialCapBoundary hL q.1 ∧ q.2.val = 0 := by
   constructor
   · intro he
-    have hr := congrArg (fun p => (radialCapAttachmentHomeomorph hL hB p : E3)) he
+    have hr := congrArg (fun p => (radialCapAttachmentHomeomorph hL hB p : RadialWitness.E3)) he
     change x.val = (L + q.2.val) • q.1.val at hr
     have hn := x.property
     rw [hr, norm_smul, Real.norm_eq_abs,
@@ -145,20 +169,20 @@ theorem radialCapAttachment_inclusions_inter {L B : ℝ} (hL : 0 < L) (hB : 0 < 
 
 theorem radialCapAttachment_tip_interior {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
     letI := closedBallChartedSpace hL
-    let x : Cap L := ⟨0, by simpa using hL.le⟩
-    x ∉ (𝓡∂ 3).boundary (Cap L) ∧
+    let x : RadialWitness.Cap L := ⟨0, by simpa using hL.le⟩
+    x ∉ (𝓡∂ 3).boundary (RadialWitness.Cap L) ∧
       adjunctionCell (radialCapBoundary hL) (retainedBoundary hB) x ∉
         range (adjunctionLower (i := radialCapBoundary hL) (retainedBoundary hB)) := by
   let := closedBallChartedSpace hL
-  let x : Cap L := ⟨0, by simpa using hL.le⟩
+  let x : RadialWitness.Cap L := ⟨0, by simpa using hL.le⟩
   constructor
   · rw [closedBall_boundary_eq_sphere hL]
-    change ¬ ‖(0 : E3)‖ = L
+    change ¬ ‖(0 : RadialWitness.E3)‖ = L
     simpa only [norm_zero] using ne_of_lt hL
   · rintro ⟨q, hq⟩
     have he := (radialCapAttachment_cap_eq_retained_iff hL hB x q).mp hq.symm
-    have hn := congrArg (fun y : Cap L => ‖y.val‖) he.1
-    change ‖(0 : E3)‖ = ‖L • q.1.val‖ at hn
+    have hn := congrArg (fun y : RadialWitness.Cap L => ‖y.val‖) he.1
+    change ‖(0 : RadialWitness.E3)‖ = ‖L • q.1.val‖ at hn
     rw [norm_zero, norm_smul, Real.norm_eq_abs, abs_of_pos hL,
       mem_sphere_zero_iff_norm.mp q.1.property, mul_one] at hn
     exact hL.ne' hn.symm

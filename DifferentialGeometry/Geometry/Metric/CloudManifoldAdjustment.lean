@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapLocality
-import DifferentialGeometry.Geometry.Metric.CloudManifoldLocality
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapLocality
+public import DifferentialGeometry.Geometry.Metric.CloudManifoldLocality
+
+@[expose] public section
 
 set_option autoImplicit false
 

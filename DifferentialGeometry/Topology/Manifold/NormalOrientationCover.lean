@@ -3,10 +3,14 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.Covering.BoolCocycle
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.Manifold.CodimensionOneImmersion
-import DifferentialGeometry.Topology.Manifold.NormalOrientation
+module
+
+public import DifferentialGeometry.Topology.Covering.BoolCocycle
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+public import DifferentialGeometry.Topology.Manifold.CodimensionOneImmersion
+public import DifferentialGeometry.Topology.Manifold.NormalOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 

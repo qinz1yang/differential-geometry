@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homeomorph.ClosedExtension
-import DifferentialGeometry.Topology.PlanarJordan.Crosscut
-import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.ClosedExtension
+public import DifferentialGeometry.Topology.PlanarJordan.Crosscut
+
+@[expose] public section
 
 open Set
 

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialBarrierCollar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialHalfCollarSeparation
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.HalfCollarRetraction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialBarrierCollar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialHalfCollarSeparation
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.HalfCollarRetraction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

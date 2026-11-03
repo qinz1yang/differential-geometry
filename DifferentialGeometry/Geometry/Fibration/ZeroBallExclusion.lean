@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.ReplacementExclusionsApplications
-import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomains
-import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+module
+
+public import DifferentialGeometry.Geometry.Fibration.ReplacementExclusionsApplications
+public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomains
+public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+
+@[expose] public section
 
 set_option autoImplicit false
 

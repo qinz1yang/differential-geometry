@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
-import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.Scalar
+public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+
+@[expose] public section
 
 open Set Filter Bundle Manifold
 open DifferentialGeometry.CheegerGromovCompactness

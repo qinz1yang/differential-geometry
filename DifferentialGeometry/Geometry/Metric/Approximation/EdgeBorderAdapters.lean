@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCoarseBorder
-import DifferentialGeometry.Geometry.Metric.Approximation.IntervalTargetExtension
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCoarseBorder
+public import DifferentialGeometry.Geometry.Metric.Approximation.IntervalTargetExtension
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

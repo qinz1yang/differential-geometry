@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedModelCusp
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLinkValues
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSmoothBases
-import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBasesEuclid
-import DifferentialGeometry.Topology.Manifold.LinearChartMaps
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedModelCusp
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLinkValues
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSmoothBases
+public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBasesEuclid
+public import DifferentialGeometry.Topology.Manifold.LinearChartMaps
+
+@[expose] public section
 
 set_option autoImplicit false
 

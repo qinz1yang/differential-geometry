@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Topology.Homotopy.Equiv
+module
+
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Topology.Homotopy.Equiv
+
+@[expose] public section
 
 noncomputable section
 open Set Metric
@@ -15,11 +19,11 @@ abbrev UnitShell (E : Type*) [NormedAddCommGroup E] (a : ℝ) :=
 variable {a : ℝ}
 
 omit [NormedSpace ℝ E] in
-private theorem unitShell_norm_pos (ha : 0 ≤ a) (x : UnitShell E a) : 0 < ‖(x.val : E)‖ :=
+theorem unitShell_norm_pos (ha : 0 ≤ a) (x : UnitShell E a) : 0 < ‖(x.val : E)‖ :=
   ha.trans_lt x.property
 
 omit [NormedSpace ℝ E] in
-private theorem unitShell_norm_le_one (x : UnitShell E a) : ‖(x.val : E)‖ ≤ 1 := by
+theorem unitShell_norm_le_one (x : UnitShell E a) : ‖(x.val : E)‖ ≤ 1 := by
   simpa only [mem_closedBall_zero_iff] using x.val.property
 
 def unitShellRadialMap (ha : 0 ≤ a) : C(UnitShell E a, sphere (0 : E) 1) :=
@@ -51,7 +55,7 @@ omit [NormedSpace ℝ E] in
   change NormedSpace.normalize x.val = x.val
   exact NormedSpace.normalize_eq_self_of_norm_eq_one (mem_sphere_zero_iff_norm.mp x.property)
 
-private def unitShellRadialHomotopyPoint (ha : 0 ≤ a)
+def unitShellRadialHomotopyPoint (ha : 0 ≤ a)
     (t : unitInterval) (x : UnitShell E a) : UnitShell E a := by
   let r := ‖(x.val : E)‖
   let k := (1 - (t : ℝ)) + (t : ℝ) * r⁻¹

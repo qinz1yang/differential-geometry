@@ -1,12 +1,15 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Analysis.Calculus.ParamVariationGE
-import DifferentialGeometry.Geometry.Curvature.WeightedLengthSliceGE
-import DifferentialGeometry.Analysis.Calculus.Variation.WeightedLength
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Geometry.Curvature.WeightedLengthSliceGE
+public import DifferentialGeometry.Analysis.Calculus.Variation.WeightedLength
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

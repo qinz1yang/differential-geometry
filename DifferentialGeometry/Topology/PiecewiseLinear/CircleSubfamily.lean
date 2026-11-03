@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDeletion
-import DifferentialGeometry.Topology.Connected.FiniteUnion
+module
+
+public import DifferentialGeometry.Topology.Connected.FiniteUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurveInclusion
+
+@[expose] public section
 
 open Set
 

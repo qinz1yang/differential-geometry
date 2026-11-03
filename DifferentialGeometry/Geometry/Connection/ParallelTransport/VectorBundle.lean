@@ -1,7 +1,11 @@
-import Mathlib.Topology.UnitInterval
-import DifferentialGeometry.Analysis.ODE.Flow.BundleLinearODE
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.TimeDerivative
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.AlongCurve
+module
+
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Analysis.ODE.Flow.BundleLinearODE
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.TimeDerivative
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.AlongCurve
+
+@[expose] public section
 
 noncomputable section
 

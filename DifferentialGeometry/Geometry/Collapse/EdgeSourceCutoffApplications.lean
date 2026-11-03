@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
-import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoff
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeScaledSmoothing
+public import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoff
+
+@[expose] public section
 
 set_option autoImplicit false
 

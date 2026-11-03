@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Connection.SourceCovariantPartial
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
-import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.OpenImmersion
+module
+
+public import DifferentialGeometry.Geometry.Connection.SourceCovariantPartial
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
+public import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.OpenImmersion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

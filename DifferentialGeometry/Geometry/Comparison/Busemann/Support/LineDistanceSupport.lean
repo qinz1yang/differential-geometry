@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Support.SmoothDistanceLaplacian
-import DifferentialGeometry.Geometry.Comparison.Busemann.Support.SupportHessianOrder
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.SmoothDistanceLaplacian
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.SupportHessianOrder
+
+@[expose] public section
 
 set_option autoImplicit false
 

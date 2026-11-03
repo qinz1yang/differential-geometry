@@ -1,9 +1,12 @@
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.Morse.Attachment.ModifiedSublevel
-import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
-import DifferentialGeometry.Analysis.Calculus.IntermediateValue
-import DifferentialGeometry.Analysis.InnerProductSpace.RadialScaling
-import DifferentialGeometry.Analysis.ODE.LevelFlow
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.Morse.Attachment.ModifiedSublevel
+public import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
+public import DifferentialGeometry.Analysis.Calculus.IntermediateValue
+public import DifferentialGeometry.Analysis.InnerProductSpace.RadialScaling
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Morse.CellAttachment
 

@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectors
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectors
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+
+@[expose] public section
 
 set_option autoImplicit false
 

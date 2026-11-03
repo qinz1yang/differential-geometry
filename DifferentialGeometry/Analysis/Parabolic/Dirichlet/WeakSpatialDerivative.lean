@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakPartialDual
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakPartialDual
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
+
+@[expose] public section
 
 noncomputable section
 
@@ -22,7 +26,7 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-private local instance : MeasurableSpace EuStd :=
+local instance WeakSpatialDerivative.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem exists_timeH1_weighted_weak_partial_dual

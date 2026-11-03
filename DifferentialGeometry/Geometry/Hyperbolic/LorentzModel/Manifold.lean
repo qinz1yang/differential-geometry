@@ -1,6 +1,11 @@
-import Mathlib.Geometry.Manifold.Algebra.SMul
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometrySmooth
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveOrthogonalGroup
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.SMul
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometrySmooth
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveOrthogonalGroup
+import all DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveOrthogonalGroup
+
+@[expose] public section
 
 noncomputable section
 

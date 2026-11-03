@@ -1,9 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Basic
-import DifferentialGeometry.Geometry.Connection.Realization.Embedding
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnection
-import DifferentialGeometry.Analysis.Calculus.InnerProduct
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Geometry.Connection.Realization.Embedding
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnection
+public import DifferentialGeometry.Analysis.Calculus.InnerProduct
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Geometry.Curvature

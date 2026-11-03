@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalAngular
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalAngular
+
+@[expose] public section
 
 set_option autoImplicit false
 

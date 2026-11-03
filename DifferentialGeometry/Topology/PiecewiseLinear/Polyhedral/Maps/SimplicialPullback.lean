@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.CompatibleSimplicialImage
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.CompatibleSimplicialImage
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Data.Int.Interval
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

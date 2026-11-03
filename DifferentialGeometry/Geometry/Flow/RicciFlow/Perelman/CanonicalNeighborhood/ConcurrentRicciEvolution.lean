@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Equation.Lichnerowicz
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDerivation
-import DifferentialGeometry.Geometry.Curvature.Metric.ConcurrentKernelHessian
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Equation.Lichnerowicz
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDerivation
+public import DifferentialGeometry.Geometry.Curvature.Metric.ConcurrentKernelHessian
+public import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

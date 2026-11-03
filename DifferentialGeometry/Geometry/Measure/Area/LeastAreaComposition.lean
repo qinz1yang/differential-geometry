@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.LeastArea
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldComposition
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.LeastArea
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldComposition
+
+@[expose] public section
 
 noncomputable section
 

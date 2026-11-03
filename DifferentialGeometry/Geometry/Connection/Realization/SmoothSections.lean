@@ -1,16 +1,18 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Geometry.Manifold.DerivationBundle
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.RingTheory.Derivation.Lie
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
-import DifferentialGeometry.Geometry.Bundle.Dual
-import DifferentialGeometry.Geometry.Bundle.Frame
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.RingTheory.Derivation.Lie
+public import DifferentialGeometry.Geometry.Bundle.Dual
+public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry.Connection.Realization
 

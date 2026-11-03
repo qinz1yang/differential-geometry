@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingTraceCircles
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceHomology
-import DifferentialGeometry.Topology.PiecewiseLinear.CompressionTools
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceTorusCycle
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingTraceCircles
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionTools
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceTorusCycle
+
+@[expose] public section
 
 open Set Topology
 

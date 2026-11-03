@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Sigmoid
-import Mathlib.Topology.Compactification.OnePoint.Sphere
-import Mathlib.Topology.Homotopy.HomotopyGroup
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
-import DifferentialGeometry.Topology.Simplex.CubeParametrization
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+public import DifferentialGeometry.Topology.Simplex.CubeParametrization
+
+@[expose] public section
 
 noncomputable section
 

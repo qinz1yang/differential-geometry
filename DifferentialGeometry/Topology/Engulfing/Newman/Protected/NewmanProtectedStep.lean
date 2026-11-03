@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanProtectedModel
-import DifferentialGeometry.Topology.Engulfing.Newman.Step.NewmanPartialChartStep
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanProtectedModel
+public import DifferentialGeometry.Topology.Engulfing.Newman.Step.NewmanPartialChartStep
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.DeGiorgi.Holder.PublicEstimate
+module
+
+public import DifferentialGeometry.External.DeGiorgi.Holder.PublicEstimate
+
+@[expose] public section
 
 namespace DifferentialGeometry.Sobolev.Euclidean
 

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
-import DifferentialGeometry.Geometry.Fibration.StageChainEZeroBlock
-import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroBlock
+public import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
+
+@[expose] public section
+
 
 noncomputable section
 
@@ -43,8 +46,14 @@ theorem segment_apply_mem {κ : Type} (t : κ) {x y z : BlockSpace (fun _ : κ =
 
 theorem StageChainWithPlanes.delta_lt (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw) :
     200 * c 2 / T < 1 / 1000 := by
-  obtain ⟨-, hΔ, -, -, -, -, -, hT, -⟩ := Ĉ.toChain.std
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := Ĉ.toChain.numbers
+  have hstd := by
+    cases Ĉ.toChain with
+    | mk h _ _ _ _ _ _ _ _ => exact h
+  have hnumbers := by
+    cases Ĉ.toChain with
+    | mk _ h _ _ _ _ _ _ _ => exact h
+  obtain ⟨-, hΔ, -, -, -, -, -, hT, -⟩ := hstd
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, hc2, -⟩ := hnumbers
   have hT0 : 0 < T := by nlinarith
   rw [div_lt_iff₀ hT0]
   nlinarith
@@ -57,7 +66,10 @@ theorem StageChainWithPlanes.zeroBlock_eq_zero_on_stages_and_segment (Ĉ : Stage
     (∀ st : Fin 3, Ĉ.toChain.stageMap st p (.inr (.inr (.inr (.inl i)))) = 0) ∧
     ∀ z ∈ segment ℝ (cgpGlobalMap P.toLocalChartFamily P.zero p) (Ĉ.toChain.E p),
       z (.inr (.inr (.inr (.inl i))) : GlobalBlockIndex P.toLocalChartFamily P.zero) = 0 := by
-  obtain ⟨-, hΔ, -, -, -, -, he, hT, -, -, -, -, hεr⟩ := Ĉ.toChain.std
+  have hstd := by
+    cases Ĉ.toChain with
+    | mk h _ _ _ _ _ _ _ _ => exact h
+  obtain ⟨-, hΔ, -, -, -, -, he, hT, -, -, -, -, hεr⟩ := hstd
   have hT0 : 0 < T := by nlinarith
   have hF : cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i)))) = 0 :=
     original_zero_block_of_large_scale P.toLocalChartAtlasWithResidual hT0 (by linarith) (by linarith [hεr.1])

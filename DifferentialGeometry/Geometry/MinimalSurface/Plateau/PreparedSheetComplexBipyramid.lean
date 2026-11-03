@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexTriangle
-import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Analysis.Convex.SupportingHyperplane
-import DifferentialGeometry.Topology.MetricSpace.Sublevel
-import DifferentialGeometry.Topology.PiecewiseLinear.ConvexCone
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexTriangle
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

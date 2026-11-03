@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderClosedLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderIdentification
-import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderClosedLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderIdentification
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Bundle Manifold DifferentialGeometry
@@ -10,11 +13,11 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardCylinderScalarConvergence.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev Q := cylinderReferenceCopy.Q
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+private local instance : Fact (Module.finrank ℝ StandardCylinderScalarConvergence.E3 = 2 + 1) := ⟨by simp⟩
 private local instance : TopologicalSpace cylinderPointedReference.M := cylinderPointedReference.topology
-private local instance : ChartedSpace E3 cylinderPointedReference.M := cylinderPointedReference.charted
+private local instance : ChartedSpace StandardCylinderScalarConvergence.E3 cylinderPointedReference.M := cylinderPointedReference.charted
 private local instance : T2Space cylinderPointedReference.M := cylinderPointedReference.t2
 private local instance : IsManifold (𝓡 3) ∞ cylinderPointedReference.M := cylinderPointedReference.smooth
 private local instance : SigmaCompactSpace cylinderPointedReference.M := cylinderPointedReference.sigmaCompact
@@ -22,7 +25,7 @@ private local instance : SigmaCompactSpace cylinderPointedReference.M := cylinde
 theorem exists_standard_scalar_cylinder_subsequence
     {τ : ℝ} (hτ : 0 < τ) (hτ1 : τ < 1)
     (hlt : ENNReal.ofReal τ < uniformStandardLifetime)
-    (S : ℕ → StandardSolution) (x : ℕ → E3)
+    (S : ℕ → StandardSolution) (x : ℕ → StandardCylinderScalarConvergence.E3)
     (hescape : Tendsto (fun n => (riemannianEDistOf ((S n).val.metric 0) 0 (x n)).toReal)
       atTop atTop) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
@@ -49,7 +52,7 @@ theorem exists_standard_scalar_cylinder_subsequence
   have hscalar : metricScalarAt (co.gInf τ) q = (1 - τ)⁻¹ := by
     let g : SmoothRiemannianMetric (𝓡 3) Q := co.gInf τ
     have hh := congrArg (fun g' : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ))
-      (Metric.sphere (0 : E3) 1 × ℝ) =>
+      (Metric.sphere (0 : StandardCylinderScalarConvergence.E3) 1 × ℝ) =>
         metricScalarAt g' (cylinderReferenceCopy.equiv.symm q)) hid
     have hcross := metricScalar_cross g cylinderReferenceCopy.equiv (cylinderReferenceCopy.equiv.symm q)
     have he := cylinderReferenceCopy.equiv.apply_symm_apply q
@@ -63,6 +66,6 @@ theorem exists_standard_scalar_cylinder_subsequence
   have hpoint := Φ.basepoint_map (co.φ n)
   change Φ.map (co.φ n) q = x (φ (co.φ n)) at hpoint
   exact congrArg
-    (fun y : E3 => metricScalarAt ((S (φ (co.φ n))).val.metric τ) y) hpoint
+    (fun y : StandardCylinderScalarConvergence.E3 => metricScalarAt ((S (φ (co.φ n))).val.metric τ) y) hpoint
 
 end DifferentialGeometry.RicciFlow

@@ -1,7 +1,12 @@
-import Mathlib.MeasureTheory.Function.LpSpace.Indicator
-import Mathlib.Topology.Algebra.IsUniformGroup.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleLpCompositionContinuity
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTimeTameComposition
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
+public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleLpCompositionContinuity
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTimeTameComposition
+import all DifferentialGeometry.Analysis.Integration.Lp.PiLp
+
+@[expose] public section
 
 noncomputable section
 

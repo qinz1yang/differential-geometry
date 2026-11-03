@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import DifferentialGeometry.Geometry.Measure.Area.LocalBilipschitzArea
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import DifferentialGeometry.Geometry.Measure.Area.LocalBilipschitzArea
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

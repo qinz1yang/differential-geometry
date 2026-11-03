@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildComparisonCompactSupport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildTerminalDistance
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Restriction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildComparisonCompactSupport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildTerminalDistance
+public import DifferentialGeometry.Geometry.Metric.CurveVariation.Restriction
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle Manifold

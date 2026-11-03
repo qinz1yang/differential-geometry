@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SuppliesNonempty
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffParameterGluing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffAccuracyGluingPort
-import DifferentialGeometry.Analysis.Calculus.Monotone
-import DifferentialGeometry.Analysis.Calculus.PrefixCompatibility
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SuppliesNonempty
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffParameterGluing
+public import DifferentialGeometry.Analysis.Calculus.Monotone
+public import DifferentialGeometry.Analysis.Calculus.PrefixCompatibility
+
+@[expose] public section
 
 set_option autoImplicit false
 

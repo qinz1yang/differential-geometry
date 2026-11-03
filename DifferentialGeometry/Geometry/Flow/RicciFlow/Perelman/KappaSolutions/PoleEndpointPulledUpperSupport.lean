@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GradientPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.LocalLaplacianPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleLaplacianSupport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Differentiability
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GradientPullback
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.LocalLaplacianPullback
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleLaplacianSupport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Differentiability
+
+@[expose] public section
 
 noncomputable section
 
@@ -29,11 +32,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
-private local instance : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance : T2Space F.M := F.t2
+local instance PoleEndpointPulledUpperSupport.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
+local instance PoleEndpointPulledUpperSupport.instChartedSpaceM_3 : ChartedSpace H F.M := F.charted
+local instance PoleEndpointPulledUpperSupport.instIsManifoldRealSomeENatTopM_2 : IsManifold I ∞ F.M := F.smooth
+local instance PoleEndpointPulledUpperSupport.instSigmaCompactSpaceM_2 : SigmaCompactSpace F.M := F.sigmaCompact
+local instance PoleEndpointPulledUpperSupport.instT2SpaceM_2 : T2Space F.M := F.t2
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth

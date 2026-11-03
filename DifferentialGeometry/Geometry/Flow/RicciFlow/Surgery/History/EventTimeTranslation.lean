@@ -1,6 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.EventGeometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TerminalTimeTranslation
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.EventGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TerminalTimeTranslation
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,7 +22,7 @@ open DifferentialGeometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-private theorem transfer_old_metric {P Q D N : OrientedThreeStage.{u}}
+theorem transfer_old_metric {P Q D N : OrientedThreeStage.{u}}
     (X : SmoothCutCapTransition P Q D N)
     (U V : TopologicalSpace.Opens P.Carrier) (hUV : U = V)
     (m : SmoothRiemannianMetric ThreeModel U) (g : Q.Metric)

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.TangentTube
+module
+
+public import DifferentialGeometry.Geometry.Metric.TangentTube
+
+@[expose] public section
 
 noncomputable section
 

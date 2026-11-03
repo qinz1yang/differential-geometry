@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeInterior
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeMarkerConvention
-import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopy
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeInterior
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeMarkerConvention
+public import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 

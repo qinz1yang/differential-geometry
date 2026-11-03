@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimComparisonReordered
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimComparisonReorderedApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimComparisonReordered
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimComparisonReorderedApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Embedding.CylinderCapLift
-import DifferentialGeometry.Topology.Embedding.CylinderCapReplacement
-import DifferentialGeometry.Topology.Manifold.DiskChart
+module
+
+public import DifferentialGeometry.Topology.Embedding.CylinderCapLift
+public import DifferentialGeometry.Topology.Embedding.CylinderCapReplacement
+public import DifferentialGeometry.Topology.Manifold.DiskChart
+
+@[expose] public section
 
 open Set Metric TopologicalSpace
 open scoped ContDiff Manifold Topology

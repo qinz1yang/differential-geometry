@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Fibration.JointCutoffCalculus
-import DifferentialGeometry.Geometry.Fibration.GraphImageCoverage
-import DifferentialGeometry.Geometry.Fibration.DependentParameterSelection
-import DifferentialGeometry.Geometry.Fibration.GraphRankAdjustment
-import DifferentialGeometry.Analysis.ParameterSelection.AcyclicBounds
+module
+
+public import DifferentialGeometry.Geometry.Fibration.JointCutoffCalculus
+public import DifferentialGeometry.Geometry.Fibration.GraphImageCoverage
+public import DifferentialGeometry.Geometry.Fibration.GraphRankAdjustment
+public import DifferentialGeometry.Analysis.ParameterSelection.AcyclicBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

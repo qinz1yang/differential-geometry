@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.CometricDoubleTrace
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.Covariant
-import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Parseval
-import DifferentialGeometry.Geometry.Metric.TensorInner.TraceChange
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.TraceChange
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature

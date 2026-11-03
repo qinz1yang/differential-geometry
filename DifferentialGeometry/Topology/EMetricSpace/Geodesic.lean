@@ -1,8 +1,12 @@
-import Mathlib.Topology.EMetricSpace.Lipschitz
-import Mathlib.Basic.ENNReal.Real
-import Mathlib.Basic.ENNReal.Operations
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import Mathlib.Basic.ENNReal.Real
+public import Mathlib.Basic.ENNReal.Operations
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 section
 

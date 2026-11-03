@@ -1,10 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.Divergence
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderZero.KernelJetGrid
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.Algebra
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredCoefficient
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPairing
-import DifferentialGeometry.Analysis.Integration.L2.Tensor.SlotPermutation
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderZero.KernelJetGrid
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.Algebra
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredCoefficient
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.SlotPermutation
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (
   coframeS coframeS_zero_eq_unitZeroSec fiberNormSqComponent riemannianFiberNormSq
@@ -43,34 +44,34 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete Real E
 
-private def ricciQuadraticPermutationCycleZeroThreeOneTwo : Equiv.Perm (Fin 4) :=
+def ricciQuadraticPermutationCycleZeroThreeOneTwo : Equiv.Perm (Fin 4) :=
   ⟨![3, 2, 0, 1], ![2, 3, 1, 0], by decide, by decide⟩
 
-private def ricciQuadraticPermutationSwapBlocks : Equiv.Perm (Fin 4) :=
+def ricciQuadraticPermutationSwapBlocks : Equiv.Perm (Fin 4) :=
   ⟨![2, 3, 0, 1], ![2, 3, 0, 1], by decide, by decide⟩
 
-private def ricciQuadraticPermutationCycleZeroThreeTwo : Equiv.Perm (Fin 4) :=
+def ricciQuadraticPermutationCycleZeroThreeTwo : Equiv.Perm (Fin 4) :=
   ⟨![3, 1, 0, 2], ![2, 1, 3, 0], by decide, by decide⟩
 
-private def ricciQuadraticPermutationCycleZeroOneThreeTwo : Equiv.Perm (Fin 4) :=
+def ricciQuadraticPermutationCycleZeroOneThreeTwo : Equiv.Perm (Fin 4) :=
   ⟨![1, 3, 0, 2], ![2, 0, 3, 1], by decide, by decide⟩
 
-private def ricciQuadraticPermutationCycleZeroOneTwo : Equiv.Perm (Fin 4) :=
+def ricciQuadraticPermutationCycleZeroOneTwo : Equiv.Perm (Fin 4) :=
   ⟨![1, 2, 0, 3], ![2, 0, 1, 3], by decide, by decide⟩
 
-private def ricciQuadraticPermutationSwapZeroTwo : Equiv.Perm (Fin 4) :=
+def ricciQuadraticPermutationSwapZeroTwo : Equiv.Perm (Fin 4) :=
   ⟨![2, 1, 0, 3], ![2, 1, 0, 3], by decide, by decide⟩
 
-private def ricPerm3012 : Equiv.Perm (Fin 4) :=
+def ricPerm3012 : Equiv.Perm (Fin 4) :=
   ⟨![3, 0, 1, 2], ![1, 2, 3, 0], by decide, by decide⟩
 
-private def ricPerm2013 : Equiv.Perm (Fin 4) :=
+def ricPerm2013 : Equiv.Perm (Fin 4) :=
   ⟨![2, 0, 1, 3], ![1, 2, 0, 3], by decide, by decide⟩
 
-private def ricciQuadraticPermutationSwapZeroOne : Equiv.Perm (Fin 3) :=
+def ricciQuadraticPermutationSwapZeroOne : Equiv.Perm (Fin 3) :=
   ⟨![1, 0, 2], ![1, 0, 2], by decide, by decide⟩
 
-private def ricciQuadraticPermutationRotateInputs : Equiv.Perm (Fin 3) :=
+def ricciQuadraticPermutationRotateInputs : Equiv.Perm (Fin 3) :=
   ⟨![1, 2, 0], ![2, 0, 1], by decide, by decide⟩
 
 omit [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
@@ -97,7 +98,7 @@ private theorem permCoeff_toSection (g : SmoothRiemannianMetric I M) {d : Nat}
       (show Tensor0SSpace d I x →L[Real] Tensor0SSpace d I x from
         slotPermCLM (I := I) rho x) := rfl
 
-private def ricQuad0 (g gm : SmoothRiemannianMetric I M) :
+def ricQuad0 (g gm : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 2 4 :=
   ccOperatorFieldComp (I := I) (M := M) g 2 4 4
       (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroThreeOneTwo)
@@ -107,7 +108,7 @@ private def ricQuad0 (g gm : SmoothRiemannianMetric I M) :
         (permCoeff (I := I) (M := M) g ricciQuadraticPermutationSwapZeroOne)
         (connectionDifferenceContrInsertionInnerField (I := I) g gm)))
 
-private def ricQuad1 (g gm : SmoothRiemannianMetric I M) :
+def ricQuad1 (g gm : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 2 4 :=
   reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ccOperatorFieldComp (I := I) (M := M) g 2 4 4
@@ -119,7 +120,7 @@ private def ricQuad1 (g gm : SmoothRiemannianMetric I M) :
           (connectionDifferenceContrInsertionInnerField (I := I) g gm))))
     innerContractionSwapPerm
 
-private def ricQuad2 (g gm : SmoothRiemannianMetric I M) :
+def ricQuad2 (g gm : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 2 4 :=
   ccOperatorFieldComp (I := I) (M := M) g 2 4 4
       (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroThreeTwo)
@@ -129,7 +130,7 @@ private def ricQuad2 (g gm : SmoothRiemannianMetric I M) :
         (permCoeff (I := I) (M := M) g ricciQuadraticPermutationRotateInputs)
         (connectionDifferenceContrInsertionInnerField (I := I) g gm)))
 
-private def ricQuad3 (g gm : SmoothRiemannianMetric I M) :
+def ricQuad3 (g gm : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 2 4 :=
   reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ccOperatorFieldComp (I := I) (M := M) g 2 4 4
@@ -139,7 +140,7 @@ private def ricQuad3 (g gm : SmoothRiemannianMetric I M) :
         (connectionDifferenceContrInsertionInnerField (I := I) g gm)))
     innerContractionSwapPerm
 
-private def ricQuad4 (g gm : SmoothRiemannianMetric I M) :
+def ricQuad4 (g gm : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 2 4 :=
   ccOperatorFieldComp (I := I) (M := M) g 2 4 4
       (permCoeff (I := I) (M := M) g ricciQuadraticPermutationCycleZeroOneTwo)
@@ -147,7 +148,7 @@ private def ricQuad4 (g gm : SmoothRiemannianMetric I M) :
       (connectionDifferenceContravariantInsertionField (I := I) g gm)
       (connectionDifferenceContrInsertionInnerField (I := I) g gm))
 
-private def ricQuad5 (g gm : SmoothRiemannianMetric I M) :
+def ricQuad5 (g gm : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 2 4 :=
   reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ccOperatorFieldComp (I := I) (M := M) g 2 4 4
@@ -159,13 +160,13 @@ private def ricQuad5 (g gm : SmoothRiemannianMetric I M) :
           (connectionDifferenceContrInsertionInnerField (I := I) g gm))))
     innerContractionSwapPerm
 
-private def ricDer0 (g gm : SmoothRiemannianMetric I M) :
+def ricDer0 (g gm : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 2 4 :=
   ccOperatorFieldComp (I := I) (M := M) g 2 4 4
     (permCoeff (I := I) (M := M) g ricPerm3012)
     (connectionDifferenceGradContrInsertionField (I := I) g gm)
 
-private def ricDer1 (g gm : SmoothRiemannianMetric I M) :
+def ricDer1 (g gm : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 2 4 :=
   reindexCoefficientInputSlots (I := I) (M := M) g 2 4
     (ccOperatorFieldComp (I := I) (M := M) g 2 4 4

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.FiniteSourceTimeDerivatives
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.FiniteSourceTimeDerivatives
+
+@[expose] public section
 
 noncomputable section
 

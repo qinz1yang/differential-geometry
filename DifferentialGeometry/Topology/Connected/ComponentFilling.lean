@@ -1,10 +1,14 @@
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
-import Mathlib.Topology.Connected.LocallyConnected
-import DifferentialGeometry.Topology.Compactness.ProductChartThickening
-import DifferentialGeometry.Topology.Connected.ClosedAttachments
-import DifferentialGeometry.Topology.Connected.CoverBySides
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Topology.Compactness.ProductChartThickening
+public import DifferentialGeometry.Topology.Connected.ClosedAttachments
+public import DifferentialGeometry.Topology.Connected.CoverBySides
+
+@[expose] public section
 
 open Set
 

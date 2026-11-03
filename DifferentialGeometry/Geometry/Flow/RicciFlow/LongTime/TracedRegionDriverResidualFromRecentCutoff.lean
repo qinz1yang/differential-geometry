@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualEventTimeNeck
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDriverResidualDefinitions
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowTerminalSlabConstants
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSurvivalExtension
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualEventTimeNeck
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDriverResidualDefinitions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowTerminalSlabConstants
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSurvivalExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

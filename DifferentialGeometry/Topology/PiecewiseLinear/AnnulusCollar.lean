@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryCollar
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPair
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryCollar
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPair
+
+@[expose] public section
 
 open Set
 

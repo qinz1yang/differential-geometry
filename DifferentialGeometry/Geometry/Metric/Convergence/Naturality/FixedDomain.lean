@@ -1,8 +1,18 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 noncomputable section
 
@@ -23,12 +33,25 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-private def fixedDomainImage (e : M ≃ₘ⟮I, J⟯ N) (U : Opens M) : Opens N :=
+def fixedDomainImage (e : M ≃ₘ⟮I, J⟯ N) (U : Opens M) : Opens N :=
   ⟨e '' (U : Set M), e.toHomeomorph.isOpenMap U U.isOpen⟩
 
-private def fixedDomainDiffeomorph (e : M ≃ₘ⟮I, J⟯ N) (U : Opens M) :
+def fixedDomainDiffeomorph (e : M ≃ₘ⟮I, J⟯ N) (U : Opens M) :
     U ≃ₘ⟮I, J⟯ fixedDomainImage e U :=
-  DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo e.toPartialDiffeomorph
+  let Φ : PartialDiffeomorph I J M N ∞ :=
+    { toFun := e
+      invFun := e.symm
+      source := Set.univ
+      target := Set.univ
+      map_source' := fun _ _ => Set.mem_univ _
+      map_target' := fun _ _ => Set.mem_univ _
+      left_inv' := fun x _ => e.left_inv x
+      right_inv' := fun y _ => e.right_inv y
+      open_source := isOpen_univ
+      open_target := isOpen_univ
+      contMDiffOn_toFun := e.contMDiff.contMDiffOn
+      contMDiffOn_invFun := e.symm.contMDiff.contMDiffOn }
+  DifferentialGeometry.PartialDiffeomorph.toOpensDiffeo Φ
     (Set.subset_univ (U : Set M))
 
 def fixedDomainPullbackMetric (e : M ≃ₘ⟮I, J⟯ N) (U : Opens M) (W : Opens N)

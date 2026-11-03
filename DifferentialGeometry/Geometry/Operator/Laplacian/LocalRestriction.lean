@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Operator.Restriction
+module
+
+public import DifferentialGeometry.Geometry.Operator.Restriction
+
+@[expose] public section
 
 noncomputable section
 

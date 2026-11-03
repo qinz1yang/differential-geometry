@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Module.Submodule.Range
-import Mathlib.Algebra.Module.LinearMap.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.Module.Submodule.Range
+public import Mathlib.Algebra.Module.LinearMap.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

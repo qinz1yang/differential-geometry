@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFacesCore
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFacesCore
+
+@[expose] public section
 
 set_option autoImplicit false
 

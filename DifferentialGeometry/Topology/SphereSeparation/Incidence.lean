@@ -1,6 +1,9 @@
-import Mathlib.Topology.Connected.Clopen
-import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
-import DifferentialGeometry.Topology.Separation.TwoSided
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.Topology.Separation.TwoSided
+
+@[expose] public section
 
 set_option autoImplicit false
 

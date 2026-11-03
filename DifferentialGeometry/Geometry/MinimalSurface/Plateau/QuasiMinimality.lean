@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.LocalDistanceComparison
-import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyExistenceReduction
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetDifferential
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.LocalDistanceComparison
+public import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyExistenceReduction
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetDifferential
+
+@[expose] public section
 
 set_option autoImplicit false
 

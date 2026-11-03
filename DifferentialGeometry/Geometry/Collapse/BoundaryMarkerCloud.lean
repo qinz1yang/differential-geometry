@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRetainedMarkerCloud
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrict
-import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
-import DifferentialGeometry.Geometry.Metric.ProjectedMarkerCloud
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRetainedMarkerCloud
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrict
+public import DifferentialGeometry.Geometry.Metric.ProjectedMarkerCloud
+
+@[expose] public section
 
 set_option autoImplicit false
 

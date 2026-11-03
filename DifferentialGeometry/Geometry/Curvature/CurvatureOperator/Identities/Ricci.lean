@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Gradient
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Tensor
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
-import DifferentialGeometry.Geometry.Connection.Hessian.Metric
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+public import DifferentialGeometry.Geometry.Connection.Hessian.Metric
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -37,7 +39,7 @@ theorem ricci_identity_vector
       riemannSec cov X Y V x :=
   (riemannSec_def cov X Y V x).symm
 
-private noncomputable def iterCotangentCov
+noncomputable def iterCotangentCov
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (θ : Π b : M, TangentSpace I b →L[ℝ] ℝ)
     (X Y W : Π b : M, TangentSpace I b) (x : M) : ℝ :=

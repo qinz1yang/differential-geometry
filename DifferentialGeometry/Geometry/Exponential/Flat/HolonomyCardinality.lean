@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.UnitPoleOrbitData
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.UnitPoleOrbitData
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.LipschitzCurveIntegration
+module
+
+public import DifferentialGeometry.Geometry.Metric.LipschitzCurveIntegration
+
+@[expose] public section
 
 noncomputable section
 

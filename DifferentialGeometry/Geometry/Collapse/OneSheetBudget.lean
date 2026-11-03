@@ -1,6 +1,10 @@
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Basic.Real.Basic
+module
+
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

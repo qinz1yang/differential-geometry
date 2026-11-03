@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.TruncationVolume
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.TruncationVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 

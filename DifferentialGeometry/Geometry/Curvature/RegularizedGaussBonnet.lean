@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.ConformalGaussBonnet
-import DifferentialGeometry.Geometry.Curvature.RegularizedDiskBoundary
+module
+
+public import DifferentialGeometry.Geometry.Curvature.ConformalGaussBonnet
+public import DifferentialGeometry.Geometry.Curvature.RegularizedDiskBoundary
+
+@[expose] public section
 
 noncomputable section
 

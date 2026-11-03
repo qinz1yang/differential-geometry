@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonPoleInitialFrame
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartNormalFrame
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
-import DifferentialGeometry.Geometry.Geodesic.ParallelNormal
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonPoleInitialFrame
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalChartNormalFrame
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
+public import DifferentialGeometry.Geometry.Geodesic.ParallelNormal
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

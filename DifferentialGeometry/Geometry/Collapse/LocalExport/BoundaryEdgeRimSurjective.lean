@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferNormal
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEScaleB
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarConormOn
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimBlocks
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimKernel
-import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
-import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarFourPoints
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEScaleB
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarConormOn
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimBlocks
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimKernel
+public import DifferentialGeometry.Geometry.Collapse.MetricRank.PlanarFourPoints
+
+@[expose] public section
 
 set_option autoImplicit false
 

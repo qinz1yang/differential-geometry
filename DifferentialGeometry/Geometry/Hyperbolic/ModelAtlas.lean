@@ -1,6 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
-import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasBridge
-import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasProof
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasProof
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

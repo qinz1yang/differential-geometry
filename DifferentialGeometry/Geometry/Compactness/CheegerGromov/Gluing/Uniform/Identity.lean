@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.TwoParameterConvergence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.HatWeights
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.TwoParameterConvergence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.HatWeights
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,8 +1,13 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GalerkinTimeL2
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GalerkinWeakIdentity
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakCompactness
-import DifferentialGeometry.Analysis.Integration.Bochner.WeightedBilinear
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GalerkinTimeL2
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GalerkinWeakIdentity
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakCompactness
+public import DifferentialGeometry.Analysis.Integration.Bochner.WeightedBilinear
+import all DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,36 +29,36 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev WeakLimit.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
 def IsIntegratedWeakSolution
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (WeakLimit.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := WeakLimit.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := WeakLimit.I_half n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮WeakLimit.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeakLimit.I_half n) : M → Type _)⟯)
     (a : ℝ → ℝ) (Bx Bv : ℝ)
     (hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv)
+      |traceTimeDerivMetric (I := WeakLimit.I_half n) G.metric t x| ≤ Bv)
     (f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q))
+      (riemannianVolumeMeasure (I := WeakLimit.I_half n) (M := M) q))
     (u : timeL2 (H1ComplDirichlet q) T) : Prop :=
   ∃ Cg : ℝ, ∃ Cv : ℝ≥0∞,
     ∃ hCg : 1 ≤ Cg,
     ∃ hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-      ∀ v : TangentSpace (I_half n) x,
+      ∀ v : TangentSpace (WeakLimit.I_half n) x,
         Cg⁻¹ * q.inner x v v ≤ (G.metric t).inner x v v ∧
           (G.metric t).inner x v v ≤ Cg * q.inner x v v,
     ∃ hCv0 : Cv ≠ 0, ∃ hCvtop : Cv ≠ ⊤,
     ∃ hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_half n) (M := M) (G.metric t) ≤
-        Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q,
+      riemannianVolumeMeasure (I := WeakLimit.I_half n) (M := M) (G.metric t) ≤
+        Cv • riemannianVolumeMeasure (I := WeakLimit.I_half n) (M := M) q,
     ∀ (η dη : ℝ → ℝ),
       ContinuousOn η (Icc (0 : ℝ) T) →
       ContinuousOn dη (Icc (0 : ℝ) T) →
@@ -74,7 +79,7 @@ def IsIntegratedWeakSolution
               hCg hequiv Cv hCv0 hCvtop hvol t (u t) v
 
 private theorem smoothDirichletBasisFinIncl_single
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (WeakLimit.I_half n) M}
     (s : Finset (SmoothDirichletBasisIndex q))
     (i : SmoothDirichletBasisIndex q) (hi : i ∈ s) :
     smoothDirichletBasisFinIncl s
@@ -84,7 +89,7 @@ private theorem smoothDirichletBasisFinIncl_single
   simp
 
 private theorem eventually_mem_smoothDirichletBasisFinset_comp
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (WeakLimit.I_half n) M}
     {φ : ℕ → ℕ} (hφ : StrictMono φ)
     (i : SmoothDirichletBasisIndex q) :
     ∀ᶠ m in atTop, i ∈ smoothDirichletBasisFinset q (φ m) := by
@@ -175,17 +180,17 @@ private theorem weighted_bilinear_identity_of_dense_span
   linarith
 
 private theorem dirichlet_weak_limit_identity_basis
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (WeakLimit.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := WeakLimit.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := WeakLimit.I_half n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 < T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮WeakLimit.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeakLimit.I_half n) : M → Type _)⟯)
     (hXcont : ContinuousOn
       (fun p : ℝ × M ↦
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (WeakLimit.I_half n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     (a : ℝ → ℝ) (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     (Bx Bv A : ℝ) (hA : 0 ≤ A)
@@ -193,18 +198,18 @@ private theorem dirichlet_weak_limit_identity_basis
     (hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv)
+      |traceTimeDerivMetric (I := WeakLimit.I_half n) G.metric t x| ≤ Bv)
     (f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q))
+      (riemannianVolumeMeasure (I := WeakLimit.I_half n) (M := M) q))
     {Cg : ℝ} (hCg : 1 ≤ Cg)
     (hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-      ∀ v : TangentSpace (I_half n) x,
+      ∀ v : TangentSpace (WeakLimit.I_half n) x,
         Cg⁻¹ * q.inner x v v ≤ (G.metric t).inner x v v ∧
           (G.metric t).inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_half n) (M := M) (G.metric t) ≤
-        Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q)
+      riemannianVolumeMeasure (I := WeakLimit.I_half n) (M := M) (G.metric t) ≤
+        Cv • riemannianVolumeMeasure (I := WeakLimit.I_half n) (M := M) q)
     (γ : (m : ℕ) → ℝ →
       EuclideanSpace ℝ (smoothDirichletBasisFinset q m))
     (U : ℕ → timeL2 (H1ComplDirichlet q) T)
@@ -474,37 +479,37 @@ private theorem dirichlet_weak_limit_identity_basis
   exact hidentity
 
 private theorem exists_uniform_dirichlet_integrated_weak_solution_aux
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (WeakLimit.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := WeakLimit.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := WeakLimit.I_half n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 < T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮WeakLimit.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeakLimit.I_half n) : M → Type _)⟯)
     (hXcont : ContinuousOn
       (fun p : ℝ × M ↦
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (WeakLimit.I_half n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     (a : ℝ → ℝ) (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     (Bx Bv : ℝ)
     (hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv)
+      |traceTimeDerivMetric (I := WeakLimit.I_half n) G.metric t x| ≤ Bv)
     (ha : ∀ t ∈ Ico (0 : ℝ) T, 0 ≤ a t) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀
-      (f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q)),
+      (f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := WeakLimit.I_half n) (M := M) q)),
     ∃ Cg : ℝ, ∃ Cv : ℝ≥0∞,
       ∃ hCg : 1 ≤ Cg,
       ∃ hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-        ∀ v : TangentSpace (I_half n) x,
+        ∀ v : TangentSpace (WeakLimit.I_half n) x,
           Cg⁻¹ * q.inner x v v ≤ (G.metric t).inner x v v ∧
             (G.metric t).inner x v v ≤ Cg * q.inner x v v,
       ∃ hCv0 : Cv ≠ 0, ∃ hCvtop : Cv ≠ ⊤,
       ∃ hvol : ∀ t ∈ Icc (0 : ℝ) T,
-        riemannianVolumeMeasure (I := I_half n) (M := M) (G.metric t) ≤
-          Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q,
+        riemannianVolumeMeasure (I := WeakLimit.I_half n) (M := M) (G.metric t) ≤
+          Cv • riemannianVolumeMeasure (I := WeakLimit.I_half n) (M := M) q,
       ∃ u : timeL2 (H1ComplDirichlet q) T, ‖u‖ ^ 2 ≤ C * ‖f₀‖ ^ 2 ∧
       ∀ (η dη : ℝ → ℝ),
         ContinuousOn η (Icc (0 : ℝ) T) →
@@ -532,11 +537,11 @@ private theorem exists_uniform_dirichlet_integrated_weak_solution_aux
     exists_metric_equivalence_bound_on_icc_of_metricFamilySmoothOn
       G.metric hG (fun _ ht ↦ D.regular_subset (hreg ht)) q
   obtain ⟨Cv, hCv0, hCvtop, hvolBoth⟩ := volume_uniform_equiv
-    (I := I_half n) (M := M) q G.metric isCompact_Icc
+    (I := WeakLimit.I_half n) (M := M) q G.metric isCompact_Icc
     (fun x₀ i j ↦ hG.chartGramMatrix_continuousOn hreg x₀ i j)
   let hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_half n) (M := M) (G.metric t) ≤
-        Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q :=
+      riemannianVolumeMeasure (I := WeakLimit.I_half n) (M := M) (G.metric t) ≤
+        Cv • riemannianVolumeMeasure (I := WeakLimit.I_half n) (M := M) q :=
     fun t ht ↦ (hvolBoth t ht).1
   obtain ⟨γ, U, hseq⟩ := hsequence f₀
   have hUnorm : ∀ m, ‖U m‖ ≤ Real.sqrt (C * ‖f₀‖ ^ 2) := by
@@ -649,27 +654,27 @@ private theorem exists_uniform_dirichlet_integrated_weak_solution_aux
     smul_eq_mul] using hall
 
 theorem exists_uniform_dirichlet_integrated_weak_solution_norm_sq_le
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (WeakLimit.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := WeakLimit.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := WeakLimit.I_half n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 < T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮WeakLimit.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeakLimit.I_half n) : M → Type _)⟯)
     (hXcont : ContinuousOn
       (fun p : ℝ × M ↦
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (WeakLimit.I_half n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     (a : ℝ → ℝ) (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     (Bx Bv : ℝ)
     (hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv)
+      |traceTimeDerivMetric (I := WeakLimit.I_half n) G.metric t x| ≤ Bv)
     (ha : ∀ t ∈ Ico (0 : ℝ) T, 0 ≤ a t) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀
-      (f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q)),
+      (f₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := WeakLimit.I_half n) (M := M) q)),
     ∃ u : timeL2 (H1ComplDirichlet q) T,
       IsIntegratedWeakSolution hG hT.le hreg X a Bx Bv hX htrace f₀ u ∧
       ‖u‖ ^ 2 ≤ C * ‖f₀‖ ^ 2 := by
@@ -681,27 +686,27 @@ theorem exists_uniform_dirichlet_integrated_weak_solution_norm_sq_le
   exact ⟨u, ⟨Cg, Cv, hCg, hequiv, hCv0, hCvtop, hvol, hu⟩, hubound⟩
 
 theorem exists_dirichlet_integrated_weak_solution
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (WeakLimit.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := WeakLimit.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := WeakLimit.I_half n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 < T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮WeakLimit.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeakLimit.I_half n) : M → Type _)⟯)
     (hXcont : ContinuousOn
       (fun p : ℝ × M ↦
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (WeakLimit.I_half n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     (a : ℝ → ℝ) (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     (Bx Bv : ℝ)
     (hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv)
+      |traceTimeDerivMetric (I := WeakLimit.I_half n) G.metric t x| ≤ Bv)
     (ha : ∀ t ∈ Ico (0 : ℝ) T, 0 ≤ a t)
     (f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q)) :
+      (riemannianVolumeMeasure (I := WeakLimit.I_half n) (M := M) q)) :
     ∃ u : timeL2 (H1ComplDirichlet q) T,
       IsIntegratedWeakSolution hG hT.le hreg X a Bx Bv hX htrace f₀ u := by
   obtain ⟨C, hC, hsolution⟩ := exists_uniform_dirichlet_integrated_weak_solution_norm_sq_le

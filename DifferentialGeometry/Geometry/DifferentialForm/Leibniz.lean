@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.DifferentialForm.Basic
-import DifferentialGeometry.Geometry.DifferentialForm.Basic
+module
+
+public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
+public import DifferentialGeometry.Geometry.DifferentialForm.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -439,23 +443,23 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
   {M : Type*} [TopologicalSpace M] [ChartedSpace HM M] [IsManifold IM ∞ M]
   {k l : ℕ}
 
-private def trivialFiberEquiv (x : M) : Bundle.Trivial M ℝ x ≃L[ℝ] ℝ := by
+def trivialFiberEquiv (x : M) : Bundle.Trivial M ℝ x ≃L[ℝ] ℝ := by
   change ℝ ≃L[ℝ] ℝ
   exact ContinuousLinearEquiv.refl ℝ ℝ
 
-private abbrev ScalarForm (m : ℕ) (x : M) :=
+abbrev ScalarForm (m : ℕ) (x : M) :=
   letI := normedAddCommGroupTangentSpace (EM := EM) (HM := HM) IM M x
   letI := normedSpaceTangentSpace (EM := EM) (HM := HM) IM M x
   TangentSpace IM x [⋀^Fin m]→L[ℝ] ℝ
 
-private def scalarize (m : ℕ) (x : M)
+def scalarize (m : ℕ) (x : M)
     (L : Bundle.continuousAlternatingMap ℝ (Fin m) EM (TangentSpace IM) ℝ
       (Bundle.Trivial M ℝ) x) : ScalarForm (IM := IM) (M := M) m x := by
   letI := normedAddCommGroupTangentSpace (EM := EM) (HM := HM) IM M x
   letI := normedSpaceTangentSpace (EM := EM) (HM := HM) IM M x
   exact (trivialFiberEquiv x).toContinuousLinearMap.compContinuousAlternatingMap L
 
-private def modelize (m : ℕ) (x : M)
+def modelize (m : ℕ) (x : M)
     (L : Bundle.continuousAlternatingMap ℝ (Fin m) EM (TangentSpace IM) ℝ
       (Bundle.Trivial M ℝ) x) : EM [⋀^Fin m]→L[ℝ] ℝ :=
   (scalarize m x L).compContinuousLinearMap

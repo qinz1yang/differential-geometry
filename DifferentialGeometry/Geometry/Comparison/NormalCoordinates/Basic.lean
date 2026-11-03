@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.LocalDiffeomorphism
+module
+
+public import DifferentialGeometry.Geometry.Exponential.LocalDiffeomorphism
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

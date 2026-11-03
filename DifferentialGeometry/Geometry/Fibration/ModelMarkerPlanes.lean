@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
-import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
-import DifferentialGeometry.Geometry.Fibration.StageOneCutoff
+module
+
+public import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
+public import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
+public import DifferentialGeometry.Geometry.Fibration.StageOneCutoff
+
+@[expose] public section
 
 set_option autoImplicit false
 

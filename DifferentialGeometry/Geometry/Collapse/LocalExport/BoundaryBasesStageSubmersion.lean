@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBaseSplitting
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleGram
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBaseSplitting
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleGram
+
+@[expose] public section
 
 set_option autoImplicit false
 

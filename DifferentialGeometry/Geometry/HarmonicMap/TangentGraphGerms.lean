@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.CommonProjection
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientZero
-import DifferentialGeometry.Analysis.Calculus.Inverse.TransversePlanes
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientEquation
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.CommonProjection
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientZero
+public import DifferentialGeometry.Analysis.Calculus.Inverse.TransversePlanes
+
+@[expose] public section
 
 set_option autoImplicit false
 

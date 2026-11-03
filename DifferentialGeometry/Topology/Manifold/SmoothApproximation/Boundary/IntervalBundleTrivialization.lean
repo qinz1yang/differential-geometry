@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.RegularSublevelFibreSmoothing
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.RegularSublevelFibreSmoothing
+
+@[expose] public section
 
 set_option autoImplicit false
 

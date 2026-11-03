@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
+
+@[expose] public section
 
 open Set
 

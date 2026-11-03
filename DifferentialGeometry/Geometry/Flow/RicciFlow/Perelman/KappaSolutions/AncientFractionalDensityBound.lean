@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.GaussianTail
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostTwoPoint
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.GaussianTail
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostTwoPoint
+
+@[expose] public section
 
 noncomputable section
 
@@ -22,11 +24,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance tailTopology : TopologicalSpace F.M := F.topology
-private local instance tailCharted : ChartedSpace H F.M := F.charted
-private local instance tailSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance tailT2 : T2Space F.M := F.t2
-private local instance tailSigma : SigmaCompactSpace F.M := F.sigmaCompact
+local instance AncientFractionalDensityBound.tailTopology : TopologicalSpace F.M := F.topology
+local instance AncientFractionalDensityBound.tailCharted : ChartedSpace H F.M := F.charted
+local instance AncientFractionalDensityBound.tailSmooth : IsManifold I ∞ F.M := F.smooth
+local instance AncientFractionalDensityBound.tailT2 : T2Space F.M := F.t2
+local instance AncientFractionalDensityBound.tailSigma : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance tailMeasurable : MeasurableSpace F.M := borel F.M
 private local instance tailBorel : BorelSpace F.M := ⟨rfl⟩
 

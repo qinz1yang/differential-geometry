@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import DifferentialGeometry.Analysis.Normed.Operator.SurjectivePerturbation
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import DifferentialGeometry.Analysis.Normed.Operator.SurjectivePerturbation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

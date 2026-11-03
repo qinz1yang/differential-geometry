@@ -1,6 +1,10 @@
-import Mathlib.Topology.CompactOpen
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryTopology
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinCompactification
+module
+
+public import Mathlib.Topology.CompactOpen
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryTopology
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.KleinCompactification
+
+@[expose] public section
 
 namespace DifferentialGeometry.Hyperboloid
 

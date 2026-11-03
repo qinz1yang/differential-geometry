@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.FirstVariation
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.FirstVariation
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import Mathlib.Data.Fin.SuccPredOrder
-import Mathlib.Data.Prod.Lex
-import Mathlib.Tactic
+module
+
+public import Mathlib.Data.Fin.SuccPredOrder
+public import Mathlib.Data.Prod.Lex
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

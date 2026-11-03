@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.FirstGraph
-import DifferentialGeometry.Geometry.Fibration.ModelMarkerPlanes
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
+module
+
+public import DifferentialGeometry.Geometry.Fibration.FirstGraph
+public import DifferentialGeometry.Geometry.Fibration.ModelMarkerPlanes
+
+@[expose] public section
 
 set_option autoImplicit false
 

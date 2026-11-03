@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
-import DifferentialGeometry.Analysis.LinearAlgebra.RankOneBilinear
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+public import DifferentialGeometry.Analysis.LinearAlgebra.RankOneBilinear
+
+@[expose] public section
 
 open scoped BigOperators
 

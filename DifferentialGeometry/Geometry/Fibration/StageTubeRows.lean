@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageStepApplications
-import DifferentialGeometry.Geometry.Metric.CloudSmoothInterpolant
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageStepApplications
+public import DifferentialGeometry.Geometry.Metric.CloudSmoothInterpolant
+
+@[expose] public section
 
 set_option autoImplicit false
 

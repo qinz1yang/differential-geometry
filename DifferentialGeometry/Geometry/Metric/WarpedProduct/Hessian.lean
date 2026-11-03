@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Cylinder
-import DifferentialGeometry.Geometry.Metric.Evaluation
-import DifferentialGeometry.Geometry.Operator.HessianComposition
-import DifferentialGeometry.Geometry.VectorField.Product
+module
+
+public import DifferentialGeometry.Geometry.Metric.Cylinder
+public import DifferentialGeometry.Geometry.Metric.Evaluation
+public import DifferentialGeometry.Geometry.Operator.HessianComposition
+public import DifferentialGeometry.Geometry.VectorField.Product
+
+@[expose] public section
 
 set_option autoImplicit false
 

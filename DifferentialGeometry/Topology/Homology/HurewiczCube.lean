@@ -1,17 +1,21 @@
-import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
-import Mathlib.Topology.Homotopy.HomotopyGroup
-import Mathlib.GroupTheory.Perm.Sign
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Topology.CompactOpen
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Data.Fin.VecNotation
-import DifferentialGeometry.Topology.Homology.IntegralChainMaps
-import Mathlib.Data.List.Permutation
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.GroupTheory.Perm.Sign
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Topology.CompactOpen
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Data.Fin.VecNotation
+public import DifferentialGeometry.Topology.Homology.IntegralChainMaps
+public import Mathlib.Data.List.Permutation
+
+@[expose] public section
 
 noncomputable section
 

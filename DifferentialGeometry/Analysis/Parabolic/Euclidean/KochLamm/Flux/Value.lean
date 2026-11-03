@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Early.Flux
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Summation
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Potential
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Early.Flux
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Summation
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Potential
+public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
+
+@[expose] public section
 
 noncomputable section
 

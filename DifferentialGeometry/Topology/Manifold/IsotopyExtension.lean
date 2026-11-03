@@ -1,6 +1,10 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Set.Operations
-import Mathlib.Logic.Function.Basic
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Set.Operations
+public import Mathlib.Logic.Function.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

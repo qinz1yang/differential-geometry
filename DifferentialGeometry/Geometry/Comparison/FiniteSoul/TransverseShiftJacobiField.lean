@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteJacobiChartApplications
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftInitial
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftParallelRegularity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteJacobiChartApplications
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftInitial
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftParallelRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

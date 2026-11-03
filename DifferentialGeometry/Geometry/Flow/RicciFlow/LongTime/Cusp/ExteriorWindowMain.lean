@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowBuild
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowStage
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.FamilyIsotopyCores
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowBuild
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowStage
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.FamilyIsotopyCores
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

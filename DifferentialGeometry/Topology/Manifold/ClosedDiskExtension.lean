@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import DifferentialGeometry.Topology.Manifold.HalfSpaceExtension
-import DifferentialGeometry.Topology.Manifold.SmoothExtension
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Topology.Manifold.HalfSpaceExtension
+public import DifferentialGeometry.Topology.Manifold.SmoothExtension
+
+@[expose] public section
 
 noncomputable section
 

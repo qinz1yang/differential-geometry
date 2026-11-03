@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityTails
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthTimeRatio
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedDensityTails
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReducedLengthTimeRatio
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,13 +28,13 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
 
-private local instance endpointTailComplete : CompleteSpace E :=
+local instance endpointTailComplete : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
-private local instance endpointTailTopology : TopologicalSpace F.M := F.topology
-private local instance endpointTailCharted : ChartedSpace H F.M := F.charted
-private local instance endpointTailSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance endpointTailSigma : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance endpointTailT2 : T2Space F.M := F.t2
+local instance endpointTailTopology : TopologicalSpace F.M := F.topology
+local instance endpointTailCharted : ChartedSpace H F.M := F.charted
+local instance endpointTailSmooth : IsManifold I ∞ F.M := F.smooth
+local instance endpointTailSigma : SigmaCompactSpace F.M := F.sigmaCompact
+local instance endpointTailT2 : T2Space F.M := F.t2
 private local instance endpointTailMeasurable : MeasurableSpace F.M := borel F.M
 private local instance endpointTailBorel : BorelSpace F.M := ⟨rfl⟩
 
@@ -96,13 +100,13 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-private local instance endpointSourceTailComplete : CompleteSpace E :=
+local instance endpointSourceTailComplete : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
-private local instance endpointSourceTailTopology : TopologicalSpace F.M := F.topology
-private local instance endpointSourceTailCharted : ChartedSpace H F.M := F.charted
-private local instance endpointSourceTailSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance endpointSourceTailSigma : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance endpointSourceTailT2 : T2Space F.M := F.t2
+local instance endpointSourceTailTopology : TopologicalSpace F.M := F.topology
+local instance endpointSourceTailCharted : ChartedSpace H F.M := F.charted
+local instance endpointSourceTailSmooth : IsManifold I ∞ F.M := F.smooth
+local instance endpointSourceTailSigma : SigmaCompactSpace F.M := F.sigmaCompact
+local instance endpointSourceTailT2 : T2Space F.M := F.t2
 private local instance endpointSourceTailMeasurable : MeasurableSpace F.M := borel F.M
 private local instance endpointSourceTailBorel : BorelSpace F.M := ⟨rfl⟩
 

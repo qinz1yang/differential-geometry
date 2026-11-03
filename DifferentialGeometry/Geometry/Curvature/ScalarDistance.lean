@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.Distance.Path
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance.Path
+
+@[expose] public section
 
 set_option autoImplicit false
 

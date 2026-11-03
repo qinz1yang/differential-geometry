@@ -1,9 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeStructureConsequences
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandOccurrence
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereInstances
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.SphereSummandConditional
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.SphereSummandOccurrence
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeStructureConsequences
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.SphereSummandConditional
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.SphereSummandOccurrence
+
+@[expose] public section
 
 set_option autoImplicit false
 

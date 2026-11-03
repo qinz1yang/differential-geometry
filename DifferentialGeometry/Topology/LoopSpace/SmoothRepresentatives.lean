@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.FiniteRegular
-import DifferentialGeometry.Topology.LoopSpace.ManifoldSmoothing
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.FiniteRegular
+public import DifferentialGeometry.Topology.LoopSpace.ManifoldSmoothing
+
+@[expose] public section
 
 noncomputable section
 

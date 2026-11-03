@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.Local
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold

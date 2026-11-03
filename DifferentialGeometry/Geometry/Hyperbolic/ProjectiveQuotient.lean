@@ -1,8 +1,11 @@
-import Mathlib.Geometry.Manifold.Instances.Quotient
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveQuotient
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Manifold
-import DifferentialGeometry.Geometry.Hyperbolic.Quotient
-import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveQuotient
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Manifold
+public import DifferentialGeometry.Geometry.Hyperbolic.Quotient
+
+@[expose] public section
 
 noncomputable section
 

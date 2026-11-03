@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Topology.Compactness.Lindelof
-import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
+module
+
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.Compactness.Lindelof
+public import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
+
+@[expose] public section
 
 open Filter MeasureTheory Set
 open scoped Topology

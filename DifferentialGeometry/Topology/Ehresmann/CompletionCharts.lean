@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Ehresmann.SignedCollar
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.OfHomeomorph
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.SignedCollar
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.OfHomeomorph
+
+@[expose] public section
 
 noncomputable section
 open Set Topology

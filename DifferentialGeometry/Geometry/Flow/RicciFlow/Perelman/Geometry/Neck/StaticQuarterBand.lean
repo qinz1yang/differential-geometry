@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.StaticSlabCapture
-import DifferentialGeometry.Topology.Connected.Frontier
-import DifferentialGeometry.Topology.GraphBand
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.StaticSlabCapture
+public import DifferentialGeometry.Topology.Connected.Frontier
+public import DifferentialGeometry.Topology.GraphBand
+
+@[expose] public section
 
 noncomputable section
 open Set Manifold

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+module
+
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
+
+@[expose] public section
 
 noncomputable section
 open Set

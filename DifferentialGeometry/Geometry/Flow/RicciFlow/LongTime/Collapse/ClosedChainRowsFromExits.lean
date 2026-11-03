@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionSlim
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSaturation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionSlim
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSaturation
+
+@[expose] public section
 
 set_option autoImplicit false
 

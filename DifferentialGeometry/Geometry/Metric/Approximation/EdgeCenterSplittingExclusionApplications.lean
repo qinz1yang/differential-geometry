@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCenterSplittingExclusion
-import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCenterSplittingExclusion
+public import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
+
+@[expose] public section
 
 set_option autoImplicit false
 

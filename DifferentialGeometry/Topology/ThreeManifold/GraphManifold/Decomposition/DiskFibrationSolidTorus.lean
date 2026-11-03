@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskFibrationCircleProduct
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskFibrationCircleProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

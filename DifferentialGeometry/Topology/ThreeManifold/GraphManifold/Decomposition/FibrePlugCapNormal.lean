@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSolidModels
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCapping
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugSolidModels
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCapping
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -40,7 +43,8 @@ theorem boundedPlugCapNormal_source (i : Fin B.sphereCount) :
 theorem boundedPlugCapNormal_apply (i : Fin B.sphereCount)
     (z : ClosureSphere.{u}) (r : ℝ) :
     B.boundedPlugCapNormal i (z, r) =
-      B.sphereCapSignedSeam i (z, boundedPlugCapProfile r) := rfl
+      B.sphereCapSignedSeam i (z, boundedPlugCapProfile r) := by
+  rfl
 
 theorem boundedPlugCapNormal_positive (i : Fin B.sphereCount)
     (z : ClosureSphere.{u}) {r : ℝ} (hr : 1 ≤ r) (hr1 : r ≤ 5 / 4) :

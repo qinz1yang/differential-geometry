@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectedSumLaws
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardModels
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectedSumLaws
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardModels
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

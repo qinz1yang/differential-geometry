@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergenceLower
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.UniformConvergenceLower
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
+
+@[expose] public section
 
 set_option autoImplicit false
 

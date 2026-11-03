@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradient
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientContraction
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradient
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientContraction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

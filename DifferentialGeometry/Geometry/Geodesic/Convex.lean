@@ -1,7 +1,11 @@
-import Batteries.Tactic.Alias
-import Mathlib.Topology.Connected.Basic
-import DifferentialGeometry.Geometry.Geodesic.Ray
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
+module
+
+public import Batteries.Tactic.Alias
+public import Mathlib.Topology.Connected.Basic
+public import DifferentialGeometry.Geometry.Geodesic.Ray
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
+
+@[expose] public section
 
 noncomputable section
 

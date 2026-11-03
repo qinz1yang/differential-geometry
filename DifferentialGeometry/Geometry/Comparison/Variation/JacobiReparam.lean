@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ResidualBall
-import DifferentialGeometry.Topology.PiecewiseLinear.ResidualVertexCover
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualVertexCover
+
+@[expose] public section
 
 open Set Topology
 

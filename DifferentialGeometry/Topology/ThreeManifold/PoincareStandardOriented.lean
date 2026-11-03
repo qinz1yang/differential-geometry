@@ -1,9 +1,14 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeInvarianceObstruction
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFillingIsometry
-import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormTrivial
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeInvarianceObstruction
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFillingIsometry
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapReconstruction
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormTrivial
+public import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
+import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

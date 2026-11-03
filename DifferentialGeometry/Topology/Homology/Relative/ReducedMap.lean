@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.Algebra.AugmentHomology
-import DifferentialGeometry.Topology.Homology.Relative.Map
-import DifferentialGeometry.Topology.Homology.Relative.Reduced
+module
+
+public import DifferentialGeometry.Topology.Homology.Algebra.AugmentHomology
+public import DifferentialGeometry.Topology.Homology.Relative.Map
+public import DifferentialGeometry.Topology.Homology.Relative.Reduced
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

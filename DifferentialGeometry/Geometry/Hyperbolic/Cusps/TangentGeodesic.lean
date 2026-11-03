@@ -1,11 +1,15 @@
-import Mathlib.Topology.Covering.Quotient
-import Mathlib.Topology.Order.ProjIcc
-import DifferentialGeometry.Geometry.Geodesic.Naturality.InverseCurve
-import DifferentialGeometry.Geometry.Hyperbolic.ApproximationPullback
-import DifferentialGeometry.Geometry.Hyperbolic.Cusps.SmoothInclusion
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BusemannGeodesic
-import DifferentialGeometry.Geometry.Metric.Approximation.InversePortHGI
-import DifferentialGeometry.Topology.ContinuousMap.IntervalModification
+module
+
+public import Mathlib.Topology.Covering.Quotient
+public import Mathlib.Topology.Order.ProjIcc
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.InverseCurve
+public import DifferentialGeometry.Geometry.Hyperbolic.ApproximationPullback
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusps.SmoothInclusion
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BusemannGeodesic
+public import DifferentialGeometry.Geometry.Metric.Approximation.InversePortHGI
+public import DifferentialGeometry.Topology.ContinuousMap.IntervalModification
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.JointFrechetDerivative
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.JointFrechetDerivative
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.OrderPeeling
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.OrderPeeling
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Elliptic

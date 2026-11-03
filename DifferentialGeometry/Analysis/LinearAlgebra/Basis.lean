@@ -1,7 +1,11 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.Logic.Equiv.Fin.Rotate
-import Mathlib.GroupTheory.Perm.Fin
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.Logic.Equiv.Fin.Rotate
+public import Mathlib.GroupTheory.Perm.Fin
+
+@[expose] public section
 
 namespace Module.Basis
 

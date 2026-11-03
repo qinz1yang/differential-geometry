@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Measure.LocalIsometry
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
+module
+
+public import DifferentialGeometry.Geometry.Measure.LocalIsometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

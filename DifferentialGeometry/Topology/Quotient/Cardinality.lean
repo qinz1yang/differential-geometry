@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 namespace Nat
 

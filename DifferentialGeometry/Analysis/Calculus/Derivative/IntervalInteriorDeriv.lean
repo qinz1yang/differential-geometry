@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.Abs
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import Mathlib.Geometry.Manifold.MFDeriv.Basic
-import Mathlib.Topology.Order.OrderClosed
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 noncomputable section
 open Filter Set Bundle Manifold

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
-import DifferentialGeometry.Geometry.Curvature.Curve
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIso
+public import DifferentialGeometry.Geometry.Curvature.Curve
+
+@[expose] public section
 
 set_option autoImplicit false
 

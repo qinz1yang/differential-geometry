@@ -1,5 +1,9 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SolutionInterfaces
+module
+
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SolutionInterfaces
+
+@[expose] public section
 
 /-!
 # Weak Formulation: Smooth Test Functions

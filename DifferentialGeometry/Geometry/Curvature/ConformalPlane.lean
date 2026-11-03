@@ -1,10 +1,14 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Gradient
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.GreenIdentity
-import DifferentialGeometry.Geometry.Connection.ConformalEuclidean
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
-import DifferentialGeometry.Geometry.Measure.Area.Riemannian
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm
-import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Gradient
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.GreenIdentity
+public import DifferentialGeometry.Geometry.Connection.ConformalEuclidean
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+public import DifferentialGeometry.Geometry.Measure.Area.Riemannian
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm
+public import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
+
+@[expose] public section
 
 noncomputable section
 

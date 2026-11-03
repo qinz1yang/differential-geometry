@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.HolderSpace
-import DifferentialGeometry.Analysis.Schauder.Parabolic.Composition
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
+module
+
+public import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.HolderSpace
+public import DifferentialGeometry.Analysis.Schauder.Parabolic.Composition
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
+
+@[expose] public section
 
 noncomputable section
 

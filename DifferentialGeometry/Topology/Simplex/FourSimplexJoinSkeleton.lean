@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Simplex.FourSimplexJoin
-import DifferentialGeometry.Topology.Simplex.Skeleton
+module
+
+public import DifferentialGeometry.Topology.Simplex.FourSimplexJoin
+public import DifferentialGeometry.Topology.Simplex.Skeleton
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.Bounded
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.SphereSeparation.Defs
+module
+
+public import Mathlib.Topology.MetricSpace.Bounded
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+public import DifferentialGeometry.Topology.SphereSeparation.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

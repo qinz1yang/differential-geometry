@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
-import DifferentialGeometry.External.Schoenflies.Graph.VertexSquares
+module
+
+public import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
+public import DifferentialGeometry.External.Schoenflies.Graph.VertexSquares
+
+@[expose] public section
 
 open Set
 

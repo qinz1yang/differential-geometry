@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexEngulfing
-import DifferentialGeometry.Topology.Homeomorph.CompactSupportExtension
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexEngulfing
+public import DifferentialGeometry.Topology.Homeomorph.CompactSupportExtension
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

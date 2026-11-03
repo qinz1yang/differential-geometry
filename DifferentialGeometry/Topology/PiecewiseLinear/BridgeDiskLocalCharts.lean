@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDiskLinkTraces
-import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDiskTriangulation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDiskLinkTraces
+public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDiskTriangulation
+
+@[expose] public section
 
 open Set Topology
 

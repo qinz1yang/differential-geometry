@@ -1,14 +1,74 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Cusps.Height
-import DifferentialGeometry.Geometry.Hyperbolic.Cusps.HeightTransversality
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Section
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.TubeLevel
-import DifferentialGeometry.Geometry.Hyperbolic.RadialCurves
-import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionCharts
-import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionDistance
-import DifferentialGeometry.Topology.Manifold.CurveTransversality
-import DifferentialGeometry.Topology.Manifold.TransverseGraph
-import DifferentialGeometry.Analysis.Calculus.Manifold.ProductCurve
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Comp
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusps.Height
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusps.HeightTransversality
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Section
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.TubeLevel
+public import DifferentialGeometry.Geometry.Hyperbolic.RadialCurves
+public import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionCharts
+public import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionDistance
+public import DifferentialGeometry.Topology.Manifold.CurveTransversality
+public import DifferentialGeometry.Topology.Manifold.TransverseGraph
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ProductCurve
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Comp
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.SMul
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Abs
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.RealSqrt
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Tactic.Ring.RingNF
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.Module.LocallyConvex
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.CompletelyRegular
+import all Mathlib.Topology.Separation.Regular
+import all Mathlib.Topology.VectorBundle.Constructions
+
+@[expose] public section
 
 noncomputable section
 
@@ -457,13 +517,13 @@ open CuspCrossSections (endStabilizer)
 
 variable {m : ℕ}
 
-private local instance (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
+local instance (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
   EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
 
-private local instance (Δ : Subgroup (PO (m + 1) 1)) : ContinuousConstSMul Δ (HUpper (m + 1)) :=
+local instance (Δ : Subgroup (PO (m + 1) 1)) : ContinuousConstSMul Δ (HUpper (m + 1)) :=
   ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
 
-private local instance (Δ : Subgroup (PO (m + 1) 1)) :
+local instance (Δ : Subgroup (PO (m + 1) 1)) :
     ContMDiffConstSMul 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) ∞ Δ (HUpper (m + 1)) :=
   ⟨fun γ => HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
 
@@ -483,18 +543,18 @@ local notation "J" => ModelWithCorners.prod K 𝓘(ℝ, ℝ)
 local notation "E" => D.horosphereHeightHomeomorph hΓ ξ
 local notation "A" => D.horosphereGraphChart hΓ ξ
 
-private local instance : IsCancelSMul P (HUpper (m + 1)) :=
+local instance instIsCancelSMulImageGraph : IsCancelSMul P (HUpper (m + 1)) :=
   EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 m) (show P ≤ Γ from inf_le_left)
 
-private local instance : ProperlyDiscontinuousSMul P (HUpper (m + 1)) :=
+local instance instProperlyDiscontinuousSMulImageGraph : ProperlyDiscontinuousSMul P (HUpper (m + 1)) :=
   OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 m) P ((hΓ).mono inf_le_left)
 
-private local instance : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
+local instance instProperlyDiscontinuousSMulImageGraph2 : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
   OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 m) Γ hΓ
 
-private local instance : ChartedSpace (Fin m → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
+local instance instChartedSpaceImageGraph : ChartedSpace (Fin m → ℝ) S := D.horosphereQuotientChartedSpace hΓ ξ
 
-private local instance : IsManifold K ∞ S := D.isManifold_quotient_horosphere hΓ ξ
+local instance instIsManifoldImageGraph : IsManifold K ∞ S := D.isManifold_quotient_horosphere hΓ ξ
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in
@@ -525,26 +585,26 @@ local notation "P" => endStabilizer hn Γ (Set.insert ξ (Set.singleton η))
 
 local notation "hP" => axialStabilizer_preserves_pair m Γ ξ η
 
-private local instance : MulAction Γ (HUpper (m + 1)) := EquivariantMap.subAction hn Γ
-private local instance : MulAction P (HUpper (m + 1)) := EquivariantMap.subAction hn P
-private local instance : DiscreteTopology P := isDiscrete_iff_discreteTopology.mp
+local instance instMulActionImageGraph : MulAction Γ (HUpper (m + 1)) := EquivariantMap.subAction hn Γ
+local instance instMulActionImageGraph2 : MulAction P (HUpper (m + 1)) := EquivariantMap.subAction hn P
+local instance instDiscreteTopologyImageGraph : DiscreteTopology P := isDiscrete_iff_discreteTopology.mp
   ((isDiscrete_iff_discreteTopology.mpr (inferInstance : DiscreteTopology Γ)).mono
     (show P ≤ Γ from inf_le_left))
-private local instance : ContinuousConstSMul Γ (HUpper (m + 1)) :=
+local instance instContinuousConstSMulImageGraph : ContinuousConstSMul Γ (HUpper (m + 1)) :=
   ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
-private local instance : ContinuousConstSMul P (HUpper (m + 1)) :=
+local instance instContinuousConstSMulImageGraph2 : ContinuousConstSMul P (HUpper (m + 1)) :=
   ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
-private local instance : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
+local instance instProperlyDiscontinuousSMulImageGraph3 : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
   OrbifoldCompactness.properlyDiscontinuous_subAction hn Γ
     (isDiscrete_iff_discreteTopology.mpr inferInstance)
-private local instance : ProperlyDiscontinuousSMul P (HUpper (m + 1)) :=
+local instance instProperlyDiscontinuousSMulImageGraph4 : ProperlyDiscontinuousSMul P (HUpper (m + 1)) :=
   OrbifoldCompactness.properlyDiscontinuous_subAction hn P
     ((isDiscrete_iff_discreteTopology.mpr (inferInstance : DiscreteTopology Γ)).mono
       (show P ≤ Γ from inf_le_left))
 
 variable [IsCancelSMul Γ (HUpper (m + 1))]
 
-private local instance : IsCancelSMul P (HUpper (m + 1)) :=
+local instance instIsCancelSMulImageGraph2 : IsCancelSMul P (HUpper (m + 1)) :=
   EquivariantMap.isCancelSMul_subAction hn (show P ≤ Γ from inf_le_left)
 
 local notation "I" => 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1)))
@@ -561,10 +621,10 @@ local notation "j" => EquivariantMap.quotientInclusion («P» := P) (Γ := Γ) h
 local notation "d" => axisProductDiffeomorph m P ξ η hne hP
 local notation "a" => Function.uncurry (axialGraphAmbientPoint m Γ ξ η hne)
 
-private local instance : ChartedSpace (Fin m → ℝ) S :=
+local instance instChartedSpaceImageGraph2 : ChartedSpace (Fin m → ℝ) S :=
   AxisGeometry.axisSectionChartedSpace m P ξ η hne hP
 
-private local instance : IsManifold K ∞ S := AxisGeometry.axisSection_isManifold m P ξ η hne hP
+local instance instIsManifoldImageGraph2 : IsManifold K ∞ S := AxisGeometry.axisSection_isManifold m P ξ η hne hP
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace in

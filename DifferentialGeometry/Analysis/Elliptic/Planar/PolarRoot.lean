@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneGraph
-import DifferentialGeometry.Analysis.Elliptic.Planar.PolarPhysicalArc
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Calculus.Inverse.MonotoneGraph
+public import DifferentialGeometry.Analysis.Elliptic.Planar.PolarPhysicalArc
+
+@[expose] public section
 
 set_option autoImplicit false
 

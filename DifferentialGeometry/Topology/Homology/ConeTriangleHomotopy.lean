@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.ConeEdgeHomotopy
-import DifferentialGeometry.Topology.Homology.ThreeCycleRealization
-import DifferentialGeometry.Topology.Simplex.Cone
+module
+
+public import DifferentialGeometry.Topology.Homology.ConeEdgeHomotopy
+public import DifferentialGeometry.Topology.Homology.ThreeCycleRealization
+public import DifferentialGeometry.Topology.Simplex.Cone
+
+@[expose] public section
 
 noncomputable section
 

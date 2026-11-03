@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAbs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BarrierEvent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TubeThread
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAbs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BarrierEvent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedTrace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TubeThread
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
+
+@[expose] public section
 
 set_option autoImplicit false
 

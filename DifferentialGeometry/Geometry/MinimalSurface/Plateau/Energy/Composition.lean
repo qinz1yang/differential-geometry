@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
-import DifferentialGeometry.Geometry.Metric.DirichletEnergy.Composition
+module
+
+public import DifferentialGeometry.Geometry.Metric.DirichletEnergy.Composition
+
+@[expose] public section
 
 section
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

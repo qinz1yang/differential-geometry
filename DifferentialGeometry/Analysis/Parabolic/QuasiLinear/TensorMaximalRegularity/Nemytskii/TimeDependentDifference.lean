@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.TimeDependent
-import DifferentialGeometry.Analysis.Parabolic.Nemytskii
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.TimeDependent
+public import DifferentialGeometry.Analysis.Parabolic.Nemytskii
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal NNReal

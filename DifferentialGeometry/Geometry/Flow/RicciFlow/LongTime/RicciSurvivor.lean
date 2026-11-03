@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalDefect
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakEvent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HopenOpen
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalDefect
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakEvent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HopenOpen
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

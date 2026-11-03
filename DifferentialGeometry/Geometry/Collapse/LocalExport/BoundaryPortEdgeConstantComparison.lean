@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortConstantComparison
-import DifferentialGeometry.Geometry.Fibration.EdgeConstantComparison
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.RescaledSegments
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortConstantComparison
+public import DifferentialGeometry.Geometry.Fibration.EdgeConstantComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

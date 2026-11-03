@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusOrientation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleLiftFlow
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskOrientedIsotopy
+module
+
+public import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleLiftFlow
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskOrientedIsotopy
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskBundleTorus
+
+@[expose] public section
 
 set_option autoImplicit false
 

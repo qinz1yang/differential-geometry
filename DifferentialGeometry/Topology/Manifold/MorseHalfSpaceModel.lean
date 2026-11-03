@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Data.Fin.Rev
-import DifferentialGeometry.Topology.Manifold.ModelTransport
-import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Data.Fin.Rev
+public import DifferentialGeometry.Topology.Manifold.ModelTransport
+public import DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

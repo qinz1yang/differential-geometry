@@ -3,12 +3,16 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.Topology.OpenPartialHomeomorph.Continuity
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.LocallyConstant.Basic
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.LocallyConstant.Basic
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 set_option autoImplicit false
 

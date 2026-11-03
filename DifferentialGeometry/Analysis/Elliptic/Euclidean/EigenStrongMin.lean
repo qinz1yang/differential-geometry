@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Supersolution
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
-import DifferentialGeometry.External.DeGiorgi.StrongMinimum
-import DifferentialGeometry.Analysis.Elliptic.StrongMaximumPrinciple
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.StrongMaximumPrinciple
+
+@[expose] public section
 
 set_option autoImplicit false
 

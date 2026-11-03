@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalCircleResidual
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalEdgeDisk
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalFamily
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlimValue
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalFamilyB
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryRegionalEdgeDisk
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryRegionalSlimValue
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalCircleResidual
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalFamily
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalFamilyB
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryRegionalEdgeDisk
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryRegionalSlimValue
+public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
+
+@[expose] public section
 
 set_option autoImplicit false
 

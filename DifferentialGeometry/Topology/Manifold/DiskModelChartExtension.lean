@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.DiskPolarCollarTwoSided
-import DifferentialGeometry.Topology.Manifold.SmoothExtension
+module
+
+public import DifferentialGeometry.Topology.Manifold.DiskPolarCollarTwoSided
+public import DifferentialGeometry.Topology.Manifold.SmoothExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

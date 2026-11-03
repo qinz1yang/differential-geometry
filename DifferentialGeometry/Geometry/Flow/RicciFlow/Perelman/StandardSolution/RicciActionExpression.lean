@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ResidualExpression
-import DifferentialGeometry.Geometry.Neck.RicciActionExpression
-import DifferentialGeometry.Geometry.Neck.CurvatureExpression
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ResidualExpression
+public import DifferentialGeometry.Geometry.Neck.RicciActionExpression
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

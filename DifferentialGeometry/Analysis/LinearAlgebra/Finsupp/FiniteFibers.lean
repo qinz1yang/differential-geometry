@@ -1,9 +1,13 @@
-import Mathlib.LinearAlgebra.Finsupp.Defs
-import Mathlib.Algebra.Exact.Basic
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Set.Finite.Lattice
-import Mathlib.SetTheory.Cardinal.Finite
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.LinearAlgebra.Finsupp.Defs
+public import Mathlib.Algebra.Exact.Basic
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Set.Finite.Lattice
+public import Mathlib.SetTheory.Cardinal.Finite
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 namespace Finsupp
 

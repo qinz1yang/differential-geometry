@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageTargets
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageTargets
+
+@[expose] public section
 
 set_option autoImplicit false
 

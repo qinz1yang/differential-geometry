@@ -1,7 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.RoundCylindricalProfile
-import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
-import DifferentialGeometry.Geometry.Metric.WarpedProduct
+module
+
+public import DifferentialGeometry.Analysis.Calculus.RoundCylindricalProfile
+public import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct
+import all DifferentialGeometry.Analysis.Calculus.RoundCylindricalProfile
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,11 +23,11 @@ def positiveRay : TopologicalSpace.Opens ℝ := ⟨Set.Ioi 0, isOpen_Ioi⟩
 abbrev PolarSpace (n : ℕ) :=
   positiveRay × Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1
 
-private local instance sphereDimension (n : ℕ) :
+local instance sphereDimension (n : ℕ) :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) :=
   ⟨by simp⟩
 
-private def rayMetric : SmoothRiemannianMetric 𝓘(ℝ, ℝ) positiveRay :=
+def rayMetric : SmoothRiemannianMetric 𝓘(ℝ, ℝ) positiveRay :=
   (flatModelMetric ℝ).restrictOpen positiveRay
 
 private theorem rayMetric_inner (x : positiveRay) (v w : ℝ) :

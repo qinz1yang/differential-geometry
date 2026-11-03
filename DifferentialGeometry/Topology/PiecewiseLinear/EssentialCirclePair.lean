@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismLateralCircleSides
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusDiskLocalization
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismLateralCircleSides
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusDiskLocalization
+
+@[expose] public section
 
 open Set
 

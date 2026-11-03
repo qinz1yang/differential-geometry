@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import DifferentialGeometry.Topology.Manifold.ShortGeodesicDeepChart
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Topology.Manifold.ShortGeodesicDeepChart
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

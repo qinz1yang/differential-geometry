@@ -1,8 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import DifferentialGeometry.Analysis.Integration.Measure.Pullback
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import DifferentialGeometry.Analysis.Integration.Measure.Pullback
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Canonical
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -27,7 +32,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-private local instance : MeasurableSpace M := borel M
+local instance ConjugateHeat.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 noncomputable def canonicalConjugateHeatDensity

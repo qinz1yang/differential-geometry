@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1GluingApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1GluingSmooth
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelCycleSets
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Seams
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1GluingSmooth
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelCycleSets
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
+
+@[expose] public section
 
 set_option autoImplicit false
 

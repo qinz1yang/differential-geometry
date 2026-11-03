@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.ConvexTangentSpace
-import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConvexTangentSpace
+public import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

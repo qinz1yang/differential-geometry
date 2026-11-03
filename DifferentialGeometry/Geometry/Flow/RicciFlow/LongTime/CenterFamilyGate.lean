@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Counterexample
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBallBound
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Counterexample
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBallBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

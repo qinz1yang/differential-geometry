@@ -1,4 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.CutMetricTransport
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CutMetricTransport
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Comparison.BallCapture
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

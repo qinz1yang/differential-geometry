@@ -3,11 +3,11 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundarySphere
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexSupportedMoves
-import DifferentialGeometry.Topology.PiecewiseLinear.SupportedSurfaceGeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeVertex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+
+@[expose] public section
 
 open Set Topology Function
 

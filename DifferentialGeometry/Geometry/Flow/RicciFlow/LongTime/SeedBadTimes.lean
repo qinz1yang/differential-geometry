@@ -1,7 +1,9 @@
-import Mathlib.Order.Filter.AtTopBot.Field
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedEarlyScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Order.Filter.AtTopBot.Field
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedEarlyScalarBound
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

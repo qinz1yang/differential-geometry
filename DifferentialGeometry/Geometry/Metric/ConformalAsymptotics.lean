@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import DifferentialGeometry.Geometry.Metric.ConformalFactor
-import DifferentialGeometry.Analysis.Calculus.Asymptotics.FlatTransition
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import DifferentialGeometry.Geometry.Metric.ConformalFactor
+public import DifferentialGeometry.Analysis.Calculus.Asymptotics.FlatTransition
+
+@[expose] public section
 
 set_option autoImplicit false
 

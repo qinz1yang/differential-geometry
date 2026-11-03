@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
-import DifferentialGeometry.Analysis.Schauder.Holder.Localization
+module
+
+public import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
+public import DifferentialGeometry.Analysis.Schauder.Holder.Localization
+
+@[expose] public section
 
 noncomputable section
 open Set

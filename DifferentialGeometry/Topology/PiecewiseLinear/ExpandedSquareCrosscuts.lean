@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.SquareShellArcs
-import DifferentialGeometry.Topology.PiecewiseLinear.SquareShellCrosscutTools
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SquareShellArcs
+public import DifferentialGeometry.Topology.PiecewiseLinear.SquareShellCrosscutTools
+
+@[expose] public section
 
 open Set
 

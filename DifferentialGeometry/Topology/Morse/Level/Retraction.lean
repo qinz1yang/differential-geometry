@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Strip.Defs
-import DifferentialGeometry.Topology.Morse.Strip.StripFlow
+module
+
+public import DifferentialGeometry.Topology.Morse.Strip.StripFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 

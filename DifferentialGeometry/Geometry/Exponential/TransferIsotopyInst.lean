@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.TransferIsotopyCk
-import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+module
+
+public import DifferentialGeometry.Geometry.Exponential.TransferIsotopyCk
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

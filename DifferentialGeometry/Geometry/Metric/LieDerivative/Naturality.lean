@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.CovariantDerivative.Pointwise
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.CovariantDerivative.Pointwise
+public import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

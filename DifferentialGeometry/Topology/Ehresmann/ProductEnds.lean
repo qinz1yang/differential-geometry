@@ -1,7 +1,8 @@
-import DifferentialGeometry.Topology.Connected.TwoComponentPartition
-import DifferentialGeometry.Topology.Ehresmann.ProductHeight
-import DifferentialGeometry.Topology.Manifold.IntervalReflection
-import DifferentialGeometry.Topology.Connected.ProductBoundary
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryExtrema
+
+@[expose] public section
 
 noncomputable section
 open Set Topology Manifold

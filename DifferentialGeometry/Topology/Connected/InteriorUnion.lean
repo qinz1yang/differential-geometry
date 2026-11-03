@@ -1,9 +1,13 @@
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Order.DenselyOrdered
-import Mathlib.Topology.Instances.Real.Lemmas
-import DifferentialGeometry.Topology.Connected.ComponentIn
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+module
+
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Order.DenselyOrdered
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import DifferentialGeometry.Topology.Connected.ComponentIn
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+
+@[expose] public section
 
 open Set
 

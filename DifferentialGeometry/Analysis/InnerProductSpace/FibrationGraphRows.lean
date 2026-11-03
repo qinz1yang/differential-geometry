@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import DifferentialGeometry.Analysis.Calculus.GraphCoverage
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedGraphRank
-import DifferentialGeometry.Analysis.ParameterSelection.AcyclicBounds
+module
+
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import DifferentialGeometry.Analysis.Calculus.GraphCoverage
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedGraphRank
+public import DifferentialGeometry.Analysis.ParameterSelection.AcyclicBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

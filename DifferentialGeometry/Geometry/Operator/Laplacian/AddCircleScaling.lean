@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.AddCircle
+module
+
+public import DifferentialGeometry.Geometry.Operator.Laplacian.AddCircle
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff

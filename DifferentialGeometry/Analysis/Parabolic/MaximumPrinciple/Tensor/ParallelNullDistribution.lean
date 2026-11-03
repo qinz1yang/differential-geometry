@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Convex.Tensor02PositiveSemidefiniteCone
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.DualStrong
+module
+
+public import DifferentialGeometry.Analysis.Convex.Tensor02PositiveSemidefiniteCone
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.DualStrong
+
+@[expose] public section
 
 set_option autoImplicit false
 

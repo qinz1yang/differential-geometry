@@ -3,9 +3,29 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas
-import DifferentialGeometry.Topology.VanKampen.SmoothSideDefiningFunction
+module
+
+public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas
+public import DifferentialGeometry.Topology.VanKampen.SmoothSideDefiningFunction
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -15,17 +35,17 @@ noncomputable section
 
 namespace DifferentialGeometry.Topology.SmoothTwoSidedCollar
 
-private abbrev E2 := EuclideanSpace ℝ (Fin 2)
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev I2 := modelWithCornersSelf ℝ E2
-private abbrev I3 := modelWithCornersSelf ℝ E3
+abbrev E2 := EuclideanSpace ℝ (Fin 2)
+abbrev SmoothCollarBoundary.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev I2 := modelWithCornersSelf ℝ E2
+abbrev I3 := modelWithCornersSelf ℝ SmoothCollarBoundary.E3
 
 variable {S M : Type} [TopologicalSpace S] [ChartedSpace E2 S]
-    [IsManifold I2 ∞ S] [TopologicalSpace M] [ChartedSpace E3 M]
+    [IsManifold I2 ∞ S] [TopologicalSpace M] [ChartedSpace SmoothCollarBoundary.E3 M]
     {e : S → M} (h : SmoothTwoSidedCollar I2 I3 e)
 
 def boundaryChart (x : h.neighborhood) (positive : Bool) :
-    _root_.PartialDiffeomorph I3 I3 M E3 ∞ :=
+    _root_.PartialDiffeomorph I3 I3 M SmoothCollarBoundary.E3 ∞ :=
   (((PartialDiffeomorph.subtypeVal (I := I3) h.neighborhood ⟨x⟩).symm.trans
     h.toDiffeomorph.symm.toPartialDiffeomorph).trans
       (PartialDiffeomorph.prod
@@ -95,7 +115,7 @@ theorem exists_boundaryAtlas_of_collar_side
     ∃ C : SmoothBoundaryAtlas I3 3 K,
       ∀ x : K, C.ambientChart x x.val 0 = 0 ↔ x.val ∈ range e := by
   classical
-  have hc : ∀ x : K, ∃ φ : _root_.PartialDiffeomorph I3 I3 M E3 ∞,
+  have hc : ∀ x : K, ∃ φ : _root_.PartialDiffeomorph I3 I3 M SmoothCollarBoundary.E3 ∞,
       x.val ∈ φ.source ∧ (∀ y ∈ φ.source, y ∈ K ↔ 0 ≤ φ y 0) ∧
       (φ x.val 0 = 0 ↔ x.val ∈ range e) := by
     intro x

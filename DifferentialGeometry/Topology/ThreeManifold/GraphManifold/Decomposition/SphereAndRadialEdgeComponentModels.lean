@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeComponentModelExistence
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereEdge
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialEdgeBundle
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeComponentModelExistence
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereEdge
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialEdgeBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 

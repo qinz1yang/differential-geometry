@@ -1,9 +1,13 @@
-import Mathlib.Topology.Instances.Shrink
-import DifferentialGeometry.Topology.Homology.HurewiczTwo
-import DifferentialGeometry.Topology.Homology.ManifoldHomologyVanishing
-import DifferentialGeometry.Topology.Homotopy.Homeomorph
-import DifferentialGeometry.Topology.Manifold.ChartedSpaceHomeomorph
-import DifferentialGeometry.Topology.Manifold.Small
+module
+
+public import Mathlib.Topology.Instances.Shrink
+public import DifferentialGeometry.Topology.Homology.HurewiczTwo
+public import DifferentialGeometry.Topology.Homology.ManifoldHomologyVanishing
+public import DifferentialGeometry.Topology.Homotopy.Homeomorph
+public import DifferentialGeometry.Topology.Manifold.ChartedSpaceHomeomorph
+public import DifferentialGeometry.Topology.Manifold.Small
+
+@[expose] public section
 
 noncomputable section
 

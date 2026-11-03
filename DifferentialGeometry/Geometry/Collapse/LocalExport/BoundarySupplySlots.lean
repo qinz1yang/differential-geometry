@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlot
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageNativeOutput
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlot
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageNativeOutput
+
+@[expose] public section
 
 set_option autoImplicit false
 

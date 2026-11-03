@@ -1,23 +1,11 @@
-import DifferentialGeometry.External.Schoenflies.MatchedArc
-import DifferentialGeometry.Topology.Connected.TwoComponentPartition
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDiskPersistence
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInwardPush
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartLocalApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactRelativeApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGraphCircles
-import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushComposition
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SurfaceNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereLocallyPlanar
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
-import DifferentialGeometry.Topology.PiecewiseLinear.CellDiagramApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.Frame
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.TaperedInwardPush
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexChart
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Frontier
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Frontier
+
+@[expose] public section
 
 open Set Topology
 

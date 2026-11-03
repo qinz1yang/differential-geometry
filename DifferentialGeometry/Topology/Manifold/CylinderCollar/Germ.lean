@@ -1,4 +1,21 @@
-import DifferentialGeometry.Topology.Manifold.CylinderCollar.RadialGerm
+module
+
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.RadialGerm
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,12 +25,12 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev Germ.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev Germ.S2 := Metric.sphere (0 : Germ.E3) 1
+private local instance : Fact (Module.finrank ℝ Germ.E3 = 2 + 1) := ⟨by simp⟩
 
-private def puncturedDiffeomorph (F : E3 ≃ₘ[ℝ] E3) (hF : F 0 = 0) :
-    puncturedSpace E3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ puncturedSpace E3 where
+private def puncturedDiffeomorph (F : Germ.E3 ≃ₘ[ℝ] Germ.E3) (hF : F 0 = 0) :
+    puncturedSpace Germ.E3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ puncturedSpace Germ.E3 where
   toEquiv := (F.toHomeomorph.subtype (fun x => by
     change x ≠ 0 ↔ F x ≠ 0
     constructor
@@ -22,18 +39,18 @@ private def puncturedDiffeomorph (F : E3 ≃ₘ[ℝ] E3) (hF : F 0 = 0) :
     · intro hx he
       exact hx (he ▸ hF))).toEquiv
   contMDiff_toFun := by
-    apply (ContMDiff.subtypeVal_comp_iff (puncturedSpace E3) _).mp
+    apply (ContMDiff.subtypeVal_comp_iff (puncturedSpace Germ.E3) _).mp
     exact F.contMDiff.comp contMDiff_subtype_val
   contMDiff_invFun := by
-    apply (ContMDiff.subtypeVal_comp_iff (puncturedSpace E3) _).mp
+    apply (ContMDiff.subtypeVal_comp_iff (puncturedSpace Germ.E3) _).mp
     exact F.symm.contMDiff.comp contMDiff_subtype_val
 
-private def cylindricalConjugate (v : S2) (F : E3 ≃ₘ[ℝ] E3) (hF : F 0 = 0) :
+private def cylindricalConjugate (v : Germ.S2) (F : Germ.E3 ≃ₘ[ℝ] Germ.E3) (hF : F 0 = 0) :
     SphereCylinder ≃ₘ⟮SphereCylinderModel, SphereCylinderModel⟯ SphereCylinder :=
   (sphereProdRealDiffeomorphPunctured (n := 2) v).trans
     ((puncturedDiffeomorph F hF).trans (sphereProdRealDiffeomorphPunctured (n := 2) v).symm)
 
-private theorem cylindricalConjugate_apply (v : S2) (F : E3 ≃ₘ[ℝ] E3) (hF : F 0 = 0)
+private theorem cylindricalConjugate_apply (v : Germ.S2) (F : Germ.E3 ≃ₘ[ℝ] Germ.E3) (hF : F 0 = 0)
     (q : SphereCylinder) :
     cylinderExponentialChart v (cylindricalConjugate v F hF q) = F (cylinderExponentialChart v q) := by
   change (sphereProdRealDiffeomorphPunctured (n := 2) v
@@ -44,16 +61,16 @@ private theorem cylindricalConjugate_apply (v : S2) (F : E3 ≃ₘ[ℝ] E3) (hF 
 
 theorem exists_supported_diffeomorph_eq_zero_section_germ
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
-    (hsource : ∀ p : S2, (p, 0) ∈ A.source)
-    (hfixed : ∀ p : S2, A (p, 0) = (p, 0))
+    (hsource : ∀ p : Germ.S2, (p, 0) ∈ A.source)
+    (hfixed : ∀ p : Germ.S2, A (p, 0) = (p, 0))
     (hside : ∀ q ∈ A.source, q.2 ≤ 0 → (A q).2 ≤ 0)
     (l u : ℝ) (hl : l < 0) (hu : 0 < u) :
     ∃ G : SphereCylinder ≃ₘ⟮SphereCylinderModel, SphereCylinderModel⟯ SphereCylinder,
-      ∃ V : Set SphereCylinder, IsOpen V ∧ range (fun p : S2 => (p, (0 : ℝ))) ⊆ V ∧
+      ∃ V : Set SphereCylinder, IsOpen V ∧ range (fun p : Germ.S2 => (p, (0 : ℝ))) ⊆ V ∧
         V ⊆ A.source ∧ EqOn G A V ∧
         ∃ K : Set SphereCylinder, IsCompact K ∧ K ⊆ univ ×ˢ Ioo l u ∧
           EqOn G id Kᶜ ∧ EqOn G.symm id Kᶜ := by
-  let v : S2 := ⟨EuclideanSpace.single 0 1, by simp⟩
+  let v : Germ.S2 := ⟨EuclideanSpace.single 0 1, by simp⟩
   obtain ⟨F, V, hV, hSV, hVA, hFA, hF0, K, hK, hKO, hfix, hfixi⟩ :=
     exists_supported_radial_diffeomorph_eq_cylinder_germ v A hsource hfixed hside l u hl hu
   let E := cylinderExponentialChart v
@@ -64,7 +81,7 @@ theorem exists_supported_diffeomorph_eq_zero_section_germ
     rw [← continuousOn_univ, ← cylinderExponentialChart_source v]
     exact E.contMDiffOn.continuousOn
   have hV' : IsOpen V' := hV.preimage hcont
-  have hS' : range (fun p : S2 => (p, (0 : ℝ))) ⊆ V' := by
+  have hS' : range (fun p : Germ.S2 => (p, (0 : ℝ))) ⊆ V' := by
     rintro q ⟨p, rfl⟩
     change E (p, 0) ∈ V
     rw [cylinderExponentialChart_zero]
@@ -120,19 +137,19 @@ theorem exists_supported_diffeomorph_eq_zero_section_germ
 
 theorem exists_supported_diffeomorph_eq_on_cylinder_collar
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
-    (hsource : ∀ p : S2, (p, 0) ∈ A.source)
-    (hfixed : ∀ p : S2, A (p, 0) = (p, 0))
+    (hsource : ∀ p : Germ.S2, (p, 0) ∈ A.source)
+    (hfixed : ∀ p : Germ.S2, A (p, 0) = (p, 0))
     (hside : ∀ q ∈ A.source, q.2 ≤ 0 → (A q).2 ≤ 0)
     (l u : ℝ) (hl : l < 0) (hu : 0 < u) :
     ∃ ε : ℝ, 0 < ε ∧ ∃ G : SphereCylinder ≃ₘ⟮SphereCylinderModel, SphereCylinderModel⟯ SphereCylinder,
-      (∀ (p : S2) (t : ℝ), |t| < ε → (p, t) ∈ A.source ∧ G (p, t) = A (p, t)) ∧
-      (∀ p : S2, G (p, 0) = (p, 0)) ∧
+      (∀ (p : Germ.S2) (t : ℝ), |t| < ε → (p, t) ∈ A.source ∧ G (p, t) = A (p, t)) ∧
+      (∀ p : Germ.S2, G (p, 0) = (p, 0)) ∧
       (∀ q : SphereCylinder, q.2 ≤ l ∨ u ≤ q.2 → G q = q ∧ G.symm q = q) ∧
       ∃ K : Set SphereCylinder, IsCompact K ∧ K ⊆ univ ×ˢ Ioo l u ∧
         EqOn G id Kᶜ ∧ EqOn G.symm id Kᶜ := by
   obtain ⟨G, V, hV, hSV, hVA, hG, K, hK, hKU, hfix, hfixi⟩ :=
     exists_supported_diffeomorph_eq_zero_section_germ A hsource hfixed hside l u hl hu
-  have hslice : (univ : Set S2) ×ˢ ({0} : Set ℝ) ⊆ V := by
+  have hslice : (univ : Set Germ.S2) ×ˢ ({0} : Set ℝ) ⊆ V := by
     rintro ⟨p, t⟩ ⟨_, ht⟩
     have ht0 : t = 0 := ht
     subst t

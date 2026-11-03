@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Ehresmann.BoundaryInterval
-import DifferentialGeometry.Topology.Ehresmann.CompletionFiber
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.BoundaryInterval
+public import DifferentialGeometry.Topology.Ehresmann.CompletionFiber
+
+@[expose] public section
 
 noncomputable section
 open Set Topology Manifold

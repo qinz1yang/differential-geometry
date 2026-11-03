@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Calculus.Deriv.Abs
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
-import Mathlib.Analysis.SpecialFunctions.Pow.Integral
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Boundary
-import DifferentialGeometry.Geometry.Curvature.ConformalCircle
-import DifferentialGeometry.Geometry.Curvature.ConformalPlane
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Boundary
+public import DifferentialGeometry.Geometry.Curvature.ConformalCircle
+public import DifferentialGeometry.Geometry.Curvature.ConformalPlane
+
+@[expose] public section
 
 noncomputable section
 

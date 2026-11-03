@@ -1,8 +1,12 @@
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Analysis.Normed.Field.Basic
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
-import DifferentialGeometry.Analysis.Calculus.IntervalDecomposition
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import DifferentialGeometry.Analysis.Calculus.IntervalDecomposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

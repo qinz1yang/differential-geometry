@@ -1,12 +1,15 @@
-import Mathlib.MeasureTheory.Function.LpSpace.Complete
-import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.IntegrationByParts
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.Algebra
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.Lp
-import DifferentialGeometry.Geometry.Operator.WithBoundary.Laplacian
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.IntegrationByParts
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.ChartGramContinuity
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.ChartToIntrinsic.SmoothMembership
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.Complete
+public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.IntegrationByParts
+public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.Algebra
+public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.Lp
+public import DifferentialGeometry.Geometry.Operator.WithBoundary.Laplacian
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.ChartGramContinuity
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.ChartToIntrinsic.SmoothMembership
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

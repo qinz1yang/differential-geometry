@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.FirstGraph
-import DifferentialGeometry.Geometry.Fibration.ModelMarkerPlanes
-import DifferentialGeometry.Geometry.Fibration.StageFirstPruning
-import DifferentialGeometry.Geometry.Fibration.StageFirstTest
-import DifferentialGeometry.Geometry.Fibration.FirstGraphScale
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageFirstPruning
+public import DifferentialGeometry.Geometry.Fibration.StageFirstTest
+public import DifferentialGeometry.Geometry.Fibration.FirstGraphScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

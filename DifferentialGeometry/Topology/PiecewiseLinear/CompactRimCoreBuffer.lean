@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedBridgePrism
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedPrismCycleBuffer
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactMarkedCaps
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedBridgePrism
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedPrismCycleBuffer
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactMarkedCaps
+
+@[expose] public section
 
 open Set Topology
 

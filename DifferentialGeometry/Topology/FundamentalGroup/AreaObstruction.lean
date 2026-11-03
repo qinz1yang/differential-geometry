@@ -1,5 +1,9 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-import DifferentialGeometry.Analysis.ODE.AreaUpperBarrier
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import DifferentialGeometry.Analysis.ODE.AreaUpperBarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

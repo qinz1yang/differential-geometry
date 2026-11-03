@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcanLocalCone
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcanLocalCone
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
+local instance KcanLocalLimit.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
@@ -504,17 +507,17 @@ private theorem pointed_metric_upper_of_canonical_convergence_O23
   intro z hz v
   simpa only [add_sub_cancel] using (hi.2 z hz v).2
 
-private local instance manifoldOne_of_infty_O23 {X : Type*} [TopologicalSpace X]
+local instance manifoldOne_of_infty_O23 {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] :
     IsManifold ThreeModel 1 X :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance manifoldTwo_of_infty_O23 {X : Type*} [TopologicalSpace X]
+local instance manifoldTwo_of_infty_O23 {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] :
     IsManifold ThreeModel 2 X :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance manifoldThree_of_infty_O23 {X : Type*} [TopologicalSpace X]
+local instance manifoldThree_of_infty_O23 {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] :
     IsManifold ThreeModel 3 X :=
   IsManifold.of_le (n := ∞) (by decide)

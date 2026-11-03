@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.AffineMap
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.AffineMap
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
+
+@[expose] public section
 
 noncomputable section
 

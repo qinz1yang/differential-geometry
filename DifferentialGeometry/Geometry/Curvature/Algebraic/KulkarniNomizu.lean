@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
-import Mathlib.LinearAlgebra.BilinearForm.Properties
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,13 @@
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-import Mathlib.Topology.LocallyConstant.Basic
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
-import DifferentialGeometry.Topology.Proper.Embedding
+module
+
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import Mathlib.Topology.LocallyConstant.Basic
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+public import DifferentialGeometry.Topology.Proper.Embedding
+
+@[expose] public section
 
 set_option autoImplicit false
 

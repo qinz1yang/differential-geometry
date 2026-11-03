@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.ChartPatch.Sequence
+module
+
+public import DifferentialGeometry.Topology.Manifold.ChartPatch.Sequence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

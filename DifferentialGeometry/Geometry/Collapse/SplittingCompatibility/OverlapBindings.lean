@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.OverlapComparisonChain
-import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.CoisometryAlignment
-import DifferentialGeometry.Geometry.Metric.Approximation.CommonLongChordEstimates
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.OverlapComparisonChain
+public import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.CoisometryAlignment
+public import DifferentialGeometry.Geometry.Metric.Approximation.CommonLongChordEstimates
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Normed.Module.Convex
+module
+
+public import Mathlib.Analysis.Normed.Module.Convex
+
+@[expose] public section
 
 open Set Topology
 

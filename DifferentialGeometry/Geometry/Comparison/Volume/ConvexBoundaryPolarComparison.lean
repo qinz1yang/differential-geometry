@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Lebesgue.RatioMonotonicity
-import DifferentialGeometry.Geometry.Comparison.Volume.Model
-import DifferentialGeometry.Analysis.Integration.Measure.PolarComparison
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Model
+public import DifferentialGeometry.Analysis.Integration.Measure.PolarComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

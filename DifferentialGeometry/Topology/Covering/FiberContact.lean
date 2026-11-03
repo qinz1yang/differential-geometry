@@ -1,6 +1,10 @@
-import Mathlib.Data.Set.Finite.Lemmas
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 set_option autoImplicit false
 

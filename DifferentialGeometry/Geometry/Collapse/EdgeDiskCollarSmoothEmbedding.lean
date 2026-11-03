@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarSlice
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarSlice
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

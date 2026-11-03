@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
+
+@[expose] public section
 
 noncomputable section
 

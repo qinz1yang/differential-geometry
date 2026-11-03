@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.AngularObstruction
-import DifferentialGeometry.Geometry.Comparison.ShortHingeEstimate
-import DifferentialGeometry.Topology.MetricSpace.EndpointReversalCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Comparison.AngularObstruction
+public import DifferentialGeometry.Geometry.Comparison.ShortHingeEstimate
+public import DifferentialGeometry.Topology.MetricSpace.EndpointReversalCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 

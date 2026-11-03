@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import DifferentialGeometry.Analysis.Estimates.GaussianSeries
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import DifferentialGeometry.Analysis.Estimates.GaussianSeries
+
+@[expose] public section
 
 noncomputable section
 
@@ -13,7 +17,7 @@ namespace Euclidean
 def kochLammLateWeight (d k : ℕ) : ℝ :=
   (5 * ((k + 1 : ℕ) : ℝ)) ^ d * Real.exp (-((k : ℝ) ^ 2) / 4)
 
-private def kochLammLateLinWt (d k : ℕ) : ℝ :=
+def kochLammLateLinWt (d k : ℕ) : ℝ :=
   (5 * ((k + 1 : ℕ) : ℝ)) ^ d *
     Real.exp (-(4 : ℝ)⁻¹ * (k : ℝ))
 

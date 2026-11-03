@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.NormalBall
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FirstVariation
+
+@[expose] public section
 
 set_option autoImplicit false
 

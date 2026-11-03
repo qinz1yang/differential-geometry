@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.Calculus.ContDiff.Operations
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+
+@[expose] public section
 
 noncomputable section
 
@@ -38,7 +42,7 @@ theorem isUnit_one_sub (K : skewAdjoint (E →L[k] E)) :
     IsUnit (1 - (K : E →L[k] E)) := by
   simpa only [AddSubgroup.coe_neg, ← sub_eq_add_neg] using isUnit_one_add (-K)
 
-private def oneAddEquiv (K : skewAdjoint (E →L[k] E)) : E ≃L[k] E :=
+def oneAddEquiv (K : skewAdjoint (E →L[k] E)) : E ≃L[k] E :=
   ContinuousLinearEquiv.ofUnit (isUnit_one_add K).unit
 
 private theorem oneAddEquiv_apply (K : skewAdjoint (E →L[k] E)) (x : E) :
@@ -129,7 +133,7 @@ namespace LinearIsometryEquiv
 variable {k E : Type*} [RCLike k] [NormedAddCommGroup E] [InnerProductSpace k E]
   [CompleteSpace E]
 
-private def inverseCayleyMap (p : E ≃ₗᵢ[k] E) : E →L[k] E :=
+def inverseCayleyMap (p : E ≃ₗᵢ[k] E) : E →L[k] E :=
   (1 - (p : E →L[k] E)) * Ring.inverse (1 + (p : E →L[k] E))
 
 omit [CompleteSpace E] in

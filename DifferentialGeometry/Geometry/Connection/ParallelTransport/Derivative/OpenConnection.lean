@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
-import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Connection.OpenTarget
+module
+
+public import DifferentialGeometry.Geometry.Connection.OpenTarget
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Filter TopologicalSpace

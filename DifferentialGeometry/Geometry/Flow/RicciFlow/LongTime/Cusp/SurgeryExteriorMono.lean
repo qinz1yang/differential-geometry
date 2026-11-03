@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowMain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.Order.IntervalSubgroupMonotonicity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowMain
+public import DifferentialGeometry.Topology.Order.IntervalSubgroupMonotonicity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

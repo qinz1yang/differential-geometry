@@ -1,7 +1,20 @@
-import Mathlib.Geometry.Manifold.Algebra.SMul
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Geometry.Manifold.Instances.Quotient
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.SMul
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.SMul
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -121,13 +134,13 @@ variable {M : Type*} [TopologicalSpace M]
   [T2Space M] [LocallyCompactSpace M]
   {H : Type*} [TopologicalSpace H] [ChartedSpace H M]
 
-private abbrev QuotientType := orbitRel.Quotient G M
+abbrev QuotientType := orbitRel.Quotient G M
 
-private theorem quotientMap_isLocalHomeomorph :
+theorem quotientMap_isLocalHomeomorph :
     IsLocalHomeomorph (Quotient.mk (orbitRel G M)) :=
   isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul.isCoveringMap.isLocalHomeomorph
 
-private noncomputable abbrev quotientRepresentative
+noncomputable abbrev quotientRepresentative
     (x : QuotientType (G := G) (M := M)) : M :=
   (Quotient.mk_surjective (s := orbitRel G M)).hasRightInverse.choose x
 
@@ -135,7 +148,7 @@ namespace orbitRel.Quotient
 
 variable {x : QuotientType (G := G) (M := M)}
 
-private noncomputable abbrev localInverseAt
+noncomputable abbrev localInverseAt
     (x : QuotientType (G := G) (M := M)) :
     OpenPartialHomeomorph (QuotientType (G := G) (M := M)) M :=
   quotientMap_isLocalHomeomorph.localInverseAt (quotientRepresentative x)

@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
-import Mathlib.Data.Set.Lattice.Image
-import Mathlib.Order.Bounds.Lattice
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import Mathlib.Data.Set.Lattice.Image
+public import Mathlib.Order.Bounds.Lattice
+
+@[expose] public section
 
 noncomputable section
 

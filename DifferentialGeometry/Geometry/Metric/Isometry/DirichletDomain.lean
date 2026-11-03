@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Isometry.ProperAction
+module
+
+public import DifferentialGeometry.Geometry.Metric.Isometry.ProperAction
+
+@[expose] public section
 
 set_option autoImplicit false
 

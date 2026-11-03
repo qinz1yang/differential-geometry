@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.GenericLaterTransport
-import DifferentialGeometry.Geometry.Fibration.GenericMarkedPatchChartApplications
-import DifferentialGeometry.Geometry.Metric.UniformCutoffConsumer
+module
+
+public import DifferentialGeometry.Geometry.Fibration.GenericLaterTransport
+public import DifferentialGeometry.Geometry.Fibration.GenericMarkedPatchChartApplications
+public import DifferentialGeometry.Geometry.Metric.UniformCutoffConsumer
+
+@[expose] public section
 
 set_option autoImplicit false
 

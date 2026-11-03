@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedAnnularFilling
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedAnnularFilling
+
+@[expose] public section
 
 open Set
 

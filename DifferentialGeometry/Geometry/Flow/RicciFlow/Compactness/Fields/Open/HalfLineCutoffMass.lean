@@ -1,7 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.TimeIntegral
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineGramContinuity
-import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.TimeIntegral
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineGramContinuity
+public import DifferentialGeometry.Geometry.Metric.Distance.RadialCutoff
+public import Mathlib.Topology.Separation.CompletelyRegular
+
+@[expose] public section
 
 noncomputable section
 

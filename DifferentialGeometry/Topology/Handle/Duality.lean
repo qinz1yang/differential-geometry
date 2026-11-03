@@ -1,5 +1,9 @@
-import Mathlib.Topology.Constructions
-import DifferentialGeometry.Topology.Handle.Defs
+module
+
+public import Mathlib.Topology.Constructions
+public import DifferentialGeometry.Topology.Handle.Defs
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Handle
 
@@ -118,7 +122,7 @@ theorem swap_beltSphereInclusion {k l : ℕ} (y : CellBoundary l) :
     swap k l (beltSphereInclusion k l y) = attachingSphereInclusion l k y := by
   simp [swap, beltSphereInclusion, attachingSphereInclusion]
 
-private theorem swap_not_mem_core_of_not_mem_cocore {k l : ℕ} {p : StandardHandle k l}
+theorem swap_not_mem_core_of_not_mem_cocore {k l : ℕ} {p : StandardHandle k l}
     (hp : p ∉ cocoreDisk k l) : swap k l p ∉ coreDisk l k := by
   intro h
   have hmem : p ∈ cocoreDisk k l := by
@@ -131,7 +135,7 @@ private theorem swap_not_mem_core_of_not_mem_cocore {k l : ℕ} {p : StandardHan
     simpa [hz'] using hz
   exact hp hmem
 
-private theorem swap_not_mem_cocore_of_not_mem_core {k l : ℕ} {p : StandardHandle k l}
+theorem swap_not_mem_cocore_of_not_mem_core {k l : ℕ} {p : StandardHandle k l}
     (hp : p ∉ coreDisk k l) : swap k l p ∉ cocoreDisk l k := by
   intro h
   have hmem : p ∈ coreDisk k l := by

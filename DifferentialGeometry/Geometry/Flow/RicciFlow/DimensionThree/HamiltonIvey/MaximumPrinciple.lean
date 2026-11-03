@@ -1,18 +1,15 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Convex.Bundle
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Radial.TensorExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Continuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.CurvatureEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.FixedFrameEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.RegionTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.FrameExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.TensorInnerLaplacian
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Basic
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Derivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorKernel
-import DifferentialGeometry.Geometry.Metric.TensorInner.Naturality
-import DifferentialGeometry.Analysis.Multilinear.SlotAlgebra
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Convex.Bundle
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Radial.TensorExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Continuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.CurvatureEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.FixedFrameEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.RegionTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.TensorInnerLaplacian
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.Derivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Group.Equiv.Opposite
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Topology.Covering.DeckGroup
+module
+
+public import Mathlib.Algebra.Group.Equiv.Opposite
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.Covering.DeckGroup
+
+@[expose] public section
 
 set_option autoImplicit false
 

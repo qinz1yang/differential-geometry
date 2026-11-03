@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Seam
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
+module
+
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.Seam
+public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+local instance Seam.instIsManifoldRealOfNatWithTopENat_differentialGeometry : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 private local instance : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
 
 private theorem chartGramPi_hasDerivAt_of_metricPDE

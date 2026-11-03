@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Hyperbolic.ApproximationThinness
-import DifferentialGeometry.Geometry.Hyperbolic.Cusps.Inclusion
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Volume
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.MeasureDecay
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectionMetric
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.ApproximationThinness
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusps.Inclusion
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Volume
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.MeasureDecay
+public import DifferentialGeometry.Geometry.Hyperbolic.ProjectionMetric
+
+@[expose] public section
 
 noncomputable section
 

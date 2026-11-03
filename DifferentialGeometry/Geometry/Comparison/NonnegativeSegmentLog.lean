@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.SegmentLog
+module
+
+public import DifferentialGeometry.Geometry.Metric.SegmentLog
+
+@[expose] public section
 
 set_option autoImplicit false
 

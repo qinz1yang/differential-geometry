@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.DiskCurvatureInequality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Periodicity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariationBoundary
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DiskCurvatureInequality
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Periodicity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariationBoundary
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Connection
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory

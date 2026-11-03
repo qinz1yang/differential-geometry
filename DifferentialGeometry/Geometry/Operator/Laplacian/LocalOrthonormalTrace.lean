@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.LocalTrace
+module
+
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LocalTrace
+
+@[expose] public section
 
 noncomputable section
 

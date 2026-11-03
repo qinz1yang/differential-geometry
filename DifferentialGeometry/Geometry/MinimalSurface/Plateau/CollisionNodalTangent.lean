@@ -1,9 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalSmooth
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalLocalArcs
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalHeight
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalTransversality
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexCurve
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Collision.Arcs
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Collision.Arcs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

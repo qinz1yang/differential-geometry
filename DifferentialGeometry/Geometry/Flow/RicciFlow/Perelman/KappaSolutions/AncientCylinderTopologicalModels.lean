@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderDeckClassification
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderDeckRecentering
-import DifferentialGeometry.Geometry.Metric.UniversalCover.CylinderDescent
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient
-import DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderDeckClassification
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderDeckRecentering
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.CylinderDescent
+public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalQuotient
+public import DifferentialGeometry.Topology.ProjectiveSpace.SphereAntipodalQuotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -26,7 +29,7 @@ local notation "Cylinder" => SphereTwo × ℝ
 local notation "CylinderI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "sphereMetric" => roundMetric (E := SphereAmbient) (n := 2)
 
-private local instance ancientCylinderModelsSphereDimension :
+local instance ancientCylinderModelsSphereDimension :
     Fact (Module.finrank ℝ SphereAmbient = 2 + 1) := ⟨by simp⟩
 
 private theorem ancientCylinderModels_antipodal (x : SphereTwo) :

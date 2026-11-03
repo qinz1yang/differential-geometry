@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeConstantComparison
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimDerivative
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeConstantComparison
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

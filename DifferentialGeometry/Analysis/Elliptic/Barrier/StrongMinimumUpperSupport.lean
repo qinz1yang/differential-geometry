@@ -1,8 +1,12 @@
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.Closure
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import Mathlib.Geometry.Manifold.BumpFunction
-import DifferentialGeometry.Analysis.Elliptic.Barrier.ChartAnnulusComparison
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Closure
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import DifferentialGeometry.Analysis.Elliptic.Barrier.ChartAnnulusComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

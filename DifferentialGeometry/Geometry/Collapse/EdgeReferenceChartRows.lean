@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeBandGradient
-import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartApplications
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
-import DifferentialGeometry.Geometry.Collapse.RankTwoAdaptedCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeBandGradient
+public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartApplications
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
+public import DifferentialGeometry.Geometry.Collapse.RankTwoAdaptedCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 

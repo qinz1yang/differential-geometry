@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
-import DifferentialGeometry.Geometry.Connection.MetricTrace.Iterated
-import DifferentialGeometry.Geometry.Operator.Hessian.IteratedCovariantDerivative
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.Connection
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.Iterated
+public import DifferentialGeometry.Geometry.Operator.Hessian.IteratedCovariantDerivative
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance NormBounds.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem normSq_hessian_metricTrace_le
     (g : SmoothRiemannianMetric I M)

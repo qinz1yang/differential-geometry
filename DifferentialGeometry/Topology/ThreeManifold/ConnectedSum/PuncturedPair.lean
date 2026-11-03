@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Attachment.Restriction
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FactorBallPair
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TriplePunctured
+module
+
+public import DifferentialGeometry.Topology.Attachment.Restriction
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FactorBallPair
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TriplePunctured
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,8 +14,8 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ConnectedSumQuotient
 
 universe u v
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
+abbrev PuncturedPair.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev PuncturedPair.S2 := Metric.sphere (0 : PuncturedPair.E3) 1
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3} {N : ConnectedClosedOrientedManifold.{v} 3}
   (m : OrientedBallChart M.toClosedOrientedManifold) (e c d : OrientedBallChart N.toClosedOrientedManifold)
@@ -19,13 +23,13 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3} {N : ConnectedClosedOriente
   (hec : Disjoint (e.chart '' Metric.closedBall 0 2) (c.chart '' Metric.closedBall 0 2))
   (hed : Disjoint (e.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
   (c' d' : OrientedBallChart (smoothConnectedSum M N m e a).toConnectedClosedOrientedManifold.toClosedOrientedManifold)
-  (hc' : ∀ x ∈ Metric.closedBall (0 : E3) 2, ∃ hx,
+  (hc' : ∀ x ∈ Metric.closedBall (0 : PuncturedPair.E3) 2, ∃ hx,
     c'.chart x = inr m.toBallChart e.toBallChart a.val.toHomeomorph ⟨c.chart x, hx⟩)
-  (hd' : ∀ x ∈ Metric.closedBall (0 : E3) 2, ∃ hx,
+  (hd' : ∀ x ∈ Metric.closedBall (0 : PuncturedPair.E3) 2, ∃ hx,
     d'.chart x = inr m.toBallChart e.toBallChart a.val.toHomeomorph ⟨d.chart x, hx⟩)
 
 include hec hed in
-private theorem boundary_mem_firstRestriction (z : S2) :
+theorem boundary_mem_firstRestriction (z : PuncturedPair.S2) :
     e.boundaryMap (a.val z) ∈ e.toBallChart.firstRestriction c.toBallChart d.toBallChart := by
   rintro (h | h)
   · exact e.toBallChart.chart_sphere_not_mem_other_ball c.toBallChart hec (a.val z) h

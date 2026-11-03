@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmooth
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.NormalCompetitorVariation
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmooth
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.NormalCompetitorVariation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

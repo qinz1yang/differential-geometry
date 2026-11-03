@@ -1,6 +1,10 @@
-import Mathlib.Data.Nat.Nth
-import Mathlib.Topology.Maps.Proper.Basic
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+module
+
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Topology.Maps.Proper.Basic
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSeparation
+
+@[expose] public section
 
 set_option autoImplicit false
 

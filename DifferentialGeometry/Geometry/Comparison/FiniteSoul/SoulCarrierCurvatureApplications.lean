@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierCurvature
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierCurvature
+
+@[expose] public section
 
 set_option autoImplicit false
 

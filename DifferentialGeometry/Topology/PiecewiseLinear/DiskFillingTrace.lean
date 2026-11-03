@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellRelativeOrientation
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingDiskPair
-import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedDiskFilling
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellRelativeOrientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingDiskPair
+public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedDiskFilling
+
+@[expose] public section
 
 open Set Topology
 

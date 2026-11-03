@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Symmetry
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Realization.Section
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.CovariantJetCancellation
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Symmetry
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Realization.Section
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.CovariantJetCancellation
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JetIntegral
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral

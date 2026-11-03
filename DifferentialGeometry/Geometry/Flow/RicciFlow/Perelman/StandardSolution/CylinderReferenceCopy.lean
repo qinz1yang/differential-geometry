@@ -1,9 +1,41 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinder
-import DifferentialGeometry.Geometry.Metric.CompletenessPullback
-import DifferentialGeometry.Geometry.Neck.NormalizedDatum
-import DifferentialGeometry.Topology.StandardModel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinder
+public import DifferentialGeometry.Geometry.Metric.CompletenessPullback
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+public import DifferentialGeometry.Topology.StandardModel
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.RingTheory.TotallySplit
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -15,44 +47,44 @@ namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev C := Metric.sphere (0 : E3) 1 × ℝ
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev CylinderReferenceCopy.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev CylinderReferenceCopy.C := Metric.sphere (0 : CylinderReferenceCopy.E3) 1 × ℝ
+abbrev CylinderReferenceCopy.IC := (𝓡 2).prod 𝓘(ℝ)
+local instance CylinderReferenceCopy.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ CylinderReferenceCopy.E3 = 2 + 1) := ⟨by simp⟩
 
-def cylinderReferenceCopy : DifferentialGeometry.Geometry.Topology.StandardModelCopy IC C E3 :=
-  DifferentialGeometry.Geometry.Topology.standardModelCopy (I := IC) (M := C)
+def cylinderReferenceCopy : DifferentialGeometry.Geometry.Topology.StandardModelCopy CylinderReferenceCopy.IC CylinderReferenceCopy.C CylinderReferenceCopy.E3 :=
+  DifferentialGeometry.Geometry.Topology.standardModelCopy (I := CylinderReferenceCopy.IC) (M := CylinderReferenceCopy.C)
     (ContinuousLinearEquiv.ofFinrankEq (by simp))
 
 def cylinderReferenceMetric : SmoothRiemannianMetric (𝓡 3) cylinderReferenceCopy.Q :=
-  Diffeomorph.pullbackMetricCross (roundCylinderMetric (E := E3) (n := 2))
+  Diffeomorph.pullbackMetricCross (roundCylinderMetric (E := CylinderReferenceCopy.E3) (n := 2))
     cylinderReferenceCopy.equiv.symm
 
 theorem cylinderReferenceMetric_inner (q : cylinderReferenceCopy.Q)
     (v w : TangentSpace (𝓡 3) q) :
     cylinderReferenceMetric.inner q v w =
-      (roundCylinderMetric (E := E3) (n := 2)).inner
+      (roundCylinderMetric (E := CylinderReferenceCopy.E3) (n := 2)).inner
         (cylinderReferenceCopy.equiv.symm q)
-        (mfderiv (𝓡 3) IC cylinderReferenceCopy.equiv.symm q v)
-        (mfderiv (𝓡 3) IC cylinderReferenceCopy.equiv.symm q w) :=
+        (mfderiv (𝓡 3) CylinderReferenceCopy.IC cylinderReferenceCopy.equiv.symm q v)
+        (mfderiv (𝓡 3) CylinderReferenceCopy.IC cylinderReferenceCopy.equiv.symm q w) :=
   Diffeomorph.pullbackMetricCross_inner _ _ q v w
 
 theorem pullback_cylinderReferenceMetric :
     Diffeomorph.pullbackMetricCross cylinderReferenceMetric cylinderReferenceCopy.equiv =
-      roundCylinderMetric (E := E3) (n := 2) := by
+      roundCylinderMetric (E := CylinderReferenceCopy.E3) (n := 2) := by
   apply Diffeomorph.pullbackMetricCross_symm_eq_iff.mpr
   rfl
 
 theorem cylinderReferenceMetric_edist (q r : cylinderReferenceCopy.Q) :
     riemannianEDistOf cylinderReferenceMetric q r =
-      riemannianEDistOf (roundCylinderMetric (E := E3) (n := 2))
+      riemannianEDistOf (roundCylinderMetric (E := CylinderReferenceCopy.E3) (n := 2))
         (cylinderReferenceCopy.equiv.symm q) (cylinderReferenceCopy.equiv.symm r) :=
   edistOf_pullbackMetricCross _ _ q r
 
-theorem cylinderReferenceMetric_edist_equiv (x y : C) :
+theorem cylinderReferenceMetric_edist_equiv (x y : CylinderReferenceCopy.C) :
     riemannianEDistOf cylinderReferenceMetric
       (cylinderReferenceCopy.equiv x) (cylinderReferenceCopy.equiv y) =
-        riemannianEDistOf (roundCylinderMetric (E := E3) (n := 2)) x y := by
+        riemannianEDistOf (roundCylinderMetric (E := CylinderReferenceCopy.E3) (n := 2)) x y := by
   simpa only [Diffeomorph.symm_apply_apply] using
     cylinderReferenceMetric_edist (cylinderReferenceCopy.equiv x) (cylinderReferenceCopy.equiv y)
 
@@ -62,9 +94,9 @@ def cylinderPointedReference : PointedRiemannianManifold (𝓡 3) where
   metric := cylinderReferenceMetric
 
 theorem cylinderPointedReference_complete : MetricComplete cylinderPointedReference := by
-  have h0 : RiemannianMetricComplete (roundCylinderMetric (E := E3) (n := 2)) := by
+  have h0 : RiemannianMetricComplete (roundCylinderMetric (E := CylinderReferenceCopy.E3) (n := 2)) := by
     simpa only [shrinkingCylinderMetric_zero] using
-      (shrinkingCylinderMetric_complete (E := E3) 0)
+      (shrinkingCylinderMetric_complete (E := CylinderReferenceCopy.E3) 0)
   have hQ : RiemannianMetricComplete cylinderReferenceMetric :=
     DifferentialGeometry.Geometry.Metric.riemannianMetricComplete_pullbackMetricCross
       h0 cylinderReferenceCopy.equiv.symm

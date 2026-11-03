@@ -1,8 +1,9 @@
-import Mathlib.Algebra.BigOperators.Fin
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationGerm
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointGerms
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackLocalIsoDifferentiable
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationChain
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointAccelerationChain
+
+@[expose] public section
 
 open Filter
 open scoped Manifold ContDiff Topology

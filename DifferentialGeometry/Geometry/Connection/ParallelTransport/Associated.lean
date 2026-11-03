@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.Associated
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.ConvexFamily
-import DifferentialGeometry.Geometry.LieGroup.Representation.InvariantSet
-import DifferentialGeometry.Topology.ConnectedCompactNeighborhood
+module
+
+public import DifferentialGeometry.Geometry.Connection.Associated
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.ConvexFamily
+public import DifferentialGeometry.Geometry.LieGroup.Representation.InvariantSet
+public import DifferentialGeometry.Topology.ConnectedCompactNeighborhood
+
+@[expose] public section
 
 noncomputable section
 

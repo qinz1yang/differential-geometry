@@ -1,6 +1,10 @@
-import Mathlib.Data.Set.Card
-import Mathlib.Geometry.Group.WordMetric
-import Mathlib.GroupTheory.GroupAction.Quotient
+module
+
+public import Mathlib.Data.Set.Card
+public import Mathlib.Geometry.Group.WordMetric
+public import Mathlib.GroupTheory.GroupAction.Quotient
+
+@[expose] public section
 
 namespace Subgroup
 

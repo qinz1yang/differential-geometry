@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Plane
-import Mathlib.Analysis.Convex.PathConnected
+module
+
+public import DifferentialGeometry.External.Schoenflies.Plane
+public import Mathlib.Analysis.Convex.PathConnected
+
+@[expose] public section
 
 /-!
 # Polygonal paths

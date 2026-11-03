@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhoodQuadrants
-import DifferentialGeometry.Topology.PiecewiseLinear.FillingCrossingSides
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhoodQuadrants
+public import DifferentialGeometry.Topology.PiecewiseLinear.FillingCrossingSides
+
+@[expose] public section
 
 open Set Topology
 

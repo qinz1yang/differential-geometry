@@ -1,9 +1,13 @@
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Algebra.Monoid
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Algebra.Monoid
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

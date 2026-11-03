@@ -2,8 +2,13 @@
 Authors: Yuan Liao, Jack McCarthy
 Modified by: Ziyang Qin
 -/
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.DomainPermutation
-import DifferentialGeometry.Geometry.TensorField.Coordinates.BundleBasis
+module
+
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.DomainPermutation
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.BundleBasis
+import all DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 

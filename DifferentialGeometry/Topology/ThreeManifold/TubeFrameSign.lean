@@ -1,10 +1,11 @@
-import DifferentialGeometry.Topology.VectorBundle.Orientation.FrameTransport
-import DifferentialGeometry.Topology.Manifold.CountableAtlas
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.Manifold.Interval.TangentLift
-import DifferentialGeometry.Topology.Manifold.Paths
-import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.Orientation.FrameTransport
+public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
+public import DifferentialGeometry.Topology.Manifold.Interval.TangentLift
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,8 +26,8 @@ local notation "Interval" => Icc (-2 : ℝ) 2
 local notation "Tube" => S2 × Interval
 local notation "CI" => ModelWithCorners.prod (𝓡 2) (𝓡∂ 1)
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+local instance instFactTubeFrameSign : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+local instance instFactTubeFrameSign2 : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 def intervalBasis (t : Interval) : Basis (Fin 1) ℝ (TangentSpace (𝓡∂ 1) t) :=
   (Basis.singleton (Fin 1) ℝ).map
@@ -61,7 +62,7 @@ end DifferentialGeometry.Topology.SphericalTubeSystem
 namespace DifferentialGeometry.Topology.SphericalTubeSystem
 universe u
 local notation "Interval" => Set.Icc (-2 : ℝ) 2
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+local instance instFactTubeFrameSign3 : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 variable {M : ClosedOrientedManifold.{u} 3} (T : SphericalTubeSystem M)
 
 theorem continuous_intervalVector (r : ℝ) :
@@ -80,7 +81,7 @@ local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "Interval" => Set.Icc (-2 : ℝ) 2
 local notation "Tube" => S2 × Interval
 local notation "CI" => ModelWithCorners.prod (𝓡 2) (𝓡∂ 1)
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+local instance instFactTubeFrameSign4 : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 variable {M : ClosedOrientedManifold.{u} 3} (T : SphericalTubeSystem M)
 
 theorem continuous_productVector (z : S2) (v : TangentSpace (𝓡 2) z) (r : ℝ) :

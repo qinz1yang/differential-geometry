@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabAnchorScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationRadius
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabAnchorScalarBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

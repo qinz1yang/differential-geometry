@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
-import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
-import DifferentialGeometry.Geometry.Metric.FiniteCoefficients
+module
+
+public import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
+public import DifferentialGeometry.Geometry.Metric.FiniteCoefficients
+import all DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

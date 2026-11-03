@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.BallBounds
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BallGeometry
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.NormalCharts
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.LocalIntrinsicFrameBall
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.BallBounds
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BallGeometry
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.NormalCharts
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.LocalIntrinsicFrameBall
+
+@[expose] public section
 
 set_option autoImplicit false
 

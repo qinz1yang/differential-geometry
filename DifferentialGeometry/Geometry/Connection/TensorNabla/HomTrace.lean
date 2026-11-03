@@ -1,6 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Trace
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Hom
-import DifferentialGeometry.Geometry.Connection.HomBundle.Trace
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import DifferentialGeometry.Geometry.Connection.HomBundle.Trace
+public import DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
+public import DifferentialGeometry.Geometry.Bundle.Hom
+
+@[expose] public section
 
 noncomputable section
 

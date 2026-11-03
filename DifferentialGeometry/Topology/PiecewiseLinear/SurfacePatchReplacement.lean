@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.BicollaredReplacement
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceBicollarSubspace
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceRegionInSolidTorus
+module
+
+public import DifferentialGeometry.Topology.Connected.BicollaredReplacement
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceBicollarSubspace
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceRegionInSolidTorus
+
+@[expose] public section
 
 open Set Topology
 

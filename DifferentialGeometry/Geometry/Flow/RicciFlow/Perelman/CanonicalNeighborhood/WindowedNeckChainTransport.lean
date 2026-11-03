@@ -1,7 +1,9 @@
-import Mathlib.Data.Finset.Lattice.Fold
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedStrongNeckTransport
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import Mathlib.Data.Finset.Lattice.Fold
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedStrongNeckTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

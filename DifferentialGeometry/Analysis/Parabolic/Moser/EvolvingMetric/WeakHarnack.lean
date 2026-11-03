@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.LocalBoundedness
-import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Crossover
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.LocalBoundedness
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Crossover
+
+@[expose] public section
 
 set_option autoImplicit false
 

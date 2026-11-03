@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
-import DifferentialGeometry.Analysis.Integration.Integral.AffineReciprocal
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Reparametrization
+module
+
+public import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
+public import DifferentialGeometry.Analysis.Integration.Integral.AffineReciprocal
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Reparametrization
+
+@[expose] public section
 
 noncomputable section
 

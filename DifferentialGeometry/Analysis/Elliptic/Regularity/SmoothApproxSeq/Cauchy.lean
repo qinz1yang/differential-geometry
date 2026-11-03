@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.DensityIdentification
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.BilinearBound
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.Linearity
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.DensityIdentification
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.BilinearBound
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.Linearity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

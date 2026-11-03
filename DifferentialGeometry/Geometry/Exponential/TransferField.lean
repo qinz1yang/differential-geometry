@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.ChartJetBound
-import DifferentialGeometry.Geometry.Exponential.TransferIsotopy
-import DifferentialGeometry.Geometry.Exponential.TransferIsotopyLogChart
+module
+
+public import DifferentialGeometry.Geometry.Exponential.ChartJetBound
+public import DifferentialGeometry.Geometry.Exponential.TransferIsotopy
+public import DifferentialGeometry.Geometry.Exponential.TransferIsotopyLogChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

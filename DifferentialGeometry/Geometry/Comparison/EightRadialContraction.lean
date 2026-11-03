@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.RadialModel
-import DifferentialGeometry.Geometry.Comparison.EightNestedRadial
-import DifferentialGeometry.Topology.MetricSpace.RadialBall
+module
+
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.RadialModel
+public import DifferentialGeometry.Geometry.Comparison.EightNestedRadial
+public import DifferentialGeometry.Topology.MetricSpace.RadialBall
+
+@[expose] public section
 
 set_option autoImplicit false
 

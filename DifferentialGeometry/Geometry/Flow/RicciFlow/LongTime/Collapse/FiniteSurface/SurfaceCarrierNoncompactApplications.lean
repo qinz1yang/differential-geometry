@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreBinding
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompactApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreBinding
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierNoncompact
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreBinding
+
+@[expose] public section
 
 set_option autoImplicit false
 

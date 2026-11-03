@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ProjectionSmoothing
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ProjectionSmoothing
+
+@[expose] public section
 
 set_option autoImplicit false
 

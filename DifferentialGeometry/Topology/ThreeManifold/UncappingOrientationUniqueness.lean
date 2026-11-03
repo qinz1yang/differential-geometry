@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.OrientedUncapping
-import DifferentialGeometry.Topology.ThreeManifold.UncappingQuotientLocallyConstant
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.OrientedUncapping
+public import DifferentialGeometry.Topology.ThreeManifold.UncappingQuotientLocallyConstant
+
+@[expose] public section
 
 noncomputable section
 

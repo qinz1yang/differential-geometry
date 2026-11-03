@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.MetricSpace.Cauchy
-import Mathlib.Topology.UniformSpace.UniformConvergence
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.MetricSpace.Cauchy
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphPresentationRows
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsLanding
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphPresentationRows
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsLanding
+
+@[expose] public section
 
 set_option autoImplicit false
 

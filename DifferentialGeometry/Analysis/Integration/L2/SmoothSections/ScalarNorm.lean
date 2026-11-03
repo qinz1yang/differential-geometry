@@ -1,7 +1,12 @@
-import Mathlib.MeasureTheory.Function.LpSpace.Indicator
-import Mathlib.MeasureTheory.Function.L2Space
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
-import DifferentialGeometry.Geometry.TensorField.RankZero
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
+public import DifferentialGeometry.Geometry.TensorField.RankZero
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (lowerAllUpperIndices_apply separableFormAt
   separableFormAt_apply tensorInnerPointwise tensorInnerPointwise_0s_zero_arity)

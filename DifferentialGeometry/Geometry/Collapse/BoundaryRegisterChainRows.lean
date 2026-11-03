@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterChainThresholds
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterRowThresholds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceDistortion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalSlabEstimates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceDistortion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalSlabEstimates
+
+@[expose] public section
 
 set_option autoImplicit false
 

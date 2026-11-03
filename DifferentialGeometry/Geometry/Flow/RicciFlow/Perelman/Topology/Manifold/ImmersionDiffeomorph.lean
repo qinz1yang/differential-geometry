@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
+
+@[expose] public section
 
 open Set Function
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryBandUpperDistance
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspCollars
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryBandUpperDistance
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspCollars
+
+@[expose] public section
 
 set_option autoImplicit false
 

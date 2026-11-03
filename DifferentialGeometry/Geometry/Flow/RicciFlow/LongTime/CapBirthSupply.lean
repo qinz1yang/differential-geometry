@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
-import DifferentialGeometry.Analysis.Real.PowBandIndex
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat
+public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
+public import DifferentialGeometry.Analysis.Real.PowBandIndex
+import all Mathlib.Data.Nat.Find
+
+@[expose] public section
 
 set_option autoImplicit false
 

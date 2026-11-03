@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.ConstantComparison
-import DifferentialGeometry.Geometry.Fibration.RawAlignmentApplications
+module
+
+public import DifferentialGeometry.Geometry.Fibration.ConstantComparison
+public import DifferentialGeometry.Geometry.Fibration.RawAlignmentApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinCase1
-import DifferentialGeometry.Geometry.Hyperbolic.OuterThinStatic
-import DifferentialGeometry.Geometry.Curvature.OuterTransferRadius
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationBallInputs
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinCase1
+public import DifferentialGeometry.Geometry.Hyperbolic.OuterThinStatic
+public import DifferentialGeometry.Geometry.Curvature.OuterTransferRadius
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationBallInputs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

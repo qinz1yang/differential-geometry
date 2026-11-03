@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

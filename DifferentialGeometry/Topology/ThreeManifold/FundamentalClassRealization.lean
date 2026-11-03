@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.Homology
-import Mathlib.Topology.LocallyConstant.Basic
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Homology
+public import Mathlib.Topology.LocallyConstant.Basic
+
+@[expose] public section
 
 noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology Bundle Manifold Set

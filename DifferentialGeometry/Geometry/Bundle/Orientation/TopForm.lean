@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import DifferentialGeometry.Topology.VectorBundle.Orientation.Basic
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Orientation
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Topology.VectorBundle.Orientation.Basic
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Orientation
+
+@[expose] public section
 
 open Set Bundle Module DifferentialGeometry.ContinuousAlternatingMap
 open scoped Manifold ContDiff Topology

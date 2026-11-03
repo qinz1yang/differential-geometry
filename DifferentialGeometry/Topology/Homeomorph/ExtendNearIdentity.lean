@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Topology.Homeomorph.Defs
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Topology.Homeomorph.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

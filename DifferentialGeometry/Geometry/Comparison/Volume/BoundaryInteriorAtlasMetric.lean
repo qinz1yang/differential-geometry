@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOpenGeodesic
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
-import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOpenGeodesic
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross
+public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+public import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Operator.CovariantTensor
+module
+
+public import DifferentialGeometry.Geometry.Operator.CovariantTensor
+
+@[expose] public section
 
 noncomputable section
 

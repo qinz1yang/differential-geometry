@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.Algebra.EventualImage
-import DifferentialGeometry.Topology.Homology.Subdivision.EventualSmallness
-import DifferentialGeometry.Topology.Homology.Subdivision.SingularSupport
+module
+
+public import DifferentialGeometry.Topology.Homology.Algebra.EventualImage
+public import DifferentialGeometry.Topology.Homology.Subdivision.EventualSmallness
+public import DifferentialGeometry.Topology.Homology.Subdivision.SingularSupport
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits

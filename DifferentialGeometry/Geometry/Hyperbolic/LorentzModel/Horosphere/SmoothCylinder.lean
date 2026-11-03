@@ -1,7 +1,39 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothQuotient
-import DifferentialGeometry.Topology.Manifold.ModelWithCorners
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
-import DifferentialGeometry.Topology.Morse.CriticalPoint
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothQuotient
+public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Collar.LevelAtlas
+public import DifferentialGeometry.Topology.Morse.CriticalPoint
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.Algebra.SMul
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 noncomputable section
 
@@ -32,7 +64,7 @@ theorem mem_image_horosphere_iff_quotientBusemann_eq (q : Q) :
   · induction q using Quotient.inductionOn with
     | _ p => exact fun hp => ⟨p, hp, rfl⟩
 
-private def quotientHorosphereLevelHomeomorph :
+def quotientHorosphereLevelHomeomorph :
     (π '' horosphere ξ c) ≃ₜ {q : Q // quotientBusemann hn P ξ hhor q = c} where
   toFun q := ⟨q.val, (mem_image_horosphere_iff_quotientBusemann_eq hn P ξ hhor c q).mp q.property⟩
   invFun q := ⟨q.val, (mem_image_horosphere_iff_quotientBusemann_eq hn P ξ hhor c q).mpr q.property⟩
@@ -66,12 +98,12 @@ end
 
 variable {m : ℕ} (P : Subgroup (PO (m + 1) 1))
 
-private local instance : MulAction P (HUpper (m + 1)) := EquivariantMap.subAction (Nat.le_add_left 1 m) P
+local instance SmoothCylinder.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper_1 : MulAction P (HUpper (m + 1)) := EquivariantMap.subAction (Nat.le_add_left 1 m) P
 
-private local instance : ContinuousConstSMul P (HUpper (m + 1)) :=
+local instance instContinuousConstSMulSmoothCylinder : ContinuousConstSMul P (HUpper (m + 1)) :=
   ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ω (γ : PO (m + 1) 1)).continuous⟩
 
-private local instance :
+local instance instContMDiffConstSMulSmoothCylinder :
     ContMDiffConstSMul 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1))) ∞ P (HUpper (m + 1)) :=
   ⟨fun γ => HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)⟩
 
@@ -90,10 +122,10 @@ local notation "π" => Quotient.mk (MulAction.orbitRel P (HUpper (m + 1)))
 local notation "S" => (π '' horosphere ξ c)
 local notation "B" => quotientBusemann (Nat.le_add_left 1 m) P ξ hhor
 
-private theorem contMDiff_quotientBusemann_model : ContMDiff J 𝓘(ℝ, ℝ) ∞ B :=
+theorem contMDiff_quotientBusemann_model : ContMDiff J 𝓘(ℝ, ℝ) ∞ B :=
   (L).contMDiff_transContinuousLinearEquiv_left.mpr (contMDiff_quotientBusemann P ξ hhor ∞)
 
-private theorem quotientBusemann_model_regular (q : Q) : mfderiv J 𝓘(ℝ, ℝ) B q ≠ 0 := by
+theorem quotientBusemann_model_regular (q : Q) : mfderiv J 𝓘(ℝ, ℝ) B q ≠ 0 := by
   intro hz
   exact mfderiv_quotientBusemann_ne_zero P ξ hhor q
     ((DifferentialGeometry.Topology.Morse.isCriticalPointAt_transContinuousLinearEquiv_iff

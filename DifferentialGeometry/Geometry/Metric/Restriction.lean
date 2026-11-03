@@ -1,5 +1,9 @@
-import Mathlib.Topology.Connected.Clopen
-import DifferentialGeometry.Geometry.Metric.Completeness
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.Geometry.Metric.Completeness
+
+@[expose] public section
 
 set_option autoImplicit false
 

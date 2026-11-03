@@ -1,7 +1,11 @@
-import Mathlib.GroupTheory.Schreier
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.QuotientGroup.Finite
-import DifferentialGeometry.Topology.Algebra.Group.FiniteExtension
+module
+
+public import Mathlib.GroupTheory.Schreier
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Mathlib.GroupTheory.QuotientGroup.Finite
+public import DifferentialGeometry.Topology.Algebra.Group.FiniteExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

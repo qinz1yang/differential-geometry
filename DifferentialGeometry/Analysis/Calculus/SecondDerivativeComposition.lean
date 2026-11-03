@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import DifferentialGeometry.Analysis.Calculus.BilinearBounds
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import DifferentialGeometry.Analysis.Calculus.BilinearBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

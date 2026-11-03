@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Identities
+module
+
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Identities
+
+@[expose] public section
 
 noncomputable section
 

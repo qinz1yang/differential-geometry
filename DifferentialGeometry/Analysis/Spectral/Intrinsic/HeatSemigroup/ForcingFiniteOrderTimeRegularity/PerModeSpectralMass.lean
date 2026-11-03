@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.SmoothCoordinateJetPreservation
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Smoothing
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.WeightedMass
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.WeightedMass
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Basic
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.BoundedC0Semigroup
+public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

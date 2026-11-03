@@ -1,9 +1,12 @@
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Basic.Real.Sign
-import DifferentialGeometry.Geometry.Bundle.OrthonormalFrame
-import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
-import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Basic.Real.Sign
+public import DifferentialGeometry.Geometry.Bundle.OrthonormalFrame
+public import DifferentialGeometry.Topology.VectorBundle.ClosedDiscCompact
+public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

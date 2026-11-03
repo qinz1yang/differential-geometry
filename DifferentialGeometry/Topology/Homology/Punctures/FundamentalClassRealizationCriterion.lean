@@ -1,9 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassFrontier
-import DifferentialGeometry.Topology.Homology.ChainSupportCompact
-import DifferentialGeometry.Topology.Homology.EuclideanLocalTop
-import DifferentialGeometry.Topology.Homology.SpherePuncture
-import DifferentialGeometry.Topology.Homology.Punctures.Euclidean
-import DifferentialGeometry.Topology.Homology.Relative.Basic
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassFrontier
+public import DifferentialGeometry.Topology.Homology.ChainSupportCompact
+public import DifferentialGeometry.Topology.Homology.SpherePuncture
+public import DifferentialGeometry.Topology.Homology.Punctures.Euclidean
+
+@[expose] public section
 
 noncomputable section
 

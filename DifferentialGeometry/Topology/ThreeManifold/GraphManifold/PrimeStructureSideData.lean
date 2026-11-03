@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.NormalizationConsequences
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminalSplit
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.NormalizationConsequences
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminalSplit
+
+@[expose] public section
 
 set_option autoImplicit false
 

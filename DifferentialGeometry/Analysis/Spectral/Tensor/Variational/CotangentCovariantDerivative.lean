@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.FirstOrder
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.FirstOrder
+import all DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

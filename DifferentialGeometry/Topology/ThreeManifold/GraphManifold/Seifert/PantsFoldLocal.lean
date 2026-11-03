@@ -1,7 +1,10 @@
-import Mathlib
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCornerGeometry
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCornerInf
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCornerZero
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCornerGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCornerInf
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCornerZero
+
+@[expose] public section
 
 set_option autoImplicit false
 

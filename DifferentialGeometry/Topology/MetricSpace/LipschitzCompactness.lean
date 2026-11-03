@@ -1,6 +1,10 @@
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import Mathlib.Topology.MetricSpace.UniformConvergence
-import Mathlib.Topology.Sequences
+module
+
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.MetricSpace.UniformConvergence
+public import Mathlib.Topology.Sequences
+
+@[expose] public section
 
 open Set Filter BoundedContinuousFunction
 open scoped Topology NNReal

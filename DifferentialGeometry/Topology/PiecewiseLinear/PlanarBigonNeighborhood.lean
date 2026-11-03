@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingGeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingRestriction
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarChartArcNeighborhood
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingGeneralPosition
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingRestriction
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarChartArcNeighborhood
+
+@[expose] public section
 
 open Set Topology
 

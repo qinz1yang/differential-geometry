@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation.GlobalDepthTower
-import DifferentialGeometry.Geometry.Hyperbolic.TruncationVolume
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.GlobalDepthTower
+public import DifferentialGeometry.Geometry.Hyperbolic.TruncationVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 

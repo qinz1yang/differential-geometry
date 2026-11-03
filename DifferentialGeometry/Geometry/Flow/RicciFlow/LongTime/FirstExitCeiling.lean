@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoreSurvival
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossSlabProtection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingExtension
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoreSurvival
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossSlabProtection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

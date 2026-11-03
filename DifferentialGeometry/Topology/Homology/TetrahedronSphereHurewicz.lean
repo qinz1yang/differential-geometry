@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.SphereHurewiczPrecomposition
-import DifferentialGeometry.Topology.Homology.TetrahedronSpherePairing
+module
+
+public import DifferentialGeometry.Topology.Homology.SphereHurewiczPrecomposition
+public import DifferentialGeometry.Topology.Homology.TetrahedronSpherePairing
+
+@[expose] public section
 
 noncomputable section
 

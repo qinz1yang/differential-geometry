@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSlabDerivativeSupply
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Order.MonotoneBound
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSlabDerivativeSupply
+public import DifferentialGeometry.Analysis.Order.MonotoneBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

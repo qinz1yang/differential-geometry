@@ -1,14 +1,13 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossFieldDefs
-import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelTransverse
-import DifferentialGeometry.Topology.Compactness.ExtremumNeighborhood
-import DifferentialGeometry.Topology.Compactness.Separation
-import DifferentialGeometry.Analysis.ODE.Flow.Lyapunov
-import DifferentialGeometry.Analysis.ODE.Flow.NoReturn
-import DifferentialGeometry.Analysis.ODE.Flow.HittingTime
-import DifferentialGeometry.Analysis.ODE.Uniqueness
-import DifferentialGeometry.Analysis.InnerProductSpace.QuadraticForm
-import DifferentialGeometry.Geometry.VectorField.Bump
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.ModelFlow
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossFieldDefs
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelTransverse
+public import DifferentialGeometry.Topology.Compactness.ExtremumNeighborhood
+public import DifferentialGeometry.Analysis.ODE.Flow.Lyapunov
+public import DifferentialGeometry.Analysis.ODE.Flow.NoReturn
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.ModelFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 

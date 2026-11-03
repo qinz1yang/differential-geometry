@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
-import DifferentialGeometry.Geometry.Operator.Laplacian.Barrier
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Barrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

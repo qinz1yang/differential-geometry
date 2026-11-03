@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.CompletenessPullback
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
+module
+
+public import DifferentialGeometry.Geometry.Metric.CompletenessPullback
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry DifferentialGeometry.Geometry

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledPinching
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FreshSeedKappa
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorStay
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledPinching
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FreshSeedKappa
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorStay
+
+@[expose] public section
 
 set_option autoImplicit false
 

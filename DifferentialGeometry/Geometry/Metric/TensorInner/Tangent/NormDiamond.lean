@@ -1,12 +1,16 @@
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Topology.VectorBundle.Riemannian
-import Mathlib.Analysis.InnerProductSpace.Basic
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.TensorField.Defs
-import Mathlib.LinearAlgebra.BilinearForm.Properties
-import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
+public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+
+@[expose] public section
 
 noncomputable section
 

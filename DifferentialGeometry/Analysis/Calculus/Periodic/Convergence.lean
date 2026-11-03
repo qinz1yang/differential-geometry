@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Field.Periodic
-import Mathlib.Topology.MetricSpace.UniformConvergence
+module
+
+public import Mathlib.Algebra.Field.Periodic
+public import Mathlib.Topology.MetricSpace.UniformConvergence
+
+@[expose] public section
 
 open Filter Set
 

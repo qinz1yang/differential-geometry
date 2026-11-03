@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory
-import DifferentialGeometry.Analysis.Calculus.FiniteTelescope
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteHistory
+public import DifferentialGeometry.Analysis.Calculus.FiniteTelescope
+
+@[expose] public section
 
 set_option autoImplicit false
 

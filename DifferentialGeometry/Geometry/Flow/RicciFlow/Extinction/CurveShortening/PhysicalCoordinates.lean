@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Linear
-import DifferentialGeometry.Analysis.Calculus.Derivative.WeightedChainRule
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CoordinateTangentVariation
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Linear
+public import DifferentialGeometry.Analysis.Calculus.Derivative.WeightedChainRule
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CoordinateTangentVariation
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Filter

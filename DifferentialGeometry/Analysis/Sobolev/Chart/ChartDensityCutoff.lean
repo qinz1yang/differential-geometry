@@ -1,8 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartPullbackLp
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
+
+@[expose] public section
 
 noncomputable section
 

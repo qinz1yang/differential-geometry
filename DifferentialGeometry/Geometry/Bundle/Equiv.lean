@@ -2,13 +2,17 @@
 Authors: Jack McCarthy
 Modified by: Ziyang Qin
 -/
-import Mathlib.Topology.VectorBundle.Basic
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Geometry.Manifold.VectorBundle.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
-import DifferentialGeometry.Topology.VectorBundle.Zero
+module
+
+public import Mathlib.Topology.VectorBundle.Basic
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
+public import DifferentialGeometry.Topology.VectorBundle.Zero
+
+@[expose] public section
 
 open Bundle
 
@@ -404,7 +408,7 @@ omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F₁] [FiniteDimensional 𝕜 
   [TopologicalSpace B₁] [TopologicalSpace B₂]
   [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]
   [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂] in
-private lemma fiberBijective_of_bijective'
+lemma fiberBijective_of_bijective'
     {Φ : TotalSpace F₁ E₁ → TotalSpace F₂ E₂}
     {baseMap : B₁ → B₂}
     {φ : ∀ x : B₁, E₁ x →ₗ[𝕜] E₂ (baseMap x)}
@@ -437,7 +441,7 @@ private lemma continuousAt_clm_of_pointwise
     (LinearMap.ker_eq_bot.mpr evalBasis_inj)).isEmbedding.continuousAt_iff]
   exact continuousAt_pi.mpr fun i => h (bF₁ i)
 
-private lemma continuous_symm_of_fiberBijective'
+lemma continuous_symm_of_fiberBijective'
     {Φ : TotalSpace F₁ E₁ → TotalSpace F₂ E₂} (hΦ_cont : Continuous Φ)
     (baseMap : B₁ ≃ₜ B₂)
     {φ : ∀ x : B₁, E₁ x →ₗ[𝕜] E₂ (baseMap x)}
@@ -887,7 +891,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [ContMDiffVectorBundle n F₂ E₂ IB]
 
 omit [FiniteDimensional 𝕜 F₂] in
-private lemma contMDiff_symm_of_fiberBijective'
+lemma contMDiff_symm_of_fiberBijective'
     {Φ : TotalSpace F₁ E₁ → TotalSpace F₂ E₂}
     (hΦ_smooth : ContMDiff (IB.prod 𝓘(𝕜, F₁)) (IB.prod 𝓘(𝕜, F₂)) n Φ)
     (baseMap : Diffeomorph IB IB B₁ B₂ n)

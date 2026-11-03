@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.MinimizingDisk
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauExistence
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.MinimizingDisk
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauExistence
+
+@[expose] public section
 
 noncomputable section
 

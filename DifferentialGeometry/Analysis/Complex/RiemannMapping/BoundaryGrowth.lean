@@ -1,10 +1,14 @@
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
-import Mathlib.Analysis.Complex.Harmonic.Analytic
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryModulus
-import DifferentialGeometry.Analysis.Complex.RiemannMapping.DiskImage
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.BoundaryBarrier
-import DifferentialGeometry.Geometry.Boundary.StrictExteriorBall
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Analysis.Complex.Harmonic.Analytic
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryModulus
+public import DifferentialGeometry.Analysis.Complex.RiemannMapping.DiskImage
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.BoundaryBarrier
+public import DifferentialGeometry.Geometry.Boundary.StrictExteriorBall
+
+@[expose] public section
 
 section
 

@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundedDerivative
-import DifferentialGeometry.Analysis.Integration.Lp.Compact
-import DifferentialGeometry.Analysis.Integration.Lp.Composition
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundedDerivative
+public import DifferentialGeometry.Analysis.Integration.Lp.Compact
+public import DifferentialGeometry.Analysis.Integration.Lp.Composition
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
-import DifferentialGeometry.Geometry.Connection.Hessian
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.HomBundleLeibniz
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Parseval
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.RicciIdentitySmoothFrame
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.HomBundleLeibniz
+public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Parseval
+
+@[expose] public section
 
 set_option autoImplicit false
 

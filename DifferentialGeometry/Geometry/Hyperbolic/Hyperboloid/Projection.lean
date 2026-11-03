@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Arsinh
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Geodesic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Arsinh
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Geodesic
+
+@[expose] public section
 
 noncomputable section
 
@@ -7,13 +11,13 @@ namespace DifferentialGeometry.Hyperboloid
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-private def normalPart (e : E) (x : Hyperboloid E) : E :=
+def normalPart (e : E) (x : Hyperboloid E) : E :=
   x.space - inner ℝ x.space e • e
 
-private def normalScale (e : E) (x : Hyperboloid E) : ℝ :=
+def normalScale (e : E) (x : Hyperboloid E) : ℝ :=
   Real.sqrt (1 + ‖normalPart e x‖ ^ 2)
 
-private theorem normalScale_pos (e : E) (x : Hyperboloid E) : 0 < normalScale e x :=
+theorem normalScale_pos (e : E) (x : Hyperboloid E) : 0 < normalScale e x :=
   Real.sqrt_pos.mpr (by positivity)
 
 private theorem normalScale_sq (e : E) (x : Hyperboloid E) :

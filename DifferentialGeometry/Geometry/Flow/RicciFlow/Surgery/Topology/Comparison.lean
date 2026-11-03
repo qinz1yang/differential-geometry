@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComparisonSupportRegion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExteriorRegion
-import DifferentialGeometry.Topology.ThreeManifold.Homology
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SupportRegion
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComparisonSupportRegion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ExteriorRegion
+public import DifferentialGeometry.Topology.ThreeManifold.Homology
+
+@[expose] public section
 
 noncomputable section
 

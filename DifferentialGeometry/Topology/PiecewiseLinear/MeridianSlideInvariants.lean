@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryBigonSlide
-import DifferentialGeometry.Topology.PiecewiseLinear.MeridianMotionClass
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSlideGerms
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryBigonSlide
+public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianMotionClass
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSlideGerms
+
+@[expose] public section
 
 open Set Topology
 

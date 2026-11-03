@@ -1,10 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.DistributionalSupersolution
-import DifferentialGeometry.Analysis.Elliptic.MetricEllipticCoeff
-import DifferentialGeometry.External.DeGiorgi.StrongMinimum
-import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Basic
-import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Laplacian
-import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Sobolev
-import DifferentialGeometry.Analysis.Elliptic.Barrier.StrongMinimum
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Basic
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Laplacian
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Sobolev
+public import DifferentialGeometry.Analysis.Elliptic.Barrier.StrongMinimum
+
+@[expose] public section
 
 set_option autoImplicit false
 

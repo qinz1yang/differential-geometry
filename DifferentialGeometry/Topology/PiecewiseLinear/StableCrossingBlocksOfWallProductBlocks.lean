@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.GluedCellGlobalInvariants
-import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlockRecentre
-import DifferentialGeometry.Topology.PiecewiseLinear.WallChartTransition
-import DifferentialGeometry.Analysis.Calculus.AffineShear
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.GluedCellGlobalInvariants
+public import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlockRecentre
+public import DifferentialGeometry.Topology.PiecewiseLinear.WallChartTransition
+public import DifferentialGeometry.Analysis.Calculus.AffineShear
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+
+@[expose] public section
 
 open Set Topology Metric
 

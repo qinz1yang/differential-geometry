@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Attachment.Commutation
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.PuncturedPair
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TriplePuncturedCollar
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.PuncturedBall
+module
+
+public import DifferentialGeometry.Topology.Attachment.Commutation
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.PuncturedPair
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TriplePuncturedCollar
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.PuncturedBall
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,8 +16,8 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology
 
 universe u v
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
+abbrev ConnectedSumCommutation.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev ConnectedSumCommutation.S2 := Metric.sphere (0 : ConnectedSumCommutation.E3) 1
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3} {N : ConnectedClosedOrientedManifold.{v} 3}
   (m : OrientedBallChart M.toClosedOrientedManifold) (e c d : OrientedBallChart N.toClosedOrientedManifold)
@@ -22,19 +26,19 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3} {N : ConnectedClosedOriente
   (hed : Disjoint (e.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
   (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
   (c' d' : OrientedBallChart (smoothConnectedSum M N m e a).toConnectedClosedOrientedManifold.toClosedOrientedManifold)
-  (hc' : ∀ x ∈ Metric.closedBall (0 : E3) 2, ∃ hx,
+  (hc' : ∀ x ∈ Metric.closedBall (0 : ConnectedSumCommutation.E3) 2, ∃ hx,
     c'.chart x = ConnectedSumQuotient.inr m.toBallChart e.toBallChart a.val.toHomeomorph ⟨c.chart x, hx⟩)
-  (hd' : ∀ x ∈ Metric.closedBall (0 : E3) 2, ∃ hx,
+  (hd' : ∀ x ∈ Metric.closedBall (0 : ConnectedSumCommutation.E3) 2, ∃ hx,
     d'.chart x = ConnectedSumQuotient.inr m.toBallChart e.toBallChart a.val.toHomeomorph ⟨d.chart x, hx⟩)
   (hcd' : Disjoint (c'.chart '' Metric.closedBall 0 2) (d'.chart '' Metric.closedBall 0 2))
-  (b : S2 ≃ₜ S2)
-  [ChartedSpace E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b)]
+  (b : ConnectedSumCommutation.S2 ≃ₜ ConnectedSumCommutation.S2)
+  [ChartedSpace ConnectedSumCommutation.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b)]
   (e' : BallChart 3 (𝓡 3) (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b))
-  (he' : ∀ x ∈ Metric.closedBall (0 : E3) 2,
+  (he' : ∀ x ∈ Metric.closedBall (0 : ConnectedSumCommutation.E3) 2,
     ∃ hx : e.chart x ∈ (c.chart '' Metric.ball 0 1 ∪ d.chart '' Metric.ball 0 1)ᶜ,
       e'.chart x = SelfAttachment.coreInclusion c.toBallChart d.toBallChart hcd b ⟨e.chart x, hx⟩)
 
-private def selfAttachmentFlatSourceHomeomorph :
+def selfAttachmentFlatSourceHomeomorph :
     AdjunctionSpace SelfAttachment.boundaryInclusion
       (adjunctionLower (i := m.toBallChart.boundaryMap)
         (e.toBallChart.tripleBoundaryFirst c.toBallChart d.toBallChart hec hed ∘ a.val.toHomeomorph) ∘
@@ -56,7 +60,7 @@ private def selfAttachmentFlatSourceHomeomorph :
     obtain ⟨hz, heq⟩ := hd' (b z) (by rw [Metric.mem_closedBall, Metric.mem_sphere.mp (b z).property]; norm_num)
     exact heq.symm
 
-private def selfAttachmentFlatTargetHomeomorph :
+def selfAttachmentFlatTargetHomeomorph :
     AdjunctionSpace m.toBallChart.boundaryMap
       (adjunctionLower (i := SelfAttachment.boundaryInclusion)
         (SelfAttachment.tripleAttachingMap e.toBallChart c.toBallChart d.toBallChart hec hed hcd b) ∘
@@ -185,21 +189,21 @@ theorem selfAttachmentConnectedSumHomeomorph_outerCollar (p : ConnectedSumQuotie
       linarith [p.2.property.1])
     exact hmap.symm
 
-private def tripleRadialSecond (z : S2) (r : ℝ) (hr : r ∈ Icc 1 2) :
+def tripleRadialSecond (z : ConnectedSumCommutation.S2) (r : ℝ) (hr : r ∈ Icc 1 2) :
     e.toBallChart.TriplePunctured c.toBallChart d.toBallChart :=
   ⟨(c.toBallChart.firstRadialMap d.toBallChart hcd z r hr).val,
     fun h => (c.toBallChart.firstRadialMap e.toBallChart hec.symm z r hr).property (Or.inr h),
     (c.toBallChart.radialMap z r hr).property,
     fun h => (c.toBallChart.firstRadialMap d.toBallChart hcd z r hr).property (Or.inr h)⟩
 
-private def tripleRadialThird (z : S2) (r : ℝ) (hr : r ∈ Icc 1 2) :
+def tripleRadialThird (z : ConnectedSumCommutation.S2) (r : ℝ) (hr : r ∈ Icc 1 2) :
     e.toBallChart.TriplePunctured c.toBallChart d.toBallChart :=
   ⟨(c.toBallChart.secondRadialMap d.toBallChart hcd z r hr).val,
     fun h => (d.toBallChart.firstRadialMap e.toBallChart hed.symm z r hr).property (Or.inr h),
     fun h => (d.toBallChart.firstRadialMap c.toBallChart hcd.symm z r hr).property (Or.inr h),
     (d.toBallChart.radialMap z r hr).property⟩
 
-private theorem puncturedPairHomeomorph_radialSecond (z : S2) (r : ℝ) (hr : r ∈ Icc 1 2) :
+private theorem puncturedPairHomeomorph_radialSecond (z : ConnectedSumCommutation.S2) (r : ℝ) (hr : r ∈ Icc 1 2) :
     ConnectedSumQuotient.puncturedPairHomeomorph m e c d a hec hed c' d' hc' hd'
       (adjunctionLower (i := m.toBallChart.boundaryMap)
         (e.toBallChart.tripleBoundaryFirst c.toBallChart d.toBallChart hec hed ∘ a.val.toHomeomorph)
@@ -212,7 +216,7 @@ private theorem puncturedPairHomeomorph_radialSecond (z : S2) (r : ℝ) (hr : r 
     exact hr.2)
   exact hmap.symm
 
-private theorem puncturedPairHomeomorph_radialThird (z : S2) (r : ℝ) (hr : r ∈ Icc 1 2) :
+private theorem puncturedPairHomeomorph_radialThird (z : ConnectedSumCommutation.S2) (r : ℝ) (hr : r ∈ Icc 1 2) :
     ConnectedSumQuotient.puncturedPairHomeomorph m e c d a hec hed c' d' hc' hd'
       (adjunctionLower (i := m.toBallChart.boundaryMap)
         (e.toBallChart.tripleBoundaryFirst c.toBallChart d.toBallChart hec hed ∘ a.val.toHomeomorph)

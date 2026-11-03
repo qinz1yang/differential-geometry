@@ -1,6 +1,56 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.FiniteSpectralRepresentation
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.ScalarMultiplication
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Regularity.FiniteSpectralRepresentation
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.ScalarMultiplication
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.InnerProductSpace.Completion
+import all Mathlib.Analysis.Normed.Group.Completion
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Submodule
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Order.Group
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_nonneg tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right)
 open DifferentialGeometry.Analysis.Sobolev
@@ -42,7 +92,7 @@ abbrev ScalarH1Core (q : SmoothRiemannianMetric I M) :=
   TensorHs.finiteSupportSubmodule
     (I := I) (M := M) (g := q) (r := 0) (s := 0) 1
 
-private noncomputable def scalarSmulLin
+noncomputable def scalarSmulLin
     (q : SmoothRiemannianMetric I M) (ζ : C^∞⟮I, M; Real⟯) :
     SmoothCcTensor q 0 0 →ₗ[Real] SmoothCcTensor q 0 0 where
   toFun := scalarSmul (I := I) (M := M) q 0 0 ζ
@@ -214,7 +264,7 @@ theorem scalarPotOp_norm
   simpa only [Submodule.coe_subtype, Submodule.norm_coe] using
     scalarPotCore_norm (I := I) (M := M) q ζ hC hζ w
 
-private noncomputable def scalarL2ToH0
+noncomputable def Basic.scalarL2ToH0
     (q : SmoothRiemannianMetric I M) :
     TensorL2 0 0 q →ₗᵢ[Real] TensorHs (I := I) (M := M) q 0 0 0 :=
   (tensorHsZeroEquivL2 (I := I) (M := M)
@@ -225,7 +275,7 @@ noncomputable def scalarPotH0
     (q : SmoothRiemannianMetric I M) (ζ : C^∞⟮I, M; Real⟯) :
     TensorHs (I := I) (M := M) q 0 0 1 →L[Real]
       TensorHs (I := I) (M := M) q 0 0 0 :=
-  (scalarL2ToH0 (I := I) (M := M) q).toContinuousLinearMap.comp
+  (Basic.scalarL2ToH0 (I := I) (M := M) q).toContinuousLinearMap.comp
     (scalarPotOp (I := I) (M := M) q ζ)
 
 omit [BoundarylessManifold I M] in
@@ -315,7 +365,7 @@ theorem scalarPotH0_norm
     ‖scalarPotH0 (I := I) (M := M) q ζ‖ =
       ‖scalarPotOp (I := I) (M := M) q ζ‖ := by
   unfold scalarPotH0
-  exact (scalarL2ToH0 (I := I) (M := M) q).norm_toContinuousLinearMap_comp
+  exact (Basic.scalarL2ToH0 (I := I) (M := M) q).norm_toContinuousLinearMap_comp
 
 omit [BoundarylessManifold I M] in
 private theorem scalarPotCore_sub
@@ -387,9 +437,9 @@ theorem scalarPotH0_pair
     scalarPotH0 (I := I) (M := M) q η).opNorm_le_bound hC
   intro u
   rw [sub_apply]
-  change ‖(scalarL2ToH0 (I := I) (M := M) q)
+  change ‖(Basic.scalarL2ToH0 (I := I) (M := M) q)
           (scalarPotOp (I := I) (M := M) q ζ u) -
-        (scalarL2ToH0 (I := I) (M := M) q)
+        (Basic.scalarL2ToH0 (I := I) (M := M) q)
           (scalarPotOp (I := I) (M := M) q η u)‖ ≤ C * ‖u‖
   rw [← map_sub, LinearIsometry.norm_map]
   change ‖(scalarPotOp (I := I) (M := M) q ζ -

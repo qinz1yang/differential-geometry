@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainExports
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsLink
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionRows
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainExports
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsLink
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DecompositionRows
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.LinearGermRealization
-import DifferentialGeometry.Topology.Manifold.SupportedBallTransport
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.LinearGermRealization
+public import DifferentialGeometry.Topology.Manifold.SupportedBallTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +12,7 @@ open scoped ContDiff Manifold Matrix
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev Euc (n : ℕ) := EuclideanSpace ℝ (Fin n)
+abbrev AffineBallTransport.Euc (n : ℕ) := EuclideanSpace ℝ (Fin n)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 variable {n : ℕ}
@@ -121,7 +125,7 @@ theorem exists_compact_diffeomorph_translate_of_tube {p q : E} {ρ δ : ℝ} (h�
   linarith [hN]
 
 private def modelScaleDiffeomorph (s : ℝ) (hs : s ≠ 0) :
-    Diffeomorph 𝓘(ℝ, Euc n) 𝓘(ℝ, Euc n) (Euc n) (Euc n) ∞ where
+    Diffeomorph 𝓘(ℝ, AffineBallTransport.Euc n) 𝓘(ℝ, AffineBallTransport.Euc n) (AffineBallTransport.Euc n) (AffineBallTransport.Euc n) ∞ where
   toEquiv :=
     { toFun := fun x => s • x
       invFun := fun x => s⁻¹ • x
@@ -131,31 +135,31 @@ private def modelScaleDiffeomorph (s : ℝ) (hs : s ≠ 0) :
   contMDiff_invFun := (contDiff_const_smul s⁻¹).contMDiff
 
 omit [FiniteDimensional ℝ E] in
-private theorem modelScaleDiffeomorph_apply (s : ℝ) (hs : s ≠ 0) (x : Euc n) :
+private theorem modelScaleDiffeomorph_apply (s : ℝ) (hs : s ≠ 0) (x : AffineBallTransport.Euc n) :
     modelScaleDiffeomorph s hs x = s • x := rfl
 
 theorem exists_compact_diffeomorph_eqOn_closedBall_of_linear
-    (B : Euc n ≃L[ℝ] Euc n) (hB : 0 < (B : Euc n →L[ℝ] Euc n).det) {δ : ℝ}
+    (B : AffineBallTransport.Euc n ≃L[ℝ] AffineBallTransport.Euc n) (hB : 0 < (B : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det) {δ : ℝ}
     (hδ : 0 < δ) :
-    ∃ (σ : ℝ) (Ψ : Diffeomorph 𝓘(ℝ, Euc n) 𝓘(ℝ, Euc n) (Euc n) (Euc n) ∞),
+    ∃ (σ : ℝ) (Ψ : Diffeomorph 𝓘(ℝ, AffineBallTransport.Euc n) 𝓘(ℝ, AffineBallTransport.Euc n) (AffineBallTransport.Euc n) (AffineBallTransport.Euc n) ∞),
       0 < σ ∧
       (∀ z, ‖z‖ ≤ σ → Ψ z = B z) ∧
-      ∃ K : Set (Euc n), IsCompact K ∧ K ⊆ closedBall 0 δ ∧
+      ∃ K : Set (AffineBallTransport.Euc n), IsCompact K ∧ K ⊆ closedBall 0 δ ∧
         ∀ y ∉ K, Ψ y = y ∧ Ψ.symm y = y := by
   let M : Matrix (Fin n) (Fin n) ℝ :=
-    (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)).symm (B : Euc n →L[ℝ] Euc n)
-  have hMA : DifferentialGeometry.Analysis.matEnd M = (B : Euc n →L[ℝ] Euc n) := by
+    (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ)).symm (B : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n)
+  have hMA : DifferentialGeometry.Analysis.matEnd M = (B : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n) := by
     rw [DifferentialGeometry.Analysis.matEnd_eq_toEuclideanCLM]
     exact StarAlgEquiv.apply_symm_apply _ _
   have hMdet : 0 < M.det := by
-    have h : M.det = (B : Euc n →L[ℝ] Euc n).det :=
+    have h : M.det = (B : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det :=
       DifferentialGeometry.Analysis.det_toEuclideanCLM_symm _
     rw [h]
     exact hB
   obtain ⟨-, -, D, hDc, hDic, hD0, hDg, hDfix⟩ :=
     DifferentialGeometry.Analysis.realizesGerm_matEnd_of_det_pos M hMdet
   obtain ⟨ρ₁, hρ₁pos, hρ₁⟩ := Metric.nhds_basis_closedBall.mem_iff.mp hDg
-  have hρ₁' : ∀ z : Euc n, ‖z‖ ≤ ρ₁ → D 1 z = B z := by
+  have hρ₁' : ∀ z : AffineBallTransport.Euc n, ‖z‖ ≤ ρ₁ → D 1 z = B z := by
     intro z hz
     have := hρ₁ (mem_closedBall_zero_iff.mpr hz)
     rw [hMA] at this
@@ -164,15 +168,15 @@ theorem exists_compact_diffeomorph_eqOn_closedBall_of_linear
   have hspos : 0 < s := by rw [hsdef]; linarith
   have hsne : s ≠ 0 := ne_of_gt hspos
   have h2s : 2 * s = δ := by rw [hsdef]; ring
-  let F : ℝ → Diffeomorph 𝓘(ℝ, Euc n) 𝓘(ℝ, Euc n) (Euc n) (Euc n) ∞ := fun t =>
+  let F : ℝ → Diffeomorph 𝓘(ℝ, AffineBallTransport.Euc n) 𝓘(ℝ, AffineBallTransport.Euc n) (AffineBallTransport.Euc n) (AffineBallTransport.Euc n) ∞ := fun t =>
     (modelScaleDiffeomorph s⁻¹ (inv_ne_zero hsne)).trans
       ((D t).trans (modelScaleDiffeomorph s hsne))
   have hFapply : ∀ t y, F t y = s • D t (s⁻¹ • y) := by
     intro t y
     simp only [F, Diffeomorph.coe_trans, Function.comp_apply, modelScaleDiffeomorph_apply]
-  have hFfix : ∀ t y, y ∉ closedBall (0 : Euc n) δ → F t y = y ∧ (F t).symm y = y := by
+  have hFfix : ∀ t y, y ∉ closedBall (0 : AffineBallTransport.Euc n) δ → F t y = y ∧ (F t).symm y = y := by
     intro t y hy
-    have hy2 : y ∉ closedBall (0 : Euc n) (2 * s) := by rw [h2s]; exact hy
+    have hy2 : y ∉ closedBall (0 : AffineBallTransport.Euc n) (2 * s) := by rw [h2s]; exact hy
     have h2 : 2 * s < ‖y‖ := not_le.mp (by simpa [mem_closedBall_zero_iff] using hy2)
     have hnorm : 2 < ‖s⁻¹ • y‖ := by
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hspos)]
@@ -185,24 +189,24 @@ theorem exists_compact_diffeomorph_eqOn_closedBall_of_linear
     have hs := Diffeomorph.symm_apply_apply (F t) y
     rw [hval] at hs
     exact hs
-  have hFgerm : ∀ z : Euc n, ‖z‖ ≤ s * ρ₁ → F 1 z = B z := by
+  have hFgerm : ∀ z : AffineBallTransport.Euc n, ‖z‖ ≤ s * ρ₁ → F 1 z = B z := by
     intro z hz
     have hnorm : ‖s⁻¹ • z‖ ≤ ρ₁ := by
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hspos), inv_mul_le_iff₀ hspos]
       linarith [hz]
     rw [hFapply, hρ₁' _ hnorm, map_smul]
     rw [smul_smul, mul_inv_cancel₀ hsne, one_smul]
-  exact ⟨s * ρ₁, F 1, mul_pos hspos hρ₁pos, hFgerm, closedBall (0 : Euc n) δ,
+  exact ⟨s * ρ₁, F 1, mul_pos hspos hρ₁pos, hFgerm, closedBall (0 : AffineBallTransport.Euc n) δ,
     isCompact_closedBall _ _, subset_rfl, fun y hy => hFfix 1 y hy⟩
 
 theorem exists_compact_diffeomorph_affine_of_subset
-    (p q : Euc n) (A₀ A₁ : Euc n ≃L[ℝ] Euc n)
-    (hA : 0 < ((A₀.symm.trans A₁ : Euc n ≃L[ℝ] Euc n) : Euc n →L[ℝ] Euc n).det)
-    {V : Set (Euc n)} (hV : IsOpen V)
+    (p q : AffineBallTransport.Euc n) (A₀ A₁ : AffineBallTransport.Euc n ≃L[ℝ] AffineBallTransport.Euc n)
+    (hA : 0 < ((A₀.symm.trans A₁ : AffineBallTransport.Euc n ≃L[ℝ] AffineBallTransport.Euc n) : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det)
+    {V : Set (AffineBallTransport.Euc n)} (hV : IsOpen V)
     (hseg : ∀ t ∈ Icc (0 : ℝ) 1, p + t • (q - p) ∈ V) :
-    ∃ (ρ : ℝ) (F : Diffeomorph 𝓘(ℝ, Euc n) 𝓘(ℝ, Euc n) (Euc n) (Euc n) ∞),
+    ∃ (ρ : ℝ) (F : Diffeomorph 𝓘(ℝ, AffineBallTransport.Euc n) 𝓘(ℝ, AffineBallTransport.Euc n) (AffineBallTransport.Euc n) (AffineBallTransport.Euc n) ∞),
       0 < ρ ∧ (∀ x, ‖x‖ ≤ ρ → F (p + A₀ x) = q + A₁ x) ∧
-      ∃ K : Set (Euc n), IsCompact K ∧ K ⊆ V ∧ ∀ y ∉ K, F y = y ∧ F.symm y = y := by
+      ∃ K : Set (AffineBallTransport.Euc n), IsCompact K ∧ K ⊆ V ∧ ∀ y ∉ K, F y = y ∧ F.symm y = y := by
   have hγcont : Continuous fun t : ℝ => p + t • (q - p) := by fun_prop
   have hKV : (fun t : ℝ => p + t • (q - p)) '' Icc (0 : ℝ) 1 ⊆ V := by
     rintro y ⟨t, ht, rfl⟩
@@ -215,7 +219,7 @@ theorem exists_compact_diffeomorph_affine_of_subset
   have htube₀ : closedBall p δ ⊆ V := by simpa using htube 0 ⟨le_refl 0, zero_le_one⟩
   obtain ⟨σ, Ψ, hσpos, hΨgerm, KΨ, hKΨc, hKΨV, hKΨfix⟩ :=
     exists_compact_diffeomorph_eqOn_closedBall_of_linear (A₀.symm.trans A₁) hA hδpos
-  let Ψp : Diffeomorph 𝓘(ℝ, Euc n) 𝓘(ℝ, Euc n) (Euc n) (Euc n) ∞ :=
+  let Ψp : Diffeomorph 𝓘(ℝ, AffineBallTransport.Euc n) 𝓘(ℝ, AffineBallTransport.Euc n) (AffineBallTransport.Euc n) (AffineBallTransport.Euc n) ∞ :=
     (modelTranslateDiffeomorph (-p)).trans (Ψ.trans (modelTranslateDiffeomorph p))
   have hΨpapply : ∀ y, Ψp y = p + Ψ (y - p) := by
     intro y
@@ -224,7 +228,7 @@ theorem exists_compact_diffeomorph_affine_of_subset
     exact add_comm _ _
   have hΨpfix : ∀ y ∉ closedBall p δ, Ψp y = y ∧ Ψp.symm y = y := by
     intro y hy
-    have hy' : y - p ∉ closedBall (0 : Euc n) δ := by
+    have hy' : y - p ∉ closedBall (0 : AffineBallTransport.Euc n) δ := by
       simpa [mem_closedBall, dist_eq_norm, sub_eq_add_neg] using hy
     have hfix := hKΨfix (y - p) (fun h => hy' (hKΨV h))
     have hval : Ψp y = y := by rw [hΨpapply, hfix.1, add_sub_cancel]
@@ -232,8 +236,8 @@ theorem exists_compact_diffeomorph_affine_of_subset
     have hs := Diffeomorph.symm_apply_apply Ψp y
     rw [hval] at hs
     exact hs
-  set a : ℝ := ‖(A₀ : Euc n →L[ℝ] Euc n)‖ with ha
-  set b : ℝ := ‖(A₁ : Euc n →L[ℝ] Euc n)‖ with hb
+  set a : ℝ := ‖(A₀ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n)‖ with ha
+  set b : ℝ := ‖(A₁ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n)‖ with hb
   set m : ℝ := min σ δ with hm
   set d : ℝ := 2 * (a + b + 1) with hd
   have hmpos : 0 < m := by rw [hm]; exact lt_min hσpos hδpos
@@ -268,7 +272,7 @@ theorem exists_compact_diffeomorph_affine_of_subset
   · intro x hx
     have hxσ : ‖A₀ x‖ ≤ σ := by
       have h1 : ‖A₀ x‖ ≤ a * ‖x‖ :=
-        ContinuousLinearMap.le_opNorm (A₀ : Euc n →L[ℝ] Euc n) x
+        ContinuousLinearMap.le_opNorm (A₀ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n) x
       have h2 : a * ‖x‖ ≤ m := by
         calc a * ‖x‖ ≤ a * (m / d) := mul_le_mul_of_nonneg_left hx (norm_nonneg _)
           _ = m / d * a := by ring
@@ -276,7 +280,7 @@ theorem exists_compact_diffeomorph_affine_of_subset
       exact h1.trans (h2.trans hmleσ)
     have hxA₁ : ‖A₁ x‖ ≤ m / d * b := by
       have h1 : ‖A₁ x‖ ≤ b * ‖x‖ :=
-        ContinuousLinearMap.le_opNorm (A₁ : Euc n →L[ℝ] Euc n) x
+        ContinuousLinearMap.le_opNorm (A₁ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n) x
       calc ‖A₁ x‖ ≤ b * ‖x‖ := h1
         _ ≤ b * (m / d) := mul_le_mul_of_nonneg_left hx (norm_nonneg _)
         _ = m / d * b := by ring
@@ -301,72 +305,72 @@ theorem exists_compact_diffeomorph_affine_of_subset
     rw [hfix] at hs
     exact hs
 
-private theorem det_mul_clm (f g : Euc n →L[ℝ] Euc n) : (f * g).det = f.det * g.det := by
+private theorem det_mul_clm (f g : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n) : (f * g).det = f.det * g.det := by
   rw [ContinuousLinearMap.mul_def]
-  have hcoe : (((f.comp g : Euc n →L[ℝ] Euc n)) : Euc n →ₗ[ℝ] Euc n)
-      = ((f : Euc n →ₗ[ℝ] Euc n)).comp (g : Euc n →ₗ[ℝ] Euc n) :=
+  have hcoe : (((f.comp g : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n)) : AffineBallTransport.Euc n →ₗ[ℝ] AffineBallTransport.Euc n)
+      = ((f : AffineBallTransport.Euc n →ₗ[ℝ] AffineBallTransport.Euc n)).comp (g : AffineBallTransport.Euc n →ₗ[ℝ] AffineBallTransport.Euc n) :=
       LinearMap.ext fun x => rfl
-  change LinearMap.det ((f.comp g : Euc n →L[ℝ] Euc n) : Euc n →ₗ[ℝ] Euc n)
-      = LinearMap.det (f : Euc n →ₗ[ℝ] Euc n) * LinearMap.det (g : Euc n →ₗ[ℝ] Euc n)
+  change LinearMap.det ((f.comp g : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n) : AffineBallTransport.Euc n →ₗ[ℝ] AffineBallTransport.Euc n)
+      = LinearMap.det (f : AffineBallTransport.Euc n →ₗ[ℝ] AffineBallTransport.Euc n) * LinearMap.det (g : AffineBallTransport.Euc n →ₗ[ℝ] AffineBallTransport.Euc n)
   rw [hcoe, LinearMap.det_comp]
 
-private theorem mul_symm_self (A : Euc n ≃L[ℝ] Euc n) :
-    (A.symm : Euc n →L[ℝ] Euc n) * (A : Euc n →L[ℝ] Euc n) = 1 := by
+private theorem mul_symm_self (A : AffineBallTransport.Euc n ≃L[ℝ] AffineBallTransport.Euc n) :
+    (A.symm : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n) * (A : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n) = 1 := by
   rw [ContinuousLinearMap.ext_iff]
   intro x
   rw [mul_apply_eq_comp, ContinuousLinearEquiv.coe_coe]
   simp
 
-private theorem det_one_clm : (1 : Euc n →L[ℝ] Euc n).det = 1 := by
-  change LinearMap.det (1 : Euc n →ₗ[ℝ] Euc n) = 1
+private theorem det_one_clm : (1 : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det = 1 := by
+  change LinearMap.det (1 : AffineBallTransport.Euc n →ₗ[ℝ] AffineBallTransport.Euc n) = 1
   exact map_one _
 
-private theorem coe_symm_trans (A₀ A₁ : Euc n ≃L[ℝ] Euc n) :
-    ((A₀.symm.trans A₁ : Euc n ≃L[ℝ] Euc n) : Euc n →L[ℝ] Euc n)
-      = (A₁ : Euc n →L[ℝ] Euc n) * (A₀.symm : Euc n →L[ℝ] Euc n) := rfl
+private theorem coe_symm_trans (A₀ A₁ : AffineBallTransport.Euc n ≃L[ℝ] AffineBallTransport.Euc n) :
+    ((A₀.symm.trans A₁ : AffineBallTransport.Euc n ≃L[ℝ] AffineBallTransport.Euc n) : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n)
+      = (A₁ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n) * (A₀.symm : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n) := rfl
 
-private theorem det_pos_trans_symm (A₀ A₁ : Euc n ≃L[ℝ] Euc n)
-    (h : 0 < (A₀ : Euc n →L[ℝ] Euc n).det * (A₁ : Euc n →L[ℝ] Euc n).det) :
-    0 < ((A₀.symm.trans A₁ : Euc n ≃L[ℝ] Euc n) : Euc n →L[ℝ] Euc n).det := by
-  have hdet : (A₀.symm : Euc n →L[ℝ] Euc n).det * (A₀ : Euc n →L[ℝ] Euc n).det = 1 := by
+private theorem det_pos_trans_symm (A₀ A₁ : AffineBallTransport.Euc n ≃L[ℝ] AffineBallTransport.Euc n)
+    (h : 0 < (A₀ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det * (A₁ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det) :
+    0 < ((A₀.symm.trans A₁ : AffineBallTransport.Euc n ≃L[ℝ] AffineBallTransport.Euc n) : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det := by
+  have hdet : (A₀.symm : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det * (A₀ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det = 1 := by
     rw [← det_mul_clm, mul_symm_self, det_one_clm]
   rw [coe_symm_trans, det_mul_clm]
-  have ha : (A₀ : Euc n →L[ℝ] Euc n).det ≠ 0 := by
+  have ha : (A₀ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det ≠ 0 := by
     intro h0
     rw [h0, zero_mul] at h
     exact lt_irrefl 0 h
-  have hinv : (A₀.symm : Euc n →L[ℝ] Euc n).det = ((A₀ : Euc n →L[ℝ] Euc n).det)⁻¹ :=
+  have hinv : (A₀.symm : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det = ((A₀ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det)⁻¹ :=
     eq_inv_of_mul_eq_one_left hdet
   rw [hinv]
-  have h2 : 0 < ((A₀ : Euc n →L[ℝ] Euc n).det) ^ 2 := by
+  have h2 : 0 < ((A₀ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det) ^ 2 := by
     rw [sq]
     exact mul_self_pos.mpr ha
-  have hmain : (A₁ : Euc n →L[ℝ] Euc n).det * ((A₀ : Euc n →L[ℝ] Euc n).det)⁻¹
-      = ((A₀ : Euc n →L[ℝ] Euc n).det * (A₁ : Euc n →L[ℝ] Euc n).det)
-        / ((A₀ : Euc n →L[ℝ] Euc n).det) ^ 2 := by
+  have hmain : (A₁ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det * ((A₀ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det)⁻¹
+      = ((A₀ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det * (A₁ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det)
+        / ((A₀ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det) ^ 2 := by
     field_simp
   rw [hmain]
   exact div_pos h h2
 theorem exists_compact_diffeomorph_eqOn_closedBall_of_partialDiffeomorphs_of_subset
-    (φ₀ φ₁ : PartialDiffeomorph 𝓘(ℝ, Euc n) 𝓘(ℝ, Euc n) (Euc n) (Euc n) ∞)
-    (h₀ : closedBall (0 : Euc n) 2 ⊆ φ₀.source)
-    (h₁ : closedBall (0 : Euc n) 2 ⊆ φ₁.source)
-    {V : Set (Euc n)} (hV : IsOpen V)
-    (hV₀ : φ₀ '' closedBall (0 : Euc n) 2 ⊆ V)
-    (hV₁ : φ₁ '' closedBall (0 : Euc n) 2 ⊆ V)
+    (φ₀ φ₁ : PartialDiffeomorph 𝓘(ℝ, AffineBallTransport.Euc n) 𝓘(ℝ, AffineBallTransport.Euc n) (AffineBallTransport.Euc n) (AffineBallTransport.Euc n) ∞)
+    (h₀ : closedBall (0 : AffineBallTransport.Euc n) 2 ⊆ φ₀.source)
+    (h₁ : closedBall (0 : AffineBallTransport.Euc n) 2 ⊆ φ₁.source)
+    {V : Set (AffineBallTransport.Euc n)} (hV : IsOpen V)
+    (hV₀ : φ₀ '' closedBall (0 : AffineBallTransport.Euc n) 2 ⊆ V)
+    (hV₁ : φ₁ '' closedBall (0 : AffineBallTransport.Euc n) 2 ⊆ V)
     (hseg : ∀ t ∈ Icc (0 : ℝ) 1, (1 - t) • φ₀ 0 + t • φ₁ 0 ∈ V)
-    (hori : 0 < (fderiv ℝ (φ₀ : Euc n → Euc n) 0).det *
-      (fderiv ℝ (φ₁ : Euc n → Euc n) 0).det) :
-    ∃ F : Diffeomorph 𝓘(ℝ, Euc n) 𝓘(ℝ, Euc n) (Euc n) (Euc n) ∞,
-      (∀ x ∈ closedBall (0 : Euc n) 2, F (φ₀ x) = φ₁ x) ∧
-      ∃ K : Set (Euc n), IsCompact K ∧ K ⊆ V ∧ ∀ y ∉ K, F y = y ∧ F.symm y = y := by
+    (hori : 0 < (fderiv ℝ (φ₀ : AffineBallTransport.Euc n → AffineBallTransport.Euc n) 0).det *
+      (fderiv ℝ (φ₁ : AffineBallTransport.Euc n → AffineBallTransport.Euc n) 0).det) :
+    ∃ F : Diffeomorph 𝓘(ℝ, AffineBallTransport.Euc n) 𝓘(ℝ, AffineBallTransport.Euc n) (AffineBallTransport.Euc n) (AffineBallTransport.Euc n) ∞,
+      (∀ x ∈ closedBall (0 : AffineBallTransport.Euc n) 2, F (φ₀ x) = φ₁ x) ∧
+      ∃ K : Set (AffineBallTransport.Euc n), IsCompact K ∧ K ⊆ V ∧ ∀ y ∉ K, F y = y ∧ F.symm y = y := by
   obtain ⟨A₀, -, -, hA₀, -, -, -, -, -, -, -⟩ :=
     exists_diffeomorph_straightening_embedded_closedBall_scale_le (μ := 1) φ₀ (by norm_num)
       h₀ hV hV₀ (by norm_num)
   obtain ⟨A₁, -, -, hA₁, -, -, -, -, -, -, -⟩ :=
     exists_diffeomorph_straightening_embedded_closedBall_scale_le (μ := 1) φ₁ (by norm_num)
       h₁ hV hV₁ (by norm_num)
-  have hori' : 0 < (A₀ : Euc n →L[ℝ] Euc n).det * (A₁ : Euc n →L[ℝ] Euc n).det := by
+  have hori' : 0 < (A₀ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det * (A₁ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det := by
     rw [hA₀, hA₁]
     exact hori
   have hseg' : ∀ t ∈ Icc (0 : ℝ) 1, φ₀ 0 + t • (φ₁ 0 - φ₀ 0) ∈ V := by
@@ -391,17 +395,17 @@ theorem exists_compact_diffeomorph_eqOn_closedBall_of_partialDiffeomorphs_of_sub
     exact hδsub (mem_cthickening_of_dist_le z _ δ _ ⟨t, ht, rfl⟩ (by simpa using hz))
   have hball₁ : closedBall (φ₁ 0) δ ⊆ V := by
     simpa using htube 1 ⟨zero_le_one, le_refl 1⟩
-  by_cases hb0 : ‖(A₁ : Euc n →L[ℝ] Euc n)‖ = 0
-  · have hzero : (A₁ : Euc n →L[ℝ] Euc n) = 0 := norm_eq_zero.mp hb0
-    have hz : ∀ z : Euc n, A₁ z = 0 := fun z => by
-      have hc := congrArg (fun f : Euc n →L[ℝ] Euc n => f z) hzero
+  by_cases hb0 : ‖(A₁ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n)‖ = 0
+  · have hzero : (A₁ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n) = 0 := norm_eq_zero.mp hb0
+    have hz : ∀ z : AffineBallTransport.Euc n, A₁ z = 0 := fun z => by
+      have hc := congrArg (fun f : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n => f z) hzero
       simpa using hc
-    have hsub : ∀ x y : Euc n, x = y := fun x y => A₁.injective (by rw [hz x, hz y])
-    exact ⟨Diffeomorph.refl 𝓘(ℝ, Euc n) (Euc n) ∞, fun x _ => hsub (φ₀ x) (φ₁ x),
+    have hsub : ∀ x y : AffineBallTransport.Euc n, x = y := fun x y => A₁.injective (by rw [hz x, hz y])
+    exact ⟨Diffeomorph.refl 𝓘(ℝ, AffineBallTransport.Euc n) (AffineBallTransport.Euc n) ∞, fun x _ => hsub (φ₀ x) (φ₁ x),
       ∅, isCompact_empty, empty_subset _, fun y _ => ⟨rfl, rfl⟩⟩
-  have hbpos : 0 < ‖(A₁ : Euc n →L[ℝ] Euc n)‖ :=
+  have hbpos : 0 < ‖(A₁ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n)‖ :=
     lt_of_le_of_ne (norm_nonneg _) (Ne.symm hb0)
-  set b : ℝ := ‖(A₁ : Euc n →L[ℝ] Euc n)‖ with hb
+  set b : ℝ := ‖(A₁ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n)‖ with hb
   set μ : ℝ := min (ρ_L / 2) (δ / (2 * (b + 1))) with hμ
   have hμpos : 0 < μ := by
     rw [hμ]
@@ -425,11 +429,11 @@ theorem exists_compact_diffeomorph_eqOn_closedBall_of_partialDiffeomorphs_of_sub
     hK₁V, hK₁fix⟩ :=
     exists_diffeomorph_straightening_embedded_closedBall_scale_le (μ := μ) φ₁
       (by norm_num) h₁ hV hV₁ hμpos
-  have hA₀eq : (A₀' : Euc n → Euc n) = (A₀ : Euc n → Euc n) := by
+  have hA₀eq : (A₀' : AffineBallTransport.Euc n → AffineBallTransport.Euc n) = (A₀ : AffineBallTransport.Euc n → AffineBallTransport.Euc n) := by
     rw [← ContinuousLinearEquiv.coe_coe, ← ContinuousLinearEquiv.coe_coe, hA₀', hA₀]
-  have hA₁eq : (A₁' : Euc n → Euc n) = (A₁ : Euc n → Euc n) := by
+  have hA₁eq : (A₁' : AffineBallTransport.Euc n → AffineBallTransport.Euc n) = (A₁ : AffineBallTransport.Euc n → AffineBallTransport.Euc n) := by
     rw [← ContinuousLinearEquiv.coe_coe, ← ContinuousLinearEquiv.coe_coe, hA₁', hA₁]
-  have hF₀' : ∀ x ∈ closedBall (0 : Euc n) 2,
+  have hF₀' : ∀ x ∈ closedBall (0 : AffineBallTransport.Euc n) 2,
       F₀ (φ₀ x) = ε₀ • A₀ x + φ₀ 0 := by
     intro x hx
     have h := hF₀ x hx
@@ -453,7 +457,7 @@ theorem exists_compact_diffeomorph_eqOn_closedBall_of_partialDiffeomorphs_of_sub
   obtain ⟨Θ, hΘexact, hΘfix⟩ :=
     DifferentialGeometry.Analysis.exists_compact_diffeomorph_scale_at (φ₁ 0)
       (r := 2 * ε₁ * b) (R := δ) (c := c) hrpos hcpos hrδ hcrδ
-  have hF₁'' : ∀ x ∈ closedBall (0 : Euc n) 2,
+  have hF₁'' : ∀ x ∈ closedBall (0 : AffineBallTransport.Euc n) 2,
       (F₁.trans Θ) (φ₁ x) = ε₀ • A₁ x + φ₁ 0 := by
     intro x hx
     have hx2 : ‖x‖ ≤ 2 := by simpa using hx
@@ -463,7 +467,7 @@ theorem exists_compact_diffeomorph_eqOn_closedBall_of_partialDiffeomorphs_of_sub
       rw [hsub, norm_smul, Real.norm_eq_abs, abs_of_pos hε₁]
       have hop : ‖A₁' x‖ ≤ b * ‖x‖ := by
         rw [hA₁eq]
-        exact ContinuousLinearMap.le_opNorm (A₁ : Euc n →L[ℝ] Euc n) x
+        exact ContinuousLinearMap.le_opNorm (A₁ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n) x
       have : ε₁ * ‖A₁' x‖ ≤ ε₁ * (b * ‖x‖) :=
         mul_le_mul_of_nonneg_left hop hε₁.le
       nlinarith

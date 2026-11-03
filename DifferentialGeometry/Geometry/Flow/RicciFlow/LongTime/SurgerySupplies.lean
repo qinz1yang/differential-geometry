@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Families.SlabScalarLowerBarrier
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Calculus.ProductDecay
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
+public import DifferentialGeometry.Analysis.Calculus.ProductDecay
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

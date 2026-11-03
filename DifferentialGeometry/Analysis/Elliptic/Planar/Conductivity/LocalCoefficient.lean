@@ -1,5 +1,10 @@
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import DifferentialGeometry.Analysis.Elliptic.Coefficients
+module
+
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import DifferentialGeometry.Analysis.Elliptic.Coefficients
+public import Mathlib.Analysis.Matrix.MeasurableSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+module
+
+public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+public import Mathlib.RingTheory.Finiteness.Prod
+
+@[expose] public section
 
 set_option autoImplicit false
 

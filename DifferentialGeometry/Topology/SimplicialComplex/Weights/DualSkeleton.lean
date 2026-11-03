@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Stellar.HyperplaneRestriction
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.HyperplaneRestriction
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

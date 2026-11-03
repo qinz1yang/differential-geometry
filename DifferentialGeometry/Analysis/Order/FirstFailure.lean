@@ -1,5 +1,9 @@
-import Mathlib.Order.ConditionallyCompleteLattice.Basic
-import Mathlib.Order.Interval.Set.Defs
+module
+
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import Mathlib.Order.Interval.Set.Defs
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis
 

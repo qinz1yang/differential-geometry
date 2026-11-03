@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalSeamRotation
-import DifferentialGeometry.Topology.PiecewiseLinear.MeridianBigonArc
-import DifferentialGeometry.Topology.PiecewiseLinear.MeridianBigonLift
-import DifferentialGeometry.Topology.PiecewiseLinear.MeridianLocalHeightSides
-import DifferentialGeometry.Topology.PiecewiseLinear.MeridianReturningDisk
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalSeamRotation
+public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianBigonArc
+public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianBigonLift
+public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianLocalHeightSides
+public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianReturningDisk
+
+@[expose] public section
 
 open Set Topology
 

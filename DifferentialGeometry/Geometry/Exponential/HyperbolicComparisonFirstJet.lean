@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Exponential.HyperbolicComparison
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
+module
+
+public import DifferentialGeometry.Geometry.Exponential.HyperbolicComparison
+public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.IntrinsicDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

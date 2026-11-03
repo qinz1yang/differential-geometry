@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreDefinition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallCurvatureNormalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreSelection
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreDefinition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallCurvatureNormalization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 

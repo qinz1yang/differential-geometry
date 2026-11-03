@@ -1,14 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorH1Compl
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorSmoothScalarPreH1
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted.H1
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.GreenWithBoundary
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.GradientLaplacian.Green
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import DifferentialGeometry.Geometry.Connection.Realization.Basic
-import DifferentialGeometry.Geometry.Curvature.Riemann.Ricci
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted.H1
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.GreenWithBoundary
+public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 
@@ -40,165 +36,165 @@ private local instance : BorelSpace (EuclideanSpace ℝ (Fin n)) := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev InteriorSupport.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
 variable [T2Space M] [CompactSpace M]
 
 private theorem boundaryFaceSum_smoothSmul_grad_eq_zero_of_h_interior_support
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (InteriorSupport.I_half n) M)
     {f h : M → ℝ}
-    (hf : ContMDiff (I_half n) 𝓘(ℝ, ℝ) ∞ f)
-    (hh : ContMDiff (I_half n) 𝓘(ℝ, ℝ) ∞ h)
-    (hh_int : tsupport h ⊆ (I_half n).interior M) :
-    boundaryFaceSum (I := I_half n) g
-        (smoothSmul (I := I_half n) f hf
-          (gradGWithBoundarySection (I := I_half n) g hh hh_int)) = 0 := by
+    (hf : ContMDiff (InteriorSupport.I_half n) 𝓘(ℝ, ℝ) ∞ f)
+    (hh : ContMDiff (InteriorSupport.I_half n) 𝓘(ℝ, ℝ) ∞ h)
+    (hh_int : tsupport h ⊆ (InteriorSupport.I_half n).interior M) :
+    boundaryFaceSum (I := InteriorSupport.I_half n) g
+        (smoothSmul (I := InteriorSupport.I_half n) f hf
+          (gradGWithBoundarySection (I := InteriorSupport.I_half n) g hh hh_int)) = 0 := by
   classical
-  set X : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯ :=
-    gradGWithBoundarySection (I := I_half n) g hh hh_int with hX_def
-  set Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯ :=
-    smoothSmul (I := I_half n) f hf X with hY_def
+  set X : Cₛ^∞⟮InteriorSupport.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (InteriorSupport.I_half n) : M → Type _)⟯ :=
+    gradGWithBoundarySection (I := InteriorSupport.I_half n) g hh hh_int with hX_def
+  set Y : Cₛ^∞⟮InteriorSupport.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (InteriorSupport.I_half n) : M → Type _)⟯ :=
+    smoothSmul (I := InteriorSupport.I_half n) f hf X with hY_def
   have hY_cs : HasCompactSupport Y := HasCompactSupport.of_compactSpace _
-  have hX_int : tsupport (X : ∀ x, TangentSpace (I_half n) x) ⊆
-      (I_half n).interior M :=
+  have hX_int : tsupport (X : ∀ x, TangentSpace (InteriorSupport.I_half n) x) ⊆
+      (InteriorSupport.I_half n).interior M :=
     tsupport_grad_g_with_boundary_section_subset_interior
-      (I := I_half n) g hh hh_int
-  have hY_int : tsupport (Y : ∀ x, TangentSpace (I_half n) x) ⊆
-      (I_half n).interior M :=
-    tsupport_smoothSmul_subset_interior (I := I_half n) hf X hX_int
+      (I := InteriorSupport.I_half n) g hh hh_int
+  have hY_int : tsupport (Y : ∀ x, TangentSpace (InteriorSupport.I_half n) x) ⊆
+      (InteriorSupport.I_half n).interior M :=
+    tsupport_smoothSmul_subset_interior (I := InteriorSupport.I_half n) hf X hX_int
   have h_div_Y_zero :
-      ∫ x, divergenceGWithBoundary (I := I_half n) g Y x
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) = 0 :=
+      ∫ x, divergenceGWithBoundary (I := InteriorSupport.I_half n) g Y x
+          ∂(riemannianVolumeMeasure (I := InteriorSupport.I_half n) (M := M) g) = 0 :=
     integral_divergence_with_boundary_eq_zero_of_hasCompactSupport_of_interior_support
-      (I := I_half n) g Y hY_cs hY_int
+      (I := InteriorSupport.I_half n) g Y hY_cs hY_int
   have h_stokes :=
-    integral_divergence_with_boundary_eq_boundaryFaceSum (I := I_half n) g Y
+    integral_divergence_with_boundary_eq_boundaryFaceSum (I := InteriorSupport.I_half n) g Y
   rw [h_div_Y_zero] at h_stokes
   exact h_stokes.symm
 
 omit [CompactSpace M] in
 lemma UnrestrictedSmoothScalar.oneSubLap_continuous_of_interior_support
-    {g : SmoothRiemannianMetric (I_half n) M} (u : UnrestrictedSmoothScalar g)
-    (hu_int : tsupport u.toFun ⊆ (I_half n).interior M) :
+    {g : SmoothRiemannianMetric (InteriorSupport.I_half n) M} (u : UnrestrictedSmoothScalar g)
+    (hu_int : tsupport u.toFun ⊆ (InteriorSupport.I_half n).interior M) :
     Continuous (fun x : M =>
-      u.toFun x - ΔGWithBoundary (I := I_half n) g u.smooth hu_int x) :=
+      u.toFun x - ΔGWithBoundary (I := InteriorSupport.I_half n) g u.smooth hu_int x) :=
   u.smooth.continuous.sub
-    (Δ_g_with_boundary_continuous (I := I_half n) g u.smooth hu_int)
+    (Δ_g_with_boundary_continuous (I := InteriorSupport.I_half n) g u.smooth hu_int)
 
 lemma UnrestrictedSmoothScalar.oneSubLap_memLp_of_interior_support
-    {g : SmoothRiemannianMetric (I_half n) M} (u : UnrestrictedSmoothScalar g)
-    (hu_int : tsupport u.toFun ⊆ (I_half n).interior M) :
+    {g : SmoothRiemannianMetric (InteriorSupport.I_half n) M} (u : UnrestrictedSmoothScalar g)
+    (hu_int : tsupport u.toFun ⊆ (InteriorSupport.I_half n).interior M) :
     MemLp (fun x : M =>
-        u.toFun x - ΔGWithBoundary (I := I_half n) g u.smooth hu_int x)
-      2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) := by
+        u.toFun x - ΔGWithBoundary (I := InteriorSupport.I_half n) g u.smooth hu_int x)
+      2 (riemannianVolumeMeasure (I := InteriorSupport.I_half n) (M := M) g) := by
   have : IsFiniteMeasureOnCompacts
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
-    riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I_half n) (M := M) g
+      (riemannianVolumeMeasure (I := InteriorSupport.I_half n) (M := M) g) :=
+    riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := InteriorSupport.I_half n) (M := M) g
   exact (u.oneSubLap_continuous_of_interior_support hu_int).memLp_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
 
 noncomputable def UnrestrictedSmoothScalar.oneSubLapInteriorSupportLp
-    {g : SmoothRiemannianMetric (I_half n) M} (u : UnrestrictedSmoothScalar g)
-    (hu_int : tsupport u.toFun ⊆ (I_half n).interior M) :
-    Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
+    {g : SmoothRiemannianMetric (InteriorSupport.I_half n) M} (u : UnrestrictedSmoothScalar g)
+    (hu_int : tsupport u.toFun ⊆ (InteriorSupport.I_half n).interior M) :
+    Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorSupport.I_half n) (M := M) g) :=
   (u.oneSubLap_memLp_of_interior_support hu_int).toLp _
 
 theorem unrestrictedSmoothScalarH1Inner_eq_integral_oneSubLap_mul_of_interior_support
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (InteriorSupport.I_half n) M}
     (u v : UnrestrictedSmoothScalar g)
-    (hu_int : tsupport u.toFun ⊆ (I_half n).interior M) :
+    (hu_int : tsupport u.toFun ⊆ (InteriorSupport.I_half n).interior M) :
     unrestrictedSmoothScalarH1Inner u v =
       ∫ x, (u.toFun x -
-              ΔGWithBoundary (I := I_half n) g u.smooth hu_int x) *
+              ΔGWithBoundary (I := InteriorSupport.I_half n) g u.smooth hu_int x) *
             v.toFun x
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) := by
+        ∂(riemannianVolumeMeasure (I := InteriorSupport.I_half n) (M := M) g) := by
   classical
-  have : IsFiniteMeasure (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I_half n) (M := M) g
-  have h_green : ∫ x, g.inner x (gradFun (I := I_half n) g v.toFun x)
-            (gradFun (I := I_half n) g u.toFun x)
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) +
+  have : IsFiniteMeasure (riemannianVolumeMeasure (I := InteriorSupport.I_half n) (M := M) g) :=
+    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := InteriorSupport.I_half n) (M := M) g
+  have h_green : ∫ x, g.inner x (gradFun (I := InteriorSupport.I_half n) g v.toFun x)
+            (gradFun (I := InteriorSupport.I_half n) g u.toFun x)
+          ∂(riemannianVolumeMeasure (I := InteriorSupport.I_half n) (M := M) g) +
         ∫ x, v.toFun x *
-            ΔGWithBoundary (I := I_half n) g u.smooth hu_int x
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) =
-      boundaryFaceSum (I := I_half n) g
-        (smoothSmul (I := I_half n) v.toFun v.smooth
-          (gradGWithBoundarySection (I := I_half n) g u.smooth hu_int)) :=
-    green_first_with_boundary (I := I_half n) g v.smooth u.smooth hu_int
-  have h_face : boundaryFaceSum (I := I_half n) g
-        (smoothSmul (I := I_half n) v.toFun v.smooth
-          (gradGWithBoundarySection (I := I_half n) g u.smooth hu_int)) = 0 :=
+            ΔGWithBoundary (I := InteriorSupport.I_half n) g u.smooth hu_int x
+          ∂(riemannianVolumeMeasure (I := InteriorSupport.I_half n) (M := M) g) =
+      boundaryFaceSum (I := InteriorSupport.I_half n) g
+        (smoothSmul (I := InteriorSupport.I_half n) v.toFun v.smooth
+          (gradGWithBoundarySection (I := InteriorSupport.I_half n) g u.smooth hu_int)) :=
+    green_first_with_boundary (I := InteriorSupport.I_half n) g v.smooth u.smooth hu_int
+  have h_face : boundaryFaceSum (I := InteriorSupport.I_half n) g
+        (smoothSmul (I := InteriorSupport.I_half n) v.toFun v.smooth
+          (gradGWithBoundarySection (I := InteriorSupport.I_half n) g u.smooth hu_int)) = 0 :=
     boundaryFaceSum_smoothSmul_grad_eq_zero_of_h_interior_support
       (g := g) v.smooth u.smooth hu_int
   rw [h_face] at h_green
   have h_symm : ∀ x : M,
-      g.inner x (gradFun (I := I_half n) g v.toFun x)
-        (gradFun (I := I_half n) g u.toFun x) =
-        g.inner x (gradFun (I := I_half n) g u.toFun x)
-          (gradFun (I := I_half n) g v.toFun x) := by
+      g.inner x (gradFun (I := InteriorSupport.I_half n) g v.toFun x)
+        (gradFun (I := InteriorSupport.I_half n) g u.toFun x) =
+        g.inner x (gradFun (I := InteriorSupport.I_half n) g u.toFun x)
+          (gradFun (I := InteriorSupport.I_half n) g v.toFun x) := by
     intro x; exact g.symm x _ _
   have h_int_symm :
-      ∫ x, g.inner x (gradFun (I := I_half n) g v.toFun x)
-            (gradFun (I := I_half n) g u.toFun x)
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) =
-        ∫ x, g.inner x (gradFun (I := I_half n) g u.toFun x)
-              (gradFun (I := I_half n) g v.toFun x)
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
+      ∫ x, g.inner x (gradFun (I := InteriorSupport.I_half n) g v.toFun x)
+            (gradFun (I := InteriorSupport.I_half n) g u.toFun x)
+          ∂(riemannianVolumeMeasure (I := InteriorSupport.I_half n) (M := M) g) =
+        ∫ x, g.inner x (gradFun (I := InteriorSupport.I_half n) g u.toFun x)
+              (gradFun (I := InteriorSupport.I_half n) g v.toFun x)
+          ∂(riemannianVolumeMeasure (I := InteriorSupport.I_half n) (M := M) g) :=
     integral_congr_ae (Filter.Eventually.of_forall h_symm)
   rw [h_int_symm] at h_green
   have h_grad_eq :
-      ∫ x, g.inner x (gradFun (I := I_half n) g u.toFun x)
-            (gradFun (I := I_half n) g v.toFun x)
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) =
+      ∫ x, g.inner x (gradFun (I := InteriorSupport.I_half n) g u.toFun x)
+            (gradFun (I := InteriorSupport.I_half n) g v.toFun x)
+          ∂(riemannianVolumeMeasure (I := InteriorSupport.I_half n) (M := M) g) =
         -∫ x, v.toFun x *
-              ΔGWithBoundary (I := I_half n) g u.smooth hu_int x
-            ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) := by
+              ΔGWithBoundary (I := InteriorSupport.I_half n) g u.smooth hu_int x
+            ∂(riemannianVolumeMeasure (I := InteriorSupport.I_half n) (M := M) g) := by
     linarith
   unfold unrestrictedSmoothScalarH1Inner
   have hΔu_cont : Continuous
-      (ΔGWithBoundary (I := I_half n) g u.smooth hu_int) :=
-    Δ_g_with_boundary_continuous (I := I_half n) g u.smooth hu_int
+      (ΔGWithBoundary (I := InteriorSupport.I_half n) g u.smooth hu_int) :=
+    Δ_g_with_boundary_continuous (I := InteriorSupport.I_half n) g u.smooth hu_int
   have hu_cont : Continuous u.toFun := u.smooth.continuous
   have hv_cont : Continuous v.toFun := v.smooth.continuous
   have h_uv_int : Integrable (fun x : M => u.toFun x * v.toFun x)
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
+      (riemannianVolumeMeasure (I := InteriorSupport.I_half n) (M := M) g) :=
     (hu_cont.mul hv_cont).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   have h_vΔu_int : Integrable
       (fun x : M => v.toFun x *
-        ΔGWithBoundary (I := I_half n) g u.smooth hu_int x)
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
+        ΔGWithBoundary (I := InteriorSupport.I_half n) g u.smooth hu_int x)
+      (riemannianVolumeMeasure (I := InteriorSupport.I_half n) (M := M) g) :=
     (hv_cont.mul hΔu_cont).integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   have hpt : ∀ x : M,
       (u.toFun x -
-          ΔGWithBoundary (I := I_half n) g u.smooth hu_int x) *
+          ΔGWithBoundary (I := InteriorSupport.I_half n) g u.smooth hu_int x) *
           v.toFun x =
         u.toFun x * v.toFun x -
           v.toFun x *
-            ΔGWithBoundary (I := I_half n) g u.smooth hu_int x := by
+            ΔGWithBoundary (I := InteriorSupport.I_half n) g u.smooth hu_int x := by
     intro x; ring
   rw [show (fun x : M =>
         (u.toFun x -
-          ΔGWithBoundary (I := I_half n) g u.smooth hu_int x) *
+          ΔGWithBoundary (I := InteriorSupport.I_half n) g u.smooth hu_int x) *
           v.toFun x) =
       (fun x : M =>
           u.toFun x * v.toFun x -
             v.toFun x *
-              ΔGWithBoundary (I := I_half n) g u.smooth hu_int x)
+              ΔGWithBoundary (I := InteriorSupport.I_half n) g u.smooth hu_int x)
       from funext hpt]
   rw [integral_sub h_uv_int h_vΔu_int]
   rw [h_grad_eq]
   ring
 
 theorem unrestrictedSmoothScalarH1Inner_eq_lpInner_oneSubLap_of_interior_support
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (InteriorSupport.I_half n) M}
     (u v : UnrestrictedSmoothScalar g)
-    (hu_int : tsupport u.toFun ⊆ (I_half n).interior M) :
+    (hu_int : tsupport u.toFun ⊆ (InteriorSupport.I_half n).interior M) :
     unrestrictedSmoothScalarH1Inner u v =
       ⟪u.oneSubLapInteriorSupportLp hu_int, smoothToLpUnrestricted g v⟫_ℝ := by
   rw [unrestrictedSmoothScalarH1Inner_eq_integral_oneSubLap_mul_of_interior_support
@@ -206,34 +202,34 @@ theorem unrestrictedSmoothScalarH1Inner_eq_lpInner_oneSubLap_of_interior_support
   rw [MeasureTheory.L2.inner_def (𝕜 := ℝ)]
   have hae_lhs :
       (u.oneSubLapInteriorSupportLp hu_int :
-        Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g)) =ᵐ[
-        riemannianVolumeMeasure (I := I_half n) (M := M) g]
+        Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorSupport.I_half n) (M := M) g)) =ᵐ[
+        riemannianVolumeMeasure (I := InteriorSupport.I_half n) (M := M) g]
         (fun x : M =>
           u.toFun x -
-            ΔGWithBoundary (I := I_half n) g u.smooth hu_int x) :=
+            ΔGWithBoundary (I := InteriorSupport.I_half n) g u.smooth hu_int x) :=
     MemLp.coeFn_toLp (u.oneSubLap_memLp_of_interior_support hu_int)
   have hae_rhs : (smoothToLpUnrestricted g v :
-        Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g)) =ᵐ[
-        riemannianVolumeMeasure (I := I_half n) (M := M) g]
+        Lp ℝ 2 (riemannianVolumeMeasure (I := InteriorSupport.I_half n) (M := M) g)) =ᵐ[
+        riemannianVolumeMeasure (I := InteriorSupport.I_half n) (M := M) g]
         v.toFun :=
     MemLp.coeFn_toLp v.memLp_two
   refine integral_congr_ae ?_
   filter_upwards [hae_lhs, hae_rhs] with x hl hr
   rw [hl, hr]
   show (u.toFun x -
-        ΔGWithBoundary (I := I_half n) g u.smooth hu_int x) * v.toFun x = _
+        ΔGWithBoundary (I := InteriorSupport.I_half n) g u.smooth hu_int x) * v.toFun x = _
   rw [show @inner ℝ _ _
         (u.toFun x -
-            ΔGWithBoundary (I := I_half n) g u.smooth hu_int x)
+            ΔGWithBoundary (I := InteriorSupport.I_half n) g u.smooth hu_int x)
         (v.toFun x) =
       v.toFun x *
         (u.toFun x -
-            ΔGWithBoundary (I := I_half n) g u.smooth hu_int x)
+            ΔGWithBoundary (I := InteriorSupport.I_half n) g u.smooth hu_int x)
       from RCLike.inner_apply _ _]
   ring
 
 lemma inner_smoothToUnrestrictedH1Compl_smoothToUnrestrictedH1Compl
-    {g : SmoothRiemannianMetric (I_half n) M} (u v : UnrestrictedSmoothScalar g) :
+    {g : SmoothRiemannianMetric (InteriorSupport.I_half n) M} (u v : UnrestrictedSmoothScalar g) :
     ⟪smoothToUnrestrictedH1Compl g u, smoothToUnrestrictedH1Compl g v⟫_ℝ =
       unrestrictedSmoothScalarH1Inner u v := by
   unfold smoothToUnrestrictedH1Compl
@@ -244,7 +240,7 @@ lemma inner_smoothToUnrestrictedH1Compl_smoothToUnrestrictedH1Compl
   rfl
 
 lemma unrestrictedH1ComplBilin_smoothToUnrestrictedH1Compl_smoothToUnrestrictedH1Compl
-    {g : SmoothRiemannianMetric (I_half n) M} (u v : UnrestrictedSmoothScalar g) :
+    {g : SmoothRiemannianMetric (InteriorSupport.I_half n) M} (u v : UnrestrictedSmoothScalar g) :
     unrestrictedH1ComplBilin g
         (smoothToUnrestrictedH1Compl g u)
         (smoothToUnrestrictedH1Compl g v) =
@@ -253,9 +249,9 @@ lemma unrestrictedH1ComplBilin_smoothToUnrestrictedH1Compl_smoothToUnrestrictedH
   exact inner_smoothToUnrestrictedH1Compl_smoothToUnrestrictedH1Compl u v
 
 theorem unrestrictedSmoothScalar_bilin_eq_lpFunctional_smooth_of_interior_support
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (InteriorSupport.I_half n) M}
     (u v : UnrestrictedSmoothScalar g)
-    (hu_int : tsupport u.toFun ⊆ (I_half n).interior M) :
+    (hu_int : tsupport u.toFun ⊆ (InteriorSupport.I_half n).interior M) :
     unrestrictedH1ComplBilin g
         (smoothToUnrestrictedH1Compl g u)
         (smoothToUnrestrictedH1Compl g v) =
@@ -269,7 +265,7 @@ theorem unrestrictedSmoothScalar_bilin_eq_lpFunctional_smooth_of_interior_suppor
   exact real_inner_comm _ _
 
 theorem denseRange_smoothToUnrestrictedH1Compl
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (InteriorSupport.I_half n) M) :
     DenseRange (smoothToUnrestrictedH1Compl g) := by
   unfold smoothToUnrestrictedH1Compl
   rw [show (UniformSpace.Completion.toComplL :
@@ -280,9 +276,9 @@ theorem denseRange_smoothToUnrestrictedH1Compl
   exact UniformSpace.Completion.denseRange_coe
 
 theorem smoothToUnrestrictedH1Compl_bilin_eq_lpFunctional_of_interior_support
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (InteriorSupport.I_half n) M}
     (u : UnrestrictedSmoothScalar g)
-    (hu_int : tsupport u.toFun ⊆ (I_half n).interior M)
+    (hu_int : tsupport u.toFun ⊆ (InteriorSupport.I_half n).interior M)
     (w : UnrestrictedH1Compl g) :
     unrestrictedH1ComplBilin g (smoothToUnrestrictedH1Compl g u) w =
       lpFunctionalCLMUnrestricted g (u.oneSubLapInteriorSupportLp hu_int) w := by
@@ -306,9 +302,9 @@ theorem smoothToUnrestrictedH1Compl_bilin_eq_lpFunctional_of_interior_support
       hLR_smooth) w
 
 theorem smoothToUnrestrictedH1Compl_eq_unrestrictedNeumannResolvent_of_interior_support
-    {g : SmoothRiemannianMetric (I_half n) M}
+    {g : SmoothRiemannianMetric (InteriorSupport.I_half n) M}
     (u : UnrestrictedSmoothScalar g)
-    (hu_int : tsupport u.toFun ⊆ (I_half n).interior M) :
+    (hu_int : tsupport u.toFun ⊆ (InteriorSupport.I_half n).interior M) :
     smoothToUnrestrictedH1Compl g u =
       unrestrictedNeumannResolvent g (u.oneSubLapInteriorSupportLp hu_int) := by
   apply ext_inner_right ℝ

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Regularity
-import DifferentialGeometry.Analysis.Schauder.Holder.Basic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Regularity
+public import DifferentialGeometry.Analysis.Schauder.Holder.Basic
+
+@[expose] public section
 
 noncomputable section
 

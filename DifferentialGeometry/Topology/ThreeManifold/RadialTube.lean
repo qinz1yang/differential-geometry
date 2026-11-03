@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
-import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
+public import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -22,7 +26,7 @@ local notation "PI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 private local instance tubeBounds : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 private local instance sphereDimension : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
-private def tubeProjection : ℝ → Interval := projIcc (-2) 2 (by norm_num)
+def tubeProjection : ℝ → Interval := projIcc (-2) 2 (by norm_num)
 
 private theorem tubeProjection_val_eventually {t : ℝ} (ht : t ∈ Ioo (-2 : ℝ) 2) :
     (Subtype.val : Interval → ℝ) ∘ tubeProjection =ᶠ[𝓝 t] id := by

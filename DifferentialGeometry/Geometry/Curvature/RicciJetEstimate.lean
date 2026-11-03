@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.RicciFromJets
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff BigOperators

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.FunctionalAnalysis.Parametrix.Basic
-import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGram
+module
+
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.Parametrix.Basic
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InverseGram
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

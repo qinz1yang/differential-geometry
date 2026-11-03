@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.ConnectionDifference
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
-import DifferentialGeometry.Geometry.Metric.Tensor.TraceDerivativeBounds
+module
+
+public import DifferentialGeometry.Geometry.Curvature.ConnectionDifference
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +19,7 @@ open scoped Manifold ContDiff BigOperators
 namespace DifferentialGeometry.Geometry.Curvature
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance ConnectionDifferenceBounds.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private theorem jet_add_le (U : Opens E) (G : SmoothRiemannianMetric 𝓘(ℝ, E) U)
     {r : ℕ} (T V : Tensor0SField (I := 𝓘(ℝ, E)) (M := U) ∞ r) (j : ℕ) (x : U) :

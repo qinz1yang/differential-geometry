@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Topology.Order.Basic
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Topology.Order.Basic
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.PiecewiseLinear.OneHandleAlignment
-import DifferentialGeometry.Topology.PiecewiseLinear.SmoothDiskPairCollar
+module
+
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.PiecewiseLinear.OneHandleAlignment
+public import DifferentialGeometry.Topology.PiecewiseLinear.SmoothDiskPairCollar
+
+@[expose] public section
 
 open Set Topology Manifold
 open scoped Manifold ContDiff

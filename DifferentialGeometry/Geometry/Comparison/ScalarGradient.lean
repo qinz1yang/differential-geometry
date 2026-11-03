@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.ScalarGradient
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.ScalarGradient
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+
+@[expose] public section
 
 set_option autoImplicit false
 

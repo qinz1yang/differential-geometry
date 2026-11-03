@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
-import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+public import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
+
+@[expose] public section
 
 set_option autoImplicit false
 

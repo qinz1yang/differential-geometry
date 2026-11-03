@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import DifferentialGeometry.Analysis.Estimates.GaussianSeries
+module
+
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import DifferentialGeometry.Analysis.Estimates.GaussianSeries
+
+@[expose] public section
 
 section
 

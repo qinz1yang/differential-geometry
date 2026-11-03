@@ -1,10 +1,13 @@
-import Mathlib.Topology.UniformSpace.Completion
-import Mathlib.Topology.Algebra.GroupCompletion
-import Mathlib.Analysis.Normed.Group.Completion
-import Mathlib.Analysis.Normed.Module.Completion
-import Mathlib.Analysis.InnerProductSpace.Completion
-import DifferentialGeometry.Analysis.Integration.L2.Hilbert.Defs
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
+module
+
+public import Mathlib.Topology.UniformSpace.Completion
+public import Mathlib.Topology.Algebra.GroupCompletion
+public import Mathlib.Analysis.Normed.Group.Completion
+public import Mathlib.Analysis.Normed.Module.Completion
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise tensorInnerPointwise_eq_zero_iff
   tensorInnerPointwise_nonneg)

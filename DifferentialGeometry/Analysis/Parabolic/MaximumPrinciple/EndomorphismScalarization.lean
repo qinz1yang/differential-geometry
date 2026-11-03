@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
-import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundleInner
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
+public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundleInner
+
+@[expose] public section
 
 set_option autoImplicit false
 

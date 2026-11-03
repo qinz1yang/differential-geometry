@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Tangent
+module
+
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Tangent
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
-import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

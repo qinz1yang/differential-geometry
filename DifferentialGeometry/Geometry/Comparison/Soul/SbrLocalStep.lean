@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleCompactness
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrDirectional
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleCompactness
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrDirectional
+
+@[expose] public section
 
 set_option autoImplicit false
 

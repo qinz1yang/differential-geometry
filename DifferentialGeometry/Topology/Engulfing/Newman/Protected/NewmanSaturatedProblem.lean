@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanLocalSaturation
-import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotientData
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanLocalSaturation
+public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanQuotientData
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

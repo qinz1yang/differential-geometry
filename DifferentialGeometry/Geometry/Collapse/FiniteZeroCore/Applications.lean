@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CurvatureScale
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulNormalFlowMap
-import DifferentialGeometry.Geometry.Collapse.RescaledLimits.PointedLimit
-import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectionalCarrier
-import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CurvatureScale
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulNormalFlowMap
+public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.PointedLimit
+public import DifferentialGeometry.Topology.LocalHomeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 

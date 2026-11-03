@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
+
+@[expose] public section
 
 noncomputable section
 

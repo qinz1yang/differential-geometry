@@ -1,12 +1,16 @@
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Analysis.Matrix.Order
-import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.MeasureTheory.Constructions.HaarToSphere
-import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
-import Mathlib.Topology.MetricSpace.HolderNorm
-import DifferentialGeometry.Analysis.Integration.Gaussian.PositiveDefinite
-import DifferentialGeometry.Analysis.Matrix.PositiveDefinite
+module
+
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.Matrix.Order
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.MeasureTheory.Constructions.HaarToSphere
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Continuous
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import DifferentialGeometry.Analysis.Integration.Gaussian.PositiveDefinite
+public import DifferentialGeometry.Analysis.Matrix.PositiveDefinite
+
+@[expose] public section
 
 noncomputable section
 
@@ -21,7 +25,7 @@ namespace Euclidean
 section PositiveDefinite
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
-private abbrev matrixCLM (A : Matrix n n ℝ) :
+abbrev matrixCLM (A : Matrix n n ℝ) :
     EuclideanSpace ℝ n →L[ℝ] EuclideanSpace ℝ n :=
   Matrix.toEuclideanCLM (n := n) (𝕜 := ℝ) A
 def spdSqrtEquiv (A : Matrix n n ℝ) (hA : A.PosDef) :

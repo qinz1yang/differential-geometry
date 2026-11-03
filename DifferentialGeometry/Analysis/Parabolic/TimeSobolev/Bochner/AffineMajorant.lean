@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.MixedNorm
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.MixedNorm
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm.Realization
-import DifferentialGeometry.Geometry.Curvature.Components.Christoffel
+module
+
+public import DifferentialGeometry.Geometry.Connection.RicciIdentity.OneForm.Realization
+public import DifferentialGeometry.Geometry.Curvature.Components.Christoffel
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RSTensor
 open DifferentialGeometry.Tensor.RicciIdentity

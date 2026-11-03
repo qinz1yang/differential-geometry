@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.CornerRounding.Regular
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersChart
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRounding
+module
+
+public import DifferentialGeometry.Topology.Manifold.CornerRounding.Regular
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

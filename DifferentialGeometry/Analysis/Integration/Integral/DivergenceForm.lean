@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.LipschitzConvolution
-import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
+module
+
+public import DifferentialGeometry.Analysis.Calculus.LipschitzConvolution
+public import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
+
+@[expose] public section
 
 noncomputable section
 

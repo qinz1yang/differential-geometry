@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientScalarMonotonicity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ForwardFlatness
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.RmNormFromEigenvalues
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientScalarMonotonicity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ForwardFlatness
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,7 +28,7 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {D : RealTimeInterval}
 variable (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
+local instance ScalarPositive.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 
 local instance scalarPositiveTopology : TopologicalSpace F.M := F.topology
 local instance scalarPositiveCharted : ChartedSpace H F.M := F.charted

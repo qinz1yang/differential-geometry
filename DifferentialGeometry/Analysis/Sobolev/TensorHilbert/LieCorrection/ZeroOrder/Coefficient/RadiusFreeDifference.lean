@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.RadiusFree
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.Decomposition
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.TraceRadiusFreeBounds
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.OperatorFieldCompositionSobolevBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Jets
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.Decomposition
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.TraceRadiusFreeBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.Basic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Jets
+import all DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_eq_tensorInnerPointwise
@@ -509,10 +512,10 @@ private lemma b4_join_antidiagonalTupleGridWindow (g : SmoothRiemannianMetric I 
         rw [Finset.sum_mul]
         exact Finset.sum_congr rfl (fun i _ => by rw [Finset.sum_mul])
 
-private def b4PermA : Equiv.Perm (Fin 5) :=
+def b4PermA : Equiv.Perm (Fin 5) :=
   ⟨![2, 3, 0, 1, 4], ![2, 3, 0, 1, 4], by decide, by decide⟩
 
-private def b4PermB : Equiv.Perm (Fin 5) :=
+def b4PermB : Equiv.Perm (Fin 5) :=
   ⟨![2, 3, 0, 4, 1], ![2, 4, 0, 1, 3], by decide, by decide⟩
 
 private lemma b4PermA_cons_diag {F : Type*} (e : F) (m : Fin 3 → F) :
@@ -538,12 +541,12 @@ private lemma b4_const_cons_empty {F : Type*} (v : F) :
   fin_cases i
   rfl
 
-private noncomputable def b4Pk3 (g₀ : SmoothRiemannianMetric I M)
+noncomputable def b4Pk3 (g₀ : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g₀ 0 2) : SmoothCcTensor g₀ 3 5 :=
   slotExtend (I := I) (M := M) g₀ 2 4
     (slotExtend (I := I) (M := M) g₀ 1 3 (slotExtend (I := I) (M := M) g₀ 0 2 P))
 
-private noncomputable def b4Phi (g₀ : SmoothRiemannianMetric I M)
+noncomputable def b4Phi (g₀ : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g₀ 0 2) (σ : Equiv.Perm (Fin 5)) : SmoothCcTensor g₀ 3 3 :=
   ccOperatorFieldComp (I := I) (M := M) g₀ 3 5 3
     (reindexCoefficientInputSlots (I := I) (M := M) g₀ 5 3

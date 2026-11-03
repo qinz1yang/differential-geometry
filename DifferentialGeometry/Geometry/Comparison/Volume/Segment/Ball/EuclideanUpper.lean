@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -24,8 +28,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 variable [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
+local instance EuclideanUpper.instMeasurableSpace_differentialGeometry : MeasurableSpace E := borel E
+local instance EuclideanUpper.instBorelSpace_differentialGeometry : BorelSpace E := ⟨rfl⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

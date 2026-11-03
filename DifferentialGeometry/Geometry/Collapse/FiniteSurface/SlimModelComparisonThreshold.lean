@@ -1,67 +1,17 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.EndpointJets
-import DifferentialGeometry.Analysis.Integration.Measure.ModelHaar
-import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
-import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusScaling
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbedding
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimThresholdInputs
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
-import DifferentialGeometry.Geometry.Collapse.SlimFibreChartApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimProductModel
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.ScaledMinimizingDirections
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.BufferComparison
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompact
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistance
-import DifferentialGeometry.Geometry.Comparison.AmbientBufferComparison
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciLower
-import DifferentialGeometry.Geometry.Comparison.RiemannianCovering
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Local
-import DifferentialGeometry.Geometry.Comparison.Volume.LocalDoubling
-import DifferentialGeometry.Geometry.Connection.Laplacian.PullbackHom
-import DifferentialGeometry.Geometry.Connection.ModelNorm
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeScaling
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Positivity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorPositiveSectional
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
-import DifferentialGeometry.Geometry.Metric.UniversalCover.ProductScalar
-import DifferentialGeometry.Geometry.Metric.UniversalCover.UniversalCoverCurvatureNorm
-import DifferentialGeometry.Geometry.Metric.Approximation.ControlledProductLimit
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottConvergence
-import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Scaling
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
-import DifferentialGeometry.Geometry.Metric.Family.CovariantDerivativeBounds
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.JointDifferentialOperator
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCurvatureRank
-import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
-import DifferentialGeometry.Geometry.Metric.Sphere.TwoDimensionalQuotient
-import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivative
-import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
-import DifferentialGeometry.Topology.Ehresmann.LocalTriviality
-import DifferentialGeometry.Topology.Manifold.RegularZero.Tangent
-import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
-import DifferentialGeometry.Topology.Morse.CriticalPoint
-import DifferentialGeometry.Topology.Morse.HalfSpaceModel
-import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
-import DifferentialGeometry.Topology.VectorField.Linearization
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.FiniteLimitSplitting
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeSequence
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Norm
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Topology.Manifold.Orientation
-import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbedding
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimThresholdInputs
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimProductModel
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.BufferComparison
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompact
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -104,7 +54,7 @@ private theorem exists_pos_threshold_of_no_counterexample_sequence (Q : ℝ → 
     fun n : ℕ => hcon (1 / ((n : ℝ) + 1)) (by positivity)
   exact h β hβ0 hβlt hQ
 
-private theorem slimChart_model_comparison_threshold_aux {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ)
+theorem slimChart_model_comparison_threshold_aux {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ)
     (hσ1 : σ ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) {ε : ℝ} (hε : 0 < ε) (R : ℝ) :
     ∃ β₀ : ℝ, 0 < β₀ ∧ ∀ β : ℝ, 0 < β → β < β₀ →

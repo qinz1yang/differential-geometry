@@ -1,8 +1,38 @@
-import Mathlib.Topology.Bases
-import Mathlib.Tactic
-import DifferentialGeometry.Geometry.Thurston.QuaternionPrismHopfInvariance
-import DifferentialGeometry.Geometry.Thurston.QuaternionPrismQuotientAction
-import DifferentialGeometry.Geometry.Thurston.QuaternionOrderEightHopfCircleBundle
+module
+
+public import Mathlib.Topology.Bases
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismHopfInvariance
+public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismQuotientAction
+public import DifferentialGeometry.Geometry.Thurston.QuaternionOrderEightHopfCircleBundle
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Notation.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Quaternion
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -452,20 +482,20 @@ attribute [local instance] projectivePlaneSurfaceChartedSpace
   projectivePlaneSurfaceManifold projectivePlaneSurfaceBoundaryless
   projectivePlaneProductChartedSpace
 
-private def prismProjectedHopfTopMap_X127 (n : ℕ) [NeZero n] :
+def prismProjectedHopfTopMap_X127 (n : ℕ) [NeZero n] :
     C((⊤ : TopologicalSpace.Opens (spaceForm n).Orbit),
       RealProjectivePlane) :=
   ⟨fun x => prismProjectedHopf n x.val,
     (prismProjectedHopf_smooth n).continuous.comp
       continuous_subtype_val⟩
 
-private abbrev prismProjectedHopfFullPreimage_X127 (n : ℕ) [NeZero n]
+abbrev prismProjectedHopfFullPreimage_X127 (n : ℕ) [NeZero n]
     (Q : TopologicalSpace.Opens RealProjectivePlane) :
     TopologicalSpace.Opens (spaceForm n).Orbit :=
   ⟨prismProjectedHopf n ⁻¹' Q,
     Q.isOpen.preimage (prismProjectedHopf_smooth n).continuous⟩
 
-private def prismProjectedHopfOpenTransport_X127 (n : ℕ) [NeZero n]
+def prismProjectedHopfOpenTransport_X127 (n : ℕ) [NeZero n]
     (Q : TopologicalSpace.Opens RealProjectivePlane) :
     TopologicalSpace.Opens.comap (prismProjectedHopfTopMap_X127 n) Q ≃ₘ⟮
       𝓡 3, 𝓡 3⟯ prismProjectedHopfFullPreimage_X127 n Q where

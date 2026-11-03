@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.JointRegularity
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Product
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Product
+
+@[expose] public section
 
 noncomputable section
 

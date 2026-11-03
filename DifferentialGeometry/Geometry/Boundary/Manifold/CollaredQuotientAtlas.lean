@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluing
-import DifferentialGeometry.Topology.Quotient.OpenEmbedding
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluing
+public import DifferentialGeometry.Topology.Quotient.OpenEmbedding
+
+@[expose] public section
 
 open Set Function Topology
 open scoped Manifold ContDiff

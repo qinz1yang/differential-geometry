@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Local.PointRestriction
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.PointRestriction
+
+@[expose] public section
 
 open CategoryTheory Limits
 

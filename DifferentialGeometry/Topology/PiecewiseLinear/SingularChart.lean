@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Analysis.Calculus.Compactness.Superposition
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.Superposition
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
+
+@[expose] public section
 
 open Set Topology Metric
 

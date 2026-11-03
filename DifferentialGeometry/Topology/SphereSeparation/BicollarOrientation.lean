@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SphereSeparation.BicollarOrder
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarOrder
+
+@[expose] public section
 
 set_option autoImplicit false
 

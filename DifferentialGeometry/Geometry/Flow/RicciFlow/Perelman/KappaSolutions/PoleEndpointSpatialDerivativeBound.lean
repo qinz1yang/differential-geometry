@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.CompactSpatialBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthEquicontinuity
-import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.CompactSpatialBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointReducedLengthEquicontinuity
+public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,6 +28,9 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
+  PointedFlowData.t2 PointedFlowData.sigmaCompact
+
 private local instance : TopologicalSpace F.M := F.topology
 private local instance : ChartedSpace H F.M := F.charted
 private local instance : IsManifold I ∞ F.M := F.smooth
@@ -35,7 +42,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-private local instance : MeasurableSpace E := borel E
+local instance PoleEndpointSpatialDerivativeBound.instMeasurableSpace_differentialGeometry : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
@@ -148,6 +155,7 @@ private theorem memLp_fderiv_chart_of_spatial_bound
     MemLp (fun z : E × ℝ =>
       (fderiv ℝ (fun v : E × ℝ => ell ((extChartAt I x).symm v.1, v.2)) z).comp
         (ContinuousLinearMap.inl ℝ E ℝ)) pExp (μ.restrict (K ×ˢ Icc a c)) := by
+  have _boundaryless : I.Boundaryless := inferInstance
   let _ : TopologicalSpace.MetrizableSpace P.M := Manifold.metrizableSpace I P.M
   let _ : RiemannianBundle (TangentSpace I : P.M → Type _) := ⟨R.toRiemannianMetric⟩
   let _ : IsContinuousRiemannianBundle E (TangentSpace I : P.M → Type _) :=

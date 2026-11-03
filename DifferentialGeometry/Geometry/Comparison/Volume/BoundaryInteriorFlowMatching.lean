@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorEquation
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorEquation
+
+@[expose] public section
 
 set_option autoImplicit false
 

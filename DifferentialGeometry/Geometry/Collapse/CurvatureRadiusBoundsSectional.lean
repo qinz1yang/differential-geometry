@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBounds
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBounds
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+
+@[expose] public section
 
 set_option autoImplicit false
 

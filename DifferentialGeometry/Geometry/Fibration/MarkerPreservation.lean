@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
-import DifferentialGeometry.Geometry.Fibration.StageChainWitness
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
+public import DifferentialGeometry.Geometry.Fibration.StageChainWitness
+
+@[expose] public section
 
 set_option autoImplicit false
 

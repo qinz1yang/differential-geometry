@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTamingMain
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTamingMain
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplex
+
+@[expose] public section
 
 set_option autoImplicit false
 

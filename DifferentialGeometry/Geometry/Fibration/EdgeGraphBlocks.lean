@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeGraphKernel
-import DifferentialGeometry.Geometry.Fibration.EdgeGraphModelApplications
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeGraphKernel
+public import DifferentialGeometry.Geometry.Fibration.EdgeGraphModelApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

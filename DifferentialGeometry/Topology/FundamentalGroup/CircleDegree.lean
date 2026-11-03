@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.FundamentalGroup.Circle
-import DifferentialGeometry.Topology.FundamentalGroup.CircleLoopGenerator
-import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.Circle
+public import DifferentialGeometry.Topology.FundamentalGroup.CircleLoopGenerator
+public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

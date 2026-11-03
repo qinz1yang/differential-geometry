@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import Mathlib.Analysis.Calculus.TangentCone.Prod
-import DifferentialGeometry.Analysis.Calculus.Compactness.Superposition
-import DifferentialGeometry.Topology.LoopSpace.SmoothingC1
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.TangentCone.Prod
+public import DifferentialGeometry.Analysis.Calculus.Compactness.Superposition
+public import DifferentialGeometry.Topology.LoopSpace.SmoothingC1
+
+@[expose] public section
 
 noncomputable section
 

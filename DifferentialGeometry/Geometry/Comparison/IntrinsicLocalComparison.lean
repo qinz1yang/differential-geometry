@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.LocalMetricComparison
-import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallGeometry
+module
+
+public import DifferentialGeometry.Geometry.Comparison.LocalMetricComparison
+public import DifferentialGeometry.Topology.MetricSpace.IntrinsicBallGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

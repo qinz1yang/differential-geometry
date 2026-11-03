@@ -1,8 +1,12 @@
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Tactic.Choose
-import DifferentialGeometry.Analysis.Complex.BranchedCoordinateFibers
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedCoordinate
-import DifferentialGeometry.Topology.Maps.FiniteFiber
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Tactic.Choose
+public import DifferentialGeometry.Analysis.Complex.BranchedCoordinateFibers
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedCoordinate
+public import DifferentialGeometry.Topology.Maps.FiniteFiber
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Asymptotics.FlatExponentialIntegral
-import DifferentialGeometry.Analysis.Calculus.TransitionDeficit
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Asymptotics.FlatExponentialIntegral
+public import DifferentialGeometry.Analysis.Calculus.TransitionDeficit
+
+@[expose] public section
 
 set_option autoImplicit false
 

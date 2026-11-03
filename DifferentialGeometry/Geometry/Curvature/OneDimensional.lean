@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curve.Frenet
+module
+
+public import DifferentialGeometry.Geometry.Curve.Frenet
+
+@[expose] public section
 
 noncomputable section
 

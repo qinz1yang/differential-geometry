@@ -1,7 +1,11 @@
 /-
 Authors: Jack McCarthy
 -/
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Fiber
+module
+
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Fiber
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +23,7 @@ variable [TopologicalSpace (TotalSpace F E)]
 variable [FiberBundle F E] [VectorBundle 𝕜 F E]
 variable {r s : ℕ}
 
-private theorem mixed_type_eq (r s : ℕ) (x : B) :
+theorem mixed_type_eq (r s : ℕ) (x : B) :
     (Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜]
      Bundle.continuousMultilinearMap 𝕜 s F E x) =
     (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => E x) 𝕜 →L[𝕜]
@@ -27,7 +31,7 @@ private theorem mixed_type_eq (r s : ℕ) (x : B) :
   unfold Bundle.continuousMultilinearMap
   congr 1 <;> exact topology_eq (𝕜 := 𝕜) (F := F) (E := E) _ x
 
-private def mixed_normedInstances (r s : ℕ) (x : B) :
+def mixed_normedInstances (r s : ℕ) (x : B) :
     Σ' (ng : NormedAddCommGroup
           (Bundle.continuousMultilinearMap 𝕜 r F E x →L[𝕜]
            Bundle.continuousMultilinearMap 𝕜 s F E x)),

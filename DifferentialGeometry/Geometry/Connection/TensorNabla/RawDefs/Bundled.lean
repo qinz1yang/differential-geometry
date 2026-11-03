@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Nabla0S
-import DifferentialGeometry.Geometry.Connection.TensorNabla.RawDefs.MCovariant
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.Nabla0S
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.RawDefs.MCovariant
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
+
+@[expose] public section
 
 namespace DifferentialGeometry
 namespace Tensor0SBundle

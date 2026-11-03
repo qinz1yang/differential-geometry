@@ -1,9 +1,12 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSphere
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskArcSide
-import DifferentialGeometry.Topology.PiecewiseLinear.BigonChartTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.BigonSideDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.IsolatedBigonNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceBigonSlide
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskArcSide
+public import DifferentialGeometry.Topology.PiecewiseLinear.BigonChartTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.IsolatedBigonNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceBigonSlide
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarCrosscuts
+
+@[expose] public section
 
 open Set Topology
 

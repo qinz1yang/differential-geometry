@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Algebra.Augment
-import DifferentialGeometry.Topology.Homology.Reduced
+module
+
+public import DifferentialGeometry.Topology.Homology.Algebra.Augment
+public import DifferentialGeometry.Topology.Homology.Reduced
+
+@[expose] public section
 
 open CategoryTheory AlgebraicTopology
 open scoped Simplicial

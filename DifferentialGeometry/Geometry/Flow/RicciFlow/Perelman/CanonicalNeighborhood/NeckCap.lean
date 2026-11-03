@@ -1,10 +1,15 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrBusemannData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCompactSides
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckDiameter
-import DifferentialGeometry.Topology.SphereSeparation.BicollarSliceEmbedding
-import DifferentialGeometry.Topology.SphereSeparation.SchoenfliesSides
-import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrBusemannData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCompactSides
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckDiameter
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarSliceEmbedding
+public import DifferentialGeometry.Topology.SphereSeparation.SchoenfliesSides
+public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 section
 

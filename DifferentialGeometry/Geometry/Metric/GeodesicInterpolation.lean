@@ -1,5 +1,9 @@
-import Mathlib.Topology.Connected.TotallyDisconnected
-import DifferentialGeometry.Geometry.Metric.MetricGeodesic
+module
+
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import DifferentialGeometry.Geometry.Metric.MetricGeodesic
+
+@[expose] public section
 
 noncomputable section
 

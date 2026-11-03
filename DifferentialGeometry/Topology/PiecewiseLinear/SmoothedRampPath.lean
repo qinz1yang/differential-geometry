@@ -3,13 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Analysis.Calculus.SmoothTransition
-import DifferentialGeometry.Topology.MetricSpace.InjectivePath
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Analysis.Calculus.SmoothTransition
+public import DifferentialGeometry.Topology.MetricSpace.InjectivePath
+
+@[expose] public section
 
 open Set Metric Filter
 open scoped Topology ContDiff

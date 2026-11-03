@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Complex.Beltrami.CriticalCross
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.AlternatingCross
+module
+
+public import DifferentialGeometry.Analysis.Complex.Beltrami.CriticalCross
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.AlternatingCross
+
+@[expose] public section
 
 section
 

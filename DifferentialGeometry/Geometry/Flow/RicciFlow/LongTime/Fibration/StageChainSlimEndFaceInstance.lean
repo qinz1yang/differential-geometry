@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.DihedralTinyCharts
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimEndFace
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimEndFaceInstance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimEndFace
+module
+
+public import DifferentialGeometry.Geometry.Fibration.DihedralTinyCharts
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimEndFace
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -32,12 +34,18 @@ theorem free_end_faces_dihedralTiny (Kj : ℕ) :
             (P := dihedralTinyZeroSublevelCharts β₂ γc Lmax σs ζ h) C hεr hK) := by
   have hεr : (0 : ℝ) < 1 / 2 := by norm_num
   have hK : 5 ≤ 5 := le_rfl
-  exact (exists_dihedralTiny_zero_sublevel_chain Kj).imp fun _ h =>
-    h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h =>
-    h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h =>
-    h.imp fun _ h => h.imp fun _ h => h.imp fun _ h =>
-    h.imp fun C _ =>
-    ⟨rfl, hεr, hK,
-      StageChainWithAdjustmentBound.free_end_faces (P := dihedralTinyZeroSublevelCharts _ _ _ _ _ _) C hεr hK⟩
+  obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, _⟩ :=
+    exists_dihedralTiny_zero_sublevel_chain Kj
+  refine ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, ?_, hεr, hK, ?_⟩
+  · apply Set.ext
+    intro j
+    constructor
+    · intro hj
+      exact dihedralTiny_not_mem_stratum (dihedralTinyRowBeta_le h) (k := 1) (by decide) j
+        (((dihedralTinyZeroSublevelCharts β₂ γc Lmax σs ζ h).slim.centres_subset hj).1)
+    · intro hj
+      exact hj.elim
+  · exact StageChainWithAdjustmentBound.free_end_faces
+      (P := dihedralTinyZeroSublevelCharts β₂ γc Lmax σs ζ h) C hεr hK
 
 end DifferentialGeometry.Geometry.Collapse

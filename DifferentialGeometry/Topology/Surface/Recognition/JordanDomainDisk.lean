@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import DifferentialGeometry.Topology.ClosedBall.UnitDisk
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
-import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import DifferentialGeometry.Topology.ClosedBall.UnitDisk
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+public import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
+public import DifferentialGeometry.Topology.PlanarJordan.InnermostDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -218,7 +222,7 @@ theorem exists_disk_of_jordan_frontier_sphereTwo {D : Set SphereTwo}
   rw [stereographic'_source]
   exact fun h => hx (h ▸ hy)
 
-private def circlePlaneSphere : Circle ≃ₜ sphere (0 : Schoenflies.Plane) 1 :=
+def circlePlaneSphere : Circle ≃ₜ sphere (0 : Schoenflies.Plane) 1 :=
   Complex.orthonormalBasisOneI.repr.toHomeomorph.subtype (fun z => by
     change z ∈ sphere (0 : ℂ) 1 ↔ Complex.orthonormalBasisOneI.repr z ∈ sphere 0 1
     rw [mem_sphere_zero_iff_norm, mem_sphere_zero_iff_norm,

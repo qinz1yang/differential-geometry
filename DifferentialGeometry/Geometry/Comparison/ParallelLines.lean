@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.LineCoordinate
+module
+
+public import DifferentialGeometry.Geometry.Comparison.LineCoordinate
+
+@[expose] public section
 
 set_option autoImplicit false
 

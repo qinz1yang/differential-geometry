@@ -1,9 +1,10 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullLeafDefs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StrongSpatialCrossingContinuationLeaf
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongSpatialCrossingContinuationFull
+module
+
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullLeafDefs
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StrongSpatialCrossingContinuationLeaf
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,10 +17,7 @@ open scoped Manifold NNReal Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open private RetainedCoreHistory.exists_spatial_crossing_bad_point
-  RetainedCoreHistory.le_static_scale_of_neckRadius_le
-  RetainedCoreHistory.metricScalarAt_extendAt_eq RetainedCoreHistory.slab_metric_of_extendAt from
- DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StrongSpatialCrossingContinuationLeaf
+open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (exists_spatial_crossing_bad_point le_static_scale_of_neckRadius_le metricScalarAt_extendAt_eq slab_metric_of_extendAt)
 
 universe u
 

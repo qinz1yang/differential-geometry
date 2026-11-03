@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.CompactGeodesicCarrier
-import DifferentialGeometry.Geometry.Comparison.Soul.PointNormalBundle
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulDiffeomorph
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulGeodesicCarrier
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CompactGeodesicCarrier
+public import DifferentialGeometry.Geometry.Comparison.Soul.PointNormalBundle
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulDiffeomorph
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulGeodesicCarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import Mathlib.Topology.UniformSpace.Cauchy
-import Mathlib.Topology.EMetricSpace.Lipschitz
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBound
-import DifferentialGeometry.Analysis.Calculus.BoundedDerivative
-import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearCoercivity
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import Mathlib.Topology.UniformSpace.Cauchy
+public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBound
+public import DifferentialGeometry.Analysis.Calculus.BoundedDerivative
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearCoercivity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

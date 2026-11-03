@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
-import DifferentialGeometry.Geometry.TensorField.Evaluation
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
+public import DifferentialGeometry.Geometry.TensorField.Evaluation
+
+@[expose] public section
 
 set_option autoImplicit false
 

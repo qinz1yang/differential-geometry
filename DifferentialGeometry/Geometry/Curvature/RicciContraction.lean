@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
+module
+
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

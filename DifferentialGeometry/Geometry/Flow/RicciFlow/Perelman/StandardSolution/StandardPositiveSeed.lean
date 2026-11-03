@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRayleigh
-import DifferentialGeometry.Geometry.Neck.RicciRayleigh
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardRayleigh
+public import DifferentialGeometry.Geometry.Neck.RicciRayleigh
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,11 +12,11 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardPositiveSeed.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem PartialStandardSolution.leastUpperRicciAt_initial_tip
     (S : PartialStandardSolution) :
-    leastUpperRicciAt (S.metric 0) (0 : E3) = 1 / 2 := by
+    leastUpperRicciAt (S.metric 0) (0 : StandardPositiveSeed.E3) = 1 / 2 := by
   rw [S.initial]
   exact StandardCap.leastUpperRicciAt_zero
 
@@ -22,14 +26,14 @@ theorem PartialStandardSolution.exists_positive_upperRicci_seed_before
     ∃ a : ℝ, 0 < a ∧ a < t0 ∧ a ∈ S.domain ∧
       ∃ r : ℝ, 0 < r ∧
         ∃ eta : ℝ, 0 < eta ∧
-          ∀ x ∈ Metric.closedBall (0 : E3) r,
+          ∀ x ∈ Metric.closedBall (0 : StandardPositiveSeed.E3) r,
             eta ≤ leastUpperRicciAt (S.metric a) x := by
   have hzero : (0 : ℝ) ∈ S.domain :=
     (mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos 0).mpr
       ⟨le_rfl, by simpa using S.lifetime_pos⟩
   have hc :=
     S.leastUpperRicciAt_continuousOn
-      (0, (0 : E3)) ⟨hzero, mem_univ _⟩
+      (0, (0 : StandardPositiveSeed.E3)) ⟨hzero, mem_univ _⟩
   obtain ⟨delta, hdelta, hnear⟩ :=
     (Metric.continuousWithinAt_iff.mp hc)
       (1 / 4 : ℝ) (by norm_num)
@@ -51,7 +55,7 @@ theorem PartialStandardSolution.exists_positive_upperRicci_seed_before
   refine ⟨a, ha, hat0, haD, delta / 4, by positivity,
     1 / 4, by norm_num, ?_⟩
   intro x hx
-  have hdist : dist (a, x) (0, (0 : E3)) < delta := by
+  have hdist : dist (a, x) (0, (0 : StandardPositiveSeed.E3)) < delta := by
     rw [Prod.dist_eq]
     change max (dist a 0) (dist x 0) < delta
     refine max_lt_iff.mpr ⟨?_, ?_⟩
@@ -60,7 +64,7 @@ theorem PartialStandardSolution.exists_positive_upperRicci_seed_before
     · exact (Metric.mem_closedBall.mp hx).trans_lt hquarter
   have hclose := hnear (x := (a, x)) ⟨haD, mem_univ x⟩ hdist
   change dist (leastUpperRicciAt (S.metric a) x)
-    (leastUpperRicciAt (S.metric 0) (0 : E3)) < (1 / 4 : ℝ) at hclose
+    (leastUpperRicciAt (S.metric 0) (0 : StandardPositiveSeed.E3)) < (1 / 4 : ℝ) at hclose
   rw [S.leastUpperRicciAt_initial_tip, Real.dist_eq] at hclose
   have hlower := (abs_lt.mp hclose).1
   linarith only [hlower]

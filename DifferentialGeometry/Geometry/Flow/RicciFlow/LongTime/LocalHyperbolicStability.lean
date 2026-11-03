@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HShi
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalHyperbolicStabilityFromShi
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HShi
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalHyperbolicStabilityFromShi
+
+@[expose] public section
 
 set_option autoImplicit false
 

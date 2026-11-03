@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.FilledPiercingConfiguration
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FilledPiercingConfiguration
+
+@[expose] public section
 
 open Set
 

@@ -1,7 +1,14 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace
-import DifferentialGeometry.External.DeGiorgi.StampacchiaTruncation
+module
+
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace
+public import DifferentialGeometry.External.DeGiorgi.StampacchiaTruncation
+public import Mathlib.Analysis.Calculus.LocalExtr.LineDeriv
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.MeasureTheory.Function.UnifTight
+
+@[expose] public section
 
 /-!
 # Chapter 02: Positive-Part And Approximation Layer
@@ -522,7 +529,7 @@ private lemma support_positivePart_subset_support (f : E → ℝ) :
   exact hx this
 
 omit [NeZero d] in
-private lemma hasCompactSupport_positivePart {f : E → ℝ}
+lemma hasCompactSupport_positivePart {f : E → ℝ}
     (hf : HasCompactSupport f) :
     HasCompactSupport (fun x => max (f x) 0) :=
   hf.mono (support_positivePart_subset_support f)
@@ -562,7 +569,7 @@ private lemma lineDeriv_positivePart_eq_of_contDiff
       simp [hx, hconst]
 
 omit [NeZero d] in
-private theorem weakPartialDeriv_positivePart_of_contDiff
+theorem weakPartialDeriv_positivePart_of_contDiff
     {Ω : Set E} {i : Fin d} {f : E → ℝ}
     (hf : ContDiff ℝ 1 f) (hf_supp : HasCompactSupport f) :
     HasWeakPartialDeriv i
@@ -640,7 +647,7 @@ private theorem eLpNorm_positivePart_sub_le
     (Eventually.of_forall (positivePart_sub_abs_le (f := f) (g := g)))
 
 omit [NeZero d] in
-private theorem tendsto_eLpNorm_positivePart_sub
+theorem tendsto_eLpNorm_positivePart_sub
     {f : E → ℝ} {g : ℕ → E → ℝ} {μ : Measure E}
     (hf : AEStronglyMeasurable f μ) (hg : ∀ n, AEStronglyMeasurable (g n) μ)
     (h :

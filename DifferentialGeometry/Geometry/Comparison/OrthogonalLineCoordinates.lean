@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.AlignedEuclideanCoordinates
-import DifferentialGeometry.Geometry.Comparison.LineBusemann
-import DifferentialGeometry.Geometry.Comparison.OrthogonalLineSplitting
+module
+
+public import DifferentialGeometry.Geometry.Comparison.AlignedEuclideanCoordinates
+public import DifferentialGeometry.Geometry.Comparison.LineBusemann
+public import DifferentialGeometry.Geometry.Comparison.OrthogonalLineSplitting
+import all DifferentialGeometry.Geometry.Comparison.LineBusemann
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Filter Topology

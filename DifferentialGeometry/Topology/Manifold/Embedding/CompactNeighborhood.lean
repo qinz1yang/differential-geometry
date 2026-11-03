@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.WhitneyEmbedding
-import Mathlib.Topology.Compactness.LocallyCompact
-import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
+module
+
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
+
+@[expose] public section
 
 section
 

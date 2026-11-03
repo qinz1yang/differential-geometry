@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
+module
+
+public import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
+
+@[expose] public section
 
 set_option autoImplicit false
 

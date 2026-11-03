@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.QuadraticForm
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.QuadraticForm
+public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

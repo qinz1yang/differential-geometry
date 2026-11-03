@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.FiniteTransfer
-import DifferentialGeometry.External.Schoenflies.InitialPairFixed
-import DifferentialGeometry.External.Schoenflies.BoundaryContinuity2
+module
+
+public import DifferentialGeometry.External.Schoenflies.FiniteTransfer
+public import DifferentialGeometry.External.Schoenflies.InitialPairFixed
+public import DifferentialGeometry.External.Schoenflies.BoundaryContinuity2
+
+@[expose] public section
 
 /-!
 # Stage 0: the initial pair as a `GeneratedPair`

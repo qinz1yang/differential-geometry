@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -31,7 +35,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private abbrev EuclN (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
+abbrev ComponentSobolevBoundDerivBridge.EuclN (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
   EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless] [T2Space M]
@@ -39,7 +43,7 @@ omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Bo
 private lemma chartPushed_eq_mul
     (ρ : SmoothPartitionOfUnity M I M Set.univ) (α : M) (u : M → ℝ) :
     chartPushed (I := I) (M := M) ρ α u =
-      fun y : EuclN E =>
+      fun y : ComponentSobolevBoundDerivBridge.EuclN E =>
         (ρ α : C^∞⟮I, M; ℝ⟯)
             ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
           u ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
@@ -272,7 +276,7 @@ theorem sum_eLpNorm_chosenWeakPartialOrZero_chartPushed_tensorChartComponentScal
 omit [FiniteDimensional ℝ E] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem wkpNorm_one_two_decomposition
-    (u : EuclN E → ℝ) (Ω : Set (EuclN E)) :
+    (u : ComponentSobolevBoundDerivBridge.EuclN E → ℝ) (Ω : Set (ComponentSobolevBoundDerivBridge.EuclN E)) :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
         (d := Module.finrank ℝ E) 1 2 u Ω =
       eLpNorm u 2 (volume.restrict Ω) +
@@ -337,11 +341,11 @@ theorem wkpNorm_chartPushed_tensorChartComponentScalar_le_per_section
           (chartTargetEuclid (I := I) (M := M) β) ≤
         ENNReal.ofReal C * (‖S‖₊ + 1) := by
   classical
-  set u : EuclN E → ℝ :=
+  set u : ComponentSobolevBoundDerivBridge.EuclN E → ℝ :=
     chartPushed (I := I) (M := M) (chartAtlasPOU I M) β
       (tensorChartComponentScalar (I := I) (M := M)
         g r s S.toCcTensor α Idx Jdx) with hu_def
-  set Ω : Set (EuclN E) := chartTargetEuclid (I := I) (M := M) β with hΩ_def
+  set Ω : Set (ComponentSobolevBoundDerivBridge.EuclN E) := chartTargetEuclid (I := I) (M := M) β with hΩ_def
   have hMW1p : DeGiorgi.MemW1p (p := (2 : ℝ≥0∞)) u Ω := by
     rw [hu_def, hΩ_def]
     exact chartPushed_tensorChartComponentScalar_memW1p_two

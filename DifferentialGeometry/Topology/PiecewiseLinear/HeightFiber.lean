@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex
+
+@[expose] public section
 
 open Set
 

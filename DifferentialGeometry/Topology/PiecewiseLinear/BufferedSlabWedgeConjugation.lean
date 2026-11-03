@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
-import DifferentialGeometry.Topology.PiecewiseLinear.SlabWedgeConjugation
-import DifferentialGeometry.Topology.PiecewiseLinear.BufferedSlabWedgeHomotopy
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
+public import DifferentialGeometry.Topology.PiecewiseLinear.SlabWedgeConjugation
+public import DifferentialGeometry.Topology.PiecewiseLinear.BufferedSlabWedgeHomotopy
+
+@[expose] public section
 
 open Set Topology ContinuousMap
 open scoped Manifold

@@ -1,13 +1,16 @@
-import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.Topology.MetricSpace.Cover
-import DifferentialGeometry.Geometry.Neck.SpatialExtension
-import DifferentialGeometry.Geometry.Neck.SpatialReflection
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
-import DifferentialGeometry.Topology.Manifold.SphereGraphExtension
-import DifferentialGeometry.Topology.SphereSeparation.BallSideRelations
-import DifferentialGeometry.Topology.SphereSeparation.Transport
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.MetricSpace.BoundedSeparated
+module
+
+public import Mathlib.Data.Fintype.Pigeonhole
+public import Mathlib.Topology.MetricSpace.Cover
+public import DifferentialGeometry.Geometry.Neck.SpatialExtension
+public import DifferentialGeometry.Geometry.Neck.SpatialReflection
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SupportedExtension
+public import DifferentialGeometry.Topology.Manifold.SphereGraphExtension
+public import DifferentialGeometry.Topology.SphereSeparation.BallSideRelations
+public import DifferentialGeometry.Topology.SphereSeparation.Transport
+import all Mathlib.Data.Nat.Find
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+
+@[expose] public section
 
 set_option autoImplicit false
 

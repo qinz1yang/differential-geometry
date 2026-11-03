@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.UnitVolumeNoncollapsing
-import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanSubballReduction
+module
+
+public import DifferentialGeometry.Geometry.Comparison.UnitVolumeNoncollapsing
+public import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanSubballReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 

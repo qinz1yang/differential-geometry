@@ -1,5 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCollars
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsBridges
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsCollars
+public import Mathlib.Algebra.Ring.IsFormallyReal
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
+
+@[expose] public section
 
 set_option autoImplicit false
 

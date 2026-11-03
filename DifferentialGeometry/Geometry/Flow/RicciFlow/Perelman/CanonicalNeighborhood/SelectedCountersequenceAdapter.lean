@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedBadPointSelection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessParabolicTransport
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedBadPointSelection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessParabolicTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -94,7 +97,7 @@ def WindowedModelWitness.ofTimeRestrict {S : SolutionOn (I := ThreeSpaceModel) (
   comparison := W.comparison
   source_capture := W.source_capture
 
-private theorem parabolicTime_window_start {tau A s eps Q : ℝ} (hA : 0 < A) (heps : 0 < eps)
+theorem parabolicTime_window_start {tau A s eps Q : ℝ} (hA : 0 < A) (heps : 0 < eps)
     (hQ : 0 < Q) :
     parabolicTime tau A (s - (eps * (A⁻¹ * Q))⁻¹) = parabolicTime tau A s - (eps * Q)⁻¹ := by
   dsimp only [parabolicTime]

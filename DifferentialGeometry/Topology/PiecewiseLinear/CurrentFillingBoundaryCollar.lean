@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CurrentPairedCornerModel
-import DifferentialGeometry.Topology.PiecewiseLinear.FillingBoundaryCollarExterior
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentPairedCornerModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.FillingBoundaryCollarExterior
+
+@[expose] public section
 
 open Set Topology
 

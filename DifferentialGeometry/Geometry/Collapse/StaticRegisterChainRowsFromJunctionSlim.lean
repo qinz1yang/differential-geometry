@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionSaturated
-import DifferentialGeometry.Geometry.Collapse.SlimExitOfPieces
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SlimExitRealization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionSaturated
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.SlimExitRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

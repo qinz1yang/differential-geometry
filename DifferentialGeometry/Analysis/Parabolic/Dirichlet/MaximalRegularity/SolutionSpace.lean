@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.OperatorEquation
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.OperatorEquation
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,7 +22,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev SolutionSpace.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -36,7 +40,7 @@ open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Sobolev.Hs
 
-variable {g : SmoothRiemannianMetric (I_half n) M}
+variable {g : SmoothRiemannianMetric (SolutionSpace.I_half n) M}
 variable {a T : ℝ}
 
 abbrev MaximalRegularitySolutionSpace (a : ℝ) (T : ℝ) : Type _ :=

@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Topology.FundamentalGroup.ConnectedComponent
+module
+
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.FundamentalGroup.ConnectedComponent
+
+@[expose] public section
 
 set_option autoImplicit false
 

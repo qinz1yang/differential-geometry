@@ -1,12 +1,14 @@
-import Mathlib.Topology.Homotopy.Equiv
-import DifferentialGeometry.Topology.Homotopy.SpherePrecomposition
-import DifferentialGeometry.Topology.Simplex.HomotopyExtension
-import DifferentialGeometry.Topology.Simplex.TriangleCubeSphere
-import DifferentialGeometry.Topology.Simplex.TriangleGenLoop
-import DifferentialGeometry.Topology.Simplex.TriangleSphere
-import DifferentialGeometry.Topology.Simplex.VertexContraction
-import DifferentialGeometry.Topology.Homotopy.CubeSphereLocalHomeomorph
-import DifferentialGeometry.Topology.Simplex.SphereCollapse
+module
+
+public import Mathlib.Topology.Homotopy.Equiv
+public import DifferentialGeometry.Topology.Homotopy.SpherePrecomposition
+public import DifferentialGeometry.Topology.Simplex.TriangleCubeSphere
+public import DifferentialGeometry.Topology.Simplex.TriangleGenLoop
+public import DifferentialGeometry.Topology.Simplex.TriangleSphere
+public import DifferentialGeometry.Topology.Homotopy.CubeSphereLocalHomeomorph
+public import DifferentialGeometry.Topology.Simplex.SphereCollapse
+
+@[expose] public section
 
 noncomputable section
 

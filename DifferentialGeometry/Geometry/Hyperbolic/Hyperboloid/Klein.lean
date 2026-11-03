@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Defs
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Defs
+
+@[expose] public section
 
 noncomputable section
 

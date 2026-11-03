@@ -1,4 +1,11 @@
-import Mathlib
+module
+
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Topology.GDelta.MetrizableSpace
+
+@[expose] public section
 
 noncomputable section
 open Filter

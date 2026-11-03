@@ -1,6 +1,11 @@
-import Mathlib.Topology.Algebra.Module.LocallyConvex
-import Mathlib.Topology.Connected.LocallyConnected
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreInteriorChart
+module
+
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreInteriorChart
+public import Mathlib.RingTheory.Etale.Weakly
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,9 +13,9 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+private abbrev CutCoreComponents.E3 := EuclideanSpace ℝ (Fin 3)
+private abbrev S2 := Metric.sphere (0 : CutCoreComponents.E3) 1
+private local instance : Fact (Module.finrank ℝ CutCoreComponents.E3 = 2 + 1) := ⟨by simp⟩
 variable {ι M : Type*} [TopologicalSpace M]
 variable {precision : ι → ℝ}
 

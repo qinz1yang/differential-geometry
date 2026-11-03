@@ -1,10 +1,14 @@
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import Mathlib.Topology.Order.LeftRightNhds
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Topology.Order.LeftRightNhds
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 open scoped Topology NNReal
 

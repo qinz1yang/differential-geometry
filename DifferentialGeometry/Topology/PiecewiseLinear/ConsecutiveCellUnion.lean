@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.JordanRelativeMatching
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarCellUnion
-import DifferentialGeometry.Topology.PlanarJordan.DiskUnion
-import DifferentialGeometry.Topology.PlanarJordan.RegionRecognition
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.JordanRelativeMatching
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarCellUnion
+public import DifferentialGeometry.Topology.PlanarJordan.DiskUnion
+public import DifferentialGeometry.Topology.PlanarJordan.RegionRecognition
+
+@[expose] public section
 
 open Set Topology
 

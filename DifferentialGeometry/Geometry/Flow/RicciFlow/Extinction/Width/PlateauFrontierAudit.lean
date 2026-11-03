@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauDiskDensitySmoothTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauMorreyFrontier
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskAreaDensity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauDiskDensitySmoothTrace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauMorreyFrontier
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskAreaDensity
+
+@[expose] public section
 
 noncomputable section
 

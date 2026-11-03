@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.TwoSided
-import DifferentialGeometry.Topology.PiecewiseLinear.ComplementComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.ConnectedNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComponentClosure
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComponents
+module
+
+public import DifferentialGeometry.Topology.Connected.TwoSided
+public import DifferentialGeometry.Topology.PiecewiseLinear.ComplementComponents
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConnectedNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComponentClosure
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComponents
+
+@[expose] public section
 
 open Set Topology
 

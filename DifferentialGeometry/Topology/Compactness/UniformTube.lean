@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Compactness.TimeInterval
+module
+
+public import DifferentialGeometry.Topology.Compactness.TimeInterval
+
+@[expose] public section
 
 open Set Filter Topology
 

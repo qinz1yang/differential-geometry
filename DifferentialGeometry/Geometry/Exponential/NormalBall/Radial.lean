@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.NormalBump
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.ChartConvergence
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Partition.NormalBump
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.ChartConvergence
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

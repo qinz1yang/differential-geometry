@@ -1,7 +1,11 @@
-import Mathlib.Topology.Maps.Proper.CompactlyGenerated
-import Mathlib.Analysis.Complex.Circle
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Topology.VectorBundle.Compactness
+module
+
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import Mathlib.Analysis.Complex.Circle
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Topology.VectorBundle.Compactness
+
+@[expose] public section
 
 set_option autoImplicit false
 

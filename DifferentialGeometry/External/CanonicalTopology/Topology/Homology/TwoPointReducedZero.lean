@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ReducedZero
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ReducedZero
+
+@[expose] public section
 
 /-! # The normalized actual reduced H0 of a two-point space -/
 

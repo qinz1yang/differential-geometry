@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
+
+@[expose] public section
 
 section
 

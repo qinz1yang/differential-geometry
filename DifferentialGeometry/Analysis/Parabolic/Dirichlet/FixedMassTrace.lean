@@ -1,10 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.LinearMap
-import Mathlib.Topology.UniformSpace.UniformApproximation
-import Mathlib.Topology.MetricSpace.Cauchy
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1EigenBasis
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.HilbertBasis
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Energy
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ContinuousRepresentative
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import Mathlib.Topology.UniformSpace.UniformApproximation
+public import Mathlib.Topology.MetricSpace.Cauchy
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1EigenBasis
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ContinuousRepresentative
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,16 +26,16 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev FixedMassTrace.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
-private abbrev DirichletL2
-    (q : SmoothRiemannianMetric (I_half n) M) :=
-  Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q)
+abbrev DirichletL2
+    (q : SmoothRiemannianMetric (FixedMassTrace.I_half n) M) :=
+  Lp ℝ 2 (riemannianVolumeMeasure (I := FixedMassTrace.I_half n) (M := M) q)
 
 private noncomputable def dirichletMassPartialSum
-    (q : SmoothRiemannianMetric (I_half n) M)
+    (q : SmoothRiemannianMetric (FixedMassTrace.I_half n) M)
     (s : Finset (DirichletLaplacianEigenIndex q)) :
     H1ComplDirichlet q →L[ℝ] DirichletL2 q :=
   ∑ i ∈ s, (Real.sqrt i.1.1)⁻¹ •
@@ -41,14 +43,14 @@ private noncomputable def dirichletMassPartialSum
       (dirichletH1HilbertBasis q i)
 
 private noncomputable def dirichletL2PartialSum
-    (q : SmoothRiemannianMetric (I_half n) M)
+    (q : SmoothRiemannianMetric (FixedMassTrace.I_half n) M)
     (s : Finset (DirichletLaplacianEigenIndex q)) :
     DirichletL2 q →L[ℝ] DirichletL2 q :=
   ∑ i ∈ s, InnerProductSpace.rankOne ℝ (dirichletLaplacianHilbertBasis q i)
     (dirichletLaplacianHilbertBasis q i)
 
 private theorem dirichletMassPartialSum_apply
-    (q : SmoothRiemannianMetric (I_half n) M)
+    (q : SmoothRiemannianMetric (FixedMassTrace.I_half n) M)
     (s : Finset (DirichletLaplacianEigenIndex q))
     (v : H1ComplDirichlet q) :
     dirichletMassPartialSum q s v =
@@ -62,7 +64,7 @@ private theorem dirichletMassPartialSum_apply
   simp only [smul_apply, InnerProductSpace.rankOne_apply, smul_smul]
 
 private theorem dirichletL2PartialSum_apply
-    (q : SmoothRiemannianMetric (I_half n) M)
+    (q : SmoothRiemannianMetric (FixedMassTrace.I_half n) M)
     (s : Finset (DirichletLaplacianEigenIndex q))
     (f : DirichletL2 q) :
     dirichletL2PartialSum q s f =
@@ -75,7 +77,7 @@ private theorem dirichletL2PartialSum_apply
   exact InnerProductSpace.rankOne_apply _ _ _
 
 private theorem tendsto_dirichletL2PartialSum
-    (q : SmoothRiemannianMetric (I_half n) M)
+    (q : SmoothRiemannianMetric (FixedMassTrace.I_half n) M)
     (f : DirichletL2 q) :
     Tendsto (fun s : Finset (DirichletLaplacianEigenIndex q) =>
       dirichletL2PartialSum q s f) atTop (𝓝 f) := by
@@ -87,7 +89,7 @@ private theorem tendsto_dirichletL2PartialSum
     (dirichletLaplacianHilbertBasis q).repr_apply_apply] using h
 
 private theorem dirichletMassPartialSum_resolventDirichlet
-    (q : SmoothRiemannianMetric (I_half n) M)
+    (q : SmoothRiemannianMetric (FixedMassTrace.I_half n) M)
     (s : Finset (DirichletLaplacianEigenIndex q))
     (f : DirichletL2 q) :
     dirichletMassPartialSum q s (resolventDirichlet q f) =
@@ -112,7 +114,7 @@ private theorem dirichletMassPartialSum_resolventDirichlet
   rw [← mul_assoc, inv_mul_cancel₀ hsqrt, one_mul]
 
 private noncomputable def dirichletMassPartialTimeCurve
-    (q : SmoothRiemannianMetric (I_half n) M)
+    (q : SmoothRiemannianMetric (FixedMassTrace.I_half n) M)
     {T : ℝ} (s : Finset (DirichletLaplacianEigenIndex q))
     (w : timeH1 (H1ComplDirichlet q) T) :
     timeH1 (DirichletL2 q) T :=
@@ -120,7 +122,7 @@ private noncomputable def dirichletMassPartialTimeCurve
     ((dirichletMassPartialSum q s).compLpL 2 (timeMeasure T) w.deriv)
 
 private theorem dirichletMassPartialTimeCurve_toFun
-    (q : SmoothRiemannianMetric (I_half n) M)
+    (q : SmoothRiemannianMetric (FixedMassTrace.I_half n) M)
     {T : ℝ} (s : Finset (DirichletLaplacianEigenIndex q))
     (w : timeH1 (H1ComplDirichlet q) T)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
@@ -160,7 +162,7 @@ private theorem dirichletMassPartialTimeCurve_toFun
     hintegral, timeH1.toFun_apply, map_add, ← hmap]
 
 private theorem dirichletMassPartialTimeCurve_init
-    (q : SmoothRiemannianMetric (I_half n) M)
+    (q : SmoothRiemannianMetric (FixedMassTrace.I_half n) M)
     {T : ℝ} (s : Finset (DirichletLaplacianEigenIndex q))
     (w : timeH1 (H1ComplDirichlet q) T) (f₀ : DirichletL2 q)
     (hinit : w.initial = resolventDirichlet q f₀) :
@@ -170,7 +172,7 @@ private theorem dirichletMassPartialTimeCurve_init
     dirichletMassPartialSum_resolventDirichlet]
 
 private theorem exists_dirichletMassTrace_uniformLimit
-    (q : SmoothRiemannianMetric (I_half n) M)
+    (q : SmoothRiemannianMetric (FixedMassTrace.I_half n) M)
     {T : ℝ} (u : timeL2 (H1ComplDirichlet q) T)
     (w : timeH1 (H1ComplDirichlet q) T)
     (f₀ : DirichletL2 q)
@@ -224,7 +226,7 @@ private theorem exists_dirichletMassTrace_uniformLimit
       exact tendstoUniformlyOn_empty
 
 private theorem exists_continuous_l2_representative_of_mass_timeH1_of_pos
-    (q : SmoothRiemannianMetric (I_half n) M)
+    (q : SmoothRiemannianMetric (FixedMassTrace.I_half n) M)
     {T : ℝ} (hT : 0 < T)
     (u : timeL2 (H1ComplDirichlet q) T)
     (w : timeH1 (H1ComplDirichlet q) T)
@@ -250,7 +252,7 @@ private theorem exists_continuous_l2_representative_of_mass_timeH1_of_pos
   rw [henergy a b ha hb, ← intervalIntegral.integral_const_mul]
 
 theorem exists_continuous_l2_representative_of_resolvent_timeH1
-    (q : SmoothRiemannianMetric (I_half n) M)
+    (q : SmoothRiemannianMetric (FixedMassTrace.I_half n) M)
     {T : ℝ}
     (u : timeL2 (H1ComplDirichlet q) T)
     (w : timeH1 (H1ComplDirichlet q) T)
@@ -281,7 +283,7 @@ theorem exists_continuous_l2_representative_of_resolvent_timeH1
       simp only [sub_self, intervalIntegral.integral_same]
 
 theorem exists_continuous_l2_representative_of_mass_timeH1
-    (q : SmoothRiemannianMetric (I_half n) M)
+    (q : SmoothRiemannianMetric (FixedMassTrace.I_half n) M)
     {T : ℝ} (hT : 0 ≤ T)
     (u : timeL2 (H1ComplDirichlet q) T)
     (w : timeH1 (H1ComplDirichlet q) T)

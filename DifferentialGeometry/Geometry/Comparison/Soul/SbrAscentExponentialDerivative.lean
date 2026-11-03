@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrFlowCalibration
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrMetricVelocity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrFlowCalibration
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrMetricVelocity
+
+@[expose] public section
 
 set_option autoImplicit false
 

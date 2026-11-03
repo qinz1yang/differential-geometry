@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import Mathlib.Topology.Constructions
-import Mathlib.Topology.Defs.Induced
-import Mathlib.Topology.Maps.Basic
-import DifferentialGeometry.Topology.Attachment.Defs
+module
+
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Defs.Induced
+public import Mathlib.Topology.Maps.Basic
+public import DifferentialGeometry.Topology.Attachment.Defs
+
+@[expose] public section
 
 open scoped Topology
 

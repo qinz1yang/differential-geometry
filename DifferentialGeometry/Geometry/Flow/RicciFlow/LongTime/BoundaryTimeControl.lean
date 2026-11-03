@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalTimeControlPointSelection
-import DifferentialGeometry.Analysis.Calculus.Subsequence
-import DifferentialGeometry.Topology.Order.FiniteMonotonePartition
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalTimeControlPointSelection
+public import DifferentialGeometry.Analysis.Calculus.Subsequence
+public import DifferentialGeometry.Topology.Order.FiniteMonotonePartition
+
+@[expose] public section
 
 set_option autoImplicit false
 

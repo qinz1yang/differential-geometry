@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import DifferentialGeometry.Geometry.Comparison.Volume.PolarExpansion
-import DifferentialGeometry.Geometry.Comparison.Volume.PolarTwoJet
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.FirstJet
-import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import DifferentialGeometry.Geometry.Comparison.Volume.PolarExpansion
+public import DifferentialGeometry.Geometry.Comparison.Volume.PolarTwoJet
+public import DifferentialGeometry.Geometry.Exponential.GaussLemma.FirstJet
+
+@[expose] public section
 
 set_option autoImplicit false
 

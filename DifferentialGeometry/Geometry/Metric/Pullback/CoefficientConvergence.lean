@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalGerm
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalPullback
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalGerm
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalPullback
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+@[expose] public section
 
 section
 

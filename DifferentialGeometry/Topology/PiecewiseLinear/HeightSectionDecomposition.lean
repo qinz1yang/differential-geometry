@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskCover
-import DifferentialGeometry.Topology.PiecewiseLinear.FiberFilling
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSection
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCover
+public import DifferentialGeometry.Topology.PiecewiseLinear.FiberFilling
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSection
+
+@[expose] public section
 
 open Set
 

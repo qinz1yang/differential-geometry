@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.RegularityHypotheses
-import DifferentialGeometry.Geometry.Metric.MetricCovariantDerivative
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.RegularityHypotheses
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

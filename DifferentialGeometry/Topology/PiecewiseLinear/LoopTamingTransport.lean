@@ -1,13 +1,15 @@
-import Mathlib.Algebra.Category.ModuleCat.Biproducts
-import Mathlib.Algebra.Homology.Augment
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Complex.OperatorNorm
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Geometry.Euclidean.Inversion.Calculus
-import DifferentialGeometry.Topology.Handle.Manifold
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundarySphere
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Compression
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceAtlas
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Biproducts
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Complex.OperatorNorm
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Compression
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

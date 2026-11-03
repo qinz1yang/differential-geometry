@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
-import DifferentialGeometry.Analysis.Calculus.DyadicVelocity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
+public import DifferentialGeometry.Analysis.Calculus.DyadicVelocity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
+
+@[expose] public section
 
 set_option autoImplicit false
 

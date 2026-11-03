@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleFamily
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
-import DifferentialGeometry.Geometry.Collapse.SlimFibreChart
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimProductModel
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleFamily
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
+public import DifferentialGeometry.Geometry.Collapse.SlimFibreChart
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimProductModel
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnulusParametrizationOfProductCircleCut
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
-import DifferentialGeometry.Topology.Circle.IntegerLevelArc
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnulusParametrizationOfProductCircleCut
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
+public import DifferentialGeometry.Topology.Circle.IntegerLevelArc
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurveInclusion
+
+@[expose] public section
 
 open Set Topology
 

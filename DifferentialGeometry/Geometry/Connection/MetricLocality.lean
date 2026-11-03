@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+
+@[expose] public section
 
 set_option autoImplicit false
 

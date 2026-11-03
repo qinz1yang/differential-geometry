@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Basic
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

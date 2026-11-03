@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Neck.BoundaryFiber
-import DifferentialGeometry.Geometry.Neck.InwardCurve
-import DifferentialGeometry.Topology.Ehresmann.BoundaryCompletion
-import DifferentialGeometry.Topology.Manifold.BoundaryOrder
+module
+
+public import DifferentialGeometry.Geometry.Neck.BoundaryFiber
+public import DifferentialGeometry.Geometry.Neck.InwardCurve
+public import DifferentialGeometry.Topology.Ehresmann.BoundaryCompletion
+public import DifferentialGeometry.Topology.Manifold.BoundaryOrder
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

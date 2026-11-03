@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Convex.Segment
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.Analysis.Normed.Module.Convex
-import DifferentialGeometry.Geometry.Metric.AffinePlaneCoherence
-import DifferentialGeometry.Geometry.Metric.RetainedMarkerLocality
+module
+
+public import Mathlib.Analysis.Convex.Segment
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Analysis.Normed.Module.Convex
+public import DifferentialGeometry.Geometry.Metric.AffinePlaneCoherence
+public import DifferentialGeometry.Geometry.Metric.RetainedMarkerLocality
+
+@[expose] public section
 
 set_option autoImplicit false
 

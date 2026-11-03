@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Crossing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitStayEstimate
-import DifferentialGeometry.Analysis.Calculus.FiniteMonotone
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Crossing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitStayEstimate
+public import DifferentialGeometry.Analysis.Calculus.FiniteMonotone
+
+@[expose] public section
 
 set_option autoImplicit false
 

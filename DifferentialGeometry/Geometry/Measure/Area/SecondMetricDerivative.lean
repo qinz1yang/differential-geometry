@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Geometry.Measure.Area.Riemannian
-import DifferentialGeometry.Analysis.Calculus.SqrtGramDerivative
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Geometry.Measure.Area.Riemannian
+public import DifferentialGeometry.Analysis.Calculus.SqrtGramDerivative
+
+@[expose] public section
 
 noncomputable section
 

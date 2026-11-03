@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Covering.Lifting
+module
+
+public import DifferentialGeometry.Topology.Covering.Lifting
+
+@[expose] public section
 
 noncomputable section
 open scoped unitInterval

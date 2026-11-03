@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Normed.Operator.Mul
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.FixedPoint
-import DifferentialGeometry.Analysis.Schauder.Holder.Bilinear
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedFixedPoint
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Normed.Operator.Mul
+public import DifferentialGeometry.Analysis.Schauder.Holder.Bilinear
+public import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedFixedPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

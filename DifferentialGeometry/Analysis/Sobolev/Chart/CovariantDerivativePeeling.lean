@@ -1,4 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SmoothSection.SmoothTensorAllOrderCompleteness
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.OrderPeeling
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.NormBridge
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Elliptic

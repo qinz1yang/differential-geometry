@@ -1,6 +1,10 @@
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm.Defs
+module
+
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm.Defs
+
+@[expose] public section
 
 noncomputable section
 

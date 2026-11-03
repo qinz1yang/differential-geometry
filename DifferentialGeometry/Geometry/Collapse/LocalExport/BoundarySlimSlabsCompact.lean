@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecomposition
-import DifferentialGeometry.Geometry.Collapse.LocalExport.OriginalSlabCompactness
-import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecomposition
+public import DifferentialGeometry.Geometry.Fibration.OriginalSlabs
+
+@[expose] public section
 
 set_option autoImplicit false
 

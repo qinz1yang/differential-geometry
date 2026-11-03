@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.GraphBandComplement
-import DifferentialGeometry.Topology.Manifold.GraphBand
+module
+
+public import DifferentialGeometry.Topology.GraphBandComplement
+public import DifferentialGeometry.Topology.Manifold.GraphBand
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set

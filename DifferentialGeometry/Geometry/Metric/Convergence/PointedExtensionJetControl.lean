@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DomainMetric
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DomainMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,14 +22,14 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-private local instance extensionJetTopology : TopologicalSpace L.M := L.topology
-private local instance extensionJetCharted : ChartedSpace H L.M := L.charted
-private local instance extensionJetSmooth : IsManifold I ∞ L.M := L.smooth
-private local instance extensionJetT2 : T2Space L.M := L.t2
+local instance extensionJetTopology : TopologicalSpace L.M := L.topology
+local instance extensionJetCharted : ChartedSpace H L.M := L.charted
+local instance extensionJetSmooth : IsManifold I ∞ L.M := L.smooth
+local instance extensionJetT2 : T2Space L.M := L.t2
 private local instance extensionJetSigma : SigmaCompactSpace L.M := L.sigmaCompact
-private local instance extensionJetSourceTopology (i : ℕ) :
+local instance extensionJetSourceTopology (i : ℕ) :
     TopologicalSpace (X.obj i).M := (X.obj i).topology
-private local instance extensionJetSourceCharted (i : ℕ) :
+local instance extensionJetSourceCharted (i : ℕ) :
     ChartedSpace H (X.obj i).M := (X.obj i).charted
 private local instance extensionJetSourceSmooth (i : ℕ) :
     IsManifold I ∞ (X.obj i).M := (X.obj i).smooth

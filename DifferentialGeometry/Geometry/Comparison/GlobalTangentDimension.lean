@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.CommonTangentDimension
-import DifferentialGeometry.Geometry.Comparison.DirectionDimension
-import DifferentialGeometry.Geometry.Comparison.GlobalIntegerDimension
-import DifferentialGeometry.Geometry.Comparison.LocalTangentDimension
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CommonTangentDimension
+public import DifferentialGeometry.Geometry.Comparison.DirectionDimension
+public import DifferentialGeometry.Geometry.Comparison.GlobalIntegerDimension
+public import DifferentialGeometry.Geometry.Comparison.LocalTangentDimension
+import all DifferentialGeometry.Geometry.Comparison.LocalTangentDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 

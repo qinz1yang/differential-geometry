@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.ClosedCell.SmoothRegularity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.SpatialLp
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.Regularity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.ClosedCell.SmoothRegularity
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.SpatialLp
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,7 +20,7 @@ open DifferentialGeometry.Topology.Handle
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
   (exists_lp_spatial_weak_derivatives_of_locallyLipschitzOn)
 
-private local instance (m : ℕ) :
+local instance LipschitzRegularity.instChartedSpaceEuclideanHalfSpaceHAddNatOfNatClosedCell (m : ℕ) :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   closedCellChartedSpaceSucc m
 
@@ -33,9 +36,9 @@ variable {m : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "V" => EuclideanSpace ℝ (Fin (m + 1))
 local notation "W" => EuclideanSpace ℝ (Fin (Module.finrank ℝ V))
 
-private local instance : T2Space V := inferInstance
+local instance LipschitzRegularity.instT2SpaceEuclideanSpaceRealFinHAddNatOfNat_differentialGeometry : T2Space V := inferInstance
 
-private local instance : MeasurableSpace W :=
+local instance LipschitzRegularity.instMeasurableSpaceEuclideanSpaceRealFinFinrankHAddNatOfNat_differentialGeometry : MeasurableSpace W :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ V)) → ℝ)
 
 theorem contDiffOn_affineImage_of_locallyLipschitzOn_weighted_weak_equation

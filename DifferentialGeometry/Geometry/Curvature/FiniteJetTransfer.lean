@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetLocality
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetRestriction
-import DifferentialGeometry.Geometry.Curvature.FiniteNumeratorTransfer
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetLocality
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetRestriction
+public import DifferentialGeometry.Geometry.Curvature.FiniteNumeratorTransfer
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

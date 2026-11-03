@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.Combination
-import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+module
+
+public import Mathlib.Analysis.Convex.Combination
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+
+@[expose] public section
 
 open Set
 open scoped BigOperators

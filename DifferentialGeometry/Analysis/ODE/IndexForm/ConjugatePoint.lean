@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.IndexForm.SmoothNegativeDirection
+module
+
+public import DifferentialGeometry.Analysis.ODE.IndexForm.SmoothNegativeDirection
+
+@[expose] public section
 
 set_option autoImplicit false
 

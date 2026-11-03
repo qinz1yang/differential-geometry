@@ -1,6 +1,10 @@
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.WindowGluing
-import DifferentialGeometry.Analysis.ODE.Uniqueness.Interval
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.WindowGluing
+public import DifferentialGeometry.Analysis.ODE.Uniqueness.Interval
+
+@[expose] public section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature

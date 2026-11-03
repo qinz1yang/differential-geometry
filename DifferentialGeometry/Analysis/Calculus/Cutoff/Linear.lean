@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
+
+@[expose] public section
 
 noncomputable section
 

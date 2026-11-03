@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarInwardMap
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarSectorPolyhedron
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSeparation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollarInwardMap
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollarSectorPolyhedron
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralSeparation
+
+@[expose] public section
 
 open Set Topology
 

@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.MetricSpace.Diameter
-import DifferentialGeometry.Topology.PlanarJordan.ArcFamilyStraightening
-import DifferentialGeometry.Topology.PlanarJordan.ArcNeighborhood
-import DifferentialGeometry.Topology.PlanarJordan.LocalArcStraightening
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.Diameter
+public import DifferentialGeometry.Topology.PlanarJordan.ArcFamilyStraightening
+public import DifferentialGeometry.Topology.PlanarJordan.ArcNeighborhood
+public import DifferentialGeometry.Topology.PlanarJordan.LocalArcStraightening
+
+@[expose] public section
 
 open Set Filter Topology
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Basic
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Jacobi
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Basic
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Jacobi
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -29,8 +33,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
+local instance VolumeLowerBound.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
+local instance VolumeLowerBound.instBorelSpace_differentialGeometry_1 : BorelSpace M := ⟨rfl⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

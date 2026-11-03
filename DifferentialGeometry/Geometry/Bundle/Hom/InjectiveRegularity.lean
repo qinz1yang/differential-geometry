@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import DifferentialGeometry.Topology.Manifold.InjectiveRegularity
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import DifferentialGeometry.Topology.Manifold.InjectiveRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

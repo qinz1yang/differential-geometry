@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.IndexedEssentialCircleOrder
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialEquivalence
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.IndexedEssentialCircleOrder
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialEquivalence
+
+@[expose] public section
 
 open Set
 

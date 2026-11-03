@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+@[expose] public section
 
 open Manifold
 open scoped Manifold ContDiff

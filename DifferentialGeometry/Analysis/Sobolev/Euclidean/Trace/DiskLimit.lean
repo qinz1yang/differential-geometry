@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Integral.UniformConvergence
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.GreenLimit
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.GreenLimit
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
 
 noncomputable section
 
@@ -34,7 +38,7 @@ private theorem memLp_diskRegion_of_continuous {g : ℝ × ℝ → ℝ} (hg : Co
     measurableSet_Ioo)] with p hp
   exact hC p (diskRegion_subset_square hp)
 
-private theorem memLp_fderiv_snd_diskRegion {K : ℝ≥0} {f : ℝ × ℝ → ℝ}
+theorem memLp_fderiv_snd_diskRegion {K : ℝ≥0} {f : ℝ × ℝ → ℝ}
     (hf : LipschitzWith K f) : MemLp (fun p => fderiv ℝ f p (0, 1)) 2 μ := by
   apply MemLp.of_bound (measurable_fderiv_apply_const ℝ f (0, 1)).aestronglyMeasurable (K : ℝ)
   apply Eventually.of_forall

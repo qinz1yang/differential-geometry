@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Localization
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.Localization
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.SubstitutionNonSmooth
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.WeakSolution
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Localization
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.SubstitutionNonSmooth
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.SubstitutionIdentity.WeakSolution
+
+@[expose] public section
 
 noncomputable section
 

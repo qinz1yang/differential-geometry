@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Topology.MetricSpace.ProperSpace
-import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeSublevelProfile
-import DifferentialGeometry.Analysis.Calculus.Cutoff.EnclosedSublevel
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeSublevelProfile
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.EnclosedSublevel
+
+@[expose] public section
 
 set_option autoImplicit false
 

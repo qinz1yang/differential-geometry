@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Complex.OpenMapping
-import DifferentialGeometry.Analysis.Calculus.Lipschitz.FrontierExtension
-import DifferentialGeometry.Analysis.Complex.Univalent
-import DifferentialGeometry.Analysis.Complex.WeakHolomorphic
+module
+
+public import Mathlib.Analysis.Complex.OpenMapping
+public import DifferentialGeometry.Analysis.Calculus.Lipschitz.FrontierExtension
+public import DifferentialGeometry.Analysis.Complex.Univalent
+public import DifferentialGeometry.Analysis.Complex.WeakHolomorphic
+
+@[expose] public section
 
 section
 

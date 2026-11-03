@@ -1,8 +1,11 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceReflection
-import DifferentialGeometry.Geometry.Boundary.Manifold.SectionExtension
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import DifferentialGeometry.Geometry.Boundary.Manifold.SectionExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

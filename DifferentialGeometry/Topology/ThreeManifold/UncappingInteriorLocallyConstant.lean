@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.UncappingInteriorCover
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.UncappingInteriorCover
+
+@[expose] public section
 
 noncomputable section
 

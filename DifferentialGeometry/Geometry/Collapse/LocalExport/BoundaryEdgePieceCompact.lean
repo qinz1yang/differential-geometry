@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontComponent
-import DifferentialGeometry.Geometry.Collapse.BoundaryRemovedRegionBuffer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementPieces
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontComponent
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRemovedRegionBuffer
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementPieces
+
+@[expose] public section
 
 set_option autoImplicit false
 

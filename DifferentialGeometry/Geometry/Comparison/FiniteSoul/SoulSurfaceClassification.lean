@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulNormalLineBundle
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulSurface
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulNormalLineBundle
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulSurface
+
+@[expose] public section
 
 set_option autoImplicit false
 

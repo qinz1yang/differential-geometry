@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Basic
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Cage
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Basic
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Cage
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

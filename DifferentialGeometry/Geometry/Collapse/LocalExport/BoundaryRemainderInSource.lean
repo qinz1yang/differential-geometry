@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompact
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvatureConsequences
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompact
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvatureConsequences
+
+@[expose] public section
 
 set_option autoImplicit false
 

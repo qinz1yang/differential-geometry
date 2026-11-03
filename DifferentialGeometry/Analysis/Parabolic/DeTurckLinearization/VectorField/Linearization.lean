@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.Christoffel
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.Christoffel
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

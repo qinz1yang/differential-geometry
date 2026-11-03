@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
+
+@[expose] public section
 
 set_option autoImplicit false
 

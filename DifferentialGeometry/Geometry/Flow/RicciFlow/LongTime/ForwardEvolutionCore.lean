@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BarrierEventPropagation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedFamily
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BarrierEventPropagation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

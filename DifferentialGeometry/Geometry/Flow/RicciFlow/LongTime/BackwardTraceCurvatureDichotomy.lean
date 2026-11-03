@@ -1,12 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPinching
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreConsequences
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedBallFootprint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceLeftWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRiemannCurvatureFromScalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarControl.TimeLocal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPinching
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreConsequences
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedBallFootprint
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceLeftWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRiemannCurvatureFromScalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceScalarControl.TimeLocal
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabPersistence
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabPersistence
+
+@[expose] public section
 
 set_option autoImplicit false
 

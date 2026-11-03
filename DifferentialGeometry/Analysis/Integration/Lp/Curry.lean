@@ -1,5 +1,10 @@
-import Mathlib.MeasureTheory.Measure.SeparableMeasure
-import DifferentialGeometry.Analysis.Integration.Lp.Product
+module
+
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import DifferentialGeometry.Analysis.Integration.Lp.Product
+public import Mathlib.Tactic.CategoryTheory.Slice
+
+@[expose] public section
 
 noncomputable section
 open Filter Set
@@ -10,7 +15,7 @@ variable {A B E : Type*} [MeasurableSpace A] [MeasurableSpace B]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 open Classical in
-private def slice (f : Lp E p (μ.prod ν)) (a : A) : Lp E p ν :=
+def slice (f : Lp E p (μ.prod ν)) (a : A) : Lp E p ν :=
   if h : MemLp (fun b => f (a, b)) p ν then h.toLp (fun b => f (a, b)) else 0
 
 private theorem measurable_of_edist

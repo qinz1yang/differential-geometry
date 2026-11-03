@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Calculus.TangentCone.Prod
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.Calculus.Smoothness.Tsum
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.TangentCone.Prod
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Calculus.Smoothness.Tsum
+
+@[expose] public section
 
 noncomputable section
 

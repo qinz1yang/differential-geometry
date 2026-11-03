@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.MetricConvergence
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Local
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.MetricLocality
-import DifferentialGeometry.Geometry.Measure.BallMetricLocality
-import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
-import DifferentialGeometry.Geometry.Metric.Distance.LocalCompletion
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Extension
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.MetricConvergence
+public import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
+public import DifferentialGeometry.Geometry.Metric.Distance.LocalCompletion
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Extension
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -25,7 +26,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance LocalMetricExtension.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem exists_finite_pointed_metric_convergence_of_local_metric_agreement
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))

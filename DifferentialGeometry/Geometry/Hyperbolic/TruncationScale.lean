@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.TruncationStability
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.TruncationStability
+
+@[expose] public section
 
 set_option autoImplicit false
 

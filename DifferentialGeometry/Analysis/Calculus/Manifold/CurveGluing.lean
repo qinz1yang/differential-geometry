@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import Mathlib.Tactic.Ring
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Manifold.AbsolutelyContinuous
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 noncomputable section
 

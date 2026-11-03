@@ -1,6 +1,10 @@
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.LoopSpace.AffineLift
-import DifferentialGeometry.Topology.LoopSpace.HomeomorphismLift
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.LoopSpace.AffineLift
+public import DifferentialGeometry.Topology.LoopSpace.HomeomorphismLift
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CellMapTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCollarExterior
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerNeighborhood
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCollarExterior
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerNeighborhood
+
+@[expose] public section
 
 open Set Topology
 

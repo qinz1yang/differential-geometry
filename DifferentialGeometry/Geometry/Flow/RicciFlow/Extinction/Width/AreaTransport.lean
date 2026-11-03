@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.AreaBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.LeastArea
-import DifferentialGeometry.Geometry.Measure.Area.LeastAreaContinuity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.LeastArea
+public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaContinuity
+public import Mathlib.Topology.UniformSpace.Uniformizable
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Topology ContinuousMap Function

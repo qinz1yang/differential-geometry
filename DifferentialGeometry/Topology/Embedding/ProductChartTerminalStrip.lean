@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Connected.TerminalStripRange
-import DifferentialGeometry.Topology.GraphBandChart
+module
+
+public import DifferentialGeometry.Topology.Connected.TerminalStripRange
+public import DifferentialGeometry.Topology.GraphBandChart
+
+@[expose] public section
 
 noncomputable section
 open Set Topology

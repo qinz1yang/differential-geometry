@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatEvolution
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SmoothTimeTest
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatEvolution
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SmoothTimeTest
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,16 +3,19 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.Separation
-import DifferentialGeometry.Topology.Connected.TwoSided
-import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTorus
-import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaThree
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphApproximation
+module
+
+public import DifferentialGeometry.Topology.Connected.Separation
+public import DifferentialGeometry.Topology.Connected.TwoSided
+public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTorus
+public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaThree
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialApproximation
+
+@[expose] public section
 
 open Set
 

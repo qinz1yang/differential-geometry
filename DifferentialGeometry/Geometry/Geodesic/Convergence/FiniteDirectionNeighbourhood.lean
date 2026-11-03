@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimit
-import DifferentialGeometry.Geometry.Exponential.RayInjectivity
-import DifferentialGeometry.Topology.MetricSpace.WithLpProduct
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimit
+public import DifferentialGeometry.Geometry.Exponential.RayInjectivity
+public import DifferentialGeometry.Topology.MetricSpace.WithLpProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.ScaledContractionGraphJets
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ScaledContractionGraphJets
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

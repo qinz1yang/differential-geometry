@@ -1,12 +1,15 @@
-import DifferentialGeometry.Analysis.SpecialFunctions.SqrtTailBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceIndexCoefficientBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceReferenceMetricBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReferenceSupportBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
-import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Germ
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Analysis.SpecialFunctions.SqrtTailBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceIndexCoefficientBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.SourceReferenceMetricBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientReferenceSupportBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Germ
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -33,8 +36,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hsigma : ∀ i, 0 < times i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
+local instance PoleEndpointUpperSupport.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
+local instance PoleEndpointUpperSupport.instChartedSpaceM_3 : ChartedSpace H F.M := F.charted
 private local instance : IsManifold I ∞ F.M := F.smooth
 private local instance : T2Space F.M := F.t2
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact

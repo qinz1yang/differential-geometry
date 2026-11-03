@@ -1,6 +1,8 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

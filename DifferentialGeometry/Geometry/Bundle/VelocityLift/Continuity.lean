@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Bundle.VelocityLift
+module
+
+public import DifferentialGeometry.Geometry.Bundle.VelocityLift
+
+@[expose] public section
 
 section
 

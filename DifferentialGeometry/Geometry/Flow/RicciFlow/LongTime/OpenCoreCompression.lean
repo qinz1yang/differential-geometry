@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCoreEnd
-import DifferentialGeometry.Analysis.Calculus.OpenCoreStretch
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCoreEnd
+public import DifferentialGeometry.Analysis.Calculus.OpenCoreStretch
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

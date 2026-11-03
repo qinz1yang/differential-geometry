@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroScale
-import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
-import DifferentialGeometry.Geometry.Boundary.Distance
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroScale
+public import DifferentialGeometry.Geometry.Boundary.Distance
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

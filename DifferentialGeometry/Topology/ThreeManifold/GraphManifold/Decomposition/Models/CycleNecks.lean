@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NeckBox
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleBalls
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NeckBox
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleBalls
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,13 +16,13 @@ open scoped ContDiff Manifold Topology InnerProductSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private abbrev E2 := EuclideanSpace ℝ (Fin 2)
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := sphere (0 : E3) 1
+abbrev CycleNecks.E2 := EuclideanSpace ℝ (Fin 2)
+abbrev CycleNecks.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev CycleNecks.S2 := sphere (0 : CycleNecks.E3) 1
 
-local instance cycleNecksDimension : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+local instance cycleNecksDimension : Fact (Module.finrank ℝ CycleNecks.E3 = 2 + 1) := ⟨by simp⟩
 
-private def cycleOuterRadius : PartialDiffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ where
+def cycleOuterRadius : PartialDiffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ where
   toFun t := 4 / (1 + t)
   invFun r := 4 / r - 1
   source := Ioi (-1)
@@ -52,7 +57,7 @@ private def cycleOuterRadius : PartialDiffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 
     (by intro r hr; exact ne_of_gt (show 0 < r from hr))).sub contDiffOn_const :
       ContDiffOn ℝ ∞ (fun r : ℝ => 4 / r - 1) (Ioi 0)).contMDiffOn
 
-private def cycleInnerRadius : ℝ ≃ₘ[ℝ] ℝ where
+def cycleInnerRadius : ℝ ≃ₘ[ℝ] ℝ where
   toFun t := 1 + t
   invFun r := r - 1
   left_inv t := by dsimp; ring
@@ -60,22 +65,22 @@ private def cycleInnerRadius : ℝ ≃ₘ[ℝ] ℝ where
   contMDiff_toFun := contMDiff_const.add contMDiff_id
   contMDiff_invFun := contMDiff_id.sub contMDiff_const
 
-private def cycleNeckRadiusPD (b e : Bool) :
+def cycleNeckRadiusPD (b e : Bool) :
     PartialDiffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ :=
   if Bool.xor b e then cycleOuterRadius else cycleInnerRadius.toPartialDiffeomorph
 
-private def cycleNeckDirection (b : Bool) : PartialDiffeomorph (𝓡 2) (𝓡 2) E2 S2 ∞ :=
+def cycleNeckDirection (b : Bool) : PartialDiffeomorph (𝓡 2) (𝓡 2) CycleNecks.E2 CycleNecks.S2 ∞ :=
   (Handle.stereoChart northPole).symm.trans
     (if b then sphereAntipodalDiffeomorph.toPartialDiffeomorph else
-      (Diffeomorph.refl (𝓡 2) S2 ∞).toPartialDiffeomorph)
+      (Diffeomorph.refl (𝓡 2) CycleNecks.S2 ∞).toPartialDiffeomorph)
 
-private def cycleNeckFull (b e : Bool) : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3)
-    (E2 × ℝ) (NoCuts.carrier standardThreeSphereLift.{0}).Carrier ∞ :=
+def cycleNeckFull (b e : Bool) : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3)
+    (CycleNecks.E2 × ℝ) (NoCuts.carrier standardThreeSphereLift.{0}).Carrier ∞ :=
   ((DifferentialGeometry.Topology.PartialDiffeomorph.prod (cycleNeckDirection b)
     (cycleNeckRadiusPD b e)).trans (spherePolarChart (n := 2) southPole)).trans
       (cycleBallAmbient false)
 
-private theorem cycleNeckFull_mem (b e : Bool) {p : E2 × ℝ}
+private theorem cycleNeckFull_mem (b e : Bool) {p : CycleNecks.E2 × ℝ}
     (hp : p ∈ neckDomain (1 / 16)) : p ∈ (cycleNeckFull b e).source := by
   have ht : -1 < p.2 := by have h := (abs_lt.mp hp.2).1; linarith
   have ha : p.1 ∈ (cycleNeckDirection b).source := by
@@ -101,8 +106,8 @@ private theorem cycleNeckFull_mem (b e : Bool) {p : E2 × ℝ}
   rw [cycleBallAmbient_source]
   exact mem_univ _
 
-def cycleNeck (b e : Bool) : PartialDiffeomorph 𝓘(ℝ, E2 × ℝ) (𝓡 3)
-    (E2 × ℝ) (NoCuts.carrier standardThreeSphereLift.{0}).Carrier ∞ := by
+def cycleNeck (b e : Bool) : PartialDiffeomorph 𝓘(ℝ, CycleNecks.E2 × ℝ) (𝓡 3)
+    (CycleNecks.E2 × ℝ) (NoCuts.carrier standardThreeSphereLift.{0}).Carrier ∞ := by
   have D := restrictNeck (cycleNeckFull b e) (neckDomain (1 / 16)) (isOpen_neckDomain _)
   exact
     { toPartialEquiv := D.toPartialEquiv
@@ -119,23 +124,23 @@ theorem cycleNeck_source (b e : Bool) : (cycleNeck b e).source = neckDomain (1 /
   exact restrictNeck_source_of_subset (cycleNeckFull b e) (isOpen_neckDomain (1 / 16))
     (fun p hp => cycleNeckFull_mem b e hp)
 
-private theorem cycleNeck_apply (b e : Bool) (p : E2 × ℝ) :
+private theorem cycleNeck_apply (b e : Bool) (p : CycleNecks.E2 × ℝ) :
     cycleNeck b e p = cycleBallAmbient false
-      (cycleNeckRadiusPD b e p.2 • (cycleNeckDirection b p.1 : E3)) := rfl
+      (cycleNeckRadiusPD b e p.2 • (cycleNeckDirection b p.1 : CycleNecks.E3)) := rfl
 
-private theorem cycleNeckDirection_apply (b : Bool) (x : E2) :
+private theorem cycleNeckDirection_apply (b : Bool) (x : CycleNecks.E2) :
     cycleNeckDirection b x = if b then -(Handle.stereoChart northPole).symm x else
       (Handle.stereoChart northPole).symm x := by
   cases b <;> rfl
 
-private theorem cycleNeckDirection_negative {x : E2} (hx : ‖x‖ < 9 / 8) :
-    ⟪((Handle.stereoChart northPole).symm x : E3), (northPole : E3)⟫_ℝ < 0 := by
+private theorem cycleNeckDirection_negative {x : CycleNecks.E2} (hx : ‖x‖ < 9 / 8) :
+    ⟪((Handle.stereoChart northPole).symm x : CycleNecks.E3), (northPole : CycleNecks.E3)⟫_ℝ < 0 := by
   rw [Handle.inner_stereoChart_symm]
   apply div_neg_of_neg_of_pos
   · nlinarith [norm_nonneg x]
   · positivity
 
-private theorem cycleNeckRadius_positive (b e : Bool) {p : E2 × ℝ}
+private theorem cycleNeckRadius_positive (b e : Bool) {p : CycleNecks.E2 × ℝ}
     (hp : p ∈ neckDomain (1 / 16)) : 0 < cycleNeckRadiusPD b e p.2 := by
   have hl := (abs_lt.mp hp.2).1
   cases b <;> cases e
@@ -148,7 +153,7 @@ private theorem cycleNeckRadius_positive (b e : Bool) {p : E2 × ℝ}
   · change 0 < 1 + p.2
     linarith
 
-private theorem cycleNeckRadius_band (b e : Bool) {p : E2 × ℝ}
+private theorem cycleNeckRadius_band (b e : Bool) {p : CycleNecks.E2 × ℝ}
     (hp : p ∈ neckDomain (1 / 16)) :
     if Bool.xor b e then 3 < cycleNeckRadiusPD b e p.2 else
       cycleNeckRadiusPD b e p.2 < 2 := by
@@ -202,17 +207,17 @@ theorem cycleNeck_disjoint {b e b' e' : Bool} (h : (b, e) ≠ (b', e')) :
     rw [sphereDirection_pos_smul southPole (cycleNeckDirection b p.1) hrp,
       sphereDirection_pos_smul southPole (cycleNeckDirection b' q.1) hrq] at hd
     rw [cycleNeckDirection_apply, cycleNeckDirection_apply] at hd
-    have hi := congrArg (fun θ : S2 => ⟪(θ : E3), (northPole : E3)⟫_ℝ) hd
+    have hi := congrArg (fun θ : CycleNecks.S2 => ⟪(θ : CycleNecks.E3), (northPole : CycleNecks.E3)⟫_ℝ) hd
     have hp' := cycleNeckDirection_negative (show ‖p.1‖ < 9 / 8 by linarith [hp.1])
     have hq' := cycleNeckDirection_negative (show ‖q.1‖ < 9 / 8 by linarith [hq.1])
     cases b <;> cases b'
     · exact (hbb rfl).elim
-    · change ⟪((Handle.stereoChart northPole).symm p.1 : E3), (northPole : E3)⟫_ℝ =
-        ⟪-((Handle.stereoChart northPole).symm q.1 : E3), (northPole : E3)⟫_ℝ at hi
+    · change ⟪((Handle.stereoChart northPole).symm p.1 : CycleNecks.E3), (northPole : CycleNecks.E3)⟫_ℝ =
+        ⟪-((Handle.stereoChart northPole).symm q.1 : CycleNecks.E3), (northPole : CycleNecks.E3)⟫_ℝ at hi
       rw [inner_neg_left] at hi
       linarith
-    · change ⟪-((Handle.stereoChart northPole).symm p.1 : E3), (northPole : E3)⟫_ℝ =
-        ⟪((Handle.stereoChart northPole).symm q.1 : E3), (northPole : E3)⟫_ℝ at hi
+    · change ⟪-((Handle.stereoChart northPole).symm p.1 : CycleNecks.E3), (northPole : CycleNecks.E3)⟫_ℝ =
+        ⟪((Handle.stereoChart northPole).symm q.1 : CycleNecks.E3), (northPole : CycleNecks.E3)⟫_ℝ at hi
       rw [inner_neg_left] at hi
       linarith
     · exact (hbb rfl).elim

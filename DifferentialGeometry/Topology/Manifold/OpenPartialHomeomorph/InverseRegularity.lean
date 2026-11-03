@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.MFDeriv.UniqueDifferential
-import DifferentialGeometry.Analysis.Calculus.Inverse.WithinInverse
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.MFDeriv.UniqueDifferential
+public import DifferentialGeometry.Analysis.Calculus.Inverse.WithinInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

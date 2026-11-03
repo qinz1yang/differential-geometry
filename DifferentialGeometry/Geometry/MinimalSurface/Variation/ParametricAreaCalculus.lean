@@ -1,9 +1,14 @@
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
-import DifferentialGeometry.Geometry.Measure.Area.SecondIntegralDerivative
-import DifferentialGeometry.Analysis.Calculus.Variation.ParametricIntegral
+module
+
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import DifferentialGeometry.Analysis.Calculus.Variation.ParametricIntegral
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

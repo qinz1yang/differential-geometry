@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationCollar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationMapOrient
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensGluing
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationCollar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutPresentationMapOrient
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensGluing
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

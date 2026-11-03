@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Topology.Diffeomorph.TimeDependentFlow
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+public import DifferentialGeometry.Topology.Diffeomorph.TimeDependentFlow
+
+@[expose] public section
 
 open Set Filter
 open scoped ContDiff Manifold Topology

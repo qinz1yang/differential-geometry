@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.NormComparison
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.NormComparison
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong

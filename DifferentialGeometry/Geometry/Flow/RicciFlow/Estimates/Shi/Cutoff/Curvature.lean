@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.FirstOrder
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.SolutionHeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.Norm
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.FirstOrder
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.TowerHeatBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Regularity.NormJoint
+
+@[expose] public section
 
 noncomputable section
 

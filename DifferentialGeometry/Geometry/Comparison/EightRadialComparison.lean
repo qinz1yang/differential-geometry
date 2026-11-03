@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.IntrinsicEightRadialComparison
-import DifferentialGeometry.Geometry.Comparison.VaryingLocalGeometry
+module
+
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicEightRadialComparison
+public import DifferentialGeometry.Geometry.Comparison.VaryingLocalGeometry
+import all DifferentialGeometry.Geometry.Comparison.IntrinsicEightRadialComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

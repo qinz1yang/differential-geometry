@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.BombieriGiusti.Reciprocal
-import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Supremum
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.BombieriGiusti.Reciprocal
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Spacetime.Supremum
+
+@[expose] public section
 
 set_option autoImplicit false
 

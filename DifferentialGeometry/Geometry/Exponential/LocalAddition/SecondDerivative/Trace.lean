@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.LocalAddition.SecondDerivative.Blocks
+module
+
+public import DifferentialGeometry.Geometry.Exponential.LocalAddition.SecondDerivative.Blocks
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
-import DifferentialGeometry.Geometry.Metric.Distance.MetricLocality
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.VolumeNaturality
+public import DifferentialGeometry.Geometry.Metric.Distance.MetricLocality
+
+@[expose] public section
 
 noncomputable section
 

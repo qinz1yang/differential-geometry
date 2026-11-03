@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Combinatorics.Graph.Maps
-import DifferentialGeometry.External.Schoenflies.FaceCyclesProof
-import DifferentialGeometry.External.Schoenflies.PolyLocal
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
+module
+
+public import Mathlib.Combinatorics.Graph.Maps
+public import DifferentialGeometry.External.Schoenflies.FaceCyclesProof
+public import DifferentialGeometry.External.Schoenflies.PolyLocal
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
+
+@[expose] public section
 
 open Set
 

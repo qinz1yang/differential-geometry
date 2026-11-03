@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Affine.Isometry
-import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+module
+
+public import Mathlib.Analysis.Normed.Affine.Isometry
+public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

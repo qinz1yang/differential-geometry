@@ -1,6 +1,10 @@
-import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.Topology.Homotopy.Path
-import Mathlib.Topology.UniformSpace.Compact
+module
+
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.Homotopy.Path
+public import Mathlib.Topology.UniformSpace.Compact
+
+@[expose] public section
 
 open Set Topology
 open scoped Uniformity

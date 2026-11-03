@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Defs
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.Support
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Defs
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.Support
+
+@[expose] public section
 
 noncomputable section
 

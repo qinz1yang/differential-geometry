@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.WithLp
-import DifferentialGeometry.Analysis.Asymptotics.PowerDecay
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparison
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.CampanatoGradient
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
+public import DifferentialGeometry.Analysis.Asymptotics.PowerDecay
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparison
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.CampanatoGradient
+
+@[expose] public section
 
 section
 

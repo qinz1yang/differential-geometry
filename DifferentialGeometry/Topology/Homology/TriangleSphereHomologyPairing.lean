@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.TriangleSphereRelation
+module
+
+public import DifferentialGeometry.Topology.Homology.TriangleSphereRelation
+
+@[expose] public section
 
 noncomputable section
 
@@ -49,7 +53,7 @@ theorem integralSingularTriangleSpherePairing_boundary (b : (integralSingularCha
     abel
   exact LinearMap.congr_fun heq b
 
-private theorem integralSingularTriangleSpherePairing_range_le_ker :
+theorem integralSingularTriangleSpherePairing_range_le_ker :
     LinearMap.range (integralSingularBoundaryToCycles 1 X) ≤
       ((integralSingularTriangleSpherePairing x).comp
         (Submodule.subtype (integralSingularCycles 1 X))).ker := by

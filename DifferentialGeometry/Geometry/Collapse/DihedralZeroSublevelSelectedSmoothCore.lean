@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelSelectedSmoothCore
-import DifferentialGeometry.Geometry.Collapse.DihedralLocalChartFamily
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelSelectedSmoothCore
+public import DifferentialGeometry.Geometry.Collapse.DihedralLocalChartFamily
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

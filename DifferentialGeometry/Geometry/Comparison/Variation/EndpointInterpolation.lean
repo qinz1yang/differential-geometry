@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Filter

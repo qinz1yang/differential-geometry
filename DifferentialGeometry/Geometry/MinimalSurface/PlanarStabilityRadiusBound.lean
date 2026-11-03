@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplex
-import DifferentialGeometry.Geometry.MinimalSurface.StabilityRadius
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.StabilityRadius
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

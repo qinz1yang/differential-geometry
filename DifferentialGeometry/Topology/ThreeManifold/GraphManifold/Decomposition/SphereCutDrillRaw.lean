@@ -1,12 +1,16 @@
-import Mathlib.Topology.Connected.TotallyDisconnected
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutDrillPorts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutDrillWidth
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreRadialSquare
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreRetainedInterior
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreRetainedSeams
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibreAmbient
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibreComponents
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
+module
+
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutDrillPorts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutDrillWidth
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreRadialSquare
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreRetainedInterior
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreRetainedSeams
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibreAmbient
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibreComponents
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -539,8 +543,8 @@ theorem exists_relativeRawFibreExcision {W : CompactCarrier.{u}} (G : RawGraphPr
       hbij ho ΓK hΓKs hΓKb hΓK hbK O hOs hOt hO D H hc hm hδ hδ1 hleft hright haL haR haC L η
       hη hηbij hηo ΓL hΓLs hΓLb hΓL hbL O_L hO_Ls hO_L haW ρ hρ
   · change η (G.fibreRetainedSeam L O_L hδ j p) = G.seam j (p.1, δ * p.2)
-    exact G.fibreRetainedSeam_ambient φ h3 hI hδ hδ1 K O hOs hleft hright L O_L
-      hO_Ls η hO_L j p hp
+    exact (G.fibreRetainedSeam_ambient φ h3 hI hδ hδ1 K O hOs hleft hright L O_L
+      hO_Ls η hO_L j p hp).trans (shrinkSignedCollar_apply hδ (G.seam j) p)
   · exact relativeFibreExcisionRawPresentation_external_old G i φ h3 hI hUi K ι hι hrange
       hbij ho ΓK hΓKs hΓKb hΓK hbK O hOs hOt hO D H hc hm hδ hδ1 hleft hright haL haR haC L η
       hη hηbij hηo ΓL hΓLs hΓLb hΓL hbL O_L hO_Ls hO_L haW ρ hρ j p hp

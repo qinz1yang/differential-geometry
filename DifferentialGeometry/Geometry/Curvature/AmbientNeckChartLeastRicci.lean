@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.LeastRicciRestriction
-import DifferentialGeometry.Geometry.Curvature.NeckChartLeastRicci
-import DifferentialGeometry.Geometry.VectorField.OpenExtension
-import DifferentialGeometry.Topology.Manifold.OpenFunctionExtension
+module
+
+public import DifferentialGeometry.Geometry.Curvature.LeastRicciRestriction
+public import DifferentialGeometry.Geometry.Curvature.NeckChartLeastRicci
+public import DifferentialGeometry.Geometry.VectorField.OpenExtension
+public import DifferentialGeometry.Topology.Manifold.OpenFunctionExtension
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle

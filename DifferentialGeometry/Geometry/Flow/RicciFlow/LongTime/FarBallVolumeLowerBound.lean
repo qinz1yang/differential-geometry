@@ -1,4 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ComponentBallVolume
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Comparison.Volume.RecenteredBall
+public import DifferentialGeometry.Topology.Manifold.Background
+
+@[expose] public section
 
 set_option autoImplicit false
 

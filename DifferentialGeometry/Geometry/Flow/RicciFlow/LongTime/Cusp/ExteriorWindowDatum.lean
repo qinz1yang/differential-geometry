@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchPatch
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TowerTransfer
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchPatch
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowBasic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TowerTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

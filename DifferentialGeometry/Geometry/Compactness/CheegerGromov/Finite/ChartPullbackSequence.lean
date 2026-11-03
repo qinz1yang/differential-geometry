@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullback
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullback
+
+@[expose] public section
 
 set_option autoImplicit false
 

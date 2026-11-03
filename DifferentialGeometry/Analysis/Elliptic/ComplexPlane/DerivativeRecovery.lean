@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
-import DifferentialGeometry.Analysis.Schauder.Holder.Basic
-import DifferentialGeometry.Analysis.Schauder.Holder.Multilinear
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Regularity
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+public import DifferentialGeometry.Analysis.Schauder.Holder.Basic
+public import DifferentialGeometry.Analysis.Schauder.Holder.Multilinear
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Regularity
+
+@[expose] public section
 
 noncomputable section
 open Set Filter

@@ -1,12 +1,12 @@
-import DifferentialGeometry.Geometry.Connection.ConnectionInsertionFirstOrderBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.DeTurckLieInsertionCorrection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.BackgroundDifferenceFirstOrderPairingBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Permutation.Jets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Background.Lifting.LowerScaleCoefficientBounds
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.BackgroundDifference.SecondOrder
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.DeTurckLieInsertionCorrection
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.BackgroundDifference.SecondOrder
+import all DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CovariantDerivativeTerm
+
+@[expose] public section
 
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -34,7 +34,10 @@ open DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators
 open DifferentialGeometry.Geometry.Connection (slotInsertEndoCc)
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
-open LieCorrectionZeroFiberOperators
+open LieCorrectionZeroFiberOperators hiding
+  lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne
+  lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne
+  lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour
 open RicciDeTurckPairing
 
 variable

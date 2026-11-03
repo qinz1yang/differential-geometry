@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexMaps
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexMaps
+
+@[expose] public section
 
 /-! # Actual singular chains carried by a prescribed subspace -/
 

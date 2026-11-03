@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryBoundary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryFold
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryBoundary
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryFold
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -38,11 +42,11 @@ variable (D : C.Components) {n : ℕ} (E : BoundaryTori C n)
     ContMDiffOn k.model (P.surgeryPatchModel n i) ∞
       (P.surgeryPatch D E hd he hb i).symm (P.surgeryPatch D E hd he hb i).target)
 
-private def surgeryInteriorTarget : Opens P.QuotientSpace :=
+def surgeryInteriorTarget : Opens P.QuotientSpace :=
   ⟨(P.surgeryInteriorPatch D (P.surgeryCoreBoundarySubset E hb)).target,
     (P.surgeryInteriorPatch D (P.surgeryCoreBoundarySubset E hb)).open_target⟩
 
-private def surgeryInteriorEquivalence :
+def surgeryInteriorEquivalence :
     C.interior ≃ₘ⟮C.model, k.model⟯ P.surgeryInteriorTarget D E hb := by
   let d := P.surgeryInteriorDiffeomorphism (k := k) D E hd he hb hpatch
   have hs : d.source = C.interior := P.surgeryInteriorPatch_source D
@@ -73,7 +77,7 @@ private def surgeryInteriorEquivalence :
     exact contMDiffAt_subtype_iff.mpr
       (d.symm.contMDiffOn.contMDiffAt (d.open_target.mem_nhds y.property))
 
-private abbrev surgeryBoundaryTori (O : ManifoldOrientation k.model P.QuotientSpace 3) :
+abbrev surgeryBoundaryTori (O : ManifoldOrientation k.model P.QuotientSpace 3) :
     BoundaryTori (P.surgeryCarrier O) n where
   collar := P.surgeryExternalDiffeomorphism D E hd he hb hpatch
   source_eq := P.surgeryExternalCollar_source E he

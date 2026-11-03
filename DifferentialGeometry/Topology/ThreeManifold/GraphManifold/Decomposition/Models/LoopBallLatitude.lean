@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallFace
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallFace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,13 +11,13 @@ open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private local instance latitudeBallCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance LoopBallLatitude.latitudeBallCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
 private local instance latitudeBallSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-private def latitudeHeight (t : Set.Icc (0 : ℝ) 1) : ℝ := -3 / 5 + (6 / 5) * t.val
+def latitudeHeight (t : Set.Icc (0 : ℝ) 1) : ℝ := -3 / 5 + (6 / 5) * t.val
 
 private theorem latitudeHeight_bounds (t : Set.Icc (0 : ℝ) 1) :
     -3 / 5 ≤ latitudeHeight t ∧ latitudeHeight t ≤ 3 / 5 := by
@@ -21,7 +25,7 @@ private theorem latitudeHeight_bounds (t : Set.Icc (0 : ℝ) 1) :
   unfold latitudeHeight
   constructor <;> linarith [ht.1, ht.2]
 
-private def latitudeRadius (t : Set.Icc (0 : ℝ) 1) : ℝ :=
+def latitudeRadius (t : Set.Icc (0 : ℝ) 1) : ℝ :=
   Real.sqrt (1 - latitudeHeight t ^ 2)
 
 private theorem latitudeRadius_pos (t : Set.Icc (0 : ℝ) 1) : 0 < latitudeRadius t := by

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
-import DifferentialGeometry.Geometry.Neck.ScalarControl
+module
+
+public import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+public import DifferentialGeometry.Geometry.Neck.ScalarControl
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,11 +12,11 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Neck
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev ScalarNormalization.IC := (𝓡 2).prod 𝓘(ℝ)
 private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 private local instance (δ : ℝ) : SigmaCompactSpace (bufferedCylinder δ) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen IC (bufferedCylinder δ).isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ScalarNormalization.IC (bufferedCylinder δ).isOpen)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -23,7 +27,7 @@ theorem exists_normalizedDatum_of_cylinder_pullback_close
     (g : SmoothRiemannianMetric I M) {δ η q : ℝ} {k : ℕ}
     (hδ : 0 < δ) (hδ1 : δ < 1) (hη : 0 < η) (hηsmall : η ≤ 1 / 40000)
     (hηδ : 20000 * η ≤ δ) (hq : 0 < q) (hk : 2 ≤ k)
-    (Φ : bufferedCylinder δ → M) (hΦ : IsLocalDiffeomorph IC I ∞ Φ)
+    (Φ : bufferedCylinder δ → M) (hΦ : IsLocalDiffeomorph ScalarNormalization.IC I ∞ Φ)
     (hinj : Injective Φ)
     (hclose : metricDerivENormSupOn (controlledCylinder δ) k
       (pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric q hq g) Φ hΦ hinj)
@@ -61,7 +65,7 @@ theorem exists_normalizedDatum_of_cylinder_pullback_close
   have hdim : (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) : ℝ) = 3 := by norm_num
   rw [hscaled,hdim] at herr
   let hsm := hΦ.contMDiff
-  let hm : ∀ x, Injective (mfderiv IC I Φ x) :=
+  let hm : ∀ x, Injective (mfderiv ScalarNormalization.IC I Φ x) :=
     fun x => (hΦ x).mfderivToContinuousLinearEquiv (by simp) |>.injective
   let out : normalizedDatum g p δ k :=
     { precision_pos := hδ

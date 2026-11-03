@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEmptyAnnularBand
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEmptyAnnularBand
+
+@[expose] public section
 
 open Set Topology
 

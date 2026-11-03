@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.SlimSubmersion
-import DifferentialGeometry.Topology.Ehresmann.LoopCircleSubmersion
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimLoopCircle
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimBundle
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.LoopCircleSubmersion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 

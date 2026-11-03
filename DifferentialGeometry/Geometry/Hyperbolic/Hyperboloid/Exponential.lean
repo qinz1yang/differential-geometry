@@ -1,11 +1,48 @@
-import Mathlib.Analysis.SpecialFunctions.Arsinh
-import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
-import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.CurvatureBound
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Curvature
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianDistance
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
-import DifferentialGeometry.Analysis.Calculus.Radial
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Arsinh
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
+public import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.CurvatureBound
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Curvature
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianDistance
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
+public import DifferentialGeometry.Analysis.Calculus.Radial
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -22,7 +59,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem isRiemannianManifold_riemannianMetric :
+theorem isRiemannianManifold_riemannianMetric :
     letI : Bundle.RiemannianBundle (TangentSpace 𝓘(ℝ, E) : Hyperboloid E → Type _) :=
       ⟨(riemannianMetric (E := E)).toContinuousRiemannianMetric.toRiemannianMetric⟩
     IsRiemannianManifold 𝓘(ℝ, E) (Hyperboloid E) := by
@@ -204,21 +241,23 @@ def expMapIntrinsicOriginHomeomorph :
   · intro u
     dsimp only
     rw [expMapIntrinsic_origin, space_ofSpace]
-    exact radial_inverse Real.sinh Real.arsinh Real.sinh_zero
+    exact radial_inverse (f := Real.sinh) (g := Real.arsinh) Real.sinh_zero
       (fun _ hr => Real.sinh_pos_iff.mpr hr) Real.arsinh_sinh u
   · intro x
     dsimp only
     rw [expMapIntrinsic_origin]
     apply ext
     rw [space_ofSpace]
-    exact radial_inverse Real.arsinh Real.sinh Real.arsinh_zero
+    exact radial_inverse (f := Real.arsinh) (g := Real.sinh) Real.arsinh_zero
       (fun _ hr => Real.arsinh_pos_iff.mpr hr) Real.sinh_arsinh x.space
   · have heq : (fun u : E => expMapIntrinsic (I := 𝓘(ℝ, E)) riemannianMetric
         (isMetricNorm_of_riemannianBundle riemannianMetric) origin (spaceVectorField u origin)) =
         fun u => ofSpace ((Real.sinh ‖u‖ / ‖u‖) • u) := funext expMapIntrinsic_origin
     rw [heq]
-    exact continuous_ofSpace.comp (continuous_radial Real.sinh Real.continuous_sinh Real.sinh_zero)
-  · exact (continuous_radial Real.arsinh Real.continuous_arsinh Real.arsinh_zero).comp continuous_space
+    exact continuous_ofSpace.comp
+      (continuous_radial (f := Real.sinh) Real.continuous_sinh Real.sinh_zero)
+  · exact (continuous_radial (f := Real.arsinh) Real.continuous_arsinh Real.arsinh_zero).comp
+      continuous_space
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNonnegativeHistory
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HalfOpenIncomingSlabScalarBarrier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryTerminalScalarBarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

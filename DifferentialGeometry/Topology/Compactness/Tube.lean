@@ -1,9 +1,13 @@
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Order.LeftRightNhds
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Order.LeftRightNhds
+
+@[expose] public section
 
 set_option autoImplicit false
 

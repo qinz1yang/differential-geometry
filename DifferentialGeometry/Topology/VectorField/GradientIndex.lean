@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.VectorField.GradientLinearization
-import DifferentialGeometry.Topology.VectorField.IndexLinearization
+module
+
+public import DifferentialGeometry.Topology.VectorField.GradientLinearization
+public import DifferentialGeometry.Topology.VectorField.IndexLinearization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

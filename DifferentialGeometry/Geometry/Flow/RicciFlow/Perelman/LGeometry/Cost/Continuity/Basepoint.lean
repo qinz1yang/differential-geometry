@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.Existence
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Convergence
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Ramp
-import DifferentialGeometry.Topology.ContinuousMap.CompactRange
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.Existence
+public import Mathlib.Topology.UniformSpace.Uniformizable
+
+@[expose] public section
 
 set_option autoImplicit false
 

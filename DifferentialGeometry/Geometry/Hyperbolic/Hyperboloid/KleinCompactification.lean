@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boundary
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Klein
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boundary
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Klein
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,7 +28,7 @@ private theorem closedBall_norm_le (f : Hyperboloid E ≃ᵢ Hyperboloid F)
   apply (sq_le_sq₀ (norm_nonneg _) (closedBall_time_pos f u).le).mp
   nlinarith [norm_nonneg (u : E)]
 
-private def closedBallPoint (f : Hyperboloid E ≃ᵢ Hyperboloid F)
+def closedBallPoint (f : Hyperboloid E ≃ᵢ Hyperboloid F)
     (u : Metric.closedBall (0 : E) 1) : Metric.closedBall (0 : F) 1 :=
   ⟨(lorentzExtension f (1, (u : E))).1⁻¹ • (lorentzExtension f (1, (u : E))).2, by
     rw [Metric.mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs,
@@ -44,7 +48,7 @@ private theorem closedBallPoint_lift (f : Hyperboloid E ≃ᵢ Hyperboloid F)
     exact (inv_mul_cancel₀ (closedBall_time_pos f u).ne').symm
   · rfl
 
-private theorem closedBallPoint_symm (f : Hyperboloid E ≃ᵢ Hyperboloid F)
+theorem closedBallPoint_symm (f : Hyperboloid E ≃ᵢ Hyperboloid F)
     (u : Metric.closedBall (0 : E) 1) : closedBallPoint f.symm (closedBallPoint f u) = u := by
   have ha := (closedBall_time_pos f u).ne'
   have hi : (lorentzExtension f).symm (lorentzExtension f (1, (u : E))) = (1, (u : E)) :=
@@ -58,7 +62,7 @@ private theorem closedBallPoint_symm (f : Hyperboloid E ≃ᵢ Hyperboloid F)
   rw [h]
   simp [smul_smul, ha]
 
-private theorem continuous_closedBallPoint (f : Hyperboloid E ≃ᵢ Hyperboloid F) :
+theorem continuous_closedBallPoint (f : Hyperboloid E ≃ᵢ Hyperboloid F) :
     Continuous (closedBallPoint f) := by
   have h : Continuous (fun u : Metric.closedBall (0 : E) 1 =>
       lorentzExtension f (1, (u : E))) :=

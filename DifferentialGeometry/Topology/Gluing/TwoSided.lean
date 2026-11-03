@@ -1,7 +1,11 @@
-import Mathlib.Topology.Constructions
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Compactness.Compact
+module
+
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Compactness.Compact
+
+@[expose] public section
 
 set_option autoImplicit false
 

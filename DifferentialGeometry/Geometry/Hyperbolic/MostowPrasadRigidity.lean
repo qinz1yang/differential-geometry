@@ -1,7 +1,11 @@
-import Mathlib.Topology.Homotopy.Equiv
-import DifferentialGeometry.Geometry.Hyperbolic.IsometryDiffeomorph
-import DifferentialGeometry.Geometry.Hyperbolic.MostowRigidity
-import DifferentialGeometry.Geometry.Hyperbolic.Rigidity
+module
+
+public import Mathlib.Topology.Homotopy.Equiv
+public import DifferentialGeometry.Geometry.Hyperbolic.IsometryDiffeomorph
+public import DifferentialGeometry.Geometry.Hyperbolic.MostowRigidity
+public import DifferentialGeometry.Geometry.Hyperbolic.Rigidity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

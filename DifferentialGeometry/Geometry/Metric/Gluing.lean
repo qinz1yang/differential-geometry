@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorField.Pullback
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+module
+
+public import Mathlib.Geometry.Manifold.VectorField.Pullback
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -55,7 +59,7 @@ theorem contMDiff_tangent_section_comp_inclusion {U V : TopologicalSpace.Opens M
     rfl
   simpa only [heq] using hpb
 
-private def gluedInner (U V : TopologicalSpace.Opens M)
+def gluedInner (U V : TopologicalSpace.Opens M)
     (gU : SmoothRiemannianMetric I U) (gV : SmoothRiemannianMetric I V)
     (x : ↥(U ⊔ V)) : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ := by
   classical
@@ -97,7 +101,7 @@ private theorem gluedInner_right (U V : TopologicalSpace.Opens M)
     exact heq x hxU x.property v w
   · exact gluedInner_of_not_left U V gU gV _ hxU
 
-private theorem gluedInner_contMDiff (U V : TopologicalSpace.Opens M)
+theorem gluedInner_contMDiff (U V : TopologicalSpace.Opens M)
     (gU : SmoothRiemannianMetric I U) (gV : SmoothRiemannianMetric I V)
     (heq : ∀ (x : M) (hxU : x ∈ U) (hxV : x ∈ V) (v w : TangentSpace I x),
       gU.inner ⟨x, hxU⟩ v w = gV.inner ⟨x, hxV⟩ v w) :

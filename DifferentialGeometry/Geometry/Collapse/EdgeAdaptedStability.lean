@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.AnnularDirections
-import DifferentialGeometry.Geometry.Collapse.LocalGradientLipschitz
-import DifferentialGeometry.Geometry.Collapse.EdgeFullCollar
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollar
+import all DifferentialGeometry.Geometry.Comparison.Soul.NormalBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

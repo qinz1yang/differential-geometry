@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.PolarJacobianJets
-import DifferentialGeometry.Geometry.Comparison.Volume.PolarTaylorRemainder
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.PolarJacobianJets
+public import DifferentialGeometry.Geometry.Comparison.Volume.PolarTaylorRemainder
+
+@[expose] public section
 
 set_option autoImplicit false
 

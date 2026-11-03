@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Bundle.VelocityLift
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.Transition
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
-import DifferentialGeometry.Geometry.Connection.AlongCurve.Linear
-import DifferentialGeometry.Geometry.Connection.AlongCurve.Reparametrization
+module
+
+public import DifferentialGeometry.Geometry.Bundle.VelocityLift
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.Transition
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.MFDerivAlongCurve
+
+@[expose] public section
 
 noncomputable section
 

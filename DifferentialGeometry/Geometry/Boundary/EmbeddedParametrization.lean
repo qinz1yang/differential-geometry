@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
-import DifferentialGeometry.Geometry.Boundary.SmoothFactorization
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Geometry.Boundary.FullRankFactorization
+public import DifferentialGeometry.Geometry.Boundary.SmoothFactorization
+
+@[expose] public section
 
 noncomputable section
 open Set Topology Manifold

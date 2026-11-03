@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundaryImage
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundaryImage
+
+@[expose] public section
 
 open Set Topology
 

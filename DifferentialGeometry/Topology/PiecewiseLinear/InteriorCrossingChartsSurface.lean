@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
+
+@[expose] public section
 
 open Set Topology
 

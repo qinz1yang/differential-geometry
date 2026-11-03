@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.ZeroSlimEdgePieces
-import DifferentialGeometry.Geometry.Fibration.ZeroExclusionFourPieceCover
-import DifferentialGeometry.Geometry.Fibration.EventuallyZeroSlimEdgePieces
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.ZeroSublevelEdgePieces
+module
+
+public import DifferentialGeometry.Geometry.Fibration.ZeroExclusionFourPieceCover
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.ZeroSublevelEdgePieces
+
+@[expose] public section
 
 set_option autoImplicit false
 

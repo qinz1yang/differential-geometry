@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
-import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Topology.LoopSpace.PolarAnnulus
+module
+
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Topology.LoopSpace.PolarAnnulus
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopStageSlim
-import DifferentialGeometry.Geometry.Fibration.StageCloudTestsReordered
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopStageSlim
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

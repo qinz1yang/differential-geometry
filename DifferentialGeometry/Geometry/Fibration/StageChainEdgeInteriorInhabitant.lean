@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeInteriorApplications
-import DifferentialGeometry.Geometry.Fibration.DihedralZeroExclusion
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeInteriorApplications
+public import DifferentialGeometry.Geometry.Fibration.DihedralZeroExclusion
+
+@[expose] public section
 
 noncomputable section
 
@@ -156,6 +158,10 @@ theorem exists_edge_interior_dihedralTiny (Kj : ℕ) (L' : ℝ) :
       (dihedralRowZe β₂ γc Lmax σs ζ h).edge.centres = ∅ ∧ C.x₀ = dihedralTinyBase := by
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, hβ₂, hβ₂1, hL, hγc, hγc1, hC⟩ :=
     exists_dihedralTiny_chain_with_gamma_bounds Kj L'
-  exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, hβ₂, hβ₂1, hL, hγc, hγc1, rfl, hC⟩
+  refine ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, hβ₂, hβ₂1, hL, hγc, hγc1, ?_, hC⟩
+  apply Set.eq_empty_iff_forall_notMem.mpr
+  intro p hp
+  exact dihedralTiny_not_isEdgePoint (b := 0) (by norm_num) p
+    ((dihedralRowZe β₂ γc Lmax σs ζ h).edge.strong p hp)
 
 end DifferentialGeometry.Geometry.Collapse

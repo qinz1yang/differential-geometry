@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Holder
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.ContinuousRepresentative
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.Interpolation
+module
+
+public import Mathlib.Topology.MetricSpace.Holder
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.ContinuousRepresentative
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.Interpolation
+
+@[expose] public section
 
 noncomputable section
 

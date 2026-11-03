@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Strip.Substrip
+module
+
+public import DifferentialGeometry.Topology.Morse.Strip.Substrip
+
+@[expose] public section
 
 open Set Filter
 

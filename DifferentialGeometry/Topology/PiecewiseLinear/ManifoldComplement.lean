@@ -3,11 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereBallInclusion
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereInclusion
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplementLink
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskComplement
+
+@[expose] public section
 
 open Set
 

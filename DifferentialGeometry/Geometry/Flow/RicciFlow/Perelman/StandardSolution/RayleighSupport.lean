@@ -1,9 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.Scaling.ParabolicNormalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RicciUpperReaction
-import DifferentialGeometry.Geometry.Operator.RayleighLaplacian
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Analysis.Parabolic.Operator.Quotient
-import DifferentialGeometry.Geometry.Operator.Gradient
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RicciUpperReaction
+public import DifferentialGeometry.Geometry.Operator.RayleighLaplacian
+public import DifferentialGeometry.Analysis.Parabolic.Operator.Quotient
+public import DifferentialGeometry.Geometry.Operator.Gradient
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

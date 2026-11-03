@@ -1,5 +1,9 @@
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import DifferentialGeometry.Topology.Manifold.InverseFunction
+module
+
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import DifferentialGeometry.Topology.Manifold.InverseFunction
+
+@[expose] public section
 
 noncomputable section
 

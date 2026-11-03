@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutAlongToriCarrier
-import DifferentialGeometry.Analysis.Calculus.SmoothTransitionStretch
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutAlongToriCarrier
+public import DifferentialGeometry.Analysis.Calculus.SmoothTransitionStretch
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

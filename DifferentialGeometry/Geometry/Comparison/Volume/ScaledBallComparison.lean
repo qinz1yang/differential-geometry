@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromov
-import DifferentialGeometry.Geometry.Comparison.Volume.LocalDoubling
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromov
+public import DifferentialGeometry.Geometry.Comparison.Volume.LocalDoubling
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
-import DifferentialGeometry.Topology.Homology.ClosedManifold
-import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountAbelianizationRank
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
+public import DifferentialGeometry.Topology.Homology.ClosedManifold
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountAbelianizationRank
+
+@[expose] public section
 
 set_option autoImplicit false
 

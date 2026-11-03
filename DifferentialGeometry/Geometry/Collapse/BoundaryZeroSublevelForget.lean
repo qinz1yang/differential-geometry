@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFamily
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

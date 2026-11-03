@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Data.Finset.Max
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 set_option autoImplicit false
 

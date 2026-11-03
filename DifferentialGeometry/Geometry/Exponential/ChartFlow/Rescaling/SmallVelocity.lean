@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Lift
+module
+
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Lift
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

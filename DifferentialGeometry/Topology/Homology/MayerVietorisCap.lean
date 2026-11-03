@@ -1,6 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyMaps
-import DifferentialGeometry.Topology.Homology.CapSupport
-import DifferentialGeometry.Topology.Homology.MayerVietoris
+module
+
+public import DifferentialGeometry.Topology.Homology.CapSupport
+public import DifferentialGeometry.Topology.Homology.MayerVietoris
+
+@[expose] public section
 
 noncomputable section
 

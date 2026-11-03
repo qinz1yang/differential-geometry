@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomains
-import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopySupported
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomains
+public import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopySupported
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -95,7 +99,7 @@ theorem supported_isotopy
       Φ 1 '' {z | (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z = 2 / 5} =
         frontier (zspDomain P.toLocalChartFamily P.zero k Ĉ.E) := by
   obtain ⟨-, Φ, -, -, hΦs, hΦ0, -, hmet, h1, h2⟩ := Ĉ.supported_isotopy hεr k
-  obtain ⟨-, -, -, -, -, -, he, -⟩ := Ĉ.toChain.std
+  obtain ⟨-, -, -, -, -, he⟩ := Ĉ.inputs
   have hR := (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius_pos
   refine ⟨Φ, hΦs, hΦ0, fun t x hx => hmet t x ?_, h1, h2⟩
   rcases hx with hx | hx

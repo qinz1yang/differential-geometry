@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Order.GroupWithZero.Basic
-import Mathlib.Algebra.Order.Ring.Basic
-import Mathlib.Order.Monotone.Defs
-import Mathlib.Order.Interval.Set.Defs
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.Order.GroupWithZero.Basic
+public import Mathlib.Algebra.Order.Ring.Basic
+public import Mathlib.Order.Monotone.Defs
+public import Mathlib.Order.Interval.Set.Defs
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open Set
 

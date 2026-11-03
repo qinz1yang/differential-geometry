@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
+module
+
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
+public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
+
+@[expose] public section
 
 set_option autoImplicit false
 

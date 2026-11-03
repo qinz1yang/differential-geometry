@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationAtTime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistortionResidual
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabEstimates
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationAtTime
+
+@[expose] public section
 
 set_option autoImplicit false
 

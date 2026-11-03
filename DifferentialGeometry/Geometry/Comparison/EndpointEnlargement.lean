@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.CradleEnlargement
-import DifferentialGeometry.Geometry.Comparison.HingeOfGerms
-import DifferentialGeometry.Geometry.Comparison.HingeComparisonEnlargement
+module
+
+public import DifferentialGeometry.Geometry.Comparison.HingeComparisonEnlargement
+
+@[expose] public section
 
 set_option autoImplicit false
 

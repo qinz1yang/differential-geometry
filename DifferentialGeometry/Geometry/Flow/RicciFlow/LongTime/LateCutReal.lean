@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.CutPiece
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCut
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RealCutDecomposition
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.CutPiece
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCut
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RealCutDecomposition
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

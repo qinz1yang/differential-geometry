@@ -3,9 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.Manifold.SmoothBicollar
-import DifferentialGeometry.Topology.VanKampen.SmoothCollarBoundary
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRetraction
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothBicollar
+public import DifferentialGeometry.Topology.VanKampen.SmoothCollarBoundary
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRetraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

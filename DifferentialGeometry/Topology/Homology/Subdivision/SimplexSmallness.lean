@@ -1,6 +1,26 @@
-import Mathlib.Algebra.Category.ModuleCat.EpiMono
-import DifferentialGeometry.Topology.Homology.SmallChains.Compactness
-import DifferentialGeometry.Topology.Homology.Subdivision.MeshChains
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.EpiMono
+public import DifferentialGeometry.Topology.Homology.SmallChains.Compactness
+public import DifferentialGeometry.Topology.Homology.Subdivision.MeshChains
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.UnivLE
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Finite.Range
+import all Mathlib.Geometry.Convex.ConvexSpace.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Pseudo.Pi
+public import DifferentialGeometry.Topology.Simplex.BallCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,7 +32,7 @@ universe u v
 
 namespace DifferentialGeometry.Homology
 
-private theorem convex_coordinateSimplex (n : ℕ) :
+theorem convex_coordinateSimplex (n : ℕ) :
     Convex ℝ (ULift.down ⁻¹' Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 1)) :
       Set (ULift.{u} (Fin (n + 1) → ℝ))) := by
   intro x hx y hy a b ha hb hab

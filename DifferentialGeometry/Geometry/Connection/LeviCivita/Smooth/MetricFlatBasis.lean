@@ -1,8 +1,10 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
-import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
-import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Coordinates.LocalFrame
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Coordinates.LocalFrame
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -26,7 +28,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M]
 
-private def localMetricCoeff
+def localMetricCoeff
     {ι : Type*}
     (e : Trivialization E (TotalSpace.proj : TotalSpace E (TangentSpace I : M → Type _) → M))
     [MemTrivializationAtlas e] (b : Module.Basis ι Real E) (g : SmoothRiemannianMetric I M)
@@ -64,11 +66,11 @@ private theorem localMetricCoeff_contMDiffAt
   rw [contMDiffAt_totalSpace] at htotal
   exact htotal.2
 
-private noncomputable def coordCLM {ι : Type*} (b : Module.Basis ι Real E) (i : ι) :
+noncomputable def coordCLM {ι : Type*} (b : Module.Basis ι Real E) (i : ι) :
     E →L[Real] Real :=
   LinearMap.toContinuousLinearMap (b.coord i)
 
-private noncomputable def basisBilin {ι : Type*} (b : Module.Basis ι Real E) (i j : ι) :
+noncomputable def basisBilin {ι : Type*} (b : Module.Basis ι Real E) (i j : ι) :
     E →L[Real] E →L[Real] Real :=
   (coordCLM (E := E) b i).smulRight (coordCLM (E := E) b j)
 

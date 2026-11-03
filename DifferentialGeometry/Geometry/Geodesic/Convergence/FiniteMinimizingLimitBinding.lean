@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CheegerGromovLimit
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimit
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CheegerGromovLimit
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMinimizingLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -2,8 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.InvariantMeasure
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.InvariantMeasure
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
+
+@[expose] public section
 
 noncomputable section
 

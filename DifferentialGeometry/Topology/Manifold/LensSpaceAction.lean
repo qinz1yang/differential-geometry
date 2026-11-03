@@ -1,19 +1,23 @@
-import Mathlib.Analysis.Complex.Isometry
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
-import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
-import Mathlib.Algebra.Order.Field.Pi
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.SpecificCodomains.Pi
-import Mathlib.Order.Interval.Set.IsoIoo
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormGroup
+module
+
+public import Mathlib.Analysis.Complex.Isometry
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+public import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
+public import Mathlib.Algebra.Order.Field.Pi
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import Mathlib.Order.Interval.Set.IsoIoo
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormGroup
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -24,11 +28,11 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology
 
-private abbrev LensAmbient := EuclideanSpace ℝ (Fin 4)
+abbrev LensAmbient := EuclideanSpace ℝ (Fin 4)
 private abbrev LensSphereSpace := sphere (0 : LensAmbient) 1
-private abbrev LensBlock := WithLp 2 (ℂ × ℂ)
+abbrev LensBlock := WithLp 2 (ℂ × ℂ)
 
-private noncomputable def lensBlockEquiv : LensAmbient ≃ₗᵢ[ℝ] LensBlock :=
+noncomputable def lensBlockEquiv : LensAmbient ≃ₗᵢ[ℝ] LensBlock :=
   (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finSumFinEquiv (m := 2) (n := 2)).symm).trans
     (Complex.orthonormalBasisOneI.prod Complex.orthonormalBasisOneI).repr.symm
 
@@ -50,7 +54,7 @@ private theorem lensBlockRotation_mul (f f' g g' : ℂ ≃ₗᵢ[ℝ] ℂ) :
     LinearIsometryEquiv.withLpProdCongr_apply, WithLp.ofLp_toLp, WithLp.toLp_fst,
     WithLp.toLp_snd]
 
-private noncomputable def lensBlockRotation : Circle →* (LensBlock ≃ₗᵢ[ℝ] LensBlock) where
+noncomputable def lensBlockRotation : Circle →* (LensBlock ≃ₗᵢ[ℝ] LensBlock) where
   toFun u := LinearIsometryEquiv.withLpProdCongr (p := 2) (𝕜 := ℝ) (rotation u) (rotation u)
   map_one' := by
     rw [map_one]
@@ -59,11 +63,11 @@ private noncomputable def lensBlockRotation : Circle →* (LensBlock ≃ₗᵢ[�
     rw [map_mul]
     exact lensBlockRotation_mul (rotation u) (rotation v) (rotation u) (rotation v)
 
-private noncomputable def lensScalarActionFun (u : Circle) :
+noncomputable def lensScalarActionFun (u : Circle) :
     LensAmbient ≃ₗᵢ[ℝ] LensAmbient :=
   lensBlockEquiv.trans ((lensBlockRotation u).trans lensBlockEquiv.symm)
 
-private noncomputable def lensScalarAction : Circle →* (LensAmbient ≃ₗᵢ[ℝ] LensAmbient) where
+noncomputable def lensScalarAction : Circle →* (LensAmbient ≃ₗᵢ[ℝ] LensAmbient) where
   toFun u := lensScalarActionFun u
   map_one' := by
     change lensScalarActionFun 1 = 1
@@ -154,7 +158,7 @@ theorem lensSpaceAction_injective_apply (N : ℕ) [NeZero N] :
       ZMod.toCircle (Multiplicative.toAdd w') := lensScalarAction_injective h
   exact Multiplicative.toAdd.injective (ZMod.injective_toCircle h1)
 
-private theorem lensSpaceAction_range_free (N : ℕ) [NeZero N]
+theorem lensSpaceAction_range_free (N : ℕ) [NeZero N]
     (γ : (lensSpaceAction N).range) (x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
     (hx : Geometry.sphereDiffeo (n := 3) γ.val x = x) : γ = 1 := by
   obtain ⟨w, hw⟩ := MonoidHom.mem_range.mp γ.2

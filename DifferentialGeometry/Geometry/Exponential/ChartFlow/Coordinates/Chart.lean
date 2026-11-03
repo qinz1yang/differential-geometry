@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Basic
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
-import DifferentialGeometry.Geometry.Geodesic.Local.Smoothness
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
+public import DifferentialGeometry.Geometry.Geodesic.Local.Smoothness
+public import DifferentialGeometry.Geometry.Geodesic.Maximal.Interval
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

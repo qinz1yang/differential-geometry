@@ -1,5 +1,9 @@
-import Mathlib.Topology.Constructions
-import Mathlib.Topology.Connected.LocallyConnected
+module
+
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Connected.LocallyConnected
+
+@[expose] public section
 
 open Set
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskPhase
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskPhase
+
+@[expose] public section
 
 set_option autoImplicit false
 

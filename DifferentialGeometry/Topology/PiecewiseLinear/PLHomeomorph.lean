@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedra
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
+public import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Topology.Homology.Subdivision.AffinePieces
+module
+
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Topology.Homology.Subdivision.AffinePieces
+
+@[expose] public section
 
 set_option autoImplicit false
 

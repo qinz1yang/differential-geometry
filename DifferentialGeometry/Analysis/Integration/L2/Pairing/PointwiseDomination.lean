@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormProduct
+module
+
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormProduct
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (abs_tensorInnerPointwise_le_mul
   riemannianFiberNormSq_eq_tensorInnerPointwise tensorInnerPointwise

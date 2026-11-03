@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Complex.HolomorphicMoments
-import DifferentialGeometry.Geometry.HarmonicMap.HopfDifferential
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Attainment
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RecoveryStationarity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.SmoothHarmonicMap
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.HopfDifferential
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Attainment
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RecoveryStationarity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.SmoothHarmonicMap
+public import DifferentialGeometry.Analysis.Complex.RadialMoments
+
+@[expose] public section
 
 section
 

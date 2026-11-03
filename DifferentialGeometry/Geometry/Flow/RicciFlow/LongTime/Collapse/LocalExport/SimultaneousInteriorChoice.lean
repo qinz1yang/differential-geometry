@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarConstruction
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyFibres
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsDiskProducer
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyFibres
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsDiskProducer
+
+@[expose] public section
 
 set_option autoImplicit false
 

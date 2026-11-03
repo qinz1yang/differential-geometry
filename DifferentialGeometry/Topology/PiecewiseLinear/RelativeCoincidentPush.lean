@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellBallPush
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellDiskNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitLocalTrace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellBallPush
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellDiskNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitLocalTrace
+
+@[expose] public section
 
 open Set Topology
 

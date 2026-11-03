@@ -1,14 +1,18 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.ChartSobolevBound
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiniteProductHolder
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.ConnectionLaplacian.CommutatorCoefficientTame
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.SpectralGarding
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.PrincipalTerm.CoefficientFieldSobolevEnvelope
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.PrincipalTerm.CometricCoefficientFibreSupremum
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.PrincipalTerm.PathIntegralJetL2
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.LpProduct
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.TameComparison
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.ChartSobolevBound
+public import DifferentialGeometry.Analysis.Integration.L2.Basic
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiniteProductHolder
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalTerm.SpectralGarding
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.PrincipalTerm.CoefficientFieldSobolevEnvelope
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.PrincipalTerm.CometricCoefficientFibreSupremum
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.PrincipalTerm.PathIntegralJetL2
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.Basic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.LpProduct
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.TameComparison
+import all DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (fiberNormSqComponent riemannianFiberNormSq riemannianFiberNormSq_add_le
@@ -139,11 +143,9 @@ lemma DeTurckRemainderPrincipalTerm.grid_bound (g₀ : SmoothRiemannianMetric I 
         have hf_le : fT (dc + i + w + 2 * q + 1) ≤ R₀ := hfT_ball _ hiSA
         have h1 : cCS i * (1 + fT (dc + i + w + 2 * q + 1)) ≤ cCS i * (1 + R₀) := by
           refine mul_le_mul_of_nonneg_left ?_ (hcCS_nn i)
-          linarith
+          exact add_le_add (le_refl (1 : ℝ)) hf_le
         refine pow_le_pow_left₀ ?_ h1 2
-        have := hfT_nn (dc + i + w + 2 * q + 1)
-        have := hcCS_nn i
-        positivity
+        exact mul_nonneg (hcCS_nn i) (add_nonneg zero_le_one (hfT_nn _))
       have hDsum_le : ∑ l ∈ Finset.range (j + 1 - i),
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (sd l) x ((Df l).toSection x) ≤
           ∑ l ∈ Finset.range (j + 1),
@@ -251,7 +253,7 @@ lemma DeTurckRemainderPrincipalTerm.grid_bound (g₀ : SmoothRiemannianMetric I 
         rw [h0]
         have : (0:ℝ) ≤ G * ((cC i) ^ 2 * ((∑ l ∈ Finset.range (j + 1), (cDS l) ^ 2) *
             (1 + R₀) ^ 2) * fT γ' ^ 2) := by positivity
-        linarith
+        exact this
       · have hSB : ¬ (dc + i + w + 2 * q + 1 ≤ a + 2) := hSA
         have hcell : ∀ l ∈ Finset.range (j + 1 - i),
             (cDS l * fT (l + dw)) ^ 2 * ‖Cf i‖ ^ 2 ≤
@@ -261,7 +263,6 @@ lemma DeTurckRemainderPrincipalTerm.grid_bound (g₀ : SmoothRiemannianMetric I 
           have hCf : ‖Cf i‖ ≤ cC i * (1 + fT (dc + i + 2 * q + 2)) := hCL2 i
           have hscore : fT (l + dw) * (1 + fT (dc + i + 2 * q + 2)) ≤ (1 + R₀) * fT γ' := by
             have hu_le : l + dw ≤ γ' := by omega
-            have h1 : fT (l + dw) * 1 = fT (l + dw) := by ring
             have h2 : fT (l + dw) ≤ fT γ' := hfT_mono hu_le
             have h3 : fT (l + dw) * fT (dc + i + 2 * q + 2) ≤ R₀ * fT γ' := by
               have := tensorHs_norm_mul_le_ball_mul_tensorHs (I := I) (M := M) g₀ a hR₀ T₀ hball
@@ -281,9 +282,9 @@ lemma DeTurckRemainderPrincipalTerm.grid_bound (g₀ : SmoothRiemannianMetric I 
             rw [h2] at h1
             refine le_trans h1 ?_
             have h3 := mul_le_mul_of_nonneg_left hscore (hcC_nn i)
-            linarith
+            simpa only [mul_zero, zero_add] using h3
           have hprod' : fT (l + dw) * ‖Cf i‖ ≤ cC i * ((1 + R₀) * fT γ') := by
-            linarith [hprod]
+            simpa only [mul_zero, zero_add] using hprod
           have hboth_nn : 0 ≤ fT (l + dw) * ‖Cf i‖ :=
             mul_nonneg (hfT_nn _) (norm_nonneg _)
           have hsq := pow_le_pow_left₀ hboth_nn hprod' 2
@@ -1884,6 +1885,36 @@ private lemma connLapIterate_composed_bound
     _ ≤ (εa * u + KE * (1 + f)) * Bm := mul_le_mul_of_nonneg_right hφ' hBm_nn
     _ = Bm * εa * u + Bm * (KE * (1 + f)) := by ring
 
+private lemma slotExtend_operatorFieldApplication_l2_product_bound
+    (g₀ : SmoothRiemannianMetric I M) (Φ : SmoothCcTensor g₀ 2 2)
+    (T : SmoothCcTensor g₀ 0 2) (n : ℕ) (hn : n = Module.finrank ℝ E)
+    (A B C D F : ℝ) (hA : 0 ≤ A) (hB : 0 ≤ B) (hC : 0 ≤ C)
+    (hdsup : ∀ x : M, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 1) x
+      ((covGrad (I := I) (M := M) g₀ 0 2 T).toSection x) ≤ (A * B) ^ 2)
+    (hΦ : ‖Φ‖ ≤ C * (1 + D)) (hprod : B * (1 + D) ≤ F) :
+    ‖operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
+      (slotExtend (I := I) (M := M) g₀ 2 2 Φ)
+      (covGrad (I := I) (M := M) g₀ 0 2 T)‖ ≤ Real.sqrt n * A * C * F := by
+  have hX := operatorFieldApplication_l2_right (I := I) (M := M) g₀
+    (2 + 1) (2 + 1) (slotExtend (I := I) (M := M) g₀ 2 2 Φ)
+    (covGrad (I := I) (M := M) g₀ 0 2 T) (A * B) (mul_nonneg hA hB) hdsup
+  have hse : ‖slotExtend (I := I) (M := M) g₀ 2 2 Φ‖ ≤ Real.sqrt n * ‖Φ‖ := by
+    simpa only [hn] using
+      DeTurckRemainderPrincipalTerm.slotExtend_norm_bound (I := I) (M := M) g₀ 2 2 Φ
+  calc ‖operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
+        (slotExtend (I := I) (M := M) g₀ 2 2 Φ)
+        (covGrad (I := I) (M := M) g₀ 0 2 T)‖
+      ≤ ‖slotExtend (I := I) (M := M) g₀ 2 2 Φ‖ * (A * B) := hX
+    _ ≤ (Real.sqrt n * ‖Φ‖) * (A * B) :=
+      mul_le_mul_of_nonneg_right hse (mul_nonneg hA hB)
+    _ ≤ (Real.sqrt n * (C * (1 + D))) * (A * B) :=
+      mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hΦ (Real.sqrt_nonneg _)) (mul_nonneg hA hB)
+    _ = Real.sqrt n * A * C * (B * (1 + D)) := by ring
+    _ ≤ Real.sqrt n * A * C * F :=
+      mul_le_mul_of_nonneg_left hprod
+        (mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) hA) hC)
+
 lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_covGrad_sobolevHs_bound_of_high_order
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R₀ : ℝ} (hR₀ : 0 ≤ R₀)
@@ -2045,44 +2076,34 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_covG
     refine le_trans (hCJ j T₀) ?_
     rw [hf₂_def]
     exact mul_le_mul_of_nonneg_left (hfT_mono (by omega)) (hCJ_nn j)
+  have henvTop : ∀ (b : ℕ), b + 2 ≤ 2 * p + 3 →
+      ‖iteratedCovGrad (I := I) g₀ 2 2 b C₀‖ ≤
+        (Real.sqrt (Kc b) * (1 + ∑ j ∈ Finset.range (b + 2), CJ j)) * (1 + f₂) +
+          εa * ‖iteratedCovGrad (I := I) g₀ 0 2 (b + 2) T₀‖ := by
+    intro b hb
+    refine le_trans (iteratedCovGrad_le_of_sq_envelope_bound (I := I) (M := M) g₀ Kc hKc_nn εa
+      hεa_nn C₀ T₀ henv b) ?_
+    have hs := henvsum (b + 2) hb
+    have hCJsum_nn : (0 : ℝ) ≤ ∑ j ∈ Finset.range (b + 2), CJ j :=
+      Finset.sum_nonneg (fun j _ => hCJ_nn j)
+    have h1 := le_trans (add_le_add (le_refl (1 : ℝ)) hs) (hone_aux _ hCJsum_nn)
+    have h2 := mul_le_mul_of_nonneg_left h1 (Real.sqrt_nonneg (Kc b))
+    exact add_le_add (by simpa only [mul_assoc] using h2) (le_refl _)
   have henvC : ∀ (b : ℕ), b + 2 ≤ 2 * p + 3 → b + 2 ≤ 2 * p + 2 →
       ‖iteratedCovGrad (I := I) g₀ 2 2 b C₀‖ ≤
         (Real.sqrt (Kc b) * (1 + ∑ j ∈ Finset.range (b + 2), CJ j) + εa * CJ (b + 2)) *
           (1 + f₂) := by
     intro b hb hb2
-    refine le_trans (iteratedCovGrad_le_of_sq_envelope_bound (I := I) (M := M) g₀ Kc hKc_nn εa
-      hεa_nn C₀ T₀ henv b) ?_
-    have hs := henvsum (b + 2) hb
-    have hCJsum_nn : (0:ℝ) ≤ ∑ j ∈ Finset.range (b + 2), CJ j :=
-      Finset.sum_nonneg (fun j _ => hCJ_nn j)
-    have h1 : 1 + ∑ j ∈ Finset.range (b + 2),
-        ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ≤
-        (1 + ∑ j ∈ Finset.range (b + 2), CJ j) * (1 + f₂) := by
-      refine le_trans ?_ (hone_aux _ hCJsum_nn)
-      linarith
-    have h2 := mul_le_mul_of_nonneg_left h1 (Real.sqrt_nonneg (Kc b))
-    have h3 : ‖iteratedCovGrad (I := I) g₀ 0 2 (b + 2) T₀‖ ≤ CJ (b + 2) * f₂ := by
+    have hv : ‖iteratedCovGrad (I := I) g₀ 0 2 (b + 2) T₀‖ ≤ CJ (b + 2) * (1 + f₂) := by
       refine le_trans (hCJ (b + 2) T₀) ?_
-      rw [hf₂_def]
-      exact mul_le_mul_of_nonneg_left (hfT_mono (by omega)) (hCJ_nn (b + 2))
-    have h4 := mul_le_mul_of_nonneg_left h3 hεa_nn
-    have hf₂_le : f₂ ≤ 1 + f₂ := by linarith
-    have h5 : εa * (CJ (b + 2) * f₂) ≤ εa * CJ (b + 2) * (1 + f₂) := by
-      simpa [mul_assoc] using
-        mul_le_mul_of_nonneg_left hf₂_le (mul_nonneg hεa_nn (hCJ_nn (b + 2)))
-    calc
-      Real.sqrt (Kc b) *
-            (1 + ∑ j ∈ Finset.range (b + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖) +
-          εa * ‖iteratedCovGrad (I := I) g₀ 0 2 (b + 2) T₀‖
-          ≤ Real.sqrt (Kc b) *
-              ((1 + ∑ j ∈ Finset.range (b + 2), CJ j) * (1 + f₂)) +
-            εa * (CJ (b + 2) * f₂) := add_le_add h2 h4
-      _ ≤ Real.sqrt (Kc b) *
-              ((1 + ∑ j ∈ Finset.range (b + 2), CJ j) * (1 + f₂)) +
-            εa * CJ (b + 2) * (1 + f₂) := add_le_add (le_refl _) h5
-      _ = (Real.sqrt (Kc b) * (1 + ∑ j ∈ Finset.range (b + 2), CJ j) +
-            εa * CJ (b + 2)) * (1 + f₂) := by ring
+      refine mul_le_mul_of_nonneg_left ?_ (hCJ_nn (b + 2))
+      exact le_trans (hfT_mono hb2) (le_add_of_nonneg_left zero_le_one)
+    refine le_trans (henvTop b hb) ?_
+    calc _ ≤ (Real.sqrt (Kc b) * (1 + ∑ j ∈ Finset.range (b + 2), CJ j)) * (1 + f₂) +
+          εa * (CJ (b + 2) * (1 + f₂)) :=
+        add_le_add (le_refl _) (mul_le_mul_of_nonneg_left hv hεa_nn)
+      _ = (Real.sqrt (Kc b) * (1 + ∑ j ∈ Finset.range (b + 2), CJ j) + εa * CJ (b + 2)) *
+          (1 + f₂) := by ring
   have hXb : ‖Xp‖ ≤ Bm * εa * u₂ + Bm * (KE1 p * (1 + f₂)) := by
     have hX : ‖Xp‖ ≤ ‖Φp‖ * Bm :=
       operatorFieldApplication_l2_right (I := I) (M := M) g₀ 2 2
@@ -2091,28 +2112,7 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_covG
     have htopC : ‖iteratedCovGrad (I := I) g₀ 2 2 (2 * p) C₀‖ ≤
         (Real.sqrt (Kc (2 * p)) * (1 + ∑ j ∈ Finset.range (2 * p + 2), CJ j)) *
           (1 + f₂) + εa * u₂ := by
-      refine le_trans (iteratedCovGrad_le_of_sq_envelope_bound (I := I) (M := M) g₀ Kc hKc_nn εa
-        hεa_nn C₀ T₀ henv
-        (2 * p)) ?_
-      have hs := henvsum (2 * p + 2) (by omega)
-      have hCJsum_nn : (0:ℝ) ≤ ∑ j ∈ Finset.range (2 * p + 2), CJ j :=
-        Finset.sum_nonneg (fun j _ => hCJ_nn j)
-      have h1 : 1 + ∑ j ∈ Finset.range (2 * p + 2),
-          ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ≤
-          (1 + ∑ j ∈ Finset.range (2 * p + 2), CJ j) * (1 + f₂) := by
-        refine le_trans ?_ (hone_aux _ hCJsum_nn)
-        linarith
-      have h2 := mul_le_mul_of_nonneg_left h1 (Real.sqrt_nonneg (Kc (2 * p)))
-      have h2' : Real.sqrt (Kc (2 * p)) *
-            (1 + ∑ j ∈ Finset.range (2 * p + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖) ≤
-          Real.sqrt (Kc (2 * p)) *
-            (1 + ∑ j ∈ Finset.range (2 * p + 2), CJ j) * (1 + f₂) := by
-        simpa [mul_assoc] using h2
-      change Real.sqrt (Kc (2 * p)) *
-            (1 + ∑ j ∈ Finset.range (2 * p + 2),
-              ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖) + εa * u₂ ≤ _
-      exact add_le_add h2' (le_refl _)
+      exact henvTop (2 * p) (by omega)
     have hlowC : ∑ b ∈ Finset.range (2 * p), ‖iteratedCovGrad (I := I) g₀ 2 2 b C₀‖ ≤
         (∑ b ∈ Finset.range (2 * p),
           (Real.sqrt (Kc b) * (1 + ∑ j ∈ Finset.range (b + 2), CJ j) +
@@ -2145,28 +2145,7 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_covG
       have htopC : ‖iteratedCovGrad (I := I) g₀ 2 2 (2 * p + 1) C₀‖ ≤
           (Real.sqrt (Kc (2 * p + 1)) *
             (1 + ∑ j ∈ Finset.range (2 * p + 3), CJ j)) * (1 + f₂) + εa * u₃ := by
-        refine le_trans (iteratedCovGrad_le_of_sq_envelope_bound (I := I) (M := M) g₀ Kc hKc_nn εa
-          hεa_nn C₀ T₀ henv
-          (2 * p + 1)) ?_
-        have hs := henvsum (2 * p + 3) (by omega)
-        have hCJsum_nn : (0:ℝ) ≤ ∑ j ∈ Finset.range (2 * p + 3), CJ j :=
-          Finset.sum_nonneg (fun j _ => hCJ_nn j)
-        have h1 : 1 + ∑ j ∈ Finset.range (2 * p + 3),
-            ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ≤
-            (1 + ∑ j ∈ Finset.range (2 * p + 3), CJ j) * (1 + f₂) := by
-          refine le_trans ?_ (hone_aux _ hCJsum_nn)
-          linarith
-        have h2 := mul_le_mul_of_nonneg_left h1 (Real.sqrt_nonneg (Kc (2 * p + 1)))
-        have h2' : Real.sqrt (Kc (2 * p + 1)) *
-              (1 + ∑ j ∈ Finset.range (2 * p + 3),
-                ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖) ≤
-            Real.sqrt (Kc (2 * p + 1)) *
-              (1 + ∑ j ∈ Finset.range (2 * p + 3), CJ j) * (1 + f₂) := by
-          simpa [mul_assoc] using h2
-        change Real.sqrt (Kc (2 * p + 1)) *
-              (1 + ∑ j ∈ Finset.range (2 * p + 3),
-                ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖) + εa * u₃ ≤ _
-        exact add_le_add h2' (le_refl _)
+        exact henvTop (2 * p + 1) (by omega)
       have hlowC : ∑ b ∈ Finset.range (2 * p + 1),
           ‖iteratedCovGrad (I := I) g₀ 2 2 b C₀‖ ≤
           (∑ b ∈ Finset.range (2 * p + 1),
@@ -2203,13 +2182,6 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_covG
           covGrad (I := I) (M := M) g₀ 0 2 T₀ from
             (covGrad_eq_iteratedCovGrad_one (I := I) (M := M) g₀ 0 2 T₀).symm] at hd
         exact hd
-      have hX := operatorFieldApplication_l2_right (I := I) (M := M) g₀
-        (2 + 1) (2 + 1) (slotExtend (I := I) (M := M) g₀ 2 2 Φp)
-        (covGrad (I := I) (M := M) g₀ 0 2 T₀) (CDS0 1 * fT (1 + (n / 2 + 1)))
-        (mul_nonneg (hCDS0_nn 1) (hfT_nn _)) hdsup
-      have hse : ‖slotExtend (I := I) (M := M) g₀ 2 2 Φp‖ ≤
-          Real.sqrt n * ‖Φp‖ := by
-        simpa [hn_def] using DeTurckRemainderPrincipalTerm.slotExtend_norm_bound (I := I) (M := M) g₀ 2 2 Φp
       have hΦpl2 : ‖Φp‖ ≤ CC 0 p * (1 + fT (0 + 2 * p + 2)) := by
         have h := hCC C₀ T₀ henv 0 p
         rw [show iteratedCovGrad (I := I) g₀ 2 2 0 Φp = Φp from
@@ -2225,32 +2197,17 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_covG
             rw [hf₂_def]
             exact hfT_mono (by omega)
           have := mul_le_mul hb1 hm3 (hfT_nn _) hR₀
-          linarith
+          exact this
         calc
           fT (1 + (n / 2 + 1)) * (1 + fT (0 + 2 * p + 2)) =
               fT (1 + (n / 2 + 1)) +
                 fT (1 + (n / 2 + 1)) * fT (0 + 2 * p + 2) := by ring
           _ ≤ f₂ + R₀ * f₂ := add_le_add hm1 hm2
           _ = (1 + R₀) * f₂ := by ring
-      calc ‖operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-            (slotExtend (I := I) (M := M) g₀ 2 2 Φp)
-            (covGrad (I := I) (M := M) g₀ 0 2 T₀)‖
-          ≤ ‖slotExtend (I := I) (M := M) g₀ 2 2 Φp‖ *
-            (CDS0 1 * fT (1 + (n / 2 + 1))) := hX
-        _ ≤ (Real.sqrt n * ‖Φp‖) * (CDS0 1 * fT (1 + (n / 2 + 1))) := by
-            refine mul_le_mul_of_nonneg_right hse ?_
-            exact mul_nonneg (hCDS0_nn 1) (hfT_nn _)
-        _ ≤ (Real.sqrt n * (CC 0 p * (1 + fT (0 + 2 * p + 2)))) *
-            (CDS0 1 * fT (1 + (n / 2 + 1))) := by
-            refine mul_le_mul_of_nonneg_right ?_
-              (mul_nonneg (hCDS0_nn 1) (hfT_nn _))
-            exact mul_le_mul_of_nonneg_left hΦpl2 (Real.sqrt_nonneg _)
-        _ = Real.sqrt n * CC 0 p * CDS0 1 *
-            (fT (1 + (n / 2 + 1)) * (1 + fT (0 + 2 * p + 2))) := by ring
-        _ ≤ Real.sqrt n * CC 0 p * CDS0 1 * ((1 + R₀) * f₂) := by
-            refine mul_le_mul_of_nonneg_left hprod ?_
-            exact mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) (hCC_nn 0 p)) (hCDS0_nn 1)
-        _ = Real.sqrt n * CDS0 1 * CC 0 p * (1 + R₀) * f₂ := by ring
+      have hbound := slotExtend_operatorFieldApplication_l2_product_bound g₀ Φp T₀ n hn_def
+        (CDS0 1) (fT (1 + (n / 2 + 1))) (CC 0 p) (fT (0 + 2 * p + 2))
+        ((1 + R₀) * f₂) (hCDS0_nn 1) (hfT_nn _) (hCC_nn 0 p) hdsup hΦpl2 hprod
+      simpa only [mul_assoc] using hbound
     calc
       ‖operatorFieldApply (I := I) (M := M) g₀ 2 (2 + 1)
             (covGrad (I := I) (M := M) g₀ 2 2 Φp) T₀‖ +
@@ -2283,7 +2240,7 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_covG
     have ha2 : (0:ℝ) ≤ CCS 1 p * CJ 0 := mul_nonneg (hCCS_nn 1 p) (hCJ_nn 0)
     have ha3 : (0:ℝ) ≤ Real.sqrt n * CCS 0 p * CJ 1 :=
       mul_nonneg (mul_nonneg (Real.sqrt_nonneg _) (hCCS_nn 0 p)) (hCJ_nn 1)
-    linarith
+    exact add_nonneg (add_nonneg ha1 ha2) ha3
   have hfinal := DeTurckRemainderPrincipalTerm.high_order_pair_bound
     (x₀ := ‖Xp‖) (x₁ := ‖covGrad (I := I) (M := M) g₀ 0 2 Xp‖)
     (B := B) (Bm := Bm) (εa := εa) (u₂ := u₂) (u₃ := u₃)
@@ -3265,6 +3222,65 @@ lemma de_turck_budget_half_add_thirty_two_lt_one (n : ℕ) :
     linarith
   linarith
 
+private lemma weighted_product_le_power_mul_sq
+    (i n : ℕ) (hi : 1 ≤ i) (hn : n ≤ i) (e : Fin n → ℕ) (hsum : ∑ m, e m = i)
+    (Z L P N : ℝ) (hZ : 0 ≤ Z) (hZL : Z ≤ L) (hL : 1 ≤ L) (hP : 1 ≤ P) (hN : 0 ≤ N)
+    (F : Fin n → ℝ)
+    (hF : ∀ m ∈ Finset.univ.filter (fun m : Fin n => 0 < e m), 0 ≤ F m)
+    (hFG : ∀ m ∈ Finset.univ.filter (fun m : Fin n => 0 < e m),
+      F m ≤ P * N ^ (2 * (e m : ℝ) / (i : ℝ))) :
+    (∏ _m ∈ Finset.univ.filter (fun m : Fin n => e m = 0), Z) *
+      (∏ m ∈ Finset.univ.filter (fun m : Fin n => 0 < e m), F m) ≤
+        L ^ i * P ^ i * N ^ 2 := by
+  classical
+  have hiR : (0 : ℝ) < (i : ℝ) := by
+    exact_mod_cast Nat.lt_of_lt_of_le Nat.zero_lt_one hi
+  have hsum_pos : ∑ m ∈ Finset.univ.filter (fun m : Fin n => 0 < e m), e m = i := by
+    rw [← hsum]
+    refine Finset.sum_subset (Finset.filter_subset _ _) fun m _ hm => ?_
+    by_contra h0
+    exact hm (Finset.mem_filter.mpr ⟨Finset.mem_univ m, Nat.pos_of_ne_zero h0⟩)
+  have h2sum : ∑ m ∈ Finset.univ.filter (fun m : Fin n => 0 < e m),
+      (2 * (e m : ℝ) / (i : ℝ)) = 2 := by
+    have hterm : ∀ m ∈ Finset.univ.filter (fun m : Fin n => 0 < e m),
+        2 * (e m : ℝ) / (i : ℝ) = (e m : ℝ) * (2 / (i : ℝ)) := fun m _ => by ring
+    rw [Finset.sum_congr rfl hterm, ← Finset.sum_mul, ← Nat.cast_sum, hsum_pos]
+    field_simp
+  have hposcard : (Finset.univ.filter (fun m : Fin n => 0 < e m)).card ≤ i := by
+    calc (Finset.univ.filter (fun m : Fin n => 0 < e m)).card
+        ≤ (Finset.univ : Finset (Fin n)).card := Finset.card_filter_le _ _
+      _ = n := by simp
+      _ ≤ i := hn
+  have hzercard : (Finset.univ.filter (fun m : Fin n => e m = 0)).card ≤ i := by
+    calc (Finset.univ.filter (fun m : Fin n => e m = 0)).card
+        ≤ (Finset.univ : Finset (Fin n)).card := Finset.card_filter_le _ _
+      _ = n := by simp
+      _ ≤ i := hn
+  have hprodF := Finset.prod_le_prod₀ hF hFG
+  have hprodG : (∏ m ∈ Finset.univ.filter (fun m : Fin n => 0 < e m),
+      (P * N ^ (2 * (e m : ℝ) / (i : ℝ)))) =
+      P ^ (Finset.univ.filter (fun m : Fin n => 0 < e m)).card * N ^ (2 : ℝ) := by
+    rw [Finset.prod_mul_distrib, Finset.prod_const,
+      ← Real.rpow_sum_of_nonneg hN (fun m _ => by positivity), h2sum]
+  have hzer_le : Z ^ (Finset.univ.filter (fun m : Fin n => e m = 0)).card ≤ L ^ i :=
+    le_trans (pow_le_pow_left₀ hZ hZL _) (pow_le_pow_right₀ hL hzercard)
+  have hpos_le : P ^ (Finset.univ.filter (fun m : Fin n => 0 < e m)).card ≤ P ^ i :=
+    pow_le_pow_right₀ hP hposcard
+  calc (∏ _m ∈ Finset.univ.filter (fun m : Fin n => e m = 0), Z) *
+        (∏ m ∈ Finset.univ.filter (fun m : Fin n => 0 < e m), F m)
+      ≤ (∏ _m ∈ Finset.univ.filter (fun m : Fin n => e m = 0), Z) *
+        (P ^ (Finset.univ.filter (fun m : Fin n => 0 < e m)).card * N ^ (2 : ℝ)) :=
+      mul_le_mul_of_nonneg_left (le_of_le_of_eq hprodF hprodG)
+        (Finset.prod_nonneg fun _ _ => hZ)
+    _ = Z ^ (Finset.univ.filter (fun m : Fin n => e m = 0)).card *
+        (P ^ (Finset.univ.filter (fun m : Fin n => 0 < e m)).card * N ^ 2) := by
+      rw [Finset.prod_const, Real.rpow_two]
+    _ ≤ L ^ i * (P ^ i * N ^ 2) :=
+      mul_le_mul hzer_le (mul_le_mul_of_nonneg_right hpos_le (sq_nonneg _))
+        (mul_nonneg (pow_nonneg (le_trans zero_le_one hP) _) (sq_nonneg _))
+        (pow_nonneg (le_trans zero_le_one hL) i)
+    _ = L ^ i * P ^ i * N ^ 2 := (mul_assoc _ _ _).symm
+
 open DifferentialGeometry.Integral.Measure in
 theorem exists_inverseMetricDifferenceSlotCoefficient_grid_l2_jetLinear_highOrder
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
@@ -3323,7 +3339,7 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_grid_l2_jetLinear_highOrde
         ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2 :=
       Finset.sum_nonneg fun j _ => sq_nonneg _
     have h1S : (1 : ℝ) ≤ 1 + ∑ j ∈ Finset.range (i + 2),
-        ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2 := by linarith
+        ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2 := le_add_of_nonneg_right hS_nn
     have hPball : ∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ≤ B := by
       intro j hj
       have hsum := hC2 T₀
@@ -3405,7 +3421,7 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_grid_l2_jetLinear_highOrde
         have := Finset.single_le_sum
           (f := fun j => ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2)
           (fun j _ => sq_nonneg _) hmem
-        linarith
+        exact le_trans this (le_add_of_nonneg_left zero_le_one)
       have hGNspec :=
         (Analysis.Sobolev.Tensor.exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
         (I := I) (M := M) g₀ 0 2 i hi1).choose_spec.2
@@ -3469,27 +3485,6 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_grid_l2_jetLinear_highOrde
           (fun m => 2 + e m) (fun m => iteratedCovGrad (I := I) g₀ 0 2 (e m) T₀) e i
           hi1 hsum_univ (fun _ => Λ₀ ^ 2) (fun m _ _ => sq_nonneg _) hΛzero
         beta_reduce at hHold
-        have hsum_pos_nat : ∑ m ∈ Finset.univ.filter (fun m : Fin n' => 0 < e m), e m = i := by
-          rw [← hsum_univ]
-          refine Finset.sum_subset (Finset.filter_subset _ _) fun m _ hm => ?_
-          by_contra h0
-          exact hm (Finset.mem_filter.mpr ⟨Finset.mem_univ m, Nat.pos_of_ne_zero h0⟩)
-        have h2sum : ∑ m ∈ Finset.univ.filter (fun m : Fin n' => 0 < e m),
-            (2 * (e m : ℝ) / (i : ℝ)) = 2 := by
-          have hterm : ∀ m ∈ Finset.univ.filter (fun m : Fin n' => 0 < e m),
-              2 * (e m : ℝ) / (i : ℝ) = (e m : ℝ) * (2 / (i : ℝ)) := fun m _ => by ring
-          rw [Finset.sum_congr rfl hterm, ← Finset.sum_mul, ← Nat.cast_sum, hsum_pos_nat]
-          field_simp
-        have hposcard : (Finset.univ.filter (fun m : Fin n' => 0 < e m)).card ≤ i := by
-          calc (Finset.univ.filter (fun m : Fin n' => 0 < e m)).card
-              ≤ (Finset.univ : Finset (Fin n')).card := Finset.card_filter_le _ _
-            _ = n' := by simp
-            _ ≤ i := hn'_le
-        have hzercard : (Finset.univ.filter (fun m : Fin n' => e m = 0)).card ≤ i := by
-          calc (Finset.univ.filter (fun m : Fin n' => e m = 0)).card
-              ≤ (Finset.univ : Finset (Fin n')).card := Finset.card_filter_le _ _
-            _ = n' := by simp
-            _ ≤ i := hn'_le
         have hFG : ∀ m ∈ Finset.univ.filter (fun m : Fin n' => 0 < e m),
             (∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
                 ((iteratedCovGrad (I := I) g₀ 0 2 (e m) T₀).toSection x)
@@ -3523,10 +3518,10 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_grid_l2_jetLinear_highOrde
             have hθL_nn : (0 : ℝ) ≤ 2 * (1 - (e m : ℝ) / (i : ℝ)) := by
               have : (e m : ℝ) / (i : ℝ) ≤ 1 :=
                 (div_le_one hiR_pos).mpr (by exact_mod_cast hem_le m)
-              linarith
+              linarith only [this]
             have hθL_le2 : 2 * (1 - (e m : ℝ) / (i : ℝ)) ≤ 2 := by
               have : (0 : ℝ) ≤ (e m : ℝ) / (i : ℝ) := by positivity
-              linarith
+              linarith only [this]
             have hΛfac : Λ₀ ^ (2 * (1 - (e m : ℝ) / (i : ℝ))) ≤ L :=
               hLbound _ hθL_nn hθL_le2
             have hNfac_nn : (0 : ℝ) ≤ ‖iteratedCovGrad (I := I) g₀ 0 2 i T₀‖
@@ -3552,59 +3547,14 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_grid_l2_jetLinear_highOrde
           fun m _ => Real.rpow_nonneg
             (MeasureTheory.integral_nonneg fun x => Real.rpow_nonneg
               (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + e m) x _) _) _
-        have hprodF_le : (∏ m ∈ Finset.univ.filter (fun m : Fin n' => 0 < e m),
-            (∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 (e m) T₀).toSection x)
-                  ^ ((i : ℝ) / (e m : ℝ))
-              ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ^ ((e m : ℝ) / (i : ℝ))) ≤
-            ∏ m ∈ Finset.univ.filter (fun m : Fin n' => 0 < e m),
-              (Cg1 i * L * ‖iteratedCovGrad (I := I) g₀ 0 2 i T₀‖
-                ^ (2 * (e m : ℝ) / (i : ℝ))) :=
-          Finset.prod_le_prod₀ hF_nn hFG
-        have hprodG : (∏ m ∈ Finset.univ.filter (fun m : Fin n' => 0 < e m),
-            (Cg1 i * L * ‖iteratedCovGrad (I := I) g₀ 0 2 i T₀‖
-              ^ (2 * (e m : ℝ) / (i : ℝ)))) =
-            (Cg1 i * L) ^ (Finset.univ.filter (fun m : Fin n' => 0 < e m)).card *
-              ‖iteratedCovGrad (I := I) g₀ 0 2 i T₀‖ ^ (2 : ℝ) := by
-          rw [Finset.prod_mul_distrib, Finset.prod_const,
-            ← Real.rpow_sum_of_nonneg (norm_nonneg _) (fun m _ => by positivity), h2sum]
-        have hzer_le : ((Λ₀ ^ 2) ^ (Finset.univ.filter
-            (fun m : Fin n' => e m = 0)).card : ℝ) ≤ L ^ i :=
-          le_trans (pow_le_pow_left₀ (sq_nonneg _) (le_max_left _ _) _)
-            (pow_le_pow_right₀ hL_one hzercard)
-        have hpos_le : ((Cg1 i * L) ^ (Finset.univ.filter
-            (fun m : Fin n' => 0 < e m)).card : ℝ) ≤ (Cg1 i * L) ^ i :=
-          pow_le_pow_right₀ (hCgL_one i) hposcard
-        calc (∫ x, ∏ m : Fin n',
-              riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                ((iteratedCovGrad (I := I) g₀ 0 2 (e m) T₀).toSection x)
-            ∂(riemannianVolumeMeasure (I := I) (M := M) g₀))
-            ≤ (∏ _m ∈ Finset.univ.filter (fun m : Fin n' => e m = 0), Λ₀ ^ 2) *
-              ∏ m ∈ Finset.univ.filter (fun m : Fin n' => 0 < e m),
-                (∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                    ((iteratedCovGrad (I := I) g₀ 0 2 (e m) T₀).toSection x)
-                      ^ ((i : ℝ) / (e m : ℝ))
-                  ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ^ ((e m : ℝ) / (i : ℝ)) :=
-            hHold
-          _ ≤ (∏ _m ∈ Finset.univ.filter (fun m : Fin n' => e m = 0), Λ₀ ^ 2) *
-              ((Cg1 i * L) ^ (Finset.univ.filter (fun m : Fin n' => 0 < e m)).card *
-                ‖iteratedCovGrad (I := I) g₀ 0 2 i T₀‖ ^ (2 : ℝ)) := by
-            refine mul_le_mul_of_nonneg_left (le_of_le_of_eq hprodF_le hprodG) ?_
-            exact Finset.prod_nonneg fun _ _ => sq_nonneg _
-          _ = (Λ₀ ^ 2) ^ (Finset.univ.filter (fun m : Fin n' => e m = 0)).card *
-              ((Cg1 i * L) ^ (Finset.univ.filter (fun m : Fin n' => 0 < e m)).card *
-                ‖iteratedCovGrad (I := I) g₀ 0 2 i T₀‖ ^ 2) := by
-            rw [Finset.prod_const, Real.rpow_two]
-          _ ≤ L ^ i * ((Cg1 i * L) ^ i *
-                ‖iteratedCovGrad (I := I) g₀ 0 2 i T₀‖ ^ 2) := by
-            refine mul_le_mul hzer_le
-              (mul_le_mul_of_nonneg_right hpos_le (sq_nonneg _))
-              (mul_nonneg (pow_nonneg (le_trans zero_le_one (hCgL_one i)) _)
-                (sq_nonneg _))
-              (pow_nonneg hL_nn i)
-          _ = Cbig i * ‖iteratedCovGrad (I := I) g₀ 0 2 i T₀‖ ^ 2 := by
-            simp only [hCbig_def]
-            ring
+        exact le_trans hHold (weighted_product_le_power_mul_sq i n' hi1 hn'_le e hsum_univ
+          (Λ₀ ^ 2) L (Cg1 i * L) ‖iteratedCovGrad (I := I) g₀ 0 2 i T₀‖
+          (sq_nonneg _) (le_max_left _ _) hL_one (hCgL_one i) (norm_nonneg _)
+          (fun m => (∫ x, riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
+              ((iteratedCovGrad (I := I) g₀ 0 2 (e m) T₀).toSection x)
+                ^ ((i : ℝ) / (e m : ℝ))
+            ∂(riemannianVolumeMeasure (I := I) (M := M) g₀)) ^ ((e m : ℝ) / (i : ℝ)))
+          hF_nn hFG)
       rw [MeasureTheory.integral_finsetSum _
         (fun n' _ => MeasureTheory.integrable_finsetSum _ (fun e _ => hint_prod n' e))]
       have hinner : ∀ n' ∈ Finset.range (i + 1),
@@ -3920,6 +3870,166 @@ private lemma phiTot_envelope_finish {D P K C S : ℝ}
     (hbackground : C * 1 ≤ C * S) : D ≤ (4 * K + 6 * C) * S := by
   linear_combination hsplit + 2 * htower + 2 * hbackground
 
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M]
+    [BoundarylessManifold I M] [SigmaCompactSpace M] in
+private lemma diagonalProductGrid_smul_le (g₀ : SmoothRiemannianMetric I M)
+    (T₀ : SmoothCcTensor g₀ 0 2) (s : ℝ) (hs0 : 0 ≤ s) (hs1 : s ≤ 1) (j : ℕ) (x : M) :
+    (∑ n' ∈ Finset.range (j + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n' j,
+      ∏ m : Fin n', riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
+        ((iteratedCovGrad (I := I) g₀ 0 2 (e m) (s • T₀)).toSection x)) ≤
+    ∑ n' ∈ Finset.range (j + 1), ∑ e ∈ Finset.Nat.antidiagonalTuple n' j,
+      ∏ m : Fin n', riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
+        ((iteratedCovGrad (I := I) g₀ 0 2 (e m) T₀).toSection x) := by
+  classical
+  have hs2 : s ^ 2 ≤ 1 := by
+    simpa only [one_pow] using pow_le_pow_left₀ hs0 hs1 2
+  refine Finset.sum_le_sum fun n' _ => Finset.sum_le_sum fun e _ =>
+    Finset.prod_le_prod₀ (fun m _ => riemannianFiberNormSq_nonneg
+      (I := I) (M := M) g₀ 0 (2 + e m) x _) fun m _ => ?_
+  rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul (I := I) g₀ 0 2 (e m) s T₀,
+    riemannianFiberNormSq_toSection_smul (I := I) (M := M) g₀ 0 (2 + e m) s
+      (iteratedCovGrad (I := I) g₀ 0 2 (e m) T₀) x]
+  calc s ^ 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
+        ((iteratedCovGrad (I := I) g₀ 0 2 (e m) T₀).toSection x)
+      ≤ 1 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
+        ((iteratedCovGrad (I := I) g₀ 0 2 (e m) T₀).toSection x) :=
+      mul_le_mul_of_nonneg_right hs2 (riemannianFiberNormSq_nonneg
+        (I := I) (M := M) g₀ 0 (2 + e m) x _)
+    _ = _ := one_mul _
+
+open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization in
+open DifferentialGeometry.Integral.Measure in
+omit [NeZero (Module.finrank ℝ E)] in
+private lemma phiTot_jet_bound_of_coefficient_bounds
+    (g₀ g₁ : SmoothRiemannianMetric I M) (i : ℕ) (Cth Cr : ℝ)
+    (hth : ‖iteratedCovGrad (I := I) g₀ 4 2 i
+      (traceHessianCoeff (I := I) (M := M) g₀ g₁ -
+        traceHessianCoeff (I := I) (M := M) g₀ g₀)‖ ^ 2 ≤
+      Cth * ∑ j ∈ Finset.range (i + 1),
+        ‖iteratedCovGrad (I := I) g₀ 2 2 j
+          (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2)
+    (hr : ‖iteratedCovGrad (I := I) g₀ 4 2 i
+      (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁ -
+        ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)‖ ^ 2 ≤
+      Cr * ∑ j ∈ Finset.range (i + 1),
+        ‖iteratedCovGrad (I := I) g₀ 2 2 j
+          (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2) :
+    ‖iteratedCovGrad (I := I) g₀ 4 2 i
+      (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₁ -
+        deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀)‖ ^ 2 ≤
+      (6 * Cth + 12 * Cr) * ∑ j ∈ Finset.range (i + 1),
+        ‖iteratedCovGrad (I := I) g₀ 2 2 j
+          (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2 := by
+  have hdev_eq :
+      deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₁ -
+        deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀ =
+      reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
+          (traceHessianCoeff (I := I) (M := M) g₀ g₁
+            - traceHessianCoeff (I := I) (M := M) g₀ g₀)
+          (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA)
+        + reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
+          (traceHessianCoeff (I := I) (M := M) g₀ g₁
+            - traceHessianCoeff (I := I) (M := M) g₀ g₀)
+          (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose)
+        - ((ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
+            - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)
+          + (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
+            - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)) := by
+    rw [deTurckMetricPrincipalDefectTotal_eq_reindex (I := I) (M := M) g₀ g₁,
+      deTurckMetricPrincipalDefectTotal_eq_reindex (I := I) (M := M) g₀ g₀,
+      reindexCoefficientInputSlots_map_sub (I := I) (M := M) g₀ _ _
+        (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA),
+      reindexCoefficientInputSlots_map_sub (I := I) (M := M) g₀ _ _
+        (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose)]
+    abel
+  have hreiA := norm_sq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 4 2
+    (traceHessianCoeff (I := I) (M := M) g₀ g₁
+      - traceHessianCoeff (I := I) (M := M) g₀ g₀)
+    (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA) i
+  have hreiB := norm_sq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 4 2
+    (traceHessianCoeff (I := I) (M := M) g₀ g₁
+      - traceHessianCoeff (I := I) (M := M) g₀ g₀)
+    (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose) i
+  have htri : ‖iteratedCovGrad (I := I) g₀ 4 2 i
+      (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₁ -
+        deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀)‖ ≤
+      ‖iteratedCovGrad (I := I) g₀ 4 2 i
+        (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
+          (traceHessianCoeff (I := I) (M := M) g₀ g₁
+            - traceHessianCoeff (I := I) (M := M) g₀ g₀)
+          (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA))‖ +
+      ‖iteratedCovGrad (I := I) g₀ 4 2 i
+        (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
+          (traceHessianCoeff (I := I) (M := M) g₀ g₁
+            - traceHessianCoeff (I := I) (M := M) g₀ g₀)
+          (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose))‖ +
+      2 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
+        (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
+          - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)‖ := by
+    rw [hdev_eq, iteratedCovGrad_sub, iteratedCovGrad_add, iteratedCovGrad_add]
+    exact phiTot_norm_sub_add_self_le _ _ _
+  have hsq : ‖iteratedCovGrad (I := I) g₀ 4 2 i
+      (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₁ -
+        deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀)‖ ^ 2 ≤
+      3 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
+        (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
+          (traceHessianCoeff (I := I) (M := M) g₀ g₁
+            - traceHessianCoeff (I := I) (M := M) g₀ g₀)
+          (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA))‖ ^ 2 +
+      3 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
+        (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
+          (traceHessianCoeff (I := I) (M := M) g₀ g₁
+            - traceHessianCoeff (I := I) (M := M) g₀ g₀)
+          (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose))‖ ^ 2 +
+      12 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
+        (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
+          - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)‖ ^ 2 := by
+    exact sq_le_three_of_le_add_add_two
+      (norm_nonneg (iteratedCovGrad (I := I) g₀ 4 2 i
+        (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₁ -
+          deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀)))
+      (norm_nonneg (iteratedCovGrad (I := I) g₀ 4 2 i
+        (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
+          (traceHessianCoeff (I := I) (M := M) g₀ g₁
+            - traceHessianCoeff (I := I) (M := M) g₀ g₀)
+          (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA))))
+      (norm_nonneg (iteratedCovGrad (I := I) g₀ 4 2 i
+        (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
+          (traceHessianCoeff (I := I) (M := M) g₀ g₁
+            - traceHessianCoeff (I := I) (M := M) g₀ g₀)
+          (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose))))
+      (norm_nonneg (iteratedCovGrad (I := I) g₀ 4 2 i
+        (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
+          - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀))) htri
+  calc ‖iteratedCovGrad (I := I) g₀ 4 2 i
+        (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₁ -
+          deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀)‖ ^ 2
+      ≤ 3 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
+          (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
+            (traceHessianCoeff (I := I) (M := M) g₀ g₁
+              - traceHessianCoeff (I := I) (M := M) g₀ g₀)
+            (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA))‖ ^ 2 +
+        3 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
+          (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
+            (traceHessianCoeff (I := I) (M := M) g₀ g₁
+              - traceHessianCoeff (I := I) (M := M) g₀ g₀)
+            (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose))‖ ^ 2 +
+        12 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
+          (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
+            - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)‖ ^ 2 := hsq
+    _ = 6 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
+          (traceHessianCoeff (I := I) (M := M) g₀ g₁
+            - traceHessianCoeff (I := I) (M := M) g₀ g₀)‖ ^ 2 +
+        12 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
+          (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
+            - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)‖ ^ 2 := by
+        rw [hreiA, hreiB]
+        exact phiTot_three_add_three _ _
+    _ ≤ (6 * Cth + 12 * Cr) * (∑ j ∈ Finset.range (i + 1),
+          ‖iteratedCovGrad (I := I) g₀ 2 2 j
+            (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2) := by
+        exact six_twelve_mul_le hth hr
+
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization in
 open DifferentialGeometry.Integral.Measure in
 theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
@@ -4125,43 +4235,8 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
                     riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
                       ((iteratedCovGrad (I := I) g₀ 0 2 (e m) T₀).toSection x) := by
             intro x
-            refine Finset.sum_le_sum fun n' _ => Finset.sum_le_sum fun e _ => ?_
-            have hfac : ∀ m : Fin n',
-                riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                  ((iteratedCovGrad (I := I) g₀ 0 2 (e m)
-                    (convexPerturbation (I := I) g₀ T₀
-                      (0 : SmoothCcTensor g₀ 0 2) s)).toSection x) =
-                s ^ 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                  ((iteratedCovGrad (I := I) g₀ 0 2 (e m) T₀).toSection x) := by
-              intro m
-              rw [hcp, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul (I := I) g₀ 0 2 (e m) s T₀,
-                riemannianFiberNormSq_toSection_smul (I := I) (M := M) g₀ 0 (2 + e m) s
-                  (iteratedCovGrad (I := I) g₀ 0 2 (e m) T₀) x]
-            calc (∏ m : Fin n',
-                  riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                    ((iteratedCovGrad (I := I) g₀ 0 2 (e m)
-                      (convexPerturbation (I := I) g₀ T₀
-                        (0 : SmoothCcTensor g₀ 0 2) s)).toSection x))
-                = ∏ m : Fin n', (s ^ 2 *
-                    riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                      ((iteratedCovGrad (I := I) g₀ 0 2 (e m) T₀).toSection x)) :=
-                  Finset.prod_congr rfl fun m _ => hfac m
-              _ = (s ^ 2) ^ (n' : ℕ) * ∏ m : Fin n',
-                    riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                      ((iteratedCovGrad (I := I) g₀ 0 2 (e m) T₀).toSection x) := by
-                  rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ,
-                    Fintype.card_fin]
-              _ ≤ 1 * ∏ m : Fin n',
-                    riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                      ((iteratedCovGrad (I := I) g₀ 0 2 (e m) T₀).toSection x) := by
-                  refine mul_le_mul_of_nonneg_right ?_
-                    (Finset.prod_nonneg fun m _ =>
-                      riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + e m) x _)
-                  exact pow_le_one₀ (sq_nonneg s) (by
-                    simpa only [one_pow] using pow_le_pow_left₀ hs0 hs1 2)
-              _ = ∏ m : Fin n',
-                    riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + e m) x
-                      ((iteratedCovGrad (I := I) g₀ 0 2 (e m) T₀).toSection x) := one_mul _
+            rw [hcp]
+            exact diagonalProductGrid_smul_le g₀ T₀ s hs0 hs1 j x
           have hpt : ∀ x : M,
               riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + j) x
                 ((iteratedCovGrad (I := I) g₀ 2 2 j
@@ -4248,117 +4323,14 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
           _ = (∑ j ∈ Finset.range (i + 1), (Klo j + Cg j * Kg j)) *
                 (1 + S) := by
               rw [Finset.sum_mul]
-      have hdev_eq :
-          deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₁ -
-            deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀ =
-          reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
-              (traceHessianCoeff (I := I) (M := M) g₀ g₁
-                - traceHessianCoeff (I := I) (M := M) g₀ g₀)
-              (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA)
-            + reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
-              (traceHessianCoeff (I := I) (M := M) g₀ g₁
-                - traceHessianCoeff (I := I) (M := M) g₀ g₀)
-              (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose)
-            - ((ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
-                - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)
-              + (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
-                - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)) := by
-        rw [deTurckMetricPrincipalDefectTotal_eq_reindex (I := I) (M := M) g₀ g₁,
-          deTurckMetricPrincipalDefectTotal_eq_reindex (I := I) (M := M) g₀ g₀,
-          reindexCoefficientInputSlots_map_sub (I := I) (M := M) g₀ _ _
-            (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA),
-          reindexCoefficientInputSlots_map_sub (I := I) (M := M) g₀ _ _
-            (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose)]
-        abel
-      have hreiA := norm_sq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 4 2
-        (traceHessianCoeff (I := I) (M := M) g₀ g₁
-          - traceHessianCoeff (I := I) (M := M) g₀ g₀)
-        (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA) i
-      have hreiB := norm_sq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 4 2
-        (traceHessianCoeff (I := I) (M := M) g₀ g₁
-          - traceHessianCoeff (I := I) (M := M) g₀ g₀)
-        (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose) i
-      have hth := hCth g₁ i
-      have hr := hCr g₁ i
-      have htri : ‖iteratedCovGrad (I := I) g₀ 4 2 i
-          (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₁ -
-            deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀)‖ ≤
-          ‖iteratedCovGrad (I := I) g₀ 4 2 i
-            (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
-              (traceHessianCoeff (I := I) (M := M) g₀ g₁
-                - traceHessianCoeff (I := I) (M := M) g₀ g₀)
-              (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA))‖ +
-          ‖iteratedCovGrad (I := I) g₀ 4 2 i
-            (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
-              (traceHessianCoeff (I := I) (M := M) g₀ g₁
-                - traceHessianCoeff (I := I) (M := M) g₀ g₀)
-              (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose))‖ +
-          2 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
-            (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
-              - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)‖ := by
-        rw [hdev_eq, iteratedCovGrad_sub, iteratedCovGrad_add, iteratedCovGrad_add]
-        exact phiTot_norm_sub_add_self_le _ _ _
-      have hsq : ‖iteratedCovGrad (I := I) g₀ 4 2 i
-          (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₁ -
-            deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀)‖ ^ 2 ≤
-          3 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
-            (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
-              (traceHessianCoeff (I := I) (M := M) g₀ g₁
-                - traceHessianCoeff (I := I) (M := M) g₀ g₀)
-              (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA))‖ ^ 2 +
-          3 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
-            (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
-              (traceHessianCoeff (I := I) (M := M) g₀ g₁
-                - traceHessianCoeff (I := I) (M := M) g₀ g₀)
-              (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose))‖ ^ 2 +
-          12 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
-            (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
-              - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)‖ ^ 2 := by
-        exact sq_le_three_of_le_add_add_two
-          (norm_nonneg (iteratedCovGrad (I := I) g₀ 4 2 i
-            (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₁ -
-              deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀)))
-          (norm_nonneg (iteratedCovGrad (I := I) g₀ 4 2 i
-            (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
-              (traceHessianCoeff (I := I) (M := M) g₀ g₁
-                - traceHessianCoeff (I := I) (M := M) g₀ g₀)
-              (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA))))
-          (norm_nonneg (iteratedCovGrad (I := I) g₀ 4 2 i
-            (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
-              (traceHessianCoeff (I := I) (M := M) g₀ g₁
-                - traceHessianCoeff (I := I) (M := M) g₀ g₀)
-              (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose))))
-          (norm_nonneg (iteratedCovGrad (I := I) g₀ 4 2 i
-            (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
-              - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀))) htri
       calc ‖iteratedCovGrad (I := I) g₀ 4 2 i
             (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₁ -
               deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀)‖ ^ 2
-          ≤ 3 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
-              (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
-                (traceHessianCoeff (I := I) (M := M) g₀ g₁
-                  - traceHessianCoeff (I := I) (M := M) g₀ g₀)
-                (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA))‖ ^ 2 +
-            3 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
-              (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2
-                (traceHessianCoeff (I := I) (M := M) g₀ g₁
-                  - traceHessianCoeff (I := I) (M := M) g₀ g₀)
-                (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermATranspose))‖ ^ 2 +
-            12 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
-              (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
-                - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)‖ ^ 2 := hsq
-        _ = 6 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
-              (traceHessianCoeff (I := I) (M := M) g₀ g₁
-                - traceHessianCoeff (I := I) (M := M) g₀ g₀)‖ ^ 2 +
-            12 * ‖iteratedCovGrad (I := I) g₀ 4 2 i
-              (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁
-                - ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₀)‖ ^ 2 := by
-            rw [hreiA, hreiB]
-            exact phiTot_three_add_three _ _
-        _ ≤ (6 * Cth i + 12 * Cr i) * (∑ j ∈ Finset.range (i + 1),
+          ≤ (6 * Cth i + 12 * Cr i) * (∑ j ∈ Finset.range (i + 1),
               ‖iteratedCovGrad (I := I) g₀ 2 2 j
-                (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2) := by
-            exact six_twelve_mul_le hth hr
+                (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)‖ ^ 2) :=
+            phiTot_jet_bound_of_coefficient_bounds g₀ g₁ i (Cth i) (Cr i)
+              (hCth g₁ i) (hCr g₁ i)
         _ ≤ (6 * Cth i + 12 * Cr i) * ((∑ j ∈ Finset.range (i + 1), (Klo j + Cg j * Kg j)) *
               (1 + S)) :=
             mul_le_mul_of_nonneg_left hslotSum

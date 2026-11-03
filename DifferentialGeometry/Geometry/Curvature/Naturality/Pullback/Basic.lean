@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.VectorField.LieBracket
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
+module
+
+public import Mathlib.Geometry.Manifold.VectorField.LieBracket
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -70,7 +74,7 @@ theorem mpullback_symm_apply
   exact congrArg
     (fun f : TangentSpace I x →L[Real] TangentSpace I (Phi x) => f (X x)) hinv
 
-private abbrev pushFwdField
+abbrev pushFwdField
     (Phi : M ≃ₘ⟮I, I⟯ N) (X : (p : M) -> TangentSpace I p) :
     (q : N) -> TangentSpace I q :=
   VectorField.mpullback I I (Phi.symm : N -> M) X

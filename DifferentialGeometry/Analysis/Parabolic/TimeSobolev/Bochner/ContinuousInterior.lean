@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+module
+
+public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientRankPersistence
-import DifferentialGeometry.Topology.Manifold.SmallDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.AncientRankPersistence
+public import DifferentialGeometry.Topology.Manifold.SmallDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,14 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
-import DifferentialGeometry.Analysis.Integration.L2.Parametric.FiberInnerSmoothness
-import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
+public import DifferentialGeometry.Analysis.Integration.L2.Parametric.FiberInnerSmoothness
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
+
+@[expose] public section
 
 noncomputable section
 

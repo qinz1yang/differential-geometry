@@ -3,7 +3,11 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.Analysis.Convex.Deriv
+module
+
+public import Mathlib.Analysis.Convex.Deriv
+
+@[expose] public section
 
 open Filter Set Topology
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
-import DifferentialGeometry.Topology.PiecewiseLinear.CrosscutExitSides
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarCrosscuts
+module
+
+public import DifferentialGeometry.Topology.Order.Interval
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+@[expose] public section
 
 open Set Topology
 

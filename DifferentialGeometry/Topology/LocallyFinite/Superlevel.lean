@@ -1,7 +1,11 @@
-import Mathlib.Topology.LocallyFinite
-import Mathlib.Topology.Semicontinuity.Defs
-import Mathlib.Order.Filter.Cofinite
-import Mathlib.Order.Filter.AtTopBot.Tendsto
+module
+
+public import Mathlib.Topology.LocallyFinite
+public import Mathlib.Topology.Semicontinuity.Defs
+public import Mathlib.Order.Filter.Cofinite
+public import Mathlib.Order.Filter.AtTopBot.Tendsto
+
+@[expose] public section
 
 open Set Filter Topology
 

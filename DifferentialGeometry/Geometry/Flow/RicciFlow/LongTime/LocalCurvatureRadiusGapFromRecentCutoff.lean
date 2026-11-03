@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCurvatureRadiusGapWitnessCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoffCanonicalNeighborhood
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSlabDerivativeSupply
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCurvatureRadiusGapWitnessCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoffCanonicalNeighborhood
+
+@[expose] public section
 
 set_option autoImplicit false
 

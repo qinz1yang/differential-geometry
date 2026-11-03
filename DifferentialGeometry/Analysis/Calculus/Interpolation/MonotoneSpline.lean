@@ -1,10 +1,14 @@
-import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
-import DifferentialGeometry.Topology.LoopSpace.PeriodicExtension
+module
+
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
+public import DifferentialGeometry.Topology.LoopSpace.PeriodicExtension
+
+@[expose] public section
 
 noncomputable section
 

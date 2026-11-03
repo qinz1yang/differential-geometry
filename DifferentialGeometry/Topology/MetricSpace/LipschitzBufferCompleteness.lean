@@ -1,8 +1,12 @@
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Topology.UniformSpace.Cauchy
-import Mathlib.Topology.Maps.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.UniformSpace.Cauchy
+public import Mathlib.Topology.Maps.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.Algebra.ConstMulAction
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
+module
+
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
+
+@[expose] public section
 
 noncomputable section
 

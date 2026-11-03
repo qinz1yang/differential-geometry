@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteRadialComparison
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteRadialComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

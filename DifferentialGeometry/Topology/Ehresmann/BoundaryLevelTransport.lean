@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Ehresmann.BoundaryInterval
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.BoundaryInterval
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology Manifold

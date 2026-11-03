@@ -1,9 +1,13 @@
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import Mathlib.Topology.Order.ProjIcc
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
+module
+
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Topology.Order.ProjIcc
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
+
+@[expose] public section
 
 noncomputable section
 
@@ -49,7 +53,7 @@ namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.Topology
 
-private def semicirclePoint (upper : Bool) (x : Icc (-1 : ℝ) 1) : Circle :=
+def semicirclePoint (upper : Bool) (x : Icc (-1 : ℝ) 1) : Circle :=
   ⟨⟨x, if upper then Real.sqrt (1 - (x : ℝ) ^ 2) else -Real.sqrt (1 - (x : ℝ) ^ 2)⟩, by
     apply mem_sphere_zero_iff_norm.mpr
     change ‖(⟨(x : ℝ), if upper then Real.sqrt (1 - (x : ℝ) ^ 2)
@@ -64,7 +68,7 @@ private def semicirclePoint (upper : Bool) (x : Icc (-1 : ℝ) 1) : Circle :=
     nlinarith [norm_nonneg (⟨(x : ℝ), if upper then Real.sqrt (1 - (x : ℝ) ^ 2)
       else -Real.sqrt (1 - (x : ℝ) ^ 2)⟩ : ℂ)]⟩
 
-private def semicirclePointExtension (upper : Bool) (x : ℝ) : Circle :=
+def semicirclePointExtension (upper : Bool) (x : ℝ) : Circle :=
   semicirclePoint upper (projIcc (-1) 1 (by norm_num) x)
 
 def semicircleBoundaryParameter (upper : Bool) (x : ℝ) : loopCircle :=

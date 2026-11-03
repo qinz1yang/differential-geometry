@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateFormula
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+module
+
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Identity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

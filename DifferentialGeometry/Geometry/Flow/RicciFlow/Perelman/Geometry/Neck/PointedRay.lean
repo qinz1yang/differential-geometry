@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Neck.SpatialNeckAtLimit
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Compactness.NeckClosedness
+module
+
+public import DifferentialGeometry.Geometry.Compactness.NeckClosedness
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Separation.Basic
-import Mathlib.Logic.Relation
-import DifferentialGeometry.Topology.Attachment.Basic
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Separation.Basic
+public import Mathlib.Logic.Relation
+public import DifferentialGeometry.Topology.Attachment.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

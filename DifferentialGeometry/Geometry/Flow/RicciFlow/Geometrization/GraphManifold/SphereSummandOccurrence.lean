@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Opposite
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandConditional
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandOccurrence
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandOccurrence
+public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Existence
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,10 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology ContDiff Manifold

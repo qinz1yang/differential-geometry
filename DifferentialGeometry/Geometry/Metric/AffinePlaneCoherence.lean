@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import DifferentialGeometry.Analysis.InnerProductSpace.AffineProjectionDistance
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionGap
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import DifferentialGeometry.Analysis.InnerProductSpace.AffineProjectionDistance
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionGap
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

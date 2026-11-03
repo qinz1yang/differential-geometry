@@ -1,11 +1,14 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.Univalent
-import DifferentialGeometry.Analysis.Complex.Beltrami.AnalyticCoordinates
-import DifferentialGeometry.Analysis.Elliptic.Coefficients.Extension
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Dirichlet.SmoothSolution
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.DivergenceOperator
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Bernstein
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.CoefficientBounds
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalDiffeomorphism
+module
+
+public import DifferentialGeometry.Analysis.Complex.Beltrami.AnalyticCoordinates
+public import DifferentialGeometry.Analysis.Elliptic.Coefficients.Extension
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Dirichlet.SmoothSolution
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.DivergenceOperator
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.Bernstein
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.ScalarOperator.CoefficientBounds
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalDiffeomorphism
+
+@[expose] public section
 
 section
 

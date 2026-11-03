@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ParameterizedInverse
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Group.Constructions
-import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
-import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
-import DifferentialGeometry.Geometry.Lorentz.InnerProduct
+module
+
+public import Mathlib.Analysis.Normed.Group.Constructions
+public import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
+public import Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv
+public import DifferentialGeometry.Geometry.Lorentz.InnerProduct
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,7 +14,7 @@ namespace DifferentialGeometry
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-private theorem lorentzIsometry_norm_bound
+theorem lorentzIsometry_norm_bound
     (A : (lorentzForm E).IsometryEquiv (lorentzForm F)) (z : ℝ × E) :
     ‖A z‖ ≤ (1 + |(A.symm (1, 0)).1| + ‖(A.symm (1, 0)).2‖) * ‖z‖ := by
   let p : ℝ × E := A.symm (1, 0)

@@ -1,15 +1,19 @@
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Analysis.InnerProductSpace.Defs
-import Mathlib.Analysis.Normed.Module.Multilinear.Basic
-import Mathlib.Analysis.Normed.Module.Multilinear.Curry
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.Geometry.Manifold.ContMDiff.Basic
-import Mathlib.Geometry.Manifold.ContMDiff.Constructions
-import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
-import DifferentialGeometry.Geometry.TensorField.Defs
-import DifferentialGeometry.Analysis.Calculus.Manifold.FiniteDimensional
+module
+
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
+public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+public import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Analysis.Calculus.Manifold.FiniteDimensional
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 
@@ -79,7 +83,7 @@ private lemma finrank_basis_pi_local (n : ℕ) :
   rw [Module.finrank_pi, Fintype.card_pi]
   simp [Fintype.card_fin]
 
-private lemma eval0SLinear_bijective (n : ℕ) :
+lemma eval0SLinear_bijective (n : ℕ) :
     Function.Bijective (eval0SLinear (E := E) n) := by
   have h_inj := eval0SLinear_injective (E := E) n
   refine ⟨h_inj, ?_⟩
@@ -194,7 +198,7 @@ private lemma finrank_basis_pair_pi_local (r s : ℕ) :
   rw [Module.finrank_pi, Fintype.card_prod, Fintype.card_pi, Fintype.card_pi]
   simp [Fintype.card_fin, pow_add]
 
-private lemma evalAtBasisLinear_TensorRSModel_bijective (r s : ℕ) :
+lemma evalAtBasisLinear_TensorRSModel_bijective (r s : ℕ) :
     Function.Bijective (evalAtBasisLinearTensorRSModel (E := E) r s) := by
   have : FiniteDimensional ℝ (TensorRSModel r s ℝ E) :=
     tensorRSModel_finiteDimensional r s

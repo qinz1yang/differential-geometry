@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryArcRibbon
-import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDiskArc
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeDiskBoundaryTransport
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryArcRibbon
+public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDiskArc
+public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeDiskBoundaryTransport
+
+@[expose] public section
 
 open Set Topology
 

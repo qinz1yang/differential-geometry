@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
+module
+
+public import DifferentialGeometry.Topology.Manifold.RegularZero.Coordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

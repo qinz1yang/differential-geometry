@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointOutwardNormalFlow
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleRiemannian
-import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointOutwardNormalFlow
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleRiemannian
+public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

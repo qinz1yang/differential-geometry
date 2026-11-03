@@ -1,8 +1,11 @@
-import Mathlib.Dynamics.OmegaLimit
-import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelField
-import DifferentialGeometry.Analysis.ODE.Flow.Lyapunov
-import DifferentialGeometry.Analysis.ODE.Flow.HittingTime
-import DifferentialGeometry.Analysis.ODE.Uniqueness
+module
+
+public import Mathlib.Dynamics.OmegaLimit
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelField
+public import DifferentialGeometry.Analysis.ODE.Flow.Lyapunov
+public import DifferentialGeometry.Analysis.ODE.Flow.HittingTime
+
+@[expose] public section
 
 open Set Filter
 

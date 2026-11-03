@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.SphereNullity
-import DifferentialGeometry.Topology.Simplex.Extension
+module
+
+public import DifferentialGeometry.Topology.Homology.SphereNullity
+public import DifferentialGeometry.Topology.Simplex.Extension
+
+@[expose] public section
 
 noncomputable section
 

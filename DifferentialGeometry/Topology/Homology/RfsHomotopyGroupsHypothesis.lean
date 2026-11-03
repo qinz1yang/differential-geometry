@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.RfsHomotopyGroupsConditional
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeHypothesis
+module
+
+public import DifferentialGeometry.Topology.Homology.RfsHomotopyGroupsConditional
+public import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeHypothesis
+
+@[expose] public section
 
 noncomputable section
 

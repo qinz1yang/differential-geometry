@@ -1,12 +1,12 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.Diagonal
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.LocalCurvatureInjectivity
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.Diagonal
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.LocalCurvatureInjectivity
+
+@[expose] public section
+
 noncomputable section
 open scoped Manifold ContDiff
-
-open private pairwiseApproximationAtRadius pairwiseApproximationAtRadius_subseq
-  pairwiseApproximationAtRadius_of_tail from DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PairwiseApproximation.Diagonal
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 

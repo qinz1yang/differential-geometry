@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
+module
+
+public import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Bundle

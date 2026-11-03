@@ -1,9 +1,12 @@
-import Mathlib.Topology.Connected.LocallyConnected
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingModelCoverage
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCanonicalCapture
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.Connected.CompactFiniteComponents
-import DifferentialGeometry.Topology.Connected.UnboundedComponent
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingModelCoverage
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCanonicalCapture
+public import DifferentialGeometry.Topology.Connected.CompactFiniteComponents
+public import DifferentialGeometry.Topology.Connected.UnboundedComponent
+
+@[expose] public section
 
 noncomputable section
 

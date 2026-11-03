@@ -1,7 +1,11 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Homeomorph
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Vanishing
-import DifferentialGeometry.Topology.OpenCoverInduction
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Homeomorph
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.Vanishing
+public import DifferentialGeometry.Topology.OpenCoverInduction
+
+@[expose] public section
 
 noncomputable section
 

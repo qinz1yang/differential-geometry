@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.FineChartCover
-import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
-import DifferentialGeometry.Geometry.Metric.Convergence.UniformChartBounds
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.FineChartCover
+public import DifferentialGeometry.Geometry.Metric.Convergence.UniformChartBounds
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

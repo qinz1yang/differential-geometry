@@ -1,6 +1,10 @@
-import Mathlib.Topology.Path
-import Mathlib.Topology.Maps.Basic
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+module
+
+public import Mathlib.Topology.Path
+public import Mathlib.Topology.Maps.Basic
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+
+@[expose] public section
 
 open Set Topology
 open DifferentialGeometry.Topology

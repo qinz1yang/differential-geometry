@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Attachment.Union
-import DifferentialGeometry.Topology.VanKampen.CellAttachmentFundamentalGroup
+module
+
+public import DifferentialGeometry.Topology.Attachment.Union
+public import DifferentialGeometry.Topology.VanKampen.CellAttachmentFundamentalGroup
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Eikonal
-import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Harmonic
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Rigidity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Eikonal
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Harmonic
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Rigidity
+
+@[expose] public section
 
 set_option autoImplicit false
 

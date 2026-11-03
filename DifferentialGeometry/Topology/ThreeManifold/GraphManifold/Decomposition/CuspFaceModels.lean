@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedPieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceModel
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

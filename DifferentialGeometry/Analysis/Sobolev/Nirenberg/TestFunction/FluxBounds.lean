@@ -1,10 +1,12 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Integration
-import DifferentialGeometry.Analysis.Elliptic.Coercivity
-import DifferentialGeometry.Analysis.Integration.Lp.BilinearPerturbation
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.IntegrationByParts
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Integration
+public import DifferentialGeometry.Analysis.Integration.Lp.BilinearPerturbation
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.IntegrationByParts
+
+@[expose] public section
 
 noncomputable section
 

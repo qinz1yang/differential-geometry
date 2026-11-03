@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Normalize
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Normalize
+import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+@[expose] public section
 
 set_option autoImplicit false
 

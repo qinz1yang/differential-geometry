@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+
+@[expose] public section
 
 noncomputable section
 

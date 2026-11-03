@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Model
-import DifferentialGeometry.Analysis.Calculus.MonotoneRatio
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Model
+public import DifferentialGeometry.Analysis.Calculus.MonotoneRatio
+
+@[expose] public section
 
 noncomputable section
 

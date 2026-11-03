@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.SuperlevelMonotonicity
-import Mathlib.Topology.UniformSpace.UniformConvergence
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.SuperlevelMonotonicity
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

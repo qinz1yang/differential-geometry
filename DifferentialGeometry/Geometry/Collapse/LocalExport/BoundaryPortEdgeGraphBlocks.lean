@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeGraphModel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortQuantitativeApplications
-import DifferentialGeometry.Geometry.Fibration.EdgeGraphBlocks
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeGraphModel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortQuantitativeApplications
+public import DifferentialGeometry.Geometry.Fibration.EdgeGraphBlocks
+
+@[expose] public section
 
 set_option autoImplicit false
 

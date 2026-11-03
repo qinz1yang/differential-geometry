@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.PlaneHalfChart
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
+module
+
+public import DifferentialGeometry.Topology.Manifold.OneManifold.PlaneHalfChart
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
+
+@[expose] public section
 
 set_option autoImplicit false
 

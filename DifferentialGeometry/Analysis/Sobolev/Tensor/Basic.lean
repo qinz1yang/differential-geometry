@@ -1,5 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.AtlasNorm.Atlas
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Defs
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Chart.AtlasNorm.Atlas
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Defs
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -369,7 +375,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
     ‖T‖ = wtwokTwoNormReal (I := I) (M := M) g k (wtwokTwoFun T) := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma wtwokTwo_normedSpace_core
+lemma wtwokTwo_normedSpace_core
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (k : ℕ) :
     NormedSpace.Core ℝ (WtwokTwo (I := I) (M := M) g r s k) where
   norm_nonneg T := ENNReal.toReal_nonneg

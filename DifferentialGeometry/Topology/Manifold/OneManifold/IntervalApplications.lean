@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalOrCircle
+module
+
+public import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalOrCircle
+
+@[expose] public section
 
 set_option autoImplicit false
 

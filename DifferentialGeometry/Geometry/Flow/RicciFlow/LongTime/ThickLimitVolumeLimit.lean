@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitVolumeAlgebra
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Metric.Convergence.EinsteinLimit
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitVolumeAlgebra
+public import DifferentialGeometry.Geometry.Metric.Convergence.EinsteinLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

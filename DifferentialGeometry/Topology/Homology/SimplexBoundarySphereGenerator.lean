@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.HurewiczOnePathLoopBridge
-import DifferentialGeometry.Topology.Homology.SimplexBoundaryLocalClass
-import DifferentialGeometry.Topology.Homology.SpherePunctureHomology
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczOnePathLoopBridge
+public import DifferentialGeometry.Topology.Homology.SimplexBoundaryLocalClass
+public import DifferentialGeometry.Topology.Homology.SpherePunctureHomology
+
+@[expose] public section
 
 noncomputable section
 
@@ -11,7 +15,7 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-private def tetrahedronBoundaryMap :
+def tetrahedronBoundaryMap :
     C(ULift.{u} (Simplex.boundary (Fin 4)), SimplexDegree.puncturedThreeSpace.{u}) :=
   ⟨fun p => ⟨SimplexDegree.standardTetrahedronSimplex p.down.val, by
     intro hz
@@ -45,7 +49,7 @@ private theorem tetrahedronBoundaryMap_chain :
   rw [integralSimplexChain_map]
   rfl
 
-private def sphereTetrahedronBoundaryMap :
+def sphereTetrahedronBoundaryMap :
     C(liftedHomotopySphere.{u} 1, SimplexDegree.puncturedThreeSpace.{u}) :=
   tetrahedronBoundaryMap.comp
     ⟨fun p => ULift.up ((Simplex.stdSimplexNormedBoundarySphereHomeomorph

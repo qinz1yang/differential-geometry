@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.RicciRayleigh
-import DifferentialGeometry.Geometry.Neck.Scalar
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RicciRayleigh
+public import DifferentialGeometry.Geometry.Neck.Scalar
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,12 +12,12 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev RicciRayleigh.E3 := EuclideanSpace ℝ (Fin 3)
 
-theorem ricciTensor_zero (v w : E3) :
+theorem ricciTensor_zero (v w : RicciRayleigh.E3) :
     ricciTensor metric 0 v w = metric.inner 0 v w := by
-  let : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
-  have hsec (u z : E3) :
+  let : NeZero (Module.finrank ℝ RicciRayleigh.E3) := ⟨by simp⟩
+  have hsec (u z : RicciRayleigh.E3) :
       metricRm04StandardAt metric 0 u z z u =
         (1 / 2 : ℝ) *
           (metric.inner 0 u u * metric.inner 0 z z -
@@ -25,12 +29,12 @@ theorem ricciTensor_zero (v w : E3) :
   simpa only [one_mul] using hRic
 
 theorem leastUpperRicciAt_zero :
-    leastUpperRicciAt metric (0 : E3) = 1 / 2 := by
+    leastUpperRicciAt metric (0 : RicciRayleigh.E3) = 1 / 2 := by
   obtain ⟨v, hmin, _hminimal⟩ :=
-    exists_unitSphere_minimizer_upperRicciRayleighAt metric (0 : E3)
-  have hv : (v : E3) ≠ 0 :=
+    exists_unitSphere_minimizer_upperRicciRayleighAt metric (0 : RicciRayleigh.E3)
+  have hv : (v : RicciRayleigh.E3) ≠ 0 :=
     Metric.ne_of_mem_sphere v.property one_ne_zero
-  have hd : metric.inner 0 (v : E3) (v : E3) ≠ 0 :=
+  have hd : metric.inner 0 (v : RicciRayleigh.E3) (v : RicciRayleigh.E3) ≠ 0 :=
     ne_of_gt (metric.pos 0 v.val hv)
   rw [hmin]
   unfold upperRicciRayleighAt

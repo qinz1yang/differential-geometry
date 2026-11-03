@@ -1,25 +1,22 @@
-import Mathlib.Topology.FiberBundle.Constructions
-import Mathlib.Topology.VectorBundle.Constructions
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Topology.Connected.LocallyConnected
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.RankOneSupport
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Restriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.SlabExhaustion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Regularity.Joint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.ShiControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.NonnegativeCurvatureOperator
-import DifferentialGeometry.Geometry.Metric.Restriction
-import DifferentialGeometry.Geometry.Operator.Laplacian.TensorInner
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MatrixHarnack
-import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Analysis.Estimates.FiniteSumYoung
-import DifferentialGeometry.Analysis.Parabolic.Heat.Product
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.ExponentialBarrier
-import DifferentialGeometry.Analysis.Spectral.HamiltonBlockCoercivity
+module
+
+public import Mathlib.Topology.FiberBundle.Constructions
+public import Mathlib.Topology.VectorBundle.Constructions
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.RankOneSupport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Restriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.SlabExhaustion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.ShiControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.NonnegativeCurvatureOperator
+public import DifferentialGeometry.Geometry.Metric.Restriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.MatrixHarnack
+public import DifferentialGeometry.Analysis.Parabolic.Heat.Product
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.ExponentialBarrier
+public import DifferentialGeometry.Analysis.Spectral.HamiltonBlockCoercivity
+
+@[expose] public section
 
 set_option autoImplicit false
 

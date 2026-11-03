@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Geometry.Metric.FamilyQuadraticDerivative
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Geometry.Metric.FamilyQuadraticDerivative
+
+@[expose] public section
 
 noncomputable section
 

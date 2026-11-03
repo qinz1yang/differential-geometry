@@ -1,9 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersLabelled
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersProduct
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersWide
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointJunctions
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimCornerScale
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersLabelled
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersProduct
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersWide
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointJunctions
+
+@[expose] public section
 
 set_option autoImplicit false
 

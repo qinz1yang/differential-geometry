@@ -1,15 +1,17 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.CategoryTheory.ComposableArrows.Basic
-import Mathlib.CategoryTheory.Groupoid.Subgroupoid
-import Mathlib.Geometry.Manifold.Instances.Quotient
-import Mathlib.GroupTheory.PushoutI
-import Mathlib.Topology.Subpath
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Topology.Manifold.ClosedBall
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.Handle.ClosedCellBall
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.CategoryTheory.ComposableArrows.Basic
+public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import Mathlib.GroupTheory.PushoutI
+public import Mathlib.Topology.Subpath
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+public import DifferentialGeometry.Topology.Handle.ClosedCellBall
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,7 +21,7 @@ open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private local instance (m : ℕ) :
+local instance instChartedSpaceBallDiffeomorph (m : ℕ) :
     ChartedSpace (EuclideanHalfSpace (m + 1)) (DifferentialGeometry.Topology.ClosedCell (m + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc m
 

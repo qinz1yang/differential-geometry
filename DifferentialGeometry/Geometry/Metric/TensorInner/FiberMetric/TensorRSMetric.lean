@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.Trace
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
+module
+
+public import Mathlib.LinearAlgebra.Trace
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
+
+@[expose] public section
 
 namespace DifferentialGeometry
 namespace Tensor0SBundle

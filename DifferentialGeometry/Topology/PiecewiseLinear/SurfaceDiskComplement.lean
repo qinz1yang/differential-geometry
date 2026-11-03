@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
-import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorConnected
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubcomplexBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSubcomplexComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorConnected
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSubcomplexComplement
+
+@[expose] public section
 
 open Set
 

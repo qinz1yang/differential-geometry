@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverCkErr
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricChain
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverCkErr
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricChain
+
+@[expose] public section
 
 set_option autoImplicit false
 

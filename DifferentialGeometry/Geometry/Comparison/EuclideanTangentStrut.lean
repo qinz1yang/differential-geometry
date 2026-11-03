@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.EuclideanTangentDirections
-import DifferentialGeometry.Geometry.Comparison.GermCurvatureIndependence
-import DifferentialGeometry.Geometry.Comparison.SimplexStrutNeighborhood
+module
+
+public import DifferentialGeometry.Geometry.Comparison.EuclideanTangentDirections
+public import DifferentialGeometry.Geometry.Comparison.GermCurvatureIndependence
+public import DifferentialGeometry.Geometry.Comparison.SimplexStrutNeighborhood
+
+@[expose] public section
 
 set_option autoImplicit false
 

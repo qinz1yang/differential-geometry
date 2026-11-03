@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSeedWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKappaFromDepth
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendable
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaNoncollapsing
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendable
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaNoncollapsing
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Embedding.TangentLift
-import DifferentialGeometry.Topology.SphereSeparation.RadialExtensionDerivative
+module
+
+public import DifferentialGeometry.Topology.Embedding.TangentLift
+public import DifferentialGeometry.Topology.SphereSeparation.RadialExtensionDerivative
+
+@[expose] public section
 
 open Set Manifold Matrix
 open scoped ContDiff

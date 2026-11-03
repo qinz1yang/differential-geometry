@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.DifferentiatedContractedBianchi
-import DifferentialGeometry.Geometry.Curvature.Riemann.Contractions
-import DifferentialGeometry.Geometry.Connection.RicciIdentity.Tensor0S.Formula
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.DifferentiatedContractedBianchi
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Contractions
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -72,14 +72,14 @@ def divPPerm : Equiv.Perm (Fin 4) where
   right_inv q := by
     fin_cases q <;> simp
 
-private def ricciSquarePerm : Equiv.Perm (Fin 4) where
+def ricciSquarePerm : Equiv.Perm (Fin 4) where
   toFun q := if q = 0 then 2 else if q = 1 then 0 else if q = 2 then 1 else 3
   invFun q := if q = 0 then 1 else if q = 1 then 2 else if q = 2 then 0 else 3
   left_inv q := by
     fin_cases q <;> simp
   right_inv q := by
     fin_cases q <;> simp
-private def curvatureRicciPerm : Equiv.Perm (Fin 6) where
+def curvatureRicciPerm : Equiv.Perm (Fin 6) where
   toFun q :=
     if q = 0 then 4 else if q = 1 then 0 else if q = 2 then 2 else
       if q = 3 then 5 else if q = 4 then 1 else 3

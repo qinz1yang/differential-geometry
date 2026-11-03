@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffOne
-import DifferentialGeometry.Geometry.Fibration.ZeroDomainEstimates
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffOne
+public import DifferentialGeometry.Geometry.Fibration.ZeroDomainEstimates
+
+@[expose] public section
 
 set_option autoImplicit false
 

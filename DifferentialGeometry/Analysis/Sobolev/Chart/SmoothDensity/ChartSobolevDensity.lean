@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.Defs
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.Composition
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo
+public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.Defs
+
+@[expose] public section
 
 noncomputable section
 

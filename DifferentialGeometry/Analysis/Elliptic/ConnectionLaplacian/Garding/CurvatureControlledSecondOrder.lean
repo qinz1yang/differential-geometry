@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.SecondOrder
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Garding.SecondOrder
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 

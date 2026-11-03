@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProduct
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Smooth
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProduct
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Smooth
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryInverse
-import DifferentialGeometry.Geometry.Boundary.Transversal
-import DifferentialGeometry.Topology.Compactness.Tube
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryInverse
+public import DifferentialGeometry.Geometry.Boundary.Transversal
+public import DifferentialGeometry.Topology.Compactness.Tube
+
+@[expose] public section
 
 set_option autoImplicit false
 

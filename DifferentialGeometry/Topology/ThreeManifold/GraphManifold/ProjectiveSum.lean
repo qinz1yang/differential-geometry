@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ProjectiveLens
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ProjectiveLens
+
+@[expose] public section
 
 set_option autoImplicit false
 

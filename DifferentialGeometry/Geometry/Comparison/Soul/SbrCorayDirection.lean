@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrDirectional
-import DifferentialGeometry.Geometry.Comparison.Toponogov.PrescribedDistanceSupport
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrDirectional
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

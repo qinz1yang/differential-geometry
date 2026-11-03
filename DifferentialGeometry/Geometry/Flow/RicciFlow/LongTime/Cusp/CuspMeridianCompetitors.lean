@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MeridianTop
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SpanningDiskCompetitorExistence
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MeridianTop
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SpanningDiskCompetitorExistence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

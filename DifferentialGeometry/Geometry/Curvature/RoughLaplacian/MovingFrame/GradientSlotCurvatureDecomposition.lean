@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Weitzenbock
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.CovariantTwoTensor.FrameExpansion
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Weitzenbock
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.CovariantTwoTensor.FrameExpansion
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.GradientField
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.RicciTrace.Basic
+import all DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Tensor0S
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (covariantTensorInnerPointwise
@@ -35,7 +40,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance GradientSlotCurvatureDecomposition.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in

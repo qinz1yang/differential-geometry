@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.CalibratedLine
-import DifferentialGeometry.Geometry.Comparison.ParallelLines
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CalibratedLine
+public import DifferentialGeometry.Geometry.Comparison.ParallelLines
+
+@[expose] public section
 
 set_option autoImplicit false
 

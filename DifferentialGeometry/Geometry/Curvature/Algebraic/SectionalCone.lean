@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Convex.Tensor04SectionalNonnegativeCone
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Tensor
+module
+
+public import DifferentialGeometry.Analysis.Convex.Tensor04SectionalNonnegativeCone
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.Tensor
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Homology.Augment
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandTargetTrace
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandUniqueness
+module
+
+public import Mathlib.Algebra.Homology.Augment
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandTargetTrace
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandUniqueness
+
+@[expose] public section
 
 open Set
 

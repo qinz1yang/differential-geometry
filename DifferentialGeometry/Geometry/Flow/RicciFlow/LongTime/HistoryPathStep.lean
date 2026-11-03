@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathState
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRestriction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPathState
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 

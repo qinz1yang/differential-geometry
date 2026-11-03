@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupCoreLocal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QuarterBallBlowupDatum
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupCoreLocal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QuarterBallBlowupDatum
+
+@[expose] public section
 
 set_option autoImplicit false
 

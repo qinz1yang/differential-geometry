@@ -1,4 +1,18 @@
-import DifferentialGeometry.Topology.Connected.LocalFacesFiniteComponents
+module
+
+public import DifferentialGeometry.Topology.Connected.CompactComponentFiniteness
+public import Mathlib.Data.Set.Image
+public import Mathlib.Geometry.Diffeology.Basic
+public import Mathlib.Geometry.Manifold.Notation
+public import Mathlib.Order.RelClasses
+public import Mathlib.Topology.Defs.Induced
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Order.BourbakiWitt
+
+@[expose] public section
 
 set_option autoImplicit false
 

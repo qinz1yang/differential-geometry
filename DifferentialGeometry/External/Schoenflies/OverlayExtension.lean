@@ -6,7 +6,11 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.SourceAttachment
+module
+
+public import DifferentialGeometry.External.Schoenflies.SourceAttachment
+
+@[expose] public section
 
 /-!
 # Extending an existing straight overlay

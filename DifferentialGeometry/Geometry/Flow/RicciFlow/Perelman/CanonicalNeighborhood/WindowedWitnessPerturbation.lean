@@ -1,15 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessComparisonConstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessLocalTimeRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessOpennessPreparation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessOriginalError
-import DifferentialGeometry.Geometry.Metric.Coordinates.OpenChartTimeJets
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.UniformJets
-import DifferentialGeometry.Geometry.Metric.Coordinates.OpenRestriction
-import DifferentialGeometry.Geometry.Metric.Convergence.StrictJetBounds
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Pointwise
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessComparisonConstruction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessLocalTimeRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessOpennessPreparation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessOriginalError
+public import DifferentialGeometry.Geometry.Metric.Convergence.StrictJetBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -45,7 +42,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private local instance perturbationNormC1 : IsManifold I 1 M :=
+local instance perturbationNormC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem weighted_error_covariant_norm_tendsto_of_uniform_perturbation
@@ -324,7 +321,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 private local instance pullbackAmbientC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance pullbackModelC1 : IsManifold ThreeSpaceModel 1 N :=
+local instance pullbackModelC1 : IsManifold ThreeSpaceModel 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
@@ -516,7 +513,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
   {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
-private local instance recenterFlowC1 : IsManifold ThreeSpaceModel 1 M :=
+local instance recenterFlowC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem WindowedModelWitness.exists_recentered_strict_of_flow_time_towers
@@ -667,7 +664,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-private local instance perturbationFlowC1 : IsManifold ThreeSpaceModel 1 M :=
+local instance perturbationFlowC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem WindowedModelWitness.eventually_strict_of_tendsto_flows

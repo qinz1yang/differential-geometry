@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusPairModel
-import DifferentialGeometry.Topology.PiecewiseLinear.RegularCircleCylinder
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusPairModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.RegularCircleCylinder
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusProduct
+
+@[expose] public section
 
 open Set Topology
 

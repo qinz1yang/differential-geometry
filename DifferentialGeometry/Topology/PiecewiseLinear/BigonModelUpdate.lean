@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartCellConjugation
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartCrossingConjugation
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartSupportedHomology
-import DifferentialGeometry.Topology.PiecewiseLinear.BigonInvariantUpdate
-import DifferentialGeometry.Topology.PiecewiseLinear.TraceTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.SupportedCurveCrossings
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartCellConjugation
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartCrossingConjugation
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartSupportedHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.BigonInvariantUpdate
+public import DifferentialGeometry.Topology.PiecewiseLinear.TraceTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedCurveCrossings
+
+@[expose] public section
 
 open Set Topology
 

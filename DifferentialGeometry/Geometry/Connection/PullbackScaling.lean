@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.Pullback
+module
+
+public import DifferentialGeometry.Geometry.Connection.Pullback
+
+@[expose] public section
 
 noncomputable section
 

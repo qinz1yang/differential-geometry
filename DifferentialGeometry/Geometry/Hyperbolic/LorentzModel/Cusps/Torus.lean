@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothCylinder
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.QuotientCoordinateFibers
-import DifferentialGeometry.Topology.Manifold.LatticeQuotientTorus
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.HorosphereCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothCylinder
+public import DifferentialGeometry.Topology.Manifold.LatticeQuotientTorus
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.HorosphereCoordinates
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,10 +23,10 @@ open Horospherical (Horizontal ofCoords horizontal)
 open HorosphereProjection (quotientHorosphereCoordinates)
 open TranslationLattices (latticeGroup translation)
 
-private local instance {m : ℕ} : MulAction (PO (m + 1) 1) (HUpper (m + 1)) :=
+local instance instMulActionTorus {m : ℕ} : MulAction (PO (m + 1) 1) (HUpper (m + 1)) :=
   HyperbolicAction.poMulAction (Nat.le_add_left 1 m)
 
-private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
+local instance Torus.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
   EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
 
 variable {Γ : Subgroup (PO 3 1)} [DiscreteTopology Γ] {r : ℝ}

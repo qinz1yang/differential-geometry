@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Conformal.Connection
-import DifferentialGeometry.Geometry.Metric.Conformal.Operators
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+module
+
+public import DifferentialGeometry.Geometry.Metric.Conformal.Connection
+public import DifferentialGeometry.Geometry.Metric.Conformal.Operators
+public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

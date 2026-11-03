@@ -1,8 +1,12 @@
-import Mathlib.Topology.UniformSpace.UniformEmbedding
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Analysis.Normed.Module.RCLike.Real
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+module
+
+public import Mathlib.Topology.UniformSpace.UniformEmbedding
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+
+@[expose] public section
 
 noncomputable section
 

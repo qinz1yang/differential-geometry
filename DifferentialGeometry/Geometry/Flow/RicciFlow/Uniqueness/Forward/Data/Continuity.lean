@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Relowering
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Basic
-import DifferentialGeometry.Geometry.Metric.Family.MetricDifference
-import Mathlib.Topology.Instances.Matrix
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.Relowering
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Basic
+public import DifferentialGeometry.Geometry.Metric.Family.MetricDifference
+public import Mathlib.Topology.Instances.Matrix
+
+@[expose] public section
 
 noncomputable section
 open Bundle Filter Set

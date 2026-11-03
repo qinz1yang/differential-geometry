@@ -1,6 +1,27 @@
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Topology.Homotopy.Basic
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Topology.Homotopy.Basic
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,11 +40,11 @@ private theorem spherePoint_mem {x : E} {R : ℝ} (r : Ioc (0 : ℝ) R)
   rw [mem_sphere, dist_eq_norm, add_sub_cancel_left, norm_smul,
     Real.norm_of_nonneg r.property.1.le, norm_eq_of_mem_sphere v, mul_one]
 
-private theorem spherePoint_mem_closedBall {x : E} {R : ℝ} (r : Ioc (0 : ℝ) R)
+theorem spherePoint_mem_closedBall {x : E} {R : ℝ} (r : Ioc (0 : ℝ) R)
     (v : sphere (0 : E) 1) : x + (r : ℝ) • (v : E) ∈ closedBall x R :=
   closedBall_subset_closedBall r.property.2 (sphere_subset_closedBall (spherePoint_mem r v))
 
-private theorem spherePoint_ne_center {x : E} {R : ℝ} (r : Ioc (0 : ℝ) R)
+theorem spherePoint_ne_center {x : E} {R : ℝ} (r : Ioc (0 : ℝ) R)
     (v : sphere (0 : E) 1) : x + (r : ℝ) • (v : E) ≠ x :=
   ne_of_mem_sphere (spherePoint_mem r v) r.property.1.ne'
 
@@ -68,9 +89,9 @@ theorem sphereMap_apply (f : E → F) (x : E) (R : ℝ)
       ‖f (x + (r : ℝ) • (v : E))‖⁻¹ • f (x + (r : ℝ) • (v : E)) :=
   sphereMapFamily_apply f x R hf hzero r v
 
-private def radiusPath {R : ℝ} (r₀ r₁ : Ioc (0 : ℝ) R) : Path r₀ r₁ where
+def radiusPath {R : ℝ} (r₀ r₁ : Ioc (0 : ℝ) R) : Path r₀ r₁ where
   toFun t := ⟨Path.segment (r₀ : ℝ) (r₁ : ℝ) t,
-    (convex_Ioc (0 : ℝ) R).segment_subset r₀.property r₁.property
+    (convex_Ioc (𝕜 := ℝ) (0 : ℝ) R).segment_subset r₀.property r₁.property
       (by rw [← Path.range_segment]; exact mem_range_self t)⟩
   continuous_toFun := (Path.segment (r₀ : ℝ) (r₁ : ℝ)).continuous.subtype_mk _
   source' := Subtype.ext (Path.source _)

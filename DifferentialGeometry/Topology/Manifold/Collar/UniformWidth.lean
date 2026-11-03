@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.Diffeomorph.Collar
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.Collar
+import all DifferentialGeometry.Topology.Diffeomorph.Collar
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +13,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-open private contMDiffOn_deriv_snd from DifferentialGeometry.Topology.Diffeomorph.Collar
+
 
 private theorem verticalAxialDerivative_continuousOn
     {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

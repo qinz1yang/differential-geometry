@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactCompressionInside
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactCompressionOutside
-import DifferentialGeometry.Topology.PiecewiseLinear.CompressionCases
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactCompressionInside
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactCompressionOutside
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionCases
+
+@[expose] public section
 
 open Set Topology
 

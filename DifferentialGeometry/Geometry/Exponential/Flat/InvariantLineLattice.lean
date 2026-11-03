@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
+
+@[expose] public section
 
 set_option autoImplicit false
 

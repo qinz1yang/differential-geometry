@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.ConeSphericalComparison
-import DifferentialGeometry.Geometry.Comparison.TangentComparison
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConeSphericalComparison
+public import DifferentialGeometry.Geometry.Comparison.TangentComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

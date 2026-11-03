@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.HomogeneousRegularityBridge
-import DifferentialGeometry.Geometry.Metric.Conformal
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.HomogeneousRegularityBridge
+public import DifferentialGeometry.Geometry.Metric.Conformal
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,7 +14,7 @@ namespace DifferentialGeometry.Geometry
 
 open DifferentialGeometry.RicciFlow.Extinction.Width
 
-private def translateChart (n : ℕ) (p : EuclideanSpace ℝ (Fin n)) :
+def translateChart (n : ℕ) (p : EuclideanSpace ℝ (Fin n)) :
     OpenPartialHomeomorph (EuclideanSpace ℝ (Fin n)) (EuclideanSpace ℝ (Fin n)) :=
   (Homeomorph.addRight p).toOpenPartialHomeomorph
 
@@ -30,13 +34,13 @@ private lemma translateChart_source (n : ℕ) (p : EuclideanSpace ℝ (Fin n)) :
     (translateChart n p).source = Set.univ := by
   simp [translateChart]
 
-private lemma contMDiffOn_translateChart (n : ℕ) (p : EuclideanSpace ℝ (Fin n)) :
+lemma contMDiffOn_translateChart (n : ℕ) (p : EuclideanSpace ℝ (Fin n)) :
     ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞
       (translateChart n p) (translateChart n p).source := by
   rw [contMDiffOn_iff_contDiffOn, translateChart_coe, translateChart_source, contDiffOn_univ]
   fun_prop
 
-private lemma contMDiffOn_translateChart_symm (n : ℕ) (p : EuclideanSpace ℝ (Fin n)) :
+lemma contMDiffOn_translateChart_symm (n : ℕ) (p : EuclideanSpace ℝ (Fin n)) :
     ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞
       (translateChart n p).symm (translateChart n p).target := by
   rw [contMDiffOn_iff_contDiffOn, translateChart_symm_coe]
@@ -45,14 +49,14 @@ private lemma contMDiffOn_translateChart_symm (n : ℕ) (p : EuclideanSpace ℝ 
   rw [htarget, contDiffOn_univ]
   fun_prop
 
-private def translateCubeChart (n : ℕ) (p : EuclideanSpace ℝ (Fin n)) :
+def translateCubeChart (n : ℕ) (p : EuclideanSpace ℝ (Fin n)) :
     CubeChart (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin n))) (Q := EuclideanSpace ℝ (Fin n)) n where
   chart := translateChart n p
   closedCube_subset_source := fun _ _ => Set.mem_univ _
   smooth := contMDiffOn_translateChart n p
   smooth_inverse := contMDiffOn_translateChart_symm n p
 
-private lemma translateCubeChart_centered (n : ℕ) (p : EuclideanSpace ℝ (Fin n)) :
+lemma translateCubeChart_centered (n : ℕ) (p : EuclideanSpace ℝ (Fin n)) :
     (translateCubeChart n p).chart 0 = p := by
   change translateChart n p 0 = p
   rw [translateChart_coe]

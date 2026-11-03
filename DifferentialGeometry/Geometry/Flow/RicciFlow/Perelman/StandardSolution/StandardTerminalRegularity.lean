@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.ClosedJetEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl
-import DifferentialGeometry.Geometry.Metric.Distance
-import DifferentialGeometry.Geometry.Metric.TerminalFamily
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Pi
+module
+
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.ClosedJetEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl
+public import DifferentialGeometry.Geometry.Metric.Distance
+public import DifferentialGeometry.Geometry.Metric.TerminalFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,7 +18,7 @@ open DifferentialGeometry.RicciFlow DifferentialGeometry.Integral.DivergenceTheo
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Metric DifferentialGeometry.Analysis
 open scoped Manifold ContDiff BigOperators Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardTerminalRegularity.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem pi_jet_continuous {E F A : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -35,42 +39,42 @@ private theorem jetRicciFlow_regular_domain {E : Type*}
         (fun a b => contDiff_jetVal a b)).continuous) continuous_const
   · exact fun p hp => (contDiffAt_jetRicciFlow b hp).contDiffWithinAt
 
-private theorem closed_metric_gram (g : ℝ → SmoothRiemannianMetric (𝓡 3) E3)
+private theorem closed_metric_gram (g : ℝ → SmoothRiemannianMetric (𝓡 3) StandardTerminalRegularity.E3)
     (T : ℝ) (hT : 0 < T)
-    (hjets : ∀ (r : ℕ) (x₀ : E3) (i j : Fin (Module.finrank ℝ E3)),
-      ContinuousOn (fun p : ℝ × E3 => iteratedFDeriv ℝ r (chartGramOnE (g p.1) x₀ i j) p.2)
+    (hjets : ∀ (r : ℕ) (x₀ : StandardTerminalRegularity.E3) (i j : Fin (Module.finrank ℝ StandardTerminalRegularity.E3)),
+      ContinuousOn (fun p : ℝ × StandardTerminalRegularity.E3 => iteratedFDeriv ℝ r (chartGramOnE (g p.1) x₀ i j) p.2)
         (Icc 0 T ×ˢ interior (extChartAt (𝓡 3) x₀).target))
-    (hpde : ∀ t ∈ Ico 0 T, ∀ (x : E3) (v w : TangentSpace (𝓡 3) x),
+    (hpde : ∀ t ∈ Ico 0 T, ∀ (x : StandardTerminalRegularity.E3) (v w : TangentSpace (𝓡 3) x),
       HasDerivWithinAt (fun s => (g s).inner x v w) (-2 * ricciTensor (g t) x v w) (Ici 0) t) :
-    ∀ (x₀ : E3) (i j : Fin (Module.finrank ℝ E3)),
+    ∀ (x₀ : StandardTerminalRegularity.E3) (i j : Fin (Module.finrank ℝ StandardTerminalRegularity.E3)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
-        (Icc 0 T ×ˢ (trivializationAt E3 (TangentSpace (𝓡 3)) x₀).baseSet) := by
+        (fun p : ℝ × StandardTerminalRegularity.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+        (Icc 0 T ×ˢ (trivializationAt StandardTerminalRegularity.E3 (TangentSpace (𝓡 3)) x₀).baseSet) := by
   intro x₀ i j
   let V := interior (extChartAt (𝓡 3) x₀).target
   let G := fun t => chartGramPi (g t) x₀
-  have hs (a b : Fin (Module.finrank ℝ E3)) (t : ℝ) (_ht : t ∈ Icc 0 T) :
+  have hs (a b : Fin (Module.finrank ℝ StandardTerminalRegularity.E3)) (t : ℝ) (_ht : t ∈ Icc 0 T) :
       ContDiffOn ℝ ∞ (chartGramOnE (g t) x₀ a b) V :=
     (chartGramOnE_contDiffOn (g t) x₀ a b).mono interior_subset
   have hGs (t : ℝ) (ht : t ∈ Icc 0 T) : ContDiffOn ℝ ∞ (G t) V :=
     contDiffOn_pi.mpr (fun a => contDiffOn_pi.mpr (fun b => hs a b t ht))
   have hGjets (r : ℕ) : ContinuousOn
-      (fun p : ℝ × E3 => iteratedFDeriv ℝ r (G p.1) p.2) (Icc 0 T ×ˢ V) := by
+      (fun p : ℝ × StandardTerminalRegularity.E3 => iteratedFDeriv ℝ r (G p.1) p.2) (Icc 0 T ×ˢ V) := by
     apply pi_jet_continuous (fun a t x b => chartGramOnE (g t) x₀ a b x) (Icc 0 T) V isOpen_interior
     · intro a t ht
       exact contDiffOn_pi.mpr (fun b => hs a b t ht)
     · intro a k
       exact pi_jet_continuous (fun b t => chartGramOnE (g t) x₀ a b) (Icc 0 T) V
         isOpen_interior (hs a) (fun b k => hjets k x₀ a b) k
-  let Ω : Set (MatJet E3 (Module.finrank ℝ E3)) := {p | (Matrix.of p.1).det ≠ 0}
-  obtain ⟨hΩ, hΦ⟩ := jetRicciFlow_regular_domain (Module.finrank ℝ E3)
-    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E3)
+  let Ω : Set (MatJet StandardTerminalRegularity.E3 (Module.finrank ℝ StandardTerminalRegularity.E3)) := {p | (Matrix.of p.1).det ≠ 0}
+  obtain ⟨hΩ, hΦ⟩ := jetRicciFlow_regular_domain (Module.finrank ℝ StandardTerminalRegularity.E3)
+    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis StandardTerminalRegularity.E3)
   have hmap : MapsTo (Function.uncurry (fun t y => jet2 (G t) y)) (Icc 0 T ×ˢ V) Ω := by
     intro p _
     change (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ ((extChartAt (𝓡 3) x₀).symm p.2)).det ≠ 0
-    exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (g p.1) x₀ (by change _ ∈ (univ : Set E3); trivial)).ne'
-  have hGPDE (t : ℝ) (ht : t ∈ Ioo 0 T) (y : E3) (hy : y ∈ V) :
-      HasDerivAt (fun s => G s y) (jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E3) (jet2 (G t) y)) t := by
+    exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (g p.1) x₀ (by change _ ∈ (univ : Set StandardTerminalRegularity.E3); trivial)).ne'
+  have hGPDE (t : ℝ) (ht : t ∈ Ioo 0 T) (y : StandardTerminalRegularity.E3) (hy : y ∈ V) :
+      HasDerivAt (fun s => G s y) (jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis StandardTerminalRegularity.E3) (jet2 (G t) y)) t := by
     have hAt := (hGs t (Ioo_subset_Icc_self ht) y hy).contDiffAt (isOpen_interior.mem_nhds hy)
     have hG1 : ∀ᶠ z in 𝓝 y, DifferentiableAt ℝ (G t) z := by
       filter_upwards [isOpen_interior.mem_nhds hy] with z hz
@@ -88,7 +92,7 @@ private theorem closed_metric_gram (g : ℝ → SmoothRiemannianMetric (𝓡 3) 
     apply hasDerivAt_pi.mpr
     intro b
     change HasDerivAt (fun s => chartGramOnE (g s) x₀ a b y)
-      (jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E3) (jet2 (G t) y) a b) t
+      (jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis StandardTerminalRegularity.E3) (jet2 (G t) y) a b) t
     have hmetric := (hpde t ⟨ht.1.le, ht.2⟩ ((extChartAt (𝓡 3) x₀).symm y)
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := 𝓡 3) x₀ a ((extChartAt (𝓡 3) x₀).symm y))
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := 𝓡 3) x₀ b ((extChartAt (𝓡 3) x₀).symm y))).hasDerivAt
@@ -99,27 +103,27 @@ private theorem closed_metric_gram (g : ℝ → SmoothRiemannianMetric (𝓡 3) 
       (fun d : ℝ => HasDerivAt (fun s => chartGramOnE (g s) x₀ a b y) d t)
       (hflow a b)).mpr hentry
   have hSmooth := (contDiffOn_and_equation_Icc_of_spatial_jets G 0 T hT V isOpen_interior
-    (jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E3)) Ω hΩ hΦ hmap hGs hGjets hGPDE).1
+    (jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis StandardTerminalRegularity.E3)) Ω hΩ hΦ hmap hGs hGjets hGPDE).1
   have hentry := (contDiffOn_pi.mp (contDiffOn_pi.mp hSmooth i)) j
-  have hnative : ContDiffOn ℝ ∞ (fun p : ℝ × E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
-      (Icc 0 T ×ˢ (univ : Set E3)) := by
+  have hnative : ContDiffOn ℝ ∞ (fun p : ℝ × StandardTerminalRegularity.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+      (Icc 0 T ×ˢ (univ : Set StandardTerminalRegularity.E3)) := by
     change ContDiffOn ℝ ∞
-      (fun p : ℝ × E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ ((extChartAt (𝓡 3) x₀).symm p.2) i j)
+      (fun p : ℝ × StandardTerminalRegularity.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ ((extChartAt (𝓡 3) x₀).symm p.2) i j)
       (Icc 0 T ×ˢ V) at hentry
     simpa only [V, extChartAt_model_space_eq_id, PartialEquiv.refl_target, interior_univ,
       PartialEquiv.refl_symm, PartialEquiv.refl_coe, id_eq] using hentry
   rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
   exact (hnative.mono (prod_mono subset_rfl (subset_univ _))).contMDiffOn
 
-private theorem equation_closed (g : ℝ → SmoothRiemannianMetric (𝓡 3) E3)
+private theorem equation_closed (g : ℝ → SmoothRiemannianMetric (𝓡 3) StandardTerminalRegularity.E3)
     (T : ℝ) (hT : 0 < T)
-    (hgram : ∀ (x₀ : E3) (i j : Fin (Module.finrank ℝ E3)),
+    (hgram : ∀ (x₀ : StandardTerminalRegularity.E3) (i j : Fin (Module.finrank ℝ StandardTerminalRegularity.E3)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
-        (Icc 0 T ×ˢ (trivializationAt E3 (TangentSpace (𝓡 3)) x₀).baseSet))
-    (hpde : ∀ t ∈ Ico 0 T, ∀ (x : E3) (v w : TangentSpace (𝓡 3) x),
+        (fun p : ℝ × StandardTerminalRegularity.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
+        (Icc 0 T ×ˢ (trivializationAt StandardTerminalRegularity.E3 (TangentSpace (𝓡 3)) x₀).baseSet))
+    (hpde : ∀ t ∈ Ico 0 T, ∀ (x : StandardTerminalRegularity.E3) (v w : TangentSpace (𝓡 3) x),
       HasDerivWithinAt (fun s => (g s).inner x v w) (-2 * ricciTensor (g t) x v w) (Ici 0) t) :
-    ∀ t ∈ Icc 0 T, ∀ (x : E3) (v w : TangentSpace (𝓡 3) x),
+    ∀ t ∈ Icc 0 T, ∀ (x : StandardTerminalRegularity.E3) (v w : TangentSpace (𝓡 3) x),
       HasDerivWithinAt (fun s => (g s).inner x v w) (-2 * ricciTensor (g t) x v w) (Icc 0 T) t := by
   have hCartesian := cartesian_contDiffOn_of_chartGram g (Icc 0 T) hgram
   have hRicField := ricciCont_of_joint g (Icc 0 T) (uniqueDiffOn_Icc hT) hgram
@@ -144,20 +148,20 @@ private theorem closed_seed :
       (∀ N, 0 ≤ C N) ∧ (∀ N, 0 ≤ L N) ∧
       ∀ S : PartialStandardSolution, ∀ T : ℝ, 0 < T → T ≤ α →
         ENNReal.ofReal T ≤ S.lifetime →
-        ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) E3,
+        ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) StandardTerminalRegularity.E3,
           (∀ t ∈ Ico 0 T, G t = S.metric t) ∧
           G 0 = DifferentialGeometry.RicciFlow.StandardCap.metric ∧
           (∀ t ∈ Icc 0 T, RiemannianMetricComplete (G t)) ∧
           (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ DifferentialGeometry.RicciFlow.StandardCap.metric (G t) Λ) ∧
-          (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : E3,
+          (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalRegularity.E3,
             metricCovDerivNorm N (G t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ C N) ∧
-          (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : E3,
+          (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalRegularity.E3,
             metricDerivNorm N (G s) (G t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ L N * |s - t|) ∧
-          (∀ (r : ℕ) (x₀ : E3) (i j : Fin (Module.finrank ℝ E3)),
+          (∀ (r : ℕ) (x₀ : StandardTerminalRegularity.E3) (i j : Fin (Module.finrank ℝ StandardTerminalRegularity.E3)),
             ContinuousOn
-              (fun p : ℝ × E3 => iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
+              (fun p : ℝ × StandardTerminalRegularity.E3 => iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
               (Icc 0 T ×ˢ interior (extChartAt (𝓡 3) x₀).target)) ∧
-          ∀ t ∈ Ico 0 T, ∀ (x : E3) (v w : TangentSpace (𝓡 3) x),
+          ∀ t ∈ Ico 0 T, ∀ (x : StandardTerminalRegularity.E3) (v w : TangentSpace (𝓡 3) x),
             HasDerivWithinAt (fun s => (G s).inner x v w)
               (-2 * ricciTensor (G t) x v w) (Ici 0) t := by
   obtain ⟨α, hα, Λ, hΛ, C, L, hC, hL, hb⟩ := standard_uniform_fixed_cap_metric_bounds
@@ -166,12 +170,12 @@ private theorem closed_seed :
   have hw (θ : ℝ) (hθ : θ ∈ Ico 0 T) := hb S θ hθ.1 (hθ.2.le.trans hTα)
     ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hθ.1).mpr hθ.2 |>.trans_le hTS)
   have he (t : ℝ) (ht : t ∈ Ico 0 T) := (hw t ht).1 t ⟨ht.1, le_rfl⟩
-  have hc (N : ℕ) (t : ℝ) (ht : t ∈ Ico 0 T) (x : E3) := (hw t ht).2.1 N t ⟨ht.1, le_rfl⟩ x
-  have hl (N : ℕ) (s : ℝ) (hs : s ∈ Ico 0 T) (t : ℝ) (ht : t ∈ Ico 0 T) (x : E3) :=
+  have hc (N : ℕ) (t : ℝ) (ht : t ∈ Ico 0 T) (x : StandardTerminalRegularity.E3) := (hw t ht).2.1 N t ⟨ht.1, le_rfl⟩ x
+  have hl (N : ℕ) (s : ℝ) (hs : s ∈ Ico 0 T) (t : ℝ) (ht : t ∈ Ico 0 T) (x : StandardTerminalRegularity.E3) :=
     (hw (max s t) ⟨hs.1.trans (le_max_left _ _), max_lt hs.2 ht.2⟩).2.2 N
       s ⟨hs.1, le_max_left _ _⟩ t ⟨ht.1, le_max_right _ _⟩ x
   obtain ⟨G, hEq, hComp, hEquiv, hCov, hLip, hJets⟩ :=
-    exists_closed_terminal_family_of_reference_bounds (I := 𝓡 3) (M := E3)
+    exists_closed_terminal_family_of_reference_bounds (I := 𝓡 3) (M := StandardTerminalRegularity.E3)
       inferInstance DifferentialGeometry.RicciFlow.StandardCap.metric DifferentialGeometry.RicciFlow.StandardCap.metric_complete
       S.metric T Λ hT hΛ C L hL he hc hl
   refine ⟨G, hEq, (hEq 0 ⟨le_rfl, hT⟩).trans S.initial, hComp, hEquiv, hCov, hLip, hJets, ?_⟩
@@ -191,27 +195,27 @@ theorem standard_uniform_smooth_terminal_families :
       (∀ N, 0 ≤ C N) ∧ (∀ N, 0 ≤ L N) ∧
       ∀ S : PartialStandardSolution, ∀ T : ℝ, 0 < T → T ≤ α →
         ENNReal.ofReal T ≤ S.lifetime →
-        ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) E3,
+        ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) StandardTerminalRegularity.E3,
           (∀ t ∈ Ico 0 T, G t = S.metric t) ∧
           G 0 = DifferentialGeometry.RicciFlow.StandardCap.metric ∧
           (∀ t ∈ Icc 0 T, RiemannianMetricComplete (G t)) ∧
           (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ DifferentialGeometry.RicciFlow.StandardCap.metric (G t) Λ) ∧
-          (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : E3,
+          (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalRegularity.E3,
             metricCovDerivNorm N (G t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ C N) ∧
-          (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : E3,
+          (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : StandardTerminalRegularity.E3,
             metricDerivNorm N (G s) (G t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤ L N * |s - t|) ∧
-          (∀ (r : ℕ) (x₀ : E3) (i j : Fin (Module.finrank ℝ E3)),
+          (∀ (r : ℕ) (x₀ : StandardTerminalRegularity.E3) (i j : Fin (Module.finrank ℝ StandardTerminalRegularity.E3)),
             ContinuousOn
-              (fun p : ℝ × E3 => iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
+              (fun p : ℝ × StandardTerminalRegularity.E3 => iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
               (Icc 0 T ×ˢ interior (extChartAt (𝓡 3) x₀).target)) ∧
-          (∀ t ∈ Ico 0 T, ∀ (x : E3) (v w : TangentSpace (𝓡 3) x),
+          (∀ t ∈ Ico 0 T, ∀ (x : StandardTerminalRegularity.E3) (v w : TangentSpace (𝓡 3) x),
             HasDerivWithinAt (fun s => (G s).inner x v w)
               (-2 * ricciTensor (G t) x v w) (Ici 0) t) ∧
-          (∀ (x₀ : E3) (i j : Fin (Module.finrank ℝ E3)),
+          (∀ (x₀ : StandardTerminalRegularity.E3) (i j : Fin (Module.finrank ℝ StandardTerminalRegularity.E3)),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-              (fun p : ℝ × E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (G p.1) x₀ p.2 i j)
-              (Icc 0 T ×ˢ (trivializationAt E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
-          ∀ t ∈ Icc 0 T, ∀ (x : E3) (v w : TangentSpace (𝓡 3) x),
+              (fun p : ℝ × StandardTerminalRegularity.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (G p.1) x₀ p.2 i j)
+              (Icc 0 T ×ˢ (trivializationAt StandardTerminalRegularity.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
+          ∀ t ∈ Icc 0 T, ∀ (x : StandardTerminalRegularity.E3) (v w : TangentSpace (𝓡 3) x),
             HasDerivWithinAt (fun s => (G s).inner x v w)
               (-2 * ricciTensor (G t) x v w) (Icc 0 T) t := by
   obtain ⟨α, hα, Λ, hΛ, C, L, hC, hL, hs⟩ := closed_seed

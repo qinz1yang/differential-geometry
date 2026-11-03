@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CrossSpaceTransition
-import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
+public import DifferentialGeometry.Geometry.Metric.Pullback.TransportedCarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

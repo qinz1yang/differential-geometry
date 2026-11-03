@@ -1,30 +1,17 @@
-import Mathlib.Topology.Compactness.Lindelof
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
-import DifferentialGeometry.Analysis.Calculus.Derivative.DifferentialComparison
-import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.LipschitzImageIntegral
-import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityComposition
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityComparison
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityMonotonicity
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
-import DifferentialGeometry.Analysis.ODE.Flow.Complete
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.ChartCoverBijective
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartOverlapUniqueness
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.CompactTrajectory
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Continuity
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.UniformUniqueness
-import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
-import DifferentialGeometry.Geometry.Metric.ChartLipschitz
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
-import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
-import DifferentialGeometry.Topology.FiberBundle.Separation
-import DifferentialGeometry.Topology.LocallyLipschitzOperations
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
-import DifferentialGeometry.Topology.SigmaCompactOpen
-import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
+module
+
+public import Mathlib.Topology.Compactness.Lindelof
+public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.LipschitzImageIntegral
+public import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityComposition
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityMonotonicity
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
+public import DifferentialGeometry.Geometry.Metric.InfinitesimalDistance
+public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+public import DifferentialGeometry.Topology.FiberBundle.Separation
+public import DifferentialGeometry.Topology.LocallyLipschitzOperations
+public import DifferentialGeometry.Topology.SigmaCompactOpen
+
+@[expose] public section
 
 noncomputable section
 

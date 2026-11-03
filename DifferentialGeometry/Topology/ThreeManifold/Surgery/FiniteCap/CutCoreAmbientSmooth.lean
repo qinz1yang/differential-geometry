@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSmoothManifold
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSmoothManifold
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreBoundaryAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,10 +12,10 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev AmbientE2 := EuclideanSpace ℝ (Fin 2)
-private abbrev AmbientIR := (𝓡 2).prod (𝓡∂ 1)
-private abbrev AmbientIC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev AmbientIH := ModelProd AmbientE2 (EuclideanHalfSpace 1)
+abbrev AmbientE2 := EuclideanSpace ℝ (Fin 2)
+abbrev AmbientIR := (𝓡 2).prod (𝓡∂ 1)
+abbrev AmbientIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev AmbientIH := ModelProd AmbientE2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]

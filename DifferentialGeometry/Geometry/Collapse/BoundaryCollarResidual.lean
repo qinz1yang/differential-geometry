@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBoundCuspConstructionInputs
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletion
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletion
+
+@[expose] public section
 
 set_option autoImplicit false
 

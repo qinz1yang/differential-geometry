@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
-import DifferentialGeometry.Geometry.Curvature.ContinuousEvaluation
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.Riemannian
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
+
+@[expose] public section
 
 set_option autoImplicit false
 

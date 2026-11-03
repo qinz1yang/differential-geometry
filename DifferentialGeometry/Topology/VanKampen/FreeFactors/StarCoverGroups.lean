@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
-import DifferentialGeometry.Topology.VanKampen.FundamentalGroupUnion
-import DifferentialGeometry.Topology.VanKampen.SimplyConnectedStarCover
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.HomotopyEquiv
+public import DifferentialGeometry.Topology.VanKampen.FundamentalGroupUnion
+public import DifferentialGeometry.Topology.VanKampen.SimplyConnectedStarCover
+import all DifferentialGeometry.Topology.VanKampen.SimplyConnectedStarCover
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +14,7 @@ open DifferentialGeometry.Topology.VanKampen
 universe u v
 namespace DifferentialGeometry.Topology
 
-open private subtypePreimageHomeomorph from DifferentialGeometry.Topology.VanKampen.SimplyConnectedStarCover
+open DifferentialGeometry.Topology.VanKampen (subtypePreimageHomeomorph)
 open DifferentialGeometry.Topology.VanKampen (pathConnectedSpace_of_subtype_preimage)
 open DifferentialGeometry.Topology.VanKampen (simplyConnectedSpace_of_subtype_preimage)
 

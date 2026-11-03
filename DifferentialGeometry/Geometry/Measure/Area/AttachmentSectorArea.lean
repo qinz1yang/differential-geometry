@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Measure.Area.CylinderArea
-import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
-import DifferentialGeometry.Topology.LoopSpace.AnnulusSectors
-import DifferentialGeometry.Topology.LoopSpace.AttachAnnulus
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.CylinderArea
+public import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
+public import DifferentialGeometry.Topology.LoopSpace.AnnulusSectors
+public import DifferentialGeometry.Topology.LoopSpace.AttachAnnulus
+
+@[expose] public section
 
 noncomputable section
 

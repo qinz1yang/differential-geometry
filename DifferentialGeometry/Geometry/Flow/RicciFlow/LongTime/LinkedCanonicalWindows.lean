@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTopLinked
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HcofWire
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedWindowsWire
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedRecordSupply
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RequestCofinal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTopLinked
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HcofWire
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedWindowsWire
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedRecordSupply
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RequestCofinal
+
+@[expose] public section
 
 set_option autoImplicit false
 

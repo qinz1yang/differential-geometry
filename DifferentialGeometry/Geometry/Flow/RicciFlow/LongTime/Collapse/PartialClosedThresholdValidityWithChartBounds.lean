@@ -1,12 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryStaticRegister
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterWithDetailedErrors
-import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
-import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalRankApplications
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterNbCw
-import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleApplications
-import DifferentialGeometry.Geometry.Collapse.UnitStaticRegister
-import DifferentialGeometry.Geometry.Collapse.ThresholdCapBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterNbCw
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ThresholdCapBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterNbCw
+
+@[expose] public section
 
 set_option autoImplicit false
 

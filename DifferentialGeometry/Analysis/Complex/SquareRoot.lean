@@ -1,11 +1,16 @@
-import Mathlib.Tactic.Linarith
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.MetricSpace.Holder
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Analysis.Complex.SqrtDeriv
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Topology.Algebra.Field
-import Mathlib.Topology.ExtendFrom
+module
+
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.MetricSpace.Holder
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Analysis.Complex.SqrtDeriv
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Topology.Algebra.Field
+public import Mathlib.Topology.ExtendFrom
+public import Mathlib.Topology.GDelta.MetrizableSpace
+
+@[expose] public section
 
 open Set Filter Metric
 open scoped Topology NNReal

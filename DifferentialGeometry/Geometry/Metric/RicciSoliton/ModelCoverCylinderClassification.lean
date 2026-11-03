@@ -1,9 +1,37 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderOrientation
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCylinderQuotient
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverRoundThreeCylinder
-import DifferentialGeometry.Geometry.DifferentialForm.Diffeomorph
-import DifferentialGeometry.Topology.Covering.QuotientDiffeomorph
-import DifferentialGeometry.Geometry.Metric.Quotient
+module
+
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderOrientation
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCylinderQuotient
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverRoundThreeCylinder
+public import DifferentialGeometry.Geometry.DifferentialForm.Diffeomorph
+public import DifferentialGeometry.Topology.Covering.QuotientDiffeomorph
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Group.Subgroup.Actions
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -59,7 +87,7 @@ variable {J : ModelWithCorners Real E G} [J.Boundaryless]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
   [IsManifold J ∞ N] [SigmaCompactSpace N] [T2Space N]
 
-private instance euclideanThreeFinrankFact :
+instance ModelCoverCylinderClassification.euclideanThreeFinrankFact :
     Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem solitonModelCovering_roundThreeCylinder_target_isometry_trichotomy

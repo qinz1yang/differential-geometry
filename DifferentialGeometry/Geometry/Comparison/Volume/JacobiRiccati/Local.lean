@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.JacobiRiccati.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.JacobiRiccati.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

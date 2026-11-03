@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+
+@[expose] public section
 
 /-! # Continuous circle loops in a simply connected target
 

@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Geometry.Bundle.SectionExtension
-import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerSard
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Geometry.Bundle.SectionExtension
+public import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerSard
+
+@[expose] public section
 
 set_option autoImplicit false
 

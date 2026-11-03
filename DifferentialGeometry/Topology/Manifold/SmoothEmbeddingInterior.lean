@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Embedding.Lift
-import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
+module
+
+public import DifferentialGeometry.Topology.Embedding.Lift
+public import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
+
+@[expose] public section
 
 set_option autoImplicit false
 

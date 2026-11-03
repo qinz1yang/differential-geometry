@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
-import DifferentialGeometry.Topology.Homotopy.LoopModel
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MixedCurvatureBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MixedCurvatureBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,7 +11,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardMixedBounds.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem original_regular_dense (S : PartialStandardSolution) :
     S.domain ⊆ closure (lifetimeInterval S.lifetime S.lifetime_pos).regular := by
@@ -23,11 +27,11 @@ private theorem original_regular_dense (S : PartialStandardSolution) :
 private theorem mixed_bound_of_curvature (S : PartialStandardSolution)
     (θ : ℝ) (hθ : 0 ≤ θ) (hθT : ENNReal.ofReal θ < S.lifetime)
     (N : ℕ) (K : ℝ) (A : ℕ → ℝ)
-    (hcurv : ∀ t ∈ Icc 0 θ, ∀ x : E3,
+    (hcurv : ∀ t ∈ Icc 0 θ, ∀ x : StandardMixedBounds.E3,
       Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K)
-    (hinit : ∀ k : ℕ, ∀ x : E3,
+    (hinit : ∀ k : ℕ, ∀ x : StandardMixedBounds.E3,
       Real.sqrt (nablaKRm04NormSqIntrinsic S.toSolutionOn k 0 x) ≤ A k) :
-    ∀ a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 θ, ∀ x : E3,
+    ∀ a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 θ, ∀ x : StandardMixedBounds.E3,
       Real.sqrt (normSq0S (S.metric t) x (4 + a)
         (iteratedCovariantTimeDerivWithin S.metric
           (fun r => nablaKRm04Field S.toSolutionOn r a x) S.domain b t)) ≤
@@ -48,7 +52,7 @@ private theorem mixed_bound_of_curvature (S : PartialStandardSolution)
 
 theorem PartialStandardSolution.curvature_mixed_bounds_closed (S : PartialStandardSolution)
     (θ : ℝ) (hθ : 0 ≤ θ) (hθT : ENNReal.ofReal θ < S.lifetime) (N : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 θ, ∀ x : E3,
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 θ, ∀ x : StandardMixedBounds.E3,
       Real.sqrt (normSq0S (S.metric t) x (4 + a)
         (iteratedCovariantTimeDerivWithin S.metric
           (fun r => nablaKRm04Field S.toSolutionOn r a x) S.domain b t)) ≤ C := by
@@ -61,7 +65,7 @@ theorem PartialStandardSolution.curvature_mixed_bounds_closed (S : PartialStanda
 theorem uniformStandardLifetime_mixed_bounds_closed
     (θ : ℝ) (hθ : 0 ≤ θ) (hθT : ENNReal.ofReal θ < uniformStandardLifetime) (N : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ S : StandardSolution,
-      ∀ a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 θ, ∀ x : E3,
+      ∀ a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 θ, ∀ x : StandardMixedBounds.E3,
         Real.sqrt (normSq0S (S.val.metric t) x (4 + a)
           (iteratedCovariantTimeDerivWithin S.val.metric
             (fun r => nablaKRm04Field S.val.toSolutionOn r a x) S.val.domain b t)) ≤ C := by

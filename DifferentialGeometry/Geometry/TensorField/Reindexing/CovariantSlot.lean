@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Analysis.Normed.Module.Multilinear.Curry
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
+
+@[expose] public section
 
 noncomputable section
 

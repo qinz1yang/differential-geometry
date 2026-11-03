@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-import DifferentialGeometry.Analysis.Integration.DistributionLocalization
+module
+
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
+public import DifferentialGeometry.Analysis.Integration.DistributionLocalization
+public import Mathlib.Order.CompletePartialOrder
+public import DifferentialGeometry.Analysis.Integration.Convolution.Estimates
+
+@[expose] public section
 
 noncomputable section
 

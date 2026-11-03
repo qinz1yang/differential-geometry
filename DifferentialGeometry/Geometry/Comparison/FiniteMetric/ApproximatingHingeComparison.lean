@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPointApproximants
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
-import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingLensBounds
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.FourPointApproximants
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingLensBounds
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
+
+@[expose] public section
 
 set_option autoImplicit false
 

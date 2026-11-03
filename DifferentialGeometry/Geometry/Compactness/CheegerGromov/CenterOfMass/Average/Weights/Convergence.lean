@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights.Basic
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Quotient
-import DifferentialGeometry.Analysis.Convex.Weights
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights.Basic
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Quotient
+public import DifferentialGeometry.Analysis.Convex.Weights
+
+@[expose] public section
 
 set_option autoImplicit false
 

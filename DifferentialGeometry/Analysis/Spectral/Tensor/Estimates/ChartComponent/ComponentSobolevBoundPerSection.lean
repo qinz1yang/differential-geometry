@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

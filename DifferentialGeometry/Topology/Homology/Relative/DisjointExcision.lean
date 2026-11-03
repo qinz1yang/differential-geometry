@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.Relative.Coproduct
-import DifferentialGeometry.Topology.Homology.Relative.Excision
-import DifferentialGeometry.Topology.OpenCover.Disjoint
+module
+
+public import DifferentialGeometry.Topology.Homology.Relative.Coproduct
+public import DifferentialGeometry.Topology.Homology.Relative.Excision
+public import DifferentialGeometry.Topology.OpenCover.Disjoint
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +14,7 @@ universe u
 variable (X : TopCat.{u}) {ι : Type u} (U : ι → Set X) (t : Set X)
   {k : Type u} [Ring k] (R : ModuleCat.{u} k)
 
-private def sigmaInclusion : TopCat.of (Σ i, U i) ⟶ X :=
+def sigmaInclusion : TopCat.of (Σ i, U i) ⟶ X :=
   TopCat.ofHom ⟨fun q => q.2.val, continuous_sigma_iff.mpr (fun _ => continuous_subtype_val)⟩
 
 def disjointRelativeChainMap :

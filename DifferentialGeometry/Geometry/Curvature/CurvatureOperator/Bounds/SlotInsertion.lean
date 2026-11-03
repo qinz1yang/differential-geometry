@@ -1,7 +1,11 @@
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
-import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
+module
+
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
+public import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (coframeS

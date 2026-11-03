@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homeomorph.ClosedPasting
-import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
-import DifferentialGeometry.Topology.PlanarJordan.CrosscutExtension
-import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.ClosedPasting
+public import DifferentialGeometry.Topology.PlanarJordan.CompactRegion
+public import DifferentialGeometry.Topology.PlanarJordan.CrosscutExtension
+
+@[expose] public section
 
 open Set Metric Schoenflies
 

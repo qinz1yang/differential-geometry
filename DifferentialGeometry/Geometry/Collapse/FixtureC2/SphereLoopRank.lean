@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopKleinerLott
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopNoEdge
-import DifferentialGeometry.Geometry.Collapse.MetricRank.ThinOnlyRank
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopKleinerLott
+public import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopNoEdge
+public import DifferentialGeometry.Geometry.Collapse.MetricRank.ThinOnlyRank
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

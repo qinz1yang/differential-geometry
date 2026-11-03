@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.Manifold.Attachment.RadialEmbedding
-import DifferentialGeometry.Topology.Manifold.ImmersionEqualDimension
-import DifferentialGeometry.Topology.Manifold.ImmersionLiftSource
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollarLocalDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapNeighborhoodSmooth
+module
+
+public import DifferentialGeometry.Topology.Manifold.Attachment.RadialEmbedding
+public import DifferentialGeometry.Topology.Manifold.ImmersionEqualDimension
+public import DifferentialGeometry.Topology.Manifold.ImmersionLiftSource
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollarLocalDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapNeighborhoodSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,12 +15,12 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev CappedCollarE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev CappedCollarE2 := EuclideanSpace ℝ (Fin 2)
-private abbrev CappedCollarS2 := Metric.sphere (0 : CappedCollarE3) 1
-private abbrev CappedCollarIR := (𝓡 2).prod (𝓡∂ 1)
-private abbrev CappedCollarIC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev CappedCollarIH := ModelProd CappedCollarE2 (EuclideanHalfSpace 1)
+abbrev CappedCollarE3 := EuclideanSpace ℝ (Fin 3)
+abbrev CappedCollarE2 := EuclideanSpace ℝ (Fin 2)
+abbrev CappedCollarS2 := Metric.sphere (0 : CappedCollarE3) 1
+abbrev CappedCollarIR := (𝓡 2).prod (𝓡∂ 1)
+abbrev CappedCollarIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev CappedCollarIH := ModelProd CappedCollarE2 (EuclideanHalfSpace 1)
 private local instance : Fact (Module.finrank ℝ CappedCollarE3 = 2 + 1) := ⟨by simp⟩
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]

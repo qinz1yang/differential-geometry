@@ -1,10 +1,13 @@
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
-import Mathlib.Analysis.Normed.Affine.AddTorsorBases
-import DifferentialGeometry.Topology.Diffeomorph.Convex
-import DifferentialGeometry.Topology.Planar.PolygonRounding
-import DifferentialGeometry.Analysis.Convex.SmoothMaxAffine
-import DifferentialGeometry.Geometry.Affine.AffineBasisEquiv
+module
+
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import DifferentialGeometry.Topology.Diffeomorph.Convex
+public import DifferentialGeometry.Topology.Planar.PolygonRounding
+public import DifferentialGeometry.Geometry.Affine.AffineBasisEquiv
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Homotopy.CoordinateSwap
-import DifferentialGeometry.Topology.Homotopy.CubicalBoundary
-import DifferentialGeometry.Topology.Simplex.CubicalBoundaryHomotopy
-import DifferentialGeometry.Topology.Simplex.TetrahedronOneSkeleton
-import DifferentialGeometry.Topology.Simplex.TriangleGenLoop
+module
+
+public import DifferentialGeometry.Topology.Homotopy.CoordinateSwap
+public import DifferentialGeometry.Topology.Homotopy.CubicalBoundary
+public import DifferentialGeometry.Topology.Simplex.CubicalBoundaryHomotopy
+public import DifferentialGeometry.Topology.Simplex.TetrahedronOneSkeleton
+public import DifferentialGeometry.Topology.Simplex.TriangleGenLoop
+
+@[expose] public section
 
 noncomputable section
 open Set ContinuousMap

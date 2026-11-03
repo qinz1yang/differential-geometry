@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneCharts
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeTraces
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingSurfaceLineChart
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneCharts
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingSurfaceLineChart
+
+@[expose] public section
 
 open Set Topology
 

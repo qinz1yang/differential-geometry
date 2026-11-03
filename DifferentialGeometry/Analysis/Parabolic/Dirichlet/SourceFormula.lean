@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 noncomputable section
 

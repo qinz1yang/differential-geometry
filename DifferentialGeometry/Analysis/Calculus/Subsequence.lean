@@ -1,6 +1,10 @@
-import Mathlib.Data.Set.Finite.Lattice
-import Mathlib.Data.Nat.Nth
-import Mathlib.Tactic.FinCases
+module
+
+public import Mathlib.Data.Set.Finite.Lattice
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEComplete
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRows
-import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeight
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRows
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeight
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRegisterBound
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
+
+@[expose] public section
 
 set_option autoImplicit false
 

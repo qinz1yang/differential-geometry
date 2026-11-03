@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Holder
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Module.Multilinear.Curry
-import DifferentialGeometry.Analysis.Calculus.HolderProduct
+module
+
+public import Mathlib.Topology.MetricSpace.Holder
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+public import DifferentialGeometry.Analysis.Calculus.HolderProduct
+
+@[expose] public section
 
 noncomputable section
 open Set

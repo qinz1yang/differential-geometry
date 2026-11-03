@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import DifferentialGeometry.Analysis.InnerProductSpace.BlockNormBounds
-import Mathlib.Tactic.Linter.Style
-import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockBounds
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Tactic.Linter.Style
+public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockBounds
+public import Mathlib.Analysis.InnerProductSpace.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-import DifferentialGeometry.Geometry.Metric.LengthPerturbation
-import DifferentialGeometry.Geometry.Metric.RestrictedCylinderAxis
-import DifferentialGeometry.Geometry.Metric.SharpPerturbation
+module
+
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+public import DifferentialGeometry.Geometry.Metric.LengthPerturbation
+public import DifferentialGeometry.Geometry.Metric.RestrictedCylinderAxis
+public import DifferentialGeometry.Geometry.Metric.SharpPerturbation
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff

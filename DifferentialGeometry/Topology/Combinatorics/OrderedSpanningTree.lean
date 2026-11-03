@@ -1,7 +1,11 @@
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Combinatorics.SimpleGraph.Walk.Traversal
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Set.Card
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Walk.Traversal
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Set.Card
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.WeightedDivergence
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.WeightedDivergence
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise_eq_inner0S
   tensorInnerPointwise_smul_left tensorInnerPointwise_smul_right)

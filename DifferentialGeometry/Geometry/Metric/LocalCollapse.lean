@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import DifferentialGeometry.Geometry.Metric.LocalRetraction
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import DifferentialGeometry.Geometry.Metric.LocalRetraction
+
+@[expose] public section
 
 noncomputable section
 

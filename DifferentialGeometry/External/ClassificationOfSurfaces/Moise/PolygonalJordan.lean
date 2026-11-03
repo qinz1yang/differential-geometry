@@ -3,13 +3,17 @@ Copyright (c) 2026 ClassificationOfSurfaces contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: ClassificationOfSurfaces contributors
 -/
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.PlaneComplex
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.Convex.Visible
-import Mathlib.Analysis.Normed.Affine.AddTorsorBases
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Topology.MetricSpace.Thickening
+module
+
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.PlaneComplex
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Topology.MetricSpace.Thickening
+
+@[expose] public section
 
 /-!
 # The Jordan curve theorem for polygons

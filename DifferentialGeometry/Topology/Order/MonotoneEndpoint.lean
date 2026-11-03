@@ -1,5 +1,9 @@
-import Mathlib.Topology.Order.DenselyOrdered
-import Mathlib.Topology.Order.OrderClosed
+module
+
+public import Mathlib.Topology.Order.DenselyOrdered
+public import Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 open Set
 

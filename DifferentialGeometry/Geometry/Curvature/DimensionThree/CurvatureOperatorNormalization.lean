@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
-import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
+public import DifferentialGeometry.Geometry.Curvature.QuadraticContraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

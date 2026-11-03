@@ -1,8 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmooth
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBoundsPointwiseProductBounds
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBoundsSummandContinuityIntegrability
-import DifferentialGeometry.Analysis.Integration.WeightedL2
-import DifferentialGeometry.Analysis.Integration.FiniteSum
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmooth
+public import DifferentialGeometry.Analysis.Integration.FiniteSum
+
+@[expose] public section
 
 noncomputable section
 

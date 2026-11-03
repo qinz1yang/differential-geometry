@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedCollapse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertion
-import DifferentialGeometry.Topology.MetricSpace.Variation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedCollapse
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,21 +14,21 @@ open DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow.Standar
 open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.Geometry.Neck.normalizedDatum
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
+abbrev QuotientCollapse.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev QuotientCollapse.S2 := Metric.sphere (0 : QuotientCollapse.E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev Retained (δ : ℝ) := S2 × Ico (0 : ℝ) δ⁻¹
-private abbrev Cap := {x : E3 // ‖x‖ ≤ transitionEnd}
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
-    ChartedSpace E3 (InsertionQuotient hB) :=
+abbrev QuotientCollapse.Retained (δ : ℝ) := QuotientCollapse.S2 × Ico (0 : ℝ) δ⁻¹
+private abbrev Cap := {x : QuotientCollapse.E3 // ‖x‖ ≤ transitionEnd}
+private local instance : Fact (Module.finrank ℝ QuotientCollapse.E3 = 2 + 1) := ⟨by simp⟩
+local instance QuotientCollapse.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
+    ChartedSpace QuotientCollapse.E3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
+local instance QuotientCollapse.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance quotientT2Space {B : ℝ} {hB : 0 < B} :
+local instance quotientT2Space {B : ℝ} {hB : 0 < B} :
     T2Space (InsertionQuotient hB) := radialCapAttachment_t2Space transitionEnd_pos hB
-private local instance quotientRegularSpace {B : ℝ} {hB : 0 < B} :
+local instance quotientRegularSpace {B : ℝ} {hB : 0 < B} :
     RegularSpace (InsertionQuotient hB) :=
   (radialCapAttachmentHomeomorph transitionEnd_pos hB).isEmbedding.isInducing.regularSpace
 
@@ -35,7 +38,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
 
-private local instance (d : normalizedDatum g x₀ δ k) : RegularSpace d.controlledImage :=
+local instance QuotientCollapse.instRegularSpaceSubtypeMemOpensControlledImage (d : normalizedDatum g x₀ δ k) : RegularSpace d.controlledImage :=
   d.controlledChart.symm.toHomeomorph.isEmbedding.isInducing.regularSpace
 
 theorem positiveSideInsertionMetric_eq_pullback_collapseMetric (d : normalizedDatum g x₀ δ k)
@@ -86,12 +89,12 @@ theorem positiveSideQuotientCollapseMap_controlledMap (d : normalizedDatum g x�
     (d.positiveSideCollapseMap_controlledMap hA hAB q)
 
 theorem positiveRetainedMap_mem_controlledImage (d : normalizedDatum g x₀ δ k)
-    (q : Retained δ) : d.positiveRetainedMap q ∈ d.controlledImage :=
+    (q : QuotientCollapse.Retained δ) : d.positiveRetainedMap q ∈ d.controlledImage :=
   d.controlledMap_mem_controlledImage
     ⟨(q.1, q.2.val), ⟨by linarith [inv_pos.mpr d.precision_pos, q.2.property.1], q.2.property.2⟩⟩
 
 theorem positiveSideQuotientCollapseMap_retained (d : normalizedDatum g x₀ δ k) {A : ℝ}
-    (hA : 0 < A) (hAB : 2 * A < δ⁻¹) (q : Retained δ) :
+    (hA : 0 < A) (hAB : 2 * A < δ⁻¹) (q : QuotientCollapse.Retained δ) :
     d.positiveSideQuotientCollapseMap hA hAB
       ⟨d.positiveRetainedMap q, d.positiveRetainedMap_mem_controlledImage q⟩ =
         adjunctionLower (i := radialCapBoundary transitionEnd_pos)
@@ -116,9 +119,9 @@ theorem positiveSideQuotientCollapseMap_collapsed (d : normalizedDatum g x₀ δ
   apply Subtype.ext
   exact d.positiveSideCollapseMap_collapsed hA hAB q hq
 
-private theorem collapseRadialPoint_mem_cap {A : ℝ} (hA : 0 < A)
-    (y : S2) (z : ℝ) (hz : z ∈ Icc (collapseTip A) 0) :
-    ‖collapseRadius A z • (y : E3)‖ ≤ transitionEnd := by
+theorem collapseRadialPoint_mem_cap {A : ℝ} (hA : 0 < A)
+    (y : QuotientCollapse.S2) (z : ℝ) (hz : z ∈ Icc (collapseTip A) 0) :
+    ‖collapseRadius A z • (y : QuotientCollapse.E3)‖ ≤ transitionEnd := by
   rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (collapseRadius_mapsTo hA hz).1,
     mem_sphere_zero_iff_norm.mp y.property, mul_one]
   exact (collapseRadius_mapsTo hA hz).2
@@ -130,7 +133,7 @@ theorem positiveSideQuotientCollapseMap_radial (d : normalizedDatum g x₀ δ k)
       ⟨d.controlledMap q, d.controlledMap_mem_controlledImage q⟩ =
         adjunctionCell (radialCapBoundary transitionEnd_pos)
           (retainedBoundary (inv_pos.mpr d.precision_pos))
-          ⟨collapseRadius A q.val.2 • (q.val.1 : E3), collapseRadialPoint_mem_cap hA _ _ hq⟩ := by
+          ⟨collapseRadius A q.val.2 • (q.val.1 : QuotientCollapse.E3), collapseRadialPoint_mem_cap hA _ _ hq⟩ := by
   apply (radialCapAttachmentDiffeomorph transitionEnd_pos (inv_pos.mpr d.precision_pos)).injective
   erw [positiveSideQuotientCollapseMap_realization]
   apply Subtype.ext
@@ -173,12 +176,12 @@ theorem isometry_positiveSideInsertion_realization (d : normalizedDatum g x₀ �
      letI := radialCapAttachmentChartedSpace transitionEnd_pos hB
      let s := d.positiveSideInsertionMetric hA hAB
      letI : RiemannianBundle (TangentSpace (𝓡 3) : InsertionQuotient hB → Type _) := ⟨s.toRiemannianMetric⟩
-     letI : IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : InsertionQuotient hB → Type _) :=
+     letI : IsContinuousRiemannianBundle QuotientCollapse.E3 (TangentSpace (𝓡 3) : InsertionQuotient hB → Type _) :=
        ⟨s.inner, s.contMDiff.continuous, fun _ _ _ => rfl⟩
      letI : PseudoEMetricSpace (InsertionQuotient hB) := .ofRiemannianMetric (𝓡 3) (InsertionQuotient hB)
      let h := d.positiveSideCollapseMetric hA hAB
      letI : RiemannianBundle (TangentSpace (𝓡 3) : insertionBall δ⁻¹ → Type _) := ⟨h.toRiemannianMetric⟩
-     letI : IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : insertionBall δ⁻¹ → Type _) :=
+     letI : IsContinuousRiemannianBundle QuotientCollapse.E3 (TangentSpace (𝓡 3) : insertionBall δ⁻¹ → Type _) :=
        ⟨h.inner, h.contMDiff.continuous, fun _ _ _ => rfl⟩
      letI : PseudoEMetricSpace (insertionBall δ⁻¹) := .ofRiemannianMetric (𝓡 3) (insertionBall δ⁻¹)
      @Isometry (InsertionQuotient hB) (insertionBall δ⁻¹) inferInstance inferInstance
@@ -200,7 +203,7 @@ theorem locallyLipschitz_positiveSideQuotientCollapseMap (d : normalizedDatum g 
      letI : PseudoEMetricSpace d.controlledImage := .ofRiemannianMetric I d.controlledImage
      let h := d.positiveSideInsertionMetric hA hAB
      letI : RiemannianBundle (TangentSpace (𝓡 3) : InsertionQuotient hB → Type _) := ⟨h.toRiemannianMetric⟩
-     letI : IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : InsertionQuotient hB → Type _) :=
+     letI : IsContinuousRiemannianBundle QuotientCollapse.E3 (TangentSpace (𝓡 3) : InsertionQuotient hB → Type _) :=
        ⟨h.inner, h.contMDiff.continuous, fun _ _ _ => rfl⟩
      letI : PseudoEMetricSpace (InsertionQuotient hB) := .ofRiemannianMetric (𝓡 3) (InsertionQuotient hB)
      LocallyLipschitz (d.positiveSideQuotientCollapseMap hA hAB)) :=
@@ -234,7 +237,7 @@ theorem positiveSideQuotientCollapseMap_eVariationOn_le (d : normalizedDatum g x
        @PseudoEMetricSpace.toWeakPseudoEMetricSpace d.controlledImage sourceMetric
      let h := d.positiveSideInsertionMetric hA hAB
      letI : RiemannianBundle (TangentSpace (𝓡 3) : InsertionQuotient hB → Type _) := ⟨h.toRiemannianMetric⟩
-     letI : IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : InsertionQuotient hB → Type _) :=
+     letI : IsContinuousRiemannianBundle QuotientCollapse.E3 (TangentSpace (𝓡 3) : InsertionQuotient hB → Type _) :=
        ⟨h.inner, h.contMDiff.continuous, fun _ _ _ => rfl⟩
      letI targetMetric : PseudoEMetricSpace (InsertionQuotient hB) :=
        .ofRiemannianMetric (𝓡 3) (InsertionQuotient hB)
@@ -246,12 +249,12 @@ theorem positiveSideQuotientCollapseMap_eVariationOn_le (d : normalizedDatum g x
   let v := d.positiveSideCollapseMetric hA hAB
   let mq : PseudoEMetricSpace (InsertionQuotient hB) := by
     letI : RiemannianBundle (TangentSpace (𝓡 3) : InsertionQuotient hB → Type _) := ⟨h.toRiemannianMetric⟩
-    letI : IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : InsertionQuotient hB → Type _) :=
+    letI : IsContinuousRiemannianBundle QuotientCollapse.E3 (TangentSpace (𝓡 3) : InsertionQuotient hB → Type _) :=
       ⟨h.inner, h.contMDiff.continuous, fun _ _ _ => rfl⟩
     exact .ofRiemannianMetric (𝓡 3) (InsertionQuotient hB)
   let mb : PseudoEMetricSpace (insertionBall δ⁻¹) := by
     letI : RiemannianBundle (TangentSpace (𝓡 3) : insertionBall δ⁻¹ → Type _) := ⟨v.toRiemannianMetric⟩
-    letI : IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : insertionBall δ⁻¹ → Type _) :=
+    letI : IsContinuousRiemannianBundle QuotientCollapse.E3 (TangentSpace (𝓡 3) : insertionBall δ⁻¹ → Type _) :=
       ⟨v.inner, v.contMDiff.continuous, fun _ _ _ => rfl⟩
     exact .ofRiemannianMetric (𝓡 3) (insertionBall δ⁻¹)
   have he := @eVariationOn_eq_of_pairwise_edist_eq

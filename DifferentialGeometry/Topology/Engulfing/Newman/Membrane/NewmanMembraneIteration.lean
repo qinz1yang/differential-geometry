@@ -1,11 +1,10 @@
-import DifferentialGeometry.Topology.Engulfing.MapEngulfingSequence
-import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanAssignedCharts
-import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanExpansion
-import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembranePreparation
-import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ColumnPreimage
-import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.WeakInsertion
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementSupport
-import DifferentialGeometry.Topology.Engulfing.Expansion
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanAssignedCharts
+public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembranePreparation
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementSupport
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

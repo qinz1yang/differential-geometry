@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Maps.CollisionPairs
-import DifferentialGeometry.Topology.Maps.FiniteFiberNeighborhoods
-import DifferentialGeometry.Topology.Maps.TwoMapLocalCoincidentGerms
+module
+
+public import DifferentialGeometry.Topology.Maps.CollisionPairs
+public import DifferentialGeometry.Topology.Maps.FiniteFiberNeighborhoods
+public import DifferentialGeometry.Topology.Maps.TwoMapLocalCoincidentGerms
+
+@[expose] public section
 
 set_option autoImplicit false
 

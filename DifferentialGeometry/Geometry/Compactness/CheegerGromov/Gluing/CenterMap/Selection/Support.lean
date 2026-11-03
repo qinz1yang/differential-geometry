@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.AtomWeights.Subsequence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Cover
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Transition.Pairwise
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.AtomWeights.Subsequence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Source.Cover
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Transition.Pairwise
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

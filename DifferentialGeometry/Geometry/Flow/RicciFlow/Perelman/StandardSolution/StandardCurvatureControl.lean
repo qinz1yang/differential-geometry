@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.CompleteScalarComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCurvatureControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureBounds
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.CompleteScalarComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCurvatureControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,13 +14,13 @@ open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff Topology ENNReal BigOperators
 namespace DifferentialGeometry.RicciFlow
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardCurvatureControl.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem closed_bound (S : PartialStandardSolution) (T : ℝ) (hT : 0 < T)
     (hTl : ENNReal.ofReal T < S.lifetime) (K : ℝ)
-    (hcontrol : T ≤ compactCurvatureControlTime (Module.finrank ℝ E3) K)
-    (hinit : ∀ x : E3, Real.sqrt (normSq0S (S.metric 0) x 4 (metricRm04 (S.metric 0) x)) ≤ K) :
-    ∀ t ∈ Icc 0 T, ∀ x : E3,
+    (hcontrol : T ≤ compactCurvatureControlTime (Module.finrank ℝ StandardCurvatureControl.E3) K)
+    (hinit : ∀ x : StandardCurvatureControl.E3, Real.sqrt (normSq0S (S.metric 0) x 4 (metricRm04 (S.metric 0) x)) ≤ K) :
+    ∀ t ∈ Icc 0 T, ∀ x : StandardCurvatureControl.E3,
       Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤
         Real.sqrt (2 * K ^ 2 + 1) := by
   let Q := S.toSolutionOn
@@ -28,12 +32,12 @@ private theorem closed_bound (S : PartialStandardSolution) (T : ℝ) (hT : 0 < T
       ⟨hp, (ENNReal.ofReal_le_ofReal ht.2).trans_lt hTl⟩
   have hgram := contMDiffOn_chartGramMatrix_of_contMDiffOn_cartesianMetric S.metric (Icc 0 T)
     (S.smooth.mono (prod_mono hslab subset_rfl))
-  have hsmall := compactCurvatureControlTime_reaction_bound (Module.finrank ℝ E3) K T hcontrol
+  have hsmall := compactCurvatureControlTime_reaction_bound (Module.finrank ℝ StandardCurvatureControl.E3) K T hcontrol
   let u := nablaKRm04NormSqIntrinsic Q 0
-  let c := rmTowerCost (Module.finrank ℝ E3) 0
+  let c := rmTowerCost (Module.finrank ℝ StandardCurvatureControl.E3) 0
   have hc : 0 ≤ c := rmTowerCost_nonneg _ _
   have hg := hgram
-  have hu : ContinuousOn (fun p : ℝ × E3 => u p.1 p.2) (Icc 0 T ×ˢ univ) := by
+  have hu : ContinuousOn (fun p : ℝ × StandardCurvatureControl.E3 => u p.1 p.2) (Icc 0 T ×ˢ univ) := by
     have hh := (covariantRiemannNormSq_contMDiffOn Q.base.metric (Icc 0 T)
       (uniqueDiffOn_Icc hT) hg 0).continuousOn
     apply hh.congr
@@ -42,11 +46,11 @@ private theorem closed_bound (S : PartialStandardSolution) (T : ℝ) (hT : 0 < T
     unfold nablaKRm04NormSqIntrinsic
     rw [nablaKRm_eq_iterCov]
     rfl
-  have htime (t : ℝ) (ht : t ∈ Icc 0 T) (hp : 0 < t) (x : E3) :
+  have htime (t : ℝ) (ht : t ∈ Icc 0 T) (hp : 0 < t) (x : StandardCurvatureControl.E3) :
       DifferentiableWithinAt ℝ (fun r => u r x) (Icc 0 T) t := by
     obtain ⟨d, hd, _⟩ := towerHeatBoundOn_of_solution Q Qsol 0 ⟨t, hreg t ht hp⟩ x
     exact (hd.mono hslab).differentiableWithinAt
-  have hheat (t : ℝ) (ht : t ∈ Icc 0 T) (hp : 0 < t) (x : E3) :
+  have hheat (t : ℝ) (ht : t ∈ Icc 0 T) (hp : 0 < t) (x : StandardCurvatureControl.E3) :
       parabolicOperatorWithDrift (flowG Q) T (fun _ _ => 0) u t x ≤ -2 * nablaKRm04NormSqIntrinsic Q 1 t x + c * (u t x + 1) ^ 2 := by
     obtain ⟨d, hd, hle⟩ := towerHeatBoundOn_of_solution Q Qsol 0 ⟨t, hreg t ht hp⟩ x
     have hderiv := (hd.mono hslab).derivWithin ((uniqueDiffOn_Icc hT) t ht)
@@ -71,7 +75,7 @@ private theorem closed_bound (S : PartialStandardSolution) (T : ℝ) (hT : 0 < T
     have hm := mul_le_mul_of_nonneg_left hroot (mul_nonneg hc hnonneg)
     nlinarith [mul_nonneg hc (show 0 ≤ u t x + 1 by linarith)]
   obtain ⟨B, hB, hRm⟩ := S.curvature_bound T hT.le hTl
-  have hz (t : ℝ) (ht : t ∈ Icc 0 T) (x : E3) : u t x ≤ B ^ 2 :=
+  have hz (t : ℝ) (ht : t ∈ Icc 0 T) (x : StandardCurvatureControl.E3) : u t x ≤ B ^ 2 :=
     (Real.sqrt_le_iff.mp (hRm t ht x)).2
   have hcomplete := S.complete 0 (hslab ⟨le_rfl, hT.le⟩)
   have hcut := nonempty_shi_barrier_cutoff_data_of_solution Q Qsol hT hslab
@@ -88,14 +92,14 @@ private theorem closed_bound (S : PartialStandardSolution) (T : ℝ) (hT : 0 < T
 theorem standard_uniform_initial_curvature_control :
     ∃ α : ℝ, 0 < α ∧ ∃ K : ℝ, 0 < K ∧ ∀ S : PartialStandardSolution,
       ∀ θ : ℝ, 0 ≤ θ → θ ≤ α → ENNReal.ofReal θ < S.lifetime →
-      ∀ t ∈ Icc 0 θ, ∀ x : E3,
+      ∀ t ∈ Icc 0 θ, ∀ x : StandardCurvatureControl.E3,
         Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K := by
   obtain ⟨A, hA, hAb⟩ := standard_initial_curvature_derivative_bounds
-  refine ⟨compactCurvatureControlTime (Module.finrank ℝ E3) (A 0),
+  refine ⟨compactCurvatureControlTime (Module.finrank ℝ StandardCurvatureControl.E3) (A 0),
     compactCurvatureControlTime_pos _ _, Real.sqrt (2 * (A 0) ^ 2 + 1),
     Real.sqrt_pos.mpr (by positivity), ?_⟩
   intro S θ hθ hθα hθl
-  have hinit (x : E3) : Real.sqrt (normSq0S (S.metric 0) x 4 (metricRm04 (S.metric 0) x)) ≤ A 0 :=
+  have hinit (x : StandardCurvatureControl.E3) : Real.sqrt (normSq0S (S.metric 0) x 4 (metricRm04 (S.metric 0) x)) ≤ A 0 :=
     hAb S 0 x
   by_cases hp : 0 < θ
   · exact closed_bound S θ hp hθl (A 0) hθα hinit

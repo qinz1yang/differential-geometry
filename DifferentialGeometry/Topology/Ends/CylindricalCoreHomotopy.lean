@@ -1,7 +1,11 @@
-import Mathlib.Topology.Homotopy.Equiv
-import Mathlib.Topology.Algebra.Ring.Basic
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Topology.Ends.CylindricalCore
+module
+
+public import Mathlib.Topology.Homotopy.Equiv
+public import Mathlib.Topology.Algebra.Ring.Basic
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Topology.Ends.CylindricalCore
+
+@[expose] public section
 
 noncomputable section
 

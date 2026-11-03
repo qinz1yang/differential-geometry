@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CollaredSheetAnnuli
-import DifferentialGeometry.Topology.PiecewiseLinear.CollaredSheetAnnuliRibbons
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredSheetAnnuli
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredSheetAnnuliRibbons
+
+@[expose] public section
 
 open Set
 

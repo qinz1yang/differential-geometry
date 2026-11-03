@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.BoundaryModification
-import DifferentialGeometry.Topology.Morse.HandleCollar
+module
+
+public import DifferentialGeometry.Topology.Morse.BoundaryModification
+public import DifferentialGeometry.Topology.Morse.HandleCollar
+
+@[expose] public section
 
 open scoped ContDiff Manifold Topology
 

@@ -1,10 +1,14 @@
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Data.Fin.SuccPred
-import Mathlib.Order.Fin.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Order.Monotone.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Fintype.Fin
+public import Mathlib.Data.Fin.SuccPred
+public import Mathlib.Order.Fin.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Order.Monotone.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 set_option autoImplicit false
 

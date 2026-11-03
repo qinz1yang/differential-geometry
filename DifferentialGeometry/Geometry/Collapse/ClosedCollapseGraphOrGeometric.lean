@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedStaticThresholdsOfRows
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedStaticThresholdsOfRows
+
+@[expose] public section
 
 set_option autoImplicit false
 

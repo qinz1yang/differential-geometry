@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointInterpolation
+module
+
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointInterpolation
+
+@[expose] public section
 
 noncomputable section
 open Bundle Filter Manifold Set

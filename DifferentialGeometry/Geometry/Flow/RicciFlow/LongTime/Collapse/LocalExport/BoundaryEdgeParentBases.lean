@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeChart
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBasesCore
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimChart
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreSourceDistance
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentBases
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySlimChart
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeChart
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBasesCore
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreSourceDistance
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentBases
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundarySlimChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

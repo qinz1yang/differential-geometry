@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kernel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapCeiling
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kernel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapCeiling
+
+@[expose] public section
 
 set_option autoImplicit false
 

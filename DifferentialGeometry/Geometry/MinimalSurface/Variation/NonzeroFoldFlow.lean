@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.MeanCurvatureReparametrization
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.TransverseSeamFlux
-import DifferentialGeometry.Topology.Diffeomorph.Flow
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.TransverseSeamFlux
+public import DifferentialGeometry.Topology.Diffeomorph.Flow
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

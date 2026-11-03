@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeRowThreshold
-import DifferentialGeometry.Geometry.Collapse.SmallEdgeRows
-import DifferentialGeometry.Geometry.Collapse.SmallZeroRows
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
+public import DifferentialGeometry.Topology.Manifold.SmallTransport
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

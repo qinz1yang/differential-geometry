@@ -1,8 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
-import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphReparametrization
-import DifferentialGeometry.Analysis.Calculus.Variation.ParametrizedFundamentalTheoremOfCalculus
-import DifferentialGeometry.Analysis.Elliptic.QuasilinearLinearization
-import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphDifference
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphReparametrization
+public import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphDifference
+
+@[expose] public section
 
 set_option autoImplicit false
 

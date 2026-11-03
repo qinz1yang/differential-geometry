@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeChartTests
-import DifferentialGeometry.Geometry.Fibration.OverlapBinding
-import DifferentialGeometry.Geometry.Fibration.SlimComparisonList
-import DifferentialGeometry.Geometry.Fibration.SlimZeroComparison
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeChartTests
+public import DifferentialGeometry.Geometry.Fibration.OverlapBinding
+public import DifferentialGeometry.Geometry.Fibration.SlimComparisonList
+public import DifferentialGeometry.Geometry.Fibration.SlimZeroComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

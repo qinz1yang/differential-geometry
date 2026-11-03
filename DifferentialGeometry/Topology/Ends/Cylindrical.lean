@@ -1,9 +1,13 @@
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Maps.Proper.Basic
-import Mathlib.SetTheory.Cardinal.NatCard
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Topology.Ends.Count
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Maps.Proper.Basic
+public import Mathlib.SetTheory.Cardinal.NatCard
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Topology.Ends.Count
+
+@[expose] public section
 
 noncomputable section
 

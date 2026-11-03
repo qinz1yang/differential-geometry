@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceIdentification
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalForm
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffForcing
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceIdentification
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalForm
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffForcing
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory Set
@@ -93,7 +97,7 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance CutoffScalarSource.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 omit [T2Space M] [CompactSpace M] in

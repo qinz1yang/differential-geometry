@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartDistanceDini
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformCollar
+module
+
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.ChartMetric
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.HopfRinow
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformCollar
+
+@[expose] public section
 
 set_option autoImplicit false
 

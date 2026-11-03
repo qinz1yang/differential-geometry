@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryMetricChart
-import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
-import DifferentialGeometry.Geometry.Metric.Construction.LocalExtension
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryMetricChart
+public import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
+public import DifferentialGeometry.Geometry.Metric.Construction.LocalExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

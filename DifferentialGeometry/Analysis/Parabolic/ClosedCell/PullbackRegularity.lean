@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.ClosedCell.LipschitzRegularity
-import DifferentialGeometry.Topology.Handle.ClosedCell.ChartNeighborhood
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.Regularity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.ClosedCell.LipschitzRegularity
+public import DifferentialGeometry.Topology.Handle.ClosedCell.ChartNeighborhood
+
+@[expose] public section
 
 noncomputable section
 
@@ -33,9 +36,9 @@ variable {m : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local notation "V" => EuclideanSpace ℝ (Fin (m + 1))
 local notation "W" => EuclideanSpace ℝ (Fin (Module.finrank ℝ V))
 
-private local instance : T2Space V := inferInstance
+local instance PullbackRegularity.instT2SpaceEuclideanSpaceRealFinHAddNatOfNat_differentialGeometry : T2Space V := inferInstance
 
-private local instance : MeasurableSpace W :=
+local instance PullbackRegularity.instMeasurableSpaceEuclideanSpaceRealFinFinrankHAddNatOfNat_differentialGeometry : MeasurableSpace W :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ V)) → ℝ)
 
 theorem contDiffOn_of_locallyLipschitzOn_pullback_metric_weak_equation

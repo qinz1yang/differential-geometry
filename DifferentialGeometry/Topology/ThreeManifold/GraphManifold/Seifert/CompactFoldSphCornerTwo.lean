@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCornerOne
-import DifferentialGeometry.Analysis.Calculus.PolarJacobian
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCornerOne
+
+@[expose] public section
 
 set_option autoImplicit false
 

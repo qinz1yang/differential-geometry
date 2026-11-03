@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBalls
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBalls
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalization
+
+@[expose] public section
 
 set_option autoImplicit false
 

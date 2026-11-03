@@ -1,6 +1,12 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.Topology.Attachment.Basic
-import Mathlib.Analysis.Convolution
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.Attachment.Basic
+public import Mathlib.Analysis.Convolution
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+
+@[expose] public section
 
 noncomputable section
 
@@ -147,10 +153,14 @@ def sigmaAdjunction (i j : V) (hij : i ≠ j) (l : A → X i) (r : A → X j) :
           | refl p => rfl
           | symm p q _ ih => exact ih.symm
           | trans p q r _ _ ih ih' => exact ih.trans ih'
-        | inr q => exact (Sum.inl_ne_inr (by simpa only [Sum.map_inl, Sum.map_inr] using hpq)).elim
+        | inr q =>
+          rw [Sum.map_inl, Sum.map_inr] at hpq
+          exact (Sum.inl_ne_inr hpq).elim
       | inr p =>
         cases q with
-        | inl q => exact (Sum.inr_ne_inl (by simpa only [Sum.map_inl, Sum.map_inr] using hpq)).elim
+        | inl q =>
+          rw [Sum.map_inl, Sum.map_inr] at hpq
+          exact (Sum.inr_ne_inl hpq).elim
         | inr q => exact congrArg (fun z => Quot.mk ρ (e.symm (Sum.inr z))) (Sum.inr.inj hpq)
     exact (by simpa only [e.symm_apply_apply] using hfiber (e x) (e y) h)
   have hGquotient : _root_.Topology.IsQuotientMap G :=
@@ -333,13 +343,13 @@ def sigmaQuotient (i : V) (r : X i → X i → Prop) :
           | symm p q _ ih => exact ih.symm
           | trans p q z _ _ ih ih' => exact ih.trans ih'
         | inr q =>
-          exact (Sum.inl_ne_inr
-            (by simpa only [Sum.map_inl, Sum.map_inr] using hpq)).elim
+          rw [Sum.map_inl, Sum.map_inr] at hpq
+          exact (Sum.inl_ne_inr hpq).elim
       | inr p =>
         cases q with
         | inl q =>
-          exact (Sum.inr_ne_inl
-            (by simpa only [Sum.map_inl, Sum.map_inr] using hpq)).elim
+          rw [Sum.map_inl, Sum.map_inr] at hpq
+          exact (Sum.inr_ne_inl hpq).elim
         | inr q =>
           exact congrArg (fun z => Quot.mk ρ (e.symm (Sum.inr z))) (Sum.inr.inj hpq)
     simpa only [e.symm_apply_apply] using hfiber (e x) (e y) h

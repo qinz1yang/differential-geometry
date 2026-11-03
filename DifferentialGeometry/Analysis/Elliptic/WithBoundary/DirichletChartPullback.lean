@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.H1Energy
-import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientContinuity
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletH1Compl
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.H1Energy
+public import DifferentialGeometry.Geometry.Operator.WithBoundary.GradientContinuity
+
+@[expose] public section
 
 noncomputable section
 
@@ -232,7 +236,7 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace EuN := borel _
 private local instance : BorelSpace EuN := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance DirichletChartPullback.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 def smoothScalarDirichletChartPullback

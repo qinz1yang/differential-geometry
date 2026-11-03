@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Smoothness
-import DifferentialGeometry.Analysis.Calculus.Implicit.SmoothBranch
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Smoothness
+public import DifferentialGeometry.Analysis.Calculus.Implicit.SmoothBranch
+
+@[expose] public section
 
 set_option autoImplicit false
 

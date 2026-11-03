@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Thurston.Transport
+module
+
+public import DifferentialGeometry.Geometry.Thurston.Transport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

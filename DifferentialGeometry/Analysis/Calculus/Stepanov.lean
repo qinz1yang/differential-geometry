@@ -2,8 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Tactic.Ext
+module
+
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Tactic.Ext
+
+@[expose] public section
 
 noncomputable section
 

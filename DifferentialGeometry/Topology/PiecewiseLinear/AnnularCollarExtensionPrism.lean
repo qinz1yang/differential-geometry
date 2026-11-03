@@ -1,7 +1,11 @@
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
+
+@[expose] public section
 
 open Set Topology
 

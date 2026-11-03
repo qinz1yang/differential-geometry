@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricLink
-import DifferentialGeometry.Topology.SimplicialComplex.VertexFunction
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricLink
+public import DifferentialGeometry.Topology.SimplicialComplex.VertexFunction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

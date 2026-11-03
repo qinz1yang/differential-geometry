@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Attachment.BoundaryGluing
-import DifferentialGeometry.Topology.Combinatorics.OrderedSpanningTree
+module
+
+public import DifferentialGeometry.Topology.Attachment.BoundaryGluing
+public import DifferentialGeometry.Topology.Combinatorics.OrderedSpanningTree
+
+@[expose] public section
 
 noncomputable section
 

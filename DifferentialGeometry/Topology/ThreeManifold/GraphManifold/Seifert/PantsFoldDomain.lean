@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.IdealTriangle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsGeometry
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.IdealTriangle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

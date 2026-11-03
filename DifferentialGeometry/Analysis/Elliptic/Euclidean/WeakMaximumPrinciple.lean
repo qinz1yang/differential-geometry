@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Composition
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.ExistenceTheory
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Composition
+
+@[expose] public section
 
 section
 

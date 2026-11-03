@@ -2,7 +2,11 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.Rigidity.Boundary
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Rigidity.Boundary
+
+@[expose] public section
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup
 open MeasureTheory

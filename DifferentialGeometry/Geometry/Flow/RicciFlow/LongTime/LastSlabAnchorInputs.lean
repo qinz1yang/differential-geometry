@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabAnchorInputs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabPickedBallWindowFromCanonicalControl
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabAnchorInputs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabPickedBallWindowFromCanonicalControl
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ProjectiveHeight
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ProjectiveHeight
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -67,7 +71,6 @@ def rp3SphereChart : BallChart 3 (𝓡 3) sphereW.Carrier :=
 
 theorem rp3SphereChart_apply (x : E3) :
     rp3SphereChart.chart x = cycleBallAmbient true ((2 / 3 : ℝ) • x) := by
-  change cycleBallAmbient true ((0 : E3) + (2 / 3 : ℝ) • x) = _
-  rw [zero_add]
+  rw [rp3SphereChart, BallChart.affine_apply, zero_add]
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

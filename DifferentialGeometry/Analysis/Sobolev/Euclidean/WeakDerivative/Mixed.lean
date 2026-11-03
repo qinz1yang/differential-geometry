@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeProduct
+
+@[expose] public section
 
 noncomputable section
 

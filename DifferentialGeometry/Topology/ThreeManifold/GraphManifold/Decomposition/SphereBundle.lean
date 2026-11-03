@@ -1,8 +1,13 @@
-import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransportApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedModel
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminalSplit
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransportApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedModel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminalSplit
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.DoubleCylinderClosing
+
+@[expose] public section
 
 set_option autoImplicit false
 

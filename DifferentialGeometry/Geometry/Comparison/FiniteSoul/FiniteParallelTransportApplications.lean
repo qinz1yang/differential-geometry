@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelTransport
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

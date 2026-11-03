@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Ring.Periodic
-import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
-import DifferentialGeometry.Topology.Manifold.Quotient
+module
+
+public import Mathlib.Algebra.Ring.Periodic
+public import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
+public import DifferentialGeometry.Topology.Manifold.Quotient
+
+@[expose] public section
 
 noncomputable section
 open Set Filter

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Ehresmann.LocalTriviality
-import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.LocalTriviality
+public import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
+
+@[expose] public section
 
 set_option autoImplicit false
 

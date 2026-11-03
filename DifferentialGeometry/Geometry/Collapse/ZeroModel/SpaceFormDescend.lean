@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+@[expose] public section
 
 set_option autoImplicit false
 

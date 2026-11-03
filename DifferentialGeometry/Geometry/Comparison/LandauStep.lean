@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Comparison.LandauGeodesic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
+public import DifferentialGeometry.Geometry.Comparison.LandauGeodesic
+
+@[expose] public section
 
 set_option autoImplicit false
 

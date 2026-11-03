@@ -1,8 +1,12 @@
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Order.Interval.Set.Infinite
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Topology.UnitInterval
-import DifferentialGeometry.Topology.Order.IntervalContinuation
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Order.Interval.Set.Infinite
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Topology.Order.IntervalContinuation
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric

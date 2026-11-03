@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.ODE.LinearIntegralEquation
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTraceContinuity
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.StrongBackwardIdentification
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.SmallTime
+module
+
+public import DifferentialGeometry.Analysis.ODE.LinearIntegralEquation
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTraceContinuity
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.StrongBackwardIdentification
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.SmallTime
+
+@[expose] public section
 
 noncomputable section
 
@@ -87,7 +91,7 @@ private theorem summable_homModeCoeff_succ (hT : 0 ≤ T)
     (fun i => mul_nonneg (tensorSobolevWeight_nonneg i _) (sq_nonneg _))
     (weighted_homModeCoeff_succ_le hT u₀) (u₀.weighted_summable.mul_left (T + 1 / 2))
 
-private def homogeneousInitial (u₀ : TensorHs g r s (a + 1)) :
+def homogeneousInitial (u₀ : TensorHs g r s (a + 1)) :
     TensorHs g r s ((a - 1) + 2) :=
   tensorHsInclusion (g := g) (r := r) (s := s) (by linarith) u₀
 
@@ -318,7 +322,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
-private theorem heatEvolution_link (hT : 0 ≤ T)
+theorem heatEvolution_link (hT : 0 ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
     (u₀ : TensorHs g r s (a + 1)) :
     ∀ᵐ t ∂timeMeasure T, tensorHsInclusion (g := g) (r := r) (s := s)

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.FiniteConcatenation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.MarkedContinuation
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.FiniteConcatenation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.MarkedContinuation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

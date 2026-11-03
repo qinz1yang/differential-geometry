@@ -1,5 +1,35 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedMinimizingLift
-import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Germ
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedMinimizingLift
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Germ
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Separation.CompletelyRegular
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -104,9 +134,9 @@ theorem intrinsicMinimizingGeodesic_buffered_isGeodesicAt
   exact intrinsicGeodesic_inverse_isGeodesicAt h g hNorm j hmetric (j q) w
     (heq ▸ j.map_source hxs)
 
-private instance realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+instance BufferedGeodesicEquation.realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private instance realRiemannianContinuous :
+instance BufferedGeodesicEquation.realRiemannianContinuous :
     IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
   isMetricNorm_euclideanMetric.isContinuousRiemannianBundle
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteShortening
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteShortening
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-private local instance completeUnitArmC1 : IsManifold I 1 N :=
+local instance completeUnitArmC1 : IsManifold I 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

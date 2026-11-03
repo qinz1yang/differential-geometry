@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageMeanShared
-import DifferentialGeometry.Geometry.Metric.CloudManifold
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageMeanShared
+public import DifferentialGeometry.Geometry.Metric.CloudManifold
+import all Mathlib.Geometry.Manifold.Submersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

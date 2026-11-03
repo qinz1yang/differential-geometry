@@ -1,10 +1,11 @@
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-import DifferentialGeometry.Geometry.Metric.CompactConvexSourceLipschitz
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
+public import DifferentialGeometry.Geometry.Metric.CompactConvexSourceLipschitz
+
+@[expose] public section
 
 noncomputable section
 

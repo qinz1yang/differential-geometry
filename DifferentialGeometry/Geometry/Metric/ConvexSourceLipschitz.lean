@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.AffineMap
-import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.AffineMap
+public import DifferentialGeometry.Geometry.Metric.CurveSpeedCalculus
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+
+@[expose] public section
 
 noncomputable section
 

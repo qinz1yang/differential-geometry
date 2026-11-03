@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Spectrum
-import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.Defs
+module
+
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

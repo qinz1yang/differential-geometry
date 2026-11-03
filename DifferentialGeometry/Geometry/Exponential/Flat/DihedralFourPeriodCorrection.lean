@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Ring.Int.Parity
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.LinearAlgebra.Trace
+module
+
+public import Mathlib.Algebra.Ring.Int.Parity
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Trace
+
+@[expose] public section
 
 set_option autoImplicit false
 

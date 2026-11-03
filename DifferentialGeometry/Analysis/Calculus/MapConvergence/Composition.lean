@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Analysis.Calculus.Inverse.RingBounds
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Pi
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Analysis.Calculus.Inverse.RingBounds
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Pi
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

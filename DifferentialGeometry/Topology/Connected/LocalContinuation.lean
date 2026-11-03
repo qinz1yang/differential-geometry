@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Order.Monotone
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Order.Monotone
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 open Set
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixSlots
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixEventTime
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixSlots
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixEventTime
+
+@[expose] public section
 
 set_option autoImplicit false
 

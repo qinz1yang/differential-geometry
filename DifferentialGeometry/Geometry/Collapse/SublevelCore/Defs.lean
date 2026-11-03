@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+
+@[expose] public section
 
 set_option autoImplicit false
 

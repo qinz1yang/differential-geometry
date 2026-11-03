@@ -1,48 +1,52 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.MemW1pResidual
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.BilinearBoundChartInvGramPartialCoeff
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.InteriorRegularity.NirenbergH2
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.InteriorRegularity.TensorAllOrdersRegularity
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.BracketDivergenceForm
-import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
-import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormIdentity
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.LieDerivative.Pairing
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.MildSolutionExistence
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.Forcing
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.LocallyLipschitzTruncation
-import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.OrderDropping
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.HebeyToHilbertSobolev
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ManifoldC0
-import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.Basic
-import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.TensorRS
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChartParallelTransportOpNorm.ChristoffelCkBound
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.Hilbert.L2BanachIsomorphism
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.DifferentialOperatorProportionalBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.HomFieldActionJets
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.SingleSlotFiberNorm
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component.QuantitativeH2Estimate
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.CarrierBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Sobolev.EnergyBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Energy.UniformBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.NumeratorBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Lp.UniformBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.PartitionOfUnityNormComparison
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Equivalence.SecondOrderSpectralIterate
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.SmoothTensor
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.TensorIdentification
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.SlotZeroFrameTrace
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Estimates.RankRaisingBilinearGrid
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.BracketContraction
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.ContractionTerms
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.CurvatureTracePairing
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.RemainderDivergenceForm
-import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceIntertwining
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
-import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.ProductTwoTerm
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.TensorRS
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SharpC0JetSum
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
+public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.ProductTwoTerm
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Field.Basic
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Star
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.IntervalCases
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Elliptic
@@ -136,6 +140,207 @@ theorem integral_mul_le_Lp_mul_Lq_of_nonneg
     ← ENNReal.ofReal_mul (by positivity)] at hHolder
   have hrhs_nn : 0 ≤ (∫ x, φ x ^ p ∂μ) ^ (1 / p) * (∫ x, ψ x ^ q ∂μ) ^ (1 / q) := by positivity
   exact (ENNReal.ofReal_le_ofReal_iff hrhs_nn).mp hHolder
+
+private theorem integral_diagonalProductGrid_cell_le
+    {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    (Sj Tj : ℕ → X → ℝ) (NS NT CSf CTf : ℕ → ℝ)
+    (k : ℕ) (ΛS ΛT Cbig : ℝ)
+    (hNS_nn : ∀ a, 0 ≤ NS a) (hNT_nn : ∀ b, 0 ≤ NT b)
+    (hΛS : 0 ≤ ΛS) (hΛT : 0 ≤ ΛT)
+    (hCSf_nn : ∀ m, 0 ≤ CSf m) (hCTf_nn : ∀ m, 0 ≤ CTf m)
+    (hCbig1 : 1 ≤ Cbig)
+    (hCSCT_le : ∀ m, m ≤ k → CSf m * CTf m ≤ Cbig)
+    (hSnorm : ∀ a, ∫ x, Sj a x ∂μ = NS a ^ 2)
+    (hTnorm : ∀ b, ∫ x, Tj b x ∂μ = NT b ^ 2)
+    (hSj_nn : ∀ a x, 0 ≤ Sj a x) (hTj_nn : ∀ b x, 0 ≤ Tj b x)
+    (hSj_int : ∀ a, Integrable (Sj a) μ) (hTj_int : ∀ b, Integrable (Tj b) μ)
+    (hSsup0 : ∀ x, Sj 0 x ≤ ΛS ^ 2) (hTsup0 : ∀ x, Tj 0 x ≤ ΛT ^ 2)
+    (holder : ∀ (i l : ℕ) (p q : ℝ), p.HolderConjugate q →
+      ∫ x, Sj i x * Tj l x ∂μ ≤
+        (∫ x, Sj i x ^ p ∂μ) ^ (1 / p) * (∫ x, Tj l x ^ q ∂μ) ^ (1 / q))
+    (hSgn : ∀ m, 1 ≤ m → ∀ i, 0 < i → i < m →
+      (∫ x, Sj i x ^ ((m : ℝ) / i) ∂μ) ^ ((i : ℝ) / m) ≤
+        CSf m * ΛS ^ (2 * (1 - (i : ℝ) / m)) * NS m ^ (2 * (i : ℝ) / m))
+    (hTgn : ∀ m, 1 ≤ m → ∀ l, 0 < l → l < m →
+      (∫ x, Tj l x ^ ((m : ℝ) / l) ∂μ) ^ ((l : ℝ) / m) ≤
+        CTf m * ΛT ^ (2 * (1 - (l : ℝ) / m)) * NT m ^ (2 * (l : ℝ) / m)) :
+    ∀ i, i ≤ k → ∀ l, i + l ≤ k →
+      ∫ x, Sj i x * Tj l x ∂μ ≤ Cbig *
+        (ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1), NS a ^ 2
+          + ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1), NT b ^ 2) := by
+  have hCbig_nn : 0 ≤ Cbig := le_trans zero_le_one hCbig1
+  have hAS_nn : 0 ≤ ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1), NS a ^ 2 :=
+    mul_nonneg (sq_nonneg _) (Finset.sum_nonneg (fun _ _ => sq_nonneg _))
+  have hAT_nn : 0 ≤ ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1), NT b ^ 2 :=
+    mul_nonneg (sq_nonneg _) (Finset.sum_nonneg (fun _ _ => sq_nonneg _))
+  intro i hik l hilk
+  have hSi_in : NS i ^ 2 ≤
+      ∑ a ∈ Finset.range (k + 1),
+        NS a ^ 2 :=
+    Finset.single_le_sum
+      (f := fun a => NS a ^ 2)
+      (fun a _ => sq_nonneg _) (Finset.mem_range.mpr (Nat.lt_succ_of_le hik))
+  have hTl_in : NT l ^ 2 ≤
+      ∑ b ∈ Finset.range (k + 1),
+        NT b ^ 2 :=
+    Finset.single_le_sum
+      (f := fun b => NT b ^ 2)
+      (fun b _ => sq_nonneg _) (Finset.mem_range.mpr (Nat.lt_succ_of_le (by omega)))
+  rcases Nat.eq_zero_or_pos i with hi0 | hipos
+  · subst hi0
+    have hbound : ∫ x, Sj 0 x * Tj l x ∂μ ≤ ΛS ^ 2 * ∫ x, Tj l x ∂μ := by
+      rw [← integral_const_mul]
+      refine integral_mono_of_nonneg (Eventually.of_forall (fun x => ?_)) ?_
+        (Eventually.of_forall (fun x => ?_))
+      · exact mul_nonneg (hSj_nn 0 x) (hTj_nn l x)
+      · exact (hTj_int l).const_mul _
+      · exact mul_le_mul_of_nonneg_right (hSsup0 x) (hTj_nn l x)
+    rw [hTnorm l] at hbound
+    calc ∫ x, Sj 0 x * Tj l x ∂μ
+        ≤ ΛS ^ 2 * NT l ^ 2 := hbound
+      _ ≤ Cbig * (ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1),
+            NT b ^ 2) := by
+            rw [← mul_assoc, mul_comm (Cbig) (ΛS ^ 2), mul_assoc]
+            exact mul_le_mul_of_nonneg_left
+              (le_trans hTl_in (le_mul_of_one_le_left (Finset.sum_nonneg
+                (fun b _ => sq_nonneg _)) hCbig1)) (sq_nonneg _)
+      _ ≤ Cbig * ((ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1),
+            NS a ^ 2)
+          + (ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1),
+            NT b ^ 2)) := by
+            apply mul_le_mul_of_nonneg_left _ hCbig_nn
+            exact le_add_of_nonneg_left hAS_nn
+  · rcases Nat.eq_zero_or_pos l with hl0 | hlpos
+    · subst hl0
+      have hbound : ∫ x, Sj i x * Tj 0 x ∂μ ≤ ΛT ^ 2 * ∫ x, Sj i x ∂μ := by
+        rw [← integral_const_mul]
+        refine integral_mono_of_nonneg (Eventually.of_forall (fun x => ?_)) ?_
+          (Eventually.of_forall (fun x => ?_))
+        · exact mul_nonneg (hSj_nn i x) (hTj_nn 0 x)
+        · exact (hSj_int i).const_mul _
+        · calc Sj i x * Tj 0 x
+              ≤ Sj i x * ΛT ^ 2 := mul_le_mul_of_nonneg_left (hTsup0 x) (hSj_nn i x)
+            _ = ΛT ^ 2 * Sj i x := mul_comm _ _
+      rw [hSnorm i] at hbound
+      calc ∫ x, Sj i x * Tj 0 x ∂μ
+          ≤ ΛT ^ 2 * NS i ^ 2 := hbound
+        _ ≤ Cbig * (ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1),
+              NS a ^ 2) := by
+              rw [← mul_assoc, mul_comm (Cbig) (ΛT ^ 2), mul_assoc]
+              exact mul_le_mul_of_nonneg_left
+                (le_trans hSi_in (le_mul_of_one_le_left (Finset.sum_nonneg
+                  (fun a _ => sq_nonneg _)) hCbig1)) (sq_nonneg _)
+        _ ≤ Cbig * ((ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1),
+              NS a ^ 2)
+            + (ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1),
+              NT b ^ 2)) := by
+              apply mul_le_mul_of_nonneg_left _ hCbig_nn
+              exact le_add_of_nonneg_right hAT_nn
+    · set m : ℕ := i + l with hm
+      have hmk : m ≤ k := by rw [hm]; exact hilk
+      have hm1 : 1 ≤ m := by omega
+      have hmi : i < m := by omega
+      have hml : l < m := by omega
+      have hm_posR : 0 < (m : ℝ) := by positivity
+      set wi : ℝ := (i : ℝ) / m with hwi
+      set wl : ℝ := (l : ℝ) / m with hwl
+      have hwi_nn : 0 ≤ wi := by rw [hwi]; positivity
+      have hwl_nn : 0 ≤ wl := by rw [hwl]; positivity
+      have hwsum : wi + wl = 1 := by
+        rw [hwi, hwl, ← add_div, show (i : ℝ) + l = (m : ℝ) by rw [hm, Nat.cast_add]]
+        exact div_self (ne_of_gt hm_posR)
+      have hi_posR : 0 < (i : ℝ) := by exact_mod_cast hipos
+      have hl_posR : 0 < (l : ℝ) := by exact_mod_cast hlpos
+      set p : ℝ := (m : ℝ) / i with hp
+      set q : ℝ := (m : ℝ) / l with hq
+      have hp_one : 1 < p := by rw [hp, lt_div_iff₀ hi_posR, one_mul]; exact_mod_cast hmi
+      have hpq : p.HolderConjugate q := by
+        rw [Real.holderConjugate_iff]
+        refine ⟨hp_one, ?_⟩
+        rw [hp, hq, inv_div, inv_div, ← add_div,
+          show (i : ℝ) + l = (m : ℝ) by rw [hm, Nat.cast_add]]
+        exact div_self (ne_of_gt hm_posR)
+      have hHolder := holder i l p q hpq
+      have h1p : (1 : ℝ) / p = wi := by rw [hp, one_div_div, hwi]
+      have h1q : (1 : ℝ) / q = wl := by rw [hq, one_div_div, hwl]
+      rw [h1p, h1q] at hHolder
+      have hSe := hSgn m hm1 i hipos hmi
+      have hTe := hTgn m hm1 l hlpos hml
+      rw [mul_div_assoc 2 (i : ℝ) m, ← hwi] at hSe
+      rw [mul_div_assoc 2 (l : ℝ) m, ← hwl] at hTe
+      set Iφp : ℝ := ∫ x, Sj i x ^ p ∂μ with hIφp
+      set Iψq : ℝ := ∫ x, Tj l x ^ q ∂μ with hIψq
+      have hIφp_nn : 0 ≤ Iφp := by
+        rw [hIφp]; exact integral_nonneg (fun x => Real.rpow_nonneg (hSj_nn i x) _)
+      have hIψq_nn : 0 ≤ Iψq := by
+        rw [hIψq]; exact integral_nonneg (fun x => Real.rpow_nonneg (hTj_nn l x) _)
+      have hys := DifferentialGeometry.Analysis.Sobolev.Tensor.young_inequality_two_term wi wl (CSf m) (CTf m) ΛS ΛT
+        (NS m) (NT m) Iφp Iψq hwi_nn hwl_nn hwsum (hCSf_nn m) (hCTf_nn m) hΛS hΛT
+        (hNS_nn m) (hNT_nn m) hIφp_nn hIψq_nn hSe hTe
+      have hNS_sum : NS m ^ 2 ≤
+          ∑ a ∈ Finset.range (k + 1),
+            NS a ^ 2 :=
+        Finset.single_le_sum
+          (f := fun a => NS a ^ 2)
+          (fun a _ => sq_nonneg _) (Finset.mem_range.mpr (Nat.lt_succ_of_le hmk))
+      have hNT_sum : NT m ^ 2 ≤
+          ∑ b ∈ Finset.range (k + 1),
+            NT b ^ 2 :=
+        Finset.single_le_sum
+          (f := fun b => NT b ^ 2)
+          (fun b _ => sq_nonneg _) (Finset.mem_range.mpr (Nat.lt_succ_of_le hmk))
+      have hwi_le1 : wi ≤ 1 := by
+        rw [← hwsum]
+        exact le_add_of_nonneg_right hwl_nn
+      have hwl_le1 : wl ≤ 1 := by
+        rw [← hwsum]
+        exact le_add_of_nonneg_left hwi_nn
+      calc ∫ x, Sj i x * Tj l x ∂μ
+          ≤ Iφp ^ wi * Iψq ^ wl := hHolder
+        _ ≤ CSf m * CTf m * (wi * (ΛT ^ 2 *
+              NS m ^ 2)
+            + wl * (ΛS ^ 2 *
+              NT m ^ 2)) := hys
+        _ ≤ Cbig * ((ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1),
+              NS a ^ 2)
+            + (ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1),
+              NT b ^ 2)) := by
+            refine le_trans (mul_le_mul_of_nonneg_right (hCSCT_le m hmk) ?_) ?_
+            · have : 0 ≤ wi * (ΛT ^ 2 *
+                  NS m ^ 2)
+                + wl * (ΛS ^ 2 *
+                  NT m ^ 2) := by positivity
+              exact this
+            · refine mul_le_mul_of_nonneg_left ?_ hCbig_nn
+              have harm1 : wi * (ΛT ^ 2 *
+                  NS m ^ 2) ≤
+                  ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1),
+                    NS a ^ 2 := by
+                calc wi * (ΛT ^ 2 *
+                      NS m ^ 2)
+                    ≤ 1 * (ΛT ^ 2 *
+                      NS m ^ 2) :=
+                      mul_le_mul_of_nonneg_right hwi_le1 (mul_nonneg (sq_nonneg _) (sq_nonneg _))
+                  _ = ΛT ^ 2 *
+                      NS m ^ 2 := one_mul _
+                  _ ≤ ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1),
+                        NS a ^ 2 :=
+                      mul_le_mul_of_nonneg_left hNS_sum (sq_nonneg _)
+              have harm2 : wl * (ΛS ^ 2 *
+                  NT m ^ 2) ≤
+                  ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1),
+                    NT b ^ 2 := by
+                calc wl * (ΛS ^ 2 *
+                      NT m ^ 2)
+                    ≤ 1 * (ΛS ^ 2 *
+                      NT m ^ 2) :=
+                      mul_le_mul_of_nonneg_right hwl_le1 (mul_nonneg (sq_nonneg _) (sq_nonneg _))
+                  _ = ΛS ^ 2 *
+                      NT m ^ 2 := one_mul _
+                  _ ≤ ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1),
+                        NT b ^ 2 :=
+                      mul_le_mul_of_nonneg_left hNT_sum (sq_nonneg _)
+              exact add_le_add harm1 harm2
 
 open DifferentialGeometry.Analysis.Sobolev.Tensor in
 theorem integral_iteratedCovGrad_fiberNormSq_prod_le
@@ -246,209 +451,49 @@ theorem integral_iteratedCovGrad_fiberNormSq_prod_le
     intro x; rw [hTj]; dsimp only
     rw [iteratedCovGrad_zero (I := I) g 0 s₂ T]
     exact hTsup x
+  let NS : ℕ → ℝ := fun a => ‖iteratedCovGrad (I := I) g r s₁ a S‖
+  let NT : ℕ → ℝ := fun b => ‖iteratedCovGrad (I := I) g 0 s₂ b T‖
   have hAS_nn : 0 ≤ ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1),
-      ‖iteratedCovGrad (I := I) g r s₁ a S‖ ^ 2 :=
+      NS a ^ 2 :=
     mul_nonneg (sq_nonneg _) (Finset.sum_nonneg (fun _ _ => sq_nonneg _))
   have hAT_nn : 0 ≤ ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1),
-      ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2 :=
+      NT b ^ 2 :=
     mul_nonneg (sq_nonneg _) (Finset.sum_nonneg (fun _ _ => sq_nonneg _))
-  have hcell : ∀ i, i ≤ k → ∀ l, i + l ≤ k →
-      ∫ x, Sj i x * Tj l x ∂μ ≤ Cbig *
-        ((ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1),
-            ‖iteratedCovGrad (I := I) g r s₁ a S‖ ^ 2)
-          + (ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1),
-            ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2)) := by
-    intro i hik l hilk
-    have hSi_in : ‖iteratedCovGrad (I := I) g r s₁ i S‖ ^ 2 ≤
-        ∑ a ∈ Finset.range (k + 1),
-          ‖iteratedCovGrad (I := I) g r s₁ a S‖ ^ 2 :=
-      Finset.single_le_sum
-        (f := fun a => ‖iteratedCovGrad (I := I) g r s₁ a S‖ ^ 2)
-        (fun a _ => sq_nonneg _) (Finset.mem_range.mpr (Nat.lt_succ_of_le hik))
-    have hTl_in : ‖iteratedCovGrad (I := I) g 0 s₂ l T‖ ^ 2 ≤
-        ∑ b ∈ Finset.range (k + 1),
-          ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2 :=
-      Finset.single_le_sum
-        (f := fun b => ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2)
-        (fun b _ => sq_nonneg _) (Finset.mem_range.mpr (Nat.lt_succ_of_le (by omega)))
-    rcases Nat.eq_zero_or_pos i with hi0 | hipos
-    · subst hi0
-      have hbound : ∫ x, Sj 0 x * Tj l x ∂μ ≤ ΛS ^ 2 * ∫ x, Tj l x ∂μ := by
-        rw [← integral_const_mul]
-        refine integral_mono_of_nonneg (Eventually.of_forall (fun x => ?_)) ?_
-          (Eventually.of_forall (fun x => ?_))
-        · exact mul_nonneg (hSj_nn 0 x) (hTj_nn l x)
-        · exact (hTj_int l).const_mul _
-        · exact mul_le_mul_of_nonneg_right (hSsup0 x) (hTj_nn l x)
-      rw [hTnorm l] at hbound
-      calc ∫ x, Sj 0 x * Tj l x ∂μ
-          ≤ ΛS ^ 2 * ‖iteratedCovGrad (I := I) g 0 s₂ l T‖ ^ 2 := hbound
-        _ ≤ Cbig * (ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1),
-              ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2) := by
-              rw [← mul_assoc, mul_comm (Cbig) (ΛS ^ 2), mul_assoc]
-              exact mul_le_mul_of_nonneg_left
-                (le_trans hTl_in (le_mul_of_one_le_left (Finset.sum_nonneg
-                  (fun b _ => sq_nonneg _)) hCbig1)) (sq_nonneg _)
-        _ ≤ Cbig * ((ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1),
-              ‖iteratedCovGrad (I := I) g r s₁ a S‖ ^ 2)
-            + (ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1),
-              ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2)) := by
-              apply mul_le_mul_of_nonneg_left _ hCbig_nn
-              exact le_add_of_nonneg_left hAS_nn
-    · rcases Nat.eq_zero_or_pos l with hl0 | hlpos
-      · subst hl0
-        have hbound : ∫ x, Sj i x * Tj 0 x ∂μ ≤ ΛT ^ 2 * ∫ x, Sj i x ∂μ := by
-          rw [← integral_const_mul]
-          refine integral_mono_of_nonneg (Eventually.of_forall (fun x => ?_)) ?_
-            (Eventually.of_forall (fun x => ?_))
-          · exact mul_nonneg (hSj_nn i x) (hTj_nn 0 x)
-          · exact (hSj_int i).const_mul _
-          · calc Sj i x * Tj 0 x
-                ≤ Sj i x * ΛT ^ 2 := mul_le_mul_of_nonneg_left (hTsup0 x) (hSj_nn i x)
-              _ = ΛT ^ 2 * Sj i x := mul_comm _ _
-        rw [hSnorm i] at hbound
-        calc ∫ x, Sj i x * Tj 0 x ∂μ
-            ≤ ΛT ^ 2 * ‖iteratedCovGrad (I := I) g r s₁ i S‖ ^ 2 := hbound
-          _ ≤ Cbig * (ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1),
-                ‖iteratedCovGrad (I := I) g r s₁ a S‖ ^ 2) := by
-                rw [← mul_assoc, mul_comm (Cbig) (ΛT ^ 2), mul_assoc]
-                exact mul_le_mul_of_nonneg_left
-                  (le_trans hSi_in (le_mul_of_one_le_left (Finset.sum_nonneg
-                    (fun a _ => sq_nonneg _)) hCbig1)) (sq_nonneg _)
-          _ ≤ Cbig * ((ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1),
-                ‖iteratedCovGrad (I := I) g r s₁ a S‖ ^ 2)
-              + (ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1),
-                ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2)) := by
-                apply mul_le_mul_of_nonneg_left _ hCbig_nn
-                exact le_add_of_nonneg_right hAT_nn
-      · set m : ℕ := i + l with hm
-        have hmk : m ≤ k := by rw [hm]; exact hilk
-        have hm1 : 1 ≤ m := by omega
-        have hmi : i < m := by omega
-        have hml : l < m := by omega
-        have hm_posR : 0 < (m : ℝ) := by positivity
-        set wi : ℝ := (i : ℝ) / m with hwi
-        set wl : ℝ := (l : ℝ) / m with hwl
-        have hwi_nn : 0 ≤ wi := by rw [hwi]; positivity
-        have hwl_nn : 0 ≤ wl := by rw [hwl]; positivity
-        have hwsum : wi + wl = 1 := by
-          rw [hwi, hwl, ← add_div, show (i : ℝ) + l = (m : ℝ) by rw [hm, Nat.cast_add]]
-          exact div_self (ne_of_gt hm_posR)
-        have hi_posR : 0 < (i : ℝ) := by exact_mod_cast hipos
-        have hl_posR : 0 < (l : ℝ) := by exact_mod_cast hlpos
-        set p : ℝ := (m : ℝ) / i with hp
-        set q : ℝ := (m : ℝ) / l with hq
-        have hp_one : 1 < p := by rw [hp, lt_div_iff₀ hi_posR, one_mul]; exact_mod_cast hmi
-        have hpq : p.HolderConjugate q := by
-          rw [Real.holderConjugate_iff]
-          refine ⟨hp_one, ?_⟩
-          rw [hp, hq, inv_div, inv_div, ← add_div,
-            show (i : ℝ) + l = (m : ℝ) by rw [hm, Nat.cast_add]]
-          exact div_self (ne_of_gt hm_posR)
-        have hHolder := integral_mul_le_Lp_mul_Lq_of_nonneg g (Sj i) (Tj l)
-          (hSj_cont i) (hTj_cont l) (hSj_nn i) (hTj_nn l) hpq
-        have h1p : (1 : ℝ) / p = wi := by rw [hp, one_div_div, hwi]
-        have h1q : (1 : ℝ) / q = wl := by rw [hq, one_div_div, hwl]
-        rw [h1p, h1q] at hHolder
-        have hSe := (exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
-          (I := I) (M := M) g r s₁ m hm1).choose_spec.2 S ΛS hΛS hSsup i hipos hmi
-        have hTe := (exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
-          (I := I) (M := M) g 0 s₂ m hm1).choose_spec.2 T ΛT hΛT hTsup l hlpos hml
-        have hCSf_m : (exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
-            (I := I) (M := M) g r s₁ m hm1).choose = CSf m := by
-          simp only [hCSf, dite_eq_left hm1]
-        have hCTf_m : (exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
-            (I := I) (M := M) g 0 s₂ m hm1).choose = CTf m := by
-          simp only [hCTf, dite_eq_left hm1]
-        rw [hCSf_m] at hSe
-        rw [hCTf_m] at hTe
-        rw [mul_div_assoc 2 (i : ℝ) m, ← hwi] at hSe
-        rw [mul_div_assoc 2 (l : ℝ) m, ← hwl] at hTe
-        rw [show Integral.L2.tensorL2Norm (I := I) g r (s₁ + m)
-              (iteratedCovGrad (I := I) g r s₁ m S).toFun =
-              ‖iteratedCovGrad (I := I) g r s₁ m S‖ from
-            (Integral.L2.SmoothCcTensor.norm_def
-              (iteratedCovGrad (I := I) g r s₁ m S)).symm] at hSe
-        rw [show Integral.L2.tensorL2Norm (I := I) g 0 (s₂ + m)
-              (iteratedCovGrad (I := I) g 0 s₂ m T).toFun =
-              ‖iteratedCovGrad (I := I) g 0 s₂ m T‖ from
-            (Integral.L2.SmoothCcTensor.norm_def
-              (iteratedCovGrad (I := I) g 0 s₂ m T)).symm] at hTe
-        set Iφp : ℝ := ∫ x, Sj i x ^ p ∂μ with hIφp
-        set Iψq : ℝ := ∫ x, Tj l x ^ q ∂μ with hIψq
-        have hIφp_nn : 0 ≤ Iφp := by
-          rw [hIφp]; exact integral_nonneg (fun x => Real.rpow_nonneg (hSj_nn i x) _)
-        have hIψq_nn : 0 ≤ Iψq := by
-          rw [hIψq]; exact integral_nonneg (fun x => Real.rpow_nonneg (hTj_nn l x) _)
-        have hys := young_inequality_two_term wi wl (CSf m) (CTf m) ΛS ΛT
-          ‖iteratedCovGrad (I := I) g r s₁ m S‖
-          ‖iteratedCovGrad (I := I) g 0 s₂ m T‖
-          Iφp Iψq hwi_nn hwl_nn hwsum (hCSf_nn m) (hCTf_nn m) hΛS hΛT
-          (norm_nonneg _) (norm_nonneg _) hIφp_nn hIψq_nn hSe hTe
-        have hNS_sum : ‖iteratedCovGrad (I := I) g r s₁ m S‖ ^ 2 ≤
-            ∑ a ∈ Finset.range (k + 1),
-              ‖iteratedCovGrad (I := I) g r s₁ a S‖ ^ 2 :=
-          Finset.single_le_sum
-            (f := fun a => ‖iteratedCovGrad (I := I) g r s₁ a S‖ ^ 2)
-            (fun a _ => sq_nonneg _) (Finset.mem_range.mpr (Nat.lt_succ_of_le hmk))
-        have hNT_sum : ‖iteratedCovGrad (I := I) g 0 s₂ m T‖ ^ 2 ≤
-            ∑ b ∈ Finset.range (k + 1),
-              ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2 :=
-          Finset.single_le_sum
-            (f := fun b => ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2)
-            (fun b _ => sq_nonneg _) (Finset.mem_range.mpr (Nat.lt_succ_of_le hmk))
-        have hwi_le1 : wi ≤ 1 := by
-          rw [← hwsum]
-          exact le_add_of_nonneg_right hwl_nn
-        have hwl_le1 : wl ≤ 1 := by
-          rw [← hwsum]
-          exact le_add_of_nonneg_left hwi_nn
-        calc ∫ x, Sj i x * Tj l x ∂μ
-            ≤ Iφp ^ wi * Iψq ^ wl := hHolder
-          _ ≤ CSf m * CTf m * (wi * (ΛT ^ 2 *
-                ‖iteratedCovGrad (I := I) g r s₁ m S‖ ^ 2)
-              + wl * (ΛS ^ 2 *
-                ‖iteratedCovGrad (I := I) g 0 s₂ m T‖ ^ 2)) := hys
-          _ ≤ Cbig * ((ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1),
-                ‖iteratedCovGrad (I := I) g r s₁ a S‖ ^ 2)
-              + (ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1),
-                ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2)) := by
-              refine le_trans (mul_le_mul_of_nonneg_right (hCSCT_le m hmk) ?_) ?_
-              · have : 0 ≤ wi * (ΛT ^ 2 *
-                    ‖iteratedCovGrad (I := I) g r s₁ m S‖ ^ 2)
-                  + wl * (ΛS ^ 2 *
-                    ‖iteratedCovGrad (I := I) g 0 s₂ m T‖ ^ 2) := by positivity
-                exact this
-              · refine mul_le_mul_of_nonneg_left ?_ hCbig_nn
-                have harm1 : wi * (ΛT ^ 2 *
-                    ‖iteratedCovGrad (I := I) g r s₁ m S‖ ^ 2) ≤
-                    ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1),
-                      ‖iteratedCovGrad (I := I) g r s₁ a S‖ ^ 2 := by
-                  calc wi * (ΛT ^ 2 *
-                        ‖iteratedCovGrad (I := I) g r s₁ m S‖ ^ 2)
-                      ≤ 1 * (ΛT ^ 2 *
-                        ‖iteratedCovGrad (I := I) g r s₁ m S‖ ^ 2) :=
-                        mul_le_mul_of_nonneg_right hwi_le1 (mul_nonneg (sq_nonneg _) (sq_nonneg _))
-                    _ = ΛT ^ 2 *
-                        ‖iteratedCovGrad (I := I) g r s₁ m S‖ ^ 2 := one_mul _
-                    _ ≤ ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1),
-                          ‖iteratedCovGrad (I := I) g r s₁ a S‖ ^ 2 :=
-                        mul_le_mul_of_nonneg_left hNS_sum (sq_nonneg _)
-                have harm2 : wl * (ΛS ^ 2 *
-                    ‖iteratedCovGrad (I := I) g 0 s₂ m T‖ ^ 2) ≤
-                    ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1),
-                      ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2 := by
-                  calc wl * (ΛS ^ 2 *
-                        ‖iteratedCovGrad (I := I) g 0 s₂ m T‖ ^ 2)
-                      ≤ 1 * (ΛS ^ 2 *
-                        ‖iteratedCovGrad (I := I) g 0 s₂ m T‖ ^ 2) :=
-                        mul_le_mul_of_nonneg_right hwl_le1 (mul_nonneg (sq_nonneg _) (sq_nonneg _))
-                    _ = ΛS ^ 2 *
-                        ‖iteratedCovGrad (I := I) g 0 s₂ m T‖ ^ 2 := one_mul _
-                    _ ≤ ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1),
-                          ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2 :=
-                        mul_le_mul_of_nonneg_left hNT_sum (sq_nonneg _)
-                exact add_le_add harm1 harm2
+  have hSgn : ∀ m, 1 ≤ m → ∀ i, 0 < i → i < m →
+      (∫ x, Sj i x ^ ((m : ℝ) / i) ∂μ) ^ ((i : ℝ) / m) ≤
+        CSf m * ΛS ^ (2 * (1 - (i : ℝ) / m)) * NS m ^ (2 * (i : ℝ) / m) := by
+    intro m hm i hi him
+    have h := (exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
+      (I := I) (M := M) g r s₁ m hm).choose_spec.2 S ΛS hΛS hSsup i hi him
+    have hCSf_m : (exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
+        (I := I) (M := M) g r s₁ m hm).choose = CSf m := by
+      simp only [hCSf, dite_eq_left hm]
+    rw [hCSf_m] at h
+    rw [show Integral.L2.tensorL2Norm (I := I) g r (s₁ + m)
+        (iteratedCovGrad (I := I) g r s₁ m S).toFun = NS m from
+      (Integral.L2.SmoothCcTensor.norm_def
+        (iteratedCovGrad (I := I) g r s₁ m S)).symm] at h
+    exact h
+  have hTgn : ∀ m, 1 ≤ m → ∀ l, 0 < l → l < m →
+      (∫ x, Tj l x ^ ((m : ℝ) / l) ∂μ) ^ ((l : ℝ) / m) ≤
+        CTf m * ΛT ^ (2 * (1 - (l : ℝ) / m)) * NT m ^ (2 * (l : ℝ) / m) := by
+    intro m hm l hl hlm
+    have h := (exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
+      (I := I) (M := M) g 0 s₂ m hm).choose_spec.2 T ΛT hΛT hTsup l hl hlm
+    have hCTf_m : (exists_gagliardoNirenberg_iteratedCovGrad_lpFiberNorm_le_rs
+        (I := I) (M := M) g 0 s₂ m hm).choose = CTf m := by
+      simp only [hCTf, dite_eq_left hm]
+    rw [hCTf_m] at h
+    rw [show Integral.L2.tensorL2Norm (I := I) g 0 (s₂ + m)
+        (iteratedCovGrad (I := I) g 0 s₂ m T).toFun = NT m from
+      (Integral.L2.SmoothCcTensor.norm_def
+        (iteratedCovGrad (I := I) g 0 s₂ m T)).symm] at h
+    exact h
+  have hcell := integral_diagonalProductGrid_cell_le μ Sj Tj NS NT CSf CTf k ΛS ΛT Cbig
+    (fun _ => norm_nonneg _) (fun _ => norm_nonneg _) hΛS hΛT hCSf_nn hCTf_nn hCbig1
+    hCSCT_le hSnorm hTnorm hSj_nn hTj_nn hSj_int hTj_int hSsup0 hTsup0
+    (fun i l _ _ hpq => integral_mul_le_Lp_mul_Lq_of_nonneg g (Sj i) (Tj l)
+      (hSj_cont i) (hTj_cont l) (hSj_nn i) (hTj_nn l) hpq) hSgn hTgn
   have hrw : (∫ x, ∑ i ∈ Finset.range (k + 1), Sj i x *
         ∑ l ∈ Finset.range (k + 1 - i), Tj l x ∂μ)
       = ∑ i ∈ Finset.range (k + 1), ∑ l ∈ Finset.range (k + 1 - i),
@@ -469,9 +514,9 @@ theorem integral_iteratedCovGrad_fiberNormSq_prod_le
         ∫ x, Sj i x * Tj l x ∂μ ≤
       ∑ i ∈ Finset.range (k + 1), ∑ l ∈ Finset.range (k + 1 - i),
         Cbig * ((ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1),
-            ‖iteratedCovGrad (I := I) g r s₁ a S‖ ^ 2)
+            NS a ^ 2)
           + (ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1),
-            ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2)) := by
+            NT b ^ 2)) := by
     refine Finset.sum_le_sum (fun i hi => Finset.sum_le_sum (fun l hl => ?_))
     have hik : i ≤ k := by rw [Finset.mem_range] at hi; omega
     have hilk : i + l ≤ k := by
@@ -479,9 +524,9 @@ theorem integral_iteratedCovGrad_fiberNormSq_prod_le
     exact hcell i hik l hilk
   refine le_trans hsum_le ?_
   set c : ℝ := Cbig * ((ΛT ^ 2 * ∑ a ∈ Finset.range (k + 1),
-      ‖iteratedCovGrad (I := I) g r s₁ a S‖ ^ 2)
+      NS a ^ 2)
     + (ΛS ^ 2 * ∑ b ∈ Finset.range (k + 1),
-      ‖iteratedCovGrad (I := I) g 0 s₂ b T‖ ^ 2)) with hc
+      NT b ^ 2)) with hc
   have hc_nn : 0 ≤ c := by
     rw [hc]; exact mul_nonneg hCbig_nn (add_nonneg hAS_nn hAT_nn)
   have hinner : ∀ i ∈ Finset.range (k + 1),

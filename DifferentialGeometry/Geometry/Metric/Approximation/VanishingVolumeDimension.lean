@@ -1,4 +1,14 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.LimitVolumeLowerBound
+module
+
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import DifferentialGeometry.Analysis.Integration.Measure.CubeMeasureBound
+public import DifferentialGeometry.Geometry.Comparison.ArbitraryQualityPairedAngles
+public import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
+public import DifferentialGeometry.Geometry.Comparison.PairedAngleAnchors
+public import DifferentialGeometry.Geometry.Comparison.UniformPairedLift
+public import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 

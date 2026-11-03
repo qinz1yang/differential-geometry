@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.BilinearTrace
-import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmooth
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.RegularStabilityInequality
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.MeanCurvature
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmooth
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.RegularStabilityInequality
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -21,7 +23,7 @@ private local instance (N : TopologicalSpace.Opens ℂ) : MeasurableSpace N := b
 private local instance (N : TopologicalSpace.Opens ℂ) : BorelSpace N := ⟨rfl⟩
 private local instance (N : TopologicalSpace.Opens ℂ) : LocallyCompactSpace N :=
   N.isOpen.locallyCompactSpace
-private local instance (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N := by infer_instance
+local instance MorreyStabilityInequality.instSigmaCompactSpaceSubtypeComplexMemOpens_differentialGeometry (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N := by infer_instance
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]

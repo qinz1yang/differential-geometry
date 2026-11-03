@@ -1,6 +1,8 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTimeTranslation
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTimeTranslation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -33,7 +35,7 @@ theorem translated_terminal_open {P : OrientedThreeStage.{u}} {a s : ℝ}
   apply SetLike.coe_injective
   exact translated_terminal_region G c
 
-private theorem translated_convergence {P : OrientedThreeStage.{u}}
+theorem translated_convergence {P : OrientedThreeStage.{u}}
     (U V : TopologicalSpace.Opens P.Carrier) (hUV : U = V)
     (g : ℝ → P.Metric) (m : SmoothRiemannianMetric ThreeModel U)
     (a s c : ℝ)

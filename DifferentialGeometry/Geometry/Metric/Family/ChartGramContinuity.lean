@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
+module
+
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+
+@[expose] public section
 
 set_option autoImplicit false
 

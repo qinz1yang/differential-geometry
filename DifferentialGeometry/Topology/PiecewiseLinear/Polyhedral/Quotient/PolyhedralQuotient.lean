@@ -1,6 +1,10 @@
-import Mathlib.Order.Interval.Finset.Nat
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricChain
-import DifferentialGeometry.Topology.SimplicialComplex.Realization.StandardRealizationCoordinates
+module
+
+public import Mathlib.Order.Interval.Finset.Nat
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricChain
+public import DifferentialGeometry.Topology.SimplicialComplex.Realization.StandardRealizationCoordinates
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

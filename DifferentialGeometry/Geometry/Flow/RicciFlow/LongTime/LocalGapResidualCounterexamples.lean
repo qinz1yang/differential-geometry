@@ -1,12 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidualWithScalarControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidualDepthExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidualWithoutTerminalScalarControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidualDepthExtensionOnly
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidual
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalDepthExtensionAndCrossingResidual
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SelectorCompatibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidualWithScalarControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidualDepthExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidualWithoutTerminalScalarControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidualDepthExtensionOnly
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapResidual
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalDepthExtensionAndCrossingResidual
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SelectorCompatibility
+
+@[expose] public section
 
 set_option autoImplicit false
 

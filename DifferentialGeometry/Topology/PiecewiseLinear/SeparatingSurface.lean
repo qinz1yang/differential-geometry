@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Data.Nat.Find
-import DifferentialGeometry.Topology.Connected.SeparatingComponent
-import DifferentialGeometry.Topology.Connected.SeparatorLocation
-import DifferentialGeometry.Topology.Homology.BettiNumber
-import DifferentialGeometry.Topology.PiecewiseLinear.EuclideanSurfaceOrientation
+module
+
+public import Mathlib.Data.Nat.Find
+public import DifferentialGeometry.Topology.Connected.SeparatingComponent
+public import DifferentialGeometry.Topology.Connected.SeparatorLocation
+public import DifferentialGeometry.Topology.Homology.BettiNumber
+public import DifferentialGeometry.Topology.PiecewiseLinear.EuclideanSurfaceOrientation
+
+@[expose] public section
 
 open Set Topology
 

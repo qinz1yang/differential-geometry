@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.EventuallyBounded
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BallBounds
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Bounds
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.EventuallyBounded
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.BallBounds
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.Bounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

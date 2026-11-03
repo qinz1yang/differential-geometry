@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.Parameters
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Parameters
+
+@[expose] public section
 
 set_option autoImplicit false
 namespace DifferentialGeometry.RicciFlow.LongTime

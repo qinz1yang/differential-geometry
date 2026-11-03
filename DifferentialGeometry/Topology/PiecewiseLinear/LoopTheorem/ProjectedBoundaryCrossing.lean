@@ -3,16 +3,20 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedBoundaryPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
-import DifferentialGeometry.Topology.PiecewiseLinear.SingularLocal
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ProjectedBoundaryPosition
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularLocal
+
+@[expose] public section
 
 open Set Topology Metric
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private noncomputable local instance euclideanDecidableEq {n : ℕ} :
+noncomputable local instance ProjectedBoundaryCrossing.euclideanDecidableEq {n : ℕ} :
     DecidableEq (EuclideanSpace ℝ (Fin n)) := Classical.decEq _
 
 open Classical in

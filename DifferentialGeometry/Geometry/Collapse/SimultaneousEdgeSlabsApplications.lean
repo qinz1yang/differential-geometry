@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabs
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabs
+
+@[expose] public section
 
 set_option autoImplicit false
 

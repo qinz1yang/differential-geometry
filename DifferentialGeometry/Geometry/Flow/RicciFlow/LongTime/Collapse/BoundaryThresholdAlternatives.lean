@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindingsIdx
-import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignment
-import DifferentialGeometry.Geometry.Collapse.BoundaryStandingSequenceMonotonicity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevelThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceAssignment
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindingsIdx
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStandingSequenceMonotonicity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceAssignment
+
+@[expose] public section
 
 set_option autoImplicit false
 

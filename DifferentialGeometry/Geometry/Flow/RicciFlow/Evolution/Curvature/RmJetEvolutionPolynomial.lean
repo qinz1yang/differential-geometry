@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JetPolynomials
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Tensor
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JetPolynomials
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Tensor
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsB
-import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBases
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsB
+public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBases
+
+@[expose] public section
 
 set_option autoImplicit false
 

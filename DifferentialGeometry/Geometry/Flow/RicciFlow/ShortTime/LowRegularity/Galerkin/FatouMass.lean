@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.GalerkinCompactness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Galerkin.FatouIdentification
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Galerkin.FatouIdentification
+
+@[expose] public section
 
 noncomputable section
 

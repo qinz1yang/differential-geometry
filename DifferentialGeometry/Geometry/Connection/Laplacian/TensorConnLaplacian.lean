@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
-import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
-import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
-import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+module
+
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
+public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -864,7 +867,7 @@ private lemma covApply_covRS_X_T_mdiff_at
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem rawTensorConnLap_psi_tensorialAt_left
+theorem rawTensorConnLap_psi_tensorialAt_left
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b)
     (hT_total : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
@@ -926,7 +929,7 @@ private theorem rawTensorConnLap_psi_tensorialAt_left
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem rawTensorConnLap_psi_tensorialAt_right
+theorem rawTensorConnLap_psi_tensorialAt_right
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : Π b : M, TensorRSSpace r s I b)
     (_hT_total : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞

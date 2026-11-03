@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallDiffeomorph
-import DifferentialGeometry.Geometry.Metric.BallComparison
+module
+
+public import DifferentialGeometry.Geometry.Metric.BallComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

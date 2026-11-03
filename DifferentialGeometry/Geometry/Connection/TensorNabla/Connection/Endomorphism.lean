@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.Tangent
-import DifferentialGeometry.Geometry.Coordinates.Connection.ChristoffelFormula
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.Connection.ChristoffelFormula
+
+@[expose] public section
 
 namespace DifferentialGeometry
 namespace TensorLieDeriv

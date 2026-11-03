@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

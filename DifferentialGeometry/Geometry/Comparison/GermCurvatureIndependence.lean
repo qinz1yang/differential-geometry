@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.CanonicalGermAngle
-import DifferentialGeometry.Geometry.Comparison.Toponogov.HyperbolicComparisonAngle
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CanonicalGermAngle
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.HyperbolicComparisonAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 

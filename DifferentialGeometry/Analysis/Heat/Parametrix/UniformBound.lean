@@ -1,9 +1,13 @@
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Basic.Real.Basic
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Analysis.Normed.Group.Real
-import Mathlib.Analysis.Normed.Module.Basic
-import DifferentialGeometry.Topology.Compactness.UniformBound
+module
+
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.Analysis.Normed.Module.Basic
+public import DifferentialGeometry.Topology.Compactness.UniformBound
+
+@[expose] public section
 
 noncomputable section
 

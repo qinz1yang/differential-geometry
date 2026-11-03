@@ -1,12 +1,15 @@
-import Mathlib.MeasureTheory.Measure.Continuity
-import Mathlib.Topology.Order.AtTopBotIxx
-import DifferentialGeometry.Analysis.Calculus.FirstPositiveCrossing
-import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeasure
-import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Geometry.Comparison.Volume.SmallBall
-import DifferentialGeometry.Geometry.Comparison.Volume.SmallRadius
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import Mathlib.MeasureTheory.Measure.Continuity
+public import Mathlib.Topology.Order.AtTopBotIxx
+public import DifferentialGeometry.Analysis.Calculus.FirstPositiveCrossing
+public import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeasure
+public import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
+public import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+public import DifferentialGeometry.Geometry.Comparison.Volume.SmallBall
+public import DifferentialGeometry.Geometry.Comparison.Volume.SmallRadius
+
+@[expose] public section
 
 set_option autoImplicit false
 

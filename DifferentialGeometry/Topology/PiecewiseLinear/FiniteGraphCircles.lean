@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Data.ENat.BigOperators
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubspace
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
+module
+
+public import Mathlib.Data.ENat.BigOperators
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldSubspace
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
+
+@[expose] public section
 
 open Set Topology
 

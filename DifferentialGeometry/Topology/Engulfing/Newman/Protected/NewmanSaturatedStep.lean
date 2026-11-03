@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanSaturatedProblem
-import DifferentialGeometry.Topology.Engulfing.Newman.Step.NewmanPartialChartStep
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Protected.NewmanSaturatedProblem
+public import DifferentialGeometry.Topology.Engulfing.Newman.Step.NewmanPartialChartStep
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

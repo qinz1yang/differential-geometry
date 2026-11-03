@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Constructions.Polish.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Integration
+module
+
+public import Mathlib.MeasureTheory.Constructions.Polish.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Integration
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite �
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance InjectiveAreaInequality.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem lintegral_paramDensity_mul_le_lintegral_image

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCollaredStarCover
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierSeamCollarReduction
-import DifferentialGeometry.Topology.ClosedBall.RadialShell
-import DifferentialGeometry.Topology.ClosedCover
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCollaredStarCover
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierSeamCollarReduction
+public import DifferentialGeometry.Topology.ClosedBall.RadialShell
+public import DifferentialGeometry.Topology.ClosedCover
+
+@[expose] public section
 
 noncomputable section
 
@@ -130,7 +133,7 @@ theorem childCoreNeighborhood_union_iUnion_range_childCap
     obtain ⟨b, z, _, hzx⟩ := Set.mem_iUnion.mp hx'
     exact Set.mem_iUnion.mpr ⟨b, z, hzx⟩
 
-private def childCapShellMap (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) (r : ℝ) :
+def childCapShellMap (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c) (r : ℝ) :
     C({x : ThreeBall | r < ‖x.1‖},
       {x : E.childCoreNeighborhood c r | x.1 ∈ Set.range (E.childCap c b)}) where
   toFun x := ⟨⟨E.childCap c b x.1,
@@ -138,14 +141,14 @@ private def childCapShellMap (c : ConnectedComponents Q.Carrier) (b : E.ChildCap
   continuous_toFun :=
     (((E.childCap c b).continuous.comp continuous_subtype_val).subtype_mk _).subtype_mk _
 
-private theorem childCapShellMap_isEmbedding (c : ConnectedComponents Q.Carrier)
+theorem childCapShellMap_isEmbedding (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) (r : ℝ) :
     _root_.Topology.IsEmbedding (E.childCapShellMap c b r) := by
   apply _root_.Topology.IsEmbedding.subtypeVal.of_comp_iff.mp
   apply _root_.Topology.IsEmbedding.subtypeVal.of_comp_iff.mp
   exact (E.childCap_isEmbedding c b).comp _root_.Topology.IsEmbedding.subtypeVal
 
-private theorem childCapShellMap_surjective (c : ConnectedComponents Q.Carrier)
+theorem childCapShellMap_surjective (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) (r : ℝ) :
     Function.Surjective (E.childCapShellMap c b r) := by
   intro x
@@ -164,12 +167,12 @@ def childCapShellHomeomorph (c : ConnectedComponents Q.Carrier) (b : E.ChildCapB
     (b : E.ChildCapBoundary c) (r : ℝ) (x : {x : ThreeBall | r < ‖x.1‖}) :
     ((E.childCapShellHomeomorph c b r x).1 : E.ChildCarrier c) = E.childCap c b x.1 := rfl
 
-private def coreCapPiece (c : ConnectedComponents Q.Carrier) (U : Set (E.ChildCarrier c)) :
+def coreCapPiece (c : ConnectedComponents Q.Carrier) (U : Set (E.ChildCarrier c)) :
     Option (E.ChildCapBoundary c) → Set U
   | none => Subtype.val ⁻¹' Set.range (E.childCoreInclusion c)
   | some b => Subtype.val ⁻¹' Set.range (E.childCap c b)
 
-private theorem coreCapPiece_isClosed (c : ConnectedComponents Q.Carrier)
+theorem coreCapPiece_isClosed (c : ConnectedComponents Q.Carrier)
     (U : Set (E.ChildCarrier c)) (o : Option (E.ChildCapBoundary c)) :
     IsClosed (coreCapPiece E c U o) := by
   cases o with
@@ -181,7 +184,7 @@ private theorem coreCapPiece_isClosed (c : ConnectedComponents Q.Carrier)
       exact (isCompact_range (E.childCap c b).continuous).isClosed.preimage
         continuous_subtype_val
 
-private theorem iUnion_coreCapPiece (c : ConnectedComponents Q.Carrier)
+theorem iUnion_coreCapPiece (c : ConnectedComponents Q.Carrier)
     (U : Set (E.ChildCarrier c)) : ⋃ o, coreCapPiece E c U o = univ := by
   rw [Set.iUnion_option]
   change (Subtype.val ⁻¹' Set.range (E.childCoreInclusion c)) ∪
@@ -189,7 +192,7 @@ private theorem iUnion_coreCapPiece (c : ConnectedComponents Q.Carrier)
   rw [← Set.preimage_iUnion, ← Set.preimage_union,
     E.range_childCoreInclusion_union_range_childCap c, Set.preimage_univ]
 
-private def corePieceInverse (c : ConnectedComponents Q.Carrier) (r : ℝ) :
+def corePieceInverse (c : ConnectedComponents Q.Carrier) (r : ℝ) :
     C(coreCapPiece E c (E.childCoreNeighborhood c r) none, E.ChildCore c) :=
   (⟨(E.childCoreInclusion_isEmbedding c).toHomeomorph.symm,
     (E.childCoreInclusion_isEmbedding c).toHomeomorph.symm.continuous⟩ : C(_, _)).comp
@@ -202,7 +205,7 @@ private theorem childCoreInclusion_corePieceInverse (c : ConnectedComponents Q.C
   exact congrArg Subtype.val
     ((E.childCoreInclusion_isEmbedding c).toHomeomorph.apply_symm_apply ⟨x.1.1, x.2⟩)
 
-private def capPieceRetraction (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c)
+def capPieceRetraction (c : ConnectedComponents Q.Carrier) (b : E.ChildCapBoundary c)
     {r : ℝ} (hr : 0 ≤ r) :
     C(coreCapPiece E c (E.childCoreNeighborhood c r) (some b), E.ChildCore c) :=
   (E.childCapSeam c b).comp
@@ -237,14 +240,14 @@ private theorem capPieceRetraction_eq_corePieceInverse (c : ConnectedComponents 
     childCoreInclusion_corePieceInverse]
   exact hy
 
-private def coreCapRetractionPiece (c : ConnectedComponents Q.Carrier)
+def coreCapRetractionPiece (c : ConnectedComponents Q.Carrier)
     {r : ℝ} (hr : 0 ≤ r) (o : Option (E.ChildCapBoundary c)) :
     C(coreCapPiece E c (E.childCoreNeighborhood c r) o, E.ChildCore c) :=
   match o with
   | none => corePieceInverse E c r
   | some b => capPieceRetraction E c b hr
 
-private theorem coreCapRetractionPiece_agree (c : ConnectedComponents Q.Carrier)
+theorem coreCapRetractionPiece_agree (c : ConnectedComponents Q.Carrier)
     {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) (i j : Option (E.ChildCapBoundary c))
     (x : E.childCoreNeighborhood c r)
     (hxi : x ∈ coreCapPiece E c (E.childCoreNeighborhood c r) i)
@@ -282,7 +285,7 @@ theorem childCoreNeighborhoodRetraction_childCoreInclusion (c : ConnectedCompone
       coreCapPiece E c (E.childCoreNeighborhood c r) none)]
   exact (E.childCoreInclusion_isEmbedding c).toHomeomorph.symm_apply_apply x
 
-private def capPieceDeformation (c : ConnectedComponents Q.Carrier)
+def capPieceDeformation (c : ConnectedComponents Q.Carrier)
     (b : E.ChildCapBoundary c) {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) :
     C(unitInterval × coreCapPiece E c (E.childCoreNeighborhood c r) (some b),
       E.childCoreNeighborhood c r) where
@@ -345,7 +348,7 @@ private theorem capPieceDeformation_eq_self_of_mem_core (c : ConnectedComponents
       (t, (E.childCapShellHomeomorph c b r).symm ⟨x.1, x.2⟩))).1 = x.1
   rw [hfixed, ContinuousMap.id_apply, Homeomorph.apply_symm_apply]
 
-private def coreCapHomotopyPiece (c : ConnectedComponents Q.Carrier)
+def coreCapHomotopyPiece (c : ConnectedComponents Q.Carrier)
     {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) (o : Option (E.ChildCapBoundary c)) :
     C((Prod.snd : unitInterval × E.childCoreNeighborhood c r → E.childCoreNeighborhood c r) ⁻¹' coreCapPiece E c (E.childCoreNeighborhood c r) o,
       E.childCoreNeighborhood c r) :=
@@ -356,7 +359,7 @@ private def coreCapHomotopyPiece (c : ConnectedComponents Q.Carrier)
         (continuous_fst.comp continuous_subtype_val).prodMk
           ((continuous_snd.comp continuous_subtype_val).subtype_mk _)⟩
 
-private theorem coreCapHomotopyPiece_agree (c : ConnectedComponents Q.Carrier)
+theorem coreCapHomotopyPiece_agree (c : ConnectedComponents Q.Carrier)
     {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) (i j : Option (E.ChildCapBoundary c))
     (tx : unitInterval × E.childCoreNeighborhood c r)
     (hxi : tx ∈ (Prod.snd : unitInterval × E.childCoreNeighborhood c r → E.childCoreNeighborhood c r) ⁻¹' coreCapPiece E c (E.childCoreNeighborhood c r) i)
@@ -379,7 +382,7 @@ private theorem coreCapHomotopyPiece_agree (c : ConnectedComponents Q.Carrier)
         rfl
       · exact (Set.disjoint_left.mp (E.disjoint_range_childCap hb) hxi hxj).elim
 
-private def childCoreNeighborhoodHomotopyMap (c : ConnectedComponents Q.Carrier)
+def childCoreNeighborhoodHomotopyMap (c : ConnectedComponents Q.Carrier)
     {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) :
     C(unitInterval × E.childCoreNeighborhood c r, E.childCoreNeighborhood c r) :=
   ContinuousMap.liftClosedCover
@@ -410,7 +413,7 @@ private theorem childCoreNeighborhoodHomotopyMap_core (c : ConnectedComponents Q
     childCoreNeighborhoodHomotopyMap E c hr hr1 (t, x) = x :=
   childCoreNeighborhoodHomotopyMap_piece E c hr hr1 none (t, x) hx
 
-private theorem childCoreNeighborhoodHomotopyMap_zero (c : ConnectedComponents Q.Carrier)
+theorem childCoreNeighborhoodHomotopyMap_zero (c : ConnectedComponents Q.Carrier)
     {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) (x : E.childCoreNeighborhood c r) :
     childCoreNeighborhoodHomotopyMap E c hr hr1 (0, x) = x := by
   have hx : x ∈ ⋃ o, coreCapPiece E c (E.childCoreNeighborhood c r) o := by
@@ -422,7 +425,7 @@ private theorem childCoreNeighborhoodHomotopyMap_zero (c : ConnectedComponents Q
   | none => rfl
   | some b => exact capPieceDeformation_zero E c b hr hr1 ⟨x, hxo⟩
 
-private theorem childCoreNeighborhoodHomotopyMap_one (c : ConnectedComponents Q.Carrier)
+theorem childCoreNeighborhoodHomotopyMap_one (c : ConnectedComponents Q.Carrier)
     {r : ℝ} (hr : 0 ≤ r) (hr1 : r < 1) (x : E.childCoreNeighborhood c r) :
     (childCoreNeighborhoodHomotopyMap E c hr hr1 (1, x)).1 =
       E.childCoreInclusion c (E.childCoreNeighborhoodRetraction c hr hr1 x) := by

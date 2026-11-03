@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Homology.Local.Manifold
-import DifferentialGeometry.Topology.Homology.Relative.Reduced
-import DifferentialGeometry.Topology.LocalDegree.SphereGenerator
-import DifferentialGeometry.Topology.LocalDegree.SphereVanishing
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.Manifold
+public import DifferentialGeometry.Topology.Homology.Relative.Reduced
+public import DifferentialGeometry.Topology.LocalDegree.SphereGenerator
+public import DifferentialGeometry.Topology.LocalDegree.SphereVanishing
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

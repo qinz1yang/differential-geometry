@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.VectorField.IndexTransport
-import DifferentialGeometry.Topology.VectorField.InteriorIndex
+module
+
+public import DifferentialGeometry.Topology.VectorField.IndexTransport
+public import DifferentialGeometry.Topology.VectorField.InteriorIndex
+
+@[expose] public section
 
 set_option autoImplicit false
 open Bundle Filter Set

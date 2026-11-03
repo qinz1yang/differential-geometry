@@ -3,10 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Analysis.Integration.Measure.LipschitzSetTransport
-import DifferentialGeometry.Geometry.Measure.Area.PiecewiseReparametrization
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BranchSlitFilling
-import DifferentialGeometry.Topology.Planar.SlitRegluing
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.PiecewiseReparametrization
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.BranchSlitFilling
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

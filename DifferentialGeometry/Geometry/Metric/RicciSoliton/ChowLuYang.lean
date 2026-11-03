@@ -1,8 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianRigidity
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Reciprocal
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
-import DifferentialGeometry.Topology.ProperMap.Minimum
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianRigidity
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Reciprocal
+public import DifferentialGeometry.Topology.ProperMap.Minimum
+
+@[expose] public section
 
 set_option autoImplicit false
 

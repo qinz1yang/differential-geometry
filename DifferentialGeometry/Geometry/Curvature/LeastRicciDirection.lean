@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenvectorAxisEstimate
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
+module
+
+public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenvectorAxisEstimate
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.Ricci
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff InnerProductSpace

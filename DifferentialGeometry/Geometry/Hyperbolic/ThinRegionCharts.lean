@@ -1,8 +1,38 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.GraphRegion
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothGraphChart
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialGraphChart
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveDeckGroup
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothGraphChart
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialGraphChart
+public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveDeckGroup
+public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Algebra.SMul
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Quotient
+import all Mathlib.Topology.Algebra.Module.LocallyConvex
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -21,7 +51,7 @@ local notation "H₃" => DifferentialGeometry.Hyperbolic.HUpper 3
 local notation "K₂" => 𝓘(ℝ, Fin 2 → ℝ)
 local notation "J₂" => ModelWithCorners.prod K₂ 𝓘(ℝ, ℝ)
 
-private local instance (Γ : Subgroup (PO 3 1)) : MulAction Γ H₃ :=
+local instance (Γ : Subgroup (PO 3 1)) : MulAction Γ H₃ :=
   EquivariantMap.subAction (Nat.le_add_left 1 2) Γ
 
 private local instance (Γ : Subgroup (PO 3 1)) : ContinuousConstSMul Γ H₃ :=
@@ -35,7 +65,7 @@ private local instance (Γ : Subgroup (PO 3 1)) [DiscreteTopology Γ] :
   OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 2) Γ
     (isDiscrete_iff_discreteTopology.mpr (inferInstance : DiscreteTopology Γ))
 
-private theorem thin_pair_preserved (Γ : Subgroup (PO 3 1)) (ξ η : BoundaryH 3)
+theorem thin_pair_preserved (Γ : Subgroup (PO 3 1)) (ξ η : BoundaryH 3)
     (γ : CuspCrossSections.endStabilizer (Nat.le_add_left 1 2) Γ {ξ, η}) :
     (poBoundaryMulAction (Nat.le_add_left 1 2)).smul (γ : PO 3 1) ξ ∈ ({ξ, η} : Set (BoundaryH 3)) ∧
       (poBoundaryMulAction (Nat.le_add_left 1 2)).smul (γ : PO 3 1) η ∈ ({ξ, η} : Set (BoundaryH 3)) := by

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.GradientIdentities
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Smoothness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.First
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.GradientIdentities
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Smoothness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.First
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

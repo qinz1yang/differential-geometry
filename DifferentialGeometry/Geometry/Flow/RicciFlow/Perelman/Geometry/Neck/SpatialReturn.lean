@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.SpatialCollar
-import DifferentialGeometry.Topology.Connected.ComplementSides
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Neck.SpatialCollar
+public import DifferentialGeometry.Topology.Connected.ComplementSides
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

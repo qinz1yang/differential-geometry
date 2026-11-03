@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Expansion.StellarCollapse
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.Expansion.StellarCollapse
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

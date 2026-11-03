@@ -1,7 +1,12 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparison
-import DifferentialGeometry.Geometry.HarmonicMap.ChartCoercivity
-import DifferentialGeometry.Geometry.HarmonicMap.WeakCoordinates
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.HarmonicReplacement
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparison
+public import DifferentialGeometry.Geometry.HarmonicMap.ChartCoercivity
+public import DifferentialGeometry.Geometry.HarmonicMap.WeakCoordinates
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.HarmonicReplacement
+public import DifferentialGeometry.Geometry.Metric.Pullback.Retraction
+
+@[expose] public section
 
 noncomputable section
 open Manifold Set Filter MeasureTheory

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimalGeodesic
-import DifferentialGeometry.Geometry.Metric.MinimizingSegment
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
+public import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimalGeodesic
+public import DifferentialGeometry.Geometry.Metric.MinimizingSegment
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.Hebey
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.Hebey
+
+@[expose] public section
 
 noncomputable section
 

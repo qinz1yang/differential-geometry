@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
-import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClauses
+module
+
+public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
+public import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClauses
+
+@[expose] public section
 
 set_option autoImplicit false
 

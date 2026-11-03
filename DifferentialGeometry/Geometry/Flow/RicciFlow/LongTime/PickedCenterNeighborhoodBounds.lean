@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FixedWindowCanonicalNeighborhood
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaScalarWindowShallowSlice
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FixedWindowCanonicalNeighborhood
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaScalarWindowShallowSlice
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

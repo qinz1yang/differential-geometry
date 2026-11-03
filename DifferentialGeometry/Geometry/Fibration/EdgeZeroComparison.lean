@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeSlimComparison
-import DifferentialGeometry.Geometry.Fibration.SlimZeroComparison
-import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignmentEdge
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeSlimComparison
+public import DifferentialGeometry.Geometry.Fibration.SlimZeroComparison
+public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignmentEdge
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ForcedTimeH1Energy
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ForcedTimeH1Energy
+
+@[expose] public section
 
 noncomputable section
 

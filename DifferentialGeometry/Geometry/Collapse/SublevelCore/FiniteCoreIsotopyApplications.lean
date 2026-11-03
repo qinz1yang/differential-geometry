@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCoreIsotopy
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SmoothComparisonMaps
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FiniteCoreIsotopy
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.SmoothComparisonMaps
+
+@[expose] public section
 
 set_option autoImplicit false
 

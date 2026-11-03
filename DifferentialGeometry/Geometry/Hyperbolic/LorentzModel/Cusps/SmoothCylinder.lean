@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Cylinder
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothCylinder
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Cylinder
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothCylinder
+import all DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothCylinder
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,10 +20,10 @@ open HorosphereProjection (retract retract_mem_horosphere)
 
 variable {m : ℕ}
 
-private local instance (P : Subgroup (PO (m + 1) 1)) : MulAction P (HUpper (m + 1)) :=
+local instance SmoothCylinder.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper (P : Subgroup (PO (m + 1) 1)) : MulAction P (HUpper (m + 1)) :=
   EquivariantMap.subAction (Nat.le_add_left 1 m) P
 
-private local instance (P : Subgroup (PO (m + 1) 1)) : ContinuousConstSMul P (HUpper (m + 1)) :=
+local instance SmoothCylinder.instContinuousConstSMulSubtypePOHAddNatOfNatMemSubgroupHUpper (P : Subgroup (PO (m + 1) 1)) : ContinuousConstSMul P (HUpper (m + 1)) :=
   ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ω (γ : PO (m + 1) 1)).continuous⟩
 
 variable {Γ : Subgroup (PO (m + 1) 1)} {r : ℝ}

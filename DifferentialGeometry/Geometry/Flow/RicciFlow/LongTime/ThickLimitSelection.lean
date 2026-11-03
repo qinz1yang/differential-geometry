@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndBetaLinked
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndInitial
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndBetaLinked
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndInitial
+
+@[expose] public section
 
 set_option autoImplicit false
 

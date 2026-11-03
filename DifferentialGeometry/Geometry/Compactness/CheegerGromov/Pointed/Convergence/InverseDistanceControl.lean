@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
-import DifferentialGeometry.Geometry.Metric.Comparison.Inverse
-import DifferentialGeometry.Analysis.Calculus.RelativeError
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
+public import DifferentialGeometry.Geometry.Metric.Comparison.Inverse
+public import DifferentialGeometry.Analysis.Calculus.RelativeError
+
+@[expose] public section
 
 set_option autoImplicit false
 

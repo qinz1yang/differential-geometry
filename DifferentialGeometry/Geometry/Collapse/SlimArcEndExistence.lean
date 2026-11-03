@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.SlimEndKind
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimExitEnds
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SlimEndKind
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimExitEnds
+public import DifferentialGeometry.Geometry.Collapse.SlimExitChoiceWithFreeEnds
+
+@[expose] public section
 
 set_option autoImplicit false
 

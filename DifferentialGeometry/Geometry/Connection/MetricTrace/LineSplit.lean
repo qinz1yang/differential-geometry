@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
-import DifferentialGeometry.Analysis.InnerProductSpace.Trace
+module
+
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+public import DifferentialGeometry.Analysis.InnerProductSpace.Trace
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

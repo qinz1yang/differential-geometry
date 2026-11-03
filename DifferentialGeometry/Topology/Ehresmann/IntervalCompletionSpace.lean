@@ -1,7 +1,11 @@
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Homeomorph.Lemmas
+
+@[expose] public section
 
 noncomputable section
 open Set Topology

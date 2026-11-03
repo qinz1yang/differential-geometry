@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import DifferentialGeometry.Topology.Embedding.Sphere
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Topology.Embedding.Sphere
+
+@[expose] public section
 
 open scoped ContDiff Manifold
 open Set Metric
@@ -26,10 +30,10 @@ theorem exists_diffeomorph_image_sphereTwo_subtype :
   refine ⟨Diffeomorph.refl 𝓘(ℝ, ℝ³) ℝ³ ∞, ?_⟩
   rw [Diffeomorph.coe_refl, Set.image_id, Subtype.range_coe]
 
-private abbrev closedBallComplement : TopologicalSpace.Opens ℝ³ :=
+abbrev closedBallComplement : TopologicalSpace.Opens ℝ³ :=
   ⟨(closedBall (0 : ℝ³) 1)ᶜ, isClosed_closedBall.isOpen_compl⟩
 
-private abbrev aboveOne : TopologicalSpace.Opens ℝ :=
+abbrev aboveOne : TopologicalSpace.Opens ℝ :=
   ⟨Set.Ioi (1 : ℝ), isOpen_Ioi⟩
 
 private theorem one_lt_norm (x : closedBallComplement) : 1 < ‖(x : ℝ³)‖ := by
@@ -41,28 +45,28 @@ private theorem norm_smul_sphereTwo {r : ℝ} (hr : 1 < r) (u : S²) :
   rw [norm_smul, Real.norm_eq_abs, abs_of_pos (lt_trans zero_lt_one hr),
     norm_eq_of_mem_sphere u, mul_one]
 
-private noncomputable def toComplement (p : S² × aboveOne) : closedBallComplement :=
+noncomputable def toComplement (p : S² × aboveOne) : closedBallComplement :=
   ⟨(p.2 : ℝ) • (p.1 : ℝ³), by
     change (p.2 : ℝ) • (p.1 : ℝ³) ∈ (closedBall (0 : ℝ³) 1)ᶜ
     rw [mem_compl_iff, mem_closedBall_zero_iff, not_le,
       norm_smul_sphereTwo p.2.2 p.1]
     exact p.2.2⟩
 
-private noncomputable def unitNormalize (x : closedBallComplement) : S² :=
+noncomputable def unitNormalize (x : closedBallComplement) : S² :=
   ⟨‖(x : ℝ³)‖⁻¹ • (x : ℝ³), by
     rw [mem_sphere_zero_iff_norm, norm_smul, Real.norm_eq_abs,
       abs_of_nonneg (inv_nonneg.mpr (norm_nonneg _)),
       inv_mul_cancel₀ (ne_of_gt (lt_trans zero_lt_one (one_lt_norm x)))]⟩
 
-private noncomputable def normAboveOne (x : closedBallComplement) : aboveOne :=
+noncomputable def normAboveOne (x : closedBallComplement) : aboveOne :=
   ⟨‖(x : ℝ³)‖, by
     change (1 : ℝ) < ‖(x : ℝ³)‖
     exact one_lt_norm x⟩
 
-private noncomputable def fromComplement (x : closedBallComplement) : S² × aboveOne :=
+noncomputable def fromComplement (x : closedBallComplement) : S² × aboveOne :=
   (unitNormalize x, normAboveOne x)
 
-private theorem toComplement_contMDiff :
+theorem toComplement_contMDiff :
     ContMDiff ((𝓡 2).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ³) ∞
       (fun p : S² × aboveOne => (p.2 : ℝ) • (p.1 : ℝ³)) :=
   (contMDiff_subtype_val.comp contMDiff_snd).smul
@@ -92,7 +96,7 @@ private theorem normAboveOne_contMDiff :
   exact (ContMDiff.subtypeVal_comp_iff (M := closedBallComplement) (I := 𝓡 3)
     (I' := 𝓘(ℝ, ℝ)) aboveOne normAboveOne).mp hn
 
-private theorem fromComplement_contMDiff :
+theorem fromComplement_contMDiff :
     ContMDiff (𝓡 3) ((𝓡 2).prod 𝓘(ℝ, ℝ)) ∞ fromComplement := by
   have hpos : ∀ x : closedBallComplement, (0 : ℝ) < ‖(x : ℝ³)‖ :=
     fun x => lt_trans zero_lt_one (one_lt_norm x)

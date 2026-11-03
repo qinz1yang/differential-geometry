@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.ClosedBall
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
+module
+
+public import DifferentialGeometry.Topology.Manifold.ClosedBall
+public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

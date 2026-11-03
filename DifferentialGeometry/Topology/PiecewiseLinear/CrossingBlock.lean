@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InteriorTwoSided
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InteriorTwoSided
+
+@[expose] public section
 
 open Set Topology
 

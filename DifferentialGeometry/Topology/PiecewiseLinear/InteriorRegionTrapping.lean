@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.DistinguishedComponents
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DistinguishedComponents
+
+@[expose] public section
 
 open Set Topology
 

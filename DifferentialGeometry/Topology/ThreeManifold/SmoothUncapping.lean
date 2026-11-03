@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.NormalizedUncapping
-import DifferentialGeometry.Topology.ThreeManifold.UncappingInteriorCover
-import DifferentialGeometry.Topology.ThreeManifold.UncappingProjectionInterior
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.NormalizedUncapping
+public import DifferentialGeometry.Topology.ThreeManifold.UncappingInteriorCover
+public import DifferentialGeometry.Topology.ThreeManifold.UncappingProjectionInterior
+
+@[expose] public section
 
 noncomputable section
 

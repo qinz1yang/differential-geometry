@@ -1,5 +1,9 @@
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Topology.MetricSpace.Holder
+module
+
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Topology.MetricSpace.Holder
+
+@[expose] public section
 
 set_option autoImplicit false
 

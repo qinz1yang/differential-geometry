@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.RadialLength
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Comparison.RadialLength
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

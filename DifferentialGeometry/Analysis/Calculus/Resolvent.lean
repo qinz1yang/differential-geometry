@@ -1,5 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Normed.Algebra.GelfandFormula
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Normed.Algebra.GelfandFormula
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+
+@[expose] public section
 
 set_option autoImplicit false
 

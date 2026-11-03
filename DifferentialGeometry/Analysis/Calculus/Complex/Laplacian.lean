@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
-import Mathlib.Tactic.Module
-import DifferentialGeometry.Analysis.LinearAlgebra.PlanarBilinear
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+public import Mathlib.Tactic.Module
+public import DifferentialGeometry.Analysis.LinearAlgebra.PlanarBilinear
+
+@[expose] public section
 
 noncomputable section
 

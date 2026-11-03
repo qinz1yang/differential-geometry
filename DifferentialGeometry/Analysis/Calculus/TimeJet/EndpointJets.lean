@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Calculus.TangentCone.Prod
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.Calculus.TangentCone.Prod
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.SmoothReconstruction
-import DifferentialGeometry.Geometry.Thurston.StandardFactorGeometry
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardCertificates
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothReconstruction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Geometrization.SmoothReconstruction
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardPrimes
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.StandardCertificates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

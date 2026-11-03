@@ -1,14 +1,8 @@
-import DifferentialGeometry.Geometry.Neck.SpatialIsotopy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Neck.Chart
-import DifferentialGeometry.Geometry.Neck.InwardCurve
-import DifferentialGeometry.Geometry.Neck.Spatial
-import DifferentialGeometry.Geometry.Neck.SpatialOverlap
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Topology.Manifold.GraphBand
+module
+
+public import DifferentialGeometry.Geometry.Neck.SpatialIsotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Cutoff
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Cutoff
+
+@[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric (metric_inner_smul_self)
 

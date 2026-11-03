@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Barrier.SupportComparison
-import DifferentialGeometry.Analysis.Parabolic.Energy.ClockCutoffEnergy
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Barrier.SupportComparison
+public import DifferentialGeometry.Analysis.Parabolic.Energy.ClockCutoffEnergy
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

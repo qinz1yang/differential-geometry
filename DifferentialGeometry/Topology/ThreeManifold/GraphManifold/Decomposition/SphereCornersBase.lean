@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCircleBase
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersFn
-import DifferentialGeometry.Analysis.Calculus.LinearIndependentFunctionals
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCircleBase
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersFn
+public import DifferentialGeometry.Analysis.Calculus.LinearIndependentFunctionals
+
+@[expose] public section
 
 set_option autoImplicit false
 

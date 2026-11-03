@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Algebra.SMul
-import Mathlib.Geometry.Manifold.ContMDiff.Constructions
-import DifferentialGeometry.Topology.FiberBundle.Principal.Defs
-import DifferentialGeometry.Topology.FiberBundle.TotalSpace
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.SMul
+public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+public import DifferentialGeometry.Topology.FiberBundle.Principal.Defs
+public import DifferentialGeometry.Topology.FiberBundle.TotalSpace
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,11 @@
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import DifferentialGeometry.Topology.Embedding.Compact
-import DifferentialGeometry.Topology.Embedding.OpenStrip
+module
+
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import DifferentialGeometry.Topology.Embedding.OpenStrip
+
+@[expose] public section
 
 open Set Filter Topology
 

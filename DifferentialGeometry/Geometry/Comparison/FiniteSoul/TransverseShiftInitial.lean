@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftJacobi
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.TransverseSpeedKernel
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftJacobi
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.TransverseSpeedKernel
+
+@[expose] public section
 
 set_option autoImplicit false
 

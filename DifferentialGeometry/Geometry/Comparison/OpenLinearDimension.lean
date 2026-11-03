@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.LinearDimensionIdentity
-import DifferentialGeometry.Geometry.Metric.OpenTangentCone
+module
+
+public import DifferentialGeometry.Geometry.Comparison.LinearDimensionIdentity
+public import DifferentialGeometry.Geometry.Metric.OpenTangentCone
+
+@[expose] public section
 
 set_option autoImplicit false
 

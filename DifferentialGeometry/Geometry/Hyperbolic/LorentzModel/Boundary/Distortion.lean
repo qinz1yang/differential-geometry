@@ -2,7 +2,11 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.VisualMetric
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.VisualMetric
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PairedNets
-import DifferentialGeometry.Geometry.Metric.FiniteGeodesicDirections
-import DifferentialGeometry.Geometry.Metric.TangentCone
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.PairedNets
+public import DifferentialGeometry.Geometry.Metric.FiniteGeodesicDirections
+public import DifferentialGeometry.Geometry.Metric.TangentCone
+
+@[expose] public section
 
 set_option autoImplicit false
 

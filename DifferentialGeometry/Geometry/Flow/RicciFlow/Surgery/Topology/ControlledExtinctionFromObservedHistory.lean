@@ -1,13 +1,16 @@
-import Mathlib.Analysis.Convex.Cone.InnerDual
-import Mathlib.Analysis.Convex.Exposed
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-import DifferentialGeometry.Topology.Manifold.Reconstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBridge
-import DifferentialGeometry.Topology.Manifold.CollarFamily
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.Manifold.Orientation.LocalClassTransport
+module
+
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+public import Mathlib.Analysis.Convex.Exposed
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBridge
+public import DifferentialGeometry.Topology.Manifold.CollarFamily
+public import DifferentialGeometry.Topology.Manifold.Orientation.LocalClassTransport
+import all DifferentialGeometry.Topology.Manifold.Orientation.LocalClassTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,8 +19,7 @@ noncomputable section
 open Bundle Manifold Set Topology
 open scoped Manifold ContDiff Topology
 
-open private mfderivToContinuousLinearEquiv_toLinearEquiv_eq_ofBijective from
-  DifferentialGeometry.Topology.Manifold.Orientation.LocalClassTransport
+open DifferentialGeometry.Topology (mfderivToContinuousLinearEquiv_toLinearEquiv_eq_ofBijective)
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 

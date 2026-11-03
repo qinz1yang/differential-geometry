@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallCompact
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricWindow
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

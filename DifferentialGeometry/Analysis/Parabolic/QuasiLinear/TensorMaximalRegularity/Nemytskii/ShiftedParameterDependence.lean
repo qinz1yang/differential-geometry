@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Operator.Prod
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.ShiftedTame
+module
+
+public import Mathlib.Analysis.Normed.Operator.Prod
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.ShiftedTame
+
+@[expose] public section
 
 open scoped NNReal
 

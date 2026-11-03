@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
-import DifferentialGeometry.Geometry.Fibration.StageNearest
-import DifferentialGeometry.Geometry.Fibration.StageSlimTestApplications
+module
+
+public import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
+public import DifferentialGeometry.Geometry.Fibration.StageNearest
+public import DifferentialGeometry.Geometry.Fibration.StageSlimTestApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -2,9 +2,13 @@
 Authors: Jack McCarthy
 Modified by: Ziyang Qin
 -/
-import DifferentialGeometry.Geometry.Bundle.Section
-import DifferentialGeometry.Geometry.TensorField.Mixed.Bundle
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Section
+module
+
+public import DifferentialGeometry.Geometry.Bundle.Section
+public import DifferentialGeometry.Geometry.TensorField.Mixed.Bundle
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Section
+
+@[expose] public section
 
 noncomputable section
 namespace DifferentialGeometry

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.DifferentiatedPalatini
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pointwise
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
-import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.DifferentiatedPalatini
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pointwise
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -23,8 +26,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance : IsManifold I 1 M :=
+local instance FirstDerivativeDecomposition.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance FirstDerivativeDecomposition.instIsManifoldRealOfNatWithTopENat_differentialGeometry : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞)
     (by decide : (1 : WithTop ℕ∞) ≤ ∞)
 private local instance : IsManifold I (1 + 1) M :=

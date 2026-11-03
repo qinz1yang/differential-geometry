@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowDeep
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowDeep
+
+@[expose] public section
 
 set_option autoImplicit false
 

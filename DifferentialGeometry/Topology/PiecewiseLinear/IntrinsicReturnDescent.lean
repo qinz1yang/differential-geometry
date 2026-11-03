@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleClosedCover
-import DifferentialGeometry.Topology.PiecewiseLinear.OperationImages
-import DifferentialGeometry.Topology.PiecewiseLinear.TargetCells
-import DifferentialGeometry.Topology.PiecewiseLinear.TraceRimFiniteness
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereReturnDiskDescent
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleClosedCover
+public import DifferentialGeometry.Topology.PiecewiseLinear.OperationImages
+public import DifferentialGeometry.Topology.PiecewiseLinear.TargetCells
+public import DifferentialGeometry.Topology.PiecewiseLinear.TraceRimFiniteness
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereReturnDiskDescent
+
+@[expose] public section
 
 open Set Topology
 

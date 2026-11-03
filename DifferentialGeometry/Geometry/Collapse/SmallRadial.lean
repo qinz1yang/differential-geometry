@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
-import DifferentialGeometry.Geometry.Collapse.SmallFields
-import DifferentialGeometry.Geometry.Metric.PullbackScaling
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
+public import DifferentialGeometry.Geometry.Collapse.SmallFields
+public import DifferentialGeometry.Geometry.Metric.PullbackScaling
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Algebra.Augment
+module
+
+public import DifferentialGeometry.Topology.Homology.Algebra.Augment
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -24,7 +28,7 @@ variable {C : Type*} [Category* C] [Abelian C]
   {K L : ChainComplex C ℕ} {A B : C}
   {ε : K.X 0 ⟶ A} {η : L.X 0 ⟶ B}
   (hε : K.d 1 0 ≫ ε = 0) (hη : L.d 1 0 ≫ η = 0)
-private def augmentPositiveShortComplexIso (n : ℕ) :
+def augmentPositiveShortComplexIso (n : ℕ) :
     (K.augment ε hε).sc' (n + 3) (n + 2) (n + 1) ≅ K.sc' (n + 2) (n + 1) n :=
   ShortComplex.isoMk (Iso.refl _) (Iso.refl _) (Iso.refl _)
     (by change 𝟙 _ ≫ K.d _ _ = K.d _ _ ≫ 𝟙 _; simp)

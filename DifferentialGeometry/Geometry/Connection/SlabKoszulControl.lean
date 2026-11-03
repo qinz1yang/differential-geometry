@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.SlabCovariantChangeBound
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+module
+
+public import DifferentialGeometry.Geometry.Connection.SlabCovariantChangeBound
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

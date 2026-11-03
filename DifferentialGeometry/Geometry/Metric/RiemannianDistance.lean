@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Geometry.Metric.CurveSpeed
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
+module
+
+public import DifferentialGeometry.Geometry.Metric.CurveSpeed
+public import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.MetricSpace.VariationParametrization
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.VariationParametrization
+
+@[expose] public section
 
 open Set
 

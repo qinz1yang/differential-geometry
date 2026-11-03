@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
-import DifferentialGeometry.Geometry.Metric.Approximation.CompatibilityRecentering
-import DifferentialGeometry.Analysis.InnerProductSpace.BlockCoisometry
+module
+
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
+public import DifferentialGeometry.Geometry.Metric.Approximation.CompatibilityRecentering
+public import DifferentialGeometry.Analysis.InnerProductSpace.BlockCoisometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

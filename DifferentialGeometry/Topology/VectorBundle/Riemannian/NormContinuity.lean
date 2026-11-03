@@ -1,4 +1,8 @@
-import Mathlib.Topology.VectorBundle.Riemannian
+module
+
+public import Mathlib.Topology.VectorBundle.Riemannian
+
+@[expose] public section
 
 noncomputable section
 

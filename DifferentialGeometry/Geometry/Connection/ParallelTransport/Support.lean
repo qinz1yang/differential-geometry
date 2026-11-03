@@ -1,8 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.LocalExtrema
-import DifferentialGeometry.Analysis.Convex.NormalCone
-import DifferentialGeometry.Geometry.Connection.AlongCurveRegularity
-import DifferentialGeometry.Geometry.Metric.BundleSetDistance
-import DifferentialGeometry.Analysis.Convex.DistanceSupport
+module
+
+public import DifferentialGeometry.Geometry.Connection.AlongCurveRegularity
+public import DifferentialGeometry.Geometry.Metric.BundleSetDistance
+public import DifferentialGeometry.Analysis.Convex.DistanceSupport
+
+@[expose] public section
 
 noncomputable section
 

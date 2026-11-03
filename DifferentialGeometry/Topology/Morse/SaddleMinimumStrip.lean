@@ -3,9 +3,13 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.Morse.ConnectingFlow
-import DifferentialGeometry.Topology.Morse.MinimumSection
-import DifferentialGeometry.Topology.Morse.SaddleSection
+module
+
+public import DifferentialGeometry.Topology.Morse.ConnectingFlow
+public import DifferentialGeometry.Topology.Morse.MinimumSection
+public import DifferentialGeometry.Topology.Morse.SaddleSection
+
+@[expose] public section
 
 open Set Function
 open scoped ContDiff Manifold Topology

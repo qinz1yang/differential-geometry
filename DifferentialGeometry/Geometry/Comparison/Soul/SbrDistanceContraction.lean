@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrRightFirstVariation
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrRightFirstVariation
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.DiameterCircleCoordinate
-import DifferentialGeometry.Geometry.Comparison.OppositeDiameterArc
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DiameterCircleCoordinate
+public import DifferentialGeometry.Geometry.Comparison.OppositeDiameterArc
+
+@[expose] public section
 
 set_option autoImplicit false
 

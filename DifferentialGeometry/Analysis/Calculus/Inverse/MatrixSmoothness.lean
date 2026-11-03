@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
+
+@[expose] public section
 
 noncomputable section
 

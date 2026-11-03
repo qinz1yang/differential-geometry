@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceSlimCut
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceSlimCut
+
+@[expose] public section
 
 set_option autoImplicit false
 

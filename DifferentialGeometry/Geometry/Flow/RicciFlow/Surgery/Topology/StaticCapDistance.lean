@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckCylindricalChartBridge
-import DifferentialGeometry.Geometry.Metric.CurveVariation.LocalDistance
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckCylindricalChartBridge
+public import DifferentialGeometry.Geometry.Metric.CurveVariation.LocalDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

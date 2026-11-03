@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Covering.EmbeddedLift
+module
+
+public import DifferentialGeometry.Topology.Covering.EmbeddedLift
+
+@[expose] public section
 
 noncomputable section
 open Set Topology Manifold

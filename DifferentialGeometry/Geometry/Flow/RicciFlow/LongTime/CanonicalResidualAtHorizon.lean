@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaVolumeRescaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaVolumeRescaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -24,7 +27,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p
 
 namespace ObservedHistory
 
-private def hgwResFCV11_pre
+def hgwResFCV11_pre
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (εH C1H C2H : ℝ) (CtimeH : ℝ≥0) (εC C1C C2C : ℝ) (CtimeC : ℝ≥0)
     (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) (coef : ℝ)
@@ -108,7 +111,7 @@ private def hgwResFCV11_pre
           (∀ n i hi b, 1 ≤ a₀ * ((recordsK n i hi).static b).neck.scale) →
           region q T₀ a₀ Ho c hc σ y R hRpos Qs p recordsK)
 
-private def hgwResFCV11_regionSpatial
+def hgwResFCV11_regionSpatial
     (q : CutoffParameters) (T₀ : ℕ → ℝ) (a₀ : ℝ)
     (Ho : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k)
     (σ : ∀ k, Icc (0 : ℝ) (((Ho k).rescale (c k) (hc k)).toHistory).horizon)
@@ -146,7 +149,7 @@ private def hgwResFCV11_regionSpatial
               (tr.point av le_rfl
                 am) ϱ))
 
-private def hgwResFCV11_regionRecords
+def hgwResFCV11_regionRecords
     (q : CutoffParameters) (T₀ : ℕ → ℝ) (a₀ : ℝ)
     (Ho : ℕ → RetainedCoreHistory.{u}) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k)
     (σ : ∀ k, Icc (0 : ℝ) (((Ho k).rescale (c k) (hc k)).toHistory).horizon)

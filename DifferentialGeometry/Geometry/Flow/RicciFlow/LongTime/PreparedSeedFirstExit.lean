@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPinching
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainRecords
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedRecordScale
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceAnalyticFirstExit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryPinching
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainRecords
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedRecordScale
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceAnalyticFirstExit
+
+@[expose] public section
 
 set_option autoImplicit false
 

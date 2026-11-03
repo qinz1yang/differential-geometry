@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.CosineInverseEstimate
+module
+
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.CosineInverseEstimate
+
+@[expose] public section
 
 set_option autoImplicit false
 

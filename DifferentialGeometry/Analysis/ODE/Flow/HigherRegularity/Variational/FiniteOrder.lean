@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.FiniteOrder
-import DifferentialGeometry.Analysis.Calculus.ContDiff.PartialDerivative
-import DifferentialGeometry.Topology.MetricSpace.ClosedBallTime
-import DifferentialGeometry.Analysis.ODE.Flow.VariationalEquation
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.FiniteOrder
+public import DifferentialGeometry.Topology.MetricSpace.ClosedBallTime
+public import DifferentialGeometry.Analysis.ODE.Flow.VariationalEquation
+
+@[expose] public section
 
 noncomputable section
 

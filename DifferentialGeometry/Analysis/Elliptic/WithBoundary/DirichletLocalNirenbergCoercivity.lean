@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergDerivative
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMulDerivative
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.FluxBounds
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletNirenbergDerivative
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMulDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.FluxBounds
+
+@[expose] public section
 
 noncomputable section
 
@@ -29,7 +33,7 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance DirichletLocalNirenbergCoercivity.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 omit [T2Space M] [CompactSpace M] in

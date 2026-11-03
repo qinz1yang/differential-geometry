@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Analysis.Convex.CompactFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.AffineSubspaceTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
+module
+
+public import DifferentialGeometry.Analysis.Convex.CompactFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.AffineSubspaceTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
+
+@[expose] public section
 
 open Set
 

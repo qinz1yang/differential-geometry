@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Topology.Algebra.Support
-import DifferentialGeometry.Analysis.Calculus.Interpolation.RelativeRectangleExtension
-import DifferentialGeometry.Analysis.Calculus.Diffeomorph.RelativeBox
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Topology.Algebra.Support
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.RelativeRectangleExtension
+public import DifferentialGeometry.Analysis.Calculus.Diffeomorph.RelativeBox
+
+@[expose] public section
 
 noncomputable section
 open Set

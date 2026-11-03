@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Model
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Model
+
+@[expose] public section
 
 set_option autoImplicit false
 

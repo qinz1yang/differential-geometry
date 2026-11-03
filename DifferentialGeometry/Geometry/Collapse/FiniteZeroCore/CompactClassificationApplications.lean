@@ -1,5 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactClassification
-import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectionalCarrier
+module
+
+public import DifferentialGeometry.Analysis.Analytic.CompactlySupportedLaplaceTransform
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Topology.Compactness.Nonvanishing
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import Mathlib.Topology.ContinuousMap.Algebra
-import Mathlib.Topology.Hom.ContinuousEvalConst
-import Mathlib.Topology.MetricSpace.Lipschitz
-import DifferentialGeometry.Topology.ContinuousMap.CompactRange
-import DifferentialGeometry.Topology.MetricSpace.DenseExtension
+module
+
+public import Mathlib.Topology.ContinuousMap.Algebra
+public import Mathlib.Topology.Hom.ContinuousEvalConst
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import DifferentialGeometry.Topology.ContinuousMap.CompactRange
+public import DifferentialGeometry.Topology.MetricSpace.DenseExtension
+
+@[expose] public section
 
 noncomputable section
 

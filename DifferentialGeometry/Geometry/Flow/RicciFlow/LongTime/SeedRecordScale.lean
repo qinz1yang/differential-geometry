@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.MatchedRawScale
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.MatchedRawScale
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.MatchedRawScale
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -9,8 +14,7 @@ open Set Filter DifferentialGeometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Topology
 
-open private DifferentialGeometry.RicciFlow.Surgery.eventually_matched_raw_scale_on_history_family from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.MatchedRawScale
+open DifferentialGeometry.RicciFlow.Surgery (eventually_matched_raw_scale_on_history_family)
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 

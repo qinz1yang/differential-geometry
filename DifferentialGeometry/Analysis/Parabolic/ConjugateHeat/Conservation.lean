@@ -1,6 +1,11 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Family
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.Family
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Family
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.Divergence.Family
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
+
+@[expose] public section
 
 set_option autoImplicit false
 

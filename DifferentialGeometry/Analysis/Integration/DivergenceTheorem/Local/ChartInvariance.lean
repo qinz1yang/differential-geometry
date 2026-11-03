@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.MeasureTheory.Function.AEEqOfIntegral
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.Basic.ENNReal.Basic
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.IntegrationByParts
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.MeasureTheory.Function.AEEqOfIntegral
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import Mathlib.Basic.ENNReal.Basic
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.IntegrationByParts
+
+@[expose] public section
 
 noncomputable section
 

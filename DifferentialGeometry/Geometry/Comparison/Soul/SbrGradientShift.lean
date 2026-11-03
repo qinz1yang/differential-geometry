@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Topology.MetricSpace.IsometricSMul
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradient
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Topology.MetricSpace.IsometricSMul
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradient
+
+@[expose] public section
 
 set_option autoImplicit false
 

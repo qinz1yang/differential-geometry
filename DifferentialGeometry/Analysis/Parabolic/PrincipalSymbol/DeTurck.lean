@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.Basic
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.Basic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.Basic
+
+@[expose] public section
 
 noncomputable section
 

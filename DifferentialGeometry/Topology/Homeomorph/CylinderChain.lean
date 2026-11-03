@@ -1,13 +1,17 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Semicontinuity.Basic
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Order.Filter.AtTopBot.Archimedean
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Topology.ClosedCover
-import DifferentialGeometry.Topology.LocallyFinite.Superlevel
-import Mathlib.Analysis.Convolution
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Order.Filter.AtTopBot.Archimedean
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Topology.ClosedCover
+public import DifferentialGeometry.Topology.LocallyFinite.Superlevel
+public import Mathlib.Analysis.Convolution
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

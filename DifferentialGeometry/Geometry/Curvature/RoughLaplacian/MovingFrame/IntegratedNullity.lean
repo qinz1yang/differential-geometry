@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Weitzenbock.IntegratedCovariantTensor
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.MovingFrameBracketDivergence
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.CurvatureTraceSmoothness
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Weitzenbock.IntegratedCovariantTensor
+public import DifferentialGeometry.Analysis.Integration.L2.Pairing.MovingFrameBracketDivergence
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.CurvatureTraceSmoothness
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (covariantTensorInnerPointwise)

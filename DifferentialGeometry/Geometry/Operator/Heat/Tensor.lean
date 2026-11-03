@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Family.Basic
-import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Basic
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,10 +1,14 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingPreservation
-import DifferentialGeometry.Topology.PiecewiseLinear.InnerFirstMotionComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.InnerTubeRims
-import DifferentialGeometry.Topology.PiecewiseLinear.ModelMotionTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingConditionsAfterCancellation
-import DifferentialGeometry.Topology.PiecewiseLinear.SupportedVertexModification
-import DifferentialGeometry.Topology.PiecewiseLinear.SurvivingTrace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingPreservation
+public import DifferentialGeometry.Topology.PiecewiseLinear.InnerFirstMotionComponents
+public import DifferentialGeometry.Topology.PiecewiseLinear.InnerTubeRims
+public import DifferentialGeometry.Topology.PiecewiseLinear.ModelMotionTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingConditionsAfterCancellation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedVertexModification
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurvivingTrace
+
+@[expose] public section
 
 open Set Topology
 

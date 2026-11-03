@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
-import DifferentialGeometry.Geometry.Fibration.SupportScaleEstimates
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
+public import DifferentialGeometry.Geometry.Fibration.SupportScaleEstimates
+
+@[expose] public section
 
 set_option autoImplicit false
 

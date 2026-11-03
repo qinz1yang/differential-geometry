@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.CompactTransfer
-import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyExistenceReduction
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetDifferential
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
-import DifferentialGeometry.Geometry.Metric.Comparison.LocalDistanceComparison
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.QuasiMinimality
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.QuasiMinimality
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+
+@[expose] public section
 
 set_option autoImplicit false
 

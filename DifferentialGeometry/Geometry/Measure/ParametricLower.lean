@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.PolarFramed
-import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.PolarFramed
+public import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,8 +26,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
+local instance ParametricLower.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
+local instance instBorelSpaceParametricLower : BorelSpace M := ⟨rfl⟩
 
 theorem paramDensity_ge_of_inner_half
     (g : SmoothRiemannianMetric I M)

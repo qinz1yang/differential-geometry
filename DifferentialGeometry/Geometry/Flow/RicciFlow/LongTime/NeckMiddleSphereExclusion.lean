@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.NeckExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBandEstimates
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.NeckExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBandEstimates
+
+@[expose] public section
 
 set_option autoImplicit false
 

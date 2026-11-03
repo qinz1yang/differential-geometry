@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.SimplexStrutShortening
-import DifferentialGeometry.Geometry.Comparison.StrutVertexStability
+module
+
+public import DifferentialGeometry.Geometry.Comparison.SimplexStrutShortening
+public import DifferentialGeometry.Geometry.Comparison.StrutVertexStability
+
+@[expose] public section
 
 set_option autoImplicit false
 

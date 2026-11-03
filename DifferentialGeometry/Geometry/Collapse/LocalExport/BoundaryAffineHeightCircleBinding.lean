@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingKleinerLott
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightCircleDifferential
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTransport
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingKleinerLott
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightCircleDifferential
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

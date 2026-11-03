@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.Compactness.Compact
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.Compactness.Compact
+public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+
+@[expose] public section
 
 open scoped Manifold ContDiff Topology
 

@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.ArcCollars
-import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
-import DifferentialGeometry.External.Schoenflies.Realization
+module
+
+public import DifferentialGeometry.External.Schoenflies.ArcCollars
+public import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
+public import DifferentialGeometry.External.Schoenflies.Realization
+
+@[expose] public section
 
 /-!
 # Realizing a simple polygonal arc as a `PolyArc`

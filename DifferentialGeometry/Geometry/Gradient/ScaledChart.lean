@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Gradient.ScaledChartDifferential
-import DifferentialGeometry.Geometry.Metric.PullbackScaling
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+module
+
+public import DifferentialGeometry.Geometry.Gradient.ScaledChartDifferential
+public import DifferentialGeometry.Geometry.Metric.PullbackScaling
+public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+
+@[expose] public section
 
 noncomputable section
 

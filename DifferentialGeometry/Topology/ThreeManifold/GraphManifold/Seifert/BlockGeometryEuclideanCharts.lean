@@ -1,5 +1,8 @@
-import Mathlib
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+module
+
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

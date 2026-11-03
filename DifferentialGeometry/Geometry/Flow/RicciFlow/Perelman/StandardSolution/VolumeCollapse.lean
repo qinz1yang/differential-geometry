@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Collapse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedVolumeUpper
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniformVolumeCollapse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderLimitRicci
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Collapse
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedVolumeUpper
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniformVolumeCollapse
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderLimitRicci
+
+@[expose] public section
 
 noncomputable section
 open Set Filter
@@ -17,7 +21,7 @@ open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev VolumeCollapse.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem model_radius_buffer (A : ℝ) (hA : 1 ≤ A) :
     let δ := min (1 / 4) ((A + 1)⁻¹ ^ 2)
@@ -35,9 +39,9 @@ private theorem model_radius_buffer (A : ℝ) (hA : 1 ≤ A) :
 theorem exists_standard_high_scalar_small_volume
     {τ ε : ℝ} (hτ : 0 < τ) (hε : 0 < ε) :
     ∃ A Q₀ : ℝ, 0 < A ∧ 0 < Q₀ ∧
-      ∀ (S : PartialStandardSolution) (x : E3) (t : ℝ),
+      ∀ (S : PartialStandardSolution) (x : VolumeCollapse.E3) (t : ℝ),
         t ∈ S.domain → τ ≤ t → t < 1 → Q₀ ≤ metricScalarAt (S.metric t) x →
-        riemannianVolumeMeasure (𝓡 3) E3 (S.metric t)
+        riemannianVolumeMeasure (𝓡 3) VolumeCollapse.E3 (S.metric t)
           (riemannianBallOf (S.metric t) x (A / Real.sqrt (metricScalarAt (S.metric t) x))) ≤
             ENNReal.ofReal ε * ENNReal.ofReal ((A / Real.sqrt (metricScalarAt (S.metric t) x)) ^ 3) := by
   let κ := standardModelKappa
@@ -56,7 +60,7 @@ theorem exists_standard_high_scalar_small_volume
   have hvol := W.normalized_ball_volume_le hδ4 hA (by rw [h3A]; exact hbuffer.le)
   have hm := hcollapse W.model W.model_ancient W.model_scalar_base
   rw [h3A] at hvol
-  have hnorm : riemannianVolumeMeasure (𝓡 3) E3
+  have hnorm : riemannianVolumeMeasure (𝓡 3) VolumeCollapse.E3
       (rescaledMetric S.toSolutionOn t (S.toSolutionOn.scalar t x) W.scalar_pos 0)
         (riemannianBallOf (rescaledMetric S.toSolutionOn t (S.toSolutionOn.scalar t x) W.scalar_pos 0) x A) ≤
       ENNReal.ofReal ε * ENNReal.ofReal (A ^ 3) := by
@@ -77,7 +81,7 @@ theorem exists_standard_high_scalar_small_volume
     simpa only [mul_div_cancel₀ A (Real.sqrt_pos.mpr hQpos).ne'] using
       KappaSolutions.riemannianBallOf_scaleMetric (S.metric t) Q hQpos x (A / Real.sqrt Q)
   rw [hmetric, hball, volume_scale_apply] at hnorm
-  have hdim : Module.finrank ℝ E3 = 3 := by simp
+  have hdim : Module.finrank ℝ VolumeCollapse.E3 = 3 := by simp
   rw [hdim] at hnorm
   have hsplit : ENNReal.ofReal (A ^ 3) =
       ENNReal.ofReal (Real.sqrt Q) ^ 3 * ENNReal.ofReal ((A / Real.sqrt Q) ^ 3) := by
@@ -89,19 +93,19 @@ theorem exists_standard_high_scalar_small_volume
     (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)).mp
   exact hnorm.trans_eq (by ac_rfl)
 
-private local instance : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
+private local instance : NeZero (Module.finrank ℝ VolumeCollapse.E3) := ⟨by simp⟩
 
 theorem standard_fixed_radius_volume_tendsto_zero_of_scalar_tendsto_top
     {ι : Type*} {l : Filter ι}
-    (S : ι → PartialStandardSolution) (x : ι → E3) (t : ι → ℝ)
+    (S : ι → PartialStandardSolution) (x : ι → VolumeCollapse.E3) (t : ι → ℝ)
     (ht : ∀ i, t i ∈ (S i).domain) {τ : ℝ} (hτ : 0 < τ)
     (hlate : ∀ᶠ i in l, τ ≤ t i ∧ t i < 1)
     (hscalar : Tendsto (fun i => metricScalarAt ((S i).metric (t i)) (x i)) l atTop)
     {D : ℝ} (hD : 0 < D) :
-    Tendsto (fun i => riemannianVolumeMeasure (𝓡 3) E3 ((S i).metric (t i))
+    Tendsto (fun i => riemannianVolumeMeasure (𝓡 3) VolumeCollapse.E3 ((S i).metric (t i))
       (riemannianBallOf ((S i).metric (t i)) (x i) D)) l (𝓝 0) := by
   apply tendsto_riemannianBallOf_volume_zero_of_small_rescaled_balls
-    (fun _ : ι => E3) (fun i => (S i).metric (t i))
+    (fun _ : ι => VolumeCollapse.E3) (fun i => (S i).metric (t i))
     (fun i => (S i).complete (t i) (ht i))
     (fun i y v => by
       rw [zero_mul]
@@ -116,12 +120,12 @@ theorem standard_fixed_radius_volume_tendsto_zero_of_scalar_tendsto_top
 
 theorem standard_fixed_radius_volume_tendsto_zero_of_time_tendsto
     {ι : Type*} {l : Filter ι}
-    (S : ι → PartialStandardSolution) (x : ι → E3) (t : ι → ℝ)
+    (S : ι → PartialStandardSolution) (x : ι → VolumeCollapse.E3) (t : ι → ℝ)
     (ht : ∀ i, t i ∈ (S i).domain) {T : ℝ} (hT : 0 < T) (hT1 : T < 1)
     (htend : Tendsto t l (𝓝 T))
     (hscalar : Tendsto (fun i => metricScalarAt ((S i).metric (t i)) (x i)) l atTop)
     {D : ℝ} (hD : 0 < D) :
-    Tendsto (fun i => riemannianVolumeMeasure (𝓡 3) E3 ((S i).metric (t i))
+    Tendsto (fun i => riemannianVolumeMeasure (𝓡 3) VolumeCollapse.E3 ((S i).metric (t i))
       (riemannianBallOf ((S i).metric (t i)) (x i) D)) l (𝓝 0) := by
   apply standard_fixed_radius_volume_tendsto_zero_of_scalar_tendsto_top S x t ht (half_pos hT)
     (hscalar := hscalar) (hD := hD)

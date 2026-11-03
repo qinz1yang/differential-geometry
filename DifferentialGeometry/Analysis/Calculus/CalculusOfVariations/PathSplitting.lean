@@ -1,7 +1,11 @@
-import Mathlib.Data.Set.Operations
-import Mathlib.Data.Set.Lattice.Indexed
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Order.Group.Defs
+module
+
+public import Mathlib.Data.Set.Operations
+public import Mathlib.Data.Set.Lattice.Indexed
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Order.Group.Defs
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.Calculus.CalculusOfVariations
 

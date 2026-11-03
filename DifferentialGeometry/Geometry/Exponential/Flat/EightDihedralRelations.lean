@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.EightAxisSubgroup
-import DifferentialGeometry.Geometry.Exponential.Flat.NormalFourThreeTorsion
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.EightAxisSubgroup
+public import DifferentialGeometry.Geometry.Exponential.Flat.NormalFourThreeTorsion
+
+@[expose] public section
 
 set_option autoImplicit false
 

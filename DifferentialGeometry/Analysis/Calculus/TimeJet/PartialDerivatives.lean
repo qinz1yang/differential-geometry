@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
+module
+
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
+
+@[expose] public section
 
 open scoped ContDiff
 

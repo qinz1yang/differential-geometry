@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.SteklovEnergy
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeOperatorH1
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
-import DifferentialGeometry.Analysis.Integration.Lp.BilinearForm
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.SteklovEnergy
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeOperatorH1
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
+public import DifferentialGeometry.Analysis.Integration.Lp.BilinearForm
+
+@[expose] public section
 
 noncomputable section
 

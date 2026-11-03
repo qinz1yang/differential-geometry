@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.IsometricSMul
-import Mathlib.Topology.Instances.ENNReal.Lemmas
+module
+
+public import Mathlib.Topology.MetricSpace.IsometricSMul
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+
+@[expose] public section
 
 open scoped ENNReal
 

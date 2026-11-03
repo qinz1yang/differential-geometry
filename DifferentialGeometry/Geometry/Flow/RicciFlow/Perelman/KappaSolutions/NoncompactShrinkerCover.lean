@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Classification
-import DifferentialGeometry.Topology.Covering.CylindricalModel
-import DifferentialGeometry.Topology.Covering.SmoothLift
-import DifferentialGeometry.Topology.ProjectiveSpace.SphereHalfTurnFrame
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.NoncompactShrinkerCylinderReduction
-import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
-import DifferentialGeometry.Topology.Covering.UniversalCoverDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Classification
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.NoncompactShrinkerCylinderReduction
+public import DifferentialGeometry.Topology.Covering.UniversalCoverDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,7 +20,7 @@ open scoped _root_.Manifold ContDiff
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-private local instance upstreamNoncompactShrinkerSphereDimension :
+local instance upstreamNoncompactShrinkerSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -30,7 +30,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M] [NoncompactSpace M]
   [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M] [Inhabited M]
 
-private local instance upstreamNoncompactShrinkerC1 : IsManifold I 1 M :=
+local instance upstreamNoncompactShrinkerC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 local notation "Cylinder" => SphereTwo × ℝ

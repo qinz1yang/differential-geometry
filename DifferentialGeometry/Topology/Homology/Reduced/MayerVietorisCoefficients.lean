@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Coefficients
-import DifferentialGeometry.Topology.Homology.Reduced.MayerVietorisNaturality
+module
+
+public import DifferentialGeometry.Topology.Homology.Coefficients
+public import DifferentialGeometry.Topology.Homology.Reduced.MayerVietorisNaturality
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
 
@@ -12,7 +16,7 @@ namespace DifferentialGeometry.Homology
 variable {k : Type u} [Ring k] {R S : ModuleCat.{u} k}
   (φ : R ⟶ S) (X : TopCat.{u}) {ι : Type v} (U : ι → Set X)
 
-private theorem smallChainAugmentation_coefficient_naturality :
+theorem smallChainAugmentation_coefficient_naturality :
     (((SSet.chainComplexFunctor (ModuleCat.{u} k)).map φ).app
       (smallSingularSimplices X U : SSet)).f 0 ≫ smallChainAugmentation S X U =
     smallChainAugmentation R X U ≫ φ := by

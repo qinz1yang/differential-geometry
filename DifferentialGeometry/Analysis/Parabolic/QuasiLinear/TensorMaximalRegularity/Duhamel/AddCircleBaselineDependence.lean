@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpOperators
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleLinearizedBaseline
+module
+
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.PiLpOperators
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleLinearizedBaseline
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,7 +15,7 @@ namespace DifferentialGeometry.Topology.Ehresmann
 
 open DifferentialGeometry.Manifold.RegularLevel
 
-private theorem strip_finrank : Module.finrank ℝ (ℝ × ℝ) = 0 + 1 + Module.finrank ℝ ℝ := by
+theorem strip_finrank : Module.finrank ℝ (ℝ × ℝ) = 0 + 1 + Module.finrank ℝ ℝ := by
   simp
 
 theorem surjective_mfderiv_strip {y : ℝ × ℝ} (hy : y.2 ≠ 0) :

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.Equation.Basic
-import DifferentialGeometry.Geometry.Metric.Euclidean
+module
+
+public import DifferentialGeometry.Geometry.Metric.Euclidean
+
+@[expose] public section
 
 open scoped Manifold
 

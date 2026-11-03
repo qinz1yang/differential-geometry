@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependenceAttachment
-import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountAbelianizationRank
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependenceAttachment
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountAbelianizationRank
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
+
+@[expose] public section
 
 set_option autoImplicit false
 

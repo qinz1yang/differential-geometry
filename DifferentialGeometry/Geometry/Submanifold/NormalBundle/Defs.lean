@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Mathlib.Logic.Equiv.Prod
-import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
+module
+
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.Logic.Equiv.Prod
+public import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -169,7 +173,7 @@ theorem mfderiv_eq_zero_of_finrank_eq_zero
   exact ContinuousLinearMap.map_zero _
 
 omit [FiniteDimensional ℝ EN] [FiniteDimensional ℝ E] in
-private def normalSpaceAtEquivTangentSpaceOfEqTop
+def normalSpaceAtEquivTangentSpaceOfEqTop
     {gN : SmoothRiemannianMetric IN N}
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     (h : IsRiemannianIsometricImmersion gN gM iota) (x : N)

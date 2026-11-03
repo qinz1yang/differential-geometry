@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
-import DifferentialGeometry.Topology.Embedding.TransverseIntersectionLimit
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction
+public import DifferentialGeometry.Topology.Embedding.TransverseIntersectionLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedWeakEdge
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
-import DifferentialGeometry.Analysis.Calculus.Cutoff.BlockSlot
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedWeakEdge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
+
+@[expose] public section
 
 set_option autoImplicit false
 

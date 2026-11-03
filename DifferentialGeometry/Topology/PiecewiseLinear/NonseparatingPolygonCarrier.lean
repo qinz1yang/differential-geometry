@@ -3,13 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.SimplyConnected
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnularSplitBall
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
-import DifferentialGeometry.Topology.PiecewiseLinear.OrientableSurfaceEulerParity
-import DifferentialGeometry.Topology.PiecewiseLinear.Frame
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismLateralCircleSides
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
+public import DifferentialGeometry.Topology.PiecewiseLinear.OrientableSurfaceEulerParity
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismLateralCircleSides
+public import DifferentialGeometry.Topology.FundamentalGroup.Carrying
+
+@[expose] public section
 
 open Set Topology
 open scoped ContinuousMap

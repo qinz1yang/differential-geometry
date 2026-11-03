@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.Multilinear.Basis
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Data.Fin.Tuple.Basic
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
+module
+
+public import Mathlib.LinearAlgebra.Multilinear.Basis
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Data.Fin.Tuple.Basic
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Defs
+
+@[expose] public section
 
 noncomputable section
 

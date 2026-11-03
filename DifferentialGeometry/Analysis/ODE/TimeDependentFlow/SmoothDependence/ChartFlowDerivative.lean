@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Manifold
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.ChartOperator.ConventionBridge
+module
+
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Manifold
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.ChartOperator.ConventionBridge
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.ODE
 

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorBudget
-import DifferentialGeometry.Geometry.Collapse.RescaledLimits.UniformMetricModel
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorBudget
+public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.UniformMetricModel
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleInterior
+
+@[expose] public section
 
 set_option autoImplicit false
 

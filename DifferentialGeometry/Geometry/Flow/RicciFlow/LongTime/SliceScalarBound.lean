@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicCurvatureControlledBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalSlabEstimates
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicCurvatureControlledBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalSlabEstimates
+
+@[expose] public section
 
 set_option autoImplicit false
 

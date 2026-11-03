@@ -1,7 +1,11 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.AffineSpace.Basis
-import Mathlib.LinearAlgebra.AffineSpace.Combination
-import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.AffineSpace.Basis
+public import Mathlib.LinearAlgebra.AffineSpace.Combination
+public import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry.Affine
 

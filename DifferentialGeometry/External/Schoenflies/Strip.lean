@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Direction
-import DifferentialGeometry.External.Schoenflies.UniformBound
-import Mathlib.Data.ZMod.Basic
+module
+
+public import DifferentialGeometry.External.Schoenflies.Direction
+public import DifferentialGeometry.External.Schoenflies.UniformBound
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 
 /-!
 # Two-sided polygonal strips

@@ -3,10 +3,14 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallIntersectionDensity
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCellFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodEdge
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismSide
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallIntersectionDensity
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCellFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodEdge
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismSide
+
+@[expose] public section
 
 open Set
 

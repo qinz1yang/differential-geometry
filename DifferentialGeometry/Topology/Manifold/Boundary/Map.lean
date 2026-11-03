@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.Boundary.SmoothMap
+module
+
+public import DifferentialGeometry.Topology.Manifold.Boundary.SmoothMap
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

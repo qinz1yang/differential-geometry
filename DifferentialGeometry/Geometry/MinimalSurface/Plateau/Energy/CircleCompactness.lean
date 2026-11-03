@@ -1,11 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Integral.Subsequence
-import DifferentialGeometry.Analysis.Sobolev.Interval.EnergyCompactness
-import DifferentialGeometry.Geometry.Metric.CurveEnergy.Compactness
-import DifferentialGeometry.Geometry.Metric.CurveEnergy.Composition
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicPolar
-import DifferentialGeometry.Topology.LoopSpace.CircleParameter
-import DifferentialGeometry.Topology.UniformConvergence
-import DifferentialGeometry.Geometry.Metric.CurveEnergy.CircleCompactness
+module
+
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy.Composition
+public import DifferentialGeometry.Topology.LoopSpace.CircleParameter
+public import DifferentialGeometry.Topology.UniformConvergence
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy.CircleCompactness
+
+@[expose] public section
 
 section
 

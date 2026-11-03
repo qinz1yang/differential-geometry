@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceImmersion
-import Mathlib.Geometry.Manifold.SmoothEmbedding
+module
+
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceImmersion
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 

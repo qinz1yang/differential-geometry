@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormTensor
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Covariant
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormTensor
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Product
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance DerivativeNormCompatibility.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private def curvatureSlotEquiv : (k : ℕ) → Fin (4 + k) ≃ Fin (k + 4)
   | 0 => Equiv.refl _

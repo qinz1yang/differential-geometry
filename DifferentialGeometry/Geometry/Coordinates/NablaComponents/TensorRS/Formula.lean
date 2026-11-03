@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.TensorRS
-import DifferentialGeometry.Geometry.Coordinates.Connection.Coefficients
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.ModelBridge
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Model.TensorRS
+public import DifferentialGeometry.Geometry.Coordinates.Connection.Coefficients
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.ModelBridge
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 

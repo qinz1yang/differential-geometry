@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import DifferentialGeometry.Geometry.Thurston.PlaneDeck
+module
+
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import DifferentialGeometry.Geometry.Thurston.PlaneDeck
+
+@[expose] public section
 
 set_option autoImplicit false
 

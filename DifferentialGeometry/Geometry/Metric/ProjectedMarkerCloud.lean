@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.RetainedMarkerScaleBounds
-import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
+
+@[expose] public section
 
 set_option autoImplicit false
 

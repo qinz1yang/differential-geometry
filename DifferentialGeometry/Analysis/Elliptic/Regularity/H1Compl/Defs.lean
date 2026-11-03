@@ -1,9 +1,13 @@
-import Mathlib.Topology.UniformSpace.Completion
-import Mathlib.Topology.Algebra.GroupCompletion
-import Mathlib.Analysis.Normed.Group.Completion
-import Mathlib.Analysis.Normed.Module.Completion
-import Mathlib.Analysis.InnerProductSpace.Completion
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
+module
+
+public import Mathlib.Topology.UniformSpace.Completion
+public import Mathlib.Topology.Algebra.GroupCompletion
+public import Mathlib.Analysis.Normed.Group.Completion
+public import Mathlib.Analysis.Normed.Module.Completion
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
+
+@[expose] public section
 
 noncomputable section
 

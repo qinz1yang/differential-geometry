@@ -1,8 +1,11 @@
-import Mathlib.Algebra.Order.Floor.Semiring
-import DifferentialGeometry.Analysis.Calculus.Cutoff.LocalizedNormalizedBallCutoffs
-import DifferentialGeometry.Geometry.Metric.AffineScaleCover
-import DifferentialGeometry.Geometry.Metric.LargeCloudCover
-import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallBounds
+module
+
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import DifferentialGeometry.Geometry.Metric.AffineScaleCover
+public import DifferentialGeometry.Geometry.Metric.LargeCloudCover
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
+module
+
+public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
+
+@[expose] public section
 
 set_option autoImplicit false
 

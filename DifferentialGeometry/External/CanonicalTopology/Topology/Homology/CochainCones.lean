@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathCones
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cochains
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathCones
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cochains
+
+@[expose] public section
 
 /-! # The actual degree-one cohomology contraction -/
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Path.Variation
-import DifferentialGeometry.Topology.MetricSpace.HopfRinow
+module
+
+public import DifferentialGeometry.Geometry.Metric.Path.Variation
+public import DifferentialGeometry.Topology.MetricSpace.HopfRinow
+
+@[expose] public section
 
 set_option autoImplicit false
 

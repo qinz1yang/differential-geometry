@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreMarkedRestoration
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugMeridian
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreMarkedRestoration
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugMeridian
+
+@[expose] public section
 
 set_option autoImplicit false
 

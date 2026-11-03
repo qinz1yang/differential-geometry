@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.AngleMonotonicity
-import DifferentialGeometry.Geometry.Comparison.HyperbolicSideComparison
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+module
+
+public import DifferentialGeometry.Geometry.Comparison.AngleMonotonicity
+public import DifferentialGeometry.Geometry.Comparison.HyperbolicSideComparison
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+
+@[expose] public section
 
 set_option autoImplicit false
 

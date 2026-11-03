@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.Plancherel
-import DifferentialGeometry.Analysis.Sobolev.DirichletHs.FiniteSupport
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.Plancherel
+public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.FiniteSupport
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev Synthesis.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -28,7 +32,7 @@ open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Sobolev.Hs
 
-variable {g : SmoothRiemannianMetric (I_half n) M}
+variable {g : SmoothRiemannianMetric (Synthesis.I_half n) M}
 
 private theorem norm_dirichletHsBasisVec {σ : ℝ}
     (i : DirichletLaplacianEigenIndex g) :
@@ -47,7 +51,7 @@ private theorem norm_dirichletHsBasisVec {σ : ℝ}
     · rw [ite_eq_right hj, ite_eq_right hj, zero_pow (by norm_num), mul_zero]
   rw [hfun, tsum_ite_eq i (fun j => dirichletSobolevWeight j σ)]
 
-private def singleModeCLM {σ : ℝ}
+def singleModeCLM {σ : ℝ}
     (i : DirichletLaplacianEigenIndex g) :
     ℝ →L[ℝ] DirichletHs g σ :=
   LinearMap.mkContinuous
@@ -79,7 +83,7 @@ private theorem singleModeCLM_coeff {σ : ℝ}
 
 variable {σ : ℝ} {T : ℝ}
 
-private def singleModeTimeL2 {σ : ℝ}
+def singleModeTimeL2 {σ : ℝ}
     {T : ℝ} (i : DirichletLaplacianEigenIndex g) :
     timeL2 ℝ T →L[ℝ] timeL2 (DirichletHs g σ) T :=
   (singleModeCLM (g := g) (σ := σ) i).compLpL 2 (timeMeasure T)
@@ -185,7 +189,7 @@ private theorem inner_singleModeTimeL2_eq_zero
   rw [hit, hjt, inner_smul_left, inner_smul_right,
     inner_dirichletHsBasisVec_eq_zero hij, mul_zero, mul_zero]
 
-private def singleModeScaledCLM {σ : ℝ}
+def singleModeScaledCLM {σ : ℝ}
     {T : ℝ} (i : DirichletLaplacianEigenIndex g) :
     timeL2 ℝ T →L[ℝ]
       timeL2 (DirichletHs g σ) T :=

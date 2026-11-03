@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Convex.ProperConeFace
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Nullspace
-import DifferentialGeometry.Geometry.TensorField.Functoriality.Pullback
+module
+
+public import DifferentialGeometry.Analysis.Convex.ProperConeFace
+public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Nullspace
+
+@[expose] public section
 
 set_option autoImplicit false
 

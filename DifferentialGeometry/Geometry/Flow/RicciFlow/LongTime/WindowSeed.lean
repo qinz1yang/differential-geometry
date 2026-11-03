@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallSeedLocalFirstExit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterSeed
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallSeedLocalFirstExit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterSeed
+
+@[expose] public section
 
 set_option autoImplicit false
 

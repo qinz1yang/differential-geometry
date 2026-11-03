@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Metric.TensorInner.ClosedBallTensorNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessTransport
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.ClosedBallTensorNorm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessTransport
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -29,7 +32,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N] [SigmaCompactSpace N]
   [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
-private local instance localComparisonComplete : CompleteSpace E :=
+local instance WindowedWitnessTransport.localComparisonComplete : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
 
 theorem MetricComparisonOn.metricDerivNorm_of_local_metric
@@ -103,7 +106,7 @@ variable {M N : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 private local instance transportSourceC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance transportModelC1 : IsManifold ThreeSpaceModel 1 N :=
+local instance transportModelC1 : IsManifold ThreeSpaceModel 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance transportDimension : NeZero (Module.finrank ℝ ThreeSpace) :=
   ⟨by simp [ThreeSpace]⟩

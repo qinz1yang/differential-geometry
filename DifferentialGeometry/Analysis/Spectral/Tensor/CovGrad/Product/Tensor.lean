@@ -1,10 +1,16 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.ChartTensor0SCovariantDerivativeAgreementSucc
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.Tensor0SScalarLiftCovariantDerivativeAgreement
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.FirstOrder
-import DifferentialGeometry.Geometry.TensorField.Mixed.Field
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.ModelProduct
-import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.Tensor0SBundleLocalityIdentities
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Agreement.ChartTensor0SCovariantDerivativeAgreementSucc
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.FirstOrder
+public import DifferentialGeometry.Geometry.TensorField.Mixed.Field
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.ModelProduct
+public import DifferentialGeometry.Geometry.TensorField.BundleTrivialization.Tensor0SBundleLocalityIdentities
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature
@@ -261,7 +267,7 @@ private lemma prodUnitEval_eq_ofModel (g : SmoothRiemannianMetric I M) {p q : �
           (unitModel (I := I) (M := M) g p S b) (unitModel (I := I) (M := M) g q T b)) := by
   rw [← prodUnitEval_toModel (I := I) g S T b, Tensor0SSpace.ofModel_toModel]
 
-private def factorUnitEval (g : SmoothRiemannianMetric I M) {p : ℕ}
+def factorUnitEval (g : SmoothRiemannianMetric I M) {p : ℕ}
     (S : SmoothCcTensor g 0 p) : Π b : M, Tensor0SSpace p I b :=
   fun b => (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace p I b from S.toSection b)
     (unitTensor (I := I) (M := M) b)

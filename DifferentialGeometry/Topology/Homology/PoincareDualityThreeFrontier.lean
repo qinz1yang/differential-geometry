@@ -1,7 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyVanishing
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.Homology.HomologyTwoFrontier
-import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOneLinearEquiv
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SphereHomologyVanishing
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+public import DifferentialGeometry.Topology.Homology.HomologyTwoFrontier
+public import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOneLinearEquiv
+
+@[expose] public section
 
 noncomputable section
 

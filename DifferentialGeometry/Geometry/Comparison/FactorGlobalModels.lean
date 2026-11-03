@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FactorGeometry
-import DifferentialGeometry.Geometry.Comparison.GlobalOneDimensionalModels
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FactorGeometry
+public import DifferentialGeometry.Geometry.Comparison.GlobalOneDimensionalModels
+
+@[expose] public section
 
 set_option autoImplicit false
 

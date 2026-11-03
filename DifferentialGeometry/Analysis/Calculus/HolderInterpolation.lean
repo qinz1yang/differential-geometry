@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.MetricSpace.Holder
-import DifferentialGeometry.Analysis.Calculus.HolderTaylor
-import DifferentialGeometry.Analysis.Schauder.Holder.Basic
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.MetricSpace.Holder
+public import DifferentialGeometry.Analysis.Calculus.HolderTaylor
+public import DifferentialGeometry.Analysis.Schauder.Holder.Basic
+
+@[expose] public section
 
 noncomputable section
 

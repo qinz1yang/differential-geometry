@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerMixedAnnulus
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleCappingComponentInvariants
-import DifferentialGeometry.Topology.PiecewiseLinear.TorusAnnulusNullCircleComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerMixedAnnulus
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleCappingComponentInvariants
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusAnnulusNullCircleComplement
+
+@[expose] public section
 
 open Set Topology
 

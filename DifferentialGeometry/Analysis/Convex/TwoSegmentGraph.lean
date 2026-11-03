@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Analysis.Convex.Segment
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
+module
+
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Analysis.Convex.Segment
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
+
+@[expose] public section
 
 set_option autoImplicit false
 

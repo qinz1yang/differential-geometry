@@ -1,8 +1,12 @@
-import Mathlib.Topology.EMetricSpace.Lipschitz
-import Mathlib.Topology.MetricSpace.Bounded
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
-import DifferentialGeometry.Topology.GroupAction.CompactLifting
-import Mathlib.Analysis.Complex.Trigonometric
+module
+
+public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import Mathlib.Topology.MetricSpace.Bounded
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Projection
+public import DifferentialGeometry.Topology.GroupAction.CompactLifting
+public import Mathlib.Analysis.Complex.Trigonometric
+
+@[expose] public section
 
 open scoped Topology NNReal ENNReal
 

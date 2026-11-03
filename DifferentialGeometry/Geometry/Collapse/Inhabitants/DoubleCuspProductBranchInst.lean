@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInst
-import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInst
+public import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
+
+@[expose] public section
 
 set_option autoImplicit false
 

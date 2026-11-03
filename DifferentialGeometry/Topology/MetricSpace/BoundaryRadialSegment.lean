@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Topology.MetricSpace.LocalHopfRinow
-import DifferentialGeometry.Topology.MetricSpace.ShortCurvePrefix
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Topology.MetricSpace.LocalHopfRinow
+public import DifferentialGeometry.Topology.MetricSpace.ShortCurvePrefix
+
+@[expose] public section
 
 set_option autoImplicit false
 

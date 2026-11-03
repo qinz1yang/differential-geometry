@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceType
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.Manifold.SphereOrientation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBoundary
-import DifferentialGeometry.Geometry.Comparison.SurfaceFlatOrPositiveApplications
+module
+
+public import DifferentialGeometry.Geometry.Comparison.SurfaceFlatOrPositiveApplications
+public import DifferentialGeometry.Geometry.Curvature.Surface.PeriodicGaussBonnetBinding
+public import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

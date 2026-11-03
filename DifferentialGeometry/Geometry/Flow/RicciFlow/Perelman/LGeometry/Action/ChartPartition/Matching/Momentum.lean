@@ -1,11 +1,14 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.C1Regularity
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.OverlapDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Matching.SameChartMomentum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.InitialSegment
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.TwoPieces
-import DifferentialGeometry.Topology.Manifold.CurveChart.InitialSegment
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.RefinedSegments
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.StrictChartPartition
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.C1Regularity
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.OverlapDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Matching.SameChartMomentum
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.InitialSegment
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.TwoPieces
+public import DifferentialGeometry.Topology.Manifold.CurveChart.InitialSegment
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ChartPartition.Minimality.RefinedSegments
+
+@[expose] public section
 
 set_option autoImplicit false
 

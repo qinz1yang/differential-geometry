@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Normed.Operator.Prod
-import DifferentialGeometry.Analysis.Calculus.Inverse.AllOrderContractionGraphJets
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphRemainder
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphRemainderAllJets
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Analysis.Normed.Operator.Prod
+public import DifferentialGeometry.Analysis.Calculus.Inverse.AllOrderContractionGraphJets
+public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphRemainder
+public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphRemainderAllJets
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

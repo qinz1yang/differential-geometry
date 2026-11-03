@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.SphereSeparation.JordanBrouwer
-import DifferentialGeometry.Topology.SphereSeparation.SmoothEmbeddingComposition
-import DifferentialGeometry.Topology.SphereSeparation.Transport
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.JordanBrouwer
+public import DifferentialGeometry.Topology.SphereSeparation.SmoothEmbeddingComposition
+public import DifferentialGeometry.Topology.SphereSeparation.Transport
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -9,7 +13,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-private theorem range_equiv_comp
+theorem range_equiv_comp
     {X Y Z : Type*} (h : Y ≃ Z) (f : X → Y) :
     Set.range (h ∘ f) = h '' Set.range f := by
   ext z

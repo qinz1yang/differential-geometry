@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopComplement
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRimProduct
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopHandleRimInverse
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopComplement
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopHandleRimInverse
+import all DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRim
+import all DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRimProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,7 +17,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private abbrev actualLoopRim (b : Bool) :=
+abbrev actualLoopRim (b : Bool) :=
   standardLoopBallHandleCycle.rimChart ⟨0, standardLoopBallHandleCycle.len_pos⟩ b
 
 private def cornerRadius (v : ℝ × ℝ) : ℝ :=
@@ -107,7 +111,7 @@ private theorem cornerPoint_target (b : Bool) (θ : Circle) {v : ℝ × ℝ}
   apply smul_ne_zero (cornerRadius_pos hv).ne'
   exact norm_ne_zero_iff.mp (by rw [norm_planeOfCircle_eq_one]; norm_num)
 
-private def cornerOrbit (b : Bool) :
+def cornerOrbit (b : Bool) :
     PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ × ℝ)) ((𝓡 2).prod (𝓡 1))
       (Circle × (ℝ × ℝ)) (EuclideanSpace ℝ (Fin 2) × Circle) ∞ :=
   (actualLoopRim b).trans loopCircleCoordinates.symm
@@ -128,7 +132,7 @@ private theorem cornerOrbit_apply (b : Bool) (θ : Circle) {v : ℝ × ℝ}
     (hv : v ∈ rimBox 2) : cornerOrbit b (θ, v) = (loopRimOrbitBase b v, θ) :=
   loopRimOrbit_inverse b θ v hv
 
-private theorem cornerBox_open : IsOpen (rimBox 2) :=
+theorem cornerBox_open : IsOpen (rimBox 2) :=
   (isOpen_lt continuous_fst.abs continuous_const).inter
     (isOpen_lt continuous_snd.abs continuous_const)
 

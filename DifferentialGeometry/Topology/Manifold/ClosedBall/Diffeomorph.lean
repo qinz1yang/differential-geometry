@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.ClosedBall
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.ClosedBall
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,7 +16,7 @@ namespace DifferentialGeometry.Topology.Manifold
 
 variable {m : ℕ}
 
-private local instance closedCellCharts : ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
+local instance Diffeomorph.closedCellCharts : ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   Handle.closedCellChartedSpaceSucc m
 
 private local instance closedCellSmooth : IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
@@ -24,7 +28,7 @@ variable (D : EuclideanSpace ℝ (Fin (m + 1)) ≃ₘ⟮𝓡 (m + 1), 𝓡 (m + 
     Metric.closedBall (0 : EuclideanSpace ℝ (Fin (m + 1))) 1)
 
 include hD in
-private theorem norm_le_one_iff (x : EuclideanSpace ℝ (Fin (m + 1))) : ‖x‖ ≤ 1 ↔ ‖D x‖ ≤ 1 := by
+theorem norm_le_one_iff (x : EuclideanSpace ℝ (Fin (m + 1))) : ‖x‖ ≤ 1 ↔ ‖D x‖ ≤ 1 := by
   have h : x ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin (m + 1))) 1 ↔
       D x ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin (m + 1))) 1 := by
     constructor

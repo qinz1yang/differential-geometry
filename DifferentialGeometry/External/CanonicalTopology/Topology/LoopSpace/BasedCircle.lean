@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
-import Mathlib.Topology.Path
-import Mathlib.Topology.Maps.Proper.Basic
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+public import Mathlib.Topology.Path
+public import Mathlib.Topology.Maps.Proper.Basic
+
+@[expose] public section
 
 /-! # The actual evaluation fiber and based interval paths
 

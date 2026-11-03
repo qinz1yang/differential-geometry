@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleGram
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphTagsScalar
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFullMarkerContributors
-import DifferentialGeometry.Geometry.Fibration.FirstCloudCoverage
-import DifferentialGeometry.Analysis.Calculus.FDeriv.LeftInverse
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleGram
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphTagsScalar
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFullMarkerContributors
+public import DifferentialGeometry.Geometry.Fibration.FirstCloudCoverage
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.LeftInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 

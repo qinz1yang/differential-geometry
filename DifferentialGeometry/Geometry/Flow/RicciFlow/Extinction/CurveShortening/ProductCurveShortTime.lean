@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSolutionCorrespondence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.TerminalSolutionExtension
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductSolutionCorrespondence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.TerminalSolutionExtension
+
+@[expose] public section
 
 noncomputable section
 

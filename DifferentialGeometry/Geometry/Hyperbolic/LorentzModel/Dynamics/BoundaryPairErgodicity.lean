@@ -2,8 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.IdealEndpoints
-import DifferentialGeometry.Analysis.Ergodic.InvariantFactor
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.IdealEndpoints
+public import DifferentialGeometry.Analysis.Ergodic.InvariantFactor
+
+@[expose] public section
 
 noncomputable section
 

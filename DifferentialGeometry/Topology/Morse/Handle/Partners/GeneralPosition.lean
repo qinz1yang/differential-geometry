@@ -1,13 +1,11 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Setup.Isolate
-import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerDefs
-import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.Relative
-import DifferentialGeometry.Topology.Connected.ThinComplement
-import DifferentialGeometry.Topology.GroupAction.PeriodicOpen
-import DifferentialGeometry.Topology.MetricSpace.CompactCover
-import DifferentialGeometry.Topology.Morse.Level.Retraction
-import DifferentialGeometry.Topology.Morse.Level.EmbeddedSlices
-import DifferentialGeometry.Topology.Morse.StableManifold.Capture
-import DifferentialGeometry.Topology.Morse.StableManifold.Dimension
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.Relative
+public import DifferentialGeometry.Topology.Connected.ThinComplement
+public import DifferentialGeometry.Topology.Morse.Level.EmbeddedSlices
+public import DifferentialGeometry.Topology.Morse.StableManifold.Capture
+
+@[expose] public section
 
 set_option autoImplicit false
 

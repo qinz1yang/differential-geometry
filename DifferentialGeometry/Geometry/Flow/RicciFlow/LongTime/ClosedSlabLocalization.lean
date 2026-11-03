@@ -1,9 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.LeftBadLocalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedDistance
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
-import DifferentialGeometry.Geometry.Comparison.MetricConvergence
+module
+
+public import DifferentialGeometry.Analysis.Calculus.LeftBadLocalization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedDistance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
+public import DifferentialGeometry.Geometry.Comparison.MetricConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

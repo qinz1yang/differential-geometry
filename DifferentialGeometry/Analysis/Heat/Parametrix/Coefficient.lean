@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Heat.Parametrix.CoordinateCoefficient
-import DifferentialGeometry.Geometry.Comparison.Volume.NormalJacobianLaplacian
+module
+
+public import DifferentialGeometry.Analysis.Heat.Parametrix.CoordinateCoefficient
+public import DifferentialGeometry.Geometry.Comparison.Volume.NormalJacobianLaplacian
+
+@[expose] public section
 
 noncomputable section
 

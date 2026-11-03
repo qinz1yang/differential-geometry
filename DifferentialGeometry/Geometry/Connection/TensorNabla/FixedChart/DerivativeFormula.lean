@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.FiniteMetricRegularity
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.FiniteMetricRegularity
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.RawMetricDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

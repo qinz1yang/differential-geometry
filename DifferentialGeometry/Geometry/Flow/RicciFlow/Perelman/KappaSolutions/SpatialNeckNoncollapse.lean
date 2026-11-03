@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Neck.BallVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.BallVolume
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.BallVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

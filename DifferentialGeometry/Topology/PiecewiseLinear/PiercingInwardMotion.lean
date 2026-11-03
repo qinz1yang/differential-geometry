@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ContactSupport
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
-import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedCellMotion
-import DifferentialGeometry.Topology.PiecewiseLinear.TargetTubeMotion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ContactSupport
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
+public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedCellMotion
+public import DifferentialGeometry.Topology.PiecewiseLinear.TargetTubeMotion
+
+@[expose] public section
 
 open Set Topology
 

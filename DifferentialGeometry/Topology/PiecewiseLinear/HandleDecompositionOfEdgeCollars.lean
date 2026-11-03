@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.SeparatingComponent
-import DifferentialGeometry.Topology.PiecewiseLinear.CoveringLift
-import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
+module
+
+public import DifferentialGeometry.Topology.Connected.SeparatingComponent
+public import DifferentialGeometry.Topology.PiecewiseLinear.CoveringLift
+public import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
+
+@[expose] public section
 
 open Set Topology
 

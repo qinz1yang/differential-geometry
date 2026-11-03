@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.CancellingPair
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleTransport
-import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctValues
-import DifferentialGeometry.Topology.Morse.Rearrangement.Swap
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.CancellingPair
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Configuration.MiddleTransport
+public import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctValues
+public import DifferentialGeometry.Topology.Morse.Rearrangement.Swap
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

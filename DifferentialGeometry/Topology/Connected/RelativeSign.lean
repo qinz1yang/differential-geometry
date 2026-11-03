@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 open Set Topology
 

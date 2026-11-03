@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceSaturation
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryNoClosedBaseComponent
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceSaturation
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryNoClosedBaseComponent
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SharedInteriorAssignment
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SharedInteriorAssignment
+
+@[expose] public section
 
 set_option autoImplicit false
 

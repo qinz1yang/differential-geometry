@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
+module
+
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
+
+@[expose] public section
 
 noncomputable section
 

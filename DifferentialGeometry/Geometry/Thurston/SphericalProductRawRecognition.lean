@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
-import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCover
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereBundle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawConnectedSumConnector
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawUniverseLift
+module
+
+public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCover
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereBundle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawConnectedSumConnector
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawUniverseLift
+import all Mathlib.Algebra.Field.ZMod
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -50,8 +55,7 @@ private theorem rawRecognition_lensAction_two_one :
   rw [lensSpaceFormAction_apply, Int.cast_one, one_mul, toAdd_ofAdd]
   exact rawRecognition_lensPairRotation_neg _ rawRecognition_toCircle_two_one
 
-open private antipodalIsometry from
-  DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormProjective
+open DifferentialGeometry.Topology (antipodalIsometry)
 
 theorem lensSpaceFormGroup_two_one_eq_antipodal (hpq : IsCoprime (2 : ℤ) 1) :
     lensSpaceFormGroup 2 1 hpq = SphericalSpaceFormGroup.antipodal := by

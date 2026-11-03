@@ -3,11 +3,44 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Analysis.Convex.SegmentInterior
-import DifferentialGeometry.Topology.Manifold.SurfacePointSmoothingMapsTo
-import DifferentialGeometry.Topology.Manifold.SurfaceSegmentFamilySmoothing
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialFaceSeparation
-import DifferentialGeometry.Topology.PlanarJordan.SegmentCoordinates
+module
+
+public import DifferentialGeometry.Analysis.Convex.SegmentInterior
+public import DifferentialGeometry.Topology.Manifold.SurfacePointSmoothingMapsTo
+public import DifferentialGeometry.Topology.Manifold.SurfaceSegmentFamilySmoothing
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialFaceSeparation
+public import DifferentialGeometry.Topology.PlanarJordan.SegmentCoordinates
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Nat
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 open Set Filter Topology
 open scoped ContDiff Manifold

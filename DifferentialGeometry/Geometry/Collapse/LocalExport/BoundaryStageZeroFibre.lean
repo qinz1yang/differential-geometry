@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBaseSmooth
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageZero
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBaseSmooth
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageZero
+
+@[expose] public section
 
 set_option autoImplicit false
 

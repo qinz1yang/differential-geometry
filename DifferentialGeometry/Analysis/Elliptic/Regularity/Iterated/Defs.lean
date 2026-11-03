@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Operator.VariationalLaplacian
-import DifferentialGeometry.Analysis.Spectral.Scalar.Resolvent
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Operator.VariationalLaplacian
+public import DifferentialGeometry.Analysis.Spectral.Scalar.Resolvent
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.Homotopy.Basic
-import Mathlib.Topology.Homotopy.Equiv
+module
+
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.Homotopy.Basic
+public import Mathlib.Topology.Homotopy.Equiv
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Homotopy
 

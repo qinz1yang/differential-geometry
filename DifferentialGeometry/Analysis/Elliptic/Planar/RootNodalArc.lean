@@ -1,13 +1,17 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.Topology.Order.Compact
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.InnerProductSpace.Laplacian
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Topology.TietzeExtension
-import DifferentialGeometry.Analysis.Calculus.RadialReparametrization.SmoothZeroArc
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.InnerProductSpace.Laplacian
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Topology.TietzeExtension
+public import DifferentialGeometry.Analysis.Calculus.RadialReparametrization.SmoothZeroArc
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

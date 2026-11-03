@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapProfileSmooth
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.UnitLaw
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapProfileSmooth
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.UnitLaw
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

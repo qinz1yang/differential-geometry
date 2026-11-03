@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometryGlobal
-import DifferentialGeometry.Topology.Covering.UniversalDeckGroup
+module
+
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometryGlobal
+public import DifferentialGeometry.Topology.Covering.UniversalDeckGroup
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

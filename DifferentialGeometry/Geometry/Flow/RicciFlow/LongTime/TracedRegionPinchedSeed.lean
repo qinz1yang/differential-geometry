@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlicePinching
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowConstants
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsCore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlicePinching
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowConstants
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

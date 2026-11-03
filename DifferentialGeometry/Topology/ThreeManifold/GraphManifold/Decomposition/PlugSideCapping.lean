@@ -1,20 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Exponential
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteKurosh
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.KuroshFreeFactors
-import DifferentialGeometry.Topology.Covering.ImmersionLift
-import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingRestriction
-import DifferentialGeometry.Topology.Morse.Strip.Defs
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugCutComponents
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugComponentCapCharts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCappingCore
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgery
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCutSpace
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeThreeCone
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataGerm
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSurgery
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStep
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.NoCuts
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingRestriction
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugComponentCapCharts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCappingCore
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -53,7 +43,7 @@ private theorem plugSide_sphere_owned (i : Fin 2) :
     ((B₀).sphere i).target ⊆ (D₀).piece i :=
   E.fibrePlugCutComponents_fullSphere_owned h hlin hc hn d hs heq i
 
-private def plugSideTori (i : Fin 2) : BoundaryTori (Cᵢ i) 1 where
+def plugSideTori (i : Fin 2) : BoundaryTori (Cᵢ i) 1 where
   collar r := codRestrictOpens ((B₀).tori.collar (port i)) ((D₀).piece i)
     ((D₀).connected i).toNonempty
   source_eq r := (codRestrictOpens_source _ _ _
@@ -74,12 +64,12 @@ private theorem plugSideTori_apply (i : Fin 2) {p : Torus × EuclideanHalfSpace 
     (E.fibrePlugCutComponents_fullTorus_owned h hlin hc hn d hs heq hρ hρ1 hI havρ i
       (((B₀).tori.collar (port i)).map_source (((B₀).tori.source_eq (port i)).symm.subset hp)))
 
-private def plugSideSphere (i : Fin 2) :
+def plugSideSphere (i : Fin 2) :
     PartialDiffeomorph sphereHalfCollarModel (Cᵢ i).model
       (ClosureSphere.{u} × EuclideanHalfSpace 1) (Cᵢ i).Carrier ∞ :=
   codRestrictOpens ((B₀).sphere i) ((D₀).piece i) ((D₀).connected i).toNonempty
 
-private theorem plugSideSphere_source (i : Fin 2) :
+theorem plugSideSphere_source (i : Fin 2) :
     (E.plugSideSphere h hlin d hs hI heq hc hn hρ hρ1 havρ i).source =
       sphereHalfCollarSource :=
   (codRestrictOpens_source _ _ _
@@ -169,7 +159,7 @@ local instance plugSideCapCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCe
 local instance plugSideCapSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   Handle.closedCellIsManifold 2
 
-private def plugSideCore (i : Fin 2) : C((Cᵢ i).Carrier, (Sᵢ i).Carrier) :=
+def plugSideCore (i : Fin 2) : C((Cᵢ i).Carrier, (Sᵢ i).Carrier) :=
   ⟨fun x => ⟨(B₀).sphereCapCore x.val,
     (E.fibrePlugCapComponents_core_mem h hlin hc hn d hs heq hρ hρ1 hI havρ i x.val).mpr
       x.property⟩,
@@ -177,14 +167,14 @@ private def plugSideCore (i : Fin 2) : C((Cᵢ i).Carrier, (Sᵢ i).Carrier) :=
       (fun x => (E.fibrePlugCapComponents_core_mem h hlin hc hn d hs heq
         hρ hρ1 hI havρ i x.val).mpr x.property)⟩
 
-private def plugSideCap (i : Fin 2) : C(ClosedCell 3, (Sᵢ i).Carrier) :=
+def plugSideCap (i : Fin 2) : C(ClosedCell 3, (Sᵢ i).Carrier) :=
   ⟨fun x => ⟨(B₀).sphereCapReparameterizedCap i x,
     E.fibrePlugCapComponents_cap_owned h hlin hc hn d hs heq hρ hρ1 hI havρ i x⟩,
     ((B₀).sphereCapReparameterizedCap i).continuous.subtype_mk
       (fun x => E.fibrePlugCapComponents_cap_owned h hlin hc hn d hs heq
         hρ hρ1 hI havρ i x)⟩
 
-private theorem plugSideCore_embedding (i : Fin 2) :
+theorem plugSideCore_embedding (i : Fin 2) :
     IsSmoothEmbedding (Cᵢ i).model (Sᵢ i).model ∞
       (E.plugSideCore h hlin d hs hI heq hc hn hρ hρ1 havρ i) := by
   apply DifferentialGeometry.Topology.isSmoothEmbedding_of_lift_through_localDiffeomorph
@@ -198,7 +188,7 @@ private theorem plugSideCore_embedding (i : Fin 2) :
   intro x
   rfl
 
-private theorem plugSideCap_embedding (i : Fin 2) :
+theorem plugSideCap_embedding (i : Fin 2) :
     IsSmoothEmbedding (𝓡∂ 3) (Sᵢ i).model ∞
       (E.plugSideCap h hlin d hs hI heq hc hn hρ hρ1 havρ i) := by
   apply DifferentialGeometry.Topology.isSmoothEmbedding_of_lift_through_localDiffeomorph
@@ -222,7 +212,7 @@ private theorem plugSideCap_mem_iff {i k : Fin 2} (x : ClosedCell 3) :
   · intro hk
     exact hi.mpr (ho.trans hk)
 
-private def plugSideRetained (i : Fin 2) : BoundaryTori (Sᵢ i) 1 where
+def plugSideRetained (i : Fin 2) : BoundaryTori (Sᵢ i) 1 where
   collar r := codRestrictOpens ((B₀).sphereCapRetained.collar (port i)) ((D₁).piece i)
     ((D₁).connected i).toNonempty
   source_eq r := (codRestrictOpens_source _ _ _

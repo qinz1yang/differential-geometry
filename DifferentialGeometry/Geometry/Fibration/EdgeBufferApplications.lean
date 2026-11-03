@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.ChartedSpace
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.BorelManifold.Defs
+module
+
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.BorelManifold.Defs
+
+@[expose] public section
 
 noncomputable section
 

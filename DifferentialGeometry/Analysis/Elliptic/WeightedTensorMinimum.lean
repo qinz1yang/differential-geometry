@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.FirstNull.Basic
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.OneJet
-import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.FirstNull.Basic
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Connection.OneJet
+public import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
+public import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
+
+@[expose] public section
 
 set_option autoImplicit false
 

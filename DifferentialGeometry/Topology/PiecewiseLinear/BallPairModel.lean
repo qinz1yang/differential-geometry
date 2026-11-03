@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BallPair
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallPair
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+
+@[expose] public section
 
 open Set
 

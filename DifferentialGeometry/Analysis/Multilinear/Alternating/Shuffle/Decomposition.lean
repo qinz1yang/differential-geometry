@@ -3,12 +3,16 @@ Copyright (c) 2026 Jack McCarthy. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jack McCarthy
 -/
-import Mathlib.GroupTheory.Perm.Finite
-import Mathlib.GroupTheory.Perm.Option
-import Mathlib.LinearAlgebra.Alternating.DomCoprod
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Tactic.Group
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Shuffle.Split
+module
+
+public import Mathlib.GroupTheory.Perm.Finite
+public import Mathlib.GroupTheory.Perm.Option
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Tactic.Group
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Shuffle.Split
+
+@[expose] public section
 
 open DifferentialGeometry
 

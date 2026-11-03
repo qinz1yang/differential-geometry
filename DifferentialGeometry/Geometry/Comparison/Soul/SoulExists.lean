@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryShiftTangent
-import DifferentialGeometry.Geometry.Comparison.SliceParallelTransport
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryShiftTangent
+public import DifferentialGeometry.Geometry.Comparison.SliceParallelTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

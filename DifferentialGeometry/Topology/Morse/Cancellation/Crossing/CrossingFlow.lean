@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.CancelFunction
-import DifferentialGeometry.Analysis.ODE.Flow.LimitSet
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.CancelFunction
+
+@[expose] public section
 
 set_option autoImplicit false
 

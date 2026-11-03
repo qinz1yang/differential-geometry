@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
+module
+
+public import DifferentialGeometry.Analysis.Integration.L2.Pairing.Defs
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise tensorInnerPointwise_nonneg)

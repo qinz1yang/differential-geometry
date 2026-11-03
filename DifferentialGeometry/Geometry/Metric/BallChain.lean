@@ -1,8 +1,10 @@
-import Mathlib.Algebra.Order.Floor.Semifield
-import Mathlib.Topology.MetricSpace.Basic
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
-import DifferentialGeometry.Geometry.Metric.ForwardTransfer
+module
+
+public import Mathlib.Algebra.Order.Floor.Semifield
+public import Mathlib.Topology.MetricSpace.Basic
+public import DifferentialGeometry.Geometry.Metric.ForwardTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 

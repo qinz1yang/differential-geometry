@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.ConsistentEndpointDirections
-import DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeComparison
-import DifferentialGeometry.Geometry.Comparison.IntrinsicGeodesicDirections
-import DifferentialGeometry.Geometry.Comparison.PairedAngleLocalization
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConsistentEndpointDirections
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeComparison
+public import DifferentialGeometry.Geometry.Comparison.IntrinsicGeodesicDirections
+public import DifferentialGeometry.Geometry.Comparison.PairedAngleLocalization
+import all DifferentialGeometry.Geometry.Comparison.IntrinsicEightHingeComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

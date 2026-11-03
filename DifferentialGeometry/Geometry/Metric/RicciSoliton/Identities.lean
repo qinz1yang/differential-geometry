@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Drift
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.ContractedBianchi
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Drift
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Defs
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+public import DifferentialGeometry.Geometry.Operator.WeightedLaplacian
+
+@[expose] public section
 
 set_option autoImplicit false
 

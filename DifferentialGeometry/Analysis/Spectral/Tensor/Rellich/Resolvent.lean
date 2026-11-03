@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.Resolvent
+module
+
+public import Mathlib.Analysis.Normed.Operator.Compact.Basic
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.Resolvent
+
+@[expose] public section
 
 noncomputable section
 

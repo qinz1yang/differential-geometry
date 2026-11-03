@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-import DifferentialGeometry.Analysis.Calculus.Interpolation.InterpolationStep
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.InterpolationStep
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
+
+@[expose] public section
 
 open Set
 

@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Basic.ENNReal.Real
-import Mathlib.Tactic.Linarith
-import Mathlib.Analysis.Normed.Group.Real
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Basic.ENNReal.Real
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Analysis.Normed.Group.Real
+
+@[expose] public section
 
 section
 

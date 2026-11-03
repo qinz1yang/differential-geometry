@@ -1,6 +1,12 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
+module
+
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+
+@[expose] public section
 
 /-!
 # Chapter 02: Sobolev Approximation Layer
@@ -305,7 +311,7 @@ private lemma tsupport_normed_convolution_subset_cthickening
     (fun x hx => (Metric.mem_ball.1 ((by simpa [φ.support_normed_eq] using hx))).le)
     hu
 
-private noncomputable def shrinkingBump (n : ℕ) : ContDiffBump (0 : E) where
+noncomputable def shrinkingBump (n : ℕ) : ContDiffBump (0 : E) where
   rIn := (((n : ℝ) + 1)⁻¹) / 2
   rOut := ((n : ℝ) + 1)⁻¹
   rIn_pos := by positivity

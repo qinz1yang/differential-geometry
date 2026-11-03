@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainCones
-import DifferentialGeometry.Topology.Homology.HurewiczFrontier
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainCones
+public import DifferentialGeometry.Topology.Homology.HurewiczFrontier
+
+@[expose] public section
 
 noncomputable section
 

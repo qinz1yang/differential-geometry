@@ -1,6 +1,27 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
-import DifferentialGeometry.Geometry.Metric.Pullback.CovariantDerivative
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
+public import DifferentialGeometry.Geometry.Metric.Pullback.CovariantDerivative
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -53,14 +74,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-private noncomputable def correction
+noncomputable def correction
     (T : N ≃ₘ⟮J, J⟯ N) (h : ℝ → SmoothRiemannianMetric J N) (s : ℝ) :
     Tensor0SField (I := J) (M := N) (n := ∞) 2 :=
   pullbackTensor02FieldCross T (metricTensorField (I := J) (h s)) -
     metricTensorField (I := J) (h s)
 
 omit [SigmaCompactSpace N] in
-private theorem correction_apply
+theorem correction_apply
     (T : N ≃ₘ⟮J, J⟯ N) (h : ℝ → SmoothRiemannianMetric J N) (s : ℝ)
     (y : N) (v : Fin 2 → TangentSpace J y) :
     correction T h s y v =
@@ -68,7 +89,7 @@ private theorem correction_apply
         metricTensorField (I := J) (h s) y v := rfl
 
 omit [SigmaCompactSpace N] in
-private theorem correction_eq_zero
+theorem correction_eq_zero
     (T : N ≃ₘ⟮J, J⟯ N) (h : ℝ → SmoothRiemannianMetric J N)
     {s : ℝ} (hT : ∀ y : N, ∀ v w : TangentSpace J y,
       (h s).inner (T y) (mfderiv J J T y v) (mfderiv J J T y w) =
@@ -83,7 +104,7 @@ private theorem correction_eq_zero
   rfl
 
 omit [SigmaCompactSpace N] in
-private theorem correction_apply_eq_zero
+theorem correction_apply_eq_zero
     (T : N ≃ₘ⟮J, J⟯ N) (h : ℝ → SmoothRiemannianMetric J N)
     {s : ℝ} (hT : ∀ y : N, ∀ v w : TangentSpace J y,
       (h s).inner (T y) (mfderiv J J T y v) (mfderiv J J T y w) =
@@ -178,10 +199,27 @@ def comp_model_isometry
           (h s).inner (T x) (mfderiv J J T x v) (mfderiv J J T x w) := by
       intro x _ v w
       exact (hT s hs x v w).symm
+    let Φ : PartialDiffeomorph J J N N ∞ :=
+      { toPartialEquiv :=
+          { toFun := T
+            invFun := T.symm
+            source := Set.univ
+            target := Set.univ
+            map_source' := fun _ _ => Set.mem_univ _
+            map_target' := fun _ _ => Set.mem_univ _
+            left_inv' := fun x _ => T.symm_apply_apply x
+            right_inv' := fun x _ => T.apply_symm_apply x }
+        open_source := isOpen_univ
+        open_target := isOpen_univ
+        contMDiffOn_toFun := fun x _ => T.contMDiffWithinAt
+        contMDiffOn_invFun := fun x _ => T.symm.contMDiffWithinAt }
+    have hΦ : (Φ : N → N) = T := rfl
+    have hV : (⊤ : Set N) ⊆ Φ.source := fun _ _ => Set.mem_univ _
     have hnorm := tensor02_cov_deriv_norm_with_eq_of_partial_diffeomorph
-      (I := J) (Φ := T.toPartialDiffeomorph) (V := ⊤) (fun _ _ => trivial)
+      (I := J) (Φ := Φ) (V := ⊤) hV
       (h s) (C.jet b s) (pullbackTensor02FieldCross T (C.jet b s)) (h s)
-      hδ hG a y trivial
+      hδ hG a y (Set.mem_univ y)
+    rw [hΦ] at hnorm
     rw [hnorm]
     exact C.close a b hab s hs (T y) hy
 

@@ -1,5 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Faces
-import DifferentialGeometry.Topology.ClosedUnion
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Faces
+public import DifferentialGeometry.Topology.ClosedUnion
+public import DifferentialGeometry.Topology.Planar.PolygonRounding
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
+import all DifferentialGeometry.Topology.Planar.PolygonRounding
+
+@[expose] public section
 
 set_option autoImplicit false
 

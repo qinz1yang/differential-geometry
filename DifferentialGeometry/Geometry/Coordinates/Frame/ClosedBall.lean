@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
-import DifferentialGeometry.Topology.Handle.Manifold
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
+public import DifferentialGeometry.Topology.Handle.Manifold
+
+@[expose] public section
 
 noncomputable section
 

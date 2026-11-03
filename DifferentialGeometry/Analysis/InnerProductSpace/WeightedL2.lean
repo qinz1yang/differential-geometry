@@ -1,5 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.Inclusion.Core.Elab
+
+@[expose] public section
 
 noncomputable section
 
@@ -263,7 +268,7 @@ namespace WeightedL2
 
 variable {ι : Type*} {w v u : ι → ℝ}
 
-private lemma memℓp_sqrt_smul (w : ι → ℝ) (hw : ∀ i, 0 < w i)
+lemma memℓp_sqrt_smul (w : ι → ℝ) (hw : ∀ i, 0 < w i)
     (S : WeightedL2 w) :
     Memℓp (fun i => Real.sqrt (w i) * S.coeff i) 2 := by
   apply memℓp_gen
@@ -291,7 +296,7 @@ def toLp (w : ι → ℝ) (hw : ∀ i, 0 < w i) (S : WeightedL2 w) :
     (S : WeightedL2 w) (i : ι) :
     (toLp w hw S : ι → ℝ) i = Real.sqrt (w i) * S.coeff i := rfl
 
-private lemma weighted_summable_of_fromLp (w : ι → ℝ) (hw : ∀ i, 0 < w i)
+lemma weighted_summable_of_fromLp (w : ι → ℝ) (hw : ∀ i, 0 < w i)
     (f : lp (fun _ : ι => ℝ) 2) :
     Summable (fun i => w i * ((Real.sqrt (w i))⁻¹ * (f : ι → ℝ) i) ^ 2) := by
   have hf : Summable (fun i => ((f : ι → ℝ) i) ^ 2) := by
@@ -407,7 +412,7 @@ instance instCompleteSpace [Fact (∀ i, 0 < w i)] :
     CompleteSpace (WeightedL2 w) :=
   (rescaleEquivLp w Fact.out).toIsometryEquiv.completeSpace
 
-private lemma inclusion_weighted_summable (w v : ι → ℝ)
+lemma inclusion_weighted_summable (w v : ι → ℝ)
     (hw : ∀ i, 0 < w i) (hwv : ∀ i, w i ≤ v i) (S : WeightedL2 v) :
     Summable (fun i => w i * (S.coeff i) ^ 2) := by
   refine Summable.of_nonneg_of_le

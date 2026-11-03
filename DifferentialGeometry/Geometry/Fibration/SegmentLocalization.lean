@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
-import DifferentialGeometry.Geometry.Fibration.StageOneCutoff
-import DifferentialGeometry.Geometry.Metric.WholePreimageLocalization
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
+public import DifferentialGeometry.Geometry.Fibration.StageOneCutoff
+public import DifferentialGeometry.Geometry.Metric.WholePreimageLocalization
+
+@[expose] public section
 
 set_option autoImplicit false
 

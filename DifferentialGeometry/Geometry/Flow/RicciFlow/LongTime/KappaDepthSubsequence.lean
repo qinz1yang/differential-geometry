@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableIncrement
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitScalarCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDepthSchedule
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableIncrement
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitScalarCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDepthSchedule
+
+@[expose] public section
 
 set_option autoImplicit false
 

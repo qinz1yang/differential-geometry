@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.UniformCutoffConsumer
+module
+
+public import DifferentialGeometry.Geometry.Metric.UniformCutoffConsumer
+
+@[expose] public section
 
 set_option autoImplicit false
 

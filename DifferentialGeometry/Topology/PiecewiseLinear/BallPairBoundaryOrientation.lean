@@ -3,11 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallMarkedExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionMeetingDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.CirclePositiveConjugation
-import DifferentialGeometry.Topology.PiecewiseLinear.HalfSpaceCircleOrientation
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskTraceChart
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallMarkedExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionMeetingDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.CirclePositiveConjugation
+public import DifferentialGeometry.Topology.PiecewiseLinear.HalfSpaceCircleOrientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskTraceChart
+public import DifferentialGeometry.Topology.LocalDegree.ChartParityTransport
+public import DifferentialGeometry.Topology.Manifold.EmbeddingLocalHomeomorph
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology Manifold

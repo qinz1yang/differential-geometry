@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import DifferentialGeometry.Geometry.Boundary.Manifold.Component
-import DifferentialGeometry.Topology.Attachment.BoundaryGluing
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Geometry.Boundary.Manifold.Component
+public import DifferentialGeometry.Topology.Attachment.BoundaryGluing
+
+@[expose] public section
 
 open Set Function Topology
 open scoped Manifold ContDiff

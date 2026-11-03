@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.OverlapPieces
-import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.OverlapPieces
+public import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

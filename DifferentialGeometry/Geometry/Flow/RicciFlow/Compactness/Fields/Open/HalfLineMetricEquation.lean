@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryAlivePrefixMinimum
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhysicalDomain
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryUnitPhysicalFrame
-import DifferentialGeometry.Geometry.Curve.Reparametrization
-import DifferentialGeometry.Topology.Manifold.SmoothInterval
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryAlivePrefixMinimum
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhysicalDomain
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryUnitPhysicalFrame
+public import DifferentialGeometry.Geometry.Curve.Reparametrization
+public import DifferentialGeometry.Topology.Manifold.SmoothInterval
+
+@[expose] public section
 
 set_option autoImplicit false
 

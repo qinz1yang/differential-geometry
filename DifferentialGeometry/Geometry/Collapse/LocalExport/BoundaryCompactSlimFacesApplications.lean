@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimFacesSaturation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimFacesSaturation
+
+@[expose] public section
 
 set_option autoImplicit false
 

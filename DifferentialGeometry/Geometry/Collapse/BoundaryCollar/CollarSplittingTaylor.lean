@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsCollar
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingContract
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsCollar
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingContract
+
+@[expose] public section
 
 set_option autoImplicit false
 

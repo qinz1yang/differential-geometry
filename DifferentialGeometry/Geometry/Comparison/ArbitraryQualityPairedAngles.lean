@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.GlobalIntegerDimension
-import DifferentialGeometry.Geometry.Comparison.ScaledPairedChart
+module
+
+public import DifferentialGeometry.Geometry.Comparison.GlobalIntegerDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFibreLevel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelAdjusted
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFibreLevel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelChain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
+
+@[expose] public section
 
 set_option autoImplicit false
 

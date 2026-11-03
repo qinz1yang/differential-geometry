@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
-import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingOppositeArms
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingOppositeArms
+
+@[expose] public section
 
 set_option autoImplicit false
 

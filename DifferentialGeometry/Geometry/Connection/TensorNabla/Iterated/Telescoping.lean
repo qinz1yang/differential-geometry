@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TotalNabla0S
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.TotalNabla0S
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

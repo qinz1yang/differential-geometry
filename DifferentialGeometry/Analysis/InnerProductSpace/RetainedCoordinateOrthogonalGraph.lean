@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
-import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateGraphRow
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoordinates
+public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateGraphRow
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
+
+@[expose] public section
 
 open Set
 

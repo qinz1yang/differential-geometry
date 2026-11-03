@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffWeakEquation
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialGradientEquation
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffWeakEquation
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialGradientEquation
+
+@[expose] public section
 
 noncomputable section
 

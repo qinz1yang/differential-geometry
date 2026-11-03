@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimAxialCoordinate
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Edges
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimAxialCoordinate
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Edges
+
+@[expose] public section
 
 set_option autoImplicit false
 

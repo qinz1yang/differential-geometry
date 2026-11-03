@@ -1,9 +1,12 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
-import DifferentialGeometry.Topology.PiecewiseLinear.CurveHeightSides
-import DifferentialGeometry.Topology.Covering.RealLiftSides
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurveHeightSides
+public import DifferentialGeometry.Topology.Covering.RealLiftSides
+
+@[expose] public section
 
 open Set Topology
 

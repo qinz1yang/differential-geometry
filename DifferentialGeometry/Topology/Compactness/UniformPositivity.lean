@@ -1,6 +1,10 @@
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 open Filter Set
 open scoped Topology

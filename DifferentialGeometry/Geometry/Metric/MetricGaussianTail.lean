@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PositiveDefinite.GaussianTail
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PositiveDefinite.GaussianTail
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
+public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Closed
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Closed
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Applications
+
+@[expose] public section
 
 set_option autoImplicit false
 

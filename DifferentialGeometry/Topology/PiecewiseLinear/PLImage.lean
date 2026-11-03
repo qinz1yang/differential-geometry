@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
-import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffineSimplicial
-import DifferentialGeometry.Topology.PiecewiseLinear.RadialProjection
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorph
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffineSimplicial
+public import DifferentialGeometry.Topology.PiecewiseLinear.RadialProjection
+
+@[expose] public section
 
 open Set Topology
 

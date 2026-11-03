@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksOrientation
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 

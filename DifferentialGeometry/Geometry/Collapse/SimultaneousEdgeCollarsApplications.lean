@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollars
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollars
+
+@[expose] public section
 
 set_option autoImplicit false
 

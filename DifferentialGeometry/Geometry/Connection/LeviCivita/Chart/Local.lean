@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Algebra.Order.Chebyshev
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
-import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Algebra.Order.Chebyshev
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartSection
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

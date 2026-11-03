@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreProperties
-import DifferentialGeometry.Geometry.Fibration.SlimSubmersion
-import DifferentialGeometry.Geometry.Fibration.SlimPieceBundle
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimBundle
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreProperties
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 

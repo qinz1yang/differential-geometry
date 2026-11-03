@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.FiniteDimensional.QuadraticNormBound
-import DifferentialGeometry.Geometry.Curvature.BivectorDifferential
-import DifferentialGeometry.Geometry.Curvature.RoundCylinderOperatorPerturbation
-import DifferentialGeometry.Geometry.Operator.Restriction
+module
+
+public import DifferentialGeometry.Analysis.FiniteDimensional.QuadraticNormBound
+public import DifferentialGeometry.Geometry.Curvature.BivectorDifferential
+public import DifferentialGeometry.Geometry.Curvature.RoundCylinderOperatorPerturbation
+public import DifferentialGeometry.Geometry.Operator.Restriction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,29 +17,29 @@ open scoped Manifold ContDiff InnerProductSpace
 namespace DifferentialGeometry.Geometry.Curvature
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2 + 1)]
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev Cyl := Metric.sphere (0 : E) 1 × ℝ
+abbrev RoundCylinderLowCluster.IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev RoundCylinderLowCluster.Cyl := Metric.sphere (0 : E) 1 × ℝ
 
 private theorem restricted_height_gradient_unit
-    (U : TopologicalSpace.Opens (Cyl (E := E))) (x : U) :
+    (U : TopologicalSpace.Opens (RoundCylinderLowCluster.Cyl (E := E))) (x : U) :
     ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U).inner x
       (gradFun ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
-        (fun y : U => (y : Cyl (E := E)).2) x)
+        (fun y : U => (y : RoundCylinderLowCluster.Cyl (E := E)).2) x)
       (gradFun ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
-        (fun y : U => (y : Cyl (E := E)).2) x) = 1 := by
-  letI : TopologicalSpace (Cyl (E := E)) := inferInstance
-  letI : IsManifold IC ∞ (Cyl (E := E)) := inferInstance
-  letI : T2Space (Cyl (E := E)) := inferInstance
+        (fun y : U => (y : RoundCylinderLowCluster.Cyl (E := E)).2) x) = 1 := by
+  letI : TopologicalSpace (RoundCylinderLowCluster.Cyl (E := E)) := inferInstance
+  letI : IsManifold RoundCylinderLowCluster.IC ∞ (RoundCylinderLowCluster.Cyl (E := E)) := inferInstance
+  letI : T2Space (RoundCylinderLowCluster.Cyl (E := E)) := inferInstance
   letI : TopologicalSpace U := inferInstance
-  letI : IsManifold IC ∞ U := inferInstance
+  letI : IsManifold RoundCylinderLowCluster.IC ∞ U := inferInstance
   letI : T2Space U := inferInstance
   let gS := scaleMetric 2 (by norm_num) (roundMetric (E := E) (n := 2))
   have h := gradFun_restrictOpen (roundCylinderMetric (E := E) (n := 2))
     U Prod.snd x mdifferentiableAt_snd
   rw [mfderiv_subtype_val_apply] at h
-  have hgrad := h.trans (gradFun_height_eq_cylinderAxis gS (x : Cyl (E := E)))
+  have hgrad := h.trans (gradFun_height_eq_cylinderAxis gS (x : RoundCylinderLowCluster.Cyl (E := E)))
   rw [hgrad]
-  exact cylinderMetric_axis_unit gS (x : Cyl (E := E))
+  exact cylinderMetric_axis_unit gS (x : RoundCylinderLowCluster.Cyl (E := E))
 
 private theorem abs_inner_sub_rankOne_le_of_two_bounds
     (A : EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3))
@@ -70,31 +74,31 @@ private theorem norm_sub_rankOne_le_of_two_bounds
   exact (T.le_opNorm c).trans (mul_le_mul_of_nonneg_right hnorm (norm_nonneg c))
 
 theorem exists_unit_rankOne_approx_of_roundCylinder_metric_jets
-    (U : TopologicalSpace.Opens (Cyl (E := E)))
-    (h : SmoothRiemannianMetric IC U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 2)
+    (U : TopologicalSpace.Opens (RoundCylinderLowCluster.Cyl (E := E)))
+    (h : SmoothRiemannianMetric RoundCylinderLowCluster.IC U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 2)
     (hsmall : ∀ k : ℕ, k ≤ 2 →
       metricDerivNorm k h ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
         ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U) x ≤ ε)
-    (B : Module.Basis (Fin 3) ℝ (TangentSpace IC x)) (hB : OrthonormalBasisAt h x B) :
+    (B : Module.Basis (Fin 3) ℝ (TangentSpace RoundCylinderLowCluster.IC x)) (hB : OrthonormalBasisAt h x B) :
     ∃ v : EuclideanSpace ℝ (Fin 3), ‖v‖ = 1 ∧
       ∀ c : EuclideanSpace ℝ (Fin 3),
         ‖(traceNormalizedCurvatureOperatorAt h x B - InnerProductSpace.rankOne ℝ v v) c‖ ≤
           7207 * ε * ‖c‖ := by
-  letI : TopologicalSpace (Cyl (E := E)) := inferInstance
-  letI : IsManifold IC ∞ (Cyl (E := E)) := inferInstance
-  letI : T2Space (Cyl (E := E)) := inferInstance
+  letI : TopologicalSpace (RoundCylinderLowCluster.Cyl (E := E)) := inferInstance
+  letI : IsManifold RoundCylinderLowCluster.IC ∞ (RoundCylinderLowCluster.Cyl (E := E)) := inferInstance
+  letI : T2Space (RoundCylinderLowCluster.Cyl (E := E)) := inferInstance
   letI : TopologicalSpace U := inferInstance
-  letI : IsManifold IC ∞ U := inferInstance
+  letI : IsManifold RoundCylinderLowCluster.IC ∞ U := inferInstance
   letI : T2Space U := inferInstance
   let g := (roundCylinderMetric (E := E) (n := 2)).restrictOpen U
-  let F := fun y : U => (y : Cyl (E := E)).2
+  let F := fun y : U => (y : RoundCylinderLowCluster.Cyl (E := E)).2
   have hs0 := hsmall 0 (by norm_num)
   have hε0 : 0 ≤ ε := (Real.sqrt_nonneg _).trans hs0
   obtain ⟨v, hv, hclose⟩ := exists_unit_bivectorDifferential_approx_of_metricDerivNorm
     g h F x B hB (restricted_height_gradient_unit U x) ε hε hs0
   exact ⟨v, hv, norm_sub_rankOne_le_of_two_bounds
     (traceNormalizedCurvatureOperatorAt h x B) v
-    (fun c => (mvfderiv IC F x (bivectorNormalAt x B c)) ^ 2) ε hε0
+    (fun c => (mvfderiv RoundCylinderLowCluster.IC F x (bivectorNormalAt x B c)) ^ 2) ε hε0
     (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp
       (traceNormalizedCurvatureOperatorAt_isSelfAdjoint h x B))
     (abs_traceNormalizedCurvatureOperatorAt_sub_height_sq_le U h x ε hε hsmall B hB)

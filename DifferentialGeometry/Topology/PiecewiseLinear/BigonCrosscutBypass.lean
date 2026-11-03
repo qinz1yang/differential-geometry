@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BigonBoundaryCrossing
-import DifferentialGeometry.Topology.PiecewiseLinear.InteriorAccess
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalArcBall
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BigonBoundaryCrossing
+public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorAccess
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalArcBall
+
+@[expose] public section
 
 open Set Topology
 

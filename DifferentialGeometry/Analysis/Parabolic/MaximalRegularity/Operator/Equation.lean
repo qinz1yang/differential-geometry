@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Basic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -76,7 +80,7 @@ private theorem weightLambdaMulSqLe
         rw [← mul_assoc, scaleLaplacianWeightMulTwo (I := I) (M := M) i]
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem scaleLaplacianWeightedSummable
+theorem scaleLaplacianWeightedSummable
     (v : TensorHs (I := I) (M := M) g r s (τ + 2)) :
     Summable (fun i => tensorSobolevWeight (I := I) (M := M) i τ *
       (-(TensorEigenIdx.lambda (I := I) (M := M) i) * v.coeff i) ^ 2) := by

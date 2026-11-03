@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import Mathlib.Topology.Maps.Proper.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Topology.Manifold.NormalRelationClosed
-import DifferentialGeometry.Topology.Manifold.NearestNormalDiscCoordinates
+module
+
+public import Mathlib.Topology.Maps.Proper.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Topology.Manifold.NormalRelationClosed
+public import DifferentialGeometry.Topology.Manifold.NearestNormalDiscCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

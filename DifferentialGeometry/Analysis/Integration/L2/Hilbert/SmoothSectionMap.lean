@@ -1,8 +1,12 @@
-import Mathlib.Topology.UniformSpace.Completion
-import Mathlib.Topology.Algebra.GroupCompletion
-import Mathlib.Analysis.Normed.Group.Completion
-import Mathlib.Analysis.Normed.Module.Completion
-import DifferentialGeometry.Analysis.Integration.L2.Hilbert.DenseSubset
+module
+
+public import Mathlib.Topology.UniformSpace.Completion
+public import Mathlib.Topology.Algebra.GroupCompletion
+public import Mathlib.Analysis.Normed.Group.Completion
+public import Mathlib.Analysis.Normed.Module.Completion
+public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.DenseSubset
+
+@[expose] public section
 
 noncomputable section
 

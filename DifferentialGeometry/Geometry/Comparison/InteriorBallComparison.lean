@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.InteriorBufferComparison
-import DifferentialGeometry.Geometry.Comparison.RegionFourPoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.InteriorBufferComparison
+public import DifferentialGeometry.Geometry.Comparison.RegionFourPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -8,10 +8,15 @@ Modified from PolygonalPolyhedron.lean at e3c7230fe78d7b056a415d9ecae6f77887046b
 use local PrePolygon/inside/outside and a private canonical Mathlib adapter;
 remove the duplicate upstream polygonal Jordan dependency. See MODIFICATIONS.md.
 -/
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.LineSubdivision
-import DifferentialGeometry.External.Schoenflies.PrePolygonSep
-import Mathlib.Analysis.Convex.SimplicialComplex.Basic
-import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+module
+
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.LineSubdivision
+public import DifferentialGeometry.External.Schoenflies.PrePolygonSep
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Analysis.Convex.StrictConvexBetween
+
+@[expose] public section
 
 /-! Pre Polygon Triangulation. -/
 

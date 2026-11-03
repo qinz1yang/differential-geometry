@@ -3,10 +3,14 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
-import DifferentialGeometry.Topology.PiecewiseLinear.PieceParametrization
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCenteredPrism
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PieceParametrization
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCenteredPrism
+
+@[expose] public section
 
 open Set Topology
 

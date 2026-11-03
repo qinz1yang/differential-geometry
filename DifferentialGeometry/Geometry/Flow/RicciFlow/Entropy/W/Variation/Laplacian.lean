@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Equation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Evolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import DifferentialGeometry.Geometry.Operator.Laplacian.TimeDerivative
-import DifferentialGeometry.Geometry.Operator.LaplacianRegularity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Equation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Evolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+public import DifferentialGeometry.Geometry.Operator.Laplacian.TimeDerivative
+public import DifferentialGeometry.Geometry.Operator.LaplacianRegularity
+
+@[expose] public section
 
 noncomputable section
 open Bundle

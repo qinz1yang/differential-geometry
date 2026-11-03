@@ -1,6 +1,10 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.Basis.Submodule
-import Mathlib.Topology.Instances.AddCircle.Defs
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.Basis.Submodule
+public import Mathlib.Topology.Instances.AddCircle.Defs
+
+@[expose] public section
 
 namespace Module.Basis
 

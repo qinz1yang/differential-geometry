@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.UncappingLocalMap
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.UncappingLocalMap
+
+@[expose] public section
 
 noncomputable section
 
@@ -11,7 +15,7 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : E3) 1
 
-private local instance coverCellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) := Handle.closedCellChartedSpaceSucc 2
+local instance coverCellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) := Handle.closedCellChartedSpaceSucc 2
 private local instance coverCellSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) := Handle.closedCellIsManifold 2
 
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}

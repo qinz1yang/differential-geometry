@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSlimDifferential
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedSupportSlot
-import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSlimDifferential
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedSupportSlot
+
+@[expose] public section
 
 set_option autoImplicit false
 

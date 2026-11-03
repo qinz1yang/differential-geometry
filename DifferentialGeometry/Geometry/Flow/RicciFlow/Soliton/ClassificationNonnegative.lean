@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.CurvatureRankModels
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.NonnegativeModelCovers
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCurvatureRank
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCylinderClassification
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverRoundThreeSphere
-import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.CurvatureRankModels
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.NonnegativeModelCovers
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCurvatureRank
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCylinderClassification
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverRoundThreeSphere
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,7 +16,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry
 open Curvature Curvature.DimensionThree
 
-private instance euclideanThreeFinrankFact :
+instance ClassificationNonnegative.euclideanThreeFinrankFact :
     Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 private instance euclideanFourFinrankFact :

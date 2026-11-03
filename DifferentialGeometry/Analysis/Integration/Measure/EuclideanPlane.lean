@@ -1,10 +1,14 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FunProp
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FunProp
+
+@[expose] public section
 
 noncomputable section
 

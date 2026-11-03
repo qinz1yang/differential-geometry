@@ -3,13 +3,17 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.Topology.Connected.PathConnected
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Order.DenselyOrdered
-import Mathlib.Topology.Subpath
-import DifferentialGeometry.Topology.OpenEmbeddingFrontier
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.Connected.PathConnected
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Order.DenselyOrdered
+public import Mathlib.Topology.Subpath
+public import DifferentialGeometry.Topology.OpenEmbeddingFrontier
+
+@[expose] public section
 
 open Set Topology
 

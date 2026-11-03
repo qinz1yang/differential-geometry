@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Ordered
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Covering.GoodCovering.Ordered
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

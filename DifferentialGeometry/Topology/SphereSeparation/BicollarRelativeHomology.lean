@@ -1,7 +1,49 @@
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts
-import DifferentialGeometry.Topology.SphereSeparation.BicollarOrientation
-import DifferentialGeometry.Topology.SphereSeparation.ContractibleAmbient
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarOrientation
+public import DifferentialGeometry.Topology.SphereSeparation.ContractibleAmbient
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Convex.Contractible
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Order.BooleanAlgebra.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.LocallyConvex
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Order.IntermediateValue
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Order.T5
+import all Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,7 +53,7 @@ open Set
 
 namespace DifferentialGeometry.Topology.SphereSeparation
 
-private theorem bicollar_finTwo_eq_zero_or_one (i : Fin 2) :
+theorem bicollar_finTwo_eq_zero_or_one (i : Fin 2) :
     i = 0 ∨ i = 1 := by
   refine Fin.cases (Or.inl rfl) (fun j ↦ ?_) i
   exact Fin.cases (Or.inr rfl) (fun k ↦ Fin.elim0 k) j
@@ -50,13 +92,13 @@ private theorem centralSliceComplementUpper_compl {a : ℝ} (ha : 0 < a) :
     (centralSliceComplementUpper ha)ᶜ = centralSliceComplementLower ha := by
   rw [← centralSliceComplementLower_compl ha, compl_compl]
 
-private theorem centralSliceComplementLower_isClopen {a : ℝ} (ha : 0 < a) :
+theorem centralSliceComplementLower_isClopen {a : ℝ} (ha : 0 < a) :
     IsClopen (centralSliceComplementLower ha) := by
   refine ⟨?_, centralSliceComplementLower_isOpen ha⟩
   rw [← centralSliceComplementUpper_compl]
   exact (centralSliceComplementUpper_isOpen ha).isClosed_compl
 
-private theorem centralSliceComplementUpper_isClopen {a : ℝ} (ha : 0 < a) :
+theorem centralSliceComplementUpper_isClopen {a : ℝ} (ha : 0 < a) :
     IsClopen (centralSliceComplementUpper ha) := by
   refine ⟨?_, centralSliceComplementUpper_isOpen ha⟩
   rw [← centralSliceComplementLower_compl]
@@ -73,7 +115,7 @@ private theorem subtypeVal_image_centralSliceComplementLower {a : ℝ}
   · intro hx
     refine ⟨⟨x, ?_⟩, hx.2, rfl⟩
     intro hzero
-    exact (ne_of_lt hx.2) hzero.2
+    exact (ne_of_lt hx.2) (congrArg Subtype.val (Set.mem_singleton_iff.mp hzero.2))
 
 private theorem subtypeVal_image_centralSliceComplementUpper {a : ℝ}
     (ha : 0 < a) :
@@ -86,29 +128,29 @@ private theorem subtypeVal_image_centralSliceComplementUpper {a : ℝ}
   · intro hx
     refine ⟨⟨x, ?_⟩, hx.2, rfl⟩
     intro hzero
-    exact (ne_of_gt hx.2) hzero.2
+    exact (ne_of_gt hx.2) (congrArg Subtype.val (Set.mem_singleton_iff.mp hzero.2))
 
-private theorem centralSliceComplementLower_isConnected {a : ℝ} (ha : 0 < a) :
+theorem centralSliceComplementLower_isConnected {a : ℝ} (ha : 0 < a) :
     IsConnected (centralSliceComplementLower ha) := by
   refine ⟨?_, ?_⟩
   · obtain ⟨t, ht⟩ := (lowerAxis_connected (axialZero ha)).nonempty
     obtain ⟨p, hp⟩ := isConnected_sphereTwo.nonempty
     exact ⟨⟨⟨p, t⟩, by
       intro hzero
-      exact (ne_of_lt ht) hzero.2⟩, ht⟩
+      exact (ne_of_lt ht) (congrArg Subtype.val (Set.mem_singleton_iff.mp hzero.2))⟩, ht⟩
   · apply Topology.IsInducing.subtypeVal.isPreconnected_image.mp
     rw [subtypeVal_image_centralSliceComplementLower ha]
     exact (isConnected_sphereTwo.prod
       (lowerAxis_connected (axialZero ha))).isPreconnected
 
-private theorem centralSliceComplementUpper_isConnected {a : ℝ} (ha : 0 < a) :
+theorem centralSliceComplementUpper_isConnected {a : ℝ} (ha : 0 < a) :
     IsConnected (centralSliceComplementUpper ha) := by
   refine ⟨?_, ?_⟩
   · obtain ⟨t, ht⟩ := (upperAxis_connected (axialZero ha)).nonempty
     obtain ⟨p, hp⟩ := isConnected_sphereTwo.nonempty
     exact ⟨⟨⟨p, t⟩, by
       intro hzero
-      exact (ne_of_gt ht) hzero.2⟩, ht⟩
+      exact (ne_of_gt ht) (congrArg Subtype.val (Set.mem_singleton_iff.mp hzero.2))⟩, ht⟩
   · apply Topology.IsInducing.subtypeVal.isPreconnected_image.mp
     rw [subtypeVal_image_centralSliceComplementUpper ha]
     exact (isConnected_sphereTwo.prod

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Boundary.EmbeddedCollarPartition
+module
+
+public import DifferentialGeometry.Geometry.Boundary.EmbeddedCollarPartition
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

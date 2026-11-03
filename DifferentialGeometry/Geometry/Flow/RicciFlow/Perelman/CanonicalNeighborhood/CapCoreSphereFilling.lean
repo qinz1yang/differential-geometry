@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallSource
-import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapSphereFilling
-import DifferentialGeometry.Topology.ThreeManifold.SphereInsideBall
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallSource
+public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapSphereFilling
+public import DifferentialGeometry.Topology.ThreeManifold.SphereInsideBall
+
+@[expose] public section
 
 noncomputable section
 

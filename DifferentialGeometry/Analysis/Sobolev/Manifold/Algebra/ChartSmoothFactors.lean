@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.Defs
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.SmoothExtension
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.Defs
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.SmoothExtension
+
+@[expose] public section
 
 noncomputable section
 
@@ -23,7 +27,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private def chartLifted (α : M) (v : M → ℝ) : EuclN → ℝ :=
+def chartLifted (α : M) (v : M → ℝ) : EuclN → ℝ :=
   fun y => v ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
 
 omit [IsManifold I ∞ M] in

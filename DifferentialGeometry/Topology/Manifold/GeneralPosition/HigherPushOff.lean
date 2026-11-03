@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ClosedBall.NullhomotopyExtension
-import DifferentialGeometry.Topology.Manifold.GeneralPosition.PushOff
+module
+
+public import DifferentialGeometry.Topology.ClosedBall.NullhomotopyExtension
+public import DifferentialGeometry.Topology.Manifold.GeneralPosition.PushOff
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

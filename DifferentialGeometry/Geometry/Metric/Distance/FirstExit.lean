@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Neighborhood
-import DifferentialGeometry.Geometry.Metric.Distance.Closure
-import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
-import DifferentialGeometry.Topology.Manifold.Background
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance.Closure
+public import DifferentialGeometry.Topology.Manifold.Background
+
+@[expose] public section
 
 set_option autoImplicit false
 

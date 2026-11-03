@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import Mathlib.Analysis.Normed.Group.Bounded
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
+
+@[expose] public section
 
 noncomputable section
 

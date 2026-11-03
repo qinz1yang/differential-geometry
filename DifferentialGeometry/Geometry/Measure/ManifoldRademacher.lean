@@ -1,6 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Differentiation.Rademacher
-import DifferentialGeometry.Geometry.Measure.ChartNull
-import DifferentialGeometry.Analysis.Calculus.Rademacher.Manifold
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Rademacher.Manifold
+
+@[expose] public section
 
 set_option autoImplicit false
 

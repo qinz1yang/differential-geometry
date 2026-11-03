@@ -3,8 +3,13 @@ Copyright (c) 2026 Jack McCarthy. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jack McCarthy
 -/
-import Mathlib.GroupTheory.Perm.Option
-import Mathlib.LinearAlgebra.Alternating.DomCoprod
+module
+
+public import Mathlib.GroupTheory.Perm.Option
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.Algebra.Notation
+
+@[expose] public section
 
 namespace DifferentialGeometry.ShuffleSplit
 

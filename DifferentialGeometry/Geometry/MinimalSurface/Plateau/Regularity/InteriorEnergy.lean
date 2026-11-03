@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Asymptotics.GeometricDecay
-import DifferentialGeometry.Analysis.Integration.Integral.SmallBalls
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Scaling
-import DifferentialGeometry.Geometry.HarmonicMap.HoleFilling
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakReplacement
+module
+
+public import DifferentialGeometry.Analysis.Asymptotics.GeometricDecay
+public import DifferentialGeometry.Analysis.Integration.Integral.SmallBalls
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Scaling
+public import DifferentialGeometry.Geometry.HarmonicMap.HoleFilling
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakReplacement
+
+@[expose] public section
 
 noncomputable section
 open Manifold Set Filter MeasureTheory

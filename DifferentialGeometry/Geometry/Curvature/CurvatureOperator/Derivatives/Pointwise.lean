@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Slotwise
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Slotwise
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private noncomputable def tangentExt
+noncomputable def tangentExt
     (x : M) (v : TangentSpace I x) :
     ContMDiffSection I E ∞ (TangentSpace I : M -> Type _) :=
   ContMDiffSection.mk

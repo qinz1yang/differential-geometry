@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepTransportHistory
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNativeLayer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassDeep
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepTransportHistory
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNativeLayer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassDeep
+
+@[expose] public section
 
 set_option autoImplicit false
 

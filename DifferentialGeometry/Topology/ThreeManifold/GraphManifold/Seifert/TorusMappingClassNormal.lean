@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.IsotopyExtension
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
+module
+
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.IsotopyExtension
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusMappingClass
+
+@[expose] public section
 
 set_option autoImplicit false
 

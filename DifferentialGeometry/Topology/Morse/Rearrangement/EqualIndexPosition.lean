@@ -1,6 +1,10 @@
-import Mathlib.Topology.Algebra.Module.Cardinality
-import DifferentialGeometry.Topology.Morse.Rearrangement.Transversality
-import DifferentialGeometry.Topology.Morse.Strip.Terminal
+module
+
+public import Mathlib.Topology.Algebra.Module.Cardinality
+public import DifferentialGeometry.Topology.Morse.Rearrangement.Transversality
+public import DifferentialGeometry.Topology.Morse.Strip.Terminal
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 
@@ -632,7 +636,7 @@ theorem exists_uniform_tube_disjoint (D : GradientLikeStrip I f a b crit) {p : M
         (image_mono (image_mono (rightTube_mono' _ _ _ _ (min_le_left _ _))))
         (image_mono (image_mono (leftTube_mono' _ _ _ _ (min_le_left _ _))))
 
-private def stageInv (D₀ D : GradientLikeStrip I f a b crit) (crit₁ S : Finset M) (ε : ℝ) : Prop :=
+def stageInv (D₀ D : GradientLikeStrip I f a b crit) (crit₁ S : Finset M) (ε : ℝ) : Prop :=
   (∀ q hq, (D.chart q hq).χ = (D₀.chart q hq).χ ∧ (D.chart q hq).k = (D₀.chart q hq).k ∧
     (D.chart q hq).R = (D₀.chart q hq).R ∧ (D.chart q hq).R' = (D₀.chart q hq).R') ∧
   (∀ q hq, (D.chart q hq).r₀ ≤ (D₀.chart q hq).r₀) ∧
@@ -644,7 +648,7 @@ private def stageInv (D₀ D : GradientLikeStrip I f a b crit) (crit₁ S : Fins
     ∀ x ∈ (D.chart q' hq').χ '' (D.chart q' hq').leftModelSphere ε, ∀ t, 0 ≤ t →
       D.flow t x ∉ D.smallBall q hq)
 
-private structure StageSetup (D₀ : GradientLikeStrip I f a b crit) (crit₁ : Finset M) (ε : ℝ) : Prop where
+structure StageSetup (D₀ : GradientLikeStrip I f a b crit) (crit₁ : Finset M) (ε : ℝ) : Prop where
   hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f
   hε : 0 < ε
   hcrit₁ : ∀ q, q ∈ crit₁ ↔ q ∈ crit ∧ morseIndex I f q = 1

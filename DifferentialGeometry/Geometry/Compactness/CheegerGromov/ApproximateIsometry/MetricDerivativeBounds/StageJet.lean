@@ -1,9 +1,14 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.InverseCovariantDerivativeComponents.StageJet
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.EuclideanComponents
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
-import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.InverseCovariantDerivativeComponents.StageJet
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
+public import Mathlib.RingTheory.Flat.TorsionFree
+import all DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Bounds
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

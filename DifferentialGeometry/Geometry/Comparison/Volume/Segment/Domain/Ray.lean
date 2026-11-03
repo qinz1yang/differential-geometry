@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Interior
-import DifferentialGeometry.Analysis.Calculus.StarShaped
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Interior
+public import DifferentialGeometry.Analysis.Calculus.StarShaped
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFrontier
-import DifferentialGeometry.Topology.Homology.PoincareDualityThreeFrontier
+module
+
+public import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFrontier
+public import DifferentialGeometry.Topology.Homology.PoincareDualityThreeFrontier
+
+@[expose] public section
 
 noncomputable section
 

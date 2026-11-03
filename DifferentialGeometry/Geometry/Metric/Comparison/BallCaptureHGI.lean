@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Topology.FirstExit
-import DifferentialGeometry.Geometry.Metric.Comparison.BallCapture
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.BallCapture
+
+@[expose] public section
 
 set_option autoImplicit false
 

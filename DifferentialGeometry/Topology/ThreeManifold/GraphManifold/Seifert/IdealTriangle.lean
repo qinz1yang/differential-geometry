@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Complex.UpperHalfPlane.Metric
-import Mathlib.NumberTheory.Modular
+module
+
+public import Mathlib.Analysis.Complex.UpperHalfPlane.Metric
+public import Mathlib.NumberTheory.Modular
+
+@[expose] public section
 
 set_option autoImplicit false
 

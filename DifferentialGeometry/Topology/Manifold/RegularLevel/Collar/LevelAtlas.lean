@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Topology.Connected.LocallyConnected
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Manifold
@@ -9,10 +13,10 @@ open DifferentialGeometry.Topology.Morse
 noncomputable section
 namespace DifferentialGeometry.Manifold.RegularLevel
 
-private def insertZero (m : ℕ) (z : MorseModel m) : MorseModel (m + 1) :=
+def insertZero (m : ℕ) (z : MorseModel m) : MorseModel (m + 1) :=
   levelSetSplit m (z, 0)
 
-private theorem contDiff_insertZero (m : ℕ) : ContDiff ℝ ∞ (insertZero m) :=
+theorem contDiff_insertZero (m : ℕ) : ContDiff ℝ ∞ (insertZero m) :=
   (levelSetSplit m).toContinuousLinearEquiv.contDiff.comp (contDiff_id.prodMk contDiff_const)
 
 private theorem insertZero_fst {m : ℕ} {z : MorseModel (m + 1)}
@@ -29,14 +33,14 @@ variable {m : ℕ} {H : Type*} [TopologicalSpace H]
   (I : ModelWithCorners ℝ (MorseModel (m + 1)) H)
   [I.Boundaryless] [IsManifold I ∞ M]
 
-private def levelCoordinates {f : M → ℝ} {a : ℝ}
+def levelCoordinates {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
     (x : {y : M // f y = a}) :=
   (exists_coordinates_of_contMDiffOn I isOpen_univ hf.contMDiffOn
     (mem_univ (x : M)) (hr x x.2) a).choose
 
-private theorem levelCoordinates_spec {f : M → ℝ} {a : ℝ}
+theorem levelCoordinates_spec {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
     (x : {y : M // f y = a}) :
@@ -47,7 +51,7 @@ private theorem levelCoordinates_spec {f : M → ℝ} {a : ℝ}
     (mem_univ (x : M)) (hr x x.2) a).choose_spec
   exact ⟨h.1, h.2.2⟩
 
-private theorem levelCoordinates_insert {f : M → ℝ} {a : ℝ}
+theorem levelCoordinates_insert {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
     (x y : {y : M // f y = a}) (hy : (y : M) ∈ (levelCoordinates I hf hr x).source) :
@@ -56,7 +60,7 @@ private theorem levelCoordinates_insert {f : M → ℝ} {a : ℝ}
   apply insertZero_fst
   rw [(levelCoordinates_spec I hf hr x).2 y hy, y.2, sub_self]
 
-private theorem levelCoordinates_inverse_mem {f : M → ℝ} {a : ℝ}
+theorem levelCoordinates_inverse_mem {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
     (x : {y : M // f y = a}) {z : MorseModel m}
@@ -70,7 +74,7 @@ private theorem levelCoordinates_inverse_mem {f : M → ℝ} {a : ℝ}
   rw [hzero] at h
   linarith
 
-private def levelChart {f : M → ℝ} {a : ℝ}
+def levelChart {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0)
     (x : {y : M // f y = a}) : OpenPartialHomeomorph ({y : M // f y = a}) (MorseModel m) := by

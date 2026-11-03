@@ -1,7 +1,26 @@
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import DifferentialGeometry.Geometry.Thurston.CyclicRootLens
-import DifferentialGeometry.Geometry.Thurston.CyclicRotationLens
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensLift
+module
+
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import DifferentialGeometry.Geometry.Thurston.CyclicRootLens
+public import DifferentialGeometry.Geometry.Thurston.CyclicRotationLens
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensLift
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.FDeriv.Const
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.MetricSpace.Basic
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Const
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.MetricSpace.Basic
+
+@[expose] public section
 
 noncomputable section
 

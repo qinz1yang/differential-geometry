@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.PhaseFlow.Perturbation
+module
+
+public import DifferentialGeometry.Analysis.ODE.PhaseFlow.Perturbation
+
+@[expose] public section
 
 set_option autoImplicit false
 

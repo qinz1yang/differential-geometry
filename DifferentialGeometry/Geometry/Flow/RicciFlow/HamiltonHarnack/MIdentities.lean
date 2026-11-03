@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDerivation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.RicciTrace
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Curvature.Bochner.ContractedBianchi
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.IntrinsicDerivation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.RicciTrace
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Defs
+public import DifferentialGeometry.Geometry.Curvature.Bochner.ContractedBianchi
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,7 +25,7 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private def hamiltonDivPPerm : Equiv.Perm (Fin 4) where
+def hamiltonDivPPerm : Equiv.Perm (Fin 4) where
   toFun q := if q = 0 then 0 else if q = 1 then 2 else if q = 2 then 3 else 1
   invFun q := if q = 0 then 0 else if q = 1 then 3 else if q = 2 then 1 else 2
   left_inv q := by
@@ -30,7 +33,7 @@ private def hamiltonDivPPerm : Equiv.Perm (Fin 4) where
   right_inv q := by
     fin_cases q <;> simp
 
-private def hamiltonScalarHessianPerm : Equiv.Perm (Fin 4) where
+def hamiltonScalarHessianPerm : Equiv.Perm (Fin 4) where
   toFun q := if q = 0 then 2 else if q = 1 then 3 else if q = 2 then 0 else 1
   invFun q := if q = 0 then 2 else if q = 1 then 3 else if q = 2 then 0 else 1
   left_inv q := by
@@ -38,7 +41,7 @@ private def hamiltonScalarHessianPerm : Equiv.Perm (Fin 4) where
   right_inv q := by
     fin_cases q <;> simp
 
-private def hamiltonRicciSquarePerm : Equiv.Perm (Fin 4) where
+def hamiltonRicciSquarePerm : Equiv.Perm (Fin 4) where
   toFun q := if q = 0 then 2 else if q = 1 then 0 else if q = 2 then 1 else 3
   invFun q := if q = 0 then 1 else if q = 1 then 2 else if q = 2 then 0 else 3
   left_inv q := by
@@ -46,7 +49,7 @@ private def hamiltonRicciSquarePerm : Equiv.Perm (Fin 4) where
   right_inv q := by
     fin_cases q <;> simp
 
-private def hamiltonCurvatureRicciPerm : Equiv.Perm (Fin 6) where
+def hamiltonCurvatureRicciPerm : Equiv.Perm (Fin 6) where
   toFun q :=
     if q = 0 then 4 else if q = 1 then 0 else if q = 2 then 2 else
       if q = 3 then 5 else if q = 4 then 1 else 3

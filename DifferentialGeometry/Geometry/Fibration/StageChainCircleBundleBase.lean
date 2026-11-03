@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreProperties
-import DifferentialGeometry.Geometry.Fibration.CircleSlimLocalTriviality
-import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBases
-import DifferentialGeometry.Topology.Ehresmann.CircleBundleTrivialization
-import DifferentialGeometry.Topology.Manifold.LinearChartAtlas
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreProperties
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimLocalTriviality
+public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBases
+public import DifferentialGeometry.Topology.Ehresmann.CircleBundleTrivialization
+public import DifferentialGeometry.Topology.Manifold.LinearChartAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

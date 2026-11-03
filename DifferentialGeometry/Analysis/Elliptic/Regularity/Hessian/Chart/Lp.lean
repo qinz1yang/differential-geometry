@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.Frobenius
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.Frobenius
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

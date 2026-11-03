@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelTypesPEmpty
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreSmoothType
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelTypesPEmpty
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreSmoothType
+
+@[expose] public section
 
 set_option autoImplicit false
 

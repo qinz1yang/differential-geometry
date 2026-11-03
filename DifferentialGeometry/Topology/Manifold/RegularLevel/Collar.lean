@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Morse.RegularLevel.Band
+module
+
+public import DifferentialGeometry.Topology.Morse.RegularLevel.Band
+
+@[expose] public section
 
 set_option autoImplicit false
 

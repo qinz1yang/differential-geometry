@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.BilinearCoefficients
+module
+
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.MetricChristoffel
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.BilinearCoefficients
+import all DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,11 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Core.MinimizingVector
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Core.MinimizingVector
+import all DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Core.MinimizingVector
+import all DifferentialGeometry.Geometry.Exponential.Inverse.Radius
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -90,7 +96,7 @@ def IsCoreMinJoin
     ∀ t ∈ Set.Icc (0 : Real) 1,
       join x y t ∈ intrinsicCore (E := E) R a
 
-private def intrinsicCoreJensenMinProp
+def intrinsicCoreJensenMinProp
     (g : SmoothRiemannianMetric I M)
     (hEnorm : ∀ (x : M) (v : TangentSpace I x),
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x v v)))

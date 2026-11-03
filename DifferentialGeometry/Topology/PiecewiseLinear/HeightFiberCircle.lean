@@ -3,11 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallInterior
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiberClosure
-import DifferentialGeometry.Topology.PiecewiseLinear.LevelPolygons
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
-import DifferentialGeometry.Topology.SimplicialComplex.PuncturedConnected
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiberClosure
+public import DifferentialGeometry.Topology.PiecewiseLinear.LevelPolygons
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
+public import DifferentialGeometry.Topology.SimplicialComplex.PuncturedConnected
+
+@[expose] public section
 
 open Set
 

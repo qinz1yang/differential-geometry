@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspCollars
-import DifferentialGeometry.Topology.Connected.FinitePartitions
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspCollars
+public import DifferentialGeometry.Topology.Connected.FinitePartitions
+
+@[expose] public section
 
 set_option autoImplicit false
 

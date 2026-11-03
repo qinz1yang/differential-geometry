@@ -1,6 +1,18 @@
-import DifferentialGeometry.Analysis.Heat.Kernel.Basic
-import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.HeatFlow
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Rellich
+module
+
+public import DifferentialGeometry.Analysis.Heat.Kernel.Basic
+public import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.HeatFlow
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Rellich
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,32 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
-import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.BanachManifold
-import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBound
-import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartIdentity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.SmoothInequality
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.Basic
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Defs
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.EvenReflectionExtension
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.IteratedTower
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.Subcritical
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Euclidean.Morrey
-import DifferentialGeometry.Geometry.Bundle.Hom
-import DifferentialGeometry.External.DeGiorgi.SobolevPoincare
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
-import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
-import DifferentialGeometry.Geometry.Connection.Realization.Basic
-import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
-import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
-import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
-import DifferentialGeometry.Geometry.Operator.Laplacian.Basic
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Geometry.TensorField.Product.Basis
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Derivative.SobolevNorm
-import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartExtension
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.SmoothInequality
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
+public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.Subcritical
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Derivative.SobolevNorm
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartExtension
+
+@[expose] public section
 
 noncomputable section
 
@@ -343,7 +323,7 @@ private lemma hasCompactSupport_chartSmoothExt_pou_mul
 
 variable [T2Space M] [CompactSpace M]
 
-private def chartCarrier (α : M) : Set EuN :=
+def chartCarrier (α : M) : Set EuN :=
   (extChartAt I_hs α) ''
     (tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
       : C^∞⟮I_hs, M; ℝ⟯) : M → ℝ))

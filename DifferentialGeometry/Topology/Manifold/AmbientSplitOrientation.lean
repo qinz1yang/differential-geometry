@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
-import DifferentialGeometry.Topology.Manifold.SplitInducedOrientation
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
+public import DifferentialGeometry.Topology.Manifold.SplitInducedOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 

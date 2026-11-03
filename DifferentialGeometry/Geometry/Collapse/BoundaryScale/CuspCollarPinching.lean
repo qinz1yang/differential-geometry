@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBalls
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarLocalization
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightOnePoint
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBalls
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarLocalization
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightOnePoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

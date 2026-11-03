@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Neck.ScalarCutCore
-import DifferentialGeometry.Topology.Connected.CoverBySides
-import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
-import DifferentialGeometry.Topology.RelativeOpenInterior
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSelection
+module
+
+public import DifferentialGeometry.Geometry.Neck.ScalarCutCore
+public import DifferentialGeometry.Topology.Connected.CoverBySides
+public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+public import DifferentialGeometry.Topology.RelativeOpenInterior
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,11 @@
-import Mathlib.Order.Hom.Set
-import Mathlib.Topology.Order.MonotoneContinuity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FixedTraceBoundaryRank
-import DifferentialGeometry.Topology.Circle.Lift
+module
+
+public import Mathlib.Order.Hom.Set
+public import Mathlib.Topology.Order.MonotoneContinuity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.FixedTraceBoundaryRank
+public import DifferentialGeometry.Topology.Circle.Lift
+
+@[expose] public section
 
 set_option autoImplicit false
 

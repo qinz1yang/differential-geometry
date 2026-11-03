@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Lean.Elab.Tactic.Omega
+
+@[expose] public section
 
 set_option autoImplicit false
 

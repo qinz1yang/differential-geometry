@@ -1,5 +1,11 @@
-import DifferentialGeometry.Analysis.Estimates.BilinearMapPerturbation
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.Basic
+module
+
+public import DifferentialGeometry.Analysis.Estimates.BilinearMapPerturbation
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.StageComparison.Basic
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

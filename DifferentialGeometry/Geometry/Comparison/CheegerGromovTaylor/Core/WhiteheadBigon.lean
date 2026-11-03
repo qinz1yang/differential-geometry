@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Pullback.CompleteMetricExtension
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Convexity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Pullback.CompleteMetricExtension
+public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Convexity
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingCylinderSquare
-import DifferentialGeometry.Topology.PiecewiseLinear.ExteriorCollarCrossings
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskBoundary
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingCylinderSquare
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExteriorCollarCrossings
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskBoundary
+
+@[expose] public section
 
 open Set
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.VolumeLowerBound
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.LocalJacobi
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.VolumeLowerBound
+public import DifferentialGeometry.Geometry.Comparison.Jacobi.FrameBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -117,8 +121,8 @@ theorem exists_uniform_local_cgt_radius
   have hadd : R / 8 + R / 8 = R / 4 := by ring
   simpa only [hhalf, hadd] using hCGT
 
-private local instance localCGTMeasurableE : MeasurableSpace E := borel E
-private local instance localCGTBorelE : BorelSpace E := ⟨rfl⟩
+local instance localCGTMeasurableE : MeasurableSpace E := borel E
+local instance localCGTBorelE : BorelSpace E := ⟨rfl⟩
 
 theorem intrInj_ge_vol_of_local_ball
     (g : SmoothRiemannianMetric I M)

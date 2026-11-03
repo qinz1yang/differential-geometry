@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryJointAffineHeightApproximation
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelForget
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelConstruction
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryValueDifferentialEstimates
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

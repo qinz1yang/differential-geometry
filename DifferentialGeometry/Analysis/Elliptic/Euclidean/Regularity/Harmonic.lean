@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.HigherOrder
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
+
+@[expose] public section
 
 noncomputable section
 

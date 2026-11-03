@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexCons
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexCons
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

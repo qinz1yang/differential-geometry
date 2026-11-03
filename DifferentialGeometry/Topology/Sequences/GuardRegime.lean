@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Order.Filter.AtTopBot.Basic
-import Mathlib.Order.Monotone.Defs
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Order.Monotone.Defs
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,12 @@
-import Mathlib.Tactic.Ring
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import DifferentialGeometry.Analysis.Calculus.AffineComposition
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeAffine
-import DifferentialGeometry.External.DeGiorgi.PositivePart
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.LinearEquiv
+module
+
+public import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
+public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeAffine
+public import DifferentialGeometry.External.DeGiorgi.PositivePart
+
+@[expose] public section
 
 section
 

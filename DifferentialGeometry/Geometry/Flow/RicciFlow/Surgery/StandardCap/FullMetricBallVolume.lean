@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.BallVolumeComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricWindowCapture
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Metric.Covering
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.BallVolumeComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricWindowCapture
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,18 +16,18 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
-private abbrev CurvGE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev CurvGIC := (𝓡 2).prod 𝓘(ℝ)
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace CurvGE3 (InsertionQuotient hB) :=
+abbrev FullMetricBallVolume.CurvGE3 := EuclideanSpace ℝ (Fin 3)
+abbrev FullMetricBallVolume.CurvGIC := (𝓡 2).prod 𝓘(ℝ)
+private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace FullMetricBallVolume.CurvGE3 (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-private local instance : NeZero (Module.finrank ℝ CurvGE3) := ⟨by simp⟩
+private local instance : NeZero (Module.finrank ℝ FullMetricBallVolume.CurvGE3) := ⟨by simp⟩
 private local instance {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
   radialCapAttachment_t2Space transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : SigmaCompactSpace (InsertionQuotient hB) := by
   let : SecondCountableTopology (InsertionQuotient hB) := radialCapAttachment_secondCountableTopology transitionEnd_pos hB
-  let : LocallyCompactSpace (InsertionQuotient hB) := ChartedSpace.locallyCompactSpace CurvGE3 (InsertionQuotient hB)
+  let : LocallyCompactSpace (InsertionQuotient hB) := ChartedSpace.locallyCompactSpace FullMetricBallVolume.CurvGE3 (InsertionQuotient hB)
   infer_instance
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
@@ -32,7 +36,7 @@ variable {ι : Type*} [Finite ι] {precision : ι → ℝ}
 variable (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph CurvGIC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph FullMetricBallVolume.CurvGIC I ∞ (f i))
 local notation "CurvGQ" => FiniteCapQuotient transitionEnd_pos hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 variable (U : Opens M) (g : SmoothRiemannianMetric I U)
 variable (R : Set (ConnectedComponents (cutCore f)))
@@ -59,7 +63,7 @@ private local instance {B : ℝ} {hB : 0 < B} : BorelSpace (InsertionQuotient hB
 theorem finiteFullPreparedMetric_normalized_tip_ball_volume_ge [SigmaCompactSpace M]
     (b : CurvGB) (heps : ε ≤ 1 / 2) {ρ : ℝ} (hρ : 0 < ρ) (hρD : ρ < D) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace FullMetricBallVolume.CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace CurvGQ := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
@@ -69,11 +73,11 @@ theorem finiteFullPreparedMetric_normalized_tip_ball_volume_ge [SigmaCompactSpac
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
     ENNReal.ofReal (1 / 4 : ℝ) *
-      riemannianVolumeMeasure (𝓡 3) CurvGE3 metric (Metric.closedBall (0 : CurvGE3) (ρ / 4)) ≤
+      riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 metric (Metric.closedBall (0 : FullMetricBallVolume.CurvGE3) (ρ / 4)) ≤
       riemannianVolumeMeasure (𝓡 3) CurvGRet (scaleMetric Q (d b).scalar_pos gRet)
         (riemannianBallOf (scaleMetric Q (d b).scalar_pos gRet) (F ((w b).data.tip)) ρ) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace FullMetricBallVolume.CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace CurvGQ := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
@@ -99,7 +103,7 @@ theorem finiteFullPreparedMetric_tip_ball_volume_ge_on_curvature_controlled_flow
     (b : CurvGB) (heps : ε ≤ 1 / 2) {ρ : ℝ} (hρ : 0 < ρ) (hρD : ρ < D)
     (T K : ℝ) (hT : 0 ≤ T) (hK : 0 ≤ K) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace FullMetricBallVolume.CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace CurvGQ := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
@@ -115,12 +119,12 @@ theorem finiteFullPreparedMetric_tip_ball_volume_ge_on_curvature_controlled_flow
         Real.sqrt (Tensor0SBundle.normSq0S (S.base.metric t) x 4 (S.base.rm04 t x)) ≤ K) →
       ∀ t ∈ Icc 0 T,
         ENNReal.ofReal (Real.exp (-(27 * K * T))) * (ENNReal.ofReal (1 / 4 : ℝ) *
-          riemannianVolumeMeasure (𝓡 3) CurvGE3 metric
-            (Metric.closedBall (0 : CurvGE3) (Real.exp (-(9 * K * T)) * ρ / 4))) ≤
+          riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 metric
+            (Metric.closedBall (0 : FullMetricBallVolume.CurvGE3) (Real.exp (-(9 * K * T)) * ρ / 4))) ≤
         riemannianVolumeMeasure (𝓡 3) CurvGRet (S.base.metric t)
           (riemannianBallOf (S.base.metric t) (F ((w b).data.tip)) ρ) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace FullMetricBallVolume.CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace CurvGQ := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
@@ -140,8 +144,8 @@ theorem finiteFullPreparedMetric_tip_ball_volume_ge_on_curvature_controlled_flow
     U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b heps
       (mul_pos (Real.exp_pos _) hρ) hsmall
   have hinit : ENNReal.ofReal (1 / 4 : ℝ) *
-      riemannianVolumeMeasure (𝓡 3) CurvGE3 metric
-        (Metric.closedBall (0 : CurvGE3) (Real.exp (-(9 * K * T)) * ρ / 4)) ≤
+      riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 metric
+        (Metric.closedBall (0 : FullMetricBallVolume.CurvGE3) (Real.exp (-(9 * K * T)) * ρ / 4)) ≤
       riemannianVolumeMeasure (𝓡 3) CurvGRet (S.base.metric 0)
         (riemannianBallOf (S.base.metric 0) (F ((w b).data.tip))
           (Real.exp (-(9 * K * T)) * ρ)) := by
@@ -149,9 +153,9 @@ theorem finiteFullPreparedMetric_tip_ball_volume_ge_on_curvature_controlled_flow
     exact hv
   have h := riemannianVolumeMeasure_ball_ge_of_initial_volume_and_curvature_bound S hS
     hT hK hcarrier hregular hRm ht (F ((w b).data.tip)) hρ.le (by
-      simpa only [show Module.finrank ℝ CurvGE3 = 3 by simp [CurvGE3], Nat.cast_ofNat,
+      simpa only [show Module.finrank ℝ FullMetricBallVolume.CurvGE3 = 3 by simp [FullMetricBallVolume.CurvGE3], Nat.cast_ofNat,
         show (3 : ℝ) ^ 2 = 9 by norm_num] using hinit)
-  simpa only [show Module.finrank ℝ CurvGE3 = 3 by simp [CurvGE3], Nat.cast_ofNat,
+  simpa only [show Module.finrank ℝ FullMetricBallVolume.CurvGE3 = 3 by simp [FullMetricBallVolume.CurvGE3], Nat.cast_ofNat,
     show (3 : ℝ) ^ 2 = 9 by norm_num, show (3 : ℝ) ^ 3 = 27 by norm_num] using h
 
 private theorem captured_ball_volume_lower_bound
@@ -172,16 +176,16 @@ private theorem captured_ball_volume_lower_bound
     ((ENNReal.add_lt_add_left hdist hy).trans_le hcapture)
 
 private theorem standard_cap_ball_volume_pos {ρ : ℝ} (hρ : 0 < ρ) :
-    0 < (riemannianVolumeMeasure (𝓡 3) CurvGE3 metric
-      (Metric.closedBall (0 : CurvGE3) ρ)).toReal := by
-  let μ := riemannianVolumeMeasure (𝓡 3) CurvGE3 metric
+    0 < (riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 metric
+      (Metric.closedBall (0 : FullMetricBallVolume.CurvGE3) ρ)).toReal := by
+  let μ := riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 metric
   let _ : μ.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure metric
   let _ : IsFiniteMeasureOnCompacts μ := riemannianVolumeMeasure_isFiniteMeasureOnCompacts metric
   apply ENNReal.toReal_pos
   · apply ne_of_gt
     exact (Metric.isOpen_ball.measure_pos μ ⟨0, Metric.mem_ball_self hρ⟩).trans_le
       (measure_mono Metric.ball_subset_closedBall)
-  · exact (isCompact_closedBall (0 : CurvGE3) ρ).measure_ne_top
+  · exact (isCompact_closedBall (0 : FullMetricBallVolume.CurvGE3) ρ).measure_ne_top
 
 private theorem cubic_volume_bound_of_le_reserve
     {r R v : ℝ} (hr : 0 ≤ r) (hR : 0 < R) (hrR : r ≤ R) (hv : 0 ≤ v)
@@ -200,7 +204,7 @@ theorem finiteFullPreparedMetric_captured_tip_ball_volume_ratio_ge [SigmaCompact
     (hρ : 0 < ρ) (hρD : ρ < D) (hRmax : 0 < Rmax)
     (T K : ℝ) (hT : 0 ≤ T) (hK : 0 ≤ K) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace FullMetricBallVolume.CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace CurvGQ := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
@@ -210,8 +214,8 @@ theorem finiteFullPreparedMetric_captured_tip_ball_volume_ratio_ge [SigmaCompact
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
     let ν := Real.exp (-(27 * K * T)) / 4 *
-      (riemannianVolumeMeasure (𝓡 3) CurvGE3 metric
-        (Metric.closedBall (0 : CurvGE3) (Real.exp (-(9 * K * T)) * ρ / 4))).toReal / Rmax ^ 3
+      (riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 metric
+        (Metric.closedBall (0 : FullMetricBallVolume.CurvGE3) (Real.exp (-(9 * K * T)) * ρ / 4))).toReal / Rmax ^ 3
     0 < ν ∧
     ∀ (Δ : RealTimeInterval) (S : SolutionOn (I := 𝓡 3) (M := CurvGRet) Δ),
       IsSolutionOn S → S.base.metric 0 = scaleMetric Q (d b).scalar_pos gRet →
@@ -225,15 +229,15 @@ theorem finiteFullPreparedMetric_captured_tip_ball_volume_ratio_ge [SigmaCompact
           riemannianVolumeMeasure (𝓡 3) CurvGRet (S.base.metric t)
             (riemannianBallOf (S.base.metric t) q r) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace FullMetricBallVolume.CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace CurvGQ := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace CurvGRet := isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) (CurvGRet).isOpen)
   dsimp only
-  let V := riemannianVolumeMeasure (𝓡 3) CurvGE3 metric
-    (Metric.closedBall (0 : CurvGE3) (Real.exp (-(9 * K * T)) * ρ / 4))
+  let V := riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 metric
+    (Metric.closedBall (0 : FullMetricBallVolume.CurvGE3) (Real.exp (-(9 * K * T)) * ρ / 4))
   have hV : 0 < V.toReal := standard_cap_ball_volume_pos (by positivity)
   have hv : 0 < Real.exp (-(27 * K * T)) / 4 * V.toReal := mul_pos (by positivity) hV
   refine ⟨div_pos hv (pow_pos hRmax 3), ?_⟩
@@ -267,7 +271,7 @@ theorem finiteFullPreparedMetric_normalized_window_ball_volume_ge
     (b : CurvGB) (heps : ε ≤ 1 / 2) (p : standardCapWindow D)
     {ρ : ℝ} (hρ : 0 < ρ) (hmargin : ‖p.val‖ + ρ < D) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace FullMetricBallVolume.CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace CurvGQ := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
@@ -277,11 +281,11 @@ theorem finiteFullPreparedMetric_normalized_window_ball_volume_ge
     let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
     let Q := metricScalarAt g ((d₀ b.val.1).offsetPoint (cuttingSign_sq b.val.2))
     ENNReal.ofReal (1 / 4 : ℝ) *
-      riemannianVolumeMeasure (𝓡 3) CurvGE3 metric (Metric.closedBall p.val (ρ / 4)) ≤
+      riemannianVolumeMeasure (𝓡 3) FullMetricBallVolume.CurvGE3 metric (Metric.closedBall p.val (ρ / 4)) ≤
       riemannianVolumeMeasure (𝓡 3) CurvGRet (scaleMetric Q (d b).scalar_pos gRet)
         (riemannianBallOf (scaleMetric Q (d b).scalar_pos gRet) (F ((w b).window p)) ρ) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace FullMetricBallVolume.CurvGE3 CurvGQ := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ CurvGQ := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space CurvGQ := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace CurvGQ := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
@@ -312,7 +316,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower (R₀ :
       ∀ (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M),
       ∀ (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i)),
       ∀ (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j)))),
-      ∀ (hs : ∀ i, IsLocalDiffeomorph CurvGIC I ∞ (f i)),
+      ∀ (hs : ∀ i, IsLocalDiffeomorph FullMetricBallVolume.CurvGIC I ∞ (f i)),
       ∀ (U : Opens M) (g : SmoothRiemannianMetric I U),
       ∀ (R : Set (ConnectedComponents (cutCore f))),
       ∀ (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U),
@@ -330,7 +334,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower (R₀ :
       ∀ (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε),
       ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, ε ≤ 1 / 2 →
       let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-      let : ChartedSpace CurvGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+      let : ChartedSpace FullMetricBallVolume.CurvGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
       let : IsManifold (𝓡 3) ∞ (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
       let : T2Space (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
       let : SigmaCompactSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
@@ -347,7 +351,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower (R₀ :
   refine ⟨ν, hν, ?_⟩
   intro E H M _ _ _ _ _ I _ _ _ _ _ _ ι _ precision hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside A D ε hA m w b heps
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace CurvGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace FullMetricBallVolume.CurvGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
@@ -385,7 +389,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_on_flow
       ∀ (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M),
       ∀ (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i)),
       ∀ (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j)))),
-      ∀ (hs : ∀ i, IsLocalDiffeomorph CurvGIC I ∞ (f i)),
+      ∀ (hs : ∀ i, IsLocalDiffeomorph FullMetricBallVolume.CurvGIC I ∞ (f i)),
       ∀ (U : Opens M) (g : SmoothRiemannianMetric I U),
       ∀ (R : Set (ConnectedComponents (cutCore f))),
       ∀ (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U),
@@ -403,7 +407,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_on_flow
       ∀ (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε),
       ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, ε ≤ 1 / 2 →
       let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-      let : ChartedSpace CurvGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+      let : ChartedSpace FullMetricBallVolume.CurvGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
       let : IsManifold (𝓡 3) ∞ (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
       let : T2Space (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
       let : SigmaCompactSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
@@ -427,7 +431,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_on_flow
   refine ⟨ν, hν, ?_⟩
   intro E H M _ _ _ _ _ I _ _ _ _ _ _ ι _ precision hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside A D ε hA m w b heps
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace CurvGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) :=
+  let : ChartedSpace FullMetricBallVolume.CurvGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) :=
     finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) :=
     finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -441,18 +445,18 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_on_flow
   intro Δ S hS hstart T K hT hK hcarrier hregular hRm t ht p hp r hr hr1 hmargin
   let F := finiteFullWitnessMap I Fact.out transitionEnd_pos hδ f hf hdisj hs R c hc b
   have hinitial : ∀ ρ : ℝ, 0 < ρ → ρ ≤ r →
-      ENNReal.ofReal ν * ENNReal.ofReal ρ ^ Module.finrank ℝ CurvGE3 ≤
+      ENNReal.ofReal ν * ENNReal.ofReal ρ ^ Module.finrank ℝ FullMetricBallVolume.CurvGE3 ≤
         riemannianVolumeMeasure (𝓡 3) (finiteCapRetained transitionEnd_pos hδ f hf hdisj R)
           (S.base.metric 0) (riemannianBallOf (S.base.metric 0) (F ((w b).window p)) ρ) := by
     intro ρ hρ hρr
     rw [hstart]
     have hmargin' : ‖p.val‖ + ρ < D := (add_le_add_right hρr _).trans_lt hmargin
-    simpa only [show Module.finrank ℝ CurvGE3 = 3 by simp [CurvGE3]] using
+    simpa only [show Module.finrank ℝ FullMetricBallVolume.CurvGE3 = 3 by simp [FullMetricBallVolume.CurvGE3]] using
       hνbound I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b heps
         p hp ρ hρ (hρr.trans hr1) hmargin'
   have hv := riemannianVolumeMeasure_ball_ge_of_initial_volume_ratio_and_curvature_bound
     S hS hT hK hcarrier hregular hRm ht (F ((w b).window p)) hinitial hr le_rfl
-  simpa only [show Module.finrank ℝ CurvGE3 = 3 by simp [CurvGE3], Nat.cast_ofNat,
+  simpa only [show Module.finrank ℝ FullMetricBallVolume.CurvGE3 = 3 by simp [FullMetricBallVolume.CurvGE3], Nat.cast_ofNat,
     show 2 * (3 : ℝ)^3 = 54 by norm_num] using hv
 
 theorem exists_uniform_finiteFullPreparedMetric_cap_ball_volume_lower :
@@ -464,7 +468,7 @@ theorem exists_uniform_finiteFullPreparedMetric_cap_ball_volume_lower :
       ∀ (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M),
       ∀ (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i)),
       ∀ (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j)))),
-      ∀ (hs : ∀ i, IsLocalDiffeomorph CurvGIC I ∞ (f i)),
+      ∀ (hs : ∀ i, IsLocalDiffeomorph FullMetricBallVolume.CurvGIC I ∞ (f i)),
       ∀ (U : Opens M) (g : SmoothRiemannianMetric I U),
       ∀ (R : Set (ConnectedComponents (cutCore f))),
       ∀ (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U),
@@ -482,7 +486,7 @@ theorem exists_uniform_finiteFullPreparedMetric_cap_ball_volume_lower :
       ∀ (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε),
       ε ≤ 1 / 2 → transitionEnd < D →
       let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-      let : ChartedSpace CurvGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+      let : ChartedSpace FullMetricBallVolume.CurvGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
       let : IsManifold (𝓡 3) ∞ (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
       let : T2Space (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
       let : SigmaCompactSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
@@ -505,7 +509,7 @@ theorem exists_uniform_finiteFullPreparedMetric_cap_ball_volume_lower :
   refine ⟨ν, hν, ?_⟩
   intro E H M _ _ _ _ _ I _ _ _ _ _ _ ι _ precision hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside A D ε hA m w heps hD
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace CurvGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) :=
+  let : ChartedSpace FullMetricBallVolume.CurvGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) :=
     finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) :=
     finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -542,7 +546,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_unscale
       ∀ (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M),
       ∀ (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i)),
       ∀ (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j)))),
-      ∀ (hs : ∀ i, IsLocalDiffeomorph CurvGIC I ∞ (f i)),
+      ∀ (hs : ∀ i, IsLocalDiffeomorph FullMetricBallVolume.CurvGIC I ∞ (f i)),
       ∀ (U : Opens M) (g : SmoothRiemannianMetric I U),
       ∀ (R : Set (ConnectedComponents (cutCore f))),
       ∀ (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U),
@@ -560,7 +564,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_unscale
       ∀ (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε),
       ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, ε ≤ 1 / 2 →
       let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-      let : ChartedSpace CurvGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+      let : ChartedSpace FullMetricBallVolume.CurvGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
       let : IsManifold (𝓡 3) ∞ (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
       let : T2Space (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
       let : SigmaCompactSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
@@ -577,7 +581,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_unscale
   refine ⟨ν, hν, ?_⟩
   intro E H M _ _ _ _ _ I _ _ _ _ _ _ ι _ precision hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal k' hrec d hmap hside A D ε hA m w b heps
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-  let : ChartedSpace CurvGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) :=
+  let : ChartedSpace FullMetricBallVolume.CurvGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) :=
     finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) :=
     finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
@@ -595,7 +599,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_ball_volume_lower_unscale
   have hsqrt : 0 < Real.sqrt Q := Real.sqrt_pos.mpr (d b).scalar_pos
   have hv := hvolume I hδ f hf hdisj hs U g R hRet c hc x₀ order d₀ hOriginal hrec d hmap hside w b heps
     p hp (Real.sqrt Q * r) (mul_pos hsqrt hr) hr1 hmargin
-  have hdim : Module.finrank ℝ CurvGE3 = 3 := by simp [CurvGE3]
+  have hdim : Module.finrank ℝ FullMetricBallVolume.CurvGE3 = 3 := by simp [FullMetricBallVolume.CurvGE3]
   simpa only [hdim] using (DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_ball_ge_scaleMetric_iff
     gRet Q (d b).scalar_pos (F ((w b).window p)) r (ENNReal.ofReal ν)).mp (by simpa only [hdim] using hv)
 
@@ -608,7 +612,7 @@ theorem exists_uniform_finiteFullPreparedMetric_ball_volume_lower_or_retained_ba
       ∀ (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M),
       ∀ (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i)),
       ∀ (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j)))),
-      ∀ (hs : ∀ i, IsLocalDiffeomorph CurvGIC I ∞ (f i)),
+      ∀ (hs : ∀ i, IsLocalDiffeomorph FullMetricBallVolume.CurvGIC I ∞ (f i)),
       ∀ (U : Opens M) (g : SmoothRiemannianMetric I U),
       ∀ (R : Set (ConnectedComponents (cutCore f))),
       ∀ (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U),
@@ -627,7 +631,7 @@ theorem exists_uniform_finiteFullPreparedMetric_ball_volume_lower_or_retained_ba
       ε ≤ 1 / 2 → transitionEnd + 2 < D →
       let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
       let Qcap := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
-      let : ChartedSpace CurvGE3 Qcap := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+      let : ChartedSpace FullMetricBallVolume.CurvGE3 Qcap := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
       let : IsManifold (𝓡 3) ∞ Qcap := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
       let : T2Space Qcap := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
       let : SigmaCompactSpace Qcap := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
@@ -652,7 +656,7 @@ theorem exists_uniform_finiteFullPreparedMetric_ball_volume_lower_or_retained_ba
     c hc x₀ order d₀ hOriginal k' hrec d hmap hside A D ε hA m w heps hD
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
   let Qcap := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
-  let : ChartedSpace CurvGE3 Qcap := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace FullMetricBallVolume.CurvGE3 Qcap := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ Qcap := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space Qcap := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace Qcap := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
@@ -682,7 +686,7 @@ theorem exists_uniform_finiteFullPreparedMetric_small_ball_volume_lower_or_retai
       ∀ (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M),
       ∀ (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i)),
       ∀ (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j)))),
-      ∀ (hs : ∀ i, IsLocalDiffeomorph CurvGIC I ∞ (f i)),
+      ∀ (hs : ∀ i, IsLocalDiffeomorph FullMetricBallVolume.CurvGIC I ∞ (f i)),
       ∀ (U : Opens M) (g : SmoothRiemannianMetric I U),
       ∀ (R : Set (ConnectedComponents (cutCore f))),
       ∀ (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U),
@@ -701,7 +705,7 @@ theorem exists_uniform_finiteFullPreparedMetric_small_ball_volume_lower_or_retai
       ε ≤ 1 / 2 → transitionEnd + 2 < D →
       let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
       let Qcap := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
-      let : ChartedSpace CurvGE3 Qcap := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+      let : ChartedSpace FullMetricBallVolume.CurvGE3 Qcap := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
       let : IsManifold (𝓡 3) ∞ Qcap := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
       let : T2Space Qcap := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
       let : SigmaCompactSpace Qcap := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
@@ -724,7 +728,7 @@ theorem exists_uniform_finiteFullPreparedMetric_small_ball_volume_lower_or_retai
     c hc x₀ order d₀ hOriginal k' hrec d hmap hside A D ε hA m w heps hD
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
   let Qcap := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
-  let : ChartedSpace CurvGE3 Qcap := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace FullMetricBallVolume.CurvGE3 Qcap := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ Qcap := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space Qcap := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace Qcap := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
@@ -769,7 +773,7 @@ theorem exists_uniform_finiteFullPreparedMetric_small_ball_volume_lower_or_retai
       ∀ (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M),
       ∀ (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i)),
       ∀ (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j)))),
-      ∀ (hs : ∀ i, IsLocalDiffeomorph CurvGIC I ∞ (f i)),
+      ∀ (hs : ∀ i, IsLocalDiffeomorph FullMetricBallVolume.CurvGIC I ∞ (f i)),
       ∀ (U : Opens M) (g : SmoothRiemannianMetric I U),
       ∀ (R : Set (ConnectedComponents (cutCore f))),
       ∀ (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U),
@@ -788,7 +792,7 @@ theorem exists_uniform_finiteFullPreparedMetric_small_ball_volume_lower_or_retai
       ε ≤ 1 / 2 → transitionEnd + 2 < D →
       let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
       let Qcap := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
-      let : ChartedSpace CurvGE3 Qcap := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+      let : ChartedSpace FullMetricBallVolume.CurvGE3 Qcap := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
       let : IsManifold (𝓡 3) ∞ Qcap := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
       let : T2Space Qcap := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
       let : SigmaCompactSpace Qcap := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
@@ -808,7 +812,7 @@ theorem exists_uniform_finiteFullPreparedMetric_small_ball_volume_lower_or_retai
     c hc x₀ order d₀ hOriginal k' hrec d hmap hside A D ε hA m w heps hD
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
   let Qcap := FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj
-  let : ChartedSpace CurvGE3 Qcap := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+  let : ChartedSpace FullMetricBallVolume.CurvGE3 Qcap := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ Qcap := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
   let : T2Space Qcap := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
   let : SigmaCompactSpace Qcap := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj

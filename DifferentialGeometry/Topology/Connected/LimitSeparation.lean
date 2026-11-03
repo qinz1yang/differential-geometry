@@ -3,8 +3,12 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Topology.Compactness.LocallyFinite
-import DifferentialGeometry.Topology.Connected.Separation
+module
+
+public import Mathlib.Topology.Compactness.LocallyFinite
+public import DifferentialGeometry.Topology.Connected.Separation
+
+@[expose] public section
 
 open Filter Set Topology
 

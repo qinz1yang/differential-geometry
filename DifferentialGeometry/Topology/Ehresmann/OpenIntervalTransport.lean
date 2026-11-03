@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Ehresmann.RelatedFlows
-import DifferentialGeometry.Topology.Ehresmann.SmoothLift
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
-import DifferentialGeometry.Topology.Manifold.OpenTarget
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.RelatedFlows
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
+public import DifferentialGeometry.Topology.Manifold.OpenTarget
+public import DifferentialGeometry.Geometry.Submersion.VectorFieldLift
+
+@[expose] public section
 
 set_option autoImplicit false
 

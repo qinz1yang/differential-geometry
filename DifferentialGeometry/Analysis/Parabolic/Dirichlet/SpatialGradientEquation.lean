@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialCommutator
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialLowerSource
-import DifferentialGeometry.Analysis.Parabolic.WeakEquationDensity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialCommutator
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.SpatialLowerSource
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquationDensity
+
+@[expose] public section
 
 noncomputable section
 

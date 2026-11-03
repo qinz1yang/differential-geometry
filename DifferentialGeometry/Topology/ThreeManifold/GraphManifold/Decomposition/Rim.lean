@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimCircleRegionApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimEdgeCircleApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChartBindingApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.AdaptedEdgeRim
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimCircleRegionApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimEdgeCircleApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChartBindingApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.AdaptedEdgeRim
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
-import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
+public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
+
+@[expose] public section
 
 set_option autoImplicit false
 

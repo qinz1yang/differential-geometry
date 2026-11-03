@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.RoundCylinder
-import DifferentialGeometry.Geometry.Curvature.ScalarSectional
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RoundCylinder
+public import DifferentialGeometry.Geometry.Curvature.ScalarSectional
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -75,7 +79,7 @@ theorem ricciTensor_normalizedRoundSphere_eq (hn : 2 ≤ n) (x : Metric.sphere (
 
 section RoundCylinder
 
-private local instance roundCylinderThreeSpace :
+local instance roundCylinderThreeSpace :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem roundCylinderModel_axis_inner

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphereExample
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.FiniteConnectedSum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.SphereExample
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.FiniteConnectedSum
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Geometrization.SphereExample
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

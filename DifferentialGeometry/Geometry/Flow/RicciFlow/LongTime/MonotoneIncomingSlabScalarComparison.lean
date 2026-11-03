@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaySequenceFirstExit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabNoncollapsing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateScalarComparison
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaySequenceFirstExit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabNoncollapsing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateScalarComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

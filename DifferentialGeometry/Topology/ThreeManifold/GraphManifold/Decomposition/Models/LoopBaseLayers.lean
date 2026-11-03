@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Layers
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCircleData
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopVertexFaces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopVerticalBase
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Layers
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCircleData
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopVertexFaces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopVerticalBase
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,7 +15,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Decomposition
 
-private def loopBaseLayerIndex : Fin standardLoopBallHandleCycle.len :=
+def loopBaseLayerIndex : Fin standardLoopBallHandleCycle.len :=
   ⟨0,standardLoopBallHandleCycle.len_pos⟩
 
 def loopVertexLayer : VertexLayer (NoCuts.carrier standardThreeSphereLift.{0}) where

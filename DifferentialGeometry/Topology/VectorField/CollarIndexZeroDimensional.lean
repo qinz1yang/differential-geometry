@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.Manifold.ZeroDimensionalProduct
-import DifferentialGeometry.Topology.VectorField.CollarIndexReal
-import DifferentialGeometry.Topology.VectorField.CollarIndexZeros
-import DifferentialGeometry.Topology.VectorField.IndexTransport
-import DifferentialGeometry.Topology.VectorField.InteriorIndex
-import DifferentialGeometry.Topology.VectorField.Pushforward
+module
+
+public import DifferentialGeometry.Topology.Manifold.ZeroDimensionalProduct
+public import DifferentialGeometry.Topology.VectorField.CollarIndexReal
+public import DifferentialGeometry.Topology.VectorField.CollarIndexZeros
+public import DifferentialGeometry.Topology.VectorField.IndexTransport
+public import DifferentialGeometry.Topology.VectorField.InteriorIndex
+public import DifferentialGeometry.Topology.VectorField.Pushforward
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

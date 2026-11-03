@@ -1,6 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Sard
-import DifferentialGeometry.Topology.Morse.CriticalPoints
-import DifferentialGeometry.Topology.Morse.Generic
+module
+
+public import DifferentialGeometry.Topology.Morse.Generic
+
+@[expose] public section
 
 open Set
 open scoped Manifold ContDiff

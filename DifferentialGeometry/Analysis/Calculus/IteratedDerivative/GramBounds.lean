@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.LinearMap
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,10 +25,10 @@ local instance formNormedAdd : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) 
 local instance formNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-private noncomputable def realInnerCLM : F →L[ℝ] F →L[ℝ] ℝ :=
+noncomputable def realInnerCLM : F →L[ℝ] F →L[ℝ] ℝ :=
   (innerSL ℝ : F →L[ℝ] F →L[ℝ] ℝ)
 
-private noncomputable def gramLinear :
+noncomputable def gramLinear :
     (E →L[ℝ] F) →ₗ[ℝ] (E →L[ℝ] F) →ₗ[ℝ] (E →L[ℝ] E →L[ℝ] ℝ) :=
   LinearMap.mk₂ ℝ
     (fun A B => realInnerCLM.bilinearComp A B)

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.OpenEmbeddingPullback
-import DifferentialGeometry.Geometry.Curvature.ScalarRoundCylinder
-import DifferentialGeometry.Geometry.Neck.NormalizedDatum
-import DifferentialGeometry.Geometry.Neck.ScaleComparison
+module
+
+public import DifferentialGeometry.Geometry.Curvature.OpenEmbeddingPullback
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+public import DifferentialGeometry.Geometry.Neck.ScaleComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,15 +15,15 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Neck
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+abbrev ScalarControl.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev ScalarControl.S2 := Metric.sphere (0 : ScalarControl.E3) 1
+abbrev ScalarControl.IC := (𝓡 2).prod 𝓘(ℝ)
+local instance ScalarControl.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ ScalarControl.E3 = 2 + 1) := ⟨by simp⟩
 private local instance : NeZero
     (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)) := ⟨by simp⟩
-private local instance (O : Opens (S2 × ℝ)) : SigmaCompactSpace O :=
+private local instance (O : Opens (ScalarControl.S2 × ℝ)) : SigmaCompactSpace O :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen IC O.isOpen)
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ScalarControl.IC O.isOpen)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -28,14 +31,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem abs_scalar_ratio_sub_one_le_of_cylinder_pullback_enorm_lt
     [BoundarylessManifold I M]
-    (O : Opens (S2 × ℝ)) (g : SmoothRiemannianMetric I M) (f : O → M)
-    (hf : IsLocalDiffeomorph IC I ∞ f) (hinj : Injective f)
+    (O : Opens (ScalarControl.S2 × ℝ)) (g : SmoothRiemannianMetric I M) (f : O → M)
+    (hf : IsLocalDiffeomorph ScalarControl.IC I ∞ f) (hinj : Injective f)
     (q : ℝ) (hq : 0 < q) (K : Set O) (k : ℕ) (hk : 2 ≤ k)
     (η : ℝ) (hη : η ≤ 1 / 2)
     (hsmall : metricDerivENormSupOn K k
       (pullbackMetricOfInjectiveLocalDiffeomorph (scaleMetric q hq g) f hf hinj)
-      ((roundCylinderMetric (E := E3) (n := 2)).restrictOpen O)
-      ((roundCylinderMetric (E := E3) (n := 2)).restrictOpen O) < ENNReal.ofReal η)
+      ((roundCylinderMetric (E := ScalarControl.E3) (n := 2)).restrictOpen O)
+      ((roundCylinderMetric (E := ScalarControl.E3) (n := 2)).restrictOpen O) < ENNReal.ofReal η)
     (x : O) (hx : x ∈ K) :
     |metricScalarAt g (f x) / q - 1| ≤ 4323 * η := by
   let C : cylindricalChart I (M := M) :=

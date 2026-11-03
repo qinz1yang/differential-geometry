@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.NormalDerivative
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.RelativeOpenness
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Manifold.Basic
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.NormalDerivative
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.RelativeOpenness
+
+@[expose] public section
 
 set_option autoImplicit false
 

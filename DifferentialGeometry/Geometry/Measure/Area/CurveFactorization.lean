@@ -1,6 +1,9 @@
-import Mathlib.Analysis.Calculus.Rademacher
-import DifferentialGeometry.Geometry.Measure.Area.Manifold
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus
+module
+
+public import Mathlib.Analysis.Calculus.Rademacher
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnnulus
+
+@[expose] public section
 
 noncomputable section
 

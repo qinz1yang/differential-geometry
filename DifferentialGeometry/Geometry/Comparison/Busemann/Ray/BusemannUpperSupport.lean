@@ -1,8 +1,12 @@
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedRay
-import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
+module
+
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedRay
+public import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
+
+@[expose] public section
 
 set_option autoImplicit false
 

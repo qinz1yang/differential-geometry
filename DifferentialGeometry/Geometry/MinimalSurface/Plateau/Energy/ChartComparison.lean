@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convex
-import DifferentialGeometry.Analysis.Sobolev.Interpolation.ConvexAnnulus
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.CircleCompactness
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicReplacement
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Convex
+public import DifferentialGeometry.Analysis.Sobolev.Interpolation.ConvexAnnulus
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.CircleCompactness
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.IntrinsicReplacement
+
+@[expose] public section
 
 section
 

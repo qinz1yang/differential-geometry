@@ -3,13 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.SeparatedMap
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInvariance
-import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
-import DifferentialGeometry.Analysis.Convex.FiniteGeneralPosition
-import DifferentialGeometry.Topology.DoublePointSet
+module
+
+public import Mathlib.Topology.SeparatedMap
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
+public import DifferentialGeometry.Analysis.Convex.FiniteGeneralPosition
+public import DifferentialGeometry.Topology.DoublePointSet
+
+@[expose] public section
 
 open Set Topology Metric
 

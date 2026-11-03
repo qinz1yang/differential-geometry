@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckEssentiality
-import DifferentialGeometry.Topology.Manifold.PositiveCylinderSupported
-import DifferentialGeometry.Topology.SphereSeparation.PositiveProductBand
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckEssentiality
+public import DifferentialGeometry.Topology.Manifold.PositiveCylinderSupported
+public import DifferentialGeometry.Topology.SphereSeparation.PositiveProductBand
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

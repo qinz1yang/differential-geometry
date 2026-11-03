@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.DeviationSecondOrderBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.DeviationSecondOrderBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalPath.Decomposition
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -30,7 +35,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance instCompleteSpaceE : CompleteSpace E :=
+local instance TopDeviationBounds.instCompleteSpaceE : CompleteSpace E :=
   FiniteDimensional.complete ℝ E
 
 theorem top_path_dev_uniform

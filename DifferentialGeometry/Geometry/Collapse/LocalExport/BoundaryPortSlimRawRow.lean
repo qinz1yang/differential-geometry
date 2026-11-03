@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithEdgeFamily
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRaw
-import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithEdgeFamily
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRaw
+public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
+
+@[expose] public section
 
 set_option autoImplicit false
 

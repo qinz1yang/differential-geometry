@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
-import DifferentialGeometry.Analysis.Integration.Lp.Operator
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+module
+
+public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
+public import DifferentialGeometry.Analysis.Integration.Lp.Operator
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+
+@[expose] public section
 
 set_option autoImplicit false
 

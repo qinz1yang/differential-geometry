@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.CoveringIsometry
-import DifferentialGeometry.Topology.Covering.UniversalHomotopy
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.CoveringIsometry
+public import DifferentialGeometry.Topology.Covering.UniversalHomotopy
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
-import Mathlib.Tactic.Module
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryInversion
+module
+
+public import Mathlib.LinearAlgebra.AffineSpace.AffineEquiv
+public import Mathlib.Tactic.Module
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryInversion
+
+@[expose] public section
 
 noncomputable section
 

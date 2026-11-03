@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureOperator
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarLower
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureOperator
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarLower
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +19,7 @@ open scoped Manifold ContDiff Topology ENNReal BigOperators
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardShiftedSupport.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem half_scalar (r : ℝ) : r / 2 = (1 / 2 : ℝ) * r := by
   ring
@@ -27,14 +31,14 @@ theorem PartialStandardSolution.shifted_leastUpperRicci_upper_support
     let Q := S.toSolutionOn.timeShift a
     let G := flowG Q
     let τ := t₀ - a
-    let u : ℝ → E3 → ℝ :=
+    let u : ℝ → StandardShiftedSupport.E3 → ℝ :=
       fun s x => leastUpperRicciAt (S.metric (s + a)) x
-    ∀ t ∈ Icc 0 τ, 0 < t → ∀ x : E3,
+    ∀ t ∈ Icc 0 τ, 0 < t → ∀ x : StandardShiftedSupport.E3,
       Nonempty (ParabolicUpperSupportAt G τ (fun _ _ => 0) u t x) := by
   let Q := S.toSolutionOn.timeShift a
   let G := flowG Q
   let τ : ℝ := t₀ - a
-  let u : ℝ → E3 → ℝ :=
+  let u : ℝ → StandardShiftedSupport.E3 → ℝ :=
     fun s x => leastUpperRicciAt (S.metric (s + a)) x
   have hτ : 0 < τ := sub_pos.mpr hat
   have hupper (s : ℝ) (hs : s ≤ τ) : s + a ≤ t₀ := by
@@ -62,13 +66,13 @@ theorem PartialStandardSolution.shifted_leastUpperRicci_upper_support
           (ENNReal.ofReal_le_ofReal (hupper s hs.2)).trans_lt hTl⟩
   have hQ : IsSolutionOn Q := isSolutionOn_timeShift S.isSolutionOn a
   have hQs := smoothOfSolution Q hQ
-  have hdim (y : E3) :
+  have hdim (y : StandardShiftedSupport.E3) :
       Module.finrank ℝ (TangentSpace (𝓡 3) y) = 3 :=
     finrank_euclideanSpace_fin
   let sec := ricciUpperBoundSec Q
-  let vec (y : E3) (v w : TangentSpace (𝓡 3) y) :=
+  let vec (y : StandardShiftedSupport.E3) (v w : TangentSpace (𝓡 3) y) :=
     vec2 (I := 𝓡 3) v w
-  have hsec (s : ℝ) (y : E3) :
+  have hsec (s : ℝ) (y : StandardShiftedSupport.E3) :
       upperRicciTensorAt (Q.base.metric s) y =
         sec s y := by
     rw [ricci_upper_bound_sec_at_point]
@@ -80,7 +84,7 @@ theorem PartialStandardSolution.shifted_leastUpperRicci_upper_support
           metricTensorField (Q.base.metric s) y -
         metricRicci (Q.base.metric s) y
     rw [metricRicci_apply, half_scalar]
-  change ∀ t ∈ Icc 0 τ, 0 < t → ∀ x : E3,
+  change ∀ t ∈ Icc 0 τ, 0 < t → ∀ x : StandardShiftedSupport.E3,
     Nonempty (ParabolicUpperSupportAt G τ (fun _ _ => 0) u t x)
   intro t ht hp x
   have htOriginal : t + a ∈ S.domain := hcarrier t ht
@@ -141,21 +145,21 @@ theorem PartialStandardSolution.shifted_leastUpperRicci_upper_support
     exists_rayleigh_support_operator_in_ordered_frame Q hQs τ hτ hdim
       hsub hreg t ⟨hp, ht.2⟩ x basis r1 r2 r3
       horth h21 h32 hdiagQ hleft' hright'
-  let ψ : ℝ → E3 → ℝ := fun s y => ell +
+  let ψ : ℝ → StandardShiftedSupport.E3 → ℝ := fun s y => ell +
     (sec s y (vec y (V y) (V y)) -
       ell * (Q.base.metric s).inner y (V y) (V y)) /
         (Q.base.metric s).inner y (V y) (V y)
   have hvalue : ψ t x = ell := hψvalue
-  have hVcont : Continuous (fun y : E3 => (V y : E3)) :=
+  have hVcont : Continuous (fun y : StandardShiftedSupport.E3 => (V y : StandardShiftedSupport.E3)) :=
     (contMDiff_vectorSpace_iff_contDiff.mp V.contMDiff).continuous
-  have hVne : (V x : E3) ≠ 0 := by
+  have hVne : (V x : StandardShiftedSupport.E3) ≠ 0 := by
     rw [hV]
     exact basis.ne_zero 0
   have hcompare :
-      ∀ᶠ p in 𝓝[spacetimeSlab (M := E3) τ] (t, x),
+      ∀ᶠ p in 𝓝[spacetimeSlab (M := StandardShiftedSupport.E3) τ] (t, x),
         u p.1 p.2 ≤ ψ p.1 p.2 := by
-    have hsnd : Tendsto (fun p : ℝ × E3 => p.2)
-        (𝓝[spacetimeSlab (M := E3) τ] (t, x)) (𝓝 x) :=
+    have hsnd : Tendsto (fun p : ℝ × StandardShiftedSupport.E3 => p.2)
+        (𝓝[spacetimeSlab (M := StandardShiftedSupport.E3) τ] (t, x)) (𝓝 x) :=
       continuous_snd.continuousAt.tendsto.mono_left nhdsWithin_le_nhds
     filter_upwards
       [hsnd.eventually (hVcont.continuousAt.eventually_ne hVne)] with p hpV

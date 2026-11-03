@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.CoveringLimit
-import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfer
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedPrecompactness
-import DifferentialGeometry.Topology.MetricSpace.PolynomialCovering
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.CoveringLimit
+public import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfer
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedPrecompactness
+public import DifferentialGeometry.Topology.MetricSpace.PolynomialCovering
+
+@[expose] public section
 
 open Filter Set
 open scoped MeasureTheory

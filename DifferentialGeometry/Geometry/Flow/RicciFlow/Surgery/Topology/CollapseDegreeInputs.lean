@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildComparisonLocalLength
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseDegree
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildComparisonLocalLength
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseDegree
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

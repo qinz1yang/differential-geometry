@@ -1,7 +1,12 @@
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import DifferentialGeometry.Analysis.Integration.Lp.BoundedLinearPairing
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.LinearEquivApproximation
-import DifferentialGeometry.Topology.LipschitzSupport
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import DifferentialGeometry.Analysis.Integration.Lp.BoundedLinearPairing
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.LinearEquivApproximation
+public import DifferentialGeometry.Topology.LipschitzSupport
+public import Mathlib.RingTheory.Finiteness.Prod
+
+@[expose] public section
 
 noncomputable section
 
@@ -107,7 +112,7 @@ theorem integrable_and_integral_fderiv_add_mul_nonneg_of_smooth_tests
 variable {Y : Type*} [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
   [FiniteDimensional ℝ Y] [MeasurableSpace Y] [BorelSpace Y]
 
-private local instance : NormedSpace ℝ Y := inferInstance
+local instance instNormedSpaceLipschitzTests : NormedSpace ℝ Y := inferInstance
 
 theorem integrable_and_integral_fderiv_add_mul_nonneg_on_prod_of_smooth_tests
     {Ω : Set (ℝ × Y)} (hΩ : IsOpen Ω)

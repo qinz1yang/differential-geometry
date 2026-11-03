@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedSemicontinuityPort
-import DifferentialGeometry.Topology.Semicontinuity.Infimum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedSemicontinuityPort
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedSemicontinuityPort
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,8 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-open private ObservedHistory.physicalWeightedCost_lsc_nonnegative_and_isCompact_sublevel from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedSemicontinuityPort
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (physicalWeightedCost_lsc_nonnegative_and_isCompact_sublevel)
 
 private theorem physicalWeightedCost_lsc_nonnegative_and_minima_on_stage
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)

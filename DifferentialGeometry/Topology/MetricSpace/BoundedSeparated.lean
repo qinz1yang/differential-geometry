@@ -1,4 +1,8 @@
-import Mathlib.Topology.MetricSpace.Cover
+module
+
+public import Mathlib.Topology.MetricSpace.Cover
+
+@[expose] public section
 
 open scoped NNReal ENNReal
 

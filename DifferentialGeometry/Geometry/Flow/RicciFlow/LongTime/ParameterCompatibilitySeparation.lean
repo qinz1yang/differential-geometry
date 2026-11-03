@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitScalarCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitScalarCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat
+
+@[expose] public section
 
 set_option autoImplicit false
 

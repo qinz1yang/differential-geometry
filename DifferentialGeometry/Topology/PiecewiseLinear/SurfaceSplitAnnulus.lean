@@ -3,11 +3,15 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Combinatorics.SimpleGraph.Basic
-import Mathlib.Data.ENat.BigOperators
-import Mathlib.Topology.Instances.ENat
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPair
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Basic
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Topology.Instances.ENat
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPair
+
+@[expose] public section
 
 open Set
 

@@ -1,15 +1,11 @@
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Frame
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
-import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeComponents
-import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeRealization
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
-import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.WithinSmoothness
-import DifferentialGeometry.Geometry.Operator.CovariantTensor
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Hessian
+public import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeRealization
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.WithinSmoothness
+public import DifferentialGeometry.Geometry.Operator.CovariantTensor
+
+@[expose] public section
 
 set_option autoImplicit false
 

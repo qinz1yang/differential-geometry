@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import Mathlib.Analysis.Matrix.Order
-import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Matrix.Order
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
+
+@[expose] public section
 
 noncomputable section
 

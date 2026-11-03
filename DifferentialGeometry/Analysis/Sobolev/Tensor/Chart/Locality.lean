@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Basic
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.RawNorm
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.RawNorm
+
+@[expose] public section
 
 noncomputable section
 

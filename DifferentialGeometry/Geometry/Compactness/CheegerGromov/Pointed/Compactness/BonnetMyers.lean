@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open scoped ContDiff Manifold Topology

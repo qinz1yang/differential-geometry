@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateFormula
+module
+
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.Identities
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.CoordinateFormula
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

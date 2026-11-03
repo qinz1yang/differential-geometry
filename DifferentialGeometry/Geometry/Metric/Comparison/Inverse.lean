@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.BallCapture
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.BallCapture
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
+
+@[expose] public section
 
 set_option autoImplicit false
 

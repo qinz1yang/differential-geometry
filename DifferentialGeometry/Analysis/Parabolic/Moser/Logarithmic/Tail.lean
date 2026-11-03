@@ -1,7 +1,12 @@
-import Mathlib.MeasureTheory.Integral.Prod
-import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Oscillation
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.ExponentialRescaling
-import DifferentialGeometry.Analysis.Integration.Measure.ParametricLevelSet
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Oscillation
+public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.ExponentialRescaling
+public import DifferentialGeometry.Analysis.Integration.Measure.ParametricLevelSet
+public import Mathlib.Algebra.Ring.IsFormallyReal
+
+@[expose] public section
 
 noncomputable section
 

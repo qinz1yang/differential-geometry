@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalSeamRotation
-import DifferentialGeometry.Topology.PiecewiseLinear.MeridianSlideInvariants
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalSeamRotation
+public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianSlideInvariants
+
+@[expose] public section
 
 open Set
 

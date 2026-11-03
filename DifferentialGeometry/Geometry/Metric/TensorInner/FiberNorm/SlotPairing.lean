@@ -1,13 +1,15 @@
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Logic.Equiv.Prod
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Geometry.Metric.Duality
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Parseval
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.Tensor02
-import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
-import DifferentialGeometry.Analysis.InnerProductSpace.TensorProduct
+module
+
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Logic.Equiv.Prod
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Geometry.Metric.Duality
+public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Parseval
+public import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
+public import DifferentialGeometry.Analysis.InnerProductSpace.TensorProduct
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.InnerProductSpace
 open DifferentialGeometry.TensorMetric

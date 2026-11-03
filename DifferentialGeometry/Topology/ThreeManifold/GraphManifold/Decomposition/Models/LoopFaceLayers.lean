@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBaseLayers
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBaseLayers
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +12,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open Decomposition
 
-private def loopFaceLayerIndex : Fin standardLoopBallHandleCycle.len :=
+def loopFaceLayerIndex : Fin standardLoopBallHandleCycle.len :=
   ⟨0,standardLoopBallHandleCycle.len_pos⟩
 
 private theorem loopFaceLayer_single (k : Fin standardLoopBallHandleCycle.len) :

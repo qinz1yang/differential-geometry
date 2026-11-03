@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.Chart
-import DifferentialGeometry.Topology.Embedding.ProductChartCurve
+module
+
+public import DifferentialGeometry.Geometry.Neck.Chart
+public import DifferentialGeometry.Topology.Embedding.ProductChartCurve
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

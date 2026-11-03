@@ -1,8 +1,12 @@
-import Mathlib.Topology.Piecewise
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Topology.Attachment.MappingCylinder
-import DifferentialGeometry.Topology.Collar.Rescaling
+module
+
+public import Mathlib.Topology.Piecewise
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Topology.Attachment.MappingCylinder
+public import DifferentialGeometry.Topology.Collar.Rescaling
+
+@[expose] public section
 
 open Set Function Topology
 set_option autoImplicit false

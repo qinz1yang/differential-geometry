@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.TerminalRegion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Metric.TerminalRegion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+
+@[expose] public section
 
 section
 
@@ -71,7 +73,7 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)
 
-private def terminalLimitMetricOfOpenEq {U : TopologicalSpace.Opens P.Carrier}
+def terminalLimitMetricOfOpenEq {U : TopologicalSpace.Opens P.Carrier}
     (hU : G.terminalRegularOpen = U) (g : SmoothRiemannianMetric ThreeModel U)
     (h : ∀ K : Set U, IsCompact K → ∀ j : ℕ,
       Tendsto (fun t => metricDerivENormSupOn K j

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitative
-import DifferentialGeometry.Geometry.Collapse.SlimGraphComparison
-import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.ScaledRawAlignment
-import DifferentialGeometry.Geometry.Fibration.SupportRows
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitative
+public import DifferentialGeometry.Geometry.Collapse.SlimGraphComparison
+public import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.ScaledRawAlignment
+public import DifferentialGeometry.Geometry.Fibration.SupportRows
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,11 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Cover
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp.FundamentalGroup
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Incompressibility
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Incompressibility
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

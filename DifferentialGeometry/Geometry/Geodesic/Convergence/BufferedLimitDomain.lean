@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLiftFlow
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLiftFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 

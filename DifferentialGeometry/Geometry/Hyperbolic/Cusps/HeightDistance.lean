@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Distance
-import DifferentialGeometry.Geometry.Hyperbolic.ProjectionMetric
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Distance
+public import DifferentialGeometry.Geometry.Hyperbolic.ProjectionMetric
+public import DifferentialGeometry.Geometry.Metric.Distance.Topology
+
+@[expose] public section
 
 noncomputable section
 

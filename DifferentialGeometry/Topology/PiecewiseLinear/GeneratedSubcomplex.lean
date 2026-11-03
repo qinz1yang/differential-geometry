@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.Convex.SimplicialComplex.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Affine.AddTorsorBases
-import Mathlib.Combinatorics.Enumerative.DoubleCounting
-import Mathlib.Geometry.Manifold.HasGroupoid
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
+public import Mathlib.Combinatorics.Enumerative.DoubleCounting
+public import Mathlib.Geometry.Manifold.HasGroupoid
+
+@[expose] public section
 
 open Set
 

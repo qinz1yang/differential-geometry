@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
+module
+
+public import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
+
+@[expose] public section
 
 noncomputable section
 

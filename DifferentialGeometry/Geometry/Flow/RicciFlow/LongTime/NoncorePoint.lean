@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedRestart
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutReal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncorePointBase
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedRestart
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutReal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncorePointBase
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Integration.CompactExhaustionIntegral
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Basic
+module
+
+public import DifferentialGeometry.Analysis.Integration.CompactExhaustionIntegral
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

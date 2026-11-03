@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Product
-import DifferentialGeometry.Geometry.Metric.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Metric.Scaling
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
 
-private def warpedInner
+def warpedInner
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N) (f : M → ℝ)
     (x : M × N) : TangentSpace (I.prod J) x →L[ℝ]
       TangentSpace (I.prod J) x →L[ℝ] ℝ :=

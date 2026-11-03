@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.StereographicCylinder
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
+module
+
+public import DifferentialGeometry.Topology.Manifold.StereographicCylinder
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -26,28 +31,28 @@ local instance sphereBallsConnected : ConnectedSpace (ClosedCell 3) :=
 local instance sphereBallsLiftConnected : ConnectedSpace (ULift.{u} (ClosedCell 3)) :=
   Homeomorph.ulift.symm.surjective.connectedSpace Homeomorph.ulift.symm.continuous
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E4 := EuclideanSpace ℝ (Fin 4)
-private abbrev S3 := Metric.sphere (0 : E4) 1
+abbrev SphereBalls.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev E4 := EuclideanSpace ℝ (Fin 4)
+abbrev SphereBalls.S3 := Metric.sphere (0 : E4) 1
 
-private def sphereBallsPole : S3 := ⟨EuclideanSpace.single 0 1, by simp⟩
+def sphereBallsPole : SphereBalls.S3 := ⟨EuclideanSpace.single 0 1, by simp⟩
 
 section sphereBallsScaleSection
 
-private theorem sphereBallsScaleContinuousSMul : ContinuousSMul ℝ E3 :=
+theorem sphereBallsScaleContinuousSMul : ContinuousSMul ℝ SphereBalls.E3 :=
   IsBoundedSMul.continuousSMul
 
 attribute [local instance] sphereBallsScaleContinuousSMul
 
-private def sphereBallsScale : E3 ≃L[ℝ] E3 :=
-  (LinearEquiv.smulOfNeZero ℝ E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv
+def sphereBallsScale : SphereBalls.E3 ≃L[ℝ] SphereBalls.E3 :=
+  (LinearEquiv.smulOfNeZero ℝ SphereBalls.E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv
 
 end sphereBallsScaleSection
 
-private def sphereBallsMap (x : ClosedCell 3) : S3 :=
+def sphereBallsMap (x : ClosedCell 3) : SphereBalls.S3 :=
   (stereographic' 3 sphereBallsPole).symm (sphereBallsScale x.val)
 
-private theorem sphereBallsMap_smooth : ContMDiff (𝓡∂ 3) (𝓡 3) ∞ sphereBallsMap :=
+theorem sphereBallsMap_smooth : ContMDiff (𝓡∂ 3) (𝓡 3) ∞ sphereBallsMap :=
   (stereographicInverse_isLocalDiffeomorph (n := 3) sphereBallsPole).contMDiff.comp
     (sphereBallsScale.contDiff.contMDiff.comp
       (isSmoothEmbedding_closedCell_inclusion 2).contMDiff)
@@ -68,27 +73,27 @@ private theorem sphereBallsMap_bijective (x : ClosedCell 3) :
     (sphereBallsScale.toDiffeomorph.mfderivToContinuousLinearEquiv (by simp) x.val).bijective
       |>.comp (closedCell_inclusion_mfderiv_bijective 2 x)
 
-private theorem sphereBallsMap_injective : Injective sphereBallsMap := by
+theorem sphereBallsMap_injective : Injective sphereBallsMap := by
   intro x y h
   apply Subtype.ext
   apply sphereBallsScale.injective
   exact (stereographic' 3 sphereBallsPole).symm.injOn (by simp) (by simp) h
 
-private def sphereBallsAntipodal (b : Bool) : S3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ S3 :=
-  if b then sphereAntipodalDiffeomorph else Diffeomorph.refl (𝓡 3) S3 ∞
+def sphereBallsAntipodal (b : Bool) : SphereBalls.S3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ SphereBalls.S3 :=
+  if b then sphereAntipodalDiffeomorph else Diffeomorph.refl (𝓡 3) SphereBalls.S3 ∞
 
 def standardS3HemispherePiece (b : Bool) :
     PieceEmbedding (NoCuts.carrier standardThreeSphereLift.{u}) where
   Piece := ULift.{u} (ClosedCell 3)
-  map := uliftDiffeomorph (𝓡 3) S3 ∘ sphereBallsAntipodal b ∘ sphereBallsMap ∘
+  map := uliftDiffeomorph (𝓡 3) SphereBalls.S3 ∘ sphereBallsAntipodal b ∘ sphereBallsMap ∘
     (uliftDiffeomorph (𝓡∂ 3) (ClosedCell 3)).symm
-  smooth := (uliftDiffeomorph (𝓡 3) S3).contMDiff.comp
+  smooth := (uliftDiffeomorph (𝓡 3) SphereBalls.S3).contMDiff.comp
     ((sphereBallsAntipodal b).contMDiff.comp
       (sphereBallsMap_smooth.comp (uliftDiffeomorph (𝓡∂ 3) (ClosedCell 3)).symm.contMDiff))
   mfderiv_bijective x := by
     let D := (uliftDiffeomorph (𝓡∂ 3) (ClosedCell 3)).symm
     let A := sphereBallsAntipodal b
-    let L := uliftDiffeomorph (𝓡 3) S3
+    let L := uliftDiffeomorph (𝓡 3) SphereBalls.S3
     change Bijective (mfderiv (𝓡∂ 3) (𝓡 3) (L ∘ A ∘ sphereBallsMap ∘ D) x)
     rw [mfderiv_comp x (L.contMDiff.mdifferentiableAt (by simp))
       ((A.contMDiff.comp (sphereBallsMap_smooth.comp D.contMDiff)).mdifferentiableAt (by simp)),
@@ -100,7 +105,7 @@ def standardS3HemispherePiece (b : Bool) :
       ((A.mfderivToContinuousLinearEquiv (by simp) (sphereBallsMap (D x))).bijective.comp
         ((sphereBallsMap_bijective (D x)).comp
           (D.mfderivToContinuousLinearEquiv (by simp) x).bijective))
-  injective := (uliftDiffeomorph (𝓡 3) S3).injective.comp
+  injective := (uliftDiffeomorph (𝓡 3) SphereBalls.S3).injective.comp
     ((sphereBallsAntipodal b).injective.comp
       (sphereBallsMap_injective.comp (uliftDiffeomorph (𝓡∂ 3) (ClosedCell 3)).symm.injective))
 
@@ -108,7 +113,7 @@ def standardS3HemisphereBall (b : Bool) :
     (standardS3HemispherePiece.{u} b).Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3 :=
   (uliftDiffeomorph (𝓡∂ 3) (ClosedCell 3)).symm
 
-private theorem sphereBallsStereo_height (x : E3) :
+private theorem sphereBallsStereo_height (x : SphereBalls.E3) :
     (((stereographic' 3 sphereBallsPole).symm x).val : E4) 0 =
       (‖x‖ ^ 2 + 4)⁻¹ * (‖x‖ ^ 2 - 4) := by
   let U := (OrthonormalBasis.fromOrthogonalSpanSingleton (𝕜 := ℝ) 3
@@ -132,7 +137,7 @@ private theorem sphereBallsStereo_height (x : E3) :
 
 private theorem sphereBallsMap_range :
     range sphereBallsMap = (stereographic' 3 sphereBallsPole).symm ''
-      Metric.closedBall (0 : E3) 2 := by
+      Metric.closedBall (0 : SphereBalls.E3) 2 := by
   ext y
   constructor
   · rintro ⟨x, rfl⟩
@@ -151,7 +156,7 @@ private theorem sphereBallsMap_range :
     rw [smul_inv_smul₀ (by norm_num : (2 : ℝ) ≠ 0)]
 
 private theorem sphereBallsMap_hemisphere :
-    range sphereBallsMap = {x : S3 | (x.val : E4) 0 ≤ 0} := by
+    range sphereBallsMap = {x : SphereBalls.S3 | (x.val : E4) 0 ≤ 0} := by
   rw [sphereBallsMap_range]
   ext y
   constructor
@@ -313,15 +318,15 @@ theorem standardS3HemispherePiece_boundary (b : Bool) :
     obtain ⟨x, rfl⟩ := hm
     exact ⟨x, (hboundary x).mpr ((sphereBallsPiece_height_zero (b := b) (x := x)).mp hy), rfl⟩
 
-private theorem sphereBallsEquator_injective : Injective standardS3EquatorMap.{u} := by
+theorem sphereBallsEquator_injective : Injective standardS3EquatorMap.{u} := by
   intro z w h
   have he := congrArg ULift.down h
   have hc := ((stereographic' 3 sphereBallsPole).symm.isOpenEmbedding (by simp)).injective he
-  have hv := (smul_right_injective E3 (by norm_num : (2 : ℝ) ≠ 0)) hc
+  have hv := (smul_right_injective SphereBalls.E3 (by norm_num : (2 : ℝ) ≠ 0)) hc
   exact ULift.ext (Subtype.ext hv)
 
 def standardS3EquatorHomeomorph :
-    standardS3Equator.{u} ≃ₜ Metric.sphere (0 : E3) 1 := by
+    standardS3Equator.{u} ≃ₜ Metric.sphere (0 : SphereBalls.E3) 1 := by
   have hscale : Continuous (fun z : ClosureSphere.{u} => (2 : ℝ) • z.down.val) :=
     (continuous_subtype_val.comp continuous_uliftDown).const_smul (2 : ℝ)
   have hc : Continuous standardS3EquatorMap.{u} :=
@@ -330,21 +335,21 @@ def standardS3EquatorHomeomorph :
   exact (hc.isClosedEmbedding sphereBallsEquator_injective).isEmbedding.toHomeomorph.symm.trans
     Homeomorph.ulift
 
-private def sphereBallsCylinderParameters :
+def sphereBallsCylinderParameters :
     (ClosureSphere.{u} × ℝ) ≃ₘ⟮sphereSignedCollarModel, (𝓡 2).prod 𝓘(ℝ)⟯
-      (Metric.sphere (0 : E3) 1 × ℝ) where
+      (Metric.sphere (0 : SphereBalls.E3) 1 × ℝ) where
   toFun p := (p.1.down, Real.log 2 + p.2)
   invFun p := (ULift.up p.1, p.2 - Real.log 2)
   left_inv p := by ext <;> simp
   right_inv p := by ext <;> simp
-  contMDiff_toFun := ((uliftDiffeomorph (𝓡 2) (Metric.sphere (0 : E3) 1)).symm.contMDiff.comp
+  contMDiff_toFun := ((uliftDiffeomorph (𝓡 2) (Metric.sphere (0 : SphereBalls.E3) 1)).symm.contMDiff.comp
     contMDiff_fst).prodMk (contMDiff_const.add contMDiff_snd)
-  contMDiff_invFun := ((uliftDiffeomorph (𝓡 2) (Metric.sphere (0 : E3) 1)).contMDiff.comp
+  contMDiff_invFun := ((uliftDiffeomorph (𝓡 2) (Metric.sphere (0 : SphereBalls.E3) 1)).contMDiff.comp
     contMDiff_fst).prodMk (contMDiff_snd.sub contMDiff_const)
 
 def standardS3SphereTubeMap (p : ClosureSphere.{u} × ℝ) :
     (NoCuts.carrier standardThreeSphereLift.{u}).Carrier :=
-  uliftDiffeomorph (𝓡 3) S3
+  uliftDiffeomorph (𝓡 3) SphereBalls.S3
     (stereographicCylinderMap sphereBallsPole (sphereBallsCylinderParameters p))
 
 private theorem sphereBallsTube_local :
@@ -353,14 +358,14 @@ private theorem sphereBallsTube_local :
   exact ((sphereBallsCylinderParameters.isLocalDiffeomorph p).comp _ _
     (stereographicCylinderMap_isLocalDiffeomorph sphereBallsPole
       (sphereBallsCylinderParameters p))).comp _ _
-        ((uliftDiffeomorph (𝓡 3) S3).isLocalDiffeomorph _)
+        ((uliftDiffeomorph (𝓡 3) SphereBalls.S3).isLocalDiffeomorph _)
 
 private theorem sphereBallsTube_injective : Injective standardS3SphereTubeMap.{u} :=
-  (uliftDiffeomorph (𝓡 3) S3).injective.comp
+  (uliftDiffeomorph (𝓡 3) SphereBalls.S3).injective.comp
     ((stereographicCylinderMap_isOpenEmbedding sphereBallsPole).injective.comp
       sphereBallsCylinderParameters.injective)
 
-private theorem sphereBallsTube_exists :
+theorem sphereBallsTube_exists :
     ∃ D : PartialDiffeomorph sphereSignedCollarModel (𝓡 3)
         (ClosureSphere.{u} × ℝ) (NoCuts.carrier standardThreeSphereLift.{u}).Carrier ∞,
       D.source = sphereSignedCollarSource ∧
@@ -401,9 +406,9 @@ theorem standardS3EquatorSeam_zero (z : ClosureSphere.{u}) :
 
 private theorem sphereBallsPiece_image (b : Bool) :
     range (standardS3HemispherePiece.{u} b).map =
-      (Homeomorph.ulift.symm : S3 ≃ₜ ULift.{u} S3) ''
+      (Homeomorph.ulift.symm : SphereBalls.S3 ≃ₜ ULift.{u} SphereBalls.S3) ''
         ((sphereBallsAntipodal b) ''
-          ((stereographic' 3 sphereBallsPole).symm '' closedBall (0 : E3) 2)) := by
+          ((stereographic' 3 sphereBallsPole).symm '' closedBall (0 : SphereBalls.E3) 2)) := by
   rw [← sphereBallsMap_range]
   ext y
   constructor
@@ -416,19 +421,19 @@ private theorem sphereBallsPiece_image (b : Bool) :
 theorem standardS3HemispherePiece_interiors_disjoint :
     Disjoint (interior (range (standardS3HemispherePiece.{u} false).map))
       (interior (range (standardS3HemispherePiece.{u} true).map)) := by
-  let L : S3 ≃ₜ (NoCuts.carrier standardThreeSphereLift.{u}).Carrier :=
+  let L : SphereBalls.S3 ≃ₜ (NoCuts.carrier standardThreeSphereLift.{u}).Carrier :=
     Homeomorph.ulift.symm
   have hfalse : range (standardS3HemispherePiece.{u} false).map =
-      L '' ((stereographic' 3 sphereBallsPole).symm '' closedBall (0 : E3) 2) := by
+      L '' ((stereographic' 3 sphereBallsPole).symm '' closedBall (0 : SphereBalls.E3) 2) := by
     rw [sphereBallsPiece_image]
     change L '' (id '' _) = L '' _
     rw [image_id]
   have htrue : range (standardS3HemispherePiece.{u} true).map =
-      L '' (Neg.neg '' ((stereographic' 3 sphereBallsPole).symm '' closedBall (0 : E3) 2)) := by
+      L '' (Neg.neg '' ((stereographic' 3 sphereBallsPole).symm '' closedBall (0 : SphereBalls.E3) 2)) := by
     rw [sphereBallsPiece_image]
     rfl
-  have hneg : Neg.neg '' ((stereographic' 3 sphereBallsPole).symm '' closedBall (0 : E3) 2) =
-      ((stereographic' 3 sphereBallsPole).symm '' ball (0 : E3) 2)ᶜ := by
+  have hneg : Neg.neg '' ((stereographic' 3 sphereBallsPole).symm '' closedBall (0 : SphereBalls.E3) 2) =
+      ((stereographic' 3 sphereBallsPole).symm '' ball (0 : SphereBalls.E3) 2)ᶜ := by
     convert antipodal_image_stereographic_symm_closedBall sphereBallsPole
       (by norm_num : (0 : ℝ) < 2) using 1; norm_num
   rw [hfalse, ← L.image_interior, interior_image_stereographic_symm_closedBall

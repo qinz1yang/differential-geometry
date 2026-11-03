@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannBasic
-import DifferentialGeometry.Geometry.Comparison.Splitting.MetricLineLimit
-import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingRay
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannBasic
+public import DifferentialGeometry.Geometry.Comparison.Splitting.MetricLineLimit
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingRay
+
+@[expose] public section
 
 set_option autoImplicit false
 

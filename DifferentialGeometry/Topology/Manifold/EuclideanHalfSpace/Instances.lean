@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Topology.Compactness.SigmaCompact
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Topology.Compactness.SigmaCompact
+
+@[expose] public section
 
 set_option autoImplicit false
 

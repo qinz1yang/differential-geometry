@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensity.SpatialTimeDerivatives
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.WeightedTimeDerivatives
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensity.SpatialTimeDerivatives
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.WeightedTimeDerivatives
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,7 +28,7 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-private local instance : MeasurableSpace EuStd :=
+local instance TimeDerivatives.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem exists_local_lp_time_weak_partial_trees_of_homogeneous_weighted_weak_equation

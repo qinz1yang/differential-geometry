@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.Reaction
-import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeComponents
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.Basic
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.TowerHeatBound
+module
+
+public import DifferentialGeometry.Geometry.Connection.Coordinates.CovariantDerivativeComponents
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.Basic
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.TowerHeatBound
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Parabolic (towerReactionSum TowerHeatBoundOn)
 

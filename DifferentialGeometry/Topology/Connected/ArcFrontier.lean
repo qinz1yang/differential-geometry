@@ -1,7 +1,11 @@
-import Mathlib.Topology.Maps.Basic
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Order.DenselyOrdered
-import Mathlib.Topology.UnitInterval
+module
+
+public import Mathlib.Topology.Maps.Basic
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Order.DenselyOrdered
+public import Mathlib.Topology.UnitInterval
+
+@[expose] public section
 
 open Set
 

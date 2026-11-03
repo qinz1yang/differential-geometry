@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.OpenRestriction
-import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.OpenRestriction
+public import DifferentialGeometry.Topology.Manifold.CompactSectionExtension
+
+@[expose] public section
 
 noncomputable section
 

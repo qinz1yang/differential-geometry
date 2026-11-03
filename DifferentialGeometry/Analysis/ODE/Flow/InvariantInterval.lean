@@ -1,6 +1,10 @@
-import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Topology.Connected.Clopen
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.ODE
 

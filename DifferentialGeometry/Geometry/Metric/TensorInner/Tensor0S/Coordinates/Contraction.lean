@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
-import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.TensorProduct
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Ring
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetric
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -56,7 +59,7 @@ omit [FiniteDimensional Real E] in
     simp [hswap0, hswap1, hswap2, hswap3,
       DifferentialGeometry.Geometry.Curvature.vec2]
 
-private def slot4ikjl {Idx : Type*} (i j k l : Idx) : Fin 4 -> Idx :=
+def slot4ikjl {Idx : Type*} (i j k l : Idx) : Fin 4 -> Idx :=
   fun a => if a = 0 then i else if a = 1 then k else if a = 2 then j else l
 
 private def fin4ikjl {Idx : Type*} :

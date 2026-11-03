@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageSmooth
-import DifferentialGeometry.Geometry.Fibration.StageTwoThreeStep
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageSmooth
+public import DifferentialGeometry.Geometry.Fibration.StageTwoThreeStep
+
+@[expose] public section
 
 set_option autoImplicit false
 

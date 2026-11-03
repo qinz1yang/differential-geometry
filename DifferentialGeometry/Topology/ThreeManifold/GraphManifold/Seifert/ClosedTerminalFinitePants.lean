@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillingDetection
-import DifferentialGeometry.Topology.Homotopy.RadialAnnulus
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillingDetection
+public import DifferentialGeometry.Topology.Homotopy.RadialAnnulus
+public import DifferentialGeometry.Analysis.Calculus.Compactness.ClampedSubsequence
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryGeneration
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

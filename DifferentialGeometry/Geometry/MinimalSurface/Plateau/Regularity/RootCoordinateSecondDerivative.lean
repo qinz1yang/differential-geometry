@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Complex.BranchedCoordinate
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientBranchExpansion
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+module
+
+public import DifferentialGeometry.Analysis.Complex.BranchedCoordinate
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientBranchExpansion
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcCapParameters
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCore
-import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSheetPermutation
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCapMatching
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCellSheetLabels
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTube
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCapParameters
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCore
+public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSheetPermutation
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCapMatching
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCellSheetLabels
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTube
+
+@[expose] public section
 
 open Set
 

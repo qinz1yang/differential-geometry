@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallCoreType
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallDiffeomorph
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallCoreType
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallDiffeomorph
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointDistanceCoreApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

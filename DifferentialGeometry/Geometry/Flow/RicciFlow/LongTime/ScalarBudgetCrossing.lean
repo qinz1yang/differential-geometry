@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalarExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
-import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalarExclusion
+public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+
+@[expose] public section
 
 set_option autoImplicit false
 

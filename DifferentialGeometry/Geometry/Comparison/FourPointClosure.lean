@@ -1,5 +1,9 @@
-import Mathlib.Topology.Sequences
-import DifferentialGeometry.Geometry.Comparison.FourPoint
+module
+
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Geometry.Comparison.FourPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

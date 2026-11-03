@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembrane
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.FinitePolyhedra
-import DifferentialGeometry.Topology.SimplicialComplex.Expansion.ElementaryCollapse
-import DifferentialGeometry.Topology.ContinuousMap.Pasting
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembrane
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.FinitePolyhedra
+public import DifferentialGeometry.Topology.SimplicialComplex.Expansion.ElementaryCollapse
+public import DifferentialGeometry.Topology.ContinuousMap.Pasting
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

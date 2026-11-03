@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompNaturality
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompNaturality
+
+@[expose] public section
 
 set_option autoImplicit false
 

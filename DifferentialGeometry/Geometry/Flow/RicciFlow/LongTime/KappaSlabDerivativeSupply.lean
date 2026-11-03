@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalCutoffSupplyAtHorizon
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Order.Monotone
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalCutoffSupplyAtHorizon
+public import DifferentialGeometry.Analysis.Order.Monotone
+
+@[expose] public section
 
 set_option autoImplicit false
 

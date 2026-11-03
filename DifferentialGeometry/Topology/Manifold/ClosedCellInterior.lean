@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Topology.Manifold.ClosedBall
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Topology.Manifold.ClosedBall
+public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,9 +18,9 @@ attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIs
 
 variable (m : ℕ)
 
-private abbrev inside := Manifold.intrinsicInterior (𝓡∂ (m + 1)) ∞ (by simp)
+abbrev inside := Manifold.intrinsicInterior (𝓡∂ (m + 1)) ∞ (by simp)
   (M := ClosedCell (m + 1))
-private abbrev openBall :=
+abbrev openBall :=
   (⟨Metric.ball (0 : EuclideanSpace ℝ (Fin (m + 1))) 1, Metric.isOpen_ball⟩ :
     TopologicalSpace.Opens (EuclideanSpace ℝ (Fin (m + 1))))
 
@@ -27,12 +31,12 @@ theorem closedCell_interior_eq_ball :
   change ¬‖x.val‖ = 1 ↔ ‖x.val‖ < 1
   exact (lt_iff_le_and_ne.trans (and_iff_right x.property)).symm
 
-private def interiorToBall (x : inside m) : openBall m :=
+def interiorToBall (x : inside m) : openBall m :=
   ⟨x.val.val, mem_ball_zero_iff.mpr (by
     have h : x.val ∈ (𝓡∂ (m + 1)).interior (ClosedCell (m + 1)) := x.property
     rwa [closedCell_interior_eq_ball] at h)⟩
 
-private def ballToInterior (x : openBall m) : inside m :=
+def ballToInterior (x : openBall m) : inside m :=
   ⟨⟨x.val, (mem_ball_zero_iff.mp x.property).le⟩, by
     change (⟨x.val, (mem_ball_zero_iff.mp x.property).le⟩ : ClosedCell (m + 1)) ∈
       (𝓡∂ (m + 1)).interior (ClosedCell (m + 1))

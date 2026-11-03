@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyWithChoice
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyOver
+
+@[expose] public section
 
 set_option autoImplicit false
 

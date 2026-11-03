@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
-import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

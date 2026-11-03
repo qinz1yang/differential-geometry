@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopStageSlim
-import DifferentialGeometry.Geometry.Fibration.StageChainPieces
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopSlimPieces
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainPieces
-import DifferentialGeometry.Geometry.Fibration.ReplacementExclusions
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainPieces
+public import DifferentialGeometry.Geometry.Fibration.ReplacementExclusions
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

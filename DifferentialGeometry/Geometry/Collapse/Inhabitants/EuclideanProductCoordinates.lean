@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
-import DifferentialGeometry.Geometry.Operator.Product
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
+public import DifferentialGeometry.Geometry.Operator.Product
+
+@[expose] public section
 
 set_option autoImplicit false
 

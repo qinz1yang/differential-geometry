@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.AttachmentArea
-import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
-import DifferentialGeometry.Geometry.Metric.LoopDistance
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.AttachmentArea
+public import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
+public import DifferentialGeometry.Geometry.Metric.LoopDistance
+
+@[expose] public section
 
 noncomputable section
 

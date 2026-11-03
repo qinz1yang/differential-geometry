@@ -1,5 +1,9 @@
-import Mathlib.Order.Preorder.Finite
-import Mathlib.Data.Fin.Basic
+module
+
+public import Mathlib.Order.Preorder.Finite
+public import Mathlib.Data.Fin.Basic
+
+@[expose] public section
 
 namespace Fin
 

@@ -1,5 +1,28 @@
-import DifferentialGeometry.Topology.Manifold.ClosedOrientedPullback
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
+module
+
+public import DifferentialGeometry.Topology.Manifold.ClosedOrientedPullback
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Statement
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Topology.MetricSpace.ProperSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -20,7 +43,7 @@ abbrev carrier : CompactCarrier.{u} where
     (EuclideanSpace ℝ (Fin 3)) P.Carrier
   orientation := P.orientation
 
-private def openUnivDiffeomorph {M : Type*} [TopologicalSpace M]
+def openUnivDiffeomorph {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     (U : TopologicalSpace.Opens M) (h : ∀ x : M, x ∈ U) : U ≃ₘ⟮𝓡 3, 𝓡 3⟯ M where
   toFun := Subtype.val
@@ -125,7 +148,10 @@ def smoothGluing : Smooth (boundary P) := by
   · intro x
     rw [quotientMap_eq_reconstruction_symm]
     exact ⟨(d.val.symm.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv,
-      fun _ => rfl, (d.symm.property x)⟩
+      fun v => congrFun (congrArg DFunLike.coe
+        (Diffeomorph.mfderivToContinuousLinearEquiv_coe (d.val.symm) (by simp)
+          (x := x))) v,
+      (d.symm.property x)⟩
   · intro x
     change d.val.symm x.val = (boundary P).quotientMap x.val
     rw [quotientMap_eq_reconstruction_symm]

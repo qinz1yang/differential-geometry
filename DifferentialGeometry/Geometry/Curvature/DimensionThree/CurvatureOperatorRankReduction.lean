@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.RankTrichotomy
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRank
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RankTrichotomy
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HConvS
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndParts
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothedEmbedding
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepCoreDisp
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepReparam
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HConvS
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndParts
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothedEmbedding
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepCoreDisp
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepReparam
+
+@[expose] public section
 
 set_option autoImplicit false
 

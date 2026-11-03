@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Locality
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Locality
+
+@[expose] public section
 
 set_option autoImplicit false
 

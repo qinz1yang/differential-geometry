@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusFlat
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleFamily
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
-import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusFlat
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleFamily
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
+
+@[expose] public section
 
 set_option autoImplicit false
 

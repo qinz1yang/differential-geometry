@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
-import DifferentialGeometry.Analysis.NormedSpace.FiniteSeminorm
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Linear
+public import DifferentialGeometry.Analysis.NormedSpace.FiniteSeminorm
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
+
+@[expose] public section
 
 noncomputable section
 

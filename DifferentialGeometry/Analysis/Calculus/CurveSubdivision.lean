@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Normed.Module.HahnBanach
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.UnitInterval
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import DifferentialGeometry.Topology.Compactness.Nonvanishing
-import DifferentialGeometry.Topology.FiniteSubdivision
+module
+
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.UnitInterval
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import DifferentialGeometry.Topology.Compactness.Nonvanishing
+public import DifferentialGeometry.Topology.FiniteSubdivision
+
+@[expose] public section
 
 open Set
 

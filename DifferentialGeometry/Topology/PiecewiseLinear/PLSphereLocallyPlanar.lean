@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
-import DifferentialGeometry.Topology.Simplex.NormedBall
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+public import DifferentialGeometry.Topology.Simplex.NormedBall
+
+@[expose] public section
 
 open Set Topology Metric
 

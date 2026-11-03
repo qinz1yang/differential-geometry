@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.Local.ClosedBall
-import DifferentialGeometry.Topology.Homology.Relative.ContractibleHomotopy
-import DifferentialGeometry.Topology.Homology.Relative.MapZero
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.ClosedBall
+public import DifferentialGeometry.Topology.Homology.Relative.ContractibleHomotopy
+public import DifferentialGeometry.Topology.Homology.Relative.MapZero
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

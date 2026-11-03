@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeComparisonDeriv
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelClosed
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeComparisonDerivativeTolerances
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoZeroSublevelsLocalChartFamilyClosed
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeComparisonDeriv
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeComparisonDerivativeTolerances
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoZeroSublevelsLocalChartFamilyClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 

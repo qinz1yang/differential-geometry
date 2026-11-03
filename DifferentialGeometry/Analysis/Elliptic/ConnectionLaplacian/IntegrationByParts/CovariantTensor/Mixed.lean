@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.CompactSupportSection
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Lowering
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Cross
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.LocalCongruence
+module
+
+public import DifferentialGeometry.Analysis.Calculus.CompactSupportSection
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Lowering
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Cross
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.LocalCongruence
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (lowerAllUpperIndices modelInnerAt modelInnerAt_apply
   tensorInnerPointwise tensorInnerPointwise_add_left tensorInnerPointwise_add_right

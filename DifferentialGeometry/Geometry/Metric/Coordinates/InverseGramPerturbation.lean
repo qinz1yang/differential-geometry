@@ -1,7 +1,10 @@
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
-import DifferentialGeometry.Analysis.Normed.Matrix.Entrywise
+module
+
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
+
+@[expose] public section
 
 noncomputable section
 

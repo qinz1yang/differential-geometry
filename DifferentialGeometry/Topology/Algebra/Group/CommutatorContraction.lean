@@ -2,11 +2,15 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.GroupTheory.Nilpotent
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 noncomputable section
 

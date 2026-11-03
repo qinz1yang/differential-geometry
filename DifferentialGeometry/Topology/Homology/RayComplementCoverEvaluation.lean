@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.ContractibleCoverOneEvaluation
+module
+
+public import DifferentialGeometry.Topology.Homology.ContractibleCoverOneEvaluation
+
+@[expose] public section
 
 noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology ContinuousMap Set Metric Module

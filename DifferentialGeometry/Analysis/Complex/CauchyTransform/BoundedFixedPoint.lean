@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Topology.MetricSpace.Contracting
-import Mathlib.Topology.UniformSpace.CompactConvergence
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedData
+module
+
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Topology.MetricSpace.Contracting
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedData
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,7 +18,7 @@ namespace DifferentialGeometry.Analysis.CauchyTransform
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
 
 omit [CompleteSpace V] in
-private theorem ae_norm_coefficient_mul_le {a : ℂ} {R B : ℝ}
+theorem ae_norm_coefficient_mul_le {a : ℂ} {R B : ℝ}
     (A : closedBall a R → V →L[ℂ] V) (hB : 0 ≤ B)
     (hbound : ∀ᵐ w : closedBall a R ∂(volume.comap ((↑) : closedBall a R → ℂ)),
       ‖A w‖ ≤ B)

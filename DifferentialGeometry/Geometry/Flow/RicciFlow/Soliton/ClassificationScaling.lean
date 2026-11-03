@@ -1,14 +1,18 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Classification
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverScaling
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Classification
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverScaling
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry
 
-private instance euclideanFourFinrankFact :
+instance ClassificationScaling.euclideanFourFinrankFact :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
-private instance euclideanThreeFinrankFact :
+instance ClassificationScaling.euclideanThreeFinrankFact :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 section Classification

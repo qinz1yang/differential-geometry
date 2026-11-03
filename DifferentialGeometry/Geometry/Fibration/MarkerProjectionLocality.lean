@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.MarkerKernelLocality
-import DifferentialGeometry.Geometry.Fibration.BlockLocality
+module
+
+public import DifferentialGeometry.Geometry.Fibration.MarkerKernelLocality
+public import DifferentialGeometry.Geometry.Fibration.BlockLocality
+
+@[expose] public section
 
 set_option autoImplicit false
 

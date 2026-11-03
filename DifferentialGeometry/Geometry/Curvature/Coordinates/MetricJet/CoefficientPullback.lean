@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.FiniteLedger.Coefficient
+module
+
+public import DifferentialGeometry.Geometry.Metric.FiniteLedger.Coefficient
+
+@[expose] public section
 
 set_option autoImplicit false
 

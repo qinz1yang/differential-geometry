@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Homology.TetrahedronBoundary
-import DifferentialGeometry.Topology.Homology.TriangleRayComplement
+module
+
+public import DifferentialGeometry.Topology.Homology.TetrahedronBoundary
+public import DifferentialGeometry.Topology.Homology.TriangleRayComplement
+import all DifferentialGeometry.Topology.Homology.TetrahedronBoundary
+
+@[expose] public section
 
 noncomputable section
 
@@ -66,7 +71,7 @@ def puncturedTriangleEdge (i : Fin 3) : C(coordinateSet ℝ (Fin 2), puncturedPl
   ⟨fun q => ⟨standardTriangleEdge i q, standardTriangleEdge_ne_zero i q⟩,
     (standardTriangleEdge i).continuous.subtype_mk _⟩
 
-private def puncturedTriangleBoundaryChain : integralSingularCoefficients ⟶
+def puncturedTriangleBoundaryChain : integralSingularCoefficients ⟶
     (integralSingularChains puncturedPlane.{u}).X 1 :=
   integralSimplexChain 1 (puncturedTriangleEdge 0) -
     integralSimplexChain 1 (puncturedTriangleEdge 1) +
@@ -128,19 +133,19 @@ private theorem puncturedTriangleBoundaryChain_eq :
   apply integralSingularChainInclusion_injective 1 puncturedPlane
   rw [puncturedTriangleBoundaryChain_inclusion, standardTriangleBoundaryChain_inclusion]
 
-private def trianglePositiveEdgeZero :
+def trianglePositiveEdgeZero :
     C(coordinateSet ℝ (Fin 2), puncturedPlanePositiveRayComplement.{u}) :=
   ⟨fun q => ⟨puncturedTriangleEdge 0 q,
       standardTriangleEdge_zero_mem_positiveDiagonalRayComplement.{u} q⟩,
     (puncturedTriangleEdge 0).continuous.subtype_mk _⟩
 
-private def trianglePositiveEdgeOne :
+def trianglePositiveEdgeOne :
     C(coordinateSet ℝ (Fin 2), puncturedPlanePositiveRayComplement.{u}) :=
   ⟨fun q => ⟨puncturedTriangleEdge 1 q,
       standardTriangleEdge_one_mem_positiveDiagonalRayComplement.{u} q⟩,
     (puncturedTriangleEdge 1).continuous.subtype_mk _⟩
 
-private def triangleNegativeEdge :
+def triangleNegativeEdge :
     C(coordinateSet ℝ (Fin 2), puncturedPlaneNegativeRayComplement.{u}) :=
   ⟨fun q => ⟨puncturedTriangleEdge 2 q,
       standardTriangleEdge_two_mem_negativeDiagonalRayComplement.{u} q⟩,
@@ -164,21 +169,21 @@ theorem triangleEdgeChain_split :
     integralSimplexChain_comp, integralSimplexChain_comp, integralSimplexChain_comp]
   exact puncturedTriangleBoundaryChain_eq
 
-private theorem triangleVertex_mem_positive (i : Fin 2) :
+theorem triangleVertex_mem_positive (i : Fin 2) :
     standardTriangleVertex i.castSucc ∈ planePositiveDiagonalRayComplement.{u} := by
   rintro ⟨r, _, hc⟩
   have h0 := hc 0
   have h1 := hc 1
   fin_cases i <;> norm_num [standardTriangleVertex] at h0 h1 <;> linarith
 
-private theorem triangleVertex_mem_negative (i : Fin 2) :
+theorem triangleVertex_mem_negative (i : Fin 2) :
     standardTriangleVertex i.castSucc ∈ planeNegativeDiagonalRayComplement.{u} := by
   rintro ⟨r, _, hc⟩
   have h0 := hc 0
   have h1 := hc 1
   fin_cases i <;> norm_num [standardTriangleVertex] at h0 h1 <;> linarith
 
-private theorem triangleVertex_ne_zero (i : Fin 2) :
+theorem triangleVertex_ne_zero (i : Fin 2) :
     standardTriangleVertex i.castSucc ≠ (0 : liftedSphereSpace.{u} 0) := by
   intro h
   exact triangleVertex_mem_positive i ⟨0, le_rfl, fun j => by rw [h]; rfl⟩

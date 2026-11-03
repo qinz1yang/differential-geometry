@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankNaturality
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCover
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCurvatureRank
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankNaturality
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCover
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCurvatureRank
+
+@[expose] public section
 
 set_option autoImplicit false
 

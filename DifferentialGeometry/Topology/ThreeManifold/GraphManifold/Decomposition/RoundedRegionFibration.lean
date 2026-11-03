@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedModelApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionPieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.OnePiece
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedModelApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionPieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.OnePiece
+
+@[expose] public section
 
 set_option autoImplicit false
 

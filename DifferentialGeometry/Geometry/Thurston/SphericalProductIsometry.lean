@@ -1,4 +1,14 @@
-import DifferentialGeometry.Geometry.Thurston.SphericalProductQuotient
+module
+
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductQuotient
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import DifferentialGeometry.Geometry.Curvature.Line
+public import DifferentialGeometry.Geometry.Curvature.Product
+public import DifferentialGeometry.Geometry.Curvature.RicciPullback
+public import DifferentialGeometry.Geometry.Curvature.RoundSphere
+public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderDeckProductForm
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,7 +25,7 @@ local notation "CI" => SpatialNeckCylinderModel
 local notation "gS" => roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-private local instance sphericalProductIsometryDimension :
+local instance sphericalProductIsometryDimension :
     Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 private theorem gS_inner_zero_left (q : SpatialNeckSphere) (x : E2) :

@@ -1,9 +1,15 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryChartDistance
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryChartMeasure
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryHalfBallMeasure
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleGeneral
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleInterior
-import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryChartDistance
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryChartMeasure
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryHalfBallMeasure
+public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

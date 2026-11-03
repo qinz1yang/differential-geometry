@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Geometry.Geodesic.Chart.TransitionMap
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+public import DifferentialGeometry.Geometry.Geodesic.Chart.TransitionMap
+
+@[expose] public section
 
 noncomputable section
 

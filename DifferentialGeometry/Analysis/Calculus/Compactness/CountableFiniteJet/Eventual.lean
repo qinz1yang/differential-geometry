@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet
+
+@[expose] public section
 
 set_option autoImplicit false
 

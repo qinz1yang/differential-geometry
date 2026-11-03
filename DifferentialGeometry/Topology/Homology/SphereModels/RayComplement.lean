@@ -1,5 +1,9 @@
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import DifferentialGeometry.Topology.Homotopy.RayComplement
+module
+
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import DifferentialGeometry.Topology.Homotopy.RayComplement
+
+@[expose] public section
 
 noncomputable section
 open Set

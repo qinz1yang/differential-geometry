@@ -3,14 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Convex.Measure
-import DifferentialGeometry.Geometry.Measure.Area.PiecewiseAffineArea
-import DifferentialGeometry.Geometry.Measure.PiecewiseLipschitz
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFlat
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FlatLensCollapse
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalBiLipschitz
-import DifferentialGeometry.Analysis.Integration.Measure.ConvexNullFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.NullSkeleton
+module
+
+public import Mathlib.Analysis.Convex.Measure
+public import DifferentialGeometry.Geometry.Measure.Area.PiecewiseAffineArea
+public import DifferentialGeometry.Geometry.Measure.PiecewiseLipschitz
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FlatLensCollapse
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalBiLipschitz
+public import DifferentialGeometry.Analysis.Integration.Measure.ConvexNullFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.NullSkeleton
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,27 +1,31 @@
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Algebra.Homology.Augment
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.Analysis.Calculus.Deriv.Abs
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Analysis.Calculus.ImplicitContDiff
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Analysis.Convex.Caratheodory
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.CategoryTheory.Groupoid.Subgroupoid
-import Mathlib.Dynamics.Flow
-import Mathlib.Geometry.Manifold.Instances.Quotient
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Geometry.Manifold.VectorField.Pullback
-import Mathlib.GroupTheory.PushoutI
-import Mathlib.LinearAlgebra.QuadraticForm.Real
-import Mathlib.LinearAlgebra.QuadraticForm.Signature
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
-import Mathlib.Topology.LocalAtTarget
-import DifferentialGeometry.Topology.PiecewiseLinear.LateralAnnulusLevels
-import DifferentialGeometry.Topology.PiecewiseLinear.CollaredCylinderFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingCylinderSquare
+module
+
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+public import Mathlib.Dynamics.Flow
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Geometry.Manifold.VectorField.Pullback
+public import Mathlib.GroupTheory.PushoutI
+public import Mathlib.LinearAlgebra.QuadraticForm.Real
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import Mathlib.Topology.LocalAtTarget
+public import DifferentialGeometry.Topology.PiecewiseLinear.LateralAnnulusLevels
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredCylinderFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingCylinderSquare
+
+@[expose] public section
 
 open Set
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeRowThresholdHpreserving
-import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoff
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowThresholdHpreserving
+public import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoff
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

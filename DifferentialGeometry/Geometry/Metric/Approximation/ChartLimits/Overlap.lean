@@ -1,13 +1,17 @@
-import Mathlib.Data.Set.Lattice.Indexed
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Topology.Bases
-import Mathlib.Topology.MetricSpace.Antilipschitz
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import Mathlib.Topology.Separation.Basic
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+module
+
+public import Mathlib.Data.Set.Lattice.Indexed
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Topology.Bases
+public import Mathlib.Topology.MetricSpace.Antilipschitz
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import Mathlib.Topology.Separation.Basic
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SphereSeparation.HeightNormalForm
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.HeightNormalForm
+
+@[expose] public section
 
 open Set Manifold Metric
 open scoped Manifold ContDiff

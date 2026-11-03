@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.PartitionOfUnity
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.ChartInvariance
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+module
+
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.PartitionOfUnity
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.ChartInvariance
+
+@[expose] public section
 
 noncomputable section
 

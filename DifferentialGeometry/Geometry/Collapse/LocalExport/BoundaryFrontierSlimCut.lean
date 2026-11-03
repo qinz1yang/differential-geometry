@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryNeighbourFrontier
-import DifferentialGeometry.Geometry.Collapse.BoundaryRemoval
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NewEndFrontier
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryNeighbourFrontier
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRemoval
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NewEndFrontier
+
+@[expose] public section
 
 set_option autoImplicit false
 

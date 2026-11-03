@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterChainRows
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberRowReadiness
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificateEdge
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SequenceBindings
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Rim
+
+@[expose] public section
 
 set_option autoImplicit false
 

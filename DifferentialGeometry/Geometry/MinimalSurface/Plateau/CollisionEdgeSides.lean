@@ -1,6 +1,9 @@
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.RelRegularNbhd
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
+module
+
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.RelRegularNbhd
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

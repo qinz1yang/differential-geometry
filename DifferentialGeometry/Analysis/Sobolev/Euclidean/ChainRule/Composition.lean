@@ -1,10 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Data.Nat.Choose.Bounds
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompChainRuleK
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-import DifferentialGeometry.Analysis.Calculus.Inverse.Univalent
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
-import DifferentialGeometry.Analysis.Integration.Measure.ChangeOfVariables
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Data.Nat.Choose.Bounds
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompChainRuleK
+public import DifferentialGeometry.Analysis.Calculus.Inverse.Univalent
+public import DifferentialGeometry.Analysis.Integration.Measure.ChangeOfVariables
+
+@[expose] public section
 
 noncomputable section
 

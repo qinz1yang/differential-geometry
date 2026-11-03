@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Analytic.Christoffel
+module
+
+public import DifferentialGeometry.Geometry.Analytic.Christoffel
+
+@[expose] public section
 
 set_option autoImplicit false
 

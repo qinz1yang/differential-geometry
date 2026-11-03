@@ -1,6 +1,11 @@
-import Mathlib.Algebra.Group.Subgroup.Map
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.Algebra.Group.Subgroup.Map
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.Tactic.Group
+public import Mathlib.Algebra.Notation
+
+@[expose] public section
 
 namespace DifferentialGeometry.Algebra.Group
 

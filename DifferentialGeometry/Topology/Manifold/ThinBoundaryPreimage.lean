@@ -1,11 +1,13 @@
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp
-import DifferentialGeometry.Topology.InvarianceOfDomainManifold
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroupFI
+module
+
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFinitePatch
+public import DifferentialGeometry.Topology.Manifold.Boundary.Collar
+
+@[expose] public section
 
 set_option autoImplicit false
 

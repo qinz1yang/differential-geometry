@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.FiniteNumeratorTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ConnectionErrorBall
-import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Curvature.Dimension.ConstantSectional
+module
+
+public import DifferentialGeometry.Geometry.Curvature.FiniteNumeratorTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ConnectionErrorBall
+public import DifferentialGeometry.Geometry.Curvature.Dimension.ConstantSectional
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

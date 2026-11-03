@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Reaction
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Reaction
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
+
+@[expose] public section
 
 set_option autoImplicit false
 

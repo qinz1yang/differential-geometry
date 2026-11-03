@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGateUniverse
+module
+
+public import DifferentialGeometry.Geometry.Collapse.GraphManifold
+
+@[expose] public section
 
 set_option autoImplicit false
 

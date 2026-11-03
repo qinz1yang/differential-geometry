@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassRealizationCriterion
-import DifferentialGeometry.Topology.ThreeManifold.LocalOrientationClassDegreeReduction
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.Algebra.Module.RankInvariant
+module
+
+public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassRealizationCriterion
+public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientationClassDegreeReduction
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+public import DifferentialGeometry.Topology.Algebra.Module.RankInvariant
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossSlabProtection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossSlabProtection
+
+@[expose] public section
 
 set_option autoImplicit false
 

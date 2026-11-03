@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianEquation
-import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceRegularity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianEquation
+public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceRegularity
+
+@[expose] public section
 
 noncomputable section
 

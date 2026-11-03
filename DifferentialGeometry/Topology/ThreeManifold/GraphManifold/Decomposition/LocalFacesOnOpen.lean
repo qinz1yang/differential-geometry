@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesClass
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerFacesOnOpen
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HorizontalFacesOnOpen
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesClass
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CornerFacesOnOpen
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HorizontalFacesOnOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 

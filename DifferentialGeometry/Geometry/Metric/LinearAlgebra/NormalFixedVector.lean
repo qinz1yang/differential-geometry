@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.LinearAlgebra.OrthogonalFixedVector
+module
+
+public import DifferentialGeometry.Geometry.Metric.LinearAlgebra.OrthogonalFixedVector
+
+@[expose] public section
 
 noncomputable section
 

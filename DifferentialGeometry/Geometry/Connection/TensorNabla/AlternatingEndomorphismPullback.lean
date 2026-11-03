@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
-import DifferentialGeometry.Geometry.Connection.PullbackHom
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Alternating
-import DifferentialGeometry.Geometry.TensorField.Alternating.BundleCompSmooth
-import DifferentialGeometry.Geometry.Connection.HomBundle.Conjugation
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
+public import DifferentialGeometry.Geometry.Connection.PullbackHom
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Alternating
+public import DifferentialGeometry.Geometry.TensorField.Alternating.BundleCompSmooth
+public import DifferentialGeometry.Geometry.Connection.HomBundle.Conjugation
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ x, NormedAddCommGroup (V₂ x)] [∀ x, NormedSpace ℝ (V₂ x)]
   [FiberBundle F₂ V₂] [VectorBundle ℝ F₂ V₂] [ContMDiffVectorBundle ∞ F₂ V₂ I]
 
-private instance alternatingModelFiniteDimensional
+instance alternatingModelFiniteDimensional
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     (k : ℕ) : FiniteDimensional ℝ (F [⋀^Fin k]→L[ℝ] ℝ) :=
   (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)

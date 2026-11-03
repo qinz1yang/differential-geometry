@@ -1,5 +1,9 @@
-import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
-import Mathlib.Topology.Algebra.Support
+module
+
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import Mathlib.Topology.Algebra.Support
+
+@[expose] public section
 
 namespace LocallyLipschitzOn
 

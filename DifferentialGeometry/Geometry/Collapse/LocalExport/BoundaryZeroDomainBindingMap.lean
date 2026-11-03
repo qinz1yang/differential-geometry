@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainApproximation
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceZeroDomains
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainAdjustedFunctional
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroBlockIsolation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainApproximation
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceZeroDomains
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainAdjustedFunctional
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroBlockIsolation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,13 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.BoundaryExtension.SeeleyTimeExtension
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ManifoldOrbit.Uniqueness
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.GlobalClosedManifold
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.ForwardIntegralCurveUniqueness
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.CutoffExtension
+module
+
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.BoundaryExtension.SeeleyTimeExtension
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ManifoldOrbit.Uniqueness
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.GlobalClosedManifold
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.ForwardIntegralCurveUniqueness
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.CutoffExtension
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

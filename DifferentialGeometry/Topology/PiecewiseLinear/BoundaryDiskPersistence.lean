@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplement
+
+@[expose] public section
 
 open Set
 

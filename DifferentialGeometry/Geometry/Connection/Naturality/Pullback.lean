@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Tensor.IsometryNorm
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import DifferentialGeometry.Geometry.Metric.Tensor.IsometryNorm
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Defs
-import DifferentialGeometry.Geometry.Metric.RadialSupportBuffer
-import DifferentialGeometry.Topology.MetricSpace.ZeroSetSmallCoreCover
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import DifferentialGeometry.Geometry.Metric.RadialSupportBuffer
+public import DifferentialGeometry.Topology.MetricSpace.ZeroSetSmallCoreCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

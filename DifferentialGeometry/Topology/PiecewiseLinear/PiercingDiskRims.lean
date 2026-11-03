@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskTraceDeletion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskTraceDeletion
+
+@[expose] public section
 
 open Set Topology
 

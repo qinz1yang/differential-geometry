@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallGradientBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarTimeComparison
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallGradientBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarTimeComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.Inc
 
 universe u
 
-private local instance instIsManifoldOneCXSP (P : OrientedThreeStage.{u}) :
+local instance instIsManifoldOneCXSP (P : OrientedThreeStage.{u}) :
     IsManifold ThreeModel 1 P.Carrier :=
   IsManifold.of_le (n := ∞) (by decide)
 

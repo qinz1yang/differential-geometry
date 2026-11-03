@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowSliceBallCurvatureBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabPickedBallWindowFromCanonicalControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPickedCenter
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowSliceBallCurvatureBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabPickedBallWindowFromCanonicalControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPickedCenter
+
+@[expose] public section
 
 set_option autoImplicit false
 

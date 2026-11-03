@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Homology.HomotopyGroups
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegrees
-import DifferentialGeometry.Topology.Homology.HurewiczThreeWitness
-import DifferentialGeometry.Topology.Homology.SecondHomologyVanishingClosedThreeManifold
-import DifferentialGeometry.Topology.Homology.HurewiczEquivalences
+module
+
+public import DifferentialGeometry.Topology.Homology.HomotopyGroups
+public import DifferentialGeometry.Topology.Homology.HurewiczThreeWitness
+public import DifferentialGeometry.Topology.Homology.SecondHomologyVanishingClosedThreeManifold
+public import DifferentialGeometry.Topology.Homology.HurewiczEquivalences
+import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+@[expose] public section
 
 noncomputable section
 

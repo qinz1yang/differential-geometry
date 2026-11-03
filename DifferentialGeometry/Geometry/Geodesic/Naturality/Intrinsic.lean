@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -32,12 +36,12 @@ variable {F G N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [PseudoEMetricSpace N] [IsRiemannianManifold J N] [CompleteSpace N]
   [IsContinuousRiemannianBundle F (fun x : N => TangentSpace J x)]
 
-private local instance : (x : M) → InnerProductSpace ℝ (TangentSpace I x) := fun x =>
+local instance Intrinsic.instInnerProductSpaceRealTangentSpace_differentialGeometry : (x : M) → InnerProductSpace ℝ (TangentSpace I x) := fun x =>
   let hRb : RiemannianBundle (fun x : M => TangentSpace I x) := inferInstance
   InnerProductSpace.ofCoreOfTopology (hRb.g.toCore x) (hRb.g.continuousAt x)
     (hRb.g.isVonNBounded x)
 
-private local instance : (x : N) → InnerProductSpace ℝ (TangentSpace J x) := fun x =>
+local instance : (x : N) → InnerProductSpace ℝ (TangentSpace J x) := fun x =>
   let hRb : RiemannianBundle (fun x : N => TangentSpace J x) := inferInstance
   InnerProductSpace.ofCoreOfTopology (hRb.g.toCore x) (hRb.g.continuousAt x)
     (hRb.g.isVonNBounded x)

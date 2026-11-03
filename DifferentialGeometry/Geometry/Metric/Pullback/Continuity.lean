@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
-import DifferentialGeometry.Geometry.Metric.Pullback.FinitePullbackMetric
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+public import DifferentialGeometry.Geometry.Metric.Pullback.FinitePullbackMetric
+
+@[expose] public section
 
 noncomputable section
 open Bundle Set Filter

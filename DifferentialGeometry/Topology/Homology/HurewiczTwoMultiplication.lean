@@ -1,11 +1,14 @@
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Topology.ContinuousMap.Compact
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cycles
-import DifferentialGeometry.Topology.Homology.ContractibleCoverChainEvaluation
-import DifferentialGeometry.Topology.Homology.SphereGenerator
-import DifferentialGeometry.Topology.Homology.SphereHurewicz
-import DifferentialGeometry.Topology.Homology.SquareFundamentalChain
+module
+
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Topology.ContinuousMap.Compact
+public import DifferentialGeometry.Topology.Homology.ContractibleCoverChainEvaluation
+public import DifferentialGeometry.Topology.Homology.SphereGenerator
+public import DifferentialGeometry.Topology.Homology.SphereHurewicz
+public import DifferentialGeometry.Topology.Homology.SquareFundamentalChain
+
+@[expose] public section
 
 noncomputable section
 

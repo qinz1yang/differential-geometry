@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Ehresmann.CircleChartDifferential
+module
+
+public import DifferentialGeometry.Geometry.Submersion.BaseDifferential
+
+@[expose] public section
 
 set_option autoImplicit false
 

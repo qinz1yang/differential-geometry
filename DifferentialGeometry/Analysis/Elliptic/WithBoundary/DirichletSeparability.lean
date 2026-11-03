@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothBasis
-import DifferentialGeometry.Analysis.InnerProductSpace.Separability
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothBasis
+public import DifferentialGeometry.Analysis.InnerProductSpace.Separability
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,15 +21,15 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev DirichletSeparability.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
 noncomputable instance instSeparableSpaceH1ComplDirichlet
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletSeparability.I_half n) M) :
     TopologicalSpace.SeparableSpace (H1ComplDirichlet g) := by
   let _ : TopologicalSpace.SeparableSpace
-      (Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g)) :=
+      (Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletSeparability.I_half n) (M := M) g)) :=
     DifferentialGeometry.Analysis.InnerProductSpace.separableSpace_of_countable_hilbertBasis
       (smoothDirichletHilbertBasis g)
   exact (denseRange_resolventDirichlet g).separableSpace

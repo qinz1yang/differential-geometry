@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
-import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricFlow
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteMetricFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 

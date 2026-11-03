@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
-import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
+public import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
+
+@[expose] public section
 
 set_option autoImplicit false
 

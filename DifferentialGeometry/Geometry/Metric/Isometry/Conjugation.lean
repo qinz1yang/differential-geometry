@@ -1,7 +1,11 @@
-import Mathlib.Topology.Algebra.OpenSubgroup
-import Mathlib.Order.Preorder.Finite
-import Mathlib.Tactic.Group
-import DifferentialGeometry.Geometry.Metric.Isometry.Compactness
+module
+
+public import Mathlib.Topology.Algebra.OpenSubgroup
+public import Mathlib.Order.Preorder.Finite
+public import Mathlib.Tactic.Group
+public import DifferentialGeometry.Geometry.Metric.Isometry.Compactness
+
+@[expose] public section
 
 namespace IsometryEquiv
 

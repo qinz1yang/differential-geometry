@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionBoundarySurface
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetCells
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskSeparation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionBoundarySurface
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetCells
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskSeparation
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Flow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedSlabExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTensorContinuity
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Flow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedSlabExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTensorContinuity
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,7 +20,7 @@ namespace OrientedThreeStage
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {T : ℝ}
 
-private theorem smoothUpTo_flowTo (F : FlowTo (I := ThreeModel) (M := P.Carrier) g T) :
+theorem smoothUpTo_flowTo (F : FlowTo (I := ThreeModel) (M := P.Carrier) g T) :
     P.MetricSmoothUpTo F.S.family.metric (Ico 0 T) := by
   have hj := metricCLMSection_jointContMDiffOn_of_chartGram_on
     F.S.family.metric (Ico 0 T) F.joint

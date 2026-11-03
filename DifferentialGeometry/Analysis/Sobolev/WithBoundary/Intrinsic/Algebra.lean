@@ -1,4 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.MorreyManifold
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.MorreyManifold
+import all DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.MorreyManifold
+
+@[expose] public section
 
 noncomputable section
 

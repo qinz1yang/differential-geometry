@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.AdjustmentChoiceApplications
-import DifferentialGeometry.Geometry.Fibration.StageCloudInputs
-import DifferentialGeometry.Geometry.Fibration.StageStepApplications
+module
+
+public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoiceApplications
+public import DifferentialGeometry.Geometry.Fibration.StageCloudInputs
+public import DifferentialGeometry.Geometry.Fibration.StageStepApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

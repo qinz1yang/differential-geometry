@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.Basic.Real.Basic
+module
+
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 noncomputable section
 open Module

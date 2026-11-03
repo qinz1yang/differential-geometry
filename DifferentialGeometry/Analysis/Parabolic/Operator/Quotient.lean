@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Algebra.LieGroup
-import DifferentialGeometry.Analysis.Parabolic.Energy.ParabolicLocalAlgebra
+module
+
+public import Mathlib.Geometry.Manifold.Algebra.LieGroup
+public import DifferentialGeometry.Analysis.Parabolic.Energy.ParabolicLocalAlgebra
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

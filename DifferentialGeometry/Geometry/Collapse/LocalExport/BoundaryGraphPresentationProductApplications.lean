@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphPresentationProduct
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphPresentationProduct
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Applications
+
+@[expose] public section
 
 set_option autoImplicit false
 

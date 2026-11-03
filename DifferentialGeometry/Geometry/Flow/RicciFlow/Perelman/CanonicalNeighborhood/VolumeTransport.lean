@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactDomainTransport
-import DifferentialGeometry.Geometry.Metric.Pullback.CrossVolumeNaturality
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LocalVolumeOrder
-import DifferentialGeometry.Geometry.Metric.OpenRestrictionVolume
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CompactDomainTransport
+public import DifferentialGeometry.Geometry.Metric.Pullback.CrossVolumeNaturality
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LocalVolumeOrder
+public import DifferentialGeometry.Geometry.Metric.OpenRestrictionVolume
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+public import DifferentialGeometry.Geometry.Metric.Gluing
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component.L2Approximation
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.ChartPartialUniformBound.UniformBound
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Component.L2Approximation
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.Cutoff.ChartPartialUniformBound.UniformBound
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -122,7 +126,7 @@ lemma chosenWeakPartialOrZero_cutoffComponentEuclid_memLp
     (cutoffComponentEuclid_memW1p (I := I) (M := M) g r s S α Idx Jdx) k
   rwa [chartLebesgueMeasure]
 
-private def smoothCutoffChartPartialLp
+def smoothCutoffChartPartialLp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensorH1 g r s) (α : M)
     (P₀ : TensorCompIdx (E := E) r s)
@@ -147,7 +151,7 @@ private lemma smoothCutoffChartPartialLp_coeFn
   exact MemLp.coeFn_toLp _
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma smoothCutoffChartPartialLp_add
+lemma smoothCutoffChartPartialLp_add
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S₁ S₂ : SmoothCcTensorH1 g r s) (α : M)
     (P₀ : TensorCompIdx (E := E) r s)
@@ -200,7 +204,7 @@ private lemma smoothCutoffChartPartialLp_add
     h_add.symm
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma smoothCutoffChartPartialLp_smul
+lemma smoothCutoffChartPartialLp_smul
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (c : ℝ) (S : SmoothCcTensorH1 g r s) (α : M)
     (P₀ : TensorCompIdx (E := E) r s)
@@ -249,7 +253,7 @@ private lemma smoothCutoffChartPartialLp_smul
     (I := I) (M := M) g r s S α P₀ k] with y hy
   rw [Pi.smul_apply, hy, smul_eq_mul]
 
-private def smoothCutoffChartPartialLpLin
+def smoothCutoffChartPartialLpLin
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (P₀ : TensorCompIdx (E := E) r s)
     (k : Fin (Module.finrank ℝ E)) :
@@ -269,7 +273,7 @@ omit [NeZero (Module.finrank ℝ E)] in
     smoothCutoffChartPartialLpLin (I := I) (M := M) g r s α P₀ k S =
       smoothCutoffChartPartialLp (I := I) (M := M) g r s S α P₀ k := rfl
 
-private lemma smoothCutoffChartPartialLpLin_norm_le
+lemma smoothCutoffChartPartialLpLin_norm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (P₀ : TensorCompIdx (E := E) r s)
     (k : Fin (Module.finrank ℝ E)) :
@@ -342,7 +346,7 @@ private lemma smoothCutoffChartPartialLpLin_norm_le
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hC_nn,
     ENNReal.coe_toReal, coe_nnnorm]
 
-private def smoothCutoffChartPartialLpCLM
+def smoothCutoffChartPartialLpCLM
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (P₀ : TensorCompIdx (E := E) r s)
     (k : Fin (Module.finrank ℝ E)) :

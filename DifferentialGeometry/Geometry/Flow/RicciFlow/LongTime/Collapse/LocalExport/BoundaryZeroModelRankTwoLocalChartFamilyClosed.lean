@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvature
-import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusionApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelLocalChartFamilyClosed
+module
+
+public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusionApplications
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithRankBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelLocalChartFamilyClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 

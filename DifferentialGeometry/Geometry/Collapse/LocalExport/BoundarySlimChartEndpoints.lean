@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutFaces
-import DifferentialGeometry.Topology.Manifold.OneManifold.LineCompactOneDomain
-import DifferentialGeometry.Topology.Manifold.OneManifold.GenericEndpointsInline
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcsFromIntervals
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceSlimCut
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.ConformalChart
-import DifferentialGeometry.Geometry.Metric.ConformalEstimates
-import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
+module
+
+public import DifferentialGeometry.Geometry.Metric.ConformalChart
+public import DifferentialGeometry.Geometry.Metric.ConformalEstimates
+public import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,26 +14,26 @@ open scoped Manifold
 
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
+abbrev CompatibleEnd.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev CompatibleEnd.S2 := Metric.sphere (0 : CompatibleEnd.E3) 1
 
-theorem sectionalCurvature_conformalChart_pos (q : S2 × ℝ) (hq : q.2 < 0)
-    (u v : E3)
-    (hplane : metric.inner (conformalChart q : E3) u u *
-      metric.inner (conformalChart q : E3) v v -
-      (metric.inner (conformalChart q : E3) u v) ^ 2 ≠ 0) :
-    0 < sectionalCurvature metric (conformalChart q : E3) u v := by
+theorem sectionalCurvature_conformalChart_pos (q : CompatibleEnd.S2 × ℝ) (hq : q.2 < 0)
+    (u v : CompatibleEnd.E3)
+    (hplane : metric.inner (conformalChart q : CompatibleEnd.E3) u u *
+      metric.inner (conformalChart q : CompatibleEnd.E3) v v -
+      (metric.inner (conformalChart q : CompatibleEnd.E3) u v) ^ 2 ≠ 0) :
+    0 < sectionalCurvature metric (conformalChart q : CompatibleEnd.E3) u v := by
   apply sectionalCurvature_pos _ u v hplane
   rw [conformalChart_norm]
   exact conformalRadius_lt_transitionEnd hq
 
 theorem exists_compatible_end_collar {ε : ℝ} (hε : 0 < ε) :
     ∃ A : ℝ, 0 < A ∧ 2 * A < 1 / 2 ∧
-      (∀ q : S2 × ℝ, q.2 ∈ Ico (-2 * A) 0 → ∀ u v : E3,
-        metric.inner (conformalChart q : E3) u u *
-          metric.inner (conformalChart q : E3) v v -
-          (metric.inner (conformalChart q : E3) u v) ^ 2 ≠ 0 →
-        0 < sectionalCurvature metric (conformalChart q : E3) u v) ∧
+      (∀ q : CompatibleEnd.S2 × ℝ, q.2 ∈ Ico (-2 * A) 0 → ∀ u v : CompatibleEnd.E3,
+        metric.inner (conformalChart q : CompatibleEnd.E3) u u *
+          metric.inner (conformalChart q : CompatibleEnd.E3) v v -
+          (metric.inner (conformalChart q : CompatibleEnd.E3) u v) ^ 2 ≠ 0 →
+        0 < sectionalCurvature metric (conformalChart q : CompatibleEnd.E3) u v) ∧
       (∀ z ∈ Ioo (-A) 0,
         conformalFactor z < 0 ∧ 0 < deriv conformalFactor z ∧
           deriv (deriv conformalFactor) z < 0 ∧

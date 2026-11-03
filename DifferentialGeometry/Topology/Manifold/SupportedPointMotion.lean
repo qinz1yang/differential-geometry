@@ -1,5 +1,9 @@
-import Mathlib.Topology.Connected.Clopen
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransportConnected
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallChartTransportConnected
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,9 +12,9 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev SupportedPointMotion.E3 := EuclideanSpace ℝ (Fin 3)
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold (𝓡 3) ∞ M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace SupportedPointMotion.E3 M] [IsManifold (𝓡 3) ∞ M]
   [T2Space M] [PreconnectedSpace M]
 
 theorem exists_supported_diffeomorph_apply_eq_of_mem_nhds
@@ -36,7 +40,7 @@ theorem exists_supported_diffeomorph_apply_eq_of_mem_nhds
     intro q hq
     apply hρsub
     exact Metric.closedBall_subset_ball (by dsimp [R]; linarith) hq
-  let v : E3 := EuclideanSpace.single 0 1
+  let v : SupportedPointMotion.E3 := EuclideanSpace.single 0 1
   have hv : ‖v‖ = 1 := by simp [v]
   let q₀ := e x + (2 * R) • v
   have hqdist : dist q₀ (e x) = 2 * R := by

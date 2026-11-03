@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.CompactDerivative
-import DifferentialGeometry.Geometry.Metric.Family.UniformEquivalence
-import DifferentialGeometry.Geometry.Metric.Compactness.DerivativeBounds
+module
+
+public import DifferentialGeometry.Geometry.Metric.Compactness.DerivativeBounds
+
+@[expose] public section
 
 noncomputable section
 

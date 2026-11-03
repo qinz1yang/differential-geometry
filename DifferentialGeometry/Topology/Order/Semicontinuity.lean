@@ -1,9 +1,13 @@
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Semicontinuity.Basic
-import Mathlib.Topology.Order.LeftRight
-import Mathlib.Topology.Order.WithTop
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Lift
+module
+
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Topology.Order.LeftRight
+public import Mathlib.Topology.Order.WithTop
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Lift
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

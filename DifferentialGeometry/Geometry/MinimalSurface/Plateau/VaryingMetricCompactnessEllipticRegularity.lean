@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.InteriorGradient
-import DifferentialGeometry.Analysis.Calculus.FaaDiBruno
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.InteriorGradient
+public import DifferentialGeometry.Analysis.Calculus.FaaDiBruno
+
+@[expose] public section
 
 set_option autoImplicit false
 

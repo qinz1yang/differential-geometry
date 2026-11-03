@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import DifferentialGeometry.Analysis.Integration.EntropyUniform
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.SmoothSobolevBound
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakSmoothDensity
+module
+
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import DifferentialGeometry.Analysis.Integration.EntropyUniform
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.SmoothSobolevBound
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakSmoothDensity
+
+@[expose] public section
 
 set_option autoImplicit false
 

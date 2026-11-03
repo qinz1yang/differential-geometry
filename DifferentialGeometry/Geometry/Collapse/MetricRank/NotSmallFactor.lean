@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.MetricRank.KleinerLottVertexImages
-import DifferentialGeometry.Geometry.Collapse.MetricRank.LineThreePoints
+module
+
+public import DifferentialGeometry.Geometry.Collapse.MetricRank.KleinerLottVertexImages
+public import DifferentialGeometry.Geometry.Collapse.MetricRank.LineThreePoints
+
+@[expose] public section
 
 set_option autoImplicit false
 

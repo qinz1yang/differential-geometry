@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartGeodesic
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCompleteChart
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardGeodesic
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartGeodesic
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCompleteChart
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardGeodesic
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
+
+@[expose] public section
 
 set_option autoImplicit false
 

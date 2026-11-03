@@ -1,5 +1,8 @@
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import DifferentialGeometry.Analysis.Calculus.Jet.Composition
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

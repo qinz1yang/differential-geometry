@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.GraphControlledRegion
-import DifferentialGeometry.Geometry.Neck.SeparatingChainGraphs
+module
+
+public import DifferentialGeometry.Geometry.Neck.GraphControlledRegion
+public import DifferentialGeometry.Geometry.Neck.SeparatingChainGraphs
+
+@[expose] public section
 
 noncomputable section
 open Set Topology

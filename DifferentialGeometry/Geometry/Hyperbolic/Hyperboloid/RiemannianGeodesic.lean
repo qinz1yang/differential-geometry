@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Connection
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Geodesic
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Connection
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Geodesic
+
+@[expose] public section
 
 noncomputable section
 

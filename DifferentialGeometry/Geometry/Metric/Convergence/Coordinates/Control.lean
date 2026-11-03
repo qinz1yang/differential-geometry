@@ -1,8 +1,14 @@
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Difference
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.IteratedComponents
-import DifferentialGeometry.Analysis.Matrix.InverseNorm
+module
+
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Difference
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.IteratedComponents
+public import DifferentialGeometry.Analysis.Matrix.InverseNorm
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.MetricFlatBasis
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

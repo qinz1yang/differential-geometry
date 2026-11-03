@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Thurston.Descent
-import DifferentialGeometry.Geometry.Thurston.Models.ConnectionMetrics
-import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
+module
+
+public import DifferentialGeometry.Geometry.Thurston.Descent
+public import DifferentialGeometry.Geometry.Thurston.Models.ConnectionMetrics
+public import DifferentialGeometry.Geometry.Thurston.Models.HomogeneousCompleteness
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,7 +14,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-private abbrev coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
+abbrev ConeModel.coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
   PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
 
 def planeDot (v w : ModelCoordinates) : ℝ := v 0 * w 0 + v 1 * w 1
@@ -78,13 +82,13 @@ theorem inner_pos (p v : ModelCoordinates) (hv : v ≠ 0) : 0 < P.inner p v v :=
     rw [sq_abs] at this
     nlinarith
 
-def dotForm (p : ModelCoordinates) : ModelCoordinates →L[ℝ] ℝ := p 0 • coord 0 + p 1 • coord 1
+def dotForm (p : ModelCoordinates) : ModelCoordinates →L[ℝ] ℝ := p 0 • ConeModel.coord 0 + p 1 • ConeModel.coord 1
 
 def fibreForm (p : ModelCoordinates) : ModelCoordinates →L[ℝ] ℝ :=
-  coord 2 + P.twist (planeDot p p) • (p 0 • coord 1 - p 1 • coord 0)
+  ConeModel.coord 2 + P.twist (planeDot p p) • (p 0 • ConeModel.coord 1 - p 1 • ConeModel.coord 0)
 
 def planeForm : ModelCoordinates →L[ℝ] ModelCoordinates →L[ℝ] ℝ :=
-  (coord 0).smulRight (coord 0) + (coord 1).smulRight (coord 1)
+  (ConeModel.coord 0).smulRight (ConeModel.coord 0) + (ConeModel.coord 1).smulRight (ConeModel.coord 1)
 
 def bilinear (p : ModelCoordinates) : ModelCoordinates →L[ℝ] ModelCoordinates →L[ℝ] ℝ :=
   let B₀ : ModelCoordinates →L[ℝ] ModelCoordinates →L[ℝ] ℝ := P.base (planeDot p p) • planeForm
@@ -103,7 +107,7 @@ theorem bilinear_apply (p v w : ModelCoordinates) : P.bilinear p v w = P.inner p
 
 theorem contDiff_comp_planeDot {f : ℝ → ℝ} (hf : ContDiffOn ℝ ∞ f (Set.Ioi (-1))) :
     ContDiff ℝ ∞ fun p : ModelCoordinates => f (planeDot p p) := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (coord j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (ConeModel.coord j).contDiff
   refine hf.comp_contDiff (f := fun p : ModelCoordinates => planeDot p p)
     (by unfold planeDot; fun_prop) fun p => ?_
   have := planeDot_self_nonneg p
@@ -111,7 +115,7 @@ theorem contDiff_comp_planeDot {f : ℝ → ℝ} (hf : ContDiffOn ℝ ∞ f (Set
   linarith
 
 theorem contDiff_bilinear : ContDiff ℝ ∞ P.bilinear := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (coord j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (ConeModel.coord j).contDiff
   have hb := contDiff_comp_planeDot P.contDiffOn_base
   have hr := contDiff_comp_planeDot P.contDiffOn_radial
   have ht := contDiff_comp_planeDot P.contDiffOn_twist
@@ -338,21 +342,21 @@ theorem RadialProfile.hasThurstonAtlas_quotient (P : RadialProfile) {k : Thursto
   hP.quotient P.metric_invariant
 
 private theorem hasFDerivAt_coord (p : ModelCoordinates) (i : Fin 3) :
-    HasFDerivAt (fun q : ModelCoordinates => q i) (coord i) p :=
+    HasFDerivAt (fun q : ModelCoordinates => q i) (ConeModel.coord i) p :=
   PiLp.hasFDerivAt_apply 2 p i
 
 private theorem fderiv_apply_coord {f : ModelCoordinates → ModelCoordinates} {p : ModelCoordinates}
     (hf : DifferentiableAt ℝ f p) (v : ModelCoordinates) (i : Fin 3) :
     fderiv ℝ f p v i = fderiv ℝ (fun q => f q i) p v := by
-  have h := ((coord i).hasFDerivAt.comp p hf.hasFDerivAt).fderiv
-  rw [show (fun q => f q i) = (coord i) ∘ f from rfl, h]
+  have h := ((ConeModel.coord i).hasFDerivAt.comp p hf.hasFDerivAt).fderiv
+  rw [show (fun q => f q i) = (ConeModel.coord i) ∘ f from rfl, h]
   rfl
 
 def shearMap (l : ℝ) (p : ModelCoordinates) : ModelCoordinates :=
   !₂[p 0, p 1, p 2 - l / 2 * (p 0 * p 1)]
 
 theorem contDiff_shearMap (l : ℝ) : ContDiff ℝ ∞ (shearMap l) := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (coord j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (ConeModel.coord j).contDiff
   refine contDiff_euclidean.2 fun i => ?_
   fin_cases i
   · exact hc 0
@@ -409,7 +413,7 @@ def hyperboloidMap (l : ℝ) (p : ModelCoordinates) : ModelCoordinates :=
     p 2 + 2 * l * Real.arctan (p 0 / (Real.exp (p 1) + 1))]
 
 theorem contDiff_hyperboloidMap (l : ℝ) : ContDiff ℝ ∞ (hyperboloidMap l) := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (coord j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (ConeModel.coord j).contDiff
   refine contDiff_euclidean.2 fun i => ?_
   fin_cases i
   · change ContDiff ℝ ∞ (fun q : ModelCoordinates => q 0 * Real.exp (-q 1))
@@ -436,11 +440,11 @@ def hyperboloidInv (l : ℝ) (q : ModelCoordinates) : ModelCoordinates :=
     q 2 - 2 * l * Real.arctan (q 0 / (1 + (hyperboloidHeight q - q 1)))]
 
 theorem contDiff_hyperboloidHeight : ContDiff ℝ ∞ hyperboloidHeight := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (coord j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (ConeModel.coord j).contDiff
   exact ContDiff.sqrt (by fun_prop) fun q => by positivity
 
 theorem contDiff_hyperboloidInv (l : ℝ) : ContDiff ℝ ∞ (hyperboloidInv l) := by
-  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (coord j).contDiff
+  have hc (j : Fin 3) : ContDiff ℝ ∞ (fun q : ModelCoordinates => q j) := (ConeModel.coord j).contDiff
   have hd : ContDiff ℝ ∞ (fun q : ModelCoordinates => hyperboloidHeight q - q 1) :=
     contDiff_hyperboloidHeight.sub (hc 1)
   have hne (q : ModelCoordinates) : hyperboloidHeight q - q 1 ≠ 0 :=

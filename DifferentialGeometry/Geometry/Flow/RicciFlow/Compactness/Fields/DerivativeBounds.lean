@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Convergence
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.CompactBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Convergence
+public import DifferentialGeometry.Geometry.Metric.Convergence.Time.CompactBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

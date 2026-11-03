@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.OuterMatchedAnnularRegion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.OuterMatchedAnnularRegion
+
+@[expose] public section
 
 open Set
 

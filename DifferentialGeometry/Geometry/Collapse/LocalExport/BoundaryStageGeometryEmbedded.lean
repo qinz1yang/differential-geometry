@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryExistence
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjectionsEmbedded
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryExistence
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjectionsEmbedded
+
+@[expose] public section
 
 set_option autoImplicit false
 

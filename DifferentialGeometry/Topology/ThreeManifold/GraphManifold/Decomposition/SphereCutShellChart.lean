@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutBallChart
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellCollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionPortShrink
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutBallChart
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellCollar
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelBallFill
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

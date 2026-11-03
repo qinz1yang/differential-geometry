@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.ArcReparametrization
-import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.CompleteMinimizingGeodesic
-import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.ConformalMetricComplete
-import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.PositiveExtension
-import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.SegmentDistanceEstimate
-import DifferentialGeometry.Topology.LevelSet.Connected
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.ArcReparametrization
+public import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.CompleteMinimizingGeodesic
+public import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.ConformalMetricComplete
+public import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.PositiveExtension
+public import DifferentialGeometry.Geometry.Geodesic.ConformalPlane.SegmentDistanceEstimate
+public import DifferentialGeometry.Topology.LevelSet.Connected
+
+@[expose] public section
 
 set_option autoImplicit false
 

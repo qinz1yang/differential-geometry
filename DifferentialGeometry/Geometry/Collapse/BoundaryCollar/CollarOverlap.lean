@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeight
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeight
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
+
+@[expose] public section
 
 set_option autoImplicit false
 

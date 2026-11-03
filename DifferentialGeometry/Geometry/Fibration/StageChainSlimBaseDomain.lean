@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimPieceFaces
-import DifferentialGeometry.Geometry.Fibration.StageChainZeroBaseDomains
-import DifferentialGeometry.Analysis.Calculus.Derivative.SignChange
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimPieceFaces
+public import DifferentialGeometry.Geometry.Fibration.StageChainZeroBaseDomains
+public import DifferentialGeometry.Analysis.Calculus.Derivative.SignChange
+
+@[expose] public section
 
 set_option autoImplicit false
 

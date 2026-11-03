@@ -1,10 +1,11 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.SymmetricBilinearBound
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.Decomposition
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Perturbation.GramDifference
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.RiemannOperatorDifferenceBounds
-import DifferentialGeometry.Geometry.Metric.Construction.ConvexCombination
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Bridge
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.SymmetricBilinearBound
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.Decomposition
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Bridge
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
+
+@[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)
@@ -47,9 +48,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance MetricDifference.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private local instance tensorRSNormedAddCommGroupOfRiemannianBundle
+local instance tensorRSNormedAddCommGroupOfRiemannianBundle
     (r s : ℕ) [Bundle.RiemannianBundle (fun y : M => TensorRSSpace r s I y)] (x : M) :
     NormedAddCommGroup (TensorRSSpace r s I x) :=
   Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal

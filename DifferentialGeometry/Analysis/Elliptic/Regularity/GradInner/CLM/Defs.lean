@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Operator.Extend
-import Mathlib.Algebra.Order.Chebyshev
-import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import Mathlib.Algebra.Order.Chebyshev
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+
+@[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
 open DifferentialGeometry.Geometry.Operator
@@ -169,7 +173,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M]
   in
-private lemma exists_gradSupBound
+lemma exists_gradSupBound
     (g : SmoothRiemannianMetric I M) (ρα : C^∞⟮I, M; ℝ⟯) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x : M,
         Real.sqrt (g.inner x (gradFun (I := I) g ρα x)

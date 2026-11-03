@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembraneIteration
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembraneIteration
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

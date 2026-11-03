@@ -1,10 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Analysis.Calculus.Inverse.InjectiveParameterizedInverse
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Analysis.Calculus.Inverse.InjectiveParameterizedInverse
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

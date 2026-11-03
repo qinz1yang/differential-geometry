@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LatePieceGeometry
-import DifferentialGeometry.Geometry.Collapse.UniformDerivativeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LatePieceGeometry
+public import DifferentialGeometry.Geometry.Collapse.UniformDerivativeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

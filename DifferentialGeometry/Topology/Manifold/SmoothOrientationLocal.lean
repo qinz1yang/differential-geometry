@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OrientationChartTransition
+module
+
+public import DifferentialGeometry.Topology.Manifold.OrientationChartTransition
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

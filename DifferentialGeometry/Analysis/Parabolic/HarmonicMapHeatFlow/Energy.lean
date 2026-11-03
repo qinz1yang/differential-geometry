@@ -1,6 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.Galerkin
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.Galerkin
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.RicciFlow
@@ -33,7 +35,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [BoundarylessManifold I M] [ConnectedSpace M]
   [SigmaCompactSpace M]
 
-@[reducible] private noncomputable def harmonicMapFlowRiemBundle
+@[reducible] noncomputable def harmonicMapFlowRiemBundle
     (q : SmoothRiemannianMetric I M) :
     RiemannianBundle (fun x : M => TangentSpace I x) :=
   ⟨q.toRiemannianMetric⟩
@@ -43,7 +45,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [I.Boundaryless] [CompactSpace M] [T2Space M]
   [BoundarylessManifold I M] [ConnectedSpace M] [SigmaCompactSpace M] in
-private theorem harmonicMapFlowContBundle
+theorem harmonicMapFlowContBundle
     (q : SmoothRiemannianMetric I M) :
     letI : RiemannianBundle (fun x : M => TangentSpace I x) :=
       harmonicMapFlowRiemBundle (I := I) q
@@ -54,7 +56,7 @@ private theorem harmonicMapFlowContBundle
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-@[reducible] private noncomputable def harmonicMapFlowEMetric
+@[reducible] noncomputable def harmonicMapFlowEMetric
     (q : SmoothRiemannianMetric I M) :
     letI : RiemannianBundle (fun x : M => TangentSpace I x) :=
       harmonicMapFlowRiemBundle (I := I) q
@@ -71,7 +73,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   [ConnectedSpace M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem harmonicMapFlowEnorm
+theorem harmonicMapFlowEnorm
     (q : SmoothRiemannianMetric I M) :
     letI : RiemannianBundle (fun x : M => TangentSpace I x) :=
       harmonicMapFlowRiemBundle (I := I) q

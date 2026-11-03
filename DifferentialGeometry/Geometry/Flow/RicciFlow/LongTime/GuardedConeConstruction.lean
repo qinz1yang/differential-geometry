@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPuncturedConeExclusion
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Metric.Distance.ClosedBall
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPuncturedConeExclusion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -27,24 +29,24 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
       PointedRiemannianManifold.sigmaCompact
 
-private local instance manifoldOne_of_infty_C11KX {M : Type u} [TopologicalSpace M]
+local instance manifoldOne_of_infty_C11KX {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance opensTopology_C11KX {P : OrientedThreeStage.{u}}
+local instance opensTopology_C11KX {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : TopologicalSpace ↥U := inferInstance
 
-private local instance opensCharted_C11KX {P : OrientedThreeStage.{u}}
+local instance opensCharted_C11KX {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : ChartedSpace ThreeSpace ↥U := inferInstance
 
-private local instance opensManifold_C11KX {P : OrientedThreeStage.{u}}
+local instance opensManifold_C11KX {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : IsManifold ThreeModel ∞ ↥U := inferInstance
 
 private local instance opensLocallyCompact_C11KX {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : LocallyCompactSpace ↥U :=
   ChartedSpace.locallyCompactSpace ThreeSpace U
 
-private local instance {H : ObservedHistory.{u}} {last : Fin (H.eventCount + 1)} {s : ℝ}
+local instance GuardedConeConstruction.instSigmaCompactSpaceSubtypeCarrierStageMemOpensTerminalRegularOpen {H : ObservedHistory.{u}} {last : Fin (H.eventCount + 1)} {s : ℝ}
     (G : (H.stage last).IncomingSlab (H.time last) s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
@@ -306,22 +308,22 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
+local instance GuardedConeConstruction.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-private local instance manifoldOne_of_infty_C11KX {M : Type u} [TopologicalSpace M]
+local instance manifoldOne_of_infty_C11KX {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance opensTopology_C11KX {P : OrientedThreeStage.{u}}
+local instance opensTopology_C11KX {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : TopologicalSpace ↥U := inferInstance
 
-private local instance opensCharted_C11KX {P : OrientedThreeStage.{u}}
+local instance opensCharted_C11KX {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : ChartedSpace ThreeSpace ↥U := inferInstance
 
-private local instance opensManifold_C11KX {P : OrientedThreeStage.{u}}
+local instance opensManifold_C11KX {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : IsManifold ThreeModel ∞ ↥U := inferInstance
 
 private local instance opensLocallyCompact_C11KX {P : OrientedThreeStage.{u}}

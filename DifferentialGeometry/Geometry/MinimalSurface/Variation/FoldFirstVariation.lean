@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.DiskPatchFirstVariation
-import DifferentialGeometry.Geometry.Measure.Area.IsotopyFirstVariation
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
-import DifferentialGeometry.Geometry.Connection.SourceSectionNaturality
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.DiskPatchFirstVariation
+public import DifferentialGeometry.Geometry.Measure.Area.IsotopyFirstVariation
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskDivergence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

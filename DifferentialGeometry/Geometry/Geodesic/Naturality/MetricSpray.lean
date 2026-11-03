@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientTransition
-import DifferentialGeometry.Geometry.Geodesic.Naturality.CoordinateChange
-import DifferentialGeometry.Analysis.ODE.SprayNaturality
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientTransition
+public import DifferentialGeometry.Analysis.ODE.SprayNaturality
+
+@[expose] public section
 
 set_option autoImplicit false
 

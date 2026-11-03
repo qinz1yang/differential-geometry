@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBuffer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimBlocks
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBuffer
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimBlocks
+
+@[expose] public section
 
 set_option autoImplicit false
 

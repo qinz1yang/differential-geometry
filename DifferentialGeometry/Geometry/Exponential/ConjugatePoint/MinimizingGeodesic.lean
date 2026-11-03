@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.NegativeDirection
-import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Length
-import DifferentialGeometry.Geometry.Exponential.Variation.Radial
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.NegativeDirection
+public import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Length
+public import DifferentialGeometry.Geometry.Exponential.Variation.Radial
+
+@[expose] public section
 
 set_option autoImplicit false
 

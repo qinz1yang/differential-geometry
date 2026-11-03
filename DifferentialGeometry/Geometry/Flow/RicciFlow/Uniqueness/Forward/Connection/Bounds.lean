@@ -1,11 +1,16 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifferenceBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Components
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Connection.TimeDerivative
-import DifferentialGeometry.Geometry.Curvature.Components.Trace
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.TraceBound
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifferenceBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Components
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Connection.TimeDerivative
+public import DifferentialGeometry.Geometry.Curvature.Components.Trace
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.TraceBound
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
+import all DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -96,7 +101,7 @@ private def slotEq2 {Idx : Type*} : (Fin 2 -> Idx) ≃ Idx × Idx where
   left_inv := by intro s; funext a; fin_cases a <;> simp
   right_inv := by intro p; simp
 
-private def slotEq3 {Idx : Type*} : (Fin 3 -> Idx) ≃ Idx × Idx × Idx where
+def slotEq3 {Idx : Type*} : (Fin 3 -> Idx) ≃ Idx × Idx × Idx where
   toFun s := (s 0, s 1, s 2)
   invFun p := fun a => if a = 0 then p.1 else if a = 1 then p.2.1 else p.2.2
   left_inv := by intro s; funext a; fin_cases a <;> simp
@@ -679,7 +684,7 @@ theorem lowerHamRHS_comp [DecidableEq Idx]
   rw [Finset.sum_congr rfl fun m _ => hterm m]
   exact lower_raise_cancel (I := I) g b gInv hinv (fun l => L i j l) k
 
-private def hamiltonConnectionDifferencePermutation : Equiv.Perm (Fin 3) where
+def hamiltonConnectionDifferencePermutation : Equiv.Perm (Fin 3) where
   toFun := ![2, 0, 1]
   invFun := ![1, 2, 0]
   left_inv := by decide

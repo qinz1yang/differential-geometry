@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteRegularity
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.BlendKernel
-import DifferentialGeometry.Topology.VectorField.CollarExtension
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteRegularity
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.BlendKernel
+public import DifferentialGeometry.Topology.VectorField.CollarExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

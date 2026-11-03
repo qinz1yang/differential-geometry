@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossingField
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossingField
+
+@[expose] public section
 
 open Set Filter
 

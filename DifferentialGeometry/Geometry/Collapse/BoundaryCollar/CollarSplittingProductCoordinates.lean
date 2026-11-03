@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottProductCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
+public import DifferentialGeometry.Topology.MetricSpace.GromovHausdorff.KleinerLottTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

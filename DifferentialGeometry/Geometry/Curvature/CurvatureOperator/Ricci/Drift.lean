@@ -1,10 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Product
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Hessian
-import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetricField
-import DifferentialGeometry.Geometry.Operator.Gradient.CotangentSharpSmoothness
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Geometry.Operator.Divergence.SharpGradient
+module
+
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+public import DifferentialGeometry.Geometry.Operator.Divergence.SharpGradient
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature
@@ -33,7 +32,7 @@ variable [IsManifold I (∞ : WithTop ℕ∞) M]
 variable [IsManifold I 1 M]
 variable [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
+local instance Drift.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 
 noncomputable def ricGradForm [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {f : M -> Real}

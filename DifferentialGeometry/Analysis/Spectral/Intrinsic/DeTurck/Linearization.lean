@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.StrictParabolicity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.StrictParabolicity
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.Spectral
 

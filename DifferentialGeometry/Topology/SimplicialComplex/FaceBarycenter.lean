@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SimplicialComplex.VertexStar
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.VertexStar
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

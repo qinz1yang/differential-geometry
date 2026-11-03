@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspProductBranchInst
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCertificatesIdx
-import DifferentialGeometry.Geometry.Collapse.BoundaryRankTwoChartFamilyConstructionIndexed
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

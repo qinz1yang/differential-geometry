@@ -1,8 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AlongGeodesic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ReducedJacobianContinuity
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityContinuity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AlongGeodesic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ReducedJacobianContinuity
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityContinuity
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Basic
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.ClosedStart
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,13 +26,12 @@ open DifferentialGeometry.Integral.Measure (paramDensity chartDensity
 open DifferentialGeometry.Tensor.Coordinates (chartModelBasis chartGramMatrix)
 open DifferentialGeometry.Geometry.Connection (trivToE)
 
-open private inner_chartVector_sum from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
-open private mem_regularizedStage_Ioo contDiffAt_familySeed eq_of_mem_Ioo_of_mem_Icc from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
-open private isLRegularizedGeodesicOn_stage_of_isHistoryLGeodesicOn hasHistoryLInitialVector_of_eq_of_le exists_stage_window_lift from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.ClosedStart
+open DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage (inner_chartVector_sum)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_regularizedStage_Ioo eq_of_mem_Ioo_of_mem_Icc)
+open DifferentialGeometry.RicciFlow.Perelman (contDiffAt_familySeed)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (isLRegularizedGeodesicOn_stage_of_isHistoryLGeodesicOn hasHistoryLInitialVector_of_eq_of_le exists_stage_window_lift)
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (stageRegularizedLagrangian_congr_nhds)
-open private lt_stageEndTime_of_mem_stageDomain from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Basic
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (lt_stageEndTime_of_mem_stageDomain)
 
 universe u
 

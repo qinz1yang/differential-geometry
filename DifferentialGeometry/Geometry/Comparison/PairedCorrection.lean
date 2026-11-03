@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.AngleEstimates
-import DifferentialGeometry.Geometry.Comparison.AlmostRadialPoint
-import DifferentialGeometry.Geometry.Comparison.FourPoint
-import DifferentialGeometry.Geometry.Comparison.ModelAngleFiniteDifference
+module
+
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.AngleEstimates
+public import DifferentialGeometry.Geometry.Comparison.AlmostRadialPoint
+public import DifferentialGeometry.Geometry.Comparison.FourPoint
+public import DifferentialGeometry.Geometry.Comparison.ModelAngleFiniteDifference
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Existence.SecondOrderLinear
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
-import DifferentialGeometry.Geometry.Metric.Coordinates.FiberExpansion
+module
+
+public import DifferentialGeometry.Analysis.ODE.Existence.SecondOrderLinear
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
+public import DifferentialGeometry.Geometry.Metric.Coordinates.FiberExpansion
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

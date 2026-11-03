@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.BaseFaces
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskRimFibre
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsLanding
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.BaseFaces
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskRimFibre
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsLanding
+
+@[expose] public section
 
 set_option autoImplicit false
 

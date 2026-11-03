@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Telescoping
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Telescoping
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

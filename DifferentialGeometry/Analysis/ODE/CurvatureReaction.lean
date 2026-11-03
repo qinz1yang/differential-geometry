@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Calculus.Trace
-import DifferentialGeometry.Analysis.InnerProductSpace.Trace
-import DifferentialGeometry.Analysis.ODE.InvariantSet.Basic
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Calculus.Trace
+public import DifferentialGeometry.Analysis.InnerProductSpace.Trace
+public import DifferentialGeometry.Analysis.ODE.InvariantSet.Basic
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
+
+@[expose] public section
 
 noncomputable section
 

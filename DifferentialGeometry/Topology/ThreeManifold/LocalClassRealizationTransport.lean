@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationLocality
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationLocality
+
+@[expose] public section
 
 noncomputable section
 

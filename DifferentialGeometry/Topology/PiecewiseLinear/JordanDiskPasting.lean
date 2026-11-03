@@ -3,12 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homeomorph.JordanDiskMove
-import DifferentialGeometry.Topology.PiecewiseLinear.BallHomotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.InnermostLevel
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MoiseChainPL
-import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
-import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.JordanDiskMove
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallHomotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.InnermostLevel
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MoiseChainPL
+public import DifferentialGeometry.Topology.PlanarJordan.AmbientExtension
+
+@[expose] public section
 
 open Set Topology Metric
 

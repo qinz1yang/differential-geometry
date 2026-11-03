@@ -1,8 +1,12 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
-import Mathlib.Topology.Homotopy.Equiv
-import Mathlib.Topology.UnitInterval
-import DifferentialGeometry.Topology.Morse.Strip.Defs
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic
+public import Mathlib.Topology.Homotopy.Equiv
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Topology.Morse.Strip.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

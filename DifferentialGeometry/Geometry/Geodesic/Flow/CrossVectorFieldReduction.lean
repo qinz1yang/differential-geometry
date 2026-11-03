@@ -1,10 +1,12 @@
-import Mathlib.Geometry.Manifold.IntegralCurve.Basic
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.AlongCurve
-import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
-import DifferentialGeometry.Geometry.Geodesic.Local.Uniqueness
-import DifferentialGeometry.Analysis.ODE.Gluing
+module
+
+public import Mathlib.Geometry.Manifold.IntegralCurve.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
+public import DifferentialGeometry.Analysis.ODE.Gluing
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

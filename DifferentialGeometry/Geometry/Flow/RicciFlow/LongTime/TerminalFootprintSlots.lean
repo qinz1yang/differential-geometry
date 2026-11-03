@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaFreshWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalScalarKernel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalTerminalScalarKernel
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaFreshWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalScalarKernel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalTerminalScalarKernel
+
+@[expose] public section
 
 set_option autoImplicit false
 

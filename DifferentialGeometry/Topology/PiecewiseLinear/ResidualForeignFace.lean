@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellChartGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.ClawIncidence
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceDiskIncidence
-import DifferentialGeometry.Topology.PiecewiseLinear.ResidualLocalSide
-import DifferentialGeometry.Topology.PiecewiseLinear.TetraPaths
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellChartGluing
+public import DifferentialGeometry.Topology.PiecewiseLinear.ClawIncidence
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceDiskIncidence
+public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualLocalSide
+public import DifferentialGeometry.Topology.PiecewiseLinear.TetraPaths
+
+@[expose] public section
 
 open Set Topology
 

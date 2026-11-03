@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CyclePartitionGraph
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleSeamSides
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormRimShrink
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SphereCertificate
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleSeamSidesApplications
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormRimShrink
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SphereCertificate
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleSeamSidesApplications
+import all DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SphereCertificate
+
+@[expose] public section
 
 set_option autoImplicit false
 

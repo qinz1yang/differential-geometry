@@ -1,9 +1,13 @@
-import DifferentialGeometry.Topology.Homology.CycleClassMaps
-import DifferentialGeometry.Topology.Homology.PathCones
-import DifferentialGeometry.Topology.Homology.SimplexBoundaryChain
-import DifferentialGeometry.Topology.Homology.SphereGenerator
-import DifferentialGeometry.Topology.Homology.SphereHurewicz
-import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOneLinearEquiv
+module
+
+public import DifferentialGeometry.Topology.Homology.CycleClassMaps
+public import DifferentialGeometry.Topology.Homology.PathCones
+public import DifferentialGeometry.Topology.Homology.SimplexBoundaryChain
+public import DifferentialGeometry.Topology.Homology.SphereGenerator
+public import DifferentialGeometry.Topology.Homology.SphereHurewicz
+public import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOneLinearEquiv
+
+@[expose] public section
 
 noncomputable section
 
@@ -135,7 +139,7 @@ private theorem integralSingularTwoCycleProjection_simplex (x : X) (σ : integra
   dsimp [integralSingularConeFaces, Fin.cons]
   abel
 
-private def integralSingularConeBoundaryMap (x : X) (σ : integralSingularSimplex 2 X) :
+def integralSingularConeBoundaryMap (x : X) (σ : integralSingularSimplex 2 X) :
     C(DifferentialGeometry.Simplex.boundary (Fin 4), X) :=
   DifferentialGeometry.Simplex.boundaryDesc
     (fun i => (integralSingularSimplexEquiv 2 X (integralSingularConeFaces x σ i)).comp

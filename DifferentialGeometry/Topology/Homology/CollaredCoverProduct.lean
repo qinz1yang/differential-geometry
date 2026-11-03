@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
-import DifferentialGeometry.Topology.Connected.CollaredCover
-import DifferentialGeometry.Topology.Homology.MayerVietorisProduct
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCollarHomotopy
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Homotopy
+public import DifferentialGeometry.Topology.Connected.CollaredCover
+public import DifferentialGeometry.Topology.Homology.MayerVietorisProduct
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryCollarHomotopy
+
+@[expose] public section
 
 open Set
 open scoped ContinuousMap

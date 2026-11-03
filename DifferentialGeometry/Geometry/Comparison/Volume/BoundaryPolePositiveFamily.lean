@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleFlowFamily
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleFlowFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

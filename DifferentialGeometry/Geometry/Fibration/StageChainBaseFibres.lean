@@ -1,7 +1,14 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimFibres
-import DifferentialGeometry.Geometry.Fibration.SlimEdgeAxisMarkerBounds
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFibres
+public import DifferentialGeometry.Geometry.Fibration.SlimEdgeAxisMarkerBounds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardType
+public import DifferentialGeometry.Geometry.Fibration.CircleFibreType
+import all DifferentialGeometry.Geometry.Fibration.BaseImages
+import all DifferentialGeometry.Geometry.Fibration.CircleSlimRatioSets
+import all DifferentialGeometry.Geometry.Fibration.StageChain
+
+@[expose] public section
 
 noncomputable section
 
@@ -147,12 +154,17 @@ theorem circleBase_relOpen (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) :
 
 theorem slimBase_relOpen (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) :
     ∃ O : Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)), IsOpen O ∧
-      C.toChain.slimBase = C.toChain.finalBase 2 ∩ O :=
-  ⟨_, isOpen_iUnion fun k => (isOpen_lt continuous_const
+      C.toChain.slimBase = C.toChain.finalBase 2 ∩ O := by
+  refine ⟨⋃ k : P.toLocalChartFamily.slim.finite_centres.toFinset,
+    {w | 9 / 10 * ρ k.1 < gafSlimMarker P.toLocalChartFamily P.zero k w ∧
+      ‖(axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero k)) w‖ <
+        4 * (10 ^ 5 * Δ) * gafSlimMarker P.toLocalChartFamily P.zero k w}, ?_, ?_⟩
+  · exact isOpen_iUnion fun k => (isOpen_lt continuous_const
       (gafSlimMarker P.toLocalChartFamily P.zero k).continuous).inter
         (isOpen_lt
           (axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero k)).continuous.norm
-          (continuous_const.mul (gafSlimMarker P.toLocalChartFamily P.zero k).continuous)), rfl⟩
+          (continuous_const.mul (gafSlimMarker P.toLocalChartFamily P.zero k).continuous))
+  · rfl
 
 theorem circle_first_inclusion_base (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     (hc : c 2 < 1 / 1000) (i : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
@@ -171,13 +183,19 @@ theorem slim_first_inclusion_base (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw
       7 / 2 * (10 ^ 5 * Δ)) :
     (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) ∈
       C.toChain.slimBase := by
-  obtain ⟨-, hΔ, -⟩ := C.toChain.std
+  have hΔ : 1 ≤ Δ := by
+    cases C.toChain with
+    | mk hstd => exact hstd.2.1
   have hV := C.toChain.slim_mem_patch_of_domain5 i hpi (by nlinarith)
   rw [C.stageMap_two_eq] at hV
-  refine ⟨⟨_, mem_iUnion.mpr ⟨i, hV⟩, rfl⟩, ?_⟩
-  obtain ⟨k, hk⟩ := mem_iUnion.mp (C.toChain.slim_first_inclusion hc i hpi hη)
-  refine mem_iUnion.mpr ⟨k, hk.1, ?_⟩
-  exact (norm_axisCoord_le _).trans_lt hk.2
+  have hratio : (gafStageQ P.toLocalChartFamily P.zero 2).starProjection
+      (C.toChain.E p) ∈ ⋃ k : P.toLocalChartFamily.slim.finite_centres.toFinset,
+        {w | 9 / 10 * ρ k.1 < gafSlimMarker P.toLocalChartFamily P.zero k w ∧
+          ‖(axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero k)) w‖ <
+            4 * (10 ^ 5 * Δ) * gafSlimMarker P.toLocalChartFamily P.zero k w} := by
+    obtain ⟨k, hk⟩ := mem_iUnion.mp (C.toChain.slim_first_inclusion hc i hpi hη)
+    exact mem_iUnion.mpr ⟨k, hk.1, (norm_axisCoord_le _).trans_lt hk.2⟩
+  exact ⟨⟨_, mem_iUnion.mpr ⟨i, hV⟩, rfl⟩, hratio⟩
 
 theorem circle_total_subset_base (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
     (hc : c 2 < 1 / 1000) (p : X)
@@ -214,7 +232,9 @@ theorem slim_fibre_mem_Y_axis (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (h
       4 * (10 ^ 5 * Δ) * gafSlimMarker P.toLocalChartFamily P.zero i w)
     (p : X) (hp : (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) = w) :
     p ∈ slimChartDomain P.toLocalChartAtlas i := by
-  obtain ⟨-, hΔ1, -⟩ := C.toChain.std
+  have hΔ1 : 1 ≤ Δ := by
+    cases C.toChain with
+    | mk hstd => exact hstd.2.1
   obtain ⟨hmk, hvk⟩ := slim_stageQ (P := P) i (C.toChain.E p)
   rw [hp] at hmk hvk
   obtain ⟨hpi, hη, -⟩ := C.toChain.slim_cutoff_and_coordinate_of_axis_marker hc i p (by rw [← hmk]; exact hm)
@@ -287,9 +307,7 @@ theorem slim_whole_fibre_axis (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (h
       have hVp := C.toChain.slim_mem_patch_of_domain5 i hpY.1 hpY.2
       rw [C.stageMap_two_eq] at hVp
       change (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) = w
-      refine hinj hVp hV₀ ?_
-      rw [hcoord, hcoord]
-      exact hpa
+      exact hinj hVp hV₀ ((hcoord _).trans (hpa.trans (hcoord _).symm))
   have hlevel := C.toChain.slim_level hc i ha
   have hFhomeo := hlevel.1.map fun φ => (Homeomorph.setCongr heq).trans φ.symm
   refine ⟨ha, heq, hFhomeo, ?_⟩

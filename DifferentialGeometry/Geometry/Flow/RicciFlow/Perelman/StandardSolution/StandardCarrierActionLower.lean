@@ -1,10 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Length
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierActionContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarLower
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.ScalarLowerBound
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Length
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierActionContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarLower
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.ScalarLowerBound
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,12 +21,12 @@ open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardCarrierActionLower.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem PartialStandardSolution.lRegAction_lower
     (S : PartialStandardSolution) (T : ℝ) (hT : T ∈ S.domain)
     (b : ℝ) (hb : 0 ≤ b) (hbT : b ^ 2 ≤ T)
-    (alpha : ℝ → E3)
+    (alpha : ℝ → StandardCarrierActionLower.E3)
     (halpha : ContMDiff (modelWithCornersSelf ℝ ℝ) (𝓡 3) 1 alpha) :
     (2 / 3 : ℝ) * b ^ 3 ≤ lRegularizedAction S.toSolutionOn T alpha 0 b := by
   have hTlife : ENNReal.ofReal T < S.lifetime :=
@@ -51,8 +54,8 @@ theorem PartialStandardSolution.lRegAction_lower
 
 theorem PartialStandardSolution.lCost_competitors_bddBelow
     (S : PartialStandardSolution) (T : ℝ) (hT : T ∈ S.domain)
-    (x y : E3) (tau : ℝ) (htau : 0 ≤ tau) (htauT : tau ≤ T) :
-    BddBelow {r : ℝ | ∃ alpha : ℝ → E3,
+    (x y : StandardCarrierActionLower.E3) (tau : ℝ) (htau : 0 ≤ tau) (htauT : tau ≤ T) :
+    BddBelow {r : ℝ | ∃ alpha : ℝ → StandardCarrierActionLower.E3,
       ContMDiff (modelWithCornersSelf ℝ ℝ) (𝓡 3) 1 alpha ∧
         alpha 0 = x ∧ alpha (Real.sqrt tau) = y ∧
         lLength S.toSolutionOn T (squareRootReparametrization alpha) 0 tau = r} := by
@@ -64,14 +67,14 @@ theorem PartialStandardSolution.lCost_competitors_bddBelow
 
 theorem PartialStandardSolution.lCost_competitors_nonempty
     (S : PartialStandardSolution) (T : ℝ)
-    (x y : E3) (tau : ℝ) (htau : 0 < tau) :
-    ({r : ℝ | ∃ alpha : ℝ → E3,
+    (x y : StandardCarrierActionLower.E3) (tau : ℝ) (htau : 0 < tau) :
+    ({r : ℝ | ∃ alpha : ℝ → StandardCarrierActionLower.E3,
       ContMDiff (modelWithCornersSelf ℝ ℝ) (𝓡 3) 1 alpha ∧
         alpha 0 = x ∧ alpha (Real.sqrt tau) = y ∧
         lLength S.toSolutionOn T (squareRootReparametrization alpha) 0 tau = r} : Set ℝ).Nonempty := by
   let b : ℝ := Real.sqrt tau
   have hb : 0 < b := Real.sqrt_pos.mpr htau
-  let alpha : ℝ → E3 := fun s ↦ x + (s / b) • (y - x)
+  let alpha : ℝ → StandardCarrierActionLower.E3 := fun s ↦ x + (s / b) • (y - x)
   have halpha : ContMDiff (modelWithCornersSelf ℝ ℝ) (𝓡 3) 1 alpha := by
     have haff : ContDiff ℝ 1 alpha :=
       contDiff_const.add ((contDiff_id.div_const b).smul contDiff_const)
@@ -87,9 +90,9 @@ theorem PartialStandardSolution.lCost_competitors_nonempty
 
 theorem PartialStandardSolution.lCost_lower
     (S : PartialStandardSolution) (T : ℝ) (hT : T ∈ S.domain)
-    (x y : E3) (tau : ℝ) (htau : 0 < tau) (htauT : tau ≤ T) :
+    (x y : StandardCarrierActionLower.E3) (tau : ℝ) (htau : 0 < tau) (htauT : tau ≤ T) :
     (2 / 3 : ℝ) * (Real.sqrt tau) ^ 3 ≤ lCost S.toSolutionOn T x y tau := by
-  let C : Set ℝ := {r : ℝ | ∃ beta : ℝ → E3,
+  let C : Set ℝ := {r : ℝ | ∃ beta : ℝ → StandardCarrierActionLower.E3,
     ContMDiff (modelWithCornersSelf ℝ ℝ) (𝓡 3) 1 beta ∧
       beta 0 = x ∧ beta (Real.sqrt tau) = y ∧
       lLength S.toSolutionOn T (squareRootReparametrization beta) 0 tau = r}
@@ -104,7 +107,7 @@ theorem PartialStandardSolution.lCost_lower
 
 theorem PartialStandardSolution.redLength_lower
     (S : PartialStandardSolution) (T : ℝ) (hT : T ∈ S.domain)
-    (x y : E3) (tau : ℝ) (htau : 0 < tau) (htauT : tau ≤ T) :
+    (x y : StandardCarrierActionLower.E3) (tau : ℝ) (htau : 0 < tau) (htauT : tau ≤ T) :
     tau / 3 ≤ redLength S.toSolutionOn T x y tau := by
   have hb : 0 < Real.sqrt tau := Real.sqrt_pos.mpr htau
   have hden : 0 < 2 * Real.sqrt tau := mul_pos (by norm_num) hb

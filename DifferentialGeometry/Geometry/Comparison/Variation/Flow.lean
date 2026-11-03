@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

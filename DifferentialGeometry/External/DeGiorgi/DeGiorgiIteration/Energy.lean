@@ -1,5 +1,9 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.DeGiorgiIteration.CutoffAdmissibility
+module
+
+public import DifferentialGeometry.External.DeGiorgi.DeGiorgiIteration.CutoffAdmissibility
+
+@[expose] public section
 
 /-!
 # De Giorgi Iteration: Energy and Pre-Iteration
@@ -65,7 +69,7 @@ lemma deGiorgi_norm_fderivVec_eq_norm_fderiv
   dsimp [deGiorgiFderivVec]
   exact ((InnerProductSpace.toDual ℝ E).symm.norm_map (fderiv ℝ η x))
 
-private noncomputable def MemW1pWitness.sub
+noncomputable def MemW1pWitness.sub
     {Ω : Set E} {u v : E → ℝ}
     (hu : MemW1pWitness 2 u Ω)
     (hv : MemW1pWitness 2 v Ω) :

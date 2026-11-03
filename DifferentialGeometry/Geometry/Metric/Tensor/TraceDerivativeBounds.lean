@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
-import DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
-import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.CovariantDerivative
+public import DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -85,7 +89,7 @@ open TopologicalSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance instCompleteSpaceTraceDerivativeBounds : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem exists_iter_cov_metric_trace_first_two_bound_on_opens (r k : ℕ) :
     ∃ C > 0, ∀ (U : Opens E) (G : SmoothRiemannianMetric 𝓘(ℝ, E) U)

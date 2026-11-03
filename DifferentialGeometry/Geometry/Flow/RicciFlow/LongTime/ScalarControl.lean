@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedBallSurvivalHamiltonIvey
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Analysis.Asymptotics.ExponentialBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedBallSurvivalHamiltonIvey
+public import DifferentialGeometry.Analysis.Asymptotics.ExponentialBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

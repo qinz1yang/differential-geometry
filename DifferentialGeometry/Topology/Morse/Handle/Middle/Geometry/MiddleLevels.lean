@@ -1,7 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.DotProduct
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Homology.MiddleHandleHomology
-import DifferentialGeometry.Analysis.Calculus.ZeroSet
-import DifferentialGeometry.Analysis.ODE.Flow.IsotopyGenerator
+module
+
+public import Mathlib.LinearAlgebra.Matrix.DotProduct
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Homology.MiddleHandleHomology
+public import DifferentialGeometry.Analysis.ODE.Flow.IsotopyGenerator
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

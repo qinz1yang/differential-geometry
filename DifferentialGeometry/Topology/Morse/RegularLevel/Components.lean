@@ -1,6 +1,10 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
-import DifferentialGeometry.Topology.Connected.Component
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
+public import DifferentialGeometry.Topology.Connected.Component
+
+@[expose] public section
 
 open Set Manifold
 open scoped Manifold ContDiff

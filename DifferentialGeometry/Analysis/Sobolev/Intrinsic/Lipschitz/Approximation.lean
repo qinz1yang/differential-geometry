@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Gradient
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMulQuant
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.ChartToIntrinsic.NormBound
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lipschitz.Basic
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Operator.Gradient.ChartNorm
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Gradient
+public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMulQuant
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.ChartToIntrinsic.NormBound
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lipschitz.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

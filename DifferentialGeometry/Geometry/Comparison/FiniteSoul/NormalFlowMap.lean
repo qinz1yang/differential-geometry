@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowField
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowGluing
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowInverse
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMonotone
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowField
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowGluing
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowInverse
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowMonotone
+
+@[expose] public section
 
 set_option autoImplicit false
 

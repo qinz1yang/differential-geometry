@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ShortTimeLimit
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ShortTimeLimit
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ShortTimeLimit
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,8 +20,7 @@ open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Integral.Measure (paramDensity)
 open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 
-open private sqrt_det_inner_comp exp_sub_log_normalization exists_contMDiff_eqOn_Icc from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ShortTimeLimit
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (sqrt_det_inner_comp exp_sub_log_normalization exists_contMDiff_eqOn_Icc)
 
 universe u
 

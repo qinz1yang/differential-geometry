@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingNonempty
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingNonempty
+
+@[expose] public section
 
 open Set
 

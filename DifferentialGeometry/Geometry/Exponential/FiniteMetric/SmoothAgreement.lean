@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
+module
+
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
+
+@[expose] public section
 
 set_option autoImplicit false
 

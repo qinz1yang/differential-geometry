@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
-import DifferentialGeometry.Geometry.Operator.Laplacian.Barrier
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+module
+
+public import DifferentialGeometry.Geometry.Operator.Gradient.Regularity
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Barrier
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection
 

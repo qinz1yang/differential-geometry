@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCertificatesIdx
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCertificatesIdxApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCuspCertificatesIdx
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCuspCertificatesIdx
+
+@[expose] public section
 
 set_option autoImplicit false
 

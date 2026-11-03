@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.InnerSections
-import DifferentialGeometry.Geometry.Fibration.StageSmallMarkers
-import DifferentialGeometry.Analysis.Calculus.FDeriv.Fixed
+module
+
+public import DifferentialGeometry.Geometry.Fibration.InnerSections
+public import DifferentialGeometry.Geometry.Fibration.StageSmallMarkers
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Fixed
+
+@[expose] public section
 
 set_option autoImplicit false
 

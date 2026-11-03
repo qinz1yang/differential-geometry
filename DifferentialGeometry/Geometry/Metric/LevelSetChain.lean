@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Analysis.Calculus.IntegralMeanValue
-import DifferentialGeometry.Analysis.Calculus.NoCrossing
-import DifferentialGeometry.Geometry.Metric.GradientPropagation
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
+public import DifferentialGeometry.Geometry.Metric.GradientPropagation
+
+@[expose] public section
 
 set_option autoImplicit false
 

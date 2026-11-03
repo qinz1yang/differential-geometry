@@ -1,7 +1,11 @@
-import Mathlib.Topology.Connected.TotallyDisconnected
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteHinge
-import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingRay
+module
+
+public import Mathlib.Topology.Connected.TotallyDisconnected
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteHinge
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.MinimizingRay
+
+@[expose] public section
 
 set_option autoImplicit false
 

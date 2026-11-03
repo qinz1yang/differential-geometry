@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.LocalAddition.SecondDerivative.Hessian
+module
+
+public import DifferentialGeometry.Geometry.Exponential.LocalAddition.SecondDerivative.Hessian
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

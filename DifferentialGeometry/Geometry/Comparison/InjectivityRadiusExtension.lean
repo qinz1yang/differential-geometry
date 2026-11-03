@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Local
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.MetricLocality
-import DifferentialGeometry.Geometry.Measure.BallMetricLocality
-import DifferentialGeometry.Geometry.Metric.Distance.LocalCompletion
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.Local
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.MetricLocality
+public import DifferentialGeometry.Geometry.Measure.BallMetricLocality
+public import DifferentialGeometry.Geometry.Metric.Distance.LocalCompletion
+
+@[expose] public section
 
 set_option autoImplicit false
 

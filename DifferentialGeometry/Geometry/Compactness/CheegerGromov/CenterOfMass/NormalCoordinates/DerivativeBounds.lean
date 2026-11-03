@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.ImplicitDerivativeBounds
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Smoothness
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ImplicitDerivativeBounds
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Smoothness
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

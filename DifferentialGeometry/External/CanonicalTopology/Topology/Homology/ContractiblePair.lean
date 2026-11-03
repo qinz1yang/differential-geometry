@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OpenExcision
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OpenExcision
+
+@[expose] public section
 
 /-! # The original pair sequence with a contractible subspace -/
 

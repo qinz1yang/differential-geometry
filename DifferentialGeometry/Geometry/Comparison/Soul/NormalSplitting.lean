@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Operator.Banach
-import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalFrames
+module
+
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFrames
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {S : Set M} {d : ℕ}
 
-private instance tangentFinite (x : M) : FiniteDimensional ℝ (TangentSpace I x) :=
+instance tangentFinite (x : M) : FiniteDimensional ℝ (TangentSpace I x) :=
   inferInstanceAs (FiniteDimensional ℝ E)
 
 theorem embeddedSlice_inclusion_mfderiv_injective

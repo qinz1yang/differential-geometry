@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Manifold
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Manifold
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,15 +1,18 @@
-import Mathlib.Analysis.Convex.Function
-import Mathlib.Analysis.Matrix.Spectrum
-import Mathlib.LinearAlgebra.Matrix.Hermitian
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.Convex.MatrixRayleigh
-import DifferentialGeometry.Analysis.Convex.SupportFunction
-import DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
+module
+
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.LinearAlgebra.Matrix.Hermitian
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Convex.MatrixRayleigh
+public import DifferentialGeometry.Analysis.Convex.SupportFunction
+
+@[expose] public section
 
 set_option autoImplicit false
 

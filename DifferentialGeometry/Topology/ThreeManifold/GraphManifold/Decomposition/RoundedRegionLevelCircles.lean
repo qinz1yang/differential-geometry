@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.SubmersionFiber
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionPortShrink
+module
+
+public import DifferentialGeometry.Topology.Manifold.SubmersionFiber
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionPortShrink
+public import DifferentialGeometry.Analysis.Calculus.Sard
+
+@[expose] public section
 
 set_option autoImplicit false
 

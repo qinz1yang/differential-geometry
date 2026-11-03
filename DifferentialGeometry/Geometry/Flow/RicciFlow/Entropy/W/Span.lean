@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Span
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.WSpan
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.LowerBound
-import DifferentialGeometry.Analysis.Calculus.IntervalChaining
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Span
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.WSpan
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.LowerBound
+public import DifferentialGeometry.Analysis.Calculus.IntervalChaining
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Spectral
@@ -31,8 +35,8 @@ variable {I : ModelWithCorners Real E H}
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
-private local instance : MeasurableSpace M := borel M
+local instance WSpan.instCompleteSpaceRicciFlowEntropyWSpan : CompleteSpace E := FiniteDimensional.complete Real E
+local instance instMeasurableSpaceSpan : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 noncomputable def flowW

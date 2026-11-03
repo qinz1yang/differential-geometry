@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import DifferentialGeometry.Analysis.Schauder.Elliptic.CompactEllipticity
-import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
-import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Operator
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import DifferentialGeometry.Analysis.Schauder.Elliptic.CompactEllipticity
+public import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
+public import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Operator
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,7 +29,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ((⊤ : ℕ∞) : WithTop ℕ∞) M]
 
-private abbrev EuclN (E : Type uE) [NormedAddCommGroup E]
+abbrev EuclN (E : Type uE) [NormedAddCommGroup E]
     [NormedSpace Real E] :=
   EuclideanSpace Real (Fin (Module.finrank Real E))
 

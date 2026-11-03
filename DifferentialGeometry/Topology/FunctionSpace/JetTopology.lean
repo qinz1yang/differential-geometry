@@ -1,6 +1,10 @@
-import Mathlib.Topology.Order
-import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Analysis.Normed.Module.Basic
+module
+
+public import Mathlib.Topology.Order
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Analysis.Normed.Module.Basic
+
+@[expose] public section
 
 open Filter Set
 open scoped Topology

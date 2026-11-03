@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.AffineMajorant
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTameComposition
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.AffineMajorant
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTameComposition
+
+@[expose] public section
 
 noncomputable section
 

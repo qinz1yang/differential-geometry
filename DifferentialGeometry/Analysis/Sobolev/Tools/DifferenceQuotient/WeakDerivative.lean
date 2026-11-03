@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.SmoothRegularity
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.Support
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.SmoothRegularity
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.Support
+
+@[expose] public section
 
 noncomputable section
 

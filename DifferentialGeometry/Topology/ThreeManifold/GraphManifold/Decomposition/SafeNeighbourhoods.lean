@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeRows
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeRows
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
+
+@[expose] public section
 
 set_option autoImplicit false
 

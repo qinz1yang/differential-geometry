@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapUnitInterval
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingContract
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapUnitInterval
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingContract
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquation
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionSourceBufferedFive
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjectionFromCharts
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquation
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionSourceBufferedFive
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjectionFromCharts
+
+@[expose] public section
 
 set_option autoImplicit false
 

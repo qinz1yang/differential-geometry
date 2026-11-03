@@ -3,10 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallPairTwoSimplices
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedIntervalLink
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactTriangleBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactTriangleTraces
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedIntervalLink
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTriangleBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTriangleTraces
+
+@[expose] public section
 
 open Set
 

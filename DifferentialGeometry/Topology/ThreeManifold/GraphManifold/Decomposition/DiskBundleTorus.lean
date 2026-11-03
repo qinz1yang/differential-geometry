@@ -1,10 +1,12 @@
-import Mathlib
-import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
-import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
-import DifferentialGeometry.Topology.Manifold.ClosedBall
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
-import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
-import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
+module
+
+public import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
+public import DifferentialGeometry.Topology.Manifold.ClosedBall
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
+public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Closed
+
+@[expose] public section
 
 set_option autoImplicit false
 

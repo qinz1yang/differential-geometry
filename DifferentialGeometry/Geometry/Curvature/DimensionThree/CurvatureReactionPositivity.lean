@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
-import DifferentialGeometry.Analysis.Matrix.ThreeByThreeReaction
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
+
+@[expose] public section
 
 set_option autoImplicit false
 

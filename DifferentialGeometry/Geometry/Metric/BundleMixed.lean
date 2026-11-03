@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.BundleMultilinear
-import DifferentialGeometry.Analysis.Multilinear.Mixed.Multilinear
+module
+
+public import DifferentialGeometry.Geometry.Metric.BundleMultilinear
+public import DifferentialGeometry.Analysis.Multilinear.Mixed.Multilinear
+
+@[expose] public section
 
 noncomputable section
 

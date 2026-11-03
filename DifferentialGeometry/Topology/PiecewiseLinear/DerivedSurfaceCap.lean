@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallPairModel
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeSphereBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellSubcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.UpperLinkBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.UpperLinkSubcomplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeSphereBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellSubcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.UpperLinkBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.UpperLinkSubcomplex
+
+@[expose] public section
 
 open Set
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.JetDifference
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Tower
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.JetDifference
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Tower
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq
@@ -32,7 +36,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance SectionBounds.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 def smoothCompactTensorOfField (g : SmoothRiemannianMetric I M) (s : ℕ)
     (A : Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) ∞ s) :

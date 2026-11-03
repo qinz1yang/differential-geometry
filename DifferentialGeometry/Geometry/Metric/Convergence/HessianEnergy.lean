@@ -1,6 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.HessianBound
-import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.LaplacianDifference
+module
+
+public import DifferentialGeometry.Analysis.Integration.L2.Basic
+public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.LaplacianDifference
+public import DifferentialGeometry.Analysis.Elliptic.Lichnerowicz
+public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -29,7 +35,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
+local instance HessianEnergy.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M

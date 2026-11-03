@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackMetricEquivalence
-import DifferentialGeometry.Geometry.Metric.Comparison.BallImage
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEquivalence
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphLocalDistance
+module
+
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PointedPullbackExtensions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PullbackMetricEquivalence
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.CompactEquivalence
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphLocalDistance
+public import Mathlib.Topology.UniformSpace.Uniformizable
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,7 +27,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {X : PointedFlowSeq.{u, uE, uH} (I := I)}
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
 
-private local instance distanceModelComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance distanceModelComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth

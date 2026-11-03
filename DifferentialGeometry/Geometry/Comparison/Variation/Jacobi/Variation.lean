@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureCommutation
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.CurvatureCommutation
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
+
+@[expose] public section
 
 open Filter
 open scoped Manifold ContDiff Topology

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
-import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Certificate
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Certificate
+
+@[expose] public section
 
 set_option autoImplicit false
 

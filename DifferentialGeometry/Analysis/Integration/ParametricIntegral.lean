@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.VariableEndpointIntegral
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.VariableEndpointIntegral
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+
+@[expose] public section
 
 noncomputable section
 

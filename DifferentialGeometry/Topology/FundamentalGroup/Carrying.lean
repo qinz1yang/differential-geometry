@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
-import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
+public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
+public import Mathlib.Tactic.Inclusion.Core.Elab
+
+@[expose] public section
 
 set_option autoImplicit false
 

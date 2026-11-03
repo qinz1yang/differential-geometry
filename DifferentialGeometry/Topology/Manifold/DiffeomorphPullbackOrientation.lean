@@ -1,7 +1,19 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import DifferentialGeometry.Topology.Manifold.Orientation
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.OrientationDiffeomorph
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.OrientationDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.Orientation
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -100,7 +112,34 @@ theorem Diffeomorph.tangentOrientationEquiv_differentialEquivOfBijective_symm
     tangentOrientationEquiv
         (differentialEquivOfBijective I J (f : M → N) hbij x).symm.toLinearEquiv Y =
       tangentOrientationEquiv
-        (f.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv.symm Y := rfl
+        (f.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv.symm Y := by
+  have hAB : ∀ v : E, differentialEquivOfBijective I J (f : M → N) hbij x v =
+      mfderiv I J (f : M → N) x v :=
+    differentialEquivOfBijective_apply I J (f : M → N) hbij x
+  have hABt : ∀ v : TangentSpace I x,
+      differentialEquivOfBijective I J (f : M → N) hbij x
+        (tangentSpaceCastModel (I := I) x v) = mfderiv I J (f : M → N) x v :=
+    fun v => hAB (tangentSpaceCastModel (I := I) x v)
+  have h : (differentialEquivOfBijective I J (f : M → N) hbij x).symm.toLinearEquiv =
+      (f.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv.symm := by
+    apply LinearEquiv.ext
+    intro z
+    change (differentialEquivOfBijective I J (f : M → N) hbij x).symm z =
+      tangentSpaceCastModel (I := I) x
+        ((f.mfderivToContinuousLinearEquiv (by simp) x).symm
+          ((tangentSpaceCastModel (I := J) (f x)).symm z))
+    apply (tangentSpaceCastModel (I := I) x).symm.injective
+    apply (f.mfderivToContinuousLinearEquiv (by simp) x).injective
+    rw [ContinuousLinearEquiv.symm_apply_apply, ContinuousLinearEquiv.apply_symm_apply]
+    change mfderiv I J (f : M → N) x
+        ((tangentSpaceCastModel (I := I) x).symm
+          ((differentialEquivOfBijective I J (f : M → N) hbij x).symm z)) =
+      (tangentSpaceCastModel (I := J) (f x)).symm z
+    rw [← hABt]
+    rw [ContinuousLinearEquiv.apply_symm_apply, ContinuousLinearEquiv.apply_symm_apply]
+    change z = z
+    rfl
+  convert congrArg (fun e : F ≃ₗ[ℝ] E => tangentOrientationEquiv e Y) h using 1
 
 theorem Diffeomorph.preservesOrientation_of_orientation_eq_tangentOrientationEquiv
     (f : M ≃ₘ⟮I, J⟯ N)

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFacesLabel
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimCore
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimCore
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionSaturated
+
+@[expose] public section
 
 set_option autoImplicit false
 

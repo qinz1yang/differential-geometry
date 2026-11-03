@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.DistanceFamily
-import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DistanceFamily
+public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
+
+@[expose] public section
 
 noncomputable section
 

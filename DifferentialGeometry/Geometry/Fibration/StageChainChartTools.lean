@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraph
-import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateLowerBound
-import DifferentialGeometry.Geometry.Fibration.StageChainRoughData
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateOrthogonalGraph
+public import DifferentialGeometry.Analysis.InnerProductSpace.RetainedCoordinateLowerBound
+public import DifferentialGeometry.Geometry.Fibration.StageChainRoughData
+
+@[expose] public section
 
 set_option autoImplicit false
 

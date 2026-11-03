@@ -1,6 +1,9 @@
-import Mathlib.Analysis.MeanInequalities
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField.L2JetBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.SlotInsertion
+module
+
+public import Mathlib.Analysis.MeanInequalities
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField.L2JetBound
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Order.Field.Pi
-import DifferentialGeometry.Geometry.Comparison.Variation.JacobiJets
-import DifferentialGeometry.Geometry.Comparison.Variation.JacobiReparam
-import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartMeasure
+module
+
+public import Mathlib.Algebra.Order.Field.Pi
+public import DifferentialGeometry.Geometry.Comparison.Variation.JacobiJets
+public import DifferentialGeometry.Geometry.Comparison.Variation.JacobiReparam
+public import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartMeasure
+
+@[expose] public section
 
 noncomputable section
 

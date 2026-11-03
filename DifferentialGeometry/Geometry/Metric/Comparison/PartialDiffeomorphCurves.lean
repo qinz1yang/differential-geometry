@@ -1,8 +1,12 @@
-import Mathlib.Topology.Compactness.LocallyCompact
-import DifferentialGeometry.Geometry.Metric.Comparison.CompactMapDistance
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzComposition
-import DifferentialGeometry.Geometry.Metric.CurveSpeed
+module
+
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import DifferentialGeometry.Geometry.Metric.Comparison.CompactMapDistance
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
+public import DifferentialGeometry.Topology.MetricSpace.LocalLipschitzComposition
+public import DifferentialGeometry.Geometry.Metric.CurveSpeed
+
+@[expose] public section
 
 set_option autoImplicit false
 

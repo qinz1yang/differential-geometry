@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Homogeneity
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Homogeneity
+
+@[expose] public section
 
 set_option autoImplicit false
 

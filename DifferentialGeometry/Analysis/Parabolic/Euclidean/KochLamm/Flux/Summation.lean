@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.AbsoluteBounds
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Series
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Summation
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.AbsoluteBounds
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Series
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Summation
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HShiftReduce
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TubeThread
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HShiftReduce
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TubeThread
+
+@[expose] public section
 
 set_option autoImplicit false
 

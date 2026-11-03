@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetDifferential
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetExtension
-import DifferentialGeometry.Topology.LoopSpace.ManifoldComponent
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetDifferential
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetExtension
+public import DifferentialGeometry.Topology.LoopSpace.ManifoldComponent
+
+@[expose] public section
 
 noncomputable section
 

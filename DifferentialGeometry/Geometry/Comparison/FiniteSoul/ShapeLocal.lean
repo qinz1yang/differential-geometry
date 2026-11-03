@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.PlanarCone
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvexSegments
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.PlanarCone
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TotallyConvexSegments
+
+@[expose] public section
 
 set_option autoImplicit false
 

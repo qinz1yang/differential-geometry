@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.CollarRegularData
-import DifferentialGeometry.Geometry.Neck.SeparatingChainCoverage
+module
+
+public import DifferentialGeometry.Geometry.Neck.CollarRegularData
+public import DifferentialGeometry.Geometry.Neck.SeparatingChainCoverage
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

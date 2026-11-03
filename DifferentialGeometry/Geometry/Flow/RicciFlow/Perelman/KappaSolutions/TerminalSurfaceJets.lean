@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Product
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NormalizedKLimSpatialJets
-import DifferentialGeometry.Geometry.Metric.UniversalCover.CurvatureDerivatives
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Product
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.NormalizedKLimSpatialJets
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.CurvatureDerivatives
+
+@[expose] public section
 
 noncomputable section
 
@@ -74,11 +75,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
 
-private local instance terminalJetsTopology {D : RealTimeInterval}
+local instance terminalJetsTopology {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-private local instance terminalJetsCharted {D : RealTimeInterval}
+local instance terminalJetsCharted {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-private local instance terminalJetsSmooth {D : RealTimeInterval}
+local instance terminalJetsSmooth {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
 private local instance terminalJetsC1 {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
@@ -90,14 +91,14 @@ private local instance terminalJetsSigma {D : RealTimeInterval}
 private local instance terminalJetsTangentT2 {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space (TangentBundle I F.M) :=
   F.t2TangentBundle
-private local instance terminalJetsInhabited {D : RealTimeInterval}
+local instance terminalJetsInhabited {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : Inhabited F.M := ⟨F.basepoint⟩
-private local instance terminalJetsLocallyPathConnected {D : RealTimeInterval}
+local instance terminalJetsLocallyPathConnected {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : LocallyPathConnectedSpace F.M := by
   let _ : LocallyPathConnectedSpace H :=
     I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   exact ChartedSpace.locallyPathConnectedSpace H F.M
-private local instance terminalJetsSemilocallySimplyConnected {D : RealTimeInterval}
+local instance terminalJetsSemilocallySimplyConnected {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SemilocallySimplyConnectedSpace F.M :=
   manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
 

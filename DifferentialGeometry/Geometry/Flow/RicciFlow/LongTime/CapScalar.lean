@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalarLower
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalarLower
+
+@[expose] public section
 
 set_option autoImplicit false
 

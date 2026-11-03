@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Barrier.Exponential
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Supersolution
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakMaximumPrinciple
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Barrier.Exponential
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Supersolution
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakMaximumPrinciple
+
+@[expose] public section
 
 section
 

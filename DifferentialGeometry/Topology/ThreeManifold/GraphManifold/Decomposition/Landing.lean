@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcLayer
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProductCertificateConstruction
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesExist
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFaces
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcLayer
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProductCertificateConstruction
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesExist
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFaces
+
+@[expose] public section
 
 set_option autoImplicit false
 

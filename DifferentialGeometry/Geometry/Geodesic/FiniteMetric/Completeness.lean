@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SpeedBound
-import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SpeedBound
+public import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.InteriorChart
-import DifferentialGeometry.Topology.Morse.HessianNaturality
-import DifferentialGeometry.Topology.Morse.RelativePerturbationFamily
-import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+module
+
+public import DifferentialGeometry.Topology.Manifold.InteriorChart
+public import DifferentialGeometry.Topology.Morse.HessianNaturality
+public import DifferentialGeometry.Topology.Morse.RelativePerturbationFamily
+public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

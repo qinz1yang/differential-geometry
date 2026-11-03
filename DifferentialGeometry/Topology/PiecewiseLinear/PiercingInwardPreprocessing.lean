@@ -1,15 +1,19 @@
-import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Normed.Module.HahnBanach
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Geometry.Euclidean.Inversion.Basic
-import Mathlib.LinearAlgebra.FreeModule.PID
-import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingPreservation
-import DifferentialGeometry.Topology.PiecewiseLinear.ModelMotionTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingComponentTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedBoundaryPreservation
-import DifferentialGeometry.Topology.PiecewiseLinear.SupportedVertexModification
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Geometry.Euclidean.Inversion.Basic
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingPreservation
+public import DifferentialGeometry.Topology.PiecewiseLinear.ModelMotionTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingComponentTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedBoundaryPreservation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedVertexModification
+
+@[expose] public section
 
 open Set Topology
 

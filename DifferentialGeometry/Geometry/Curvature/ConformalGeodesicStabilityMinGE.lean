@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.ConformalGeodesicStabilityRadius
-import DifferentialGeometry.Geometry.Curvature.ConformalIndexFormGE
+module
+
+public import DifferentialGeometry.Geometry.Curvature.ConformalGeodesicStabilityRadius
+public import DifferentialGeometry.Geometry.Curvature.ConformalIndexFormGE
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Subarc
-import DifferentialGeometry.External.Schoenflies.Concatenate
+module
+
+public import DifferentialGeometry.External.Schoenflies.Subarc
+public import DifferentialGeometry.External.Schoenflies.Concatenate
+
+@[expose] public section
 
 /-!
 # Two points cut a Jordan curve into two arcs

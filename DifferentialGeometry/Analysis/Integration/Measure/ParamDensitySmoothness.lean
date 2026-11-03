@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Matrix.Normed
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
+module
+
+public import Mathlib.Analysis.Matrix.Normed
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,10 +3,14 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
-import DifferentialGeometry.Topology.Order.MonotoneLimit
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
+public import DifferentialGeometry.Topology.Order.MonotoneLimit
+
+@[expose] public section
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology

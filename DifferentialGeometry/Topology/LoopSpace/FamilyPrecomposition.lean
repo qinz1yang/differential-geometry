@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
-import DifferentialGeometry.Topology.LoopSpace.Family
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
+public import DifferentialGeometry.Topology.LoopSpace.Family
+
+@[expose] public section
 
 noncomputable section
 

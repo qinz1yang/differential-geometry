@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffScalarSource
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientEnergy
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffScalarSource
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientEnergy
+
+@[expose] public section
 
 noncomputable section
 open Filter MeasureTheory Set
@@ -28,7 +32,7 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance GradientScalarSource.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 private theorem exists_source_of_time_packet

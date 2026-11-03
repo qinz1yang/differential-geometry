@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import DifferentialGeometry.Geometry.Operator.Family.Basic
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import DifferentialGeometry.Geometry.Operator.Family.Basic
+
+@[expose] public section
 
 noncomputable section
 

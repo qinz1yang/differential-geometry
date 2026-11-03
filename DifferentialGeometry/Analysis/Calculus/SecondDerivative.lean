@@ -1,5 +1,9 @@
-import Batteries.Tactic.Alias
-import Mathlib.Analysis.Calculus.DerivativeTest
+module
+
+public import Batteries.Tactic.Alias
+public import Mathlib.Analysis.Calculus.DerivativeTest
+
+@[expose] public section
 
 set_option autoImplicit false
 

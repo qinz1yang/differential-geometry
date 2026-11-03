@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Protection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciLowerBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCapWindowExclusion
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Protection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTrace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciLowerBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

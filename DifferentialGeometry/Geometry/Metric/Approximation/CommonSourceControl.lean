@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.ControlledPointedIsometry
-import DifferentialGeometry.Geometry.Metric.Approximation.RealBallExamples
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.ControlledPointedIsometry
+public import DifferentialGeometry.Geometry.Metric.Approximation.RealBallExamples
+
+@[expose] public section
 
 namespace DifferentialGeometry.MetricGeometry
 

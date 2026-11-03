@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartLeviCivitaParallelExtend
-import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Components
-import DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartLeviCivitaParallelExtend
+public import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Components
+public import DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

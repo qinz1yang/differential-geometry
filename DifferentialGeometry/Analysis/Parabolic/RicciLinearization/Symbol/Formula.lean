@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.InverseGram
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.InverseGram
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

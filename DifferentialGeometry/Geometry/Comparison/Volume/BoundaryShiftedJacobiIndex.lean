@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.IndexForm.SmoothNegativeDirection
-import DifferentialGeometry.Analysis.ODE.IndexForm.ConjugatePoint
+module
+
+public import DifferentialGeometry.Analysis.ODE.IndexForm.Basic
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

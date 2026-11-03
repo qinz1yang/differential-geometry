@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneBinding
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
-import DifferentialGeometry.Analysis.Calculus.SqrtLipschitz
+module
+
+public import DifferentialGeometry.Geometry.Collapse.MetricRank.HalfPlaneBinding
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
+public import DifferentialGeometry.Analysis.Calculus.SqrtLipschitz
+
+@[expose] public section
 
 set_option autoImplicit false
 

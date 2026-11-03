@@ -1,5 +1,9 @@
-import Mathlib.Topology.Sequences
-import Mathlib.Logic.Encodable.Basic
+module
+
+public import Mathlib.Topology.Sequences
+public import Mathlib.Logic.Encodable.Basic
+
+@[expose] public section
 
 section
 

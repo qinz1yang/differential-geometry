@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.HighDimensional.PoincareHighDim
-import DifferentialGeometry.Topology.Manifold.HomeomorphAtlas
+module
+
+public import DifferentialGeometry.Topology.HighDimensional.PoincareHighDim
+public import DifferentialGeometry.Topology.Manifold.HomeomorphAtlas
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

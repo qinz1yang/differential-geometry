@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentTransfer
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Metric.Construction.TensorOpenExtension
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 

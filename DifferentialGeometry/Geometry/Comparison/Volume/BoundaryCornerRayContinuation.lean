@@ -1,6 +1,9 @@
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayFrame
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayFrame
+
+@[expose] public section
 
 set_option autoImplicit false
 

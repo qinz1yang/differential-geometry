@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalizedDistanceSmoothing
-import DifferentialGeometry.Analysis.InnerProductSpace.ChordAngle
+module
+
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.LocalizedDistanceSmoothing
+public import DifferentialGeometry.Analysis.InnerProductSpace.ChordAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 

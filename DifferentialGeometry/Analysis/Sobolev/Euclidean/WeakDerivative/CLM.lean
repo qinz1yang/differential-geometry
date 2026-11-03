@@ -1,4 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevQuot
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevQuot
+import all DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevQuot
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,7 +30,7 @@ abbrev W1p (p : ℝ≥0∞) [Fact (1 ≤ p)]
     NormedSpace ℝ (W1p (d := d) p Ω) :=
   ewkpNormedSpace (d := d) 1 p Fact.out Ω
 
-private noncomputable def weakPartialFun (k : Fin d) :
+noncomputable def weakPartialFun (k : Fin d) :
     W1p (d := d) p Ω → Lp ℝ p (volume.restrict Ω) :=
   Quotient.lift
     (fun u : EuclidWkp (d := d) 1 p Fact.out Ω =>
@@ -39,7 +44,7 @@ private noncomputable def weakPartialFun (k : Fin d) :
         (Ω := Ω) (u := u.1) (v := v.1) huv k
       exact (MemLp.coeFn_toLp _).trans (hcongr.trans (MemLp.coeFn_toLp _).symm))
 
-private theorem weakPartialFun_add (k : Fin d) (a b : W1p (d := d) p Ω) :
+theorem weakPartialFun_add (k : Fin d) (a b : W1p (d := d) p Ω) :
     weakPartialFun (d := d) (p := p) (Ω := Ω) k (a + b) =
       weakPartialFun (d := d) (p := p) (Ω := Ω) k a +
         weakPartialFun (d := d) (p := p) (Ω := Ω) k b := by
@@ -77,7 +82,7 @@ private theorem weakPartialFun_add (k : Fin d) (a b : W1p (d := d) p Ω) :
   refine hadd.trans ?_
   exact (Filter.EventuallyEq.add hLv hLw).symm.trans hcoe.symm
 
-private theorem weakPartialFun_smul (k : Fin d) (c : ℝ) (a : W1p (d := d) p Ω) :
+theorem weakPartialFun_smul (k : Fin d) (c : ℝ) (a : W1p (d := d) p Ω) :
     weakPartialFun (d := d) (p := p) (Ω := Ω) k (c • a) =
       c • weakPartialFun (d := d) (p := p) (Ω := Ω) k a := by
   refine Quotient.inductionOn a ?_
@@ -106,7 +111,7 @@ private theorem weakPartialFun_smul (k : Fin d) (c : ℝ) (a : W1p (d := d) p Ω
   refine (hLv.const_smul c).symm.trans ?_
   exact hcoe.symm
 
-private noncomputable def weakPartialLinearMap (k : Fin d) :
+noncomputable def weakPartialLinearMap (k : Fin d) :
     W1p (d := d) p Ω →ₗ[ℝ] Lp ℝ p (volume.restrict Ω) where
   toFun := weakPartialFun (d := d) (p := p) (Ω := Ω) k
   map_add' := weakPartialFun_add (d := d) (p := p) (Ω := Ω) k

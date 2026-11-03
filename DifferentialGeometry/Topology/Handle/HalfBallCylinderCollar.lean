@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import DifferentialGeometry.Topology.Handle.CylinderCorner
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import DifferentialGeometry.Topology.Handle.CylinderCorner
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold

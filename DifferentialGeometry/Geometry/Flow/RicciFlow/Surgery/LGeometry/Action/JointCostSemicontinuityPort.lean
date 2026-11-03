@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClockTransferPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCostLowerSemicontinuity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClockTransferPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCostLowerSemicontinuity
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClockTransferPort
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCostLowerSemicontinuity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,10 +16,8 @@ open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-open private ObservedHistory.eventually_regularizedC1ActionValues_transfer_clock_on_sublevel from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClockTransferPort
-open private exists_regularizedC1Action_lt_of_regularizedCost_le from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCostLowerSemicontinuity
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (eventually_regularizedC1ActionValues_transfer_clock_on_sublevel)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_regularizedC1Action_lt_of_regularizedCost_le)
 
 universe u
 

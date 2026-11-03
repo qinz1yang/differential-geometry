@@ -1,10 +1,14 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.GroupTheory.NoncommCoprod
-import Mathlib.GroupTheory.FreeGroup.Basic
-import Mathlib.Algebra.Ring.Parity
-import DifferentialGeometry.Topology.Algebra.Matrix.SL2Trace
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.GroupTheory.NoncommCoprod
+public import Mathlib.GroupTheory.FreeGroup.Basic
+public import Mathlib.Algebra.Ring.Parity
+public import DifferentialGeometry.Topology.Algebra.Matrix.SL2Trace
+
+@[expose] public section
 
 set_option autoImplicit false
 

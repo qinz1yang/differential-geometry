@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRigidityEstimates
-import DifferentialGeometry.Geometry.Metric.CloudBoundaryEstimates
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRigidityEstimates
+public import DifferentialGeometry.Geometry.Metric.CloudBoundaryEstimates
+
+@[expose] public section
 
 set_option autoImplicit false
 

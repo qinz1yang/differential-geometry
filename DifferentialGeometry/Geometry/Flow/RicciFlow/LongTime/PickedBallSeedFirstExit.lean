@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BallContainmentSameSlab
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HclosFirstExit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappa
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BallContainmentSameSlab
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HclosFirstExit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappa
+
+@[expose] public section
 
 set_option autoImplicit false
 

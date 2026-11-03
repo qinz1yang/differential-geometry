@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.LocalPullback
-import DifferentialGeometry.Geometry.Operator.Laplacian.LocalRestriction
+module
+
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LocalPullback
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LocalRestriction
+
+@[expose] public section
 
 noncomputable section
 

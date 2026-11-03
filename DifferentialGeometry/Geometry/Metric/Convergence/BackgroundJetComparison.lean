@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.PullbackTowerBounds
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
-import DifferentialGeometry.Geometry.Metric.TensorInner.ClosedBallTensorNorm
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Comparison
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.CovariantTwoTensor
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -96,7 +98,7 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-private local instance backgroundJetC1 : IsManifold J 1 N :=
+local instance backgroundJetC1 : IsManifold J 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance backgroundJetC2 : IsManifold J 2 N :=
   IsManifold.of_le (n := ∞) (by decide)

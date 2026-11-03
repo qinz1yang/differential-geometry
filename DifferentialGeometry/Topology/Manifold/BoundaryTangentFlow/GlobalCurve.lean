@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.IntegralCurve.Transform
-import DifferentialGeometry.Topology.Manifold.BoundaryIntegralCurve
+module
+
+public import Mathlib.Geometry.Manifold.IntegralCurve.Transform
+public import DifferentialGeometry.Topology.Manifold.BoundaryIntegralCurve
+
+@[expose] public section
 
 set_option autoImplicit false
 

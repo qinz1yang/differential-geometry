@@ -1,9 +1,14 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralEndMaps
-import DifferentialGeometry.Geometry.Metric.Approximation.TargetBasepointRepair
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphCurves
-import DifferentialGeometry.Geometry.Metric.LocalIsometryBall
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralEndMaps
+public import DifferentialGeometry.Geometry.Metric.Approximation.TargetBasepointRepair
+public import DifferentialGeometry.Geometry.Metric.LocalIsometryBall
+public import DifferentialGeometry.Geometry.Metric.Convergence.Restriction
+import all DifferentialGeometry.Geometry.Metric.DistancePullback
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
+
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.SphericalProduct

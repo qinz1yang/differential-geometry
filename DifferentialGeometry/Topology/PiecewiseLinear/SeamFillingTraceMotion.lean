@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.SynchronizedCrosscutNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.TargetCrosscutCancellation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SynchronizedCrosscutNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.TargetCrosscutCancellation
+
+@[expose] public section
 
 open Set Topology
 

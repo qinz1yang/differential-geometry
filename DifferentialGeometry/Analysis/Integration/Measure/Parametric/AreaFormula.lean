@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.ImageIntegralBound
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Density
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.ImageIntegralBound
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Density
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,7 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite �
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance AreaFormula.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 private lemma pou_term_map_le

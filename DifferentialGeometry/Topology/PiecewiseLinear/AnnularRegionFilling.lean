@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusFilling
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusFilling
+
+@[expose] public section
 
 open Set
 

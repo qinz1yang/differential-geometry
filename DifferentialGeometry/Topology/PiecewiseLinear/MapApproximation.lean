@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
+
+@[expose] public section
 
 open Set Metric
 

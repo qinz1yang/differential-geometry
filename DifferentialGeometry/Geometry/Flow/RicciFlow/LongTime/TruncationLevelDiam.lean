@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationLevelCollar
-import DifferentialGeometry.Geometry.Exponential.Flat.HoroballFlat
-import DifferentialGeometry.Geometry.Metric.PathDiameter
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationLevelCollar
+public import DifferentialGeometry.Geometry.Metric.PathDiameter
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Defs
-import Mathlib.Topology.Order.Basic
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Defs
+public import Mathlib.Topology.Order.Basic
+
+@[expose] public section
 
 open Set
 open scoped Manifold ContDiff Topology

@@ -1,5 +1,9 @@
-import Mathlib.Basic.ENNReal.Real
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Framed
+module
+
+public import Mathlib.Basic.ENNReal.Real
+public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Framed
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

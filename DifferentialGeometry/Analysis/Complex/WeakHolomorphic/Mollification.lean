@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.Tactic.Module
-import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.Continuous
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.Tactic.Module
+public import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.Continuous
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

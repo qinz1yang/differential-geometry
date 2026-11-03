@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBallSandwich
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.HalfProductVolume
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBallSandwich
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.HalfProductVolume
+
+@[expose] public section
 
 set_option autoImplicit false
 

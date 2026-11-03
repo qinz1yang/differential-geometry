@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
+
+@[expose] public section
 
 noncomputable section
 

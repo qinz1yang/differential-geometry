@@ -1,8 +1,12 @@
-import Mathlib.Topology.MetricSpace.IsometricSMul
-import Mathlib.GroupTheory.GroupAction.Defs
-import Mathlib.Algebra.Group.Subgroup.Actions
-import Mathlib.GroupTheory.OrderOfElement
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryClassification
+module
+
+public import Mathlib.Topology.MetricSpace.IsometricSMul
+public import Mathlib.GroupTheory.GroupAction.Defs
+public import Mathlib.Algebra.Group.Subgroup.Actions
+public import Mathlib.GroupTheory.OrderOfElement
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryClassification
+
+@[expose] public section
 
 noncomputable section
 

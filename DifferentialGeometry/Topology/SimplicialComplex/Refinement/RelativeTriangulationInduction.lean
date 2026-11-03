@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementRestriction
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RelativeTriangulationExistence
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementRestriction
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RelativeTriangulationExistence
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

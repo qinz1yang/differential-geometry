@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.SphereSeparation.BicollarOrientation
-import DifferentialGeometry.Topology.SphereSeparation.Incidence
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarOrientation
+public import DifferentialGeometry.Topology.SphereSeparation.Incidence
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Affine.Crystallographic.CocompactActions
-import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
-import DifferentialGeometry.Geometry.Hyperbolic.HorosphericalCoordinates
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps.Existence
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.QuotientOrientation
+module
+
+public import DifferentialGeometry.Geometry.Affine.Crystallographic.CocompactActions
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+public import DifferentialGeometry.Geometry.Hyperbolic.HorosphericalCoordinates
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps.Existence
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.QuotientOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -26,7 +29,7 @@ open DifferentialGeometry.Topology.Manifold (smoothOrientationOfManifoldOrientat
 
 universe u
 
-private local instance (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
+local instance Orientation.instMulActionSubtypePOOfNatNatMemSubgroupHUpper (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
   EquivariantMap.subAction (Nat.le_add_left 1 2) Δ
 
 local notation "Q[" G "]" => MulAction.orbitRel.Quotient G (HUpper 3)

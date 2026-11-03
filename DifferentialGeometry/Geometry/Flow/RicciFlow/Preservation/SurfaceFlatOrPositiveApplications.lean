@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.SurfaceFlatOrPositive
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBoundary
-import DifferentialGeometry.Geometry.Comparison.SurfaceFlatOrPositiveApplications
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.SurfaceFlatOrPositive
+public import DifferentialGeometry.Geometry.Comparison.SurfaceFlatOrPositiveApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

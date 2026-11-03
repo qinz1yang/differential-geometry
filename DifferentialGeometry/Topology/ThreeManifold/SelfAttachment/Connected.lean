@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarking
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Defs
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarking
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.LocalDiffeomorphPartial
-import DifferentialGeometry.Geometry.Neck.SpatialNeckCurveLength
-import DifferentialGeometry.Geometry.Neck.SpatialNeckTopology
-import DifferentialGeometry.Topology.FirstExit
+module
+
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.LocalDiffeomorphPartial
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckCurveLength
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckTopology
+public import DifferentialGeometry.Topology.FirstExit
+
+@[expose] public section
 
 set_option autoImplicit false
 

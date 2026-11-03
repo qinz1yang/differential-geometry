@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceIncompressibility
-import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShellSphere
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceIncompressibility
+public import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShellSphere
+
+@[expose] public section
 
 open Set
 

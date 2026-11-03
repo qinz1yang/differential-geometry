@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.JacobiLocal
-import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gram
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.JacobiLocal
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

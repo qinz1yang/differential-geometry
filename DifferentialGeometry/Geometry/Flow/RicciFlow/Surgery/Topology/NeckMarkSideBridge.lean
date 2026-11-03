@@ -1,7 +1,56 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.EndNeckDatum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.EndNeckDatum
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.BallSphere
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Module.Ball.Action
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.RingTheory.TotallySplit
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,7 +68,7 @@ open DifferentialGeometry.Geometry.Neck (bufferedCylinder referenceMetric normal
 
 universe u
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
+local instance NeckMarkSideBridge.instFactEqNatFinrankRealThreeSpaceHAddOfNat : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -101,7 +150,7 @@ open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
   (localDiffeomorphAt_isImmersionAtOfComplement)
 open DifferentialGeometry.CheegerGromovCompactness
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp [ThreeSpace]⟩
+local instance NeckMarkSideBridge.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp [ThreeSpace]⟩
 
 theorem referenceMetric_eq_roundCylinderMetric_neckBuffer (δ : ℝ) :
     referenceMetric δ = roundCylinderMetric.restrictOpen (neckBuffer δ) := by
@@ -119,18 +168,18 @@ private theorem metricDerivNormSupOn_self_neckClosedTest (δ : ℝ) (k : ℕ)
       obtain ⟨a, _ha, x, _hx, rfl⟩ := hr
       rw [metricDerivNorm_self])
 
-private theorem endNeckMarker_mem (y : Sphere 2) {δ : ℝ} (hδ : 0 < δ) :
+theorem endNeckMarker_mem (y : Sphere 2) {δ : ℝ} (hδ : 0 < δ) :
     ((y, 0) : Sphere 2 × ℝ) ∈ neckBuffer δ := by
   change -δ⁻¹ - 1 < (0 : ℝ) ∧ (0 : ℝ) < δ⁻¹ + 1
   have hi := inv_pos.mpr hδ
   constructor <;> linarith
 
-private theorem endNeckMap_marker (r δ : ℝ) (hδ : 0 < δ) (y : Sphere 2) :
+theorem endNeckMap_marker (r δ : ℝ) (hδ : 0 < δ) (y : Sphere 2) :
     endNeckMap r δ ⟨(y, 0), endNeckMarker_mem y hδ⟩ = r • (y : ThreeSpace) := by
   rw [endNeckMap_apply]
   simp only [add_zero]
 
-private theorem metricScalarAt_endNeckMap_marker (r δ : ℝ) (hδ : 0 < δ)
+theorem metricScalarAt_endNeckMap_marker (r δ : ℝ) (hδ : 0 < δ)
     (hr : transitionEnd + δ⁻¹ + 1 < r) (y : Sphere 2) :
     metricScalarAt metric (r • (y : ThreeSpace)) = 1 := by
   rw [← endNeckMap_marker r δ hδ y]
@@ -141,7 +190,7 @@ private theorem metricScalarAt_endNeckMap_center (r δ : ℝ) (hδ : 0 < δ)
     metricScalarAt metric (r • (spherePoint : ThreeSpace)) = 1 :=
   metricScalarAt_endNeckMap_marker r δ hδ hr spherePoint
 
-private theorem endNeckMap_isImmersion (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
+theorem endNeckMap_isImmersion (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
     (hr : transitionEnd + δ⁻¹ + 1 < r) (k : ℕ) :
     Manifold.IsImmersion NeckCylinderModel ThreeModel ∞
       (fun z : neckBuffer δ => endNeckMap r δ z) := by
@@ -157,7 +206,7 @@ private theorem endNeckMap_isImmersion (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 
       localDiffeomorphAt_isImmersionAtOfComplement (hloc z)
   exact h
 
-private theorem endNeckMap_isEmbedding (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
+theorem endNeckMap_isEmbedding (r δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1)
     (hr : transitionEnd + δ⁻¹ + 1 < r) (k : ℕ) :
     Topology.IsEmbedding (fun z : neckBuffer δ => endNeckMap r δ z) := by
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) =
@@ -278,7 +327,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 variable {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
 
-private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3) :=
+local instance instFactNeckMarkSideBridge : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3) :=
   ⟨by simp⟩
 
 def normalizedDatum.withRetainedSide (d : normalizedDatum g x₀ δ k) (b : Bool) :
@@ -325,7 +374,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
 variable {g : SmoothRiemannianMetric ThreeModel M} {x₀ : M} {δ : ℝ} {k : ℕ}
 
-private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
+local instance instFactNeckMarkSideBridge2 : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 def toNormalizedNeck (d : normalizedDatum g x₀ δ k) :
     NormalizedNeck g δ k := by

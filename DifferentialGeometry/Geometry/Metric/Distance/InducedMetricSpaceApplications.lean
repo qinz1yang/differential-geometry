@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.RicciScaleMultiplicity
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.RicciScaleMultiplicity
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

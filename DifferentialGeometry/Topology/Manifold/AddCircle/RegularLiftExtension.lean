@@ -1,9 +1,11 @@
-import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
-import DifferentialGeometry.Topology.Embedding.PeriodicCurveIsotopy
-import DifferentialGeometry.Topology.Embedding.Sphere
-import DifferentialGeometry.Topology.Homeomorph.Ball
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionInterior
+module
+
+public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+public import DifferentialGeometry.Topology.Embedding.PeriodicCurveIsotopy
+public import DifferentialGeometry.Topology.Embedding.Sphere
+public import DifferentialGeometry.Topology.Homeomorph.Ball
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

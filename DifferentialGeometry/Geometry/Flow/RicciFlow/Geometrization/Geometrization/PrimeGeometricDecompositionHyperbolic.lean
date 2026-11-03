@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Thurston.ZeroCutHyperbolic
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionHyperbolic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.ZeroCutHyperbolic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.ZeroCutHyperbolic
+
+@[expose] public section
 
 set_option autoImplicit false
 

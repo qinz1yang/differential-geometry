@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlot
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageNativeOutput
-import DifferentialGeometry.Geometry.Fibration.StageStepPoint
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlot
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageNativeOutput
+public import DifferentialGeometry.Geometry.Fibration.StageStepPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

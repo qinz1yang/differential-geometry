@@ -1,6 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
+public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -63,7 +68,7 @@ theorem norm_lt_one_of_notMem_diskRim {x : ClosedCell 2} (hx : x ∉ diskRim) : 
 theorem notMem_diskRim_of_norm_lt_one {x : ClosedCell 2} (hx : ‖x.val‖ < 1) : x ∉ diskRim :=
   fun h => (ne_of_lt hx) (mem_diskRim_iff.mp h)
 
-private theorem norm_univUnitBall_lt_one (w : EuclideanSpace ℝ (Fin 2)) :
+theorem norm_univUnitBall_lt_one (w : EuclideanSpace ℝ (Fin 2)) :
     ‖OpenPartialHomeomorph.univUnitBall w‖ < 1 :=
   mem_ball_zero_iff.mp (OpenPartialHomeomorph.univUnitBall.map_source (mem_univ w))
 

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvature
-import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusionApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvature
+
+@[expose] public section
 
 set_option autoImplicit false
 

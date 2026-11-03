@@ -1,7 +1,9 @@
-import DifferentialGeometry.External.Schoenflies.Realization
-import DifferentialGeometry.Topology.Embedding.PeriodicCurve
-import DifferentialGeometry.Analysis.Calculus.CurveSubdivision
-import DifferentialGeometry.Analysis.Calculus.Periodic.ChordSeparation
+module
+
+public import DifferentialGeometry.External.Schoenflies.Realization
+public import DifferentialGeometry.Analysis.Calculus.Periodic.ChordSeparation
+
+@[expose] public section
 
 open Set Metric
 

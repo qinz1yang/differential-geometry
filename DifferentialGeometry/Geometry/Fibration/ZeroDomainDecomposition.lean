@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEZeroRatio
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ZeroDomainsOfExits
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroRatio
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ZeroDomainsOfExits
+
+@[expose] public section
 
 set_option autoImplicit false
 

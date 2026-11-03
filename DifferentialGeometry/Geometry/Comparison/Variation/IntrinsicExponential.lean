@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
-import DifferentialGeometry.Geometry.Exponential.IsometryEquivariance
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
+public import DifferentialGeometry.Geometry.Exponential.IsometryEquivariance
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Filter

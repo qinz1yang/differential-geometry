@@ -1,11 +1,15 @@
-import Mathlib.Algebra.Ring.Periodic
-import Mathlib.Algebra.Order.Floor.Ring
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CoverBallVolume
-import DifferentialGeometry.Geometry.Metric.Pullback.CrossVolumeNaturality
-import DifferentialGeometry.Geometry.Measure.Product
-import DifferentialGeometry.Topology.Covering.DeckAction
-import DifferentialGeometry.Geometry.Metric.Product.SurfaceProductVolume
-import DifferentialGeometry.Geometry.Comparison.Volume.UniversalCoverNoncollapse
+module
+
+public import Mathlib.Algebra.Ring.Periodic
+public import Mathlib.Algebra.Order.Floor.Ring
+public import DifferentialGeometry.Geometry.Metric.Pullback.CrossVolumeNaturality
+public import DifferentialGeometry.Topology.Covering.DeckAction
+public import DifferentialGeometry.Geometry.Metric.Product.SurfaceProductVolume
+public import DifferentialGeometry.Geometry.Comparison.Volume.UniversalCoverNoncollapse
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.LocalHomeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 

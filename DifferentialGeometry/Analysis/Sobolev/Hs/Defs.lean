@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import DifferentialGeometry.Analysis.Spectral.Scalar.EigenIdx
-import DifferentialGeometry.Analysis.InnerProductSpace.WeightedL2
+module
+
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import DifferentialGeometry.Analysis.Spectral.Scalar.EigenIdx
+public import DifferentialGeometry.Analysis.InnerProductSpace.WeightedL2
+
+@[expose] public section
 
 noncomputable section
 

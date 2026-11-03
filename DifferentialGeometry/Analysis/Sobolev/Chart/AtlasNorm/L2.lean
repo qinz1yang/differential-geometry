@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Analysis.Normed.Group.NullSubmodule
-import Mathlib.Analysis.Normed.Group.Uniform
-import Mathlib.Analysis.InnerProductSpace.Completion
-import Mathlib.Analysis.InnerProductSpace.Basic
-import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedL2
+module
+
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Analysis.Normed.Group.NullSubmodule
+public import Mathlib.Analysis.Normed.Group.Uniform
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedL2
+
+@[expose] public section
 
 noncomputable section
 
@@ -720,7 +724,7 @@ lemma norm_wkpChartL2_def
     (u : WkpChartL2 (I := I) (M := M) k) :
     ‖u‖ = (wkpNormChartL2 (I := I) (M := M) k (wkpChartL2Fun u)).toReal := rfl
 
-private lemma wkpChartL2_seminormedSpace_core
+lemma wkpChartL2_seminormedSpace_core
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     (k : ℕ) :
     SeminormedSpace.Core ℝ (WkpChartL2 (I := I) (M := M) k) where
@@ -990,7 +994,7 @@ private theorem wkpInnerChartL2_apply_comm
   rw [wkpInnerChartL2_comm (I := I) (M := M) k (wkpChartL2Fun v) (wkpChartL2Fun u)]
   rfl
 
-private theorem wkpInnerChartL2_apply_add_left
+theorem wkpInnerChartL2_apply_add_left
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     (k : ℕ) (u v w : WkpChartL2 (I := I) (M := M) k) :
     @inner ℝ _ _ (u + v) w = @inner ℝ _ _ u w + @inner ℝ _ _ v w := by

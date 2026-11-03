@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
+
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Topology.MetricSpace.Lipschitz
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

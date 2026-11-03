@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantCalculus
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCovariantCommutator
+module
+
+public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowIteratedCovariantCalculus
+public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCovariantCommutator
+
+@[expose] public section
 
 set_option autoImplicit false
 

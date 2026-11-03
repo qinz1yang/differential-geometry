@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.Strip.TrajectoryCutoff
-import DifferentialGeometry.Analysis.ODE.Comparison
+module
+
+public import DifferentialGeometry.Topology.Morse.Strip.TrajectoryCutoff
+public import DifferentialGeometry.Analysis.ODE.Comparison
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

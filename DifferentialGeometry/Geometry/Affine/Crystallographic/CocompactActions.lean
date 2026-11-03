@@ -2,15 +2,19 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.Algebra.Module.ZLattice.Basic
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
-import Mathlib.GroupTheory.Nilpotent
-import Mathlib.Order.CompletePartialOrder
-import Mathlib.Tactic.Ext
-import Mathlib.Topology.LocallyConstant.Basic
-import DifferentialGeometry.Geometry.Metric.AffineIsometry
+module
+
+public import Mathlib.Algebra.Module.ZLattice.Basic
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.GroupTheory.Nilpotent
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.Tactic.Ext
+public import Mathlib.Topology.LocallyConstant.Basic
+public import DifferentialGeometry.Geometry.Metric.AffineIsometry
+
+@[expose] public section
 
 noncomputable section
 

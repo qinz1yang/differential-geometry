@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.PointedSectionalCurvature
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.RiemannianLineLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyBasic
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.LineRigidity
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Scalar
+public import DifferentialGeometry.Geometry.Curvature.PointedSectionalCurvature
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.RiemannianLineLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyBasic
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.LineRigidity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -22,7 +25,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance staticSurfaceLineC1 {N : Type*} [TopologicalSpace N]
+local instance staticSurfaceLineC1 {N : Type*} [TopologicalSpace N]
     [ChartedSpace H N] [IsManifold I ∞ N] : IsManifold I 1 N :=
   IsManifold.of_le (I := I) (M := N) (n := ∞) (by decide)
 
@@ -30,9 +33,9 @@ section ScalarNormalization
 
 variable {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
 
-private local instance staticSurfaceLimitTopology : TopologicalSpace L.M := L.topology
-private local instance staticSurfaceLimitCharted : ChartedSpace H L.M := L.charted
-private local instance staticSurfaceLimitSmooth : IsManifold I ∞ L.M := L.smooth
+local instance staticSurfaceLimitTopology : TopologicalSpace L.M := L.topology
+local instance staticSurfaceLimitCharted : ChartedSpace H L.M := L.charted
+local instance staticSurfaceLimitSmooth : IsManifold I ∞ L.M := L.smooth
 private local instance staticSurfaceLimitT2 : T2Space L.M := L.t2
 
 theorem staticScalarNormalized_limit_scalar_one

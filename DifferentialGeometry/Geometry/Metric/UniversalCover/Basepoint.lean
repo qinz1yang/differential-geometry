@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
-import DifferentialGeometry.Topology.Covering.Basepoint
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+public import DifferentialGeometry.Topology.Covering.Basepoint
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Metric
+public import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

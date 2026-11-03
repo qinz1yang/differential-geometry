@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Thurston.SphericalProductRawRecognition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensLift
+module
+
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductRawRecognition
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensLift
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -17,7 +21,7 @@ theorem lensSpaceLift_two_one_eq :
   exact congrArg (fun G : SphericalSpaceFormGroup => G.manifold.ulift.{0, u})
     (lensSpaceFormGroup_two_one_eq_antipodal isCoprime_one_right)
 
-private def lensEqualityIdentification (A B : ConnectedClosedOrientedManifold.{u} 3)
+def lensEqualityIdentification (A B : ConnectedClosedOrientedManifold.{u} 3)
     (h : A = B) : {e : A.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ B.Carrier //
       e.preservesOrientation A.orientation B.orientation} := by
   subst B

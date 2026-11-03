@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOperator
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.CurvatureOperator
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance crossModelCurvatureSourceC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance crossModelCurvatureTargetC1 : IsManifold J 1 N :=
+local instance crossModelCurvatureTargetC1 : IsManifold J 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 private theorem metricRm04_pullbackCross_apply_slots
@@ -68,13 +71,13 @@ section CurvatureOperator
 private local instance crossModelCurvatureSourceC2 : IsManifold I 2 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance crossModelCurvatureTargetC2 : IsManifold J 2 N :=
+local instance crossModelCurvatureTargetC2 : IsManifold J 2 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 private local instance crossModelCurvatureSourceC3 : IsManifold I 3 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance crossModelCurvatureTargetC3 : IsManifold J 3 N :=
+local instance crossModelCurvatureTargetC3 : IsManifold J 3 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem metricCurvatureOperatorNonnegative_pullbackCross

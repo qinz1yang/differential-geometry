@@ -1,12 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSeparability
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartPullback
-import DifferentialGeometry.Analysis.Integration.Lp.Curry
-import DifferentialGeometry.Analysis.Sobolev.Chart.CutoffPullbackLp
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.WeakPartial
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuant
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevSupportPromotion
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivativeLift
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialCutoff
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.Curry
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialCutoff
+import all DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialCutoff
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,8 +17,7 @@ open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Integral.Measure
 
-open private exists_chartPullback_mul_lift from
-  DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialCutoff
+open DifferentialGeometry.Analysis.Sobolev.Euclidean (exists_chartPullback_mul_lift)
 
 variable {n : ℕ} [NeZero n]
 variable {M : Type*} [TopologicalSpace M]
@@ -34,7 +31,7 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance DirichletWeakChartCutoff.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem exists_norm_h1ComplDirichlet_lift_chartPullback_mul

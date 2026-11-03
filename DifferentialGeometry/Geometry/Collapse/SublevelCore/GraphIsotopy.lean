@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.Analysis.ODE.ExistUnique
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+
+@[expose] public section
 
 set_option autoImplicit false
 

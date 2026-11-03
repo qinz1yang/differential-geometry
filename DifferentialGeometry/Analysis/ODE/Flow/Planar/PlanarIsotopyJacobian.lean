@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Analysis.LinearAlgebra.PositivePlanarLinearMap
-import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
+
+@[expose] public section
 
 noncomputable section
 open Set

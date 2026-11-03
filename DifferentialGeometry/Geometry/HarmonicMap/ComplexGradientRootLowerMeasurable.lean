@@ -1,8 +1,13 @@
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientGraphResidualBounds
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalizedConductivity
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientGraphResidualBounds
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalizedConductivity
+public import Mathlib.Analysis.Matrix.MeasurableSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

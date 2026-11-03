@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.CurveLength
-import DifferentialGeometry.Geometry.Metric.ScalarCurveComparison
-import DifferentialGeometry.Topology.Connected.FiniteEDistance
+module
+
+public import DifferentialGeometry.Geometry.Metric.CurveLength
+public import DifferentialGeometry.Geometry.Metric.ScalarCurveComparison
+public import DifferentialGeometry.Topology.Connected.FiniteEDistance
+
+@[expose] public section
 
 noncomputable section
 

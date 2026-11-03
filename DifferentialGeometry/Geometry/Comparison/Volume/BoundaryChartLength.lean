@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 

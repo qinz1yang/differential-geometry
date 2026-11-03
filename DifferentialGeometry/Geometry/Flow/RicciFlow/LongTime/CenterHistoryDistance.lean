@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescale
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedStageTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescale
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedStageTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedDistance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.RawSurgery
+
+@[expose] public section
 
 set_option autoImplicit false
 

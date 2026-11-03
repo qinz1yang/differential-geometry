@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Homology.CubeTetrahedralChainBridge
-import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
+module
+
+public import DifferentialGeometry.Topology.Homology.CubeTetrahedralChainBridge
+
+@[expose] public section
 
 noncomputable section
 
@@ -204,7 +207,7 @@ theorem liftedCubeTetrahedralChain_comp_projection :
   cubeChain_image_comp_projection_eq_simplex liftedCubeUp (ULift.up cubeStaircasePoint)
     (fun e he q h => staircaseSimplex_ne_cubeStaircasePoint e he q (ULift.up_inj.mp h))
 
-private theorem liftedCubeSimplex_faces (i : Fin 4) (q : coordinateSet ℝ (Fin 3)) :
+theorem liftedCubeSimplex_faces (i : Fin 4) (q : coordinateSet ℝ (Fin 3)) :
     ((liftedCubeUp.{u}.comp (staircaseSimplex (Equiv.refl (Fin 3)))).comp
           ⟨(coordinateHomeomorph ℝ _).symm, (coordinateHomeomorph ℝ _).symm.continuous⟩)
         (SimplexDegree.orientedSimplexFace i q) ≠ ULift.up cubeStaircasePoint :=

@@ -1,14 +1,14 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.AffineComparison
-import DifferentialGeometry.Analysis.Calculus.Comparison.DiniIntegral
-import DifferentialGeometry.Analysis.Integration.IntervalUnion
-import DifferentialGeometry.Analysis.Integration.WeightedBadSet
-import DifferentialGeometry.Analysis.ODE.Comparison.GapComparison
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.AffineComparison
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter intervalIntegral

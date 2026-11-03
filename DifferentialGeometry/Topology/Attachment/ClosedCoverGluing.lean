@@ -1,5 +1,9 @@
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.LocallyFinite
+module
+
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.LocallyFinite
+
+@[expose] public section
 
 set_option autoImplicit false
 

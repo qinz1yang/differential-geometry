@@ -1,8 +1,11 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Analysis.Calculus.Deriv.Add
-import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
-import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
-import DifferentialGeometry.Analysis.ODE.Flow.Complete
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
+public import DifferentialGeometry.Analysis.ODE.Flow.Complete
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

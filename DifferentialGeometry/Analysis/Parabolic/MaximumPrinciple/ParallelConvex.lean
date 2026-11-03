@@ -1,10 +1,14 @@
-import DifferentialGeometry.Analysis.Calculus.Extrema
-import DifferentialGeometry.Analysis.ODE.InvariantSetLocal
-import DifferentialGeometry.Analysis.ODE.MaximalSolution
-import DifferentialGeometry.Geometry.Bundle.Fiberwise
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.HessianSupport
-import DifferentialGeometry.Geometry.Metric.BundleContinuity
-import DifferentialGeometry.Geometry.Metric.BundleLipschitz
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Extrema
+public import DifferentialGeometry.Analysis.ODE.InvariantSetLocal
+public import DifferentialGeometry.Analysis.ODE.MaximalSolution
+public import DifferentialGeometry.Geometry.Bundle.Fiberwise
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.HessianSupport
+public import DifferentialGeometry.Geometry.Metric.BundleContinuity
+public import DifferentialGeometry.Geometry.Metric.BundleLipschitz
+
+@[expose] public section
 
 noncomputable section
 

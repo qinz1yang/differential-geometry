@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.GaussLemma
-import DifferentialGeometry.Geometry.Exponential.PathLifting
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.GaussLemma
+public import DifferentialGeometry.Geometry.Exponential.PathLifting
+
+@[expose] public section
 
 set_option autoImplicit false
 

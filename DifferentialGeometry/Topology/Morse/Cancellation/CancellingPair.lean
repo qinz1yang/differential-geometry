@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Dynamics.OmegaLimit
-import DifferentialGeometry.Topology.Morse.Rearrangement.Transversality
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Dynamics.OmegaLimit
+public import DifferentialGeometry.Topology.Morse.Rearrangement.Transversality
+
+@[expose] public section
 
 open Set Filter
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.AnnularDirections
-import DifferentialGeometry.Geometry.Collapse.DistancePerturbationGradient
+module
+
+public import DifferentialGeometry.Geometry.Collapse.AnnularDirections
+public import DifferentialGeometry.Geometry.Collapse.DistancePerturbationGradient
+
+@[expose] public section
 
 set_option autoImplicit false
 

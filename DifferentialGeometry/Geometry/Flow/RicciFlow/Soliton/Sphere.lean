@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.ConstantPotential
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.ConstantPotential
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+
+@[expose] public section
 
 set_option autoImplicit false
 

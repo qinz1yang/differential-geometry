@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Simplex.Face
+module
+
+public import DifferentialGeometry.Topology.Simplex.Face
+
+@[expose] public section
 
 noncomputable section
 

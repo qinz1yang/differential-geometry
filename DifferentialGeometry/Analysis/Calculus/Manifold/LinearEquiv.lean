@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+
+@[expose] public section
 
 noncomputable section
 open Manifold

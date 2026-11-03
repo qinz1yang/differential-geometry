@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
-import DifferentialGeometry.Geometry.Metric.ChartLipschitz.Spacetime
-import DifferentialGeometry.Analysis.Calculus.Lipschitz.Exp
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
+public import DifferentialGeometry.Geometry.Metric.ChartLipschitz.Spacetime
+public import DifferentialGeometry.Analysis.Calculus.LocallyLipschitzExponentialProduct
+
+@[expose] public section
 
 noncomputable section
 

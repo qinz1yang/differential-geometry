@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
-import DifferentialGeometry.Topology.Manifold.DiskModelChartExtension
-import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelBoundaryRegular
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
+public import DifferentialGeometry.Topology.Manifold.DiskModelChartExtension
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelBoundaryRegular
+import all Mathlib.Geometry.Manifold.Submersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

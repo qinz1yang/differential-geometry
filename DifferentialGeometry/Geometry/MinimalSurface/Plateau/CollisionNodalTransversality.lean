@@ -1,5 +1,15 @@
-import Mathlib
-import DifferentialGeometry.Analysis.LinearAlgebra.CoprodRange
+module
+
+public import DifferentialGeometry.Analysis.LinearAlgebra.CoprodRange
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Geometry.Manifold.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 

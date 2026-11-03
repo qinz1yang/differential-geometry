@@ -3,13 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.DiscreteSubset
-import DifferentialGeometry.Topology.Connected.MarkedExcursion
-import DifferentialGeometry.Topology.LoopSpace.CircleLiftOrientation
-import DifferentialGeometry.Topology.LoopSpace.PrimitiveCircleLift
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleLiftArc
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleParametrization
-import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingLiftExtrema
+module
+
+public import Mathlib.Topology.DiscreteSubset
+public import DifferentialGeometry.Topology.Connected.MarkedExcursion
+public import DifferentialGeometry.Topology.LoopSpace.PrimitiveCircleLift
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleLiftArc
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingLiftExtrema
+
+@[expose] public section
 
 open Set Topology
 open scoped ContinuousMap

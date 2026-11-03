@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.FundamentalGroup.ShortMeridianClass
-import DifferentialGeometry.Geometry.Exponential.Flat.ShortMeridianCover
-import DifferentialGeometry.Geometry.Exponential.Flat.ShortMeridianLattice
-import DifferentialGeometry.Topology.FundamentalGroup.TorusMapDegree
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.ShortMeridianClass
+public import DifferentialGeometry.Geometry.Exponential.Flat.ShortMeridianCover
+public import DifferentialGeometry.Geometry.Exponential.Flat.ShortMeridianLattice
+public import DifferentialGeometry.Topology.FundamentalGroup.TorusMapDegree
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

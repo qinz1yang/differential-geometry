@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Analysis.InnerProductSpace.Calculus
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+
+@[expose] public section
 
 noncomputable section
 

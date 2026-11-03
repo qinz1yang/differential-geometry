@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Tent
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Tent
+
+@[expose] public section
 
 noncomputable section
 

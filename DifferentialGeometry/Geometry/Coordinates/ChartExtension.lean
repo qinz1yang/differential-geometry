@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
-import DifferentialGeometry.Geometry.Coordinates.Chart.Extension
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
+public import DifferentialGeometry.Geometry.Coordinates.Chart.Extension
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+public import Mathlib.Topology.UniformSpace.Uniformizable
+
+@[expose] public section
 
 noncomputable section
 

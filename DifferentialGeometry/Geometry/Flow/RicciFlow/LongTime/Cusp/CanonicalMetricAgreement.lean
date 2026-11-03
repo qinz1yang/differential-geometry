@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
-import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
+module
+
+public import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
+public import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

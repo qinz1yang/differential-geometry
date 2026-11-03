@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
-import DifferentialGeometry.Analysis.Integration.RadialIntegral
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+public import DifferentialGeometry.Analysis.Integration.RadialIntegral
+
+@[expose] public section
 
 noncomputable section
 

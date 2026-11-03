@@ -1,11 +1,15 @@
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Order.LeftRightNhds
-import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.Data.Nat.Find
-import Mathlib.Tactic.Choose
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Order.LeftRightNhds
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Tactic.Choose
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

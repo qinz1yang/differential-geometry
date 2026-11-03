@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeProductModel
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.BufferComparison
-import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeProductModel
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.BufferComparison
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.PairedChartQuality
+module
+
+public import DifferentialGeometry.Geometry.Comparison.PairedChartQuality
+
+@[expose] public section
 
 set_option autoImplicit false
 

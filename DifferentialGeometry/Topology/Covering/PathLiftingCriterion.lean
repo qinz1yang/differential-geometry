@@ -1,8 +1,13 @@
-import Mathlib.Topology.Covering.Basic
-import Mathlib.Topology.SeparatedMap
-import Mathlib.Topology.IsLocalHomeomorph
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Analysis.Normed.Module.Convex
+module
+
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Topology.SeparatedMap
+public import Mathlib.Topology.IsLocalHomeomorph
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

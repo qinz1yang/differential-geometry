@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Augmentation.ObstacleAugmentation
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.InverseSubdivision
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Obstacle.Augmentation.ObstacleAugmentation
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.InverseSubdivision
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

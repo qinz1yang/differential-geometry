@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.Convex
-import DifferentialGeometry.Topology.Homology.Subdivision.Subdivision
+module
+
+public import Mathlib.Analysis.Normed.Module.Convex
+public import DifferentialGeometry.Topology.Homology.Subdivision.Subdivision
+
+@[expose] public section
 
 open CategoryTheory Limits AlgebraicTopology Convexity
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.SmoothEntropyNormalization
-import DifferentialGeometry.Geometry.Metric.PositiveApproximation
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.SmoothEntropyNormalization
+public import DifferentialGeometry.Geometry.Metric.PositiveApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

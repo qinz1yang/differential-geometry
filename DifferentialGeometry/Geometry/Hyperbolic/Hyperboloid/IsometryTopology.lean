@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Algebra.Group.Units
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryClassification
-import DifferentialGeometry.Geometry.Lorentz.Isometry
-import DifferentialGeometry.Geometry.Metric.Isometry.Topology
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Algebra.Group.Units
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryClassification
+public import DifferentialGeometry.Geometry.Lorentz.Isometry
+public import DifferentialGeometry.Geometry.Metric.Isometry.Topology
+
+@[expose] public section
 
 noncomputable section
 

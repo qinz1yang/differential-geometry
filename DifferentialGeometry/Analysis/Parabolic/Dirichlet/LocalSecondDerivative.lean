@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSecondDerivative
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalNirenbergInteriorTime
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSecondDerivative
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalNirenbergInteriorTime
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryWiringG2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTriggerRicci
-import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTriggerTransfer
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryWiringG2
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTriggerRicci
+public import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTriggerTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 

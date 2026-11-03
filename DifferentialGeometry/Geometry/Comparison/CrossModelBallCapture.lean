@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.BallCapture
+module
+
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

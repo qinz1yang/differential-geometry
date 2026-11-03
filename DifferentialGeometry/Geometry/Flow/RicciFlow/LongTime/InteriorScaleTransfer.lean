@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBounds
-import DifferentialGeometry.Geometry.Collapse.CurvatureScaleRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.CutPieceBallsApplications
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBounds
+public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.CutPieceBallsApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

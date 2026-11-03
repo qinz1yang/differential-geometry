@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.CircleFiberKernel
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CircleFiberKernel
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalToGlobal
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+
+@[expose] public section
 
 set_option autoImplicit false
 

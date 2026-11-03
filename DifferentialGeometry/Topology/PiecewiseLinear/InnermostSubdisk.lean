@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
-import DifferentialGeometry.Topology.PiecewiseLinear.InnermostDisk
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.InnermostDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereSchoenflies
+
+@[expose] public section
 
 open Set
 

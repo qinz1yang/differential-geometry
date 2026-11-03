@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingFillingQuadrant
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingFillingQuadrant
+
+@[expose] public section
 
 open Set Topology
 

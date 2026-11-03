@@ -1,5 +1,9 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.Topology.Manifold.NearestPointStationarity
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.Manifold.NearestPointStationarity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

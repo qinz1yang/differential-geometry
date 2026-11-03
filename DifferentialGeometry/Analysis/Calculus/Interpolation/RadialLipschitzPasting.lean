@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Affine.Convex
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.MetricSpace.Lipschitz
-import DifferentialGeometry.Analysis.Calculus.Interpolation.LevelLipschitzPasting
+module
+
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.LevelLipschitzPasting
+
+@[expose] public section
 
 noncomputable section
 

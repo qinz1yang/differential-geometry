@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellDiskReplacement
-import DifferentialGeometry.Topology.PiecewiseLinear.ExtensionLabels
-import DifferentialGeometry.Topology.PiecewiseLinear.ExtensionSphereMaps
-import DifferentialGeometry.Topology.MetricSpace.FiniteSeparation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellDiskReplacement
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExtensionLabels
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExtensionSphereMaps
+public import DifferentialGeometry.Topology.MetricSpace.FiniteSeparation
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,8 +1,18 @@
-import Mathlib.Topology.LocallyConstant.Basic
-import DifferentialGeometry.Topology.Manifold.ConnectedComponent
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
-import DifferentialGeometry.Topology.Manifold.SigmaOrientation
+module
+
+public import Mathlib.Topology.LocallyConstant.Basic
+public import DifferentialGeometry.Topology.Manifold.ConnectedComponent
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+public import DifferentialGeometry.Topology.Manifold.SigmaOrientation
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,7 +29,7 @@ variable {ι : Type v} {H : Type*} [TopologicalSpace H] [Nonempty H]
   [∀ i, IsManifold I ∞ (M i)]
 
 omit [Nonempty H] [∀ i, IsManifold I ∞ (M i)] in
-private theorem sigmaMk_mem_component (i : ι) (x : M i)
+theorem sigmaMk_mem_component (i : ι) (x : M i)
     (y : DifferentialGeometry.connectedComponentOpen (I := I) x) :
     (⟨i, y.val⟩ : Σ j, M j) ∈ connectedComponent (⟨i, x⟩ : Σ j, M j) := by
   have h : ConnectedComponents.mk y.val = ConnectedComponents.mk x :=
@@ -37,7 +47,7 @@ private theorem sigma_fst_eq_of_mem_component (i : ι) (x : M i)
     y.property mem_connectedComponent
 
 omit [∀ i, IsManifold I ∞ (M i)] in
-private theorem sigmaMk_component_surjective (i : ι) (x : M i) :
+theorem sigmaMk_component_surjective (i : ι) (x : M i) :
     Surjective (fun y : DifferentialGeometry.connectedComponentOpen (I := I) x =>
       (⟨⟨i, y.val⟩, sigmaMk_mem_component M i x y⟩ :
         DifferentialGeometry.connectedComponentOpen (I := I) (⟨i, x⟩ : Σ j, M j))) := by
@@ -73,9 +83,16 @@ def sigmaComponentDiffeomorph (i : ι) (x : M i) :
       DifferentialGeometry.connectedComponentOpen (I := I) (⟨i, x⟩ : Σ j, M j))
   have hf : IsLocalDiffeomorph I I ∞ f := by
     intro y
-    apply DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict
-    exact ((DifferentialGeometry.isLocalDiffeomorph_subtype_val _ y).comp I (Σ j, M j)
-      (isLocalDiffeomorph_sigmaMk (I := I) (M := M) i y.val))
+    change IsLocalDiffeomorphAt I I ∞ (fun z : DifferentialGeometry.connectedComponentOpen (I := I) x =>
+      (⟨⟨i, z.val⟩, sigmaMk_mem_component M i x z⟩ :
+        DifferentialGeometry.connectedComponentOpen (I := I) (⟨i, x⟩ : Σ j, M j))) y
+    exact DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict
+      (V := DifferentialGeometry.connectedComponentOpen (I := I) (⟨i, x⟩ : Σ j, M j))
+      (f := fun z : DifferentialGeometry.connectedComponentOpen (I := I) x =>
+        (⟨i, z.val⟩ : Σ j, M j))
+      (fun z => sigmaMk_mem_component M i x z)
+      ((DifferentialGeometry.isLocalDiffeomorph_subtype_val _ y).comp I (Σ j, M j)
+        (isLocalDiffeomorph_sigmaMk (I := I) (M := M) i y.val))
   have hi : Injective f := by
     intro y z h
     apply Subtype.ext
@@ -84,7 +101,9 @@ def sigmaComponentDiffeomorph (i : ι) (x : M i) :
 
 @[simp] theorem sigmaComponentDiffeomorph_apply (i : ι) (x : M i)
     (y : DifferentialGeometry.connectedComponentOpen (I := I) x) :
-    (sigmaComponentDiffeomorph M i x y).val = ⟨i, y.val⟩ := rfl
+    (sigmaComponentDiffeomorph M i x y).val = ⟨i, y.val⟩ := by
+  have h : (sigmaComponentDiffeomorph M i x y).val = ⟨i, y.val⟩ := rfl
+  exact h
 
 variable [FiniteDimensional ℝ E] {n : ℕ}
 

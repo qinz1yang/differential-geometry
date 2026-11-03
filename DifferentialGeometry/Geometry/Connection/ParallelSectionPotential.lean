@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.ExteriorDerivative
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Basic
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
-import DifferentialGeometry.Geometry.Bundle.Section
+module
+
+public import DifferentialGeometry.Geometry.Connection.ExteriorDerivative
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskOrientedIsotopy
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimFlowEdgeHandle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChartKit
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChartRows
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceTop
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskOrientedIsotopy
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimFlowEdgeHandle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChartKit
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChartRows
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceTop
+
+@[expose] public section
 
 set_option autoImplicit false
 

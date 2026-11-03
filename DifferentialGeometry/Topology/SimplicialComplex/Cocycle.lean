@@ -1,7 +1,11 @@
-import Mathlib.Algebra.CharP.Two
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Combinatorics.SimpleGraph.Walk.Operations
+module
+
+public import Mathlib.Algebra.CharP.Two
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.Walk.Operations
+
+@[expose] public section
 
 namespace SimpleGraph
 

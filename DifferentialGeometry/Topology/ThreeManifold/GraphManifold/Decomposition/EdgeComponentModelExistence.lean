@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponents
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleProduct
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeIntervalProduct
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponents
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCircleProduct
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeIntervalProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

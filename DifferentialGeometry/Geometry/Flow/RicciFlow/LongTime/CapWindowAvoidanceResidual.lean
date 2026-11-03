@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabDerivativeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledHighScalarResidual
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedShift
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabDerivativeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledHighScalarResidual
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedShift
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.Sets.Opens
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.Sets.Opens
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+
+@[expose] public section
 
 section
 

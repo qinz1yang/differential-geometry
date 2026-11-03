@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianMetric
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothCoordinates
+module
+
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianMetric
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothCoordinates
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,7 +16,7 @@ open Hyperbolic
 
 local notation "P" => (TopologicalSpace.Opens.mk (Set.Ioi (0 : ℝ)) isOpen_Ioi)
 
-private def positiveLogDiffeomorph (r : ℕ∞ω) : P ≃ₘ^r⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ where
+def positiveLogDiffeomorph (r : ℕ∞ω) : P ≃ₘ^r⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ where
   toFun x := Real.log x.val
   invFun t := ⟨Real.exp t, Real.exp_pos t⟩
   left_inv x := Subtype.ext (Real.exp_log x.property)

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierNonzero
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierProductComparison
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierNonzero
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierProductComparison
+import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+@[expose] public section
 
 set_option autoImplicit false
 

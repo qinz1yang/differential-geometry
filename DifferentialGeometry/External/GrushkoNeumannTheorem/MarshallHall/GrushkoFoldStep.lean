@@ -1,9 +1,13 @@
 /- Ported for the team Lake library; proof bodies and declaration names retained.
 Module imports, diagnostic #print commands, and original autoImplicit setting adapted. See docs/geometrization/BASELINE_PROVENANCE.json. -/
 /- GC198 port of GrushkoNeumannTheorem ef1f70db49792bb9bdb0c40eeec48168fca53393; Apache-2.0. Exact changes recorded separately. -/
-import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoGraph
-import Mathlib.Data.Fintype.Card
-import Mathlib.Tactic
+module
+
+public import DifferentialGeometry.External.GrushkoNeumannTheorem.MarshallHall.GrushkoGraph
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Tactic
+
+@[expose] public section
 
 -- Preserve the original standalone port elaboration setting.
 set_option autoImplicit true

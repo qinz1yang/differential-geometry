@@ -1,7 +1,10 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormBridge
-import DifferentialGeometry.Topology.Manifold.Background
-import DifferentialGeometry.Analysis.Real.SqrtBounds
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormBridge
+public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Analysis.Real.SqrtBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

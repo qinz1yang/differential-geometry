@@ -3,8 +3,12 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Topology.Separation.Hausdorff
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+module
+
+public import Mathlib.Topology.Separation.Hausdorff
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+
+@[expose] public section
 
 open Set
 

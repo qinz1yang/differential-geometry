@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.AffineZeroCone
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.AffineZeroCone
+
+@[expose] public section
 
 /-! # Barycentric subdivision of the original affine singular chains -/
 

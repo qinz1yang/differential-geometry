@@ -1,12 +1,13 @@
-import Mathlib.Geometry.Manifold.Metrizable
-import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
-import DifferentialGeometry.Analysis.Integration.Measure.MetricTargetRepresentative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.UniformCampanato
-import DifferentialGeometry.Geometry.Metric.Completeness.ConnectedComponent
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProbeEnergy
-import DifferentialGeometry.Topology.MetricSpace.TruncatedDistance
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.MetricTargetCampanato
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
+module
+
+public import Mathlib.Geometry.Manifold.Metrizable
+public import DifferentialGeometry.Geometry.Metric.Completeness.ConnectedComponent
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProbeEnergy
+public import DifferentialGeometry.Topology.MetricSpace.TruncatedDistance
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.MetricTargetCampanato
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
+
+@[expose] public section
 
 section
 

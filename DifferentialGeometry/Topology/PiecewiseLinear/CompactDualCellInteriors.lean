@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualRecognition
-import DifferentialGeometry.Topology.Frontier
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualRecognition
+
+@[expose] public section
 
 open Set Topology
 

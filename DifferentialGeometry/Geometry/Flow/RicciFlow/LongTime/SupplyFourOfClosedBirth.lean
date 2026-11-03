@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SuppliesOfAstra
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePort
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SuppliesOfAstra
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStatePort
+
+@[expose] public section
 
 set_option autoImplicit false
 

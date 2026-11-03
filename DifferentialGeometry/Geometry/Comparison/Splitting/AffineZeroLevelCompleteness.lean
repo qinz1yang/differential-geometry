@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Splitting.AffineZeroLevelMetric
-import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineZeroLevelMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 

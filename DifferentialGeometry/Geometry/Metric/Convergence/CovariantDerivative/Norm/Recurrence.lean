@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.Coordinates.ComponentNorm
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
+module
+
+public import DifferentialGeometry.Geometry.Connection.Coordinates.ComponentNorm
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Components
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

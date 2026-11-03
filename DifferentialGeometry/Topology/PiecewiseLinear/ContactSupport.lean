@@ -1,11 +1,15 @@
-import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
-import Mathlib.Analysis.Normed.Module.HahnBanach
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Geometry.Euclidean.Inversion.Basic
-import Mathlib.LinearAlgebra.FreeModule.PID
-import DifferentialGeometry.Topology.PiecewiseLinear.IsAnnulusOnCompact
-import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdgeFinite
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingComponentTrapping
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Geometry.Euclidean.Inversion.Basic
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import DifferentialGeometry.Topology.PiecewiseLinear.IsAnnulusOnCompact
+public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdgeFinite
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingComponentTrapping
+
+@[expose] public section
 
 open Set Topology
 

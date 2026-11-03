@@ -1,5 +1,10 @@
-import Mathlib.Topology.Algebra.MulAction
-import Mathlib.GroupTheory.GroupAction.Defs
+module
+
+public import Mathlib.Topology.Algebra.MulAction
+public import Mathlib.GroupTheory.GroupAction.Defs
+public import Mathlib.Algebra.Notation
+
+@[expose] public section
 
 namespace MulAction
 
@@ -7,7 +12,7 @@ variable {G X : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [TopologicalSpace X] [MulAction G X] [ContinuousSMul G X]
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] [TopologicalSpace X] [ContinuousSMul G X] in
-private theorem section_inv_mul_mem_stabilizer (o : X) (s : X → G)
+theorem section_inv_mul_mem_stabilizer (o : X) (s : X → G)
     (hs : ∀ x, s x • o = x) (g : G) : (s (g • o))⁻¹ * g ∈ stabilizer G o := by
   rw [mem_stabilizer_iff, mul_smul]
   calc

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Plancherel
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTrace
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Plancherel
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTrace
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature

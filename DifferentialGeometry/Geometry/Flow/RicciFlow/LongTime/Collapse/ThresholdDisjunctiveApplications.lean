@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateDecomposition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientedReconstruction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateDecomposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

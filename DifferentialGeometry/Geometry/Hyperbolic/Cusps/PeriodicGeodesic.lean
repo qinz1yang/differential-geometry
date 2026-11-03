@@ -1,10 +1,14 @@
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.Covering.Quotient
-import DifferentialGeometry.Geometry.Geodesic.Naturality.InverseCurve
-import DifferentialGeometry.Geometry.Hyperbolic.ApproximationPullback
-import DifferentialGeometry.Geometry.Hyperbolic.Cusps.SmoothInclusion
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BusemannGeodesic
-import DifferentialGeometry.Geometry.Metric.Approximation.InversePortHGI
+module
+
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Covering.Quotient
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.InverseCurve
+public import DifferentialGeometry.Geometry.Hyperbolic.ApproximationPullback
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusps.SmoothInclusion
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BusemannGeodesic
+public import DifferentialGeometry.Geometry.Metric.Approximation.InversePortHGI
+
+@[expose] public section
 
 noncomputable section
 

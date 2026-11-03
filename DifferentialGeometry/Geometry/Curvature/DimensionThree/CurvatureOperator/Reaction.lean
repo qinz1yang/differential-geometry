@@ -1,5 +1,9 @@
-import Mathlib.Tactic.Positivity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.UhlenbeckReaction
+module
+
+public import Mathlib.Tactic.Positivity
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Algebra.UhlenbeckReaction
+
+@[expose] public section
 
 set_option autoImplicit false
 

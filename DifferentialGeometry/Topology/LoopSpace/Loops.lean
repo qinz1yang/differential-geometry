@@ -1,22 +1,26 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Geometry.Manifold.WhitneyEmbedding
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Topology.Homotopy.HomotopyGroup
-import Mathlib.Topology.Order.Compact
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import DifferentialGeometry.Analysis.Calculus.Derivative.AffineCurveFamilies
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
-import DifferentialGeometry.Analysis.FiniteDimensional.CompactNeighborhood
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
-import DifferentialGeometry.Geometry.Metric.SourceTangent
-import DifferentialGeometry.Topology.Homotopy.Map
-import DifferentialGeometry.Topology.LoopSpace.Lipschitz
-import DifferentialGeometry.Topology.LoopSpace.SmoothingSuperposition
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Geometry.Manifold.WhitneyEmbedding
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import DifferentialGeometry.Analysis.Calculus.Derivative.AffineCurveFamilies
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
+public import DifferentialGeometry.Analysis.FiniteDimensional.CompactNeighborhood
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
+public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+public import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
+public import DifferentialGeometry.Geometry.Metric.SourceTangent
+public import DifferentialGeometry.Topology.Homotopy.Map
+public import DifferentialGeometry.Topology.LoopSpace.Lipschitz
+public import DifferentialGeometry.Topology.LoopSpace.SmoothingSuperposition
+
+@[expose] public section
 
 noncomputable section
 

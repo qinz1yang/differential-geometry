@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Module.Basic
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottRescaling
-import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductCollapse
+module
+
+public import Mathlib.Analysis.Normed.Module.Basic
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottRescaling
+public import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductCollapse
+
+@[expose] public section
 
 set_option autoImplicit false
 

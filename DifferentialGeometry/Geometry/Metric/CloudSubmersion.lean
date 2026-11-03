@@ -1,6 +1,10 @@
-import Mathlib.Topology.Maps.Proper.Basic
-import DifferentialGeometry.Geometry.Metric.CloudDisplacementJets
-import DifferentialGeometry.Topology.Manifold.NormalSectionSubmersion
+module
+
+public import Mathlib.Topology.Maps.Proper.Basic
+public import DifferentialGeometry.Geometry.Metric.CloudDisplacementJets
+public import DifferentialGeometry.Topology.Manifold.NormalSectionSubmersion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

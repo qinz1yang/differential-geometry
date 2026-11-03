@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
-import DifferentialGeometry.Topology.PiecewiseLinear.ModelMotionTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.Manifold.Supported
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold.Supported
+
+@[expose] public section
 
 open Set Topology
 

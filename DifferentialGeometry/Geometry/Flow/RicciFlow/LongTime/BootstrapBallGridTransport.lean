@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedCurvatureBootstrapTower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthScalarBound
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedCurvatureBootstrapTower
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthScalarBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

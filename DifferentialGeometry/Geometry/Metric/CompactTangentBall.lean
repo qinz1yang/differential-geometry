@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
-import DifferentialGeometry.Geometry.Metric.TangentScaling
+module
+
+public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
+public import DifferentialGeometry.Geometry.Metric.TangentScaling
+
+@[expose] public section
 
 noncomputable section
 

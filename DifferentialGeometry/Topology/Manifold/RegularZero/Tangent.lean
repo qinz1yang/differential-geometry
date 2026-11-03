@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import DifferentialGeometry.Topology.Manifold.RegularZero.Atlas
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import DifferentialGeometry.Topology.Manifold.RegularZero.Atlas
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

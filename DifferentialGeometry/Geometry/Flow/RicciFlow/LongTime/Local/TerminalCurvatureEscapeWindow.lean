@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalScalarBall
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Asymptotics.RadiusEscape
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalScalarBall
+public import DifferentialGeometry.Analysis.Asymptotics.RadiusEscape
+
+@[expose] public section
 
 set_option autoImplicit false
 

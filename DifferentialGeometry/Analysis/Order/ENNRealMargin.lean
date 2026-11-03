@@ -1,4 +1,8 @@
-import Mathlib.Basic.ENNReal.Real
+module
+
+public import Mathlib.Basic.ENNReal.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 

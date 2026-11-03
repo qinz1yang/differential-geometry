@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Quotient.ShortGeodesicPrimitiveBasic
-import DifferentialGeometry.Geometry.Exponential.Flat.ShortGeodesicTorusExp
-import DifferentialGeometry.Geometry.Exponential.Flat.TorusType
+module
+
+public import DifferentialGeometry.Topology.Quotient.ShortGeodesicPrimitiveBasic
+public import DifferentialGeometry.Geometry.Exponential.Flat.ShortGeodesicTorusExp
+public import DifferentialGeometry.Geometry.Exponential.Flat.TorusType
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

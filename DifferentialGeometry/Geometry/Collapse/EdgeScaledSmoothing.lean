@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeSublevelProfile
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalizedDistanceSmoothing
-import DifferentialGeometry.Geometry.Collapse.EdgeNearestDirections
-import DifferentialGeometry.Geometry.Comparison.Distance.GradientEstimate
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeSublevelProfile
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LocalizedDistanceSmoothing
+public import DifferentialGeometry.Geometry.Collapse.EdgeNearestDirections
+public import DifferentialGeometry.Geometry.Comparison.Distance.GradientEstimate
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
+
+@[expose] public section
 
 set_option autoImplicit false
 

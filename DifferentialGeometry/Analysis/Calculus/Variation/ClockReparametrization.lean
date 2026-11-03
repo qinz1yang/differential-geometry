@@ -1,8 +1,57 @@
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-import DifferentialGeometry.External.TauCeti.Geometry.Manifold.MFDeriv.Curve
-import DifferentialGeometry.Geometry.Metric.Family.Basic
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.AffineReparam
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.MFDeriv.Curve
+public import DifferentialGeometry.Geometry.Metric.Family.Basic
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.AffineReparam
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Order.Group
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -63,12 +112,10 @@ private theorem continuousOn_kinetic
       (TauCeti.Manifold.curveVelocity I α s) (TauCeti.Manifold.curveVelocity I α s)) (Icc c d) := by
     refine hkin.congr fun s hs => ?_
     simp only [Function.comp_apply, f, dite_eq_left hs, cin,
-      DifferentialGeometry.metricTimeBundleQuad, TauCeti.Manifold.curveVelocityLift,
-      TauCeti.Manifold.curveVelocityLiftWithin, TauCeti.Manifold.curveVelocity,
-      TauCeti.Manifold.curveVelocityWithin]
+      DifferentialGeometry.metricTimeBundleQuad,
+      TauCeti.Manifold.curveVelocityLift_apply]
   simpa only [DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity,
-    TauCeti.Manifold.curveVelocity, TauCeti.Manifold.curveVelocityWithin,
-    mfderivWithin_univ] using hkin'
+    TauCeti.Manifold.curveVelocity_apply] using hkin'
 
 omit [T2Space M] [CompactSpace M] in
 private theorem continuousOn_lagrangian
@@ -302,8 +349,7 @@ theorem eventually_exists_contDiff_clock_reparametrization_action_le
             (I := I) α (θ w s) := by
       simpa only [Function.comp_apply,
         DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity,
-        TauCeti.Manifold.curveVelocity, TauCeti.Manifold.curveVelocityWithin,
-        mfderivWithin_univ] using hv
+        TauCeti.Manifold.curveVelocity_apply] using hv
     have hq0 := metric_inner_self_nonneg (g (θ w s)) (α (θ w s))
       (DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity
         (I := I) α (θ w s))

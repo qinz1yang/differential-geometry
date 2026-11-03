@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.ProperSpace
-import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanSplit
+
+@[expose] public section
 
 open Set Metric
 open scoped Topology

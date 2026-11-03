@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.Normed.Module.RCLike.Real
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.SphereSeparation.ComponentCount
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+public import DifferentialGeometry.Topology.SphereSeparation.ComponentCount
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,7 +29,7 @@ theorem isConnected_sphereTwo : IsConnected (Set.univ : Set SphereTwo) := by
   let _ : ConnectedSpace SphereTwo := Subtype.connectedSpace unitSphere_connected
   exact isConnected_univ
 
-private theorem exterior_connected :
+theorem exterior_connected :
     IsConnected ((closedBall (0 : EuclideanThree) 1)ᶜ) := by
   let f : EuclideanThree × ℝ → EuclideanThree := fun p => p.2 • p.1
   have hsource :
@@ -57,7 +61,7 @@ private theorem exterior_connected :
   rw [← himage]
   exact hsource.image f (by fun_prop)
 
-private theorem exterior_noncompact :
+theorem exterior_noncompact :
     ¬ IsCompact (closure ((closedBall (0 : EuclideanThree) 1)ᶜ)) := by
   intro hcompact
   have hbounded := hcompact.isBounded

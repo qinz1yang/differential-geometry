@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
-import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.UniqueContinuation
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.UniqueContinuation
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

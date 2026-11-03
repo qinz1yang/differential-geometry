@@ -1,12 +1,16 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import DifferentialGeometry.Analysis.Integration.Integral.AverageDifference
-import DifferentialGeometry.Analysis.Integration.Measure.BallIntersection
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare.Convex
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import DifferentialGeometry.Analysis.Integration.Integral.AverageDifference
+public import DifferentialGeometry.Analysis.Integration.Measure.BallIntersection
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare.Convex
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+
+@[expose] public section
 
 noncomputable section
 

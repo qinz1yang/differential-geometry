@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+
+@[expose] public section
 
 open Bundle Filter
 open scoped Manifold ContDiff Topology

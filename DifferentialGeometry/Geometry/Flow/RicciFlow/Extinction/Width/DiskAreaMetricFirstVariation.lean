@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariation
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaMetricVariation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariation
+
+@[expose] public section
 
 noncomputable section
 

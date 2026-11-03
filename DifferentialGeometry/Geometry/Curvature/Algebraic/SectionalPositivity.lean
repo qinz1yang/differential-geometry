@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Tactic
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
+
+@[expose] public section
 
 set_option autoImplicit false
 

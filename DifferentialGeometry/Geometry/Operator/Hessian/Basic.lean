@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
+module
+
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Christoffel
+
+@[expose] public section
 
 noncomputable section
 

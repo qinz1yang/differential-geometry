@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCell
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapPrism
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSource
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskCircleStep
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapPrism
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSource
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskCircleStep
+
+@[expose] public section
 
 open Set Topology
 

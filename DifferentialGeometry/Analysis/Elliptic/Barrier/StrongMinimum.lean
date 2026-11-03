@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.DistributionalSupersolution
-import DifferentialGeometry.Analysis.Elliptic.MetricEllipticCoeff
-import DifferentialGeometry.External.DeGiorgi.StrongMinimum
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.DistributionalSupersolution
+public import DifferentialGeometry.Analysis.Elliptic.MetricEllipticCoeff
+public import DifferentialGeometry.External.DeGiorgi.StrongMinimum
+public import Mathlib.Topology.Connected.Clopen
+
+@[expose] public section
 
 set_option autoImplicit false
 

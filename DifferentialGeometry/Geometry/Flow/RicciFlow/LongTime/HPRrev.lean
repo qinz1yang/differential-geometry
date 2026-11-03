@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IdGerm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalFlowPkg
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPreimage
-import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturality
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IdGerm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalFlowPkg
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPreimage
+
+@[expose] public section
 
 set_option autoImplicit false
 

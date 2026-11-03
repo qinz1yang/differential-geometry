@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Integral.DivergenceForm
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.VolumeDensity
+module
+
+public import DifferentialGeometry.Analysis.Integration.Integral.DivergenceForm
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.VolumeDensity
+
+@[expose] public section
 
 noncomputable section
 

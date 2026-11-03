@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Smoothness.Closure
-import DifferentialGeometry.Analysis.Schauder.Holder.Extension
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Smoothness.Closure
+public import DifferentialGeometry.Analysis.Schauder.Holder.Extension
+
+@[expose] public section
 
 noncomputable section
 open Set Filter

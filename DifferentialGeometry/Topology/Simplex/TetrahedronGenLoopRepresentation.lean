@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Simplex.TetrahedronGenLoop
-import DifferentialGeometry.Topology.Simplex.TetrahedronJoinBoundary
-import DifferentialGeometry.Topology.Simplex.TetrahedronJoinQuotient
+module
+
+public import DifferentialGeometry.Topology.Simplex.TetrahedronGenLoop
+public import DifferentialGeometry.Topology.Simplex.TetrahedronJoinBoundary
+public import DifferentialGeometry.Topology.Simplex.TetrahedronJoinQuotient
+
+@[expose] public section
 
 noncomputable section
 open ContinuousMap
@@ -10,14 +14,14 @@ open Convexity.StdSimplex
 namespace DifferentialGeometry.Simplex
 variable {X : Type*} [TopologicalSpace X] {x : X}
 
-private def genLoopCubeMap (p : GenLoop (Fin 3) X x) : C(I × I × I, X) :=
+def genLoopCubeMap (p : GenLoop (Fin 3) X x) : C(I × I × I, X) :=
   ⟨fun q => p ![q.2.2,q.2.1,q.1], by fun_prop⟩
 
-private theorem genLoopCubeMap_zero (p : GenLoop (Fin 3) X x) (t u v : I) :
+theorem genLoopCubeMap_zero (p : GenLoop (Fin 3) X x) (t u v : I) :
     genLoopCubeMap p (0,t,u) = genLoopCubeMap p (0,t,v) := by
   exact (p.property _ ⟨2,Or.inl rfl⟩).trans (p.property _ ⟨2,Or.inl rfl⟩).symm
 
-private theorem genLoopCubeMap_one (p : GenLoop (Fin 3) X x) (t u v : I) :
+theorem genLoopCubeMap_one (p : GenLoop (Fin 3) X x) (t u v : I) :
     genLoopCubeMap p (1,t,u) = genLoopCubeMap p (1,v,u) := by
   exact (p.property _ ⟨2,Or.inr rfl⟩).trans (p.property _ ⟨2,Or.inr rfl⟩).symm
 

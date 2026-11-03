@@ -2,15 +2,19 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Batteries.Data.BitVec.Lemmas
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Algebra.Ring.IsFormallyReal
-import Mathlib.Analysis.SpecialFunctions.Arcosh
-import Mathlib.Tactic.Ext
-import Mathlib.MeasureTheory.Measure.Haar.Basic
-import Mathlib.Topology.Algebra.Star.Real
-import Mathlib.Topology.Instances.Matrix
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Defs
+module
+
+public import Batteries.Data.BitVec.Lemmas
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Algebra.Ring.IsFormallyReal
+public import Mathlib.Analysis.SpecialFunctions.Arcosh
+public import Mathlib.Tactic.Ext
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
+public import Mathlib.Topology.Algebra.Star.Real
+public import Mathlib.Topology.Instances.Matrix
+public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.ProjectiveOrthogonalGroup
 

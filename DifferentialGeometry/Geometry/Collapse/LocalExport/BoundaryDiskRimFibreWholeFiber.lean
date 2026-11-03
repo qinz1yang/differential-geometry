@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskRimFibre
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceStratification
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimSourceZero
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskRimFibre
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceStratification
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimSourceZero
+
+@[expose] public section
 
 set_option autoImplicit false
 

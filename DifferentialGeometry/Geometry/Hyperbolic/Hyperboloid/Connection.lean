@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianMetric
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.VectorField
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianMetric
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.VectorField
+
+@[expose] public section
 
 noncomputable section
 

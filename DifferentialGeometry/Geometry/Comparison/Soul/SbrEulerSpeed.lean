@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Order.Floor.Semiring
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrEulerLimit
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrLocalStep
-import DifferentialGeometry.Topology.Metric.Approximation
+module
+
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrEulerLimit
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrLocalStep
+public import DifferentialGeometry.Topology.Metric.Approximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

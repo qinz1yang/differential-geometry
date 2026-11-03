@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.UniformInwardFlow
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.UniformInwardFlow
+
+@[expose] public section
 
 open Set Function Filter Manifold
 open scoped Topology ContDiff

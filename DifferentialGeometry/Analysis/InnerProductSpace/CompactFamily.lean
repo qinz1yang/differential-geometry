@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+module
+
+public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+
+@[expose] public section
 
 set_option autoImplicit false
 

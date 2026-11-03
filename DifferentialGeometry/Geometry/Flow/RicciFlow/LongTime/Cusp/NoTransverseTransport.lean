@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.DiskEmbedding
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.TrimCollar
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NoTransverseTransport
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.DiskEmbedding
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.TrimCollar
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NoTransverseTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

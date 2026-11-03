@@ -1,8 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
-import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
-import DifferentialGeometry.Geometry.Metric.Cutoff
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothScalar.PreH1
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+public import DifferentialGeometry.Geometry.Metric.Cutoff
+
+@[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric (metric_inner_smul_self)
 

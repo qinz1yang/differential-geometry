@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
+
+@[expose] public section
 
 noncomputable section
 

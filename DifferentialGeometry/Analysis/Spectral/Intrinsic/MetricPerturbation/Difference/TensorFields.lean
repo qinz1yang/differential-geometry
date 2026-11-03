@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Difference.CovariantSmoothness
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Difference.Jets
-import DifferentialGeometry.Geometry.TensorField.Mixed.Field
-import DifferentialGeometry.Analysis.Multilinear.Curry.FiniteNorm
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Difference.CovariantSmoothness
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricPerturbation.Difference.Jets
+public import DifferentialGeometry.Geometry.TensorField.Mixed.Field
+public import DifferentialGeometry.Analysis.Multilinear.Curry.FiniteNorm
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 open DifferentialGeometry.Geometry.Curvature
@@ -193,7 +197,7 @@ private theorem metricDifference02_contMDiff (g₁ g₂ : SmoothRiemannianMetric
   rw [hsub]
   exact g₁.contMDiff.sub_section g₂.contMDiff
 
-private def metricDifference02ModelFun (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
+def metricDifference02ModelFun (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 2 I x :=
   Tensor0SSpace.ofModel (I := I)
     (biForm₂ToModel (TangentSpace I x) (metricDifference02 (I := I) g₁ g₂ x))
@@ -313,7 +317,7 @@ private theorem chartFrame_component3_contMDiffOn
     rw [hc i, hc j, hc k]
   exact h_chart_at.contMDiffWithinAt
 
-private def metricDifference02CovModelFun (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
+def metricDifference02CovModelFun (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 3 I x :=
   Tensor0SSpace.ofModel (I := I)
     (triFormToModel (TangentSpace I x) (metricDifference02Cov (I := I) g₀ g₁ g₂ x))
@@ -438,7 +442,7 @@ private theorem chartFrame_component4_contMDiffOn
     rw [hc i, hc j, hc k, hc l]
   exact h_chart_at.contMDiffWithinAt
 
-private def metricDifference02CovIterateModelFun (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
+def metricDifference02CovIterateModelFun (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 4 I x :=
   Tensor0SSpace.ofModel (I := I)
     (quadFormToModel (TangentSpace I x) (metricDifference02CovIterate (I := I) g₀ g₁ g₂ x))

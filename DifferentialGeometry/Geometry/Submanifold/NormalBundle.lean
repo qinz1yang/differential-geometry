@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Convex.Contractible
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle.UnitNormal
-import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.CompactSectionExtension
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+public import DifferentialGeometry.Geometry.Submanifold.NormalBundle.UnitNormal
+public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.CompactSectionExtension
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

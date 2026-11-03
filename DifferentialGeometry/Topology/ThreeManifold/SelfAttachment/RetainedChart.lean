@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.OrientedBallChartOpenImage
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Smooth
+module
+
+public import DifferentialGeometry.Topology.Manifold.OrientedBallChartOpenImage
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Smooth
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +13,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.SmoothSelfAttachment
 
 universe u
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev RetainedChart.E3 := EuclideanSpace ℝ (Fin 3)
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3}
   {c d : OrientedBallChart M.toClosedOrientedManifold}
@@ -17,10 +21,10 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3}
   {a : BoundaryAttachment} (s : SmoothSelfAttachment c d hcd a)
 
 theorem exists_orientedBallChart_core (e : OrientedBallChart M.toClosedOrientedManifold)
-    (havoid : ∀ x ∈ Metric.closedBall (0 : E3) 2,
+    (havoid : ∀ x ∈ Metric.closedBall (0 : RetainedChart.E3) 2,
       e.chart x ∉ c.chart '' Metric.closedBall 0 1 ∪ d.chart '' Metric.closedBall 0 1) :
     ∃ e' : OrientedBallChart s.toConnectedClosedOrientedManifold.toClosedOrientedManifold,
-      ∀ x ∈ Metric.closedBall (0 : E3) 2,
+      ∀ x ∈ Metric.closedBall (0 : RetainedChart.E3) 2,
         ∃ hx : e.chart x ∈ (c.chart '' Metric.ball 0 1 ∪ d.chart '' Metric.ball 0 1)ᶜ,
           e'.chart x = SelfAttachment.coreInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph ⟨e.chart x, hx⟩ := by
   let _ := s.charts
@@ -31,7 +35,7 @@ theorem exists_orientedBallChart_core (e : OrientedBallChart M.toClosedOrientedM
     intro x y h
     have he := SelfAttachment.coreInclusion_injective c.toBallChart d.toBallChart hcd a.val.toHomeomorph h
     exact Subtype.ext (congrArg (fun q : c.toBallChart.DoublePunctured d.toBallChart => q.val) he)
-  have hU : ∀ x ∈ Metric.closedBall (0 : E3) 2, e.chart x ∈ SelfAttachment.coreInterior c.toBallChart d.toBallChart := havoid
+  have hU : ∀ x ∈ Metric.closedBall (0 : RetainedChart.E3) 2, e.chart x ∈ SelfAttachment.coreInterior c.toBallChart d.toBallChart := havoid
   have hf : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ f := s.core_localDiffeomorph
   have hfo : ∀ x, Orientation.map (Fin 3) (hf.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
       (M.orientation.orientation x.val) = s.toConnectedClosedOrientedManifold.orientation.orientation (f x) :=
@@ -46,10 +50,10 @@ theorem exists_orientedBallChart_core (e : OrientedBallChart M.toClosedOrientedM
 
 theorem exists_orientedBallChart_core_image {ι : Type*}
     (e : ι → OrientedBallChart M.toClosedOrientedManifold)
-    (havoid : ∀ i x, x ∈ Metric.closedBall (0 : E3) 2 →
+    (havoid : ∀ i x, x ∈ Metric.closedBall (0 : RetainedChart.E3) 2 →
       (e i).chart x ∉ c.chart '' Metric.closedBall 0 1 ∪ d.chart '' Metric.closedBall 0 1) :
     ∃ e' : ι → OrientedBallChart s.toConnectedClosedOrientedManifold.toClosedOrientedManifold,
-      ∀ i x, x ∈ Metric.closedBall (0 : E3) 2 →
+      ∀ i x, x ∈ Metric.closedBall (0 : RetainedChart.E3) 2 →
         ∃ hx : (e i).chart x ∈ (c.chart '' Metric.ball 0 1 ∪ d.chart '' Metric.ball 0 1)ᶜ,
           (e' i).chart x = SelfAttachment.coreInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph ⟨(e i).chart x, hx⟩ := by
   choose e' he' using fun i => s.exists_orientedBallChart_core (e i) (havoid i)

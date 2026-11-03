@@ -1,9 +1,12 @@
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.Algebra.Order.Group.Pointwise.Interval
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.Algebra.Order.Group.Pointwise.Interval
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

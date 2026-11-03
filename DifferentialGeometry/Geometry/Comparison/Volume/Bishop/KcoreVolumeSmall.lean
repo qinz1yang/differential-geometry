@@ -1,5 +1,13 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.KcoreVolumeChainRev
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.ChainVolume
+module
+
+public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
+public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
+public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+public import DifferentialGeometry.Topology.LocalHomeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 

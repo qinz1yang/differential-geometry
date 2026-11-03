@@ -1,4 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.Integration
 

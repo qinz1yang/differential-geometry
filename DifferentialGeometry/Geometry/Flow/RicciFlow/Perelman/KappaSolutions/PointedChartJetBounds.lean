@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedUniformCovariantBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedUniformCovariantBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -47,13 +51,13 @@ private theorem eventually_uniform_chart_jet_bound
   intro t ht y hy j k
   exact hbound (⟨i, hi⟩, ⟨t, ht⟩) y hy j k
 
-private local instance chartJetTopology {D : RealTimeInterval}
+local instance chartJetTopology {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-private local instance chartJetCharted {D : RealTimeInterval}
+local instance chartJetCharted {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-private local instance chartJetSmooth {D : RealTimeInterval}
+local instance chartJetSmooth {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-private local instance chartJetC1 {D : RealTimeInterval}
+local instance chartJetC1 {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance chartJetT2 {D : RealTimeInterval}
@@ -61,9 +65,9 @@ private local instance chartJetT2 {D : RealTimeInterval}
 private local instance chartJetSigma {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : SigmaCompactSpace F.M := F.sigmaCompact
 
-private local instance chartJetMetricTopology
+local instance chartJetMetricTopology
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : TopologicalSpace P.M := P.topology
-private local instance chartJetMetricCharted
+local instance chartJetMetricCharted
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : ChartedSpace H P.M := P.charted
 private local instance chartJetMetricSmooth
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) : IsManifold I ∞ P.M := P.smooth

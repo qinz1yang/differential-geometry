@@ -1,7 +1,41 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.VariationalIdentity.DifferentiatedData
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.VariationalIdentity.SuccessorSource
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.LeibnizCommutator
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.VariationalStep
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.VariationalIdentity.SuccessorSource
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.IteratedRegularity.VariationalStep
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.MeasureTheory.OuterMeasure.Defs
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -506,6 +540,53 @@ private lemma integrable_triple_helper
   rw [h_reassoc] at full_int
   exact full_int.restrict
 
+private theorem integral_double_sum_add_sub_mul
+    {X : Type*} [MeasurableSpace X] {ι : Type*} [Fintype ι]
+    (μ : Measure X) (A B : ι → ι → X → ℝ) (C D F ψ : X → ℝ)
+    (hA : ∀ i j, Integrable (fun x => A i j x * ψ x) μ)
+    (hB : ∀ i j, Integrable (fun x => B i j x * ψ x) μ)
+    (hC : Integrable (fun x => C x * ψ x) μ)
+    (hD : Integrable (fun x => D x * ψ x) μ)
+    (hF : Integrable (fun x => F x * ψ x) μ) :
+    (∫ x, ((∑ i, ∑ j, A i j x) + (∑ i, ∑ j, B i j x) - C x + D x + F x) * ψ x ∂μ) =
+      (∑ i, ∑ j, ∫ x, A i j x * ψ x ∂μ) +
+        (∑ i, ∑ j, ∫ x, B i j x * ψ x ∂μ) -
+        (∫ x, C x * ψ x ∂μ) + (∫ x, D x * ψ x ∂μ) + (∫ x, F x * ψ x ∂μ) := by
+  classical
+  have hA_sum := integrable_finsetSum Finset.univ (fun i _ =>
+    integrable_finsetSum Finset.univ (fun j _ => hA i j))
+  have hB_sum := integrable_finsetSum Finset.univ (fun i _ =>
+    integrable_finsetSum Finset.univ (fun j _ => hB i j))
+  have hAB : Integrable
+      (fun x => (∑ i, ∑ j, A i j x * ψ x) + (∑ i, ∑ j, B i j x * ψ x)) μ :=
+    hA_sum.add hB_sum
+  have hABC : Integrable
+      (fun x => (∑ i, ∑ j, A i j x * ψ x) + (∑ i, ∑ j, B i j x * ψ x) - C x * ψ x) μ :=
+    hAB.sub hC
+  have hABCD : Integrable
+      (fun x => (∑ i, ∑ j, A i j x * ψ x) + (∑ i, ∑ j, B i j x * ψ x) -
+        C x * ψ x + D x * ψ x) μ := hABC.add hD
+  simp only [add_mul, sub_mul, Finset.sum_mul]
+  rw [integral_add hABCD hF, integral_add hABC hD,
+    integral_sub hAB hC, integral_add hA_sum hB_sum]
+  have hA_eq :
+      (∫ x, (∑ i, ∑ j, A i j x * ψ x) ∂μ) =
+        ∑ i, ∑ j, ∫ x, A i j x * ψ x ∂μ := by
+    rw [integral_finsetSum _ (fun i _ =>
+      integrable_finsetSum _ (fun j _ => hA i j))]
+    refine Finset.sum_congr rfl ?_
+    intro i _
+    exact integral_finsetSum _ (fun j _ => hA i j)
+  have hB_eq :
+      (∫ x, (∑ i, ∑ j, B i j x * ψ x) ∂μ) =
+        ∑ i, ∑ j, ∫ x, B i j x * ψ x ∂μ := by
+    rw [integral_finsetSum _ (fun i _ =>
+      integrable_finsetSum _ (fun j _ => hB i j))]
+    refine Finset.sum_congr rfl ?_
+    intro i _
+    exact integral_finsetSum _ (fun j _ => hB i j)
+  rw [hA_eq, hB_eq]
+
 noncomputable def iteratedDiffChartBilinearDataStep
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g} (m : ℕ)
@@ -541,18 +622,18 @@ noncomputable def iteratedDiffChartBilinearDataStep
     (by
       classical
       intro ψ hψ_smooth hψ_cs hψ_support
-      set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
+      let Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α
       have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
       have hΩ_meas : MeasurableSet Ω := hΩ_open.measurableSet
-      set Kα : Set EuclN := chartImagePOUTsupport (I := I) (M := M) α with hKα_def
+      let Kα : Set EuclN := chartImagePOUTsupport (I := I) (M := M) α
       have hKα_compact : IsCompact Kα :=
         chartImagePOUTsupport_isCompact (I := I) (M := M) α
       have hKα_meas : MeasurableSet Kα := hKα_compact.isClosed.measurableSet
       have hKα_in : Kα ⊆ Ω := chartImagePOUTsupport_subset_target (I := I) (M := M) α
       have hΩ_diff_Kα_open : IsOpen (Ω \ Kα) := hΩ_open.sdiff hKα_compact.isClosed
       have hΩ_diff_Kα_meas : MeasurableSet (Ω \ Kα) := hΩ_diff_Kα_open.measurableSet
-      set ψ_l : EuclN → ℝ := fun y =>
-        (fderiv ℝ ψ y) (EuclideanSpace.single l 1) with hψ_l_def
+      let ψ_l : EuclN → ℝ := fun y =>
+        (fderiv ℝ ψ y) (EuclideanSpace.single l 1)
       have hψ_l_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ_l :=
         Parabolic.TensorSpectral.contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth l
       have hψ_l_cs : HasCompactSupport ψ_l :=
@@ -561,7 +642,7 @@ noncomputable def iteratedDiffChartBilinearDataStep
         (Parabolic.TensorSpectral.tsupport_fderiv_apply_single_subset ψ l).trans hψ_support
       have h_level_m :=
         D_m.m_diff_variational_identity ψ_l hψ_l_smooth hψ_l_cs hψ_l_support
-      set A_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+      let A_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
         fun i j =>
           ∫ y in Ω,
             (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l) y)
@@ -569,31 +650,31 @@ noncomputable def iteratedDiffChartBilinearDataStep
               chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h
                 (m + 1) (Fin.cons i D_m.directions) y *
               ψ y
-            ∂(volume : Measure EuclN) with hA_pair_def
-      set B_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+            ∂(volume : Measure EuclN)
+      let B_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
         fun i j =>
           ∫ y in Ω,
             weightedInvGramDerivOnEuclid (I := I) g α i j l y *
               chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h
                 (m + 2) (Fin.cons i (Fin.snoc D_m.directions j)) y *
               ψ y
-            ∂(volume : Measure EuclN) with hB_pair_def
-      set PR_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+            ∂(volume : Measure EuclN)
+      let PR_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
         fun i j =>
           ∫ y in Ω,
             weightedInvGramOnEuclid (I := I) g α i j y *
               chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h
                 (m + 2) (Fin.cons i (Fin.snoc D_m.directions l)) y *
               (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
-            ∂(volume : Measure EuclN) with hPR_pair_def
-      set INT_LHS_m_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
+            ∂(volume : Measure EuclN)
+      let INT_LHS_m_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
         fun i j =>
           ∫ y in Ω,
             weightedInvGramOnEuclid (I := I) g α i j y *
               chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h
                 (m + 1) (Fin.cons i D_m.directions) y *
               (fderiv ℝ ψ_l y) (EuclideanSpace.single j 1)
-            ∂(volume : Measure EuclN) with hINT_LHS_m_pair_def
+            ∂(volume : Measure EuclN)
       have h_principal_pair : ∀ i j : Fin (Module.finrank ℝ E),
           INT_LHS_m_pair i j = A_pair i j + B_pair i j - PR_pair i j := by
         intro i j
@@ -610,8 +691,10 @@ noncomputable def iteratedDiffChartBilinearDataStep
                 ∂(volume : Measure EuclN))
               + PR_pair i j) := h_pp
         rw [h_pp', h_inner]
-        ring
-      set K : Set EuclN := tsupport ψ with hK_def
+        change -(-(A_pair i j + B_pair i j) + PR_pair i j) =
+          A_pair i j + B_pair i j - PR_pair i j
+        simp only [neg_add, neg_neg, sub_eq_add_neg]
+      let K : Set EuclN := tsupport ψ
       have hK_compact : IsCompact K := hψ_cs
       have hK_meas : MeasurableSet K := (isClosed_tsupport ψ).measurableSet
       have hK_in : K ⊆ Ω := hψ_support
@@ -759,7 +842,7 @@ noncomputable def iteratedDiffChartBilinearDataStep
           (h_aij_cont i j)
           (h_M_m2_int (Fin.cons i (Fin.snoc D_m.directions l)))
           (hψ_partial_cont j) (hψ_partial_support j)
-      set INT_LHS_principal_m_l : ℝ :=
+      let INT_LHS_principal_m_l : ℝ :=
         ∫ y in Ω,
           (∑ i : Fin (Module.finrank ℝ E),
             ∑ j : Fin (Module.finrank ℝ E),
@@ -767,17 +850,17 @@ noncomputable def iteratedDiffChartBilinearDataStep
                 chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h
                   (m + 1) (Fin.cons i D_m.directions) y *
                 (fderiv ℝ ψ_l y) (EuclideanSpace.single j 1))
-          ∂(volume : Measure EuclN) with hINT_LHS_principal_m_l_def
-      set INT_LHS_mass_m_l : ℝ :=
+          ∂(volume : Measure EuclN)
+      let INT_LHS_mass_m_l : ℝ :=
         ∫ y in Ω,
           densityOnEuclid (I := I) g α y *
             chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h m
               D_m.directions y * ψ_l y
-          ∂(volume : Measure EuclN) with hINT_LHS_mass_m_l_def
-      set INT_RHS_m_l : ℝ :=
+          ∂(volume : Measure EuclN)
+      let INT_RHS_m_l : ℝ :=
         ∫ y in Ω,
           densityOnEuclid (I := I) g α y * D_m.diffChartForcing y * ψ_l y
-          ∂(volume : Measure EuclN) with hINT_RHS_m_l_def
+          ∂(volume : Measure EuclN)
       have h_level_m' :
           INT_LHS_principal_m_l + INT_LHS_mass_m_l = INT_RHS_m_l := h_level_m
       have h_swap_LHS_principal :
@@ -797,45 +880,29 @@ noncomputable def iteratedDiffChartBilinearDataStep
       have h_sum_principal :
           ∑ i, ∑ j, INT_LHS_m_pair i j =
           (∑ i, ∑ j, A_pair i j) + (∑ i, ∑ j, B_pair i j) - (∑ i, ∑ j, PR_pair i j) := by
-        calc ∑ i, ∑ j, INT_LHS_m_pair i j
-            = ∑ i, ∑ j, (A_pair i j + B_pair i j - PR_pair i j) := by
-              refine Finset.sum_congr rfl ?_; intro i _
-              refine Finset.sum_congr rfl ?_; intro j _
-              exact h_principal_pair i j
-          _ = ∑ i, ∑ j, (A_pair i j + (B_pair i j + (-(PR_pair i j)))) := by
-              refine Finset.sum_congr rfl ?_; intro i _
-              refine Finset.sum_congr rfl ?_; intro j _
-              ring
-          _ = ∑ i, (∑ j, A_pair i j) + ∑ i, (∑ j, (B_pair i j + (-(PR_pair i j)))) := by
-              rw [← Finset.sum_add_distrib]
-              refine Finset.sum_congr rfl ?_; intro i _
-              exact Finset.sum_add_distrib
-          _ = (∑ i, ∑ j, A_pair i j) +
-              ((∑ i, ∑ j, B_pair i j) + ∑ i, ∑ j, -(PR_pair i j)) := by
-              congr 1
-              rw [show (fun i => ∑ j, (B_pair i j + (-(PR_pair i j)))) =
-                  (fun i => (∑ j, B_pair i j) + (∑ j, -(PR_pair i j))) by
-                funext i; exact Finset.sum_add_distrib]
-              exact Finset.sum_add_distrib
-          _ = (∑ i, ∑ j, A_pair i j) + (∑ i, ∑ j, B_pair i j) -
-              (∑ i, ∑ j, PR_pair i j) := by
-              simp_rw [Finset.sum_neg_distrib (s :=
-                (Finset.univ : Finset (Fin (Module.finrank ℝ E))))]
-              ring
+        calc
+          ∑ i, ∑ j, INT_LHS_m_pair i j =
+              ∑ i, ∑ j, (A_pair i j + B_pair i j - PR_pair i j) := by
+            refine Finset.sum_congr rfl ?_
+            intro i _
+            refine Finset.sum_congr rfl ?_
+            intro j _
+            exact h_principal_pair i j
+          _ = _ := by simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib]
       have h_dens_fderiv_eq : ∀ y : EuclN,
           (fderiv ℝ (densityOnEuclid (I := I) g α) y) (EuclideanSpace.single l 1) =
             densityDerivOnEuclid (I := I) g α l y := fun _ => rfl
-      set N_C : ℝ :=
+      let N_C : ℝ :=
         ∫ y in Ω, densityDerivOnEuclid (I := I) g α l y *
           chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h m
             D_m.directions y * ψ y
-          ∂(volume : Measure EuclN) with hN_C_def
-      set N_mass_new : ℝ :=
+          ∂(volume : Measure EuclN)
+      let N_mass_new : ℝ :=
         ∫ y in Ω,
           densityOnEuclid (I := I) g α y *
           chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h
             (m + 1) (Fin.snoc D_m.directions l) y * ψ y
-          ∂(volume : Measure EuclN) with hN_mass_new_def
+          ∂(volume : Measure EuclN)
       have h_mass_ibp : INT_LHS_mass_m_l = -(N_C + N_mass_new) := by
         have hb := ibp_mass (I := I) (M := M) g α m D_m.directions
           h_chart_H_m_plus_1 l hψ_smooth hψ_cs hψ_support
@@ -846,14 +913,14 @@ noncomputable def iteratedDiffChartBilinearDataStep
             ∂(volume : Measure EuclN)) = _
         rw [hb]
         rfl
-      set N_D : ℝ :=
+      let N_D : ℝ :=
         ∫ y in Ω, densityDerivOnEuclid (I := I) g α l y *
           D_m.diffChartForcing y * ψ y
-          ∂(volume : Measure EuclN) with hN_D_def
-      set N_E : ℝ :=
+          ∂(volume : Measure EuclN)
+      let N_E : ℝ :=
         ∫ y in Ω, densityOnEuclid (I := I) g α y *
           chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 l D_m.diffChartForcing Ω y * ψ y
-          ∂(volume : Measure EuclN) with hN_E_def
+          ∂(volume : Measure EuclN)
       have h_rhs_ibp : INT_RHS_m_l = -(N_D + N_E) := by
         have hb := ibp_density_fChartEffectivePrev (I := I) (M := M) g α
           h_fChartEffective_memW1p l hψ_smooth hψ_cs hψ_support
@@ -867,14 +934,14 @@ noncomputable def iteratedDiffChartBilinearDataStep
             (-N_C) + N_D + N_E := by
         have h := h_level_m'
         rw [h_swap_LHS_principal, h_sum_principal, h_mass_ibp, h_rhs_ibp] at h
-        linarith
-      set I_step_RHS : ℝ :=
+        linarith only [h]
+      let I_step_RHS : ℝ :=
         ∫ y in Ω,
           densityOnEuclid (I := I) g α y *
             fChartEffectiveStep (I := I) (M := M) g α u_h m D_m.directions
               D_m.diffChartForcing l y * ψ y
-          ∂(volume : Measure EuclN) with hI_step_RHS_def
-      set LHS_principal_new : ℝ :=
+          ∂(volume : Measure EuclN)
+      let LHS_principal_new : ℝ :=
         ∫ y in Ω,
           (∑ i : Fin (Module.finrank ℝ E),
             ∑ j : Fin (Module.finrank ℝ E),
@@ -882,7 +949,7 @@ noncomputable def iteratedDiffChartBilinearDataStep
                 chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h
                   (m + 2) (Fin.cons i (Fin.snoc D_m.directions l)) y *
                 (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
-          ∂(volume : Measure EuclN) with hLHS_principal_new_def
+          ∂(volume : Measure EuclN)
       have h_LHS_principal_new_eq : LHS_principal_new = ∑ i, ∑ j, PR_pair i j := by
         change (∫ y in Ω,
             (∑ i : Fin (Module.finrank ℝ E),
@@ -960,7 +1027,7 @@ noncomputable def iteratedDiffChartBilinearDataStep
                     (Fin.cons i D_m.directions) y) = 0 := by
           refine Finset.sum_eq_zero ?_; intro i _
           refine Finset.sum_eq_zero ?_; intro _ _
-          rw [h_M_m1_y i]; ring
+          rw [h_M_m1_y i, mul_zero]
         have h_B_zero :
             (∑ i : Fin (Module.finrank ℝ E),
               ∑ j : Fin (Module.finrank ℝ E),
@@ -969,9 +1036,9 @@ noncomputable def iteratedDiffChartBilinearDataStep
                     (Fin.cons i (Fin.snoc D_m.directions j)) y) = 0 := by
           refine Finset.sum_eq_zero ?_; intro i _
           refine Finset.sum_eq_zero ?_; intro j _
-          rw [h_M_m2_j_y i j]; ring
+          rw [h_M_m2_j_y i j, mul_zero]
         rw [h_A_zero, h_B_zero, h_M_m_y, h_fE_y, h_fE_wp_y]
-        ring
+        simp only [mul_zero, add_zero, sub_zero]
       have h_step_RHS_eq_indicator :
           I_step_RHS =
           ∫ y in Ω,
@@ -1048,100 +1115,25 @@ noncomputable def iteratedDiffChartBilinearDataStep
               D_m.diffChartForcing l y * ψ y
             ∂(volume : Measure EuclN)) =
           (∑ i, ∑ j, A_pair i j) + (∑ i, ∑ j, B_pair i j) - N_C + N_D + N_E := by
-        set f_A : EuclN → ℝ := fun y => ∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E),
+        exact integral_double_sum_add_sub_mul ((volume : Measure EuclN).restrict Ω)
+          (fun i j y =>
             (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l) y)
-              (EuclideanSpace.single j 1) *
-            chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h
-              (m + 1) (Fin.cons i D_m.directions) y * ψ y with hf_A_def
-        set f_B : EuclN → ℝ := fun y => ∑ i : Fin (Module.finrank ℝ E),
-          ∑ j : Fin (Module.finrank ℝ E),
+                (EuclideanSpace.single j 1) *
+              chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h
+                (m + 1) (Fin.cons i D_m.directions) y)
+          (fun i j y =>
             weightedInvGramDerivOnEuclid (I := I) g α i j l y *
-            chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h
-              (m + 2) (Fin.cons i (Fin.snoc D_m.directions j)) y * ψ y with hf_B_def
-        set f_C : EuclN → ℝ := fun y =>
-          - (densityDerivOnEuclid (I := I) g α l y *
-            chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h m
-              D_m.directions y * ψ y) with hf_C_def
-        set f_D : EuclN → ℝ := fun y =>
-          densityDerivOnEuclid (I := I) g α l y *
-            D_m.diffChartForcing y * ψ y with hf_D_def
-        set f_E : EuclN → ℝ := fun y =>
-          densityOnEuclid (I := I) g α y *
-            chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 l D_m.diffChartForcing Ω y *
-            ψ y with hf_E_def
-        have h_integrand_eq : ∀ y : EuclN,
-            fChartEffectiveStepNumerator (I := I) (M := M) g α u_h m D_m.directions
-              D_m.diffChartForcing l y * ψ y =
-            f_A y + f_B y + f_C y + f_D y + f_E y := by
-          intro y
-          unfold fChartEffectiveStepNumerator
-          simp only [add_mul, sub_mul, Finset.sum_mul]
-          ring
-        rw [setIntegral_congr_fun hΩ_meas (fun y _ => h_integrand_eq y)]
-        have hint_A : Integrable f_A ((volume : Measure EuclN).restrict Ω) :=
-          integrable_finsetSum _ (fun i _ =>
-            integrable_finsetSum _ (fun j _ => h_int_A_pair i j))
-        have hint_B : Integrable f_B ((volume : Measure EuclN).restrict Ω) :=
-          integrable_finsetSum _ (fun i _ =>
-            integrable_finsetSum _ (fun j _ => h_int_B_pair i j))
-        have hint_C : Integrable f_C ((volume : Measure EuclN).restrict Ω) :=
-          h_int_C.neg
-        have hint_D : Integrable f_D ((volume : Measure EuclN).restrict Ω) :=
-          h_int_D
-        have hint_E : Integrable f_E ((volume : Measure EuclN).restrict Ω) :=
-          h_int_E
-        have h_sum_AB : Integrable (fun y => f_A y + f_B y)
-            ((volume : Measure EuclN).restrict Ω) := hint_A.add hint_B
-        have h_sum_ABC : Integrable (fun y => f_A y + f_B y + f_C y)
-            ((volume : Measure EuclN).restrict Ω) := h_sum_AB.add hint_C
-        have h_sum_ABCD : Integrable (fun y => f_A y + f_B y + f_C y + f_D y)
-            ((volume : Measure EuclN).restrict Ω) := h_sum_ABC.add hint_D
-        rw [MeasureTheory.integral_add h_sum_ABCD hint_E]
-        rw [MeasureTheory.integral_add h_sum_ABC hint_D]
-        rw [MeasureTheory.integral_add h_sum_AB hint_C]
-        rw [MeasureTheory.integral_add hint_A hint_B]
-        have h_int_f_A : (∫ y in Ω, f_A y ∂(volume : Measure EuclN)) =
-            ∑ i, ∑ j, A_pair i j := by
-          change (∫ y in Ω,
-              ∑ i : Fin (Module.finrank ℝ E),
-                ∑ j : Fin (Module.finrank ℝ E),
-                  (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α i j l) y)
-                    (EuclideanSpace.single j 1) *
-                  chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h
-                    (m + 1) (Fin.cons i D_m.directions) y * ψ y
-              ∂(volume : Measure EuclN)) = _
-          rw [integral_finsetSum _ (fun i _ =>
-            (integrable_finsetSum _ (fun j _ => h_int_A_pair i j)))]
-          refine Finset.sum_congr rfl ?_; intro i _
-          rw [integral_finsetSum _ (fun j _ => h_int_A_pair i j)]
-        have h_int_f_B : (∫ y in Ω, f_B y ∂(volume : Measure EuclN)) =
-            ∑ i, ∑ j, B_pair i j := by
-          change (∫ y in Ω,
-              ∑ i : Fin (Module.finrank ℝ E),
-                ∑ j : Fin (Module.finrank ℝ E),
-                  weightedInvGramDerivOnEuclid (I := I) g α i j l y *
-                  chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h
-                    (m + 2) (Fin.cons i (Fin.snoc D_m.directions j)) y * ψ y
-              ∂(volume : Measure EuclN)) = _
-          rw [integral_finsetSum _ (fun i _ =>
-            (integrable_finsetSum _ (fun j _ => h_int_B_pair i j)))]
-          refine Finset.sum_congr rfl ?_; intro i _
-          rw [integral_finsetSum _ (fun j _ => h_int_B_pair i j)]
-        have h_int_f_C : (∫ y in Ω, f_C y ∂(volume : Measure EuclN)) = -N_C := by
-          change (∫ y in Ω,
-              - (densityDerivOnEuclid (I := I) g α l y *
-                chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h m
-                  D_m.directions y * ψ y)
-              ∂(volume : Measure EuclN)) = _
-          rw [MeasureTheory.integral_neg]
-        have h_int_f_D : (∫ y in Ω, f_D y ∂(volume : Measure EuclN)) = N_D := rfl
-        have h_int_f_E : (∫ y in Ω, f_E y ∂(volume : Measure EuclN)) = N_E := rfl
-        rw [h_int_f_A, h_int_f_B, h_int_f_C, h_int_f_D, h_int_f_E]
-        ring
+              chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h
+                (m + 2) (Fin.cons i (Fin.snoc D_m.directions j)) y)
+          (fun y => densityDerivOnEuclid (I := I) g α l y *
+            chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h m D_m.directions y)
+          (fun y => densityDerivOnEuclid (I := I) g α l y * D_m.diffChartForcing y)
+          (fun y => densityOnEuclid (I := I) g α y *
+            chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 l D_m.diffChartForcing Ω y)
+          ψ h_int_A_pair h_int_B_pair h_int_C h_int_D h_int_E
       change LHS_principal_new + N_mass_new = I_step_RHS
       rw [h_LHS_principal_new_eq, h_step_RHS_eq_num, h_numer_decomp]
-      linarith)
+      simpa only [sub_eq_add_neg] using h_combine)
 
 end IteratedVariationalIdentityStep
 end Laplacian

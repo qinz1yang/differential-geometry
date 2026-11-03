@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.ReloweringFlux
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.SmoothSolutions
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.ReloweringFlux
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.SmoothSolutions
+
+@[expose] public section
 
 noncomputable section
 

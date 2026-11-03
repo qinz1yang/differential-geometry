@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PrescribedAnnularRegion
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrescribedAnnularRegion
+
+@[expose] public section
 
 open Set
 

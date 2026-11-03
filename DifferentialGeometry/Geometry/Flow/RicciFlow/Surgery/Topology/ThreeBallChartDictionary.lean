@@ -1,6 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCapInstance
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Analysis.LinearAlgebra.Basis
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCapInstance
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Analysis.LinearAlgebra.Basis
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCapInstance
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,11 +17,11 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+local instance instFactThreeBallChartDictionary : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
-private abbrev ChartE3 := EuclideanSpace ℝ (Fin 3)
+abbrev ChartE3 := EuclideanSpace ℝ (Fin 3)
 
-private abbrev ChartE4 := EuclideanSpace ℝ (Fin 4)
+abbrev ChartE4 := EuclideanSpace ℝ (Fin 4)
 
 def standardNeckCapAmbientRadius : ℝ := Real.sqrt (5 / 3)
 
@@ -77,15 +83,15 @@ theorem standardNeckCapPointAmbient_true_zero :
   funext i
   fin_cases i <;> simp [snocR, Fin.snoc, Fin.last]
 
-private abbrev standardNeckCapInclProjection : (i : Fin 4) → ChartE3 →L[ℝ] ℝ :=
+abbrev standardNeckCapInclProjection : (i : Fin 4) → ChartE3 →L[ℝ] ℝ :=
   fun i => Fin.lastCases 0
     (fun j => PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 3 => ℝ) j) i
 
-private abbrev standardNeckCapFrameProj : Fin 4 → (ChartE3 →L[ℝ] ℝ) :=
+abbrev standardNeckCapFrameProj : Fin 4 → (ChartE3 →L[ℝ] ℝ) :=
   (2 * standardNeckCapAmbientRadius) •
     (standardNeckCapInclProjection : (i : Fin 4) → ChartE3 →L[ℝ] ℝ)
 
-private abbrev standardNeckCapIncl : ChartE3 →L[ℝ] ChartE4 :=
+abbrev standardNeckCapIncl : ChartE3 →L[ℝ] ChartE4 :=
   (PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.pi standardNeckCapInclProjection)
 
@@ -554,8 +560,7 @@ theorem mdifferentiableAt_standardNeckCapFun (side : Bool) :
     MDifferentiableAt (𝓡∂ 3) (𝓡 3) (standardNeckCapFun side) 0 :=
   (contMDiff_standardNeckCapFun side).contMDiffAt.mdifferentiableAt (by norm_num)
 
-open private standardNeckCapSum standardNeckCapSum_eq_inl_of standardNeckCapSum_eq_inr_of
-  from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCapInstance
+open DifferentialGeometry.RicciFlow.Surgery.Topology (standardNeckCapSum standardNeckCapSum_eq_inl_of standardNeckCapSum_eq_inr_of)
 
 abbrev standardNeckBoundaryFalse : standardNeckTubeSystem.Boundary := (PUnit.unit, false)
 

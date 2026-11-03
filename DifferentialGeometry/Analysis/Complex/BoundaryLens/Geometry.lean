@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Topology.Algebra.ConstMulAction
-import Mathlib.Analysis.Normed.Module.Normalize
-import DifferentialGeometry.Analysis.Complex.CircleArc
-import DifferentialGeometry.Analysis.Convex.GaugeRescale.Lipschitz
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import DifferentialGeometry.Analysis.Complex.CircleArc
+public import DifferentialGeometry.Analysis.Convex.GaugeRescale.Lipschitz
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ControlledInwardPush
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ControlledInwardPush
+
+@[expose] public section
 
 open Set Topology
 

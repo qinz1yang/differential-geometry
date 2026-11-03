@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleBalls
-import DifferentialGeometry.Geometry.Coordinates.SphereHeight
-import DifferentialGeometry.Analysis.Real.StereographicHeight
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleBalls
+public import DifferentialGeometry.Geometry.Coordinates.SphereHeight
+public import DifferentialGeometry.Analysis.Real.StereographicHeight
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

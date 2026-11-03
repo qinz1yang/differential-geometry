@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Standard
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereZero
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereZero
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -213,7 +217,7 @@ def sphereCircleShell : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 
 
 theorem sphereCircleShell_apply (q : E2 × ℝ) :
     sphereCircleShell q =
-      cycleBallAmbient false (q.2 • ((Handle.stereoChart northPole).symm q.1 : E3)) :=
+      cycleBallAmbient false (q.2 • ((Handle.stereoChart northPole).symm q.1 : E3)) := by
   rfl
 
 theorem sphereCircleShell_source : sphereCircleShell.source = {q | 0 < q.2} := by
@@ -231,7 +235,7 @@ def sphereCircleChart : PartialDiffeomorph ((𝓡 2).prod (𝓡 1)) (𝓡 3) (E2
 theorem sphereCircleChart_apply (p : E2 × Circle) :
     sphereCircleChart p = cycleBallAmbient false ((sphereCircleEquiv p.1).2 •
       ((Handle.stereoChart northPole).symm ((sphereCircleEquiv p.1).1 • planeOfCircle p.2) :
-        E3)) :=
+        E3)) := by
   rfl
 
 theorem sphereCircleChart_source :
@@ -251,7 +255,7 @@ theorem sphereCircleChart_symm_apply (x : sphereW.Carrier) :
 theorem sphereCircleShell_symm_apply (x : sphereW.Carrier) :
     sphereCircleShell.symm x =
       (Handle.stereoChart northPole (sphereDirection southPole ((cycleBallAmbient false).symm x)),
-        ‖(cycleBallAmbient false).symm x‖) :=
+        ‖(cycleBallAmbient false).symm x‖) := by
   rfl
 
 theorem sphereCircleChart_equiv_symm (ψ r : ℝ) (c : Circle) :

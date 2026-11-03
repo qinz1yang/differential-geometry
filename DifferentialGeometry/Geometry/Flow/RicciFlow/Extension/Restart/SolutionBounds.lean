@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Tail
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Estimate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.Basic
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Shi.Estimate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Restart.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

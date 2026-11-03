@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
-import DifferentialGeometry.Geometry.Exponential.Flat.InvolutionAxis
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
+public import DifferentialGeometry.Geometry.Exponential.Flat.InvolutionAxis
+
+@[expose] public section
 
 set_option autoImplicit false
 

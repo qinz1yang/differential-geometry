@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
-import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 open DifferentialGeometry.Topology

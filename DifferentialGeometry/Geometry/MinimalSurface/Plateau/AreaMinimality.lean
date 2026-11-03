@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.AreaEnergy
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeakJordanDensity
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Reparametrization.AreaEnergy
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.WeakJordanDensity
+
+@[expose] public section
 
 section
 

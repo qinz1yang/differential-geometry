@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelTheorem
-import DifferentialGeometry.Analysis.Calculus.Descent
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelTheorem
+
+@[expose] public section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Local.Injectivity
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.Injectivity
+
+@[expose] public section
 
 open CategoryTheory Limits
 open scoped ContinuousMap

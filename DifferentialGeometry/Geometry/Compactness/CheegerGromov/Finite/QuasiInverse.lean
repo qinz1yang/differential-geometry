@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CheegerGromovLimit
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductCoordinatePullback
-import DifferentialGeometry.Geometry.Metric.Approximation.QuasiInverse
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CheegerGromovLimit
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductCoordinatePullback
+public import DifferentialGeometry.Geometry.Metric.Approximation.QuasiInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 

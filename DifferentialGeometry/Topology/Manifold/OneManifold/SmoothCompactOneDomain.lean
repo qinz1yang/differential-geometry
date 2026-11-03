@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChartAtlas
-import DifferentialGeometry.Topology.Manifold.OneManifold.ImmersedParametrization
-import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalOrCircle
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
+module
+
+public import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChartAtlas
+public import DifferentialGeometry.Topology.Manifold.OneManifold.ImmersedParametrization
+public import DifferentialGeometry.Topology.Manifold.OneManifold.IntervalOrCircle
+
+@[expose] public section
 
 set_option autoImplicit false
 

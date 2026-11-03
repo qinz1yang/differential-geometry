@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.LocalApproximation
-import DifferentialGeometry.Geometry.Fibration.ManifoldBlockDerivative
-import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+module
+
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.LocalApproximation
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegularChartFamily
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRegisterBound
-import DifferentialGeometry.Geometry.Fibration.StageChainCircleFibration
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegularChartFamily
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRegisterBound
+public import DifferentialGeometry.Geometry.Fibration.StageChainCircleFibration
+
+@[expose] public section
 
 set_option autoImplicit false
 

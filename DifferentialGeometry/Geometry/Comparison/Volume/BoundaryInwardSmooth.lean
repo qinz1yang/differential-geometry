@@ -1,18 +1,22 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.SpecificCodomains.Pi
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import Mathlib.Topology.Metrizable.ContinuousMap
-import Mathlib.Topology.Order.IsLocallyClosed
-import Mathlib.Topology.UniformSpace.Ascoli
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartGeodesic
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicRegularity
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardGeodesic
-import DifferentialGeometry.Geometry.Geodesic.Local
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.Metrizable.ContinuousMap
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartGeodesic
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryGeodesicRegularity
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardGeodesic
+public import DifferentialGeometry.Geometry.Geodesic.Local
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Local.Generator
-import DifferentialGeometry.Topology.LocalDegree.Euclidean
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.Generator
+public import DifferentialGeometry.Topology.LocalDegree.Euclidean
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,10 +15,10 @@ section Maps
 variable {E F : Type u} [PseudoMetricSpace E] [TopologicalSpace F] [Zero F]
   {f : E → F} {x : E} {R : ℝ} (hR : IsolatingRadius f x R)
 
-private def isolatingBallMap : C(ball x R, F) :=
+def isolatingBallMap : C(ball x R, F) :=
   ⟨fun y => f y, (hR.continuousOn.mono ball_subset_closedBall).domRestrict⟩
 
-private theorem isolatingBallMap_mapsTo :
+theorem isolatingBallMap_mapsTo :
     MapsTo (isolatingBallMap hR) ({(⟨x,mem_ball_self hR.pos⟩ : ball x R)}ᶜ : Set (ball x R))
       ({0}ᶜ : Set F) := by
   intro y hy

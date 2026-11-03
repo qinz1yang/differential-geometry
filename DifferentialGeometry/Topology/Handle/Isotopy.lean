@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Operator.Banach
-import DifferentialGeometry.Topology.Embedding.AmbientIsotopy
-import DifferentialGeometry.Topology.Handle.Extension
+module
+
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import DifferentialGeometry.Topology.Embedding.AmbientIsotopy
+public import DifferentialGeometry.Topology.Handle.Extension
+
+@[expose] public section
 
 section
 

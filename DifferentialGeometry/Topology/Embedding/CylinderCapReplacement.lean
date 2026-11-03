@@ -1,7 +1,11 @@
-import Mathlib.Topology.Instances.Real.Lemmas
-import DifferentialGeometry.Topology.Embedding.CylinderCap
-import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
-import DifferentialGeometry.Topology.Embedding.Replacement
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import DifferentialGeometry.Topology.Embedding.CylinderCap
+public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Embedding.Replacement
+
+@[expose] public section
 
 open Set Metric TopologicalSpace
 open scoped ContDiff Manifold Topology

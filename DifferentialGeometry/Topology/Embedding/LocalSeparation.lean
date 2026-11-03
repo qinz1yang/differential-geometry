@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Topology.Order.DenselyOrdered
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.SetTheory.Cardinal.Finite
-import DifferentialGeometry.External.TauCeti.Geometry.Manifold.LocallyFlat.Smooth
-import DifferentialGeometry.Topology.Embedding.FiniteDimension
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Topology.Order.DenselyOrdered
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.SetTheory.Cardinal.Finite
+public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.LocallyFlat.Smooth
+public import DifferentialGeometry.Topology.Embedding.FiniteDimension
+
+@[expose] public section
 
 open Set Metric Topology
 open scoped ContDiff Manifold

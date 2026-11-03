@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp
-import DifferentialGeometry.Geometry.Metric.AddCircle
-import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Product
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import DifferentialGeometry.Geometry.Metric.AddCircle
+public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
+
+@[expose] public section
 
 set_option autoImplicit false
 

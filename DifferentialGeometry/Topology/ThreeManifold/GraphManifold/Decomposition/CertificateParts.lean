@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.CornerRounding.RoundedMin
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
+module
+
+public import DifferentialGeometry.Topology.Manifold.CornerRounding.RoundedMin
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
+
+@[expose] public section
 
 noncomputable section
 

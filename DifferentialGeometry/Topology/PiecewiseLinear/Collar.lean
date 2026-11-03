@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryCollar
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedAnnulusRecognition
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryCollar
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedAnnulusRecognition
+
+@[expose] public section
 
 open Set Topology
 

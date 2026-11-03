@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.SmoothLeftEdgeCoordinates
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareOrbitStrip
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SmoothLeftEdgeCoordinates
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareOrbitStrip
+
+@[expose] public section
 
 noncomputable section
 open Set

@@ -1,7 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
-import DifferentialGeometry.Geometry.Connection.LeviCivita.FamilyRegularity
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.FamilyRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalKernel
-import DifferentialGeometry.Geometry.Comparison.MicroGlueVolumeTest
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalKernel
+public import DifferentialGeometry.Geometry.Comparison.MicroGlueVolumeTest
+
+@[expose] public section
 
 set_option autoImplicit false
 

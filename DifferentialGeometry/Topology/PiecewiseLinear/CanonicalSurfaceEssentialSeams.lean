@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceState
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerNullSeamDisks
-import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerSeamGenerators
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalSurfaceState
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerNullSeamDisks
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerSeamGenerators
+
+@[expose] public section
 
 open Set Topology
 

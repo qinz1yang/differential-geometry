@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ModelBoundaryDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.ModelDiskFilling
-import DifferentialGeometry.Topology.PiecewiseLinear.ModelMotionTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.ModelTraceTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellCancellation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ModelBoundaryDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.ModelDiskFilling
+public import DifferentialGeometry.Topology.PiecewiseLinear.ModelMotionTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.ModelTraceTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellCancellation
+
+@[expose] public section
 
 open Set Topology
 

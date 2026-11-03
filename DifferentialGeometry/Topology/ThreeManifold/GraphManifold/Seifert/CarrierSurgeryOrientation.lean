@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Orientation
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
+module
+
+public import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Orientation
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

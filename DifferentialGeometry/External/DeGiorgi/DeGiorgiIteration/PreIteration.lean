@@ -1,7 +1,11 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
 -- Modified 2026-05-16: style-warning cleanup
 -- Modified 2026-08-20: made square and energy-coefficient comparisons explicit
-import DifferentialGeometry.External.DeGiorgi.DeGiorgiIteration.Energy
+module
+
+public import DifferentialGeometry.External.DeGiorgi.DeGiorgiIteration.Energy
+
+@[expose] public section
 
 /-!
 # De Giorgi Iteration: Pre-Iteration

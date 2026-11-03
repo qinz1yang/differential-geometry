@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
+module
+
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Composition
+
+@[expose] public section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 

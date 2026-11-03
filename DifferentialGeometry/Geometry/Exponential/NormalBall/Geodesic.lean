@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Exponential.NormalBall.Metric
-import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
-import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.Metric
+public import DifferentialGeometry.Geometry.Geodesic.Equation.FromIntegralCurve
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.PullbackCross
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -52,7 +56,7 @@ noncomputable def innerDiffeo {p : M}
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private theorem innerSigma {p : M}
+theorem innerSigma {p : M}
     (c : NormalBallChart (I := I) p) :
     SigmaCompactSpace c.inner := by
   let : LocallyCompactSpace c.inner := c.inner.2.locallyCompactSpace
@@ -60,7 +64,7 @@ private theorem innerSigma {p : M}
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private theorem innerImageSigma {p : M}
+theorem innerImageSigma {p : M}
     (c : NormalBallChart (I := I) p) :
     SigmaCompactSpace c.innerImage := by
   let : SigmaCompactSpace c.inner := c.innerSigma

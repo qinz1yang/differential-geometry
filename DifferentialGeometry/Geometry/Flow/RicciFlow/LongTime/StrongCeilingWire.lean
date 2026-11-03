@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainMain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformSupplies
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWire
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryCanonicalSupply
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainMain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformSupplies
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWire
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryCanonicalSupply
+
+@[expose] public section
 
 set_option autoImplicit false
 

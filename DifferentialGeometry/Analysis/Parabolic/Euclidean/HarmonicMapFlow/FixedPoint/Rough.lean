@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.FunctionalAnalysis.Contraction.ClosedBall
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HarmonicMapFlow.RoughMap
+module
+
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.Contraction.ClosedBall
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HarmonicMapFlow.RoughMap
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory

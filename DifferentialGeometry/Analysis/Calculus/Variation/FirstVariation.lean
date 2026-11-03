@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import DifferentialGeometry.Analysis.ODE.Flow.Variation
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import DifferentialGeometry.Analysis.ODE.Flow.Variation
+
+@[expose] public section
 
 noncomputable section
 

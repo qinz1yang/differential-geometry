@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothCylinder
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Manifold.ParametrizationDerivative
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothCylinder
+public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+public import DifferentialGeometry.Topology.Manifold.ParametrizationDerivative
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,19 +23,19 @@ open Horospherical (Horizontal ofCoords horizontal height height_pos)
 
 variable {m : ℕ}
 
-private local instance : MulAction (PO (m + 1) 1) (HUpper (m + 1)) :=
+local instance QuotientCoordinates.instMulActionPOHAddNatOfNatHUpper : MulAction (PO (m + 1) 1) (HUpper (m + 1)) :=
   poMulAction (Nat.le_add_left 1 m)
 
 local notation "I" => 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1)))
 local notation "J" => 𝓘(ℝ, Horizontal m)
 local notation "K" => 𝓘(ℝ, Fin m → ℝ)
 
-private def horosphereCoordinateLift (ξ : BoundaryH (m + 1)) (c : ℝ)
+def horosphereCoordinateLift (ξ : BoundaryH (m + 1)) (c : ℝ)
     (a : PO (m + 1) 1) (x : Horizontal m) : HUpper (m + 1) :=
   a⁻¹ • ofCoords x (Real.exp (Real.log (poConfFactor (Nat.le_add_left 1 m) a ξ) - c))
     (Real.exp_pos _)
 
-private theorem contMDiff_horosphereCoordinateLift (ξ : BoundaryH (m + 1)) (c : ℝ)
+theorem contMDiff_horosphereCoordinateLift (ξ : BoundaryH (m + 1)) (c : ℝ)
     (a : PO (m + 1) 1) : ContMDiff J I ∞ (horosphereCoordinateLift ξ c a) := by
   let h : (TopologicalSpace.Opens.mk (Set.Ioi (0 : ℝ)) isOpen_Ioi) :=
     ⟨Real.exp (Real.log (poConfFactor (Nat.le_add_left 1 m) a ξ) - c), Real.exp_pos _⟩
@@ -39,7 +43,7 @@ private theorem contMDiff_horosphereCoordinateLift (ξ : BoundaryH (m + 1)) (c :
     ((Horospherical.coordsDiffeomorph m).symm.contMDiff.comp
       (contMDiff_id.prodMk (contMDiff_const (c := h))))
 
-private theorem horosphereCoordinateLift_mem (ξ : BoundaryH (m + 1)) (c : ℝ)
+theorem horosphereCoordinateLift_mem (ξ : BoundaryH (m + 1)) (c : ℝ)
     (a : PO (m + 1) 1)
     (ha : (poBoundaryMulAction (Nat.le_add_left 1 m)).smul a ξ = ptInfty)
     (x : Horizontal m) : horosphereCoordinateLift ξ c a x ∈ horosphere ξ c := by
@@ -67,7 +71,7 @@ private theorem injective_mfderiv_horosphereCoordinateLift (ξ : BoundaryH (m + 
 
 variable (P : Subgroup (PO (m + 1) 1))
 
-private local instance : MulAction P (HUpper (m + 1)) :=
+local instance QuotientCoordinates.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper_1 : MulAction P (HUpper (m + 1)) :=
   EquivariantMap.subAction (Nat.le_add_left 1 m) P
 
 local notation "Q" => MulAction.orbitRel.Quotient P (HUpper (m + 1))

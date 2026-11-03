@@ -4,9 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
 
-import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Maximal
-import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.SmoothDependence
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.Maximal
+public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCurve.SmoothDependence
+public import Mathlib.Topology.Connected.Clopen
+
+@[expose] public section
 
 /-!
 # The flow law for maximal integral curves

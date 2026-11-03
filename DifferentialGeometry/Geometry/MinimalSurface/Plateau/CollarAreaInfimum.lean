@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.RestrictionDistance
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConfinedMorreyDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConstrainedInfimum
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConstrainedInfimum
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

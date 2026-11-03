@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeSection
-import DifferentialGeometry.Geometry.Fibration.InnerSections
-import DifferentialGeometry.Geometry.Fibration.InnerSectionsApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.EdgeSection
+module
+
+public import DifferentialGeometry.Geometry.Fibration.InnerSections
+public import DifferentialGeometry.Geometry.Fibration.InnerSectionsApplications
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.EdgeSection
+
+@[expose] public section
 
 set_option autoImplicit false
 

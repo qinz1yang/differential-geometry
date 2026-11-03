@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.CycleLinearEquiv
-import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOne
+module
+
+public import DifferentialGeometry.Topology.Homology.CycleLinearEquiv
+public import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOne
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,7 +14,7 @@ universe u
 
 namespace DifferentialGeometry.Topology
 
-private def zLinearMapOfAddMonoidHom {M N : Type*} [AddCommGroup M] [AddCommGroup N]
+def zLinearMapOfAddMonoidHom {M N : Type*} [AddCommGroup M] [AddCommGroup N]
     [mM : Module ℤ M] [mN : Module ℤ N] (f : M →+ N) : M →ₗ[ℤ] N where
   toFun := f
   map_add' := f.map_add
@@ -23,7 +27,7 @@ def integralSingularCocycleClass (n : ℕ) (X : Type u) [TopologicalSpace X]
     (z : integralSingularCocycles n X) : integralSingularCohomology (n + 1) X :=
   (integralSingularCohomologyCycleLinearEquiv n X).symm (Submodule.Quotient.mk z)
 
-private def integralSingularCocycleClassAddMonoidHom (n : ℕ) (X : Type u) [TopologicalSpace X] :
+def integralSingularCocycleClassAddMonoidHom (n : ℕ) (X : Type u) [TopologicalSpace X] :
     integralSingularCocycles n X →+ integralSingularCohomology (n + 1) X :=
   (((integralSingularCohomologyCycleLinearEquiv n X).symm).toAddEquiv.toAddMonoidHom).comp
     (Submodule.mkQ (LinearMap.range (integralSingularCoboundaryToCycles n X))).toAddMonoidHom
@@ -70,7 +74,7 @@ theorem integralSingularCocycleClass_eq_zero_iff (n : ℕ) (X : Type u) [Topolog
   · rintro ⟨c, rfl⟩
     exact integralSingularCocycleClass_coboundary n X c
 
-private def integralSingularCycleClassAddMonoidHom (n : ℕ) (X : Type u) [TopologicalSpace X] :
+def integralSingularCycleClassAddMonoidHom (n : ℕ) (X : Type u) [TopologicalSpace X] :
     integralSingularCycles n X →+ integralSingularHomology (n + 1) X :=
   (((integralSingularHomologyCycleEquiv n X).symm).toAddMonoidHom).comp
     (Submodule.mkQ (LinearMap.range (integralSingularBoundaryToCycles n X))).toAddMonoidHom
@@ -166,7 +170,7 @@ theorem integralCocycleOfCycleFunctionalOnCycles_zero [PathConnectedSpace X] (a 
   change integralCocycleOfCycleFunctional a (0 : integralSingularCycles 0 X →ₗ[ℤ] ℤ) = 0
   rw [integralCocycleOfCycleFunctional_zero]
 
-private def integralCocycleOfCycleFunctionalOnCyclesAddMonoidHom [PathConnectedSpace X] (a : X) :
+def integralCocycleOfCycleFunctionalOnCyclesAddMonoidHom [PathConnectedSpace X] (a : X) :
     ↥(integralCycleFunctionalSubmodule X) →+ integralSingularCocycles 0 X where
   toFun := integralCocycleOfCycleFunctionalOnCycles a
   map_zero' := integralCocycleOfCycleFunctionalOnCycles_zero a
@@ -206,13 +210,13 @@ theorem integralCycleFunctionalOfHomology_zero :
     (integralSingularCycleClassLinearMap 0 X) = 0
   rw [LinearMap.zero_comp]
 
-private def integralCycleFunctionalOfHomologyAddMonoidHom :
+def integralCycleFunctionalOfHomologyAddMonoidHom :
     (integralSingularHomology 1 X →ₗ[ℤ] ℤ) →+ ↥(integralCycleFunctionalSubmodule X) where
   toFun := integralCycleFunctionalOfHomology
   map_zero' := integralCycleFunctionalOfHomology_zero
   map_add' := integralCycleFunctionalOfHomology_add
 
-private def integralCohomologyOneEvaluationAddMonoidHom [PathConnectedSpace X] :
+def integralCohomologyOneEvaluationAddMonoidHom [PathConnectedSpace X] :
     (integralSingularHomology 1 X →ₗ[ℤ] ℤ) →+ integralSingularCohomology 1 X :=
   (integralSingularCocycleClassAddMonoidHom 0 X).comp
     ((integralCocycleOfCycleFunctionalOnCyclesAddMonoidHom

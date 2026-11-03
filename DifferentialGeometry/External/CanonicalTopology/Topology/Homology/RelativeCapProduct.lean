@@ -1,7 +1,24 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CapProduct
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainCokernelElements
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
-import Mathlib.LinearAlgebra.Isomorphisms
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CapProduct
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ChainCokernelElements
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps
+public import Mathlib.LinearAlgebra.Isomorphisms
+import all DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CapProduct
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Basic.UnivLE
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+
+@[expose] public section
+
 
 section
 noncomputable section
@@ -14,11 +31,11 @@ namespace DifferentialGeometry.Topology
 
 variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
 
-private local instance quotientIntegerModule (M : Type*) [AddCommGroup M]
+local instance RelativeCapProduct.quotientIntegerModule (M : Type*) [AddCommGroup M]
     [Module ℤ M] (S : Submodule ℤ M) : Module ℤ (M ⧸ S) :=
   Submodule.Quotient.module S
 
-private theorem integralRelativeCapProduct_ker (A : Set X) (k m : ℕ)
+theorem integralRelativeCapProduct_ker (A : Set X) (k m : ℕ)
     (φ : integralSingularCochain k X) :
     LinearMap.ker ((integralRelativeChainSequence A).g.f (k + m)).hom ≤
       LinearMap.ker (((integralRelativeChainSequence A).g.f m).hom.comp
@@ -41,7 +58,7 @@ private theorem integralRelativeCapProduct_ker (A : Set X) (k m : ℕ)
   exact (chainCokernelπ_eq_zero_iff
     (integralSingularChainMap (singularSubspaceInclusion A)) m _).2 ⟨_, rfl⟩
 
-private def integralRelativeCapProductLinear (A : Set X) (k m : ℕ)
+def integralRelativeCapProductLinear (A : Set X) (k m : ℕ)
     (φ : integralSingularCochain k X) :
     (integralRelativeChains A).X (k + m) →ₗ[ℤ] (integralRelativeChains A).X m :=
   (LinearMap.ker ((integralRelativeChainSequence A).g.f (k + m)).hom).liftQ

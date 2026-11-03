@@ -1,6 +1,10 @@
-import Mathlib.Data.Fin.VecNotation
-import DifferentialGeometry.Topology.Homology.ContractibleCoverOneEvaluation
-import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
+module
+
+public import Mathlib.Data.Fin.VecNotation
+public import DifferentialGeometry.Topology.Homology.ContractibleCoverOneEvaluation
+public import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
+
+@[expose] public section
 
 noncomputable section
 

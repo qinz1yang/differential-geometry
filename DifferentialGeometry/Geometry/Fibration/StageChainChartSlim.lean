@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainChartTools
-import DifferentialGeometry.Geometry.Fibration.StageChainPatches
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainChartTools
+public import DifferentialGeometry.Geometry.Fibration.StageChainPatches
+public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+
+@[expose] public section
 
 set_option autoImplicit false
 

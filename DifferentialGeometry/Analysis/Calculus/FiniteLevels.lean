@@ -1,9 +1,13 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Finset.Sort
-import Mathlib.Order.Fin.Basic
-import Mathlib.Order.Interval.Set.Basic
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Analysis.ParameterSelection.Acyclic
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Order.Fin.Basic
+public import Mathlib.Order.Interval.Set.Basic
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.ParameterSelection.Acyclic
+
+@[expose] public section
 
 open Set
 

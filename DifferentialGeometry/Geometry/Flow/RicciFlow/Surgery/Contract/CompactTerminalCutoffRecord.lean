@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CompactTerminalHistory
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.CompactTerminalHistory
+
+@[expose] public section
 
 noncomputable section
 open Set
@@ -8,7 +11,7 @@ open scoped ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
+local instance CompactTerminalCutoffRecord.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel

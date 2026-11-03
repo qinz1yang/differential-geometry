@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Collar.VerticalChart
-import DifferentialGeometry.Topology.Morse.LevelSetInclusion
+module
+
+public import DifferentialGeometry.Topology.Collar.VerticalChart
+public import DifferentialGeometry.Topology.Morse.LevelSetInclusion
+
+@[expose] public section
 
 set_option autoImplicit false
 

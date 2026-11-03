@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Metric
-import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpTimeJets
+module
+
+public import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpTimeJets
+public import DifferentialGeometry.Geometry.Metric.Construction.BumpExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -15,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance bumpMetricC1 : IsManifold I 1 M :=
+local instance BumpTimeJets.bumpMetricC1 : IsManifold I 1 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 theorem exists_bump_metric_time_jets_of_tower

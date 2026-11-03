@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionIntertwiner
-import DifferentialGeometry.Analysis.InnerProductSpace.RealSpectralProjectionRegularity
+module
+
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectionIntertwiner
+public import DifferentialGeometry.Analysis.InnerProductSpace.RealSpectralProjectionRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

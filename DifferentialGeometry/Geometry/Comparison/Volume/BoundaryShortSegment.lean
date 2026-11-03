@@ -1,7 +1,10 @@
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
+module
+
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
+
+@[expose] public section
 
 set_option autoImplicit false
 

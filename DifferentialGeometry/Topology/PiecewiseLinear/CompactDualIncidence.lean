@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellIncidence
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactVocabulary
-import DifferentialGeometry.Topology.PiecewiseLinear.DualCutCells.GraphDualCellDecomposition
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellIncidence
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactVocabulary
+
+@[expose] public section
 
 open Set Topology
 

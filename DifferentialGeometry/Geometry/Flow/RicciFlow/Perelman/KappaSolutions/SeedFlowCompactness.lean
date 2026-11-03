@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SeedNormalizedSequence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.Foundations.NoncollapseInjectivity
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SeedNormalizedSequence
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -28,7 +30,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 private local instance seedInjMeasurableE : MeasurableSpace E := borel E
 private local instance seedInjBorelE : BorelSpace E := ⟨rfl⟩
 
-private theorem seed_control_radius (C : ℝ) (hC : 0 < C) :
+theorem seed_control_radius (C : ℝ) (hC : 0 < C) :
     0 < 1 / (4 * (C + 1)) ∧ 1 / (4 * (C + 1)) ≤ 1 ∧
       (1 / (4 * (C + 1))) ^ 4 * (3 * C ^ 2) ≤ 1 := by
   let rho : ℝ := 1 / (4 * (C + 1))
@@ -100,7 +102,7 @@ variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem seed_terminal_hasInjRadiusAt (hK : KLim kappa F)
+theorem seed_terminal_hasInjRadiusAt (hK : KLim kappa F)
     (hdim : Module.finrank ℝ E = 3) (C : ℝ) (hC : 0 < C)
     (hunit : ∀ z : F.M,
       riemannianEDistOf (I := I) (F.S.base.metric 0) F.basepoint z <

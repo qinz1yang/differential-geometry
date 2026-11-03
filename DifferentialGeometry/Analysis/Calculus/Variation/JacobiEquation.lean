@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
+
+@[expose] public section
 
 set_option autoImplicit false
 

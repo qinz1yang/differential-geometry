@@ -1,5 +1,9 @@
-import Mathlib.Order.Filter.AtTopBot.Basic
-import DifferentialGeometry.Geometry.Neck.SpatialNeckCoreCurves
+module
+
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckCoreCurves
+
+@[expose] public section
 
 section
 set_option autoImplicit false
@@ -33,7 +37,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
-private local instance coreSizeC1 : IsManifold I 1 N :=
+local instance coreSizeC1 : IsManifold I 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem SpatialNeckWitness.core_dist_le

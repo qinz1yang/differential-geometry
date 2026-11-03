@@ -1,9 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.FirstOrder.DirichletPairing
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Product.Scalar
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.FrameInvariance
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSCovariantDerivativeAgreement
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lowering
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.FrameInvariance
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tensor.Lowering
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.FirstOrder.DirichletPairing
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (covariantTensorInnerPointwise lowerAllUpperIndices
   lowerAllUpperIndices_apply modelInnerAt modelInnerAt_apply tensorInnerPointwise)

@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimHarnackCollapseBoundReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimTerminalDerivativeBound
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimHarnackCollapseBoundReduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.KLimTerminalDerivativeBound
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -22,8 +22,8 @@ open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal _root_.Topolog
 
 universe u uE uH
 
-private local instance flatThreeSpaceMeasurable : MeasurableSpace ThreeSpace := borel ThreeSpace
-private local instance flatThreeSpaceBorel : BorelSpace ThreeSpace := ⟨rfl⟩
+local instance flatThreeSpaceMeasurable : MeasurableSpace ThreeSpace := borel ThreeSpace
+local instance flatThreeSpaceBorel : BorelSpace ThreeSpace := ⟨rfl⟩
 
 abbrev euclideanFlatFlow : PointedFlowData.{0, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval where
   M := ThreeSpace

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition
-import DifferentialGeometry.Analysis.Calculus.CompactDerivativeBound
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition
+public import DifferentialGeometry.Analysis.Calculus.CompactDerivativeBound
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

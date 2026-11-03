@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Neck.InsertionInput
+module
+
+public import DifferentialGeometry.Geometry.Neck.InsertionInput
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

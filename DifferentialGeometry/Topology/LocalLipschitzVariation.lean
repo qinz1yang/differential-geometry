@@ -1,7 +1,11 @@
-import Mathlib.Topology.EMetricSpace.Lipschitz
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.EMetricSpace.BoundedVariation
-import Mathlib.Topology.UnitInterval
+module
+
+public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.EMetricSpace.BoundedVariation
+public import Mathlib.Topology.UnitInterval
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set

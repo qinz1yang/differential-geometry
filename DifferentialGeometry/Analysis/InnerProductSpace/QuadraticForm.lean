@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.LocallyConvex.WeakSpace
-import Mathlib.Topology.Semicontinuity.Basic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.LocallyConvex.WeakSpace
+public import Mathlib.Topology.Semicontinuity.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

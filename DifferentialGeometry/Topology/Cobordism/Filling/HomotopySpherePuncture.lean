@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Double.Rounded.RoundedDouble
-import DifferentialGeometry.Topology.Manifold.GeneralPosition.ChartDiskComplement
-import DifferentialGeometry.Topology.Morse.RoundedSublevel.RoundedDouble
-import DifferentialGeometry.Topology.Sphere.SphereSimplyConnected
+module
+
+public import DifferentialGeometry.Topology.Double.Rounded.RoundedDouble
+public import DifferentialGeometry.Topology.Manifold.GeneralPosition.ChartDiskComplement
+public import DifferentialGeometry.Topology.Morse.RoundedSublevel.RoundedDouble
+public import DifferentialGeometry.Topology.Cobordism.HomotopySphere
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

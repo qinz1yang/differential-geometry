@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerKept
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerKept
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -26,7 +30,7 @@ local instance restrictedAlongCharts :
       (T.restrictAlongCarrier S K hK hext).Carrier :=
   (T.restrictAlongCarrier S K hK hext).charts
 
-private def contractAlongLastGeometryDiffeomorph (a : Fin Sᶜ.card ⊕ Unit)
+def contractAlongLastGeometryDiffeomorph (a : Fin Sᶜ.card ⊕ Unit)
     (ha : a = Sum.inr ()) :
     (T.restrictAlongCarrier S K hK hext).Carrier ≃ₘ⟮
       (T.restrictAlongCarrier S K hK hext).model, CarrierModel.withBoundary.model⟯

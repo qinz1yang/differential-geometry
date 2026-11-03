@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Continuity
-import DifferentialGeometry.Geometry.Curvature.Naturality.MetricLocality
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Continuity
+public import DifferentialGeometry.Geometry.Curvature.Naturality.MetricLocality
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +16,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance Closure.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem metricRm04StdAt_eq_of_eqOn_closure
     (g h : SmoothRiemannianMetric I M) (U : Opens M) [SigmaCompactSpace U]

@@ -3,10 +3,14 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
-import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDerivedNeighborhoodDisk
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallStarring
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDerivedNeighborhoodDisk
+
+@[expose] public section
 
 open Set Topology
 

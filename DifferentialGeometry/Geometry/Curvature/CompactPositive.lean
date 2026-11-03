@@ -1,6 +1,10 @@
-import Mathlib.Topology.FiberBundle.Constructions
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Curvature.PositiveSectional
+module
+
+public import Mathlib.Topology.FiberBundle.Constructions
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -27,7 +31,7 @@ abbrev TangentPairBundle (I : ModelWithCorners ℝ E H) (M : Type*)
     [TopologicalSpace M] [ChartedSpace H M] :=
   TotalSpace (E × E) ((TangentSpace I : M → Type _) ×ᵇ (TangentSpace I : M → Type _))
 
-private def tangentPairMetricPairing
+def tangentPairMetricPairing
     (g : SmoothRiemannianMetric I M) (p : TangentPairBundle I M) : ℝ :=
   g.inner p.proj p.2.1 p.2.2
 

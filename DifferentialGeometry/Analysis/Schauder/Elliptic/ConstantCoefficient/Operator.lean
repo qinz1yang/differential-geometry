@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.FrozenPositiveDefinite
-import DifferentialGeometry.Analysis.Schauder.Holder.Operator
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.FrozenPositiveDefinite
+public import DifferentialGeometry.Analysis.Schauder.Holder.Operator
+
+@[expose] public section
 
 noncomputable section
 

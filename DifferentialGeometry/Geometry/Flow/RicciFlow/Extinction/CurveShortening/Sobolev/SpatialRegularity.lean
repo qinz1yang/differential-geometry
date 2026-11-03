@@ -1,39 +1,28 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleContractionRadius
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleLinearizedLift
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.ShiftedCoefficients
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.AddCircleDerivativeContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicReconstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientBounds
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+module
 
-open private
-  circleFirstJet
-  DifferentialGeometry.Analysis.Parabolic.circleFirstJet from
-DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleContractionRadius
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleLinearizedLift
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.AddCircleDerivativeContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ParabolicReconstruction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientBounds
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleContractionRadius
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleLinearizedLift
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.ShiftedCoefficients
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientBounds
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 
-open private ScalarVectorTimeCoefficients.diffusion ScalarVectorTimeCoefficients.diffusionLipschitz ScalarVectorTimeCoefficients.diffusion_lipschitz ScalarVectorTimeCoefficients.radius ScalarVectorTimeCoefficients.radius_pos ScalarVectorTimeCoefficients.reaction ScalarVectorTimeCoefficients.reactionLipschitz ScalarVectorTimeCoefficients.reaction_lipschitz from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
+@[expose] public section
 
-open private coordinateMultiplication CircleHsPi circleHsPiInclusion extendClosedBall extendClosedBall_apply circleHsPiCongr circleHsPiCongr_apply from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-open private
-  firstJetCoordinates
-  ambientCoordinateCc
-  ambientSobolev
-  scalarH1ToContinuous_ambientSobolev
-  scalarH1PiToContinuous_ambientSobolev
-  ambientFirstJet
-  PrecomposedCircleSolution
-  precomposedCircleSolutionRadius
-  precomposedCircleSolutionWithRadiusLe
-  ScalarVectorTimeCoefficients
-  ambientCoefficients
-  initial_diffusion_coefficients
-  precomposed_circle_solution_exists_with_radius_le
-  ambientCoefficients_eval_of_eq_circleFirstJet from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
-open private ambient_coefficients_h2_norm_le_of_small_state ambient_diffusion_sub_baseline_norm_le from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientBounds
+open DifferentialGeometry.Analysis.Parabolic (circleFirstJet)
+
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients (diffusion diffusionLipschitz diffusion_lipschitz radius radius_pos reaction reactionLipschitz reaction_lipschitz)
+
+open DifferentialGeometry.Analysis.Parabolic (coordinateMultiplication extendClosedBall extendClosedBall_apply circleHsPiCongr circleHsPiCongr_apply)
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening (firstJetCoordinates)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambientCoordinateCc ambientSobolev scalarH1ToContinuous_ambientSobolev scalarH1PiToContinuous_ambientSobolev ambientFirstJet PrecomposedCircleSolution precomposedCircleSolutionRadius precomposedCircleSolutionWithRadiusLe ScalarVectorTimeCoefficients ambientCoefficients initial_diffusion_coefficients precomposed_circle_solution_exists_with_radius_le ambientCoefficients_eval_of_eq_circleFirstJet)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambient_coefficients_h2_norm_le_of_small_state ambient_diffusion_sub_baseline_norm_le)
 
 noncomputable section
 open scoped Manifold ContDiff NNReal ENNReal BigOperators Topology
@@ -239,7 +228,7 @@ private theorem parameterDerivativeH0Pi_normalized_contraction
     exact lt_of_le_of_lt
       (add_le_add le_rfl (mul_le_mul_of_nonneg_left hn (Real.sqrt_nonneg (1 + T)))) hsmall
 
-private abbrev parameterPrincipalHigh
+abbrev parameterPrincipalHigh
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
     (a₂ : timeL2 (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
     ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2) →L[ℝ]
@@ -248,14 +237,14 @@ private abbrev parameterPrincipalHigh
     (tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1) (a₂ t))
 
-private abbrev parameterNormalizeZero
+abbrev parameterNormalizeZero
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
     CircleHsPi g₀ (Fin n) 0 →L[ℝ] CircleHsPi g₀ (Fin n) ((0 : ℕ) : ℝ) :=
   ContinuousLinearMap.piLpMap 2 (fun _ : Fin n =>
     tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : ((0 : ℕ) : ℝ) ≤ (0 : ℝ)))
 
-private abbrev parameterPrincipalLow
+abbrev parameterPrincipalLow
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
     (a₂ : timeL2 (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
     ℝ → CircleHsPi g₀ (Fin n) (((0 : ℕ) : ℝ) + 2) →L[ℝ]
@@ -265,14 +254,14 @@ private abbrev parameterPrincipalLow
       (tensorHsInclusion (g := g₀) (r := 0) (s := 0)
         (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1) (a₂ t)))
 
-private abbrev parameterDriftHigh
+abbrev parameterDriftHigh
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
     (a₂ : timeL2 (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
     ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) →L[ℝ]
       CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ) :=
   fun t => AddCircle.parameterDriftOperatorHsPi (ι := Fin n) g₀ (a₂ t)
 
-private abbrev parameterDriftLow
+abbrev parameterDriftLow
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
     (a₂ : timeL2 (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) T) :
     ℝ → CircleHsPi g₀ (Fin n) (((0 : ℕ) : ℝ) + 1) →L[ℝ]
@@ -280,7 +269,7 @@ private abbrev parameterDriftLow
   fun t => (parameterNormalizeZero (n := n) g₀).comp
     (AddCircle.parameterDriftOperatorH0Pi (ι := Fin n) g₀ (a₂ t))
 
-private abbrev parameterDerivativeLiftOfCoefficients
+abbrev parameterDerivativeLiftOfCoefficients
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ} (hT : 0 < T)
     (F : timeL2 (CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ)) T)
     (f₄ : CircleHsPi g₀ (Fin n) (((2 : ℕ) : ℝ) + 2))
@@ -313,12 +302,12 @@ variable (hsmallh : (C₂h : ℝ) * (1 + T) + Real.sqrt (1 + T) *
 variable (hsmalll : (C₂l : ℝ) * (1 + T) + Real.sqrt (1 + T) *
       (eLpNorm (parameterDriftLow (n := n) g₀ a₂) 2 (timeMeasure T)).toReal < 1)
 
-private abbrev parameterDerivativeLiftWithHighBound :=
+abbrev parameterDerivativeLiftWithHighBound :=
   parameterDerivativeLiftOfCoefficients
     g₀ hT F f₄ a₂ b₂ C₂h C₂l hC₂h hC₂l
       (by change _ + _ * ‖_‖ < (1 : ℝ); erw [Lp.norm_toLp]; exact hsmallh)
 
-private abbrev parameterDerivativeLiftWithBounds :=
+abbrev parameterDerivativeLiftWithBounds :=
   parameterDerivativeLiftWithHighBound (g₀ := g₀) (hT := hT) (F := F) (f₄ := f₄)
     (a₂ := a₂) (b₂ := b₂) (C₂h := C₂h) (C₂l := C₂l) (hC₂h := hC₂h) (hC₂l := hC₂l)
     (hsmallh := hsmallh)
@@ -2381,8 +2370,7 @@ end
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
 
-open private exists_pos_contraction_radius from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleContractionRadius
+open AddCircle (exists_pos_contraction_radius)
 
 noncomputable section
 open MeasureTheory Filter
@@ -2734,10 +2722,10 @@ private theorem ambient_coefficients_h2_norm_le_of_translated_state
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
 
-open private vectorTensorHsNormedSpace from DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.ShiftedCoefficients
+
 
 noncomputable section
-attribute [local instance] vectorTensorHsNormedSpace
+attribute [local instance] DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ShiftedCoefficients.vectorTensorHsNormedSpace
 open scoped Manifold ContDiff NNReal ENNReal BigOperators Topology
 open MeasureTheory Filter Set
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion

@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOrientationRefinement
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardOrientationRefinement
+import all DifferentialGeometry.Topology.ThreeManifold.StandardFactors
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

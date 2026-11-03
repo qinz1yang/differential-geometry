@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedModelCusp
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainOrientedRowsSource
-import DifferentialGeometry.Geometry.Fibration.StageChainDihedralInhabitant
-import DifferentialGeometry.Geometry.Fibration.ZeroDomainDecomposition
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Collapse.ClosedModelCusp
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainOrientedRowsSource
+public import DifferentialGeometry.Geometry.Fibration.StageChainDihedralInhabitant
+public import DifferentialGeometry.Geometry.Fibration.ZeroDomainDecomposition
+
+@[expose] public section
 
 noncomputable section
 
@@ -67,12 +69,15 @@ theorem exists_zeroExitData_dihedralTiny (Kj : ℕ) :
           (C.toChain.E z (.inr (.inr (.inr (.inl k))))).snd - 2 / 5) := by
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, -, -, -, -, -⟩ :=
     exists_gaf02ChainEJA_row_dihedralTiny Kj (cadj := 1 / 100000) (by norm_num)
-  have hk : dihedralTinyBase ∈
+  obtain ⟨k, hk, -⟩ := Set.mem_iUnion₂.mp
+    ((dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero.covers_stratum
+      (dihedralTiny_mem_stratum_zero (dihedralTinyRowBeta_le h) dihedralTinyBase))
+  have hk : k ∈
       (dihedralTinyBetaFamily β₂ γc Lmax σs ζ h).zero.finite_centres.toFinset :=
-    (Set.Finite.mem_toFinset _).mpr rfl
+    (Set.Finite.mem_toFinset _).mpr hk
   obtain ⟨-, F, N, -, -, -, -, -, hle, -, -, -, -, hFeq⟩ :=
     C.toStageChainWithPlanes.exists_zero_domain_definers (by norm_num : (0 : ℝ) < 1 / 2)
-  exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, ⟨⟨dihedralTinyBase, hk⟩⟩, F, N,
+  exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, ⟨⟨k, hk⟩⟩, F, N,
     hle, hFeq⟩
 
 end DifferentialGeometry.Geometry.Collapse

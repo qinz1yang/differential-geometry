@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Pointwise
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Radius
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Pointwise
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Radius
+
+@[expose] public section
 
 set_option autoImplicit false
 

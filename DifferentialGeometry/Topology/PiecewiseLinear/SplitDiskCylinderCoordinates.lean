@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CenteredDiskSimplexMap
-import DifferentialGeometry.Topology.PiecewiseLinear.RevolvedTorusTower
-import DifferentialGeometry.Topology.PiecewiseLinear.TubeCenteredPrismCoordinates
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CenteredDiskSimplexMap
+public import DifferentialGeometry.Topology.PiecewiseLinear.RevolvedTorusTower
+public import DifferentialGeometry.Topology.PiecewiseLinear.TubeCenteredPrismCoordinates
+
+@[expose] public section
 
 open Set Topology Metric
 

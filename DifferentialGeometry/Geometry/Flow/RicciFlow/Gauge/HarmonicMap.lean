@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Gauge.InverseFamily
-import DifferentialGeometry.Geometry.Metric.DeTurck.HarmonicMapTension
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Gauge.InverseFamily
+public import DifferentialGeometry.Geometry.Metric.DeTurck.HarmonicMapTension
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -3,9 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.Manifold.AmbientSectionExtension
-import DifferentialGeometry.Topology.Manifold.CompactBicollar
-import DifferentialGeometry.Topology.Manifold.TransverseFlow
+module
+
+public import DifferentialGeometry.Topology.Manifold.AmbientSectionExtension
+public import DifferentialGeometry.Topology.Manifold.CompactBicollar
+public import DifferentialGeometry.Topology.Manifold.TransverseFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 

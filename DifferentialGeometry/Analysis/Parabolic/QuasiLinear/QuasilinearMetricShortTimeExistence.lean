@@ -1,6 +1,11 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Basic
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.PrincipalSymbol
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.DuhamelMap
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.PrincipalSymbol
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.DuhamelMap
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

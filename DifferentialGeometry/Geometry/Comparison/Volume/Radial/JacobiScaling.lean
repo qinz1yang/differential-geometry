@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gronwall
-import DifferentialGeometry.Geometry.Comparison.Volume.Radial.JacobiBounds
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gronwall
+public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.JacobiBounds
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapPatches
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapPatches
+
+@[expose] public section
 
 set_option autoImplicit false
 

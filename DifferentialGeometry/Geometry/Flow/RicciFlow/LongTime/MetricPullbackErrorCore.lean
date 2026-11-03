@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HStep
-import DifferentialGeometry.Analysis.Calculus.LandauUniform
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HStep
+public import DifferentialGeometry.Analysis.Calculus.LandauUniform
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactComplexMultiplication
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactTriangularGerm
-import DifferentialGeometry.Analysis.LinearAlgebra.PositivePlanarLinearMap
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactComplexMultiplication
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactTriangularGerm
+public import DifferentialGeometry.Analysis.LinearAlgebra.PositivePlanarLinearMap
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Filter Topology

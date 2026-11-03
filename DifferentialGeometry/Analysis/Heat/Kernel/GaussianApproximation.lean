@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.PeakFunction
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
+module
+
+public import Mathlib.MeasureTheory.Integral.PeakFunction
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
+
+@[expose] public section
 
 set_option autoImplicit false
 

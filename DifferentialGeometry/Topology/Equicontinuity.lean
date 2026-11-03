@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.UniformConvergence
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.Topology.MetricSpace.UniformConvergence
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+@[expose] public section
 
 open Set Filter Topology
 open scoped NNReal

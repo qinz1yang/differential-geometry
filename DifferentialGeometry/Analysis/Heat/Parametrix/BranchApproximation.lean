@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.ExponentialAsymptotics
-import DifferentialGeometry.Analysis.Heat.Parametrix.Approximation
-import DifferentialGeometry.Analysis.Heat.Parametrix.BranchCutoff
-import DifferentialGeometry.Analysis.Heat.Parametrix.CoordinateCompatibility
-import DifferentialGeometry.Geometry.Exponential.BranchEnergyBounds
-import DifferentialGeometry.Analysis.Asymptotics.GaussianLaplace
+module
+
+public import DifferentialGeometry.Analysis.Heat.Parametrix.Approximation
+public import DifferentialGeometry.Analysis.Heat.Parametrix.BranchCutoff
+public import DifferentialGeometry.Analysis.Heat.Parametrix.CoordinateCompatibility
+public import DifferentialGeometry.Geometry.Exponential.BranchEnergyBounds
+public import DifferentialGeometry.Analysis.Asymptotics.GaussianLaplace
+
+@[expose] public section
 
 noncomputable section
 

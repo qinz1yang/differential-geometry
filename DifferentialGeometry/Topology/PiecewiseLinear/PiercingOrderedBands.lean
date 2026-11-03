@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.OrderedAnnularBandsTransport
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingCircleOrder
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedAnnularBandsTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingCircleOrder
+
+@[expose] public section
 
 open Set
 

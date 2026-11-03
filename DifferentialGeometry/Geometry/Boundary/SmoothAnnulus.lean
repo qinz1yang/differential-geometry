@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+module
+
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+
+@[expose] public section
 
 set_option autoImplicit false
 

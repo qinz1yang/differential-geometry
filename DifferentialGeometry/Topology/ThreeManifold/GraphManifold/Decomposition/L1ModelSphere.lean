@@ -1,6 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelRadial
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelRadial
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
+public import DifferentialGeometry.Analysis.Complex.LocalPower
+
+@[expose] public section
 
 set_option autoImplicit false
 

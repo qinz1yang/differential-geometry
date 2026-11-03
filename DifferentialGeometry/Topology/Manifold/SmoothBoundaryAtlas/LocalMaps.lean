@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
+
+@[expose] public section
 
 noncomputable section
 

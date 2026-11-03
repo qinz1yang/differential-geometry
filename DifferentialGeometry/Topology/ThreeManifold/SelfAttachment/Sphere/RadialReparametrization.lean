@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorphStraightening
-import DifferentialGeometry.Topology.Manifold.IntervalDiffeomorphism
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalDiffeomorphStraightening
+public import DifferentialGeometry.Topology.Manifold.IntervalDiffeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

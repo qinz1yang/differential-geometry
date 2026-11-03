@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Handle.Attachment.Basic
-import DifferentialGeometry.Topology.Handle.Manifold
-import DifferentialGeometry.Topology.Attachment.Gluing
+module
+
+public import DifferentialGeometry.Topology.Handle.Manifold
+public import DifferentialGeometry.Topology.Attachment.Gluing
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Handle
 

@@ -1,10 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.MetricPerturbation
-import DifferentialGeometry.Analysis.Sobolev.BoundedFactorProductGrid
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.LoweredCoefficient
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.InputSlotSymmetrization
-import DifferentialGeometry.Analysis.Calculus.FiniteSumBounds
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.Pairing
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.MetricPerturbation
+public import DifferentialGeometry.Analysis.Sobolev.BoundedFactorProductGrid
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.InputSlotSymmetrization
+public import DifferentialGeometry.Analysis.Calculus.FiniteSumBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.Pairing
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq riemannianFiberNormSq_add_le riemannianFiberNormSq_eq_tensorInnerPointwise
@@ -100,7 +102,7 @@ theorem orthoFrame_expansion_at_center (x : M) (u : TangentSpace I x) :
       g₀.inner x u (smoothOrthoFrame (I := I) g₀ x i x) •
         smoothOrthoFrame (I := I) g₀ x i x := by
   classical
-  obtain ⟨bse, hbse⟩ := exists_basis_eq_smoothOrthoFrame (I := I) (M := M) g₀ x
+  obtain ⟨bse, hbse⟩ := DifferentialGeometry.Geometry.Connection.exists_basis_eq_smoothOrthoFrame (I := I) (M := M) g₀ x
   have horth : ∀ a b : Fin (Module.finrank ℝ E),
       g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x)
         (smoothOrthoFrame (I := I) g₀ x b x) = if a = b then 1 else 0 :=

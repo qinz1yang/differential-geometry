@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChartParallelTransportOpNorm.UniformChartBounds
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.GramTwist
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.NablaTensor.NablaTensorFormula
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.GramTwist
+public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.NablaTensor.NablaTensorFormula
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.Sobolev.Tensor
 

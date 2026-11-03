@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Gradient.SignedDifference
-import DifferentialGeometry.Geometry.Neck.Chart
+module
+
+public import DifferentialGeometry.Geometry.Gradient.SignedDifference
+public import DifferentialGeometry.Geometry.Neck.Chart
+
+@[expose] public section
 
 noncomputable section
 open Set DifferentialGeometry

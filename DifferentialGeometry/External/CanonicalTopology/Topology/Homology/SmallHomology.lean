@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallCycles
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyCriterion
-import Mathlib.Algebra.Homology.QuasiIso
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SmallCycles
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyCriterion
+public import Mathlib.Algebra.Homology.QuasiIso
+
+@[expose] public section
 
 /-! # The original small-chain inclusion induces the actual homology isomorphism -/
 

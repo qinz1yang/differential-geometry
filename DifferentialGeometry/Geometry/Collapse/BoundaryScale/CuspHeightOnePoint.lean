@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CurvatureBuffers
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspMetricEquivalence
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductLowerLength
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPremises
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CurvatureBuffers
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspProductLowerLength
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPremises
+
+@[expose] public section
 
 set_option autoImplicit false
 

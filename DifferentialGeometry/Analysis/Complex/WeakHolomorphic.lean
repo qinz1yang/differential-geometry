@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Complex.Conformal
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.Harmonic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.ChainRule
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
+module
+
+public import Mathlib.Analysis.Complex.Conformal
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.Harmonic
+public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.WeakDerivative
+
+@[expose] public section
 
 section
 

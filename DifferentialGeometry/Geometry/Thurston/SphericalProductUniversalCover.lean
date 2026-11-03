@@ -1,7 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
-import DifferentialGeometry.Geometry.Thurston.SphericalProductDevelopingMap
-import DifferentialGeometry.Geometry.Thurston.SphericalProductOrientation
-import DifferentialGeometry.Geometry.Thurston.Atlas
+module
+
+public import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductDevelopingMap
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductOrientation
+public import DifferentialGeometry.Topology.Attachment.CappingComponents
+public import DifferentialGeometry.Topology.Covering.CylindricalModel
+public import DifferentialGeometry.Topology.Covering.SmoothLift
+public import DifferentialGeometry.Topology.LoopSpace.FamilySphere
+import all DifferentialGeometry.Topology.Attachment.CappingComponents
+
+@[expose] public section
 
 set_option autoImplicit false
 

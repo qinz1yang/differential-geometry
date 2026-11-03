@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Ehresmann.BallTrivialization
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.Maps.Proper.Basic
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.BallTrivialization
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.Maps.Proper.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

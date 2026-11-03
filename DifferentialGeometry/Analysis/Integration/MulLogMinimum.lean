@@ -1,9 +1,12 @@
-import Mathlib.Analysis.Convex.Integral
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Analysis.Integration.Entropy.MulLogMinimum
+module
+
+public import Mathlib.Analysis.Convex.Integral
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Analysis.Integration.Entropy.MulLogMinimum
+
+@[expose] public section
 
 set_option autoImplicit false
 

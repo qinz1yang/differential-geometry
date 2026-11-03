@@ -1,9 +1,40 @@
-import Mathlib.Analysis.Calculus.Deriv.Support
-import Mathlib.Topology.Algebra.Support
-import DifferentialGeometry.Analysis.Integration.Measure.Chart.Integrability
-import DifferentialGeometry.Analysis.Integration.Measure.ChartIntegral
-import DifferentialGeometry.Geometry.Operator.Gradient.ChartFamilyIdentification
-import DifferentialGeometry.Analysis.Calculus.DifferentialOperator.Support
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Support
+public import Mathlib.Topology.Algebra.Support
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Integrability
+public import DifferentialGeometry.Analysis.Integration.Measure.ChartIntegral
+public import DifferentialGeometry.Geometry.Operator.Gradient.ChartFamilyIdentification
+public import DifferentialGeometry.Analysis.Calculus.DifferentialOperator.Support
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+import all Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.NhdsWithin
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 noncomputable section
 
@@ -101,10 +132,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
   {μ : Measure ℝ} [Measure.IsAddHaarMeasure μ]
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
+local instance instMeasurableSpaceChartResidualTransport : MeasurableSpace E := borel E
+local instance instBorelSpaceChartResidualTransport : BorelSpace E := ⟨rfl⟩
+local instance instMeasurableSpaceChartResidualTransport2 : MeasurableSpace M := borel M
+local instance instBorelSpaceChartResidualTransport2 : BorelSpace M := ⟨rfl⟩
 
 theorem ae_integrable_and_integral_time_gradient_residual_eq_chartDensity
     (g : ℝ → SmoothRiemannianMetric I M) (α : M)
@@ -222,10 +253,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
+local instance instMeasurableSpaceChartResidualTransport3 : MeasurableSpace E := borel E
+local instance instBorelSpaceChartResidualTransport3 : BorelSpace E := ⟨rfl⟩
+local instance instMeasurableSpaceChartResidualTransport4 : MeasurableSpace M := borel M
+local instance instBorelSpaceChartResidualTransport4 : BorelSpace M := ⟨rfl⟩
 
 theorem integral_chart_time_gradient_residual_eq_of_extension
     (g : ℝ → SmoothRiemannianMetric I M) (α : M) (u f Ψ : ℝ × M → ℝ)

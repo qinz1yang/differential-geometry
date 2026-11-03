@@ -1,9 +1,13 @@
-import Mathlib.Order.Filter.AtTopBot.Tendsto
-import Mathlib.Order.Filter.AtTopBot.Archimedean
-import Mathlib.Order.MinMax
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Order.Filter.AtTopBot.Tendsto
+public import Mathlib.Order.Filter.AtTopBot.Archimedean
+public import Mathlib.Order.MinMax
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 set_option autoImplicit false
 

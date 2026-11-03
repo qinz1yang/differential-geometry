@@ -1,9 +1,12 @@
-import Mathlib.Analysis.Normed.Operator.Banach
-import DifferentialGeometry.Analysis.Calculus.Rescaling
-import DifferentialGeometry.Topology.Attachment.Basic
-import DifferentialGeometry.Topology.Embedding.LinearEquiv
-import DifferentialGeometry.Topology.Embedding.Stability
-import DifferentialGeometry.Topology.Handle.Embedding
+module
+
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import DifferentialGeometry.Analysis.Calculus.Rescaling
+public import DifferentialGeometry.Topology.Attachment.Basic
+public import DifferentialGeometry.Topology.Embedding.Stability
+public import DifferentialGeometry.Topology.Handle.Embedding
+
+@[expose] public section
 
 open scoped ContDiff Manifold Topology
 

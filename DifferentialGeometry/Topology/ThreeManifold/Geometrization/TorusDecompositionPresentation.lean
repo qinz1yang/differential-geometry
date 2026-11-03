@@ -1,6 +1,52 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
+public import DifferentialGeometry.Topology.Manifold.CollarFamily
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Abs
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -176,7 +222,7 @@ theorem exists_disjoint_shrinkSignedCollar {F : Type*} [NormedAddCommGroup F]
   exact ⟨δ' / 2, hδ, by linarith, fun i j hij =>
     (hpair hij).mono (htarget i) (htarget j)⟩
 
-private def imageOpensDiffeomorph {M N : Type*} [TopologicalSpace M]
+def imageOpensDiffeomorph {M N : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M] [TopologicalSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (e : M ≃ₘ⟮𝓡 3, 𝓡 3⟯ N) (U : TopologicalSpace.Opens M) :
@@ -273,7 +319,7 @@ theorem quotient_oriented' (x : D.carrier.Carrier) :
 
 variable {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
 
-def presentationOfWidth (hdisj : Pairwise fun i j =>
+@[reducible] def presentationOfWidth (hdisj : Pairwise fun i j =>
     Disjoint (shrinkSignedCollar hδ (D.reconstructionAtlas.primeSeam D.reconstruction i)).target
       (shrinkSignedCollar hδ (D.reconstructionAtlas.primeSeam D.reconstruction j)).target) :
     TorusPresentation (NoCuts.carrier M) where
@@ -360,7 +406,9 @@ def decompositionPresentationOfWidth (hdisj : Pairwise fun i j =>
   width := δ
   width_pos := hδ
   width_le_one := hδ1
-  seam_eq _ _ _ := rfl
+  seam_eq j p _ := by
+    rw [shrinkSignedCollar_apply]
+    rfl
   matching_eq _ := rfl
   cutMap_eq _ := rfl
 

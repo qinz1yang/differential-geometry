@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import Mathlib.Topology.Algebra.Group.Basic
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import Mathlib.Topology.Algebra.Group.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

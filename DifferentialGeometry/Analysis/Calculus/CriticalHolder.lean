@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Topology.MetricSpace.Holder
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Topology.MetricSpace.Holder
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric Filter

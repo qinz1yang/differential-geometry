@@ -1,9 +1,14 @@
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartMetric
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartMetric
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.GramChristoffel
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

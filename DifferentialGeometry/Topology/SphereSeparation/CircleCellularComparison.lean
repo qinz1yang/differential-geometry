@@ -1,12 +1,64 @@
-import Mathlib.Algebra.Homology.DerivedCategory.KProjective
-import Mathlib.Algebra.Homology.HomotopyCofiber
-import Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated
-import Mathlib.Algebra.Category.ModuleCat.Projective
-import Mathlib.Algebra.Category.ModuleCat.Products
-import DifferentialGeometry.Topology.SphereSeparation.CircleComparison
-import DifferentialGeometry.Topology.SphereSeparation.SmallChainsPrism
-import DifferentialGeometry.Topology.Homotopy.PuncturedSpace
-import DifferentialGeometry.Topology.Homotopy.PuncturedSphere
+module
+
+public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
+public import Mathlib.Algebra.Homology.HomotopyCofiber
+public import Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import DifferentialGeometry.Topology.SphereSeparation.CircleComparison
+public import DifferentialGeometry.Topology.SphereSeparation.SmallChainsPrism
+public import DifferentialGeometry.Topology.Homotopy.PuncturedSphere
+public import DifferentialGeometry.Topology.Homotopy.PuncturedSpace
+import all DifferentialGeometry.Topology.SphereSeparation.SphereComparison
+import all Mathlib.Algebra.Category.ModuleCat.Projective
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Projective
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Convex.Contractible
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.UnivLE
+import all Mathlib.Data.Finset.BooleanAlgebra
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Int.Order.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -79,7 +131,7 @@ private theorem isClopen_circleZero_positive :
     exact isOpen_lt hcoord continuous_const
   · exact isOpen_lt continuous_const hcoord
 
-private theorem continuous_circleZeroEquivBool :
+theorem continuous_circleZeroEquivBool :
     Continuous circleZeroEquivBool := by
   rw [continuous_bool_rng true]
   convert isClopen_circleZero_positive using 1
@@ -768,7 +820,7 @@ noncomputable def cochainMappingConeHomotopyEquivOfHomotopyEquivs
   exact HomotopyCategory.homotopyEquivOfIso
     (@asIso _ _ _ _ τ.hom₃ hCone)
 
-private noncomputable def isoBiprodOfIsZeroLeft
+noncomputable def isoBiprodOfIsZeroLeft
     {C : Type u} [Category.{v} C] [Preadditive C]
     {X Y : C} [HasBinaryBiproduct X Y] (hX : IsZero X) :
     Y ≅ X ⊞ Y where
@@ -1378,15 +1430,22 @@ noncomputable def twoPointsHomotopyCofiberHomotopyEquivCellularAttaching :
   let eL := DifferentialGeometry.Topology.SphereSeparation.HomotopyEquiv.extend
     singularChainsPUnitPairHomotopyEquivTwoSingleZero
     ComplexShape.embeddingDownNat
-  let eCone := cochainMappingConeHomotopyEquivOfHomotopyEquivs eK eL
-    (Homotopy.ofEq (by
-      dsimp [eK, eL, HomotopyEquiv.extend]
-      rw [← HomologicalComplex.extendMap_comp,
-        ← HomologicalComplex.extendMap_comp]
-      exact congrArg
-        (fun f ↦ HomologicalComplex.extendMap f
-          ComplexShape.embeddingDownNat)
-        twoPointsAttachingMap_cellular_square))
+  let eCone : HomotopyEquiv
+      (CochainComplex.mappingCone
+        (HomologicalComplex.extendMap twoPointsToTwoPointsAttachingMap
+          ComplexShape.embeddingDownNat))
+      (CochainComplex.mappingCone
+        (HomologicalComplex.extendMap circleTwoPointCellularAttachingMap
+          ComplexShape.embeddingDownNat)) := by
+    apply cochainMappingConeHomotopyEquivOfHomotopyEquivs eK eL
+    apply Homotopy.ofEq
+    dsimp [eK, eL, HomotopyEquiv.extend]
+    rw [← HomologicalComplex.extendMap_comp,
+      ← HomologicalComplex.extendMap_comp]
+    exact congrArg
+      (fun f ↦ HomologicalComplex.extendMap f
+        ComplexShape.embeddingDownNat)
+      twoPointsAttachingMap_cellular_square
   let e := DifferentialGeometry.Topology.SphereSeparation.HomotopyEquiv.restrictionDownNat
     eCone
     (extendedHomotopyCofiberIsZeroOne

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ComponentRicciDistance
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ComponentRicciDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

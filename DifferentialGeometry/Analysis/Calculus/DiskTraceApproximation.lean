@@ -1,18 +1,22 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Topology.Order.ProjIcc
-import Mathlib.Topology.Sequences
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Normed.Module.Normalize
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
-import DifferentialGeometry.Analysis.Calculus.LipschitzConvolution
-import DifferentialGeometry.Analysis.Integration.BallBoundary
-import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Topology.EMetricSpace.UniformBoundary
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Topology.Order.ProjIcc
+public import Mathlib.Topology.Sequences
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
+public import DifferentialGeometry.Analysis.Calculus.LipschitzConvolution
+public import DifferentialGeometry.Analysis.Integration.BallBoundary
+public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Topology.EMetricSpace.UniformBoundary
+
+@[expose] public section
 
 noncomputable section
 

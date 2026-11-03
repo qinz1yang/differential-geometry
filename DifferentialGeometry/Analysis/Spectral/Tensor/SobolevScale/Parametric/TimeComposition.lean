@@ -1,6 +1,10 @@
-import Mathlib.Topology.Order.ProjIcc
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ScalarSmulJet
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.LocalComposition
+module
+
+public import Mathlib.Topology.Order.ProjIcc
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ScalarSmulJet
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.LocalComposition
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff NNReal
@@ -12,7 +16,7 @@ open DifferentialGeometry.Integral.L2
 variable {ι : Type*}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
+local instance TimeComposition.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 @[simp] theorem scalarH1ToContinuous_one
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) :

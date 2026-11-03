@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapAtlas
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapOrientations
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapAtlas
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapOrientations
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

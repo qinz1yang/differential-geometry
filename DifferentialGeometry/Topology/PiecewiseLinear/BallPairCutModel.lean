@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BallPairArc
-import DifferentialGeometry.Topology.PiecewiseLinear.BallPairTwoSimplices
-import DifferentialGeometry.Topology.PiecewiseLinear.SegmentSplit
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairArc
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairTwoSimplices
+public import DifferentialGeometry.Topology.PiecewiseLinear.SegmentSplit
+
+@[expose] public section
 
 open Set
 

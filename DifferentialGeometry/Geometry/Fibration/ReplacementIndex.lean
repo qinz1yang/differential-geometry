@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeAffineComparison
-import DifferentialGeometry.Geometry.Fibration.ReplacementEdgeBall
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeAffineComparison
+public import DifferentialGeometry.Geometry.Fibration.ReplacementEdgeBall
+
+@[expose] public section
 
 set_option autoImplicit false
 

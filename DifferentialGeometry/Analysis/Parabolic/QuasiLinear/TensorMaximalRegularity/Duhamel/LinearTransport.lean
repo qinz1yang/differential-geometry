@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.FiniteProduct
-import DifferentialGeometry.Analysis.Parabolic.Semigroup.Transport
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Semigroup.Transport
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Filter Set

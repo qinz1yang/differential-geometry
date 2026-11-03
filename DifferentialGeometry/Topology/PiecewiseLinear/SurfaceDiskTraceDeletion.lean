@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskSeparation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskSeparation
+
+@[expose] public section
 
 open Set
 

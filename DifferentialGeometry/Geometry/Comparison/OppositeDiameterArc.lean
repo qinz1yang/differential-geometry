@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.DiameterSegment
-import DifferentialGeometry.Topology.MetricSpace.OppositeSegment
-import DifferentialGeometry.Topology.MetricSpace.SegmentThroughPoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DiameterSegment
+public import DifferentialGeometry.Topology.MetricSpace.OppositeSegment
+public import DifferentialGeometry.Topology.MetricSpace.SegmentThroughPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

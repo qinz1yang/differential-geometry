@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Calculus.ContDiff.LocallyFiniteJetSum
-import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.ChartPiece
-import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.ChartUnion
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.LocallyFiniteJetSum
+public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.ChartPiece
+public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.ChartUnion
+
+@[expose] public section
 
 set_option autoImplicit false
 

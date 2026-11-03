@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.Energy.Supersolution
-import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Sobolev
-import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
-import DifferentialGeometry.Analysis.Calculus.WeightedEnergy
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Energy.Supersolution
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Sobolev
+public import DifferentialGeometry.Geometry.Operator.Laplacian.LeviCivitaIdentification
+public import DifferentialGeometry.Analysis.Calculus.WeightedEnergy
+
+@[expose] public section
 
 noncomputable section
 

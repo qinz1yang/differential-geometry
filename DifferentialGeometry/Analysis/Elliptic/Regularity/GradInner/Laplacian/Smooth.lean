@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner.PolarisedLp
-import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.VariationalIdentity
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner.PolarisedLp
+
+@[expose] public section
 
 noncomputable section
 

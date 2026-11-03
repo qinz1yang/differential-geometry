@@ -3,27 +3,64 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedBranch
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedCandidate
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedSide
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedBranch
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedCandidate
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedSide
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Int.Order.Basic
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.IntervalCases
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private def bandPos : Set (ℝ × ℝ) := Icc (15 / 16 : ℝ) (17 / 16) ×ˢ Icc (0 : ℝ) 1
+def bandPos : Set (ℝ × ℝ) := Icc (15 / 16 : ℝ) (17 / 16) ×ˢ Icc (0 : ℝ) 1
 
-private def bandNeg : Set (ℝ × ℝ) := Icc (-1 / 16 : ℝ) (1 / 16) ×ˢ Icc (0 : ℝ) 1
+def bandNeg : Set (ℝ × ℝ) := Icc (-1 / 16 : ℝ) (1 / 16) ×ˢ Icc (0 : ℝ) 1
 
-private noncomputable def bandAffinePos : (ℝ × ℝ) →ᵃ[ℝ] (ℝ × ℝ) :=
+noncomputable def bandAffinePos : (ℝ × ℝ) →ᵃ[ℝ] (ℝ × ℝ) :=
   ((8 : ℝ) • (LinearMap.fst ℝ ℝ ℝ).toAffineMap - AffineMap.const ℝ _ (13 / 2)).prod
     (AffineMap.const ℝ _ 1 - (LinearMap.snd ℝ ℝ ℝ).toAffineMap)
 
-private noncomputable def bandAffineNeg : (ℝ × ℝ) →ᵃ[ℝ] (ℝ × ℝ) :=
+noncomputable def bandAffineNeg : (ℝ × ℝ) →ᵃ[ℝ] (ℝ × ℝ) :=
   ((8 : ℝ) • (LinearMap.fst ℝ ℝ ℝ).toAffineMap + AffineMap.const ℝ _ (7 / 2)).prod
     (LinearMap.snd ℝ ℝ ℝ).toAffineMap
 
-private theorem isPLHomeomorphOn_bandAffinePos :
+theorem isPLHomeomorphOn_bandAffinePos :
     IsPLHomeomorphOn (⇑bandAffinePos) bandPos seamRectPos := by
   have hpoly : IsPolyhedron bandPos := (isHPolytope_Icc.prod isHPolytope_Icc).isPolyhedron
   apply isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn hpoly
@@ -46,7 +83,7 @@ private theorem isPLHomeomorphOn_bandAffinePos :
         ⟨by linarith [ht.2], by linarith [ht.1]⟩⟩, ?_⟩
     ext <;> dsimp [bandAffinePos] <;> ring
 
-private theorem isPLHomeomorphOn_bandAffineNeg :
+theorem isPLHomeomorphOn_bandAffineNeg :
     IsPLHomeomorphOn (⇑bandAffineNeg) bandNeg seamRectNeg := by
   have hpoly : IsPolyhedron bandNeg := (isHPolytope_Icc.prod isHPolytope_Icc).isPolyhedron
   apply isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn hpoly
@@ -67,10 +104,10 @@ private theorem isPLHomeomorphOn_bandAffineNeg :
       ⟨⟨by linarith [hs.1], by linarith [hs.2]⟩, ht⟩, ?_⟩
     (ext <;> dsimp [bandAffineNeg]); ring
 
-private noncomputable def sheetPos : (ℝ × ℝ) → (ℝ × ℝ) × ℝ :=
+noncomputable def sheetPos : (ℝ × ℝ) → (ℝ × ℝ) × ℝ :=
   seamSheetPos ∘ ⇑bandAffinePos
 
-private noncomputable def sheetNeg : (ℝ × ℝ) → (ℝ × ℝ) × ℝ :=
+noncomputable def sheetNeg : (ℝ × ℝ) → (ℝ × ℝ) × ℝ :=
   seamSheetNeg ∘ ⇑bandAffineNeg
 
 private theorem sheetPos_apply (p : ℝ × ℝ) :
@@ -176,7 +213,7 @@ private theorem band_subset : bandPos ∪ bandNeg ⊆ twistedSourceRect := by
   rintro p (⟨hs, ht⟩ | ⟨hs, ht⟩) <;>
     exact ⟨⟨by linarith [hs.1], by linarith [hs.2]⟩, ht⟩
 
-private noncomputable def coord (x : EuclideanSpace ℝ (Fin 2)) :
+noncomputable def coord (x : EuclideanSpace ℝ (Fin 2)) :
     Bool × ((ℝ × ℝ) × ℝ) :=
   if (1 / 2 : ℝ) ≤ (seamWitnessPlane.symm x).1 then
     (true, sheetPos (seamWitnessPlane.symm x))
@@ -194,7 +231,7 @@ private theorem coord_neg {x : EuclideanSpace ℝ (Fin 2)}
   have h := mem_image_seamWitnessPlane.mp hx
   exact ite_eq_right (by linarith [h.1.2])
 
-private def faceRect : Set (ℝ × ℝ) :=
+def faceRect : Set (ℝ × ℝ) :=
   (Icc (-1 / 4 : ℝ) (-1 / 16) ×ˢ Icc (0 : ℝ) 1) ∪
     (Icc (1 / 16 : ℝ) (15 / 16) ×ˢ Icc (0 : ℝ) 1) ∪
       (Icc (17 / 16 : ℝ) (5 / 4) ×ˢ Icc (0 : ℝ) 1)

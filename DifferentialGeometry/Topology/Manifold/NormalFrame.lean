@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import DifferentialGeometry.Topology.Manifold.NormalProjectorSmooth
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import DifferentialGeometry.Topology.Manifold.NormalProjectorSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

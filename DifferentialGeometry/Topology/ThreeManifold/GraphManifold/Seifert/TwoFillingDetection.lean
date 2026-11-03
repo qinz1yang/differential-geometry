@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.FundamentalGroup.CirclePowerDegree
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillings
-import DifferentialGeometry.Topology.Homology.CirclePunctureSplitting
-import DifferentialGeometry.Topology.VanKampen.SeamGluing
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCircle
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoFillings
+public import DifferentialGeometry.Topology.Homology.CirclePunctureSplitting
+public import DifferentialGeometry.Topology.VanKampen.SeamGluing
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCircle
+import all DifferentialGeometry.Topology.VanKampen.SeamGluing
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,8 +15,7 @@ open Set Multiplicative
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology ComplexConjugate unitInterval
 
-open private circleHom circleHom_map circleHom_snd from
-  DifferentialGeometry.Topology.VanKampen.SeamGluing
+open DifferentialGeometry.Topology.VanKampen (circleHom circleHom_map circleHom_snd)
 
 universe u
 

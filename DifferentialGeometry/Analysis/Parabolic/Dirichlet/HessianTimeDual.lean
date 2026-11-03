@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTimeRegularity
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianH1
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakSpatialDerivative
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTimeRegularity
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianH1
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakSpatialDerivative
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,7 +28,7 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-private local instance : MeasurableSpace EuStd :=
+local instance HessianTimeDual.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem IsWeakEvolutionSolution.exists_timeH1_weighted_hessian_dual

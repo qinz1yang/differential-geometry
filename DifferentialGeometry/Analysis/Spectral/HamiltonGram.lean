@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.GramFactorization
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.GramFactorization
+
+@[expose] public section
 
 set_option autoImplicit false
 

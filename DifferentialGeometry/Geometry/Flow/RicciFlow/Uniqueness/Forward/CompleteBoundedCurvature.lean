@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Noncompact
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciQuadraticForm
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Restriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Noncompact
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciQuadraticForm
+
+@[expose] public section
 
 set_option autoImplicit false
 

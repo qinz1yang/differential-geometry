@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.Basic
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
+
+@[expose] public section
 
 noncomputable section
 
@@ -54,7 +58,7 @@ private theorem timeH1_deriv_eq_timeOp_add
   rw [hwt, hsum, Pi.add_apply, hAt, hAu, hut]
 
 omit [CompleteSpace X] [CompleteSpace Y] in
-private theorem time_coefficients_bounded
+theorem time_coefficients_bounded
     {A : ℝ → X →L[ℝ] Y} (hA : ContDiffOn ℝ 1 A (Icc (0 : ℝ) T)) :
     AEStronglyMeasurable A (timeMeasure T) ∧
       ∃ C : NNReal, ∀ᵐ t ∂timeMeasure T, ‖A t‖ ≤ (C : ℝ) := by
@@ -69,7 +73,7 @@ private theorem time_coefficients_bounded
   exact (hK t ht).trans (le_max_left _ _)
 
 omit [CompleteSpace X] [CompleteSpace Y] in
-private theorem time_deriv_coefficients_bounded
+theorem time_deriv_coefficients_bounded
     {A : ℝ → X →L[ℝ] Y} (hA : ContDiffOn ℝ 1 A (Icc (0 : ℝ) T)) :
     AEStronglyMeasurable (_root_.deriv A) (timeMeasure T) ∧
       ∃ C : NNReal, ∀ᵐ t ∂timeMeasure T, ‖_root_.deriv A t‖ ≤ (C : ℝ) := by
@@ -91,7 +95,7 @@ private theorem time_deriv_coefficients_bounded
   · rw [timeMeasure_eq_zero_of_nonpos (le_of_not_gt hT)]
     exact ⟨aestronglyMeasurable_zero_measure _, 0, by simp⟩
 
-private def timeOpH1Aux
+def timeOpH1Aux
     (A : ℝ → X →L[ℝ] Y)
     (hA : AEStronglyMeasurable A (timeMeasure T))
     (hA' : AEStronglyMeasurable (_root_.deriv A) (timeMeasure T))

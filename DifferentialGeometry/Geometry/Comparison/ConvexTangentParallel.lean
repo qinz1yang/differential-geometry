@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.ConvexTangentSpace
-import DifferentialGeometry.Geometry.Comparison.Nonnegative.RauchParallel
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConvexTangentSpace
+public import DifferentialGeometry.Geometry.Comparison.Nonnegative.RauchParallel
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

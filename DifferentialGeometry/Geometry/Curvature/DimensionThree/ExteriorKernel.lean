@@ -1,7 +1,11 @@
-import Mathlib.LinearAlgebra.Multilinear.Basis
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorKernel
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorReaction
+module
+
+public import Mathlib.LinearAlgebra.Multilinear.Basis
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorKernel
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorReaction
+
+@[expose] public section
 
 noncomputable section
 open Bundle

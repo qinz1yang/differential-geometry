@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PositiveDefinite.GaussianTail
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.SourceGaussian
-import DifferentialGeometry.Geometry.Metric.MetricGaussianTail
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.SourceGaussian
+public import DifferentialGeometry.Geometry.Metric.MetricGaussianTail
+
+@[expose] public section
 
 set_option autoImplicit false
 

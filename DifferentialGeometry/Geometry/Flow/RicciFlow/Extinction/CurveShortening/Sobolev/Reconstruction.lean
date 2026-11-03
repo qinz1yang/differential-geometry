@@ -1,17 +1,21 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.MixedJets
-import DifferentialGeometry.Analysis.Calculus.TimeJet.SpatialJetEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientFamilies
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.Uniqueness
-import DifferentialGeometry.Analysis.Calculus.TimeJet.ParametricSmoothing
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+module
 
-open private
-  circleFirstJet
-  reference_shifted_coefficients_continuousOn
-  DifferentialGeometry.Analysis.Parabolic.circleFirstJet
-  DifferentialGeometry.Analysis.Parabolic.reference_shifted_coefficients_continuousOn from
-DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.Uniqueness
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.ParametricSmoothing
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientBounds
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialJets
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.Uniqueness
+
+@[expose] public section
+
+open DifferentialGeometry.Analysis.Parabolic (circleFirstJet reference_shifted_coefficients_continuousOn)
 
 noncomputable section
 
@@ -24,16 +28,8 @@ open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
-open private
-  CircleHsPi
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CircleHsPi
-  circleHsPiInclusion
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.circleHsPiInclusion from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-open private
-  fixedAmbientSobolev
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.fixedAmbientSobolev from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolev)
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
@@ -169,47 +165,13 @@ open scoped Manifold ContDiff _root_.Topology
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
-open private
-  coordinateMultiplication
-  DifferentialGeometry.Analysis.Parabolic.coordinateMultiplication
-  CircleHsPi
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CircleHsPi
-  circleHsPiInclusion
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.circleHsPiInclusion
-  circleHsPiCongr
-  DifferentialGeometry.Analysis.Parabolic.circleHsPiCongr
-  circleHsPiCongr_apply
-  DifferentialGeometry.Analysis.Parabolic.circleHsPiCongr_apply from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-open private
-  firstJetCoordinates
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.firstJetCoordinates
-  geometric_coefficients_contDiffOn
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.geometric_coefficients_contDiffOn from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
-open private
-  parameterDerivativeForcingFieldLift
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.parameterDerivativeForcingFieldLift
-  circleHsPi_eq_of_inclusion_eq
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.circleHsPi_eq_of_inclusion_eq from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
-open private
-  referenceCircleSolutionFacts
-  DifferentialGeometry.Analysis.Parabolic.referenceCircleSolutionFacts
-  reference_solution_exists_continuousOn_representative
-  DifferentialGeometry.Analysis.Parabolic.reference_solution_exists_continuousOn_representative
-  DifferentialGeometry.Analysis.Parabolic.vectorTensorHsNormedSpace from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
-open private
-  scalarH1PiToContinuous_parameter_rhs
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.scalarH1PiToContinuous_parameter_rhs from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.Uniqueness
-open private
-  firstJetCoordinates_circleFirstJet_deriv
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.firstJetCoordinates_circleFirstJet_deriv
-  referenceCircleSymmetricCoefficientFacts
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
+open DifferentialGeometry.Analysis.Parabolic (coordinateMultiplication circleHsPiCongr circleHsPiCongr_apply)
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening (firstJetCoordinates geometric_coefficients_contDiffOn)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (parameterDerivativeForcingFieldLift circleHsPi_eq_of_inclusion_eq)
+open DifferentialGeometry.Analysis.Parabolic (referenceCircleSolutionFacts reference_solution_exists_continuousOn_representative)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (scalarH1PiToContinuous_parameter_rhs)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (firstJetCoordinates_circleFirstJet_deriv referenceCircleSymmetricCoefficientFacts)
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
@@ -218,7 +180,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Curvature
 
-attribute [local instance] DifferentialGeometry.Analysis.Parabolic.vectorTensorHsNormedSpace
+attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem reference_hasDerivWithinAt_of_parameterDerivative_lift
@@ -626,38 +588,14 @@ open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
-open private
-  CircleHsPi
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CircleHsPi
-  circleHsPiInclusion
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.circleHsPiInclusion
-  circleHsPiCongr
-  DifferentialGeometry.Analysis.Parabolic.circleHsPiCongr from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-open private
-  firstJetCoordinates
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.firstJetCoordinates from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
-open private
-  parameterDerivativeForcingFieldLift
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.parameterDerivativeForcingFieldLift from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
-open private
-  referenceCircleSolutionFacts
-  DifferentialGeometry.Analysis.Parabolic.referenceCircleSolutionFacts
-  fixedAmbientSobolev
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.fixedAmbientSobolev from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
-open private
-  referenceCircleSymmetricCoefficientFacts
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
-open private
-  reference_sobolev_spatial_jets
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.reference_sobolev_spatial_jets
-  reference_joint_total_sobolev_representatives
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.reference_joint_total_sobolev_representatives from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialJets
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+open DifferentialGeometry.Analysis.Parabolic (circleHsPiCongr)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening (firstJetCoordinates)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (parameterDerivativeForcingFieldLift)
+open DifferentialGeometry.Analysis.Parabolic (referenceCircleSolutionFacts)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolev)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (referenceCircleSymmetricCoefficientFacts)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (reference_sobolev_spatial_jets reference_joint_total_sobolev_representatives)
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
@@ -769,34 +707,13 @@ open DifferentialGeometry.Geometry.Curvature
 
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
-open private
-  CircleHsPi
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CircleHsPi
-  circleHsPiInclusion
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.circleHsPiInclusion
-  circleHsPiCongr
-  DifferentialGeometry.Analysis.Parabolic.circleHsPiCongr from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-open private
-  firstJetCoordinates
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.firstJetCoordinates from
-DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
-open private
-  parameterDerivativeForcingFieldLift
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.parameterDerivativeForcingFieldLift from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
-open private
-  referenceCircleSolutionFacts
-  DifferentialGeometry.Analysis.Parabolic.referenceCircleSolutionFacts
-  fixedAmbientSobolev
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.fixedAmbientSobolev from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
-open private
-  reference_curve_initial_eq
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.reference_curve_initial_eq
-  referenceCircleSymmetricCoefficientFacts
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+open DifferentialGeometry.Analysis.Parabolic (circleHsPiCongr)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening (firstJetCoordinates)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (parameterDerivativeForcingFieldLift)
+open DifferentialGeometry.Analysis.Parabolic (referenceCircleSolutionFacts)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolev)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (reference_curve_initial_eq referenceCircleSymmetricCoefficientFacts)
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 

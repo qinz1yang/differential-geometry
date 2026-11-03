@@ -3,15 +3,19 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import DifferentialGeometry.Topology.Homology.FieldHurewiczOne
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRayEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.EuclideanSurfaceOrientation
-import DifferentialGeometry.Topology.PiecewiseLinear.HandleCount
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceHomology
-import DifferentialGeometry.Topology.PiecewiseLinear.TorusOfOrientableEulerCharZero
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.Homology.FieldHurewiczOne
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRayEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.EuclideanSurfaceOrientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.HandleCount
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusOfOrientableEulerCharZero
+
+@[expose] public section
 
 open Set Topology
 

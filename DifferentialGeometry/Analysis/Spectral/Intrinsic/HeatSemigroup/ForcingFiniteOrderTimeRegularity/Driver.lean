@@ -1,10 +1,15 @@
-import DifferentialGeometry.Analysis.Calculus.Smoothness.ExtendInterval
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.CoordinateFormula.SmoothCoefficientFormula
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.PointwiseSpectralCoordinates
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.ForcingFiniteOrderTimeRegularity.EigenPairingBounds
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.ForcingFiniteOrderTimeRegularity.PerModeSpectralMass
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.ForcingFiniteOrderTimeRegularity.SpectralPath
-import DifferentialGeometry.Geometry.Curvature.ChartRegularity
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Smoothness.ExtendInterval
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.CoordinateFormula.SmoothCoefficientFormula
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.PointwiseSpectralCoordinates
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.ForcingFiniteOrderTimeRegularity.EigenPairingBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.ForcingFiniteOrderTimeRegularity.PerModeSpectralMass
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.ForcingFiniteOrderTimeRegularity.SpectralPath
+public import DifferentialGeometry.Geometry.Curvature.ChartRegularity
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Regularity.SmoothCoordinateJetPreservation
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Integration DifferentialGeometry.Analysis.Sobolev
     DifferentialGeometry.Analysis.Sobolev.CSupTensor
@@ -314,7 +319,7 @@ private theorem exists_smoothCcTensor_of_allOrder_spectralMass_local
         = (S : TensorL2 0 2 g₀) from rfl, hS]
   rw [hSL2, hu_coeff i]
 
-private def deTurckRHSReconSectionFiniteOrder (g₀ g_bg : SmoothRiemannianMetric I M)
+def deTurckRHSReconSectionFiniteOrder (g₀ g_bg : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ S) δ) :
     SmoothCcTensor g₀ 0 2 :=

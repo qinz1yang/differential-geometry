@@ -1,7 +1,11 @@
-import Mathlib.Basic.ENNReal.Real
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Restriction
-import DifferentialGeometry.Topology.EMetricSpace.InjectivityRadius
+module
+
+public import Mathlib.Basic.ENNReal.Real
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Restriction
+public import DifferentialGeometry.Topology.EMetricSpace.InjectivityRadius
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,20 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Defs
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Defs
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 noncomputable section
 
@@ -223,17 +236,25 @@ noncomputable def constantPointedRiemannianCGMaps
   refine
     { partialDiffeomorph := fun _ =>
         (Diffeomorph.refl I Y.M (∞ : WithTop ℕ∞)).toPartialDiffeomorph
-      source_exhausts := ?_
-      base_mem := ?_
-      basepoint_map := ?_ }
-  · refine
-      { isOpen := fun _ => isOpen_univ
-        mono_step := fun _ => Subset.rfl
-        subset := fun K _ => ⟨0, fun _ _ => subset_univ K⟩ }
-  · intro k
-    exact mem_univ Y.basepoint
-  · intro k
-    rfl
+      source_exhausts := by
+        refine
+          { isOpen := fun _ => by
+              rw [Diffeomorph.toPartialDiffeomorph.eq_1]
+              exact isOpen_univ
+            mono_step := fun _ => Subset.rfl
+            subset := fun K _ => ⟨0, fun _ _ => by
+              rw [Diffeomorph.toPartialDiffeomorph.eq_1]
+              exact subset_univ K⟩ }
+      base_mem := by
+        intro k
+        dsimp only [constantPointedRiemannianSeq]
+        rw [Diffeomorph.toPartialDiffeomorph.eq_1]
+        exact mem_univ Y.basepoint
+      basepoint_map := by
+        intro k
+        dsimp only [constantPointedRiemannianSeq]
+        rw [Diffeomorph.toPartialDiffeomorph.eq_1]
+        rfl }
 
 omit [NeZero (Module.finrank ℝ E)] [CompleteSpace E] [I.Boundaryless] in
 theorem canonicalMetricSourceData_constant_pullback_eq_limit

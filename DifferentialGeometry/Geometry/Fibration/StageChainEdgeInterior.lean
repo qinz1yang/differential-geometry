@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRatio
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRemainder
-import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeight
-import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRatio
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeRemainder
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeight
+public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+
+@[expose] public section
 
 set_option autoImplicit false
 

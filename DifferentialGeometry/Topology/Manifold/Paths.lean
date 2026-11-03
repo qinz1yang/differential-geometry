@@ -1,6 +1,10 @@
-import Mathlib.Analysis.LocallyConvex.WithSeminorms
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Geometry.Manifold.ChartedSpace
+module
+
+public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Geometry.Manifold.ChartedSpace
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Manifold
 

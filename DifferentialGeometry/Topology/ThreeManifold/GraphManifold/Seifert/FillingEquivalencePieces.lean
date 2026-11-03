@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceSolid
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierModels
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceSolid
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierModels
+
+@[expose] public section
 
 noncomputable section
 open Set
@@ -57,6 +59,7 @@ theorem ProductFibredPiece.exists_positive_comparison_germ (P : ProductFibredPie
   rw [P.collar_eq j p hp]
   change Φ (Θ (P.base.collar j (p.1.1, p.2), p.1.2)) = _
   have hh := hagree (Fintype.equivFin _ (Q.port j)) p hp hlt
+  rw [D.trivBoundaryTori_collar_apply] at hh
   have e1 : Q.port.symm ((Fintype.equivFin _).symm (Fintype.equivFin _ (Q.port j))) = j := by
     simp
   have e2 : (Fintype.equivFin _).symm (Fintype.equivFin _ (Q.port j)) = Q.port j := by

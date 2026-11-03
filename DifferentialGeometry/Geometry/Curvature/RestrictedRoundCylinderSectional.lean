@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalLowerBound
-import DifferentialGeometry.Geometry.Curvature.Line
-import DifferentialGeometry.Geometry.Curvature.Product
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-import DifferentialGeometry.Geometry.Curvature.RiemannPerturbation
-import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
-import DifferentialGeometry.Geometry.Metric.RoundCylinder
-import DifferentialGeometry.Geometry.Curvature.Stability.SectionalLowerBound
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.SectionalLowerBound
+public import DifferentialGeometry.Geometry.Curvature.Line
+public import DifferentialGeometry.Geometry.Curvature.Product
+public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
+public import DifferentialGeometry.Geometry.Metric.RoundCylinder
+public import DifferentialGeometry.Geometry.Curvature.Stability.SectionalLowerBound
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

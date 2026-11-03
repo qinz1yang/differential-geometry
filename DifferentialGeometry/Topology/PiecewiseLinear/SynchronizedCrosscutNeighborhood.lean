@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ExpandedSquareCrosscuts
-import DifferentialGeometry.Topology.PiecewiseLinear.ExpandedSquareCrossingChartsSwap
-import DifferentialGeometry.Topology.PiecewiseLinear.SynchronizedBaseArcs
-import DifferentialGeometry.Topology.PiecewiseLinear.SynchronizedFillingEnlargement
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExpandedSquareCrosscuts
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExpandedSquareCrossingChartsSwap
+public import DifferentialGeometry.Topology.PiecewiseLinear.SynchronizedBaseArcs
+public import DifferentialGeometry.Topology.PiecewiseLinear.SynchronizedFillingEnlargement
+
+@[expose] public section
 
 open Set
 

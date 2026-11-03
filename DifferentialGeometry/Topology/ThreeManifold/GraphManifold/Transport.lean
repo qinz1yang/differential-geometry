@@ -1,7 +1,27 @@
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+module
 
-set_option autoImplicit false
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+
+@[expose] public section
+
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Manifold Set
 open scoped Manifold ContDiff
@@ -14,7 +34,9 @@ def BoundaryTori.transport {W W' : CompactCarrier.{u}} {n : ℕ}
   source_eq i := by
     change (T.collar i).source ∩ (T.collar i) ⁻¹' univ = halfCollarSource
     simpa using T.source_eq i
-  boundary_zero i x := (e.isLocalDiffeomorph _).isBoundaryPoint_iff (by simp) |>.mp (T.boundary_zero i x)
+  boundary_zero i x := by
+    rw [PartialDiffeomorph.trans_apply]
+    exact (e.isLocalDiffeomorph _).isBoundaryPoint_iff (by simp) |>.mp (T.boundary_zero i x)
   disjoint := by
     intro i j hij
     have ht (k : Fin n) : ((T.collar k).trans e.toPartialDiffeomorph).target = e.symm ⁻¹' (T.collar k).target := by
@@ -24,7 +46,7 @@ def BoundaryTori.transport {W W' : CompactCarrier.{u}} {n : ℕ}
     rw [ht, ht]
     exact (T.disjoint hij).preimage _
 
-private def openImageDiffeomorph {W W' : CompactCarrier.{u}}
+def openImageDiffeomorph {W W' : CompactCarrier.{u}}
     (e : W.Carrier ≃ₘ⟮W.model, W'.model⟯ W'.Carrier) (U : TopologicalSpace.Opens W.Carrier) :
     U ≃ₘ⟮W.model, W'.model⟯ (⟨e '' U, e.toHomeomorph.isOpenMap _ U.isOpen⟩ : TopologicalSpace.Opens W'.Carrier) where
   toFun x := ⟨e x, mem_image_of_mem e x.property⟩
@@ -80,9 +102,15 @@ def RawGraphPresentation.transport {W W' : CompactCarrier.{u}}
   seam_source i := by
     change (G.seam i).source ∩ (G.seam i) ⁻¹' univ = signedCollarSource
     simpa using G.seam_source i
-  seam_zero i t := congrArg e (G.seam_zero i t)
-  seam_positive i t s hs h := congrArg e (G.seam_positive i t s hs h)
-  seam_negative i t s hs h := congrArg e (G.seam_negative i t s hs h)
+  seam_zero i t := by
+    rw [PartialDiffeomorph.trans_apply]
+    exact congrArg e (G.seam_zero i t)
+  seam_positive i t s hs h := by
+    rw [PartialDiffeomorph.trans_apply]
+    exact congrArg e (G.seam_positive i t s hs h)
+  seam_negative i t s hs h := by
+    rw [PartialDiffeomorph.trans_apply]
+    exact congrArg e (G.seam_negative i t s hs h)
   seam_interior := by
     intro i x hx
     have hi : e.symm x ∈ (G.seam i).target := hx.2
@@ -97,7 +125,11 @@ def RawGraphPresentation.transport {W W' : CompactCarrier.{u}}
       simp only [mem_univ, true_and]
     rw [ht, ht]
     exact (G.seam_disjoint hij).preimage _
-  marked_collar i p hp := congrArg e (G.marked_collar i p hp)
+  marked_collar i p hp := by
+    change (G.reconstruction.trans e.toHomeomorph) (G.pairing.quotientMap ((G.cutExternal.collar i) p)) =
+      ((G.external.collar i).trans e.toPartialDiffeomorph) p
+    rw [PartialDiffeomorph.trans_apply]
+    exact congrArg e (G.marked_collar i p hp)
   external_seam_disjoint := by
     intro i j
     change Disjoint ((G.external.collar i).trans e.toPartialDiffeomorph).target ((G.seam j).trans e.toPartialDiffeomorph).target

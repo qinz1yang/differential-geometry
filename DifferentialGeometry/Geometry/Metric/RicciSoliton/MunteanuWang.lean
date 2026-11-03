@@ -1,13 +1,17 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import DifferentialGeometry.Analysis.Elliptic.WeightedTensorMinimum
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Sublevel
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Compact
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialCompleteness
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialGrowth
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialIntegralCurve
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Reciprocal
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ScalarRigidity
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.WeightedRicci
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import DifferentialGeometry.Analysis.Elliptic.WeightedTensorMinimum
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Sublevel
+public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Compact
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialCompleteness
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialGrowth
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.PotentialIntegralCurve
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Reciprocal
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ScalarRigidity
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.WeightedRicci
+
+@[expose] public section
 
 set_option autoImplicit false
 

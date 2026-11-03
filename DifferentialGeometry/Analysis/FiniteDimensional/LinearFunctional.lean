@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+
+@[expose] public section
 
 set_option autoImplicit false
 

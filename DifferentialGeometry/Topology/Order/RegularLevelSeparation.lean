@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Compactness.Compact
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Compactness.Compact
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockProfile
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockProfile
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Filter

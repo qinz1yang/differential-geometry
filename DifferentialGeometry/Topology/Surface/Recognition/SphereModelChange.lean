@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
-import DifferentialGeometry.Topology.Manifold.SphereDiffeomorph
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+public import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
+public import DifferentialGeometry.Topology.Manifold.SphereDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

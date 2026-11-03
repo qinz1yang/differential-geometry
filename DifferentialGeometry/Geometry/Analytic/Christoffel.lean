@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Analytic.ChartIndependence
+module
+
+public import DifferentialGeometry.Geometry.Analytic.ChartIndependence
+
+@[expose] public section
 
 set_option autoImplicit false
 

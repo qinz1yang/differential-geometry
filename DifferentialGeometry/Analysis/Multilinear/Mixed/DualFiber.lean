@@ -1,9 +1,13 @@
 /-
 Authors: Jack McCarthy
 -/
-import Mathlib.LinearAlgebra.Contraction
-import DifferentialGeometry.Analysis.Multilinear.Mixed.Fiber
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Dual
+module
+
+public import Mathlib.LinearAlgebra.Contraction
+public import DifferentialGeometry.Analysis.Multilinear.Mixed.Fiber
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Dual
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 

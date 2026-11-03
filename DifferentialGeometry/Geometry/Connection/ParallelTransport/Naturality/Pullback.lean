@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Extension.LinearTangent
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Extension.LinearTangent
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
+
+@[expose] public section
 
 set_option autoImplicit false
 

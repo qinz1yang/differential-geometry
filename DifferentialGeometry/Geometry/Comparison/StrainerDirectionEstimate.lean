@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.Real.Pi.Bounds
-import DifferentialGeometry.Geometry.Comparison.HingeLinearEstimate
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import DifferentialGeometry.Geometry.Comparison.HingeLinearEstimate
+
+@[expose] public section
 
 set_option autoImplicit false
 

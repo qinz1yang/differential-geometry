@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.Slope
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Analysis.Convex.Slope
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 set_option autoImplicit false
 

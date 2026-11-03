@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import DifferentialGeometry.Geometry.Comparison.AngleShortening
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import DifferentialGeometry.Geometry.Comparison.AngleShortening
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DifferenceFields
-import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DifferenceFields
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
+
+@[expose] public section
 
 set_option autoImplicit false
 

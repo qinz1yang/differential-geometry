@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Core.JensenConvexity
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Fiber.Basic
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Paths.Radial
-import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.LoopTransport
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Core.JensenConvexity
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Fiber.Basic
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Paths.Radial
+public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.LoopTransport
+import all DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Core.JensenConvexity
+
+@[expose] public section
 
 set_option autoImplicit false
 

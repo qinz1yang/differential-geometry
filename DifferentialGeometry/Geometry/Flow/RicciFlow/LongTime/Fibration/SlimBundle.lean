@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimBaseDomain
-import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
-import DifferentialGeometry.Geometry.Fibration.SlimSubmersion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimWholeFibre
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimBaseDomain
+public import DifferentialGeometry.Geometry.Fibration.SlimSubmersion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimWholeFibre
+
+@[expose] public section
 
 set_option autoImplicit false
 

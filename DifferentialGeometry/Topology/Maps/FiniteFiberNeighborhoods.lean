@@ -1,6 +1,10 @@
-import Mathlib.Topology.SeparatedMap
-import Mathlib.Topology.DiscreteSubset
-import Mathlib.Topology.Separation.Regular
+module
+
+public import Mathlib.Topology.SeparatedMap
+public import Mathlib.Topology.DiscreteSubset
+public import Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 set_option autoImplicit false
 

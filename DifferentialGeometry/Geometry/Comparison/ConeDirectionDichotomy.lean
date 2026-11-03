@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.ConeAntipodalGeodesic
-import DifferentialGeometry.Geometry.Metric.ConeAntipodalLine
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConeAntipodalGeodesic
+public import DifferentialGeometry.Geometry.Metric.ConeAntipodalLine
+
+@[expose] public section
 
 set_option autoImplicit false
 

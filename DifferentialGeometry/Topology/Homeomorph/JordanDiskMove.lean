@@ -3,9 +3,12 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskMove
-import DifferentialGeometry.Topology.PlanarJordan.GraphApproximation
-import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskMove
+public import DifferentialGeometry.Topology.PlanarJordan.GraphApproximation
+
+@[expose] public section
 
 open Set Schoenflies
 open DifferentialGeometry.Topology.PlanarJordan

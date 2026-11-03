@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauClassical
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauClassical
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.InteriorRegularity
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationProduct
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeProduct
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.InteriorRegularity
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationProduct
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDerivativeProduct
+public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
+
+@[expose] public section
 
 noncomputable section
 

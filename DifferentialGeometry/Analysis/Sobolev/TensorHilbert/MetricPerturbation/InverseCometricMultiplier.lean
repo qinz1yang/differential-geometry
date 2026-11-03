@@ -1,9 +1,15 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Calculus.TensorRS
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Field
-import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
-import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.SlotInsertion
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPairing
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.TensorAction.Field
+public import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
+public import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.SlotInsertion
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotPairing
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
+public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
+
+@[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (abs_metric_inner_le_sqrt_metric_quadratic)

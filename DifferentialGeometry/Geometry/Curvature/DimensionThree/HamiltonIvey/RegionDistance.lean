@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Convex.MovingSetDistance
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Reaction
-import DifferentialGeometry.Analysis.Convex.SpectralRegion
+module
+
+public import DifferentialGeometry.Analysis.Convex.MovingSetDistance
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Region
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCore
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesEdgeParentData
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentOfCore
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCore
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesEdgeParentData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentOfCore
+
+@[expose] public section
 
 set_option autoImplicit false
 

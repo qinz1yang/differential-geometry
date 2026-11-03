@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.OrthonormalFrame
-import DifferentialGeometry.Geometry.Connection.Principal
+module
+
+public import DifferentialGeometry.Geometry.Connection.OrthonormalFrame
+public import DifferentialGeometry.Geometry.Connection.Principal
+
+@[expose] public section
 
 noncomputable section
 

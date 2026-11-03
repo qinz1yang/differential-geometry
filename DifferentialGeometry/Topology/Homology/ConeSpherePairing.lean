@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.HurewiczTwoAdditivity
-import DifferentialGeometry.Topology.Homology.TwoCycleRealization
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczTwoAdditivity
+public import DifferentialGeometry.Topology.Homology.TwoCycleRealization
+
+@[expose] public section
 
 noncomputable section
 
@@ -62,7 +66,7 @@ theorem integralSingularConeSpherePairing_boundary (b : (integralSingularChains 
     abel
   exact LinearMap.congr_fun heq b
 
-private theorem integralSingularConeSpherePairing_range_le_ker :
+theorem integralSingularConeSpherePairing_range_le_ker :
     LinearMap.range (integralSingularBoundaryToCycles 1 X) ≤
       ((integralSingularConeSpherePairing x).comp
         (Submodule.subtype (integralSingularCycles 1 X))).ker := by

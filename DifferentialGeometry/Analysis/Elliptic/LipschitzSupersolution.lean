@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lipschitz.Basic
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WeakLaplacian
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lipschitz.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

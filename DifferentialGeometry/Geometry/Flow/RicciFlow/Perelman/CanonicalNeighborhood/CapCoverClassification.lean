@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveComponentModels
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectivePresentation
-import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapCylinder
-import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapGluing
-import DifferentialGeometry.Topology.ThreeManifold.TwoBallCover
-import DifferentialGeometry.Geometry.Neck.CapRegionStructure
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveComponentModels
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectivePresentation
+public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapCylinder
+public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapGluing
+public import DifferentialGeometry.Topology.ThreeManifold.TwoBallCover
+
+@[expose] public section
 
 noncomputable section
 

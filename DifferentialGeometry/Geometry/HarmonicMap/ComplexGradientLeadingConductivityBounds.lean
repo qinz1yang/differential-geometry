@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Taylor.VanishingSlope
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingConductivity
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Taylor.VanishingSlope
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingConductivity
+
+@[expose] public section
 
 set_option autoImplicit false
 

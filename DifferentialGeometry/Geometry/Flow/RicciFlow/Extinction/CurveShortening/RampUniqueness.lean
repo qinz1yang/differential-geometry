@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampContinuation
-import DifferentialGeometry.Topology.Connected.LocalContinuation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampContinuation
+public import DifferentialGeometry.Topology.Connected.LocalContinuation
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Filter

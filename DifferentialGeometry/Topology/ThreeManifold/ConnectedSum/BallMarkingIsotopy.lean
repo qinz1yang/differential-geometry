@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarking
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarking
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +13,7 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-private abbrev E₃ := EuclideanSpace ℝ (Fin 3)
+abbrev BallMarkingIsotopy.E₃ := EuclideanSpace ℝ (Fin 3)
 
 namespace BallMarking
 
@@ -17,7 +21,7 @@ variable {M : ClosedOrientedManifold.{u} 3} {I : Type u} [Fintype I] (B B' : Bal
 
 def Transport : Prop :=
   ∃ Φ : Diffeomorph (𝓡 3) (𝓡 3) M.Carrier M.Carrier ∞,
-    ∀ i, ∀ x ∈ Metric.closedBall (0 : E₃) 2, Φ ((B.ball i).chart x) = (B'.ball i).chart x
+    ∀ i, ∀ x ∈ Metric.closedBall (0 : BallMarkingIsotopy.E₃) 2, Φ ((B.ball i).chart x) = (B'.ball i).chart x
 
 def Isotopic : Prop :=
   ∃ H : ℝ → Diffeomorph (𝓡 3) (𝓡 3) M.Carrier M.Carrier ∞,
@@ -25,7 +29,7 @@ def Isotopic : Prop :=
     ContMDiff (𝓘(ℝ).prod (𝓡 3)) (𝓡 3) ∞
       (fun q : ℝ × M.Carrier => (H q.1).symm q.2) ∧
     H 0 = Diffeomorph.refl (𝓡 3) M.Carrier ∞ ∧
-    ∀ i, ∀ x ∈ Metric.closedBall (0 : E₃) 2, H 1 ((B.ball i).chart x) = (B'.ball i).chart x
+    ∀ i, ∀ x ∈ Metric.closedBall (0 : BallMarkingIsotopy.E₃) 2, H 1 ((B.ball i).chart x) = (B'.ball i).chart x
 
 namespace Transport
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QcanThreshold
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyRescaling
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QcanThreshold
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyRescaling
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.PathIntegralFibreNorm
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.PathIntegralFibreNorm
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (tensorPointwiseNorm)
 open DifferentialGeometry.Geometry.Curvature

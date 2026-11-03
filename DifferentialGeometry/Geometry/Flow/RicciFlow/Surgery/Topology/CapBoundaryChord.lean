@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBoundaryChord
-import DifferentialGeometry.Topology.MetricSpace.TruncatedDistanceLevel
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckBoundaryChord
+public import DifferentialGeometry.Topology.MetricSpace.TruncatedDistanceLevel
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,7 +19,7 @@ private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by s
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-private theorem capRadius_pos : 0 < standardCapL := by
+theorem capRadius_pos : 0 < standardCapL := by
   rw [standardCapL_eq_transitionEnd]
   exact DifferentialGeometry.RicciFlow.StandardCap.transitionEnd_pos
 

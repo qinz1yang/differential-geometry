@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDensityTailExistence
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterThresholdValidity
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterThresholdValidity
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWeakEdgeDensity
+
+@[expose] public section
 
 set_option autoImplicit false
 

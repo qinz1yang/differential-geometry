@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

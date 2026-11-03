@@ -1,4 +1,15 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreBinding
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SquaredDistanceChart
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Topology.Handle.Manifold
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.Surface.Recognition.CircleOpenMap
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 

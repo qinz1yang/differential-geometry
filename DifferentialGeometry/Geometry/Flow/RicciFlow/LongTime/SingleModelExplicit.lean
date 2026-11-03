@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AlphaCkErr
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchWiringTail
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceInBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothedEmbedding
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AlphaCkErr
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchWiringTail
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceInBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothedEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 

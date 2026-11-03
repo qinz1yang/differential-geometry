@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ExpressionBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.TerminalSpatialBounds
-import DifferentialGeometry.Geometry.Neck.ExpressionBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ExpressionBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.TerminalSpatialBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +13,7 @@ open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff BigOperators
 namespace DifferentialGeometry.RicciFlow
 
-private def spatialBound (n N : ℕ) (T K : ℝ) (A : ℕ → ℝ) : ℝ :=
+def spatialBound (n N : ℕ) (T K : ℝ) (A : ℕ → ℝ) : ℝ :=
   completeCurvatureBoundOnSlab n N T (max 0 K) A +
     compactCurvatureBoundOnSlab n N T (max 0 K) A
 

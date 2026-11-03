@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import DifferentialGeometry.Geometry.Boundary.ModelDefiningFunction
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryMetricChart
-import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
-import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
-import DifferentialGeometry.Geometry.Metric.Construction.LocalExtension
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import DifferentialGeometry.Geometry.Boundary.ModelDefiningFunction
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryMetricChart
+public import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
+public import DifferentialGeometry.Geometry.Geodesic.Flow.CrossVectorFieldReduction
+public import DifferentialGeometry.Geometry.Metric.Construction.LocalExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowGradient
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldTwoTargets
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Analysis.InnerProductSpace.Convexity
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalFlowGradient
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldTwoTargets
+public import DifferentialGeometry.Analysis.InnerProductSpace.Convexity
+
+@[expose] public section
 
 set_option autoImplicit false
 

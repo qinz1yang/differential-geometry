@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.Trace
-import DifferentialGeometry.Geometry.Metric.Basic
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.Trace
+public import DifferentialGeometry.Geometry.Metric.Basic
+
+@[expose] public section
 
 noncomputable section
 

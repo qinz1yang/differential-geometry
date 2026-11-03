@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.Basic
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 

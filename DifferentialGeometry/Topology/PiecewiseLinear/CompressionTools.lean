@@ -3,14 +3,18 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CompressionDiskNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingGeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskBallNeighborhoodImage
-import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
-import DifferentialGeometry.Topology.PiecewiseLinear.ProperDiskCompression
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallUpdate
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexBallStar
-import DifferentialGeometry.Topology.PiecewiseLinear.TorusSubsurfaceCarrier
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionDiskNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingGeneralPosition
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBallNeighborhoodImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
+public import DifferentialGeometry.Topology.PiecewiseLinear.ProperDiskCompression
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallUpdate
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexBallStar
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusSubsurfaceCarrier
+
+@[expose] public section
 
 open Set Topology
 

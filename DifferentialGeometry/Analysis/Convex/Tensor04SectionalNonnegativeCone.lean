@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Convex.ProperConeFace
-import DifferentialGeometry.Geometry.TensorField.Functoriality.Pullback
+module
+
+public import DifferentialGeometry.Analysis.Convex.ProperConeFace
+public import DifferentialGeometry.Geometry.TensorField.Functoriality.Pullback
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -97,7 +101,7 @@ theorem tensor04SectionalEval_pullback {x y : M}
   funext i
   fin_cases i <;> simp [tensor04SectionalArgs]
 
-private noncomputable def tensor04SectionalPullbackValue {x y : M}
+noncomputable def tensor04SectionalPullbackValue {x y : M}
     (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y)
     (A : Tensor0SSpace 4 I y) : Tensor0SSpace 4 I x :=
   tensor0SPullbackCLE (I := I) (M := M) 4 e A
@@ -110,7 +114,7 @@ private theorem tensor04SectionalPullbackValue_apply {x y : M}
   unfold tensor04SectionalPullbackValue
   rw [tensor0SPullbackCLE_apply, tensor0SPullbackCLM_apply]
 
-private noncomputable def tensor04SectionalPullbackCLM {x y : M}
+noncomputable def tensor04SectionalPullbackCLM {x y : M}
     (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y) :
     Tensor0SSpace 4 I y →L[Real] Tensor0SSpace 4 I x where
   toFun := tensor04SectionalPullbackValue (I := I) (M := M) e

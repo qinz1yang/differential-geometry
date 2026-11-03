@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.SphereGenerator
-import DifferentialGeometry.Topology.Homology.SphereHurewicz
-import DifferentialGeometry.Topology.Homotopy.SpherePrecomposition
+module
+
+public import DifferentialGeometry.Topology.Homology.SphereGenerator
+public import DifferentialGeometry.Topology.Homology.SphereHurewicz
+public import DifferentialGeometry.Topology.Homotopy.SpherePrecomposition
+
+@[expose] public section
 
 noncomputable section
 open ContinuousMap Metric

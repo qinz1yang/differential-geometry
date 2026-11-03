@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.CovariantLipschitz
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.CovariantLipschitz
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricControl
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,9 +15,9 @@ open scoped Manifold ContDiff BigOperators Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardClosedReferenceBounds.E3 := EuclideanSpace ℝ (Fin 3)
 
-private theorem standard_closed_isSolutionOn (τ : ℝ) (hτ : 0 < τ)
+theorem standard_closed_isSolutionOn (τ : ℝ) (hτ : 0 < τ)
     (hlt : ENNReal.ofReal τ < uniformStandardLifetime) (S : StandardSolution) :
     IsSolutionOn
       (S.val.toSolutionOn.timeRestrict (RealTimeInterval.closed 0 τ hτ.le)) := by
@@ -28,34 +32,34 @@ private theorem standard_closed_isSolutionOn (τ : ℝ) (hτ : 0 < τ)
 
 abbrev standardClosedPointedFlowSequence (τ : ℝ) (hτ : 0 < τ)
     (hlt : ENNReal.ofReal τ < uniformStandardLifetime)
-    (S : ℕ → StandardSolution) (x : ℕ → E3) : PointedFlowSeq (𝓡 3) where
+    (S : ℕ → StandardSolution) (x : ℕ → StandardClosedReferenceBounds.E3) : PointedFlowSeq (𝓡 3) where
   D := RealTimeInterval.closed 0 τ hτ.le
   term i := {
-    M := E3
+    M := StandardClosedReferenceBounds.E3
     basepoint := x i
     S := (S i).val.toSolutionOn.timeRestrict (RealTimeInterval.closed 0 τ hτ.le)
     isSolution := standard_closed_isSolutionOn τ hτ hlt (S i) }
 
 @[simp] theorem standardClosedPointedFlowSequence_metric (τ : ℝ) (hτ : 0 < τ)
     (hlt : ENNReal.ofReal τ < uniformStandardLifetime)
-    (S : ℕ → StandardSolution) (x : ℕ → E3) (i : ℕ) (t : ℝ) :
+    (S : ℕ → StandardSolution) (x : ℕ → StandardClosedReferenceBounds.E3) (i : ℕ) (t : ℝ) :
     ((standardClosedPointedFlowSequence τ hτ hlt S x).term i).S.base.metric t =
       (S i).val.metric t := rfl
 
 @[simp] theorem standardClosedPointedFlowSequence_basepoint (τ : ℝ) (hτ : 0 < τ)
     (hlt : ENNReal.ofReal τ < uniformStandardLifetime)
-    (S : ℕ → StandardSolution) (x : ℕ → E3) (i : ℕ) :
+    (S : ℕ → StandardSolution) (x : ℕ → StandardClosedReferenceBounds.E3) (i : ℕ) :
     ((standardClosedPointedFlowSequence τ hτ hlt S x).term i).basepoint = x i := rfl
 
 section Maps
 
 variable {τ : ℝ} {hτ : 0 < τ} {hlt : ENNReal.ofReal τ < uniformStandardLifetime}
-  {S : ℕ → StandardSolution} {x : ℕ → E3}
+  {S : ℕ → StandardSolution} {x : ℕ → StandardClosedReferenceBounds.E3}
   {P : PointedRiemannianManifold (𝓡 3)} {φ : ℕ → ℕ}
   (Φ : PointedCGHMaps (standardClosedPointedFlowSequence τ hτ hlt S x) P φ)
 
 private local instance : TopologicalSpace P.M := P.topology
-private local instance : ChartedSpace E3 P.M := P.charted
+private local instance : ChartedSpace StandardClosedReferenceBounds.E3 P.M := P.charted
 private local instance : T2Space P.M := P.t2
 private local instance : IsManifold (𝓡 3) ∞ P.M := P.smooth
 private local instance : SigmaCompactSpace P.M := P.sigmaCompact
@@ -69,13 +73,13 @@ theorem standardClosedPointedMaps_targetSigma : TargetIsSigmaCompact Φ :=
 variable (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
 
 private local instance (j : ℕ) : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
-private local instance (j : ℕ) : ChartedSpace E3 (SourceDomain Φ j) := sourceDomCharted Φ j
+private local instance (j : ℕ) : ChartedSpace StandardClosedReferenceBounds.E3 (SourceDomain Φ j) := sourceDomCharted Φ j
 private local instance (j : ℕ) : T2Space (SourceDomain Φ j) := sourceDomT2 Φ j
 private local instance (j : ℕ) : IsManifold (𝓡 3) ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
 private local instance (j : ℕ) : SigmaCompactSpace (SourceDomain Φ j) :=
   sourceDomSigmaOf Φ j (standardClosedPointedMaps_sourceSigma Φ j)
 private local instance (j : ℕ) : TopologicalSpace (TargetDomain Φ j) := targetDomTop Φ j
-private local instance (j : ℕ) : ChartedSpace E3 (TargetDomain Φ j) := targetDomCharted Φ j
+private local instance (j : ℕ) : ChartedSpace StandardClosedReferenceBounds.E3 (TargetDomain Φ j) := targetDomCharted Φ j
 private local instance (j : ℕ) : T2Space (TargetDomain Φ j) := targetDomT2 Φ j
 private local instance (j : ℕ) : IsManifold (𝓡 3) ∞ (TargetDomain Φ j) := targetDomSmooth Φ j
 private local instance (j : ℕ) : SigmaCompactSpace (TargetDomain Φ j) :=
@@ -93,10 +97,10 @@ private theorem standard_closed_transport_bounds
     (he : ∀ j, ∀ t ∈ Icc 0 τ,
       MetricUniformEquivalentOn univ ((S (φ j)).val.metric 0)
         ((S (φ j)).val.metric t) Λ)
-    (hc : ∀ j N, ∀ t ∈ Icc 0 τ, ∀ z : E3,
+    (hc : ∀ j N, ∀ t ∈ Icc 0 τ, ∀ z : StandardClosedReferenceBounds.E3,
       metricCovDerivNorm N ((S (φ j)).val.metric t)
         ((S (φ j)).val.metric 0) z ≤ C N)
-    (hl : ∀ j N, ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ z : E3,
+    (hl : ∀ j N, ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ z : StandardClosedReferenceBounds.E3,
       metricDerivNorm N ((S (φ j)).val.metric s) ((S (φ j)).val.metric t)
         ((S (φ j)).val.metric 0) z ≤ L N * |s - t|) :
     (∀ j,
@@ -155,19 +159,19 @@ theorem standard_closed_reference_bounds (τ : ℝ) (hτ : 0 < τ)
     (hlt : ENNReal.ofReal τ < uniformStandardLifetime) :
     ∃ Λ : ℝ, 1 ≤ Λ ∧ ∃ C L : ℕ → ℝ,
       (∀ N, 0 ≤ C N) ∧ (∀ N, 0 ≤ L N) ∧
-      ∀ (S : ℕ → StandardSolution) (x : ℕ → E3)
+      ∀ (S : ℕ → StandardSolution) (x : ℕ → StandardClosedReferenceBounds.E3)
         (P : PointedRiemannianManifold (𝓡 3)) (φ : ℕ → ℕ)
         (Φ : PointedCGHMaps (standardClosedPointedFlowSequence τ hτ hlt S x) P φ)
         (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ),
         (∀ j, sourceMetric Φ hsrc htgt j 0 = sourceMetricRestriction Φ P.metric j) →
         letI : TopologicalSpace P.M := P.topology
-        letI : ChartedSpace E3 P.M := P.charted
+        letI : ChartedSpace StandardClosedReferenceBounds.E3 P.M := P.charted
         letI : T2Space P.M := P.t2
         letI : IsManifold (𝓡 3) ∞ P.M := P.smooth
         letI : SigmaCompactSpace P.M := P.sigmaCompact
         (∀ j,
           letI : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
-          letI : ChartedSpace E3 (SourceDomain Φ j) := sourceDomCharted Φ j
+          letI : ChartedSpace StandardClosedReferenceBounds.E3 (SourceDomain Φ j) := sourceDomCharted Φ j
           letI : T2Space (SourceDomain Φ j) := sourceDomT2 Φ j
           letI : IsManifold (𝓡 3) ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
           letI : SigmaCompactSpace (SourceDomain Φ j) := sourceDomSigmaOf Φ j (hsrc j)
@@ -187,7 +191,7 @@ theorem standard_closed_reference_bounds (τ : ℝ) (hτ : 0 < τ)
   refine ⟨Λ, hΛ, C, L, hC, hL, ?_⟩
   intro S x P φ Φ hsrc htgt hinit
   let : TopologicalSpace P.M := P.topology
-  let : ChartedSpace E3 P.M := P.charted
+  let : ChartedSpace StandardClosedReferenceBounds.E3 P.M := P.charted
   let : T2Space P.M := P.t2
   let : IsManifold (𝓡 3) ∞ P.M := P.smooth
   let : SigmaCompactSpace P.M := P.sigmaCompact

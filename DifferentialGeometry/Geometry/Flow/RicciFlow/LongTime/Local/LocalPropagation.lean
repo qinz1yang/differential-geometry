@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalPropagation
-import DifferentialGeometry.Geometry.Metric.PathLength
-import DifferentialGeometry.Geometry.Comparison.ScalarGradientBallBound
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalPropagation
+public import DifferentialGeometry.Geometry.Comparison.ScalarGradientBallBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

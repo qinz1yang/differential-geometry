@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Contracting
-import Mathlib.Topology.ContinuousMap.Compact
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.Contraction
-import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousMapComplete
+module
+
+public import Mathlib.Topology.MetricSpace.Contracting
+public import Mathlib.Topology.ContinuousMap.Compact
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.Contraction
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousMapComplete
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,7 +24,7 @@ instance instCompleteSpaceContinuousMapIcc {T : ℝ} :
     CompleteSpace C(↑(Set.Icc (0 : ℝ) T), X) :=
   ContinuousMap.instCompleteSpace
 
-private def pathOfCM {T : ℝ} (hT0 : (0 : ℝ) ≤ T)
+def pathOfCM {T : ℝ} (hT0 : (0 : ℝ) ≤ T)
     (u : C(↑(Set.Icc (0 : ℝ) T), X)) : ℝ → X :=
   Set.IccExtend hT0 u
 

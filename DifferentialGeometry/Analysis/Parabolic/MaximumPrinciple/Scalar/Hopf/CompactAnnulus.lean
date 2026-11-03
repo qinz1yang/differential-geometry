@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Barrier
-import DifferentialGeometry.Geometry.Boundary.DefiningFunction.Curve
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Barrier
+public import DifferentialGeometry.Geometry.Boundary.DefiningFunction.Curve
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.DifferentialOperator
+
+@[expose] public section
 
 set_option autoImplicit false
 

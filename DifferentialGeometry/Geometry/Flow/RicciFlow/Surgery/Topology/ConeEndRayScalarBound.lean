@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Neck.FiniteEnd
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Analysis.Asymptotics.RayProductBound
+module
+
+public import DifferentialGeometry.Geometry.Neck.FiniteEnd
+public import DifferentialGeometry.Analysis.Asymptotics.RayProductBound
+import all Mathlib.Data.Nat.Find
+
+@[expose] public section
 
 set_option autoImplicit false
 

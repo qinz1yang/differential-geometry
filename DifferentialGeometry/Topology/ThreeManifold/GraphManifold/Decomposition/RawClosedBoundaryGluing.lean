@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawBoundaryGluing
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgery
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawBoundaryGluing
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgery
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Handle.HalfBallCornerGraph
+module
+
+public import DifferentialGeometry.Topology.Handle.HalfBallCornerGraph
+
+@[expose] public section
 
 open Set Filter
 open scoped ContDiff Topology

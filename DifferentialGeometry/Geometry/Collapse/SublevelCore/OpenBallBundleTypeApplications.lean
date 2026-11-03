@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallBundleType
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallBundleType
+
+@[expose] public section
 
 set_option autoImplicit false
 

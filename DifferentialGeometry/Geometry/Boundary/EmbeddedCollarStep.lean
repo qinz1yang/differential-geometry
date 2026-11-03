@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.LiftedChart
-import DifferentialGeometry.Topology.Manifold.ProductCollarStep
+module
+
+public import DifferentialGeometry.Geometry.Boundary.LiftedChart
+public import DifferentialGeometry.Topology.Manifold.ProductCollarStep
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

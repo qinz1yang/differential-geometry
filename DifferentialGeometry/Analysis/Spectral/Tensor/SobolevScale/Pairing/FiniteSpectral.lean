@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.LinearMap
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
-import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.SlotSwapEquivariance
-import DifferentialGeometry.Analysis.InnerProductSpace.HilbertBasisFunctionalCalculus
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.DirichletGap
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.LinearMap
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.SlotSwapEquivariance
+public import DifferentialGeometry.Analysis.InnerProductSpace.HilbertBasisFunctionalCalculus
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bochner.DirichletGap
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Analysis.Elliptic

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Basis
-import Mathlib.Analysis.Calculus.Deriv.Add
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Analytic
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Basis
+public import Mathlib.Analysis.Calculus.Deriv.Add
+
+@[expose] public section
 
 open scoped BigOperators
 

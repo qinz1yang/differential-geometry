@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.DensityIdentification
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.NormEquivalence
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.DensityIdentification
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.NormEquivalence
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

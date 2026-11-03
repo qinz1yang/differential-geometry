@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageNearMarkers
-import DifferentialGeometry.Geometry.Fibration.StageSmooth
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageNearMarkers
+public import DifferentialGeometry.Geometry.Fibration.StageSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.ParameterizedConstantFlow
-import DifferentialGeometry.Topology.Manifold.NonvanishingHomotopy
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ParameterizedConstantFlow
+public import DifferentialGeometry.Topology.Manifold.NonvanishingHomotopy
+
+@[expose] public section
 
 noncomputable section
 open Set Topology

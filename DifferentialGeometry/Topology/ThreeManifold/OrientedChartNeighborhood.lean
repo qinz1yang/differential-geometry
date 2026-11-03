@@ -1,8 +1,9 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Tangent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartSimplexBlend
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Topology.Manifold.Background
-import DifferentialGeometry.Topology.VectorBundle.Orientation.Map
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartSimplexBlend
+
+@[expose] public section
 
 noncomputable section
 

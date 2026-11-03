@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureContinuity
-import DifferentialGeometry.Geometry.Metric.Distance.LocalBall
-import DifferentialGeometry.Topology.Compactness.ExtremumNeighborhood
-import DifferentialGeometry.Topology.Compactness.ProductNeighborhood
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.CurvatureContinuity
+public import DifferentialGeometry.Topology.Compactness.ExtremumNeighborhood
+public import DifferentialGeometry.Topology.Compactness.ProductNeighborhood
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 set_option autoImplicit false
 

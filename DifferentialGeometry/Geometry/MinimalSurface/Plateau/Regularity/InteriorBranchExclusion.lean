@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.FactorDegree
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+public import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.FactorDegree
+
+@[expose] public section
 
 set_option autoImplicit false
 

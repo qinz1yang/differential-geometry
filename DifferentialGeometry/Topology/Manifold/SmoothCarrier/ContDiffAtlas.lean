@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Metric
-import DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.Countable
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Metric
+public import DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.Countable
+
+@[expose] public section
 
 set_option autoImplicit false
 

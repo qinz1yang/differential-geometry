@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarking
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import DifferentialGeometry.Topology.ClosedBall.Complement
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarking
+public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import DifferentialGeometry.Topology.ClosedBall.Complement
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

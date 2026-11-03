@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.MetricSpace.EuclideanPacking
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.EuclideanPacking
+
+@[expose] public section
 
 set_option autoImplicit false
 

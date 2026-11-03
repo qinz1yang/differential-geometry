@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariationBoundaryFlux
-import DifferentialGeometry.Analysis.InnerProductSpace.Projection
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariationBoundaryFlux
+public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory

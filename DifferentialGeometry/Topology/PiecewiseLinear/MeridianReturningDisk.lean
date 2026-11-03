@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CappedLateralAnnulus
-import DifferentialGeometry.Topology.PiecewiseLinear.MeridianBigonStrip
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CappedLateralAnnulus
+public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianBigonStrip
+
+@[expose] public section
 
 open Set Topology
 

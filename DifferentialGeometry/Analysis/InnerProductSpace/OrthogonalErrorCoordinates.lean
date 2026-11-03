@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.Basic
-import Mathlib.Analysis.Normed.Operator.Prod
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+public import Mathlib.Analysis.Normed.Operator.Prod
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

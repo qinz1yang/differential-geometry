@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
+module
+
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import DifferentialGeometry.Geometry.Exponential.Flat.EuclideanAxis
+
+@[expose] public section
 
 set_option autoImplicit false
 

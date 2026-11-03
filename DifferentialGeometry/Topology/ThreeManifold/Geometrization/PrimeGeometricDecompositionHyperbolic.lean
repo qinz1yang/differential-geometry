@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Thurston.ZeroCutHyperbolic
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.UnionGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Transport
+
+@[expose] public section
 
 set_option autoImplicit false
 

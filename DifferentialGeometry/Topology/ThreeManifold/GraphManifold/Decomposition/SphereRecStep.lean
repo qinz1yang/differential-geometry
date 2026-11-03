@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ComponentsApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormBadModelsApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapBallApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapProjective
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCert
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ComponentsApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormBadModelsApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapBallApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCapProjective
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCert
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Covering.Separation
-import DifferentialGeometry.Topology.PiecewiseLinear.CoveringLift
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+module
+
+public import DifferentialGeometry.Topology.Covering.Separation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CoveringLift
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
+
+@[expose] public section
 
 noncomputable section
 

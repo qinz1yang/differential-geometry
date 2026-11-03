@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
-import DifferentialGeometry.Geometry.Metric.Coordinates.QuadraticBounds
-import DifferentialGeometry.Analysis.Matrix.InverseNorm
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.Control
+public import DifferentialGeometry.Geometry.Metric.Coordinates.QuadraticBounds
+
+@[expose] public section
 
 noncomputable section
 

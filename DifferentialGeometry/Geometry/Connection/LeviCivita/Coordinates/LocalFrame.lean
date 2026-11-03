@@ -1,6 +1,11 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
-import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import DifferentialGeometry.Geometry.Connection.LocalFrameRegularity
+public import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

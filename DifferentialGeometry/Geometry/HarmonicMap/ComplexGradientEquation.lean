@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,7 +18,7 @@ open scoped ContDiff Manifold Topology ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
 
-private def complexGradient (f : ℂ → ℝ) (z : ℂ) : ℂ :=
+def complexGradient (f : ℂ → ℝ) (z : ℂ) : ℂ :=
   ⟨fderiv ℝ f z 1 / 2, -fderiv ℝ f z Complex.I / 2⟩
 
 private theorem fderiv_complexGradient_apply {f : ℂ → ℝ} {z : ℂ}

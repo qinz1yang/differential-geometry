@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
-import DifferentialGeometry.Geometry.Metric.UnitTangent.Compactness
-import DifferentialGeometry.Topology.Metric.UniformMargin
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
+public import DifferentialGeometry.Geometry.Metric.UnitTangent.Compactness
+public import DifferentialGeometry.Topology.Metric.UniformMargin
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PositiveDefinite.Basic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PositiveDefinite.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,7 +16,7 @@ open scoped ENNReal RealInnerProductSpace Topology
 
 variable {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
 
-private abbrev Eucl := EuclideanSpace Real n
+abbrev Eucl := EuclideanSpace Real n
 
 private def standardGauss (y : Eucl (n := n)) : Real :=
   ((Real.pi : Real) ^ ((Fintype.card n : Real) / 2))⁻¹ *

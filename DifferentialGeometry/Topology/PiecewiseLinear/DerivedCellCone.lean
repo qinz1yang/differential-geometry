@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDerivedNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.ConePairExtension
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDerivedNeighborhood
+
+@[expose] public section
 
 open Set
 

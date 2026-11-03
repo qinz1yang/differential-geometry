@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Existence
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

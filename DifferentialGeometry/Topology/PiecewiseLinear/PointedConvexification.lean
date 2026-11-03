@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.LocallyConvex.Separation
-import DifferentialGeometry.Topology.PiecewiseLinear.Homogeneity
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSchoenflies
+module
+
+public import Mathlib.Analysis.LocallyConvex.Separation
+public import DifferentialGeometry.Topology.PiecewiseLinear.Homogeneity
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSchoenflies
+
+@[expose] public section
 
 open Set
 

@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusFlat
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusBallChart
-import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
-import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
-import DifferentialGeometry.Geometry.Metric.Regularity
-import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusFlat
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusBallChart
+public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+public import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
+public import DifferentialGeometry.Geometry.Metric.Regularity
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

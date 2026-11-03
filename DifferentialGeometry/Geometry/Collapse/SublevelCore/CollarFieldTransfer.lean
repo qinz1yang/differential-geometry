@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.DirectionMargin
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CommonFieldCore
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DirectionMargin
+
+@[expose] public section
 
 set_option autoImplicit false
 

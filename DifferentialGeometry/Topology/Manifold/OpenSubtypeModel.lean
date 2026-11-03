@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Topology.Manifold.OpenEuclideanChart
+module
+
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+public import DifferentialGeometry.Topology.Manifold.OpenEuclideanChart
+
+@[expose] public section
 
 noncomputable section
 

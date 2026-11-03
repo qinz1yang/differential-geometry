@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollarApplications
-import DifferentialGeometry.Geometry.Fibration.EdgeCoordinateFibre
-import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocksApplications
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollarApplications
+public import DifferentialGeometry.Geometry.Fibration.EdgeCoordinateFibre
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocksApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -33,7 +37,7 @@ variable {P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     T V}
 
 theorem hlam (C : StageChain P Kj Ξ Γ S eg c cw) : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by
-  obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := C.std
+  obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := C.1
   nlinarith
 
 end StageChain
@@ -50,14 +54,14 @@ theorem edge_height_row (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c cw) (hΔ2 :
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000) :
     (∀ k : L.edge.finite_centres.toFinset,
-      type_of% (efree L Ĉ.toChain.std.2.1 hμ hτ Ĉ.toChain.hlam hσc hb hγc hγc1 hβc1
+      type_of% (efree L Ĉ.toChain.1.2.1 hμ hτ Ĉ.toChain.hlam hσc hb hγc hγc1 hβc1
         ((Set.Finite.mem_toFinset _).mp k.2)) ∧
       type_of% (height_edge_coord_smooth_and_close L Ĉ.toChain ((Set.Finite.mem_toFinset _).mp k.2)) ∧
       type_of% (Ĉ.toChain.edge_height (Ĉ.rough.cw_nonneg 0) (Ĉ.rough.sigma_le 0).le hc hϑ
         hε0 hε ((Set.Finite.mem_toFinset _).mp k.2)) ∧
       type_of% (clauses L Ĉ.toChain hc ((Set.Finite.mem_toFinset _).mp k.2))) ∧
     type_of% (Ĉ.itemB_row hΔ2) :=
-  ⟨fun k => ⟨efree L Ĉ.toChain.std.2.1 hμ hτ Ĉ.toChain.hlam hσc hb hγc hγc1 hβc1
+  ⟨fun k => ⟨efree L Ĉ.toChain.1.2.1 hμ hτ Ĉ.toChain.hlam hσc hb hγc hγc1 hβc1
       ((Set.Finite.mem_toFinset _).mp k.2),
     height_edge_coord_smooth_and_close L Ĉ.toChain ((Set.Finite.mem_toFinset _).mp k.2),
     Ĉ.toChain.edge_height (Ĉ.rough.cw_nonneg 0) (Ĉ.rough.sigma_le 0).le hc hϑ hε0 hε

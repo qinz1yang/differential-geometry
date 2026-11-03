@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Collar.Superlevel
-import DifferentialGeometry.Topology.Manifold.Boundary.RegularBand
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.HeightStrip
+module
+
+public import DifferentialGeometry.Topology.Collar.Superlevel
+public import DifferentialGeometry.Topology.Manifold.Boundary.RegularBand
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.HeightStrip
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

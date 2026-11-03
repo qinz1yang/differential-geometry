@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HalfDiskBarrier
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.HarmonicComparison
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HalfDiskBarrier
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.HarmonicComparison
+
+@[expose] public section
 
 open Set Filter InnerProductSpace Metric
 open scoped Topology

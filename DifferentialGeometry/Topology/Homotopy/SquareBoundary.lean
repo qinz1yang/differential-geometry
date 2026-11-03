@@ -1,4 +1,8 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
+
+@[expose] public section
 
 noncomputable section
 

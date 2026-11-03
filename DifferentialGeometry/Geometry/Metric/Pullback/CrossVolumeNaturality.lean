@@ -1,5 +1,13 @@
-import Mathlib.Geometry.Manifold.Metrizable
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+module
+
+public import Mathlib.Geometry.Manifold.Metrizable
+public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,7 +30,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-private local instance upstreamCrossVolumeMeasurableM : MeasurableSpace M := borel M
+local instance upstreamCrossVolumeMeasurableM : MeasurableSpace M := borel M
 private local instance upstreamCrossVolumeBorelM : BorelSpace M := ⟨rfl⟩
 private local instance upstreamCrossVolumeMeasurableN : MeasurableSpace N := borel N
 private local instance upstreamCrossVolumeBorelN : BorelSpace N := ⟨rfl⟩

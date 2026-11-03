@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreCollarAvoidance
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreCollarAvoidance
+
+@[expose] public section
 
 noncomputable section
 
@@ -58,8 +60,10 @@ theorem shrink_collar_map {D : CompactCarrier.{u}} (E : BoundaryTori D n) (g : C
     (hg : ∀ i p, p ∈ halfCollarSource → R.collar i p ∈ s → g (R.collar i p) = E.collar i p)
     {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) (i : Fin n) {p : Torus × EuclideanHalfSpace 1}
     (hp : p ∈ halfCollarSource) (hs : (R.shrink hδ hδ1).collar i p ∈ s) :
-    g ((R.shrink hδ hδ1).collar i p) = (E.shrink hδ hδ1).collar i p :=
-  hg i (p.1, halfSpaceScale hδ p.2) (halfSpaceScale_mem hδ hδ1 hp) hs
+    g ((R.shrink hδ hδ1).collar i p) = (E.shrink hδ hδ1).collar i p := by
+  rw [R.shrink_collar_apply hδ hδ1 i p] at hs ⊢
+  rw [E.shrink_collar_apply hδ hδ1 i p]
+  exact hg i (p.1, halfSpaceScale hδ p.2) (halfSpaceScale_mem hδ hδ1 hp) hs
 
 theorem exists_shrink_zero_of_mem_image {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) {x : C.Carrier}
     (hx : x ∈ R.image) : ∃ i τ, x = (R.shrink hδ hδ1).collar i (τ, halfZero) := by

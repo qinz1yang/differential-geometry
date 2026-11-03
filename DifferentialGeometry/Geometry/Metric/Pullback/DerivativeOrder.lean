@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
-import DifferentialGeometry.Geometry.Metric.FiniteLedger.Coefficient
-import DifferentialGeometry.Geometry.Metric.FiniteLedger.Curvature
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
+module
+
+public import DifferentialGeometry.Geometry.Metric.FiniteLedger.Coefficient
+public import DifferentialGeometry.Geometry.Metric.FiniteLedger.Curvature
+public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
+
+@[expose] public section
 
 set_option autoImplicit false
 

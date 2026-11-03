@@ -1,5 +1,9 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Topology.ContinuousOn
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.ContinuousOn
+
+@[expose] public section
 
 noncomputable section
 

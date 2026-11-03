@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Operator.Hessian.Basic
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Frame
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.Frame
+
+@[expose] public section
 
 noncomputable section
 

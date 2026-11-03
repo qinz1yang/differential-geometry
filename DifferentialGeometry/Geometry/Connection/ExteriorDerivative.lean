@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
-import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
-import DifferentialGeometry.Geometry.DifferentialForm.Cotangent
-import DifferentialGeometry.Geometry.DifferentialForm.Exact
-import DifferentialGeometry.Topology.VectorField.PullbackExtendBracket
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.Analysis.Calculus.DifferentialForm.VectorField
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
+public import DifferentialGeometry.Geometry.DifferentialForm.Cotangent
+public import DifferentialGeometry.Geometry.DifferentialForm.Exact
+public import DifferentialGeometry.Topology.VectorField.PullbackExtendBracket
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,9 +1,13 @@
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Geometry.TensorField.Evaluation
-import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.PositiveSemidefinite
+module
+
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Geometry.TensorField.Evaluation
+public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.PositiveSemidefinite
+
+@[expose] public section
 
 set_option autoImplicit false
 

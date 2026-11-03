@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Convex.Hyperbolic
-import DifferentialGeometry.Geometry.Comparison.FourPoint
+module
+
+public import DifferentialGeometry.Analysis.Convex.Hyperbolic
+public import DifferentialGeometry.Geometry.Comparison.FourPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

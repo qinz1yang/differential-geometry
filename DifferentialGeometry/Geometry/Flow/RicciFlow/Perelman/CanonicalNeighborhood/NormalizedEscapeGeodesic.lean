@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelCurvaturePropagation
-import DifferentialGeometry.Geometry.Geodesic.Ray
-import DifferentialGeometry.Topology.Order.IntermediateValue
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelCurvaturePropagation
+public import DifferentialGeometry.Geometry.Geodesic.Ray
+public import DifferentialGeometry.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 noncomputable section
 open Filter Set

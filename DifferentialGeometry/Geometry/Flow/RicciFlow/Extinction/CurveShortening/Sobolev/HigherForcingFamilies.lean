@@ -1,46 +1,26 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientFamilies
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+module
 
-open private
-  circleFirstJet
-  DifferentialGeometry.Analysis.Parabolic.circleFirstJet from
-DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientFamilies
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleForcing
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleDerivativeForcingLift
+import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientFamilies
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
 
-open private
-  CircleHsPi
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CircleHsPi
-  circleHsPiInclusion
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.circleHsPiInclusion
-  circleHsPiCongr
-  DifferentialGeometry.Analysis.Parabolic.circleHsPiCongr from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-open private
-  referenceCircleSymmetricCoefficientFacts
-  DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
-open private
-  DifferentialGeometry.Analysis.Parabolic.vectorTensorHsNormedSpace from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
-open private
-  exists_tendsto_forcing_successor_of_coefficient_lift
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.exists_tendsto_forcing_successor_of_coefficient_lift
-  scalarSobolevPiInclusion
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.scalarSobolevPiInclusion from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleDerivativeForcingLift
-open private
-  reference_successor_principal_from_projection
-  DifferentialGeometry.Analysis.Parabolic.reference_successor_principal_from_projection
-  reference_exists_selected_coefficient_family_nat
-  DifferentialGeometry.Analysis.Parabolic.reference_exists_selected_coefficient_family_nat from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientFamilies
+@[expose] public section
+
+open DifferentialGeometry.Analysis.Parabolic (circleFirstJet)
+
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+open DifferentialGeometry.Analysis.Parabolic (circleHsPiCongr)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (referenceCircleSymmetricCoefficientFacts)
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (exists_tendsto_forcing_successor_of_coefficient_lift scalarSobolevPiInclusion)
+open DifferentialGeometry.Analysis.Parabolic (reference_successor_principal_from_projection reference_exists_selected_coefficient_family_nat)
 
 
 
 
-open private
-  duhamel_parabolic_equation_of_common_baseline
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.duhamel_parabolic_equation_of_common_baseline from
-  DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleForcing
+open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (duhamel_parabolic_equation_of_common_baseline)
 
 noncomputable section
 
@@ -54,10 +34,10 @@ open TensorHeatEquation TensorSpectral TimeSobolev QuasiLinear MaximalRegularity
 open AddCircle
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-attribute [local instance] DifferentialGeometry.Analysis.Parabolic.vectorTensorHsNormedSpace
+attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
 
-private theorem reference_exists_tendsto_forcing_successor
-    {X : Type*} {n : ℕ} {l : Filter X}
+private abbrev ReferenceTendstoForcingSuccessorStatement.{u_1} : Prop :=
+  ∀ {X : Type u_1} {n : ℕ} {l : Filter X}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
     {T : ℝ} (hT : 0 < T) (x₀ : X)
     (σ : X → ℝ) (hσ : Tendsto σ l (𝓝 (σ x₀)))
@@ -83,7 +63,7 @@ private theorem reference_exists_tendsto_forcing_successor
     (alpha : Metric.closedBall fref δ → ℝ →
       CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g 0 0 1)
     (reaction : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g (Fin n) 1) :
+      CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g (Fin n) 1),
     let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by exact_mod_cast (show k + 2 ≤ k + 3 by omega) :
         ((k + 2 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
@@ -147,8 +127,11 @@ private theorem reference_exists_tendsto_forcing_successor
             (parameterSecondDerivativeHs g (k + 3) (fHigh x i + Vnext x t i)) + b x t i) ∧
       Tendsto forceNext l (𝓝 (forceNext x₀)) ∧
       Tendsto Vnext l (𝓝 (Vnext x₀)) ∧
-      TendstoUniformlyOn Wnext (Wnext x₀) l (Icc 0 T) := by
-  intro J A P K R L K₀ P₀ J₀ Aphys U hcoeff hf hgood haPhysical hWU hPDE
+      TendstoUniformlyOn Wnext (Wnext x₀) l (Icc 0 T)
+
+private theorem reference_exists_tendsto_forcing_successor.{u_1} : ReferenceTendstoForcingSuccessorStatement.{u_1} := by
+  intro X n l g k T hT x₀ σ hσ fref δ ρ f fHigh force W hW a b aTop₁ Ch Cl hforce hfHigh ha hb hWlim haTop₁lim diffusion drift S hdiffusion hS alpha reaction
+    J A P K R L K₀ P₀ J₀ Aphys U hcoeff hf hgood haPhysical hWU hPDE
     haTop₁ hCh hCl hChlt hCllt
   apply exists_tendsto_forcing_successor_of_coefficient_lift
     (X := X) (ι := Fin n) (l := l) (T := T)
@@ -162,6 +145,7 @@ private theorem reference_exists_tendsto_forcing_successor
         hWnext hfHigh hWnextlim a diffusion drift hdiffusion hS alpha reaction
         hcoeff hf hgood haPhysical hWproject)
     hWU hPDE haTop₁ hCh hCl hChlt hCllt
+
 
 end DifferentialGeometry.Analysis.Parabolic
 
@@ -179,10 +163,10 @@ open TensorHeatEquation TensorSpectral TimeSobolev QuasiLinear MaximalRegularity
 open AddCircle
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-attribute [local instance] DifferentialGeometry.Analysis.Parabolic.vectorTensorHsNormedSpace
+attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
 
-private theorem reference_selected_forcing_successor
-    {X : Type*} {n : ℕ} {l : Filter X}
+private abbrev ReferenceSelectedForcingSuccessorStatement.{u_1} : Prop :=
+  ∀ {X : Type u_1} {n : ℕ} {l : Filter X}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
     {T : ℝ} (hT : 0 < T) (x₀ : X)
     (σ : X → ℝ) (hσ : Tendsto σ l (𝓝 (σ x₀)))
@@ -210,7 +194,7 @@ private theorem reference_selected_forcing_successor
     (alpha : Metric.closedBall fref δ → ℝ →
       CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g 0 0 1)
     (reaction : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g (Fin n) 1) :
+      CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g (Fin n) 1),
     let J := tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by exact_mod_cast (show k + 2 ≤ k + 3 by omega) :
         ((k + 2 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
@@ -271,8 +255,11 @@ private theorem reference_selected_forcing_successor
           (parameterSecondDerivativeHs g (k + 3) (fHigh x i + Vselected x t i)) + b x t i) ∧
     Tendsto forceSelected l (𝓝 (forceSelected x₀)) ∧
     Tendsto Vselected l (𝓝 (Vselected x₀)) ∧
-    TendstoUniformlyOn Wselected (Wselected x₀) l (Icc 0 T) := by
-  intro J A P K R L K₀ P₀ J₀ Aphys U hcoeff hf hgood haPhysical hWU hPDE
+    TendstoUniformlyOn Wselected (Wselected x₀) l (Icc 0 T)
+
+private theorem reference_selected_forcing_successor.{u_1} : ReferenceSelectedForcingSuccessorStatement.{u_1} := by
+  intro X n l g k T hT x₀ σ hσ fref δ ρ f fHigh force W forceSelected Wselected hW a b aTop₁ Ch Cl hforce hfHigh ha hb hWlim haTop₁lim diffusion drift S hdiffusion hS alpha reaction
+    J A P K R L K₀ P₀ J₀ Aphys U hcoeff hf hgood haPhysical hWU hPDE
     haTop₁ hCh hCl hChlt hCllt hSelected hWSelected Vselected
   obtain ⟨forceNext, Vnext, Wnext, hforceNext, hVforceNext, hWnext, hWproject,
       hWV, hhigh, hforceNextlim, hVnextlim, hWnextlim⟩ :=
@@ -315,6 +302,7 @@ private theorem reference_selected_forcing_successor
   · simpa only [funext heqV] using hVnextlim
   · exact (hWnextlim.congr (Eventually.of_forall heqW)).congr_right (heqW x₀)
 
+
 end DifferentialGeometry.Analysis.Parabolic
 
 end
@@ -331,10 +319,10 @@ open TensorHeatEquation TensorSpectral TimeSobolev QuasiLinear MaximalRegularity
 open AddCircle
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-attribute [local instance] DifferentialGeometry.Analysis.Parabolic.vectorTensorHsNormedSpace
+attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
 
-private theorem reference_exists_sobolev_successor_coefficients_timeShift
-    {X : Type*} [TopologicalSpace X] {n : ℕ} {D : Set X}
+private abbrev ReferenceSobolevSuccessorCoefficientsTimeShiftStatement.{u_1} : Prop :=
+  ∀ {X : Type u_1} [TopologicalSpace X] {n : ℕ} {D : Set X}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
     {T : ℝ} (hT : 0 < T) (σ : X → ℝ) (hσ : ContinuousOn σ D)
     (fref : CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 2))
@@ -361,7 +349,7 @@ private theorem reference_exists_sobolev_successor_coefficients_timeShift
     (W : X → ℝ → CircleHsPi g (Fin n) ((k + 3 : ℕ) : ℝ))
     (hforceCont : ContinuousOn force D)
     (hW : ∀ x, ContinuousOn (W x) (Icc 0 T))
-    (hWlim : ∀ x₀ ∈ D, TendstoUniformlyOn W (W x₀) (𝓝[D] x₀) (Icc 0 T)) :
+    (hWlim : ∀ x₀ ∈ D, TendstoUniformlyOn W (W x₀) (𝓝[D] x₀) (Icc 0 T)),
     let K₀ := circleHsPiInclusion g (Fin n)
       (by norm_num : (1 : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2)
     let P₀ := (circleFirstJet (ι := Fin n) g).comp K₀
@@ -437,7 +425,10 @@ private theorem reference_exists_sobolev_successor_coefficients_timeShift
         tensorScaleLaplacian (g := g) (r := 0) (s := 0) ((k + 2 : ℕ) : ℝ) (U x t i) +
           force x t i = scalarHsMul g (k + 2) (by simp) (J (a x t))
             (parameterSecondDerivativeHs g (k + 2) (P (H x i) + U x t i)) + J (b x t i)) ∧
-      ∀ x₀ ∈ D, Tendsto (fun x => (a x, b x)) (𝓝[D] x₀) (𝓝 (a x₀, b x₀)) := by
+      ∀ x₀ ∈ D, Tendsto (fun x => (a x, b x)) (𝓝[D] x₀) (𝓝 (a x₀, b x₀))
+
+private theorem reference_exists_sobolev_successor_coefficients_timeShift.{u_1} : ReferenceSobolevSuccessorCoefficientsTimeShiftStatement.{u_1} := by
+  intro X instTopologicalSpaceX n D g k T hT σ hσ fref δ ρ f f₀ H hHcont diffusion drift S hdiffusion hdrift hS alpha reaction F₂ W₂ W₃ a₂ b₂ aTop₁ force W hforceCont hW hWlim
   classical
   intro K₀ P₀ J₀ A₂ E₁ hcoeff hbaseH hbase₀ htime hW₃₂ ha₂ hb₂ haTop₁
     hCh₁ hCl₁ hPDE₂ hforce₂ hWU hWW₃
@@ -534,8 +525,8 @@ private theorem reference_exists_sobolev_successor_coefficients_timeShift
   exact hablim (𝓝[D] x₀) x₀ (hσ x₀ hx₀) (hHcont x₀ hx₀)
     (hforceCont x₀ hx₀) (hWlim x₀ hx₀)
 
-private theorem reference_exists_continuousOn_sobolev_forcing_successor_timeShift
-    {X : Type*} [TopologicalSpace X] {n : ℕ} {D : Set X}
+private abbrev ReferenceContinuousOnSobolevForcingSuccessorTimeShiftStatement.{u_1} : Prop :=
+  ∀ {X : Type u_1} [TopologicalSpace X] {n : ℕ} {D : Set X}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
     {T : ℝ} (hT : 0 < T) (σ : X → ℝ) (hσ : ContinuousOn σ D)
     (fref : CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 2))
@@ -563,7 +554,7 @@ private theorem reference_exists_continuousOn_sobolev_forcing_successor_timeShif
     (W : X → ℝ → CircleHsPi g (Fin n) ((k + 3 : ℕ) : ℝ))
     (hforceCont : ContinuousOn force D)
     (hW : ∀ x, ContinuousOn (W x) (Icc 0 T))
-    (hWlim : ∀ x₀ ∈ D, TendstoUniformlyOn W (W x₀) (𝓝[D] x₀) (Icc 0 T)) :
+    (hWlim : ∀ x₀ ∈ D, TendstoUniformlyOn W (W x₀) (𝓝[D] x₀) (Icc 0 T)),
     let K₀ := circleHsPiInclusion g (Fin n)
       (by norm_num : (1 : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2)
     let P₀ := (circleFirstJet (ι := Fin n) g).comp K₀
@@ -621,7 +612,10 @@ private theorem reference_exists_continuousOn_sobolev_forcing_successor_timeShif
         (by exact_mod_cast (show 3 ≤ k + 1 + 3 by omega) :
           ((3 : ℕ) : ℝ) ≤ ((k + 1 + 3 : ℕ) : ℝ)) (Wnext x t) = W₃ x t) ∧
       ContinuousOn forceNext D ∧
-      ∀ x₀ ∈ D, TendstoUniformlyOn Wnext (Wnext x₀) (𝓝[D] x₀) (Icc 0 T) := by
+      ∀ x₀ ∈ D, TendstoUniformlyOn Wnext (Wnext x₀) (𝓝[D] x₀) (Icc 0 T)
+
+private theorem reference_exists_continuousOn_sobolev_forcing_successor_timeShift.{u_1} : ReferenceContinuousOnSobolevForcingSuccessorTimeShiftStatement.{u_1} := by
+  intro X instTopologicalSpaceX n D g k T hT σ hσ fref δ ρ f f₀ H hHcont diffusion drift S hdiffusion hdrift hS alpha reaction F₂ W₂ W₃ a₂ b₂ aTop₁ haTop₁cont force W hforceCont hW hWlim
   classical
   intro K₀ P₀ J₀ A₂ E₁ hcoeff hbaseH hbase₀ htime hW₃₂ ha₂ hb₂ haTop₁
     hCh₁ hCl₁ hPDE₂ hforce₂ hWU hWW₃
@@ -737,6 +731,7 @@ private theorem reference_exists_continuousOn_sobolev_forcing_successor_timeShif
   · intro x₀ hx₀
     exact E.uniformContinuous.comp_tendstoUniformlyOn (hlimits x₀ hx₀).2.2.2.2.2
 
+
 end DifferentialGeometry.Analysis.Parabolic
 
 end
@@ -753,10 +748,10 @@ open TensorHeatEquation TensorSpectral TimeSobolev QuasiLinear MaximalRegularity
 open AddCircle
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-attribute [local instance] DifferentialGeometry.Analysis.Parabolic.vectorTensorHsNormedSpace
+attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
 
-private theorem reference_exists_continuousOn_sobolev_forcing_family_timeShift
-    {X : Type*} [TopologicalSpace X] {n : ℕ} {D : Set X}
+private abbrev ReferenceContinuousOnSobolevForcingFamilyTimeShiftStatement.{u_1} : Prop :=
+  ∀ {X : Type u_1} [TopologicalSpace X] {n : ℕ} {D : Set X}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T) (σ : X → ℝ) (hσ : ContinuousOn σ D)
     (fref : CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 2))
@@ -781,7 +776,7 @@ private theorem reference_exists_continuousOn_sobolev_forcing_family_timeShift
     (a₂ : X → timeL2 (TensorHs g 0 0 ((2 : ℕ) : ℝ)) T)
     (b₂ : X → timeL2 (CircleHsPi g (Fin n) ((2 : ℕ) : ℝ)) T)
     (aTop₁ : X → Lp (TensorHs g 0 0 ((1 : ℕ) : ℝ)) ∞ (timeMeasure T))
-    (haTop₁cont : ContinuousOn aTop₁ D) :
+    (haTop₁cont : ContinuousOn aTop₁ D),
     let K₀ := circleHsPiInclusion g (Fin n)
       (by norm_num : (1 : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2)
     let P₀ := (circleFirstJet (ι := Fin n) g).comp K₀
@@ -830,7 +825,10 @@ private theorem reference_exists_continuousOn_sobolev_forcing_family_timeShift
         (by exact_mod_cast (show 3 ≤ k + 3 by omega) :
           ((3 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ)) (W x t) = W₃ x t) ∧
       ContinuousOn force D ∧
-      ∀ x₀ ∈ D, TendstoUniformlyOn W (W x₀) (𝓝[D] x₀) (Icc 0 T) := by
+      ∀ x₀ ∈ D, TendstoUniformlyOn W (W x₀) (𝓝[D] x₀) (Icc 0 T)
+
+private theorem reference_exists_continuousOn_sobolev_forcing_family_timeShift.{u_1} : ReferenceContinuousOnSobolevForcingFamilyTimeShiftStatement.{u_1} := by
+  intro X instTopologicalSpaceX n D g T hT σ hσ fref δ ρ f initial hinitial diffusion drift S hdiffusion hdrift hS alpha reaction F₂ hF₂ W₂ W₃ hW₃ hW₃lim a₂ b₂ aTop₁ haTop₁cont
   classical
   intro K₀ P₀ J₀ A₂ E₁ hcoeff hbase htime hW₃₂ hW₃ae ha₂ hb₂ haTop₁ hCh₁ hCl₁ hPDE₂ k
   induction k with
@@ -857,6 +855,7 @@ private theorem reference_exists_continuousOn_sobolev_forcing_family_timeShift
       aTop₁ haTop₁cont force W hforceCont hW hWlim
       hcoeff (hbase (k + 1)) (hbase 0) htime hW₃₂ ha₂ hb₂ haTop₁
       hCh₁ hCl₁ hPDE₂ hforce₂ hWU hWW₃
+
 
 end DifferentialGeometry.Analysis.Parabolic
 

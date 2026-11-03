@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 

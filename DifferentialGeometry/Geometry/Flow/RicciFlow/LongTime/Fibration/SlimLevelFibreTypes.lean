@@ -1,11 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardTypeZeroLevel
-import DifferentialGeometry.Geometry.Fibration.StageChainCircleFibration
-import DifferentialGeometry.Geometry.Fibration.SlimLevelSet
-import DifferentialGeometry.Geometry.Fibration.CircleFibreType
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.SlimCentreFibreClassification
-import DifferentialGeometry.Topology.Manifold.SubmersionFiber
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.CircleFibreType
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.SlimCentreFibreClassification
+
+@[expose] public section
 
 noncomputable section
 

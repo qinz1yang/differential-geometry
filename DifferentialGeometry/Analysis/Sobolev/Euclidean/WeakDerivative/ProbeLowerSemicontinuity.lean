@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.MetricTarget.WeakCompactness
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.MetricTarget.WeakCompactness
+
+@[expose] public section
 
 section
 

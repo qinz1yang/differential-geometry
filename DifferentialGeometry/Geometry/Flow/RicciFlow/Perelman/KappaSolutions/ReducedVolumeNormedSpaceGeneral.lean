@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.OfNorm
-import Mathlib.Analysis.Normed.Group.Constructions
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Basic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.OfNorm
+public import Mathlib.Analysis.Normed.Group.Constructions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellSubcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactCellSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactOuterFace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellSubcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactCellSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactOuterFace
+
+@[expose] public section
 
 open Set Topology
 

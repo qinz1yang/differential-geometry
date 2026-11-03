@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.ModelAngleStability
-import DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ModelAngleStability
+public import DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

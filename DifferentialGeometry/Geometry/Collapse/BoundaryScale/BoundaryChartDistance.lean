@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.CurveSpeed
-import DifferentialGeometry.Geometry.Metric.EuclideanChart
+module
+
+public import DifferentialGeometry.Geometry.Metric.CurveSpeed
+public import DifferentialGeometry.Geometry.Metric.EuclideanChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

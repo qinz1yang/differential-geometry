@@ -1,7 +1,11 @@
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Topology.Connected.CoverBySides
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Topology.Connected.CoverBySides
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set

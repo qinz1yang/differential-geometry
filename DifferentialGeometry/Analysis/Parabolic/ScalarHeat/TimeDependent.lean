@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Family.Stationary
-import DifferentialGeometry.Geometry.Operator.Family.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Stationary
+public import DifferentialGeometry.Geometry.Operator.Family.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

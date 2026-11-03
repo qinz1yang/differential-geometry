@@ -1,5 +1,9 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
-import DifferentialGeometry.Topology.Double.SeamNeighborhood
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import DifferentialGeometry.Topology.Double.SeamNeighborhood
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainCircleFibration
-import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomains
-import DifferentialGeometry.Geometry.Fibration.StageChainZeroFaces
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainCircleFibration
+public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomains
+public import DifferentialGeometry.Geometry.Fibration.StageChainZeroFaces
+
+@[expose] public section
 
 set_option autoImplicit false
 

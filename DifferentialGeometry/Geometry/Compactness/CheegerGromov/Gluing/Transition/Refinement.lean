@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.Subsequence
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Transition.Subsequence
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

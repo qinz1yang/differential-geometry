@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.Reaction
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.ScalarLinearReactionBound
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Reaction
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.ScalarLinearReactionBound
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.InjectiveDerivative
-import DifferentialGeometry.Geometry.Connection.Laplacian.SelfAdjointConjugate
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
+module
+
+public import DifferentialGeometry.Analysis.Calculus.InjectiveDerivative
+public import DifferentialGeometry.Geometry.Connection.Laplacian.SelfAdjointConjugate
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
+
+@[expose] public section
 
 set_option autoImplicit false
 

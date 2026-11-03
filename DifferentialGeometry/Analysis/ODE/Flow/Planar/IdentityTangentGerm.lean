@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SmallGermCutoff
-import DifferentialGeometry.Analysis.Calculus.Interpolation.SmallPerturbation
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmallGermCutoff
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.SmallPerturbation
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

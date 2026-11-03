@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
-import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
+public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
+
+@[expose] public section
 
 set_option autoImplicit false
 

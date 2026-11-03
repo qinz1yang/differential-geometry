@@ -1,17 +1,16 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffRecord
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCapRadialCoordinates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedCanonicalWindow
-import DifferentialGeometry.Topology.Manifold.WorldBridges
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
 
-open private PreparedCutoffEventGeometry PreparedCutoffEventGeometry.toRetained
-  PreparedCutoffEventGeometry.neck PreparedCutoffEventGeometry.static
-  PreparedCutoffEventGeometry.old_eq_retained PreparedCutoffEventGeometry.tube_eq
-  DifferentialGeometry.RicciFlow.Surgery.Topology.orientedRotatedNeck
-  exists_original_backward_transfer
-  exists_geometricCutoffRecord_of_preparedEventGeometry from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffRecord
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffRecord
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCapRadialCoordinates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedCanonicalWindow
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffRecord
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology (PreparedCutoffEventGeometry orientedRotatedNeck exists_original_backward_transfer exists_geometricCutoffRecord_of_preparedEventGeometry)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.PreparedCutoffEventGeometry (toRetained neck static old_eq_retained tube_eq)
 
 set_option autoImplicit false
 
@@ -74,8 +73,7 @@ universe u
 
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 
-open private terminal_data_transport from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCap
+open DifferentialGeometry.RicciFlow.Surgery.Topology (terminal_data_transport)
 
 universe v
 

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTimeEquation
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientTensorEquation
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientTimeDual
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTimeEquation
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientTensorEquation
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientTimeDual
+import all Mathlib.MeasureTheory.Function.L2Space
+
+@[expose] public section
 
 noncomputable section
 

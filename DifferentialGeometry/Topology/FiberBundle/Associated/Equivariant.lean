@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Torsor.Basic
-import Mathlib.GroupTheory.GroupAction.Hom
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.Analysis.Convex.Basic
+module
+
+public import Mathlib.Algebra.Torsor.Basic
+public import Mathlib.GroupTheory.GroupAction.Hom
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.Analysis.Convex.Basic
+
+@[expose] public section
 
 open Set
 

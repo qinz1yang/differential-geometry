@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
-import DifferentialGeometry.Topology.PiecewiseLinear.RadialBandPush
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskLocalExtension
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
+public import DifferentialGeometry.Topology.PiecewiseLinear.RadialBandPush
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskLocalExtension
+
+@[expose] public section
 
 open Set Metric Topology Schoenflies
 

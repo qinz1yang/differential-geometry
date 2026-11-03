@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Geometry.Comparison.EqualRadiusStrainerMargin
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Geometry.Comparison.EqualRadiusStrainerMargin
+
+@[expose] public section
 
 set_option autoImplicit false
 

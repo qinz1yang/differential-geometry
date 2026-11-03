@@ -1,13 +1,17 @@
-import DifferentialGeometry.External.CanonicalTopology.Analysis.LocalDerivativeHomotopy
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZero
-import Mathlib.Analysis.Convex.Contractible
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalLinearMaps
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
-import Mathlib.Analysis.Calculus.FDeriv.Add
-import Mathlib.Analysis.Calculus.FDeriv.Comp
-import Mathlib.Analysis.Calculus.FDeriv.Congr
-import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Analysis.LocalDerivativeHomotopy
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZero
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalLinearMaps
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalCharts
+public import Mathlib.Analysis.Calculus.FDeriv.Add
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Analysis.Calculus.FDeriv.Congr
+public import Mathlib.Topology.OpenPartialHomeomorph.Continuity
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.Monotonicity
-import DifferentialGeometry.Analysis.Integration.Measure.PositiveWeight
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.Monotonicity
+public import DifferentialGeometry.Analysis.Integration.Measure.PositiveWeight
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -28,8 +32,8 @@ variable {I : ModelWithCorners Real E H}
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
-private local instance : MeasurableSpace M := borel M
+local instance Rigidity.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
+local instance instMeasurableSpaceRigidity : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem wEntropyFirstVariation_eq_neg_two_mul_tau_integral_square

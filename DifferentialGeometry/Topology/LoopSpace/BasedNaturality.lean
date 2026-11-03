@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle
+
+@[expose] public section
 
 noncomputable section
 

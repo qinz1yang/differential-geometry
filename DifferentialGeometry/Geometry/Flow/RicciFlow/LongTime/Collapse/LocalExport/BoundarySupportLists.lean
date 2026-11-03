@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsZero
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseEstimates
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseFourFamilyCover
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryLocalChartFamily
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsZero
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseEstimates
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseFourFamilyCover
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryLocalChartFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

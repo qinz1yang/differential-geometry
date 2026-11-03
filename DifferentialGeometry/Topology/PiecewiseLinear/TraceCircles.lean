@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+
+@[expose] public section
 
 open Set Topology
 

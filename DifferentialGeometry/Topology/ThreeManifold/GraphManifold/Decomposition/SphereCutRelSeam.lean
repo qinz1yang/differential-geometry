@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Seams
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreExcision
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Seams
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreExcision
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -151,8 +155,9 @@ theorem drillSeamLift_apply {L : CompactCarrier.{u}} {N : Type*} [TopologicalSpa
     [ChartedSpace (EuclideanHalfSpace 3) N]
     (Γ : PartialDiffeomorph halfCollarModel L.model (Torus × EuclideanHalfSpace 1) L.Carrier ∞)
     (e : L.Carrier ≃ₘ⟮L.model, 𝓡∂ 3⟯ N) (p : Torus × EuclideanHalfSpace 1) :
-    drillSeamLift hκ Γ e p = e (Γ (p.1, halfSpaceScale (mul_pos two_pos hκ) p.2)) :=
-  rfl
+    drillSeamLift hκ Γ e p = e (Γ (p.1, halfSpaceScale (mul_pos two_pos hκ) p.2)) := by
+  change e (shrinkHalfCollar (mul_pos two_pos hκ) Γ p) = _
+  rw [shrinkHalfCollar_apply]
 
 theorem drillSeamLift_source {L : CompactCarrier.{u}} {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanHalfSpace 3) N]

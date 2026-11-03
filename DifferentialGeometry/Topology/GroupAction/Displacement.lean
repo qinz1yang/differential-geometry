@@ -1,5 +1,9 @@
-import Mathlib.Topology.Algebra.ConstMulAction
-import Mathlib.Topology.MetricSpace.Basic
+module
+
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import Mathlib.Topology.MetricSpace.Basic
+
+@[expose] public section
 
 namespace ProperlyDiscontinuousSMul
 

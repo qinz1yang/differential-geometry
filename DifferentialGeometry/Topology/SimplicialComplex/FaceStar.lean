@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.SimplicialComplex.FaceBarycenter
-import DifferentialGeometry.Topology.SimplicialComplex.FaceShell
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricCompactness
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.FaceBarycenter
+public import DifferentialGeometry.Topology.SimplicialComplex.FaceShell
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricCompactness
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

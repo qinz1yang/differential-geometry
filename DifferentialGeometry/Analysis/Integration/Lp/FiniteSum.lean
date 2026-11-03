@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 open MeasureTheory
 open scoped ENNReal BigOperators

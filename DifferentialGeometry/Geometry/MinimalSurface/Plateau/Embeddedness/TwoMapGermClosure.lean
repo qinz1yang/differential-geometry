@@ -1,17 +1,18 @@
-import Mathlib.Analysis.Analytic.Uniqueness
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import DifferentialGeometry.Analysis.Calculus.Inverse.TwoMapCommonProjection
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedFixedPoint
-import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedWeakEquation
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedCoefficient
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeApproximation
-import DifferentialGeometry.Analysis.Complex.WeakHolomorphic.Continuous
-import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
-import DifferentialGeometry.Analysis.Elliptic.Planar.IsothermalPrincipal
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientZero
-import DifferentialGeometry.Geometry.HarmonicMap.TwoMapMinimalGraphDifference
-import DifferentialGeometry.Analysis.Calculus.Inverse.ImageGermRange
-import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UniqueContinuation
+module
+
+public import Mathlib.Analysis.Analytic.Uniqueness
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import DifferentialGeometry.Analysis.Calculus.Inverse.TwoMapCommonProjection
+public import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
+public import DifferentialGeometry.Analysis.Elliptic.Planar.IsothermalPrincipal
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientZero
+public import DifferentialGeometry.Geometry.HarmonicMap.TwoMapMinimalGraphDifference
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ImageGermRange
+public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UniqueContinuation
+public import Mathlib.RingTheory.Coalgebra.IsFrobenius
+public import Mathlib.RingTheory.HopfAlgebra.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RadialHomotopy
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeComparison
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainHomotopy
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RadialHomotopy
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeComparison
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainHomotopy
+
+@[expose] public section
 
 universe v
 

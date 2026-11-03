@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Sobolev
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.AffineMajorant
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.AddCircleTameComposition
-import DifferentialGeometry.Analysis.Sobolev.Time.CompositionH2
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Sobolev
+public import DifferentialGeometry.Analysis.Sobolev.Time.CompositionH2
+
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory Filter

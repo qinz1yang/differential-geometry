@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SpanningDiskNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSpanningDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitSeparation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SpanningDiskNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSpanningDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitSeparation
+
+@[expose] public section
 
 open Set Topology
 

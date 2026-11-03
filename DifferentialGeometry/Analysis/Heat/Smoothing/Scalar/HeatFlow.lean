@@ -1,20 +1,95 @@
-import DifferentialGeometry.Analysis.Heat.Semigroup.Mass
-import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.MildSolution
-import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.SpectralIdentification
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
-import DifferentialGeometry.Analysis.Parabolic.Harnack.LiYauHarnack
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Comparison
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ScalarPath
-import DifferentialGeometry.Analysis.Spectral.Scalar.EigenIdx
-import DifferentialGeometry.Analysis.Spectral.Scalar.Eigenfunction
-import DifferentialGeometry.Analysis.Spectral.Scalar.WeylBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.IteratedDeriv
-import DifferentialGeometry.Analysis.ODE.Linear
-import DifferentialGeometry.Analysis.Spectral.HilbertScale.Coefficients
-import DifferentialGeometry.Geometry.Metric.EDistance
-import DifferentialGeometry.Topology.Order.Interval
-import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Duhamel
+module
+
+public import DifferentialGeometry.Analysis.Heat.Semigroup.Mass
+public import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.SpectralIdentification
+public import DifferentialGeometry.Analysis.Parabolic.Harnack.LiYauHarnack
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Comparison
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.ScalarPath
+public import DifferentialGeometry.Analysis.Spectral.Scalar.EigenIdx
+public import DifferentialGeometry.Analysis.Spectral.Scalar.Eigenfunction
+public import DifferentialGeometry.Analysis.Spectral.Scalar.WeylBounds
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Parametric.JointSmoothness
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.IteratedDeriv
+public import DifferentialGeometry.Analysis.Spectral.HilbertScale.Coefficients
+public import DifferentialGeometry.Geometry.Metric.EDistance
+public import DifferentialGeometry.Topology.Order.Interval
+import all DifferentialGeometry.Analysis.Heat.Semigroup.SpectralBounds
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Archimedean.Real.Hom
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.NatCast
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Commute
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.InnerProductSpace.Completion
+import all Mathlib.Analysis.Normed.Group.Completion
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.MeasureTheory.Function.L2Space
+import all Mathlib.MeasureTheory.Function.LpSpace.Complete
+import all Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import all Mathlib.Order.Filter.AtTopBot.Basic
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Tactic.Ring.RingNF
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.NhdsWithin
+import all Mathlib.Topology.Order.Compact
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.Separation.CompletelyRegular
+import all Mathlib.Topology.VectorBundle.Constructions
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise)
@@ -63,7 +138,7 @@ private local instance tensorRSModelNormedSpaceLocal (r s : ℕ) :
     NormedSpace ℝ (TensorRSModel r s ℝ E) :=
   Tensor0SBundle.tensorRSModelNormedSpace r s
 
-private local instance tensorRSBundleTopologyLocal (r s : ℕ) :
+local instance tensorRSBundleTopologyLocal (r s : ℕ) :
     TopologicalSpace (TotalSpace (TensorRSModel r s ℝ E)
       (fun x : M => TensorRSSpace r s I x)) :=
   Tensor0SBundle.tensorRSBundleTopology r s
@@ -89,7 +164,7 @@ noncomputable def scalar0Cc
   ⟨TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) S.toSection,
     TensorRSField.scalar0_smooth (n := (∞ : WithTop ℕ∞)) S.toSection⟩
 
-private noncomputable def scalar0CcLinear
+noncomputable def scalar0CcLinear
     (g : SmoothRiemannianMetric I M) : SmoothCcTensor g 0 0 →ₗ[ℝ] SmoothScalar g where
   toFun := scalar0Cc g
   map_add' := by
@@ -2039,96 +2114,18 @@ theorem heatPower_one_inner_eq_lambda_coeff
   set hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g 0 0
   let lam : EigenIdx (I := I) (M := M) g → ℝ := fun k =>
     EigenIdx.lambda (I := I) (M := M) k
-  have hdef : heatPower (I := I) (M := M) g 1 t v =
-      ∑' k : EigenIdx (I := I) (M := M) g,
-        (lam k ^ 1 * Real.exp (-(lam k) * t)) • (⟪b k, v⟫_ℝ • b k) := by
-    unfold heatPower
-    rw [dite_eq_right (by norm_num : (1 : ℕ) ≠ 0)]
-    rw [dite_eq_left ht]
-    rfl
-  have hdef' : heatPower (I := I) (M := M) g 1 t v =
-      ∑' k : EigenIdx (I := I) (M := M) g,
-        (lam k ^ 1 * Real.exp (-(lam k * t))) • (⟪b k, v⟫_ℝ • b k) := by
-    rw [hdef]
-    apply tsum_congr
-    intro k
-    congr 2
-    · congr 1
-      ring
-  have ht0 : 0 ≤ t := ht.le
-  have hhalf : 0 < t / 2 := half_pos ht
-  obtain ⟨Md, hMd0, hbdd⟩ := exists_pow_mul_exp_neg_mul_bddAbove (t / 2) hhalf 1
-  have hlam_bdd (k : EigenIdx (I := I) (M := M) g) :
-      lam k * Real.exp (-(lam k * t)) ≤ Md := by
-    have h := hbdd (lam k)
-      (DifferentialGeometry.Analysis.Laplacian.Spectral.EigenIdx.lambda_nonneg
-        (I := I) (M := M) k)
-    calc
-      lam k * Real.exp (-(lam k * t))
-          = lam k ^ 1 * Real.exp (-(2 * (t / 2) * lam k)) := by
-            rw [pow_one]
-            congr 1
-            congr 1
-            ring
-      _ ≤ Md := h
-  have hsum : Summable (fun k : EigenIdx (I := I) (M := M) g =>
-      (lam k ^ 1 * Real.exp (-(lam k * t))) • (⟪b k, v⟫_ℝ • b k)) := by
-    have h_orthonormal : Orthonormal ℝ b := b.orthonormal
-    have h_orthFam :
-        OrthogonalFamily ℝ (fun _ : EigenIdx (I := I) (M := M) g => ℝ)
-          (fun i => LinearIsometry.toSpanSingleton ℝ
-            (Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-            (h_orthonormal.1 i)) :=
-      h_orthonormal.orthogonalFamily
-    let f : EigenIdx (I := I) (M := M) g → ℝ := fun k =>
-      lam k ^ 1 * Real.exp (-(lam k * t)) * ⟪b k, v⟫_ℝ
-    have h_sq : Summable (fun k => (f k) ^ 2) := by
-      refine Summable.of_nonneg_of_le (fun k => sq_nonneg _) ?_
-        ((summable_basis_coeff_sq (I := I) (M := M) g v).mul_left (Md ^ 2))
-      intro k
-      calc
-        (f k) ^ 2 = (lam k * Real.exp (-(lam k * t))) ^ 2 * (⟪b k, v⟫_ℝ) ^ 2 := by
-              dsimp [f]
-              rw [pow_one]
-              ring
-        _ ≤ Md ^ 2 * (⟪b k, v⟫_ℝ) ^ 2 := by
-              have hnn : 0 ≤ lam k * Real.exp (-(lam k * t)) :=
-                mul_nonneg
-                  (DifferentialGeometry.Analysis.Laplacian.Spectral.EigenIdx.lambda_nonneg
-                    (I := I) (M := M) k)
-                  (Real.exp_pos _).le
-              exact mul_le_mul ((sq_le_sq₀ hnn hMd0).mpr (hlam_bdd k)) (le_rfl)
-                (sq_nonneg _) (by positivity)
-    have h_iff := h_orthFam.summable_iff_norm_sq_summable
-      (fun k => lam k ^ 1 * Real.exp (-(lam k * t)) * ⟪b k, v⟫_ℝ)
-    have h_sq_eq : (fun k =>
-        ‖(lam k ^ 1 * Real.exp (-(lam k * t)) * ⟪b k, v⟫_ℝ)‖ ^ 2) =
-        (fun k => (lam k ^ 1 * Real.exp (-(lam k * t)) * ⟪b k, v⟫_ℝ) ^ 2) := by
-      funext k
-      rw [Real.norm_eq_abs, sq_abs]
-    rw [h_sq_eq] at h_iff
-    have h_summable_V : Summable (fun k =>
-        LinearIsometry.toSpanSingleton ℝ
-          (Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-          (h_orthonormal.1 k)
-          (lam k ^ 1 * Real.exp (-(lam k * t)) * ⟪b k, v⟫_ℝ)) :=
-      h_iff.mpr (Summable.congr h_sq (fun k => by
-        dsimp [f]))
-    have h_map_eq : (fun k =>
-        LinearIsometry.toSpanSingleton ℝ
-          (Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
-          (h_orthonormal.1 k)
-          (lam k ^ 1 * Real.exp (-(lam k * t)) * ⟪b k, v⟫_ℝ)) =
-        (fun k => (lam k ^ 1 * Real.exp (-(lam k * t))) • (⟪b k, v⟫_ℝ • b k)) := by
-      funext k
-      rw [LinearIsometry.toSpanSingleton_apply]
-      rw [mul_smul]
-    rwa [h_map_eq] at h_summable_V
   have hsumHP : HasSum (fun k : EigenIdx (I := I) (M := M) g =>
       (lam k ^ 1 * Real.exp (-(lam k * t))) • (⟪b k, v⟫_ℝ • b k))
       (heatPower (I := I) (M := M) g 1 t v) := by
-    rw [hdef']
-    exact hsum.hasSum
+    refine HasSum.congr_fun
+      ((b.hasSum_repr v).mapL (heatPower (I := I) (M := M) g 1 t)) ?_
+    intro k
+    rw [(heatPower (I := I) (M := M) g 1 t).map_smul,
+      HilbertBasis.repr_apply_apply,
+      heatPower_apply_basis_pos (I := I) (M := M) g 1 ht k]
+    change (lam k ^ 1 * Real.exp (-(lam k * t))) • (⟪b k, v⟫_ℝ • b k) =
+      ⟪b k, v⟫_ℝ • ((lam k ^ 1 * Real.exp (-(lam k) * t)) • b k)
+    rw [neg_mul, smul_comm]
   let hw_h : laplacianDomain (I := I) (M := M) g :=
     ⟨smoothToH1Compl (I := I) (M := M) g (scalarEigenFunction g j),
       smoothToH1Compl_mem_laplacianDomain (I := I) (M := M) (scalarEigenFunction g j)⟩
@@ -8126,7 +8123,7 @@ private theorem scalarHeatFlowTensor_smoothInitial_harnack_of_nonnegative_ricci
     (fun t ht => ⟨ht.1, le_trans ht.2 (by linarith)⟩)
     (fun t ht => ⟨ht.1, lt_trans ht.2 (by linarith)⟩) x y
 
-private noncomputable def scalarConst
+noncomputable def scalarConst
     (g : SmoothRiemannianMetric I M) (δ : ℝ) : SmoothScalar g :=
   ⟨fun _ => δ, contMDiff_const⟩
 

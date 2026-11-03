@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.AbstractSecondJet
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RHS.Bounds.AbstractSecondJet
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

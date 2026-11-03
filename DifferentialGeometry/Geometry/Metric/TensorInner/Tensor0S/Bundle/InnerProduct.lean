@@ -1,18 +1,22 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Topology.VectorBundle.Riemannian
-import Mathlib.Analysis.LocallyConvex.Bounded
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Analysis.Normed.Module.Multilinear.Curry
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.Analysis.InnerProductSpace.Positive
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import Mathlib.Analysis.LocallyConvex.Bounded
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
+
+@[expose] public section
 
 noncomputable section
 
@@ -31,13 +35,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private instance bundleDualTopologicalSpace (s : ℕ) (b : M) :
+instance bundleDualTopologicalSpace (s : ℕ) (b : M) :
     TopologicalSpace (Tensor0SSpace s I b →L[ℝ] ℝ) :=
   ContinuousLinearMap.topologicalSpace
     (𝕜₁ := ℝ) (𝕜₂ := ℝ) (σ := RingHom.id ℝ)
     (E := Tensor0SSpace s I b) (F := ℝ)
 
-private def innerModelBilin
+def innerModelBilin
     (g : SmoothRiemannianMetric I M) (s : ℕ) (b : M) :
     Tensor0SModel s ℝ E →ₗ[ℝ] Tensor0SModel s ℝ E →ₗ[ℝ] ℝ :=
   LinearMap.mk₂ ℝ
@@ -57,7 +61,7 @@ private def innerModelBilin
     innerModelBilin (I := I) (M := M) g s b T S =
       covariantTensorInnerPointwise (I := I) (M := M) s g b T S := rfl
 
-private def innerModelLinearOuter
+def innerModelLinearOuter
     (g : SmoothRiemannianMetric I M) (s : ℕ) (b : M) :
     Tensor0SModel s ℝ E →ₗ[ℝ] (Tensor0SModel s ℝ E →L[ℝ] ℝ) where
   toFun := fun T =>
@@ -90,12 +94,12 @@ def innerModelCLM
     innerModelCLM (I := I) (M := M) g s b T S =
       covariantTensorInnerPointwise (I := I) (M := M) s g b T S := rfl
 
-private def bundleCLE (s : ℕ) (b : M) :
+def bundleCLE (s : ℕ) (b : M) :
     Tensor0SSpace s I b ≃L[ℝ]
       Tensor0SModel s ℝ E :=
   Tensor0SBundle.tensor0SSpaceContinuousLinearEquiv (𝕜 := ℝ) (E := E) (I := I) (M := M) s b
 
-private def bundleToModelCLM (s : ℕ) (b : M) :
+def bundleToModelCLM (s : ℕ) (b : M) :
     Tensor0SSpace s I b →L[ℝ]
       Tensor0SModel s ℝ E :=
   (bundleCLE (I := I) (M := M) (E := E) s b).toContinuousLinearMap
@@ -111,7 +115,7 @@ private def modelToBundleCLM (s : ℕ) (b : M) :
       Tensor0SSpace s I b :=
   (bundleCLE (I := I) (M := M) (E := E) s b).symm.toContinuousLinearMap
 
-private def precompBundleCLM (s : ℕ) (b : M) :
+def precompBundleCLM (s : ℕ) (b : M) :
     (Tensor0SModel s ℝ E →L[ℝ] ℝ) →L[ℝ]
       (Tensor0SSpace s I b →L[ℝ] ℝ) :=
   ((bundleCLE (I := I) (M := M) (E := E) s b).symm.arrowCongr

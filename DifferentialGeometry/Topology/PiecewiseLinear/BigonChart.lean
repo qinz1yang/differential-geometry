@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BigonBall
-import DifferentialGeometry.Topology.PiecewiseLinear.BigonCarrier
-import DifferentialGeometry.Topology.PiecewiseLinear.BigonInvariantUpdate
-import DifferentialGeometry.Topology.PiecewiseLinear.BigonSupport
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactGeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPlaneChart
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BigonBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.BigonCarrier
+public import DifferentialGeometry.Topology.PiecewiseLinear.BigonInvariantUpdate
+public import DifferentialGeometry.Topology.PiecewiseLinear.BigonSupport
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactGeneralPosition
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskPlaneChart
+
+@[expose] public section
 
 open Set Topology
 

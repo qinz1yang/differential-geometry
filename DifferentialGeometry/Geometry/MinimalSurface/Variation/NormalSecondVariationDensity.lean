@@ -1,19 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import DifferentialGeometry.Geometry.Comparison.Variation.SmoothEnergy
-import DifferentialGeometry.Geometry.Connection.SourceSectionPairing
-import DifferentialGeometry.Geometry.Connection.SourceSectionRestriction
-import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
-import DifferentialGeometry.Geometry.Measure.Area.ChangeOfFrame
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
-import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
-import DifferentialGeometry.Geometry.Metric.SourceTangent
-import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalEnergy
-import DifferentialGeometry.Geometry.Submanifold.Variation.NormalMetricDerivative
-import DifferentialGeometry.Geometry.Submanifold.Variation.SecondMetricDerivative
-import DifferentialGeometry.Geometry.Measure.Area.SecondMetricDerivative
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.NormalStability
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.NormalStability
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

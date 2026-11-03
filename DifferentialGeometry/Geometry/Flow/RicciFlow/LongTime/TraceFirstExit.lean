@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceLeftWindow
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceLeftWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

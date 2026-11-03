@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.OrientationParity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.OrientationParity
+public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+
+@[expose] public section
 
 open Finset Set
 

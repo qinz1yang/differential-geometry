@@ -1,13 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Basic
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Metric.Instances
-import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Gronwall
-import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Radius
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Jacobi
-import DifferentialGeometry.Analysis.InnerProductSpace.ContinuousForms
-import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.CurvatureBounds
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Basic
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.BoundedGeometry
+public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Radius
+public import DifferentialGeometry.Analysis.InnerProductSpace.ContinuousForms
+public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.CurvatureBounds
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

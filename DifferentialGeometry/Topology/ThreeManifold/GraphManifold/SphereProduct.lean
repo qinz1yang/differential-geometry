@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -95,15 +100,15 @@ local instance : Fact (Module.finrank ℝ ℂ = 1 + 1) := ⟨by simp⟩
 local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 1 + 1) := ⟨by simp⟩
 local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-private abbrev planeComplex : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] ℂ :=
+abbrev planeComplex : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] ℂ :=
   Complex.orthonormalBasisOneI.repr.symm
 
-private theorem planeComplex_mem_sphere (x : sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) :
+theorem planeComplex_mem_sphere (x : sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) :
     planeComplex x ∈ sphere (0 : ℂ) 1 := by
   rw [mem_sphere_zero_iff_norm, LinearIsometryEquiv.norm_map]
   exact norm_eq_of_mem_sphere x
 
-private theorem planeComplex_symm_mem_sphere (z : sphere (0 : ℂ) 1) :
+theorem planeComplex_symm_mem_sphere (z : sphere (0 : ℂ) 1) :
     planeComplex.symm z ∈ sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 := by
   rw [mem_sphere_zero_iff_norm, LinearIsometryEquiv.norm_map]
   exact norm_eq_of_mem_sphere z
@@ -134,7 +139,7 @@ def sphereTwoSurface : CompactSurface.{0} where
   smooth := inferInstanceAs (IsManifold (𝓡 2) ∞ (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1))
   connected := connectedSpace_sphereTwo
 
-private def univOpensDiffeomorph {M : Type*} [TopologicalSpace M]
+def univOpensDiffeomorph {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] (U : TopologicalSpace.Opens M)
     (h : ∀ x : M, x ∈ U) : U ≃ₘ⟮𝓡 3, 𝓡 3⟯ M where
   toFun := Subtype.val
@@ -144,7 +149,7 @@ private def univOpensDiffeomorph {M : Type*} [TopologicalSpace M]
   contMDiff_toFun := contMDiff_subtype_val
   contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff U _).mp contMDiff_id
 
-private abbrev productChart :
+abbrev productChart :
     sphereTwoTimesCircleLift.Carrier ≃ₘ⟮𝓡 3, (𝓡 2).prod (𝓡 1)⟯
       SphereTwoTimesCircle :=
   sphereTwoTimesCircleModelCopy.equiv.symm

@@ -1,17 +1,14 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.CompactSupportFlowAcceleration
-import DifferentialGeometry.Geometry.Comparison.Variation.SmoothEnergy
-import DifferentialGeometry.Geometry.Connection.LeviCivita.SelfDerivative
-import DifferentialGeometry.Geometry.Exponential.Variation.Jacobi
-import DifferentialGeometry.Geometry.Measure.Area.ConformalMetricDerivative
-import DifferentialGeometry.Geometry.Measure.Area.FlowFrameDensity
-import DifferentialGeometry.Geometry.Measure.Area.SecondMetricDerivative
-import DifferentialGeometry.Geometry.Metric.CompactSourceCurves
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalEnergy
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskTrace
-import DifferentialGeometry.Geometry.Submanifold.Variation.NormalMetricDerivative
-import DifferentialGeometry.Geometry.Submanifold.Variation.SecondMetricDerivative
-import DifferentialGeometry.Analysis.Calculus.SecondDerivativePolarization
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.CompactSupportFlowAcceleration
+public import DifferentialGeometry.Geometry.Measure.Area.FlowFrameDensity
+public import DifferentialGeometry.Geometry.Measure.Area.SecondMetricDerivative
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
+public import DifferentialGeometry.Geometry.Submanifold.Variation.NormalMetricDerivative
+public import DifferentialGeometry.Geometry.Submanifold.Variation.SecondMetricDerivative
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivativePolarization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

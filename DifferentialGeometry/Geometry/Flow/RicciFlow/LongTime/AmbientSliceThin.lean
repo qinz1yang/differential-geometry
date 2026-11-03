@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyOfCoresConstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmbient
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyOfCoresConstruction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmbient
+
+@[expose] public section
 
 set_option autoImplicit false
 

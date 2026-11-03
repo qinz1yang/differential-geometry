@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.VectorField.Linearization
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.SecondOrderPart
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.VectorField.Linearization
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.SecondOrderPart
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

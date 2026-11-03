@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformCapWindowScalarLowerBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationResidual
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformCapWindowScalarLowerBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationResidual
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlot
-import DifferentialGeometry.Geometry.Collapse.BoundaryRigidityEstimates
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlot
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRigidityEstimates
+
+@[expose] public section
 
 set_option autoImplicit false
 

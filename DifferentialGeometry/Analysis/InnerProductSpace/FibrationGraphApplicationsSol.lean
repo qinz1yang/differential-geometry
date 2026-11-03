@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.ProdL2
-import Mathlib.LinearAlgebra.Eigenspace.Basic
-import DifferentialGeometry.Analysis.Calculus.GraphCoverage
-import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedGraphRank
+module
+
+public import Mathlib.Analysis.InnerProductSpace.ProdL2
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
+public import DifferentialGeometry.Analysis.Calculus.GraphCoverage
+public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedGraphRank
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialCapEnd
-import DifferentialGeometry.Geometry.Neck.SpatialNormalization
-import DifferentialGeometry.Topology.Manifold.CylinderCollar.CoreAtlas
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialCapEnd
+public import DifferentialGeometry.Geometry.Neck.SpatialNormalization
+public import DifferentialGeometry.Topology.Manifold.CylinderCollar.CoreAtlas
+
+@[expose] public section
 
 noncomputable section
 open Set Manifold

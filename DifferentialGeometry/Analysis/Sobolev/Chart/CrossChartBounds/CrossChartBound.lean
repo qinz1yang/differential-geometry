@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.Transition
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompactExtension
-import DifferentialGeometry.Analysis.Sobolev.Tools.StrictStrongSupport
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompactExtension
+public import DifferentialGeometry.Analysis.Sobolev.Tools.StrictStrongSupport
+public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
+
+@[expose] public section
 
 noncomputable section
 

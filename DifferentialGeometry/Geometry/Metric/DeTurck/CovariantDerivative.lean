@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
-import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Trace
+module
+
+public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Identities
+public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.Trace
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedStep
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearIso
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenStep
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedStep
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearIso
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenStep
+
+@[expose] public section
 
 set_option autoImplicit false
 

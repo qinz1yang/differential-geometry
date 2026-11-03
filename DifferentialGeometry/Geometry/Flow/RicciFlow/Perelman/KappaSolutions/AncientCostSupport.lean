@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.FixedInitialGerm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.EndpointPairing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.TerminalUpperSupport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.TailVariation
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.FixedInitialGerm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.EndpointPairing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.TerminalUpperSupport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.TailVariation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

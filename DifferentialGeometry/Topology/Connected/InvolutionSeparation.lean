@@ -1,5 +1,9 @@
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Homeomorph.Lemmas
+
+@[expose] public section
 
 noncomputable section
 

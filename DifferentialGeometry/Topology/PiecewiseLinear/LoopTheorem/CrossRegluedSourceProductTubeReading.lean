@@ -3,18 +3,56 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceProductTube
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceProductTube
+import all Mathlib.Algebra.EuclideanDomain.Basic
+import all Mathlib.Algebra.EuclideanDomain.Field
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private noncomputable def bandParameter (r c s : ℝ) : ℝ := (s - c) / r + c
+noncomputable def bandParameter (r c s : ℝ) : ℝ := (s - c) / r + c
 
-private def narrowBand (r c : ℝ) : Set (ℝ × ℝ) :=
+def narrowBand (r c : ℝ) : Set (ℝ × ℝ) :=
   Icc (c - r / 2) (c + r / 2) ×ˢ Icc (0 : ℝ) 1
 
-private noncomputable def bandMap (r c : ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
+noncomputable def bandMap (r c : ℝ) (p : ℝ × ℝ) : ℝ × ℝ :=
   (bandParameter r c p.1, p.2)
 
 private theorem bandParameter_mul {r : ℝ} (hr : r ≠ 0) (c s : ℝ) :
@@ -91,20 +129,20 @@ private theorem isPLHomeomorphOn_bandMap {r : ℝ} (hr : 0 < r) (c : ℝ) :
     ((isPiecewiseAffineOn_bandMap r c).mono_of_isPolyhedron hpoly (subset_univ _))
     (bijOn_bandMap hr c)
 
-private noncomputable def narrowSheetPos (r : ℝ) : (ℝ × ℝ) → (ℝ × ℝ) × ℝ :=
+noncomputable def narrowSheetPos (r : ℝ) : (ℝ × ℝ) → (ℝ × ℝ) × ℝ :=
   seamSheetPos ∘ bandMap r (3 / 2)
 
-private noncomputable def narrowSheetNeg (r : ℝ) : (ℝ × ℝ) → (ℝ × ℝ) × ℝ :=
+noncomputable def narrowSheetNeg (r : ℝ) : (ℝ × ℝ) → (ℝ × ℝ) × ℝ :=
   seamSheetNeg ∘ bandMap r (7 / 2)
 
-private theorem isPLHomeomorphOn_narrowSheetPos {r : ℝ} (hr : 0 < r) :
+theorem isPLHomeomorphOn_narrowSheetPos {r : ℝ} (hr : 0 < r) :
     IsPLHomeomorphOn (narrowSheetPos r) (narrowBand r (3 / 2)) bentSheetPos := by
   have h := isPLHomeomorphOn_bandMap hr (3 / 2)
   rw [show (3 / 2 - 1 / 2 : ℝ) = 1 by norm_num,
     show (3 / 2 + 1 / 2 : ℝ) = 2 by norm_num] at h
   exact h.trans isPLHomeomorphOn_seamSheetPos
 
-private theorem isPLHomeomorphOn_narrowSheetNeg {r : ℝ} (hr : 0 < r) :
+theorem isPLHomeomorphOn_narrowSheetNeg {r : ℝ} (hr : 0 < r) :
     IsPLHomeomorphOn (narrowSheetNeg r) (narrowBand r (7 / 2)) bentSheetNeg := by
   have h := isPLHomeomorphOn_bandMap hr (7 / 2)
   rw [show (7 / 2 - 1 / 2 : ℝ) = 3 by norm_num,
@@ -173,7 +211,7 @@ private theorem narrowSheetNeg_mem_cylinder {r : ℝ} (hr : 0 < r) {p : ℝ × �
     have h := (isPLHomeomorphOn_narrowSheetNeg hr).bijOn.mapsTo hp
     exact ⟨bentArcNeg_subset_spliceSquare h.1, h.2⟩
 
-private noncomputable def narrowCoord (r : ℝ) (x : EuclideanSpace ℝ (Fin 2)) :
+noncomputable def narrowCoord (r : ℝ) (x : EuclideanSpace ℝ (Fin 2)) :
     Bool × ((ℝ × ℝ) × ℝ) :=
   if (seamWitnessPlane.symm x).1 ≤ 5 / 2 then
     (true, narrowSheetPos r (seamWitnessPlane.symm x))
@@ -213,7 +251,7 @@ private theorem product_reglued_eq_neg {r : ℝ} (hr : 0 < r)
   rw [scale_narrowSheetNeg hr, crossRegluedProductMap_eq_seamModelMap h.1.2,
     seamModelMap_eq_seamSheetNeg h.1.1 h.1.2]
 
-private theorem narrow_source_eq {r : ℝ} (hr : 0 < r) (hr1 : r ≤ 1) :
+theorem narrow_source_eq {r : ℝ} (hr : 0 < r) (hr1 : r ≤ 1) :
     (seamWitnessPlane '' narrowBand r (3 / 2)) ∪
       (seamWitnessPlane '' narrowBand r (7 / 2)) =
         crossRegluedProductCell.domain ∩ crossRegluedProductCell ⁻¹'
@@ -251,12 +289,12 @@ private theorem narrow_source_eq {r : ℝ} (hr : 0 < r) (hr1 : r ≤ 1) :
       apply (narrowSheetNeg_mem_cylinder hr).mp
       exact heq.symm ▸ hq
 
-private def narrowFace (r : ℝ) : Set (ℝ × ℝ) :=
+def narrowFace (r : ℝ) : Set (ℝ × ℝ) :=
   ((Icc 0 (3 / 2 - r / 2) ×ˢ Icc (0 : ℝ) 1) ∪
     (Icc (3 / 2 + r / 2) (7 / 2 - r / 2) ×ˢ Icc (0 : ℝ) 1)) ∪
       (Icc (7 / 2 + r / 2) 5 ×ˢ Icc (0 : ℝ) 1)
 
-private theorem isPolyhedron_narrowFace (r : ℝ) : IsPolyhedron (narrowFace r) :=
+theorem isPolyhedron_narrowFace (r : ℝ) : IsPolyhedron (narrowFace r) :=
   ((isHPolytope_Icc.isPolyhedron.prod isHPolytope_Icc.isPolyhedron).union
     (isHPolytope_Icc.isPolyhedron.prod isHPolytope_Icc.isPolyhedron)).union
       (isHPolytope_Icc.isPolyhedron.prod isHPolytope_Icc.isPolyhedron)

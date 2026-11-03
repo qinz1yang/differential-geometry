@@ -1,9 +1,13 @@
-import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.Algebra.Category.ModuleCat.Colimits
-import Mathlib.GroupTheory.Perm.Sign
-import Mathlib.Order.Interval.Finset.Fin
-import DifferentialGeometry.Topology.Simplex.Coordinates
+module
+
+public import Mathlib.AlgebraicTopology.SimplicialSet.Subdivision
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
+public import Mathlib.GroupTheory.Perm.Sign
+public import Mathlib.Order.Interval.Finset.Fin
+public import DifferentialGeometry.Topology.Simplex.Coordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 

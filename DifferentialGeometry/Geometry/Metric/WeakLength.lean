@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.AlmostEverywhereLipschitz
-import DifferentialGeometry.Geometry.Measure.EuclideanChart
-import DifferentialGeometry.Geometry.Metric.ChartLipschitz.DistanceComparison
-import DifferentialGeometry.Topology.LocalLipschitzVariation
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.AlmostEverywhereLipschitz
+public import DifferentialGeometry.Geometry.Measure.EuclideanChart
+public import DifferentialGeometry.Geometry.Metric.ChartLipschitz.DistanceComparison
+public import DifferentialGeometry.Topology.LocalLipschitzVariation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

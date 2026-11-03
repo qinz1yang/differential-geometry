@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorConjugation
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorReaction
-import DifferentialGeometry.Geometry.Metric.BundlePullback
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorConjugation
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorReaction
+public import DifferentialGeometry.Geometry.Metric.BundlePullback
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

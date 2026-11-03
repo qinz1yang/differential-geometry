@@ -1,8 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BallSphereLink
-import DifferentialGeometry.Topology.PiecewiseLinear.LocalSurfaceLink
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCurveTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceInteriorFrontierOpen
-import DifferentialGeometry.Topology.PiecewiseLinear.Transversality
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceInteriorFrontierOpen
+public import DifferentialGeometry.Topology.PiecewiseLinear.Transversality
+
+@[expose] public section
 
 open Set Topology
 

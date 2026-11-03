@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSmoothness
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSmoothness
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.MetricFamilySmoothOn
+public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

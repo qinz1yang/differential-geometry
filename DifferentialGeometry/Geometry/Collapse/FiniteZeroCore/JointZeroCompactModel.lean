@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteLimitModelConstructions
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CurvatureScaleBinding
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Analysis.Asymptotics.CurvatureScale
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteLimitModelConstructions
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.EventualBounds
+public import DifferentialGeometry.Analysis.Asymptotics.CurvatureScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,46 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SupportRegionNeck
+module
 
-set_option backward.isDefEq.respectTransparency false
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SupportRegionNeck
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.PUnit
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Algebra.Ring.PUnit
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Basic.Finite.Prod
+import all Mathlib.Data.Fintype.Prod
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 noncomputable section
 
@@ -32,14 +72,14 @@ theorem isSmoothEmbedding_subtypeVal
     ((C.ambientChart x).toOpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
       (C.ambientChart x).contMDiffOn_toFun (C.ambientChart x).contMDiffOn_invFun)
     (fun y hy => by
-      rw [SmoothBoundaryAtlas.chart, OpenPartialHomeomorph.restrictSubtypes_source] at hy
+      change y ∈ Subtype.val ⁻¹' (C.ambientChart x).toOpenPartialHomeomorph.source at hy
       exact hy)
   intro z hz
   rw [OpenPartialHomeomorph.extend_target'] at hz
   obtain ⟨w, hw, rfl⟩ := hz
   have hwt : ((𝓡∂ n) w) ∈ (C.ambientChart x).target := by
-    rw [SmoothBoundaryAtlas.chart, OpenPartialHomeomorph.restrictSubtypes_target] at hw
-    exact hw
+    change w ∈ Subtype.val ⁻¹' (C.ambientChart x).toOpenPartialHomeomorph.target at hw
+    simpa using hw
   have hst : ((𝓡∂ n) w) ∈
       (C.ambientChart x).toOpenPartialHomeomorph.target := hwt
   have hsymm : (Subtype.val ((C.chart x).symm w) : M) =
@@ -194,7 +234,11 @@ noncomputable def translateChart (t : ℝ) : OpenPartialHomeomorph ℝ ℝ :=
     (DifferentialGeometry.Topology.translateDiffeomorph t).toPartialDiffeomorph
 
 @[simp]
-theorem translateChart_apply (t r : ℝ) : translateChart t r = r + t := rfl
+theorem translateChart_apply (t r : ℝ) : translateChart t r = r + t := by
+  rw [translateChart]
+  rw [PartialDiffeomorph.toFun'_toOpenPartialHomeomorph]
+  change (DifferentialGeometry.Topology.translateDiffeomorph t).toEquiv r = r + t
+  rfl
 
 theorem translateChart_mem_maximalAtlas (t : ℝ) :
     translateChart t ∈ IsManifold.maximalAtlas (𝓘(ℝ, ℝ)) ∞ ℝ := by

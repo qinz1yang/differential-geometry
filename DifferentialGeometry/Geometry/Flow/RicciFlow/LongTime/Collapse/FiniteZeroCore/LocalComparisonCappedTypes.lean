@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypesBase
-import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyCappedTypes
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.SublevelTypeClassification
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.SublevelTypeClassification
+
+@[expose] public section
 
 set_option autoImplicit false
 

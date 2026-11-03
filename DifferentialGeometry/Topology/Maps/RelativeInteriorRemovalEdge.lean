@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+module
+
+public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set

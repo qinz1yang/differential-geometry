@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CurvatureScale
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

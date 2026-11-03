@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import Mathlib.Analysis.Calculus.TangentCone.Prod
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.Pullback
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.Analysis.Calculus.TangentCone.Prod
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DeTurck.Pullback
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

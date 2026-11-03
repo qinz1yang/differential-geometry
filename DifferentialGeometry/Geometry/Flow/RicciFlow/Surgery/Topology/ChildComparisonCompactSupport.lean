@@ -1,20 +1,24 @@
-import Mathlib.Algebra.Category.ModuleCat.Projective
-import Mathlib.Algebra.Homology.HomologicalComplexAbelian
-import Mathlib.Algebra.Homology.HomologicalComplexBiprod
-import Mathlib.Algebra.Homology.HomologySequenceLemmas
-import Mathlib.Algebra.Homology.Opposite
-import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
-import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Analysis.SpecialFunctions.Sigmoid
-import Mathlib.CategoryTheory.Linear.Yoneda
-import Mathlib.Data.Nat.Nth
-import Mathlib.Topology.Compactification.OnePoint.Sphere
-import Mathlib.Topology.Homotopy.HomotopyGroup
-import DifferentialGeometry.Analysis.Estimates.UniformScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComparisonDefs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricCompactComparison
+module
+
+public import Mathlib.Algebra.Category.ModuleCat.Projective
+public import Mathlib.Algebra.Homology.HomologicalComplexAbelian
+public import Mathlib.Algebra.Homology.HomologicalComplexBiprod
+public import Mathlib.Algebra.Homology.HomologySequenceLemmas
+public import Mathlib.Algebra.Homology.Opposite
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.SpecialFunctions.Sigmoid
+public import Mathlib.CategoryTheory.Linear.Yoneda
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Topology.Compactification.OnePoint.Sphere
+public import Mathlib.Topology.Homotopy.HomotopyGroup
+public import DifferentialGeometry.Analysis.Estimates.UniformScaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComparisonDefs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalMetricCompactComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

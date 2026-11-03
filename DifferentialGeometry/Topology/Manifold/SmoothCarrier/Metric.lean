@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import DifferentialGeometry.Geometry.Metric.Path.Composition
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteOrder
-import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Basic
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteOrder
+public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

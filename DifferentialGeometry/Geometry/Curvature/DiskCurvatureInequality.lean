@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.DiskBoundaryLimit
-import DifferentialGeometry.Geometry.Curvature.DiskCurvatureDensity
-import DifferentialGeometry.Geometry.Curvature.RegularizedGaussBonnet
-import DifferentialGeometry.Geometry.Curvature.RegularizedIntegralComparison
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCoefficientExtension
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DiskBoundaryLimit
+public import DifferentialGeometry.Geometry.Curvature.DiskCurvatureDensity
+public import DifferentialGeometry.Geometry.Curvature.RegularizedGaussBonnet
+public import DifferentialGeometry.Geometry.Curvature.RegularizedIntegralComparison
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskCoefficientExtension
+
+@[expose] public section
 
 noncomputable section
 

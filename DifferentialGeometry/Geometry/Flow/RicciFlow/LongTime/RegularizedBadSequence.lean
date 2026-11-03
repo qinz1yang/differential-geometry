@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBadRegime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardRegularSeed
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBadRegime
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardRegularSeed
+
+@[expose] public section
 
 set_option autoImplicit false
 

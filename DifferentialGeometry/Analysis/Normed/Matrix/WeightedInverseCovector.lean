@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Topology.Instances.Matrix
-import DifferentialGeometry.Analysis.Normed.Matrix.CovectorBilinear
-import DifferentialGeometry.Topology.UniformConvergence.Composition
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Topology.Instances.Matrix
+public import DifferentialGeometry.Analysis.Normed.Matrix.CovectorBilinear
+public import DifferentialGeometry.Topology.UniformConvergence.Composition
+
+@[expose] public section
 
 open scoped BigOperators Matrix.Norms.Elementwise
 
@@ -15,7 +19,7 @@ variable {ι E : Type*} [Fintype ι] [DecidableEq ι]
 private local instance covectorNormedAddCommGroup : NormedAddCommGroup (E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance covectorNormedSpace : NormedSpace ℝ (E →L[ℝ] ℝ) :=
+local instance WeightedInverseCovector.covectorNormedSpace : NormedSpace ℝ (E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
 private local instance covectorDualNormedAddCommGroup : NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
@@ -24,10 +28,10 @@ private local instance covectorDualNormedAddCommGroup : NormedAddCommGroup ((E �
 private local instance covectorDualNormedSpace : NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-private local instance covectorBilinearNormedAddCommGroup : NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
+private local instance covectorBilinearNormedAddCommGroupInWeightedInverse : NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance covectorBilinearNormedSpace : NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
+private local instance covectorBilinearNormedSpaceInWeightedInverse : NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
 def weightedInvCovectorBilin (b : ι → E) (p : ℝ × Matrix ι ι ℝ) :
@@ -72,10 +76,10 @@ private local instance covectorDualNormedAddCommGroup : NormedAddCommGroup ((E �
 private local instance covectorDualNormedSpace : NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-private local instance covectorBilinearNormedAddCommGroup : NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
+private local instance covectorBilinearNormedAddCommGroupInWeightedInverse : NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance covectorBilinearNormedSpace : NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
+private local instance covectorBilinearNormedSpaceInWeightedInverse : NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
 theorem TendstoUniformlyOn.weightedInvCovectorBilin

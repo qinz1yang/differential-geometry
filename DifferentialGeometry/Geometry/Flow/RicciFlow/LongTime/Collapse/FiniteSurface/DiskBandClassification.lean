@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.LevelSetDiskTopology
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.LevelSetDiskTopologyApplications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.DiskBand
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.SurfaceTypes
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.DiskBand
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingGenerators
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingGenerators
+
+@[expose] public section
 
 open Set
 

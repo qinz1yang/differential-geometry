@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskSmale
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamCollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimEdgeSlab
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimEndCollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Edges
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskSmale
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamCollar
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimEdgeSlab
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimEndCollar
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Edges
+
+@[expose] public section
 
 set_option autoImplicit false
 

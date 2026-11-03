@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegularChartFamily
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusStageCloud
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusStageSlot
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainE
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegularChartFamily
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusStageCloud
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusStageSlot
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainE
+
+@[expose] public section
 
 set_option autoImplicit false
 

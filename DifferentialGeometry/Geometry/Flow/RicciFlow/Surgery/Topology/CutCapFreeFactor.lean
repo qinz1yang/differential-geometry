@@ -1,6 +1,15 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapReconstruction
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreeFactor
-import DifferentialGeometry.Topology.FundamentalGroup.SigmaFundamentalGroup
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapReconstruction
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreeFactor
+public import DifferentialGeometry.Topology.FundamentalGroup.SigmaFundamentalGroup
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

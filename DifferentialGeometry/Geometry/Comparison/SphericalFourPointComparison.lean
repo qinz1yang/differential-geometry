@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.SphericalModelAngle
+module
+
+public import DifferentialGeometry.Geometry.Comparison.SphericalModelAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 

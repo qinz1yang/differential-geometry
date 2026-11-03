@@ -1,10 +1,13 @@
-import DifferentialGeometry.Analysis.Parabolic.Energy.ClockSupportEstimate
-import DifferentialGeometry.Geometry.Curvature.ScalarGradientNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.SolutionHeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RiemannComponentRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FiniteDistanceCutoff
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Energy.ClockSupportEstimate
+public import DifferentialGeometry.Geometry.Curvature.ScalarGradientNorm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RiemannComponentRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FiniteDistanceCutoff
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.TowerHeatBound
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,7 +22,7 @@ open scoped Manifold ContDiff Topology ENNReal BigOperators
 
 namespace DifferentialGeometry.RicciFlow
 
-private def curvatureCutoffEnergyConstant (n : ℕ) : ℝ :=
+def curvatureCutoffEnergyConstant (n : ℕ) : ℝ :=
   Real.exp (2 * rmTowerCost n 1) * (1 + 18 * finiteDistanceCutoffConstant n) *
     (1 + rmTowerCost n 0 + 5 * finiteDistanceCutoffConstant n)
 
@@ -76,7 +79,7 @@ variable {E H M : Type*}
   [T2Space M] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)]
   {D : RealTimeInterval}
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance FixedBallScalarGradient.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 private theorem curvature_norm_continuous_regular

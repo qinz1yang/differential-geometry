@@ -3,8 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.GroupTheory.PushoutI
-import DifferentialGeometry.Topology.VanKampen.Based
+module
+
+public import Mathlib.GroupTheory.PushoutI
+public import DifferentialGeometry.Topology.VanKampen.Based
+
+@[expose] public section
 
 set_option autoImplicit false
 

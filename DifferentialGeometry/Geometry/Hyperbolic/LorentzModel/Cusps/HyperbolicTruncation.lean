@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Metric
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.OutwardMap
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.RetainedCore
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Torus
-import DifferentialGeometry.Geometry.Hyperbolic.Truncation
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Metric
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.OutwardMap
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.RetainedCore
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Torus
+public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,7 +22,7 @@ open HorosphereProjection (quotientHorosphereCoordinates)
 open Geometry.Hyperbolic
 open DifferentialGeometry.Topology.ThreeManifold
 
-private local instance {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
+local instance HyperbolicTruncation.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper {m : ℕ} (Δ : Subgroup (PO (m + 1) 1)) :
     MulAction Δ (HUpper (m + 1)) :=
   EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
 
@@ -42,12 +46,12 @@ local notation "S" ξ =>
     (endStabilizer (Nat.le_add_left 1 2) Γ (Set.singleton (Subtype.val ξ))) (HUpper (2 + 1)))) ''
       Busemann.horosphere (Subtype.val ξ) (D.level ξ)
 
-private local instance (ξ : D.centers) :
+local instance HyperbolicTruncation.instIsCancelSMulSubtypePOHAddNatOfNatMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersHUpper (ξ : D.centers) :
     IsCancelSMul (endStabilizer (Nat.le_add_left 1 2) Γ (Set.singleton ξ.val)) (HUpper (2 + 1)) :=
   EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 2)
     (show endStabilizer (Nat.le_add_left 1 2) Γ (Set.singleton ξ.val) ≤ Γ from inf_le_left)
 
-private local instance (ξ : D.centers) : ChartedSpace (Fin 2 → ℝ) (S ξ) :=
+local instance HyperbolicTruncation.instChartedSpaceForallFinOfNatNatRealElemQuotientHUpperHAddOrbitRelSubtypePOMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersImageMkHorosphereLevel (ξ : D.centers) : ChartedSpace (Fin 2 → ℝ) (S ξ) :=
   D.horosphereQuotientChartedSpace hΓ ξ
 
 private theorem exists_hyperbolicTruncation_of_horoball_cylinders

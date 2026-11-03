@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Homotopy.PathTransport
-import DifferentialGeometry.Topology.LoopSpace.AdjunctionTransport
-import DifferentialGeometry.Topology.LoopSpace.FiberNaturality
+module
+
+public import DifferentialGeometry.Topology.Homotopy.PathTransport
+public import DifferentialGeometry.Topology.LoopSpace.AdjunctionTransport
+
+@[expose] public section
 
 noncomputable section
 

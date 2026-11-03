@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.EuclideanFactorDimension
-import DifferentialGeometry.Geometry.Metric.Approximation.CoveringLimit
+module
+
+public import DifferentialGeometry.Geometry.Comparison.EuclideanFactorDimension
+public import DifferentialGeometry.Geometry.Metric.Approximation.CoveringLimit
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Real.Pi.Bounds
-import DifferentialGeometry.Analysis.Integration.Measure.CubeMeasureBound
-import DifferentialGeometry.Geometry.Comparison.RankThreeComparison
-import DifferentialGeometry.Geometry.Comparison.PairedAngleAnchors
-import DifferentialGeometry.Geometry.Comparison.UniformImageCube
-import DifferentialGeometry.Geometry.Comparison.UniformPairedLift
-import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfer
+module
+
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import DifferentialGeometry.Analysis.Integration.Measure.CubeMeasureBound
+public import DifferentialGeometry.Geometry.Comparison.RankThreeComparison
+public import DifferentialGeometry.Geometry.Comparison.PairedAngleAnchors
+public import DifferentialGeometry.Geometry.Comparison.UniformImageCube
+public import DifferentialGeometry.Geometry.Comparison.UniformPairedLift
+public import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 

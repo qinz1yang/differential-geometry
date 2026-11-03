@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.CombinatorialInvariance
-import DifferentialGeometry.External.Schoenflies.Graph.PathGraph
-import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
+module
+
+public import DifferentialGeometry.External.Schoenflies.CombinatorialInvariance
+public import DifferentialGeometry.External.Schoenflies.Graph.PathGraph
+public import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
+
+@[expose] public section
 
 /-!
 # Generated matched cell structures

@@ -1,5 +1,11 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.SmoothCoreIdentification
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.FirstOrderExtensions
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.SmoothCoreIdentification
+import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.H2
+import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.H2
+import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.InverseH2
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (
   riemannianFiberNormSq)
@@ -33,28 +39,28 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private abbrev metricH2 (g : SmoothRiemannianMetric I M) :=
+abbrev Pairing.metricH2 (g : SmoothRiemannianMetric I M) :=
   DifferentialGeometry.Analysis.Spectral.metricH2 (I := I) (M := M) g
 
 private abbrev rank2H4 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (4 : ℝ)
 
-private abbrev rank2H3 (g : SmoothRiemannianMetric I M) :=
+abbrev rank2H3 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (3 : ℝ)
 
-private abbrev rank2H2 (g : SmoothRiemannianMetric I M) :=
+abbrev Pairing.rank2H2 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 (2 : ℝ)
 
-private abbrev rank2H1 (g : SmoothRiemannianMetric I M) :=
+abbrev rank2H1 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 2 ((1 : ℕ) : ℝ)
 
 private abbrev rank4H2 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 4 (2 : ℝ)
 
-private abbrev rank4H1 (g : SmoothRiemannianMetric I M) :=
+abbrev rank4H1 (g : SmoothRiemannianMetric I M) :=
   TensorHs (I := I) (M := M) g 0 4 ((1 : ℕ) : ℝ)
 
-private abbrev rank4End1 (g : SmoothRiemannianMetric I M) :=
+abbrev rank4End1 (g : SmoothRiemannianMetric I M) :=
   rank4H1 (I := I) (M := M) g →L[ℝ]
     rank4H1 (I := I) (M := M) g
 
@@ -62,12 +68,12 @@ private abbrev rank4End2 (g : SmoothRiemannianMetric I M) :=
   rank4H2 (I := I) (M := M) g →L[ℝ]
     rank4H2 (I := I) (M := M) g
 
-private local instance rank4End1Norm
+local instance rank4End1Norm
     (g : SmoothRiemannianMetric I M) :
     NormedAddCommGroup (rank4End1 (I := I) (M := M) g) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance rank4End1Space
+local instance rank4End1Space
     (g : SmoothRiemannianMetric I M) :
     NormedSpace ℝ (rank4End1 (I := I) (M := M) g) :=
   ContinuousLinearMap.toNormedSpace
@@ -93,7 +99,7 @@ private theorem incl_core
   funext i
   simp only [tensorHsInclusion_coeff_apply, ccTensorToHs_coeff]
 
-private noncomputable def secondCovariantDerivativeH3ToH1
+noncomputable def secondCovariantDerivativeH3ToH1
     (g : SmoothRiemannianMetric I M) :
     rank2H3 (I := I) (M := M) g →L[ℝ]
       rank4H1 (I := I) (M := M) g := by
@@ -105,7 +111,7 @@ private noncomputable def secondCovariantDerivativeH3ToH1
         ((1 : ℕ) : ℝ) + (2 : ℝ))).toContinuousLinearEquiv.toContinuousLinearMap
   exact (iterCovGradHs (I := I) (M := M) g 2 2 1).comp J
 
-private noncomputable def cometricDoubleTraceH1
+noncomputable def cometricDoubleTraceH1
     (g : SmoothRiemannianMetric I M) :
     rank4H1 (I := I) (M := M) g →L[ℝ]
       rank2H1 (I := I) (M := M) g :=
@@ -301,7 +307,7 @@ private theorem pcoeff1_bound
       dsimp only [C, A, B]
       ring
 
-private noncomputable def perturbCcLin1
+noncomputable def perturbCcLin1
     (g : SmoothRiemannianMetric I M) :
     SmoothCcTensor g 0 2 →ₗ[ℝ]
       rank4End1 (I := I) (M := M) g where
@@ -320,9 +326,9 @@ private noncomputable def perturbCcLin1
       appHs_smul (I := I) (M := M) g 4 4 1 a
         (metricPerturbationCoefficientH2 (I := I) (M := M) g T) V
 
-private noncomputable def perturbH1
+noncomputable def perturbH1
     (g : SmoothRiemannianMetric I M) :
-    metricH2 (I := I) (M := M) g →L[ℝ]
+    Pairing.metricH2 (I := I) (M := M) g →L[ℝ]
       rank4End1 (I := I) (M := M) g :=
   LinearMap.extendOfNorm (σ₁₂ := RingHom.id ℝ)
     (perturbCcLin1 (I := I) (M := M) g)
@@ -351,7 +357,7 @@ private theorem perturbH1_norm
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 ≤ C ∧
-      ∀ T : metricH2 (I := I) (M := M) g,
+      ∀ T : Pairing.metricH2 (I := I) (M := M) g,
         ‖perturbH1 (I := I) (M := M) g T‖ ≤ C * ‖T‖ := by
   obtain ⟨C, hC, hbound⟩ :=
     pcoeff1_bound (I := I) (M := M) hDim g
@@ -366,9 +372,9 @@ private theorem perturbH1_norm
   exact (perturbH1 (I := I) (M := M) g).le_opNorm T |>.trans
     (mul_le_mul_of_nonneg_right hop (norm_nonneg _))
 
-private noncomputable def invPerturbH1
+noncomputable def invPerturbH1
     (g : SmoothRiemannianMetric I M)
-    (T : metricH2 (I := I) (M := M) g) :
+    (T : Pairing.metricH2 (I := I) (M := M) g) :
     rank4End1 (I := I) (M := M) g :=
   Ring.inverse (1 + perturbH1 (I := I) (M := M) g T) - 1
 
@@ -376,7 +382,7 @@ private theorem invPerturbH1_norm
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
-      ∀ T : metricH2 (I := I) (M := M) g, ‖T‖ ≤ ρ →
+      ∀ T : Pairing.metricH2 (I := I) (M := M) g, ‖T‖ ≤ ρ →
         ‖perturbH1 (I := I) (M := M) g T‖ ≤ (1 : ℝ) / 2 ∧
           ‖invPerturbH1 (I := I) (M := M) g T‖ ≤ C * ‖T‖ := by
   obtain ⟨C₀, hC₀, hpert⟩ :=
@@ -422,7 +428,7 @@ private theorem invPerturbH1_norm
 
 noncomputable def lowRegularityPrincipalOperatorH1
     (g : SmoothRiemannianMetric I M)
-    (T : metricH2 (I := I) (M := M) g) :
+    (T : Pairing.metricH2 (I := I) (M := M) g) :
     rank2H3 (I := I) (M := M) g →L[ℝ]
       rank2H1 (I := I) (M := M) g :=
   (cometricDoubleTraceH1 (I := I) (M := M) g).comp
@@ -433,7 +439,7 @@ private theorem principalLo_norm
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
-      ∀ T : metricH2 (I := I) (M := M) g, ‖T‖ ≤ ρ →
+      ∀ T : Pairing.metricH2 (I := I) (M := M) g, ‖T‖ ≤ ρ →
         ‖lowRegularityPrincipalOperatorH1 (I := I) (M := M) g T‖ ≤ C * ‖T‖ := by
   obtain ⟨ρ, Cinv, hρ, hCinv, hinv⟩ :=
     invPerturbH1_norm (I := I) (M := M) hDim g
@@ -495,7 +501,7 @@ theorem lowRegularityPrincipalOperatorH1_continuousOn
     rw [norm_neg]
     exact hhalf.trans_lt (by norm_num)
   have hbase : ContinuousAt
-      (fun S : metricH2 (I := I) (M := M) g =>
+      (fun S : Pairing.metricH2 (I := I) (M := M) g =>
         (1 : rank4End1 (I := I) (M := M) g) +
           perturbH1 (I := I) (M := M) g S) T :=
     (continuous_const.add
@@ -504,15 +510,15 @@ theorem lowRegularityPrincipalOperatorH1_continuousOn
     (Units.oneSub (-perturbH1 (I := I) (M := M) g T) hlt)
   rw [Units.val_oneSub, sub_neg_eq_add] at hring
   have hstep : ContinuousAt
-      (fun S : metricH2 (I := I) (M := M) g =>
+      (fun S : Pairing.metricH2 (I := I) (M := M) g =>
         invPerturbH1 (I := I) (M := M) g S) T := by
     refine ContinuousAt.sub ?_ continuousAt_const
     exact ContinuousAt.comp
-      (f := fun S : metricH2 (I := I) (M := M) g =>
+      (f := fun S : Pairing.metricH2 (I := I) (M := M) g =>
         (1 : rank4End1 (I := I) (M := M) g) +
           perturbH1 (I := I) (M := M) g S) hring hbase
   exact (ContinuousAt.comp
-    (f := fun S : metricH2 (I := I) (M := M) g =>
+    (f := fun S : Pairing.metricH2 (I := I) (M := M) g =>
       invPerturbH1 (I := I) (M := M) g S)
     hsand.continuousAt hstep).continuousWithinAt
 
@@ -525,7 +531,7 @@ private noncomputable def inc43
 
 private noncomputable def inc21
     (g : SmoothRiemannianMetric I M) :
-    rank2H2 (I := I) (M := M) g →L[ℝ]
+    Pairing.rank2H2 (I := I) (M := M) g →L[ℝ]
       rank2H1 (I := I) (M := M) g :=
   tensorHsInclusion (I := I) (M := M) (g := g)
     (r := 0) (s := 2)
@@ -596,14 +602,14 @@ private theorem trace_comm
 private theorem perturb_comm
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M)
-    (T : metricH2 (I := I) (M := M) g) :
+    (T : Pairing.metricH2 (I := I) (M := M) g) :
     (inc421 (I := I) (M := M) g).comp
         (metricPerturbationOperatorH2 (I := I) (M := M) g T) =
       (perturbH1 (I := I) (M := M) g T).comp
         (inc421 (I := I) (M := M) g) := by
   let J := inc421 (I := I) (M := M) g
   let L :
-      metricH2 (I := I) (M := M) g →L[ℝ]
+      Pairing.metricH2 (I := I) (M := M) g →L[ℝ]
         (rank4H2 (I := I) (M := M) g →L[ℝ]
           rank4H1 (I := I) (M := M) g) :=
     ((ContinuousLinearMap.compL ℝ
@@ -612,7 +618,7 @@ private theorem perturb_comm
       (rank4H1 (I := I) (M := M) g)) J).comp
         (metricPerturbationOperatorH2 (I := I) (M := M) g)
   let R :
-      metricH2 (I := I) (M := M) g →L[ℝ]
+      Pairing.metricH2 (I := I) (M := M) g →L[ℝ]
         (rank4H2 (I := I) (M := M) g →L[ℝ]
           rank4H1 (I := I) (M := M) g) :=
     ((ContinuousLinearMap.compL ℝ
@@ -712,7 +718,7 @@ private theorem inv_intertwine
 private theorem inverse_comm
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M)
-    (T : metricH2 (I := I) (M := M) g)
+    (T : Pairing.metricH2 (I := I) (M := M) g)
     (h2 : ‖metricPerturbationOperatorH2 (I := I) (M := M) g T‖ < 1)
     (h1 : ‖perturbH1 (I := I) (M := M) g T‖ < 1) :
     (inc421 (I := I) (M := M) g).comp
@@ -755,7 +761,7 @@ private theorem inverse_comm
 private theorem principal_comm_small
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M)
-    (T : metricH2 (I := I) (M := M) g)
+    (T : Pairing.metricH2 (I := I) (M := M) g)
     (h2 : ‖metricPerturbationOperatorH2 (I := I) (M := M) g T‖ < 1)
     (h1 : ‖perturbH1 (I := I) (M := M) g T‖ < 1) :
     (inc21 (I := I) (M := M) g).comp
@@ -790,7 +796,7 @@ theorem lowRegularityPrincipalOperators_commute
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ ρ : ℝ, 0 < ρ ∧
-      ∀ T : metricH2 (I := I) (M := M) g, ‖T‖ ≤ ρ →
+      ∀ T : Pairing.metricH2 (I := I) (M := M) g, ‖T‖ ≤ ρ →
         (tensorHsInclusion (I := I) (M := M) (g := g)
           (r := 0) (s := 2)
           (by norm_num : ((1 : ℕ) : ℝ) ≤ (2 : ℝ))).comp
@@ -827,7 +833,7 @@ theorem lowRegularityPrincipalOperators_pairing_bound
     (g : SmoothRiemannianMetric I M) :
     ∃ ρ C₄₂ C₃₁ : ℝ,
       0 < ρ ∧ 0 ≤ C₄₂ ∧ 0 ≤ C₃₁ ∧
-      ∀ T : metricH2 (I := I) (M := M) g, ‖T‖ ≤ ρ →
+      ∀ T : Pairing.metricH2 (I := I) (M := M) g, ‖T‖ ≤ ρ →
         ‖lowRegularityPrincipalOperatorH2 (I := I) (M := M) g T‖ ≤ C₄₂ * ‖T‖ ∧
           ‖lowRegularityPrincipalOperatorH1 (I := I) (M := M) g T‖ ≤ C₃₁ * ‖T‖ := by
   obtain ⟨ρ₂, C₂, hρ₂, hC₂, hhigh⟩ :=

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RealizedConnectors
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.RealizedConnectors
+
+@[expose] public section
 
 set_option autoImplicit false
 

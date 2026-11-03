@@ -2,14 +2,18 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.Algebra.Order.Archimedean.Real.Hom
-import Mathlib.RingTheory.Etale.Weakly
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.RingTheory.TotallySplit
-import Mathlib.Tactic.Ext
-import DifferentialGeometry.Geometry.Conformal.Euclidean.CoordinateDependence
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import DifferentialGeometry.Analysis.Calculus.Hessian.Quadratic
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.TotallySplit
+public import Mathlib.Tactic.Ext
+public import DifferentialGeometry.Geometry.Conformal.Euclidean.CoordinateDependence
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import DifferentialGeometry.Analysis.Calculus.Hessian.Quadratic
+
+@[expose] public section
 
 open RealInnerProductSpace InnerProductSpace Filter Metric
 open scoped Topology

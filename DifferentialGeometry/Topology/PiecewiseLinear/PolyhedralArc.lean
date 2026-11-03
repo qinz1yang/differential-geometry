@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.WalkArcPath
-import DifferentialGeometry.Topology.SimplicialComplex.EdgeConnectivity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.WalkArcPath
+public import DifferentialGeometry.Topology.SimplicialComplex.EdgeConnectivity
+
+@[expose] public section
 
 open Set
 

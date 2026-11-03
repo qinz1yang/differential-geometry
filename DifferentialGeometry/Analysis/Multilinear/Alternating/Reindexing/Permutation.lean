@@ -2,8 +2,12 @@
 Authors: Yury Kudryashov
 Coauthors: Jack McCarthy
 -/
-import Mathlib.LinearAlgebra.Alternating.DomCoprod
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Reindexing.FiniteEquivalence
+module
+
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Reindexing.FiniteEquivalence
+
+@[expose] public section
 
 namespace Equiv.Perm
 

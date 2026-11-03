@@ -1,8 +1,14 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Geometry.Manifold.LocalInvariantProperties
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+module
 
-set_option autoImplicit false
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Geometry.Manifold.LocalInvariantProperties
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,7 +26,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {n : WithTop ℕ∞} {F : X → M} {W : Opens X}
 
 def liftedBranch (hF : IsLocalDiffeomorphOn J I n F W) (p : W) : PartialDiffeomorph J I X M n :=
-  let Ψ := Classical.choose (hF p)
+  let Ψ : PartialDiffeomorph J I X M n :=
+    Classical.choose (p := fun Φ : PartialDiffeomorph J I X M n =>
+      (p : X) ∈ Φ.source ∧ EqOn F Φ Φ.source) (by
+        show ∃ Φ : PartialDiffeomorph J I X M n, (p : X) ∈ Φ.source ∧ EqOn F Φ Φ.source
+        exact hF p)
   { toPartialEquiv := (Ψ.toOpenPartialHomeomorph.restrOpen W W.isOpen).toPartialEquiv
     open_source := (Ψ.toOpenPartialHomeomorph.restrOpen W W.isOpen).open_source
     open_target := (Ψ.toOpenPartialHomeomorph.restrOpen W W.isOpen).open_target

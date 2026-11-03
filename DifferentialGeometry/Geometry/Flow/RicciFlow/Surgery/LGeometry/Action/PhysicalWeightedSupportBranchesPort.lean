@@ -1,9 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier
-import DifferentialGeometry.Geometry.Comparison.DistanceFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Laplacian
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedLocalizedBarrierPort
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.StageSolution
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier
+public import DifferentialGeometry.Geometry.Comparison.DistanceFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.Laplacian
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedLocalizedBarrierPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.StageSolution
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapInitScalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapRecordsCompat
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowScalarEstimate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LapRJet
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateLinkedWitness
-import DifferentialGeometry.Geometry.Curvature.DerivativeNormScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedCapWindowUniform
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceKernelInputs
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapInitScalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapRecordsCompat
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowScalarEstimate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LapRJet
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateLinkedWitness
+public import DifferentialGeometry.Geometry.Curvature.DerivativeNormScaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedCapWindowUniform
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceKernelInputs
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

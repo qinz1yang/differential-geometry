@@ -1,14 +1,18 @@
-import Mathlib.Order.Interval.Set.Disjoint
-import Mathlib.Order.Interval.Set.IsoIoo
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.Algebra.Field
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import Mathlib.Topology.Bases
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.Basic
-import Mathlib.Topology.Order.MonotoneContinuity
+module
+
+public import Mathlib.Order.Interval.Set.Disjoint
+public import Mathlib.Order.Interval.Set.IsoIoo
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.Algebra.Field
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Topology.Bases
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Topology.Order.MonotoneContinuity
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,7 +22,7 @@ universe u v w
 
 namespace DifferentialGeometry.Topology
 
-private def realIooHomeomorph (a b : ℝ) (h : a < b) : ℝ ≃ₜ Set.Ioo a b := by
+def realIooHomeomorph (a b : ℝ) (h : a < b) : ℝ ≃ₜ Set.Ioo a b := by
   let r := (b - a) / 2
   let c := (a + b) / 2
   have hr : 0 < r := by

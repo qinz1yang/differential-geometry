@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow
+
+@[expose] public section
 
 noncomputable section
 
@@ -465,7 +469,7 @@ noncomputable def chosenSecondPartialWeakPartialDeriv
     (chartTargetEuclid (I := I) (M := M) α)
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma chosenSecondPartialUChartDeriv_isWeakPartial
+lemma chosenSecondPartialUChartDeriv_isWeakPartial
     {g : SmoothRiemannianMetric I M} {α : M}
     {D₁ : DiffChartBilinearH1ComplData (I := I) (M := M) g α}
     (h_memW1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
@@ -480,7 +484,7 @@ private lemma chosenSecondPartialUChartDeriv_isWeakPartial
     h_memW1p l₂
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma chosenSecondPartialFChartDeriv_isWeakPartial
+lemma chosenSecondPartialFChartDeriv_isWeakPartial
     {g : SmoothRiemannianMetric I M} {α : M}
     {D₁ : DiffChartBilinearH1ComplData (I := I) (M := M) g α}
     (h_memW1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
@@ -495,7 +499,7 @@ private lemma chosenSecondPartialFChartDeriv_isWeakPartial
     h_memW1p l₂
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma chosenSecondPartialWeakPartialDeriv_isWeakPartial
+lemma chosenSecondPartialWeakPartialDeriv_isWeakPartial
     {g : SmoothRiemannianMetric I M} {α : M}
     {D₁ : DiffChartBilinearH1ComplData (I := I) (M := M) g α}
     {i : Fin (Module.finrank ℝ E)}
@@ -511,7 +515,7 @@ private lemma chosenSecondPartialWeakPartialDeriv_isWeakPartial
     h_memW1p l₂
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma chosenSecondPartialUChartDeriv_memLp
+lemma chosenSecondPartialUChartDeriv_memLp
     {g : SmoothRiemannianMetric I M} {α : M}
     {D₁ : DiffChartBilinearH1ComplData (I := I) (M := M) g α}
     (h_memW1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
@@ -525,7 +529,7 @@ private lemma chosenSecondPartialUChartDeriv_memLp
     h_memW1p l₂
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma chosenSecondPartialFChartDeriv_memLp
+lemma chosenSecondPartialFChartDeriv_memLp
     {g : SmoothRiemannianMetric I M} {α : M}
     {D₁ : DiffChartBilinearH1ComplData (I := I) (M := M) g α}
     (h_memW1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
@@ -539,7 +543,7 @@ private lemma chosenSecondPartialFChartDeriv_memLp
     h_memW1p l₂
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma chosenSecondPartialWeakPartialDeriv_memLp
+lemma chosenSecondPartialWeakPartialDeriv_memLp
     {g : SmoothRiemannianMetric I M} {α : M}
     {D₁ : DiffChartBilinearH1ComplData (I := I) (M := M) g α}
     {i : Fin (Module.finrank ℝ E)}
@@ -555,7 +559,7 @@ private lemma chosenSecondPartialWeakPartialDeriv_memLp
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma memLp_restrict_of_memLp_chartTarget
+lemma memLp_restrict_of_memLp_chartTarget
     (α : M)
     {f : EuclN → ℝ}
     (hf : MemLp f 2 ((volume : Measure EuclN).restrict

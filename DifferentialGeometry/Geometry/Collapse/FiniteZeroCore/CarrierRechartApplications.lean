@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierRechart
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierRechart
+
+@[expose] public section
 
 set_option autoImplicit false
 

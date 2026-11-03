@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Order.CommonProfileComparison
+module
+
+public import DifferentialGeometry.Analysis.Order.CommonProfileComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
-import DifferentialGeometry.Geometry.Fibration.CircleGramExternalApplications
-import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparisonApplications
-import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
+public import DifferentialGeometry.Geometry.Fibration.CircleGramExternalApplications
+public import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparisonApplications
+public import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

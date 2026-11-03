@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleLiftField
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MonodromyOrientation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeSublevelManifold
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleLiftField
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MonodromyOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeSublevelManifold
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

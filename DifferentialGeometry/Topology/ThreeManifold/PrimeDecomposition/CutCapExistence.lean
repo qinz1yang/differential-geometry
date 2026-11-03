@@ -1,18 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import DifferentialGeometry.Topology.Manifold.Interval.Interior
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irreducible
-import DifferentialGeometry.Geometry.Neck.NormalizedDatum
-import DifferentialGeometry.Topology.Attachment.Defs
-import DifferentialGeometry.Topology.Handle.Manifold
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.Manifold.SmoothOrientation
-import DifferentialGeometry.Topology.ThreeManifold.CutCap
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedSmoothCutCapTransition
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.SphereTube
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import DifferentialGeometry.Topology.Manifold.Interval.Interior
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedSmoothCutCapTransition
+public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.SphereTube
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -130,7 +124,7 @@ private theorem stretch_mem {t : ℝ} (h₁ : -2 < t) (h₂ : t < 2) :
   · rw [← stretch_neg_two]; exact strictMono_stretch h₁
   · rw [← stretch_two]; exact strictMono_stretch h₂
 
-private local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+local instance instFactCutCapExistence : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 private def tubeStrip : TopologicalSpace.Opens (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :=
   ⟨{q | -2 < q.2 ∧ q.2 < 2},

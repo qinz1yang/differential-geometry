@@ -1,5 +1,21 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.OrientedRetainedChart
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.StandardModel
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.OrientedRetainedChart
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.StandardModel
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,17 +24,17 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E4 := EuclideanSpace ℝ (Fin 4)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev S3 := Metric.sphere (0 : E4) 1
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+abbrev Oriented.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev Oriented.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev Oriented.S2 := Metric.sphere (0 : Oriented.E3) 1
+abbrev Oriented.S3 := Metric.sphere (0 : Oriented.E4) 1
+abbrev Oriented.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
+private local instance : Fact (Module.finrank ℝ Oriented.E3 = 2 + 1) := ⟨by simp⟩
+private local instance : Fact (Module.finrank ℝ Oriented.E4 = 3 + 1) := ⟨by simp⟩
 
 private theorem exists_orientation_diffeomorph_pullback {M N : Type*}
-    [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold (𝓡 3) ∞ M]
-    [TopologicalSpace N] [ChartedSpace E3 N] [IsManifold (𝓡 3) ∞ N]
+    [TopologicalSpace M] [ChartedSpace Oriented.E3 M] [IsManifold (𝓡 3) ∞ M]
+    [TopologicalSpace N] [ChartedSpace Oriented.E3 N] [IsManifold (𝓡 3) ∞ N]
     (F : M ≃ₘ⟮𝓡 3, 𝓡 3⟯ N) (oN : ManifoldOrientation (𝓡 3) N 3) :
     ∃ oM : ManifoldOrientation (𝓡 3) M 3, F.preservesOrientation oM oN := by
   let so := smoothOrientationOfManifoldOrientation (𝓡 3)
@@ -27,21 +43,21 @@ private theorem exists_orientation_diffeomorph_pullback {M N : Type*}
     fun x => (F.mfderivToContinuousLinearEquiv (by simp) x).bijective
   let po := pullbackSmoothOrientation (𝓡 3) (𝓡 3) F F.contMDiff hbij so
   obtain ⟨O, hO⟩ := exists_manifoldOrientation_eq_of_smoothOrientation (𝓡 3) po
-  let oM := ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 3) (finCongr (by simp : Module.finrank ℝ E3 = 3)) O
+  let oM := ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡 3) (finCongr (by simp : Module.finrank ℝ Oriented.E3 = 3)) O
   refine ⟨oM, ?_⟩
   apply Diffeomorph.preservesOrientation_of_pullbackSmoothOrientation F F.contMDiff hbij so oM oN
   · intro y
     rfl
   · intro x
-    change Orientation.reindex ℝ E3 _ (O.orientation x) = _
+    change Orientation.reindex ℝ Oriented.E3 _ (O.orientation x) = _
     rw [hO]
 
-variable (P : S3) (a : S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ S2)
+variable (P : Oriented.S3) (a : Oriented.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Oriented.S2)
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
   (h0 : D 0 = 0) (h1 : D 1 = 1)
   (J : SphereMappingTorusIsotopy) (hJtarget : J.target = sphereSelfAttachmentMonodromy a)
-  (hJ : ContMDiff IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
-  (hJi : ContMDiff IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
+  (hJ : ContMDiff Oriented.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => J.isotopy p.2 p.1))
+  (hJi : ContMDiff Oriented.IC (𝓡 2) ∞ (fun p : SphereTwo × ℝ => (J.isotopy p.2).symm p.1))
 
 theorem exists_sphereSelfAttachment_oriented_diffeomorph :
     let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget
@@ -56,11 +72,11 @@ theorem exists_sphereSelfAttachment_oriented_diffeomorph :
         F.preservesOrientation O sphereTwoTimesCircleLift.orientation ∧
         (∀ q, F q = r (sphereSelfAttachmentStandardHomeomorph P a D hI h0 h1 J hJtarget q)) ∧
         ∀ c : OrientedBallChart standardThreeSphere.toClosedOrientedManifold,
-          (∀ x ∈ Metric.closedBall (0 : E3) 2,
+          (∀ x ∈ Metric.closedBall (0 : Oriented.E3) 2,
             c.chart x ∉ (stereographicSmallBallChart P).chart '' Metric.closedBall 0 1 ∪
               (oppositeStereographicSmallBallChart P).chart '' Metric.closedBall 0 1) →
           ∃ c' : OrientedBallChart sphereTwoTimesCircleLift.toClosedOrientedManifold,
-            ∀ x ∈ Metric.closedBall (0 : E3) 2,
+            ∀ x ∈ Metric.closedBall (0 : Oriented.E3) 2,
               ∃ hx : c.chart x ∈ sphereDoublePuncturedInteriorImage P D hI,
                 c'.chart x = F (sphereSelfAttachmentCoreMap P a D hI ⟨c.chart x, hx⟩) := by
   let _ := sphereSelfAttachmentStandardCharts P a D hI h0 h1 J hJtarget
@@ -99,9 +115,9 @@ theorem exists_sphereSelfAttachment_oriented_diffeomorph :
     exact h
   refine ⟨r, O, hcore, F, hF, fun _ => rfl, ?_⟩
   intro c havoid
-  have hU : ∀ x ∈ Metric.closedBall (0 : E3) 2, c.chart x ∈ sphereDoublePuncturedInteriorImage P D hI := by
+  have hU : ∀ x ∈ Metric.closedBall (0 : Oriented.E3) 2, c.chart x ∈ sphereDoublePuncturedInteriorImage P D hI := by
     intro x hx
-    change c.chart x ∈ (sphereDoublePuncturedInteriorImage P D hI : Set S3)
+    change c.chart x ∈ (sphereDoublePuncturedInteriorImage P D hI : Set Oriented.S3)
     rw [sphereDoublePuncturedInteriorImage_eq P D hI h0 h1]
     exact havoid x hx
   let f := sphereSelfAttachmentCoreToSphereProduct P a D hI h0 h1 J hJtarget

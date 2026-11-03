@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeAlign
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeAlign
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

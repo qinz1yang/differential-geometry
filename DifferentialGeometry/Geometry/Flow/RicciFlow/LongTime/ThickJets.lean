@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsInj
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsMain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitExtraction
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsInj
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickJetsMain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitExtraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

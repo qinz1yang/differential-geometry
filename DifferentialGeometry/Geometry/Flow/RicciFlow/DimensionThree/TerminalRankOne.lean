@@ -1,8 +1,36 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Nullity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.ClosedRank
-import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.Flatness
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Nullity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.ClosedRank
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Curvature.Flatness
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 noncomputable section
 open Set

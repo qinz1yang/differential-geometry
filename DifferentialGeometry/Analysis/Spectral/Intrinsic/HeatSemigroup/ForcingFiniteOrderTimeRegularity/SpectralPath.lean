@@ -1,5 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.L2.Parametric.FiniteOrderRegularity
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.SpectralEigenSeriesJointGram.JointSmoothness
+module
+
+public import DifferentialGeometry.Analysis.Integration.L2.Parametric.FiniteOrderRegularity
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.SpectralEigenSeriesJointGram.JointSmoothness
+public import Mathlib.Topology.Compactness.DeltaGeneratedSpace
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.SpectralEigenSeriesJointGram.SobolevWeightSummability
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Integration DifferentialGeometry.Analysis.Sobolev.CSupTensor
     DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensorHs
@@ -37,11 +44,11 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private local instance tensorRSModelNormedAddCommGroup_local :
+local instance SpectralPath.tensorRSModelNormedAddCommGroup_local :
     NormedAddCommGroup (Tensor0SBundle.TensorRSModel 0 2 ℝ E) :=
   Tensor0SBundle.tensorRSModelNormedAddCommGroup 0 2
 
-private local instance tensorRSModelNormedSpace_local :
+local instance SpectralPath.tensorRSModelNormedSpace_local :
     NormedSpace ℝ (Tensor0SBundle.TensorRSModel 0 2 ℝ E) :=
   Tensor0SBundle.tensorRSModelNormedSpace 0 2
 

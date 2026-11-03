@@ -1,7 +1,10 @@
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
-import DifferentialGeometry.Geometry.Metric.Approximation.EndpointModel
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

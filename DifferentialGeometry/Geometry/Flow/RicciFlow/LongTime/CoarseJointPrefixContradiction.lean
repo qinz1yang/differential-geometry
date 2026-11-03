@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalTimeControlConditional
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalKappaOnlyClosedness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoarseConditionalJointPrefixExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoarseConditionalJointPrefixWindowExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedBirthAccuracyReserve
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalTimeControlConditional
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalKappaOnlyClosedness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoarseConditionalJointPrefixExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoarseConditionalJointPrefixWindowExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedBirthAccuracyReserve
+
+@[expose] public section
 
 set_option autoImplicit false
 

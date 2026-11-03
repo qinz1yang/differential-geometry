@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Spheres.SphereTopology
+module
+
+public import DifferentialGeometry.Topology.Homology.Spheres.SphereTopology
+
+@[expose] public section
 
 open Metric Set unitInterval
 open scoped ContinuousMap

@@ -1,10 +1,14 @@
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.Quotient
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Basic.Finite.Sigma
-import Mathlib.Data.Set.Image
-import Mathlib.Data.Finset.Card
-import DifferentialGeometry.Topology.ThreeManifold.SeamPairing
+module
+
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.Quotient
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Basic.Finite.Sigma
+public import Mathlib.Data.Set.Image
+public import Mathlib.Data.Finset.Card
+public import DifferentialGeometry.Topology.ThreeManifold.SeamPairing
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 universe u v w

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.EndomorphismScalarization
-import DifferentialGeometry.Analysis.Spectral.LowerKyFan
-import DifferentialGeometry.Geometry.Connection.NormalSection
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.EndomorphismScalarization
+public import DifferentialGeometry.Analysis.Spectral.LowerKyFan
+public import DifferentialGeometry.Geometry.Connection.NormalSection
+
+@[expose] public section
 
 noncomputable section
 

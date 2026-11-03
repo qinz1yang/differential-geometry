@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Boundary.Orientation
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Tangent
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Tangent
+
+@[expose] public section
 
 open Set Function Topology Bundle
 open scoped Manifold ContDiff

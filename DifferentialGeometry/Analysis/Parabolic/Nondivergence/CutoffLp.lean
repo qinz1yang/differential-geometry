@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
-import DifferentialGeometry.Analysis.Integration.Lp.Cutoff
-import DifferentialGeometry.Analysis.Integration.Lp.CutoffMemLp
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+public import DifferentialGeometry.Analysis.Integration.Lp.CutoffMemLp
+
+@[expose] public section
 
 noncomputable section
 

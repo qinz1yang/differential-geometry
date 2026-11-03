@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.FiniteAlignment
-import DifferentialGeometry.Topology.Manifold.OrderedCollarPatch
+module
+
+public import DifferentialGeometry.Geometry.Neck.FiniteAlignment
+public import DifferentialGeometry.Topology.Manifold.OrderedCollarPatch
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle Topology

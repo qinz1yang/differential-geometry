@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
+module
+
+public import DifferentialGeometry.Topology.Manifold.ContMDiff.OpenSubtype
+
+@[expose] public section
 
 set_option autoImplicit false
 

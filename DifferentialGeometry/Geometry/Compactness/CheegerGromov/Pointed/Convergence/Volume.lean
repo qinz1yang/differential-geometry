@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Measure.PullbackPartial
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricConvergence
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.MetricExtension
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallImage
-import DifferentialGeometry.Analysis.Integration.Measure.MetricConvergence
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.PullbackPartial
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricConvergence
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Compactness.MetricExtension
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallImage
+public import DifferentialGeometry.Analysis.Integration.Measure.MetricConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -21,7 +25,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-private local instance (P : PointedRiemannianManifold.{u, uE, uH} I) :
+local instance Volume.instMeasurableSpaceM (P : PointedRiemannianManifold.{u, uE, uH} I) :
     MeasurableSpace P.M := borel P.M
 private local instance (P : PointedRiemannianManifold.{u, uE, uH} I) :
     BorelSpace P.M := ⟨rfl⟩

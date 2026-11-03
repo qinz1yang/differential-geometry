@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Orthogonality
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Orthogonality
+
+@[expose] public section
 
 set_option autoImplicit false
 

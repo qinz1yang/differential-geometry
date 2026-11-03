@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingComparison
-import DifferentialGeometry.Geometry.Fibration.RawAlignmentZeroApplications
-import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
-import DifferentialGeometry.Geometry.Comparison.MeanValue
+module
+
+public import DifferentialGeometry.Geometry.Fibration.RawAlignmentZeroApplications
+public import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
+public import DifferentialGeometry.Geometry.Comparison.MeanValue
+import all DifferentialGeometry.Geometry.Comparison.Soul.NormalBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 

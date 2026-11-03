@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.CountablePointedNormalCharts
-import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Atlas
-import DifferentialGeometry.Geometry.Metric.Convergence.NormalChartRealization
-import DifferentialGeometry.Geometry.Comparison.CheegerGromov.Limit.SmoothCompactness
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromov.Limit.SmoothCompactness
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

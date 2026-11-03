@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import DifferentialGeometry.Analysis.Calculus.TimeJet.Evolution
-import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceSwap
-import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.Evolution
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceSwap
+public import DifferentialGeometry.Analysis.Integration.Lp.ContinuousOn
+
+@[expose] public section
 
 noncomputable section
 

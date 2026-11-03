@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.ModelHaar
-import DifferentialGeometry.Geometry.Boundary.EuclideanHalfSpaceOrientation
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.ModelHaar
+public import DifferentialGeometry.Geometry.Boundary.EuclideanHalfSpaceOrientation
+
+@[expose] public section
 
 open MeasureTheory
 
@@ -60,8 +64,8 @@ theorem chartDensity_inducedMetric_eq_abs_det_mul_sqrt_boundaryGramMatrix
     boundaryChartBilinForm_toMatrix_finBasis g alpha x hx] at h
   exact h
 
-private local instance : MeasurableSpace hI.boundaryE := borel hI.boundaryE
-private local instance : BorelSpace hI.boundaryE := ⟨rfl⟩
+local instance instMeasurableSpaceBoundaryDensity : MeasurableSpace hI.boundaryE := borel hI.boundaryE
+local instance instBorelSpaceBoundaryDensity : BorelSpace hI.boundaryE := ⟨rfl⟩
 
 theorem chartDensity_inducedMetric_smul_modelHaar_eq_sqrt_boundaryGramMatrix_smul_addHaar
     (g : SmoothRiemannianMetric I M) (alpha x : BoundaryManifold I M)
@@ -75,7 +79,7 @@ theorem chartDensity_inducedMetric_smul_modelHaar_eq_sqrt_boundaryGramMatrix_smu
     boundaryChartBilinForm_toMatrix_finBasis g alpha x hx] at h
   exact h
 
-private local instance : MeasurableSpace (BoundaryManifold I M) := borel (BoundaryManifold I M)
+local instance BoundaryDensity.instMeasurableSpaceBoundaryManifold : MeasurableSpace (BoundaryManifold I M) := borel (BoundaryManifold I M)
 private local instance : BorelSpace (BoundaryManifold I M) := ⟨rfl⟩
 
 theorem chartLocalMeasure_inducedMetric_eq_map_withDensity_boundaryGramMatrix
@@ -105,9 +109,9 @@ end
 
 section
 
-private local instance euclideanMeasurableSpace (i : Type*) :
+local instance BoundaryDensity.euclideanMeasurableSpace (i : Type*) :
     MeasurableSpace (EuclideanSpace Real i) := borel _
-private local instance euclideanBorelSpace (i : Type*) :
+local instance BoundaryDensity.euclideanBorelSpace (i : Type*) :
     BorelSpace (EuclideanSpace Real i) := ⟨rfl⟩
 
 variable {n : Nat} {M : Type*} [TopologicalSpace M]

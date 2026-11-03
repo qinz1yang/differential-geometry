@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformCollar
-import DifferentialGeometry.Geometry.Metric.UniformCollar
+module
+
+public import DifferentialGeometry.Geometry.Metric.UniformCollar
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.DiameterCircleIsometry
-import DifferentialGeometry.Geometry.Comparison.OneDimensionalSegments
-import DifferentialGeometry.Topology.MetricSpace.DiameterSegmentExistence
-import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DiameterCircleIsometry
+public import DifferentialGeometry.Geometry.Comparison.OneDimensionalSegments
+public import DifferentialGeometry.Topology.MetricSpace.DiameterSegmentExistence
+public import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
+
+@[expose] public section
 
 set_option autoImplicit false
 

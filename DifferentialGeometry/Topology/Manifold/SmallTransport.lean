@@ -1,9 +1,13 @@
-import Mathlib.Topology.Instances.Shrink
-import Mathlib.Topology.MetricSpace.TransferInstance
-import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
-import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
-import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
-import DifferentialGeometry.Topology.Manifold.Small
+module
+
+public import Mathlib.Topology.Instances.Shrink
+public import Mathlib.Topology.MetricSpace.TransferInstance
+public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+public import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+public import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
+public import DifferentialGeometry.Topology.Manifold.Small
+
+@[expose] public section
 
 set_option autoImplicit false
 

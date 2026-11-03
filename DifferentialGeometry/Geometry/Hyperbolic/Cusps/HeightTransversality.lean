@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Cusps.HeightDistance
-import DifferentialGeometry.Geometry.Hyperbolic.Cusps.TangentGeodesic
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusps.HeightDistance
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusps.TangentGeodesic
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff Bundle ENNReal Topology

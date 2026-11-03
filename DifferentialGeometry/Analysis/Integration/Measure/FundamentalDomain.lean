@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.MeasureTheory.Measure.Map
-import Mathlib.MeasureTheory.Group.Measure
+module
+
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Mathlib.MeasureTheory.Measure.Map
+public import Mathlib.MeasureTheory.Group.Measure
+
+@[expose] public section
 
 open scoped ENNReal Pointwise
 

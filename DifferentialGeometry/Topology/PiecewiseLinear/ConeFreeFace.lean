@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeBoundary
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeBoundary
+
+@[expose] public section
 
 open Set
 

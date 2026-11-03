@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+module
+
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+
+@[expose] public section
 
 open MeasureTheory Set
 

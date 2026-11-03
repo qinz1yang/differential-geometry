@@ -1,6 +1,10 @@
-import Mathlib.Order.Filter.Finite
-import Mathlib.Geometry.Manifold.PartitionOfUnity
-import DifferentialGeometry.Topology.PartitionOfUnity
+module
+
+public import Mathlib.Order.Filter.Finite
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import DifferentialGeometry.Topology.PartitionOfUnity
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterGap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterLocal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionShiWholeBall
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterGap
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCenterTransport
+public import DifferentialGeometry.Geometry.Metric.Volume.DeficitRealization
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

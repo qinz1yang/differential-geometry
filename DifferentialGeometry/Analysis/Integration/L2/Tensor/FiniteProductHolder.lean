@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Integral.MeanInequalities
-import DifferentialGeometry.Analysis.Integration.Holder.Weighted
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
+module
+
+public import Mathlib.MeasureTheory.Integral.MeanInequalities
+public import DifferentialGeometry.Analysis.Integration.Holder.Weighted
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Integrability
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_eq_tensorInnerPointwise riemannianFiberNormSq_nonneg)

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
-import DifferentialGeometry.Geometry.Metric.Approximation.MarkedIntervalTargetRescaling
-import DifferentialGeometry.Geometry.Metric.Approximation.RayTargetRescaling
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
+public import DifferentialGeometry.Geometry.Metric.Approximation.MarkedIntervalTargetRescaling
+public import DifferentialGeometry.Geometry.Metric.Approximation.RayTargetRescaling
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric

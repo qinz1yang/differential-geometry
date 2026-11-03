@@ -1,8 +1,12 @@
-import Mathlib.Topology.Instances.AddCircle.Real
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Analysis.Normed.Group.Quotient
-import Mathlib.Topology.UniformSpace.HeineCantor
-import DifferentialGeometry.Topology.UniformSpace.Periodic
+module
+
+public import Mathlib.Topology.Instances.AddCircle.Real
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Analysis.Normed.Group.Quotient
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 noncomputable section
 

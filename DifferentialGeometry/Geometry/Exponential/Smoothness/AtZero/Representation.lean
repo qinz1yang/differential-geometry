@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Defs
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.VelocitySlice
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Defs
+public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.VelocitySlice
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

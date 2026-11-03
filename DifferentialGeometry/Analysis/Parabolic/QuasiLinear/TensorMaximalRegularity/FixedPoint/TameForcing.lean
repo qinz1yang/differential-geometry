@@ -1,5 +1,9 @@
-import Mathlib.Topology.UniformSpace.CompleteSeparated
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.PartialForcing
+module
+
+public import Mathlib.Topology.UniformSpace.CompleteSeparated
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.PartialForcing
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic

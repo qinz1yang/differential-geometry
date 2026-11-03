@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.Topology.MetricSpace.Contracting
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Topology.MetricSpace.Contracting
+
+@[expose] public section
 
 noncomputable section
 

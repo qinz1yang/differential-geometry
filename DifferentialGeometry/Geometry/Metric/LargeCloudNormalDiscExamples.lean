@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.LargeCloudNearestJetsExamples
-import DifferentialGeometry.Geometry.Metric.LargeCloudNormalDiscCoordinates
+module
+
+public import DifferentialGeometry.Geometry.Metric.LargeCloudNearestJetsExamples
+public import DifferentialGeometry.Geometry.Metric.LargeCloudNormalDiscCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

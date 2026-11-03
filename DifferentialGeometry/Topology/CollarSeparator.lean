@@ -1,5 +1,9 @@
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.UniformSpace.Real
+module
+
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.UniformSpace.Real
+
+@[expose] public section
 
 open Set Topology
 

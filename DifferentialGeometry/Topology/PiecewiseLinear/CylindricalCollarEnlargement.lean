@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalAnnuli
-import DifferentialGeometry.Topology.PiecewiseLinear.RegularCircleCylinder
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalAnnuli
+public import DifferentialGeometry.Topology.PiecewiseLinear.RegularCircleCylinder
+
+@[expose] public section
 
 open Set
 

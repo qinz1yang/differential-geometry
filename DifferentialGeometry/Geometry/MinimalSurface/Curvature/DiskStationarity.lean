@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.MeasureTheory.Measure.OpenPos
-import DifferentialGeometry.Geometry.Measure.Area.NormalFirstIntegral
+module
+
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import DifferentialGeometry.Geometry.Measure.Area.NormalFirstIntegral
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

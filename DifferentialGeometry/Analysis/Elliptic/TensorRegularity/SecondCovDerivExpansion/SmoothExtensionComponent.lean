@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ComponentSecondFormula
-import DifferentialGeometry.Geometry.Connection.CovApplyCovRSChartBasisExtension
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ComponentSecondFormula
+public import DifferentialGeometry.Geometry.Connection.CovApplyCovRSChartBasisExtension
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

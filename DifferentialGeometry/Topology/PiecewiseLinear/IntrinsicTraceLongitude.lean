@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLModelHomologyCarrying
-import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicMeridianSystem
-import DifferentialGeometry.Topology.PiecewiseLinear.TorusMeridianLongitude
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelHomologyCarrying
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntrinsicMeridianSystem
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusMeridianLongitude
+
+@[expose] public section
 
 open Set Topology
 open scoped ContinuousMap

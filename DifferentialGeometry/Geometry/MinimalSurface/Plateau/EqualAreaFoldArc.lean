@@ -3,9 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ChartFoldShortening
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.NonzeroFoldFlow
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ChartFoldShortening
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.NonzeroFoldFlow
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 noncomputable section
 

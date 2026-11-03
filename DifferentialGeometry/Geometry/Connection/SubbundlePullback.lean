@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Bundle.Equiv
-import DifferentialGeometry.Geometry.Connection.Subbundle
+module
+
+public import DifferentialGeometry.Geometry.Bundle.Equiv
+public import DifferentialGeometry.Geometry.Connection.Subbundle
+
+@[expose] public section
 
 noncomputable section
 

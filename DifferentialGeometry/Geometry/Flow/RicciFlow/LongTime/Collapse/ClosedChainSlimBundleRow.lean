@@ -1,13 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdpE
-import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
-import DifferentialGeometry.Geometry.Fibration.StageChainZeroDomainExtraction
-import DifferentialGeometry.Geometry.Fibration.EdgeBaseTotal
-import DifferentialGeometry.Geometry.Fibration.EdgeHeightProperties
-import DifferentialGeometry.Geometry.Fibration.SlimPieceBundle
-import DifferentialGeometry.Geometry.Fibration.EdgeDiskBundleSublevel
-import DifferentialGeometry.Geometry.Fibration.CircleRemainderFibreConstancy
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsNumerics
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimBundleBase
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimBundleBase
+
+@[expose] public section
 
 set_option autoImplicit false
 

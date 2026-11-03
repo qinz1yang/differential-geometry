@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupCoreLocal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupCoreLocal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupDatum
+
+@[expose] public section
 
 set_option autoImplicit false
 

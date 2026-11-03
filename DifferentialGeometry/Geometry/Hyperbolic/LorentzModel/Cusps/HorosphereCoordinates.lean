@@ -1,11 +1,11 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.QuotientCoordinateFibers
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.TranslationLattices
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ShortDisplacementCompactness
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.HorosphericalGenerators
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattices.Basic
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.QuotientEquivalence
-import DifferentialGeometry.Topology.Manifold.Quotient
-import Mathlib.Topology.Maps.Basic
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.QuotientCoordinateFibers
+public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.HorosphericalGenerators
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.QuotientEquivalence
+public import Mathlib.Topology.Maps.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -27,10 +27,10 @@ open _root_.Topology
 
 variable {m : ℕ}
 
-private local instance : MulAction (PO (m + 1) 1) (HUpper (m + 1)) :=
+local instance HorosphereCoordinates.instMulActionPOHAddNatOfNatHUpper : MulAction (PO (m + 1) 1) (HUpper (m + 1)) :=
   poMulAction (Nat.le_add_left 1 m)
 
-private theorem flatTorusProperlyDiscontinuousSMul
+theorem flatTorusProperlyDiscontinuousSMul
     (Λ : Submodule ℤ (Horizontal m)) [DiscreteTopology Λ] :
     let _ : MulAction (Multiplicative Λ.toAddSubgroup.op) (Horizontal m) := inferInstance
     ProperlyDiscontinuousSMul (Multiplicative Λ.toAddSubgroup.op) (Horizontal m) := by
@@ -58,7 +58,7 @@ private theorem flatTorusProperlyDiscontinuousSMul
   rw [hset]
   exact hpre
 
-private theorem flatTorusContinuousConstSMul
+theorem flatTorusContinuousConstSMul
     (Λ : Submodule ℤ (Horizontal m)) :
     let _ : MulAction (Multiplicative Λ.toAddSubgroup.op) (Horizontal m) := inferInstance
     ContinuousConstSMul (Multiplicative Λ.toAddSubgroup.op) (Horizontal m) := by
@@ -68,7 +68,7 @@ private theorem flatTorusContinuousConstSMul
   change Continuous fun x : Horizontal m => (a.toAdd +ᵥ x)
   exact hcontV.continuous_const_vadd a.toAdd
 
-private theorem flatTorusIsCancelSMul
+theorem flatTorusIsCancelSMul
     (Λ : Submodule ℤ (Horizontal m)) :
     let _ : MulAction (Multiplicative Λ.toAddSubgroup.op) (Horizontal m) := inferInstance
     IsCancelSMul (Multiplicative Λ.toAddSubgroup.op) (Horizontal m) := by
@@ -185,7 +185,7 @@ private theorem isDiscrete_latticeGroup (Λ : Submodule ℤ (Horizontal m))
 
 variable (P : Subgroup (PO (m + 1) 1))
 
-private local instance : MulAction P (HUpper (m + 1)) :=
+local instance HorosphereCoordinates.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper_1 : MulAction P (HUpper (m + 1)) :=
   EquivariantMap.subAction (Nat.le_add_left 1 m) P
 
 theorem isCancelSMul_of_conjugate_lattice
@@ -230,7 +230,7 @@ private theorem isDiscrete_of_conjugate_lattice (a : PO (m + 1) 1)
     rw [← hP, Subgroup.map_map, hcomp, Subgroup.map_id]
   rwa [hmap] at h
 
-private theorem properlyDiscontinuous_of_conjugate_lattice (a : PO (m + 1) 1)
+theorem properlyDiscontinuous_of_conjugate_lattice (a : PO (m + 1) 1)
     (Λ : Submodule ℤ (Horizontal m)) [DiscreteTopology Λ]
     (hP : Subgroup.map (MulAut.conj a).toMonoidHom P = latticeGroup Λ) :
     ProperlyDiscontinuousSMul P (HUpper (m + 1)) :=

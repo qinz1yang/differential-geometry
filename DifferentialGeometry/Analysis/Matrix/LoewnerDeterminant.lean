@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Matrix.Order
-import Mathlib.Analysis.Matrix.PosDef
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
-import Mathlib.Analysis.Matrix.LDL
+module
+
+public import Mathlib.Analysis.Matrix.Order
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.LinearAlgebra.Matrix.BilinearForm
+public import Mathlib.Analysis.Matrix.LDL
+
+@[expose] public section
 
 set_option autoImplicit false
 

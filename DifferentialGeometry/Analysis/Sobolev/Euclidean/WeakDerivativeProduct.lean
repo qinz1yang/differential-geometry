@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import DifferentialGeometry.Analysis.Integration.Integral.CompactSupport
-import DifferentialGeometry.Analysis.Integration.Integral.Prod
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+module
+
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import DifferentialGeometry.Analysis.Integration.Integral.CompactSupport
+public import DifferentialGeometry.Analysis.Integration.Integral.Prod
+public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeCommutation
+public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivatives
+
+@[expose] public section
 
 noncomputable section
 

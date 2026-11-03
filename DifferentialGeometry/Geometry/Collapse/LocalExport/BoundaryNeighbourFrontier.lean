@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCover
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CuspFaceModels
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCover
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CuspFaceModels
+
+@[expose] public section
 
 set_option autoImplicit false
 

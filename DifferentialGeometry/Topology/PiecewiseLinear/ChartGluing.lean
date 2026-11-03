@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Metrizable.Urysohn
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation
+module
+
+public import Mathlib.Topology.Metrizable.Urysohn
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation
+
+@[expose] public section
 
 open Set Topology Filter
 open scoped Manifold

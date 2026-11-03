@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffTwo
-import DifferentialGeometry.Geometry.Metric.LipschitzScale
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutoffTwo
+public import DifferentialGeometry.Geometry.Metric.LipschitzScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

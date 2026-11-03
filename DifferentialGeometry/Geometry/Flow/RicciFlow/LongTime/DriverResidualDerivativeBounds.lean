@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableReindex
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalTerminalSlabTimeControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualDepthExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubsequentialDepthExtendability
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualDepthExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubsequentialDepthExtendability
+
+@[expose] public section
 
 set_option autoImplicit false
 

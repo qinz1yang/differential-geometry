@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalCubic
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalCubic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import Mathlib.Topology.Connected.LocallyConnected
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
-import DifferentialGeometry.Topology.Manifold.ImmersionRange
-import DifferentialGeometry.Topology.ProperMap.HalfCylinder
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
+public import DifferentialGeometry.Topology.Manifold.ImmersionRange
+public import DifferentialGeometry.Topology.ProperMap.HalfCylinder
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -56,7 +60,7 @@ private theorem sphereTwo_connectedCore : ConnectedSpace (DifferentialGeometry.R
     (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp [ThreeSpace]))
       (0 : ThreeSpace) (by norm_num : (0 : ℝ) ≤ 1))
 
-private instance sphereTwo_connectedSpace : ConnectedSpace (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2) :=
+instance sphereTwo_connectedSpace : ConnectedSpace (DifferentialGeometry.RicciFlow.Surgery.Topology.Sphere 2) :=
   sphereTwo_connectedCore
 
 theorem isConnected_positive_horn

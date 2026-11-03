@@ -1,5 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import DifferentialGeometry.Topology.Algebra.Module.UnimodularPair
+module
+
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import DifferentialGeometry.Topology.Algebra.Module.UnimodularPair
+public import Mathlib.Tactic.CategoryTheory.Map
+
+@[expose] public section
 
 set_option autoImplicit false
 

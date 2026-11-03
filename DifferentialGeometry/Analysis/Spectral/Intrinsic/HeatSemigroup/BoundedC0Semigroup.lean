@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.BoundedC0Semigroup
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Basic
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Basic
+
+@[expose] public section
 
 noncomputable section
 

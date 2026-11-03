@@ -3,15 +3,19 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.GroupTheory.QuotientGroup.Defs
-import Mathlib.Topology.Piecewise
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle
-import DifferentialGeometry.Topology.FundamentalGroup.Circle
-import DifferentialGeometry.Topology.Homotopy.ClosedCell
-import DifferentialGeometry.Topology.VanKampen.Based
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.GroupTheory.QuotientGroup.Defs
+public import Mathlib.Topology.Piecewise
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.BasedCircle
+public import DifferentialGeometry.Topology.FundamentalGroup.Circle
+public import DifferentialGeometry.Topology.Homotopy.ClosedCell
+public import DifferentialGeometry.Topology.VanKampen.Based
+
+@[expose] public section
 
 open CategoryTheory Set
 open scoped ContinuousMap

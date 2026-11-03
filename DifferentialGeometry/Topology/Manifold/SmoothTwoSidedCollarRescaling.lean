@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRestriction
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -9,7 +13,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.SmoothTwoSidedCollar
 
-private def rescaleInterval (r lambda : ℝ) (hlambda : 0 < lambda) :
+def rescaleInterval (r lambda : ℝ) (hlambda : 0 < lambda) :
     Diffeomorph 𝓘(ℝ) 𝓘(ℝ) (symmetricOpenInterval (lambda * r)) (symmetricOpenInterval r) ∞ where
   toFun t := ⟨t.val / lambda, by
     constructor

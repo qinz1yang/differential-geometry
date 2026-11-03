@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology NNReal

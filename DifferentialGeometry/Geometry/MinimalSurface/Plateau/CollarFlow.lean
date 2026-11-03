@@ -1,11 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
-import DifferentialGeometry.Topology.Ehresmann.RelatedFlows
-import DifferentialGeometry.Topology.Manifold.IntegralCurve.ScalarRate
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
-import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Basic
-import DifferentialGeometry.Geometry.Flow.Metric
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.RelatedFlows
+public import DifferentialGeometry.Topology.Manifold.IntegralCurve.ScalarRate
+public import DifferentialGeometry.Geometry.Flow.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

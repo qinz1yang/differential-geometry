@@ -1,7 +1,11 @@
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Separation.Hausdorff
+
+@[expose] public section
 
 noncomputable section
 

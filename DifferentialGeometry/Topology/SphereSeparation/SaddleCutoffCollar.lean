@@ -1,7 +1,10 @@
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
-import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCutoffProjection
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
+public import DifferentialGeometry.Topology.Morse.NormalForm.SaddleCutoffProjection
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold Topology

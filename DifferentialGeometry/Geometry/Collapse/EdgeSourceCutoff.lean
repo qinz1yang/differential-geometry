@@ -1,14 +1,18 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Normed
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Normed.Module.Complemented
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-import Mathlib.Dynamics.Flow
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-import Mathlib.Topology.UniformSpace.Dini
-import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Normed
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Normed.Module.Complemented
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.Dynamics.Flow
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import Mathlib.Topology.UniformSpace.Dini
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+
+@[expose] public section
 
 set_option autoImplicit false
 

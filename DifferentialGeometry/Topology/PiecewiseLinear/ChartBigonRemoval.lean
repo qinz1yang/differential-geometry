@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BigonDiskMove
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartDiskCrossings
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartDiskMove
-import DifferentialGeometry.Topology.PiecewiseLinear.SlabWedgeConjugation
-import DifferentialGeometry.Topology.PiecewiseLinear.SupportedCrossingRemoval
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BigonDiskMove
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartDiskCrossings
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartDiskMove
+public import DifferentialGeometry.Topology.PiecewiseLinear.SlabWedgeConjugation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedCrossingRemoval
+
+@[expose] public section
 
 open Set
 

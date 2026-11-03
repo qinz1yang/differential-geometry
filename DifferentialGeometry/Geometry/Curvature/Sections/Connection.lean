@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
-import DifferentialGeometry.Geometry.Curvature.Sections.Trace
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
+public import DifferentialGeometry.Geometry.Curvature.Sections.Trace
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

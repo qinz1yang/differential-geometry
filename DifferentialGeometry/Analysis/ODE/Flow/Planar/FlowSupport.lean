@@ -1,5 +1,9 @@
-import Mathlib.Topology.Algebra.Support
-import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
+module
+
+public import Mathlib.Topology.Algebra.Support
+public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
+
+@[expose] public section
 
 noncomputable section
 open Set Topology

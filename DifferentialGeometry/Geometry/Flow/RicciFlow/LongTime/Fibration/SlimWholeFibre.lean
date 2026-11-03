@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.BaseImages
-import DifferentialGeometry.Geometry.Fibration.CircleFibreType
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimFibres
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimLevelFibreTypes
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimFibres
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimLevelFibreTypes
+
+@[expose] public section
 
 set_option autoImplicit false
 

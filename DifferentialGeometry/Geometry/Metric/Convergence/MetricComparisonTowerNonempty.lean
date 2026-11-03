@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTower
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PartialTensorPullback
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTower
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PartialTensorPullback
+public import Mathlib.Order.CompletePartialOrder
+public import DifferentialGeometry.Geometry.Metric.Convergence.PartialPullbackComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

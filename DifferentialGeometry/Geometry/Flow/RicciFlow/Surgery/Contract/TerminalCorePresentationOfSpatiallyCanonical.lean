@@ -1,17 +1,17 @@
-import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCorePresentationExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSpatialCanonicalAlternatives
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
 
-open private boundary_pair_of_neck_or_cap from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSphericalBarrierFamily
-open private ComponentEndPresentation compactComponentPresentation
-  ComponentEndPresentation.toAmbient componentPresentationOfHalfCylinders
-  assembleTerminalCorePresentation from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCorePresentationExistence
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCorePresentationExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalNeighborhoodInduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSpatialCanonicalAlternatives
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCorePresentationExistence
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalSphericalBarrierFamily
+
+@[expose] public section
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab (boundary_pair_of_neck_or_cap)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (ComponentEndPresentation compactComponentPresentation componentPresentationOfHalfCylinders assembleTerminalCorePresentation)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ComponentEndPresentation (toAmbient)
 
 set_option autoImplicit false
 noncomputable section

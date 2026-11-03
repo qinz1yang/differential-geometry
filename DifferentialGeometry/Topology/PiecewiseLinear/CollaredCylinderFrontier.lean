@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTorusOfCylindricalDiagram
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFrontier
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTorusOfCylindricalDiagram
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFrontier
+
+@[expose] public section
 
 open Set Topology
 

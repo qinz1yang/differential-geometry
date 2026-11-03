@@ -1,12 +1,10 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Geometry.Connection.Realization.Basic
-import DifferentialGeometry.Geometry.Connection.Realization.ConcreteConnection
-import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
-import DifferentialGeometry.Geometry.TensorField.Alternating.Composition
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Geometry.Connection.DualConnection
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
+public import DifferentialGeometry.Geometry.Connection.Realization.ConcreteConnection
+public import DifferentialGeometry.Geometry.Connection.DualConnection
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry.Connection.Realization
 
@@ -24,7 +22,7 @@ variable
   (M : Type*) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M]
 
-private abbrev MDiffAtDual
+abbrev MDiffAtDual
     (α : Π x : M, (_root_.Bundle.dual ℝ (TangentSpace I : M → Type _)) x) (x : M) : Prop :=
   MDifferentiableAt I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ))
     (fun y => TotalSpace.mk' (E →L[ℝ] ℝ)
@@ -47,7 +45,7 @@ private theorem mdiffAt_pairing
   rw [mdifferentiableAt_section (F := ℝ) (E := _root_.Bundle.Trivial M ℝ)] at h'
   exact h'
 
-private def Psi
+def Psi
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (α : Π x : M, (_root_.Bundle.dual ℝ (TangentSpace I : M → Type _)) x)
     (V Y : Π x : M, TangentSpace I x) (x : M) : ℝ :=
@@ -122,7 +120,7 @@ private theorem Psi_smul_right
   ring
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem Psi_tensorialAt_left
+theorem Psi_tensorialAt_left
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (α : Π x : M, (_root_.Bundle.dual ℝ (TangentSpace I : M → Type _)) x)
     {x : M} (Y : Π x : M, TangentSpace I x) :
@@ -131,7 +129,7 @@ private theorem Psi_tensorialAt_left
   add := fun _ _ => Psi_add_left I M cov α
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem Psi_tensorialAt_right
+theorem Psi_tensorialAt_right
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (α : Π x : M, (_root_.Bundle.dual ℝ (TangentSpace I : M → Type _)) x)
     {x : M} (hα : MDiffAtDual I M α x) (V : Π x : M, TangentSpace I x) :
@@ -191,7 +189,7 @@ private theorem dualCovariantDerivativeFun_of_not_mdiff
   rw [dite_eq_right hα]
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
-private theorem dualCovariantDerivativeFun_isCovOn
+theorem dualCovariantDerivativeFun_isCovOn
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) :
     IsCovariantDerivativeOn (E →L[ℝ] ℝ)
       (dualCovariantDerivativeFun I M cov) Set.univ where

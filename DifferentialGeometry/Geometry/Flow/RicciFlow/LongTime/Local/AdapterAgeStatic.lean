@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeCaps
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeCaps
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapWindows
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -63,7 +67,7 @@ private local instance opensLocallyCompact_P6M (U : TopologicalSpace.Opens P.Car
 
 private local instance threeFinrank_P6M : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-private structure TerminalStaticPresentation_P6M
+structure TerminalStaticPresentation_P6M
     (X : SmoothCutCapTransition P Q D₀ N₀)
     (U : TopologicalSpace.Opens P.Carrier) (h : SmoothRiemannianMetric ThreeModel U)
     (g : Q.Metric) (fixed : StaticCapScaffold) (D : ℝ) (m : ℕ) (ε : ℝ)
@@ -95,7 +99,7 @@ variable {X : SmoothCutCapTransition P Q D₀ N₀} {fixed : StaticCapScaffold} 
   {b : {b : X.trace.tubes.Boundary //
     ∀ y, X.trace.tubes.coreBoundarySphere b y ∈ X.trace.retainedCore}}
 
-private def ofPresented {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+def ofPresented {a s : ℝ} {E : MetricCutCapEvent P Q a s}
     {b : E.RetainedBoundaryIndex} (S : E.PresentedStaticCap fixed D m ε b) :
     TerminalStaticPresentation_P6M E.transition E.incoming.terminalRegularOpen
       E.terminal.metric E.outputMetric fixed D m ε b where
@@ -112,7 +116,7 @@ private def ofPresented {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   retained_point_eq := S.retained_point_eq
   retained_eq := S.retained_eq
 
-private def toPresented {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+def toPresented {a s : ℝ} {E : MetricCutCapEvent P Q a s}
     {b : E.RetainedBoundaryIndex}
     (S : TerminalStaticPresentation_P6M E.transition E.incoming.terminalRegularOpen
       E.terminal.metric E.outputMetric fixed D m ε b) :
@@ -130,7 +134,7 @@ private def toPresented {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   retained_point_eq := S.retained_point_eq
   retained_eq := S.retained_eq
 
-private def rescale {U : TopologicalSpace.Opens P.Carrier}
+def rescale {U : TopologicalSpace.Opens P.Carrier}
     {h : SmoothRiemannianMetric ThreeModel U} {g : Q.Metric}
     (S : TerminalStaticPresentation_P6M X U h g fixed D m ε b) (μ : ℝ) (hμ : 0 < μ) :
     TerminalStaticPresentation_P6M X U (scaleMetric μ⁻¹ (inv_pos.mpr hμ) h)
@@ -150,7 +154,7 @@ private def rescale {U : TopologicalSpace.Opens P.Carrier}
   retained_point_eq := S.retained_point_eq
   retained_eq := S.retained_eq
 
-private def castOpen {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
+def castOpen {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
     {h : SmoothRiemannianMetric ThreeModel U} {h' : SmoothRiemannianMetric ThreeModel V}
     (hh : HEq h h') {g : Q.Metric}
     (S : TerminalStaticPresentation_P6M X U h g fixed D m ε b) :

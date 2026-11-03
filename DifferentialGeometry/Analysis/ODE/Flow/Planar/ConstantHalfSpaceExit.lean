@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHalfSpaceFlow
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.TransverseHittingTime
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHalfSpaceFlow
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.TransverseHittingTime
+
+@[expose] public section
 
 noncomputable section
 open Set Topology

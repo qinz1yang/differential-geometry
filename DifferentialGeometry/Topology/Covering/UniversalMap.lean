@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Covering.DeckAction
+module
+
+public import DifferentialGeometry.Topology.Covering.DeckAction
+
+@[expose] public section
 
 noncomputable section
 
@@ -6,7 +10,7 @@ namespace DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-private def mapFun (u : C(X, Y)) (x₀ : X) :
+def mapFun (u : C(X, Y)) (x₀ : X) :
     @UniversalCover X _ ⟨x₀⟩ → @UniversalCover Y _ ⟨u x₀⟩ :=
   fun p => ⟨u p.1, p.2.map u⟩
 
@@ -22,7 +26,7 @@ private theorem mapFun_mem_basicOpen (u : C(X, Y)) (x₀ : X)
   exact (FundamentalGroupoid.map u).map_comp
     (X := ⟨x₀⟩) (Y := ⟨p.1⟩) (Z := ⟨q.1⟩) p.2 (Path.Homotopic.Quotient.mk γ)
 
-private theorem mapFun_continuous (u : C(X, Y)) (x₀ : X) :
+theorem mapFun_continuous (u : C(X, Y)) (x₀ : X) :
     Continuous (mapFun u x₀) := by
   let : Inhabited X := ⟨x₀⟩
   let : Inhabited Y := ⟨u x₀⟩

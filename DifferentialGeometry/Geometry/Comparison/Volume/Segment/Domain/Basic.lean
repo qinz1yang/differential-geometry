@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-import DifferentialGeometry.Topology.EMetricSpace.TriangleEquality
+module
+
+public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
+public import DifferentialGeometry.Topology.EMetricSpace.TriangleEquality
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -25,7 +29,7 @@ variable [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance instMeasTangent (x : M) : MeasurableSpace (TangentSpace I x) :=
+local instance Basic.instMeasTangent (x : M) : MeasurableSpace (TangentSpace I x) :=
   borel _
 private local instance instBorelTangent (x : M) : BorelSpace (TangentSpace I x) :=
   ⟨rfl⟩

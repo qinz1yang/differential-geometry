@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+
+@[expose] public section
 
 noncomputable section
 

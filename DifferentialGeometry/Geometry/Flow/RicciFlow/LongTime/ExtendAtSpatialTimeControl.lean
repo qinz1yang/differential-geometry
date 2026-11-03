@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterGood
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDepthExtension
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterGood
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDepthExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

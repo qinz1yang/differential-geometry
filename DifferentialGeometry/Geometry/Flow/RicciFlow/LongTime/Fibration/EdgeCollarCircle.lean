@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyRowTolerances
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCollarScaleTolerances
-import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleApplications
-import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleTolerances
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyCollarRatioParameters
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleTolerances
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilyCollarRatioParameters
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallSeam
-import DifferentialGeometry.Topology.Quotient.Relation
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallSeam
+public import DifferentialGeometry.Topology.Quotient.Relation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,7 +16,7 @@ namespace DifferentialGeometry.Topology.PairedBallGluing
 
 universe u v w
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev PairedBallSeamFibers.E3 := EuclideanSpace ℝ (Fin 3)
 
 variable {V : Type v} {E : Type w}
   (N : V → ConnectedClosedOrientedManifold.{u} 3)
@@ -20,12 +24,12 @@ variable {V : Type v} {E : Type w}
   (chart : (e : E) → (b : Bool) →
     OrientedBallChart (N (endpoint e b)).toClosedOrientedManifold)
   (hdisj : Pairwise fun p q =>
-    Disjoint (flagMap N endpoint chart p '' closedBall (0 : E3) 2)
-      (flagMap N endpoint chart q '' closedBall (0 : E3) 2))
+    Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallSeamFibers.E3) 2)
+      (flagMap N endpoint chart q '' closedBall (0 : PairedBallSeamFibers.E3) 2))
 
 theorem radialPoint_sigma_ne_boundaryPoint
     {s e : E} (b c : Bool) (hflags : (s, b) ≠ (e, c))
-    (z y : sphere (0 : E3) 1) (r : ℝ) (hr : r ∈ Icc 1 2) :
+    (z y : sphere (0 : PairedBallSeamFibers.E3) 1) (r : ℝ) (hr : r ∈ Icc 1 2) :
     (⟨endpoint s b, radialPoint N endpoint chart hdisj s b z r hr⟩ :
       Σ v, PuncturedFactor N endpoint chart v) ≠
       ⟨endpoint e c, boundaryPoint N endpoint chart hdisj e c y⟩ := by
@@ -34,17 +38,17 @@ theorem radialPoint_sigma_ne_boundaryPoint
       flagMap N endpoint chart (e, c) y.val :=
     congrArg (fun x : Σ v, PuncturedFactor N endpoint chart v =>
       (⟨x.fst, x.snd.val⟩ : Σ v, (N v).Carrier)) heq
-  have hrad : r • z.val ∈ closedBall (0 : E3) 2 := by
+  have hrad : r • z.val ∈ closedBall (0 : PairedBallSeamFibers.E3) 2 := by
     rw [mem_closedBall, dist_zero_right, BallChart.norm_radial z (by linarith [hr.1])]
     exact hr.2
-  have hy : y.val ∈ closedBall (0 : E3) 2 :=
+  have hy : y.val ∈ closedBall (0 : PairedBallSeamFibers.E3) 2 :=
     (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2))
       (sphere_subset_closedBall y.property)
   exact disjoint_left.mp (hdisj hflags)
     ⟨r • z.val, hrad, hflag⟩ ⟨y.val, hy, rfl⟩
 
 theorem boundaryPoint_mem_seamCore_of_ne
-    {s e : E} (hse : s ≠ e) (b : Bool) (z : sphere (0 : E3) 1) :
+    {s e : E} (hse : s ≠ e) (b : Bool) (z : sphere (0 : PairedBallSeamFibers.E3) 1) :
     (⟨endpoint e b, boundaryPoint N endpoint chart hdisj e b z⟩ :
       Σ v, PuncturedFactor N endpoint chart v) ∈ seamCore N endpoint chart hdisj s := by
   rintro (⟨y, hy⟩ | ⟨y, hy⟩)
@@ -62,7 +66,7 @@ theorem quot_mk_eq_iff_of_mem_seamCore
     (x y : Σ v, PuncturedFactor N endpoint chart v)
     (hy : y ∈ seamCore N endpoint chart hdisj s) :
     Quot.mk (seamRel N endpoint chart hdisj s a) x = Quot.mk _ y ↔ x = y := by
-  have hyb (b : Bool) (z : sphere (0 : E3) 1) :
+  have hyb (b : Bool) (z : sphere (0 : PairedBallSeamFibers.E3) 1) :
       y ≠ ⟨endpoint s b, boundaryPoint N endpoint chart hdisj s b z⟩ := by
     intro heq
     cases b with
@@ -86,7 +90,7 @@ theorem quot_mk_eq_iff_of_mem_seamCore
 
 theorem quot_mk_eq_boundaryPoint_iff_of_ne
     (s : E) (a : BoundaryAttachment) {e : E} (hse : s ≠ e)
-    (b : Bool) (z : sphere (0 : E3) 1)
+    (b : Bool) (z : sphere (0 : PairedBallSeamFibers.E3) 1)
     (x : Σ v, PuncturedFactor N endpoint chart v) :
     Quot.mk (seamRel N endpoint chart hdisj s a) x =
         Quot.mk _ ⟨endpoint e b, boundaryPoint N endpoint chart hdisj e b z⟩ ↔
@@ -96,7 +100,7 @@ theorem quot_mk_eq_boundaryPoint_iff_of_ne
 
 theorem quot_mk_radialPoint_ne_boundaryPoint
     (s : E) (a : BoundaryAttachment) {e : E} (hse : s ≠ e)
-    (b c : Bool) (z y : sphere (0 : E3) 1) (r : ℝ) (hr : r ∈ Icc 1 2) :
+    (b c : Bool) (z y : sphere (0 : PairedBallSeamFibers.E3) 1) (r : ℝ) (hr : r ∈ Icc 1 2) :
     Quot.mk (seamRel N endpoint chart hdisj s a)
         ⟨endpoint s b, radialPoint N endpoint chart hdisj s b z r hr⟩ ≠
       Quot.mk _ ⟨endpoint e c, boundaryPoint N endpoint chart hdisj e c y⟩ := by
@@ -107,7 +111,7 @@ theorem quot_mk_radialPoint_ne_boundaryPoint
 
 theorem seamChart_ne_quot_mk_boundaryPoint
     (s : E) (a : BoundaryAttachment) {e : E} (hse : s ≠ e)
-    (p : SelfAttachment.directSeamDomain) (b : Bool) (z : sphere (0 : E3) 1) :
+    (p : SelfAttachment.directSeamDomain) (b : Bool) (z : sphere (0 : PairedBallSeamFibers.E3) 1) :
     seamChart N endpoint chart hdisj s a p ≠
       Quot.mk _ ⟨endpoint e b, boundaryPoint N endpoint chart hdisj e b z⟩ := by
   unfold seamChart

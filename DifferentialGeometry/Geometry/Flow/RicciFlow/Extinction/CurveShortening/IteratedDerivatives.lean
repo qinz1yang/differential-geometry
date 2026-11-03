@@ -1,7 +1,11 @@
-import Mathlib.Data.Nat.Choose.Sum
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.CovariantDerivativeRegularity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.IteratedCovariantDerivative
+module
+
+public import Mathlib.Data.Nat.Choose.Sum
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.IteratedCovariantDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.CalculusGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Connection
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Lp.ProdLp
-import Mathlib.Tactic.Positivity
-import Mathlib.Topology.MetricSpace.GromovHausdorff
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+module
+
+public import Mathlib.Analysis.Normed.Lp.ProdLp
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Topology.MetricSpace.GromovHausdorff
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

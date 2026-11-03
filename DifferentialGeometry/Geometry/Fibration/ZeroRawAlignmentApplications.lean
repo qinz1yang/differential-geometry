@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Fibration.RawAlignment
-import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClausesApplications
-import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignment
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCenterSplittingExclusion
+module
+
+public import DifferentialGeometry.Geometry.Fibration.RawAlignment
+public import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClausesApplications
+public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignment
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeCenterSplittingExclusion
+
+@[expose] public section
 
 set_option autoImplicit false
 

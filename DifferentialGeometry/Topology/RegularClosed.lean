@@ -1,4 +1,8 @@
-import Mathlib.Topology.Neighborhoods
+module
+
+public import Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 open Set
 

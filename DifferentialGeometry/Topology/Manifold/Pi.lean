@@ -1,4 +1,8 @@
-import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+
+@[expose] public section
 
 open scoped ContDiff Manifold
 

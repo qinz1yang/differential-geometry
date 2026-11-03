@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainBaseFibres
-import DifferentialGeometry.Topology.Manifold.SubmersionFiber
-import DifferentialGeometry.Analysis.Calculus.LinearFunctionals
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainBaseFibres
+
+@[expose] public section
 
 set_option autoImplicit false
 

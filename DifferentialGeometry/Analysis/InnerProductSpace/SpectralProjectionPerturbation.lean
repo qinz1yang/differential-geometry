@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Module.Convex
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WeightedSumBounds
-import DifferentialGeometry.Analysis.InnerProductSpace.SpectralProjectionBounds
-import DifferentialGeometry.Analysis.InnerProductSpace.SpectralProjectionRegularity
+module
+
+public import Mathlib.Analysis.Normed.Module.Convex
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WeightedSumBounds
+public import DifferentialGeometry.Analysis.InnerProductSpace.SpectralProjectionBounds
+public import DifferentialGeometry.Analysis.InnerProductSpace.SpectralProjectionRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 

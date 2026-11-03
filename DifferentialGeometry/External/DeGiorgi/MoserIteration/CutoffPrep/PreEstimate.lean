@@ -1,5 +1,9 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.MoserIteration.CutoffPrep.WitnessConstruction
+module
+
+public import DifferentialGeometry.External.DeGiorgi.MoserIteration.CutoffPrep.WitnessConstruction
+
+@[expose] public section
 
 /-!
 # Moser Pre-Estimate

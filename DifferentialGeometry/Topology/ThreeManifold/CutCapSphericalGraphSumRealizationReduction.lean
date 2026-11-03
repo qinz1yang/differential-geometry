@@ -1,7 +1,10 @@
-import Mathlib
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCutComponentRealizationReduction
-import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceSpanningTree
-import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutCappingRealization
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapCutComponentRealizationReduction
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceSpanningTree
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutCappingRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

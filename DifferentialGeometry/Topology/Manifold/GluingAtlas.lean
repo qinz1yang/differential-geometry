@@ -1,7 +1,18 @@
-import Mathlib.Topology.Gluing
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
-import DifferentialGeometry.Topology.Attachment.TransitionGluing
-import DifferentialGeometry.Topology.Manifold.SmoothOpenCover
+module
+
+public import Mathlib.Topology.Gluing
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import DifferentialGeometry.Topology.Attachment.TransitionGluing
+public import DifferentialGeometry.Topology.Manifold.SmoothOpenCover
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Basic.UnivLE
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 section
 

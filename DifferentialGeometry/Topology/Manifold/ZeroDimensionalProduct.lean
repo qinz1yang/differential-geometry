@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Topology.LocalDegree.EuclideanReal
-import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Topology.LocalDegree.EuclideanReal
+public import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

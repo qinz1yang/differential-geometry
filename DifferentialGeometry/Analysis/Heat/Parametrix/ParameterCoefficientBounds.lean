@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Heat.Parametrix.ParameterCoefficientCompatibility
-import DifferentialGeometry.Geometry.Exponential.BranchEnergyBounds
-import DifferentialGeometry.Geometry.Operator.GradientPairingRegularity
+module
+
+public import DifferentialGeometry.Analysis.Heat.Parametrix.ParameterCoefficientCompatibility
+public import DifferentialGeometry.Geometry.Exponential.BranchEnergyBounds
+public import DifferentialGeometry.Geometry.Operator.GradientPairingRegularity
+
+@[expose] public section
 
 noncomputable section
 

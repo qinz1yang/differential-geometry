@@ -1,6 +1,10 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.External.Schoenflies.CrosscutCells
-import DifferentialGeometry.Topology.Connected.BoundedComponent
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.External.Schoenflies.CrosscutCells
+public import DifferentialGeometry.Topology.Connected.BoundedComponent
+
+@[expose] public section
 
 open Set
 

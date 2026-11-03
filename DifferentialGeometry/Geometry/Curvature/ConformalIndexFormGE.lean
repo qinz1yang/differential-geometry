@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
-import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
-import DifferentialGeometry.Geometry.Curvature.WeightedLengthVariationGE
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
+public import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
+public import DifferentialGeometry.Geometry.Curvature.WeightedLengthVariationGE
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

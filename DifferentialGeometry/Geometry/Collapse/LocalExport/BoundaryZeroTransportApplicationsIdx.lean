@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransportIdx
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroTransportIdx
+
+@[expose] public section
 
 set_option autoImplicit false
 

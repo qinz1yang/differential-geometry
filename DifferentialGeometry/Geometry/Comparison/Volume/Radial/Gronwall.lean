@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
-import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartMeasure
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
-import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
+public import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartMeasure
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
+public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Tensor.RSTensor
@@ -647,7 +651,7 @@ private lemma inner_sq_le_of_sqrt_le
     _ = K ^ 2 * g.inner q v v := by
       rw [mul_pow, Real.sq_sqrt hv_nn]
 
-private def radialCurvTerm
+def radialCurvTerm
     (g : SmoothRiemannianMetric I M) (p : M) (x w : E) (t : Real) :
     TangentSpace I (radialCurve (I := I) g p x t) :=
   (DifferentialGeometry.Geometry.Curvature.riemannOp
@@ -657,7 +661,7 @@ private def radialCurvTerm
     (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
     (curveVelocity (I := I) (radialCurve (I := I) g p x) t)
 
-private def radialCurvTermFlat
+def radialCurvTermFlat
     (g : SmoothRiemannianMetric I M) (p : M) (x w : E) (t : Real) :
     Tensor0SBundle.Tensor0SSpace 1 I (radialCurve (I := I) g p x t) :=
   Tensor0SBundle.dualToCotangent (I := I)

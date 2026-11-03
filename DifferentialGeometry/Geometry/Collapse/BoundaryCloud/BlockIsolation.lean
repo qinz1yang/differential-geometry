@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.AffineMarkerSpectralSection
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.AffineMarkerSpectralSection
+
+@[expose] public section
 
 set_option autoImplicit false
 open scoped BigOperators

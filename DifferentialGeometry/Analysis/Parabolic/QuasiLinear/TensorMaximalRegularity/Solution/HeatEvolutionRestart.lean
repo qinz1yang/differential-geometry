@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Measure.OpenPos
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.HeatEvolutionInclusion
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Slice
+module
+
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.HeatEvolutionInclusion
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Slice
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.CampanatoGradient
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Classical
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.CampanatoGradient
+
+@[expose] public section
 
 set_option autoImplicit false
 

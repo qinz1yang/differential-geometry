@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Factorization
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Gluing
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelForm
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Factorization
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Gluing
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelForm
+
+@[expose] public section
 
 set_option autoImplicit false
 

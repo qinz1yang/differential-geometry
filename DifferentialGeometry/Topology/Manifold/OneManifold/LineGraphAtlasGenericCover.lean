@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasGenericEndpoints
+module
+
+public import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasGenericEndpoints
+
+@[expose] public section
 
 set_option autoImplicit false
 

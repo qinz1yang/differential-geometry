@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.ContinuousOn
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.ContinuousOn
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open Set Metric Filter
 

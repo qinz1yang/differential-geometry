@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Algebra.Module.PerfectSpace
-import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
-import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSimplexSubdivision
+module
+
+public import Mathlib.Topology.Algebra.Module.PerfectSpace
+public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldConnectivity
+public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSimplexSubdivision
+
+@[expose] public section
 
 open Set Topology
 

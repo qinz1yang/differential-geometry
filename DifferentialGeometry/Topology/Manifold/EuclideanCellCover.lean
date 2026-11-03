@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.ChartedSpace
-import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
-import Mathlib.Tactic
-import DifferentialGeometry.Topology.Cellular.Cellular
+module
+
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
+public import Mathlib.Tactic
+public import DifferentialGeometry.Topology.Cellular.Cellular
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

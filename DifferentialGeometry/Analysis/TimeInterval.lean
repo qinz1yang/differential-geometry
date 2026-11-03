@@ -1,11 +1,15 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Order.Interval.Set.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Topology.Algebra.Monoid
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Topology.Order.Real
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Order.Interval.Set.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Topology.Algebra.Monoid
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Topology.Order.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -99,7 +103,7 @@ structure RealTimeInterval where
 
 namespace RealTimeInterval
 
-private theorem endpointCarrier_mem_nhds
+theorem endpointCarrier_mem_nhds
     (a b : TimeEndpoint) (lowerClosed upperClosed : Bool) {t : Real}
     (ht : TimeEndpoint.lowerLt a t ∧ TimeEndpoint.upperLt t b) :
     {s : Real |

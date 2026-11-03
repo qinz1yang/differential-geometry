@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
+
+@[expose] public section
 
 set_option autoImplicit false
 

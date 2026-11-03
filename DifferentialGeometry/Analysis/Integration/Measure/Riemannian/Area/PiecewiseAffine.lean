@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.Decomposition
-import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
-import DifferentialGeometry.Geometry.Measure.Area.LocalBilipschitzArea
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.Decomposition
+public import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
+public import DifferentialGeometry.Geometry.Measure.Area.LocalBilipschitzArea
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

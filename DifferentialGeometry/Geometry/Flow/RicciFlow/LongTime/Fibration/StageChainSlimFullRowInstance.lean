@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.DihedralTinyCharts
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRow
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimFullRowInstance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimFullRow
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.DihedralTinyCharts
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimFullRow
+
+@[expose] public section
 
 noncomputable section
 
@@ -36,12 +36,17 @@ theorem full_row_dihedralTiny (Kj : ℕ) :
   have hK : 5 ≤ 5 := le_rfl
   exact (exists_dihedralTiny_zero_sublevel_chain Kj).imp fun _ h =>
     h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h =>
-    h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h =>
-    h.imp fun _ h => h.imp fun _ h => h.imp fun _ h =>
-    h.imp fun C _ =>
-    ⟨rfl, hεr, hK,
-      (C.exists_compact_slim_base_and_interior_domain hεr).imp fun K₃ hK₃ => hK₃.imp fun D₃ hD₃ =>
-        ⟨hD₃.1, C.slim_piece_empty hεr K₃.carrier rfl⟩,
-      StageChainWithAdjustmentBound.full_row (P := dihedralTinyZeroSublevelCharts _ _ _ _ _ _) C hεr hK⟩
+    h.imp fun _ h => h.imp fun β₂ h => h.imp fun γc h => h.imp fun Lmax h =>
+    h.imp fun σs h => h.imp fun ζ h => h.imp fun hβ h =>
+    h.imp fun C _ => by
+      have hcentres : (dihedralTinyZeroSublevelCharts β₂ γc Lmax σs ζ hβ).slim.centres = ∅ := by
+        refine eq_empty_iff_forall_notMem.mpr fun p hp => ?_
+        exact dihedralTiny_not_mem_stratum (dihedralTinyRowBeta_le hβ) (k := 1) (by decide) p
+          (((dihedralTinyZeroSublevelCharts β₂ γc Lmax σs ζ hβ).slim.centres_subset hp).1)
+      exact ⟨hcentres, hεr, hK,
+        (C.exists_compact_slim_base_and_interior_domain hεr).imp fun K₃ hK₃ => hK₃.imp fun D₃ hD₃ =>
+          ⟨hD₃.1, C.slim_piece_empty hεr K₃.carrier hcentres⟩,
+        StageChainWithAdjustmentBound.full_row
+          (P := dihedralTinyZeroSublevelCharts β₂ γc Lmax σs ζ hβ) C hεr hK⟩
 
 end DifferentialGeometry.Geometry.Collapse

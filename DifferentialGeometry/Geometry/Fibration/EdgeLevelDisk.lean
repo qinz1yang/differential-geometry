@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarSmoothEmbedding
-import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
-import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollar
-import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
-import DifferentialGeometry.Topology.Ehresmann.WholeDiskTransport
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarSmoothEmbedding
+public import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
+public import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollar
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
+public import DifferentialGeometry.Topology.Ehresmann.WholeDiskTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.VectorField.ClopenPoincareHopf
-import DifferentialGeometry.Topology.VectorField.PrescribedBoundaryComponents
-import DifferentialGeometry.Topology.VectorField.RelativePoincareHopf
+module
+
+public import DifferentialGeometry.Topology.VectorField.ClopenPoincareHopf
+public import DifferentialGeometry.Topology.VectorField.PrescribedBoundaryComponents
+public import DifferentialGeometry.Topology.VectorField.RelativePoincareHopf
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageCircleTrivialization
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometrySmooth
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageCircleTrivialization
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometrySmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 

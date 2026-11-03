@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalRicciRestriction
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalRicciRestriction
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

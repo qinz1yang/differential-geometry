@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.LinearAlgebra.QuadraticForm.Signature
-import DifferentialGeometry.Geometry.Boundary.SmoothFactorization
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
+public import DifferentialGeometry.Geometry.Boundary.SmoothFactorization
+
+@[expose] public section
 
 noncomputable section
 open Set Topology Manifold

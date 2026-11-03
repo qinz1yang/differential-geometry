@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare
-import DifferentialGeometry.External.DeGiorgi.Oscillation.Campanato
-import Mathlib.MeasureTheory.Measure.OpenPos
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Poincare
+public import DifferentialGeometry.External.DeGiorgi.Oscillation.Campanato
+public import Mathlib.MeasureTheory.Measure.OpenPos
+
+@[expose] public section
 
 noncomputable section
 

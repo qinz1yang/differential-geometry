@@ -1,5 +1,14 @@
-import DifferentialGeometry.Topology.VectorField.Index
-import DifferentialGeometry.Topology.VectorField.ContinuousIsolatedZeroGerm
+module
+
+public import DifferentialGeometry.Topology.VectorField.Index
+public import DifferentialGeometry.Topology.VectorField.ContinuousIsolatedZeroGerm
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 open Bundle Filter Set

@@ -2,11 +2,15 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.Dynamics.Ergodic.Action.Regular
-import Mathlib.MeasureTheory.Group.FundamentalDomain
-import Mathlib.Tactic.Ext
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Defs
-import DifferentialGeometry.Topology.Algebra.Group.Conjugacy
+module
+
+public import Mathlib.Dynamics.Ergodic.Action.Regular
+public import Mathlib.MeasureTheory.Group.FundamentalDomain
+public import Mathlib.Tactic.Ext
+public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Defs
+public import DifferentialGeometry.Topology.Algebra.Group.Conjugacy
+
+@[expose] public section
 
 open MeasureTheory DifferentialGeometry.ProjectiveOrthogonalGroup
 

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.Analysis.Convex.Contractible
-import DifferentialGeometry.Topology.Homology.Local.Chart
-import DifferentialGeometry.Topology.Homology.SphereEuler
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Topology.Homology.Local.Chart
+public import DifferentialGeometry.Topology.Homology.SphereEuler
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

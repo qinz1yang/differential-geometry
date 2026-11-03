@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.MetricSpace.SegmentExtension
-import DifferentialGeometry.Topology.MetricSpace.Geodesic
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.SegmentExtension
+public import DifferentialGeometry.Topology.MetricSpace.Geodesic
+
+@[expose] public section
 
 set_option autoImplicit false
 

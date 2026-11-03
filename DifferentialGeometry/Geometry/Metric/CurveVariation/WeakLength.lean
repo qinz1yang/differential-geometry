@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Distance
-import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakDerivative
-import DifferentialGeometry.Topology.Manifold.LocalCompactness
+module
+
+public import DifferentialGeometry.Geometry.Metric.CurveVariation.Distance
+public import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakDerivative
+
+@[expose] public section
 
 noncomputable section
 

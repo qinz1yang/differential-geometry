@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Group.Real
-import Mathlib.Topology.MetricSpace.Lipschitz
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.RecenteredTame
+module
+
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.RecenteredTame
+
+@[expose] public section
 
 open scoped NNReal
 

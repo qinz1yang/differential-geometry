@@ -1,8 +1,12 @@
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Basic.Countable.Defs
-import Mathlib.Order.Filter.AtTopBot.Basic
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Basic.Countable.Defs
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 open Filter
 

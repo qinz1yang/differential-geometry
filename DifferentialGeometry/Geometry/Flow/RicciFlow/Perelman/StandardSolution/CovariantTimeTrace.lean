@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeNorm
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Components
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeNorm
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Components
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

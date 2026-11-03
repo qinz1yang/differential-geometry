@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.VolumeLowerBound
-import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Gronwall
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityRadius.VolumeLowerBound
+public import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Gronwall
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChart
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AsymptoticVolumeRatio
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -34,7 +38,7 @@ private local instance flatMeasurableE : MeasurableSpace E := borel E
 private local instance flatBorelE : BorelSpace E := ⟨rfl⟩
 private local instance flatMeasurableM : MeasurableSpace M := borel M
 private local instance flatBorelM : BorelSpace M := ⟨rfl⟩
-private local instance flatIsManifoldOne : IsManifold I 1 M :=
+local instance flatIsManifoldOne : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

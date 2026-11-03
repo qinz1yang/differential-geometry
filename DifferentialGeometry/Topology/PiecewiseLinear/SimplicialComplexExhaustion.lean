@@ -1,5 +1,9 @@
-import Mathlib.Topology.Compactness.LocallyFinite
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneratedSubcomplex
+module
+
+public import Mathlib.Topology.Compactness.LocallyFinite
+public import DifferentialGeometry.Topology.PiecewiseLinear.GeneratedSubcomplex
+
+@[expose] public section
 
 open Set
 

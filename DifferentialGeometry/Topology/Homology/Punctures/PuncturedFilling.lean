@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Punctures.DiskExcision
-import DifferentialGeometry.Topology.Homology.Punctures.PuncturedAcyclic
+module
+
+public import DifferentialGeometry.Topology.Homology.Punctures.DiskExcision
+public import DifferentialGeometry.Topology.Homology.Punctures.PuncturedAcyclic
+
+@[expose] public section
 
 open CategoryTheory Limits Set
 

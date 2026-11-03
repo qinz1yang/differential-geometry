@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Topology.MetricSpace.HolderNorm
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
-import DifferentialGeometry.Analysis.Calculus.Convolution.SingularKernel
+module
+
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
+public import DifferentialGeometry.Analysis.Calculus.Convolution.SingularKernel
+
+@[expose] public section
 
 noncomputable section
 

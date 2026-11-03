@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredQuotientAtlas
-import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredQuotientAtlas
+public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
+
+@[expose] public section
 
 open Set Function Topology
 open scoped Manifold ContDiff

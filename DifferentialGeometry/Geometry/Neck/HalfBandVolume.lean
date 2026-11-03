@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.RoundCylinderVolume
-import DifferentialGeometry.Geometry.Neck.VolumeComparison
+module
+
+public import DifferentialGeometry.Geometry.Measure.RoundCylinderVolume
+public import DifferentialGeometry.Geometry.Neck.VolumeComparison
+public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,10 +15,10 @@ open scoped Manifold ContDiff ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Neck
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
+private abbrev HalfBandVolume.E3 := EuclideanSpace ℝ (Fin 3)
+private abbrev S2 := Metric.sphere (0 : HalfBandVolume.E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+private instance : Fact (Module.finrank ℝ HalfBandVolume.E3 = 2 + 1) := ⟨by simp⟩
 private instance {δ : ℝ} : MeasurableSpace (bufferedCylinder δ) := borel (bufferedCylinder δ)
 private instance {δ : ℝ} : BorelSpace (bufferedCylinder δ) := ⟨rfl⟩
 private instance {δ : ℝ} : SigmaCompactSpace (bufferedCylinder δ) :=
@@ -33,14 +38,14 @@ private theorem referenceMetric_negative_closed_band_volume (δ : ℝ) :
     change -δ⁻¹ - 1 < q.2 ∧ q.2 < δ⁻¹ + 1
     constructor <;> linarith [hq.2.1, hq.2.2]
   have heq := DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_restrictOpen_preimage_of_subset
-    (roundCylinderMetric (E := E3) (n := 2)) (bufferedCylinder δ) hS hfit
+    (roundCylinderMetric (E := HalfBandVolume.E3) (n := 2)) (bufferedCylinder δ) hS hfit
   have hset : (Subtype.val : bufferedCylinder δ → S2 × ℝ) ⁻¹'
       (univ ×ˢ Icc (-δ⁻¹) (-1 : ℝ)) = {q | q.val.2 ∈ Icc (-δ⁻¹) (-1 : ℝ)} := by
     ext q
     simp only [mem_preimage, mem_prod, mem_univ, true_and, mem_ofPred_eq]
   rw [hset] at heq
   change riemannianVolumeMeasure IC (bufferedCylinder δ)
-    ((roundCylinderMetric (E := E3) (n := 2)).restrictOpen (bufferedCylinder δ)) _ = _
+    ((roundCylinderMetric (E := HalfBandVolume.E3) (n := 2)).restrictOpen (bufferedCylinder δ)) _ = _
   rw [heq, DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_roundCylinder_interval]
   congr 2
   ring
@@ -70,7 +75,7 @@ theorem negative_closed_band_volume_ge (d : normalizedDatum g x₀ δ k) (hδ : 
   have hv := d.volume_image_ge hS hcontrol
   have href := referenceMetric_negative_closed_band_volume δ
   change riemannianVolumeMeasure IC (bufferedCylinder δ)
-    ((roundCylinderMetric (E := E3) (n := 2)).restrictOpen (bufferedCylinder δ)) _ = _ at href
+    ((roundCylinderMetric (E := HalfBandVolume.E3) (n := 2)).restrictOpen (bufferedCylinder δ)) _ = _ at href
   rw [href] at hv
   have hh : 1 / 2 ≤ (1 - δ) ^ (3 / 2 : ℝ) := by
     rw [Real.rpow_div_two_eq_sqrt 3 (by linarith : 0 ≤ 1 - δ)]

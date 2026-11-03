@@ -1,8 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphModelProfiles
-import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
-import DifferentialGeometry.Geometry.Fibration.GlobalDerivative
-import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClauses
-import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphModelProfiles
+public import DifferentialGeometry.Geometry.Fibration.CloudProjectionScales
+public import DifferentialGeometry.Geometry.Fibration.GlobalDerivative
+public import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClauses
+public import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
+public import DifferentialGeometry.Analysis.InnerProductSpace.BlockNormBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

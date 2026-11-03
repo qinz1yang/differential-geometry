@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Pairing
-import DifferentialGeometry.Geometry.Connection.Coordinates.ChristoffelDifference
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Pairing
+public import DifferentialGeometry.Geometry.Connection.Coordinates.ChristoffelDifference
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

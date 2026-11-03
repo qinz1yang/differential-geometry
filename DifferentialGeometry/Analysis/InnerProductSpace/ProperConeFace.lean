@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Convex.ProperConeFace
+module
+
+public import DifferentialGeometry.Analysis.Convex.ProperConeFace
+
+@[expose] public section
 
 set_option autoImplicit false
 

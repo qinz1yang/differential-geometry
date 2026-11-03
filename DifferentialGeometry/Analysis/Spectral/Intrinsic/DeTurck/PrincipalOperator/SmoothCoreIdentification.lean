@@ -1,6 +1,12 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.H2
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.PrincipalCometricH2
-import DifferentialGeometry.Geometry.Metric.ComparisonEndomorphism
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.H2
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.PrincipalCometricH2
+import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.H2
+import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.H2
+import all DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.InverseH2
+
+@[expose] public section
 
 noncomputable section
 
@@ -39,12 +45,12 @@ private abbrev rank4End (g : SmoothRiemannianMetric I M) :=
   rank4H2 (I := I) (M := M) g →L[ℝ]
     rank4H2 (I := I) (M := M) g
 
-private local instance rank4EndNorm
+private local instance SmoothCoreIdentification.rank4EndNorm
     (g : SmoothRiemannianMetric I M) :
     NormedAddCommGroup (rank4End (I := I) (M := M) g) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance rank4EndSpace
+private local instance SmoothCoreIdentification.rank4EndSpace
     (g : SmoothRiemannianMetric I M) :
     NormedSpace ℝ (rank4End (I := I) (M := M) g) :=
   ContinuousLinearMap.toNormedSpace
@@ -73,7 +79,6 @@ private noncomputable def fullH2
   appHs (I := I) (M := M) g 4 4 2
     (fullCoeff4 (I := I) (M := M) g a b)
 
-set_option backward.isDefEq.respectTransparency false in
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -98,7 +103,6 @@ lemma symmRaiseEndo_eq_metricComparisonDifferenceEndomorphismField
   rw [htie x v w]
   ring
 
-set_option backward.isDefEq.respectTransparency false in
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in

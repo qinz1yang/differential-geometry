@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Naturality.OpenRestriction
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
-import DifferentialGeometry.Geometry.Connection.CovariantDerivativeRestriction
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.OpenSubtype
+public import DifferentialGeometry.Geometry.Connection.CovariantDerivativeRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

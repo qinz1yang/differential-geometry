@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Cellular.CellNeighborhood
-import DifferentialGeometry.Topology.Cellular.CellularFiber
+module
+
+public import DifferentialGeometry.Topology.Cellular.CellNeighborhood
+public import DifferentialGeometry.Topology.Cellular.CellularFiber
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

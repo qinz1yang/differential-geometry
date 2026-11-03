@@ -1,9 +1,14 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimCornerScale
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimEndProfile
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimPartialOfImm
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChart
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimParam
-import DifferentialGeometry.Topology.Compactness.TubeLemma
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimCornerScale
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimEndProfile
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimPartialOfImm
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChart
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimParam
+public import DifferentialGeometry.Topology.Compactness.TubeLemma
+public import Mathlib.RingTheory.TotallySplit
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,33 @@
-import Mathlib.Data.Nat.Choose.Sum
-import DifferentialGeometry.Topology.SimplicialComplex.EulerCharacteristic
-import DifferentialGeometry.Topology.SimplicialComplex.FaceShell
+module
+
+public import Mathlib.Data.Nat.Choose.Sum
+public import DifferentialGeometry.Topology.SimplicialComplex.EulerCharacteristic
+public import DifferentialGeometry.Topology.SimplicialComplex.FaceShell
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Int.Defs
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Int
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Int
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Int.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Data.Finset.Lattice.Basic
+import all Mathlib.Data.Finset.SDiff
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Int.Order.Basic
+import all Mathlib.Order.BooleanAlgebra.Basic
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,7 +39,7 @@ variable {ι : Type*} [DecidableEq ι] (K : PreAbstractSimplicialComplex ι)
   (s : Finset ι) (hs : s ∈ K)
 
 include hs in
-private theorem augmented_shell_membership (t : Finset ι) :
+theorem augmented_shell_membership (t : Finset ι) :
     (t = ∅ ∨ t ∈ faceShell K s) ↔
       t ∩ s ⊂ s ∧ (t \ s = ∅ ∨ t \ s ∈ link K s) := by
   have hsne := (K.isRelLowerSet_faces hs).1
@@ -47,7 +74,7 @@ private theorem augmented_link_disjoint {t : Finset ι} (ht : t = ∅ ∨ t ∈ 
   · exact Finset.disjoint_empty_right _
   · exact ht.2.1
 
-private theorem shell_components_union {a b : Finset ι} (ha : a ⊂ s)
+theorem shell_components_union {a b : Finset ι} (ha : a ⊂ s)
     (hb : b = ∅ ∨ b ∈ link K s) :
     (a ∪ b) ∩ s = a ∧ (a ∪ b) \ s = b := by
   have hd := augmented_link_disjoint K s hb

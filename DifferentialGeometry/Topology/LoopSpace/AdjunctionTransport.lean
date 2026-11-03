@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.CircleCurryFamilies
-import DifferentialGeometry.Topology.LoopSpace.FamilyAdjunction
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.CircleCurryFamilies
+public import DifferentialGeometry.Topology.LoopSpace.FamilyAdjunction
+
+@[expose] public section
 
 noncomputable section
 

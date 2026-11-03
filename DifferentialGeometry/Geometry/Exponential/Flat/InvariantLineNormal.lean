@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
-import DifferentialGeometry.Geometry.Exponential.Flat.InvariantLineLattice
+module
+
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineScrewPeriods
+public import DifferentialGeometry.Geometry.Exponential.Flat.InvariantLineLattice
+
+@[expose] public section
 
 set_option autoImplicit false
 

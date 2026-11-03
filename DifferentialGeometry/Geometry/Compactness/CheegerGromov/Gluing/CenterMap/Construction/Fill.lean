@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Convergence.Support
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.CutoffInterpolation
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteSelection
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Convergence.Support
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.CutoffInterpolation
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteSelection
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

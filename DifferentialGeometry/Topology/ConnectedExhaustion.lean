@@ -1,6 +1,10 @@
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Compactness.SigmaCompact
-import DifferentialGeometry.Topology.Exhaustion
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Compactness.SigmaCompact
+public import DifferentialGeometry.Topology.Exhaustion
+
+@[expose] public section
 
 set_option autoImplicit false
 

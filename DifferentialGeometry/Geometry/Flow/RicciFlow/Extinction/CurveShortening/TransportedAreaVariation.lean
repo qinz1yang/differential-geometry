@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariationCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauAreaVariationBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonReduction
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariationCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauAreaVariationBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonReduction
+
+@[expose] public section
 
 noncomputable section
 

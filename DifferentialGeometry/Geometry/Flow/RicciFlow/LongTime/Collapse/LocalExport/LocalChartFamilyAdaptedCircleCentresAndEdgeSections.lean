@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarSectionExistence
-import DifferentialGeometry.Geometry.Collapse.ScaleComparisonConstruction
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilySectionResiduals
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartCoverResidual
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarSectionExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartCoverResidual
+public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFamilySection
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.InfiniteVolume
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.MunteanuWang
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.InfiniteVolume
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.MunteanuWang
+
+@[expose] public section
 
 set_option autoImplicit false
 

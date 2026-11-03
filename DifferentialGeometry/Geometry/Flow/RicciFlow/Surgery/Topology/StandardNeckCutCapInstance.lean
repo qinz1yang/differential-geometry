@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapPresentation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckRegularity
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCapPresentation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckRegularity
+public import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,13 +16,13 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private abbrev NeckE3 := EuclideanSpace ℝ (Fin 3)
+abbrev NeckE3 := EuclideanSpace ℝ (Fin 3)
 
-private abbrev NeckE4 := EuclideanSpace ℝ (Fin 4)
+abbrev NeckE4 := EuclideanSpace ℝ (Fin 4)
 
-private def neckLastCoord (z : Sphere 3) : ℝ := (z.1 : NeckE4).ofLp (Fin.last 3)
+def neckLastCoord (z : Sphere 3) : ℝ := (z.1 : NeckE4).ofLp (Fin.last 3)
 
-private def neckInitCoord (z : Sphere 3) : NeckE3 :=
+def neckInitCoord (z : Sphere 3) : NeckE3 :=
   WithLp.toLp 2 fun i : Fin 3 => (z.1 : NeckE4).ofLp i.castSucc
 
 private theorem toLp_snocR_ofLp_last {n : ℕ} (f : Fin n → ℝ) (a : ℝ) :
@@ -147,7 +152,7 @@ private theorem isClosed_core : IsClosed standardNeckTubeSystem.core := by
   rw [hset]
   exact isClosed_Ici.preimage (continuous_abs.comp continuous_neckLastCoord)
 
-private def coreLower : Set standardNeckTubeSystem.core :=
+def coreLower : Set standardNeckTubeSystem.core :=
   {x | neckLastCoord x.1 ≤ -(1 / 4)}
 
 private def coreUpper : Set standardNeckTubeSystem.core :=
@@ -211,7 +216,7 @@ private theorem isOpen_coreUpper : IsOpen coreUpper := by
   rw [hcompl]
   exact isClosed_coreLower.isOpen_compl
 
-private def neckCoreInclusion (x : standardNeckTubeSystem.core) : Sphere 3 ⊕ Sphere 3 :=
+def neckCoreInclusion (x : standardNeckTubeSystem.core) : Sphere 3 ⊕ Sphere 3 :=
   if neckLastCoord x.1 ≤ -(1 / 4) then Sum.inl x.1 else Sum.inr x.1
 
 private theorem neckCoreInclusion_of_mem_lower {x : standardNeckTubeSystem.core}
@@ -222,7 +227,7 @@ private theorem neckCoreInclusion_of_not_mem_lower {x : standardNeckTubeSystem.c
     (hx : x ∉ coreLower) : neckCoreInclusion x = Sum.inr x.1 :=
   ite_eq_right hx
 
-private theorem continuous_neckCoreInclusion : Continuous neckCoreInclusion := by
+theorem continuous_neckCoreInclusion : Continuous neckCoreInclusion := by
   rw [continuous_iff_continuousAt]
   intro x
   by_cases h : x ∈ coreLower
@@ -257,7 +262,7 @@ private theorem injective_neckCoreInclusion : Function.Injective neckCoreInclusi
     · rw [neckCoreInclusion_of_not_mem_lower hy] at hxy
       exact Subtype.ext (Sum.inr_injective hxy)
 
-private theorem isEmbedding_neckCoreInclusion : Topology.IsEmbedding neckCoreInclusion := by
+theorem isEmbedding_neckCoreInclusion : Topology.IsEmbedding neckCoreInclusion := by
   have hc : CompactSpace standardNeckTubeSystem.core :=
     isCompact_iff_compactSpace.mp isClosed_core.isCompact
   exact (continuous_neckCoreInclusion.isClosedEmbedding injective_neckCoreInclusion).isEmbedding
@@ -270,15 +275,15 @@ private theorem mem_threeBall_of_norm_le {v : ThreeSpace} (h : ‖v‖ ≤ 1) : 
   rw [Metric.mem_closedBall, dist_eq_norm, sub_zero]
   exact h
 
-private def capRadius : ℝ := Real.sqrt (5 / 3)
+def capRadius : ℝ := Real.sqrt (5 / 3)
 
-private def capW (v : ThreeBall) : NeckE3 := capRadius • (v : ThreeSpace)
+def capW (v : ThreeBall) : NeckE3 := capRadius • (v : ThreeSpace)
 
-private def capDen (v : ThreeBall) : ℝ := 1 + ‖capW v‖ ^ 2
+def capDen (v : ThreeBall) : ℝ := 1 + ‖capW v‖ ^ 2
 
-private def capU (v : ThreeBall) : NeckE3 := (2 / capDen v) • capW v
+def capU (v : ThreeBall) : NeckE3 := (2 / capDen v) • capW v
 
-private def capC (v : ThreeBall) : ℝ := (1 - ‖capW v‖ ^ 2) / capDen v
+def capC (v : ThreeBall) : ℝ := (1 - ‖capW v‖ ^ 2) / capDen v
 
 private theorem capRadius_sq : capRadius ^ 2 = 5 / 3 := by
   rw [capRadius, Real.sq_sqrt (by norm_num)]
@@ -324,7 +329,7 @@ private theorem sum_ofLp_sq_eq_norm_sq (u : NeckE3) :
     (∑ i : Fin 3, (u.ofLp i) ^ 2) = ‖u‖ ^ 2 := by
   simpa [Real.norm_eq_abs, sq_abs] using (EuclideanSpace.norm_sq_eq u).symm
 
-private def capPoint (side : Bool) (v : ThreeBall) : NeckE4 :=
+def capPoint (side : Bool) (v : ThreeBall) : NeckE4 :=
   WithLp.toLp 2 (snocR (fun i : Fin 3 => (capU v).ofLp i)
     (if side then -capC v else capC v))
 
@@ -394,7 +399,7 @@ private theorem continuous_capC : Continuous fun v : ThreeBall => capC v := by
     ((continuous_norm.comp continuous_capW).pow 2)).div
     continuous_capDen (fun v => capDen_ne_zero v)
 
-private theorem continuous_capPoint (side : Bool) : Continuous (capPoint side) := by
+theorem continuous_capPoint (side : Bool) : Continuous (capPoint side) := by
   have h : capPoint side = fun v : ThreeBall =>
       WithLp.toLp 2 (snocR (fun i : Fin 3 => (capU v).ofLp i)
         (if side then -capC v else capC v)) := by
@@ -412,7 +417,7 @@ private theorem continuous_capPoint (side : Bool) : Continuous (capPoint side) :
     · simp only [ite_true]
       exact continuous_capC.neg
 
-private def standardNeckCap (side : Bool) : C(ThreeBall, Sphere 3) :=
+def standardNeckCap (side : Bool) : C(ThreeBall, Sphere 3) :=
   ⟨standardNeckCapFun side, (continuous_capPoint side).subtype_mk _⟩
 
 private theorem standardNeckCap_apply (side : Bool) (v : ThreeBall) :
@@ -801,15 +806,15 @@ private theorem range_neckCoreInclusion :
         simp only [coreLower, Set.mem_ofPred_eq]
         linarith [hz]), hzx]
 
-private def standardNeckCapInl : C(ThreeBall, Sphere 3 ⊕ Sphere 3) :=
+def standardNeckCapInl : C(ThreeBall, Sphere 3 ⊕ Sphere 3) :=
   ⟨fun v => Sum.inl (standardNeckCapFun false v),
     continuous_inl.comp (standardNeckCap false).continuous⟩
 
-private def standardNeckCapInr : C(ThreeBall, Sphere 3 ⊕ Sphere 3) :=
+def standardNeckCapInr : C(ThreeBall, Sphere 3 ⊕ Sphere 3) :=
   ⟨fun v => Sum.inr (standardNeckCapFun true v),
     continuous_inr.comp (standardNeckCap true).continuous⟩
 
-private def standardNeckCapSum (b : standardNeckTubeSystem.Boundary) :
+def standardNeckCapSum (b : standardNeckTubeSystem.Boundary) :
     C(ThreeBall, Sphere 3 ⊕ Sphere 3) :=
   if b.2 then standardNeckCapInr else standardNeckCapInl
 
@@ -853,7 +858,7 @@ private theorem standardNeckCapSum_eq_inr_of {b : standardNeckTubeSystem.Boundar
     (hb : b.2 = true) : standardNeckCapSum b = standardNeckCapInr := by
   simp [standardNeckCapSum, hb]
 
-private theorem isEmbedding_standardNeckCapSum (b : standardNeckTubeSystem.Boundary) :
+theorem isEmbedding_standardNeckCapSum (b : standardNeckTubeSystem.Boundary) :
     Topology.IsEmbedding (standardNeckCapSum b) := by
   by_cases hb : b.2
   · rw [standardNeckCapSum_eq_inr_of (by simpa using hb)]
@@ -1112,7 +1117,7 @@ structure StandardNeckCutCapInputs where
             (fun d => sphereThreeStage.orientation.orientation d) x :=
     fun x => presentation_positive_refl_sum sphereThreeStage sphereThreeStage x
 
-private theorem standardNeckTubeIsSmoothEmbedding_of_inputs (h : StandardNeckCutCapInputs) :
+theorem standardNeckTubeIsSmoothEmbedding_of_inputs (h : StandardNeckCutCapInputs) :
     standardNeckTubeIsSmoothEmbedding := by
   obtain ⟨g, hg, hsub⟩ := h.cylinderEmbedding
   exact standardNeckTubeIsSmoothEmbedding_of_cylinder_isSmoothEmbedding g hg hsub

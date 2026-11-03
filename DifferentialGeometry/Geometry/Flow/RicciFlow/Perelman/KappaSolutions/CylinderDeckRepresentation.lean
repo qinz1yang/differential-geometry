@@ -1,10 +1,13 @@
-import Mathlib.Algebra.Group.Prod
-import Mathlib.Algebra.Group.Subgroup.Ker
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderNoTranslation
-import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderDeckProductForm
-import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Representation
-import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometry
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import Mathlib.Algebra.Group.Prod
+public import Mathlib.Algebra.Group.Subgroup.Ker
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderNoTranslation
+public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderDeckProductForm
+public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.Representation
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometry
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,13 +24,13 @@ open scoped _root_.Manifold ContDiff
 
 local notation "SphereAmbient" => EuclideanSpace ℝ (Fin 3)
 local notation "SphereTwo" => Metric.sphere (0 : SphereAmbient) 1
-private abbrev CylinderI := (𝓡 2).prod (𝓘(ℝ, ℝ))
+abbrev CylinderDeckRepresentation.CylinderI := (𝓡 2).prod (𝓘(ℝ, ℝ))
 local notation "OrthogonalThree" => SphereAmbient ≃ₗᵢ[ℝ] SphereAmbient
 local notation "LineIsometry" => ℝ ≃ᵃⁱ[ℝ] ℝ
 local notation "CylinderIsometry" => OrthogonalThree × LineIsometry
 local notation "sphereMetric" => roundMetric (E := SphereAmbient) (n := 2)
 
-private local instance cylinderRepresentationSphereDimension :
+local instance cylinderRepresentationSphereDimension :
     Fact (Module.finrank ℝ SphereAmbient = 2 + 1) := ⟨by simp⟩
 
 private def cylinderRepresentationSpherePoint : SphereTwo :=
@@ -58,33 +61,33 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M] [Inhabited M]
 
 private def cylinderRepresentation_conjugate
-    (Psi : (SphereTwo × ℝ) ≃ₘ⟮CylinderI, I⟯ UniversalCover M)
+    (Psi : (SphereTwo × ℝ) ≃ₘ⟮CylinderDeckRepresentation.CylinderI, I⟯ UniversalCover M)
     (gamma : FundamentalGroup M (default : M)) :
-    (SphereTwo × ℝ) ≃ₘ⟮CylinderI, CylinderI⟯ (SphereTwo × ℝ) :=
+    (SphereTwo × ℝ) ≃ₘ⟮CylinderDeckRepresentation.CylinderI, CylinderDeckRepresentation.CylinderI⟯ (SphereTwo × ℝ) :=
   (Psi.trans (UniversalCover.deckDiffeo (I := I) gamma)).trans Psi.symm
 
 omit [IsManifold I ∞ M] in
 private theorem cylinderRepresentation_conjugate_eq
-    (Psi : (SphereTwo × ℝ) ≃ₘ⟮CylinderI, I⟯ UniversalCover M)
+    (Psi : (SphereTwo × ℝ) ≃ₘ⟮CylinderDeckRepresentation.CylinderI, I⟯ UniversalCover M)
     (gamma : FundamentalGroup M (default : M)) (p : SphereTwo × ℝ) :
     Psi (cylinderRepresentation_conjugate Psi gamma p) = gamma • Psi p :=
   Psi.apply_symm_apply (gamma • Psi p)
 
 omit [IsManifold I ∞ M] in
 private theorem cylinderRepresentation_conjugate_deriv
-    (Psi : (SphereTwo × ℝ) ≃ₘ⟮CylinderI, I⟯ UniversalCover M)
+    (Psi : (SphereTwo × ℝ) ≃ₘ⟮CylinderDeckRepresentation.CylinderI, I⟯ UniversalCover M)
     (gamma : FundamentalGroup M (default : M)) (p : SphereTwo × ℝ)
-    (v : TangentSpace CylinderI p) :
-    mfderiv CylinderI I Psi (cylinderRepresentation_conjugate Psi gamma p)
-        (mfderiv CylinderI CylinderI (cylinderRepresentation_conjugate Psi gamma) p v) =
+    (v : TangentSpace CylinderDeckRepresentation.CylinderI p) :
+    mfderiv CylinderDeckRepresentation.CylinderI I Psi (cylinderRepresentation_conjugate Psi gamma p)
+        (mfderiv CylinderDeckRepresentation.CylinderI CylinderDeckRepresentation.CylinderI (cylinderRepresentation_conjugate Psi gamma) p v) =
       mfderiv I I (fun q : UniversalCover M => gamma • q) (Psi p)
-        (mfderiv CylinderI I Psi p v) := by
+        (mfderiv CylinderDeckRepresentation.CylinderI I Psi p v) := by
   have hfun : (Psi : SphereTwo × ℝ → UniversalCover M) ∘
       cylinderRepresentation_conjugate Psi gamma =
       (fun q : UniversalCover M => gamma • q) ∘ Psi :=
     funext (cylinderRepresentation_conjugate_eq Psi gamma)
   have h := congrArg
-    (fun f : SphereTwo × ℝ → UniversalCover M => mfderiv CylinderI I f p v) hfun
+    (fun f : SphereTwo × ℝ → UniversalCover M => mfderiv CylinderDeckRepresentation.CylinderI I f p v) hfun
   rw [mfderiv_comp_apply p
     (Psi.mdifferentiable (by decide) (cylinderRepresentation_conjugate Psi gamma p))
     ((cylinderRepresentation_conjugate Psi gamma).mdifferentiable (by decide) p) v,
@@ -95,66 +98,66 @@ private theorem cylinderRepresentation_conjugate_deriv
 
 private theorem cylinderRepresentation_metric_preserved
     (g : ℝ → SmoothRiemannianMetric I M) (T : ℝ)
-    (Psi : (SphereTwo × ℝ) ≃ₘ⟮CylinderI, I⟯ UniversalCover M)
+    (Psi : (SphereTwo × ℝ) ≃ₘ⟮CylinderDeckRepresentation.CylinderI, I⟯ UniversalCover M)
     (hproduct : ∀ t : ℝ, t ≤ 0 → ∀ (x : SphereTwo) (s : ℝ)
       (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
       (UniversalCover.liftedMetric (I := I) (g t)).inner (Psi (x, s))
-          (mfderiv CylinderI I Psi (x, s) (v, a))
-          (mfderiv CylinderI I Psi (x, s) (w, b)) =
+          (mfderiv CylinderDeckRepresentation.CylinderI I Psi (x, s) (v, a))
+          (mfderiv CylinderDeckRepresentation.CylinderI I Psi (x, s) (w, b)) =
         (2 * (T - t)) * (sphereMetric).inner x v w + a * b)
     (gamma : FundamentalGroup M (default : M)) (t : ℝ) (ht : t ≤ 0)
     (p : SphereTwo × ℝ) (v w : TangentSpace (𝓡 2) p.1) (a b : ℝ) :
     (2 * (T - t)) * (sphereMetric).inner
         (cylinderRepresentation_conjugate Psi gamma p).1
-        (mfderiv CylinderI CylinderI (cylinderRepresentation_conjugate Psi gamma) p (v, a)).1
-        (mfderiv CylinderI CylinderI (cylinderRepresentation_conjugate Psi gamma) p (w, b)).1 +
-      (mfderiv CylinderI CylinderI (cylinderRepresentation_conjugate Psi gamma) p (v, a)).2 *
-        (mfderiv CylinderI CylinderI (cylinderRepresentation_conjugate Psi gamma) p (w, b)).2 =
+        (mfderiv CylinderDeckRepresentation.CylinderI CylinderDeckRepresentation.CylinderI (cylinderRepresentation_conjugate Psi gamma) p (v, a)).1
+        (mfderiv CylinderDeckRepresentation.CylinderI CylinderDeckRepresentation.CylinderI (cylinderRepresentation_conjugate Psi gamma) p (w, b)).1 +
+      (mfderiv CylinderDeckRepresentation.CylinderI CylinderDeckRepresentation.CylinderI (cylinderRepresentation_conjugate Psi gamma) p (v, a)).2 *
+        (mfderiv CylinderDeckRepresentation.CylinderI CylinderDeckRepresentation.CylinderI (cylinderRepresentation_conjugate Psi gamma) p (w, b)).2 =
       (2 * (T - t)) * (sphereMetric).inner p.1 v w + a * b := by
   let Phi := cylinderRepresentation_conjugate Psi gamma
   calc
     _ = (UniversalCover.liftedMetric (I := I) (g t)).inner (Psi (Phi p))
-        (mfderiv CylinderI I Psi (Phi p) (mfderiv CylinderI CylinderI Phi p (v, a)))
-        (mfderiv CylinderI I Psi (Phi p) (mfderiv CylinderI CylinderI Phi p (w, b))) :=
+        (mfderiv CylinderDeckRepresentation.CylinderI I Psi (Phi p) (mfderiv CylinderDeckRepresentation.CylinderI CylinderDeckRepresentation.CylinderI Phi p (v, a)))
+        (mfderiv CylinderDeckRepresentation.CylinderI I Psi (Phi p) (mfderiv CylinderDeckRepresentation.CylinderI CylinderDeckRepresentation.CylinderI Phi p (w, b))) :=
       (hproduct t ht (Phi p).1 (Phi p).2
-        (mfderiv CylinderI CylinderI Phi p (v, a)).1
-        (mfderiv CylinderI CylinderI Phi p (w, b)).1
-        (mfderiv CylinderI CylinderI Phi p (v, a)).2
-        (mfderiv CylinderI CylinderI Phi p (w, b)).2).symm
+        (mfderiv CylinderDeckRepresentation.CylinderI CylinderDeckRepresentation.CylinderI Phi p (v, a)).1
+        (mfderiv CylinderDeckRepresentation.CylinderI CylinderDeckRepresentation.CylinderI Phi p (w, b)).1
+        (mfderiv CylinderDeckRepresentation.CylinderI CylinderDeckRepresentation.CylinderI Phi p (v, a)).2
+        (mfderiv CylinderDeckRepresentation.CylinderI CylinderDeckRepresentation.CylinderI Phi p (w, b)).2).symm
     _ = (UniversalCover.liftedMetric (I := I) (g t)).inner (gamma • Psi p)
         (mfderiv I I (fun q : UniversalCover M => gamma • q) (Psi p)
-          (mfderiv CylinderI I Psi p (v, a)))
+          (mfderiv CylinderDeckRepresentation.CylinderI I Psi p (v, a)))
         (mfderiv I I (fun q : UniversalCover M => gamma • q) (Psi p)
-          (mfderiv CylinderI I Psi p (w, b))) := by
+          (mfderiv CylinderDeckRepresentation.CylinderI I Psi p (w, b))) := by
       have hbase : Psi (Phi p) = gamma • Psi p := by
         exact cylinderRepresentation_conjugate_eq Psi gamma p
       have hv :
-          mfderiv CylinderI I Psi (Phi p)
-              (mfderiv CylinderI CylinderI Phi p (v, a)) =
+          mfderiv CylinderDeckRepresentation.CylinderI I Psi (Phi p)
+              (mfderiv CylinderDeckRepresentation.CylinderI CylinderDeckRepresentation.CylinderI Phi p (v, a)) =
             mfderiv I I (fun q : UniversalCover M => gamma • q) (Psi p)
-              (mfderiv CylinderI I Psi p (v, a)) := by
+              (mfderiv CylinderDeckRepresentation.CylinderI I Psi p (v, a)) := by
         exact cylinderRepresentation_conjugate_deriv Psi gamma p (v, a)
       have hw :
-          mfderiv CylinderI I Psi (Phi p)
-              (mfderiv CylinderI CylinderI Phi p (w, b)) =
+          mfderiv CylinderDeckRepresentation.CylinderI I Psi (Phi p)
+              (mfderiv CylinderDeckRepresentation.CylinderI CylinderDeckRepresentation.CylinderI Phi p (w, b)) =
             mfderiv I I (fun q : UniversalCover M => gamma • q) (Psi p)
-              (mfderiv CylinderI I Psi p (w, b)) := by
+              (mfderiv CylinderDeckRepresentation.CylinderI I Psi p (w, b)) := by
         exact cylinderRepresentation_conjugate_deriv Psi gamma p (w, b)
       rw [← hbase, hv, hw]
       rfl
     _ = (UniversalCover.liftedMetric (I := I) (g t)).inner (Psi p)
-        (mfderiv CylinderI I Psi p (v, a)) (mfderiv CylinderI I Psi p (w, b)) :=
+        (mfderiv CylinderDeckRepresentation.CylinderI I Psi p (v, a)) (mfderiv CylinderDeckRepresentation.CylinderI I Psi p (w, b)) :=
       UniversalCover.deck_inner (I := I) (g t) gamma (Psi p) _ _
     _ = _ := hproduct t ht p.1 p.2 v w a b
 
 theorem exists_cylinderDeckRepresentation
     (g : ℝ → SmoothRiemannianMetric I M) (T : ℝ)
-    (Psi : (SphereTwo × ℝ) ≃ₘ⟮CylinderI, I⟯ UniversalCover M)
+    (Psi : (SphereTwo × ℝ) ≃ₘ⟮CylinderDeckRepresentation.CylinderI, I⟯ UniversalCover M)
     (hproduct : ∀ t : ℝ, t ≤ 0 → ∀ (x : SphereTwo) (s : ℝ)
       (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
       (UniversalCover.liftedMetric (I := I) (g t)).inner (Psi (x, s))
-          (mfderiv CylinderI I Psi (x, s) (v, a))
-          (mfderiv CylinderI I Psi (x, s) (w, b)) =
+          (mfderiv CylinderDeckRepresentation.CylinderI I Psi (x, s) (v, a))
+          (mfderiv CylinderDeckRepresentation.CylinderI I Psi (x, s) (w, b)) =
         (2 * (T - t)) * (sphereMetric).inner x v w + a * b) :
     ∃ rho : FundamentalGroup M (default : M) →* CylinderIsometry,
       Function.Injective rho ∧
@@ -272,12 +275,12 @@ local instance cylinderRepresentationBaseSemilocallySimplyConnected :
 theorem ancientKappa_exists_cylinderDeckRepresentation {kappa : ℝ}
     (hF : IsAncientKappaSolution (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)
     (T : ℝ) (hT : 0 < T)
-    (Psi : (SphereTwo × ℝ) ≃ₘ⟮CylinderI, I⟯ UniversalCover F.M)
+    (Psi : (SphereTwo × ℝ) ≃ₘ⟮CylinderDeckRepresentation.CylinderI, I⟯ UniversalCover F.M)
     (hproduct : ∀ t : ℝ, t ≤ 0 → ∀ (x : SphereTwo) (s : ℝ)
       (v w : TangentSpace (𝓡 2) x) (a b : ℝ),
       (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Psi (x, s))
-          (mfderiv CylinderI I Psi (x, s) (v, a))
-          (mfderiv CylinderI I Psi (x, s) (w, b)) =
+          (mfderiv CylinderDeckRepresentation.CylinderI I Psi (x, s) (v, a))
+          (mfderiv CylinderDeckRepresentation.CylinderI I Psi (x, s) (w, b)) =
         (2 * (T - t)) * (sphereMetric).inner x v w + a * b) :
     ∃ rho : FundamentalGroup F.M (default : F.M) →* CylinderIsometry,
       Function.Injective rho ∧

@@ -1,13 +1,17 @@
-import Mathlib.LinearAlgebra.Matrix.Transvection
-import Mathlib.Data.Matrix.Basis
-import Mathlib.Basic.Real.Basic
-import Mathlib.Topology.Instances.Matrix
-import Mathlib.Topology.Homotopy.Path
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Transvection
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.Instances.Matrix
+public import Mathlib.Topology.Homotopy.Path
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+@[expose] public section
 
 noncomputable section
 

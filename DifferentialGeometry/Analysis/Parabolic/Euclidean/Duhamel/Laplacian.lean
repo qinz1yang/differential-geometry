@@ -1,9 +1,13 @@
-import Mathlib.Analysis.InnerProductSpace.Laplacian
-import Mathlib.Topology.ContinuousMap.CompactlySupported
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Frozen
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Duhamel.LowerOrder
-import DifferentialGeometry.Analysis.Schauder.Holder.Basic
-import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Laplacian
+public import Mathlib.Topology.ContinuousMap.CompactlySupported
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Frozen
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Duhamel.LowerOrder
+public import DifferentialGeometry.Analysis.Schauder.Holder.Basic
+public import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set

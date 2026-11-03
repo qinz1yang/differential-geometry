@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Step.NewmanLocalStep
-import DifferentialGeometry.Topology.Engulfing.Simplex.PartialChartEngulfing
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Step.NewmanLocalStep
+public import DifferentialGeometry.Topology.Engulfing.Simplex.PartialChartEngulfing
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

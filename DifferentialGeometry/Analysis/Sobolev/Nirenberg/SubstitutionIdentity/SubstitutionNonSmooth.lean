@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.MasterInequalityNonSmooth
-import DifferentialGeometry.Analysis.Elliptic.Coercivity
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.MasterInequalityNonSmooth
+
+@[expose] public section
 
 noncomputable section
 

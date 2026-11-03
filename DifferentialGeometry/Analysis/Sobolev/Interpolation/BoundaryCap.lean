@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Complex.Circle
-import Mathlib.Analysis.Calculus.FDeriv.Congr
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialLipschitzPasting
-import DifferentialGeometry.Analysis.Complex.BoundaryLens.Geometry
-import DifferentialGeometry.Analysis.Integration.BallBoundary
+module
+
+public import Mathlib.Analysis.Complex.Circle
+public import Mathlib.Analysis.Calculus.FDeriv.Congr
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialLipschitzPasting
+public import DifferentialGeometry.Analysis.Complex.BoundaryLens.Geometry
+public import DifferentialGeometry.Analysis.Integration.BallBoundary
+
+@[expose] public section
 
 noncomputable section
 

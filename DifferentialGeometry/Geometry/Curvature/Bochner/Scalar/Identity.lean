@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
+
+@[expose] public section
 
 set_option autoImplicit false
 

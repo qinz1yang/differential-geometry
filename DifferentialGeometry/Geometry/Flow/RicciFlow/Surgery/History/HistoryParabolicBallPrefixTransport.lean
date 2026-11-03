@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.ParabolicBallPresentation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.ParabolicBallPresentation
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsingPresentation.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -15,10 +20,10 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-open private cast_point cast_point_heq ball_mem_iff_of_metric_heq lift_restricted_time restricted_controlled_ball from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+open DifferentialGeometry.RicciFlow.Surgery.Topology (cast_point cast_point_heq ball_mem_iff_of_metric_heq lift_restricted_time restricted_controlled_ball)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (curvature_normSq_eq_of_metric_heq)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (backwardPointTrace_point_heq_of_index_eq)
-open private regularCrossing_iff_of_samePresentation from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsingPresentation.Basic
+open DifferentialGeometry.RicciFlow.Surgery.Topology (regularCrossing_iff_of_samePresentation)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (terminal_curvature_normSq_eq_of_samePresentation)
 
 private theorem regularCrossing_iff_of_samePresentation_heq

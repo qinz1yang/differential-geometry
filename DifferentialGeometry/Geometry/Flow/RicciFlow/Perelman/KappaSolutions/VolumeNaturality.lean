@@ -1,5 +1,13 @@
-import Mathlib.Geometry.Manifold.Metrizable
-import DifferentialGeometry.Geometry.Comparison.Volume.DiffeomorphVolume
+module
+
+public import Mathlib.Geometry.Manifold.Metrizable
+public import DifferentialGeometry.Geometry.Comparison.Volume.DiffeomorphVolume
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,12 +27,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace N := borel N
-private local instance : BorelSpace N := ⟨rfl⟩
-private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-private local instance : IsManifold I 1 N := IsManifold.of_le (n := ∞) (by decide)
+local instance instMeasurableSpaceVolumeNaturality : MeasurableSpace M := borel M
+local instance instBorelSpaceVolumeNaturality : BorelSpace M := ⟨rfl⟩
+local instance instMeasurableSpaceVolumeNaturality2 : MeasurableSpace N := borel N
+local instance instBorelSpaceVolumeNaturality2 : BorelSpace N := ⟨rfl⟩
+local instance instIsManifoldVolumeNaturality : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+local instance instIsManifoldVolumeNaturality2 : IsManifold I 1 N := IsManifold.of_le (n := ∞) (by decide)
 
 omit [CompleteSpace E] in
 theorem volumeMeasurePreserving_pullbackMetric

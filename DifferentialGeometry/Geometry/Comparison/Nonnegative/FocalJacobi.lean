@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryShift
-import DifferentialGeometry.Geometry.Comparison.Nonnegative.FocalRiccati
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryShift
+public import DifferentialGeometry.Geometry.Comparison.Nonnegative.FocalRiccati
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
+
+@[expose] public section
 
 set_option autoImplicit false
 

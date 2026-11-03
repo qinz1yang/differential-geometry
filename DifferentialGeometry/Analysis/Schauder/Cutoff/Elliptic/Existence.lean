@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Frozen
-import DifferentialGeometry.Analysis.Schauder.Holder.Localization
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Frozen
+public import DifferentialGeometry.Analysis.Schauder.Holder.Localization
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassification
-import DifferentialGeometry.Topology.SimplicialComplex.ConnectedSpace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.OneManifoldClassification
+public import DifferentialGeometry.Topology.SimplicialComplex.ConnectedSpace
+
+@[expose] public section
 
 open Set
 

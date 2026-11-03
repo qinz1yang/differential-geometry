@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
-import DifferentialGeometry.Topology.Order.DiagonalExtraction
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
+public import DifferentialGeometry.Topology.Order.DiagonalExtraction
+
+@[expose] public section
 
 noncomputable section
 

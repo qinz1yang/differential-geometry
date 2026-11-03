@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSolidTorus
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSolidTorus
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Value
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Linear
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Value
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Value
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Linear
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Value
+
+@[expose] public section
 
 set_option autoImplicit false
 

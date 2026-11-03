@@ -1,7 +1,11 @@
-import Mathlib.Topology.Order.DenselyOrdered
-import DifferentialGeometry.Topology.Compactness.ProductChartThickening
-import DifferentialGeometry.Topology.Connected.Frontier
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+module
+
+public import Mathlib.Topology.Order.DenselyOrdered
+public import DifferentialGeometry.Topology.Compactness.ProductChartThickening
+public import DifferentialGeometry.Topology.Connected.Frontier
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+
+@[expose] public section
 
 open Set
 

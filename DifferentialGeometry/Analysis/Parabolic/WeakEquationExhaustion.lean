@@ -1,6 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensity
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Lipschitz
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Lipschitz
+
+@[expose] public section
 
 noncomputable section
 open Set Filter MeasureTheory

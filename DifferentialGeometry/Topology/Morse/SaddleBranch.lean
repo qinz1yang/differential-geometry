@@ -3,10 +3,13 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import DifferentialGeometry.Analysis.ODE.Flow.Uniqueness
-import DifferentialGeometry.Topology.Manifold.CompactCutoff
-import DifferentialGeometry.Topology.Morse.CompactDescent
+module
+
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import DifferentialGeometry.Topology.Manifold.CompactCutoff
+public import DifferentialGeometry.Topology.Morse.CompactDescent
+
+@[expose] public section
 
 open Set Filter Function
 open scoped ContDiff Manifold Topology

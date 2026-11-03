@@ -1,7 +1,36 @@
-import Mathlib.Topology.Bases
-import DifferentialGeometry.Geometry.Thurston.QuaternionHopfBaseSign
-import DifferentialGeometry.Topology.Ehresmann.CircleBundleTrivialization
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawUniverseLift
+module
+
+public import Mathlib.Topology.Bases
+public import DifferentialGeometry.Geometry.Thurston.QuaternionHopfBaseSign
+public import DifferentialGeometry.Topology.Ehresmann.CircleBundleTrivialization
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawUniverseLift
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -418,20 +447,20 @@ theorem quaternionEightProjectedHopf_mfderiv_surjective
   obtain ⟨z, rfl⟩ := quaternionEightSpaceForm.projection_surjective x
   exact quaternionEightProjectedHopf_mfderiv_surjective_at_projection z
 
-private def quaternionEightProjectedHopfTopMap_X127 :
+def quaternionEightProjectedHopfTopMap_X127 :
     C((⊤ : TopologicalSpace.Opens quaternionEightSpaceForm.Orbit),
       RealProjectivePlane) :=
   ⟨fun x => quaternionEightProjectedHopf x.val,
     quaternionEightProjectedHopf_smooth.continuous.comp
       continuous_subtype_val⟩
 
-private abbrev quaternionEightProjectedHopfFullPreimage_X127
+abbrev quaternionEightProjectedHopfFullPreimage_X127
     (Q : TopologicalSpace.Opens RealProjectivePlane) :
     TopologicalSpace.Opens quaternionEightSpaceForm.Orbit :=
   ⟨quaternionEightProjectedHopf ⁻¹' Q,
     Q.isOpen.preimage quaternionEightProjectedHopf_smooth.continuous⟩
 
-private def quaternionEightProjectedHopfOpenTransport_X127
+def quaternionEightProjectedHopfOpenTransport_X127
     (Q : TopologicalSpace.Opens RealProjectivePlane) :
     TopologicalSpace.Opens.comap quaternionEightProjectedHopfTopMap_X127 Q ≃ₘ⟮
       𝓡 3, 𝓡 3⟯ quaternionEightProjectedHopfFullPreimage_X127 Q where

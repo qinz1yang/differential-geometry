@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopOrbit
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRimProduct
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopOrbit
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRimProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -12,7 +15,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private def verticalRadius (t : Icc (0 : ℝ) 1) : ℝ :=
+def verticalRadius (t : Icc (0 : ℝ) 1) : ℝ :=
   zoneRatio (1 / 16) 1 (zoneHeight 1 t)
 
 private theorem verticalRadius_pos (t : Icc (0 : ℝ) 1) : 0 < verticalRadius t := by

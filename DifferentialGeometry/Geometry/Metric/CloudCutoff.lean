@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.BufferedEdgeCutoff
-import DifferentialGeometry.Geometry.Metric.CloudCutoffSequence
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.BufferedEdgeCutoff
+public import DifferentialGeometry.Geometry.Metric.CloudCutoffSequence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

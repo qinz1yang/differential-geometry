@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.CubeSphereDegreeUnit
+module
+
+public import DifferentialGeometry.Topology.Homology.CubeSphereDegreeUnit
+
+@[expose] public section
 
 noncomputable section
 

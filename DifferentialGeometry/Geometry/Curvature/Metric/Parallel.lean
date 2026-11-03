@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNorm
-import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNorm
+public import DifferentialGeometry.Geometry.Curvature.Metric.Sectional
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+
+@[expose] public section
 
 set_option autoImplicit false
 

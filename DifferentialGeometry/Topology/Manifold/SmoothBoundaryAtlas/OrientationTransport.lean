@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
+
+@[expose] public section
 
 noncomputable section
 

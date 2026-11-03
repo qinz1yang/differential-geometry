@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedSupplyRows
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedSupplyRows
+
+@[expose] public section
 
 set_option autoImplicit false
 

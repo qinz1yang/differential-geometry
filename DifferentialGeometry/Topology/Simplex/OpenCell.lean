@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Simplex.BallHomeomorphism
-import DifferentialGeometry.Topology.Simplex.Reindex
-import DifferentialGeometry.Topology.Simplex.RelativeHomology
+module
+
+public import DifferentialGeometry.Topology.Simplex.BallHomeomorphism
+public import DifferentialGeometry.Topology.Simplex.Reindex
+public import DifferentialGeometry.Topology.Simplex.RelativeHomology
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryStaticRegister
-import DifferentialGeometry.Geometry.Collapse.ClosedCollapseRegisterExamples
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStaticRegister
+public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseRegisterExamples
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
-import DifferentialGeometry.Topology.Embedding.Factor
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
+public import DifferentialGeometry.Topology.Embedding.Factor
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Continuity
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Continuity
+
+@[expose] public section
 
 noncomputable section
 

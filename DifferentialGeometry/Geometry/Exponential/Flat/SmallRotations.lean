@@ -1,9 +1,14 @@
-import Mathlib.Analysis.Normed.Operator.NormedSpace
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.MetricSpace.Pseudo.Basic
-import Mathlib.Analysis.Normed.Ring.Basic
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
+module
+
+public import Mathlib.Analysis.Normed.Operator.NormedSpace
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import Mathlib.Analysis.Normed.Ring.Basic
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTranslations
+public import Mathlib.Data.Fintype.Order
+
+@[expose] public section
 
 set_option autoImplicit false
 

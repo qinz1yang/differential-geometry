@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreBoundary
-import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
-import DifferentialGeometry.Geometry.Fibration.ZeroDomainEstimates
-import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopyProfiles
-import DifferentialGeometry.Topology.Ehresmann.SublevelTransportLevel
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
+public import DifferentialGeometry.Geometry.Fibration.ZeroDomainIsotopyProfiles
+public import DifferentialGeometry.Topology.Ehresmann.SublevelTransportLevel
+
+@[expose] public section
 
 set_option autoImplicit false
 

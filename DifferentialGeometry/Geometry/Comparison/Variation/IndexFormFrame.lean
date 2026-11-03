@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Basic
-import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Basic
+public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+
+@[expose] public section
 
 noncomputable section
 

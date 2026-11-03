@@ -1,5 +1,9 @@
-import Mathlib.Topology.Constructions.SumProd
-import DifferentialGeometry.Topology.Double.ClosedCover
+module
+
+public import Mathlib.Topology.Constructions.SumProd
+public import DifferentialGeometry.Topology.Double.ClosedCover
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

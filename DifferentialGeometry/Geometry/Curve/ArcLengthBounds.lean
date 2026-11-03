@@ -1,8 +1,11 @@
-import Mathlib.Data.Nat.Choose.Sum
-import DifferentialGeometry.Geometry.Curve.Curvature
-import DifferentialGeometry.Geometry.Curve.Frenet
-import DifferentialGeometry.Geometry.Connection.SectionAlongSmooth
-import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+module
+
+public import Mathlib.Data.Nat.Choose.Sum
+public import DifferentialGeometry.Geometry.Curve.Curvature
+public import DifferentialGeometry.Geometry.Curve.Frenet
+public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.VectorBundle.Homotopy
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.Homotopy
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+
+@[expose] public section
 
 set_option autoImplicit false
 

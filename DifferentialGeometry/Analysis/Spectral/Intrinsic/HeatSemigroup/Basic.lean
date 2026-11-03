@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.SemigroupContinuity
-import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.SemigroupContinuity
+public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -31,14 +35,14 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private noncomputable def intrinsicEigenbasis
+noncomputable def intrinsicEigenbasis
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     HilbertBasis (TensorEigenIdx (I := I) (M := M) g r s) ℝ (TensorL2 r s g) :=
   tensorResolventHilbertEigenbasisSigma (I := I) (M := M)
     (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma intrinsic_lambda_nonneg (g : SmoothRiemannianMetric I M) (r s : ℕ) :
+lemma intrinsic_lambda_nonneg (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
       0 ≤ TensorEigenIdx.lambda (I := I) (M := M) i :=
   fun i => tensor_lambda_nonneg (I := I) (M := M) i

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comp
-import DifferentialGeometry.Analysis.Asymptotics.DiagonalSelection
-import DifferentialGeometry.Geometry.Hyperbolic.IsotopyBall
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comp
+public import DifferentialGeometry.Analysis.Asymptotics.DiagonalSelection
+public import DifferentialGeometry.Geometry.Hyperbolic.IsotopyBall
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 

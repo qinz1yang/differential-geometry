@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticConvergence
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialStationarity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.StressCoordinates
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakPullback
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticConvergence
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.RadialStationarity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.StressCoordinates
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.WeakPullback
+
+@[expose] public section
 
 noncomputable section
 

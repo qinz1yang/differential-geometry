@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.EndomorphismScalarization
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.FirstContact
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Reaction
-import DifferentialGeometry.Geometry.Connection.NormalSection
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.EndomorphismScalarization
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.FirstContact
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Reaction
+public import DifferentialGeometry.Geometry.Connection.NormalSection
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import DifferentialGeometry.Analysis.Convex.UpperSupport
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import DifferentialGeometry.Analysis.Convex.UpperSupport
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

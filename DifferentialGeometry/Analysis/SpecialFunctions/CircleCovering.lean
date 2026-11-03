@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.RingTheory.RootsOfUnity.Complex
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

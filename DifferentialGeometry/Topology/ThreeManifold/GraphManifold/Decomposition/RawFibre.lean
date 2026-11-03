@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreRadialSquare
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreRetainedBoundary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreRetainedInterior
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreRetainedSeams
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreRadialSquare
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreRetainedBoundary
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreRetainedInterior
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreRetainedSeams
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,7 +19,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private def radialBoundaryTori {C : CompactCarrier.{u}}
+def radialBoundaryTori {C : CompactCarrier.{u}}
     (Γ : PartialDiffeomorph halfCollarModel C.model
       (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
     (hs : Γ.source = halfCollarSource)
@@ -25,7 +29,7 @@ private def radialBoundaryTori {C : CompactCarrier.{u}}
   boundary_zero j t := by cases Subsingleton.elim j (0 : Fin 1); exact hb t
   disjoint i j hij := (hij (Subsingleton.elim i j)).elim
 
-private theorem radialBoundaryTori_image {C : CompactCarrier.{u}}
+theorem radialBoundaryTori_image {C : CompactCarrier.{u}}
     (Γ : PartialDiffeomorph halfCollarModel C.model
       (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
     (hs : Γ.source = halfCollarSource)

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Convex.Measure
-import DifferentialGeometry.Topology.PiecewiseLinear.OpenFaces
+module
+
+public import Mathlib.Analysis.Convex.Measure
+public import DifferentialGeometry.Topology.PiecewiseLinear.OpenFaces
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

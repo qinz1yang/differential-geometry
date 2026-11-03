@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Double.Basic
+module
+
+public import DifferentialGeometry.Topology.Double.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

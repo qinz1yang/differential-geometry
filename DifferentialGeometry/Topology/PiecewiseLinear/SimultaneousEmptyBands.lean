@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AdjacentBandFamily
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleOrderAdjacency
-import DifferentialGeometry.Topology.PiecewiseLinear.OrderedBandNoncrossing
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AdjacentBandFamily
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleOrderAdjacency
+public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedBandNoncrossing
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,10 +1,14 @@
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.MeasureTheory.Measure.Regular
-import Mathlib.MeasureTheory.Function.Holder
-import Mathlib.MeasureTheory.Function.AEEqOfIntegral
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousCompMeasurePreserving
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.MeasureTheory.Measure.Regular
+public import Mathlib.MeasureTheory.Function.Holder
+public import Mathlib.MeasureTheory.Function.AEEqOfIntegral
+public import Mathlib.MeasureTheory.Integral.Prod
+
+@[expose] public section
 
 noncomputable section
 
@@ -18,7 +22,7 @@ variable {d : ℕ} {Z : Type*} [MeasurableSpace Z] {μ : Measure Z} [SFinite μ]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 local notation "X" => Lp ℝ 2 (μ.prod (volume : Measure E))
 
-private theorem measurePreserving_spatialTranslate (v : E) :
+theorem measurePreserving_spatialTranslate (v : E) :
     MeasurePreserving (fun p : Z × E => (p.1, p.2 + v)) (μ.prod volume) (μ.prod volume) :=
   (MeasurePreserving.id μ).prod (measurePreserving_add_right volume v)
 

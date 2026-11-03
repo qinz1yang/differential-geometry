@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeInterpolationDiskBundle
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreBinding
-import DifferentialGeometry.Topology.Embedding.Lift
-import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreBinding
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreBinding
+
+@[expose] public section
 
 set_option autoImplicit false
 

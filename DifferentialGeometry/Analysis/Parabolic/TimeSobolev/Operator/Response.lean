@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.L2
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.L2
+
+@[expose] public section
 
 noncomputable section
 
@@ -14,7 +18,7 @@ variable {X Y Z W : Type*}
   [NormedAddCommGroup W] [NormedSpace ℝ W]
   {T : ℝ}
 
-private def timeResponseFun
+def timeResponseFun
     (L : X →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
     (C : ℝ≥0) (hC : ∀ x, ∀ᵐ t ∂timeMeasure T, ‖J (L x t)‖ ≤ (C : ℝ) * ‖x‖)
     (A : ℝ → Y →L[ℝ] W) (hA : MemLp A 2 (timeMeasure T)) (x : X) : timeL2 W T :=
@@ -29,7 +33,7 @@ private theorem timeResponseFun_apply_ae
     timeResponseFun L J C hC A hA x =ᵐ[timeMeasure T] fun t => A t (J (L x t)) :=
   timeOpL2_apply_ae _ _ _ _ _ _
 
-private theorem timeResponseFun_add
+theorem timeResponseFun_add
     (L : X →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
     (C : ℝ≥0) (hC : ∀ x, ∀ᵐ t ∂timeMeasure T, ‖J (L x t)‖ ≤ (C : ℝ) * ‖x‖)
     (A : ℝ → Y →L[ℝ] W) (hA : MemLp A 2 (timeMeasure T)) (x y : X) :
@@ -45,7 +49,7 @@ private theorem timeResponseFun_add
   rw [hsum, hout, Pi.add_apply, hx, hy, map_add L, hfield, Pi.add_apply,
     map_add J, map_add]
 
-private theorem timeResponseFun_smul
+theorem timeResponseFun_smul
     (L : X →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
     (C : ℝ≥0) (hC : ∀ x, ∀ᵐ t ∂timeMeasure T, ‖J (L x t)‖ ≤ (C : ℝ) * ‖x‖)
     (A : ℝ → Y →L[ℝ] W) (hA : MemLp A 2 (timeMeasure T)) (c : ℝ) (x : X) :
@@ -58,7 +62,7 @@ private theorem timeResponseFun_smul
   rw [hsmul, hout, Pi.smul_apply, hx, map_smul L, hfield, Pi.smul_apply,
     map_smul J, map_smul]
 
-private theorem timeResponseFun_norm_le
+theorem timeResponseFun_norm_le
     (L : X →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
     (C : ℝ≥0) (hC : ∀ x, ∀ᵐ t ∂timeMeasure T, ‖J (L x t)‖ ≤ (C : ℝ) * ‖x‖)
     (A : ℝ → Y →L[ℝ] W) (hA : MemLp A 2 (timeMeasure T)) (x : X) :
@@ -69,7 +73,7 @@ private theorem timeResponseFun_norm_le
   simp only [NNReal.coe_mul, coe_nnnorm]
   ring
 
-private def timeResponseLin
+def timeResponseLin
     (L : X →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
     (C : ℝ≥0) (hC : ∀ x, ∀ᵐ t ∂timeMeasure T, ‖J (L x t)‖ ≤ (C : ℝ) * ‖x‖)
     (A : ℝ → Y →L[ℝ] W) (hA : MemLp A 2 (timeMeasure T)) : X →ₗ[ℝ] timeL2 W T where

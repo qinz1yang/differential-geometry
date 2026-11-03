@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Approximation.ObstacleGeneralPosition
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Augmentation.ObstacleExpansionPullback
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Obstacle.Approximation.ObstacleGeneralPosition
+public import DifferentialGeometry.Topology.Engulfing.Obstacle.Augmentation.ObstacleExpansionPullback
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.CohomologyWithSupportMayerVietoris
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.RelativeSupport
+module
+
+public import DifferentialGeometry.Topology.Homology.CohomologyWithSupportMayerVietoris
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.RelativeSupport
+
+@[expose] public section
 
 noncomputable section
 
@@ -11,7 +15,7 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type u} [TopologicalSpace X] [T2Space X]
 
-private def supportPairConnecting (n : ℕ) (U V : Set X) (K L : Compacts X)
+def supportPairConnecting (n : ℕ) (U V : Set X) (K L : Compacts X)
     (hKU : (K : Set X) ⊆ U) (hLV : (L : Set X) ⊆ V) :
     integralRelativeCohomology n ((K ⊔ L : Compacts X) : Set X)ᶜ →ₗ[ℤ]
       integralCompactlySupportedCohomology (n + 1) ↥(U ∩ V) :=
@@ -27,7 +31,7 @@ private theorem exists_compact_support_pair (U V : Set X) (hU : IsOpen U) (hV : 
     (show (K : Set X) ⊆ U ∪ V from hUV ▸ subset_univ _)
   exact ⟨⟨A, hA⟩, ⟨B, hB⟩, hAU, hBV, by change (K : Set X) ⊆ A ∪ B; rw [hK]⟩
 
-private def relativeSupportMap (n : ℕ) (K L : Compacts X) (h : K ≤ L) :
+def relativeSupportMap (n : ℕ) (K L : Compacts X) (h : K ≤ L) :
     integralRelativeCohomology n (K : Set X)ᶜ →ₗ[ℤ] integralRelativeCohomology n (L : Set X)ᶜ :=
   integralRelativeCohomologyMap n (ContinuousMap.id X)
     (show MapsTo (ContinuousMap.id X) (L : Set X)ᶜ (K : Set X)ᶜ from compl_subset_compl.mpr h)
@@ -45,7 +49,7 @@ omit [T2Space X] in
 private theorem relativeSupportMap_id (n : ℕ) (K : Compacts X) :
     relativeSupportMap n K K le_rfl = LinearMap.id := integralRelativeCohomologyMap_id n (K : Set X)ᶜ
 
-private def supportPairConnectingFrom (n : ℕ) (U V : Set X) (K A B : Compacts X)
+def supportPairConnectingFrom (n : ℕ) (U V : Set X) (K A B : Compacts X)
     (hK : K ≤ A ⊔ B) (hA : (A : Set X) ⊆ U) (hB : (B : Set X) ⊆ V) :
     integralRelativeCohomology n (K : Set X)ᶜ →ₗ[ℤ]
       integralCompactlySupportedCohomology (n + 1) ↥(U ∩ V) :=
@@ -95,14 +99,14 @@ private theorem supportPairConnectingFrom_independent (n : ℕ) (U V : Set X)
       (supportPairConnectingFrom_mono n U V K C D (A ⊔ C) (B ⊔ D) hK'
         le_sup_right le_sup_right hCU hDV (union_subset hAU hCU) (union_subset hBV hDV))
 
-private def supportCoverPair (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)
+def supportCoverPair (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)
     (hUV : U ∪ V = univ) (K : Compacts X) :
     { p : Compacts X × Compacts X // (p.1 : Set X) ⊆ U ∧ (p.2 : Set X) ⊆ V ∧ K ≤ p.1 ⊔ p.2 } :=
   Classical.choice (by
     obtain ⟨A, B, hA, hB, hK⟩ := exists_compact_support_pair U V hU hV hUV K
     exact ⟨⟨(A, B), hA, hB, hK⟩⟩)
 
-private def supportCoverConnectingAt (n : ℕ) (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)
+def supportCoverConnectingAt (n : ℕ) (U V : Set X) (hU : IsOpen U) (hV : IsOpen V)
     (hUV : U ∪ V = univ) (K : Compacts X) :
     integralRelativeCohomology n (K : Set X)ᶜ →ₗ[ℤ]
       integralCompactlySupportedCohomology (n + 1) ↥(U ∩ V) :=
@@ -117,7 +121,7 @@ private theorem supportCoverConnectingAt_eq (n : ℕ) (U V : Set X)
       supportPairConnectingFrom n U V K A B hK hA hB := by
   exact supportPairConnectingFrom_independent n U V K _ _ A B _ hK _ _ hA hB
 
-private theorem supportCoverConnectingAt_mono (n : ℕ) (U V : Set X)
+theorem supportCoverConnectingAt_mono (n : ℕ) (U V : Set X)
     (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = univ)
     (K L : Compacts X) (hKL : K ≤ L)
     (α : integralRelativeCohomology n (K : Set X)ᶜ) :
@@ -129,7 +133,7 @@ private theorem supportCoverConnectingAt_mono (n : ℕ) (U V : Set X)
   exact congrArg (supportPairConnecting n U V A B hA hB)
     (LinearMap.congr_fun (relativeSupportMap_comp n K L (A ⊔ B) hKL hL) α)
 
-private def compactSupportCoverConnecting (n : ℕ)
+def compactSupportCoverConnecting (n : ℕ)
     (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = univ) :
     integralCompactlySupportedCohomology n X →ₗ[ℤ]
       integralCompactlySupportedCohomology (n + 1) ↥(U ∩ V) :=
@@ -257,7 +261,7 @@ namespace DifferentialGeometry.Topology
 
 variable {X : Type u} [TopologicalSpace X] [T2Space X]
 
-private def unionIntersectionHomeomorph (U V : Set X) :
+def unionIntersectionHomeomorph (U V : Set X) :
     ↥((Subtype.val : ↥(U ∪ V) → X) ⁻¹' U ∩
       (Subtype.val : ↥(U ∪ V) → X) ⁻¹' V) ≃ₜ ↥(U ∩ V) :=
   _root_.Topology.IsEmbedding.subtypeVal.homeomorphOfSubsetRange

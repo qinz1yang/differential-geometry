@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeSlimCharts
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeInterior
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeMarkerConvention
-import DifferentialGeometry.Geometry.Fibration.EdgeWholeDisk
-import DifferentialGeometry.Geometry.Fibration.StageChainSubmersion
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeSlimCharts
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeInterior
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeMarkerConvention
+public import DifferentialGeometry.Geometry.Fibration.EdgeWholeDisk
+public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

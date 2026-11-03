@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowMarginScalarDivergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabCutoffSupply
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowMarginScalarDivergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabCutoffSupply
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

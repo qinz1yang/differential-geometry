@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Topology.Homeomorph.Quotient
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Topology.Homeomorph.Quotient
+
+@[expose] public section
 
 set_option autoImplicit false
 

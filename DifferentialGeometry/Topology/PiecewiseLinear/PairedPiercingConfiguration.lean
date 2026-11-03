@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.InteriorInnermostDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.InwardPreparation
-import DifferentialGeometry.Topology.PiecewiseLinear.SimultaneousEmptyBands
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorInnermostDisk
+public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPreparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimultaneousEmptyBands
+
+@[expose] public section
 
 open Set Topology
 

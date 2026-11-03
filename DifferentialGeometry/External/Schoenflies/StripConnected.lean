@@ -6,7 +6,11 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Strip
+module
+
+public import DifferentialGeometry.External.Schoenflies.Strip
+
+@[expose] public section
 
 /-!
 # The collar of a closed polygon is two-sided

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthCovariantPairing
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonPoleFamily
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleWronskian
-import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthCovariantPairing
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonPoleFamily
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleWronskian
+
+@[expose] public section
 
 set_option autoImplicit false
 

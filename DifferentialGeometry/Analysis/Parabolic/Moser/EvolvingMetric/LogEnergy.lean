@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Oscillation
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Oscillation
+
+@[expose] public section
 
 noncomputable section
 

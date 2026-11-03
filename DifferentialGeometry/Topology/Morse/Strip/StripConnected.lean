@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.CriticalFinite
-import DifferentialGeometry.Topology.Morse.Strip.StripFlow
-import DifferentialGeometry.Topology.Order.IntervalDistance
+module
+
+public import DifferentialGeometry.Topology.Morse.Strip.Foundations.CriticalFinite
+public import DifferentialGeometry.Topology.Morse.Strip.StripFlow
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

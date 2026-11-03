@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
-import Mathlib.Topology.UniformSpace.UniformApproximation
-import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartMetric
+module
+
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import Mathlib.Topology.UniformSpace.UniformApproximation
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Chart.GramChristoffel
+
+@[expose] public section
 
 set_option autoImplicit false
 

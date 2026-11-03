@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
-import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasBridge
-import DifferentialGeometry.Geometry.Comparison.CurvatureRadius
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+public import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasBridge
+public import DifferentialGeometry.Geometry.Comparison.CurvatureRadius
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

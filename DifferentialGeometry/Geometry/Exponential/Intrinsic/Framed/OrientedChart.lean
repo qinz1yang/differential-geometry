@@ -1,9 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OrientationSign
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import DifferentialGeometry.Geometry.Metric.CylinderRotation
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.OrientationSign
+public import DifferentialGeometry.Geometry.Metric.CylinderRotation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

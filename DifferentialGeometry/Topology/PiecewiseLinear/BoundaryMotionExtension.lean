@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BicollarBands
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskRelativePseudoIsotopy
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarBands
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskRelativePseudoIsotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntervalMonodromy
+
+@[expose] public section
 
 open Set Topology
 

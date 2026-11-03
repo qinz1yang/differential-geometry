@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.Action
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointHessian
-import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.UpperSupport.Action
+public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointHessian
+public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
+
+@[expose] public section
 
 set_option autoImplicit false
 

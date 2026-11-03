@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Group.Commutator
-import Mathlib.Analysis.Normed.Ring.Basic
+module
+
+public import Mathlib.Algebra.Group.Commutator
+public import Mathlib.Analysis.Normed.Ring.Basic
+
+@[expose] public section
 
 namespace Units
 

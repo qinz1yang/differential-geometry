@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.ODE.PhaseFlow.QuantitativeInverse
-import DifferentialGeometry.Analysis.ODE.PhaseFlow.Smallness
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.RadiusProfile
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Flow
+module
+
+public import DifferentialGeometry.Analysis.ODE.PhaseFlow.QuantitativeInverse
+public import DifferentialGeometry.Analysis.ODE.PhaseFlow.Smallness
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.RadiusProfile
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Flow
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

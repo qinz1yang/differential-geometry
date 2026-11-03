@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryWithDecayingAccuracy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalWindowsSupply
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryCanonicalSupply
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapseProfile
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RadiusAntitone
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoffSupply
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffAccuracyGluingPort
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryWithDecayingAccuracy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalWindowsSupply
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryCanonicalSupply
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapseProfile
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RadiusAntitone
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoffSupply
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffAccuracyGluingPort
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,7 +3,11 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
+module
+
+public import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalScalarBound
-import DifferentialGeometry.Geometry.Exponential.Flat.ShortGeodesicFlatCover
-import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusOrientation
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalScalarBound
+public import DifferentialGeometry.Geometry.Exponential.Flat.ShortGeodesicFlatCover
+public import DifferentialGeometry.Topology.Manifold.ClosedSolidTorusOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

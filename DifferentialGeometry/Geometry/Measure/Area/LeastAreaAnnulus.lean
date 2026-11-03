@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.AnnulusCompetitor
-import DifferentialGeometry.Geometry.Measure.Area.LeastArea
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.AnnulusCompetitor
+public import DifferentialGeometry.Geometry.Measure.Area.LeastArea
+
+@[expose] public section
 
 noncomputable section
 

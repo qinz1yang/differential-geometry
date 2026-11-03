@@ -1,16 +1,51 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1GluingApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NeckBox
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleForm
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRimProduct
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopOrbit
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopRimProduct
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCutSpace
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitSphere
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.IrreducibleOfPrime
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.NoCuts
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopOrbit
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -25,7 +60,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 local instance complementSphereSecond : SecondCountableTopology SphereCarrier.{0} :=
   secondCountableTopology_sphereCarrier
 
-private def complementBaseScale : (EuclideanSpace ℝ (Fin 2) × Circle)
+def complementBaseScale : (EuclideanSpace ℝ (Fin 2) × Circle)
     ≃ₘ⟮(𝓡 2).prod (𝓡 1), (𝓡 2).prod (𝓡 1)⟯ (EuclideanSpace ℝ (Fin 2) × Circle) :=
   Diffeomorph.prodCongr
     (LinearEquiv.smulOfNeZero ℝ (EuclideanSpace ℝ (Fin 2)) (1 / 2)
@@ -35,7 +70,7 @@ private def complementBaseScale : (EuclideanSpace ℝ (Fin 2) × Circle)
 private theorem complementBaseScale_apply (p : EuclideanSpace ℝ (Fin 2) × Circle) :
     complementBaseScale p = ((1 / 2 : ℝ) • p.1, p.2) := rfl
 
-private def complementChart : PartialDiffeomorph (𝓡 3) (𝓡 3)
+def complementChart : PartialDiffeomorph (𝓡 3) (𝓡 3)
     SphereCarrier.{0} SphereCarrier.{0} ∞ :=
   sphereSwap.toPartialDiffeomorph.trans
     (loopCircleCoordinates.symm.trans
@@ -64,14 +99,14 @@ private theorem complementChart_second (p : solidTorusSet.{0}) :
     loopCircleCoordinates_inverse, sphereSecond_sphereSwap, map_smul,
     LinearIsometryEquiv.apply_symm_apply]
 
-private theorem complementMap_smooth : ContMDiff (𝓡∂ 3) (𝓡 3) ∞
+theorem complementMap_smooth : ContMDiff (𝓡∂ 3) (𝓡 3) ∞
     (fun p : solidTorusSet.{0} => complementChart p.val) := by
   intro p
   exact (complementChart.contMDiffOn_toFun.contMDiffAt
     (complementChart.open_source.mem_nhds (complementChart_source p))).comp p
     (contMDiff_solidTorus_val p)
 
-private theorem complementMap_bijective (p : solidTorusSet.{0}) :
+theorem complementMap_bijective (p : solidTorusSet.{0}) :
     Bijective (mfderiv (𝓡∂ 3) (𝓡 3)
       (fun p : solidTorusSet.{0} => complementChart p.val) p) := by
   change Bijective (mfderiv (𝓡∂ 3) (𝓡 3)

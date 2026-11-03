@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Morse.ExcellentFamily
-import DifferentialGeometry.Topology.Morse.RelativePerturbationPositive
-import DifferentialGeometry.Topology.Order.FiniteSeparation
+module
+
+public import DifferentialGeometry.Topology.Morse.ExcellentFamily
+public import DifferentialGeometry.Topology.Morse.RelativePerturbationPositive
+public import DifferentialGeometry.Topology.Order.FiniteSeparation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

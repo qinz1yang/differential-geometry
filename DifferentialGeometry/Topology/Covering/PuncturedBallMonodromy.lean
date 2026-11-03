@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
-import Mathlib.GroupTheory.Perm.Cycle.Basic
-import Mathlib.Data.Set.Card
-import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
-import DifferentialGeometry.Topology.FundamentalGroup.Circle
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+public import Mathlib.GroupTheory.Perm.Cycle.Basic
+public import Mathlib.Data.Set.Card
+public import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
+public import DifferentialGeometry.Topology.FundamentalGroup.Circle
+
+@[expose] public section
 
 set_option autoImplicit false
 

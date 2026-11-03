@@ -1,10 +1,12 @@
-import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
-import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
-import DifferentialGeometry.Geometry.Metric.Approximation.LocalLipschitz
-import DifferentialGeometry.Geometry.Metric.Distance.Lipschitz
-import DifferentialGeometry.Geometry.Metric.LipschitzApproximation
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+module
+
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
+public import DifferentialGeometry.Geometry.Metric.Approximation.LocalLipschitz
+public import DifferentialGeometry.Geometry.Metric.Distance.Lipschitz
+public import DifferentialGeometry.Geometry.Metric.LipschitzApproximation
+
+@[expose] public section
 
 noncomputable section
 

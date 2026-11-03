@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Embedding.CompactFrontier
+module
+
+public import DifferentialGeometry.Topology.Embedding.CompactFrontier
+
+@[expose] public section
 
 open Set Filter Topology
 

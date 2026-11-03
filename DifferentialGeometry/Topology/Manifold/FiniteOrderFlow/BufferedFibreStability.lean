@@ -1,6 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.RegularSublevelIsotopy
-import DifferentialGeometry.Topology.Manifold.Isotopy.FibreStability
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Topology.Manifold.Isotopy.FibreStability
+
+@[expose] public section
 
 set_option autoImplicit false
 

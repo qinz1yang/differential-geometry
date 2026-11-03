@@ -1,6 +1,10 @@
-import Mathlib.Topology.Homotopy.Equiv
-import Mathlib.Topology.Piecewise
-import DifferentialGeometry.Topology.Double.ClosedCover
+module
+
+public import Mathlib.Topology.Homotopy.Equiv
+public import Mathlib.Topology.Piecewise
+public import DifferentialGeometry.Topology.Double.ClosedCover
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

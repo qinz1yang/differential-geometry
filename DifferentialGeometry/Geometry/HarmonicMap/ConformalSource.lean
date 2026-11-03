@@ -1,8 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
-import Mathlib.Tactic.Module
-import DifferentialGeometry.Geometry.HarmonicMap.Coordinates
-import DifferentialGeometry.Analysis.Calculus.Complex.Laplacian
-import DifferentialGeometry.Analysis.LinearAlgebra.PlanarBilinear
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+public import Mathlib.Tactic.Module
+public import DifferentialGeometry.Geometry.HarmonicMap.Coordinates
+public import DifferentialGeometry.Analysis.Calculus.Complex.Laplacian
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Bundle Manifold InnerProductSpace

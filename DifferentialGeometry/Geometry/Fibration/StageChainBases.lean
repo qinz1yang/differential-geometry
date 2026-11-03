@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainE
-import DifferentialGeometry.Geometry.Fibration.StageChainSubmersion
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainE
+public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.Cobordism.HCobordism
-import DifferentialGeometry.Topology.Cobordism.HomotopySphere
-import DifferentialGeometry.Topology.HighDimensional.PoincareHighDim
-import DifferentialGeometry.Topology.Morse.Strip.ModelTransport
-import DifferentialGeometry.Topology.HighDimensional.TwistedSphere
+module
+
+public import DifferentialGeometry.Topology.Cobordism.HCobordism
+public import DifferentialGeometry.Topology.Cobordism.HomotopySphere
+public import DifferentialGeometry.Topology.HighDimensional.PoincareHighDim
+public import DifferentialGeometry.Topology.Morse.Strip.ModelTransport
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFace
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
-import DifferentialGeometry.Topology.Surface.Recognition.TorusComponentNoDisk
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFace
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
+public import DifferentialGeometry.Topology.Surface.Recognition.TorusComponentNoDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 

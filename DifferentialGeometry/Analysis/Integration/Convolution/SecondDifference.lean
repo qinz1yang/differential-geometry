@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.Support
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import DifferentialGeometry.Analysis.Calculus.SecondDifference
-import DifferentialGeometry.Analysis.Integration.Convolution.Derivative
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Support
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import DifferentialGeometry.Analysis.Calculus.SecondDifference
+public import DifferentialGeometry.Analysis.Integration.Convolution.Derivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

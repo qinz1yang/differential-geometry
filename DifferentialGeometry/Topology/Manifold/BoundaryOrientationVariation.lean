@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
-import Mathlib.Topology.LocallyConstant.Basic
-import DifferentialGeometry.Topology.Manifold.BoundaryOrientationContraction
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+public import Mathlib.Topology.LocallyConstant.Basic
+public import DifferentialGeometry.Topology.Manifold.BoundaryOrientationContraction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

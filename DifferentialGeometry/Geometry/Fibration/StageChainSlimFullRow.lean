@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimLoopCircle
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimPieceFaces
+
+@[expose] public section
 
 set_option autoImplicit false
 

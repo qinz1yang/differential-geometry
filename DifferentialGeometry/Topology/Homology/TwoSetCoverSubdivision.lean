@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.ContractibleCoverChainEvaluation
+module
+
+public import DifferentialGeometry.Topology.Homology.ContractibleCoverChainEvaluation
+
+@[expose] public section
 
 noncomputable section
 

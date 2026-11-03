@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Orientation
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
-import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
+module
+
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Orientation
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+public import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTracedRegionDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintMargin
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescale
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTracedRegionDistance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintMargin
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescale
+
+@[expose] public section
 
 set_option autoImplicit false
 

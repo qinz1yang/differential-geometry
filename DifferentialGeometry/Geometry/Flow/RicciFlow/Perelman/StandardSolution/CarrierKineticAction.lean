@@ -1,11 +1,12 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.H1
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.StrongConvergence
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Convergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.Scalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierGramContinuity
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.QuadraticContinuity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.H1
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.Scalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierGramContinuity
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.QuadraticContinuity
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -229,7 +230,7 @@ variable {E H M : Type*}
   [UniformSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {D : RealTimeInterval}
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance CarrierKineticAction.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem lRegLag_integrable_chart_on_carrier
     (S : SolutionOn (I := I) (M := M) D)

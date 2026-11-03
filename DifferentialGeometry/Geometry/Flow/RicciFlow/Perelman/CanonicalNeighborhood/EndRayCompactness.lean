@@ -1,9 +1,11 @@
-import Mathlib.Topology.Order.IsLocallyClosed
-import Mathlib.Topology.Algebra.Order.Field
-import DifferentialGeometry.Analysis.Calculus.Compactness.Interval
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornDefs
-import DifferentialGeometry.Geometry.Metric.Segment
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EndRayFromSegment
+module
+
+public import Mathlib.Topology.Order.IsLocallyClosed
+public import Mathlib.Topology.Algebra.Order.Field
+public import DifferentialGeometry.Analysis.Calculus.Compactness.Interval
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EndRayFromSegment
+
+@[expose] public section
 
 open Filter Set
 open scoped Topology

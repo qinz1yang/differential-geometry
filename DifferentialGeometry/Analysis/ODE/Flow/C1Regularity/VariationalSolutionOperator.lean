@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Variational
-import DifferentialGeometry.Analysis.ODE.Linear.SolutionOperator
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Variational
+public import DifferentialGeometry.Analysis.ODE.Linear.SolutionOperator
+
+@[expose] public section
 
 noncomputable section
 

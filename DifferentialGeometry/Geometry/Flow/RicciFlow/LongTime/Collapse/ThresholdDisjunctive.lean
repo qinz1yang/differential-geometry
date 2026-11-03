@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedCutComponent
-import DifferentialGeometry.Geometry.Thurston.ClosedNonnegativeClassification
-import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Refinement
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.FlatPrime
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.NonnegativeClassificationProof
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.SphericalStructureStandard
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedCutComponent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Refinement
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.NonnegativeClassificationProof
+
+@[expose] public section
 
 set_option autoImplicit false
 

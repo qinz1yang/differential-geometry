@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.RadialPositive
-import DifferentialGeometry.Geometry.Curvature.CurvatureProfiles
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RadialPositive
+public import DifferentialGeometry.Geometry.Curvature.CurvatureProfiles
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -10,7 +14,7 @@ open scoped Manifold InnerProductSpace ContDiff
 
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardCapCurvature.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem deriv_angle_pos {r : ℝ} (hr : r < transitionEnd) : 0 < deriv angle r := by
   rw [deriv_angle]
@@ -43,13 +47,13 @@ theorem radialSectionalValue_pos {r : ℝ} (hr : r < transitionEnd) :
     rw [radialSectionalValue_of_pos hp]
     exact div_pos (neg_pos.mpr (deriv_deriv_warpingFunction_neg hp hr)) (warpingFunction_pos hp)
 
-theorem sectionalCurvature_radial_pos {x v : E3} (hx : x ≠ 0)
+theorem sectionalCurvature_radial_pos {x v : StandardCapCurvature.E3} (hx : x ≠ 0)
     (hL : ‖x‖ < transitionEnd) (hv : v ≠ 0) (hxv : ⟪x, v⟫_ℝ = 0) :
     0 < sectionalCurvature metric x x v := by
   rw [sectionalCurvature_radial_eq_profile hx hv hxv]
   exact radialSectionalValue_pos hL
 
-theorem metricRm04_pos {x : E3} (hL : ‖x‖ < transitionEnd) (u v : E3)
+theorem metricRm04_pos {x : StandardCapCurvature.E3} (hL : ‖x‖ < transitionEnd) (u v : StandardCapCurvature.E3)
     (hplane : 0 < metric.inner x u u * metric.inner x v v - (metric.inner x u v) ^ 2) :
     0 < metricRm04StandardAt metric x u v v u := by
   by_cases hx : x = 0
@@ -62,7 +66,7 @@ theorem metricRm04_pos {x : E3} (hL : ‖x‖ < transitionEnd) (u v : E3)
       (deriv_deriv_warpingFunction_neg (norm_pos_iff.mpr hx) hL)
       (abs_deriv_warpingFunction_lt_one (norm_pos_iff.mpr hx)) u v hplane
 
-theorem sectionalCurvature_pos {x : E3} (hL : ‖x‖ < transitionEnd) (u v : E3)
+theorem sectionalCurvature_pos {x : StandardCapCurvature.E3} (hL : ‖x‖ < transitionEnd) (u v : StandardCapCurvature.E3)
     (hplane : metric.inner x u u * metric.inner x v v - (metric.inner x u v) ^ 2 ≠ 0) :
     0 < sectionalCurvature metric x u v := by
   have hpos : 0 < metric.inner x u u * metric.inner x v v - (metric.inner x u v) ^ 2 :=

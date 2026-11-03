@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Bundle.Orientation.ThreeFrameOrientation
-import DifferentialGeometry.Topology.ProjectiveSpace.CylinderHalfTurnFrame
-import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+module
+
+public import DifferentialGeometry.Geometry.Bundle.Orientation.ThreeFrameOrientation
+public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderHalfTurnFrame
+public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+
+@[expose] public section
 
 set_option autoImplicit false
 

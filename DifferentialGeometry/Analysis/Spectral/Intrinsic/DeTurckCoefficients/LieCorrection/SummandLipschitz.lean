@@ -1,9 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Variation.InverseGram
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Christoffel.Perturbation
-import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Components
-import DifferentialGeometry.Analysis.Calculus.CompactBounds
-import DifferentialGeometry.Analysis.Calculus.Estimates.SumProductPerturbation
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.SecondOrderPart
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Christoffel.Perturbation
+public import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Components
+public import DifferentialGeometry.Analysis.Calculus.Estimates.SumProductPerturbation
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.SecondOrderPart
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

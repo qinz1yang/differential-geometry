@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.Corners
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesRest
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFacePartitionOfRowsWithoutCircleBaseCorners
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesRest
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFacePartitionOfRowsWithoutCircleBaseCorners
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.BallChartRestriction
-import DifferentialGeometry.Topology.ThreeManifold.CapBallChart
-import DifferentialGeometry.Topology.ThreeManifold.CutCapMarkedGraphBridge
+module
+
+public import DifferentialGeometry.Topology.Manifold.BallChartRestriction
+public import DifferentialGeometry.Topology.ThreeManifold.CapBallChart
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapMarkedGraphBridge
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,7 +18,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
 
-private theorem capBallChart_target_subset_componentSet (b : E.tubes.Boundary) :
+theorem capBallChart_target_subset_componentSet (b : E.tubes.Boundary) :
     (E.capping.capBallChart b).chart.target ⊆ E.capped.componentSet (E.cutCapVertex b.1 b.2) := by
   rw [E.capping.capBallChart_target]
   rintro y ⟨x, _, rfl⟩

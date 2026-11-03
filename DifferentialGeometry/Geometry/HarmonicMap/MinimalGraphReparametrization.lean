@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphEquation
-import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothRightInverse
+module
+
+public import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphEquation
+public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothRightInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

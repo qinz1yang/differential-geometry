@@ -1,8 +1,12 @@
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.NormNum
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelDerivative
-import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
+module
+
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.NormNum
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Connection.ChristoffelDerivative
+public import DifferentialGeometry.Geometry.Metric.Coordinates.JetDifference
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator

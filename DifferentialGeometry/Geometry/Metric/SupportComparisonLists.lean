@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.FinitePacking
-import DifferentialGeometry.Geometry.Metric.SupportScalePacking
+module
+
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.FinitePacking
+public import DifferentialGeometry.Geometry.Metric.SupportScalePacking
+
+@[expose] public section
 
 set_option autoImplicit false
 

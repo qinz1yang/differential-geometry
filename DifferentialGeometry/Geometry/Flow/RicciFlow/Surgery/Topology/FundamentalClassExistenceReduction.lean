@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassInputReduction
-import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassNoncompactDuality
-import DifferentialGeometry.Topology.Homology.NoncompactTopHomologyVanishing
-import DifferentialGeometry.Topology.Homology.PuncturedVanishingHypotheses
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeManifoldHomologyFrontier
-import DifferentialGeometry.Topology.ThreeManifold.NoncompactVanishingNucleus
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeManifoldHomologyFrontier
+public import DifferentialGeometry.Topology.ThreeManifold.NoncompactVanishingNucleus
+
+@[expose] public section
 
 noncomputable section
 

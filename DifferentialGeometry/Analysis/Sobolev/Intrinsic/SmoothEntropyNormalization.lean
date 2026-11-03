@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakEmbedding
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakEntropyApprox
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Analysis.Integration.L2.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakEmbedding
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakEntropyApprox
+
+@[expose] public section
 
 open DifferentialGeometry.SmoothRiemannianMetric
   (metric_inner_smul_self)

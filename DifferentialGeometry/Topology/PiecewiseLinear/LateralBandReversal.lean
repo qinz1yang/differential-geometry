@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.IntervalMonodromy
+
+@[expose] public section
 
 open Set
 

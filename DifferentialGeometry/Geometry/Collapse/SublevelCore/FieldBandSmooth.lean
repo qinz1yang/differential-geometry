@@ -1,6 +1,9 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.GradientBand
-import DifferentialGeometry.Topology.Morse.RegularLevel.Band
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.GradientBand
+
+@[expose] public section
 
 set_option autoImplicit false
 

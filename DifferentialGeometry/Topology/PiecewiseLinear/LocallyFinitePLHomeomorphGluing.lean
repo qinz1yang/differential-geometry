@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.LocallyFinite
-import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
+module
+
+public import Mathlib.Topology.LocallyFinite
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
-import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+public import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitSideDataStatement
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationFixed
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSplitSideDataStatement
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationFixed
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -123,7 +128,8 @@ variable (D : σ.SideData S K a δ₂) (hδ : 0 < δ₂) (hδ1 : δ₂ ≤ 1)
 
 theorem fixedCapPresentation_seam (c : Fin σ.toTorus.pairing.count) (p : Torus × ℝ) :
     (σ.fixedCapPresentation (capReparam D) hδ hδ1).seam c p =
-      σ.toTorus.seam c (sideTwist D c true p.1, δ₂ * p.2) := rfl
+      σ.toTorus.seam c (sideTwist D c true p.1, δ₂ * p.2) := by
+  rfl
 
 theorem fixedCapPresentation_matching (c : Fin σ.toTorus.pairing.count) :
     (σ.fixedCapPresentation (capReparam D) hδ hδ1).pairing.matching c =

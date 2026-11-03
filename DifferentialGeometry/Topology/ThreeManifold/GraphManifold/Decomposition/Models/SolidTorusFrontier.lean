@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusRegions
-import DifferentialGeometry.Analysis.Calculus.RegularRegion
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SolidTorusRegions
+public import DifferentialGeometry.Analysis.Calculus.RegularRegion
+
+@[expose] public section
 
 set_option autoImplicit false
 

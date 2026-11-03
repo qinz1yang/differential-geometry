@@ -1,5 +1,10 @@
-import Mathlib.GroupTheory.HNNExtension
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
+module
+
+public import Mathlib.GroupTheory.HNNExtension
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
+public import Mathlib.Combinatorics.Quiver.ReflQuiver
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -796,7 +801,7 @@ section Slab
 
 def slab (a b : ℝ) : Set (Torus × ℝ) := {p | a < p.2 ∧ p.2 < b}
 
-private theorem convex_mem_slab {a b c s : ℝ} (hc : a < c ∧ c < b) (hs : a < s ∧ s < b)
+theorem convex_mem_slab {a b c s : ℝ} (hc : a < c ∧ c < b) (hs : a < s ∧ s < b)
     (τ : unitInterval) : a < (1 - (τ : ℝ)) * c + (τ : ℝ) * s ∧
       (1 - (τ : ℝ)) * c + (τ : ℝ) * s < b := by
   have h0 := τ.2.1

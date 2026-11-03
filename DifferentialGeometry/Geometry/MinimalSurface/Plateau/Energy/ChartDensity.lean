@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
-import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Identification
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.OpenTarget
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Identification
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.OpenTarget
+
+@[expose] public section
 
 section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannSmooth
-import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionSplitting
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannSmooth
+public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionSplitting
+
+@[expose] public section
 
 set_option autoImplicit false
 

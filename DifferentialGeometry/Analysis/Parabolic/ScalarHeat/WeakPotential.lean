@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.SmoothMetricWeakEquation
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.SmoothPotential
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.SmoothMetricWeakEquation
+public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.SmoothPotential
+
+@[expose] public section
 
 noncomputable section
 

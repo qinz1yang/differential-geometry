@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.DifferentialForm.Model
+module
+
+public import DifferentialGeometry.Geometry.DifferentialForm.Model
+
+@[expose] public section
 
 noncomputable section
 

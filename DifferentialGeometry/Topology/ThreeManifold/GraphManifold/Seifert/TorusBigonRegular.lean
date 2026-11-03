@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.Real.Pi.Bounds
-import DifferentialGeometry.Topology.Manifold.Sard
-import DifferentialGeometry.Topology.SphereSeparation.ManifoldInverseFunction
-import DifferentialGeometry.Analysis.LinearAlgebra.FinrankOne
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import DifferentialGeometry.Topology.Manifold.Sard
+public import DifferentialGeometry.Topology.SphereSeparation.ManifoldInverseFunction
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankOne
+
+@[expose] public section
 
 set_option autoImplicit false
 

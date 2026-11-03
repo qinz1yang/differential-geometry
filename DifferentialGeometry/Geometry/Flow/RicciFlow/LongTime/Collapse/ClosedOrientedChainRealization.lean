@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainE
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
-import DifferentialGeometry.Geometry.Collapse.ClosedFamilyOrientation
-import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
-import DifferentialGeometry.Geometry.Collapse.ClosedChainStrategy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedOrientedRealization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainE
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
+public import DifferentialGeometry.Geometry.Fibration.EdgeScaleBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedOrientedRealization
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterVolumeExit
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterWholeSupportCountInstance
+
+@[expose] public section
 
 set_option autoImplicit false
 

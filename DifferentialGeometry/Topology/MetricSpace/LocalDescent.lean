@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,14 @@
-import DifferentialGeometry.Geometry.Connection.Convergence.Components
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.AllTimes
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.TimeRegularity
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
-import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
+module
+
+public import DifferentialGeometry.Geometry.Connection.Convergence.Components
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.AllTimes
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.TimeRegularity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
+public import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
+public import Mathlib.Order.CompletePartialOrder
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -83,29 +88,29 @@ def MovingShiBoundOn
         (Tensor0SBundle.normSq0S (I := I) (gSeq i t) x (2 + s)
           (ricCovTower (I := I) (gSeq i t) (gSeq i t) s x)) <= KShi
 
-private noncomputable def ricKg (N : Nat) (Cg : Nat → Real) : Real :=
+noncomputable def ricKg (N : Nat) (Cg : Nat → Real) : Real :=
   ∑ j ∈ Finset.range N, 2 ^ (2 + j) * max (Cg j) 0
 
-private noncomputable def ricInvC (d : Nat) (Bmax : Real) : Real :=
+noncomputable def ricInvC (d : Nat) (Bmax : Real) : Real :=
   Real.sqrt d * (2 * Bmax)
 
-private noncomputable def ricShiC (N : Nat) (Bmax KShi : Real) : Real :=
+noncomputable def ricShiC (N : Nat) (Bmax KShi : Real) : Real :=
   2 ^ (2 + N) * Bmax ^ (2 + N) * KShi
 
-private noncomputable def ricCL
+noncomputable def ricCL
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (c : Nat) : Real :=
   inverseContractionAffineRecurrenceConstant (ricInvC d Bmax) (3 / 2) (ricKg N Cg) c
 
-private noncomputable def ricDBound
+noncomputable def ricDBound
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (c : Nat) : Real :=
   ricCL d N Bmax Cg c * (1 + ricKg N Cg)
 
-private noncomputable def ricCompC
+noncomputable def ricCompC
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (KShi : Real) : Real × Real :=
   aNConst 2 N (ricDBound d N Bmax Cg)
     (ricCL d N Bmax Cg (N - 1)) (ricShiC N Bmax KShi)
 
-private noncomputable def ricFrameC (d : Nat) : Real :=
+noncomputable def ricFrameC (d : Nat) : Real :=
   (3 / 2) * ((d : Real) + 1)
 
 structure RicTowerCoeffs where

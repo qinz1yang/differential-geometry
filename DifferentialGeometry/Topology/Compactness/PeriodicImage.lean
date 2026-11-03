@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Field.Periodic
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Algebra.Field.Periodic
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 open Set
 

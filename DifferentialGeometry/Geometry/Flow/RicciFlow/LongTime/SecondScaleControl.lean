@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.HdistCondAnySeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BadSequenceRetainedHalfSelection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowContracts
-import DifferentialGeometry.Analysis.Order.ENNRealMargin
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.HdistCondAnySeed
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BadSequenceRetainedHalfSelection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowContracts
+public import DifferentialGeometry.Analysis.Order.ENNRealMargin
+
+@[expose] public section
 
 set_option autoImplicit false
 

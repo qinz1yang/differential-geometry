@@ -1,6 +1,10 @@
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensGroup
+module
+
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensGroup
+
+@[expose] public section
 
 set_option autoImplicit false
 

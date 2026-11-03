@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeTangentialPinning
-import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinatesApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeTangentialPinning
+public import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinatesApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

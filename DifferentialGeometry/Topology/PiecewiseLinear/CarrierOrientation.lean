@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.LocalDegree.ChartParity
-import DifferentialGeometry.Topology.PiecewiseLinear.ConnectedCarriers
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexIncidentEdge
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.ChartParity
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConnectedCarriers
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexIncidentEdge
+
+@[expose] public section
 
 open Set Topology
 

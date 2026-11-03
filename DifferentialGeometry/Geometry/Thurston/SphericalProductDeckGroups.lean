@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
-import Mathlib.Analysis.Normed.Affine.Isometry
-import Mathlib.GroupTheory.Archimedean
-import DifferentialGeometry.Analysis.InnerProductSpace.CylinderDeckAlgebra
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+public import Mathlib.Analysis.Normed.Affine.Isometry
+public import Mathlib.GroupTheory.Archimedean
+public import DifferentialGeometry.Analysis.InnerProductSpace.CylinderDeckAlgebra
+
+@[expose] public section
 
 set_option autoImplicit false
 

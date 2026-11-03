@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricWindow
-import DifferentialGeometry.Geometry.Metric.CurveSpeed
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricWindow
+public import DifferentialGeometry.Geometry.Metric.CurveSpeed
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsWithCircleCornersConstruction
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSelectedSmoothCoreExistence
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSelectedSmoothCoreRows
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryGeometricExports
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSelectedSmoothCoreRows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryGeometricExports
+
+@[expose] public section
 
 set_option autoImplicit false
 

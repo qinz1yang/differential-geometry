@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Topology.Manifold.DiskBoundaryGerm
-import DifferentialGeometry.Analysis.Calculus.PolarNormalForm
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Topology.Manifold.DiskBoundaryGerm
+public import DifferentialGeometry.Analysis.Calculus.PolarNormalForm
+
+@[expose] public section
 
 set_option autoImplicit false
 

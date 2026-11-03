@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConstantsTable
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeiling
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConstantsTable
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeiling
+
+@[expose] public section
 
 set_option autoImplicit false
 

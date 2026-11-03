@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.CloudScaleBounds
-import DifferentialGeometry.Geometry.Metric.AffineCloudBindings
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CloudScaleBounds
+public import DifferentialGeometry.Geometry.Metric.AffineCloudBindings
+
+@[expose] public section
 
 set_option autoImplicit false
 

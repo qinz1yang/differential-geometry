@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.Isometry
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Order.CompleteLatticeIntervals
-import DifferentialGeometry.Topology.Connected.Frontier
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Order.CompleteLatticeIntervals
+public import DifferentialGeometry.Topology.Connected.Frontier
+
+@[expose] public section
 
 open Set
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.RankOneModelCover
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCylinderClassification
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.RankOneModelCover
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverCylinderClassification
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,7 +15,7 @@ namespace DifferentialGeometry.Geometry
 
 open Curvature Curvature.DimensionThree
 
-private instance euclideanThreeFinrankFact :
+instance CylinderClassification.euclideanThreeFinrankFact :
     Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]

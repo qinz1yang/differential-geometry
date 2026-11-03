@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.AdmissibleVertexMapVocabulary
-import DifferentialGeometry.Topology.PiecewiseLinear.GenericDoublePointSheets
-import DifferentialGeometry.Topology.PiecewiseLinear.MapApproximation
-import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedSubdivisionTools
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AdmissibleVertexMapVocabulary
+public import DifferentialGeometry.Topology.PiecewiseLinear.GenericDoublePointSheets
+public import DifferentialGeometry.Topology.PiecewiseLinear.MapApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedSubdivisionTools
+
+@[expose] public section
 
 open Set Topology Metric
 

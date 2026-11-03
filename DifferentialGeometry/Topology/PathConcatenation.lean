@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.LocallyFinite
-import Mathlib.Topology.Algebra.Order.Floor
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.Topology.LocallyFinite
+public import Mathlib.Topology.Algebra.Order.Floor
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+@[expose] public section
 
 open Set Filter Topology
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.AssociativeFlattening
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedLaws
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.AssociativeFlattening
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedLaws
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

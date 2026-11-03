@@ -1,9 +1,15 @@
-import Mathlib.Topology.Covering.AddCircle
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import DifferentialGeometry.Analysis.Calculus.LocalHomeomorph
+module
+
+public import Mathlib.Topology.Covering.AddCircle
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import DifferentialGeometry.Analysis.Calculus.LocalHomeomorph
+public import Mathlib.Algebra.EuclideanDomain.Basic
+public import Mathlib.Algebra.EuclideanDomain.Field
+
+@[expose] public section
 
 section
 

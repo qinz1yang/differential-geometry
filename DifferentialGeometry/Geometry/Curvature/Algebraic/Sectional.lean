@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
+
+@[expose] public section
 
 set_option autoImplicit false
 

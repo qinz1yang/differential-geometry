@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Convex.SimplicialComplex.Basic
-import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexEngulfingChart
+module
+
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexEngulfingChart
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

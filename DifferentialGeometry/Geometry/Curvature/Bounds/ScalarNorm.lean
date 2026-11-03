@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

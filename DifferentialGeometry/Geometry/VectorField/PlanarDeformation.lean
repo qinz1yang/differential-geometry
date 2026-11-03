@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.VectorField.ConstantPushforward
-import DifferentialGeometry.Topology.Manifold.PlanarFieldDeformation
+module
+
+public import DifferentialGeometry.Geometry.VectorField.ConstantPushforward
+public import DifferentialGeometry.Topology.Manifold.PlanarFieldDeformation
+public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
+
+@[expose] public section
 
 noncomputable section
 open Set Topology

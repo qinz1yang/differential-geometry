@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundle
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformCollar
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundle
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformCollar
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

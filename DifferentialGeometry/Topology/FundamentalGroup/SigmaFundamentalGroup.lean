@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.FundamentalGroup.Sigma
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.Sigma
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

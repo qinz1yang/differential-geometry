@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
+
+@[expose] public section
 
 noncomputable section
 

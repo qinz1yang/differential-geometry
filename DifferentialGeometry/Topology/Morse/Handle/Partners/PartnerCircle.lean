@@ -1,9 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import DifferentialGeometry.Topology.Morse.Handle.Partners.GeneralPosition
-import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerSard
-import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctSelfIndexing
-import DifferentialGeometry.Analysis.NormedSpace.OpenImageDimension
-import DifferentialGeometry.Topology.Morse.LevelLoop
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerSard
+public import DifferentialGeometry.Topology.Morse.Rearrangement.DistinctSelfIndexing
+public import DifferentialGeometry.Analysis.NormedSpace.OpenImageDimension
+public import DifferentialGeometry.Topology.Morse.LevelLoop
+
+@[expose] public section
 
 set_option autoImplicit false
 

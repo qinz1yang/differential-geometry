@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Normed.Module.HahnBanach
-import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlas
-import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChart
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.ContDiff.Deriv
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlas
+public import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

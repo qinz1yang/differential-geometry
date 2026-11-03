@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MovingSpatialGradient
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedSeedFirstExit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MovingSpatialGradient
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedSeedFirstExit
+
+@[expose] public section
 
 set_option autoImplicit false
 

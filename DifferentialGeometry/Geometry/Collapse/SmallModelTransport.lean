@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithScaleComparison
-import DifferentialGeometry.Geometry.Collapse.SmallRadial
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithScaleComparison
+public import DifferentialGeometry.Geometry.Collapse.SmallRadial
+
+@[expose] public section
 
 set_option autoImplicit false
 

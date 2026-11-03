@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.InteriorRegionTrapping
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingRimSides
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorRegionTrapping
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingRimSides
+
+@[expose] public section
 
 open Set Topology
 

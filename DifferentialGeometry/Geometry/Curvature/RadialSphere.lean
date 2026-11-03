@@ -1,7 +1,31 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.NormedSphere
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+public import DifferentialGeometry.Topology.NormedSphere
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 noncomputable section
 open Set Manifold
@@ -9,16 +33,16 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev Sphere2 := Metric.sphere (0 : E3) 1
-private abbrev I2 := 𝓡 2
-private abbrev I3 := 𝓡 3
-private abbrev IC := I2.prod 𝓘(ℝ)
+abbrev RadialSphere.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev Sphere2 := Metric.sphere (0 : RadialSphere.E3) 1
+abbrev I2 := 𝓡 2
+abbrev I3 := 𝓡 3
+abbrev RadialSphere.IC := I2.prod 𝓘(ℝ)
 
 private local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 private theorem isSmoothEmbedding_cylinder_slice
-    (F : PartialDiffeomorph IC I3 (Sphere2 × ℝ) E3 ∞)
+    (F : PartialDiffeomorph RadialSphere.IC I3 (Sphere2 × ℝ) RadialSphere.E3 ∞)
     {level : ℝ} (hsource : ∀ q : Sphere2, (q, level) ∈ F.source) :
     IsSmoothEmbedding I2 I3 ∞ (fun q : Sphere2 => F (q, level)) := by
   have hc : ContMDiff I2 I3 ∞ (fun q : Sphere2 => F (q, level)) :=
@@ -28,24 +52,24 @@ private theorem isSmoothEmbedding_cylinder_slice
     hc.continuous.isClosedEmbedding (fun q z h =>
       congrArg Prod.fst (F.toPartialEquiv.injOn (hsource q) (hsource z) h)) |>.isEmbedding⟩
   intro q
-  have hmd : F.toOpenPartialHomeomorph.MDifferentiable IC I3 :=
+  have hmd : F.toOpenPartialHomeomorph.MDifferentiable RadialSphere.IC I3 :=
     ⟨F.contMDiffOn_toFun.mdifferentiableOn (by decide),
       F.contMDiffOn_invFun.mdifferentiableOn (by decide)⟩
   change Function.Injective (mfderiv I2 I3 (F ∘ fun z : Sphere2 => (z, level)) q)
-  have hinc : ContMDiff I2 IC ∞ (fun z : Sphere2 => (z, level)) :=
+  have hinc : ContMDiff I2 RadialSphere.IC ∞ (fun z : Sphere2 => (z, level)) :=
     contMDiff_id.prodMk contMDiff_const
   rw [mfderiv_comp q (F.mdifferentiableAt (by decide) (hsource q))
     (hinc.mdifferentiableAt (by decide)), mfderiv_prod_left]
   exact (hmd.mfderiv_injective (hsource q)).comp (fun _ _ h => congrArg Prod.fst h)
 
 theorem tangent_sectional_lower_bound_of_cylinder_chart
-    (F : PartialDiffeomorph IC I3 (Sphere2 × ℝ) E3 ∞)
+    (F : PartialDiffeomorph RadialSphere.IC I3 (Sphere2 × ℝ) RadialSphere.E3 ∞)
     (U : TopologicalSpace.Opens (Sphere2 × ℝ)) (hU : (U : Set (Sphere2 × ℝ)) ⊆ F.source)
     (hslice : ∀ z : Sphere2, (z, 0) ∈ U)
-    (G : SmoothRiemannianMetric IC (Sphere2 × ℝ)) (h : SmoothRiemannianMetric I3 E3)
-    (hmetric : ∀ x : U, ∀ v w : TangentSpace IC x,
-      G.inner x.val v w = h.inner (F x.val) (mfderiv IC I3 F x.val v)
-        (mfderiv IC I3 F x.val w))
+    (G : SmoothRiemannianMetric RadialSphere.IC (Sphere2 × ℝ)) (h : SmoothRiemannianMetric I3 RadialSphere.E3)
+    (hmetric : ∀ x : U, ∀ v w : TangentSpace RadialSphere.IC x,
+      G.inner x.val v w = h.inner (F x.val) (mfderiv RadialSphere.IC I3 F x.val v)
+        (mfderiv RadialSphere.IC I3 F x.val w))
     {c : ℝ} (hsec : ∀ (z : Sphere2) (u v : TangentSpace I2 z),
       c * (G.inner (z, 0) (u, 0) (u, 0) * G.inner (z, 0) (v, 0) (v, 0) -
         G.inner (z, 0) (u, 0) (v, 0) ^ 2) ≤
@@ -65,44 +89,44 @@ theorem tangent_sectional_lower_bound_of_cylinder_chart
   intro z u v
   have hd (w : TangentSpace I2 z) :
       mfderiv I2 I3 (fun q : Sphere2 => F (q, 0)) z w =
-        mfderiv IC I3 F (z, 0) (w, 0) := by
+        mfderiv RadialSphere.IC I3 F (z, 0) (w, 0) := by
     change mfderiv I2 I3 (F ∘ fun q : Sphere2 => (q, 0)) z w = _
-    have hi : ContMDiff I2 IC ∞ (fun q : Sphere2 => (q, (0 : ℝ))) :=
+    have hi : ContMDiff I2 RadialSphere.IC ∞ (fun q : Sphere2 => (q, (0 : ℝ))) :=
       contMDiff_id.prodMk contMDiff_const
     rw [mfderiv_comp z (F.mdifferentiableAt (by decide) (hU (hslice z)))
       (hi.mdifferentiableAt (by decide)), mfderiv_prod_left]
     rfl
   simp only [hd]
   have ht := hsec z u v
-  have hg (a b : TangentSpace IC (z, (0 : ℝ))) :
+  have hg (a b : TangentSpace RadialSphere.IC (z, (0 : ℝ))) :
       G.inner (z, 0) a b = h.inner (F (z, 0))
-        (mfderiv IC I3 F (z, 0) a) (mfderiv IC I3 F (z, 0) b) :=
+        (mfderiv RadialSphere.IC I3 F (z, 0) a) (mfderiv RadialSphere.IC I3 F (z, 0) b) :=
     hmetric ⟨(z, 0), hslice z⟩ a b
   have hr : metricRm04StandardAt G (z, 0) (u, 0) (v, 0) (v, 0) (u, 0) =
-      metricRm04StandardAt h (F (z, 0)) (mfderiv IC I3 F (z, 0) (u, 0))
-        (mfderiv IC I3 F (z, 0) (v, 0)) (mfderiv IC I3 F (z, 0) (v, 0))
-        (mfderiv IC I3 F (z, 0) (u, 0)) :=
+      metricRm04StandardAt h (F (z, 0)) (mfderiv RadialSphere.IC I3 F (z, 0) (u, 0))
+        (mfderiv RadialSphere.IC I3 F (z, 0) (v, 0)) (mfderiv RadialSphere.IC I3 F (z, 0) (v, 0))
+        (mfderiv RadialSphere.IC I3 F (z, 0) (u, 0)) :=
     metricRm04StandardAt_eq_of_partialDiffeomorph_restriction F U hU G h hmetric
       ⟨(z, 0), hslice z⟩ (u, 0) (v, 0) (v, 0) (u, 0)
   rwa [hg (u, 0) (u, 0), hg (v, 0) (v, 0), hg (u, 0) (v, 0), hr] at ht
 
 theorem isSmoothEmbedding_and_frontier_and_tangent_sectional_lower_bound_of_radial_chart
-    (F : PartialDiffeomorph IC I3 (Sphere2 × ℝ) E3 ∞)
+    (F : PartialDiffeomorph RadialSphere.IC I3 (Sphere2 × ℝ) RadialSphere.E3 ∞)
     (U : TopologicalSpace.Opens (Sphere2 × ℝ)) (hU : (U : Set (Sphere2 × ℝ)) ⊆ F.source)
     (hslice : ∀ z : Sphere2, (z, 0) ∈ U)
-    (G : SmoothRiemannianMetric IC (Sphere2 × ℝ)) (h : SmoothRiemannianMetric I3 E3)
-    (hmetric : ∀ x : U, ∀ v w : TangentSpace IC x,
-      G.inner x.val v w = h.inner (F x.val) (mfderiv IC I3 F x.val v)
-        (mfderiv IC I3 F x.val w))
+    (G : SmoothRiemannianMetric RadialSphere.IC (Sphere2 × ℝ)) (h : SmoothRiemannianMetric I3 RadialSphere.E3)
+    (hmetric : ∀ x : U, ∀ v w : TangentSpace RadialSphere.IC x,
+      G.inner x.val v w = h.inner (F x.val) (mfderiv RadialSphere.IC I3 F x.val v)
+        (mfderiv RadialSphere.IC I3 F x.val w))
     {c : ℝ} (hsec : ∀ (z : Sphere2) (u v : TangentSpace I2 z),
       c * (G.inner (z, 0) (u, 0) (u, 0) * G.inner (z, 0) (v, 0) (v, 0) -
         G.inner (z, 0) (u, 0) (v, 0) ^ 2) ≤
       metricRm04StandardAt G (z, 0) (u, 0) (v, 0) (v, 0) (u, 0))
-    {r : ℝ} (hr : 0 < r) (O : E3 ≃ₗᵢ[ℝ] E3)
+    {r : ℝ} (hr : 0 < r) (O : RadialSphere.E3 ≃ₗᵢ[ℝ] RadialSphere.E3)
     (hradial : ∀ z : Sphere2, F (z, 0) = r • O z.val) :
-    let f : Sphere2 → E3 := fun z => F (z, 0)
+    let f : Sphere2 → RadialSphere.E3 := fun z => F (z, 0)
     IsSmoothEmbedding I2 I3 ∞ f ∧
-      frontier (Metric.closedBall (0 : E3) r) = range f ∧
+      frontier (Metric.closedBall (0 : RadialSphere.E3) r) = range f ∧
       ∀ (z : Sphere2) (u v : TangentSpace I2 z),
         c * (h.inner (f z) (mfderiv I2 I3 f z u) (mfderiv I2 I3 f z u) *
           h.inner (f z) (mfderiv I2 I3 f z v) (mfderiv I2 I3 f z v) -

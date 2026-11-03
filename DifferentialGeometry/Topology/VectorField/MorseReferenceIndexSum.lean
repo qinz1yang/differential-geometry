@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.VectorField.IndexSum
-import DifferentialGeometry.Topology.VectorField.MorseReferenceField
+module
+
+public import DifferentialGeometry.Topology.VectorField.IndexSum
+public import DifferentialGeometry.Topology.VectorField.MorseReferenceField
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

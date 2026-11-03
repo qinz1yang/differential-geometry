@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.LocalDegree.Euclidean
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.Euclidean
+
+@[expose] public section
 
 set_option autoImplicit false
 open Metric Set

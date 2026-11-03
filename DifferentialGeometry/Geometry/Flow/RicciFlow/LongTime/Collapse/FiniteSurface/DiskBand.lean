@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.DistanceLevelSphereJordan
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceTypes
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.LipschitzHittingTimeBinding
-import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusTranslation
-import DifferentialGeometry.Topology.Surface.Recognition.JordanDomainDisk
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.LevelSetDiskTopology
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.SurfaceTypes
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.DistanceLevelSphereJordan
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.LipschitzHittingTimeBinding
+public import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusTranslation
+public import DifferentialGeometry.Topology.Surface.Recognition.JordanDomainDisk
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.LevelSetDiskTopology
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.SurfaceTypes
+
+@[expose] public section
 
 set_option autoImplicit false
 

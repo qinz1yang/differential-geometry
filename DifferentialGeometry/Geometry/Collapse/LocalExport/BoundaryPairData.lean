@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindings
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NormalizedSequence
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorBudget
-import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.MetricAgreement
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindings
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NormalizedSequence
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorBudget
+public import DifferentialGeometry.Geometry.Metric.MetricAgreement
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.LocallyConvex.HahnBanach
-import Mathlib.LinearAlgebra.Basis.Basic
+module
+
+public import Mathlib.Analysis.LocallyConvex.HahnBanach
+public import Mathlib.LinearAlgebra.Basis.Basic
+
+@[expose] public section
 
 noncomputable section
 

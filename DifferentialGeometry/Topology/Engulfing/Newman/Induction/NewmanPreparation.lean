@@ -1,9 +1,10 @@
-import DifferentialGeometry.Topology.Engulfing.MapEngulfingSequence
-import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData
-import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanInduction
-import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ColumnPreimage
-import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.WeakInsertion
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricSubcomplex
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanLocalData
+public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanInduction
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricSubcomplex
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

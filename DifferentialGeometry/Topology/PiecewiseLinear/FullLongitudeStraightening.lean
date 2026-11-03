@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedLateralStraightening
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedLateralStraightening
+
+@[expose] public section
 
 open Set
 

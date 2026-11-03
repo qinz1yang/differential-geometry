@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Cutoff
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence.Local
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
-import DifferentialGeometry.Analysis.Sobolev.Tools.DiffQuotLocal
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.Cutoff
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence.Local
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DiffQuotLocal
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set Filter

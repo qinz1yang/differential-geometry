@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.MicroGlueVolumeTest
-import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
-import DifferentialGeometry.Geometry.Metric.Volume.RestrictOpenBall
+module
+
+public import DifferentialGeometry.Geometry.Comparison.MicroGlueVolumeTest
+public import DifferentialGeometry.Geometry.Metric.Volume.RestrictOpenBall
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Geometry.Metric.Gluing
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,7 +20,7 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+local instance {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [SigmaCompactSpace M] (U : Opens M) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
 

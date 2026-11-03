@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorParent
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsFromGeometricExports
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSelectedSmoothCoreRows
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Rim
+
+@[expose] public section
 
 set_option autoImplicit false
 

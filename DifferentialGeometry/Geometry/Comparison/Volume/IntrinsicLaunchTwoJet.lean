@@ -1,5 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.IntrinsicLaunchResidualCurvature
-import DifferentialGeometry.Geometry.Comparison.Volume.PolarTwoJet
+module
+
+public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
+public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

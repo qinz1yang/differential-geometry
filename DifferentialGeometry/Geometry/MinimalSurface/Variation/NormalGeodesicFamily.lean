@@ -1,7 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
-import DifferentialGeometry.Geometry.Exponential.RadialGeodesic
-import DifferentialGeometry.Geometry.Metric.ParameterTangentMap
-import DifferentialGeometry.Geometry.Exponential.NormalGeodesicVariation
+module
+
+public import DifferentialGeometry.Geometry.Exponential.NormalGeodesicVariation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

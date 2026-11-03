@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceCorollaries
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureOperator
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceCorollaries
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureOperator
+public import DifferentialGeometry.Topology.Order.Interval
+
+@[expose] public section
 
 noncomputable section
 open Set Filter
@@ -8,13 +13,13 @@ namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
+abbrev ScalarHarnack.E3 := EuclideanSpace ℝ (Fin 3)
+private local instance : NeZero (Module.finrank ℝ ScalarHarnack.E3) := ⟨by simp⟩
 
 private theorem PartialStandardSolution.harnack_curvature_bound
     (S : PartialStandardSolution) :
     ∀ a b : ℝ, Icc a b ⊆ (lifetimeInterval S.lifetime S.lifetime_pos).regular →
-      ∃ C : ℝ, ∀ t ∈ Icc a b, ∀ x : E3,
+      ∃ C : ℝ, ∀ t ∈ Icc a b, ∀ x : ScalarHarnack.E3,
         normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x) ≤ C := by
   intro a b hab
   by_cases h : a ≤ b
@@ -30,7 +35,7 @@ private theorem PartialStandardSolution.harnack_curvature_bound
 
 private theorem PartialStandardSolution.scalar_time_mul_le_of_pos
     (S : PartialStandardSolution) {s t : ℝ}
-    (hs : 0 < s) (hst : s ≤ t) (ht : t ∈ S.domain) (x : E3) :
+    (hs : 0 < s) (hst : s ≤ t) (ht : t ∈ S.domain) (x : ScalarHarnack.E3) :
     s * metricScalarAt (S.metric s) x ≤ t * metricScalarAt (S.metric t) x := by
   have htime := (mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos t).mp ht
   have hregular : ∀ a : ℝ, 0 < a → a < s →
@@ -66,7 +71,7 @@ private theorem PartialStandardSolution.scalar_time_mul_le_of_pos
 
 theorem PartialStandardSolution.scalar_time_mul_le
     (S : PartialStandardSolution) {s t : ℝ}
-    (hs : 0 ≤ s) (hst : s ≤ t) (ht : t ∈ S.domain) (x : E3) :
+    (hs : 0 ≤ s) (hst : s ≤ t) (ht : t ∈ S.domain) (x : ScalarHarnack.E3) :
     s * metricScalarAt (S.metric s) x ≤ t * metricScalarAt (S.metric t) x := by
   rcases hs.eq_or_lt with rfl | hs
   · rw [zero_mul]
@@ -75,7 +80,7 @@ theorem PartialStandardSolution.scalar_time_mul_le
   · exact S.scalar_time_mul_le_of_pos hs hst ht x
 
 theorem PartialStandardSolution.scalar_time_mul_monotoneOn
-    (S : PartialStandardSolution) (x : E3) :
+    (S : PartialStandardSolution) (x : ScalarHarnack.E3) :
     MonotoneOn (fun t : ℝ => t * metricScalarAt (S.metric t) x) S.domain := by
   intro s hs t ht hst
   exact S.scalar_time_mul_le

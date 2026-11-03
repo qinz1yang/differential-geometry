@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefiningFunctionSmoothness
-import DifferentialGeometry.Topology.Manifold.RatioCompatibleDefiner
-import DifferentialGeometry.Analysis.Calculus.ManifoldDerivative
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefiningFunctionSmoothness
+public import DifferentialGeometry.Analysis.Calculus.ManifoldDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

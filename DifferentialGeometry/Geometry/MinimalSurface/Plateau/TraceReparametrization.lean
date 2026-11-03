@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.AttachmentArea
-import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.AttachmentArea
+public import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
+
+@[expose] public section
 
 noncomputable section
 

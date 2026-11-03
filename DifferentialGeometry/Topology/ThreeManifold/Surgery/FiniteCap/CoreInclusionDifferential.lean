@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapBallSmooth
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreSmoothEmbedding
+module
+
+public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapBallSmooth
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreSmoothEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,11 +12,11 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev CoreDerE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev CoreDerE2 := EuclideanSpace ℝ (Fin 2)
-private abbrev CoreDerIR := (𝓡 2).prod (𝓡∂ 1)
-private abbrev CoreDerIC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev CoreDerIH := ModelProd CoreDerE2 (EuclideanHalfSpace 1)
+abbrev CoreDerE3 := EuclideanSpace ℝ (Fin 3)
+abbrev CoreDerE2 := EuclideanSpace ℝ (Fin 2)
+abbrev CoreDerIR := (𝓡 2).prod (𝓡∂ 1)
+abbrev CoreDerIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev CoreDerIH := ModelProd CoreDerE2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]

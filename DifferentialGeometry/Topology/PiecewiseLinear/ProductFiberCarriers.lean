@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.LongitudeClass
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LongitudeClass
+
+@[expose] public section
 
 open Set
 

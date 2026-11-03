@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.AmbientNeckChartLeastRicci
+module
+
+public import DifferentialGeometry.Geometry.Curvature.AmbientNeckChartLeastRicci
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle
@@ -10,7 +14,7 @@ open DifferentialGeometry.Geometry.Operator
 
 namespace DifferentialGeometry.Geometry.Neck
 
-private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
+instance Chart.instFactEqNatFinrankRealEuclideanSpaceFinOfNatHAdd_differentialGeometry : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 variable {F H M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace H] (J : ModelWithCorners ℝ F H)

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Analysis.Calculus.Derivative.Right
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Right
+
+@[expose] public section
 
 noncomputable section
 

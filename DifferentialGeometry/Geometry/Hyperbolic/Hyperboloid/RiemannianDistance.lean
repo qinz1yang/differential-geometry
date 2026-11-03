@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianGeodesic
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.CurveSpeed
-import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
-import DifferentialGeometry.Geometry.Metric.RiemannianDistance
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianGeodesic
+public import DifferentialGeometry.Geometry.Metric.Completeness
+public import DifferentialGeometry.Geometry.Metric.RiemannianDistance
+
+@[expose] public section
 
 noncomputable section
 

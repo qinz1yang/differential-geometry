@@ -1,5 +1,8 @@
-import Mathlib
-import DifferentialGeometry.Topology.MetricSpace.Support
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.Support
+
+@[expose] public section
 
 set_option autoImplicit false
 

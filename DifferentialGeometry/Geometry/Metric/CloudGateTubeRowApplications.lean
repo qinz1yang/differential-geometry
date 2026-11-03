@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.CloudGateTubeRow
+module
+
+public import DifferentialGeometry.Geometry.Metric.CloudGateTubeRow
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Geometry.Manifold.Instances.Real
-import DifferentialGeometry.Topology.Diffeomorph.Restriction
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Topology.Diffeomorph.Restriction
+
+@[expose] public section
 
 set_option autoImplicit false
 

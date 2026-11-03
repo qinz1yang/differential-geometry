@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

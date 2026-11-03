@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabDerivativeScalarControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabAnchorBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabRingsBodyCoarse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaGuardedLastSlabRingsBody
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabDerivativeScalarControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabAnchorBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaLastSlabRingsBodyCoarse
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaGuardedLastSlabRingsBody
+
+@[expose] public section
 
 set_option autoImplicit false
 

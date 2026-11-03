@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Bounds
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Tail.Scale
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Bounds
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Tail.Scale
+
+@[expose] public section
 
 noncomputable section
 

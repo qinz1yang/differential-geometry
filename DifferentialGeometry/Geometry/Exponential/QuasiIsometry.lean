@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Convex.Cone.InnerDual
-import Mathlib.Analysis.Convex.Exposed
-import Mathlib.Basic.Real.Sign
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
-import DifferentialGeometry.Geometry.Exponential.GlobalDiffeomorphism
-import DifferentialGeometry.Geometry.Metric.CompactSourceEllipticity
+module
+
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+public import Mathlib.Analysis.Convex.Exposed
+public import Mathlib.Basic.Real.Sign
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
+public import DifferentialGeometry.Geometry.Exponential.GlobalDiffeomorphism
+public import DifferentialGeometry.Geometry.Metric.CompactSourceEllipticity
+
+@[expose] public section
 
 set_option autoImplicit false
 

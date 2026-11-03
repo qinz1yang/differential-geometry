@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ParameterSelection.ThreeStageAdjustmentChoice
+module
+
+public import DifferentialGeometry.Analysis.ParameterSelection.ThreeStageAdjustmentChoice
+
+@[expose] public section
 
 set_option autoImplicit false
 open Filter Topology

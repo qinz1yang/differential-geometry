@@ -1,7 +1,14 @@
-import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decomposition
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Sides
-import DifferentialGeometry.Topology.FundamentalGroup.OpenCoverKernel
+module
+
+public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decomposition
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Sides
+public import DifferentialGeometry.Topology.FundamentalGroup.OpenCoverKernel
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.TotallySplit
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -183,10 +190,10 @@ end OpenCover
 
 section Collar
 
-private theorem zero_mem_signedCollarSource (t : Torus) : (t, (0 : ℝ)) ∈ signedCollarSource :=
+theorem zero_mem_signedCollarSource (t : Torus) : (t, (0 : ℝ)) ∈ signedCollarSource :=
   ⟨by norm_num, by norm_num⟩
 
-private theorem mul_mem_signedCollarSource (τ : unitInterval) {p : Torus × ℝ}
+theorem mul_mem_signedCollarSource (τ : unitInterval) {p : Torus × ℝ}
     (hp : p ∈ signedCollarSource) : (p.1, (τ : ℝ) * p.2) ∈ signedCollarSource := by
   obtain ⟨h1, h2⟩ := hp
   have h0 := τ.2.1

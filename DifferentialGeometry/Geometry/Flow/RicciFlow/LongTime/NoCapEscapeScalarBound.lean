@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kcore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeck
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kcore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeck
+
+@[expose] public section
 
 set_option autoImplicit false
 

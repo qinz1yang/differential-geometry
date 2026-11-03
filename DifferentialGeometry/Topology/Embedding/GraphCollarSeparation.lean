@@ -1,7 +1,11 @@
-import Mathlib.Order.Interval.Set.OrdConnected
-import DifferentialGeometry.Topology.Connected.TerminalCollarStrip
-import DifferentialGeometry.Topology.Embedding.GraphCollarCover
-import DifferentialGeometry.Topology.Embedding.ProductChartInwardSegment
+module
+
+public import Mathlib.Order.Interval.Set.OrdConnected
+public import DifferentialGeometry.Topology.Connected.TerminalCollarStrip
+public import DifferentialGeometry.Topology.Embedding.GraphCollarCover
+public import DifferentialGeometry.Topology.Embedding.ProductChartInwardSegment
+
+@[expose] public section
 
 noncomputable section
 open Set Topology

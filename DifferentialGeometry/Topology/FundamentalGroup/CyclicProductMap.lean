@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Algebra.Group.Equiv.TypeTags
-import DifferentialGeometry.Topology.FundamentalGroup.Nullhomotopy
-import DifferentialGeometry.Topology.FundamentalGroup.Product
+module
+
+public import Mathlib.Algebra.Group.Equiv.TypeTags
+public import DifferentialGeometry.Topology.FundamentalGroup.Nullhomotopy
+public import DifferentialGeometry.Topology.FundamentalGroup.Product
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

@@ -1,9 +1,12 @@
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.Geometry.Manifold.MFDeriv.Tangent
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ManifoldOrbit.Existence
-import DifferentialGeometry.Geometry.Bundle.TangentSpace
-import Mathlib.Analysis.ODE.ExistUnique
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.Geometry.Manifold.MFDeriv.Tangent
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ManifoldOrbit.Existence
+public import Mathlib.Analysis.ODE.ExistUnique
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

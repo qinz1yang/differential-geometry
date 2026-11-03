@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WeightedDisplacement
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WeightedDisplacement
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

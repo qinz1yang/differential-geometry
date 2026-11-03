@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.MildSolutionExistence
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.BoundedC0Semigroup
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.MildSolutionExistence
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.BoundedC0Semigroup
+
+@[expose] public section
 
 noncomputable section
 

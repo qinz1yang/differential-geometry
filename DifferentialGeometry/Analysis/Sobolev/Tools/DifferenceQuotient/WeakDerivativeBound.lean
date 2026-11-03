@@ -1,5 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.WeakDerivative
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.WeakDerivative
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.Topology.UniformSpace.Uniformizable
+
+@[expose] public section
 
 noncomputable section
 

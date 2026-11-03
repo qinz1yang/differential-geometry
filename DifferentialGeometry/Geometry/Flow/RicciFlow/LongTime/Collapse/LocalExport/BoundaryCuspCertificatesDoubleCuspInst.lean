@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspProductBranchInst
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCertificatesIdx
-import DifferentialGeometry.Geometry.Collapse.BoundaryRankTwoChartFamilyConstructionIndexed
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCertificatesDoubleCuspInst
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCuspCertificatesIdx
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoCollarAndLocalChartFamilySuccessor
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspProductBranchInst
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCuspCertificatesIdx
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryZeroModelRankTwoCollarAndLocalChartFamilySuccessor
+public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollarsReordered
+
+@[expose] public section
 
 set_option autoImplicit false
 

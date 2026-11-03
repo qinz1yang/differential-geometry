@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeSurjectivity
-import DifferentialGeometry.Topology.Homology.SimplexBoundarySphereGenerator
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeSurjectivity
+
+@[expose] public section
 
 noncomputable section
 

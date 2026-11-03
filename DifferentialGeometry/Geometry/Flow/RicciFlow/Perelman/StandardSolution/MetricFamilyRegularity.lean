@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolution
-import DifferentialGeometry.Geometry.Metric.Family.Cartesian
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSolution
+public import DifferentialGeometry.Geometry.Metric.Family.Cartesian
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

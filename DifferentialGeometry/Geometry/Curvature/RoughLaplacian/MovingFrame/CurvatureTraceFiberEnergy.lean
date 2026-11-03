@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.Proportional
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.CurvatureTraceSmoothness
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Bound
-import DifferentialGeometry.Analysis.InnerProductSpace.TensorFrameEnergy
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.Proportional
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.MovingFrame.CurvatureTraceSmoothness
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Bound
+public import DifferentialGeometry.Analysis.InnerProductSpace.TensorFrameEnergy
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (coframeS
@@ -46,7 +50,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance CurvatureTraceFiberEnergy.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] in

@@ -1,5 +1,9 @@
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fintype.Basic
+module
+
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Fintype.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

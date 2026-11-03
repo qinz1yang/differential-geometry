@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Lp.Operator
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.SolutionFieldLink
-import DifferentialGeometry.Analysis.Parabolic.Semilinear
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.SolutionFieldLink
+public import DifferentialGeometry.Analysis.Parabolic.Semilinear
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev Nonautonomous.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -28,7 +31,7 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Sobolev.Hs
 
-variable {g : SmoothRiemannianMetric (I_half n) M}
+variable {g : SmoothRiemannianMetric (Nonautonomous.I_half n) M}
 variable {a T : ℝ}
 
 def nonautonomousMap (a : ℝ) {T : ℝ} (hT : 0 < T)

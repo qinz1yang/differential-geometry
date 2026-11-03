@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.CompactSupportContinuity
-import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
-import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.CompactSupportContinuity
+public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.TimeDependent
+public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
+public import DifferentialGeometry.Geometry.Operator.Gradient.NormSquaredTime
+
+@[expose] public section
 
 noncomputable section
 

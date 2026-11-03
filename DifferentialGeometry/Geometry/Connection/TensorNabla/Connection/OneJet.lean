@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Bundle.Section
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Regularity.Derivation
-import DifferentialGeometry.Geometry.Connection.NormalSection
+module
+
+public import DifferentialGeometry.Geometry.Connection.NormalSection
+public import DifferentialGeometry.Analysis.Multilinear.Composition
+
+@[expose] public section
 
 namespace DifferentialGeometry
 namespace TensorLieDeriv

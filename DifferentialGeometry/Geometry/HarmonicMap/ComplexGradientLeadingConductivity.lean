@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Coefficients
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Coefficients
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 

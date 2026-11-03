@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersAdapted
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointLinks
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersAdapted
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointLinks
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,14 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientedQuotient
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryPresentation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgerySeamOrientation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryShrink
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMerge
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryPortOrientation
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientedQuotient
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryShrink
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMerge
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryPortOrientation
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,23 +23,23 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private def plugSwapUnit : GL (Fin 2) ℤ :=
+def plugSwapUnit : GL (Fin 2) ℤ :=
   ⟨!![0, 1; 1, 0], !![0, 1; 1, 0], by
     ext i j
     fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two], by
     ext i j
     fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]⟩
 
-private def plugMatching : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus :=
+def plugMatching : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus :=
   linearTorusDiffeomorph plugSwapUnit
 
 private theorem plugMatching_apply (t : Torus) : plugMatching t = (t.2, t.1) := by
   change linearTorusMap !![0, 1; 1, 0] t = _
   simp [linearTorusMap]
 
-private abbrev plugCone : ConeFilling := Merge.sectionFilling 0
+abbrev plugCone : ConeFilling := Merge.sectionFilling 0
 
-private def plugRightMatched :
+def plugRightMatched :
     PartialDiffeomorph halfCollarModel (𝓡∂ 3)
       (Torus × EuclideanHalfSpace 1) ConeFilling.FilledCut.{u} ∞ :=
   let d := plugMatching.prodCongr
@@ -84,7 +88,7 @@ private theorem collarReversing_of_base {C : CompactCarrier.{u}}
 private def plugSolidOrientation : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3 :=
   solidAtlas.orientation planeCircleOrientation
 
-private def plugCutCarrier (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3) :
+def plugCutCarrier (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3) :
     CompactCarrier.{u} :=
   { kind := .withBoundary
     Carrier := ConeFilling.FilledCut.{u}
@@ -92,7 +96,7 @@ private def plugCutCarrier (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3) 
     smooth := inferInstance
     orientation := ManifoldOrientation.sum (productCarrier 3 (Or.inr rfl)).orientation O }
 
-private abbrev plugComponents (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3) :
+abbrev plugComponents (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3) :
     (plugCutCarrier O).Components where
   count := 2
   count_pos := plugCone.filledComponents.{u}.count_pos
@@ -103,7 +107,7 @@ private abbrev plugComponents (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 
   covers := plugCone.filledComponents.{u}.covers
   interior_connected := plugCone.filledComponents.{u}.interior_connected
 
-private def plugExternal (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3) :
+def plugExternal (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3) :
     BoundaryTori (plugCutCarrier O) 2 where
   collar := plugCone.cutExternal.collar
   source_eq := plugCone.cutExternal.source_eq
@@ -138,12 +142,12 @@ private theorem exists_plugCutOrientation :
       Orientation.map (Fin 3) L.symm (-o) = -a := Orientation.map_neg L.symm o
       _ = b := (congrArg Neg.neg h).trans (neg_neg b)
 
-private def plugGluing : BoundaryGluing ConeFilling.FilledCut.{u} (Fin 1) :=
+def plugGluing : BoundaryGluing ConeFilling.FilledCut.{u} (Fin 1) :=
   { plugCone.gluing with
     attaching := Function.const (Fin 1) (plugCone.leftParam.symm.trans
       (plugMatching.toHomeomorph.trans ConeFilling.rightParam)) }
 
-private def plugPairing (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3)
+def plugPairing (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3)
     (hO : ReversesBoundaryOrientation (plugCutCarrier O) plugCone.leftCollar
       plugRightMatched) : TorusPairing (plugCutCarrier O) where
   count := 1
@@ -162,9 +166,9 @@ private def plugPairing (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3)
   right_source j := ConeFilling.rightCollar_source
   left_zero j t := rfl
   right_zero j t := rfl
-  reversing j := hO
+  reversing j := by exact hO
 
-private theorem plugBoundary (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3)
+theorem plugBoundary (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3)
     (hO : ReversesBoundaryOrientation (plugCutCarrier O) plugCone.leftCollar
       plugRightMatched) :
     (plugCutCarrier O).model.boundary (plugCutCarrier O).Carrier =
@@ -177,26 +181,26 @@ private theorem plugBoundary_disjoint (O : ManifoldOrientation (𝓡∂ 3) solid
     Disjoint (⋃ j, (plugPairing O hO).gluing.block j) plugCone.cutExternal.image :=
   plugCone.filledPresentation.external_disjoint
 
-private theorem plugLeft_owned (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3)
+theorem plugLeft_owned (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3)
     (hO : ReversesBoundaryOrientation (plugCutCarrier O) plugCone.leftCollar
       plugRightMatched) (j : Fin 1) :
     (plugPairing O hO).gluing.left j ⊆
       (plugCone.filledComponents.{u}.piece 1 : Set ConeFilling.FilledCut) :=
   plugCone.filledPresentation.left_owned j
 
-private theorem plugRight_owned (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3)
+theorem plugRight_owned (O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3)
     (hO : ReversesBoundaryOrientation (plugCutCarrier O) plugCone.leftCollar
       plugRightMatched) (j : Fin 1) :
     (plugPairing O hO).gluing.right j ⊆
       (plugCone.filledComponents.{u}.piece 0 : Set ConeFilling.FilledCut) :=
   plugCone.filledPresentation.right_owned j
 
-private theorem plugExternal_owned (j : Fin 2) :
+theorem plugExternal_owned (j : Fin 2) :
     range (plugCone.cutExternal.torusMap j) ⊆
       (plugCone.filledComponents.{u}.piece 0 : Set ConeFilling.FilledCut) :=
   plugCone.filledPresentation.external_owned j
 
-private abbrev plugShrunkPairing (OC : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3)
+abbrev plugShrunkPairing (OC : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3)
     (hOC : ReversesBoundaryOrientation (plugCutCarrier OC) plugCone.leftCollar
       plugRightMatched) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) :=
   (plugPairing OC hOC).shrink hδ hδ1
@@ -238,7 +242,7 @@ variable [A : ChartedSpace CarrierModel.withBoundary.Space ((plugShrunkPairing O
       (((plugCutCarrier OC)).orientation.orientation x) = O.orientation (((plugShrunkPairing OC
         hOC hδ hδ1)).quotientMap x))
 
-private def plugTorus : TorusPresentation (((plugShrunkPairing OC hOC hδ hδ1)).surgeryCarrier (k
+def plugTorus : TorusPresentation (((plugShrunkPairing OC hOC hδ hδ1)).surgeryCarrier (k
   := .withBoundary) O) :=
   ((plugShrunkPairing OC hOC hδ hδ1)).surgeryPresentation (k := .withBoundary) (plugComponents OC)
     ((plugExternal OC).shrink hδ hδ1) hs hex ((plugPairing OC hOC).surgeryShrink_boundary
@@ -249,18 +253,18 @@ private def plugTorus : TorusPresentation (((plugShrunkPairing OC hOC hδ hδ1))
     (TorusPairing.surgeryShrink_external_owned (plugExternal OC) hδ hδ1 (plugComponents OC)
       (Function.const (Fin 2) 0) plugExternal_owned)
 
-private def plugHostPortFun (j : Fin 3) : ((plugTorus OC hOC hδ hδ1 hs hex hpatch O ho)).OwnedSide
+def plugHostPortFun (j : Fin 3) : ((plugTorus OC hOC hδ hδ1 hs hex hpatch O ho)).OwnedSide
   ⟨0, by change 0 < 2; decide⟩ :=
   ![⟨.inr (.inr (0 : Fin 2)), rfl⟩, ⟨.inr (.inl (0 : Fin 1)), rfl⟩,
     ⟨.inr (.inr (1 : Fin 2)), rfl⟩] j
 
-private def plugHostPortInv : ((plugTorus OC hOC hδ hδ1 hs hex hpatch O ho)).OwnedSide ⟨0, by
+def plugHostPortInv : ((plugTorus OC hOC hδ hδ1 hs hex hpatch O ho)).OwnedSide ⟨0, by
   change 0 < 2; decide⟩ → Fin 3
   | ⟨.inl _, _⟩ => 1
   | ⟨.inr (.inl _), _⟩ => 1
   | ⟨.inr (.inr e), _⟩ => ConeFilling.externalPort e
 
-private def plugHostPort : Fin 3 ≃ ((plugTorus OC hOC hδ hδ1 hs hex hpatch O ho)).OwnedSide ⟨0, by
+def plugHostPort : Fin 3 ≃ ((plugTorus OC hOC hδ hδ1 hs hex hpatch O ho)).OwnedSide ⟨0, by
   change 0 < 2; decide⟩ where
   toFun := plugHostPortFun OC hOC hδ hδ1 hs hex hpatch O ho
   invFun := plugHostPortInv OC hOC hδ hδ1 hs hex hpatch O ho
@@ -275,7 +279,7 @@ private def plugHostPort : Fin 3 ≃ ((plugTorus OC hOC hδ hδ1 hs hex hpatch O
       rfl
     · rcases ConeFilling.fin_two_cases e with rfl | rfl <;> rfl
 
-private def plugSolidPort : Fin 1 ≃ ((plugTorus OC hOC hδ hδ1 hs hex hpatch O ho)).OwnedSide ⟨1,
+def plugSolidPort : Fin 1 ≃ ((plugTorus OC hOC hδ hδ1 hs hex hpatch O ho)).OwnedSide ⟨1,
   by change 1 < 2; decide⟩ where
   toFun j := ⟨.inl (0 : Fin 1), rfl⟩
   invFun s := 0
@@ -290,7 +294,7 @@ private def plugSolidPort : Fin 1 ≃ ((plugTorus OC hOC hδ hδ1 hs hex hpatch 
     · change (0 : Fin 2) = 1 at h
       exact absurd h (by decide)
 
-private def plugHost : ProductFibredPiece (plugTorus OC hOC hδ hδ1 hs hex hpatch O ho) ⟨0, by
+def plugHost : ProductFibredPiece (plugTorus OC hOC hδ hδ1 hs hex hpatch O ho) ⟨0, by
   change 0 < 2; decide⟩ 3 where
   base := pantsPlanarBase.shrink hδ hδ1
   port := plugHostPort OC hOC hδ hδ1 hs hex hpatch O ho
@@ -300,7 +304,7 @@ private def plugHost : ProductFibredPiece (plugTorus OC hOC hδ hδ1 hs hex hpat
     rw [TorusPresentation.pieceCollar_apply _ _ _ hp]
     rcases ConeFilling.fin_three_cases j with rfl | rfl | rfl <;> rfl
 
-private def plugSolid : ProductFibredPiece (plugTorus OC hOC hδ hδ1 hs hex hpatch O ho) ⟨1, by
+def plugSolid : ProductFibredPiece (plugTorus OC hOC hδ hδ1 hs hex hpatch O ho) ⟨1, by
   change 1 < 2; decide⟩ 1 where
   base := (discPlanarBase 1).shrink hδ hδ1
   port := plugSolidPort OC hOC hδ hδ1 hs hex hpatch O ho
@@ -310,7 +314,7 @@ private def plugSolid : ProductFibredPiece (plugTorus OC hOC hδ hδ1 hs hex hpa
     rw [TorusPresentation.pieceCollar_apply _ _ _ hp, Subsingleton.elim j 0]
     rfl
 
-private def plugElementary : ElementaryPresentation (((plugShrunkPairing OC hOC hδ
+def plugElementary : ElementaryPresentation (((plugShrunkPairing OC hOC hδ
   hδ1)).surgeryCarrier (k := .withBoundary) O) :=
   { toTorus := (plugTorus OC hOC hδ hδ1 hs hex hpatch O ho)
     kind := ![3, 1]

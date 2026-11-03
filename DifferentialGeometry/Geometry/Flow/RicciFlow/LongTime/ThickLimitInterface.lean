@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureScale
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
-import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,13 +1,17 @@
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Analysis.Calculus.Deriv.Pi
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Topology.TietzeExtension
-import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Def
-import DifferentialGeometry.Topology.Morse.Handle.Partners.GeneralPosition
+module
+
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Topology.TietzeExtension
+public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Def
+public import DifferentialGeometry.Topology.Morse.Handle.Partners.GeneralPosition
+
+@[expose] public section
 
 set_option autoImplicit false
 set_option linter.unusedSectionVars false

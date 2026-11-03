@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderBranch
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderScalarNormalization
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCylinderBranch
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderScalarNormalization
+
+@[expose] public section
 
 noncomputable section
 
@@ -33,10 +35,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval}
 
-private local instance coverScalarTopology : TopologicalSpace F.M := F.topology
-private local instance coverScalarCharted : ChartedSpace H F.M := F.charted
-private local instance coverScalarSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance coverScalarC1 : IsManifold I 1 F.M :=
+local instance coverScalarTopology : TopologicalSpace F.M := F.topology
+local instance coverScalarCharted : ChartedSpace H F.M := F.charted
+local instance CylinderCoverScalarNormalization.coverScalarSmooth : IsManifold I ∞ F.M := F.smooth
+local instance coverScalarC1 : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance coverScalarT2 : T2Space F.M := F.t2
 private local instance coverScalarSigmaCompact : SigmaCompactSpace F.M := F.sigmaCompact

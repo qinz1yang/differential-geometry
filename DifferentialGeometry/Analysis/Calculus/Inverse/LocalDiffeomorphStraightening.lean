@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactFlowGerm
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.IdentityTangentGerm
-import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactFlowGerm
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.IdentityTangentGerm
+public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology Metric

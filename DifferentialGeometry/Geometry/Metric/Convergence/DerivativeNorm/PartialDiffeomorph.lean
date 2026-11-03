@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Restriction
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Locality
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Invariance
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Locality
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Invariance
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

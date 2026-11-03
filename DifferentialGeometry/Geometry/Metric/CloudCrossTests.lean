@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.CloudCrossData
+module
+
+public import DifferentialGeometry.Geometry.Metric.CloudCrossData
+
+@[expose] public section
 
 set_option autoImplicit false
 

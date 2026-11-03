@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Bockstein
-import DifferentialGeometry.Topology.Homology.Punctures.PuncturedAcyclic
+module
+
+public import DifferentialGeometry.Topology.Homology.Bockstein
+public import DifferentialGeometry.Topology.Homology.Punctures.PuncturedAcyclic
+
+@[expose] public section
 
 open CategoryTheory Limits
 open scoped ContinuousMap

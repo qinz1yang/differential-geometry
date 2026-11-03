@@ -1,8 +1,12 @@
-import Mathlib.Topology.Covering.AddCircle
-import Mathlib.Topology.Homotopy.Contractible
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
-import DifferentialGeometry.Topology.Covering.CircleLift
+module
+
+public import Mathlib.Topology.Covering.AddCircle
+public import Mathlib.Topology.Homotopy.Contractible
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
+public import DifferentialGeometry.Topology.Covering.CircleLift
+
+@[expose] public section
 
 open Set Topology
 

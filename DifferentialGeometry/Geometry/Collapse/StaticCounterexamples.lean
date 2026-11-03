@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegister
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegister
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
+
+@[expose] public section
 
 set_option autoImplicit false
 

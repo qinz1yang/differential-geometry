@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightDifferential
-import DifferentialGeometry.Geometry.Connection.Hessian.SmoothApproximation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightDifferential
+public import DifferentialGeometry.Geometry.Connection.Hessian.SmoothApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

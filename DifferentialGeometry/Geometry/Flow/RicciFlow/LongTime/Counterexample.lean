@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionCenterFamily
-import DifferentialGeometry.Analysis.Calculus.DiagonalSelection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularCrossingScalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalWitnessStability
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.Sequences.UniformEventually
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionCenterFamily
+public import DifferentialGeometry.Analysis.Calculus.DiagonalSelection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularCrossingScalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalWitnessStability
+
+@[expose] public section
 
 set_option autoImplicit false
 

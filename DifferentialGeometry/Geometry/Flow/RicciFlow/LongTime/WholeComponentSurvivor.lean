@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorDiffeomorphism
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Connected
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorDiffeomorphism
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Connected
+
+@[expose] public section
 
 set_option autoImplicit false
 

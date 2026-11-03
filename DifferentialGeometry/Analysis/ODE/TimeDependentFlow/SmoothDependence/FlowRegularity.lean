@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Global.InteriorInterval
+module
+
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Global.InteriorInterval
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import DifferentialGeometry.Geometry.Metric.RadialField
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import DifferentialGeometry.Geometry.Metric.RadialField
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,7 +27,7 @@ theorem norm_radialTranslation (s : ℝ) {x : E} (hx : max 0 (-s) < ‖x‖) :
   rw [radialTranslation, norm_smul, Real.norm_eq_abs, abs_of_pos (div_pos hrs hr)]
   exact div_mul_cancel₀ _ hr.ne'
 
-private theorem radial_translation_mem_target (s : ℝ) {x : E}
+theorem radial_translation_mem_target (s : ℝ) {x : E}
     (hx : max 0 (-s) < ‖x‖) : max 0 s < ‖radialTranslation s x‖ := by
   rw [norm_radialTranslation s hx]
   rw [max_lt_iff]

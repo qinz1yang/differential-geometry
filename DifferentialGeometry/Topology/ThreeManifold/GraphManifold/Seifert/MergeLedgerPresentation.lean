@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationLedger
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationLedger
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeSeifertNormalizationStage
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
+
 noncomputable section
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
@@ -83,7 +87,8 @@ def collarLedger (k : Fin D.T.pairing.count) :
   scale := A.delta
   scale_pos := A.delta_pos
   scale_le_one := A.delta_le_one
-  tracked p _hp := Eq.refl (D.T.seam k (A.psi (.inl k) p.1, A.delta * p.2))
+  tracked p _hp := by
+    rfl
 
 def frozenDiffeomorph (i : Fin D.T.components.count) :
     (componentCarrier D.T.cutCarrier D.T.components i).Carrier
@@ -127,13 +132,14 @@ def assembleWithGerms
   delta_le_one := hdelta1
   piece i := (D.T.reparam psi).shrinkPiece i.val (D.base i)
     ((port i).trans (D.T.reparamOwnedSide psi i.val)) (theta i) hdelta hdelta1
-      fun j p hp hlt => Subtype.ext
-        ((TorusPresentation.pieceCollar_apply _ _ _ hp).trans
-          ((congrArg (fun c => c p)
-            (TorusPresentation.reparam_sideCollar D.T psi (port i j).val)).trans
-              ((TorusPresentation.pieceCollar_apply D.T i.val (port i j)
-                (p := (psi (port i j).val p.1, p.2)) hp).symm.trans
-                  (congrArg Subtype.val (hcollar i j p hp hlt)))))
+      fun j p hp hlt => by
+        exact Subtype.ext
+          ((TorusPresentation.pieceCollar_apply _ _ _ hp).trans
+            ((congrArg (fun c => c p)
+              (TorusPresentation.reparam_sideCollar D.T psi (port i j).val)).trans
+                ((TorusPresentation.pieceCollar_apply D.T i.val (port i j)
+                  (p := (psi (port i j).val p.1, p.2)) hp).symm.trans
+                    (congrArg Subtype.val (hcollar i j p hp hlt)))))
 
 theorem exists_mixedProduct : Nonempty (MixedProduct D) := by
   classical

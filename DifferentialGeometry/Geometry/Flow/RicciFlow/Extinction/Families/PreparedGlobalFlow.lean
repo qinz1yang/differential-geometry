@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductFamilyContinuation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampGlobalExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.PreparedRampFlow
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ProductFamilyContinuation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampGlobalExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.PreparedRampFlow
+
+@[expose] public section
 
 noncomputable section
 

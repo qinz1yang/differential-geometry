@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralZeroFamily
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusEmptyFamilies
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralZeroFamily
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusEmptyFamilies
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -358,7 +360,9 @@ def dihedralTinyZeroBall (hδ : 0 < δ) (hδ1 : δ < 1) (hεr : 0 ≤ εr) (he :
     have hx := dihedralTiny_dist_lt_radius hT x c
     have hr := dihedralTiny_radius_pos hT
     nlinarith [hρ'.1]
-  modelChart_target := fun _ _ => rfl
+  modelChart_target := fun _ _ => by
+    change (Diffeomorph.refl 𝓘(ℝ, E3) dihedralZeroSource ∞).toHomeomorph.toEquiv.toPartialEquiv.target = univ
+    exact Equiv.toPartialEquiv_target _
 
 def dihedralTinyZeroFamily (hβ : ∀ j, 1 ≤ j → j ≤ 3 → β j ≤ 1 / 4) (hδ : 0 < δ)
     (hδ1 : δ < 1) (hεr : 0 ≤ εr) (he : 0 < e) (hT : 1000 ≤ T) (hδT : 1 ≤ δ * T)

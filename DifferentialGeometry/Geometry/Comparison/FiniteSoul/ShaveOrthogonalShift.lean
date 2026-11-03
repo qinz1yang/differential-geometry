@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveFootPoint
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftNormalLipschitz
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveFootPoint
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftNormalLipschitz
+
+@[expose] public section
 
 set_option autoImplicit false
 

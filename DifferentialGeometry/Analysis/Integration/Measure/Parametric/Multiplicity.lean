@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.LocallyInjective
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.LocallyInjective
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
+
+@[expose] public section
 
 noncomputable section
 
@@ -64,7 +68,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite �
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance Multiplicity.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem lintegral_encard_fiber_eq_lintegral_paramDensity

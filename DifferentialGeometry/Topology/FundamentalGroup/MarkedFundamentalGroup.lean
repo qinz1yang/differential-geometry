@@ -1,5 +1,9 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
-import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps
+public import DifferentialGeometry.Topology.FundamentalGroup.BasepointChange
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 open DifferentialGeometry.Topology CategoryTheory

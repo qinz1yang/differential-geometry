@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderScalarNormalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedScalarConvergence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckDetection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalNormalizedCylinder
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderScalarNormalization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedScalarConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckDetection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckScaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalNormalizedCylinder
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -26,14 +29,14 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
   (G : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance terminalNeckSourceTopology : TopologicalSpace F.M := F.topology
-private local instance terminalNeckSourceCharted : ChartedSpace H F.M := F.charted
-private local instance terminalNeckSourceSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance terminalNeckSourceT2 : T2Space F.M := F.t2
-private local instance terminalNeckSourceSigma : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance terminalNeckLimitTopology : TopologicalSpace G.M := G.topology
-private local instance terminalNeckLimitCharted : ChartedSpace H G.M := G.charted
-private local instance terminalNeckLimitSmooth : IsManifold I ∞ G.M := G.smooth
+local instance terminalNeckSourceTopology : TopologicalSpace F.M := F.topology
+local instance terminalNeckSourceCharted : ChartedSpace H F.M := F.charted
+local instance terminalNeckSourceSmooth : IsManifold I ∞ F.M := F.smooth
+local instance terminalNeckSourceT2 : T2Space F.M := F.t2
+local instance terminalNeckSourceSigma : SigmaCompactSpace F.M := F.sigmaCompact
+local instance terminalNeckLimitTopology : TopologicalSpace G.M := G.topology
+local instance terminalNeckLimitCharted : ChartedSpace H G.M := G.charted
+local instance terminalNeckLimitSmooth : IsManifold I ∞ G.M := G.smooth
 private local instance terminalNeckLimitT2 : T2Space G.M := G.t2
 private local instance terminalNeckLimitSigma : SigmaCompactSpace G.M := G.sigmaCompact
 

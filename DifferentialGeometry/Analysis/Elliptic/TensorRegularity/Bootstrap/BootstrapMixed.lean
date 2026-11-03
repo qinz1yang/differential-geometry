@@ -1,9 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.WeakSolutionHeadline
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Iteration
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolev
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevAlgebra
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.WeakSolutionHeadline
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Iteration
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolev
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevAlgebra
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

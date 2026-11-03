@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
-import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Defs
-import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.LocalTrivialization
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import DifferentialGeometry.Geometry.Bundle.Hom.Regularity
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Defs
+public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame.LocalTrivialization
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,7 +26,7 @@ variable [IsContMDiffRiemannianBundle I n F V]
 variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℝ G] [FiniteDimensional ℝ G]
 
 omit [ContMDiffVectorBundle n F V I] in
-private theorem contMDiffOn_conj_coframe {U : Set M} {q : ∀ x, V x ≃ₗᵢ[ℝ] G}
+theorem contMDiffOn_conj_coframe {U : Set M} {q : ∀ x, V x ≃ₗᵢ[ℝ] G}
     (hq : ∀ w : G, ContMDiffOn I (I.prod 𝓘(ℝ, F)) n
       (fun x => TotalSpace.mk' F x ((q x).symm w)) U) (A : G →L[ℝ] G) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
@@ -44,7 +48,7 @@ private theorem contMDiffOn_conj_coframe {U : Set M} {q : ∀ x, V x ≃ₗᵢ[�
   exact ContMDiffOn.clm_bundle_of_map
     (φ := fun x => (q x).symm.conjStarAlgEquiv A) hmap
 
-private theorem map_selfAdjoint_conj
+theorem map_selfAdjoint_conj
     {P Q : Type*} [NormedAddCommGroup P] [InnerProductSpace ℝ P] [CompleteSpace P]
     [NormedAddCommGroup Q] [InnerProductSpace ℝ Q] [CompleteSpace Q]
     (e : P ≃ₗᵢ[ℝ] Q) :

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.ContDiff.PartialDerivative
-import DifferentialGeometry.Analysis.ODE.Flow.Defs
-import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.FrechetDerivative
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Normed.Operator.Bilinear
+module
+
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.PartialDerivative
+public import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.FrechetDerivative
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+
+@[expose] public section
 
 noncomputable section
 

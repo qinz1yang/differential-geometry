@@ -1,6 +1,10 @@
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.Topology.Order.LeftRight
+module
+
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.Topology.Order.LeftRight
+
+@[expose] public section
 
 set_option autoImplicit false
 

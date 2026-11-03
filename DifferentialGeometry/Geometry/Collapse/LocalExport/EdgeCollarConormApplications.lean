@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
+
+@[expose] public section
 
 set_option autoImplicit false
 

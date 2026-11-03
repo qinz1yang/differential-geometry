@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCircleChart
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereEdge
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRimCharts
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCircleChart
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereEdge
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRimCharts
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +22,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 theorem cycleRimChart_false_false_apply (p : Circle × (ℝ × ℝ)) :
     cycleRimChart false false p = cycleBallAmbient false ((1 + (1 / 16 : ℝ) * p.2.2) •
       ((Handle.stereoChart northPole).symm ((1 + (1 / 16 : ℝ) * p.2.1) • planeOfCircle p.1) :
-        E3)) :=
+        E3)) := by
   rfl
 
 theorem cycleRimChart_false_false_eq_handle (θ : Circle) (x : ℝ) :

@@ -1,7 +1,11 @@
-import Mathlib.Topology.Order.LiminfLimsup
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition.OpenBall
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
-import DifferentialGeometry.External.DeGiorgi.MoserIteration.CutoffPrep.Basics
+module
+
+public import Mathlib.Topology.Order.LiminfLimsup
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition.OpenBall
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
+public import DifferentialGeometry.External.DeGiorgi.MoserIteration.CutoffPrep.Basics
+
+@[expose] public section
 
 noncomputable section
 open Set Filter MeasureTheory

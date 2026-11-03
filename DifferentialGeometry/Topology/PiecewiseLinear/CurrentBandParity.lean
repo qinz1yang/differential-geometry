@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CurrentBandAlternation
-import DifferentialGeometry.Topology.PiecewiseLinear.OrderedBandSideParity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurrentBandAlternation
+public import DifferentialGeometry.Topology.PiecewiseLinear.OrderedBandSideParity
+
+@[expose] public section
 
 open Set
 

@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.Homology.HurewiczThree
-import DifferentialGeometry.Topology.Homology.HurewiczTwo
-import DifferentialGeometry.Topology.Homology.Hurewicz
+module
+
+public import DifferentialGeometry.Topology.Homology.Hurewicz
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
-import DifferentialGeometry.Analysis.InnerProductSpace.IsometryStability
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
+
+@[expose] public section
 
 set_option autoImplicit false
 

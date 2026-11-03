@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
-import DifferentialGeometry.Geometry.Metric.WeakLength
-import DifferentialGeometry.Topology.Manifold.LocalCompactness
+module
+
+public import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
+public import DifferentialGeometry.Geometry.Metric.WeakLength
+public import DifferentialGeometry.Topology.Manifold.LocalCompactness
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,27 @@
-import DifferentialGeometry.Geometry.Exponential.Cartan.Norm
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
-import DifferentialGeometry.Geometry.Exponential.Inverse.Radius
-import DifferentialGeometry.Geometry.Metric.Polarization
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Cartan.Norm
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
+public import DifferentialGeometry.Geometry.Exponential.Inverse.Radius
+public import DifferentialGeometry.Geometry.Metric.Polarization
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -229,7 +249,7 @@ theorem cartanMap_inner
     (mfderiv I I' (cartanMap B p g' hEnorm' p' i) x)
     (cartanMap_sq g hEnorm g' hEnorm' B p p' i hi hR hR' hx) Y Z
 
-private noncomputable def pdTrans
+noncomputable def pdTrans
     {H₀ H₁ H₂ : Type*}
     [TopologicalSpace H₀] [TopologicalSpace H₁] [TopologicalSpace H₂]
     {I₀ : ModelWithCorners ℝ E H₀}
@@ -343,7 +363,8 @@ theorem cartanPartialDiffeomorph_coe
     {p' : M'} (B' : DiagonalInverseBranch (I := I') g' hEnorm' p')
     (i : E ≃L[ℝ] E) :
     (cartanPartialDiffeomorph B B' i : M → M') =
-      cartanMap B p g' hEnorm' p' i :=
+      cartanMap B p g' hEnorm' p' i := by
+  funext x
   rfl
 
 omit [CompleteSpace E] [T2Space (TangentBundle I M)]

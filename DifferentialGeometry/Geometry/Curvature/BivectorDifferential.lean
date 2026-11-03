@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Module.Normalize
-import DifferentialGeometry.Geometry.Curvature.ConformalOperator
-import DifferentialGeometry.Geometry.Operator.GradientPerturbation
-import DifferentialGeometry.Geometry.Operator.JetComparison
+module
+
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import DifferentialGeometry.Geometry.Curvature.ConformalOperator
+public import DifferentialGeometry.Geometry.Operator.GradientPerturbation
+public import DifferentialGeometry.Geometry.Operator.JetComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,19 +15,19 @@ open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Analysis.Laplac
 open DifferentialGeometry.Geometry.Operator
 open scoped Manifold ContDiff InnerProductSpace BigOperators
 namespace DifferentialGeometry.Geometry.Curvature
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev BivectorDifferential.E3 := EuclideanSpace ℝ (Fin 3)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
 def bivectorDifferentialAt (F : M → ℝ) (x : M)
-    (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) : E3 :=
+    (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) : BivectorDifferential.E3 :=
   WithLp.toLp 2 ![mvfderiv I F x (B 2), -mvfderiv I F x (B 1), mvfderiv I F x (B 0)]
 
 omit [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M] in
 theorem inner_bivectorDifferentialAt (F : M → ℝ) (x : M)
-    (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (c : E3) :
+    (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (c : BivectorDifferential.E3) :
     ⟪bivectorDifferentialAt F x B, c⟫_ℝ = mvfderiv I F x (bivectorNormalAt x B c) := by
   simp only [bivectorDifferentialAt, EuclideanSpace.inner_eq_star_dotProduct, dotProduct,
     Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
@@ -41,7 +45,7 @@ theorem norm_sq_bivectorDifferentialAt (g : SmoothRiemannianMetric I M) (F : M �
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons, neg_sq]
   ring
 
-private theorem normalize_quadratic_bound (q : E3) (hq : q ≠ 0) (c : E3) :
+private theorem normalize_quadratic_bound (q : BivectorDifferential.E3) (hq : q ≠ 0) (c : BivectorDifferential.E3) :
     |⟪q, c⟫_ℝ ^ 2 - ⟪NormedSpace.normalize q, c⟫_ℝ ^ 2| ≤
       |‖q‖ ^ 2 - 1| * ‖c‖ ^ 2 := by
   have hv := NormedSpace.norm_normalize hq
@@ -63,7 +67,7 @@ theorem normalize_bivectorDifferentialAt_spec
     (hunit : g.inner x (gradFun g F x) (gradFun g F x) = 1)
     (ε : ℝ) (hε : ε ≤ 1 / 2) (hmetric : metricDerivNorm 0 h g g x ≤ ε) :
     ‖NormedSpace.normalize (bivectorDifferentialAt F x B)‖ = 1 ∧
-      ∀ c : E3, |(mvfderiv I F x (bivectorNormalAt x B c)) ^ 2 -
+      ∀ c : BivectorDifferential.E3, |(mvfderiv I F x (bivectorNormalAt x B c)) ^ 2 -
         ⟪NormedSpace.normalize (bivectorDifferentialAt F x B), c⟫_ℝ ^ 2| ≤
           2 * ε * ‖c‖ ^ 2 := by
   let q := bivectorDifferentialAt F x B
@@ -97,7 +101,7 @@ theorem exists_unit_bivectorDifferential_approx_of_metricDerivNorm
     (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (hB : OrthonormalBasisAt h x B)
     (hunit : g.inner x (gradFun g F x) (gradFun g F x) = 1)
     (ε : ℝ) (hε : ε ≤ 1 / 2) (hmetric : metricDerivNorm 0 h g g x ≤ ε) :
-    ∃ v : E3, ‖v‖ = 1 ∧ ∀ c : E3,
+    ∃ v : BivectorDifferential.E3, ‖v‖ = 1 ∧ ∀ c : BivectorDifferential.E3,
       |(mvfderiv I F x (bivectorNormalAt x B c)) ^ 2 - ⟪v, c⟫_ℝ ^ 2| ≤ 2 * ε * ‖c‖ ^ 2 :=
   ⟨NormedSpace.normalize (bivectorDifferentialAt F x B),
     normalize_bivectorDifferentialAt_spec g h F x B hB hunit ε hε hmetric⟩

@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ConvexStraightening
-import DifferentialGeometry.Topology.PiecewiseLinear.FreeDiskCell
-import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskGluing
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexStraightening
+public import DifferentialGeometry.Topology.PiecewiseLinear.FreeDiskCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskGluing
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

@@ -2,8 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Analysis.Matrix.BoundedTorsion
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Action
+module
+
+public import DifferentialGeometry.Analysis.Matrix.BoundedTorsion
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Action
+
+@[expose] public section
 
 noncomputable section
 

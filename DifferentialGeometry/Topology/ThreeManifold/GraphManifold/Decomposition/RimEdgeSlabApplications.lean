@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Ehresmann.SideBoundaryIntervalPreserving
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimAxialCoordinateApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimEdgeSlab
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryIntervalPreserving
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimAxialCoordinateApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimEdgeSlab
+
+@[expose] public section
 
 set_option autoImplicit false
 

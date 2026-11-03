@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.FieldDecomposition
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.FirstOrder
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.FieldDecomposition
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.FirstOrder
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (tensor0S_uncurry_cons_eval_orthonormal)
@@ -27,7 +31,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance CurvatureTraceSmoothness.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 noncomputable def genuineCurvTraceFixedFrameCurvatureOnly
     (g : SmoothRiemannianMetric I M) (s : ℕ)
@@ -255,7 +259,7 @@ theorem genuineThirdCurvFieldFib_eq_pureR_add_covDeriv
     rw [add_apply]
   rw [hsplit_val, Tensor0SSpace.toModel_add, add_apply, smul_add]
 
-private def genuinePureRDirLMSummand
+def genuinePureRDirLMSummand
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M)
     (i : Fin (Module.finrank ℝ E)) :
     TangentSpace I x →ₗ[ℝ] TensorRSSpace 0 s I x where
@@ -448,7 +452,7 @@ private lemma genuineCurvPureRFibFixedFrame_smoothOrthoFrame
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem genuineCurvPureRFibFixedFrame_contMDiff
+theorem genuineCurvPureRFibFixedFrame_contMDiff
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
     {B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b}
     (hB : ∀ i, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (B i))) :
@@ -632,7 +636,7 @@ private lemma genuineCurvPureRFib_eq_fixedFrame_smoothOrthoFrame_on_neighborhood
     (fun i j => smoothOrthoFrame_orthonormal (I := I) g x₀ hy i j)
 
 omit [CompactSpace M] [I.Boundaryless] in
-private theorem genuineCurvPureRFib_contMDiff
+theorem genuineCurvPureRFib_contMDiff
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel 0 (s + 1) ℝ E)) ∞
       (fun y : M => TotalSpace.mk' (TensorRSModel 0 (s + 1) ℝ E)
@@ -653,7 +657,7 @@ private theorem genuineCurvPureRFib_contMDiff
     (E := fun z : M => TensorRSSpace 0 (s + 1) I z) y)
     (genuineCurvPureRFib_eq_fixedFrame_smoothOrthoFrame_on_neighborhood (I := I) (M := M) g s S x₀ hy)
 
-private noncomputable def genuineCurvPureRSection
+noncomputable def genuineCurvPureRSection
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
     SmoothCcTensor g 0 (s + 1) where
   toSection :=

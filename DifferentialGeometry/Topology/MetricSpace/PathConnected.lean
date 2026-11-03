@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Topology.Connected.PathConnected
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Connected.PathConnected
+
+@[expose] public section
 
 set_option autoImplicit false
 

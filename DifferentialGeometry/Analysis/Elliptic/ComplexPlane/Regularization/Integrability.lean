@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Limit
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Limit
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,9 +1,44 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Sobolev.Bounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Sobolev.EnergyBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.PartialLpLimitBounds
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.CompactResolventSobolevBounds
-import DifferentialGeometry.Analysis.Estimates.AdditiveRecurrence
-import DifferentialGeometry.Analysis.Estimates.WeightedSums
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Differentiated.Sobolev.Bounds
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.RightHandSide.Chart.Sobolev.EnergyBound
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.EnergyBound.CompactResolventSobolevBounds
+public import DifferentialGeometry.Analysis.Estimates.AdditiveRecurrence
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.IsBotOne
+import all Mathlib.Algebra.Order.Monoid.Canonical.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Nat
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Completion
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.Fintype.Prod
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Data.Nat.SuccPred
+import all Mathlib.Order.Nat
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Estimates (sum_le_of_le_ofReal_mul)
@@ -601,111 +636,11 @@ theorem diffRHSAggregate_le_energy_perK
                 (tensorResolventL2_isCompactOperator (I := I) (M := M)
                   g r s) i‖ := by
   classical
-  set e_max : ℕ := (Finset.range (m + 2)).sup (fun j =>
-      max (max (max (max (max (max (max (max
-        (eigenvectorExponent (K + j)) (highResolventExponent (K + j))) (highResolventExponent (K + j + 1)))
-        (lowResolventExponent (K + j))) (partialExponent (K + j))) (componentExponent (K + j))) (crossRightExponent (K + j)))
-        (cutoffExponent (K + j))) (eIter (K + j))) with he_max_def
-  have hEig_le : ∀ j ≤ m + 1, eigenvectorExponent (K + j) ≤ e_max := by
-    intro j hj
-    have hj_mem : j ∈ Finset.range (m + 2) := Finset.mem_range.mpr (by omega)
-    refine le_trans ?_ (Finset.le_sup (f := fun j' =>
-      max (max (max (max (max (max (max (max
-        (eigenvectorExponent (K + j')) (highResolventExponent (K + j'))) (highResolventExponent (K + j' + 1)))
-        (lowResolventExponent (K + j'))) (partialExponent (K + j'))) (componentExponent (K + j'))) (crossRightExponent (K + j')))
-        (cutoffExponent (K + j'))) (eIter (K + j'))) hj_mem)
-    refine le_trans ?_ (le_max_left _ _)
-    refine le_trans ?_ (le_max_left _ _); refine le_trans ?_ (le_max_left _ _)
-    refine le_trans ?_ (le_max_left _ _); refine le_trans ?_ (le_max_left _ _)
-    refine le_trans ?_ (le_max_left _ _); refine le_trans ?_ (le_max_left _ _)
-    exact le_max_left _ _
-  have hResH_le : ∀ j ≤ m + 1, highResolventExponent (K + j) ≤ e_max := by
-    intro j hj
-    have hj_mem : j ∈ Finset.range (m + 2) := Finset.mem_range.mpr (by omega)
-    refine le_trans ?_ (Finset.le_sup (f := fun j' =>
-      max (max (max (max (max (max (max (max
-        (eigenvectorExponent (K + j')) (highResolventExponent (K + j'))) (highResolventExponent (K + j' + 1)))
-        (lowResolventExponent (K + j'))) (partialExponent (K + j'))) (componentExponent (K + j'))) (crossRightExponent (K + j')))
-        (cutoffExponent (K + j'))) (eIter (K + j'))) hj_mem)
-    refine le_trans ?_ (le_max_left _ _)
-    refine le_trans ?_ (le_max_left _ _); refine le_trans ?_ (le_max_left _ _)
-    refine le_trans ?_ (le_max_left _ _); refine le_trans ?_ (le_max_left _ _)
-    refine le_trans ?_ (le_max_left _ _); refine le_trans ?_ (le_max_left _ _)
-    exact le_max_right _ _
-  have hResH1_le : ∀ j ≤ m + 1, highResolventExponent (K + j + 1) ≤ e_max := by
-    intro j hj
-    have hj_mem : j ∈ Finset.range (m + 2) := Finset.mem_range.mpr (by omega)
-    refine le_trans ?_ (Finset.le_sup (f := fun j' =>
-      max (max (max (max (max (max (max (max
-        (eigenvectorExponent (K + j')) (highResolventExponent (K + j'))) (highResolventExponent (K + j' + 1)))
-        (lowResolventExponent (K + j'))) (partialExponent (K + j'))) (componentExponent (K + j'))) (crossRightExponent (K + j')))
-        (cutoffExponent (K + j'))) (eIter (K + j'))) hj_mem)
-    refine le_trans ?_ (le_max_left _ _)
-    refine le_trans ?_ (le_max_left _ _); refine le_trans ?_ (le_max_left _ _)
-    refine le_trans ?_ (le_max_left _ _); refine le_trans ?_ (le_max_left _ _)
-    refine le_trans ?_ (le_max_left _ _); exact le_max_right _ _
-  have hResL_le : ∀ j ≤ m + 1, lowResolventExponent (K + j) ≤ e_max := by
-    intro j hj
-    have hj_mem : j ∈ Finset.range (m + 2) := Finset.mem_range.mpr (by omega)
-    refine le_trans ?_ (Finset.le_sup (f := fun j' =>
-      max (max (max (max (max (max (max (max
-        (eigenvectorExponent (K + j')) (highResolventExponent (K + j'))) (highResolventExponent (K + j' + 1)))
-        (lowResolventExponent (K + j'))) (partialExponent (K + j'))) (componentExponent (K + j'))) (crossRightExponent (K + j')))
-        (cutoffExponent (K + j'))) (eIter (K + j'))) hj_mem)
-    refine le_trans ?_ (le_max_left _ _)
-    refine le_trans ?_ (le_max_left _ _); refine le_trans ?_ (le_max_left _ _)
-    refine le_trans ?_ (le_max_left _ _); refine le_trans ?_ (le_max_left _ _)
-    exact le_max_right _ _
-  have hPar_le : ∀ j ≤ m + 1, partialExponent (K + j) ≤ e_max := by
-    intro j hj
-    have hj_mem : j ∈ Finset.range (m + 2) := Finset.mem_range.mpr (by omega)
-    refine le_trans ?_ (Finset.le_sup (f := fun j' =>
-      max (max (max (max (max (max (max (max
-        (eigenvectorExponent (K + j')) (highResolventExponent (K + j'))) (highResolventExponent (K + j' + 1)))
-        (lowResolventExponent (K + j'))) (partialExponent (K + j'))) (componentExponent (K + j'))) (crossRightExponent (K + j')))
-        (cutoffExponent (K + j'))) (eIter (K + j'))) hj_mem)
-    refine le_trans ?_ (le_max_left _ _)
-    refine le_trans ?_ (le_max_left _ _); refine le_trans ?_ (le_max_left _ _)
-    refine le_trans ?_ (le_max_left _ _); exact le_max_right _ _
-  have hCom_le : ∀ j ≤ m + 1, componentExponent (K + j) ≤ e_max := by
-    intro j hj
-    have hj_mem : j ∈ Finset.range (m + 2) := Finset.mem_range.mpr (by omega)
-    refine le_trans ?_ (Finset.le_sup (f := fun j' =>
-      max (max (max (max (max (max (max (max
-        (eigenvectorExponent (K + j')) (highResolventExponent (K + j'))) (highResolventExponent (K + j' + 1)))
-        (lowResolventExponent (K + j'))) (partialExponent (K + j'))) (componentExponent (K + j'))) (crossRightExponent (K + j')))
-        (cutoffExponent (K + j'))) (eIter (K + j'))) hj_mem)
-    refine le_trans ?_ (le_max_left _ _)
-    refine le_trans ?_ (le_max_left _ _); refine le_trans ?_ (le_max_left _ _)
-    exact le_max_right _ _
-  have hCcR_le : ∀ j ≤ m + 1, crossRightExponent (K + j) ≤ e_max := by
-    intro j hj
-    have hj_mem : j ∈ Finset.range (m + 2) := Finset.mem_range.mpr (by omega)
-    refine le_trans ?_ (Finset.le_sup (f := fun j' =>
-      max (max (max (max (max (max (max (max
-        (eigenvectorExponent (K + j')) (highResolventExponent (K + j'))) (highResolventExponent (K + j' + 1)))
-        (lowResolventExponent (K + j'))) (partialExponent (K + j'))) (componentExponent (K + j'))) (crossRightExponent (K + j')))
-        (cutoffExponent (K + j'))) (eIter (K + j'))) hj_mem)
-    refine le_trans ?_ (le_max_left _ _)
-    refine le_trans ?_ (le_max_left _ _); exact le_max_right _ _
-  have hCcut_le : ∀ j ≤ m + 1, cutoffExponent (K + j) ≤ e_max := by
-    intro j hj
-    have hj_mem : j ∈ Finset.range (m + 2) := Finset.mem_range.mpr (by omega)
-    refine le_trans ?_ (Finset.le_sup (f := fun j' =>
-      max (max (max (max (max (max (max (max
-        (eigenvectorExponent (K + j')) (highResolventExponent (K + j'))) (highResolventExponent (K + j' + 1)))
-        (lowResolventExponent (K + j'))) (partialExponent (K + j'))) (componentExponent (K + j'))) (crossRightExponent (K + j')))
-        (cutoffExponent (K + j'))) (eIter (K + j'))) hj_mem)
-    refine le_trans ?_ (le_max_left _ _); exact le_max_right _ _
+  set e_max : ℕ := (Finset.range (m + 2)).sup (fun j => eIter (K + j))
   have hIter_le : ∀ j ≤ m + 1, eIter (K + j) ≤ e_max := by
     intro j hj
-    have hj_mem : j ∈ Finset.range (m + 2) := Finset.mem_range.mpr (by omega)
-    refine le_trans ?_ (Finset.le_sup (f := fun j' =>
-      max (max (max (max (max (max (max (max
-        (eigenvectorExponent (K + j')) (highResolventExponent (K + j'))) (highResolventExponent (K + j' + 1)))
-        (lowResolventExponent (K + j'))) (partialExponent (K + j'))) (componentExponent (K + j'))) (crossRightExponent (K + j')))
-        (cutoffExponent (K + j'))) (eIter (K + j'))) hj_mem)
-    exact le_max_right _ _
+    exact Finset.le_sup (f := fun j' => eIter (K + j'))
+      (Finset.mem_range.mpr (by omega))
   obtain ⟨Cbase_m, eBase_m, hCbase_m_nn, hCbase_m_bd⟩ :=
     rhsZeroAggregate_le_energy_perK (I := I) (M := M)
       g r s α P₀ (K + m)
@@ -953,34 +888,8 @@ theorem diffRHSAggregate_le_energy_perK
   have h_at_m := h_bare m (le_refl _) l
   have h_K_eq : K + (m - m) = K := by simp
   rw [h_K_eq] at h_at_m
-  let d : ℕ → ℝ := fun n => if n = 0 then Cbase_m else Chead_max
-  let Ctotal : ℝ := ∑ j ∈ Finset.range (m + 1), d j
-  have hzero : (fun n : ℕ => Cbase_m + (n : ℝ) * Chead_max) 0 ≤ d 0 := by
-    simp [d]
-  have hsucc : ∀ k : ℕ,
-      (fun n : ℕ => Cbase_m + (n : ℝ) * Chead_max) (k + 1) ≤
-        (fun n : ℕ => Cbase_m + (n : ℝ) * Chead_max) k + d (k + 1) := by
-    intro k
-    simp [d]
-    linarith
-  have hcoeff : Cbase_m + (m : ℝ) * Chead_max ≤ Ctotal := by
-    have h := DifferentialGeometry.Analysis.Estimates.le_sum_range_of_succ_le_add
-      (e := fun n : ℕ => Cbase_m + (n : ℝ) * Chead_max) (d := d) hzero hsucc m
-    simpa [Ctotal] using h
-  have hCtotal_nn' : 0 ≤ Ctotal := by
-    refine Finset.sum_nonneg (fun j _ => ?_)
-    by_cases hj : j = 0
-    · simp [d, hj, hCbase_m_nn]
-    · simp [d, hj, hChead_max_nn]
-  have hsum_eq : Ctotal = Cbase_m + (m : ℝ) * Chead_max := by
-    refine le_antisymm ?_ hcoeff
-    dsimp [Ctotal, d]
-    rw [Finset.sum_range_succ']
-    simp [Finset.sum_const, nsmul_eq_mul]
-    linarith
-  have hCtotal_nn : 0 ≤ Cbase_m + (m : ℝ) * Chead_max := by
-    rw [← hsum_eq]
-    exact hCtotal_nn'
+  have hCtotal_nn : 0 ≤ Cbase_m + (m : ℝ) * Chead_max :=
+    add_nonneg hCbase_m_nn (mul_nonneg (Nat.cast_nonneg m) hChead_max_nn)
   have h_rw_back :
       ENNReal.ofReal (Cbase_m + (m : ℝ) * Chead_max) * Rhs_effective
         = ENNReal.ofReal ((Cbase_m + (m : ℝ) * Chead_max) *

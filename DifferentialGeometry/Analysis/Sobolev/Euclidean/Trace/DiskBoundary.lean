@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryConvergence
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.Coordinates
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.BoundaryConvergence
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.Coordinates
+
+@[expose] public section
 
 noncomputable section
 

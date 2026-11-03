@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 set_option autoImplicit false
 

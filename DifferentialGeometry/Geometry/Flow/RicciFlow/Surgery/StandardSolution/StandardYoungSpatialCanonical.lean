@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardInitialSpatialCanonical
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSpatialCanonical
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardYoungSpatialCanonical
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardSolution.StandardInitialSpatialCanonical
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSpatialCanonical
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardYoungSpatialCanonical
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardSolution.StandardInitialSpatialCanonical
+
+@[expose] public section
 
 set_option autoImplicit false
 

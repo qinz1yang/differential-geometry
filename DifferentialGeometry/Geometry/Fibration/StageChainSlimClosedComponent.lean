@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimBaseDomain
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimBaseDomain
+
+@[expose] public section
 
 set_option autoImplicit false
 

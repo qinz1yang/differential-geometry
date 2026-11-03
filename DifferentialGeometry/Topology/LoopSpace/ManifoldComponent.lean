@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.ChartedSpace
-import Mathlib.Analysis.LocallyConvex.WithSeminorms
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+module
+
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

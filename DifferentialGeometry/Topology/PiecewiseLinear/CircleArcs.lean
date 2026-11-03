@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
-import DifferentialGeometry.Topology.PiecewiseLinear.BallGluingTwo
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallGluingTwo
+
+@[expose] public section
 
 open Set
 

@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEZeroFacesStandard
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroFacesStandard
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

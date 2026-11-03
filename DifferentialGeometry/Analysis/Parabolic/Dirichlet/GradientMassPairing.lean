@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartMassPairing
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartMassPairing
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationLocal
+
+@[expose] public section
 
 noncomputable section
 
@@ -26,7 +30,7 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance GradientMassPairing.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem integral_mass_inner_eq_integral_spacetime_weak_partial

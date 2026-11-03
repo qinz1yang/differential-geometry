@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Spectral.HamiltonTraceContractions
-import DifferentialGeometry.Analysis.Spectral.BlockAlgebra
+module
+
+public import DifferentialGeometry.Analysis.Spectral.HamiltonTraceContractions
+public import DifferentialGeometry.Analysis.Spectral.BlockAlgebra
+
+@[expose] public section
 
 set_option autoImplicit false
 

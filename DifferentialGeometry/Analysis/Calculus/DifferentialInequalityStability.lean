@@ -1,12 +1,16 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Order.Real
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Tactic
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Order.Real
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Tactic
+
+@[expose] public section
 
 noncomputable section
 

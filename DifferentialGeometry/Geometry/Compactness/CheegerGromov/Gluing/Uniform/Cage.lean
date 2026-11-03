@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Source
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Source
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

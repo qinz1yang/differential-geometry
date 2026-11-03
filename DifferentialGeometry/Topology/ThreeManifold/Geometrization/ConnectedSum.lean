@@ -1,6 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeSummand
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphereExample
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Transport
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeSummand
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphereExample
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Transport
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
+
+@[expose] public section
 
 set_option autoImplicit false
 

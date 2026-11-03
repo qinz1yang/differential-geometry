@@ -3,15 +3,18 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Covering.PLBoundary
-import DifferentialGeometry.Topology.Covering.PLMapLift
-import DifferentialGeometry.Topology.Covering.PLTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.DualCells
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialImageIn
+module
+
+public import DifferentialGeometry.Topology.Covering.PLBoundary
+public import DifferentialGeometry.Topology.Covering.PLMapLift
+public import DifferentialGeometry.Topology.Covering.PLTriangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialImageIn
+
+@[expose] public section
 
 open Set Topology
 
-private noncomputable local instance euclideanDecidableEq (N : ℕ) :
+noncomputable local instance PLBoundaryLift.euclideanDecidableEq (N : ℕ) :
     DecidableEq (EuclideanSpace ℝ (Fin N)) := Classical.decEq _
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear

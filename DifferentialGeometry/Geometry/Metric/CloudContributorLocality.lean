@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.CloudPrunedPlanes
-import DifferentialGeometry.Geometry.Metric.LargeCloudAffineMarkerLocality
-import DifferentialGeometry.Geometry.Metric.RetainedMarkerLocality
+module
+
+public import DifferentialGeometry.Geometry.Metric.CloudPrunedPlanes
+public import DifferentialGeometry.Geometry.Metric.LargeCloudAffineMarkerLocality
+public import DifferentialGeometry.Geometry.Metric.RetainedMarkerLocality
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

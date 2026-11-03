@@ -1,9 +1,12 @@
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
-import Mathlib.Topology.Instances.Real.Lemmas
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricChain
-import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricWeights
-import DifferentialGeometry.Analysis.Convex.CentroidMesh
+module
+
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordinates.BarycentricChain
+public import DifferentialGeometry.Analysis.Convex.CentroidMesh
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

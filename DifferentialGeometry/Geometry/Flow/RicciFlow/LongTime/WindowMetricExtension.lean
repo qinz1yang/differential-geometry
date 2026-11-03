@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorRegion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AmbientIsotopyExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageStatic
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExteriorRegion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AmbientIsotopyExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostStageStatic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

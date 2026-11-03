@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
-import DifferentialGeometry.Topology.MetricSpace.SegmentNeighborhood
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
+public import DifferentialGeometry.Topology.MetricSpace.SegmentNeighborhood
+
+@[expose] public section
 
 set_option autoImplicit false
 

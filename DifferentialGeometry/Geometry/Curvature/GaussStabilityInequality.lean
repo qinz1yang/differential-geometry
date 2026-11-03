@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskFullJacobiPotential
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.MorreyStabilityInequality
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskFullJacobiPotential
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.MorreyStabilityInequality
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -18,7 +22,7 @@ private local instance (N : TopologicalSpace.Opens ℂ) : MeasurableSpace N := b
 private local instance (N : TopologicalSpace.Opens ℂ) : BorelSpace N := ⟨rfl⟩
 private local instance (N : TopologicalSpace.Opens ℂ) : LocallyCompactSpace N :=
   N.isOpen.locallyCompactSpace
-private local instance (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N := by infer_instance
+local instance GaussStabilityInequality.instSigmaCompactSpaceSubtypeComplexMemOpens_differentialGeometry (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N := by infer_instance
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]

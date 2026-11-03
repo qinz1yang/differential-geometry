@@ -1,6 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormRP3Pieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSplitSphereApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSplitVertex
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormRP3Pieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSplitSphereApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSplitVertex
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalCutoffEstimate
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

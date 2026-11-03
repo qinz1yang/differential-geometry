@@ -1,6 +1,10 @@
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.Diffeomorph.Translation
-import DifferentialGeometry.Topology.Embedding.CylinderCap
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.Diffeomorph.Translation
+public import DifferentialGeometry.Topology.Embedding.CylinderCap
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold

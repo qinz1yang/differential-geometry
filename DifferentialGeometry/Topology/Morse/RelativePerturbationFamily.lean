@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Morse.RelativePerturbation
+module
+
+public import DifferentialGeometry.Topology.Morse.RelativePerturbation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

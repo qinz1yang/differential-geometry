@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainSlimBaseDomain
-import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
+public import DifferentialGeometry.Geometry.Fibration.StageChainSlimZeroFaces
+
+@[expose] public section
 
 set_option autoImplicit false
 

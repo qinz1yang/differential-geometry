@@ -1,10 +1,14 @@
-import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartMassPairing
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceIdentification
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
-import DifferentialGeometry.Analysis.Parabolic.WeakEquationTensor
-import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartMassPairing
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceIdentification
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakChartCutoff
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeWeakDual
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquationTensor
+public import DifferentialGeometry.Analysis.Sobolev.WeakDerivativeWeight
+
+@[expose] public section
 
 noncomputable section
 
@@ -31,7 +35,7 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance WeakDensityTimeDerivative.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 omit [NeZero n] in
@@ -365,7 +369,7 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
+local instance instMeasurableSpaceWeakDensityTimeDerivative : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem exists_timeH1_cutoff_mass_of_joint_weak_partials

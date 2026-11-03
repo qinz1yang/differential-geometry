@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.LocalIsometry
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LocalVolumeOrder
+module
+
+public import DifferentialGeometry.Geometry.Measure.LocalIsometry
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.LocalVolumeOrder
+public import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,7 +25,7 @@ variable {E E' H H' M N : Type*}
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : MeasurableSpace N := borel N
+local instance VolumeComparison.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace N := borel N
 private local instance : BorelSpace N := ⟨rfl⟩
 
 theorem riemannianVolumeMeasure_image_le_of_metric_upper

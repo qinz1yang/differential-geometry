@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushComposition
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingTrace
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialTrace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushComposition
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingTrace
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialTrace
+
+@[expose] public section
 
 open Set
 

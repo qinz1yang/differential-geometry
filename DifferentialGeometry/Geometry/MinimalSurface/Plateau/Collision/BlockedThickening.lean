@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Collision.PreparedSheetComplexOutput
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
-import DifferentialGeometry.Topology.GraphSlab
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Collision.PreparedSheetComplexOutput
+public import DifferentialGeometry.Topology.GraphSlab
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

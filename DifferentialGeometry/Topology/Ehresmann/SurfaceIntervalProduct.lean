@@ -1,9 +1,12 @@
-import Mathlib.Geometry.Manifold.Instances.Icc
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import DifferentialGeometry.Topology.Ehresmann.OpenIntervalTransport
-import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlas
-import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomain
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Icc
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlas
+public import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomain
+
+@[expose] public section
 
 set_option autoImplicit false
 

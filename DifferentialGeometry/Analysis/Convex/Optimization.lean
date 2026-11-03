@@ -1,15 +1,19 @@
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.Analysis.Analytic.IteratedFDeriv
-import Mathlib.Analysis.Normed.Module.Alternating.Curry
-import Mathlib.Analysis.Normed.Operator.Banach
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.GroupTheory.Perm.Subgroup
-import Mathlib.LinearAlgebra.Alternating.DomCoprod
-import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
-import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
-import Mathlib.Order.Hom.PowersetCard
-import Mathlib.Tactic
+module
+
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.Analysis.Analytic.IteratedFDeriv
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Analysis.Normed.Operator.Banach
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.Order.Hom.PowersetCard
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

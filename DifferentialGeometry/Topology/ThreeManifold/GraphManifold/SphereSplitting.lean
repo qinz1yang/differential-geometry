@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Presentation
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Existence
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Existence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

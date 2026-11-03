@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.HomBundle.General
-import DifferentialGeometry.Geometry.Connection.Trivial
-import DifferentialGeometry.Geometry.Metric.BundleMusical
+module
+
+public import DifferentialGeometry.Geometry.Connection.HomBundle.General
+public import DifferentialGeometry.Geometry.Connection.Trivial
+public import DifferentialGeometry.Geometry.Metric.BundleMusical
+
+@[expose] public section
 
 noncomputable section
 

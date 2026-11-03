@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.SliceParallelTransport
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
+module
+
+public import DifferentialGeometry.Geometry.Comparison.SliceParallelTransport
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -265,7 +269,7 @@ theorem card_eq_finrank_normalSpace (hfam : IsSliceDefiningFamilyOn (I := I) g C
 
 end IsSliceDefiningFamilyOn
 
-private def matrixContinuousMap (m : ℕ) :
+def matrixContinuousMap (m : ℕ) :
     (Fin m → Fin m → ℝ) →ₗ[ℝ] ((Fin m → ℝ) →L[ℝ] (Fin m → ℝ)) where
   toFun A := (Matrix.toLin' A).toContinuousLinearMap
   map_add' A B := by

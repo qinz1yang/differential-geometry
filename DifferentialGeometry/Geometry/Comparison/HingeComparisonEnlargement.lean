@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.CradleEnlargementThreeFifths
-import DifferentialGeometry.Geometry.Comparison.HingeOfGerms
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CradleEnlargementThreeFifths
+public import DifferentialGeometry.Geometry.Comparison.HingeOfGerms
+
+@[expose] public section
 
 set_option autoImplicit false
 

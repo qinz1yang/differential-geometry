@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
-import DifferentialGeometry.Geometry.Metric.Duality
+module
+
+public import DifferentialGeometry.Geometry.Operator.Laplacian.MaximumPrinciple
+
+@[expose] public section
 
 noncomputable section
 

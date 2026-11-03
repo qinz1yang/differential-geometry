@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.DensityInverse
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Evolution
-import DifferentialGeometry.Analysis.Parabolic.ConjugateHeat.HamiltonJacobi
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.DensityInverse
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Evolution
+public import DifferentialGeometry.Analysis.Parabolic.ConjugateHeat.HamiltonJacobi
+
+@[expose] public section
 
 set_option autoImplicit false
 

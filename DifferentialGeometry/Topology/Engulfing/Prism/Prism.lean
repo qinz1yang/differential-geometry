@@ -1,8 +1,12 @@
-import Mathlib.Topology.Maps.Proper.Basic
-import Mathlib.Analysis.Convex.Segment
-import DifferentialGeometry.Topology.Engulfing.Prism.Stretch
-import DifferentialGeometry.Topology.Homeomorph.ExtensionByIdentity
-import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.Insertion
+module
+
+public import Mathlib.Topology.Maps.Proper.Basic
+public import Mathlib.Analysis.Convex.Segment
+public import DifferentialGeometry.Topology.Engulfing.Prism.Stretch
+public import DifferentialGeometry.Topology.Homeomorph.ExtensionByIdentity
+public import DifferentialGeometry.Topology.Order.SemicontinuousInsertion.Insertion
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

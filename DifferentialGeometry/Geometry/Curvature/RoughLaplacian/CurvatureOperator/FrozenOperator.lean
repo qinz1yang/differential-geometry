@@ -1,8 +1,10 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.ContractionLeibnizGrid
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.Proportional
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Identities.TensorThirdOrder
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.SlotCurry.Bound
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FiberNorm.FrameSum
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Metric.ContractionLeibnizGrid
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.Proportional
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.FiberNorm.FrameSum
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (coframeS
@@ -54,15 +56,15 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance FrozenOperator.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private local instance tensorRSRiemannianNormedAddCommGroup
+local instance FrozenOperator.tensorRSRiemannianNormedAddCommGroup
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M => TensorRSSpace r s I b)] (b : M) :
     NormedAddCommGroup (TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-private def pureRFrozenDirLMSummand
+def pureRFrozenDirLMSummand
     (g : SmoothRiemannianMetric I M) (m : ℕ)
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
     (W : Π b : M, TensorRSSpace 0 (m + 1) I b) (x : M)
@@ -77,7 +79,7 @@ private def pureRFrozenDirLMSummand
     rw [map_smul (riemannOp (tensorCov (I := I) g 0 m) x (B i x)) c v]
     rfl
 
-private noncomputable def pureRFrozenDirCLMSummand
+noncomputable def pureRFrozenDirCLMSummand
     (g : SmoothRiemannianMetric I M) (m : ℕ)
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
     (W : Π b : M, TensorRSSpace 0 (m + 1) I b) (x : M)
@@ -208,7 +210,7 @@ theorem pureRFrozenEndoFib_contMDiff
   exact covGradBundleSmoothEquiv_toDiffeomorph_apply (I := I) (M := M) 0 m x
     (pureRFrozenDirCLM (I := I) (M := M) g m B (fun y : M => W.toSection y) x)
 
-private noncomputable def pureRFrozenEndoSucc
+noncomputable def pureRFrozenEndoSucc
     (g : SmoothRiemannianMetric I M) (m : ℕ)
     (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
     (hB : ∀ i, ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% (B i)))

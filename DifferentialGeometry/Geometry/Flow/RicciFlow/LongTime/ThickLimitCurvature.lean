@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Seed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitVolumeLimit
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Metric.Convergence.EinsteinLimit
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Seed
+public import DifferentialGeometry.Geometry.Metric.Convergence.EinsteinLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitVolumeAlgebra
+
+@[expose] public section
 
 set_option autoImplicit false
 

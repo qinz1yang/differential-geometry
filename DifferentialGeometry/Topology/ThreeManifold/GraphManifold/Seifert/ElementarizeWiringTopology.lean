@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinateFlow
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OldPortCollar
-import DifferentialGeometry.Topology.Connected.Sublevel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.MaximumPrinciple
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.EmbeddedPieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.OldPortCollar
+public import DifferentialGeometry.Topology.Connected.Sublevel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.MaximumPrinciple
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

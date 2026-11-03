@@ -1,5 +1,9 @@
-import Mathlib.Analysis.ODE.Gronwall
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.UniformExistence
+module
+
+public import Mathlib.Analysis.ODE.Gronwall
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.UniformExistence
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.ODE
 

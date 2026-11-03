@@ -1,5 +1,13 @@
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.TailSummability
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Regularity.Chart
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.TailSummability
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Regularity.Chart
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

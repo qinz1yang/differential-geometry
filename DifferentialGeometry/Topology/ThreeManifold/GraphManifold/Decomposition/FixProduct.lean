@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspCollars
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProductCertificate
-import DifferentialGeometry.Geometry.Collapse.BoundaryProductPresentation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspCollars
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProductCertificate
+
+@[expose] public section
 
 set_option autoImplicit false
 

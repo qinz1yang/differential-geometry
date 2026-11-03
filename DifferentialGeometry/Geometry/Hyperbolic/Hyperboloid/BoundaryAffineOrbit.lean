@@ -1,10 +1,14 @@
-import Mathlib.Topology.Algebra.ConstMulAction
-import Mathlib.Algebra.Group.End
-import Mathlib.Tactic.Module
-import DifferentialGeometry.Geometry.Affine.HomothetyLimits
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryConjugation
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryRegularity
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryZoomLimit
+module
+
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import Mathlib.Algebra.Group.End
+public import Mathlib.Tactic.Module
+public import DifferentialGeometry.Geometry.Affine.HomothetyLimits
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryConjugation
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryRegularity
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryZoomLimit
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutAlongToriCarrier
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutAlongToriCarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.ProperSpace
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductCollapse
-import DifferentialGeometry.Geometry.Metric.L2Product
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductCollapse
+public import DifferentialGeometry.Geometry.Metric.L2Product
+
+@[expose] public section
 
 open Set Filter Metric
 open scoped Topology

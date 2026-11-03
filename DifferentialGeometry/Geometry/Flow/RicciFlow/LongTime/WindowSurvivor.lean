@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorDomain
-import DifferentialGeometry.Analysis.Calculus.DyadicWindow
+module
+
+public import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorDomain
+public import DifferentialGeometry.Analysis.Calculus.DyadicWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

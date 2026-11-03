@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.CapNormalization
-import DifferentialGeometry.Topology.ThreeManifold.UncappingReparametrization
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CapNormalization
+public import DifferentialGeometry.Topology.ThreeManifold.UncappingReparametrization
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,7 +19,7 @@ local notation "Annulus" => S2 × Icc (1 / 4 : ℝ) 1
 local notation "CI" => ModelWithCorners.prod (𝓡 2) (𝓡∂ 1)
 local notation "Cylinder" => S2 × unitInterval
 
-private local instance capClosedCellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) := Handle.closedCellChartedSpaceSucc 2
+local instance NormalizedUncapping.capClosedCellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) := Handle.closedCellChartedSpaceSucc 2
 private local instance capClosedCellSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) := Handle.closedCellIsManifold 2
 
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}

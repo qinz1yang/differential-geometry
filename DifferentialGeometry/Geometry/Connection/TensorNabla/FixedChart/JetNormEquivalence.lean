@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.DerivativeFormula
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.DerivativeFormula
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.LipschitzFamily
-import DifferentialGeometry.Topology.Diffeomorph.Perturbation
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Embedding.Extension
+module
+
+public import DifferentialGeometry.Analysis.Calculus.LipschitzFamily
+public import DifferentialGeometry.Topology.Diffeomorph.Perturbation
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Embedding.Extension
+
+@[expose] public section
 
 open scoped Manifold Topology NNReal
 

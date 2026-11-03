@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.MetricConnectionDifference
-import DifferentialGeometry.Geometry.Curvature.DifferenceFields
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.MetricConnectionDifference
+public import DifferentialGeometry.Geometry.Curvature.DifferenceFields
+
+@[expose] public section
 
 set_option autoImplicit false
 

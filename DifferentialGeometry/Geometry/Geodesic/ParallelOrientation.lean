@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.VectorBundle.Orientation.FrameTransport
-import DifferentialGeometry.Geometry.Comparison.Variation.EndpointInterpolation
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.Orientation.FrameTransport
+public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointInterpolation
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set

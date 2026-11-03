@@ -1,6 +1,9 @@
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib
-import DifferentialGeometry.Analysis.Integration.CompactExhaustionCutoff
+module
+
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import DifferentialGeometry.Analysis.Integration.CompactExhaustionCutoff
+
+@[expose] public section
 
 set_option autoImplicit false
 

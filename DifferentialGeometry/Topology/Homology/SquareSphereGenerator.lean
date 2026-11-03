@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.Homology.CubeSphereLocalHomology
-import DifferentialGeometry.Topology.Homology.LiftedSquareBoundaryDegree
-import DifferentialGeometry.Topology.Homology.TriangleLocalDegree
+module
+
+public import DifferentialGeometry.Topology.Homology.CubeSphereLocalHomology
+public import DifferentialGeometry.Topology.Homology.LiftedSquareBoundaryDegree
+public import DifferentialGeometry.Topology.Homology.TriangleLocalDegree
+import all DifferentialGeometry.Topology.Homology.TetrahedronBoundary
+
+@[expose] public section
 
 noncomputable section
 
@@ -11,10 +16,10 @@ universe u
 
 namespace DifferentialGeometry.Topology
 
-private def squareTriangleCenter : liftedSquare.{u} :=
+def squareTriangleCenter : liftedSquare.{u} :=
   ULift.up ![⟨2 / 3, by norm_num⟩, ⟨1 / 3, by norm_num⟩]
 
-private def squareTriangleCoordinate : C(liftedSquare.{u}, liftedSphereSpace.{u} 0) where
+def squareTriangleCoordinate : C(liftedSquare.{u}, liftedSphereSpace.{u} 0) where
   toFun t := ULift.up (WithLp.toLp 2
     ![1 - (t.down 0 : ℝ) - (t.down 1 : ℝ), (t.down 0 : ℝ) - 2 * (t.down 1 : ℝ)])
   continuous_toFun := by
@@ -46,7 +51,7 @@ private theorem squareTriangleCoordinate_eq_zero_iff (t : liftedSquare.{u}) :
   · rintro rfl
     exact squareTriangleCoordinate_center
 
-private theorem squareTriangleCoordinate_mapsTo :
+theorem squareTriangleCoordinate_mapsTo :
     MapsTo squareTriangleCoordinate ({squareTriangleCenter}ᶜ : Set (liftedSquare.{u}))
       ({0}ᶜ : Set (liftedSphereSpace.{u} 0)) := by
   intro t ht h
@@ -59,7 +64,7 @@ private theorem squareTriangleCenter_not_mem_boundary :
     have h := congrArg (fun a : unitInterval => (a : ℝ)) hi <;>
     fin_cases i <;> norm_num [squareTriangleCenter] at h
 
-private theorem squareTriangleCenter_mem_cubeInterior :
+theorem squareTriangleCenter_mem_cubeInterior :
     squareTriangleCenter.{u}.down ∈ cubeInterior (Fin 2) := by
   rw [cubeInterior_eq_compl_boundary]
   exact squareTriangleCenter_not_mem_boundary.{u}
@@ -204,7 +209,7 @@ private theorem squareTriangleCoordinate_localClass :
       SimplexDegree.standardTriangleRelativeChain_boundary)).trans ?_
   exact integralRelativeClassOf_congr 1 _ squareTriangleCoordinate_localChain
 
-private theorem squareTriangleCollapse_mapsTo :
+theorem squareTriangleCollapse_mapsTo :
     MapsTo liftedSquareCollapse ({squareTriangleCenter}ᶜ : Set (liftedSquare.{u}))
       ({liftedSquareCollapse squareTriangleCenter}ᶜ : Set (liftedHomotopySphere.{u} 1)) := by
   intro t ht h

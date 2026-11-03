@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Coordinates.Connection.Coefficients
+module
+
+public import DifferentialGeometry.Geometry.Coordinates.Connection.Coefficients
+
+@[expose] public section
 
 set_option autoImplicit false
 

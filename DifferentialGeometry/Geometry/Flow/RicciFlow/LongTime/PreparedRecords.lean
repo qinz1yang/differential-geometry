@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedWindowsWire
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedWindowsWire
+
+@[expose] public section
 
 set_option autoImplicit false
 

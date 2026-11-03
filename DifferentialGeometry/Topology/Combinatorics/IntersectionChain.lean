@@ -1,4 +1,8 @@
-import Mathlib.Combinatorics.SimpleGraph.Metric
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Metric
+
+@[expose] public section
 
 set_option autoImplicit false
 

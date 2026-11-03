@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Morse.CriticalImageNull
-import DifferentialGeometry.Topology.Morse.RegularZeroAtlas
-import DifferentialGeometry.Topology.Morse.RelativePerturbationDifferential
+module
+
+public import DifferentialGeometry.Topology.Morse.CriticalImageNull
+public import DifferentialGeometry.Topology.Morse.RegularZeroAtlas
+public import DifferentialGeometry.Topology.Morse.RelativePerturbationDifferential
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,14 +15,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {n : ℕ}
 
 omit [FiniteDimensional ℝ E] in
-private theorem regularPerturbationDomain_regular {f : E → ℝ} {φ : Fin n → E → ℝ}
+theorem regularPerturbationDomain_regular {f : E → ℝ} {φ : Fin n → E → ℝ}
     (hf : ContDiff ℝ ∞ f) (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) :
     ∀ q ∈ regularPerturbationDomain φ, perturbationDifferential f φ q = 0 →
       Surjective (fderiv ℝ (perturbationDifferential f φ) q) :=
   fun q hq _ => surjective_fderiv_perturbationDifferential hf hφ q hq.2
 
 @[reducible]
-private def reindexZeroAtlas {Z : Type*} [TopologicalSpace Z] {k l : ℕ} (h : k = l)
+def reindexZeroAtlas {Z : Type*} [TopologicalSpace Z] {k l : ℕ} (h : k = l)
     (C : ChartedSpace (Fin k → ℝ) Z) : ChartedSpace (Fin l → ℝ) Z := h ▸ C
 
 @[reducible]

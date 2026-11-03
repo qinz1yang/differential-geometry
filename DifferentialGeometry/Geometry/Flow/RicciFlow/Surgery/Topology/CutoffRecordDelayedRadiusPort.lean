@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadiusPort
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadiusPort
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadiusPort
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,8 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-open private affine_future_neckRadius_budget from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordCanonicalRadiusPort
+open DifferentialGeometry.RicciFlow.Surgery (affine_future_neckRadius_budget)
 
 theorem exists_delayed_canonical_radius_records_at_join
     {H K J : RetainedCoreHistory.{u}}

@@ -1,4 +1,36 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
+public import Mathlib.RingTheory.TotallySplit
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.Immersion
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.RingTheory.TotallySplit
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -19,29 +51,29 @@ local instance edgeDiskCharts : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 
 local instance edgeDiskSmooth : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   Handle.closedCellIsManifold 1
 
-private abbrev E2 := EuclideanSpace ℝ (Fin 2)
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S3 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
+abbrev EdgeHandle.E2 := EuclideanSpace ℝ (Fin 2)
+abbrev EdgeHandle.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev EdgeHandle.S3 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 
-private def edgeHandleCoordinates : (E2 × ℝ) ≃L[ℝ] E3 :=
-  (ContinuousLinearEquiv.prodCongr (ContinuousLinearEquiv.refl ℝ E2)
+def edgeHandleCoordinates : (EdgeHandle.E2 × ℝ) ≃L[ℝ] EdgeHandle.E3 :=
+  (ContinuousLinearEquiv.prodCongr (ContinuousLinearEquiv.refl ℝ EdgeHandle.E2)
     AddCircle.euclideanSpaceFinOneContinuousLinearEquivReal.symm).trans
       DifferentialGeometry.Manifold.euclideanHalfSpaceProdCoordinates
 
-private def edgeHandleNorth : S3 := ⟨EuclideanSpace.single 0 1, by simp⟩
+def edgeHandleNorth : EdgeHandle.S3 := ⟨EuclideanSpace.single 0 1, by simp⟩
 
-private def edgeHandleInclusion : ClosedCell 2 × Icc (0 : ℝ) 1 → E2 × ℝ :=
+def edgeHandleInclusion : ClosedCell 2 × Icc (0 : ℝ) 1 → EdgeHandle.E2 × ℝ :=
   Prod.map Subtype.val Subtype.val
 
 private theorem edgeHandleInclusion_smooth :
-    ContMDiff ((𝓡∂ 2).prod (𝓡∂ 1)) 𝓘(ℝ, E2 × ℝ) ∞ edgeHandleInclusion := by
+    ContMDiff ((𝓡∂ 2).prod (𝓡∂ 1)) 𝓘(ℝ, EdgeHandle.E2 × ℝ) ∞ edgeHandleInclusion := by
   rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
   exact
     (DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_closedCell_inclusion 1).contMDiff
       |>.prodMap (contMDiff_subtypeVal_Icc (x := (0 : ℝ)) (y := 1) (n := ∞))
 
 private theorem edgeHandleInclusion_bijective (p : ClosedCell 2 × Icc (0 : ℝ) 1) :
-    Bijective (mfderiv ((𝓡∂ 2).prod (𝓡∂ 1)) 𝓘(ℝ, E2 × ℝ)
+    Bijective (mfderiv ((𝓡∂ 2).prod (𝓡∂ 1)) 𝓘(ℝ, EdgeHandle.E2 × ℝ)
       edgeHandleInclusion p) := by
   rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
   have hi :=
@@ -51,7 +83,7 @@ private theorem edgeHandleInclusion_bijective (p : ClosedCell 2 × Icc (0 : ℝ)
     ((𝓡∂ 2).prod (𝓡∂ 1)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) edgeHandleInclusion p
     (hi.isImmersion.isImmersionAt p) (by simp)
 
-private def edgeHandleEuclidean : ClosedCell 2 × Icc (0 : ℝ) 1 → E3 :=
+def edgeHandleEuclidean : ClosedCell 2 × Icc (0 : ℝ) 1 → EdgeHandle.E3 :=
   edgeHandleCoordinates ∘ edgeHandleInclusion
 
 private theorem edgeHandleEuclidean_smooth :
@@ -67,10 +99,10 @@ private theorem edgeHandleEuclidean_bijective (p : ClosedCell 2 × Icc (0 : ℝ)
   exact (edgeHandleCoordinates.toDiffeomorph.mfderivToContinuousLinearEquiv
     (by simp) (edgeHandleInclusion p)).bijective.comp (edgeHandleInclusion_bijective p)
 
-private def edgeHandleSphere : ClosedCell 2 × Icc (0 : ℝ) 1 → S3 :=
+def edgeHandleSphere : ClosedCell 2 × Icc (0 : ℝ) 1 → EdgeHandle.S3 :=
   (stereographic' 3 edgeHandleNorth).symm ∘ edgeHandleEuclidean
 
-private theorem edgeHandleSphere_smooth :
+theorem edgeHandleSphere_smooth :
     ContMDiff ((𝓡∂ 2).prod (𝓡∂ 1)) (𝓡 3) ∞ edgeHandleSphere :=
   (DifferentialGeometry.Topology.Manifold.stereographicInverse_isLocalDiffeomorph
     (n := 3) edgeHandleNorth).contMDiff.comp edgeHandleEuclidean_smooth
@@ -85,7 +117,7 @@ private theorem edgeHandleSphere_bijective (p : ClosedCell 2 × Icc (0 : ℝ) 1)
   exact ((hs (edgeHandleEuclidean p)).mfderivToContinuousLinearEquiv (by simp)).bijective.comp
     (edgeHandleEuclidean_bijective p)
 
-private theorem edgeHandleSphere_injective : Injective edgeHandleSphere := by
+theorem edgeHandleSphere_injective : Injective edgeHandleSphere := by
   apply ((stereographic' 3 edgeHandleNorth).symm.isOpenEmbedding (by simp)).injective.comp
   apply edgeHandleCoordinates.injective.comp
   intro p q h
@@ -99,7 +131,7 @@ def standardEdgeHandle : EdgeHandle (NoCuts.carrier standardThreeSphereLift.{u})
       (standardThreeSphereLiftDiffeomorph.{u}.contMDiff.mdifferentiableAt (by simp))
       (edgeHandleSphere_smooth.mdifferentiableAt (by simp))]
     change Bijective ((mfderiv (𝓡 3) (𝓡 3)
-      (ULift.up : S3 → ULift.{u} S3) (edgeHandleSphere p)).comp
+      (ULift.up : EdgeHandle.S3 → ULift.{u} EdgeHandle.S3) (edgeHandleSphere p)).comp
         (mfderiv ((𝓡∂ 2).prod (𝓡∂ 1)) (𝓡 3) edgeHandleSphere p))
     rw [mfderiv_ulift_up]
     exact edgeHandleSphere_bijective p

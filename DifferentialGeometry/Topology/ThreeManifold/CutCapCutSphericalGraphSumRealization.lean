@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapSphericalSummandCompletionReduction
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapSphericalSummandCompletionReduction
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
+
+@[expose] public section
 
 noncomputable section
 

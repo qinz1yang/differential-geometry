@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationCircle
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompact
-import DifferentialGeometry.Geometry.Collapse.BoundaryReplacementClosedApplications
-import DifferentialGeometry.Geometry.Fibration.MarkerTubeExactness
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesLocalizationCircle
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompact
+public import DifferentialGeometry.Geometry.Collapse.BoundaryReplacementClosedApplications
+public import DifferentialGeometry.Geometry.Fibration.MarkerTubeExactness
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,14 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CollarAvoidance
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCollarTrace
-import DifferentialGeometry.Topology.PiecewiseLinear.FillingCornerBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.SeamMarkedBandFilling
-import DifferentialGeometry.Topology.PiecewiseLinear.SynchronizedCollarRadius
-import DifferentialGeometry.Topology.PiecewiseLinear.SynchronizedSeamSides
-import DifferentialGeometry.Topology.PiecewiseLinear.SynchronizedShellTraces
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CollarAvoidance
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCollarTrace
+public import DifferentialGeometry.Topology.PiecewiseLinear.FillingCornerBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeamMarkedBandFilling
+public import DifferentialGeometry.Topology.PiecewiseLinear.SynchronizedCollarRadius
+public import DifferentialGeometry.Topology.PiecewiseLinear.SynchronizedSeamSides
+public import DifferentialGeometry.Topology.PiecewiseLinear.SynchronizedShellTraces
+
+@[expose] public section
 
 open Set Topology
 

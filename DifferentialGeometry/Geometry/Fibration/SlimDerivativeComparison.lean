@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SlimChartAlignment
-import DifferentialGeometry.Geometry.Fibration.RiemannianDerivativeTools
-import DifferentialGeometry.Geometry.Fibration.CircleGram
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SlimChartAlignment
+public import DifferentialGeometry.Geometry.Fibration.CircleGram
+
+@[expose] public section
 
 set_option autoImplicit false
 

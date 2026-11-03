@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataGermData
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapterDisc
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MixedSideDataGermData
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedCollarAdapterDisc
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,7 +18,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalizat
 
 open DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation (OnSolidBoundary)
 
-private local instance : ChartedSpace (EuclideanHalfSpace 2)
+local instance instChartedSpaceMixedSideDataAdapter : ChartedSpace (EuclideanHalfSpace 2)
     (discPlanarBase.{u} 1).surface.Carrier :=
   inferInstanceAs (ChartedSpace (EuclideanHalfSpace 2) discSet.{u})
 
@@ -65,8 +68,9 @@ def sideData_of_collarGerm (G : σ.SideDataGerm SD K a) {δ₂ : ℝ}
       image := fun t q => G.image t (P q)
       boundary_of_eq := ?_ }
   · intro t q
-    have hbP : Function.Bijective (mfderiv I I P q) :=
-      (P.mfderivToContinuousLinearEquiv (by simp) q).bijective
+    have hbP : Function.Bijective (mfderiv I I P q) := by
+      rw [← P.mfderivToContinuousLinearEquiv_coe (by simp)]
+      exact (P.mfderivToContinuousLinearEquiv (by simp) q).bijective
     change Function.Bijective (mfderiv I (𝓡 3) (G.solid t ∘ P) q)
     rw [mfderiv_comp q ((G.smooth t).mdifferentiableAt (by simp))
       (P.contMDiff.mdifferentiableAt (by simp))]

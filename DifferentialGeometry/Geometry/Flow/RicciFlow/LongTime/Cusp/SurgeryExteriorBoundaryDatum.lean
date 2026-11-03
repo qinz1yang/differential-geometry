@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowDatum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TowerTransfer
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowDatum
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

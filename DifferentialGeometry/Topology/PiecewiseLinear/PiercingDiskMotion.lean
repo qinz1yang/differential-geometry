@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ContactSupport
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskFillingTrace
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingDiskRims
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingDiskTraceDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.TargetDiskCancellation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ContactSupport
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskFillingTrace
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingDiskRims
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingDiskTraceDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.TargetDiskCancellation
+
+@[expose] public section
 
 open Set Topology
 

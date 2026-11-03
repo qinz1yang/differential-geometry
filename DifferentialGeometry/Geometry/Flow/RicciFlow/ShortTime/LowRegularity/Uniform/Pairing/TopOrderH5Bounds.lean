@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Interpolation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.LowOrderJetBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.CenteredTopOrderH5Bounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.LowOrderJetBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.CenteredTopOrderH5Bounds
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -287,6 +290,8 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
   let q : ℝ := ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖
   let S : SmoothCcTensor g 2 2 := RicciDeTurckLowOrder.pathIntegrand
     (I := I) (M := M) g gBase T hdelta hdeltaZ s
+  have hpath : S = pathIntegrand (I := I) (M := M) g gBase T hdelta hdeltaZ s := by
+    rfl
   let C : SmoothCcTensor g 2 2 := metricPrincipalDefectCurvCoeff (I := I) g g
   let A : SmoothCcTensor g 2 2 := S + C
   let Y : SmoothCcTensor g 0 2 := operatorFieldApply (I := I) (M := M) g 2 2 A T
@@ -356,7 +361,7 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
     calc
       covariantJetNormSq (I := I) (M := M) g 3 S ≤
           (K0 3 + K2 3 * U) * (1 + V) := by
-        simpa only [S, U, V, Nat.reduceAdd] using hraw
+        simpa only [hpath, U, V, Nat.reduceAdd] using hraw
       _ ≤ (K0 3 + K2 3 * (C3 * y) ^ 2) *
           (1 + (C4 * q) ^ 2) :=
         mul_le_mul hfirst hsecond (add_nonneg (by norm_num) hV0)
@@ -380,7 +385,7 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
     calc
       covariantJetNormSq (I := I) (M := M) g 2 S ≤
           (K0 2 + K2 2 * U) * (1 + V) := by
-        simpa only [S, U, V, Nat.reduceAdd] using hraw
+        simpa only [hpath, U, V, Nat.reduceAdd] using hraw
       _ ≤ (K0 2 + K2 2 * (C3 * y) ^ 2) *
           (1 + (C3 * y) ^ 2) :=
         mul_le_mul hfirst hsecond (add_nonneg (by norm_num) hV0)

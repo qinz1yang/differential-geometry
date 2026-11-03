@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Energy
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.TargetApproximation.Energy
+
+@[expose] public section
 
 noncomputable section
 open Set Filter MeasureTheory

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
+
+@[expose] public section
 
 section
 

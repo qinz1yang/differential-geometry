@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeApplications
-import DifferentialGeometry.Geometry.Fibration.CloudPlaneCoherence
-import DifferentialGeometry.Geometry.Fibration.EdgeCloudApplications
-import DifferentialGeometry.Geometry.Fibration.EdgeCloudCoverage
-import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeApplications
+public import DifferentialGeometry.Geometry.Fibration.CloudPlaneCoherence
+public import DifferentialGeometry.Geometry.Fibration.EdgeCloudApplications
+public import DifferentialGeometry.Geometry.Fibration.EdgeCloudCoverage
+public import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

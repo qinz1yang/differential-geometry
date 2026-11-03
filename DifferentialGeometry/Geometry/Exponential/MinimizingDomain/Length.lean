@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Basic
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Exponential.MinimizingDomain.Basic
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set

@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Metric.SharpPerturbation
+module
+
+public import DifferentialGeometry.Geometry.Metric.SharpPerturbation
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff

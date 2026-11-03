@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.RicciScalar
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+
+@[expose] public section
 
 set_option autoImplicit false
 

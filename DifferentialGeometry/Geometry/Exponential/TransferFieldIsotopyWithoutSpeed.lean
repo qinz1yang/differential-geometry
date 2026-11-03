@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.GlobalDiffeomorphism
-import DifferentialGeometry.Geometry.Exponential.TransferIsotopyInst
+module
+
+public import DifferentialGeometry.Geometry.Exponential.GlobalDiffeomorphism
+public import DifferentialGeometry.Geometry.Exponential.TransferIsotopyInst
+
+@[expose] public section
 
 set_option autoImplicit false
 

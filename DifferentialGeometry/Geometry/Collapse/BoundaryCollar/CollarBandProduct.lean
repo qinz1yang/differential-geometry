@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandVerticalChartInterior
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandVerticalChartInterior
+
+@[expose] public section
 
 set_option autoImplicit false
 

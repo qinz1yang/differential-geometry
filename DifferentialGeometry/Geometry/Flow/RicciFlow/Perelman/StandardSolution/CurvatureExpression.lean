@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.Binary
-import DifferentialGeometry.Geometry.Neck.CurvatureExpression
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.Binary
+public import DifferentialGeometry.Geometry.Neck.CurvatureExpression
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

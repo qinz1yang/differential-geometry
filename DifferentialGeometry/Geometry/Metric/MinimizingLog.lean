@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.UniformExponential
+module
+
+public import DifferentialGeometry.Geometry.Metric.UniformExponential
+
+@[expose] public section
 
 noncomputable section
 

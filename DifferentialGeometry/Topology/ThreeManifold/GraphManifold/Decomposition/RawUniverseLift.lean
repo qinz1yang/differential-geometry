@@ -1,20 +1,29 @@
-import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
-import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSSecondCovariantDerivative
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
-import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
-import DifferentialGeometry.Geometry.Operator.Gradient.NormSquared
-import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
-import DifferentialGeometry.Topology.Manifold.Diffeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryGluingUniverseLift
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleFibrationUniverseLift
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
+module
+
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryGluingUniverseLift
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleFibrationUniverseLift
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.BooleanAlgebra.Basic
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -33,8 +42,9 @@ def boundaryTori (C : CompactCarrier.{0}) {n : ℕ} (T : BoundaryTori C n) :
   source_eq i := by
     change (T.collar i).source ∩ (T.collar i) ⁻¹' univ = halfCollarSource
     simpa only [preimage_univ, inter_univ] using T.source_eq i
-  boundary_zero i t :=
-    (((up.{u} C).isLocalDiffeomorph (T.collar i (t, halfZero))).isBoundaryPoint_iff
+  boundary_zero i t := by
+    change (carrier.{u} C).model.IsBoundaryPoint ((up.{u} C) (T.collar i (t, halfZero)))
+    exact (((up.{u} C).isLocalDiffeomorph (T.collar i (t, halfZero))).isBoundaryPoint_iff
       (by simp)).mp (T.boundary_zero i t)
   disjoint i j hij := by
     change Disjoint (univ ∩ ULift.down ⁻¹' (T.collar i).target)
@@ -99,10 +109,18 @@ def pairing (C : CompactCarrier.{0}) (P : TorusPairing C) : TorusPairing (carrie
   right_source i := by
     change (P.rightCollar i).source ∩ (P.rightCollar i) ⁻¹' univ = halfCollarSource
     simpa only [preimage_univ, inter_univ] using P.right_source i
-  left_zero i t := congrArg ULift.up (P.left_zero i t)
-  right_zero i t := congrArg ULift.up (P.right_zero i t)
-  reversing i := reverses_up C (P.leftCollar i)
-    (fun p => P.rightCollar i (P.matching i p.1, p.2)) (P.reversing i)
+  left_zero i t := by
+    change ULift.up (P.leftCollar i (t, halfZero)) = ULift.up ((P.leftParam i) t)
+    exact congrArg ULift.up (P.left_zero i t)
+  right_zero i t := by
+    change ULift.up (P.rightCollar i (t, halfZero)) = ULift.up ((P.rightParam i) t)
+    exact congrArg ULift.up (P.right_zero i t)
+  reversing i := by
+    change ReversesBoundaryOrientation (carrier.{u} C)
+      (ULift.up ∘ (P.leftCollar i : Torus × EuclideanHalfSpace 1 → C.Carrier))
+      (ULift.up ∘ fun p => P.rightCollar i (P.matching i p.1, p.2))
+    exact reverses_up C (P.leftCollar i)
+      (fun p => P.rightCollar i (P.matching i p.1, p.2)) (P.reversing i)
 
 theorem boundary_lift (C : CompactCarrier.{0}) :
     (carrier.{u} C).model.boundary (carrier.{u} C).Carrier =
@@ -192,17 +210,32 @@ def raw (W : CompactCarrier.{0}) (G : RawGraphPresentation W) :
   seam_source i := by
     change (G.seam i).source ∩ (G.seam i) ⁻¹' univ = signedCollarSource
     simpa only [preimage_univ, inter_univ] using G.seam_source i
-  seam_zero i t := congrArg ULift.up (G.seam_zero i t)
-  seam_positive i t s hs h := congrArg ULift.up (G.seam_positive i t s hs h)
-  seam_negative i t s hs h := congrArg ULift.up (G.seam_negative i t s hs h)
-  seam_interior i x hx :=
-    (interior_up.{u} (C := W) (x := x.down)).mpr (G.seam_interior i hx.2)
+  seam_zero i t := by
+    change ULift.up (G.seam i (t, 0)) =
+      ULift.up (G.reconstruction (G.pairing.quotientMap (G.pairing.leftParam i t)))
+    exact congrArg ULift.up (G.seam_zero i t)
+  seam_positive i t s hs h := by
+    change ULift.up (G.seam i (t, s)) =
+      ULift.up (G.reconstruction (G.pairing.quotientMap (G.pairing.rightCollar i
+        (G.pairing.matching i t, halfSpacePoint s hs))))
+    exact congrArg ULift.up (G.seam_positive i t s hs h)
+  seam_negative i t s hs h := by
+    change ULift.up (G.seam i (t, s)) =
+      ULift.up (G.reconstruction (G.pairing.quotientMap (G.pairing.leftCollar i
+        (t, halfSpacePoint (-s) (neg_nonneg.mpr hs)))))
+    exact congrArg ULift.up (G.seam_negative i t s hs h)
+  seam_interior i x hx := by
+    apply (interior_up.{u} (C := W) (x := x.down)).mpr
+    exact G.seam_interior i hx.2
   seam_disjoint i j hij := by
     change Disjoint (univ ∩ ULift.down ⁻¹' (G.seam i).target)
       (univ ∩ ULift.down ⁻¹' (G.seam j).target)
     simpa only [univ_inter] using (G.seam_disjoint hij).preimage
       (ULift.down : (carrier.{u} W).Carrier → W.Carrier)
-  marked_collar i p hp := congrArg ULift.up (G.marked_collar i p hp)
+  marked_collar i p hp := by
+    change ULift.up (G.reconstruction (G.pairing.quotientMap (G.cutExternal.collar i p))) =
+      ULift.up (G.external.collar i p)
+    exact congrArg ULift.up (G.marked_collar i p hp)
   external_seam_disjoint i j := by
     change Disjoint (univ ∩ ULift.down ⁻¹' (G.external.collar i).target)
       (univ ∩ ULift.down ⁻¹' (G.seam j).target)

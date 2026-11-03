@@ -6,8 +6,12 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.FiniteTransferTarget
-import DifferentialGeometry.External.Schoenflies.SquareMeshClosed
+module
+
+public import DifferentialGeometry.External.Schoenflies.FiniteTransferTarget
+public import DifferentialGeometry.External.Schoenflies.SquareMeshClosed
+
+@[expose] public section
 
 /-!
 # Anchored square meshes supply the boundary anchors for reverse finite transfer

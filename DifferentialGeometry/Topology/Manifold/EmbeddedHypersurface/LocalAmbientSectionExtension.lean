@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.SmoothTransverseSection
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothTransverseSection
+
+@[expose] public section
 
 set_option autoImplicit false
 

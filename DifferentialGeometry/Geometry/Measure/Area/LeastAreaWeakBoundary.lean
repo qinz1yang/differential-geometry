@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Measure.Area.LeastAreaAnnulus
-import DifferentialGeometry.Geometry.Measure.Area.LeastAreaReparametrization
-import DifferentialGeometry.Geometry.Metric.LoopLengthReparametrization
-import DifferentialGeometry.Topology.LoopSpace.MonotoneLiftApproximation
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaAnnulus
+public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaReparametrization
+public import DifferentialGeometry.Geometry.Metric.LoopLengthReparametrization
+public import DifferentialGeometry.Topology.LoopSpace.MonotoneLiftApproximation
+
+@[expose] public section
 
 noncomputable section
 

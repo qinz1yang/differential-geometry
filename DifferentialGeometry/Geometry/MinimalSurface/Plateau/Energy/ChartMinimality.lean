@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Locality
-import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartComparison
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartLocalization
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalLowerSemicontinuity
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Locality
+public import DifferentialGeometry.Geometry.Metric.ConnectedComponentDistance
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartComparison
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ChartLocalization
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.LocalLowerSemicontinuity
+
+@[expose] public section
 
 section
 

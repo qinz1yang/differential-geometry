@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import DifferentialGeometry.Topology.Double.PositiveTransition
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Topology.Double.PositiveTransition
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledLateWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalFootprintSlots
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedStripBig
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledLateWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalFootprintSlots
+
+@[expose] public section
 
 set_option autoImplicit false
 

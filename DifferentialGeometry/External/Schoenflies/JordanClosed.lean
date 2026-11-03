@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.SquareCycle
-import DifferentialGeometry.External.Schoenflies.PolyArcRealize
-import DifferentialGeometry.External.Schoenflies.Jordan
+module
+
+public import DifferentialGeometry.External.Schoenflies.SquareCycle
+public import DifferentialGeometry.External.Schoenflies.PolyArcRealize
+public import DifferentialGeometry.External.Schoenflies.Jordan
+
+@[expose] public section
 
 /-!
 # Part I, with nothing assumed

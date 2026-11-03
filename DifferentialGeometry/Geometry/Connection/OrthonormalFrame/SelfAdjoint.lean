@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.OrthonormalFrame.Hom
-import DifferentialGeometry.Geometry.LieGroup.Representation.SelfAdjoint
+module
+
+public import DifferentialGeometry.Geometry.Connection.OrthonormalFrame.Hom
+public import DifferentialGeometry.Geometry.LieGroup.Representation.SelfAdjoint
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,10 +21,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [ContMDiffVectorBundle 1 F V I] [IsContMDiffRiemannianBundle I 1 F V]
 
-private local instance selfAdjointNormedAddCommGroup :
+local instance selfAdjointNormedAddCommGroup :
     NormedAddCommGroup (selfAdjoint.submodule ℝ (F →L[ℝ] F)) :=
   (selfAdjoint.submodule ℝ (F →L[ℝ] F)).normedAddCommGroup
-private local instance selfAdjointNormedSpace :
+local instance selfAdjointNormedSpace :
     NormedSpace ℝ (selfAdjoint.submodule ℝ (F →L[ℝ] F)) :=
   (selfAdjoint.submodule ℝ (F →L[ℝ] F)).normedSpace
 

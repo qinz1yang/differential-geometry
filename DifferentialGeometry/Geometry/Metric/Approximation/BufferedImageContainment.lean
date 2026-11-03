@@ -1,8 +1,12 @@
-import Mathlib.Topology.EMetricSpace.BoundedVariation
-import Mathlib.Topology.UnitInterval
-import Mathlib.Topology.MetricSpace.ProperSpace
-import Mathlib.Topology.IsLocalHomeomorph
-import Mathlib.Order.Filter.AtTopBot.Basic
+module
+
+public import Mathlib.Topology.EMetricSpace.BoundedVariation
+public import Mathlib.Topology.UnitInterval
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.IsLocalHomeomorph
+public import Mathlib.Order.Filter.AtTopBot.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

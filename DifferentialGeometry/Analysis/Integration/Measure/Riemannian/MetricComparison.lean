@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Matrix.Order
-import Mathlib.Analysis.Matrix.PosDef
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityMonotonicity
-import DifferentialGeometry.Analysis.Matrix.LoewnerDeterminant
+module
+
+public import Mathlib.Analysis.Matrix.Order
+public import Mathlib.Analysis.Matrix.PosDef
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+public import DifferentialGeometry.Analysis.Matrix.LoewnerDeterminant
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -82,7 +85,7 @@ open scoped ENNReal
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance MetricComparison.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 lemma chart_setLIntegral_le

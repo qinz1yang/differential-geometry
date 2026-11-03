@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutFactorMaps
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutFactorMaps
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -43,13 +48,13 @@ theorem sphereCutPuncturedFactorHalf_map (i : Fin 2) (p : sphereHalfCollarSource
   rw [Homeomorph.symm_apply_apply]
   exact sphereCutFullCollar_fold c hs hd 0 (sphereCutBoundarySide i) p.val p.property
 
-private theorem factor_positive_half_mem (p : ClosureSphere.{u} × ℝ)
+theorem factor_positive_half_mem (p : ClosureSphere.{u} × ℝ)
     (hp : p ∈ sphereSignedCollarSource) (h : 0 ≤ p.2) :
     (p.1, halfSpaceOneLift p.2) ∈ sphereHalfCollarSource := by
   change max p.2 0 < 1
   exact max_lt hp.2.2 (lt_of_le_of_lt h hp.2.2)
 
-private theorem factor_negative_half_mem (p : ClosureSphere.{u} × ℝ)
+theorem factor_negative_half_mem (p : ClosureSphere.{u} × ℝ)
     (hp : p ∈ sphereSignedCollarSource) (h : p.2 < 0) :
     (p.1, halfSpaceOneLift (-p.2)) ∈ sphereHalfCollarSource := by
   change max (-p.2) 0 < 1

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.Spatial
-import DifferentialGeometry.Topology.Connected.CoverBySides
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Neck.Spatial
+public import DifferentialGeometry.Topology.Connected.CoverBySides
+
+@[expose] public section
 
 noncomputable section
 

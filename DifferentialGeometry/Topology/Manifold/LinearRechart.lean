@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.Instances.Real
-import DifferentialGeometry.Topology.Morse.Defs
-import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
+module
+
+public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Topology.Morse.Defs
+public import DifferentialGeometry.Topology.Manifold.SmoothModelTransport
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

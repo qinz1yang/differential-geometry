@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Comparison.CompleteFourPointComparison
-import DifferentialGeometry.Geometry.Comparison.DiameterCircleIsometry
-import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalProperness
-import DifferentialGeometry.Geometry.Comparison.RayRecognition
-import DifferentialGeometry.Geometry.Comparison.UnitComparisonSegments
-import DifferentialGeometry.Topology.MetricSpace.DiameterSegmentExistence
-import DifferentialGeometry.Topology.MetricSpace.NoncompactRay
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CompleteFourPointComparison
+public import DifferentialGeometry.Geometry.Comparison.DiameterCircleIsometry
+public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalProperness
+public import DifferentialGeometry.Geometry.Comparison.RayRecognition
+public import DifferentialGeometry.Geometry.Comparison.UnitComparisonSegments
+public import DifferentialGeometry.Topology.MetricSpace.DiameterSegmentExistence
+public import DifferentialGeometry.Topology.MetricSpace.NoncompactRay
+
+@[expose] public section
 
 set_option autoImplicit false
 

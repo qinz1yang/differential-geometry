@@ -1,8 +1,12 @@
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Separation.Basic
-import Mathlib.Analysis.InnerProductSpace.Trace
-import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+module
+
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Separation.Basic
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
+public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

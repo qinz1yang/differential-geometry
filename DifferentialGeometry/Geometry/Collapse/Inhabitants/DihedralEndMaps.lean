@@ -1,7 +1,16 @@
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralEndModel
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralModelMaps
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralEndModel
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralModelMaps
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.PullbackParameter
+public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
+import all DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralModelMaps
+import all DifferentialGeometry.Geometry.Metric.DistancePullback
+import all DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
+
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.SphericalProduct
@@ -126,7 +135,9 @@ theorem dihedralEndMap_metric_pullback (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L) 
       dihedralPhysicalMap_metric_pullback ε L hε hL (dihedralEndIsometry L b A)
     _ = _ := (dihedralEndMetric_pullback ε hε).symm
 
-open private absAxialCoordinate absAxialCoordinate_proj continuous_absAxialCoordinate
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
+  (absAxialCoordinate)
+open private absAxialCoordinate_proj continuous_absAxialCoordinate
 from DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
 def dihedralEndHeight (q : dihedralEndCarrier) : ℝ :=
   absAxialCoordinate (dihedralEndRechart.symm q)
@@ -150,8 +161,6 @@ theorem dihedralEndHeight_nonneg (q : dihedralEndCarrier) : 0 ≤ dihedralEndHei
 
 open private localPullMetric_eq_pullbackMetricCross
 from DifferentialGeometry.Geometry.Metric.DistancePullback
-open private dihedralModel_line_distance_le
-from DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralModelMaps
 theorem dihedralEndHeight_distance_le (ε : ℝ) (hε : 0 < ε) (x y : dihedralEndCarrier) :
     ENNReal.ofReal |dihedralEndHeight x - dihedralEndHeight y| ≤
       riemannianEDistOf (dihedralEndMetric ε hε) x y := by

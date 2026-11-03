@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Connected.ComponentIn
-import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
-import DifferentialGeometry.Topology.PlanarJordan.Regions
-import DifferentialGeometry.Topology.PlanarJordan.RegularCurve
+module
+
+public import DifferentialGeometry.Topology.Connected.ComponentIn
+public import DifferentialGeometry.Topology.Morse.NormalForm.Saddle
+public import DifferentialGeometry.Topology.PlanarJordan.Regions
+public import DifferentialGeometry.Topology.PlanarJordan.RegularCurve
+
+@[expose] public section
 
 open Set Schoenflies
 open scoped ContDiff Manifold

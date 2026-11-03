@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Integral.IntegrableOn
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Lebesgue.RatioMonotonicity
+module
+
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.Lebesgue.RatioMonotonicity
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.LinearAlgebra.Orientation
-import Mathlib.Topology.LocallyConstant.Basic
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.LinearAlgebra.Orientation
+public import Mathlib.Topology.LocallyConstant.Basic
+
+@[expose] public section
 
 section
 

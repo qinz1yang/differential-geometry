@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabScalarDerivativeBounds
-import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabScalarDerivativeBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

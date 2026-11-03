@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.DistanceLevelProduct
-import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.DistanceLevelProduct
+public import DifferentialGeometry.Geometry.Comparison.Soul.NoncriticalDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

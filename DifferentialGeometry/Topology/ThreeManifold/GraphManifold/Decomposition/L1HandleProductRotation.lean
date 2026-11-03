@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Complex.Isometry
-import Mathlib.LinearAlgebra.Complex.Determinant
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Analysis.Complex.Isometry
+public import Mathlib.LinearAlgebra.Complex.Determinant
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+@[expose] public section
 
 set_option autoImplicit false
 

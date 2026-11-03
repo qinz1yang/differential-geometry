@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityGradient
-import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityMajorant
-import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityTaylor
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityGradient
+public import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityMajorant
+public import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularityTaylor
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

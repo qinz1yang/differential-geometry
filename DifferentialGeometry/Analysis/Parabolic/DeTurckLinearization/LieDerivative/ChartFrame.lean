@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
+module
+
+public import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

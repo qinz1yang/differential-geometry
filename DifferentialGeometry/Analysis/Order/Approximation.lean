@@ -1,5 +1,9 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+
+@[expose] public section
 
 set_option autoImplicit false
 

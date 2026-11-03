@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Order.Interval.Set.Infinite
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.Order.Interval.Set.Infinite
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageStepPoint
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageStepPoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

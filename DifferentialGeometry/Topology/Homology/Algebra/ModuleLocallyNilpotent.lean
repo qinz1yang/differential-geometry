@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Module.LinearMap.End
-import Mathlib.LinearAlgebra.Span.Defs
+module
+
+public import Mathlib.Algebra.Module.LinearMap.End
+public import Mathlib.LinearAlgebra.Span.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

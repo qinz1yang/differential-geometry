@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.C1Representative
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.L1Regularity
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Inverse
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.C1Representative
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.L1Regularity
+public import DifferentialGeometry.Geometry.Operator.Family.Gram.Inverse
+
+@[expose] public section
 
 set_option autoImplicit false
 

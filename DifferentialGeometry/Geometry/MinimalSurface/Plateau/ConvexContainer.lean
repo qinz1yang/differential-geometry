@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Operator.Hessian.Positivity
-import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesPatch
-import DifferentialGeometry.Topology.Connected.ComponentIn
+module
+
+public import DifferentialGeometry.Geometry.Operator.Hessian.Positivity
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesPatch
+public import DifferentialGeometry.Topology.Connected.ComponentIn
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

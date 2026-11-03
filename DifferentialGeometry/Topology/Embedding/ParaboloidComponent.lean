@@ -1,9 +1,13 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.Connected.Clopen
-import DifferentialGeometry.Topology.Embedding.Diffeomorph
-import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.Connected.Clopen
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Embedding.GraphChartNeighborhood
+
+@[expose] public section
 
 open Set Manifold Metric
 open scoped Manifold ContDiff

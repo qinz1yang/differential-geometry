@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
-import DifferentialGeometry.Topology.Manifold.ConnectedComponent
+module
+
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+public import DifferentialGeometry.Topology.Manifold.ConnectedComponent
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -33,14 +37,14 @@ section
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-@[reducible] private noncomputable def connectedComponentRiemannianBundle
+@[reducible] noncomputable def connectedComponentRiemannianBundle
     (g : SmoothRiemannianMetric I M) (p : M) :
     RiemannianBundle
       (fun x : connectedComponentOpen (I := I) p ↦ TangentSpace I x) :=
   ⟨(connectedComponentMetric (I := I) g p).toRiemannianMetric⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-private theorem connectedComponentContinuousRiemannianBundle
+theorem connectedComponentContinuousRiemannianBundle
     (g : SmoothRiemannianMetric I M) (p : M) :
     letI : RiemannianBundle
         (fun x : connectedComponentOpen (I := I) p ↦ TangentSpace I x) :=
@@ -55,7 +59,7 @@ private theorem connectedComponentContinuousRiemannianBundle
       (connectedComponentMetric (I := I) g p).contMDiff.continuous,
       fun _ _ _ => rfl⟩
 
-@[reducible] private noncomputable def connectedComponentPseudoEMetricSpace
+@[reducible] noncomputable def connectedComponentPseudoEMetricSpace
     (g : SmoothRiemannianMetric I M) (p : M) :
     letI : RiemannianBundle
         (fun x : connectedComponentOpen (I := I) p ↦ TangentSpace I x) :=
@@ -71,7 +75,7 @@ private theorem connectedComponentContinuousRiemannianBundle
   exact PseudoEMetricSpace.ofRiemannianMetric I (connectedComponentOpen (I := I) p)
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem connectedComponentIsRiemannianManifold
+theorem connectedComponentIsRiemannianManifold
     (g : SmoothRiemannianMetric I M) (p : M) :
     letI : RiemannianBundle
         (fun x : connectedComponentOpen (I := I) p ↦ TangentSpace I x) :=
@@ -88,7 +92,7 @@ private theorem connectedComponentIsRiemannianManifold
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] in
-private theorem connectedComponent_isMetricNorm
+theorem connectedComponent_isMetricNorm
     (g : SmoothRiemannianMetric I M) (p : M) :
     letI : RiemannianBundle
         (fun x : connectedComponentOpen (I := I) p ↦ TangentSpace I x) :=

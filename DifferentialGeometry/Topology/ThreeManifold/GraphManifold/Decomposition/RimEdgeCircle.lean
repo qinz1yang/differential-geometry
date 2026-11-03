@@ -1,7 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleRotation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Edges
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ProductBoundary
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleRotation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Edges
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ProductBoundary
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

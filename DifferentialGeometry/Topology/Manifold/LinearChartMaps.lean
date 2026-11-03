@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.LinearChartSubmanifold
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import DifferentialGeometry.Topology.Manifold.LinearChartSubmanifold
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.Contractible
-import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
-import DifferentialGeometry.Geometry.Curvature.Comparison.Nonpositive
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
+public import DifferentialGeometry.Geometry.Curvature.Comparison.Nonpositive
+
+@[expose] public section
 
 set_option autoImplicit false
 

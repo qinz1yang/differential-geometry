@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Convex.Topology
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import Mathlib.Analysis.Complex.Convex
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
+module
+
+public import Mathlib.Analysis.Convex.Topology
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import Mathlib.Analysis.Complex.Convex
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology ContDiff

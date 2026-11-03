@@ -6,11 +6,15 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Graph.VertexSquares
-import DifferentialGeometry.External.Schoenflies.Graph.CycleJordan
-import DifferentialGeometry.External.Schoenflies.PolyLocal
-import DifferentialGeometry.External.Schoenflies.Polygonal
-import DifferentialGeometry.External.Schoenflies.Concatenate
+module
+
+public import DifferentialGeometry.External.Schoenflies.Graph.VertexSquares
+public import DifferentialGeometry.External.Schoenflies.Graph.CycleJordan
+public import DifferentialGeometry.External.Schoenflies.PolyLocal
+public import DifferentialGeometry.External.Schoenflies.Polygonal
+public import DifferentialGeometry.External.Schoenflies.Concatenate
+
+@[expose] public section
 
 /-!
 # The polygonal redrawing of a finite plane graph

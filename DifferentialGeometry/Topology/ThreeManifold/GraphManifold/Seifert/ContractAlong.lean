@@ -1,6 +1,10 @@
-import Mathlib.Topology.LocalAtTarget
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Contract
-import DifferentialGeometry.Topology.Quotient.OpenEmbedding
+module
+
+public import Mathlib.Topology.LocalAtTarget
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Contract
+public import DifferentialGeometry.Topology.Quotient.OpenEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 

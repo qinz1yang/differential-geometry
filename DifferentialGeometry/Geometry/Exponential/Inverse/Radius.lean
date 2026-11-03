@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.GaussLemma
-import DifferentialGeometry.Geometry.Exponential.Inverse.Branch
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.GaussLemma
+public import DifferentialGeometry.Geometry.Exponential.Inverse.Branch
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -33,7 +37,7 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-private noncomputable def modelMetricInner
+noncomputable def modelMetricInner
     (g : SmoothRiemannianMetric I M) (p : M) : E →L[Real] E →L[Real] Real :=
   (ContinuousLinearMap.precompR E
     ((ContinuousLinearMap.precompL E (g.inner p)

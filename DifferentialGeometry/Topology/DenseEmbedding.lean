@@ -1,6 +1,10 @@
-import Mathlib.Topology.DenseEmbedding
-import Mathlib.Topology.Compactness.LocallyCompact
-import Mathlib.Topology.Separation.Hausdorff
+module
+
+public import Mathlib.Topology.DenseEmbedding
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import Mathlib.Topology.Separation.Hausdorff
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Filter Topology

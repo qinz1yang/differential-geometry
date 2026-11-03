@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.EndpointTower
-import DifferentialGeometry.Analysis.Elliptic.Barrier.SupportComparison
-import DifferentialGeometry.Analysis.Parabolic.Energy.CutoffEnergy
+module
+
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.EndpointTower
+public import DifferentialGeometry.Analysis.Elliptic.Barrier.SupportComparison
+public import DifferentialGeometry.Analysis.Parabolic.Energy.CutoffEnergy
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

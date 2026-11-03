@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Bounds.MixedMetricDerivative
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.ReloweringDifferenceNorm
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bounds.MixedMetricDerivative
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.ReloweringDifferenceNorm
+
+@[expose] public section
 
 noncomputable section
 

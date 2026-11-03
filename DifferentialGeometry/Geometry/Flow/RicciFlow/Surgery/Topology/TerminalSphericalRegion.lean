@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalBarrierComponents
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.DisjointBarrierRegion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialComponentCollar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.Connected.RegularClosedComponents
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalBarrierComponents
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.DisjointBarrierRegion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialComponentCollar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.BoundaryAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

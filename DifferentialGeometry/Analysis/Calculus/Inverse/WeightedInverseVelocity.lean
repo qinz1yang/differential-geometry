@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.ContinuousLinearMapNeumann
-import DifferentialGeometry.Analysis.ODE.PhaseFlow.QuantitativeInverse
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ContinuousLinearMapNeumann
+public import DifferentialGeometry.Analysis.ODE.PhaseFlow.QuantitativeInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 

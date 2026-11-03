@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.MostowPrasadRigidity
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.MostowPrasadRigidity
+
+@[expose] public section
 
 set_option autoImplicit false
 

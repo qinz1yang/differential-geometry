@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Smoothness
-import DifferentialGeometry.Geometry.TensorField.Mixed.Field
-import DifferentialGeometry.Analysis.Multilinear.Curry.FiniteNorm
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Smoothness
+public import DifferentialGeometry.Geometry.TensorField.Mixed.Field
+public import DifferentialGeometry.Analysis.Multilinear.Curry.FiniteNorm
+public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 
@@ -23,7 +28,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private def deTurckRHSModelFun (g_bg g : SmoothRiemannianMetric I M) (x : M) :
+def deTurckRHSModelFun (g_bg g : SmoothRiemannianMetric I M) (x : M) :
     Tensor0SSpace 2 I x :=
   (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 2 x).symm
     (biForm₂ToModel (TangentSpace I x) (deTurckRicciRHS (I := I) g_bg g x))

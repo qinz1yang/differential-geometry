@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulExists
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulExists
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

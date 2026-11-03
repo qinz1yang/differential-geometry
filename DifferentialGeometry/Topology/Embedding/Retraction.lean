@@ -1,5 +1,9 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import DifferentialGeometry.Topology.Embedding.SliceChart
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import DifferentialGeometry.Topology.Embedding.SliceChart
+
+@[expose] public section
 
 open scoped ContDiff Manifold
 

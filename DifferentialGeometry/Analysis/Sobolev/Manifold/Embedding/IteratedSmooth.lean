@@ -1,6 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.HigherOrder
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.SmoothRepresentative
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.SmoothRepresentative
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +21,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance IteratedSmooth.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 private noncomputable def witnessOrderC0 (E : Type*) [NormedAddCommGroup E]

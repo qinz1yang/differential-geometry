@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChartComponents
+module
+
+public import DifferentialGeometry.Topology.Manifold.OneManifold.HalfChartComponents
+
+@[expose] public section
 
 set_option autoImplicit false
 

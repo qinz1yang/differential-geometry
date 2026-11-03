@@ -2,9 +2,13 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ExtremalPoints
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.Incidence
-import DifferentialGeometry.Geometry.Hyperbolic.Geodesic.Displacement
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ExtremalPoints
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.Incidence
+public import DifferentialGeometry.Geometry.Hyperbolic.Geodesic.Displacement
+
+@[expose] public section
 
 noncomputable section
 

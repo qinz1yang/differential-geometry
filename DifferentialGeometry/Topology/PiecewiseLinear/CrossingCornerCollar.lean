@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCollarModel
-import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalAnnuli
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCollarModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalAnnuli
+
+@[expose] public section
 
 open Set
 

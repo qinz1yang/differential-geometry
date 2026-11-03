@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Ehresmann.CompletionAtlas
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.CompletionAtlas
+
+@[expose] public section
 
 noncomputable section
 open Set Topology Manifold

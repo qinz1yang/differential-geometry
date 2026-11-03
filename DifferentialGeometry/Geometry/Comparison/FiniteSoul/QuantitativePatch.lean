@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BandProduct
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.BandProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

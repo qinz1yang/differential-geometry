@@ -1,9 +1,13 @@
-import Mathlib.Topology.SeparatedMap
-import Mathlib.Topology.Covering.Quotient
-import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.Data.Set.Card
-import Mathlib.Data.Sym.Sym2
-import Mathlib.Data.Setoid.Basic
+module
+
+public import Mathlib.Topology.SeparatedMap
+public import Mathlib.Topology.Covering.Quotient
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.Data.Set.Card
+public import Mathlib.Data.Sym.Sym2
+public import Mathlib.Data.Setoid.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

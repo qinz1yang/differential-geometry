@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteOrder
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.TargetDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteOrder
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.TargetDiffeomorph
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.AffinePlaneCoherence
+module
+
+public import DifferentialGeometry.Geometry.Metric.AffinePlaneCoherence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

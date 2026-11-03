@@ -1,4 +1,8 @@
-import Mathlib.Topology.UnitInterval
+module
+
+public import Mathlib.Topology.UnitInterval
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Homotopy
 

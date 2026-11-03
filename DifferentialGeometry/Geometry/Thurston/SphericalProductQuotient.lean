@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
-import DifferentialGeometry.Geometry.Thurston.SphericalProductDeckGroups
-import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
-import DifferentialGeometry.Geometry.Thurston.Atlas
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
+public import DifferentialGeometry.Geometry.Thurston.SphericalProductDeckGroups
+public import DifferentialGeometry.Geometry.Thurston.SphericalStructureStandard
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleFactor
+
+@[expose] public section
 
 set_option autoImplicit false
 

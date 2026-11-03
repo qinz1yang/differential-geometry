@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskFillingTrace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskFillingTrace
+
+@[expose] public section
 
 open Set Topology
 

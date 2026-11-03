@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.MetricSpace.CompactCover
-import DifferentialGeometry.Topology.GroupAction.PeriodicOpen
-import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerDefs
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import Mathlib.Analysis.Normed.Module.Basic
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.CompactCover
+public import DifferentialGeometry.Topology.GroupAction.PeriodicOpen
+public import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerDefs
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import Mathlib.Analysis.Normed.Module.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

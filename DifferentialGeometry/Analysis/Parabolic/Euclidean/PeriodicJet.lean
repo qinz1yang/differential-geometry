@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.Algebra.Field.Periodic
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Topology.Compactness.PeriodicImage
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.Algebra.Field.Periodic
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Topology.Compactness.PeriodicImage
+
+@[expose] public section
 
 open Set
 

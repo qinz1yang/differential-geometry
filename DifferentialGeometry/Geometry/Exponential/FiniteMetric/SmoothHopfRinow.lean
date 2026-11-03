@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Normed.Module.Complemented
-import Mathlib.Topology.UniformSpace.Dini
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
+module
+
+public import Mathlib.Analysis.Normed.Module.Complemented
+public import Mathlib.Topology.UniformSpace.Dini
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
+
+@[expose] public section
 
 set_option autoImplicit false
 

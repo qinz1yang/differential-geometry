@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.Interval.CompressionInverse
+module
+
+public import DifferentialGeometry.Topology.Manifold.Interval.CompressionInverse
+
+@[expose] public section
 
 open Set Function Manifold
 open scoped ContDiff

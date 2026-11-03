@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.GromovHausdorff
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+module
+
+public import Mathlib.Topology.MetricSpace.GromovHausdorff
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+
+@[expose] public section
 
 open scoped Topology
 open Set Filter

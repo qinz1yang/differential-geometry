@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Bounds
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Bounds
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Convex.SupConvolution
-import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.Interpolation
+module
+
+public import DifferentialGeometry.Analysis.Convex.SupConvolution
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearMap.Interpolation
+
+@[expose] public section
 
 noncomputable section
 

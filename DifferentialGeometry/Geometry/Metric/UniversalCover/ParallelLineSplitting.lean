@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.GlobalParallelLineSplitting
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
-import DifferentialGeometry.Geometry.Metric.UniversalCover.ParallelSubbundle
+module
+
+public import DifferentialGeometry.Geometry.Connection.GlobalParallelLineSplitting
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.ParallelSubbundle
+
+@[expose] public section
 
 open Bundle
 open scoped Manifold ContDiff Topology

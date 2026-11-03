@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionSupport
-import DifferentialGeometry.Topology.PiecewiseLinear.SeamAnnulusExtensionComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.Collar
-import DifferentialGeometry.Topology.Compactness.Tube
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Collar
+public import DifferentialGeometry.Topology.Compactness.Tube
+
+@[expose] public section
 
 open Set Topology
 

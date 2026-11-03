@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Smoothing
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Smoothing
+
+@[expose] public section
 
 noncomputable section
 

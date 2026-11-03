@@ -1,7 +1,10 @@
-import Mathlib.Tactic.Module
-import DifferentialGeometry.Geometry.Connection.ConnectionForm
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Connection
+module
+
+public import Mathlib.Tactic.Module
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Connection
+
+@[expose] public section
 
 noncomputable section
 

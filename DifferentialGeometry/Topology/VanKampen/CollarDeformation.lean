@@ -1,6 +1,10 @@
-import Mathlib.Topology.Homotopy.Equiv
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRetraction
+module
+
+public import Mathlib.Topology.Homotopy.Equiv
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarRetraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

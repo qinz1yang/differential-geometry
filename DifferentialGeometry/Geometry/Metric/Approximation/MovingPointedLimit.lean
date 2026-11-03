@@ -1,8 +1,12 @@
-import Mathlib.Topology.Sequences
-import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
-import DifferentialGeometry.Geometry.Metric.Approximation.TargetBasepointRepair
-import DifferentialGeometry.Geometry.Metric.Approximation.Transport
+module
+
+public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Geometry.Metric.Approximation.MarkedPointEvaluation
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
+public import DifferentialGeometry.Geometry.Metric.Approximation.TargetBasepointRepair
+public import DifferentialGeometry.Geometry.Metric.Approximation.Transport
+
+@[expose] public section
 
 set_option autoImplicit false
 

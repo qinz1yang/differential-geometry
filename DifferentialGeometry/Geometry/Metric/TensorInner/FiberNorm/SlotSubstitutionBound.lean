@@ -1,9 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
-import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
-import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Algebra.Order.Chebyshev
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
+public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Pairing
+public import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection
 

@@ -1,6 +1,22 @@
-import DifferentialGeometry.Topology.Manifold.ProductChartCollar
-import DifferentialGeometry.Topology.Manifold.ProductChartSection
-import DifferentialGeometry.Topology.Manifold.TransverseGraph
+module
+
+public import DifferentialGeometry.Topology.Manifold.ProductChartCollar
+public import DifferentialGeometry.Topology.Manifold.ProductChartSection
+public import DifferentialGeometry.Topology.Manifold.TransverseGraph
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 noncomputable section
 open Set DifferentialGeometry

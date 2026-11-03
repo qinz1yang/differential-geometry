@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialWitnessCeilings
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventRerunKernel
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialWitnessCeilings
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventRerunKernel
+
+@[expose] public section
 
 set_option autoImplicit false
 

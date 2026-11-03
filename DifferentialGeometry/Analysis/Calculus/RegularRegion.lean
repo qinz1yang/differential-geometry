@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Topology.NhdsWithin
-import DifferentialGeometry.Topology.Compactness.FiniteReplacement
+module
+
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Topology.NhdsWithin
+public import DifferentialGeometry.Topology.Compactness.FiniteReplacement
+
+@[expose] public section
 
 open Set
 open scoped Topology

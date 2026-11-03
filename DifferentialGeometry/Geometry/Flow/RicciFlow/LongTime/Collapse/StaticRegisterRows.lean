@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.VolumeLowerEverywhere
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsCircle
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRows
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

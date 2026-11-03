@@ -1,9 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
-import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
+public import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
+public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+
+@[expose] public section
 
 set_option autoImplicit false
 

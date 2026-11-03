@@ -1,5 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.UniformConvergence
-import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.UniformConvergence
+public import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
+public import Mathlib.Topology.UniformSpace.Matrix
+
+@[expose] public section
 
 noncomputable section
 

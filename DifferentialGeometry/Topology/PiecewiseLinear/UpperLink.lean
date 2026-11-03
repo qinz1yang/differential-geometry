@@ -3,11 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceLink
-import DifferentialGeometry.Topology.PiecewiseLinear.Mesh
-import DifferentialGeometry.Topology.PiecewiseLinear.RadialProjection
-import DifferentialGeometry.Topology.PiecewiseLinear.StarAvoiding
-import DifferentialGeometry.Analysis.Convex.Centroid
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceLink
+public import DifferentialGeometry.Topology.PiecewiseLinear.Mesh
+public import DifferentialGeometry.Topology.PiecewiseLinear.StarAvoiding
+public import DifferentialGeometry.Analysis.Convex.Centroid
+
+@[expose] public section
 
 open Set
 

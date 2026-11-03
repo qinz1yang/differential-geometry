@@ -1,11 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ComponentFlow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ClassWidth
-import DifferentialGeometry.Analysis.Calculus.FaceLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.SurgeryWidthEvolution
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.ODE.AffineComparison
-import DifferentialGeometry.Analysis.ODE.Comparison.GapComparison
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ComponentFlow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ClassWidth
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.SurgeryWidthEvolution
+public import DifferentialGeometry.Analysis.ODE.Comparison.WeightedComparison
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter

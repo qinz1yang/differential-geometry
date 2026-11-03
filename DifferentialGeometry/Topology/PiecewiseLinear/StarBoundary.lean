@@ -1,7 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryFacets
-import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarCone
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkDimension
-import DifferentialGeometry.Topology.PiecewiseLinear.StarComplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarCone
+
+@[expose] public section
 
 open Set
 

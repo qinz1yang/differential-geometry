@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplementCover
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphCellSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphResidualSeparation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryComplementCover
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCellSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphResidualSeparation
+
+@[expose] public section
 
 open Set Topology
 

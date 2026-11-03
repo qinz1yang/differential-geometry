@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.RicciEigenpairUniqueness
-import DifferentialGeometry.Geometry.Curvature.SmoothRoundCylinderLeastRicci
-import DifferentialGeometry.Geometry.Bundle.Section
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RicciEigenpairUniqueness
+public import DifferentialGeometry.Geometry.Curvature.SmoothRoundCylinderLeastRicci
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle Filter

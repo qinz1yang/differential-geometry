@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCertificates
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCertificates
+
+@[expose] public section
 
 set_option autoImplicit false
 

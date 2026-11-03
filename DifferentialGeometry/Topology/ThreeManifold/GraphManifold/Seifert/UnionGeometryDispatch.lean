@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanTwisted
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierClassification
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeProduct
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanTwisted
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LensCarrierClassification
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeProduct
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -208,7 +213,7 @@ def openInteriorGeometry_of_torusMappingClassLinear (B : SeifertBlock W d) (hB :
 
 end SeifertBlock
 
-private def dispatchOpenDiffeomorph {M : Type u} [TopologicalSpace M]
+def dispatchOpenDiffeomorph {M : Type u} [TopologicalSpace M]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 3)) H}
     [ChartedSpace H M] (U : TopologicalSpace.Opens M) (h : ∀ x : M, x ∈ U) :
     U ≃ₘ⟮I, I⟯ M where

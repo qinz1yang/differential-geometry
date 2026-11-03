@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.AdjustmentChoiceFull
+module
+
+public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoiceFull
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Convolution
-import Mathlib.Analysis.Normed.Operator.Mul
+module
+
+public import Mathlib.Analysis.Convolution
+public import Mathlib.Analysis.Normed.Operator.Mul
+
+@[expose] public section
 
 noncomputable section
 

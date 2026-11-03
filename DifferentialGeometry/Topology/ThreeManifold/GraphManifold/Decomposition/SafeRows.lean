@@ -1,9 +1,12 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleHalfSpace
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeCircleTube
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeTopology
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Faces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponents
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FixInterior
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleHalfSpace
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeCircleTube
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeTopology
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Faces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FixInterior
+
+@[expose] public section
 
 set_option autoImplicit false
 

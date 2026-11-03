@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallNeckGerm
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereZero
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedSmoothCore
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallNeckGerm
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereZero
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelectedSmoothCore
+
+@[expose] public section
 
 set_option autoImplicit false
 

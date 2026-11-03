@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Const
-import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
-import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
-import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Const
+public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Indicator
+public import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
+
+@[expose] public section
 
 noncomputable section
 

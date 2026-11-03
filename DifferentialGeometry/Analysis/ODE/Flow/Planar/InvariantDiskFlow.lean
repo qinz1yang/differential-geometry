@@ -1,6 +1,10 @@
-import Mathlib.Dynamics.Flow
-import DifferentialGeometry.Analysis.Calculus.Inverse.UniformCurveInjectivity
-import DifferentialGeometry.Topology.FixedPoint.PlanarDisk
+module
+
+public import Mathlib.Dynamics.Flow
+public import DifferentialGeometry.Analysis.Calculus.Inverse.UniformCurveInjectivity
+public import DifferentialGeometry.Topology.FixedPoint.PlanarDisk
+
+@[expose] public section
 
 noncomputable section
 open Set Metric

@@ -3,9 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.IsAnnulusOnCompact
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSourceBicollar
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSourceSides
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.IsAnnulusOnCompact
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSourceBicollar
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSourceSides
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,9 +1,13 @@
-import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
-import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
-import Mathlib.Topology.Homotopy.Contractible
-import Mathlib.Algebra.Homology.Augment
-import Mathlib.Algebra.Category.ModuleCat.Abelian
-import Mathlib.Algebra.Category.ModuleCat.Colimits
+module
+
+public import Mathlib.AlgebraicTopology.SingularHomology.HomologyZero
+public import Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance
+public import Mathlib.Topology.Homotopy.Contractible
+public import Mathlib.Algebra.Homology.Augment
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Category.ModuleCat.Colimits
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -252,7 +256,7 @@ theorem singularZeroProjection_augmentation :
   exact SSet.liftCycles_ιChainComplex_homologyπ_homology₀ε
     (TopCat.toSSet.obj X) R σ
 
-private def reducedZeroOpcyclesIso :
+def reducedZeroOpcyclesIso :
     ((augmentedSingularChainComplex R X).sc' 2 1 0).opcycles ≅
       (TopCat.toSSet.obj X).homology R 0 :=
   (((augmentedSingularChainComplex R X).sc' 2 1 0).isoOpcyclesOfIsColimit
@@ -288,13 +292,13 @@ private theorem reducedZeroOpcyclesIso_augmentation :
     reducedZeroOpcyclesIso_projection]
   exact (singularZeroProjection_augmentation R X).symm
 
-private def reducedZeroArrowIso :
+def reducedZeroArrowIso :
     Arrow.mk ((augmentedSingularChainComplex R X).sc' 2 1 0).fromOpcycles ≅
       Arrow.mk ((TopCat.toSSet.obj X).homology₀ε R) :=
   Arrow.isoMk (reducedZeroOpcyclesIso R X) (Iso.refl R)
     (by simpa using! (reducedZeroOpcyclesIso_augmentation R X).symm)
 
-private def reducedZeroKernelIso :
+def reducedZeroKernelIso :
     ((augmentedSingularChainComplex R X).sc' 2 1 0).homology ≅
       kernel ((TopCat.toSSet.obj X).homology₀ε R) :=
   KernelFork.mapIsoOfIsLimit
@@ -355,7 +359,7 @@ theorem reducedSingularHomologyZeroIso_cycle {A : ModuleCat.{u} k}
   exact HomologicalComplex.liftCycles_i_assoc
     (augmentedSingularChainComplex R X) (i := 1) c 0 (by simp) hc (singularZeroProjection R X)
 
-private def reducedPositiveShortComplexIso (n : ℕ) :
+def reducedPositiveShortComplexIso (n : ℕ) :
     (augmentedSingularChainComplex R X).sc' (n + 3) (n + 2) (n + 1) ≅
       ((TopCat.toSSet.obj X).chainComplex R).sc' (n + 2) (n + 1) n :=
   ShortComplex.isoMk

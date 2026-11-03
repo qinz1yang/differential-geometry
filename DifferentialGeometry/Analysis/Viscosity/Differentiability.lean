@@ -1,10 +1,14 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Topology.Semicontinuity.Basic
-import DifferentialGeometry.Analysis.Calculus.Rademacher
-import DifferentialGeometry.Analysis.Calculus.Taylor
-import DifferentialGeometry.Analysis.Calculus.LocalExtr.SmoothTest
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Semicontinuity.Basic
+public import DifferentialGeometry.Analysis.Calculus.Rademacher
+public import DifferentialGeometry.Analysis.Calculus.Taylor
+public import DifferentialGeometry.Analysis.Calculus.LocalExtr.SmoothTest
+
+@[expose] public section
 
 noncomputable section
 

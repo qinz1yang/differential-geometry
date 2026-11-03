@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.RiemannianPointPicking
+module
+
+public import DifferentialGeometry.Geometry.Metric.RiemannianPointPicking
+
+@[expose] public section
 
 noncomputable section
 open Filter Set

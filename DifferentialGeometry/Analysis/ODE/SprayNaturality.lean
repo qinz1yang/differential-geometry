@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.Comp
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-import Mathlib.Analysis.ODE.Basic
-import Mathlib.Tactic.Abel
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.BoundedProbes
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ScalarProbes
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.IntrinsicEnergyPower
-import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ProbeMorrey
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Locality
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.ScalarProbes
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.IntrinsicEnergyPower
+public import DifferentialGeometry.Analysis.Integration.Measure.EuclideanPlane
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ProbeMorrey
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Locality
+
+@[expose] public section
 
 section
 

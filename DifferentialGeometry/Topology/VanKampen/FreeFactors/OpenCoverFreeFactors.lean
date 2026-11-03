@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreeFactor
-import DifferentialGeometry.Topology.VanKampen.FreeFactors.StarCoverGroups
-import DifferentialGeometry.Topology.VanKampen.FreeProduct
+module
+
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FreeFactor
+public import DifferentialGeometry.Topology.VanKampen.FreeFactors.StarCoverGroups
+public import DifferentialGeometry.Topology.VanKampen.FreeProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

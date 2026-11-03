@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
-import DifferentialGeometry.Geometry.Metric.Approximation.StripChart
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
+public import DifferentialGeometry.Geometry.Metric.Approximation.StripChart
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric

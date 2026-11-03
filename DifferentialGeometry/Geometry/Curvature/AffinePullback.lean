@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciNaturalityCross
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.RicciNaturalityCross
+
+@[expose] public section
 
 section
 set_option autoImplicit false

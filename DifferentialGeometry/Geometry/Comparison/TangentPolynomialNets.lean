@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalTangentGeometry
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalTangentGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

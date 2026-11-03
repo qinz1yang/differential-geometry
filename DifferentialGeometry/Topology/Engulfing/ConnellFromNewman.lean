@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Engulfing.CellEngulfing
-import DifferentialGeometry.Topology.Engulfing.ConnellCover
-import DifferentialGeometry.Topology.Sphere.TwoOpenCells
-import DifferentialGeometry.Topology.Engulfing.Stretch
+module
+
+public import DifferentialGeometry.Topology.Engulfing.CellEngulfing
+public import DifferentialGeometry.Topology.Engulfing.ConnellCover
+public import DifferentialGeometry.Topology.Sphere.TwoOpenCells
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Operator.Prod
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphAffineRemainderJets
+module
+
+public import Mathlib.Analysis.Normed.Operator.Prod
+public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphAffineRemainderJets
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

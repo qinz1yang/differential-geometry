@@ -1,5 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapToAbsoluteHomology
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyConnecting
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeCapToAbsoluteHomology
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ModuleHomologyConnecting
+import all DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CapProduct
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,14 +29,14 @@ variable {X : Type u} [TopologicalSpace X]
 private local instance connectingCycle_module (S : ShortComplex (ModuleCat.{u} ℤ)) :
     Module ℤ (LinearMap.ker S.g.hom) := (LinearMap.ker S.g.hom).module
 
-private theorem connecting_absolute_cocycle_closed {Y : Type u} [TopologicalSpace Y] (k : ℕ)
+theorem connecting_absolute_cocycle_closed {Y : Type u} [TopologicalSpace Y] (k : ℕ)
     (φ : LinearMap.ker ((integralSingularCochains Y).sc k).g.hom) :
     integralSingularCoboundary Y k (k + 1) φ.val = 0 := by
   have h := φ.property
   change integralSingularCoboundary Y k ((ComplexShape.up ℕ).next k) φ.val = 0 at h
   rwa [CochainComplex.next] at h
 
-private theorem cohomology_cap_connecting_class (A : Set X) (k m : ℕ)
+theorem cohomology_cap_connecting_class (A : Set X) (k m : ℕ)
     (α : LinearMap.ker ((integralSingularCochains A).sc k).g.hom)
     (φ : LinearMap.ker ((integralRelativeCochains A).sc (k + 1)).g.hom)
     (ψ : integralSingularCochain k X)

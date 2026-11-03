@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteManifoldCofaces
-import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdges
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteManifoldCofaces
+public import DifferentialGeometry.Topology.PiecewiseLinear.IncidentEdges
+
+@[expose] public section
 
 open Set
 

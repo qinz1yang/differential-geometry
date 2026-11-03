@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
-import DifferentialGeometry.Topology.VectorBundle.FrameTrivialization
+module
+
+public import DifferentialGeometry.Topology.VectorBundle.NormPreservingDisc
+public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Topology.LocalAtTarget
-import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+module
+
+public import Mathlib.Topology.LocalAtTarget
+public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set

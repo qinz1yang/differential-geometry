@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackCross
+module
+
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Naturality.PullbackCross
+
+@[expose] public section
 
 set_option autoImplicit false
 

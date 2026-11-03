@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyThresholdEstimates
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitative
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.CompactSupport
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceIdentities
-import DifferentialGeometry.Geometry.Operator.Scalar.DivergenceGradient
+module
+
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.CompactSupport
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceIdentities
+public import DifferentialGeometry.Geometry.Operator.Scalar.DivergenceGradient
+
+@[expose] public section
 
 set_option autoImplicit false
 

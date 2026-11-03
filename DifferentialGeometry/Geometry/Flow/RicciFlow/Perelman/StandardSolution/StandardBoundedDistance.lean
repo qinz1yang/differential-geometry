@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FixedDepthEscape
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarGeodesic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScaledTerminalRay
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FixedDepthEscape
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScalarGeodesic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardScaledTerminalRay
+
+@[expose] public section
 
 noncomputable section
 
@@ -11,16 +14,16 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardBoundedDistance.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem exists_standard_scalar_level_radius_escape_of_not_bounded
     {tau A B D : ℝ} (htau : 0 < tau) (hAB : A ≤ B) (hD : 0 ≤ D)
     (hnot : ¬ ∃ C : ℝ, ∀ (S : PartialStandardSolution) (t : ℝ),
-      t ∈ S.domain → tau ≤ t → t < 1 → ∀ p y : E3,
+      t ∈ S.domain → tau ≤ t → t < 1 → ∀ p y : StandardBoundedDistance.E3,
         metricScalarAt (S.metric t) p ≤ A →
         riemannianEDistOf (S.metric t) p y ≤ ENNReal.ofReal D →
         metricScalarAt (S.metric t) y ≤ C) :
-    ∃ (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (q y : ℕ → E3) (rho : ℝ),
+    ∃ (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (q y : ℕ → StandardBoundedDistance.E3) (rho : ℝ),
       0 < rho ∧
       (∀ i, time i ∈ (S i).domain ∧ tau ≤ time i ∧ time i < 1) ∧
       (∀ i, metricScalarAt ((S i).metric (time i)) (q i) = B) ∧
@@ -31,7 +34,7 @@ theorem exists_standard_scalar_level_radius_escape_of_not_bounded
         atTop (𝓝 rho) ∧
       Tendsto (fun i => metricScalarAt ((S i).metric (time i)) (y i)) atTop atTop := by
   classical
-  have hchoose (i : ℕ) : ∃ (S : PartialStandardSolution) (t : ℝ) (p y : E3),
+  have hchoose (i : ℕ) : ∃ (S : PartialStandardSolution) (t : ℝ) (p y : StandardBoundedDistance.E3),
       t ∈ S.domain ∧ tau ≤ t ∧ t < 1 ∧ metricScalarAt (S.metric t) p ≤ A ∧
         riemannianEDistOf (S.metric t) p y ≤ ENNReal.ofReal D ∧
         (i : ℝ) < metricScalarAt (S.metric t) y := by
@@ -69,7 +72,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 theorem exists_standard_scalar_bound_at_bounded_distance (A D : ℝ) (hD : 0 ≤ D) :
     ∃ C : ℝ, ∀ (S : PartialStandardSolution) (t : ℝ),
-      t ∈ S.domain → 3 / 4 ≤ t → t < 1 → ∀ p y : E3,
+      t ∈ S.domain → 3 / 4 ≤ t → t < 1 → ∀ p y : StandardBoundedDistance.E3,
         metricScalarAt (S.metric t) p ≤ A →
         riemannianEDistOf (S.metric t) p y ≤ ENNReal.ofReal D →
         metricScalarAt (S.metric t) y ≤ C := by

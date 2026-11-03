@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.Laplacian
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MovingGoodControls
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HclosFirstExit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowBallScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedBackwardTraceFirstExit
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MovingGoodControls
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedBackwardTraceFirstExit
+
+@[expose] public section
 
 set_option autoImplicit false
 

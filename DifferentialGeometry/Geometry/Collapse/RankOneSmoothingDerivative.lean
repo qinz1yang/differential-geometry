@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import Mathlib.MeasureTheory.Function.L2Space
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartDistanceDini
-import DifferentialGeometry.Geometry.Metric.Distance.DerivativeBound
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.MeasureTheory.Function.L2Space
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartDistanceDini
+public import DifferentialGeometry.Geometry.Metric.Distance.DerivativeBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

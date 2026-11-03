@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFold
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFold
+
+@[expose] public section
 
 set_option autoImplicit false
 

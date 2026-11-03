@@ -2,7 +2,11 @@
 Authors: Jack McCarthy
 Modified by: Ziyang Qin
 -/
-import DifferentialGeometry.Analysis.Multilinear.Mixed.DualFiber
+module
+
+public import DifferentialGeometry.Analysis.Multilinear.Mixed.DualFiber
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 

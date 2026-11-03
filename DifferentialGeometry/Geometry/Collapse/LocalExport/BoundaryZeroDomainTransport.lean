@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainBindingMap
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainSupportedIsotopy
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainBindingMap
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainSupportedIsotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudget
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowNeckScale
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Calculus.StepApproximation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudget
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowNeckScale
+public import DifferentialGeometry.Analysis.Calculus.StepApproximation
+import all Mathlib.Data.Nat.Find
+
+@[expose] public section
 
 set_option autoImplicit false
 

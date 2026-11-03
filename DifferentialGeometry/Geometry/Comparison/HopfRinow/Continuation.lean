@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import Mathlib.Topology.UniformSpace.Cauchy
-import Mathlib.Topology.EMetricSpace.Lipschitz
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.ChartVelocityConvergence
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.LocalGeodesicSeed
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.UniformUniqueness
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import Mathlib.Topology.UniformSpace.Cauchy
+public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.ChartVelocityConvergence
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.LocalGeodesicSeed
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.UniformUniqueness
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

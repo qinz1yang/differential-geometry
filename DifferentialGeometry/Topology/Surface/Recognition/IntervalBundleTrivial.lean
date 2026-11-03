@@ -1,5 +1,9 @@
-import Mathlib.Topology.UnitInterval
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import Mathlib.Topology.UnitInterval
+public import Mathlib.Topology.Homeomorph.Lemmas
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.StrictConvexBetween
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryClassification
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Projection
+module
+
+public import Mathlib.Analysis.Convex.StrictConvexBetween
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.IsometryClassification
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Projection
+
+@[expose] public section
 
 noncomputable section
 

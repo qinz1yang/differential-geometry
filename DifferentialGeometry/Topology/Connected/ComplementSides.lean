@@ -1,5 +1,9 @@
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Connected.LocallyPathConnected
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Connected.LocallyPathConnected
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set

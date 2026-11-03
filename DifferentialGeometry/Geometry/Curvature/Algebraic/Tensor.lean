@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
-import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
-import DifferentialGeometry.Geometry.TensorField.Functoriality.Pullback
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Tensor
+public import DifferentialGeometry.Geometry.TensorField.Functoriality.Pullback
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphData
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphModel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageFirstPruning
-import DifferentialGeometry.Geometry.Fibration.StagePlaneData
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphModel
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortStageFirstPruning
+public import DifferentialGeometry.Geometry.Fibration.StagePlaneData
+
+@[expose] public section
 
 set_option autoImplicit false
 

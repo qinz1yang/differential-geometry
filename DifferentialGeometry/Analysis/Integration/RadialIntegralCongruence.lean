@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.RadialIntegral
+module
+
+public import DifferentialGeometry.Analysis.Integration.RadialIntegral
+
+@[expose] public section
 
 noncomputable section
 

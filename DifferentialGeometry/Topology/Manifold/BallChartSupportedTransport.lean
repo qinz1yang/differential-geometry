@@ -1,6 +1,32 @@
-import DifferentialGeometry.Topology.ClosedBallComplement
-import DifferentialGeometry.Topology.Manifold.BallChartSupportedIsotopy
-import DifferentialGeometry.Topology.Manifold.SupportedPointMotion
+module
+
+public import DifferentialGeometry.Topology.ClosedBallComplement
+public import DifferentialGeometry.Topology.Manifold.BallChartSupportedIsotopy
+public import DifferentialGeometry.Topology.Manifold.SupportedPointMotion
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Nat
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Module.LocallyConvex
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +36,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology
 
 universe u
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev BallChartSupportedTransport.E3 := EuclideanSpace ℝ (Fin 3)
 
 namespace OrientedBallChart
 
@@ -23,8 +49,10 @@ def pushforward (c : OrientedBallChart M) (F : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3
     (Diffeomorph.preservesOrientation_symm hF)
 
 theorem pushforward_apply (c : OrientedBallChart M) (F : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ M.Carrier)
-    (hF : F.preservesOrientation M.orientation M.orientation) (x : E3) :
-    (c.pushforward F hF).chart x = F (c.chart x) := rfl
+    (hF : F.preservesOrientation M.orientation M.orientation) (x : BallChartSupportedTransport.E3) :
+    (c.pushforward F hF).chart x = F (c.chart x) := by
+  rw [pushforward, BallChart.pullback_apply]
+  rfl
 
 variable [PreconnectedSpace M.Carrier]
 
@@ -33,15 +61,15 @@ theorem exists_compact_diffeomorph_of_isPreconnected
     (hcU : c.chart '' Metric.closedBall 0 2 ⊆ U) (hdU : d.chart '' Metric.closedBall 0 2 ⊆ U) :
     ∃ F : M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ M.Carrier,
       F.preservesOrientation M.orientation M.orientation ∧
-      (∀ x ∈ Metric.closedBall (0 : E3) 2, F (c.chart x) = d.chart x) ∧
+      (∀ x ∈ Metric.closedBall (0 : BallChartSupportedTransport.E3) 2, F (c.chart x) = d.chart x) ∧
       ∃ K : Set M.Carrier, IsCompact K ∧ K ⊆ U ∧
         ∀ x ∉ K, F x = x ∧ F.symm x = x := by
-  have h02 : (0 : E3) ∈ Metric.closedBall (0 : E3) 2 := Metric.mem_closedBall_self (by norm_num)
+  have h02 : (0 : BallChartSupportedTransport.E3) ∈ Metric.closedBall (0 : BallChartSupportedTransport.E3) 2 := Metric.mem_closedBall_self (by norm_num)
   obtain ⟨F, K, hK, hKU, hFo, hF0, hFfix⟩ :=
     exists_supported_diffeomorph_apply_eq_of_isPreconnected M.orientation U hU hUc
       (c.chart 0) (d.chart 0) (hcU ⟨0, h02, rfl⟩) (hdU ⟨0, h02, rfl⟩)
   let c' := c.pushforward F hFo
-  have hc' : c'.chart (0 : E3) = d.chart (0 : E3) := hF0
+  have hc' : c'.chart (0 : BallChartSupportedTransport.E3) = d.chart (0 : BallChartSupportedTransport.E3) := hF0
   have hc'U : c'.chart '' Metric.closedBall 0 2 ⊆ U := by
     rintro y ⟨x, hx, rfl⟩
     change F (c.chart x) ∈ U
@@ -67,12 +95,12 @@ end OrientedBallChart
 
 namespace BallChart
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [T2Space M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace BallChartSupportedTransport.E3 M] [T2Space M]
   [PreconnectedSpace M]
 
 theorem isPathConnected_compl_image_closedBall_two (c : BallChart 3 (𝓡 3) M) :
     IsPathConnected ((c.chart '' Metric.closedBall 0 2)ᶜ : Set M) := by
-  let _ := ChartedSpace.locallyPathConnectedSpace E3 M
+  let _ := ChartedSpace.locallyPathConnectedSpace BallChartSupportedTransport.E3 M
   exact isPathConnected_compl_image_closedBall c.chart.toOpenPartialHomeomorph
     (Module.one_lt_rank_of_one_lt_finrank (by simp)) (by norm_num) c.closedBall_subset_source
 

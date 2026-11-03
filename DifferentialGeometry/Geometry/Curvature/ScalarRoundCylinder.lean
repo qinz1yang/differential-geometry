@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinder
-import DifferentialGeometry.Geometry.Curvature.ScalarPerturbation
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinder
+public import DifferentialGeometry.Geometry.Curvature.ScalarPerturbation
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff

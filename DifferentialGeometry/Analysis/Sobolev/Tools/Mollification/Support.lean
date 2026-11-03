@@ -1,6 +1,11 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
-import DifferentialGeometry.Analysis.Integration.Convolution.Support
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Basic
+public import DifferentialGeometry.Analysis.Integration.Convolution.Support
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
 
 noncomputable section
 

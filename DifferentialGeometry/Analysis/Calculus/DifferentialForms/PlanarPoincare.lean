@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Analysis.Elliptic.Planar.StreamFunction
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
+module
+
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Analysis.Elliptic.Planar.StreamFunction
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -99,7 +103,7 @@ private theorem sum_fderiv_normed_convolution_eq_zero
   simp_rw [hpoint]
   rw [integral_neg, hweakAmbient, neg_zero]
 
-private def planarFluxMap : V →L[ℝ] (V →L[ℝ] ℝ) :=
+def planarFluxMap : V →L[ℝ] (V →L[ℝ] ℝ) :=
   -(EuclideanSpace.proj 1).smulRight (EuclideanSpace.proj 0) +
     (EuclideanSpace.proj 0).smulRight (EuclideanSpace.proj 1)
 
@@ -236,10 +240,10 @@ theorem exists_contDiff_one_streamFunction_direct_of_continuousOn_hasWeakDiv_zer
     F (hF.mono (_root_.Metric.ball_subset_ball (by linarith))) Fseq
     (fun n => (hseq n).contDiffOn) hdivseq hlim
 
-private def planarRotation (v : V) : V :=
+def planarRotation (v : V) : V :=
   -v 1 • EuclideanSpace.single 0 1 + v 0 • EuclideanSpace.single 1 1
 
-private noncomputable def planarGradient (φ : V → ℝ) (x : V) : V :=
+noncomputable def planarGradient (φ : V → ℝ) (x : V) : V :=
   (InnerProductSpace.toDual ℝ V).symm (fderiv ℝ φ x)
 
 theorem exists_contDiff_one_potential_of_continuousOn_hasWeakClosed

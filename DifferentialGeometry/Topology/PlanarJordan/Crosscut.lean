@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PlanarJordan.ArcExtension
-import DifferentialGeometry.Topology.PlanarJordan.Transport
-import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
+module
+
+public import DifferentialGeometry.Topology.PlanarJordan.ArcExtension
+public import DifferentialGeometry.Topology.PlanarJordan.Transport
+public import DifferentialGeometry.Topology.PlanarJordan.Homeomorph
+
+@[expose] public section
 
 open Set
 

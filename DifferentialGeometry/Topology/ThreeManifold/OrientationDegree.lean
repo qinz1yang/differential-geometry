@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
-import DifferentialGeometry.Topology.ThreeManifold.Homology
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.AlgebraicTopology.SimplicialSet.TopAdj
+public import DifferentialGeometry.Topology.ThreeManifold.Homology
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set CategoryTheory CategoryTheory.Limits AlgebraicTopology
@@ -102,7 +106,7 @@ private theorem degree_simplex_chain_map (f : C(M, N)) {n : ℕ}
     integralCoefficients ((TopCat.toSSetObjEquiv (TopCat.of M) (.op ⦋n⦌)).symm s)
 
 omit [IsManifold ThreeModel ∞ M] [IsManifold ThreeModel ∞ N] in
-private theorem diffeomorph_punctured_mapsTo (e : M ≃ₘ⟮ThreeModel, ThreeModel⟯ N) (x : M) :
+theorem diffeomorph_punctured_mapsTo (e : M ≃ₘ⟮ThreeModel, ThreeModel⟯ N) (x : M) :
     Set.MapsTo e ({x}ᶜ) ({e x}ᶜ) := by
   intro z hz
   exact fun h => hz (e.injective h)

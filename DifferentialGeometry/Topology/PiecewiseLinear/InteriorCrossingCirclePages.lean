@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BicollarPages
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleBicollar
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarPages
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleBicollar
+
+@[expose] public section
 
 open Set Topology
 

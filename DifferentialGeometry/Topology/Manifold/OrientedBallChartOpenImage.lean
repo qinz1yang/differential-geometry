@@ -1,5 +1,23 @@
-import DifferentialGeometry.Topology.Manifold.BallChartOpenImage
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
+module
+
+public import DifferentialGeometry.Topology.Manifold.BallChartOpenImage
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +26,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.OrientedBallChart
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev OrientedBallChartOpenImage.E3 := EuclideanSpace ℝ (Fin 3)
 
 universe u v
 
@@ -20,8 +38,8 @@ theorem exists_orientedBallChart_of_open_embedding
     (hfo : ∀ x, Orientation.map (Fin 3)
       (hf.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
       (M.orientation.orientation x.val) = N.orientation.orientation (f x))
-    (hU : ∀ x ∈ Metric.closedBall (0 : E3) 2, c.chart x ∈ U) :
-    ∃ d : OrientedBallChart N, ∀ x (hx : x ∈ Metric.closedBall (0 : E3) 2),
+    (hU : ∀ x ∈ Metric.closedBall (0 : OrientedBallChartOpenImage.E3) 2, c.chart x ∈ U) :
+    ∃ d : OrientedBallChart N, ∀ x (hx : x ∈ Metric.closedBall (0 : OrientedBallChartOpenImage.E3) 2),
       d.chart x = f ⟨c.chart x, hU x hx⟩ := by
   classical
   obtain ⟨d, hsub, hd, hb⟩ := c.toBallChart.exists_ballChart_of_open_embedding U f hf hinj hU
@@ -29,8 +47,8 @@ theorem exists_orientedBallChart_of_open_embedding
   intro x hx
   have hxsrc := hsub hx
   obtain ⟨hxU, hxval⟩ := hd x hx
-  have h0U : c.chart (0 : E3) ∈ U := hU 0 (Metric.mem_closedBall_self (by norm_num))
-  let g : E3 → U := fun y =>
+  have h0U : c.chart (0 : OrientedBallChartOpenImage.E3) ∈ U := hU 0 (Metric.mem_closedBall_self (by norm_num))
+  let g : OrientedBallChartOpenImage.E3 → U := fun y =>
     if hy : c.chart y ∈ U then ⟨c.chart y, hy⟩ else ⟨c.chart 0, h0U⟩
   have hgx : g x = ⟨c.chart x, hxU⟩ := dite_eq_left hxU
   have hgc : (fun y => (g y).val) =ᶠ[𝓝 x] c.chart := by
@@ -40,7 +58,7 @@ theorem exists_orientedBallChart_of_open_embedding
   have hcg := IsLocalDiffeomorphAt.of_eventuallyEq hgc (c.chart.isLocalDiffeomorphAt _ _ _ hxsrc)
   have hgloc : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ g x :=
     DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict (fun y => (g y).property) hcg
-  have hdg : (d.chart : E3 → N.Carrier) =ᶠ[𝓝 x] f ∘ g := by
+  have hdg : (d.chart : OrientedBallChartOpenImage.E3 → N.Carrier) =ᶠ[𝓝 x] f ∘ g := by
     filter_upwards [d.chart.open_source.mem_nhds hx] with y hy
     obtain ⟨hyU, hyval⟩ := hd y hy
     rw [hyval]

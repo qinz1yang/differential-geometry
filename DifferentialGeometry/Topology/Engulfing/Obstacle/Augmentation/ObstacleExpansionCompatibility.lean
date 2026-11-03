@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Augmentation.ObstacleRefinement
-import DifferentialGeometry.Topology.Engulfing.Obstacle.Augmentation.ObstacleSourceSubdivision
-import DifferentialGeometry.Topology.SimplicialComplex.Expansion.ExpansionImageRefinement
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RelativeTriangulationExtension
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Obstacle.Augmentation.ObstacleRefinement
+public import DifferentialGeometry.Topology.Engulfing.Obstacle.Augmentation.ObstacleSourceSubdivision
+public import DifferentialGeometry.Topology.SimplicialComplex.Expansion.ExpansionImageRefinement
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RelativeTriangulationExtension
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

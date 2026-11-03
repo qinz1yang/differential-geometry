@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceCorollaries
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCurvatureBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TensorNormFinrankNeZero
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalMetricLowerBound
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceCorollaries
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientCurvatureBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TensorNormFinrankNeZero
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalMetricLowerBound
+
+@[expose] public section
 
 section
 
@@ -25,10 +28,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} {F : PointedFlowData.{u, uE, uH} (I := I) D}
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
-private local instance : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
+local instance AncientScalarMonotonicity.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance AncientScalarMonotonicity.instChartedSpaceM : ChartedSpace H F.M := F.charted
+local instance AncientScalarMonotonicity.instIsManifoldM : IsManifold I ∞ F.M := F.smooth
+local instance instIsManifoldAncientScalarMonotonicity : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
 private local instance : T2Space F.M := F.t2
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 
@@ -128,7 +131,6 @@ end
 
 section
 
-set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -146,10 +148,10 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-private local instance ancientScalarTopology : TopologicalSpace F.M := F.topology
-private local instance ancientScalarCharted : ChartedSpace H F.M := F.charted
-private local instance ancientScalarSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance ancientScalarC1 : IsManifold I 1 F.M :=
+local instance ancientScalarTopology : TopologicalSpace F.M := F.topology
+local instance ancientScalarCharted : ChartedSpace H F.M := F.charted
+local instance AncientScalarMonotonicity.ancientScalarSmooth : IsManifold I ∞ F.M := F.smooth
+local instance ancientScalarC1 : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance ancientScalarT2 : T2Space F.M := F.t2
 private local instance ancientScalarTangentT2 : T2Space (TangentBundle I F.M) := F.t2TangentBundle

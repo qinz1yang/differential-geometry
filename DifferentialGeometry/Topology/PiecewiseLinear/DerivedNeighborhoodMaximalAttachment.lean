@@ -3,8 +3,12 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCellAttachment
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodMaximalCell
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCellAttachment
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodMaximalCell
+
+@[expose] public section
 
 open Set Topology
 

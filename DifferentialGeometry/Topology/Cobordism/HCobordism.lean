@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Morse.Handle.LowHandles
-import DifferentialGeometry.Topology.Morse.Handle.MiddleHandles
-import DifferentialGeometry.Topology.Morse.Strip.Existence
+module
+
+public import DifferentialGeometry.Topology.Morse.Handle.LowHandles
+public import DifferentialGeometry.Topology.Morse.Handle.MiddleHandles
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

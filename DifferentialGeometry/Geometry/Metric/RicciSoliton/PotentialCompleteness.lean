@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.LinearGrowthComplete
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ScalarLowerBound
-import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
+module
+
+public import DifferentialGeometry.Analysis.ODE.LinearGrowthComplete
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ScalarLowerBound
+public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

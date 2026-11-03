@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Lp.PiLp
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.PiLp
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
+
+@[expose] public section
 
 noncomputable section
 
@@ -11,7 +15,7 @@ namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev.timeH1
 variable {ι : Type*} [Fintype ι] {Z : ι → Type*}
   [∀ i, NormedAddCommGroup (Z i)] [∀ i, NormedSpace ℝ (Z i)] {T : ℝ}
 
-private def piLpEquivAux
+def piLpEquivAux
     (e : timeL2 (PiLp 2 Z) T ≃ₗᵢ[ℝ] PiLp 2 (fun i => timeL2 (Z i) T)) :
     timeH1 (PiLp 2 Z) T ≃ₗᵢ[ℝ] PiLp 2 (fun i => timeH1 (Z i) T) where
   toFun u := WithLp.toLp 2 (fun i => mk (u.initial i) (e u.deriv i))

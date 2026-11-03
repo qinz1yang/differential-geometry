@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Convex.Contractible
-import DifferentialGeometry.Topology.Covering.SimplyConnected
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Topology.Covering.SimplyConnected
+
+@[expose] public section
 
 set_option autoImplicit false
 

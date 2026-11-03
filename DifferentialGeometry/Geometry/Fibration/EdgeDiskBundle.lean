@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeCornerRegularity
-import DifferentialGeometry.Geometry.Fibration.EdgeCompactDomainComponents
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeCornerRegularity
+public import DifferentialGeometry.Geometry.Fibration.EdgeCompactDomainComponents
+
+@[expose] public section
 
 set_option autoImplicit false
 

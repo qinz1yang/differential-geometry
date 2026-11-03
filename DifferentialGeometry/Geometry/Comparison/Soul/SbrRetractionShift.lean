@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientShift
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrRetraction
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrGradientShift
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrRetraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

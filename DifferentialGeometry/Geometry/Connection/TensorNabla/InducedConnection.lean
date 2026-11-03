@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import DifferentialGeometry.Geometry.LieDerivative.Tensor
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import DifferentialGeometry.Geometry.LieDerivative.Tensor
+
+@[expose] public section
 
 namespace DifferentialGeometry
 namespace TensorLieDeriv
@@ -602,7 +606,7 @@ noncomputable def tensor0SModelInChart (s : ℕ) (x₀ : M)
   tensor0SModelAt (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
     s x₀ ((extChartAt I x₀).symm y) (A ((extChartAt I x₀).symm y))
 
-private noncomputable def vectorFieldModelInChart (x₀ : M)
+noncomputable def vectorFieldModelInChart (x₀ : M)
     (X : ContMDiffSection I E n (TangentSpace I : M → Type _)) (y : E) : E :=
   tangentSpaceModelContinuousLinearEquiv (I := 𝓘(𝕜, E)) y
     (VectorField.mpullbackWithin 𝓘(𝕜, E) I (extChartAt I x₀).symm

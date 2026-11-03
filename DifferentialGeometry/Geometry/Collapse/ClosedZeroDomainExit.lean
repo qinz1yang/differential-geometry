@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelSelectedSmoothCore
-import DifferentialGeometry.Geometry.Collapse.ClosedStageExports
-import DifferentialGeometry.Geometry.Fibration.ZeroDomainDecomposition
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyZeroSublevelSelectedSmoothCore
+public import DifferentialGeometry.Geometry.Collapse.ClosedStageExports
+public import DifferentialGeometry.Geometry.Fibration.ZeroDomainDecomposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

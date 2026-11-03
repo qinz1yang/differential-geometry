@@ -3,15 +3,19 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.SpecificCodomains.Pi
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ConvexityBridge
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianComparisonAngle
-import DifferentialGeometry.Geometry.Comparison.Toponogov.SupportAlgebra
-import DifferentialGeometry.Geometry.Comparison.Variation.RadialEndpoint
-import DifferentialGeometry.Geometry.Curvature.Nonnegative
-import DifferentialGeometry.Geometry.Metric.CurveEnergy
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ConvexityBridge
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianComparisonAngle
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SupportAlgebra
+public import DifferentialGeometry.Geometry.Comparison.Variation.RadialEndpoint
+public import DifferentialGeometry.Geometry.Curvature.Nonnegative
+public import DifferentialGeometry.Geometry.Metric.CurveEnergy
+
+@[expose] public section
 
 set_option autoImplicit false
 

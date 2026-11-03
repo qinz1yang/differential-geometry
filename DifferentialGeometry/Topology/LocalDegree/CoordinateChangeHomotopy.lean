@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.LocalDegree.LinearizationHomotopy
-import DifferentialGeometry.Topology.LocalDegree.SphereMapHomotopy
-import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.LinearizationHomotopy
+public import DifferentialGeometry.Topology.LocalDegree.SphereMapHomotopy
+public import DifferentialGeometry.Topology.VectorField.PartialDiffeomorphLinearization
+
+@[expose] public section
 
 set_option autoImplicit false
 open Filter Metric Set

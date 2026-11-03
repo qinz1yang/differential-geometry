@@ -1,13 +1,15 @@
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
-import DifferentialGeometry.Topology.Manifold.SmoothExtension
-import DifferentialGeometry.Topology.Manifold.HalfSpaceExtension
-import DifferentialGeometry.Topology.Manifold.IntervalExtension
-import DifferentialGeometry.Topology.Compactness.TimeInterval
-import DifferentialGeometry.Topology.Manifold.Quotient
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.TimeDerivative
-import DifferentialGeometry.Geometry.Curve.Reparametrization
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
+module
+
+public import DifferentialGeometry.Topology.Homotopy.LoopModel
+public import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
+public import DifferentialGeometry.Topology.Manifold.SmoothExtension
+public import DifferentialGeometry.Topology.Manifold.HalfSpaceExtension
+public import DifferentialGeometry.Topology.Manifold.IntervalExtension
+public import DifferentialGeometry.Topology.Compactness.TimeInterval
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.TimeDerivative
+public import DifferentialGeometry.Geometry.Curve.Reparametrization
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import Mathlib
-import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
-import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChartParallelTransportOpNorm.ChartLeviCivitaParallelCLM
-import DifferentialGeometry.Geometry.TensorField.Norm.Operator
-import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
+module
+
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.ChartParallelTransportOpNorm.ChartLeviCivitaParallelCLM
+public import DifferentialGeometry.Geometry.TensorField.Norm.Operator
+public import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev.HebeyBlock
 open DifferentialGeometry.Geometry.Curvature
@@ -239,7 +243,7 @@ private lemma christoffelCorrection_summand_opNorm_le
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private def pouTsupportSet (α : M) : Set M :=
+def pouTsupportSet (α : M) : Set M :=
   tsupport (fun x : M =>
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
 

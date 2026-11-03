@@ -1,10 +1,16 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Normed
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Geometry.Manifold.Instances.Quotient
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.VectorBundle.Orientation.BasisContinuity
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
-import DifferentialGeometry.Topology.Manifold.Orientation
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Normed
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.VectorBundle.Orientation.BasisContinuity
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Speed
+public import DifferentialGeometry.Topology.Manifold.Orientation
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.TotallySplit
+
+@[expose] public section
 
 set_option autoImplicit false
 

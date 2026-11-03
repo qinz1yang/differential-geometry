@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportDerivative
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
+module
+
+public import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportDerivative
+public import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityFamily
+
+@[expose] public section
 
 noncomputable section
 

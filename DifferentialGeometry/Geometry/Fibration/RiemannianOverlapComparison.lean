@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.OverlapComparisonChain
-import DifferentialGeometry.Geometry.Fibration.RiemannianSegmentComparison
-import DifferentialGeometry.Geometry.Metric.Approximation.CommonLongChordEstimates
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.OverlapComparisonChain
+public import DifferentialGeometry.Geometry.Metric.Approximation.CommonLongChordEstimates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

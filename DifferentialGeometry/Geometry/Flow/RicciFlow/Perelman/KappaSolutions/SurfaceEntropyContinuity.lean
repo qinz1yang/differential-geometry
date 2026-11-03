@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.ParametricContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyBasic
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.ParametricContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyBasic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+local instance SurfaceEntropyContinuity.instIsManifoldRealOfNatWithTopENat_differentialGeometry : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
 omit [CompleteSpace E] in
 theorem surfaceArea_pos [Nonempty M] (g : SmoothRiemannianMetric I M) :

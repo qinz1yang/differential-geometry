@@ -1,6 +1,10 @@
-import Mathlib.Topology.Algebra.GroupWithZero
-import DifferentialGeometry.Geometry.Neck.Chart
-import DifferentialGeometry.Topology.Compactness.OpensProductChartBand
+module
+
+public import Mathlib.Topology.Algebra.GroupWithZero
+public import DifferentialGeometry.Geometry.Neck.Chart
+public import DifferentialGeometry.Topology.Compactness.OpensProductChartBand
+
+@[expose] public section
 
 noncomputable section
 open Set

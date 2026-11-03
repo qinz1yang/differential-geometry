@@ -1,6 +1,10 @@
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.ChartBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.SummandBound
+module
+
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.ChartBound
+public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.SummandBound
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric
   (fiberNormSqSummand

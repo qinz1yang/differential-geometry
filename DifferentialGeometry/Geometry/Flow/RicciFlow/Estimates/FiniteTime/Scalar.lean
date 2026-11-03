@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarLowerBound
-import DifferentialGeometry.Analysis.Calculus.BarrierBlowup
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarLowerBound
+public import DifferentialGeometry.Analysis.Calculus.BarrierBlowup
+
+@[expose] public section
 
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature

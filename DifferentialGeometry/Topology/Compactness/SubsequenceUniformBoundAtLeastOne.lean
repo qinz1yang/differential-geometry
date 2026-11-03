@@ -1,6 +1,10 @@
-import Mathlib.Order.Filter.AtTopBot.Archimedean
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import DifferentialGeometry.Topology.Compactness.SubsequenceUniformBound
+module
+
+public import Mathlib.Order.Filter.AtTopBot.Archimedean
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import DifferentialGeometry.Topology.Compactness.SubsequenceUniformBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

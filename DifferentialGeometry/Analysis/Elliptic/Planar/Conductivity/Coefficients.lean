@@ -1,5 +1,13 @@
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Topology.Instances.Matrix
+
+@[expose] public section
 
 section
 

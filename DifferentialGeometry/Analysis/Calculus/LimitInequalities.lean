@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Topology.Order.OrderClosed
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Tactic
+
+@[expose] public section
 
 noncomputable section
 open Filter

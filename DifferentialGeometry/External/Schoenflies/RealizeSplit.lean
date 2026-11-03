@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.CellulationInvariants
-import DifferentialGeometry.External.Schoenflies.JordanClosed
-import DifferentialGeometry.External.Schoenflies.Graph.PathGraph
+module
+
+public import DifferentialGeometry.External.Schoenflies.CellulationInvariants
+public import DifferentialGeometry.External.Schoenflies.JordanClosed
+public import DifferentialGeometry.External.Schoenflies.Graph.PathGraph
+
+@[expose] public section
 
 /-!
 # Realizing a 2-cell split

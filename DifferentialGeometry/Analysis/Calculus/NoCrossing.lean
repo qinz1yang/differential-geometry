@@ -1,7 +1,11 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Order.OrderClosed
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.FibreApproximation
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.FibreRoot
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.FibreApproximation
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Hypersurface.FibreRoot
+
+@[expose] public section
 
 set_option autoImplicit false
 

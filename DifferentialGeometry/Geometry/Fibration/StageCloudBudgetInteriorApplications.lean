@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetInterior
-import DifferentialGeometry.Geometry.Fibration.StageEdgeTest
-import DifferentialGeometry.Geometry.Fibration.StageFirstTest
-import DifferentialGeometry.Geometry.Fibration.StageSlimTestApplications
-import DifferentialGeometry.Geometry.Fibration.CloudPlaneApproximation
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetInterior
+public import DifferentialGeometry.Geometry.Fibration.CloudPlaneApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 

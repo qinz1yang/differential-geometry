@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Intrinsic
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
-import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
+module
+
+public import DifferentialGeometry.Geometry.Comparison.InjectivityRadius.Intrinsic
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+public import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

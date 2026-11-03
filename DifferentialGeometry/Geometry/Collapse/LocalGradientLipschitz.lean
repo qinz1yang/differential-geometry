@@ -1,9 +1,13 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Module.Complemented
-import Mathlib.Dynamics.Flow
-import Mathlib.Topology.UniformSpace.Dini
-import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
-import DifferentialGeometry.Geometry.Comparison.VectorAdaptedStability
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Module.Complemented
+public import Mathlib.Dynamics.Flow
+public import Mathlib.Topology.UniformSpace.Dini
+public import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
+public import DifferentialGeometry.Geometry.Comparison.VectorAdaptedStability
+
+@[expose] public section
 
 set_option autoImplicit false
 

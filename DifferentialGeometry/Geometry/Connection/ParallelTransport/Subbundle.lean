@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Kernel
-import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
+public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
+public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Kernel
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField.MetricContinuity
-import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Formula
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField.MetricContinuity
+public import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Formula
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator

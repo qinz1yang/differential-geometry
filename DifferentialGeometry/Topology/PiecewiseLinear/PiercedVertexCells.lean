@@ -3,9 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphCoveringEdgeCells
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexCellIntersections
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexEdgePasting
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCoveringEdgeCells
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexCellIntersections
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexEdgePasting
+
+@[expose] public section
 
 open Set Topology Function
 

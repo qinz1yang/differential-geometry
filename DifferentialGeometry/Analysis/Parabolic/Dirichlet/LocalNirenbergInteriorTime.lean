@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalNirenbergTimeEnergy
-import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalNirenbergTimeEnergy
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
+
+@[expose] public section
 
 noncomputable section
 

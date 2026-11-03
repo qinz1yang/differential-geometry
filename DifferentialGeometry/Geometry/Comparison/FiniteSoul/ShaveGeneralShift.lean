@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOrthogonalShift
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveOrthogonalShift
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerLabels
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceOpenSeparation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerLabels
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceOpenSeparation
+
+@[expose] public section
 
 set_option autoImplicit false
 

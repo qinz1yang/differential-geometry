@@ -1,5 +1,9 @@
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+
+@[expose] public section
 
 open Filter
 

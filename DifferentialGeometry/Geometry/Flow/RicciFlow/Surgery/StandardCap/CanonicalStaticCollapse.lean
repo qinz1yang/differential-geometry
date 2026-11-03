@@ -1,5 +1,26 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalCapChart
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticCollapseLength
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalCapChart
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticCollapseLength
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Separation.Regular
+public import Mathlib.CategoryTheory.Localization.HasLocalization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,12 +32,14 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
-    ChartedSpace E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
-private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
-    IsManifold (𝓡 3) ∞ (InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
+abbrev CanonicalStaticCollapse.E3 := EuclideanSpace ℝ (Fin 3)
+private local instance : Fact (Module.finrank ℝ CanonicalStaticCollapse.E3 = 2 + 1) := ⟨by simp⟩
+instance instChartedSpaceCanonicalStaticCollapse {B : ℝ} {hB : 0 < B} :
+    ChartedSpace CanonicalStaticCollapse.E3 (InsertionQuotient hB) :=
+  radialCapAttachmentChartedSpace transitionEnd_pos hB
+instance instIsManifoldCanonicalStaticCollapse {B : ℝ} {hB : 0 < B} :
+    IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
+  radialCapAttachment_isManifold transitionEnd_pos hB
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -26,11 +49,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {d : normalizedDatum g x₀ δ k}
   {A : ℝ} {hA : 0 < A} {D : ℝ} {m : ℕ} {ε : ℝ}
 
-private def centralOpenMap (δ : ℝ) : C(neckCentralDomain δ, openCylinder δ⁻¹) :=
+def centralOpenMap (δ : ℝ) : C(neckCentralDomain δ, openCylinder δ⁻¹) :=
   ⟨fun q => ⟨q.1.1, q.2⟩,
     (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _⟩
 
-private def centralImageMap (d : normalizedDatum g x₀ δ k) :
+def centralImageMap (d : normalizedDatum g x₀ δ k) :
     C(neckCentralDomain δ, d.oriented.controlledImage) :=
   ⟨fun q => ⟨d.oriented.controlledMap (centralOpenMap δ q),
     d.oriented.controlledMap_mem_controlledImage _⟩,

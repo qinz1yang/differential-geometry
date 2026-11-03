@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.CircleSlimFibrePropertiesApplications
-import DifferentialGeometry.Geometry.Fibration.DihedralTinyCharts
-import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreIsotopy
+module
+
+public import DifferentialGeometry.Geometry.Collapse.DihedralLocalChartFamily
+
+@[expose] public section
 
 set_option autoImplicit false
 

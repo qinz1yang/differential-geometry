@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Energy.EvolvingCaccioppoli
-import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Sobolev
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Energy.EvolvingCaccioppoli
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Sobolev
+
+@[expose] public section
 
 noncomputable section
 

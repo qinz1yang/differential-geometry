@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchorSurvivor
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentProtection
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchorSurvivor
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentProtection
+
+@[expose] public section
 
 set_option autoImplicit false
 

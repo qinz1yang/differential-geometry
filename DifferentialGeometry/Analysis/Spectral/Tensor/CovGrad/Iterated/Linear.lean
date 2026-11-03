@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Cm
+
+@[expose] public section
 
 noncomputable section
 

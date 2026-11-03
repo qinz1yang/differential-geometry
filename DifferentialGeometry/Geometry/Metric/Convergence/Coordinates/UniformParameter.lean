@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

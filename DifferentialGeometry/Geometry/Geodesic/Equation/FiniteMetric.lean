@@ -1,7 +1,13 @@
-import Mathlib.Geometry.Manifold.VectorField.Pullback
-import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
-import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricSpray
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
+module
+
+public import Mathlib.Geometry.Manifold.VectorField.Pullback
+public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricSpray
+public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCoefficients
+import all DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+import all DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,8 +19,7 @@ open scoped Manifold ContDiff
 namespace Bundle.ContMDiffRiemannianMetric
 
 open DifferentialGeometry.MetricKoszul (metricSpray fderiv_tangent_lift_metricSpray)
-open private pullbackCoefficients isCoercive_chartCoefficients chartCoefficients_transition from
-  DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+open Bundle.ContMDiffRiemannianMetric (pullbackCoefficients isCoercive_chartCoefficients chartCoefficients_transition)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [DifferentialGeometry.ContinuousDualEquiv E] [FiniteDimensional ℝ E]
@@ -72,8 +77,7 @@ open scoped Manifold ContDiff Topology
 
 namespace Bundle.ContMDiffRiemannianMetric
 
-open private chartDerivative_transition from
-  DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+open Bundle.ContMDiffRiemannianMetric (chartDerivative_transition)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -162,8 +166,7 @@ open scoped Manifold ContDiff Topology
 namespace Bundle.ContMDiffRiemannianMetric
 
 open DifferentialGeometry.MetricKoszul (metricSpray metricSpray_contDiffOn_succ)
-open private pullbackCoefficients isCoercive_chartCoefficients from
-  DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+open Bundle.ContMDiffRiemannianMetric (pullbackCoefficients isCoercive_chartCoefficients)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

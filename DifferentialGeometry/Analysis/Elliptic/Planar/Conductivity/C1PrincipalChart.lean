@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.ContinuousStreamFunction
-import DifferentialGeometry.Analysis.Elliptic.Planar.IsothermalPrincipal
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Planar.IsothermalPrincipal
+public import DifferentialGeometry.Analysis.Calculus.DifferentialForms.PlanarPoincare
+
+@[expose] public section
 
 set_option autoImplicit false
 

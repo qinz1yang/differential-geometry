@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.UnboundedComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusEnds
+module
+
+public import DifferentialGeometry.Topology.Connected.UnboundedComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusEnds
+
+@[expose] public section
 
 open Set Topology
 

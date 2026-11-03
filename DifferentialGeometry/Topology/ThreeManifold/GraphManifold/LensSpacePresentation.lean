@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensGluing
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensGluing
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

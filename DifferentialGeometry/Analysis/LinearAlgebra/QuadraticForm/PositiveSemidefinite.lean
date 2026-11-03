@@ -1,5 +1,9 @@
-import Mathlib.LinearAlgebra.BilinearForm.Properties
-import Mathlib.Basic.Real.Basic
+module
+
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

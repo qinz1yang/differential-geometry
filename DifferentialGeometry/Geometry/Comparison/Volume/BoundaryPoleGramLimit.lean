@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiSlope
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiSlope
+
+@[expose] public section
 
 set_option autoImplicit false
 

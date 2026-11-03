@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.Geometry.Manifold.Instances.Real
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceSign
-import DifferentialGeometry.Geometry.Boundary.DefiningFunction.Comparison
-import DifferentialGeometry.Analysis.Calculus.SupportedMultiplication
+module
+
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceSign
+public import DifferentialGeometry.Geometry.Boundary.DefiningFunction.Comparison
+public import DifferentialGeometry.Analysis.Calculus.SupportedMultiplication
+
+@[expose] public section
 
 set_option autoImplicit false
 

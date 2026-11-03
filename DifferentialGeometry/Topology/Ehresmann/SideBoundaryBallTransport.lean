@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
-import DifferentialGeometry.Analysis.ODE.Uniqueness
-import DifferentialGeometry.Topology.Ehresmann.BallTrivialization
-import DifferentialGeometry.Topology.Ehresmann.SideBoundaryVectorFlow
+module
+
+public import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
+public import DifferentialGeometry.Analysis.ODE.Uniqueness
+public import DifferentialGeometry.Topology.Ehresmann.BallTrivialization
+public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryVectorFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 

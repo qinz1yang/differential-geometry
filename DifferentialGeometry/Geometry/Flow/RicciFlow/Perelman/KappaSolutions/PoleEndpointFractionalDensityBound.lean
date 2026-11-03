@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientFractionalDensityBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientFractionalDensityBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.RegularPoleRescalings
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,11 +23,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : RealTimeInterval}
   (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
-private local instance : T2Space F.M := F.t2
-private local instance : SigmaCompactSpace F.M := F.sigmaCompact
+local instance PoleEndpointFractionalDensityBound.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance PoleEndpointFractionalDensityBound.instChartedSpaceM : ChartedSpace H F.M := F.charted
+local instance PoleEndpointFractionalDensityBound.instIsManifoldRealSomeENatTopM : IsManifold I ∞ F.M := F.smooth
+local instance PoleEndpointFractionalDensityBound.instT2SpaceM : T2Space F.M := F.t2
+local instance PoleEndpointFractionalDensityBound.instSigmaCompactSpaceM : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 

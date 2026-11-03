@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopProjectionSigns
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopSublevelExact
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopVerticalBase
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopProjectionSigns
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopSublevelExact
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopVerticalBase
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

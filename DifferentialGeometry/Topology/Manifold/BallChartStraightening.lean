@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.BallEmbeddingFamilyStraightening
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.BallEmbeddingFamilyStraightening
+
+@[expose] public section
 
 set_option autoImplicit false
 

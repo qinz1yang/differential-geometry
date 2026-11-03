@@ -1,5 +1,25 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.SmoothSection.CompactChartJetBound
-import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.SobolevDecay
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SmoothSection.CompactChartJetBound
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.SobolevDecay
+import all Mathlib.Algebra.Group.Nat.Defs
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Completion
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,16 +3,19 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Complex.ReImTopology
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
-import Mathlib.Topology.Constructions
-import DifferentialGeometry.Geometry.HarmonicMap.TwoMapGraphContact
-import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalGraphSide
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ReplacementSeamChart
-import DifferentialGeometry.Topology.Planar.LocalDiffeomorph
+module
+
+public import Mathlib.Analysis.Complex.ReImTopology
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import Mathlib.Topology.Constructions
+public import DifferentialGeometry.Geometry.HarmonicMap.TwoMapGraphContact
+public import DifferentialGeometry.Geometry.MinimalSurface.Boundary.ConormalGraphSide
+public import DifferentialGeometry.Topology.Planar.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 

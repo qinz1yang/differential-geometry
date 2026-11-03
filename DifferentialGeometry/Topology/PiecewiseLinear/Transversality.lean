@@ -1,12 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingSurfaceLineChart
-import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.LocalLinePolyhedron
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeNeighborhoodExists
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeOuterTrace
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBall
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCurveTriangulation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocalLinePolyhedron
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeOuterTrace
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCurveTriangulation
+
+@[expose] public section
 
 open Set Topology
 

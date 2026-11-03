@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.ChartEndpoint
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Smallness
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.SymmetricFlow
-import DifferentialGeometry.Geometry.Exponential.NormalBall.MetricBounds
-import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.ChartEndpoint
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Smallness
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.SymmetricFlow
+public import DifferentialGeometry.Geometry.Exponential.NormalBall.MetricBounds
+public import DifferentialGeometry.Geometry.Exponential.Variation.Smoothness
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle Manifold

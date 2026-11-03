@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Dynamics.Flow
-import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleCompactness
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Dynamics.Flow
+public import DifferentialGeometry.Geometry.Comparison.Soul.NormalBundleCompactness
+
+@[expose] public section
 
 set_option autoImplicit false
 

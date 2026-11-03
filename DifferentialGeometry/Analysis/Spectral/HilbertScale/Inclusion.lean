@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.HilbertScale.Defs
+module
+
+public import DifferentialGeometry.Analysis.Spectral.HilbertScale.Diagonal
+
+@[expose] public section
 
 noncomputable section
 

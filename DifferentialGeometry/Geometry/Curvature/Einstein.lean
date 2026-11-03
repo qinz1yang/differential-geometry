@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import Mathlib.Tactic
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionOne.Flat
+public import Mathlib.Tactic
+
+@[expose] public section
 
 noncomputable section
 

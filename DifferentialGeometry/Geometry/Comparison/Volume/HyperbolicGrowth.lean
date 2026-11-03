@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Estimates.GaussianSeries
-import DifferentialGeometry.Geometry.Comparison.Volume.Model
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
+module
+
+public import DifferentialGeometry.Analysis.Estimates.GaussianSeries
+public import DifferentialGeometry.Geometry.Comparison.Volume.Model
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
+import all DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
+
+@[expose] public section
 
 noncomputable section
 

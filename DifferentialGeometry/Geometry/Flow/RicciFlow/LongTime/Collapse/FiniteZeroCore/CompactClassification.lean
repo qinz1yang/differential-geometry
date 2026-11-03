@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
-import DifferentialGeometry.Geometry.Thurston.ClosedNonnegativeClassification
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactClassification
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Metric.Approximation.NonnegativeSectional
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.NonnegativeClassificationProof
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactClassification
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Metric.Approximation.NonnegativeSectional
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.NonnegativeClassificationProof
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -27,7 +29,7 @@ theorem isCompactNonnegativeType_of_sectional_nonneg (P : ConnectedClosedOriente
         (isCompactNonnegativeType_of_sphericalProduct P G)
         (isCompactNonnegativeType_of_euclidean P G)))
 
-private instance finrankThreeNeZero : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
+instance finrankThreeNeZero : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
 
 theorem isCompactNonnegativeType_of_finite_metric (P : ConnectedClosedOrientedManifold.{u} 3)
     {n : ℕ∞ω} (hn : (2 : ℕ∞ω) ≤ n)

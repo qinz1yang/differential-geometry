@@ -1,9 +1,12 @@
-import DifferentialGeometry.Topology.Embedding.Factor
-import DifferentialGeometry.Topology.Embedding.SaddleQuadraticIsotopy
-import DifferentialGeometry.Topology.LevelSet.QuadraticGraph
-import DifferentialGeometry.Topology.Morse.RegularLevel.SaddleQuadraticVelocity
-import DifferentialGeometry.Topology.SphereSeparation.HeightCapComponent
-import DifferentialGeometry.Topology.SphereSeparation.HeightLevel
+module
+
+public import DifferentialGeometry.Topology.Embedding.SaddleQuadraticIsotopy
+public import DifferentialGeometry.Topology.LevelSet.QuadraticGraph
+public import DifferentialGeometry.Topology.Morse.RegularLevel.SaddleQuadraticVelocity
+public import DifferentialGeometry.Topology.SphereSeparation.HeightCapComponent
+public import DifferentialGeometry.Topology.SphereSeparation.HeightLevel
+
+@[expose] public section
 
 open Set Metric Filter Manifold
 open scoped ContDiff Manifold Topology

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Core
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.GraphRegion
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothGraphChart
-import DifferentialGeometry.Topology.Ends.CylindricalCoreBoundary
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Core
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.SmoothGraphChart
+public import DifferentialGeometry.Topology.Ends.CylindricalCoreBoundary
+
+@[expose] public section
 
 noncomputable section
 
@@ -90,10 +93,10 @@ open Hyperbolic (HUpper)
 variable {m : ℕ} {Γ : Subgroup (PO (m + 1) 1)} [DiscreteTopology Γ]
   {r : ℝ} (D : FiniteCuspTruncation (Nat.le_add_left 1 m) Γ r) (ξ : D.centers)
 
-private local instance (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
+local instance Section.instMulActionSubtypePOHAddNatOfNatMemSubgroupHUpper (Δ : Subgroup (PO (m + 1) 1)) : MulAction Δ (HUpper (m + 1)) :=
   EquivariantMap.subAction (Nat.le_add_left 1 m) Δ
 
-private local instance (Δ : Subgroup (PO (m + 1) 1)) : ContinuousConstSMul Δ (HUpper (m + 1)) :=
+local instance Section.instContinuousConstSMulSubtypePOHAddNatOfNatMemSubgroupHUpper (Δ : Subgroup (PO (m + 1) 1)) : ContinuousConstSMul Δ (HUpper (m + 1)) :=
   ⟨fun γ => (HyperbolicAction.contMDiff_po_smul m ∞ (γ : PO (m + 1) 1)).continuous⟩
 
 private local instance (Δ : Subgroup (PO (m + 1) 1)) :
@@ -110,10 +113,10 @@ local notation "S" => (Quotient.mk (MulAction.orbitRel P (HUpper (m + 1)))) ''
 local notation "I" => 𝓘(ℝ, EuclideanSpace ℝ (Fin (m + 1)))
 local notation "K" => 𝓘(ℝ, Fin m → ℝ)
 
-private local instance : IsCancelSMul P (HUpper (m + 1)) :=
+local instance Section.instIsCancelSMulSubtypePOHAddNatOfNatMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersHUpper : IsCancelSMul P (HUpper (m + 1)) :=
   EquivariantMap.isCancelSMul_subAction (Nat.le_add_left 1 m) (show P ≤ Γ from inf_le_left)
 
-private local instance : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
+local instance Section.instProperlyDiscontinuousSMulSubtypePOHAddNatOfNatMemSubgroupHUpper : ProperlyDiscontinuousSMul Γ (HUpper (m + 1)) :=
   OrbifoldCompactness.properlyDiscontinuous_subAction (Nat.le_add_left 1 m) Γ hΓ
 
 omit [IsCancelSMul Γ (HUpper (m + 1))] in

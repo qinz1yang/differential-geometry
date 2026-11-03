@@ -1,7 +1,11 @@
-import Mathlib.Topology.VectorBundle.Riemannian
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Geometry.Exponential.BranchEnergyBounds
-import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+module
+
+public import Mathlib.Topology.VectorBundle.Riemannian
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import DifferentialGeometry.Geometry.Exponential.BranchEnergyBounds
+public import DifferentialGeometry.Topology.Manifold.ZeroDimensional
+
+@[expose] public section
 
 noncomputable section
 open Bundle Filter Manifold Set

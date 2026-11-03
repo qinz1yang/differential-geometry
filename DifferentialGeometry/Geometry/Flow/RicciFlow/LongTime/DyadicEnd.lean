@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicDiscrete
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicStepWindow
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicDiscrete
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicStepWindow
+
+@[expose] public section
 
 set_option autoImplicit false
 

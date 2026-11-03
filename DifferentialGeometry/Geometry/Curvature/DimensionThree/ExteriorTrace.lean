@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorReaction
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ScalarPositivity
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ScalarPositivity
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+
+@[expose] public section
 
 noncomputable section
 

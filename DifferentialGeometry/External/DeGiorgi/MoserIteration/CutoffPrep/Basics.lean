@@ -1,7 +1,10 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.MoserIteration.Sequences
-import Mathlib.Topology.MetricSpace.Thickening
+module
 
+public import DifferentialGeometry.External.DeGiorgi.MoserIteration.Sequences
+public import Mathlib.Topology.MetricSpace.Thickening
+
+@[expose] public section
 
 /-!
 # Moser Cutoff Preparation Basics

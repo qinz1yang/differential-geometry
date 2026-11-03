@@ -1,6 +1,10 @@
-import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
-import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Basic
-import DifferentialGeometry.Topology.Compactness.CountableSubsequence
+module
+
+public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
+public import DifferentialGeometry.Geometry.Metric.Approximation.ChartLimits.Basic
+public import DifferentialGeometry.Topology.Compactness.CountableSubsequence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

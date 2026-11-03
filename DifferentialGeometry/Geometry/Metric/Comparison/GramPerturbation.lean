@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.LinearAlgebra.NeumannBound
-import Mathlib.Analysis.InnerProductSpace.Defs
-import Mathlib.LinearAlgebra.Basis.Defs
+module
+
+public import DifferentialGeometry.Analysis.LinearAlgebra.NeumannBound
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.LinearAlgebra.Basis.Defs
+
+@[expose] public section
 
 namespace DifferentialGeometry
 

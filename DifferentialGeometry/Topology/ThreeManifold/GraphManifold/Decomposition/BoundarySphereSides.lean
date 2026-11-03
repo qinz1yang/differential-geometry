@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryPortPairing
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryPortPairing
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -20,7 +24,7 @@ variable (C D : CompactCarrier.{u}) (hC : C.kind = .withBoundary) (hD : D.kind =
     (boundaryPortLeftCollar C D hC hD E1)
     (fun p => boundaryPortRightCollar C D hC hD E2 0 (f p.1, p.2)))
 
-private abbrev boundarySphereP := boundaryPortPairing C D hC hD E1 E2 f hrev
+abbrev boundarySphereP := boundaryPortPairing C D hC hD E1 E2 f hrev
 
 def boundarySphereSumSide (A : Bool → Set D.Carrier) (t0 t : Bool) :
     Set (C.Carrier ⊕ D.Carrier) :=

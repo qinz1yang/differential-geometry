@@ -3,11 +3,15 @@ Copyright (c) 2026 Jack McCarthy. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jack McCarthy
 -/
-import Mathlib.GroupTheory.Perm.Fin
-import Mathlib.GroupTheory.Perm.Subgroup
-import Mathlib.Tactic
-import Mathlib.LinearAlgebra.Alternating.DomCoprod
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Reindexing.FiniteEquivalence
+module
+
+public import Mathlib.GroupTheory.Perm.Fin
+public import Mathlib.GroupTheory.Perm.Subgroup
+public import Mathlib.Tactic
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Reindexing.FiniteEquivalence
+
+@[expose] public section
 
 open Equiv
 
@@ -194,7 +198,7 @@ theorem derivShuffleLeftInsertRepresentative_leftRel_injective (k : Fin (m + n +
     have := (s_l (Fin.succ a)).isLt
     omega
 
-private noncomputable def derivShuffleInsert :
+noncomputable def derivShuffleInsert :
     Fin (m + n + 1) × Equiv.Perm.ModSumCongr (Fin m) (Fin n) →
     Equiv.Perm.ModSumCongr (Fin (m + 1)) (Fin n) × Fin (m + 1) :=
   fun p => Quotient.liftOn p.2
@@ -404,7 +408,7 @@ private theorem derivShuffleLeftSet_eq_of_rel
     simp only [Equiv.apply_symm_apply] at h_eval
     rw [h_eval, hi]
 
-private theorem derivShuffleInsert_injective :
+theorem derivShuffleInsert_injective :
     Function.Injective (@derivShuffleInsert m n) := by
   intro ⟨k₁, q₁⟩ ⟨k₂, q₂⟩ h
   refine Quotient.inductionOn₂ q₁ q₂ (fun σ₁ σ₂ (h : derivShuffleInsert (k₁, ⟦σ₁⟧) =
@@ -455,7 +459,7 @@ private theorem modSumCongr_range_card_fin (m n : ℕ) :
     simp [Fintype.card_perm]
   simpa [Equiv.Perm.sumCongrHom_apply] using h
 
-private theorem derivShuffleInsert_card :
+theorem derivShuffleInsert_card :
     Fintype.card
       (Fin (m + n + 1) × Equiv.Perm.ModSumCongr (Fin m) (Fin n)) =
     Fintype.card

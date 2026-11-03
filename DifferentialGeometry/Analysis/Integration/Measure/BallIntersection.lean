@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-import Mathlib.Topology.MetricSpace.Bounded
+module
+
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.Topology.MetricSpace.Bounded
+
+@[expose] public section
 
 noncomputable section
 

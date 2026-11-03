@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RadialCohomology
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoPointCapDuality
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractiblePairOne
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RadialCohomology
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TwoPointCapDuality
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ContractiblePairOne
+
+@[expose] public section
 
 universe v
 

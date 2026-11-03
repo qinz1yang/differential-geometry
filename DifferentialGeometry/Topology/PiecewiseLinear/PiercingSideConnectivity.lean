@@ -1,10 +1,14 @@
-import Mathlib.Algebra.Homology.Augment
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusLocalConnectivity
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingSideConnectivity
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingComponentClosure
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSourceBicollar
+module
+
+public import Mathlib.Algebra.Homology.Augment
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusLocalConnectivity
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingSideConnectivity
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingComponentClosure
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSourceBicollar
+
+@[expose] public section
 
 open Set Topology
 

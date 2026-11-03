@@ -1,11 +1,14 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulRetraction
-import DifferentialGeometry.Geometry.Comparison.Splitting.TwoEndsScalarBound
-import DifferentialGeometry.Geometry.Curvature.CurvatureRicciContraction
-import DifferentialGeometry.Topology.MetricSpace.MetricSeparatedSubsequence
-import DifferentialGeometry.Geometry.Neck.SpatialNeckCoreSize
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckEscapingContradiction
-import DifferentialGeometry.Topology.MetricSpace.SpatialPointSelection
-import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulRetraction
+public import DifferentialGeometry.Geometry.Comparison.Splitting.TwoEndsScalarBound
+public import DifferentialGeometry.Topology.MetricSpace.MetricSeparatedSubsequence
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckCoreSize
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialNeckEscapingContradiction
+public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
+public import DifferentialGeometry.Topology.MetricSpace.PointSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -31,7 +34,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
-private local instance highCurvatureNeckC1 : IsManifold I 1 N :=
+local instance highCurvatureNeckC1 : IsManifold I 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 theorem not_tendsto_scalar_spatialNeck_centers_of_nonnegative

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Polarization
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.Polarization
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
+
+@[expose] public section
 
 set_option autoImplicit false
 

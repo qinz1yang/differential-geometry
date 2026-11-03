@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixTraceInvariance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthScalarControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCeiling
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixTraceInvariance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthScalarControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCeiling
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.FiniteTime.Solution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Time
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.FiniteTime.Solution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Maximal.Time
+
+@[expose] public section
 
 set_option autoImplicit false
 

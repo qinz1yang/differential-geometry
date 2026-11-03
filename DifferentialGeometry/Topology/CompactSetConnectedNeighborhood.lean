@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ConnectedCompactNeighborhood
+module
+
+public import DifferentialGeometry.Topology.ConnectedCompactNeighborhood
+
+@[expose] public section
 
 noncomputable section
 

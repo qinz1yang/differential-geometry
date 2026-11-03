@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleMultiplicity
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopKleinerLott
-import DifferentialGeometry.Geometry.Metric.Product.Circle
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusCircleMultiplicity
+public import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopKleinerLott
+public import Mathlib.Data.Int.Star
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

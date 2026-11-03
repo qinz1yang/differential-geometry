@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Construction.Existence
-import DifferentialGeometry.Topology.Morse.EulerCharacteristic
-import DifferentialGeometry.Topology.VectorField.RiemannianGradientBoundary
-import DifferentialGeometry.Topology.VectorField.RiemannianGradientIndex
+module
+
+public import DifferentialGeometry.Topology.Morse.EulerCharacteristic
+public import DifferentialGeometry.Topology.VectorField.RiemannianGradientBoundary
+public import DifferentialGeometry.Topology.VectorField.RiemannianGradientIndex
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

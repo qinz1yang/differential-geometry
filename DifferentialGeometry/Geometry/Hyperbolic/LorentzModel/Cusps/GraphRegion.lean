@@ -1,10 +1,14 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Truncation
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Quotient
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionClosure
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionQuotient
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.QuotientInclusion
-import DifferentialGeometry.Topology.Compactness.ProductChartThickening
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Truncation
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.Quotient
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionClosure
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.ThinRegionQuotient
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.QuotientInclusion
+public import DifferentialGeometry.Topology.Compactness.ProductChartThickening
+
+@[expose] public section
 
 noncomputable section
 
@@ -68,7 +72,7 @@ local notation "E" => D.horosphereHeightHomeomorph hΓ ξ
           HorosphereProjection.retract_mem_horosphere ξ.val (D.level ξ) p, rfl⟩⟩,
         busemann ξ.val p) := rfl
 
-private theorem isOpenMap_quotientInclusion : IsOpenMap F := by
+theorem isOpenMap_quotientInclusion : IsOpenMap F := by
   let := EquivariantMap.subAction hn Γ
   let := EquivariantMap.subAction hn P
   let : ContinuousConstSMul Γ (HUpper n) :=
@@ -76,14 +80,14 @@ private theorem isOpenMap_quotientInclusion : IsOpenMap F := by
   exact IsOpenMap.of_comp (continuous_quotient_mk' : Continuous (πP : HUpper n → QP))
     Quotient.mk_surjective (MulAction.isOpenQuotientMap_quotientMk (Γ := Γ) (T := HUpper n)).isOpenMap
 
-private theorem isOpen_thinRegion_image : IsOpen V := by
+theorem isOpen_thinRegion_image : IsOpen V := by
   let := EquivariantMap.subAction hn P
   let : ContinuousConstSMul P (HUpper n) :=
     ⟨fun γ => (Isometry.of_dist_eq (HyperbolicAction.po_dist_smul hn (γ : PO n 1))).continuous⟩
   exact (MulAction.isOpenQuotientMap_quotientMk (Γ := P) (T := HUpper n)).isOpenMap _ isOpen_interior
 
 include hΓ in
-private theorem quotientInclusion_injOn_thinRegion : InjOn F V := by
+theorem quotientInclusion_injOn_thinRegion : InjOn F V := by
   intro q hq q' hq' he
   have h := (OrbifoldThinRegions.isOpenEmbedding_thinRegionQuotientInclusion
     hn Γ r (Set.singleton ξ.val) hΓ).injective

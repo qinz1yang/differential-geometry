@@ -1,5 +1,9 @@
-import Mathlib.Basic.Countable.Defs
-import DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet.Eventual
+module
+
+public import Mathlib.Basic.Countable.Defs
+public import DifferentialGeometry.Analysis.Calculus.Compactness.CountableFiniteJet.Eventual
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

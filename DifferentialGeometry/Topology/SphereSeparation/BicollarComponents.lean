@@ -1,8 +1,11 @@
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Algebra.Group.Basic
-import DifferentialGeometry.Topology.Connected.ComplementSides
-import DifferentialGeometry.Topology.SphereSeparation.BicollarHomotopy
-import DifferentialGeometry.Topology.Bicollar.Components
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Algebra.Group.Basic
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarHomotopy
+public import DifferentialGeometry.Topology.Bicollar.Components
+
+@[expose] public section
 
 noncomputable section
 

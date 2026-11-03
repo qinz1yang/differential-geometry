@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
-import DifferentialGeometry.Analysis.Calculus.Compactness.Extremum
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
+public import DifferentialGeometry.Analysis.Calculus.Compactness.Extremum
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

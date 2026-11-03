@@ -1,8 +1,8 @@
-import Mathlib
-import DifferentialGeometry.Topology.Manifold.Background
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.VaryingPullback
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
-import DifferentialGeometry.Geometry.Metric.DerivativeScaleENorm
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.VaryingPullback
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Filter

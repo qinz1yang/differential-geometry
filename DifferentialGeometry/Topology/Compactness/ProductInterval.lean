@@ -1,6 +1,10 @@
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Topology.Constructions.SumProd
+module
+
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Topology.Constructions.SumProd
+
+@[expose] public section
 
 open Set
 

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRestriction
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsFromGeometricExports
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSelectedSmoothCoreRows
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCertificate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryEdgeRestriction
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLandingExitsFromGeometricExports
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSelectedSmoothCoreRows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryEdgeRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 

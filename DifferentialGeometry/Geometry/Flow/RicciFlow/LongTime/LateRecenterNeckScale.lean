@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationRadius
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationRadius
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

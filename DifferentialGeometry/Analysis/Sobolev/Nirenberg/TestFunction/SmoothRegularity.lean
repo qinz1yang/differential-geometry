@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Defs
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.SmoothRegularity
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Defs
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.SmoothRegularity
+
+@[expose] public section
 
 noncomputable section
 

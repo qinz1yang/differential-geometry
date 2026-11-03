@@ -1,7 +1,11 @@
-import Mathlib.Topology.Homeomorph.Defs
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Analysis.Convex.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Topology.Homeomorph.Defs
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

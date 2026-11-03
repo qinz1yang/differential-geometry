@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturalitySource
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkIsometry
-import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturalitySource
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkIsometry
+public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.MetricComparison
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import DifferentialGeometry.Geometry.Operator.Laplacian.Rough
+
+@[expose] public section
 
 set_option autoImplicit false
 

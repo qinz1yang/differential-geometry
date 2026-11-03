@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.ContractibleCoverOneEvaluation
-import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
+module
+
+public import DifferentialGeometry.Topology.Homology.ContractibleCoverOneEvaluation
+public import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
+
+@[expose] public section
 
 noncomputable section
 

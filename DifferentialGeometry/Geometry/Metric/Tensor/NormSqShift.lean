@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricShift
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricShift
+
+@[expose] public section
 
 set_option autoImplicit false
 

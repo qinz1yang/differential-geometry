@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.EuclideanCone
+module
+
+public import DifferentialGeometry.Geometry.Metric.EuclideanCone
+public import Mathlib.Tactic.CategoryTheory.Map
+
+@[expose] public section
 
 set_option autoImplicit false
 

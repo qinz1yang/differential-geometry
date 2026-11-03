@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DoubleBoundaryFactorQuotients
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugCutFactorGeometry
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugDoubleBoundary
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DoubleBoundaryFactorQuotients
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugCutFactorGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugDoubleBoundary
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

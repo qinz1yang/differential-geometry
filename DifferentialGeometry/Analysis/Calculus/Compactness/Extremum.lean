@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Field.Basic
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Topology.Order.Compact
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 noncomputable section
 

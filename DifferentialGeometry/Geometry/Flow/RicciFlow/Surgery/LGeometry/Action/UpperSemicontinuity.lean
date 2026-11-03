@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Window
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Geodesic.AbsoluteContinuity
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Window
+public import DifferentialGeometry.Geometry.Geodesic.AbsoluteContinuity
+
+@[expose] public section
 
 set_option autoImplicit false
 

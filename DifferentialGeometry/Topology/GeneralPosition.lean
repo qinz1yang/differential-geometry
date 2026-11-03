@@ -1,13 +1,17 @@
-import Mathlib.Analysis.Convex.Segment
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
-import Mathlib.Order.Interval.Set.ProjIcc
-import Mathlib.Topology.Connected.PathConnected
-import Mathlib.Topology.GDelta.Basic
-import Mathlib.Topology.MetricSpace.Thickening
-import Mathlib.Topology.UniformSpace.HeineCantor
-import Mathlib.Tactic
-import DifferentialGeometry.Analysis.Normed.Affine.AffineSubspace
+module
+
+public import Mathlib.Analysis.Convex.Segment
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import Mathlib.Order.Interval.Set.ProjIcc
+public import Mathlib.Topology.Connected.PathConnected
+public import Mathlib.Topology.GDelta.Basic
+public import Mathlib.Topology.MetricSpace.Thickening
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Tactic
+public import DifferentialGeometry.Analysis.Normed.Affine.AffineSubspace
+
+@[expose] public section
 
 open Set Topology Metric
 

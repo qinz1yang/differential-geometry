@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCollarDifferential
-import DifferentialGeometry.Topology.Manifold.HalfCollarExtension
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedCollarDifferential
+public import DifferentialGeometry.Topology.Manifold.HalfCollarExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

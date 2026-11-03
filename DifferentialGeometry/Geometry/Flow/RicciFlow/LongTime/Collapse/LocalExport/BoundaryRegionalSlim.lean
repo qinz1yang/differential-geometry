@@ -1,6 +1,14 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySelections
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlim
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamiliesOn
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySelections
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlim
+public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamily
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeThresholdApplications
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteOpenBallModelType
+
+@[expose] public section
 
 set_option autoImplicit false
 

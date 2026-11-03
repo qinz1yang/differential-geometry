@@ -1,7 +1,70 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusRefibration
-import DifferentialGeometry.Geometry.Thurston.FlatTwistedBundle
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinLens
+module
+
+public import DifferentialGeometry.Geometry.Thurston.FlatTwistedBundle
+public import Mathlib.Analysis.SpecialFunctions.Arcosh
+import all Mathlib.Algebra.Algebra.Rat
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Monoid.NatCast
+import all Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.Ring.Unbundled.Basic
+import all Mathlib.Algebra.Order.Star.Basic
+import all Mathlib.Algebra.Order.Star.Real
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Commute
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.CStarAlgebra.Classes
+import all Mathlib.Analysis.Normed.Group.BallSphere
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Submodule
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Basic.Real.Star
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.LinearCombination.Lemmas
+import all Mathlib.Tactic.NormNum.Abs
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Positivity.Core
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Tactic.Ring.RingNF
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,7 +81,7 @@ local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) 
 
 namespace MobiusModelChart
 
-private def halfWidth (v : ℂ) : ℝ := Real.arcosh (8 - (v ^ 2).re) / 2
+def halfWidth (v : ℂ) : ℝ := Real.arcosh (8 - (v ^ 2).re) / 2
 
 private theorem re_sq_le_one {v : ℂ} (hv : ‖v‖ = 1) : (v ^ 2).re ≤ 1 := by
   have h : v.re ^ 2 + v.im ^ 2 = 1 := by
@@ -98,7 +161,7 @@ private theorem norm_joukowski_exp_eq_iff {v : ℂ} (hv : ‖v‖ = 1) (x : ℝ)
   rw [e1, e2, e3, hN, hc]
   constructor <;> intro h <;> linarith
 
-private def annulusPt (t : ℝ) (v : ℂ) : ℂ := (Real.exp ((2 * t - 1) * halfWidth v) : ℂ) * v
+def annulusPt (t : ℝ) (v : ℂ) : ℂ := (Real.exp ((2 * t - 1) * halfWidth v) : ℂ) * v
 
 private theorem annulusPt_ne_zero (t : ℝ) {v : ℂ} (hv : v ≠ 0) : annulusPt t v ≠ 0 :=
   mul_ne_zero (Complex.ofReal_ne_zero.mpr (Real.exp_pos _).ne') hv
@@ -186,7 +249,7 @@ private theorem annulusTime_mem {u : ℂ} (hu : u ≠ 0) (hJ : ‖joukowski u‖
   rw [abs_le] at h2
   exact ⟨by linarith, by linarith⟩
 
-private def modelOf (p : (Circle × unitInterval) × Circle) : ℂ × ℂ :=
+def modelOf (p : (Circle × unitInterval) × Circle) : ℂ × ℂ :=
   ((p.1.1 : ℂ), annulusPt (p.1.2 : ℝ) (p.2 : ℂ))
 
 private theorem modelOf_mobiusDeck (p : (Circle × unitInterval) × Circle) :
@@ -205,21 +268,21 @@ private theorem modelOf_injective : Function.Injective modelOf := by
 private theorem modelDeck_modelDeck (q : ℂ × ℂ) : modelDeck (modelDeck q) = q := by
   simp [modelDeck]
 
-private theorem exists_lift (p : (Circle × unitInterval) × Circle) :
+theorem exists_lift (p : (Circle × unitInterval) × Circle) :
     ∃ x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1,
       bundleQuartic (lensPair x) ≤ 0 ∧ modelPoint (lensPair x) = modelOf p :=
   exists_sphere_modelPoint _ _ (Circle.norm_coe _) (annulusPt_ne_zero _ (Circle.coe_ne_zero _))
     (norm_joukowski_annulusPt_le p.1.2.2 (Circle.norm_coe _))
 
-private def chartLift (p : (Circle × unitInterval) × Circle) :
+def chartLift (p : (Circle × unitInterval) × Circle) :
     Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 :=
   Classical.choose (exists_lift p)
 
-private theorem chartLift_spec (p : (Circle × unitInterval) × Circle) :
+theorem chartLift_spec (p : (Circle × unitInterval) × Circle) :
     bundleQuartic (lensPair (chartLift p)) ≤ 0 ∧ modelPoint (lensPair (chartLift p)) = modelOf p :=
   Classical.choose_spec (exists_lift p)
 
-private theorem lensUp_mem {x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1}
+theorem lensUp_mem {x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1}
     (hx : bundleQuartic (lensPair x) ≤ 0) :
     lensUp.{u} (mobiusLensGroup.projection x) ∈ mobiusBundleSet.{u} :=
   hx

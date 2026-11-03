@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PlaneReferenceChart
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.PlaneReferenceChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

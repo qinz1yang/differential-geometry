@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.RegularSimplexDirections
-import DifferentialGeometry.Geometry.Comparison.ModelAngle
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.RegularSimplexDirections
+public import DifferentialGeometry.Geometry.Comparison.ModelAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Topology.LocalAtTarget
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneRectangle
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellSurfaceTrace
+module
+
+public import Mathlib.Topology.LocalAtTarget
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneRectangle
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellSurfaceTrace
+
+@[expose] public section
 
 open Set
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.DualStrong
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.Parallel.Basic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.DualStrong
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.Parallel.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalMarkedInverse
-import DifferentialGeometry.Geometry.Metric.ConeDistance.Compactness
-import DifferentialGeometry.Geometry.Metric.Distance.ClosedBall
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalMarkedInverse
+public import DifferentialGeometry.Geometry.Metric.ConeDistance.Compactness
+public import DifferentialGeometry.Geometry.Metric.Distance.ClosedBall
+
+@[expose] public section
 
 noncomputable section
 open Filter Set

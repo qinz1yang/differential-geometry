@@ -1,10 +1,14 @@
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.MeasureTheory.Function.Holder
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
-import DifferentialGeometry.Analysis.Sobolev.Interval.Anchor
-import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
+module
+
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import Mathlib.MeasureTheory.Function.Holder
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Sobolev.Interval.Anchor
+public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 section
 

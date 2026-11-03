@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.TwoStratumGraphRank
-import DifferentialGeometry.Geometry.Metric.Approximation.OrthogonalAnchorAlignment
-import DifferentialGeometry.Geometry.Metric.CircleCoordinateEnclosure
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.TwoStratumGraphRank
+public import DifferentialGeometry.Geometry.Metric.Approximation.OrthogonalAnchorAlignment
+public import DifferentialGeometry.Geometry.Metric.CircleCoordinateEnclosure
+
+@[expose] public section
 
 set_option autoImplicit false
 

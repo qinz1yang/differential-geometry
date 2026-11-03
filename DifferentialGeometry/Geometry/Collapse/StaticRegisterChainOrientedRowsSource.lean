@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedChainStrategy
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsE
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsE
+public import DifferentialGeometry.Geometry.Collapse.ClosedFamilyOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Embedding.Lift
+module
+
+public import DifferentialGeometry.Topology.Embedding.Lift
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Locality
-import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.Bilinear
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Locality
+public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.Bilinear
+public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+
+@[expose] public section
 
 set_option autoImplicit false
 

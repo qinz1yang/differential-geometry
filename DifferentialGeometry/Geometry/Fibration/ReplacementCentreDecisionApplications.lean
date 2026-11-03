@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
-import DifferentialGeometry.Geometry.Fibration.EdgeCentreStratumApplications
-import DifferentialGeometry.Geometry.Fibration.ReplacementCentreDecision
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+public import DifferentialGeometry.Geometry.Fibration.EdgeCentreStratumApplications
+public import DifferentialGeometry.Geometry.Fibration.ReplacementCentreDecision
+
+@[expose] public section
 
 set_option autoImplicit false
 

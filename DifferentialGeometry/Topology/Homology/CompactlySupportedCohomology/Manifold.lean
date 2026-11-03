@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.CompactHomologyFamily
-import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.EuclideanOpen
-import DifferentialGeometry.Topology.Manifold.ChartBasis
+module
+
+public import DifferentialGeometry.Topology.Homology.CompactHomologyFamily
+public import DifferentialGeometry.Topology.Homology.CompactlySupportedCohomology.EuclideanOpen
+public import DifferentialGeometry.Topology.Manifold.ChartBasis
+
+@[expose] public section
 
 noncomputable section
 

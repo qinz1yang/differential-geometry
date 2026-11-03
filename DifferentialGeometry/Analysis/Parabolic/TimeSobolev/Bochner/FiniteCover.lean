@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Group.MeasurableEquiv
-import DifferentialGeometry.Analysis.Integration.Lp.FiniteCover
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Slice
+module
+
+public import Mathlib.MeasureTheory.Group.MeasurableEquiv
+public import DifferentialGeometry.Analysis.Integration.Lp.FiniteCover
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Slice
+
+@[expose] public section
 
 noncomputable section
 

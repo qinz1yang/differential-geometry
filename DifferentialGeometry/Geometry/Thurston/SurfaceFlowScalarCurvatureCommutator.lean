@@ -1,6 +1,14 @@
-import DifferentialGeometry.Geometry.Thurston.HeatSubsolutionTowerDecay
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowShiEstimate
-import DifferentialGeometry.Geometry.Metric.MetricCovariantDerivative
+module
+
+public import DifferentialGeometry.Geometry.Metric.MetricCovariantDerivative
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Algebra
+public import DifferentialGeometry.Geometry.Metric.Path.Composition
+public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
+public import DifferentialGeometry.Geometry.Thurston.SurfaceCurvatureAlgebra
+public import DifferentialGeometry.Topology.Order.Interval
+
+@[expose] public section
 
 set_option autoImplicit false
 

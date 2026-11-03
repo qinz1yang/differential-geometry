@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.HalfSpaceSliceImmersion
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
-import DifferentialGeometry.Topology.Manifold.RegularLevel.NormalCrossing
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.NormalCrossing
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+
+@[expose] public section
 
 set_option autoImplicit false
 

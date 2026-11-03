@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.LeastRicciOverlap
-import DifferentialGeometry.Geometry.Gradient.SignedDifference
-import DifferentialGeometry.Geometry.Neck.Chart
-import DifferentialGeometry.Analysis.LinearAlgebra.SelfAdjointEigenvectorUniqueness
+module
+
+public import DifferentialGeometry.Geometry.Gradient.SignedDifference
+public import DifferentialGeometry.Geometry.Neck.Chart
+public import DifferentialGeometry.Analysis.LinearAlgebra.SelfAdjointEigenvectorUniqueness
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle

@@ -1,8 +1,22 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ComparisonTimeJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.OpenChartTimeJets
-import DifferentialGeometry.Geometry.Metric.Coordinates.OpenChartTimeJets
-import DifferentialGeometry.Geometry.Metric.Coordinates.OpenRestriction
-import DifferentialGeometry.Geometry.Metric.OpenRestrictionVolume
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ComparisonTimeJets
+public import DifferentialGeometry.Geometry.Metric.Coordinates.OpenRestriction
+public import DifferentialGeometry.Geometry.Metric.OpenRestrictionVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ClosedWindowTimeJets
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -26,7 +40,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private local instance localTimeAmbientC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance localTimeTargetC1 : IsManifold I 1 N :=
+local instance localTimeTargetC1 : IsManifold I 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
 private theorem local_time_tower_chart_contDiffOn_closed

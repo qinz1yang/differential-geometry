@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreSublevelIsotopy
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.SoulSublevelType
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreSublevelIsotopy
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.SoulSublevelType
+
+@[expose] public section
 
 set_option autoImplicit false
 

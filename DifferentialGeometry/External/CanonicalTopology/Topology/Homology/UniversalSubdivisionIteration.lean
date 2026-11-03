@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SingularSubdivisionIteration
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SingularSubdivisionIteration
+
+@[expose] public section
 
 /-! # Evaluating iterates of the same universal simplex chain -/
 

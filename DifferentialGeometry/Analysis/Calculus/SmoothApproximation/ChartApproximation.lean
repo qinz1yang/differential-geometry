@@ -1,6 +1,10 @@
-import Mathlib.Topology.Order.Compact
-import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.ChartTransport
-import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
+module
+
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.ChartTransport
+public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

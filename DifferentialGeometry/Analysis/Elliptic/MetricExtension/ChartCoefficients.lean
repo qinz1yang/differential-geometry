@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension.GramDensity
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension.PullbackGram
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension.GramDensity
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension.PullbackGram
+
+@[expose] public section
 
 noncomputable section
 

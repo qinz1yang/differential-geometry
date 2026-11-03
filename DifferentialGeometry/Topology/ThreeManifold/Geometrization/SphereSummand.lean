@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Prime
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Prime
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

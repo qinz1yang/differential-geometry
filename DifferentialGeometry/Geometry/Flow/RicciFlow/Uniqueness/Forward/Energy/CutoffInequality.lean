@@ -1,10 +1,12 @@
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.WeightedFlux
-import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.WeightedLaplacian
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.CutoffTimeDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.LocalRate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.LocalRemainder
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Measure.DensityTimeRegularity
-import DifferentialGeometry.Analysis.Parabolic.WeightedEnergy
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.CutoffTimeDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.LocalRate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Energy.LocalRemainder
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Measure.DensityTimeRegularity
+public import DifferentialGeometry.Analysis.Parabolic.WeightedEnergy
+
+@[expose] public section
 
 noncomputable section
 

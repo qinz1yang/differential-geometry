@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.Geometry.Curvature

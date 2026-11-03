@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Basic
-import DifferentialGeometry.Topology.FiberBundle.Associated.VectorBundle
-import DifferentialGeometry.Geometry.Bundle.Principal.Smooth
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+public import DifferentialGeometry.Topology.FiberBundle.Associated.VectorBundle
+public import DifferentialGeometry.Geometry.Bundle.Principal.Smooth
+
+@[expose] public section
 
 noncomputable section
 

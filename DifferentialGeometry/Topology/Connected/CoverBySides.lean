@@ -1,7 +1,11 @@
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Topology.Maps.Basic
-import DifferentialGeometry.Topology.Connected.ComponentIn
-import DifferentialGeometry.Topology.Connected.Frontier
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Topology.Maps.Basic
+public import DifferentialGeometry.Topology.Connected.ComponentIn
+public import DifferentialGeometry.Topology.Connected.Frontier
+
+@[expose] public section
 
 set_option autoImplicit false
 

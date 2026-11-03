@@ -2,10 +2,14 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.InnerProductSpace.ConformalLinearMap
-import DifferentialGeometry.Analysis.Calculus.Quasiconformal.NormalizedDerivative
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartConformality
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.Analysis.InnerProductSpace.ConformalLinearMap
+public import DifferentialGeometry.Analysis.Calculus.Quasiconformal.NormalizedDerivative
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.ChartConformality
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.ChartSobolevDensity
-import DifferentialGeometry.Analysis.Sobolev.Tools.StrictStrongSupport
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ChainRule.CompactExtension
-import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBound
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.ChartSobolevDensity
+public import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBound
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Bundle.Section
-import DifferentialGeometry.Analysis.Calculus.CompactSupportSection
-import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
+module
+
+public import DifferentialGeometry.Geometry.Bundle.Section
+public import DifferentialGeometry.Analysis.Calculus.CompactSupportSection
+public import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.Brouwer
-import DifferentialGeometry.External.ClassificationOfSurfaces.Topology.InvarianceOfDomain
-import DifferentialGeometry.Topology.FixedPoint.NoRetraction
+module
+
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Moise.Brouwer
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Topology.InvarianceOfDomain
+public import DifferentialGeometry.Topology.FixedPoint.NoRetraction
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.FixedPoint
 

@@ -1,7 +1,11 @@
-import Mathlib.MeasureTheory.Function.Holder
-import DifferentialGeometry.Analysis.Integration.Lp.Product
-import DifferentialGeometry.Analysis.Integration.Lp.ZeroExtension
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
+module
+
+public import Mathlib.MeasureTheory.Function.Holder
+public import DifferentialGeometry.Analysis.Integration.Lp.Product
+public import DifferentialGeometry.Analysis.Integration.Lp.ZeroExtension
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
+
+@[expose] public section
 
 noncomputable section
 

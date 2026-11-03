@@ -1,7 +1,10 @@
-import Mathlib.Topology.Algebra.ConstMulAction
-import DifferentialGeometry.Topology.SphereSeparation.Nesting
-import DifferentialGeometry.Topology.SphereSeparation.Transport
-import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
+module
+
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import DifferentialGeometry.Topology.SphereSeparation.Transport
+public import DifferentialGeometry.Topology.SphereSeparation.StandardSphere
+
+@[expose] public section
 
 set_option autoImplicit false
 

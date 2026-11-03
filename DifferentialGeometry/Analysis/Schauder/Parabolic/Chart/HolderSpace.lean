@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.Space
-import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Basic
+module
+
+public import DifferentialGeometry.Analysis.Schauder.Holder.Space
+public import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Basic
+
+@[expose] public section
 
 noncomputable section
 

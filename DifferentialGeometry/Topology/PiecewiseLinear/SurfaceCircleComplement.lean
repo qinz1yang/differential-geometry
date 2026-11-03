@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.BicollarSeparation
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronLocalConnectedness
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleBicollar
+module
+
+public import DifferentialGeometry.Topology.Connected.BicollarSeparation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronLocalConnectedness
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleBicollar
+
+@[expose] public section
 
 open Set Topology
 

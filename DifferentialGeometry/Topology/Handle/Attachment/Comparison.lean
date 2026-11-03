@@ -1,9 +1,13 @@
-import Mathlib.Topology.CompactOpen
-import Mathlib.Topology.UnitInterval
-import DifferentialGeometry.Topology.Attachment.Basic
-import DifferentialGeometry.Topology.Handle.Defs
-import DifferentialGeometry.Topology.Homotopy.ClosedCell
-import DifferentialGeometry.Topology.Homotopy.EquivUnder
+module
+
+public import Mathlib.Topology.CompactOpen
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Topology.Attachment.Basic
+public import DifferentialGeometry.Topology.Handle.Defs
+public import DifferentialGeometry.Topology.Homotopy.ClosedCell
+public import DifferentialGeometry.Topology.Homotopy.EquivUnder
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 
@@ -176,13 +180,13 @@ theorem continuous_coreProjectionAttachingMap {k l : ℕ} {X : Type u} [Topologi
   change Continuous (fun p : AttachingRegion k l => psi (p.1 : CellBoundary k))
   exact hpsi.comp continuous_fst
 
-private def collapseMap (k l : ℕ) {X : Type u} (psi : CellBoundary k → X) :
+def collapseMap (k l : ℕ) {X : Type u} (psi : CellBoundary k → X) :
     StandardHandle k l ⊕ X → CellAdjunctionSpace k psi :=
   Sum.elim (fun p : StandardHandle k l =>
     DifferentialGeometry.Topology.adjunctionCell (cellBoundaryInclusion k) psi p.1)
     (DifferentialGeometry.Topology.adjunctionLower (i := cellBoundaryInclusion k) psi)
 
-private theorem collapseMap_rel (k l : ℕ) {X : Type u} (psi : CellBoundary k → X)
+theorem collapseMap_rel (k l : ℕ) {X : Type u} (psi : CellBoundary k → X)
     (a b : StandardHandle k l ⊕ X)
     (h : DifferentialGeometry.Topology.adjunctionRel (attachingInclusion k l) (coreProjectionAttachingMap k l psi) a b) :
     collapseMap k l psi a = collapseMap k l psi b := by
@@ -204,14 +208,14 @@ private theorem collapseMap_rel (k l : ℕ) {X : Type u} (psi : CellBoundary k �
         (cellBoundaryInclusion k s)
     exact (DifferentialGeometry.Topology.adjunction_coherence (cellBoundaryInclusion k) psi s).symm
 
-private def thickenMap (k l : ℕ) {X : Type u} (psi : CellBoundary k → X) :
+def thickenMap (k l : ℕ) {X : Type u} (psi : CellBoundary k → X) :
     ClosedCell k ⊕ X → AdjunctionSpace k l (coreProjectionAttachingMap k l psi) :=
   Sum.elim (fun x : ClosedCell k =>
     DifferentialGeometry.Topology.adjunctionCell (attachingInclusion k l) (coreProjectionAttachingMap k l psi)
       (x, closedCellCenter l))
     (DifferentialGeometry.Topology.adjunctionLower (i := attachingInclusion k l) (coreProjectionAttachingMap k l psi))
 
-private theorem thickenMap_rel (k l : ℕ) {X : Type u} (psi : CellBoundary k → X)
+theorem thickenMap_rel (k l : ℕ) {X : Type u} (psi : CellBoundary k → X)
     (a b : ClosedCell k ⊕ X)
     (h : DifferentialGeometry.Topology.adjunctionRel (cellBoundaryInclusion k) psi a b) :
     thickenMap k l psi a = thickenMap k l psi b := by
@@ -293,22 +297,22 @@ theorem collapse_comp_thicken {k l : ℕ} {X : Type u} [TopologicalSpace X]
     simp [inverseMetricContraction, thicken, collapseMap, thickenMap, adjunctionCell, adjunctionLower,
       adjunctionMk]
 
-private def homotopyCellMap (k l : ℕ) {X : Type u} (psi : CellBoundary k → X) :
+def homotopyCellMap (k l : ℕ) {X : Type u} (psi : CellBoundary k → X) :
     I × StandardHandle k l → AdjunctionSpace k l (coreProjectionAttachingMap k l psi) :=
   fun p => DifferentialGeometry.Topology.adjunctionCell (attachingInclusion k l)
     (coreProjectionAttachingMap k l psi) (p.2.1, radialStep l p.1 p.2.2)
 
-private def homotopyLowerMap (k l : ℕ) {X : Type u} (psi : CellBoundary k → X) :
+def homotopyLowerMap (k l : ℕ) {X : Type u} (psi : CellBoundary k → X) :
     I × X → AdjunctionSpace k l (coreProjectionAttachingMap k l psi) :=
   fun p => DifferentialGeometry.Topology.adjunctionLower (i := attachingInclusion k l)
     (coreProjectionAttachingMap k l psi) p.2
 
-private def homotopyRep (k l : ℕ) {X : Type u} (psi : CellBoundary k → X) (t : I) :
+def homotopyRep (k l : ℕ) {X : Type u} (psi : CellBoundary k → X) (t : I) :
     StandardHandle k l ⊕ X → AdjunctionSpace k l (coreProjectionAttachingMap k l psi) :=
   Sum.elim (fun q : StandardHandle k l => homotopyCellMap k l psi (t, q))
     (fun x : X => homotopyLowerMap k l psi (t, x))
 
-private theorem homotopyRep_rel (k l : ℕ) {X : Type u} (psi : CellBoundary k → X) (t : I)
+theorem homotopyRep_rel (k l : ℕ) {X : Type u} (psi : CellBoundary k → X) (t : I)
     (a b : StandardHandle k l ⊕ X)
     (h : DifferentialGeometry.Topology.adjunctionRel (attachingInclusion k l)
       (coreProjectionAttachingMap k l psi) a b) :

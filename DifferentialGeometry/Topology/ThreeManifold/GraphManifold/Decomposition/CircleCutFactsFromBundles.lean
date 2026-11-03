@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCutFactsFromBundles
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleBundleTrivialization
-import DifferentialGeometry.Topology.FiberBundle.Proper
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeCutFactsFromBundles
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleBundleTrivialization
+public import DifferentialGeometry.Topology.FiberBundle.Proper
+
+@[expose] public section
 
 set_option autoImplicit false
 

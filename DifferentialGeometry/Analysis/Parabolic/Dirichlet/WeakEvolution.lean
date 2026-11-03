@@ -1,7 +1,55 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FixedMassTrace
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakLimit
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.WeakDerivative.FundamentalTheorem
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FixedMassTrace
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakLimit
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.WeakDerivative.FundamentalTheorem
+import all DifferentialGeometry.Analysis.Parabolic.Dirichlet.FixedMassTrace
+import all DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.InnerProductSpace.Completion
+import all Mathlib.Analysis.Normed.Group.Completion
+import all Mathlib.Analysis.Normed.Group.Continuity
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+import all Mathlib.MeasureTheory.Measure.CompleteLattice
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+import all Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 noncomputable section
 
@@ -23,36 +71,36 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev WeakEvolution.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
 def IsWeakEvolutionSolution
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (WeakEvolution.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := WeakEvolution.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := WeakEvolution.I_half n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 ≤ T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮WeakEvolution.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeakEvolution.I_half n) : M → Type _)⟯)
     (a : ℝ → ℝ) (Bx Bv : ℝ)
     (hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv)
+      |traceTimeDerivMetric (I := WeakEvolution.I_half n) G.metric t x| ≤ Bv)
     (f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q))
+      (riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) q))
     (u : timeL2 (H1ComplDirichlet q) T) : Prop :=
   ∃ Cg : ℝ, ∃ Cv : ℝ≥0∞,
     ∃ hCg : 1 ≤ Cg,
     ∃ hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-      ∀ v : TangentSpace (I_half n) x,
+      ∀ v : TangentSpace (WeakEvolution.I_half n) x,
         Cg⁻¹ * q.inner x v v ≤ (G.metric t).inner x v v ∧
           (G.metric t).inner x v v ≤ Cg * q.inner x v v,
     ∃ hCv0 : Cv ≠ 0, ∃ hCvtop : Cv ≠ ⊤,
     ∃ hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_half n) (M := M) (G.metric t) ≤
-        Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q,
+      riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) (G.metric t) ≤
+        Cv • riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) q,
     ∀ v : H1ComplDirichlet q,
       ∃ w : timeH1 ℝ T,
         w.initial = dirichletMassLp (G.metric 0) Cv hCvtop
@@ -117,39 +165,39 @@ private theorem bilinear_apply_memLp
           exact hBt.trans (le_max_right 0 C)
 
 theorem IsWeakEvolutionSolution.exists_mass_timeH1
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (WeakEvolution.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric}
+    {G : MetricConnectionFamilyOn (I := WeakEvolution.I_half n) (M := M) D}
+    {hG : MetricFamilySmoothOn (I := WeakEvolution.I_half n) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
-    {X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯}
+    {X : ℝ → Cₛ^∞⟮WeakEvolution.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeakEvolution.I_half n) : M → Type _)⟯}
     (hXcont : ContinuousOn
       (fun p : ℝ × M ↦
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (WeakEvolution.I_half n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     {a : ℝ → ℝ} (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     {Bx Bv : ℝ}
     {hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx}
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv}
+      |traceTimeDerivMetric (I := WeakEvolution.I_half n) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q)}
+      (riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (hu : IsWeakEvolutionSolution hG hT hreg X a Bx Bv
       hX htrace f₀ u) :
     ∃ Cg : ℝ, ∃ Cv : ℝ≥0∞,
       ∃ hCg : 1 ≤ Cg,
       ∃ hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-        ∀ v : TangentSpace (I_half n) x,
+        ∀ v : TangentSpace (WeakEvolution.I_half n) x,
           Cg⁻¹ * q.inner x v v ≤ (G.metric t).inner x v v ∧
             (G.metric t).inner x v v ≤ Cg * q.inner x v v,
       ∃ hCv0 : Cv ≠ 0, ∃ hCvtop : Cv ≠ ⊤,
       ∃ hvol : ∀ t ∈ Icc (0 : ℝ) T,
-        riemannianVolumeMeasure (I := I_half n) (M := M) (G.metric t) ≤
-          Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q,
+        riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) (G.metric t) ≤
+          Cv • riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) q,
       ∃ w : timeH1 (H1ComplDirichlet q) T,
         w.initial = (InnerProductSpace.toDual ℝ (H1ComplDirichlet q)).symm
           ((dirichletMassLp (G.metric 0) Cv hCvtop
@@ -255,12 +303,12 @@ theorem IsWeakEvolutionSolution.exists_mass_timeH1
       add_apply] using ht
 
 private theorem dirichletMassLp_riesz_eq_resolvent_of_metric_eq
-    {q h : SmoothRiemannianMetric (I_half n) M}
+    {q h : SmoothRiemannianMetric (WeakEvolution.I_half n) M}
     (hh : h = q)
     (Cv : ℝ≥0∞) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := I_half n) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q)
-    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q)) :
+    (hvol : riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) h ≤
+      Cv • riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) q)
+    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) q)) :
     (InnerProductSpace.toDual ℝ (H1ComplDirichlet q)).symm
         ((dirichletMassLp h Cv hCvtop hvol u).comp
           (H1ComplDirichletToLp q)) =
@@ -269,17 +317,17 @@ private theorem dirichletMassLp_riesz_eq_resolvent_of_metric_eq
   exact dirichletMassLp_self_riesz_eq_resolventDirichlet Cv hCvtop hvol u
 
 private theorem dirichletMassComplOnIcc_riesz_eq_resolvent_of_metric_eq
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (g : ℝ → SmoothRiemannianMetric (I_half n) M)
+    {q : SmoothRiemannianMetric (WeakEvolution.I_half n) M}
+    (g : ℝ → SmoothRiemannianMetric (WeakEvolution.I_half n) M)
     {T Cg : ℝ} (hCg : 1 ≤ Cg)
     (hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-      ∀ v : TangentSpace (I_half n) x,
+      ∀ v : TangentSpace (WeakEvolution.I_half n) x,
         Cg⁻¹ * q.inner x v v ≤ (g t).inner x v v ∧
           (g t).inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_half n) (M := M) (g t) ≤
-        Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q)
+      riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) (g t) ≤
+        Cv • riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) q)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) (hgt : g t = q)
     (u : H1ComplDirichlet q) :
     (InnerProductSpace.toDual ℝ (H1ComplDirichlet q)).symm
@@ -292,32 +340,32 @@ private theorem dirichletMassComplOnIcc_riesz_eq_resolvent_of_metric_eq
     hCg (hequiv t ht) Cv hCv0 hCvtop (hvol t ht) u
 
 theorem IsWeakEvolutionSolution.exists_continuous_l2_representative_of_static_metric
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (WeakEvolution.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric}
+    {G : MetricConnectionFamilyOn (I := WeakEvolution.I_half n) (M := M) D}
+    {hG : MetricFamilySmoothOn (I := WeakEvolution.I_half n) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
-    {X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯}
+    {X : ℝ → Cₛ^∞⟮WeakEvolution.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeakEvolution.I_half n) : M → Type _)⟯}
     (hXcont : ContinuousOn
       (fun p : ℝ × M ↦
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (WeakEvolution.I_half n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     {a : ℝ → ℝ} (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     {Bx Bv : ℝ}
     {hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx}
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv}
+      |traceTimeDerivMetric (I := WeakEvolution.I_half n) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q)}
+      (riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (hu : IsWeakEvolutionSolution hG hT hreg X a Bx Bv
       hX htrace f₀ u)
     (hmetric : ∀ t ∈ Icc (0 : ℝ) T, G.metric t = q) :
     ∃ U : ℝ → Lp ℝ 2
-        (riemannianVolumeMeasure (I := I_half n) (M := M) q),
+        (riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) q),
       ContinuousOn U (Icc (0 : ℝ) T) ∧
       (U =ᵐ[timeMeasure T] fun t => H1ComplDirichletToLp q (u t)) ∧
       U 0 = f₀ := by
@@ -339,26 +387,26 @@ theorem IsWeakEvolutionSolution.exists_continuous_l2_representative_of_static_me
   exact ⟨U, hUcont, hUae, hUzero⟩
 
 theorem IsIntegratedWeakSolution.isWeakEvolutionSolution
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (WeakEvolution.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric}
+    {G : MetricConnectionFamilyOn (I := WeakEvolution.I_half n) (M := M) D}
+    {hG : MetricFamilySmoothOn (I := WeakEvolution.I_half n) (M := M) D G.metric}
     {T : ℝ} (hT : 0 < T) {hreg : Icc (0 : ℝ) T ⊆ D.regular}
-    {X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯}
+    {X : ℝ → Cₛ^∞⟮WeakEvolution.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeakEvolution.I_half n) : M → Type _)⟯}
     (hXcont : ContinuousOn
       (fun p : ℝ × M ↦
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (WeakEvolution.I_half n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     {a : ℝ → ℝ} (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     {Bx Bv : ℝ}
     {hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx}
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv}
+      |traceTimeDerivMetric (I := WeakEvolution.I_half n) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q)}
+      (riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (hu : IsIntegratedWeakSolution hG hT.le hreg X a Bx Bv
       hX htrace f₀ u) :
@@ -475,27 +523,27 @@ theorem IsIntegratedWeakSolution.isWeakEvolutionSolution
   exact hset
 
 theorem exists_dirichlet_weak_evolution_solution
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (WeakEvolution.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := WeakEvolution.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := WeakEvolution.I_half n) (M := M) D G.metric)
     {T : ℝ} (hT : 0 < T) (hreg : Icc (0 : ℝ) T ⊆ D.regular)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮WeakEvolution.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeakEvolution.I_half n) : M → Type _)⟯)
     (hXcont : ContinuousOn
       (fun p : ℝ × M ↦
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (WeakEvolution.I_half n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     (a : ℝ → ℝ) (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     (Bx Bv : ℝ)
     (hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv)
+      |traceTimeDerivMetric (I := WeakEvolution.I_half n) G.metric t x| ≤ Bv)
     (ha : ∀ t ∈ Ico (0 : ℝ) T, 0 ≤ a t)
     (f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q)) :
+      (riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) q)) :
     ∃ u : timeL2 (H1ComplDirichlet q) T,
       IsWeakEvolutionSolution hG hT.le hreg X a Bx Bv
         hX htrace f₀ u := by
@@ -504,21 +552,21 @@ theorem exists_dirichlet_weak_evolution_solution
   exact ⟨u, hu.isWeakEvolutionSolution hT hXcont hacont⟩
 
 theorem IsWeakEvolutionSolution.sub
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (WeakEvolution.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric}
+    {G : MetricConnectionFamilyOn (I := WeakEvolution.I_half n) (M := M) D}
+    {hG : MetricFamilySmoothOn (I := WeakEvolution.I_half n) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
-    {X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯}
+    {X : ℝ → Cₛ^∞⟮WeakEvolution.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeakEvolution.I_half n) : M → Type _)⟯}
     {a : ℝ → ℝ}
     {Bx Bv : ℝ}
     {hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx}
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv}
+      |traceTimeDerivMetric (I := WeakEvolution.I_half n) G.metric t x| ≤ Bv}
     {f₀ g₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q)}
+      (riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) q)}
     {u v : timeL2 (H1ComplDirichlet q) T}
     (hu : IsWeakEvolutionSolution hG hT hreg X a Bx Bv
       hX htrace f₀ u)
@@ -526,24 +574,144 @@ theorem IsWeakEvolutionSolution.sub
       hX htrace g₀ v) :
     IsWeakEvolutionSolution hG hT hreg X a Bx Bv hX htrace (f₀ - g₀) (u - v) := by
   obtain ⟨Cg, Cv, hCg, hequiv, hCv0, hCvtop, hvol, hu⟩ := hu
-  obtain ⟨_, _, _, _, _, _, _, hv⟩ := hv
+  obtain ⟨_, Cv', _, _, hCv0', hCvtop', hvol', hv⟩ := hv
   refine ⟨Cg, Cv, hCg, hequiv, hCv0, hCvtop, hvol, fun z => ?_⟩
   obtain ⟨wu, hwuinit, hwumass, hwuderiv⟩ := hu z
   obtain ⟨wv, hwvinit, hwvmass, hwvderiv⟩ := hv z
-  change wv.initial = dirichletMassLp (G.metric 0) Cv hCvtop
-    (hvol 0 ⟨le_rfl, hT⟩) g₀ (H1ComplDirichletToLp q z) at hwvinit
-  change (fun t => dirichletMassComplOnIcc G.metric hCg hequiv
-    Cv hCv0 hCvtop hvol t (v t) z) =ᵐ[timeMeasure T] wv.toFun at hwvmass
-  change wv.deriv =ᵐ[timeMeasure T] fun t =>
-    dirichletMassVariationComplOnIco hG hreg Bv htrace
-      hCg hequiv Cv hCv0 hCvtop hvol t (v t) z +
-    dirichletWeakFormComplOnIco G.metric X a Bx hX
-      hCg hequiv Cv hCv0 hCvtop hvol t (v t) z at hwvderiv
+  have bilinear_congr :
+      ∀ (F G : SmoothScalarDirichlet q →L[ℝ] SmoothScalarDirichlet q →L[ℝ] ℝ),
+        (∀ u v, F u v = G u v) →
+        ∀ u v : H1ComplDirichlet q,
+          DifferentialGeometry.Analysis.bilinearFromCompletion F u v =
+            DifferentialGeometry.Analysis.bilinearFromCompletion G u v := by
+    intro F G hFG u v
+    refine UniformSpace.Completion.induction_on₂ (α := SmoothScalarDirichlet q)
+      (β := SmoothScalarDirichlet q) u v
+      (isClosed_eq (by fun_prop) (by fun_prop)) ?_
+    intro u v
+    change DifferentialGeometry.Analysis.bilinearFromCompletion F
+        (u : UniformSpace.Completion (SmoothScalarDirichlet q))
+        (v : UniformSpace.Completion (SmoothScalarDirichlet q)) =
+      DifferentialGeometry.Analysis.bilinearFromCompletion G
+        (u : UniformSpace.Completion (SmoothScalarDirichlet q))
+        (v : UniformSpace.Completion (SmoothScalarDirichlet q))
+    rw [DifferentialGeometry.Analysis.bilinearFromCompletion_apply_coe,
+      DifferentialGeometry.Analysis.bilinearFromCompletion_apply_coe]
+    exact hFG u v
+  have hmass (t : ℝ) (ht : t ∈ Icc (0 : ℝ) T)
+      (Cv₁ : ℝ≥0∞) (hCv0₁ : Cv₁ ≠ 0) (hCvtop₁ : Cv₁ ≠ ⊤)
+      (hvol₁ : riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) (G.metric t) ≤
+        Cv₁ • riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) q)
+      (Cv₂ : ℝ≥0∞) (hCv0₂ : Cv₂ ≠ 0) (hCvtop₂ : Cv₂ ≠ ⊤)
+      (hvol₂ : riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) (G.metric t) ≤
+        Cv₂ • riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) q) :
+      dirichletMassCompl (G.metric t) hCg (hequiv t ht)
+          Cv₁ hCv0₁ hCvtop₁ hvol₁ (v t) z =
+        dirichletMassCompl (G.metric t) hCg (hequiv t ht)
+          Cv₂ hCv0₂ hCvtop₂ hvol₂ (v t) z := by
+    change DifferentialGeometry.Analysis.bilinearFromCompletion
+        (dirichletMassSmooth (G.metric t) hCg (hequiv t ht)
+          Cv₁ hCv0₁ hCvtop₁ hvol₁) (v t) z =
+      DifferentialGeometry.Analysis.bilinearFromCompletion
+        (dirichletMassSmooth (G.metric t) hCg (hequiv t ht)
+          Cv₂ hCv0₂ hCvtop₂ hvol₂) (v t) z
+    exact bilinear_congr _ _ (by intro u w; rfl) _ _
+  have hvariation (t : ℝ) (ht : t ∈ Ico (0 : ℝ) T)
+      (Cv₁ : ℝ≥0∞) (hCv0₁ : Cv₁ ≠ 0) (hCvtop₁ : Cv₁ ≠ ⊤)
+      (hvol₁ : riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) (G.metric t) ≤
+        Cv₁ • riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) q)
+      (Cv₂ : ℝ≥0∞) (hCv0₂ : Cv₂ ≠ 0) (hCvtop₂ : Cv₂ ≠ ⊤)
+      (hvol₂ : riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) (G.metric t) ≤
+        Cv₂ • riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) q) :
+      dirichletMassVariationCompl hG (hreg ⟨ht.1, ht.2.le⟩) Bv
+          (htrace t ht) hCg (hequiv t ⟨ht.1, ht.2.le⟩)
+          Cv₁ hCv0₁ hCvtop₁ hvol₁ (v t) z =
+        dirichletMassVariationCompl hG (hreg ⟨ht.1, ht.2.le⟩) Bv
+          (htrace t ht) hCg (hequiv t ⟨ht.1, ht.2.le⟩)
+          Cv₂ hCv0₂ hCvtop₂ hvol₂ (v t) z := by
+    change DifferentialGeometry.Analysis.bilinearFromCompletion
+        (dirichletMassVariationSmooth hG (hreg ⟨ht.1, ht.2.le⟩) Bv
+          (htrace t ht) hCg (hequiv t ⟨ht.1, ht.2.le⟩)
+          Cv₁ hCv0₁ hCvtop₁ hvol₁) (v t) z =
+      DifferentialGeometry.Analysis.bilinearFromCompletion
+        (dirichletMassVariationSmooth hG (hreg ⟨ht.1, ht.2.le⟩) Bv
+          (htrace t ht) hCg (hequiv t ⟨ht.1, ht.2.le⟩)
+          Cv₂ hCv0₂ hCvtop₂ hvol₂) (v t) z
+    exact bilinear_congr _ _ (by intro u w; rfl) _ _
+  have hweak (t : ℝ) (ht : t ∈ Ico (0 : ℝ) T)
+      (Cv₁ : ℝ≥0∞) (hCv0₁ : Cv₁ ≠ 0) (hCvtop₁ : Cv₁ ≠ ⊤)
+      (hvol₁ : riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) (G.metric t) ≤
+        Cv₁ • riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) q)
+      (Cv₂ : ℝ≥0∞) (hCv0₂ : Cv₂ ≠ 0) (hCvtop₂ : Cv₂ ≠ ⊤)
+      (hvol₂ : riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) (G.metric t) ≤
+        Cv₂ • riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) q) :
+      dirichletWeakFormCompl (G.metric t) (X t) (a t) Bx (hX t ht) hCg
+          (hequiv t ⟨ht.1, ht.2.le⟩) Cv₁ hCv0₁ hCvtop₁ hvol₁ (v t) z =
+        dirichletWeakFormCompl (G.metric t) (X t) (a t) Bx (hX t ht) hCg
+          (hequiv t ⟨ht.1, ht.2.le⟩) Cv₂ hCv0₂ hCvtop₂ hvol₂ (v t) z := by
+    change DifferentialGeometry.Analysis.bilinearFromCompletion
+        (dirichletWeakFormSmooth (G.metric t) (X t) (a t) Bx (hX t ht) hCg
+          (hequiv t ⟨ht.1, ht.2.le⟩) Cv₁ hCv0₁ hCvtop₁ hvol₁) (v t) z =
+      DifferentialGeometry.Analysis.bilinearFromCompletion
+        (dirichletWeakFormSmooth (G.metric t) (X t) (a t) Bx (hX t ht) hCg
+          (hequiv t ⟨ht.1, ht.2.le⟩) Cv₂ hCv0₂ hCvtop₂ hvol₂) (v t) z
+    exact bilinear_congr _ _ (by intro u w; rfl) _ _
+  have hwvinitCv : wv.initial = dirichletMassLp (G.metric 0) Cv hCvtop
+      (hvol 0 ⟨le_rfl, hT⟩) g₀ (H1ComplDirichletToLp q z) := by
+    calc
+      wv.initial = dirichletMassLp (G.metric 0) Cv' hCvtop'
+          (hvol' 0 ⟨le_rfl, hT⟩) g₀ (H1ComplDirichletToLp q z) := hwvinit
+      _ = ∫ x, g₀ x * (H1ComplDirichletToLp q z) x
+            ∂(riemannianVolumeMeasure (I := WeakEvolution.I_half n) (M := M) (G.metric 0)) :=
+          dirichletMassLp_apply_eq_integral (G.metric 0) Cv' hCvtop'
+            (hvol' 0 ⟨le_rfl, hT⟩) g₀ (H1ComplDirichletToLp q z)
+      _ = dirichletMassLp (G.metric 0) Cv hCvtop
+            (hvol 0 ⟨le_rfl, hT⟩) g₀ (H1ComplDirichletToLp q z) :=
+          (dirichletMassLp_apply_eq_integral (G.metric 0) Cv hCvtop
+            (hvol 0 ⟨le_rfl, hT⟩) g₀ (H1ComplDirichletToLp q z)).symm
+  have hwvmassCv :
+      (fun t => dirichletMassComplOnIcc G.metric hCg hequiv
+        Cv hCv0 hCvtop hvol t (v t) z) =ᵐ[timeMeasure T] wv.toFun := by
+    filter_upwards [hwvmass] with t ht
+    rw [← ht]
+    by_cases htm : t ∈ Icc (0 : ℝ) T
+    · simp only [dirichletMassComplOnIcc, dite_eq_left htm]
+      exact hmass t htm Cv hCv0 hCvtop (hvol t htm)
+        Cv' hCv0' hCvtop' (hvol' t htm)
+    · simp [dirichletMassComplOnIcc, htm]
+  have hwvderivCv : wv.deriv =ᵐ[timeMeasure T] fun t =>
+      dirichletMassVariationComplOnIco hG hreg Bv htrace
+        hCg hequiv Cv hCv0 hCvtop hvol t (v t) z +
+      dirichletWeakFormComplOnIco G.metric X a Bx hX
+        hCg hequiv Cv hCv0 hCvtop hvol t (v t) z := by
+    filter_upwards [hwvderiv] with t ht
+    rw [ht]
+    by_cases htm : t ∈ Ico (0 : ℝ) T
+    · simp only [dirichletMassVariationComplOnIco,
+        dirichletWeakFormComplOnIco, dite_eq_left htm]
+      change
+        dirichletMassVariationCompl hG (hreg ⟨htm.1, htm.2.le⟩) Bv
+            (htrace t htm) hCg (hequiv t ⟨htm.1, htm.2.le⟩)
+            Cv hCv0 hCvtop (hvol t ⟨htm.1, htm.2.le⟩) (v t) z +
+          dirichletWeakFormCompl (G.metric t) (X t) (a t) Bx (hX t htm) hCg
+            (hequiv t ⟨htm.1, htm.2.le⟩) Cv hCv0 hCvtop
+            (hvol t ⟨htm.1, htm.2.le⟩) (v t) z =
+        dirichletMassVariationCompl hG (hreg ⟨htm.1, htm.2.le⟩) Bv
+            (htrace t htm) hCg (hequiv t ⟨htm.1, htm.2.le⟩)
+            Cv' hCv0' hCvtop' (hvol' t ⟨htm.1, htm.2.le⟩) (v t) z +
+          dirichletWeakFormCompl (G.metric t) (X t) (a t) Bx (hX t htm) hCg
+            (hequiv t ⟨htm.1, htm.2.le⟩) Cv' hCv0' hCvtop'
+            (hvol' t ⟨htm.1, htm.2.le⟩) (v t) z
+      rw [hvariation t htm Cv hCv0 hCvtop (hvol t ⟨htm.1, htm.2.le⟩)
+            Cv' hCv0' hCvtop' (hvol' t ⟨htm.1, htm.2.le⟩),
+          hweak t htm Cv hCv0 hCvtop (hvol t ⟨htm.1, htm.2.le⟩)
+            Cv' hCv0' hCvtop' (hvol' t ⟨htm.1, htm.2.le⟩)]
+    · simp [dirichletMassVariationComplOnIco, dirichletWeakFormComplOnIco, htm]
   refine ⟨wu + (-1 : ℝ) • wv, ?_, ?_, ?_⟩
-  · rw [timeH1.initial_add, timeH1.initial_smul, hwuinit, hwvinit]
+  · rw [timeH1.initial_add, timeH1.initial_smul, hwuinit, hwvinitCv]
     simp only [neg_one_smul, map_sub, sub_apply]
     rfl
-  · filter_upwards [hwumass, hwvmass, Lp.coeFn_sub u v,
+  · filter_upwards [hwumass, hwvmassCv, Lp.coeFn_sub u v,
       ae_restrict_mem measurableSet_Icc] with t hut hvt huv ht
     rw [timeH1.toFun_add wu ((-1 : ℝ) • wv) ht,
       timeH1.toFun_smul (-1 : ℝ) wv ht, neg_one_smul, ← hut, ← hvt, huv]
@@ -551,7 +719,7 @@ theorem IsWeakEvolutionSolution.sub
     exact sub_eq_add_neg _ _
   · rw [timeH1.deriv_add, timeH1.deriv_smul]
     filter_upwards [Lp.coeFn_add wu.deriv ((-1 : ℝ) • wv.deriv),
-      Lp.coeFn_smul (-1 : ℝ) wv.deriv, hwuderiv, hwvderiv, Lp.coeFn_sub u v]
+      Lp.coeFn_smul (-1 : ℝ) wv.deriv, hwuderiv, hwvderivCv, Lp.coeFn_sub u v]
       with t hadd hsmul hut hvt huv
     rw [hadd, Pi.add_apply, hsmul, Pi.smul_apply, neg_one_smul, hut, hvt, huv]
     simp only [Pi.sub_apply, map_sub, sub_apply]

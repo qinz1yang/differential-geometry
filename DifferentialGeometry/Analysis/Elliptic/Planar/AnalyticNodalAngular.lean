@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalJets
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalJets
+
+@[expose] public section
 
 set_option autoImplicit false
 

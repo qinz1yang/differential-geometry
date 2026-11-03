@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFreeEnd
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPieceExit
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFreeEnd
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPieceExit
+
+@[expose] public section
 
 set_option autoImplicit false
 

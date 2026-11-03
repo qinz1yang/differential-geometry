@@ -1,4 +1,8 @@
-import Mathlib.Analysis.InnerProductSpace.Positive
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Positive
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,9 @@
-import Mathlib.Topology.MetricSpace.Sequences
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornSourceTail
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
+module
+
+public import Mathlib.Topology.MetricSpace.Sequences
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornSourceTail
+
+@[expose] public section
 
 set_option autoImplicit false
 

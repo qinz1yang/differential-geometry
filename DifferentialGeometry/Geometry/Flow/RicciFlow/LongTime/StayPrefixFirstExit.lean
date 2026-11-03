@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StayEstimateFirstExit
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StayEstimateFirstExit
+
+@[expose] public section
 
 set_option autoImplicit false
 

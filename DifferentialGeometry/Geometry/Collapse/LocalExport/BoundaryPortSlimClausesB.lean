@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimClauses
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimModelFacts
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimClauses
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimModelFacts
+
+@[expose] public section
 
 set_option autoImplicit false
 

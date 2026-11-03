@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Coordinates.ChartFrameBounds
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartFrameBounds
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+
+@[expose] public section
 
 noncomputable section
 

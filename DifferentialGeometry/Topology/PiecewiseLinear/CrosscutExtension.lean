@@ -1,7 +1,10 @@
-import DifferentialGeometry.External.Schoenflies.BoundaryContinuity2
-import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphGluing
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
+module
+
+public import DifferentialGeometry.External.Schoenflies.BoundaryContinuity2
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphGluing
+
+@[expose] public section
 
 open Set
 

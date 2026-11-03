@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricLink
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricLink
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

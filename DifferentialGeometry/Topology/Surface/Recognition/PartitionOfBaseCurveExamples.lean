@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Surface.Recognition.PartitionOfBaseCurve
+module
+
+public import DifferentialGeometry.Topology.Surface.Recognition.PartitionOfBaseCurve
+
+@[expose] public section
 
 set_option autoImplicit false
 

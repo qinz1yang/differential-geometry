@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.WeakLowerSemicontinuity
-import DifferentialGeometry.Analysis.InnerProductSpace.Variation
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighEulerLagrange
+module
+
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import DifferentialGeometry.Analysis.InnerProductSpace.Variation
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighEulerLagrange
+
+@[expose] public section
 
 noncomputable section
 

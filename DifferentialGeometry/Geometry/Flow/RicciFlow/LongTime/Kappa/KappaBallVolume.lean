@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaContracts
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Integration.Measure.RadiusScaling
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaContracts
+public import DifferentialGeometry.Analysis.Integration.Measure.RadiusScaling
+
+@[expose] public section
 
 set_option autoImplicit false
 

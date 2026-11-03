@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
-import DifferentialGeometry.Geometry.Comparison.Soul.TubeDistance
+module
+
+public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+public import DifferentialGeometry.Geometry.Comparison.Soul.TubeDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Convex.Segment
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Analysis.Convex.Segment
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 open Real Set
 open scoped RealInnerProductSpace

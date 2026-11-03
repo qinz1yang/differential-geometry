@@ -1,8 +1,12 @@
-import Mathlib.Topology.Constructions.SumProd
-import Mathlib.Topology.Order.DenselyOrdered
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
-import DifferentialGeometry.Topology.LocallyFinite.Frontier
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+module
+
+public import Mathlib.Topology.Constructions.SumProd
+public import Mathlib.Topology.Order.DenselyOrdered
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
+public import DifferentialGeometry.Topology.LocallyFinite.Frontier
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

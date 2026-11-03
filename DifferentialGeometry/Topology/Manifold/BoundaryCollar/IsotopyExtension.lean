@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Homeomorph
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Homeomorph
+
+@[expose] public section
 
 open Set Topology Manifold
 open scoped Manifold ContDiff

@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.Manifold.CylinderImage
-import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
-import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingSurface
-import DifferentialGeometry.Topology.Connected.ProductShell
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Manifold.CylinderImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingSurface
+public import DifferentialGeometry.Topology.Connected.ProductShell
+
+@[expose] public section
 
 open Set
 
@@ -23,7 +27,7 @@ private instance connectedSpaceCircle :
   isConnected_iff_connectedSpace.mp (isConnected_sphere
     (by rw [← Module.finrank_eq_rank']; norm_num) 0 zero_le_one)
 
-private noncomputable instance torusProductChartedSpace :
+noncomputable instance ToroidalShell.torusProductChartedSpace :
     ChartedSpace (EuclideanSpace ℝ (Fin 3)) (TorusModel × ℝ) := by
   let H := (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ
   let e : H ≃L[ℝ] EuclideanSpace ℝ (Fin 3) :=

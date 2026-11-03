@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.Bound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Completeness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.ChartJets
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.Bound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Completeness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
+public import DifferentialGeometry.Geometry.Metric.Convergence.Time.ChartJets
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

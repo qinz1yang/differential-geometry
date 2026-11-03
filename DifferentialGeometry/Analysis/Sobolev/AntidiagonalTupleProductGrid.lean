@@ -1,19 +1,23 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Fin.Tuple.NatAntidiagonal
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Combinatorics.CompositionGrid
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Fin.Tuple.NatAntidiagonal
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Combinatorics.CompositionGrid
+import all DifferentialGeometry.Analysis.Combinatorics.CompositionGrid
+
+@[expose] public section
 
 open scoped BigOperators
 
 namespace DifferentialGeometry
 namespace Combinatorics
 
-open private consQ_injective consQ_mem
-  from DifferentialGeometry.Analysis.Combinatorics.CompositionGrid
+open DifferentialGeometry.Combinatorics (consQ_injective consQ_mem)
 
 local notation "general_consQ_injective" => consQ_injective
 

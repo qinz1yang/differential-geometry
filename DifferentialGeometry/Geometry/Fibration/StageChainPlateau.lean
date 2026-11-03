@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChain
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageChain
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarBallExterior
+
+@[expose] public section
 
 set_option autoImplicit false
 

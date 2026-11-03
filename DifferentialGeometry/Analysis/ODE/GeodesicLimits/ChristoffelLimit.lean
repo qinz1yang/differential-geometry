@@ -1,7 +1,9 @@
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.DerivativeLimit
-import DifferentialGeometry.Analysis.ODE.Compactness.ArzelaAscoli
+module
+
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import DifferentialGeometry.Analysis.ODE.Compactness.ArzelaAscoli
+
+@[expose] public section
 
 set_option autoImplicit false
 

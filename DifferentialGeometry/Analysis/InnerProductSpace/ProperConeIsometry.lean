@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Convex.Cone.InnerDual
+module
+
+public import Mathlib.Analysis.Convex.Cone.InnerDual
+
+@[expose] public section
 
 open Set
 open scoped RealInnerProductSpace

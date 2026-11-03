@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Schauder.Parabolic.EvolvingMetric
+module
+
+public import DifferentialGeometry.Analysis.Schauder.Parabolic.EvolvingMetric
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,7 +20,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ((⊤ : ℕ∞) : WithTop ℕ∞) M]
 
-private abbrev EuclN (E : Type uE) [NormedAddCommGroup E]
+abbrev EuclN (E : Type uE) [NormedAddCommGroup E]
     [NormedSpace Real E] :=
   EuclideanSpace Real (Fin (Module.finrank Real E))
 
@@ -107,7 +111,7 @@ variable {E : Type vE} [NormedAddCommGroup E] [NormedSpace Real E]
   {M : Type v} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ((⊤ : ℕ∞) : WithTop ℕ∞) M]
 
-private abbrev EuclM (E : Type vE) [NormedAddCommGroup E]
+abbrev Regularity.EuclM (E : Type vE) [NormedAddCommGroup E]
     [NormedSpace Real E] :=
   EuclideanSpace Real (Fin (Module.finrank Real E))
 
@@ -131,41 +135,41 @@ theorem exists_uniform_parabolic_chart_nondivergence_operator_coefficient_schaud
       ∃ Bb Kb : Fin (Module.finrank Real E) → NNReal,
       ∃ Bc Kc : NNReal,
       (∀ r i j p, p ∈ parabolicLinearPreimage
-          ((toEuclidean (E := E)).symm : EuclM E →L[Real] E)
+          ((toEuclidean (E := E)).symm : Regularity.EuclM E →L[Real] E)
           (parabolicCylinder (Set.Icc a b) (K r)) →
         ‖parabolicChartPrincipalCoefficient (I := I) G.metric
           (chartCenter r) i j p‖ ≤ Apr i j) ∧
       (∀ r i j, HolderWith (Ka i j) alpha
         ((parabolicLinearPreimage
-          ((toEuclidean (E := E)).symm : EuclM E →L[Real] E)
+          ((toEuclidean (E := E)).symm : Regularity.EuclM E →L[Real] E)
           (parabolicCylinder (Set.Icc a b) (K r))).domRestrict
             (parabolicChartPrincipalCoefficient (I := I) G.metric
               (chartCenter r) i j))) ∧
       (∀ r p, p ∈ parabolicLinearPreimage
-          ((toEuclidean (E := E)).symm : EuclM E →L[Real] E)
+          ((toEuclidean (E := E)).symm : Regularity.EuclM E →L[Real] E)
           (parabolicCylinder (Set.Icc a b) (K r)) →
         (Matrix.of fun i j : Fin (Module.finrank Real E) =>
           parabolicChartPrincipalCoefficient (I := I) G.metric
             (chartCenter r) i j p).PosDef) ∧
       (∀ r k p, p ∈ parabolicLinearPreimage
-          ((toEuclidean (E := E)).symm : EuclM E →L[Real] E)
+          ((toEuclidean (E := E)).symm : Regularity.EuclM E →L[Real] E)
           (parabolicCylinder (Set.Icc a b) (K r)) →
         ‖parabolicChartDriftCoefficient (I := I) G.metric
           (chartCenter r) k p‖ ≤ Bb k) ∧
       (∀ r k, HolderWith (Kb k) alpha
         ((parabolicLinearPreimage
-          ((toEuclidean (E := E)).symm : EuclM E →L[Real] E)
+          ((toEuclidean (E := E)).symm : Regularity.EuclM E →L[Real] E)
           (parabolicCylinder (Set.Icc a b) (K r))).domRestrict
             (parabolicChartDriftCoefficient (I := I) G.metric
               (chartCenter r) k))) ∧
       (∀ r p, p ∈ parabolicLinearPreimage
-          ((toEuclidean (E := E)).symm : EuclM E →L[Real] E)
+          ((toEuclidean (E := E)).symm : Regularity.EuclM E →L[Real] E)
           (parabolicCylinder (Set.Icc a b) (K r)) →
         ‖parabolicChartPotentialCoefficient (I := I) V
           (chartCenter r) p‖ ≤ Bc) ∧
       ∀ r, HolderWith Kc alpha
         ((parabolicLinearPreimage
-          ((toEuclidean (E := E)).symm : EuclM E →L[Real] E)
+          ((toEuclidean (E := E)).symm : Regularity.EuclM E →L[Real] E)
           (parabolicCylinder (Set.Icc a b) (K r))).domRestrict
             (parabolicChartPotentialCoefficient (I := I) V
               (chartCenter r))) := by
@@ -176,13 +180,13 @@ theorem exists_uniform_parabolic_chart_nondivergence_operator_coefficient_schaud
       hG hab habreg chartCenter K hK hKconv hKchart halpha
   have hpotential : ∀ r : Achart, ∃ Bcr Kcr : NNReal,
       (∀ p, p ∈ parabolicLinearPreimage
-          ((toEuclidean (E := E)).symm : EuclM E →L[Real] E)
+          ((toEuclidean (E := E)).symm : Regularity.EuclM E →L[Real] E)
           (parabolicCylinder (Set.Icc a b) (K r)) →
         ‖parabolicChartPotentialCoefficient (I := I) V
           (chartCenter r) p‖ ≤ Bcr) ∧
       HolderWith Kcr alpha
         ((parabolicLinearPreimage
-          ((toEuclidean (E := E)).symm : EuclM E →L[Real] E)
+          ((toEuclidean (E := E)).symm : Regularity.EuclM E →L[Real] E)
           (parabolicCylinder (Set.Icc a b) (K r))).domRestrict
             (parabolicChartPotentialCoefficient (I := I) V
               (chartCenter r))) := by
@@ -205,14 +209,14 @@ theorem exists_parabolic_chart_nondivergence_operator_coefficient_schauder_bound
     {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {a b : Real} (hab : a < b) (habreg : Set.Icc a b ⊆ D.regular)
-    (chartCenter : M) (center : EuclM E) (R : Real)
-    (hchart : ((toEuclidean (E := E)).symm : EuclM E → E) ''
+    (chartCenter : M) (center : Regularity.EuclM E) (R : Real)
+    (hchart : ((toEuclidean (E := E)).symm : Regularity.EuclM E → E) ''
       Metric.closedBall center R ⊆ interior (extChartAt I chartCenter).target)
     (V : Real → M → Real)
     (hV : ContDiffOn Real 1
       (fun p : Real × E ↦ V p.1 ((extChartAt I chartCenter).symm p.2))
       (Set.Icc a b ×ˢ
-        (((toEuclidean (E := E)).symm : EuclM E → E) ''
+        (((toEuclidean (E := E)).symm : Regularity.EuclM E → E) ''
           Metric.closedBall center R)))
     {alpha : NNReal} (halpha : alpha ≤ 1) :
     ∃ Apr Ka : Fin (Module.finrank Real E) →
@@ -256,7 +260,7 @@ theorem exists_parabolic_chart_nondivergence_operator_coefficient_schauder_bound
   have hKconv : Convex Real K :=
     (convex_closedBall center R).linear_image e.toLinearEquiv.toLinearMap
   have hpreimage : parabolicLinearPreimage
-      (e : EuclM E →L[Real] E)
+      (e : Regularity.EuclM E →L[Real] E)
       (parabolicCylinder (Set.Icc a b) K) =
         parabolicCylinder (Set.Icc a b) (Metric.closedBall center R) := by
     ext p
@@ -367,11 +371,11 @@ theorem exists_finite_chart_cover_with_parabolic_coefficient_holder_bounds
     exact hchart x.1 x.2
   have hpotential : ∀ x : ↥s, ∃ Bcx Kcx : NNReal,
       (∀ p, p ∈ parabolicLinearPreimage
-          (e : EuclM E →L[Real] E)
+          (e : Regularity.EuclM E →L[Real] E)
           (parabolicCylinder (Set.Icc a b) (K x)) →
         ‖parabolicChartPotentialCoefficient (I := I) V x.1 p‖ ≤ Bcx) ∧
       HolderWith Kcx alpha
-        ((parabolicLinearPreimage (e : EuclM E →L[Real] E)
+        ((parabolicLinearPreimage (e : Regularity.EuclM E →L[Real] E)
           (parabolicCylinder (Set.Icc a b) (K x))).domRestrict
             (parabolicChartPotentialCoefficient (I := I) V x.1)) := by
     intro x
@@ -386,7 +390,7 @@ theorem exists_finite_chart_cover_with_parabolic_coefficient_holder_bounds
   let Bc : NNReal := ∑ x, Bcx x
   let Kc : NNReal := ∑ x, Kcx x
   have hpreimage : ∀ x : ↥s,
-      parabolicLinearPreimage (e : EuclM E →L[Real] E)
+      parabolicLinearPreimage (e : Regularity.EuclM E →L[Real] E)
           (parabolicCylinder (Set.Icc a b) (K x)) =
         parabolicCylinder (Set.Icc a b)
           (Metric.closedBall (toEuclidean (extChartAt I x.1 x.1)) (Rext x.1)) := by
@@ -450,7 +454,7 @@ theorem exists_finite_chart_cover_with_holder_coefficients_and_uniform_elliptici
         (∀ x : ↥s, ∀ p,
           p ∈ parabolicCylinder (Set.Icc a b)
               (Metric.closedBall (toEuclidean (extChartAt I x.1 x.1)) (Rext x.1)) →
-            ∀ v : EuclM E,
+            ∀ v : Regularity.EuclM E,
               c * ‖v‖ ^ 2 ≤ star v ⬝ᵥ
                 ((Matrix.of fun i j : Fin (Module.finrank Real E) ↦
                   parabolicChartPrincipalCoefficient (I := I)
@@ -495,7 +499,7 @@ theorem exists_finite_chart_cover_with_holder_coefficients_and_uniform_elliptici
     exists_uniform_parabolic_chart_principal_coefficient_quadratic_lower_bound_of_finite
       hG hab habreg center K hK hKconv hKchart
   have hpreimage : ∀ x : ↥s,
-      parabolicLinearPreimage (e : EuclM E →L[Real] E)
+      parabolicLinearPreimage (e : Regularity.EuclM E →L[Real] E)
           (parabolicCylinder (Set.Icc a b) (K x)) =
         parabolicCylinder (Set.Icc a b)
           (Metric.closedBall (toEuclidean (extChartAt I x.1 x.1)) (Rext x.1)) := by

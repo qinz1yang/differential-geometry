@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessOrientation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardWindowShiftConvergence
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessOrientation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardWindowShiftConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +16,7 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.RicciFlow
 
-private local instance windowSigmaCompact (V : TopologicalSpace.Opens ThreeSpace) :
+local instance windowSigmaCompact (V : TopologicalSpace.Opens ThreeSpace) :
     SigmaCompactSpace V :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) V.isOpen)

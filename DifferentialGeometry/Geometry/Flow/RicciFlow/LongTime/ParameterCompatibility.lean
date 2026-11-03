@@ -1,11 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutTubeObstruction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterCompatibilitySeparation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaleSeparationFromRecords
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompatAccuracy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleSeparation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaleSeparationFromRecords
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompatAccuracy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleSeparation
+
+@[expose] public section
 
 set_option autoImplicit false
 

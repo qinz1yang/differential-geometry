@@ -1,14 +1,17 @@
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.Topology.Semicontinuity.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierActionDilation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierJoinCost
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeMonotonicity
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Analysis.Calculus.Variations.Semicontinuity
-import DifferentialGeometry.Analysis.Integration.Measure.LiminfIntegral
+module
+
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.MetricComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierActionDilation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierJoinCost
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ReducedVolumeMonotonicity
+public import DifferentialGeometry.Analysis.Calculus.Variations.Semicontinuity
+public import DifferentialGeometry.Analysis.Integration.Measure.LiminfIntegral
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -210,7 +213,7 @@ theorem redDensity_lowerSemicontinuousWithinAt_of_rm_on_carrier
 variable [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance ReducedVolumeInitialUpperBound.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 

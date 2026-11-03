@@ -1,4 +1,9 @@
-import Mathlib.Analysis.Fourier.LpSpace
+module
+
+public import Mathlib.Analysis.Fourier.LpSpace
+public import Mathlib.Analysis.CStarAlgebra.Classes
+
+@[expose] public section
 
 noncomputable section
 

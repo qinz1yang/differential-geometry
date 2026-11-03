@@ -1,5 +1,9 @@
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.MetricSpace.Cauchy
+module
+
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.MetricSpace.Cauchy
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

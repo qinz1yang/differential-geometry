@@ -1,13 +1,18 @@
 /-
 Authors: Jack McCarthy
 -/
-import Mathlib.RingTheory.TensorProduct.Finite
-import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
-import Mathlib.Geometry.Manifold.BumpFunction
-import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
-import DifferentialGeometry.Geometry.Bundle.Equiv
-import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Section
-import DifferentialGeometry.Geometry.TensorField.Product.Bundle
+module
+
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import Mathlib.Geometry.Manifold.VectorBundle.Tensoriality
+public import DifferentialGeometry.Geometry.Bundle.Equiv
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Section
+public import DifferentialGeometry.Geometry.TensorField.Product.Bundle
+public import DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.Multilinear
 

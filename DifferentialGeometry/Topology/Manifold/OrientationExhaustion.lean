@@ -1,9 +1,12 @@
-import Mathlib.Data.Fintype.Pigeonhole
-import Mathlib.Order.OrderIsoNat
-import DifferentialGeometry.Topology.VectorBundle.Orientation.Classes
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Orientation
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
+module
+
+public import Mathlib.Data.Fintype.Pigeonhole
+public import Mathlib.Order.OrderIsoNat
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Orientation
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

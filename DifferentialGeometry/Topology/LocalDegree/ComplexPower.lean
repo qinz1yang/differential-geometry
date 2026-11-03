@@ -1,16 +1,20 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.FDeriv.Equiv
-import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
-import Mathlib.Topology.Algebra.Module.Determinant
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.RingTheory.Complex
-import Mathlib.RingTheory.Norm.Transitivity
-import DifferentialGeometry.Topology.LocalDegree.BallPerturbation
-import DifferentialGeometry.Topology.LocalDegree.Determinant
-import DifferentialGeometry.Topology.LocalDegree.FiniteAdditivity
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.FDeriv.Equiv
+public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
+public import Mathlib.Topology.Algebra.Module.Determinant
+public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.RingTheory.Complex
+public import Mathlib.RingTheory.Norm.Transitivity
+public import DifferentialGeometry.Topology.LocalDegree.BallPerturbation
+public import DifferentialGeometry.Topology.LocalDegree.Determinant
+public import DifferentialGeometry.Topology.LocalDegree.FiniteAdditivity
+
+@[expose] public section
 
 set_option autoImplicit false
 

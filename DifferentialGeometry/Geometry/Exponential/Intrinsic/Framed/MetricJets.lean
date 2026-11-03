@@ -1,11 +1,14 @@
-import Mathlib.Analysis.Analytic.IteratedFDeriv
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
-import Mathlib.Data.Finset.Interval
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.DirectionalJets
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Jacobi
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.JacobiJets
-import DifferentialGeometry.Geometry.Comparison.Variation.Jets
+module
+
+public import Mathlib.Analysis.Analytic.IteratedFDeriv
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
+public import Mathlib.Data.Finset.Interval
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Jacobi
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.JacobiJets
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jets
+
+@[expose] public section
 
 set_option autoImplicit false
 

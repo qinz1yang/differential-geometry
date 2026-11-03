@@ -1,10 +1,17 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Analysis.Complex.Trigonometric
-import DifferentialGeometry.Analysis.Real.Reciprocal
-import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Analysis.Complex.Trigonometric
+public import DifferentialGeometry.Analysis.Real.Reciprocal
+public import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 set_option autoImplicit false
 

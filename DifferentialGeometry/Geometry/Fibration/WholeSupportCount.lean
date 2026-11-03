@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
-import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
-import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
-import DifferentialGeometry.Geometry.Comparison.Volume.Model
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
+public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
+public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
+
+@[expose] public section
 
 set_option autoImplicit false
 

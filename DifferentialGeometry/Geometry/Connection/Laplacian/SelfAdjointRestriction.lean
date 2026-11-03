@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.Hessian.Restriction
-import DifferentialGeometry.Geometry.Connection.Laplacian.SubbundleRestriction
-import DifferentialGeometry.Geometry.Connection.SelfAdjointRestriction
+module
+
+public import DifferentialGeometry.Geometry.Connection.Laplacian.SubbundleRestriction
+public import DifferentialGeometry.Geometry.Connection.SelfAdjointRestriction
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Geometry.Manifold.BumpFunction
-import DifferentialGeometry.Geometry.Metric.VectorField.SmoothExtension
-import DifferentialGeometry.Geometry.Bundle.Tangent.SmoothSectionExtension
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Geometry.Manifold.BumpFunction
+public import DifferentialGeometry.Geometry.Bundle.Tangent.SmoothSectionExtension
+
+@[expose] public section
 
 noncomputable section
 

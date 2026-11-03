@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Calculus.ParametricIntegral
-import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import DifferentialGeometry.Analysis.Analytic.GaussianMollifier
-import DifferentialGeometry.Analysis.Analytic.GaussianTail
+module
+
+public import Mathlib.Analysis.Calculus.ParametricIntegral
+public import Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import DifferentialGeometry.Analysis.Analytic.GaussianTail
+
+@[expose] public section
 
 set_option autoImplicit false
 

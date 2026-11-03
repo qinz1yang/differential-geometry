@@ -3,13 +3,17 @@ Copyright (c) 2026 Yury Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury Kudryashov
 -/
-import DifferentialGeometry.External.RiemannMapping.RiemannMapIncrease
-import DifferentialGeometry.External.RiemannMapping.HurwitzInjectivity
-import Mathlib.Analysis.Complex.Schwarz
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.Complex.AbsMax
-import Mathlib.Topology.UniformSpace.Ascoli
-import Mathlib.Topology.Compactness.SigmaCompact
+module
+
+public import DifferentialGeometry.External.RiemannMapping.RiemannMapIncrease
+public import DifferentialGeometry.External.RiemannMapping.HurwitzInjectivity
+public import Mathlib.Analysis.Complex.Schwarz
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Complex.AbsMax
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.Topology.Compactness.SigmaCompact
+
+@[expose] public section
 
 /-!
 # Riemann mapping theorem (draft)

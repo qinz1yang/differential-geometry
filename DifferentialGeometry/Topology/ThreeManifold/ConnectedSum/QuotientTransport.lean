@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -244,16 +248,16 @@ namespace DifferentialGeometry.Topology
 
 universe u v u' v'
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev QuotientTransport.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem connectedSum_homeomorph_of_ballChart_agreement
     (M : ConnectedClosedOrientedManifold.{u} 3) (M' : ConnectedClosedOrientedManifold.{u'} 3)
     (N : ConnectedClosedOrientedManifold.{v} 3) (N' : ConnectedClosedOrientedManifold.{v'} 3)
     (Φ : M.Carrier ≃ₜ M'.Carrier) (Ψ : N.Carrier ≃ₜ N'.Carrier)
-    (hΦ : ∀ x ∈ Metric.closedBall (0 : E3) 1,
+    (hΦ : ∀ x ∈ Metric.closedBall (0 : QuotientTransport.E3) 1,
       Φ ((orientedBallChart M).toBallChart.chart x) =
         (orientedBallChart M').toBallChart.chart x)
-    (hΨ : ∀ x ∈ Metric.closedBall (0 : E3) 1,
+    (hΨ : ∀ x ∈ Metric.closedBall (0 : QuotientTransport.E3) 1,
       Ψ ((orientedBallChart N).toBallChart.chart x) =
         (orientedBallChart N').toBallChart.chart x) :
     Nonempty ((connectedSum M N).Carrier ≃ₜ (connectedSum M' N').Carrier) := by
@@ -262,31 +266,31 @@ theorem connectedSum_homeomorph_of_ballChart_agreement
   let d := (orientedBallChart N).toBallChart
   let d' := (orientedBallChart N').toBallChart
   let a := boundaryAttachment.1.toHomeomorph
-  have hclosed : ∀ z : Metric.sphere (0 : E3) 1, (z : E3) ∈ Metric.closedBall (0 : E3) 1 :=
+  have hclosed : ∀ z : Metric.sphere (0 : QuotientTransport.E3) 1, (z : QuotientTransport.E3) ∈ Metric.closedBall (0 : QuotientTransport.E3) 1 :=
     fun z => Metric.sphere_subset_closedBall z.2
-  have hballM : Φ '' (c.chart '' Metric.ball (0 : E3) 1) =
-      c'.chart '' Metric.ball (0 : E3) 1 := by
+  have hballM : Φ '' (c.chart '' Metric.ball (0 : QuotientTransport.E3) 1) =
+      c'.chart '' Metric.ball (0 : QuotientTransport.E3) 1 := by
     ext y
     constructor
     · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
       exact ⟨x, hx, (hΦ x (Metric.ball_subset_closedBall hx)).symm⟩
     · rintro ⟨x, hx, rfl⟩
       exact ⟨c.chart x, ⟨x, hx, rfl⟩, hΦ x (Metric.ball_subset_closedBall hx)⟩
-  have hballN : Ψ '' (d.chart '' Metric.ball (0 : E3) 1) =
-      d'.chart '' Metric.ball (0 : E3) 1 := by
+  have hballN : Ψ '' (d.chart '' Metric.ball (0 : QuotientTransport.E3) 1) =
+      d'.chart '' Metric.ball (0 : QuotientTransport.E3) 1 := by
     ext y
     constructor
     · rintro ⟨_, ⟨x, hx, rfl⟩, rfl⟩
       exact ⟨x, hx, (hΨ x (Metric.ball_subset_closedBall hx)).symm⟩
     · rintro ⟨x, hx, rfl⟩
       exact ⟨d.chart x, ⟨x, hx, rfl⟩, hΨ x (Metric.ball_subset_closedBall hx)⟩
-  have hB : ∀ z : Metric.sphere (0 : E3) 1,
-      Φ (c.chart (z : E3)) = c'.chart ((Homeomorph.refl (Metric.sphere (0 : E3) 1)) z : E3) :=
-    fun z => hΦ (z : E3) (hclosed z)
-  have hX : ∀ z : Metric.sphere (0 : E3) 1,
-      Ψ (d.chart (a z : E3)) =
-        d'.chart (a ((Homeomorph.refl (Metric.sphere (0 : E3) 1)) z) : E3) :=
-    fun z => hΨ (a z : E3) (hclosed (a z))
+  have hB : ∀ z : Metric.sphere (0 : QuotientTransport.E3) 1,
+      Φ (c.chart (z : QuotientTransport.E3)) = c'.chart ((Homeomorph.refl (Metric.sphere (0 : QuotientTransport.E3) 1)) z : QuotientTransport.E3) :=
+    fun z => hΦ (z : QuotientTransport.E3) (hclosed z)
+  have hX : ∀ z : Metric.sphere (0 : QuotientTransport.E3) 1,
+      Ψ (d.chart (a z : QuotientTransport.E3)) =
+        d'.chart (a ((Homeomorph.refl (Metric.sphere (0 : QuotientTransport.E3) 1)) z) : QuotientTransport.E3) :=
+    fun z => hΨ (a z : QuotientTransport.E3) (hclosed (a z))
   exact ⟨ConnectedSumQuotient.homeomorphOfBallImage c c' d d' a a Φ Ψ hballM hballN
     (Homeomorph.refl _) hB hX⟩
 

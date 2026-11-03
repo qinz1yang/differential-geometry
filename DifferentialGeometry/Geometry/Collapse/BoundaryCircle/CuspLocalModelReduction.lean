@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CuspLocalModel
-import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLocalModelReduction
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CuspLocalModel
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLocalModelReduction
+
+@[expose] public section
 
 set_option autoImplicit false
 

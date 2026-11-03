@@ -1,10 +1,12 @@
-import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Analysis.Calculus.Deriv.Add
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.SmoothGlobalFlow
-import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+module
+
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SmoothGlobalFlow
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology Metric

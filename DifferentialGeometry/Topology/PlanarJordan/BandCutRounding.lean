@@ -1,24 +1,14 @@
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FirstOrderExistence
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.LinearMapSmoothness
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.ChartCoverBijective
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartLocalPicard
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartOverlapUniqueness
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.IntegralCurveFromJointC1
-import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
-import DifferentialGeometry.Topology.Manifold.AddCircle
-import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
-import DifferentialGeometry.Topology.Manifold.AmbientCornerRounding
-import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.LocalDefining
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
-import DifferentialGeometry.Topology.Manifold.ModelWithCorners
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.DisjointUnion
-import DifferentialGeometry.Topology.Manifold.SectorRoundingFrontier
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
-import DifferentialGeometry.Topology.PlanarJordan.BandCutCorners
-import DifferentialGeometry.Topology.PlanarJordan.Regions
-import DifferentialGeometry.Topology.PlanarJordan.RegularCurve
-import DifferentialGeometry.Topology.VectorField.DiffeomorphLinearization
-import DifferentialGeometry.Topology.VectorField.Linearization
+module
+
+public import DifferentialGeometry.Topology.Manifold.AmbientCornerRounding
+public import DifferentialGeometry.Topology.Manifold.EmbeddedHypersurface.LocalDefining
+public import DifferentialGeometry.Topology.Manifold.ModelWithCorners
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.DisjointUnion
+public import DifferentialGeometry.Topology.Manifold.SectorRoundingFrontier
+public import DifferentialGeometry.Topology.PlanarJordan.BandCutCorners
+public import DifferentialGeometry.Topology.PlanarJordan.RegularCurve
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold Topology

@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.LinearAlgebra.Pi
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+module
+
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.LinearAlgebra.Pi
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +13,7 @@ open scoped ContinuousMap Matrix
 
 namespace DifferentialGeometry.Topology
 
-private def torusVectorEquiv :
+def torusVectorEquiv :
     FundamentalGroup DifferentialGeometry.Topology.Torus (1, 1) ≃* Multiplicative (Fin 2 → ℤ) :=
   (torusFundamentalGroup.trans (MulEquiv.prodMultiplicative ℤ ℤ).symm).trans
     (LinearEquiv.finTwoArrow ℤ ℤ).toAddEquiv.toMultiplicative.symm
@@ -18,7 +22,7 @@ private theorem torusVectorEquiv_apply (a : FundamentalGroup DifferentialGeometr
     (torusVectorEquiv a).toAdd =
       ![(torusFundamentalGroup a).1.toAdd, (torusFundamentalGroup a).2.toAdd] := rfl
 
-private def torusMarkedHomeomorph (e : DifferentialGeometry.Topology.Torus ≃ₜ DifferentialGeometry.Topology.Torus)
+def torusMarkedHomeomorph (e : DifferentialGeometry.Topology.Torus ≃ₜ DifferentialGeometry.Topology.Torus)
     (β : Path (1, 1) (e (1, 1))) :
     FundamentalGroup DifferentialGeometry.Topology.Torus (1, 1) ≃* FundamentalGroup DifferentialGeometry.Topology.Torus (1, 1) :=
   (fundamentalGroupMulEquivOfHomotopyEquiv e.toHomotopyEquiv (1, 1) (e (1, 1)) rfl).trans
@@ -45,7 +49,7 @@ private theorem torusMarkedHomeomorph_path_independent (e : DifferentialGeometry
     map_mul, map_mul, map_inv]
   simp [mul_comm]
 
-private def torusHomeomorphLinear (e : DifferentialGeometry.Topology.Torus ≃ₜ DifferentialGeometry.Topology.Torus)
+def torusHomeomorphLinear (e : DifferentialGeometry.Topology.Torus ≃ₜ DifferentialGeometry.Topology.Torus)
     (β : Path (1, 1) (e (1, 1))) : (Fin 2 → ℤ) ≃ₗ[ℤ] (Fin 2 → ℤ) :=
   (AddEquiv.toMultiplicative.symm
     ((torusVectorEquiv.symm.trans (torusMarkedHomeomorph e β)).trans

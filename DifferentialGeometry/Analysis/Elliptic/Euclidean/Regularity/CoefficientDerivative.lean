@@ -1,8 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ProductDifferenceBounds
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.IteratedSobolevQuant
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.FiniteSum
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.WeakDivergence
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevAlgebra
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ProductDifferenceBounds
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.FiniteSum
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.WeakDivergence
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevAlgebra
+public import DifferentialGeometry.Analysis.Integration.Convolution.Estimates
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
+
+@[expose] public section
 
 noncomputable section
 

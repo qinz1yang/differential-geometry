@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.CompactIntersectionFaces
+module
+
+public import DifferentialGeometry.Topology.Manifold.OneManifold.CompactIntersectionFaces
+
+@[expose] public section
 
 set_option autoImplicit false
 

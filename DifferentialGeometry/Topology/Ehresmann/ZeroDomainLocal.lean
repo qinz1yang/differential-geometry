@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Ehresmann.ArcEndDefiningFunction
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.ArcEndDefiningFunction
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquation
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionSourceBufferedFive
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSourceBufferedChoice
-import DifferentialGeometry.Topology.Ehresmann.GraphCoordinateSubmersion
-import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquation
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionSourceBufferedFive
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSourceBufferedChoice
+public import DifferentialGeometry.Topology.Ehresmann.GraphCoordinateSubmersion
+public import DifferentialGeometry.Topology.Ehresmann.SurfaceIntervalProduct
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import Mathlib.Topology.Maps.Proper.Basic
+module
+
+public import Mathlib.Topology.Maps.Proper.Basic
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology

@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Function.L1Space.Integrable
-import Mathlib.Analysis.SpecialFunctions.Exp
-import DifferentialGeometry.Analysis.Integration.Gaussian.AnnularIntegral
+module
+
+public import Mathlib.MeasureTheory.Function.L1Space.Integrable
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import DifferentialGeometry.Analysis.Integration.Gaussian.AnnularIntegral
+
+@[expose] public section
 
 noncomputable section
 

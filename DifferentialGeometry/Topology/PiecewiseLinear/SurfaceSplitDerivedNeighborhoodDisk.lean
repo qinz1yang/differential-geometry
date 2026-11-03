@@ -3,9 +3,13 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRestriction
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCompatibleSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCurveGluing
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRestriction
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCompatibleSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCurveGluing
+
+@[expose] public section
 
 open Set Topology
 

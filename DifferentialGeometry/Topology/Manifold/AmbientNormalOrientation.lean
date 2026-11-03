@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Covering.BoolCocyclePullback
-import DifferentialGeometry.Topology.Manifold.NormalOrientationCover
-import DifferentialGeometry.Topology.Manifold.NormalSideParity
+module
+
+public import DifferentialGeometry.Topology.Covering.BoolCocyclePullback
+public import DifferentialGeometry.Topology.Manifold.NormalOrientationCover
+public import DifferentialGeometry.Topology.Manifold.NormalSideParity
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,15 +19,15 @@ namespace DifferentialGeometry.Topology.EmbeddingRealNormalAtlas
 variable {B : Type u} {A : Type v} [TopologicalSpace B] [TopologicalSpace A]
   {f : B → A} (C : EmbeddingRealNormalAtlas f)
 
-private def ambientBaseSet : Option B → Set A
+def ambientBaseSet : Option B → Set A
   | none => (Set.range f)ᶜ
   | some i => C.chart i '' ((C.chart i).source ∩ (C.baseSet i ×ˢ Set.univ))
 
-private def ambientSide : Option B → A → Bool
+def ambientSide : Option B → A → Bool
   | none, _ => false
   | some i, a => realNormalSide ((C.chart i).symm a).2
 
-private def ambientParity (i j : Option B) (a : A) : Bool := by
+def ambientParity (i j : Option B) (a : A) : Bool := by
   classical
   exact if ha : a ∈ Set.range f then
     match i, j with
@@ -82,7 +86,7 @@ private theorem ambientParity_of_not_mem_range
     C.ambientParity i j a = Bool.xor (C.ambientSide i a) (C.ambientSide j a) := by
   simp only [ambientParity, dite_eq_right ha]
 
-private theorem ambientParity_self
+theorem ambientParity_self
     (hf : Function.Injective f) (i : Option B) (a : A)
     (ha : a ∈ C.ambientBaseSet i) :
     C.ambientParity i i a = false := by
@@ -97,7 +101,7 @@ private theorem ambientParity_self
   · rw [C.ambientParity_of_not_mem_range i i hfrange]
     exact Bool.xor_self _
 
-private theorem ambientParity_comp
+theorem ambientParity_comp
     (hf : Function.Injective f) (i j k : Option B) (a : A)
     (ha : a ∈ C.ambientBaseSet i ∩ C.ambientBaseSet j ∩ C.ambientBaseSet k) :
     Bool.xor (C.ambientParity i j a) (C.ambientParity j k a) =
@@ -125,7 +129,7 @@ private theorem ambientParity_comp
     cases C.ambientSide i a <;> cases C.ambientSide j a <;>
       cases C.ambientSide k a <;> rfl
 
-private theorem isOpen_ambientBaseSet (hclosed : IsClosed (range f)) (i : Option B) :
+theorem isOpen_ambientBaseSet (hclosed : IsClosed (range f)) (i : Option B) :
     IsOpen (C.ambientBaseSet i) := by
   cases i with
   | none => exact hclosed.isOpen_compl
@@ -133,7 +137,7 @@ private theorem isOpen_ambientBaseSet (hclosed : IsClosed (range f)) (i : Option
     exact (C.chart i).isOpen_image_source_inter
       ((C.isOpen_baseSet i).prod isOpen_univ)
 
-private theorem ambientBaseSet_cover (a : A) : ∃ i, a ∈ C.ambientBaseSet i := by
+theorem ambientBaseSet_cover (a : A) : ∃ i, a ∈ C.ambientBaseSet i := by
   by_cases ha : a ∈ range f
   · obtain ⟨x, rfl⟩ := ha
     exact ⟨some x, C.apply_mem_ambientBaseSet_some (C.mem_baseSet_self x)⟩
@@ -204,7 +208,7 @@ private theorem extendedNormalParity_ambientTransitionPoint
         (realNormalSide ((C.chart j).symm a).2)
     rw [(C.chart i).right_inv hi.1]
 
-private theorem continuousOn_ambientParity
+theorem continuousOn_ambientParity
     (hf : Function.Injective f) (i j : Option B) :
     ContinuousOn (C.ambientParity i j) (C.ambientBaseSet i ∩ C.ambientBaseSet j) := by
   cases i with

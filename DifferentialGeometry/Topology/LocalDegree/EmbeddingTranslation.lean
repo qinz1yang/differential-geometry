@@ -3,7 +3,17 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.LocalDegree.EmbeddingParity
+module
+
+public import DifferentialGeometry.Topology.LocalDegree.EmbeddingParity
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Topology.Algebra.Group.Defs
+
+@[expose] public section
 
 open Set
 
@@ -19,7 +29,7 @@ theorem embeddingOrientationParity_sub_const
     embeddingOrientationParity hU
       (show ContinuousOn (fun y => f y - b) U from hf.sub continuousOn_const)
       (fun y hy z hz hyz => hfi hy hz
-        (add_right_cancel (by simpa only [sub_eq_add_neg] using hyz))) x =
+        (add_right_cancel (b := -b) (by simpa only [sub_eq_add_neg] using hyz))) x =
       embeddingOrientationParity hU hf hfi x := by
   unfold embeddingOrientationParity
   simp only [sub_sub_sub_cancel_right]

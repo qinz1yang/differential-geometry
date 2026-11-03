@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Region
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureReactionAlgebra
+
+@[expose] public section
 
 noncomputable section
 open scoped BigOperators InnerProductSpace

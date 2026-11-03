@@ -1,9 +1,17 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeBallChartDictionary
-import DifferentialGeometry.Topology.Ehresmann.Interval
-import DifferentialGeometry.Topology.ThreeManifold.MarkedBallRealization
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import DifferentialGeometry.Analysis.NormedSpace.RadialExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeBallChartDictionary
+public import DifferentialGeometry.Topology.Ehresmann.Interval
+public import DifferentialGeometry.Topology.ThreeManifold.MarkedBallRealization
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import DifferentialGeometry.Analysis.NormedSpace.RadialExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -14,8 +22,8 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-local instance : Fact ((0 : ℝ) < 1) := ⟨by norm_num⟩
+local instance instFactSphericalCollarFilling : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+local instance instFactSphericalCollarFilling2 : Fact ((0 : ℝ) < 1) := ⟨by norm_num⟩
 local instance closedCellChartedSpaceThree :
     ChartedSpace (EuclideanHalfSpace 3)
       (DifferentialGeometry.Topology.ClosedCell 3) :=
@@ -77,12 +85,12 @@ private theorem smul_inv_norm_punctured (x : PuncturedClosedCell) :
       (x.1 : ThreeSpace) := by
   rw [smul_smul, mul_inv_cancel₀ (norm_ne_zero_of_punctured x), one_smul]
 
-private def puncturedSpherePoint (x : PuncturedClosedCell) : Sphere 2 :=
+def puncturedSpherePoint (x : PuncturedClosedCell) : Sphere 2 :=
   ⟨(‖(x.1 : ThreeSpace)‖)⁻¹ • (x.1 : ThreeSpace), by
     rw [Metric.mem_sphere, dist_eq_norm, sub_zero]
     exact norm_inv_smul_punctured x⟩
 
-private def puncturedHeight (x : PuncturedClosedCell) : Icc (-2 : ℝ) 2 :=
+def puncturedHeight (x : PuncturedClosedCell) : Icc (-2 : ℝ) 2 :=
   ⟨4 * ‖(x.1 : ThreeSpace)‖ - 2, by
     have h0 : 0 < ‖(x.1 : ThreeSpace)‖ := norm_pos_iff.mpr x.2
     have h1 : ‖(x.1 : ThreeSpace)‖ ≤ 1 := x.1.2
@@ -306,7 +314,7 @@ theorem isSmoothEmbedding_collarFillingModel :
       (DifferentialGeometry.Topology.Ehresmann.affineIntervalDiffeomorph (-2) 2))
   simpa [collarFillingModel, Function.comp_def] using h
 
-private def collarModelPunctured : TopologicalSpace.Opens (Sphere 2 × Icc (0 : ℝ) 1) :=
+def collarModelPunctured : TopologicalSpace.Opens (Sphere 2 × Icc (0 : ℝ) 1) :=
   ⟨{z : Sphere 2 × Icc (0 : ℝ) 1 | 0 < (z.2 : ℝ)},
     isOpen_lt continuous_const (continuous_subtype_val.comp continuous_snd)⟩
 
@@ -338,7 +346,7 @@ theorem collarFilling_eq_collarFillingModel_comp :
   rw [Function.comp_apply, collarFillingModel_apply, collarFilling, collarPolarCoordinates,
     puncturedSpherePoint, puncturedHeight, collarHeight]
 
-private def sphereToPunctured (z : Sphere 2) : PuncturedClosedCell :=
+def sphereToPunctured (z : Sphere 2) : PuncturedClosedCell :=
   ⟨DifferentialGeometry.Topology.sphereToClosedCell z, by
     intro h
     have h1 : (z : ThreeSpace) = 0 := h

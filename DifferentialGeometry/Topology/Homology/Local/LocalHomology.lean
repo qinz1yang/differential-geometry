@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Local.Radial
-import DifferentialGeometry.Topology.Homology.Relative.DeltaIso
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.Radial
+public import DifferentialGeometry.Topology.Homology.Relative.DeltaIso
+
+@[expose] public section
 
 open CategoryTheory Limits Metric
 open scoped ContinuousMap

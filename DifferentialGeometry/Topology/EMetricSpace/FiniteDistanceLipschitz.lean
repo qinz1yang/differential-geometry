@@ -1,11 +1,15 @@
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Basic.ENNReal.Real
-import Mathlib.Basic.ENNReal.Operations
-import Mathlib.Algebra.Order.Group.MinMax
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Topology.Order.Basic
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Basic.ENNReal.Real
+public import Mathlib.Basic.ENNReal.Operations
+public import Mathlib.Algebra.Order.Group.MinMax
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Topology.Order.Basic
+
+@[expose] public section
 
 section
 

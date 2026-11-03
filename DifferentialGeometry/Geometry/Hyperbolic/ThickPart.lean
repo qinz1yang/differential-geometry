@@ -1,10 +1,14 @@
-import DifferentialGeometry.Analysis.Integration.Measure.BallPacking
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Volume
-import DifferentialGeometry.Geometry.Hyperbolic.Quotient
-import DifferentialGeometry.Geometry.Measure.HyperbolicUniversalCover
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
-import DifferentialGeometry.Geometry.Metric.GroupAction.Displacement
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.BallPacking
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Volume
+public import DifferentialGeometry.Geometry.Hyperbolic.Quotient
+public import DifferentialGeometry.Geometry.Measure.HyperbolicUniversalCover
+public import DifferentialGeometry.Geometry.Metric.Distance.Topology
+public import DifferentialGeometry.Geometry.Metric.GroupAction.Displacement
+
+@[expose] public section
 
 open scoped Manifold ContDiff ENNReal Bundle
 open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)

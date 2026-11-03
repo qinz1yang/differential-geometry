@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsCollar
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsCollar
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialGenerator
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSideConnectivity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialGenerator
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSideConnectivity
+
+@[expose] public section
 
 open Set Topology
 

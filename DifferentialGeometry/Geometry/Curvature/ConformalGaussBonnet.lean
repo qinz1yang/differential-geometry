@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.GreenIdentity
-import DifferentialGeometry.Geometry.Curvature.ConformalCircle
-import DifferentialGeometry.Geometry.Curvature.ConformalPlane
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.GreenIdentity
+public import DifferentialGeometry.Geometry.Curvature.ConformalCircle
+public import DifferentialGeometry.Geometry.Curvature.ConformalPlane
+
+@[expose] public section
 
 noncomputable section
 

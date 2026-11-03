@@ -1,5 +1,9 @@
-import Mathlib.Topology.Order.LeftRightNhds
-import Mathlib.Tactic
+module
+
+public import Mathlib.Topology.Order.LeftRightNhds
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open Filter Set
 open scoped Topology

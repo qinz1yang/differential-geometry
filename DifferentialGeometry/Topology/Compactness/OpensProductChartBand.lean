@@ -1,9 +1,13 @@
-import Mathlib.Topology.Sets.Opens
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Instances.Real.Lemmas
-import DifferentialGeometry.Topology.Compactness.ProductChartBand
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+module
+
+public import Mathlib.Topology.Sets.Opens
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import DifferentialGeometry.Topology.Compactness.ProductChartBand
+public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Compactness
 

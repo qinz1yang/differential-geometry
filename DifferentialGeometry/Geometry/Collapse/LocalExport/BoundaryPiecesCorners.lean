@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompact
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgePieceCompact
+
+@[expose] public section
 
 set_option autoImplicit false
 

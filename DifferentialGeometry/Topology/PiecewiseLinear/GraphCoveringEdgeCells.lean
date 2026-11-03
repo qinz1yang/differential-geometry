@@ -3,9 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.EdgeGraphRegions
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedPiercedCells
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercedEdgeCells
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.EdgeGraphRegions
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedPiercedCells
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercedEdgeCells
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBounds
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.TranslatedCutoffDiffQuot
-import DifferentialGeometry.Analysis.Integration.WeightedL2
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBounds
+public import DifferentialGeometry.Analysis.Integration.WeightedL2
+
+@[expose] public section
 
 noncomputable section
 

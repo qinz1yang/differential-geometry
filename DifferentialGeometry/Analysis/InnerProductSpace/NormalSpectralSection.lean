@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.NormalProjectionSpan
-import DifferentialGeometry.Analysis.LinearAlgebra.Eigenspace.FixedSubspace
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.NormalProjectionSpan
+public import DifferentialGeometry.Analysis.LinearAlgebra.Eigenspace.FixedSubspace
+
+@[expose] public section
 
 set_option autoImplicit false
 

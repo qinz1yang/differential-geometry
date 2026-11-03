@@ -1,6 +1,10 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Basic
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Basic
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+@[expose] public section
 
 open Set Filter Metric
 open scoped Topology

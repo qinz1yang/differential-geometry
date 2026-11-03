@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryMemberModel
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollarResidual
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionIndex
-import DifferentialGeometry.Geometry.Collapse.BoundarySequenceStageOrder
-import DifferentialGeometry.Geometry.Collapse.BoundarySequenceRealization
-import DifferentialGeometry.Geometry.Collapse.BoundarySequenceSupply
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceRealization
+public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceSupply
+
+@[expose] public section
 
 set_option autoImplicit false
 

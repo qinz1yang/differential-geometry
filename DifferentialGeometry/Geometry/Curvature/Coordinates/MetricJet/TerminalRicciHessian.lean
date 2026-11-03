@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.ChartBridge.TensorDerivative
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+module
+
+public import DifferentialGeometry.Geometry.Connection.ChartBridge.TensorDerivative
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

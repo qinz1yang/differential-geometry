@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Lp.ProdLp
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Lp.ProdLp
+public import Mathlib.Logic.Equiv.Fin.Basic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.EuclideanSplit
 

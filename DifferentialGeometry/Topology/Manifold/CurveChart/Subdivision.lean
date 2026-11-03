@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.ChartedSpace
-import Mathlib.Topology.UnitInterval
-import Mathlib.Topology.Separation.Regular
+module
+
+public import Mathlib.Geometry.Manifold.ChartedSpace
+public import Mathlib.Topology.UnitInterval
+public import Mathlib.Topology.Separation.Regular
+
+@[expose] public section
 
 set_option autoImplicit false
 

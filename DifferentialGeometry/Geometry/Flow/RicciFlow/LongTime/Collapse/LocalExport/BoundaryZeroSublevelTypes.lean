@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCarrierWitnesses
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroModelFamilyAtSuccessor
-import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroSublevelTypesCarrier
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelTypes
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.CarrierSublevelClassification
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCarrierWitnesses
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroModelFamilyAtSuccessor
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.CarrierSublevelClassification
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -48,7 +50,7 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_types :
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ (n + 1))) →
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))) →
       ∀ (ĝ : ∀ n, SmoothRiemannianMetric (𝓡 3) ((W n).pieceInterior ⊤))
-        (hcomp : ∀ n, RiemannianMetricComplete (I := 𝓡 3) (ĝ n)),
+        (hcomp : ∀ n, DifferentialGeometry.RiemannianMetricComplete (I := 𝓡 3) (ĝ n)),
         (∀ n (x : (W n).pieceInterior ⊤), ENNReal.ofReal 4 ≤ distanceToBoundary (W n) (g n) x →
           (ĝ n).inner x = (pieceInteriorMetric (W n) (g n) ⊤).inner x) →
         (∀ n (x : (W n).pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),

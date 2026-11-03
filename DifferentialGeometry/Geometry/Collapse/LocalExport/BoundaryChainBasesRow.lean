@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEScaleB
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEScaleB
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
+
+@[expose] public section
 
 set_option autoImplicit false
 

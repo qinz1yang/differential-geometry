@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.Lp
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.Lp
+
+@[expose] public section
 
 noncomputable section
 

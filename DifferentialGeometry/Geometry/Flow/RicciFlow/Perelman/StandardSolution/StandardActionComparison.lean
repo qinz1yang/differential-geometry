@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.Unweighted
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ParabolicScaling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardAction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricReference
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Estimates.Unweighted
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.ParabolicScaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardAction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardMetricReference
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,14 +17,14 @@ namespace DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Perelman
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private local instance (U : TopologicalSpace.Opens E3) : SigmaCompactSpace U :=
+abbrev StandardActionComparison.E3 := EuclideanSpace ℝ (Fin 3)
+private local instance (U : TopologicalSpace.Opens StandardActionComparison.E3) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
 
 private theorem exists_uniform_standard_metric_two_jet_reference_bound
     (T : ℝ) (hT : 0 ≤ T) (hT1 : T < 1) :
-    ∃ D : ℝ, 0 ≤ D ∧ ∀ (Q : StandardSolution) (U : TopologicalSpace.Opens E3),
+    ∃ D : ℝ, 0 ≤ D ∧ ∀ (Q : StandardSolution) (U : TopologicalSpace.Opens StandardActionComparison.E3),
       ∀ t ∈ Icc 0 T, ∀ (G : SmoothRiemannianMetric (𝓡 3) U) (x : U) (q : ℕ), q ≤ 2 →
         metricDerivNorm q G ((Q.val.metric t).restrictOpen U)
           ((Q.val.metric t).restrictOpen U) x ≤
@@ -33,7 +37,7 @@ private theorem exists_uniform_standard_metric_two_jet_reference_bound
 
 theorem exists_uniform_standard_metric_scalar_lower_comparison
     (T : ℝ) (hT : 0 ≤ T) (hT1 : T < 1) :
-    ∃ eta : ℝ, 0 < eta ∧ ∀ (Q : StandardSolution) (U : TopologicalSpace.Opens E3)
+    ∃ eta : ℝ, 0 < eta ∧ ∀ (Q : StandardSolution) (U : TopologicalSpace.Opens StandardActionComparison.E3)
       (G : SmoothRiemannianMetric (𝓡 3) U), ∀ t ∈ Icc 0 T, ∀ x : U,
       (∀ j : ℕ, j ≤ 2 → metricDerivNorm j G ((Q.val.metric t).restrictOpen U)
         (StandardCap.metric.restrictOpen U) x ≤ eta) →
@@ -242,7 +246,7 @@ theorem exists_unweighted_action_lower_bound_of_standard_metric_approximation
   linarith
 
 private theorem standard_endpoint_separation_of_ball_exit {r : ℝ} (hr : 0 ≤ r)
-    (x y : E3)
+    (x y : StandardActionComparison.E3)
     (hstart : riemannianEDistOf StandardCap.metric 0 x ≤ ENNReal.ofReal r)
     (hfar : ENNReal.ofReal (2 * r) ≤ riemannianEDistOf StandardCap.metric 0 y) :
     ENNReal.ofReal r ≤ riemannianEDistOf StandardCap.metric x y := by
@@ -361,7 +365,7 @@ private theorem exists_uniform_standard_scaled_pullback_scalar_nonneg
     ∃ eta : ℝ, 0 < eta ∧
       ∀ (N : Type u) [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
         [IsManifold (𝓡 3) ∞ N] [T2Space N],
-      ∀ (Q : StandardSolution) (U : TopologicalSpace.Opens E3)
+      ∀ (Q : StandardSolution) (U : TopologicalSpace.Opens StandardActionComparison.E3)
         (g : SmoothRiemannianMetric (𝓡 3) N) (Ξ : U → N)
         (hΞ : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ Ξ) (q : ℝ) (hq : 0 < q),
       ∀ z ∈ Icc 0 T, ∀ x : U,

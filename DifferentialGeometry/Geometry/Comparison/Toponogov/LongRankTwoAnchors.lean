@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.SuppliedProductAnchorGeometry
-import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoAnchorMetric
-import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoRegrouping
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.SuppliedProductAnchorGeometry
+public import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoAnchorMetric
+public import DifferentialGeometry.Geometry.Metric.Approximation.RankTwoRegrouping
+
+@[expose] public section
 
 set_option autoImplicit false
 

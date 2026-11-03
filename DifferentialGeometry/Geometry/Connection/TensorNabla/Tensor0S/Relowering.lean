@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.MetricConnectionDifference
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Relowering
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.MetricConnectionDifference
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.Relowering
+
+@[expose] public section
 
 noncomputable section
 

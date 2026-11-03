@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.AxisMinimizingDirections
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.AxisMinimizingDirections
+
+@[expose] public section
 
 set_option autoImplicit false
 

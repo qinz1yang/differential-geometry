@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.Conformal
-import DifferentialGeometry.Geometry.Curvature.TraceNormalizedOperator
-import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
-import DifferentialGeometry.Geometry.Curvature.Algebraic.KulkarniNomizu
-import DifferentialGeometry.Geometry.Curvature.ConformalCircle
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Conformal
+public import DifferentialGeometry.Geometry.Curvature.TraceNormalizedOperator
+public import DifferentialGeometry.Geometry.Operator.OrthonormalTrace
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.KulkarniNomizu
+public import DifferentialGeometry.Geometry.Curvature.ConformalCircle
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -19,7 +23,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [I.Boundaryless] [BoundarylessManifold I M]
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev ConformalOperator.E3 := EuclideanSpace ℝ (Fin 3)
 
 omit [FiniteDimensional ℝ E] [T2Space M] [I.Boundaryless] [BoundarylessManifold I M] in
 def conformalBasisAt (F : M → ℝ) (x : M)
@@ -33,7 +37,7 @@ theorem conformalBasisAt_apply (F : M → ℝ) (x : M)
     conformalBasisAt F x B i = Real.exp (-F x) • B i := rfl
 
 omit [FiniteDimensional ℝ E] [T2Space M] [I.Boundaryless] [BoundarylessManifold I M] in
-def bivectorNormalAt (x : M) (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (c : E3) :
+def bivectorNormalAt (x : M) (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (c : ConformalOperator.E3) :
     TangentSpace I x := c 2 • B 0 - c 1 • B 1 + c 0 • B 2
 
 omit [FiniteDimensional ℝ E] [T2Space M] [I.Boundaryless] [BoundarylessManifold I M] in
@@ -53,7 +57,7 @@ theorem conformalBasisAt_orthonormal (g : SmoothRiemannianMetric I M)
 
 omit [FiniteDimensional ℝ E] [T2Space M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem bivectorNormalAt_inner_self (g : SmoothRiemannianMetric I M) (x : M)
-    (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (hB : OrthonormalBasisAt g x B) (c : E3) :
+    (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (hB : OrthonormalBasisAt g x B) (c : ConformalOperator.E3) :
     g.inner x (bivectorNormalAt x B c) (bivectorNormalAt x B c) = ‖c‖ ^ 2 := by
   have hBij : ∀ i j, g.inner x (B i) (B j) = delta3 i j := hB
   simp only [bivectorNormalAt, map_add, map_sub, map_smul, add_apply, sub_apply, smul_apply,
@@ -144,7 +148,7 @@ private theorem curvature_smul_four (g : SmoothRiemannianMetric I M) (x : M)
 omit [BoundarylessManifold I M] in
 private theorem correction_contraction (g : SmoothRiemannianMetric I M)
     (F : M → ℝ) (hF : ContMDiff I 𝓘(ℝ) ∞ F) (x : M)
-    (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (hB : OrthonormalBasisAt g x B) (c : E3) :
+    (B : Module.Basis (Fin 3) ℝ (TangentSpace I x)) (hB : OrthonormalBasisAt g x B) (c : ConformalOperator.E3) :
     (∑ i : Fin 3, ∑ j : Fin 3, c i * c j *
       kulkarni (fun a b => g.inner x a b) (conformalCorrection g F x)
         (B (bivectorIndex3 i).1) (B (bivectorIndex3 i).2)
@@ -174,7 +178,7 @@ private theorem exp_four_normalization (r : ℝ) :
 theorem traceNormalizedCurvatureOperatorAt_conformal_inner_self
     (g : SmoothRiemannianMetric I M) (F : M → ℝ) (hF : ContMDiff I 𝓘(ℝ) ∞ F)
     (x : M) (B : Module.Basis (Fin 3) ℝ (TangentSpace I x))
-    (hB : OrthonormalBasisAt g x B) (c : E3) :
+    (hB : OrthonormalBasisAt g x B) (c : ConformalOperator.E3) :
     ⟪traceNormalizedCurvatureOperatorAt (conformalMetricOfContDiff g F hF) x
         (conformalBasisAt F x B) c, c⟫_ℝ =
       Real.exp (-(2 * F x)) * (⟪traceNormalizedCurvatureOperatorAt g x B c, c⟫_ℝ +

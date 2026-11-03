@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

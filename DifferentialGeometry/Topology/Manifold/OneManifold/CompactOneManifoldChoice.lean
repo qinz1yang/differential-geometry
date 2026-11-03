@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasGenericEndpoints
-import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomain
+module
+
+public import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasGenericEndpoints
+public import DifferentialGeometry.Topology.Manifold.OneManifold.SmoothCompactOneDomain
+
+@[expose] public section
 
 set_option autoImplicit false
 

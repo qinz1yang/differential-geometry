@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import DifferentialGeometry.Analysis.Calculus.Taylor.QuadraticBound
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import DifferentialGeometry.Analysis.Calculus.Taylor.QuadraticBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

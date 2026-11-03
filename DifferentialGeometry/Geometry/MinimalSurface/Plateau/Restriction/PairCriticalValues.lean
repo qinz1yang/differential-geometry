@@ -1,6 +1,9 @@
-import Mathlib
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ImmersionSmoothInterior
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.CriticalValues
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ImmersionSmoothInterior
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Restriction.CriticalValues
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

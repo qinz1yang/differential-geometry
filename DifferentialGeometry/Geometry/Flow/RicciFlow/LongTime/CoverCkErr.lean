@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompLocalDiffeo
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricWindow
-import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
+module
+
+public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompLocalDiffeo
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricWindow
+public import DifferentialGeometry.Geometry.Metric.Comparison.IntrinsicBallImage
+public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

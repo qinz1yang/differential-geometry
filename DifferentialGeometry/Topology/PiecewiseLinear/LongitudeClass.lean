@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingInTubeModel
-import DifferentialGeometry.Topology.PiecewiseLinear.FillingLongitudes
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingInTubeModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.FillingLongitudes
+
+@[expose] public section
 
 open Set DifferentialGeometry.Topology
 

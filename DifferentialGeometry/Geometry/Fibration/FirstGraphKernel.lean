@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
-import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
+module
+
+public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
+public import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
+public import DifferentialGeometry.Analysis.InnerProductSpace.BlockNormBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

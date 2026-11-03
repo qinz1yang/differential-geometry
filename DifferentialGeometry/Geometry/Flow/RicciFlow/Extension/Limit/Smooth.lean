@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.FDeriv.Extend
-import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Existence
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+public import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Existence
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

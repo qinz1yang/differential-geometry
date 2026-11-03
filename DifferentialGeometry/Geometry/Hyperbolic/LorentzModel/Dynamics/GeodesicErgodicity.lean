@@ -2,8 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Analysis.Ergodic.HomogeneousSpace
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Generation
+module
+
+public import DifferentialGeometry.Analysis.Ergodic.HomogeneousSpace
+public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Generation
+
+@[expose] public section
 
 noncomputable section
 

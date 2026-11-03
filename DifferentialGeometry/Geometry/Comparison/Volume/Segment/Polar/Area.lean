@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.ImageIntegralBound
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Density
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AwayFromZero.Intrinsic
-import DifferentialGeometry.Geometry.Exponential.VolumeDensity
-import DifferentialGeometry.Analysis.Integration.Measure.AreaFormula
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.ImageIntegralBound
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Density
+public import DifferentialGeometry.Geometry.Exponential.Smoothness.AwayFromZero.Intrinsic
+public import DifferentialGeometry.Geometry.Exponential.VolumeDensity
+public import DifferentialGeometry.Analysis.Integration.Measure.AreaFormula
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -28,7 +32,7 @@ variable [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance Area.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

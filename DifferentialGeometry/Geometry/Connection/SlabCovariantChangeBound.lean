@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.ConnectionComparison
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.ConnectionComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

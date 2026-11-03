@@ -1,5 +1,36 @@
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
-import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
+public import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Torsion.Free
+import all Mathlib.Algebra.NoZeroSMulDivisors.Basic
+import all Mathlib.Algebra.NoZeroSMulDivisors.Defs
+import all Mathlib.Algebra.Order.Group.Unbundled.Basic
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,7 +47,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {e : Metric.sphere (0 : E) 1 → M}
   (d : SmoothTwoSidedCollar (𝓡 n) I e)
 
-private def reverseRadius : ℝ ≃ₘ[ℝ] ℝ where
+def reverseRadius : ℝ ≃ₘ[ℝ] ℝ where
   toFun r := 1 - r
   invFun r := 1 - r
   left_inv r := by dsimp; ring
@@ -24,7 +55,7 @@ private def reverseRadius : ℝ ≃ₘ[ℝ] ℝ where
   contMDiff_toFun := contMDiff_const.sub contMDiff_id
   contMDiff_invFun := contMDiff_const.sub contMDiff_id
 
-private def reverseRadiusProd :
+def reverseRadiusProd :
     (Metric.sphere (0 : E) 1 × ℝ) ≃ₘ⟮(𝓡 n).prod 𝓘(ℝ, ℝ), (𝓡 n).prod 𝓘(ℝ, ℝ)⟯
       (Metric.sphere (0 : E) 1 × ℝ) :=
   (Diffeomorph.refl (𝓡 n) _ ∞).prodCongr reverseRadius

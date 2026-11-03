@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.ModelAngleContinuity
-import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleStability
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ModelAngleContinuity
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngleStability
+
+@[expose] public section
 
 set_option autoImplicit false
 

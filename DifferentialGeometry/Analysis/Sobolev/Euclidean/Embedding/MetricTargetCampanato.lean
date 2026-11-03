@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
-import DifferentialGeometry.Analysis.Integration.Measure.MetricTargetRepresentative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.UniformCampanato
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
+public import DifferentialGeometry.Analysis.Integration.Measure.MetricTargetRepresentative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.UniformCampanato
+
+@[expose] public section
 
 section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.PositiveDefinite
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatSemigroup.Schauder
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.PositiveDefinite
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatSemigroup.Schauder
+
+@[expose] public section
 
 noncomputable section
 
@@ -313,7 +317,7 @@ theorem linPullBoundedContinuousFunctionCLM_apply
     (L : V ≃L[Real] V) (u : BoundedContinuousFunction V F) :
     linPullBoundedContinuousFunctionCLM L u = linPullBoundedContinuousFunction L u := rfl
 
-private abbrev Euc (n : Type*) := EuclideanSpace Real n
+abbrev Representation.Euc (n : Type*) := EuclideanSpace Real n
 
 section SPD
 
@@ -322,9 +326,9 @@ variable {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
 omit [CompleteSpace F] [Nonempty n] in
 theorem coreLap_pullJet2_spd
     (A : Matrix n n Real) (hA : A.PosDef)
-    (d2u : BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
-    (x : Euc n) :
+    (d2u : BoundedContinuousFunction (Representation.Euc n)
+      (Representation.Euc n →L[Real] Representation.Euc n →L[Real] F))
+    (x : Representation.Euc n) :
     coreLap (pullJet2 (spdSqrtEquiv A hA) d2u) x =
       matrixLap A (d2u (spdSqrtEquiv A hA x)) := by
   let L := spdSqrtEquiv A hA
@@ -342,33 +346,33 @@ theorem coreLap_pullJet2_spd
 theorem spdHeatDuhamel_eq_of_zero_initial
     {t : Real} (ht : 0 < t)
     (A : Matrix n n Real) (hA : A.PosDef)
-    (u dtU f : Real → BoundedContinuousFunction (Euc n) F)
+    (u dtU f : Real → BoundedContinuousFunction (Representation.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
+      BoundedContinuousFunction (Representation.Euc n) (Representation.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (Representation.Euc n)
+      (Representation.Euc n →L[Real] Representation.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Ioo (0 : Real) t, HasDerivAt u (dtU s) s)
     (hu : ∀ s ∈ Ioo (0 : Real) t, ∀ x,
-      HasFDerivAt (u s : Euc n → F) (du s x) x)
+      HasFDerivAt (u s : Representation.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Ioo (0 : Real) t, ∀ x,
-      HasFDerivAt (du s : Euc n → Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : Representation.Euc n → Representation.Euc n →L[Real] F) (d2u s x) x)
     (hf : ∀ s x, f s x = dtU s x - matrixLap A (d2u s x))
     (huCont : Continuous u) (hu0 : u 0 = 0)
-    (x : Euc n)
+    (x : Representation.Euc n)
     (hint : IntervalIntegrable
       (fun s ↦ heatScaled (t - s) (spdHeatSource A hA f s)
         ((spdSqrtEquiv A hA).symm x)) volume 0 t) :
     spdHeatDuhamel A hA t f x = u t x := by
   let L := spdSqrtEquiv A hA
-  let up : Real → BoundedContinuousFunction (Euc n) F :=
+  let up : Real → BoundedContinuousFunction (Representation.Euc n) F :=
     fun s ↦ linPullBoundedContinuousFunction L (u s)
-  let dtp : Real → BoundedContinuousFunction (Euc n) F :=
+  let dtp : Real → BoundedContinuousFunction (Representation.Euc n) F :=
     fun s ↦ linPullBoundedContinuousFunction L (dtU s)
   let dup : Real →
-      BoundedContinuousFunction (Euc n) (Euc n →L[Real] F) :=
+      BoundedContinuousFunction (Representation.Euc n) (Representation.Euc n →L[Real] F) :=
     fun s ↦ pullJet1 L (du s)
-  let d2p : Real → BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F) :=
+  let d2p : Real → BoundedContinuousFunction (Representation.Euc n)
+      (Representation.Euc n →L[Real] Representation.Euc n →L[Real] F) :=
     fun s ↦ pullJet2 L (d2u s)
   have hupTime : ∀ s ∈ Ioo (0 : Real) t,
       HasDerivAt up (dtp s) s := by
@@ -378,11 +382,11 @@ theorem spdHeatDuhamel_eq_of_zero_initial
     · rfl
     · rfl
   have hup : ∀ s ∈ Ioo (0 : Real) t, ∀ z,
-      HasFDerivAt (up s : Euc n → F) (dup s z) z := by
+      HasFDerivAt (up s : Representation.Euc n → F) (dup s z) z := by
     intro s hs z
     exact linPull_fderiv L (u s) (du s) (hu s hs) z
   have hdup : ∀ s ∈ Ioo (0 : Real) t, ∀ z,
-      HasFDerivAt (dup s : Euc n → Euc n →L[Real] F)
+      HasFDerivAt (dup s : Representation.Euc n → Representation.Euc n →L[Real] F)
         (d2p s z) z := by
     intro s hs z
     exact pullJet1_fderiv L (du s) (d2u s) (hdu s hs) z
@@ -419,23 +423,23 @@ theorem spdHeatDuhamel_eq_of_zero_initial_of_parabolic_holder
     {alpha K B : NNReal} (halpha0 : 0 < alpha)
     {t : Real} (ht : 0 < t)
     (A : Matrix n n Real) (hA : A.PosDef)
-    (u dtU f : Real → BoundedContinuousFunction (Euc n) F)
+    (u dtU f : Real → BoundedContinuousFunction (Representation.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
+      BoundedContinuousFunction (Representation.Euc n) (Representation.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (Representation.Euc n)
+      (Representation.Euc n →L[Real] Representation.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Ioo (0 : Real) t, HasDerivAt u (dtU s) s)
     (hu : ∀ s ∈ Ioo (0 : Real) t, ∀ x,
-      HasFDerivAt (u s : Euc n → F) (du s x) x)
+      HasFDerivAt (u s : Representation.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Ioo (0 : Real) t, ∀ x,
-      HasFDerivAt (du s : Euc n → Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : Representation.Euc n → Representation.Euc n →L[Real] F) (d2u s x) x)
     (hf : ∀ s x, f s x = dtU s x - matrixLap A (d2u s x))
     (huCont : Continuous u) (hu0 : u 0 = 0)
     (hbound : ∀ s ∈ Icc (0 : Real) t, ‖f s‖ ≤ B)
     (hsource : HolderWith K alpha
       ((parabolicCylinder (Icc (0 : Real) t) Set.univ).domRestrict
         (fun p ↦ f p.time p.space)))
-    (x : Euc n) :
+    (x : Representation.Euc n) :
     spdHeatDuhamel A hA t f x = u t x := by
   apply spdHeatDuhamel_eq_of_zero_initial ht A hA u dtU f du d2u
     huTime hu hdu hf huCont hu0 x
@@ -451,16 +455,16 @@ theorem spdHeatDuhamel_eqOn_of_zero_initial_of_parabolic_holder
     {alpha K B : NNReal} (halpha0 : 0 < alpha)
     {S : Real}
     (A : Matrix n n Real) (hA : A.PosDef)
-    (u dtU f : Real → BoundedContinuousFunction (Euc n) F)
+    (u dtU f : Real → BoundedContinuousFunction (Representation.Euc n) F)
     (du : Real →
-      BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : Real → BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
+      BoundedContinuousFunction (Representation.Euc n) (Representation.Euc n →L[Real] F))
+    (d2u : Real → BoundedContinuousFunction (Representation.Euc n)
+      (Representation.Euc n →L[Real] Representation.Euc n →L[Real] F))
     (huTime : ∀ s ∈ Ioo (0 : Real) S, HasDerivAt u (dtU s) s)
     (hu : ∀ s ∈ Ioo (0 : Real) S, ∀ x,
-      HasFDerivAt (u s : Euc n → F) (du s x) x)
+      HasFDerivAt (u s : Representation.Euc n → F) (du s x) x)
     (hdu : ∀ s ∈ Ioo (0 : Real) S, ∀ x,
-      HasFDerivAt (du s : Euc n → Euc n →L[Real] F) (d2u s x) x)
+      HasFDerivAt (du s : Representation.Euc n → Representation.Euc n →L[Real] F) (d2u s x) x)
     (hf : ∀ s x, f s x = dtU s x - matrixLap A (d2u s x))
     (huCont : Continuous u) (hu0 : u 0 = 0)
     (hbound : ∀ s ∈ Icc (0 : Real) S, ‖f s‖ ≤ B)

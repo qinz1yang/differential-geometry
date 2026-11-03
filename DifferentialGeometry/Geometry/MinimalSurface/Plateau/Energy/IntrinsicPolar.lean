@@ -1,10 +1,14 @@
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.MeasureTheory.Integral.Average
-import DifferentialGeometry.Analysis.Integration.PolarAnnulus
-import DifferentialGeometry.Geometry.Measure.Area.DirectionalEnergy
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Affine
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
-import DifferentialGeometry.Analysis.LinearAlgebra.PlanarBilinear
+module
+
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import Mathlib.MeasureTheory.Integral.Average
+public import DifferentialGeometry.Analysis.Integration.PolarAnnulus
+public import DifferentialGeometry.Geometry.Measure.Area.DirectionalEnergy
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Affine
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
+public import DifferentialGeometry.Analysis.LinearAlgebra.PlanarBilinear
+
+@[expose] public section
 
 section
 

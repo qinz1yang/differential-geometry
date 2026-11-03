@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.Topology.Algebra.Order.Field
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.GCongr
+module
+
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Topology.Algebra.Order.Field
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.GCongr
+
+@[expose] public section
 
 open Filter Topology
 

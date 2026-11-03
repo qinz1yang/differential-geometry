@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.TensorField.Product.Bundle
+module
+
+public import DifferentialGeometry.Geometry.TensorField.Product.Bundle
+
+@[expose] public section
 
 open scoped Topology
 open scoped TensorProduct

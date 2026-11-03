@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Normed.Matrix.CovectorBilinear
-import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+module
+
+public import DifferentialGeometry.Analysis.Normed.Matrix.CovectorBilinear
+public import DifferentialGeometry.Geometry.Operator.Gradient.Basic
+
+@[expose] public section
 
 noncomputable section
 

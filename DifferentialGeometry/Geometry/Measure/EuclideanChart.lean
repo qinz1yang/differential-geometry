@@ -1,6 +1,25 @@
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import DifferentialGeometry.Geometry.Measure.ChartVolume
-import DifferentialGeometry.Geometry.Metric.EuclideanChart
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import DifferentialGeometry.Geometry.Measure.ChartVolume
+public import DifferentialGeometry.Geometry.Metric.EuclideanChart
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Basic.Countable.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +32,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance : MeasurableSpace E := borel E
+local instance instMeasurableSpaceEuclideanChart : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩

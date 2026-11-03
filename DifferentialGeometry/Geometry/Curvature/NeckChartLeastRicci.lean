@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Curvature.LeastRicciScaling
-import DifferentialGeometry.Geometry.Curvature.LeastRicciTransport
-import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderLeastRicciField
-import DifferentialGeometry.Geometry.Gradient.ScaledChart
-import DifferentialGeometry.Geometry.Metric.RestrictedCylinderHeight
+module
+
+public import DifferentialGeometry.Geometry.Curvature.LeastRicciScaling
+public import DifferentialGeometry.Geometry.Curvature.LeastRicciTransport
+public import DifferentialGeometry.Geometry.Curvature.RestrictedRoundCylinderLeastRicciField
+public import DifferentialGeometry.Geometry.Gradient.ScaledChart
+public import DifferentialGeometry.Geometry.Metric.RestrictedCylinderHeight
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle

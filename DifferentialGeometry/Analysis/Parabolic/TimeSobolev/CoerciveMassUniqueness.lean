@@ -1,5 +1,9 @@
-import Mathlib
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+
+@[expose] public section
 
 noncomputable section
 

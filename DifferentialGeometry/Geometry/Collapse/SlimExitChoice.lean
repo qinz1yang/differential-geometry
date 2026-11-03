@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionSaturated
-import DifferentialGeometry.Geometry.Collapse.SlimExitExistence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionSaturated
+public import DifferentialGeometry.Geometry.Collapse.SlimExitExistence
+
+@[expose] public section
 
 set_option autoImplicit false
 

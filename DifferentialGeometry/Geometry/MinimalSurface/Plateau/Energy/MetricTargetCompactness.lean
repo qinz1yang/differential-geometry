@@ -1,7 +1,11 @@
-import Mathlib.Topology.MetricSpace.ProperSpace
-import DifferentialGeometry.Analysis.Sobolev.MetricTarget.Compactness
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.Component
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.DistanceMoments
+module
+
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import DifferentialGeometry.Analysis.Sobolev.MetricTarget.Compactness
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Component
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.DistanceMoments
+
+@[expose] public section
 
 section
 

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeJoint
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleConeRadial
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Analysis.Calculus.UniformParameter
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeJoint
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleConeRadial
+
+@[expose] public section
 
 set_option autoImplicit false
 

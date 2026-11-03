@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.CompactVolumeEquivalence
-import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Power
-import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.LocalBoundedness
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.CompactVolumeEquivalence
+public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Power
+public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.LocalBoundedness
+
+@[expose] public section
 
 noncomputable section
 

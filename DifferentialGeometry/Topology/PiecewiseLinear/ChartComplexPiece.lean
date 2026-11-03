@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
-import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn
+
+@[expose] public section
 
 open Set
 open scoped Manifold

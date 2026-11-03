@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Field.Basic
-import Mathlib.Analysis.Normed.Operator.Basic
+module
+
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.Analysis.Normed.Operator.Basic
+
+@[expose] public section
 
 namespace ContinuousLinearMap
 

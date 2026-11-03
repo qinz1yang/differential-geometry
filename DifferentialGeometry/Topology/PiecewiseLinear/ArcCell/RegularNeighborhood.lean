@@ -1,6 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcDerivedNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.FrontierBoundary
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ArcDerivedNeighborhood
+
+@[expose] public section
 
 open Set
 

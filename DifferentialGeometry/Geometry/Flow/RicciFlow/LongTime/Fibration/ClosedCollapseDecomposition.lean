@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.EventuallyCircleFibreSaturation
-import DifferentialGeometry.Geometry.Fibration.FourPieceDecomposition
-import DifferentialGeometry.Geometry.Fibration.EventuallyClosedDecomposition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimEdgeDecomposition
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EventuallyCircleFibreSaturation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimEdgeDecomposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

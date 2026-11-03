@@ -1,6 +1,10 @@
-import Mathlib.Topology.Homotopy.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
+module
+
+public import Mathlib.Topology.Homotopy.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
+
+@[expose] public section
 
 noncomputable section
 

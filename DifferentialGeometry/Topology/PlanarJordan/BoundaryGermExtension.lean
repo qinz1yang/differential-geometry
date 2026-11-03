@@ -1,5 +1,25 @@
-import DifferentialGeometry.Topology.Circle.GermExtension
-import DifferentialGeometry.Topology.PlanarJordan.SmoothSchoenflies
+module
+
+public import DifferentialGeometry.Topology.Circle.GermExtension
+public import DifferentialGeometry.Topology.PlanarJordan.SmoothSchoenflies
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Module.RCLike.Real
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.Algebra.Group.Quotient
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold

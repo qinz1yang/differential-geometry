@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.RegularLevel.Isotopy
-import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
+module
+
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Isotopy
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelSlice
+
+@[expose] public section
 
 set_option autoImplicit false
 

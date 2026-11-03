@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Defs
+
+@[expose] public section
 
 noncomputable section
 

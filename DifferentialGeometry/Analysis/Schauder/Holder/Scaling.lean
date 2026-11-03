@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Topology.ContinuousMap.Bounded.Normed
-import DifferentialGeometry.Analysis.Schauder.Holder.Basic
-import Mathlib.Analysis.Calculus.Deriv.Add
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Topology.ContinuousMap.Bounded.Normed
+public import DifferentialGeometry.Analysis.Schauder.Holder.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Add
+
+@[expose] public section
 
 noncomputable section
 
@@ -378,7 +382,7 @@ def parabolicRescaleAt {V F : Type*} [Add V] [SMul Real V]
   fun t x ↦ u (p0.time + (r : Real) ^ 2 * t)
     (p0.space + (r : Real) • x)
 
-private def boundedContinuousFunctionCompContinuousCLM
+def boundedContinuousFunctionCompContinuousCLM
     {X Y F : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [NormedAddCommGroup F] [NormedSpace Real F]
     (g : C(Y, X)) :
@@ -403,13 +407,13 @@ private def boundedContinuousFunctionCompContinuousCLM
       exact (BoundedContinuousFunction.norm_le (norm_nonneg f)).2
         (fun y ↦ f.norm_coe_le_norm (g y)))
 
-private def parabolicSpatialAffineContinuousMap
+def parabolicSpatialAffineContinuousMap
     {V : Type*} [NormedAddCommGroup V] [NormedSpace Real V]
     (r : NNReal) (p0 : ParabolicPoint V) : C(V, V) :=
   ⟨fun x ↦ p0.space + (r : Real) • x,
     continuous_const.add (continuous_id.const_smul (r : Real))⟩
 
-private def boundedContinuousFunctionConstSMul
+def boundedContinuousFunctionConstSMul
     {X F : Type*} [TopologicalSpace X]
     [NormedAddCommGroup F] [NormedSpace Real F]
     (c : Real) (f : BoundedContinuousFunction X F) :

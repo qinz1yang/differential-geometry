@@ -1,7 +1,11 @@
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Algebra.Group.Action.Hom
-import Mathlib.Topology.Algebra.ConstMulAction
-import DifferentialGeometry.Geometry.Exponential.Flat.AffineTorusAction
+module
+
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.Algebra.Group.Action.Hom
+public import Mathlib.Topology.Algebra.ConstMulAction
+public import DifferentialGeometry.Geometry.Exponential.Flat.AffineTorusAction
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionAtBasepoint
-import DifferentialGeometry.Geometry.Connection.SectionAlongRegularity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionAtBasepoint
+public import DifferentialGeometry.Geometry.Connection.SectionAlongRegularity
+
+@[expose] public section
 
 noncomputable section
 

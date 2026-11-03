@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.SmoothAttachment
-import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.SmoothAttachment
+public import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+
+@[expose] public section
 
 open Set Function Manifold Topology
 open scoped ContDiff

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcAnnulus
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcFaces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcTraceComponents
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeBaseComponents
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcAnnulus
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcFaces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcTraceComponents
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

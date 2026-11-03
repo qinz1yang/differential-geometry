@@ -1,5 +1,9 @@
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import DifferentialGeometry.Topology.Manifold.BallChartScale
+module
+
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import DifferentialGeometry.Topology.Manifold.BallChartScale
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +12,7 @@ open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev E₃ := EuclideanSpace ℝ (Fin 3)
+abbrev E₃ := EuclideanSpace ℝ (Fin 3)
 
 theorem ballChartIsotopic_of_modelIsotopy {M : Type*} [TopologicalSpace M]
     [ChartedSpace E₃ M] [T2Space M]

@@ -1,10 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
-import DifferentialGeometry.Analysis.Integration.IntervalGreenIdentity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
-import DifferentialGeometry.Analysis.Calculus.DiniComparison
-import DifferentialGeometry.Analysis.Integration.Periodic
-import DifferentialGeometry.Analysis.Integration.WeightedComparison
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import DifferentialGeometry.Analysis.Integration.IntervalGreenIdentity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Evolution
+public import DifferentialGeometry.Analysis.Calculus.DiniComparison
+public import DifferentialGeometry.Analysis.Integration.Periodic
+public import DifferentialGeometry.Analysis.Integration.WeightedComparison
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter

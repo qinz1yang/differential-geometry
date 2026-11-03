@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Module.Dual
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Energy
+module
+
+public import Mathlib.Analysis.Normed.Module.Dual
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Energy
+
+@[expose] public section
 
 noncomputable section
 

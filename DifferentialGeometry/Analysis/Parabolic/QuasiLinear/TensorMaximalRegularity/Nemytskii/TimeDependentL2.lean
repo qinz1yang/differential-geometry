@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.Local
-import DifferentialGeometry.Analysis.Parabolic.Nemytskii
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Nemytskii.Local
+public import DifferentialGeometry.Analysis.Parabolic.Nemytskii
+
+@[expose] public section
 
 noncomputable section
 

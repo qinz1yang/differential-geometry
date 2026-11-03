@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Boundary.Normal.Outward
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Normal.Outward
+public import DifferentialGeometry.Geometry.Operator.Laplacian.MaximumPrinciple
+
+@[expose] public section
 
 set_option autoImplicit false
 

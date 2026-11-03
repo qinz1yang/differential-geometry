@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakRegularity
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakRegularity
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWeakEdgeDensityApplications
-import DifferentialGeometry.Geometry.Fibration.BorderWitness
-import DifferentialGeometry.Geometry.Fibration.ReplacementIndex
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWeakEdgeDensityApplications
+public import DifferentialGeometry.Geometry.Fibration.BorderWitness
+public import DifferentialGeometry.Geometry.Fibration.ReplacementIndex
+
+@[expose] public section
 
 set_option autoImplicit false
 

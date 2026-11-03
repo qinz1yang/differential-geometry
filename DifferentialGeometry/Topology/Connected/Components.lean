@@ -1,5 +1,9 @@
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 open Set Function
 

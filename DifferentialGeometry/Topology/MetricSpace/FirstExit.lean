@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.FirstExit
+module
+
+public import DifferentialGeometry.Topology.FirstExit
+
+@[expose] public section
 
 set_option autoImplicit false
 

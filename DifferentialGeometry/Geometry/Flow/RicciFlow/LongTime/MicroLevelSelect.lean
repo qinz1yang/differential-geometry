@@ -1,24 +1,8 @@
-import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationImport
-import DifferentialGeometry.Geometry.Collapse.LocalVolumeCube
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Local
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileFull
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNeighborhoodScalarLevel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTriggerRicci
-import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottConvergence
-import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometryGlobal
-import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckProductAction
-import DifferentialGeometry.Geometry.Thurston.NonnegativeClassification
-import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
-import DifferentialGeometry.Topology.Morse.Strip.Foundations.CriticalFinite
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeManifold
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceSign
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationDefs
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksKept
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSplitting
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

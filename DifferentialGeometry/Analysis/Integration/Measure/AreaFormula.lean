@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.LocalHomeomorphism
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+module
+
+public import DifferentialGeometry.Topology.LocalHomeomorphism
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+
+@[expose] public section
 
 set_option autoImplicit false
 

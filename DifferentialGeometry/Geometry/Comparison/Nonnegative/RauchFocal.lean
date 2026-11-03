@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Nonnegative.RauchParallel
-import DifferentialGeometry.Geometry.Comparison.Variation.GeodesicVariationJacobi
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Nonnegative.RauchParallel
+public import DifferentialGeometry.Geometry.Comparison.Variation.GeodesicVariationJacobi
+
+@[expose] public section
 
 set_option autoImplicit false
 

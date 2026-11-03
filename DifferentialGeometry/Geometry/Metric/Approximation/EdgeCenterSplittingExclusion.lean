@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.RankStrata
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgeHalfPlaneModel
-import DifferentialGeometry.Geometry.Metric.HalfPlanePacking
+module
+
+public import DifferentialGeometry.Geometry.Collapse.RankStrata
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeHalfPlaneModel
+public import DifferentialGeometry.Geometry.Metric.HalfPlanePacking
+
+@[expose] public section
 
 set_option autoImplicit false
 

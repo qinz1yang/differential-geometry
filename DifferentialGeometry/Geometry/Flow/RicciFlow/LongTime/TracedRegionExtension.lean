@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceBootstrap
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceBarrier
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceBootstrap
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceBarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.ModelCrossingPullback
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSideConnectivity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularBandNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.ModelCrossingPullback
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSideConnectivity
+
+@[expose] public section
 
 open Set Topology
 

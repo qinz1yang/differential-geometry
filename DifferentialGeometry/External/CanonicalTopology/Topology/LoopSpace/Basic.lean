@@ -1,5 +1,10 @@
-import Mathlib.Topology.Homotopy.Contractible
-import Mathlib.Topology.Instances.AddCircle.Real
+module
+
+public import Mathlib.Topology.Homotopy.Contractible
+public import Mathlib.Topology.Instances.AddCircle.Real
+public import Mathlib.Tactic.Inclusion.Core.Elab
+
+@[expose] public section
 
 /-!
 # Parametrized continuous loops

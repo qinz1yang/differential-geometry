@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.JetNormEquivalence
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.ChartNormEquivalence
+module
+
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.ChartNormEquivalence
+
+@[expose] public section
 
 set_option autoImplicit false
 

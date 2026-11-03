@@ -3,14 +3,18 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.Prism
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphStraightening
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Prism
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphStraightening
+
+@[expose] public section
 
 open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private noncomputable def piercingHeight (s a t : ℝ) : ℝ :=
+noncomputable def piercingHeight (s a t : ℝ) : ℝ :=
   max (min t (max ((t - a) / 2) (2 * t - a)))
     (min (t + s) (max t (min (2 * t + a) ((t + a) / 2))))
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluingRegularity
+module
+
+public import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredGluingRegularity
+
+@[expose] public section
 
 open Set Function Topology
 open scoped Manifold ContDiff

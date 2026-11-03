@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.DeGiorgi.BallExtension.RoughInput
+module
+
+public import DifferentialGeometry.External.DeGiorgi.BallExtension.RoughInput
+
+@[expose] public section
 
 noncomputable section
 open Set Filter MeasureTheory

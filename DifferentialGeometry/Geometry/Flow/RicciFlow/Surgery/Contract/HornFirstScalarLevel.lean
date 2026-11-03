@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornBaseCoordinates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckEssentiality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCutRetention
-import DifferentialGeometry.Topology.Manifold.HalfCylinderReparametrization
-import DifferentialGeometry.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.SphereSeparation.PositiveProductBand
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornBaseCoordinates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckEssentiality
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCutRetention
+public import DifferentialGeometry.Topology.Manifold.HalfCylinderReparametrization
+public import DifferentialGeometry.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.SphereSeparation.PositiveProductBand
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverRegular
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyThickCores
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventRightFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistSame
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverRegular
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyThickCores
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventRightFamily
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistSame
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingInModel
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingSurfaces
-import DifferentialGeometry.Topology.PiecewiseLinear.InteriorCrossingNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.InteriorFillingQuadrantRegions
-import DifferentialGeometry.Topology.PiecewiseLinear.ModelRegionTransport
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingInModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingSurfaces
+public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorCrossingNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.InteriorFillingQuadrantRegions
+public import DifferentialGeometry.Topology.PiecewiseLinear.ModelRegionTransport
+
+@[expose] public section
 
 open Set Topology
 

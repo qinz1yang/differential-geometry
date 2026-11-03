@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapNoTubeReduction
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapNoTubeReduction
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.ContDiff.OrthonormalBasis
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeLocal
+module
+
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.OrthonormalBasis
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSlice
+public import DifferentialGeometry.Geometry.Exponential.NormalTube
+
+@[expose] public section
 
 set_option autoImplicit false
 

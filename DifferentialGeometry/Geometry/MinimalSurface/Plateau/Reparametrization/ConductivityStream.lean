@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Normed.Module.Ball.Pointwise
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Univalent
-import DifferentialGeometry.Geometry.Coordinates.Isothermal.PullbackConductivity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+module
+
+public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Univalent
+public import DifferentialGeometry.Geometry.Coordinates.Isothermal.PullbackConductivity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
+
+@[expose] public section
 
 section
 

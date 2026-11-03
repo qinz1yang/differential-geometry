@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Dimension.Free
-import Mathlib.LinearAlgebra.Dual.Defs
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
+module
+
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.LinearAlgebra.Dimension.Free
+public import Mathlib.LinearAlgebra.Dual.Defs
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -137,7 +141,7 @@ omit [SigmaCompactSpace M] in
       LinearMap.trace ℝ (TangentSpace I x) (ricciEndo (I := I) g x v w) :=
   rfl
 
-private def ricciTensorAuxClm (g : SmoothRiemannianMetric I M) (x : M) :
+def ricciTensorAuxClm (g : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x →ₗ[ℝ] (TangentSpace I x →L[ℝ] ℝ) :=
   haveI : T2Space (TangentSpace I x) := inferInstanceAs (T2Space E)
   let _ : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)

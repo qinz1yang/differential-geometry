@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import DifferentialGeometry.Geometry.Metric.CompactDerivative
-import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
-import DifferentialGeometry.Geometry.Metric.Completeness.PseudoEMetric
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import DifferentialGeometry.Geometry.Metric.CompactDerivative
+public import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
+public import DifferentialGeometry.Geometry.Metric.Completeness.PseudoEMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 

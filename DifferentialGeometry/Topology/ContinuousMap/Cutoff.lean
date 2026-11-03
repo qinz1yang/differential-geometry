@@ -1,8 +1,12 @@
-import Mathlib.Topology.UrysohnsLemma
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Analysis.Convex.Basic
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Topology.UrysohnsLemma
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open Set
 

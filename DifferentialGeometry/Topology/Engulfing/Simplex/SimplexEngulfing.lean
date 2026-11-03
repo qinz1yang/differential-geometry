@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Prism.PrismColumns
-import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexPrismTransport
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Prism.PrismColumns
+public import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexPrismTransport
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Embedding.PeriodicCurve
+module
+
+public import DifferentialGeometry.Topology.Embedding.PeriodicCurve
+
+@[expose] public section
 
 open Set Metric
 

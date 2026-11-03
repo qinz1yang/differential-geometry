@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithScaleComparison
-import DifferentialGeometry.Geometry.Metric.ScaleComparison
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithScaleComparison
+public import DifferentialGeometry.Geometry.Metric.ScaleComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

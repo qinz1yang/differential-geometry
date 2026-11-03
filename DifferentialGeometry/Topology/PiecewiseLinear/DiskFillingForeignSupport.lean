@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.DiskContactControl
-import DifferentialGeometry.Topology.PiecewiseLinear.InnerSheetSupport
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingNonempty
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskContactControl
+public import DifferentialGeometry.Topology.PiecewiseLinear.InnerSheetSupport
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingNonempty
+
+@[expose] public section
 
 open Set Topology
 

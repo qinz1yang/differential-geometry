@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusChartFamily
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusChartFamily
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
+
+@[expose] public section
 
 set_option autoImplicit false
 

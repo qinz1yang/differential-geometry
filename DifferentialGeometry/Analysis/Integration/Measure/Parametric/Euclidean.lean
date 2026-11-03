@@ -1,5 +1,23 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.AreaFormula
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,8 +29,8 @@ open MeasureTheory Set Manifold
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
+local instance Euclidean.instMeasurableSpace_differentialGeometry : MeasurableSpace E := borel E
+local instance Euclidean.instBorelSpaceEuclidean_differentialGeometry : BorelSpace E := ⟨rfl⟩
 
 theorem riemannianVolumeMeasure_euclideanMetric_image_eq
     (Ψ : E → E) {U K : Set E} (hU : IsOpen U) (hK : MeasurableSet K) (hKU : K ⊆ U)

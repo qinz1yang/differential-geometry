@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
-import DifferentialGeometry.Analysis.Sobolev.Solutions.SmoothSequence
-import DifferentialGeometry.Analysis.Sobolev.Solutions.WeakSolution
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification
+public import DifferentialGeometry.Analysis.Sobolev.Solutions.SmoothSequence
+public import DifferentialGeometry.Analysis.Sobolev.Solutions.WeakSolution
+
+@[expose] public section
 
 noncomputable section
 

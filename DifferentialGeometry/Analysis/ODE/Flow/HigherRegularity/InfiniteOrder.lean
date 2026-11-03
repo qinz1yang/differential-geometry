@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
-import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FiniteOrder
-import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Parametric
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FiniteOrder
+public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Parametric
+
+@[expose] public section
 
 noncomputable section
 

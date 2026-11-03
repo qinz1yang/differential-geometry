@@ -3,11 +3,20 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.ContinuousMap.Basic
-import Mathlib.Topology.Homeomorph.Lemmas
-import Mathlib.Topology.Homotopy.Basic
-import Mathlib.Topology.Homotopy.Equiv
-import Mathlib.Topology.NhdsWithin
+module
+
+public import Mathlib.Topology.ContinuousMap.Basic
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.Homotopy.Basic
+public import Mathlib.Topology.Homotopy.Equiv
+public import Mathlib.Topology.NhdsWithin
+public import Mathlib.Tactic.Inclusion.Core.Elab
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Nat.Find
+import all Mathlib.Topology.NhdsWithin
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Homotopy
 
@@ -233,7 +242,7 @@ variable {X : Type u} [TopologicalSpace X] {A B : ℕ → Set X}
 
 open Classical in
 noncomputable def exhaustionIndex (B : ℕ → Set X) (x : ⋃ i, B i) : ℕ :=
-  Nat.find (by simpa only [mem_iUnion] using x.2)
+  Nat.find (p := fun n => (x : X) ∈ B n) (by simpa only [mem_iUnion] using x.2)
 
 omit [TopologicalSpace X] in
 open Classical in

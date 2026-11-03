@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseDomination
-import DifferentialGeometry.Geometry.Metric.DistancePullback
-import DifferentialGeometry.Geometry.Neck.InsertionChart
-import DifferentialGeometry.Topology.MetricSpace.Variation
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CollapseDomination
+public import DifferentialGeometry.Geometry.Metric.DistancePullback
+public import DifferentialGeometry.Geometry.Neck.InsertionChart
+public import DifferentialGeometry.Topology.MetricSpace.Variation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -11,10 +15,10 @@ open DifferentialGeometry.Geometry.Metric DifferentialGeometry.RicciFlow.Standar
 open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.Geometry.Neck.normalizedDatum
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev NormalizedCollapse.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
 private abbrev EC := EuclideanSpace ℝ (Fin 2) × ℝ
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+private local instance : Fact (Module.finrank ℝ NormalizedCollapse.E3 = 2 + 1) := ⟨by simp⟩
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -22,7 +26,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
 
-private local instance (d : normalizedDatum g x₀ δ k) : RegularSpace d.controlledImage :=
+local instance NormalizedCollapse.instRegularSpaceSubtypeMemOpensControlledImage (d : normalizedDatum g x₀ δ k) : RegularSpace d.controlledImage :=
   d.controlledChart.symm.toHomeomorph.isEmbedding.isInducing.regularSpace
 
 def positiveSideCollapseMetric (d : normalizedDatum g x₀ δ k) {A : ℝ}
@@ -53,8 +57,8 @@ theorem positiveSideCollapseMap_controlledMap (d : normalizedDatum g x₀ δ k) 
 theorem positiveSideCollapseMap_retained (d : normalizedDatum g x₀ δ k) {A : ℝ}
     (hA : 0 < A) (hAB : 2 * A < δ⁻¹) (q : openCylinder δ⁻¹) (hq : 0 ≤ q.val.2) :
     (d.positiveSideCollapseMap hA hAB
-      ⟨d.controlledMap q, d.controlledMap_mem_controlledImage q⟩ : E3) =
-        (transitionEnd + q.val.2) • (q.val.1 : E3) := by
+      ⟨d.controlledMap q, d.controlledMap_mem_controlledImage q⟩ : NormalizedCollapse.E3) =
+        (transitionEnd + q.val.2) • (q.val.1 : NormalizedCollapse.E3) := by
   rw [positiveSideCollapseMap_controlledMap]
   exact collapseMap_retained hA hAB q hq
 
@@ -62,7 +66,7 @@ theorem positiveSideCollapseMap_collapsed (d : normalizedDatum g x₀ δ k) {A :
     (hA : 0 < A) (hAB : 2 * A < δ⁻¹) (q : openCylinder δ⁻¹)
     (hq : q.val.2 ≤ collapseTip A) :
     (d.positiveSideCollapseMap hA hAB
-      ⟨d.controlledMap q, d.controlledMap_mem_controlledImage q⟩ : E3) = 0 := by
+      ⟨d.controlledMap q, d.controlledMap_mem_controlledImage q⟩ : NormalizedCollapse.E3) = 0 := by
   rw [positiveSideCollapseMap_controlledMap]
   exact collapseMap_collapsed hA hAB q hq
 
@@ -70,8 +74,8 @@ theorem positiveSideCollapseMap_radial (d : normalizedDatum g x₀ δ k) {A : �
     (hA : 0 < A) (hAB : 2 * A < δ⁻¹) (q : openCylinder δ⁻¹)
     (hq : collapseTip A ≤ q.val.2) :
     (d.positiveSideCollapseMap hA hAB
-      ⟨d.controlledMap q, d.controlledMap_mem_controlledImage q⟩ : E3) =
-        collapseRadius A q.val.2 • (q.val.1 : E3) := by
+      ⟨d.controlledMap q, d.controlledMap_mem_controlledImage q⟩ : NormalizedCollapse.E3) =
+        collapseRadius A q.val.2 • (q.val.1 : NormalizedCollapse.E3) := by
   rw [positiveSideCollapseMap_controlledMap]
   exact collapseMap_radial hA hAB q hq
 
@@ -118,7 +122,7 @@ theorem locallyLipschitz_positiveSideCollapseMap (d : normalizedDatum g x₀ δ 
      let ch := h.toContinuousRiemannianMetric
      letI : RiemannianBundle (TangentSpace (𝓡 3) : insertionBall δ⁻¹ → Type _) :=
        ⟨ch.toRiemannianMetric⟩
-     letI : IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : insertionBall δ⁻¹ → Type _) :=
+     letI : IsContinuousRiemannianBundle NormalizedCollapse.E3 (TangentSpace (𝓡 3) : insertionBall δ⁻¹ → Type _) :=
        inferInstance
      letI : PseudoEMetricSpace (insertionBall δ⁻¹) := .ofRiemannianMetric (𝓡 3) (insertionBall δ⁻¹)
      LocallyLipschitz (d.positiveSideCollapseMap hA hAB)) :=
@@ -145,7 +149,7 @@ theorem positiveSideCollapseMap_eVariationOn_le (d : normalizedDatum g x₀ δ k
      let ch := h.toContinuousRiemannianMetric
      letI : RiemannianBundle (TangentSpace (𝓡 3) : insertionBall δ⁻¹ → Type _) :=
        ⟨ch.toRiemannianMetric⟩
-     letI : IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : insertionBall δ⁻¹ → Type _) :=
+     letI : IsContinuousRiemannianBundle NormalizedCollapse.E3 (TangentSpace (𝓡 3) : insertionBall δ⁻¹ → Type _) :=
        inferInstance
      letI targetMetric : PseudoEMetricSpace (insertionBall δ⁻¹) :=
        .ofRiemannianMetric (𝓡 3) (insertionBall δ⁻¹)
@@ -171,13 +175,13 @@ theorem positiveSideCollapseMap_eVariationOn_le (d : normalizedDatum g x₀ δ k
     let cn := n.toContinuousRiemannianMetric
     letI : RiemannianBundle (TangentSpace (𝓡 3) : insertionBall δ⁻¹ → Type _) :=
       ⟨cn.toRiemannianMetric⟩
-    letI : IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : insertionBall δ⁻¹ → Type _) :=
+    letI : IsContinuousRiemannianBundle NormalizedCollapse.E3 (TangentSpace (𝓡 3) : insertionBall δ⁻¹ → Type _) :=
       inferInstance
     exact .ofRiemannianMetric (𝓡 3) (insertionBall δ⁻¹)
   let mh : PseudoEMetricSpace (insertionBall δ⁻¹) := by
     letI : RiemannianBundle (TangentSpace (𝓡 3) : insertionBall δ⁻¹ → Type _) :=
       ⟨ch.toRiemannianMetric⟩
-    letI : IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : insertionBall δ⁻¹ → Type _) :=
+    letI : IsContinuousRiemannianBundle NormalizedCollapse.E3 (TangentSpace (𝓡 3) : insertionBall δ⁻¹ → Type _) :=
       inferInstance
     exact .ofRiemannianMetric (𝓡 3) (insertionBall δ⁻¹)
   let α := ENNReal.ofReal (Real.sqrt (metricScalarAt g x₀))

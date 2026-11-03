@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.RelativeApproximation
-import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementRestriction
-import DifferentialGeometry.Topology.SimplicialComplex.Stellar.GridSubdivision
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.RelativeApproximation
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementRestriction
+public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.GridSubdivision
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

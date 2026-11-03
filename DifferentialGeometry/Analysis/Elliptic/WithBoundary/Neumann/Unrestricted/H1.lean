@@ -1,14 +1,18 @@
-import Mathlib.Topology.UniformSpace.Completion
-import Mathlib.Topology.Algebra.GroupCompletion
-import Mathlib.Analysis.Normed.Group.Completion
-import Mathlib.Analysis.Normed.Module.Completion
-import Mathlib.Analysis.InnerProductSpace.Completion
-import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Function.LpSpace.Indicator
-import Mathlib.Analysis.Normed.Operator.Extend
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted.SmoothScalar
+module
+
+public import Mathlib.Topology.UniformSpace.Completion
+public import Mathlib.Topology.Algebra.GroupCompletion
+public import Mathlib.Analysis.Normed.Group.Completion
+public import Mathlib.Analysis.Normed.Module.Completion
+public import Mathlib.Analysis.InnerProductSpace.Completion
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted.SmoothScalar
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 
@@ -39,38 +43,38 @@ private local instance : BorelSpace (EuclideanSpace ℝ (Fin n)) := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev H1.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
 variable [T2Space M] [CompactSpace M]
 
-abbrev UnrestrictedH1Compl (g : SmoothRiemannianMetric (I_half n) M) : Type _ :=
+abbrev UnrestrictedH1Compl (g : SmoothRiemannianMetric (H1.I_half n) M) : Type _ :=
   UniformSpace.Completion (UnrestrictedSmoothScalar g)
 
 noncomputable def smoothToUnrestrictedH1Compl
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (H1.I_half n) M) :
     UnrestrictedSmoothScalar g →L[ℝ] UnrestrictedH1Compl g :=
   UniformSpace.Completion.toComplL
 
 @[simp] lemma smoothToUnrestrictedH1Compl_apply
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (H1.I_half n) M)
     (f : UnrestrictedSmoothScalar g) :
     smoothToUnrestrictedH1Compl g f = (f : UnrestrictedH1Compl g) := rfl
 
 lemma UnrestrictedSmoothScalar.memLp_two
-    {g : SmoothRiemannianMetric (I_half n) M} (f : UnrestrictedSmoothScalar g) :
-    MemLp f.toFun 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) := by
+    {g : SmoothRiemannianMetric (H1.I_half n) M} (f : UnrestrictedSmoothScalar g) :
+    MemLp f.toFun 2 (riemannianVolumeMeasure (I := H1.I_half n) (M := M) g) := by
   have : IsFiniteMeasureOnCompacts
-      (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
-    riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I_half n) (M := M) g
+      (riemannianVolumeMeasure (I := H1.I_half n) (M := M) g) :=
+    riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := H1.I_half n) (M := M) g
   exact f.smooth.continuous.memLp_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
 
 noncomputable def smoothToLpLinUnrestricted
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (H1.I_half n) M) :
     UnrestrictedSmoothScalar g →ₗ[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) where
+      Lp ℝ 2 (riemannianVolumeMeasure (I := H1.I_half n) (M := M) g) where
   toFun f := f.memLp_two.toLp f.toFun
   map_add' f h := by
     have h_lhs_rfl : (f + h).memLp_two.toLp (f + h).toFun =
@@ -83,25 +87,25 @@ noncomputable def smoothToLpLinUnrestricted
     rfl
 
 @[simp] lemma smoothToLpLinUnrestricted_apply
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (H1.I_half n) M)
     (f : UnrestrictedSmoothScalar g) :
     smoothToLpLinUnrestricted g f = f.memLp_two.toLp f.toFun := rfl
 
 lemma UnrestrictedSmoothScalar.norm_smoothToLp_sq
-    {g : SmoothRiemannianMetric (I_half n) M} (f : UnrestrictedSmoothScalar g) :
+    {g : SmoothRiemannianMetric (H1.I_half n) M} (f : UnrestrictedSmoothScalar g) :
     ‖smoothToLpLinUnrestricted g f‖ ^ 2 =
       ∫ x, f.toFun x * f.toFun x
-        ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) := by
+        ∂(riemannianVolumeMeasure (I := H1.I_half n) (M := M) g) := by
   have h := real_inner_self_eq_norm_sq (smoothToLpLinUnrestricted g f)
   rw [MeasureTheory.L2.inner_def (𝕜 := ℝ)] at h
   have hae : (fun a : M =>
         @inner ℝ _ _
           ((smoothToLpLinUnrestricted g f : Lp ℝ 2 _) a)
           ((smoothToLpLinUnrestricted g f : Lp ℝ 2 _) a)) =ᵐ[
-        riemannianVolumeMeasure (I := I_half n) (M := M) g]
+        riemannianVolumeMeasure (I := H1.I_half n) (M := M) g]
       (fun a : M => f.toFun a * f.toFun a) := by
     have hae_coe : (smoothToLpLinUnrestricted g f : Lp ℝ 2 _) =ᵐ[
-        riemannianVolumeMeasure (I := I_half n) (M := M) g] f.toFun :=
+        riemannianVolumeMeasure (I := H1.I_half n) (M := M) g] f.toFun :=
       MemLp.coeFn_toLp f.memLp_two
     filter_upwards [hae_coe] with a hae_a
     rw [hae_a]
@@ -110,26 +114,26 @@ lemma UnrestrictedSmoothScalar.norm_smoothToLp_sq
   exact h.symm
 
 lemma UnrestrictedSmoothScalar.norm_sq_eq_inner_self
-    {g : SmoothRiemannianMetric (I_half n) M} (f : UnrestrictedSmoothScalar g) :
+    {g : SmoothRiemannianMetric (H1.I_half n) M} (f : UnrestrictedSmoothScalar g) :
     ‖f‖ ^ 2 = unrestrictedSmoothScalarH1Inner f f := by
   have h := real_inner_self_eq_norm_sq f
   rw [UnrestrictedSmoothScalar.inner_def] at h
   exact h.symm
 
 lemma UnrestrictedSmoothScalar.norm_smoothToLp_sq_le
-    {g : SmoothRiemannianMetric (I_half n) M} (f : UnrestrictedSmoothScalar g) :
+    {g : SmoothRiemannianMetric (H1.I_half n) M} (f : UnrestrictedSmoothScalar g) :
     ‖smoothToLpLinUnrestricted g f‖ ^ 2 ≤ ‖f‖ ^ 2 := by
   rw [f.norm_smoothToLp_sq, f.norm_sq_eq_inner_self]
   unfold unrestrictedSmoothScalarH1Inner
   have h_grad_nonneg :
-      0 ≤ ∫ x, g.inner x (gradFun (I := I_half n) g f.toFun x)
-            (gradFun (I := I_half n) g f.toFun x)
-          ∂(riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
+      0 ≤ ∫ x, g.inner x (gradFun (I := H1.I_half n) g f.toFun x)
+            (gradFun (I := H1.I_half n) g f.toFun x)
+          ∂(riemannianVolumeMeasure (I := H1.I_half n) (M := M) g) :=
     f.integral_inner_grad_self_nonneg
   linarith
 
 lemma UnrestrictedSmoothScalar.norm_smoothToLp_le
-    {g : SmoothRiemannianMetric (I_half n) M} (f : UnrestrictedSmoothScalar g) :
+    {g : SmoothRiemannianMetric (H1.I_half n) M} (f : UnrestrictedSmoothScalar g) :
     ‖smoothToLpLinUnrestricted g f‖ ≤ ‖f‖ := by
   have h_sq := f.norm_smoothToLp_sq_le
   have h_lhs_nn : 0 ≤ ‖smoothToLpLinUnrestricted g f‖ := norm_nonneg _
@@ -137,24 +141,24 @@ lemma UnrestrictedSmoothScalar.norm_smoothToLp_le
   exact abs_le_of_sq_le_sq' h_sq h_rhs_nn |>.2
 
 lemma UnrestrictedSmoothScalar.norm_smoothToLp_le_one_mul
-    {g : SmoothRiemannianMetric (I_half n) M} (f : UnrestrictedSmoothScalar g) :
+    {g : SmoothRiemannianMetric (H1.I_half n) M} (f : UnrestrictedSmoothScalar g) :
     ‖smoothToLpLinUnrestricted g f‖ ≤ 1 * ‖f‖ := by
   rw [one_mul]; exact f.norm_smoothToLp_le
 
 noncomputable def smoothToLpUnrestricted
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (H1.I_half n) M) :
     UnrestrictedSmoothScalar g →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
+      Lp ℝ 2 (riemannianVolumeMeasure (I := H1.I_half n) (M := M) g) :=
   (smoothToLpLinUnrestricted g).mkContinuous 1
     (fun f => f.norm_smoothToLp_le_one_mul)
 
 @[simp] lemma smoothToLpUnrestricted_apply
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (H1.I_half n) M)
     (f : UnrestrictedSmoothScalar g) :
     smoothToLpUnrestricted g f = f.memLp_two.toLp f.toFun := rfl
 
 private lemma denseRange_toComplL_fullSmoothScalar
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (H1.I_half n) M) :
     DenseRange (UniformSpace.Completion.toComplL :
       UnrestrictedSmoothScalar g →L[ℝ] UnrestrictedH1Compl g) := by
   rw [show (UniformSpace.Completion.toComplL :
@@ -165,7 +169,7 @@ private lemma denseRange_toComplL_fullSmoothScalar
   exact UniformSpace.Completion.denseRange_coe
 
 private lemma isUniformInducing_toComplL_fullSmoothScalar
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (H1.I_half n) M) :
     IsUniformInducing
       (UniformSpace.Completion.toComplL :
         UnrestrictedSmoothScalar g →L[ℝ] UnrestrictedH1Compl g) := by
@@ -177,15 +181,15 @@ private lemma isUniformInducing_toComplL_fullSmoothScalar
   exact UniformSpace.Completion.isUniformInducing_coe (UnrestrictedSmoothScalar g)
 
 noncomputable def unrestrictedH1ComplToLp
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (H1.I_half n) M) :
     UnrestrictedH1Compl g →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) :=
+      Lp ℝ 2 (riemannianVolumeMeasure (I := H1.I_half n) (M := M) g) :=
   ContinuousLinearMap.extend (smoothToLpUnrestricted g)
     (UniformSpace.Completion.toComplL :
       UnrestrictedSmoothScalar g →L[ℝ] UnrestrictedH1Compl g)
 
 lemma unrestrictedH1ComplToLp_smoothToUnrestrictedH1Compl
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (H1.I_half n) M)
     (f : UnrestrictedSmoothScalar g) :
     unrestrictedH1ComplToLp g (smoothToUnrestrictedH1Compl g f) =
       smoothToLpUnrestricted g f := by
@@ -196,17 +200,17 @@ lemma unrestrictedH1ComplToLp_smoothToUnrestrictedH1Compl
     (isUniformInducing_toComplL_fullSmoothScalar g) f
 
 noncomputable def unrestrictedH1ComplBilin
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (H1.I_half n) M) :
     UnrestrictedH1Compl g →L[ℝ] UnrestrictedH1Compl g →L[ℝ] ℝ :=
   innerSL ℝ
 
 @[simp] lemma unrestrictedH1ComplBilin_apply
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (H1.I_half n) M)
     (u v : UnrestrictedH1Compl g) :
     unrestrictedH1ComplBilin g u v = ⟪u, v⟫_ℝ := rfl
 
 lemma unrestrictedH1ComplBilin_isCoercive
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (H1.I_half n) M) :
     IsCoercive (unrestrictedH1ComplBilin g) := by
   refine ⟨1, zero_lt_one, ?_⟩
   intro u
@@ -217,23 +221,23 @@ lemma unrestrictedH1ComplBilin_isCoercive
   exact le_refl _
 
 noncomputable def lpFunctionalCLMUnrestricted
-    (g : SmoothRiemannianMetric (I_half n) M) :
-    Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) →L[ℝ]
+    (g : SmoothRiemannianMetric (H1.I_half n) M) :
+    Lp ℝ 2 (riemannianVolumeMeasure (I := H1.I_half n) (M := M) g) →L[ℝ]
       (UnrestrictedH1Compl g →L[ℝ] ℝ) :=
   let applyL :
-      (Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) →L[ℝ] ℝ) →L[ℝ]
+      (Lp ℝ 2 (riemannianVolumeMeasure (I := H1.I_half n) (M := M) g) →L[ℝ] ℝ) →L[ℝ]
       (UnrestrictedH1Compl g →L[ℝ]
-        Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g)) →L[ℝ]
+        Lp ℝ 2 (riemannianVolumeMeasure (I := H1.I_half n) (M := M) g)) →L[ℝ]
         (UnrestrictedH1Compl g →L[ℝ] ℝ) :=
     ContinuousLinearMap.compL ℝ (UnrestrictedH1Compl g)
-      (Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g)) ℝ
+      (Lp ℝ 2 (riemannianVolumeMeasure (I := H1.I_half n) (M := M) g)) ℝ
   ((applyL.flip) (unrestrictedH1ComplToLp g)).comp
-    (innerSL ℝ : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) →L[ℝ] ℝ)
+    (innerSL ℝ : Lp ℝ 2 (riemannianVolumeMeasure (I := H1.I_half n) (M := M) g) →L[ℝ]
+      Lp ℝ 2 (riemannianVolumeMeasure (I := H1.I_half n) (M := M) g) →L[ℝ] ℝ)
 
 @[simp] lemma lpFunctionalCLMUnrestricted_apply
-    (g : SmoothRiemannianMetric (I_half n) M)
-    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g))
+    (g : SmoothRiemannianMetric (H1.I_half n) M)
+    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := H1.I_half n) (M := M) g))
     (v : UnrestrictedH1Compl g) :
     lpFunctionalCLMUnrestricted g f v =
       ⟪unrestrictedH1ComplToLp g v, f⟫_ℝ := by
@@ -243,19 +247,19 @@ noncomputable def lpFunctionalCLMUnrestricted
   exact real_inner_comm (unrestrictedH1ComplToLp g v) f
 
 noncomputable def unrestrictedH1ComplLaxMilgramEquiv
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (H1.I_half n) M) :
     UnrestrictedH1Compl g ≃L[ℝ] UnrestrictedH1Compl g :=
   IsCoercive.continuousLinearEquivOfBilin
     (unrestrictedH1ComplBilin_isCoercive g)
 
 @[simp] lemma unrestrictedH1ComplLaxMilgramEquiv_apply
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (H1.I_half n) M)
     (u w : UnrestrictedH1Compl g) :
     ⟪unrestrictedH1ComplLaxMilgramEquiv g u, w⟫_ℝ = ⟪u, w⟫_ℝ :=
   IsCoercive.continuousLinearEquivOfBilin_apply _ u w
 
 noncomputable def unrestrictedH1ComplRieszRepr
-    (g : SmoothRiemannianMetric (I_half n) M) :
+    (g : SmoothRiemannianMetric (H1.I_half n) M) :
     (UnrestrictedH1Compl g →L[ℝ] ℝ) →L[ℝ] UnrestrictedH1Compl g :=
   LinearMap.mkContinuous
     { toFun := fun φ =>
@@ -276,7 +280,7 @@ noncomputable def unrestrictedH1ComplRieszRepr
         ((InnerProductSpace.toDual ℝ (UnrestrictedH1Compl g)).symm.norm_map φ))
 
 lemma unrestrictedH1ComplRieszRepr_inner
-    (g : SmoothRiemannianMetric (I_half n) M)
+    (g : SmoothRiemannianMetric (H1.I_half n) M)
     (φ : UnrestrictedH1Compl g →L[ℝ] ℝ) (w : UnrestrictedH1Compl g) :
     ⟪unrestrictedH1ComplRieszRepr g φ, w⟫_ℝ = φ w := by
   change ⟪(InnerProductSpace.toDual ℝ (UnrestrictedH1Compl g)).symm φ, w⟫_ℝ
@@ -285,14 +289,14 @@ lemma unrestrictedH1ComplRieszRepr_inner
     (E := UnrestrictedH1Compl g) (x := w) (y := φ)
 
 noncomputable def unrestrictedNeumannResolvent
-    (g : SmoothRiemannianMetric (I_half n) M) :
-    Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g) →L[ℝ]
+    (g : SmoothRiemannianMetric (H1.I_half n) M) :
+    Lp ℝ 2 (riemannianVolumeMeasure (I := H1.I_half n) (M := M) g) →L[ℝ]
       UnrestrictedH1Compl g :=
   (unrestrictedH1ComplRieszRepr g).comp (lpFunctionalCLMUnrestricted g)
 
 theorem unrestrictedNeumannResolvent_inner_eq_lpFunctional
-    (g : SmoothRiemannianMetric (I_half n) M)
-    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) g))
+    (g : SmoothRiemannianMetric (H1.I_half n) M)
+    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := H1.I_half n) (M := M) g))
     (v : UnrestrictedH1Compl g) :
     ⟪unrestrictedNeumannResolvent g f, v⟫_ℝ =
       ⟪unrestrictedH1ComplToLp g v, f⟫_ℝ := by

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Interpolation.IntervalReparametrization
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareFlowReparametrization
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHyperplaneFlow
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.IntervalReparametrization
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareFlowReparametrization
+
+@[expose] public section
 
 noncomputable section
 open Set

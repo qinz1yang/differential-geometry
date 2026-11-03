@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.Defs
-import DifferentialGeometry.Geometry.Geodesic.Maximal.Uniqueness
-import DifferentialGeometry.Geometry.Geodesic.Reparametrization.Affine
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Defs
+public import DifferentialGeometry.Geometry.Geodesic.Maximal.Uniqueness
+public import DifferentialGeometry.Geometry.Geodesic.Reparametrization.Affine
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

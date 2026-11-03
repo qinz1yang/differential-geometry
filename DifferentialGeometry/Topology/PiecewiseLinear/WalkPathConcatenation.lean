@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.LoopPower
-import DifferentialGeometry.Topology.PiecewiseLinear.AmbientPolygonOrientation
-import DifferentialGeometry.Topology.PiecewiseLinear.WalkArcPath
-import DifferentialGeometry.Topology.PiecewiseLinear.WalkMonodromyHomotopy
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.LoopPower
+public import DifferentialGeometry.Topology.PiecewiseLinear.AmbientPolygonOrientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.WalkArcPath
+public import DifferentialGeometry.Topology.PiecewiseLinear.WalkMonodromyHomotopy
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.CommonOpposite
-import DifferentialGeometry.Topology.MetricSpace.RayExteriorDistance
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CommonOpposite
+public import DifferentialGeometry.Topology.MetricSpace.RayExteriorDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

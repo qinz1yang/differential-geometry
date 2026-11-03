@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Complex.Isometry
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTranslation
-import DifferentialGeometry.Geometry.Hyperbolic.Boundary.Faithfulness
+module
+
+public import Mathlib.Analysis.Complex.Isometry
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BoundaryTranslation
+public import DifferentialGeometry.Geometry.Hyperbolic.Boundary.Faithfulness
+
+@[expose] public section
 
 noncomputable section
 

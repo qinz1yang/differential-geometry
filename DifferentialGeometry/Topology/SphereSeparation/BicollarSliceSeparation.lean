@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.SphereSeparation.BicollarLocalTwoSided
-import DifferentialGeometry.Topology.SphereSeparation.JordanBrouwer
-import DifferentialGeometry.Topology.SphereSeparation.SmoothEmbeddingComposition
-import DifferentialGeometry.Topology.SphereSeparation.Transport
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarLocalTwoSided
+public import DifferentialGeometry.Topology.SphereSeparation.JordanBrouwer
+public import DifferentialGeometry.Topology.SphereSeparation.SmoothEmbeddingComposition
+public import DifferentialGeometry.Topology.SphereSeparation.Transport
+
+@[expose] public section
 
 set_option autoImplicit false
 

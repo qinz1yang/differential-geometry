@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.CoveringCollapse
-import DifferentialGeometry.Geometry.Measure.Isometry
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
-import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometryGlobal
-import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Measure.CoveringCollapse
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometryGlobal
+public import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -44,9 +46,17 @@ theorem nat_mul_volume_ball_le_of_short_deck_displacement
   have hvol (a : FundamentalGroup M (default : M)) :
       MeasureTheory.MeasurePreserving (fun y : UniversalCover M => a • y)
         (riemannianVolumeMeasure I (UniversalCover M) ĝ)
-        (riemannianVolumeMeasure I (UniversalCover M) ĝ) :=
-    Geometry.Measure.measurePreserving_diffeomorph_of_riemannian_distance_eq
-      ĝ ĝ (deckDiffeo (I := I) a) (hiso a)
+        (riemannianVolumeMeasure I (UniversalCover M) ĝ) := by
+    have hmetric (y : UniversalCover M) (v w : TangentSpace I y) :
+        ĝ.inner y v w = ĝ.inner (a • y)
+          (mfderiv I I (fun y : UniversalCover M => a • y) y v)
+          (mfderiv I I (fun y : UniversalCover M => a • y) y w) :=
+      (deck_inner (I := I) g a y v w).symm
+    have hmap := Geometry.Measure.riemannianVolumeMeasure_map_of_injective_local_isometry
+      ĝ ĝ (fun y : UniversalCover M => a • y)
+      (deckDiffeo (I := I) a).isLocalDiffeomorph (MulAction.injective a) hmetric
+    refine ⟨(deckAct_contMDiff (I := I) a).continuous.measurable, ?_⟩
+    rw [hmap, (MulAction.surjective a).range_eq, MeasureTheory.Measure.restrict_univ]
   have hp : IsLocalDiffeomorph I I ∞ (proj : UniversalCover M → M) := proj_localDiffeo
   have hpull : localPullMetric g proj hp = ĝ := by
     apply SmoothRiemannianMetric.ext_inner

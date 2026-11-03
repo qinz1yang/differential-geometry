@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Analysis.LinearAlgebra.BoundaryBlockDeterminant
+module
+
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.LinearAlgebra.BoundaryBlockDeterminant
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Topology

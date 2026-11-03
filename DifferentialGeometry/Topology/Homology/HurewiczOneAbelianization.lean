@@ -1,7 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathEvaluation
-import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
-import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOne
-import Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathEvaluation
+public import DifferentialGeometry.Topology.Homology.SquareBoundaryDegree
+public import DifferentialGeometry.Topology.Homology.UniversalCoefficientsOne
+public import Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
+
+@[expose] public section
 
 noncomputable section
 

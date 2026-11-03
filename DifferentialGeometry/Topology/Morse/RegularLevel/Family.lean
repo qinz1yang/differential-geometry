@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Complete
-import DifferentialGeometry.Topology.Morse.RegularLevel.NoCriticalValues
-import DifferentialGeometry.Analysis.ODE.Flow.LevelTransport
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Complete
+public import DifferentialGeometry.Topology.Morse.RegularLevel.Flow
+public import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
+
+@[expose] public section
 
 open Set Manifold
 open scoped ContDiff

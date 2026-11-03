@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightApproximation
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightTransversal
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarHeight
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarProduct
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightApproximation
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightTransversal
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarHeight
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

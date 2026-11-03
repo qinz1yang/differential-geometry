@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.Diffeomorph
+module
+
+public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.Diffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

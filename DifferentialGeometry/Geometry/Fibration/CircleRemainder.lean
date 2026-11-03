@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeRimStructure
-import DifferentialGeometry.Geometry.Fibration.CircleSaturationOnDomains
-import DifferentialGeometry.Topology.Compactness.RelativeFrontier
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeRimStructure
+public import DifferentialGeometry.Geometry.Fibration.CircleSaturationOnDomains
+public import DifferentialGeometry.Topology.Compactness.RelativeFrontier
+
+@[expose] public section
 
 set_option autoImplicit false
 

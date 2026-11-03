@@ -3,18 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.Schoenflies.MatchedArc
-import DifferentialGeometry.Topology.Homotopy.DeformationRetractLoopPower
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
-import DifferentialGeometry.Topology.PiecewiseLinear.ContractiblePolygonOrientation
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodHomology
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodLoop
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
-import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCylinder
-import DifferentialGeometry.Topology.PiecewiseLinear.PolygonGeneratedFromLoops
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereInclusion
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricConnectivity
+module
+
+public import DifferentialGeometry.Topology.Homotopy.DeformationRetractLoopPower
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCylinder
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonGeneratedFromLoops
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricConnectivity
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 

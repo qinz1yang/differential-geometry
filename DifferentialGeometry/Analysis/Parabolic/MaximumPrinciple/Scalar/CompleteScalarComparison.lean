@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Barrier.SupportComparison
-import DifferentialGeometry.Analysis.Parabolic.Energy.CutoffEnergy
-import DifferentialGeometry.Analysis.ODE.Comparison.Bernoulli
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Barrier.SupportComparison
+public import DifferentialGeometry.Analysis.Parabolic.Energy.CutoffEnergy
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

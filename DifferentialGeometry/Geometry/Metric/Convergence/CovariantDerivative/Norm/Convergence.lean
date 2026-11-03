@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.ComponentSubsequence
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.ComponentSubsequence
+
+@[expose] public section
 
 noncomputable section
 

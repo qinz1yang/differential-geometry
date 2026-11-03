@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Normed.Operator.Bilinear
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+module
+
+public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

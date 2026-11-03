@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.DefsReplay
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.ChartBounds
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.DefsReplay
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.ChartBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
-import DifferentialGeometry.External.DeGiorgi.PositivePart
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient
+public import DifferentialGeometry.External.DeGiorgi.PositivePart
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
+
+@[expose] public section
 
 noncomputable section
 

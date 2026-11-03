@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
-import DifferentialGeometry.Geometry.Comparison.Volume.Ball.Basic
-import DifferentialGeometry.Analysis.Integration.Interval.AsymptoticRatio
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Asymptotics
-import Mathlib.MeasureTheory.Measure.OpenPos
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.AsymptoticVolumeRatio
+public import DifferentialGeometry.Analysis.Integration.Interval.AsymptoticRatio
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Asymptotics
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -28,8 +32,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
   [T2Space (TangentBundle I M)]
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
+local instance SmallRadius.instMeasurableSpace_differentialGeometry : MeasurableSpace E := borel E
+local instance SmallRadius.instBorelSpace_differentialGeometry : BorelSpace E := ⟨rfl⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

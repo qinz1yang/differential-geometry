@@ -1,11 +1,13 @@
-import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLengthConvergence
-import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLiftBinding
-import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLimitDomain
-import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedOpenCompact
-import DifferentialGeometry.Geometry.Geodesic.Convergence.MetricUnitCompactness
-import DifferentialGeometry.Geometry.Geodesic.Convergence.MovingTimeFlowConvergence
-import DifferentialGeometry.Geometry.Geodesic.Convergence.UnitBufferedFlow
-import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLengthConvergence
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLiftBinding
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLimitDomain
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedOpenCompact
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.MovingTimeFlowConvergence
+public import DifferentialGeometry.Geometry.Geodesic.Convergence.UnitBufferedFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -204,9 +206,9 @@ theorem exists_subseq_inward_direction_limit
   refine ⟨xInf, hxC, ⟨hunit, ?_⟩, psi, hpsi, hlimPsi⟩
   exact hambient.symm.trans (congrArg Subtype.val hlimitEndpoint)
 
-private instance realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+instance BufferedMinimizingLimit.realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private instance realRiemannianContinuous :
+instance BufferedMinimizingLimit.realRiemannianContinuous :
     IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
   isMetricNorm_euclideanMetric.isContinuousRiemannianBundle
 

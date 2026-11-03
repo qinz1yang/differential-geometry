@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteModelBallsWithCarrier
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NormalizedSequence
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleConeRadial
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteModelBallsWithCarrier
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NormalizedSequence
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleConeRadial
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

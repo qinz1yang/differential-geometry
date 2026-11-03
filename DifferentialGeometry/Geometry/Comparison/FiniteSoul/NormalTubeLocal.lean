@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeDefs
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTangent
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
-import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.ManifoldDerivative
-import DifferentialGeometry.Geometry.Exponential.NormalTube
+module
+
+public import DifferentialGeometry.Geometry.Exponential.NormalTube
+
+@[expose] public section
 
 set_option autoImplicit false
 

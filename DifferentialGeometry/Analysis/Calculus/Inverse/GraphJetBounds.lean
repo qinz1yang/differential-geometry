@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.GraphQuantitativeSuccessor
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.GraphQuantitativeSuccessor
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

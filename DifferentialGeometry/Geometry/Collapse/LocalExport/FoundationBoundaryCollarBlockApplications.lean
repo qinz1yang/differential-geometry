@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.FoundationBoundaryCollarBlock
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.FoundationBoundaryCollarBlock
+
+@[expose] public section
 
 set_option autoImplicit false
 

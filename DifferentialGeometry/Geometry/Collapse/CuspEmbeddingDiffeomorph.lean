@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
-import DifferentialGeometry.Topology.Manifold.OpenPartialHomeomorph.InverseRegularity
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingOpenImage
+public import DifferentialGeometry.Topology.Manifold.OpenPartialHomeomorph.InverseRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

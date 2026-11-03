@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Bundle.TangentSpace
+module
+
+public import DifferentialGeometry.Geometry.Bundle.TangentSpace
+
+@[expose] public section
 
 noncomputable section
 

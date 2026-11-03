@@ -1,12 +1,16 @@
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Module.Multilinear.Curry
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Analysis.Calculus.InverseFunction.QuantitativeInjectivity
+module
+
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.Calculus.InverseFunction.QuantitativeInjectivity
+
+@[expose] public section
 
 noncomputable section
 

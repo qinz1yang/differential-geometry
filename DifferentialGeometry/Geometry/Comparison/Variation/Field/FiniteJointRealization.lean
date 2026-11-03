@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.LocalJointRealization
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.ParameterVariationCorrection
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
+public import DifferentialGeometry.Geometry.Comparison.Variation.Field.LocalJointRealization
+public import DifferentialGeometry.Geometry.Comparison.Variation.Field.ParameterVariationCorrection
+
+@[expose] public section
 
 set_option autoImplicit false
 

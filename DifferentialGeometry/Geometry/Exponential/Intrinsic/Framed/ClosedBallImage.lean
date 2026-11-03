@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.Coordinates
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallImage
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallImage
+
+@[expose] public section
 
 section
 

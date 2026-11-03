@@ -1,7 +1,11 @@
 /-
 Authors: Jack McCarthy
 -/
-import Mathlib.Topology.VectorBundle.Basic
+module
+
+public import Mathlib.Topology.VectorBundle.Basic
+
+@[expose] public section
 
 open Bundle
 

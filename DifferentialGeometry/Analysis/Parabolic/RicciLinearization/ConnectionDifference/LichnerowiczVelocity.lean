@@ -1,7 +1,52 @@
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.FibreOperators
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.CoefficientFields
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.PathLinearization
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Linearization
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Linearization
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.Geometry.Manifold.VectorBundle.Hom
+import all Mathlib.GroupTheory.GroupAction.Ring
+import all Mathlib.Order.Interval.Set.Basic
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Algebra.UniformMulAction
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+import all Mathlib.Topology.Neighborhoods
+import all Mathlib.Topology.Order.OrderClosed
+import all Mathlib.Topology.VectorBundle.Constructions
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Curvature
@@ -66,7 +111,7 @@ def velocitySecondCovGradCc (g₀ : SmoothRiemannianMetric I M)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private def unitModelTangent (g : SmoothRiemannianMetric I M) (n : ℕ)
+def LichnerowiczVelocity.unitModelTangent (g : SmoothRiemannianMetric I M) (n : ℕ)
     (W : SmoothCcTensor g 0 n) (x : M) (v : Fin n → TangentSpace I x) : ℝ :=
   Tensor0SBundle.Tensor0SSpace.eval
     (unitEvalSection (I := I) (M := M) g n W x) v
@@ -77,7 +122,7 @@ private lemma unitEvalSection_eval_eq_unitModelTangent (g : SmoothRiemannianMetr
     (W : SmoothCcTensor g 0 n) (x : M) (v : Fin n → TangentSpace I x) :
     Tensor0SBundle.Tensor0SSpace.eval
         (unitEvalSection (I := I) (M := M) g n W x) v =
-      unitModelTangent (I := I) (M := M) g n W x v := rfl
+      LichnerowiczVelocity.unitModelTangent (I := I) (M := M) g n W x v := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -91,9 +136,9 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
     [T2Space M] [SigmaCompactSpace M] in
 lemma unitModel_add_two_apply (g₀ : SmoothRiemannianMetric I M)
     (S S' : SmoothCcTensor g₀ 0 2) (x : M) (v : Fin 2 → TangentSpace I x) :
-    unitModelTangent (I := I) (M := M) g₀ 2 (S + S') x v =
-      unitModelTangent (I := I) (M := M) g₀ 2 S x v +
-        unitModelTangent (I := I) (M := M) g₀ 2 S' x v := by
+    LichnerowiczVelocity.unitModelTangent (I := I) (M := M) g₀ 2 (S + S') x v =
+      LichnerowiczVelocity.unitModelTangent (I := I) (M := M) g₀ 2 S x v +
+        LichnerowiczVelocity.unitModelTangent (I := I) (M := M) g₀ 2 S' x v := by
   change unitModel (I := I) (M := M) g₀ 2 (S + S') x
       (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i)) = _
   rw [unitModel_add_two, add_apply]
@@ -127,8 +172,8 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
     [T2Space M] [SigmaCompactSpace M] in
 private lemma unitModelTangent_smul_gen (g : SmoothRiemannianMetric I M) {n : ℕ}
     (c : ℝ) (W : SmoothCcTensor g 0 n) (x : M) (v : Fin n → TangentSpace I x) :
-    unitModelTangent (I := I) (M := M) g n (c • W) x v =
-      c * unitModelTangent (I := I) (M := M) g n W x v := by
+    LichnerowiczVelocity.unitModelTangent (I := I) (M := M) g n (c • W) x v =
+      c * LichnerowiczVelocity.unitModelTangent (I := I) (M := M) g n W x v := by
   change unitModel (I := I) (M := M) g n (c • W) x
       (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i)) = _
   rw [unitModel_smul_gen, smul_apply, smul_eq_mul]
@@ -138,9 +183,9 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
     [T2Space M] [SigmaCompactSpace M] in
 private lemma unitModelTangent_sub_gen (g : SmoothRiemannianMetric I M) {n : ℕ}
     (S S' : SmoothCcTensor g 0 n) (x : M) (v : Fin n → TangentSpace I x) :
-    unitModelTangent (I := I) (M := M) g n (S - S') x v =
-      unitModelTangent (I := I) (M := M) g n S x v -
-        unitModelTangent (I := I) (M := M) g n S' x v := by
+    LichnerowiczVelocity.unitModelTangent (I := I) (M := M) g n (S - S') x v =
+      LichnerowiczVelocity.unitModelTangent (I := I) (M := M) g n S x v -
+        LichnerowiczVelocity.unitModelTangent (I := I) (M := M) g n S' x v := by
   change unitModel (I := I) (M := M) g n (S - S') x
       (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i)) = _
   rw [unitModel_sub_gen, sub_apply]
@@ -150,7 +195,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
     [T2Space M] [SigmaCompactSpace M] in
 private lemma unitModelTangent_eq_unitModel (g : SmoothRiemannianMetric I M) {n : ℕ}
     (W : SmoothCcTensor g 0 n) (x : M) (v : Fin n → TangentSpace I x) :
-    unitModelTangent (I := I) (M := M) g n W x v =
+    LichnerowiczVelocity.unitModelTangent (I := I) (M := M) g n W x v =
       unitModel (I := I) (M := M) g n W x
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i)) := rfl
 
@@ -159,7 +204,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 private lemma unitModel_eq_unitModelTangent_symm (g : SmoothRiemannianMetric I M) {n : ℕ}
     (W : SmoothCcTensor g 0 n) (x : M) (v : Fin n → E) :
     unitModel (I := I) (M := M) g n W x v =
-      unitModelTangent (I := I) (M := M) g n W x
+      LichnerowiczVelocity.unitModelTangent (I := I) (M := M) g n W x
         (fun i => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v i)) := by
   rw [unitModelTangent_eq_unitModel]
   congr 1
@@ -185,7 +230,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 private lemma unitModel_eq_unitModelTangent_modelArgs (g : SmoothRiemannianMetric I M) {n : ℕ}
     (W : SmoothCcTensor g 0 n) (x : M) (v : Fin n → E) :
     unitModel (I := I) (M := M) g n W x v =
-      unitModelTangent (I := I) (M := M) g n W x
+      LichnerowiczVelocity.unitModelTangent (I := I) (M := M) g n W x
         (fun i => tangentOfModel (I := I) x (v i)) := by
   rw [unitModelTangent_eq_unitModel]
   congr 1
@@ -198,7 +243,7 @@ private lemma unitModel_three_apply_tangent (g : SmoothRiemannianMetric I M)
         ![tangentSpaceModelContinuousLinearEquiv (I := I) x a,
           tangentSpaceModelContinuousLinearEquiv (I := I) x b,
           tangentSpaceModelContinuousLinearEquiv (I := I) x c] =
-      unitModelTangent (I := I) (M := M) g 3 W x ![a, b, c] := rfl
+      LichnerowiczVelocity.unitModelTangent (I := I) (M := M) g 3 W x ![a, b, c] := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -363,7 +408,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma unitModel_covGrad_eval (g : SmoothRiemannianMetric I M) (n : ℕ)
     (W : SmoothCcTensor g 0 n) (x : M) (v : Fin (n + 1) → TangentSpace I x) :
-    unitModelTangent (I := I) (M := M) g (n + 1) (covGrad (I := I) (M := M) g 0 n W) x v =
+    LichnerowiczVelocity.unitModelTangent (I := I) (M := M) g (n + 1) (covGrad (I := I) (M := M) g 0 n W) x v =
       Tensor0SBundle.Tensor0SSpace.eval
         (show Tensor0SBundle.Tensor0SSpace n I x from
           Tensor0SNabla.tensor0SCovariantDerivative I M n (LeviCivita (I := I) g)
@@ -441,42 +486,42 @@ private theorem cotangentCov_linearizedKoszul_eval
             (linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
               (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s) b (Y b) (Z b)))) x (X x)) ζ =
       (1 / 2 : ℝ) *
-          (unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
+          (LichnerowiczVelocity.unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
               (iteratedCovGrad (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2 2
                 (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x ![X x, Z x, Y x, ζ]
-            + unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
+            + LichnerowiczVelocity.unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
                 (iteratedCovGrad (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2 2
                   (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x ![X x, Y x, Z x, ζ]
-            - unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
+            - LichnerowiczVelocity.unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
                 (iteratedCovGrad (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2 2
                   (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x ![X x, ζ, Z x, Y x])
         + (1 / 2 : ℝ) *
-          (unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
+          (LichnerowiczVelocity.unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
               (covGrad (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2
                 (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x
               ![(LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toFun
                   (fun b => Z b) x (X x), Y x, ζ]
-            + unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
+            + LichnerowiczVelocity.unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
                 (covGrad (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2
                   (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x
                 ![Z x, (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toFun
                     (fun b => Y b) x (X x), ζ]
-            + unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
+            + LichnerowiczVelocity.unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
                 (covGrad (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2
                   (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x
                 ![(LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toFun
                     (fun b => Y b) x (X x), Z x, ζ]
-            + unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
+            + LichnerowiczVelocity.unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
                 (covGrad (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2
                   (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x
                 ![Y x, (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toFun
                     (fun b => Z b) x (X x), ζ]
-            - unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
+            - LichnerowiczVelocity.unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
                 (covGrad (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2
                   (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x
                 ![ζ, (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toFun
                     (fun b => Z b) x (X x), Y x]
-            - unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
+            - LichnerowiczVelocity.unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
                 (covGrad (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2
                   (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x
                 ![ζ, Z x, (LeviCivita (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)).toFun
@@ -540,10 +585,10 @@ private lemma velocity_covGrad_swap12
     {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
       δ')
     (s : ℝ) (x : M) (a b c : TangentSpace I x) :
-    unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
+    LichnerowiczVelocity.unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
         (covGrad (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2
           (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x ![a, b, c] =
-      unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
+      LichnerowiczVelocity.unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
         (covGrad (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2
           (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x ![a, c, b] := by
   rw [unitModel_covGrad_eval (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 2
@@ -636,7 +681,7 @@ private lemma velocity_covGrad_unitEval_domDomCongr_swap12
             (covGrad (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2
               (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)).toSection y)
             (unitZeroSec (I := I) (M := M) y)) mm =
-      unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
+      LichnerowiczVelocity.unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 3
         (covGrad (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2
           (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) y mm := fun mm => rfl
   rw [h1, h1]
@@ -658,10 +703,10 @@ private lemma velocity_secondCovGrad_swap23
     {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
       δ')
     (s : ℝ) (x : M) (a b c d : TangentSpace I x) :
-    unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
+    LichnerowiczVelocity.unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
         (iteratedCovGrad (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2 2
           (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x ![a, b, c, d] =
-      unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
+      LichnerowiczVelocity.unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
         (iteratedCovGrad (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2 2
           (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x ![a, b, d, c] := by
   have hunf : iteratedCovGrad (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2 2
@@ -810,13 +855,13 @@ private theorem covDerivLinearizedConn_inner_towers
           (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)
           (fun b => X b) (fun b => Y b) (fun b => Z b) x) ζ =
       (1 / 2 : ℝ) *
-        (unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
+        (LichnerowiczVelocity.unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
             (iteratedCovGrad (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2 2
               (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x ![X x, Y x, Z x, ζ]
-          + unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
+          + LichnerowiczVelocity.unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
               (iteratedCovGrad (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2 2
                 (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x ![X x, Z x, Y x, ζ]
-          - unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
+          - LichnerowiczVelocity.unitModelTangent (I := I) (M := M) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 4
               (iteratedCovGrad (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) 0 2 2
                 (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s)) x ![X x, ζ, Y x, Z x]) := by
   classical
@@ -1305,33 +1350,33 @@ omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma lichnerowiczCoefficient_unitModelTangent
   (g₀ g₁ : SmoothRiemannianMetric I M) (Q : SmoothCcTensor g₀ 0 4)
-  (x : M) (v : Fin 2 → TangentSpace I x) : unitModelTangent (I := I) (M := M) g₀ 2
+  (x : M) (v : Fin 2 → TangentSpace I x) : LichnerowiczVelocity.unitModelTangent (I := I) (M := M) g₀ 2
     (operatorFieldApply (I := I) (M := M) g₀ 4 2
       (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g₁ -
         (1 / 2 : ℝ) • traceHessianCoeff (I := I) (M := M) g₀ g₁)
       Q) x v =
     (1 / 2 : ℝ) *
       ((∑ k : Fin (Module.finrank ℝ E),
-          unitModelTangent (I := I) (M := M) g₀ 4 Q x
+          LichnerowiczVelocity.unitModelTangent (I := I) (M := M) g₀ 4 Q x
                 ![tangentSharpCovCLM (I := I) (M := M)
                   g₁ x
                   ((Module.finBasis ℝ E).cDualBasis k), v 0, v 1,
                   modelBasisTangent (I := I) x (Module.finBasis ℝ E) k])
         + (∑ k : Fin (Module.finrank ℝ E),
-            unitModelTangent (I := I) (M := M) g₀ 4 Q x
+            LichnerowiczVelocity.unitModelTangent (I := I) (M := M) g₀ 4 Q x
                 ![tangentSharpCovCLM (I := I) (M := M)
                   g₁ x
                   ((Module.finBasis ℝ E).cDualBasis k), v 1, v 0,
                   modelBasisTangent (I := I) x (Module.finBasis ℝ E) k])
         - (∑ k : Fin (Module.finrank ℝ E),
-            unitModelTangent (I := I) (M := M) g₀ 4 Q x
+            LichnerowiczVelocity.unitModelTangent (I := I) (M := M) g₀ 4 Q x
                 ![tangentSharpCovCLM (I := I) (M := M)
                   g₁ x
                   ((Module.finBasis ℝ E).cDualBasis k),
                   modelBasisTangent (I := I) x (Module.finBasis ℝ E) k, v 0, v 1]))
     - (1 / 2 : ℝ) *
         (∑ k : Fin (Module.finrank ℝ E),
-          unitModelTangent (I := I) (M := M) g₀ 4 Q x
+          LichnerowiczVelocity.unitModelTangent (I := I) (M := M) g₀ 4 Q x
                 ![v 0, v 1, tangentSharpCovCLM (I := I) (M := M)
                   g₁ x
                   ((Module.finBasis ℝ E).cDualBasis k),
@@ -1398,7 +1443,7 @@ private lemma lichnerowiczCoefficient_unitModelTangent
                 ((Module.finBasis ℝ E).cDualBasis k)))
             (Fin.cons ((Module.finBasis ℝ E) k)
               (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (v j)))) =
-      unitModelTangent (I := I) (M := M) g₀ 4 Q x
+      LichnerowiczVelocity.unitModelTangent (I := I) (M := M) g₀ 4 Q x
                 ![v 0, v 1, tangentSharpCovCLM (I := I) (M := M)
                   g₁ x
                   ((Module.finBasis ℝ E).cDualBasis k),
@@ -1453,7 +1498,7 @@ private lemma lichnerowiczCoefficient_unitModelTangent
             (Fin.cons ((Module.finBasis ℝ E) k)
               (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (v j))))) =
       ∑ k : Fin (Module.finrank ℝ E),
-        unitModelTangent (I := I) (M := M) g₀ 4 Q x
+        LichnerowiczVelocity.unitModelTangent (I := I) (M := M) g₀ 4 Q x
                 ![v 0, v 1, tangentSharpCovCLM (I := I) (M := M)
                   g₁ x
                   ((Module.finBasis ℝ E).cDualBasis k),
@@ -1471,7 +1516,7 @@ theorem linearizedRicciAt_eq_lichnerowicz_velocitySecondCovGrad
     (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     {s : ℝ} (hs : s ∈ Set.Ioo (0 : ℝ) 1) (x : M) (v : Fin 2 → TangentSpace I x) :
     linearizedRicciAt (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x (v 0) (v 1) s =
-      unitModelTangent (I := I) (M := M) g₀ 2
+      LichnerowiczVelocity.unitModelTangent (I := I) (M := M) g₀ 2
         (operatorFieldApply (I := I) (M := M) g₀ 4 2
           (linearizedRicciSecondOrderFieldLichnerowicz (I := I) g₀ T T' hδ hδ' s)
           (velocitySecondCovGradCc (I := I) g₀ T T' hδ hδ' s)) x v := by

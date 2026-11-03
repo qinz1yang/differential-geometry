@@ -1,12 +1,17 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightDifferential
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightSecondOrder
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTaylorPatch
-import DifferentialGeometry.Geometry.Connection.Hessian.ChartEstimate
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJet
-import DifferentialGeometry.Geometry.Coordinates.Frame.TangentProduct
-import DifferentialGeometry.Topology.VectorField.PullbackExtendBracket
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Geometry.Connection.Stability
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightDifferential
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspHeightSecondOrder
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTaylorPatch
+public import DifferentialGeometry.Geometry.Connection.Hessian.ChartEstimate
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJet
+public import DifferentialGeometry.Geometry.Coordinates.Frame.TangentProduct
+public import DifferentialGeometry.Topology.VectorField.PullbackExtendBracket
+public import DifferentialGeometry.Geometry.Connection.Stability
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+import all Mathlib.Geometry.Manifold.VectorField.LieBracket
+
+@[expose] public section
 
 set_option autoImplicit false
 

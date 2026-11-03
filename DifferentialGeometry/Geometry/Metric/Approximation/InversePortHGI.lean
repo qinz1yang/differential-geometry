@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.QuadraticBounds
-import DifferentialGeometry.Geometry.Metric.Comparison.InverseHGI
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.QuadraticBounds
+public import DifferentialGeometry.Geometry.Metric.Comparison.InverseHGI
+
+@[expose] public section
 
 noncomputable section
 open scoped Manifold ContDiff ENNReal

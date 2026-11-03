@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
+
+@[expose] public section
 
 set_option autoImplicit false
 

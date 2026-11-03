@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SpatialNeckAmbientTopology
-import DifferentialGeometry.Geometry.Neck.SpatialNeckOrientedSides
-import DifferentialGeometry.Topology.SphereSeparation.FiniteBicollarOrder
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SpatialNeckAmbientTopology
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckOrientedSides
+public import DifferentialGeometry.Topology.SphereSeparation.FiniteBicollarOrder
+
+@[expose] public section
 
 set_option autoImplicit false
 

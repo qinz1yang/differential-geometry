@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Nonnegative.RauchFocal
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Nonnegative.RauchFocal
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Velocity
+
+@[expose] public section
 
 set_option autoImplicit false
 

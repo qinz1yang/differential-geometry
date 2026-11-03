@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.SmoothingHomeomorph
-import DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.Defs
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.SmoothingHomeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothCompatibleAtlas.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -136,7 +140,7 @@ def smoothingStepCharts {E X : Type*} [NormedAddCommGroup E]
     (j : Fin n) : OpenPartialHomeomorph E E :=
   (φ n).symm.trans ((φ j).trans (G j).toOpenPartialHomeomorph)
 
-private def SmoothingStepSpec {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {ι : Type*}
+def SmoothingStepSpec {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {ι : Type*}
     (r : ℕ) (χ : ι → OpenPartialHomeomorph E E) (g : E ≃ₜ E) : Prop :=
   (ContDiff ℝ r g ∧ ContDiff ℝ r g.symm) ∧
     (∀ x, x ∉ ⋃ a, (χ a).source → g x = x ∧ g.symm x = x) ∧
@@ -191,7 +195,7 @@ theorem smoothingStepCharts_transition {E X : Type*} [NormedAddCommGroup E] [Nor
   contDiffOn_symm_trans_symm_trans (φ n) ((φ a).trans (G a).toOpenPartialHomeomorph)
     ((φ b).trans (G b).toOpenPartialHomeomorph) (hG.2 a b a.isLt b.isLt)
 
-private theorem exists_smoothingStep {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem exists_smoothingStep {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {X : Type*} [TopologicalSpace X] {r : ℕ} (hr : 1 ≤ r)
     (φ : ℕ → OpenPartialHomeomorph X E)
     (hφ : ∀ i j, ContDiffOn ℝ r ((φ i).symm.trans (φ j)) ((φ i).symm.trans (φ j)).source)

@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightSubdivision
-import DifferentialGeometry.Topology.PiecewiseLinear.LinkPair
-import DifferentialGeometry.Topology.PiecewiseLinear.StarPair
-import DifferentialGeometry.Topology.PiecewiseLinear.TransverseHeight
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkPair
+public import DifferentialGeometry.Topology.PiecewiseLinear.StarPair
+public import DifferentialGeometry.Topology.PiecewiseLinear.TransverseHeight
+
+@[expose] public section
 
 open Set Topology
 

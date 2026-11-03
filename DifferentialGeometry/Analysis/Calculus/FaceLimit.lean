@@ -1,8 +1,11 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Topology.Order.OrderClosed
-import DifferentialGeometry.Analysis.ODE.Comparison.WeightedComparison
-import DifferentialGeometry.Topology.Order.MonotoneEndpoint
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Topology.Order.MonotoneEndpoint
+
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory Filter

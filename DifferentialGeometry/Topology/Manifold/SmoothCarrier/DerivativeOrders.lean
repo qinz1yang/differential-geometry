@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric
-import DifferentialGeometry.Geometry.Metric.FiniteLedger.Chart
-import DifferentialGeometry.Topology.Manifold.SmoothCarrier.OriginalManifold
+module
+
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric
+public import DifferentialGeometry.Geometry.Metric.FiniteLedger.Chart
+public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.OriginalManifold
+
+@[expose] public section
 
 set_option autoImplicit false
 

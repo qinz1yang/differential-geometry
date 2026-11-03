@@ -1,9 +1,44 @@
-import DifferentialGeometry.Topology.Manifold.ClosedOrientedPullback
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OrientationComposition
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Pullback
-import DifferentialGeometry.Topology.Manifold.OrientedBallChartMap
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.RetainedChart
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.SmoothCollarAbsorption
+module
+
+public import DifferentialGeometry.Topology.Manifold.ClosedOrientedPullback
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OrientationComposition
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Pullback
+public import DifferentialGeometry.Topology.Manifold.OrientedBallChartMap
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.RetainedChart
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.SmoothCollarAbsorption
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Order.Lattice
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.Algebra.LieGroup
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Ineq
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,9 +47,9 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.SelfAttachment
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev DirectSmooth.E3 := EuclideanSpace ℝ (Fin 3)
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace DirectSmooth.E3 M]
   (c d : BallChart 3 (𝓡 3) M)
   (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
   (a : Sphere (n := 3) ≃ₜ Sphere (n := 3))
@@ -161,7 +196,7 @@ end DifferentialGeometry.Topology.SmoothSelfAttachment
 namespace DifferentialGeometry.Topology.SmoothSelfAttachment
 
 universe u
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev DirectSmooth.E3 := EuclideanSpace ℝ (Fin 3)
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3}
   {c d : OrientedBallChart M.toClosedOrientedManifold}
@@ -191,11 +226,11 @@ theorem exists_directManifold_orientedBallChart (e : OrientedBallChart M.toClose
     (hc : Disjoint (e.chart '' Metric.closedBall 0 2) (c.chart '' Metric.closedBall 0 2))
     (hd : Disjoint (e.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2)) :
     ∃ e' : OrientedBallChart s.directManifold.toClosedOrientedManifold,
-      ∀ x ∈ Metric.closedBall (0 : E3) 2,
+      ∀ x ∈ Metric.closedBall (0 : DirectSmooth.E3) 2,
         ∃ hx : e.chart x ∈ (c.chart '' Metric.ball 0 1 ∪ d.chart '' Metric.ball 0 1)ᶜ,
           e'.chart x = Quot.mk (SelfAttachment.directRel c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
             ⟨e.chart x, hx⟩ := by
-  have havoid : ∀ x ∈ Metric.closedBall (0 : E3) 2,
+  have havoid : ∀ x ∈ Metric.closedBall (0 : DirectSmooth.E3) 2,
       e.chart x ∉ c.chart '' Metric.closedBall 0 1 ∪ d.chart '' Metric.closedBall 0 1 := by
     intro x hx h
     rcases h with h | h
@@ -220,7 +255,7 @@ theorem exists_directManifold_orientedBallChart_family {ι : Type*}
     (hc : ∀ i, Disjoint ((e i).chart '' Metric.closedBall 0 2) (c.chart '' Metric.closedBall 0 2))
     (hd : ∀ i, Disjoint ((e i).chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2)) :
     ∃ e' : ι → OrientedBallChart s.directManifold.toClosedOrientedManifold,
-      ∀ i x, x ∈ Metric.closedBall (0 : E3) 2 →
+      ∀ i x, x ∈ Metric.closedBall (0 : DirectSmooth.E3) 2 →
         ∃ hx : (e i).chart x ∈ (c.chart '' Metric.ball 0 1 ∪ d.chart '' Metric.ball 0 1)ᶜ,
           (e' i).chart x = Quot.mk (SelfAttachment.directRel c.toBallChart d.toBallChart hcd a.val.toHomeomorph)
             ⟨(e i).chart x, hx⟩ := by
@@ -228,10 +263,10 @@ theorem exists_directManifold_orientedBallChart_family {ι : Type*}
   exact ⟨e', he'⟩
 
 theorem directSeam_isLocalDiffeomorph :
-    let _ : ChartedSpace E3 (SelfAttachment.DirectQuotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := s.directManifold.charts
+    let _ : ChartedSpace DirectSmooth.E3 (SelfAttachment.DirectQuotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := s.directManifold.charts
     IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
       (SelfAttachment.directSeam c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := by
-  let _ : ChartedSpace E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := s.charts
+  let _ : ChartedSpace DirectSmooth.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := s.charts
   let _ : IsManifold (𝓡 3) ∞ (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := s.smooth
   dsimp only
   exact isLocalDiffeomorph_pullback_of_comp (I := (𝓡 2).prod 𝓘(ℝ, ℝ)) (J := 𝓡 3)
@@ -241,10 +276,10 @@ theorem directSeam_isLocalDiffeomorph :
     s.directToBand_comp_directSeam_isLocalDiffeomorph
 
 theorem directCoreInteriorInclusion_isLocalDiffeomorph :
-    let _ : ChartedSpace E3 (SelfAttachment.DirectQuotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := s.directManifold.charts
+    let _ : ChartedSpace DirectSmooth.E3 (SelfAttachment.DirectQuotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := s.directManifold.charts
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
       (SelfAttachment.directCoreInteriorInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := by
-  let _ : ChartedSpace E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := s.charts
+  let _ : ChartedSpace DirectSmooth.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := s.charts
   let _ : IsManifold (𝓡 3) ∞ (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := s.smooth
   dsimp only
   exact isLocalDiffeomorph_pullback_of_comp (I := 𝓡 3) (J := 𝓡 3)
@@ -254,18 +289,18 @@ theorem directCoreInteriorInclusion_isLocalDiffeomorph :
     s.coreToBand_isLocalDiffeomorph
 
 theorem directCoreInteriorInclusion_preserves_orientation :
-    let _ : ChartedSpace E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := s.charts
+    let _ : ChartedSpace DirectSmooth.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := s.charts
     let _ : IsManifold (𝓡 3) ∞ (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := s.smooth
-    let _ : ChartedSpace E3 (SelfAttachment.DirectQuotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := s.directManifold.charts
+    let _ : ChartedSpace DirectSmooth.E3 (SelfAttachment.DirectQuotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := s.directManifold.charts
     let _ : IsManifold (𝓡 3) ∞ (SelfAttachment.DirectQuotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := s.directManifold.smooth
     ∀ x : SelfAttachment.coreInterior c.toBallChart d.toBallChart,
-      let L : E3 ≃L[ℝ] E3 := s.directCoreInteriorInclusion_isLocalDiffeomorph.mfderivToContinuousLinearEquiv (by simp) x
+      let L : DirectSmooth.E3 ≃L[ℝ] DirectSmooth.E3 := s.directCoreInteriorInclusion_isLocalDiffeomorph.mfderivToContinuousLinearEquiv (by simp) x
       Orientation.map (Fin 3) L.toLinearEquiv
         (M.orientation.orientation x.val) = s.directManifold.orientation.orientation
           (SelfAttachment.directCoreInteriorInclusion c.toBallChart d.toBallChart hcd a.val.toHomeomorph x) := by
-  let _ : ChartedSpace E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := s.charts
+  let _ : ChartedSpace DirectSmooth.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := s.charts
   let _ : IsManifold (𝓡 3) ∞ (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := s.smooth
-  let _ : ChartedSpace E3 (SelfAttachment.DirectQuotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := s.directManifold.charts
+  let _ : ChartedSpace DirectSmooth.E3 (SelfAttachment.DirectQuotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := s.directManifold.charts
   let _ : IsManifold (𝓡 3) ∞ (SelfAttachment.DirectQuotient c.toBallChart d.toBallChart hcd a.val.toHomeomorph) := s.directManifold.smooth
   dsimp only
   exact Manifold.local_orientation_of_comp

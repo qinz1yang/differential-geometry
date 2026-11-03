@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreProperties
-import DifferentialGeometry.Geometry.Fibration.CircleSlimLocalTriviality
-import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreIsotopy
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreProperties
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreIsotopy
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Complex.ReImTopology
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Topology.OpenPartialHomeomorph.IsImage
-import Mathlib.Topology.Constructions
+module
+
+public import Mathlib.Analysis.Complex.ReImTopology
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Topology.OpenPartialHomeomorph.IsImage
+public import Mathlib.Topology.Constructions
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Metric

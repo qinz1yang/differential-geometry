@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulStrictOutward
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointOutwardNormalFlow
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulStrictOutward
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PointOutwardNormalFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 

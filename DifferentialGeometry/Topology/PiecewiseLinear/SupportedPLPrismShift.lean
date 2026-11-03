@@ -3,9 +3,13 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSource
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercedBallHeightMove
-import DifferentialGeometry.Topology.PiecewiseLinear.SupportedPLPieceConjugate
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.AdaptedCapSource
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercedBallHeightMove
+public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedPLPieceConjugate
+
+@[expose] public section
 
 open Set Topology
 

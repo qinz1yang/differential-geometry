@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneCharts
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingSideConnectivity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneCharts
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingSideConnectivity
+
+@[expose] public section
 
 open Set Topology
 

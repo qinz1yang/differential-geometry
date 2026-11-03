@@ -1,6 +1,10 @@
-import Mathlib
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Rotation
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Rotation
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+
+@[expose] public section
 
 set_option autoImplicit false
 

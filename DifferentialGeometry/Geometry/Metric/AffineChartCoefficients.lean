@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.SourceCoefficients
-import DifferentialGeometry.Topology.Manifold.AffineCharts
+module
+
+public import DifferentialGeometry.Geometry.Metric.SourceCoefficients
+public import DifferentialGeometry.Topology.Manifold.AffineCharts
+
+@[expose] public section
 
 open Set Bundle Manifold DifferentialGeometry Filter
 open scoped ContDiff Bundle Manifold Topology

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationAtTime
-import DifferentialGeometry.Analysis.Calculus.SeparationConstants
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationAtTime
+public import DifferentialGeometry.Analysis.Calculus.SeparationConstants
+
+@[expose] public section
 
 set_option autoImplicit false
 

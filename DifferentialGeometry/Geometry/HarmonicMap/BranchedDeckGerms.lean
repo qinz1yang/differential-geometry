@@ -1,8 +1,12 @@
-import Mathlib.Topology.Algebra.GroupWithZero
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Topology.Maps.CoincidentGermPairs
+module
+
+public import Mathlib.Topology.Algebra.GroupWithZero
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+public import DifferentialGeometry.Topology.Maps.CoincidentGermPairs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

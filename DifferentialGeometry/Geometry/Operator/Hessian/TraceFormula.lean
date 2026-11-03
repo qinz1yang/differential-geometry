@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartDensityDerivative
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
+module
+
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartDensityDerivative
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseGramDerivative
+
+@[expose] public section
 
 noncomputable section
 

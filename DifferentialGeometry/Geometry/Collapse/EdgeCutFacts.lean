@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
-import DifferentialGeometry.Geometry.Collapse.ClosedStageCut
-import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpace
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedGeometricExportsOfRows
+public import DifferentialGeometry.Geometry.Collapse.ClosedStageCut
+public import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpace
+
+@[expose] public section
 
 set_option autoImplicit false
 

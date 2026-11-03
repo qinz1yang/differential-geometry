@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutChoice
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutChoice
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

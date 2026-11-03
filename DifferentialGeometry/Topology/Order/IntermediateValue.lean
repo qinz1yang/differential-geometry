@@ -1,8 +1,12 @@
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.Compact
-import Mathlib.Basic.Real.Basic
-import Mathlib.Topology.Order.Real
-import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.Order.Real
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+
+@[expose] public section
 
 open Set
 open scoped Topology

@@ -1,8 +1,12 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Analysis.Normed.Module.Connected
-import DifferentialGeometry.Topology.Simplex.TriangleCubeSphere
-import DifferentialGeometry.Topology.Simplex.TriangleGenLoop
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Analysis.Normed.Module.Connected
+public import DifferentialGeometry.Topology.Simplex.TriangleCubeSphere
+public import DifferentialGeometry.Topology.Simplex.TriangleGenLoop
+
+@[expose] public section
 
 noncomputable section
 

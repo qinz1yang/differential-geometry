@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.SimplicialComplex.GeometricBoundaryPair
+module
+
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricBoundaryPair
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

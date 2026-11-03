@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Normed.Group.Bounded
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Topology.Diffeomorph.LocalFlowExtension
-import DifferentialGeometry.Topology.Diffeomorph.Perturbation
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Topology.Diffeomorph.LocalFlowExtension
+public import DifferentialGeometry.Topology.Diffeomorph.Perturbation
+
+@[expose] public section
 
 open Set
 open scoped ContDiff Manifold NNReal Topology

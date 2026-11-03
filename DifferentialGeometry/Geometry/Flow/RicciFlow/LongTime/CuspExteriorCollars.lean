@@ -1,11 +1,14 @@
-import Mathlib.Topology.MetricSpace.Bounded
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
-import DifferentialGeometry.Topology.Manifold.FiniteCollarDefiningFunction
-import DifferentialGeometry.Topology.Manifold.HalfLine
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Convexity
+module
+
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
+public import DifferentialGeometry.Topology.Manifold.FiniteCollarDefiningFunction
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Convexity
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -20,12 +23,12 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev CuspExteriorCollars.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem compact_fullRank_image_geometry
     (kind : CarrierModel) {S : Type u} [TopologicalSpace S]
     [ChartedSpace kind.Space S] [IsManifold kind.model ∞ S] [CompactSpace S]
-    {M : Type v} [TopologicalSpace M] [ChartedSpace E3 M]
+    {M : Type v} [TopologicalSpace M] [ChartedSpace CuspExteriorCollars.E3 M]
     [IsManifold (𝓡 3) ∞ M] [T2Space M]
     (f : S → M) (hf : ContMDiff kind.model (𝓡 3) ∞ f)
     (hemb : _root_.Topology.IsEmbedding f)
@@ -55,7 +58,7 @@ private theorem compact_fullRank_image_geometry
 
 private theorem truncation_core_image_geometry
     (H : FiniteVolumeHyperbolicModel.{u}) (D : HyperbolicTruncation H)
-    {M : Type v} [TopologicalSpace M] [ChartedSpace E3 M]
+    {M : Type v} [TopologicalSpace M] [ChartedSpace CuspExteriorCollars.E3 M]
     [IsManifold (𝓡 3) ∞ M] [T2Space M]
     (κ : H.Carrier → M)
     (hs : ContMDiff D.core.model (𝓡 3) ∞ (fun x => κ (D.inclusion x)))
@@ -87,7 +90,7 @@ private theorem actual_truncation_core_frontier
 
 private theorem transported_core_image_geometry
     (H : FiniteVolumeHyperbolicModel.{u}) (D : HyperbolicTruncation H)
-    {M : Type v} [TopologicalSpace M] [ChartedSpace E3 M]
+    {M : Type v} [TopologicalSpace M] [ChartedSpace CuspExteriorCollars.E3 M]
     [IsManifold (𝓡 3) ∞ M] [T2Space M]
     (U : TopologicalSpace.Opens H.Carrier) (κ : H.Carrier → M)
     (hκ : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => κ x))
@@ -105,11 +108,11 @@ private theorem transported_core_image_geometry
   have hemb : _root_.Topology.IsEmbedding e :=
     _root_.Topology.IsEmbedding.subtypeVal.of_comp_iff.mp D.embedding.isEmbedding
   have hde (x : D.core.Carrier) :
-      (mfderiv D.core.model (𝓡 3) e x : E3 →L[ℝ] E3) =
-        (mfderiv D.core.model (𝓡 3) D.inclusion x : E3 →L[ℝ] E3) :=
+      (mfderiv D.core.model (𝓡 3) e x : CuspExteriorCollars.E3 →L[ℝ] CuspExteriorCollars.E3) =
+        (mfderiv D.core.model (𝓡 3) D.inclusion x : CuspExteriorCollars.E3 →L[ℝ] CuspExteriorCollars.E3) :=
     (DifferentialGeometry.mfderiv_subtypeVal_comp (U := U) e x).symm
   have hein (x : D.core.Carrier) : Function.Injective
-      (mfderiv D.core.model (𝓡 3) e x : E3 →L[ℝ] E3) := by
+      (mfderiv D.core.model (𝓡 3) e x : CuspExteriorCollars.E3 →L[ℝ] CuspExteriorCollars.E3) := by
     rw [hde]
     exact D.embedding.isImmersion.mfderiv_injective (by simp) x
   have hjs : ContMDiff D.core.model (𝓡 3) ∞ (fun x => κ (D.inclusion x)) :=
@@ -118,12 +121,12 @@ private theorem transported_core_image_geometry
     hκ.isEmbedding.comp hemb
   apply truncation_core_image_geometry H D κ hjs hje
   intro x
-  have hc : (mfderiv D.core.model (𝓡 3) (fun y => κ (D.inclusion y)) x : E3 →L[ℝ] E3) =
-      (mfderiv (𝓡 3) (𝓡 3) f (e x) : E3 →L[ℝ] E3).comp
-        (mfderiv D.core.model (𝓡 3) e x : E3 →L[ℝ] E3) :=
+  have hc : (mfderiv D.core.model (𝓡 3) (fun y => κ (D.inclusion y)) x : CuspExteriorCollars.E3 →L[ℝ] CuspExteriorCollars.E3) =
+      (mfderiv (𝓡 3) (𝓡 3) f (e x) : CuspExteriorCollars.E3 →L[ℝ] CuspExteriorCollars.E3).comp
+        (mfderiv D.core.model (𝓡 3) e x : CuspExteriorCollars.E3 →L[ℝ] CuspExteriorCollars.E3) :=
     mfderiv_comp x (hκ.contMDiff.mdifferentiableAt (by simp))
       (he.mdifferentiableAt (by simp))
-  have hfi : Function.Injective (mfderiv (𝓡 3) (𝓡 3) f (e x) : E3 →L[ℝ] E3) :=
+  have hfi : Function.Injective (mfderiv (𝓡 3) (𝓡 3) f (e x) : CuspExteriorCollars.E3 →L[ℝ] CuspExteriorCollars.E3) :=
     hκ.isImmersion.mfderiv_injective (by simp) (e x)
   rw [hc]
   exact hfi.comp (hein x)
@@ -134,17 +137,17 @@ namespace DifferentialGeometry.RicciFlow.LongTime.PersistentCuspExterior
 
 universe u
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev CI := torusModel.prod 𝓘(ℝ, ℝ)
+abbrev CI := torusModel.prod 𝓘(ℝ, ℝ)
 
 private abbrev TorusE := EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
 
 section FiniteCollars
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace CuspExteriorCollars.E3 M]
   [IsManifold (𝓡 3) ∞ M] [T2Space M]
   {ι : Type*} [Finite ι]
 
 omit [IsManifold (𝓡 3) ∞ M] in
-private theorem finite_outward_band
+theorem finite_outward_band
     (e : ι → PartialDiffeomorph CI (𝓡 3) (Torus × ℝ) M ∞)
     {L : Set M} (hregular : closure (interior L) = L)
     (hfront : frontier L = ⋃ i, range (fun s : Torus => e i (s, 0)))
@@ -342,8 +345,8 @@ private theorem prepare_model_collars
   exact Or.inr (mem_iUnion.mpr ⟨j, hn j hx⟩)
 
 private theorem partialDiffeomorph_of_open_embedding
-    {M N : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
-    [IsManifold (𝓡 3) ∞ M] [TopologicalSpace N] [ChartedSpace E3 N]
+    {M N : Type*} [TopologicalSpace M] [ChartedSpace CuspExteriorCollars.E3 M]
+    [IsManifold (𝓡 3) ∞ M] [TopologicalSpace N] [ChartedSpace CuspExteriorCollars.E3 N]
     [IsManifold (𝓡 3) ∞ N]
     (U : TopologicalSpace.Opens M) (f : M → N)
     (hf : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
@@ -354,16 +357,16 @@ private theorem partialDiffeomorph_of_open_embedding
   have hlocal : IsLocalDiffeomorphOn (𝓡 3) (𝓡 3) ∞ f U := by
     apply hf.isLocalDiffeomorphOn_of_isInvertible_mfderiv U.isOpen (by simp)
     intro x hx
-    let A : E3 →L[ℝ] E3 := mfderiv (𝓡 3) (𝓡 3) f x
+    let A : CuspExteriorCollars.E3 →L[ℝ] CuspExteriorCollars.E3 := mfderiv (𝓡 3) (𝓡 3) f x
     have hA : Function.Injective A := by
       have hi : Function.Injective
-          (mfderiv (𝓡 3) (𝓡 3) (fun y : U => f y) (⟨x, hx⟩ : U) : E3 →L[ℝ] E3) :=
+          (mfderiv (𝓡 3) (𝓡 3) (fun y : U => f y) (⟨x, hx⟩ : U) : CuspExteriorCollars.E3 →L[ℝ] CuspExteriorCollars.E3) :=
         hemb.isImmersion.mfderiv_injective (by simp) (⟨x, hx⟩ : U)
-      have heq : (mfderiv (𝓡 3) (𝓡 3) (fun y : U => f y) (⟨x, hx⟩ : U) : E3 →L[ℝ] E3) = A :=
+      have heq : (mfderiv (𝓡 3) (𝓡 3) (fun y : U => f y) (⟨x, hx⟩ : U) : CuspExteriorCollars.E3 →L[ℝ] CuspExteriorCollars.E3) = A :=
         DifferentialGeometry.mfderiv_restrict_open f U ⟨x, hx⟩
       rw [heq] at hi
       exact hi
-    let L : E3 ≃L[ℝ] E3 := (A.toLinearMap.linearEquivOfInjective hA rfl).toContinuousLinearEquiv
+    let L : CuspExteriorCollars.E3 ≃L[ℝ] CuspExteriorCollars.E3 := (A.toLinearMap.linearEquivOfInjective hA rfl).toContinuousLinearEquiv
     refine ⟨L, ?_⟩
     ext v
     rfl

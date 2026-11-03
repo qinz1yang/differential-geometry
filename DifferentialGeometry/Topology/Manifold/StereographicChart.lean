@@ -1,15 +1,19 @@
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Manifold.OpenEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Set Function Manifold TopologicalSpace
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.Manifold
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E4 := EuclideanSpace ℝ (Fin 4)
-private abbrev S3 := Metric.sphere (0 : E4) 1
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+abbrev StereographicChart.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StereographicChart.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev StereographicChart.S3 := Metric.sphere (0 : StereographicChart.E4) 1
+local instance StereographicChart.instFactEqNatFinrankRealE4HAddOfNat : Fact (Module.finrank ℝ StereographicChart.E4 = 3 + 1) := ⟨by simp⟩
 
 theorem stereographicInverse_isLocalDiffeomorph
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -52,10 +56,10 @@ theorem stereographic_isLocalDiffeomorphOn
   change IsLocalDiffeomorphAt (𝓡 n) (𝓡 n) ∞ (chartAt V (-p)) x at h
   simpa only [he] using h
 
-def stereographicImage (north : S3) : Opens S3 :=
+def stereographicImage (north : StereographicChart.S3) : Opens StereographicChart.S3 :=
   (stereographicInverse_isLocalDiffeomorph (n := 3) north).image
 
-theorem stereographicImage_eq (north : S3) : (stereographicImage north : Set S3) = {north}ᶜ := by
+theorem stereographicImage_eq (north : StereographicChart.S3) : (stereographicImage north : Set StereographicChart.S3) = {north}ᶜ := by
   ext p
   constructor
   · rintro ⟨x, rfl⟩
@@ -65,19 +69,19 @@ theorem stereographicImage_eq (north : S3) : (stereographicImage north : Set S3)
     exact ⟨stereographic' 3 north p, (stereographic' 3 north).left_inv
       (by simpa only [stereographic'_source] using hp)⟩
 
-def stereographicDiffeomorph (north : S3) : E3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ stereographicImage north :=
+def stereographicDiffeomorph (north : StereographicChart.S3) : StereographicChart.E3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ stereographicImage north :=
   diffeomorphOntoImage (stereographic' 3 north).symm
     (stereographicInverse_isLocalDiffeomorph (n := 3) north)
     ((stereographic' 3 north).symm.isOpenEmbedding (by simp)).injective
 
-theorem stereographicDiffeomorph_apply (north : S3) (x : E3) :
-    (stereographicDiffeomorph north x : S3) = (stereographic' 3 north).symm x := rfl
+theorem stereographicDiffeomorph_apply (north : StereographicChart.S3) (x : StereographicChart.E3) :
+    (stereographicDiffeomorph north x : StereographicChart.S3) = (stereographic' 3 north).symm x := rfl
 
-theorem stereographicDiffeomorph_coordinates (north : S3) (x : E3) :
-    stereographic' 3 north (stereographicDiffeomorph north x : S3) = x :=
+theorem stereographicDiffeomorph_coordinates (north : StereographicChart.S3) (x : StereographicChart.E3) :
+    stereographic' 3 north (stereographicDiffeomorph north x : StereographicChart.S3) = x :=
   (stereographic' 3 north).right_inv (by simp)
 
-theorem stereographicDiffeomorph_symm_apply (north : S3) (p : stereographicImage north) :
+theorem stereographicDiffeomorph_symm_apply (north : StereographicChart.S3) (p : stereographicImage north) :
     (stereographicDiffeomorph north).symm p = stereographic' 3 north p.val := by
   have h := stereographicDiffeomorph_coordinates north ((stereographicDiffeomorph north).symm p)
   rw [Diffeomorph.apply_symm_apply] at h

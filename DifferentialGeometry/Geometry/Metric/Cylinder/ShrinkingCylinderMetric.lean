@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderAxialNormalization
+module
+
+public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderAxialNormalization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -9,7 +13,7 @@ open Bundle Manifold Set
 open DifferentialGeometry.Geometry
 open scoped Manifold ContDiff
 
-private local instance shrinkingCylinderSphereDimension :
+local instance shrinkingCylinderSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 def scalarOneShrinkingCylinderMetric (s : ℝ) (hs : s < 1) :

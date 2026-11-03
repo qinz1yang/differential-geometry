@@ -1,6 +1,10 @@
-import Mathlib.LinearAlgebra.Projectivization.Basic
-import Mathlib.Topology.Constructions
-import Mathlib.Topology.Algebra.Module.Equiv
+module
+
+public import Mathlib.LinearAlgebra.Projectivization.Basic
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Algebra.Module.Equiv
+
+@[expose] public section
 
 set_option autoImplicit false
 

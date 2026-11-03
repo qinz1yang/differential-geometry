@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Compactness.Nonvanishing
-import DifferentialGeometry.Topology.Manifold.Boundary.DefiningFunction
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Height
-import DifferentialGeometry.Topology.Manifold.Interval.ShorterStrip
+module
+
+public import DifferentialGeometry.Topology.Compactness.Nonvanishing
+public import DifferentialGeometry.Topology.Manifold.Boundary.DefiningFunction
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Height
+public import DifferentialGeometry.Topology.Manifold.Interval.ShorterStrip
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrBusemannPairData
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrCorayAscent
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrRetraction
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrBusemannPairData
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrCorayAscent
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrRetraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

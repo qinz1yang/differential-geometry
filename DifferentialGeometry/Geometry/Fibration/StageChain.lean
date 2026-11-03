@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageCoreExports
-import DifferentialGeometry.Geometry.Metric.CloudManifold
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.StageCoreExports
+public import DifferentialGeometry.Geometry.Metric.CloudManifold
+
+@[expose] public section
 
 noncomputable section
 
@@ -186,15 +188,15 @@ structure StageChain (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc 
             ball x (S 0 * ρ (sel' x) / Γ 0)) ≤ ENNReal.ofReal (Γ 0 * (S 0 * ρ (sel' x)))) ∧
     (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
       ∃ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
-      ∀ q, cgpGlobalMap P.toLocalChartFamily P.zero q = x →
-      let Pq := (plane 0 x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+      ∀ q : X, cgpGlobalMap P.toLocalChartFamily P.zero q = x →
+      let Pq : TangentSpace 𝓘(ℝ, E3) q →L[ℝ] (plane 0 x) := (plane 0 x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
         (cgpGlobalMap P.toLocalChartFamily P.zero) q)
       Function.Surjective Pq ∧
-      (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) q v -
+      (∀ v : TangentSpace 𝓘(ℝ, E3) q, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) q v -
           (Pq v : BlockSpace _)‖ ≤ eg 0 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
-      (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
+      (∀ v : TangentSpace 𝓘(ℝ, E3) q, (∀ k : TangentSpace 𝓘(ℝ, E3) q, Pq k = 0 → g.inner q v k = 0) →
         1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
-      ∀ v, ‖Pq v‖ ≤ 3 * tcpGraphConst * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
+      ∀ v : TangentSpace 𝓘(ℝ, E3) q, ‖Pq v‖ ≤ 3 * tcpGraphConst * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
     (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 0,
       plane 0 x ≤ LinearMap.ker ((blockMarkerCLM
         (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
@@ -270,17 +272,17 @@ structure StageChain (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc 
             ball x (S 2 * ρ (sel' x) / Γ 2)) ≤ ENNReal.ofReal (Γ 2 * (S 2 * ρ (sel' x)))) ∧
     (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2,
       ∃ i : P.toLocalChartFamily.slim.finite_centres.toFinset,
-      ∀ q, cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) q =
+      ∀ q : X, cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero) q =
         x →
-      let Pq := (plane 2 x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
+      let Pq : TangentSpace 𝓘(ℝ, E3) q →L[ℝ] (plane 2 x) := (plane 2 x).orthogonalProjectionOnto.comp ((ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
         (cgpProjMap P.toLocalChartFamily P.zero (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q)
       Function.Surjective Pq ∧
-      (∀ v, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
+      (∀ v : TangentSpace 𝓘(ℝ, E3) q, ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
           (cgpSlimProjectionTags P.toLocalChartFamily P.zero)) q v - (Pq v : BlockSpace _)‖ ≤
         eg 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
-      (∀ v, (∀ k, Pq k = 0 → g.inner q v k = 0) →
+      (∀ v : TangentSpace 𝓘(ℝ, E3) q, (∀ k : TangentSpace 𝓘(ℝ, E3) q, Pq k = 0 → g.inner q v k = 0) →
         1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
-      ∀ v, ‖Pq v‖ ≤ 3 * sgpGraphBound * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
+      ∀ v : TangentSpace 𝓘(ℝ, E3) q, ‖Pq v‖ ≤ 3 * sgpGraphBound * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v)) ∧
     (∀ x ∈ gafCloud P.toLocalChartFamily P.zero 2, ∀ q,
       cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero 2) q =
         x →

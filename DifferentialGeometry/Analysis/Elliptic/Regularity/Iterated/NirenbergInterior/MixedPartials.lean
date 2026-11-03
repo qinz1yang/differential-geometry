@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior.ThirdMixedPartial
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.MixedPartials
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior.ThirdMixedPartial
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpace.MixedPartials
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

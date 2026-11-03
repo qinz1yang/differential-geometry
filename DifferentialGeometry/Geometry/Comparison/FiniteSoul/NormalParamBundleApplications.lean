@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamBundle
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseApplications
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalParamBundle
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

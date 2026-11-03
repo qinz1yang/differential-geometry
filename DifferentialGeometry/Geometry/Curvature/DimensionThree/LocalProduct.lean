@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarPositivity
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalCurvature
-import DifferentialGeometry.Geometry.Curvature.LocalProduct
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ScalarPositivity
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalCurvature
+public import DifferentialGeometry.Geometry.Curvature.LocalProduct
+
+@[expose] public section
 
 noncomputable section
 

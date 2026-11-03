@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.CloudGateApplications
-import DifferentialGeometry.Geometry.Metric.UniformCutoffConsumer
+module
+
+public import DifferentialGeometry.Geometry.Metric.CloudGateApplications
+public import DifferentialGeometry.Geometry.Metric.UniformCutoffConsumer
+
+@[expose] public section
 
 set_option autoImplicit false
 

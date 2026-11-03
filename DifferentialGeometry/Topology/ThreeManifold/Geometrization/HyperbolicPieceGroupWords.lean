@@ -1,4 +1,9 @@
-import Mathlib.GroupTheory.CoprodI
+module
+
+public import Mathlib.GroupTheory.CoprodI
+public import Mathlib.Algebra.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 

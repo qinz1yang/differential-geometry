@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.Analysis.Calculus.Deriv.Support
-import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothing
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Analysis.Calculus.Deriv.Support
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothing
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.FiniteMetric.GaussLemma
+module
+
+public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.GaussLemma
+
+@[expose] public section
 
 set_option autoImplicit false
 

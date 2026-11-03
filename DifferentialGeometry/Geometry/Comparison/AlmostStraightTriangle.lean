@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Convex.Mul
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-import DifferentialGeometry.Geometry.Comparison.ModelAngle
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicSlope
+module
+
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Convex.Mul
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import DifferentialGeometry.Geometry.Comparison.ModelAngle
+public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.HyperbolicSlope
+
+@[expose] public section
 
 set_option autoImplicit false
 

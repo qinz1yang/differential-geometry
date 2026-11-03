@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBand
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.GraphIsotopy
-import DifferentialGeometry.Geometry.Comparison.Soul.SmoothFlowCrossing
-import DifferentialGeometry.Analysis.Calculus.Derivative.Sign
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Topology.Order.Crossing
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBand
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.GraphIsotopy
+public import DifferentialGeometry.Geometry.Comparison.Soul.SmoothFlowCrossing
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Sign
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import DifferentialGeometry.Topology.Order.Crossing
+
+@[expose] public section
 
 set_option autoImplicit false
 

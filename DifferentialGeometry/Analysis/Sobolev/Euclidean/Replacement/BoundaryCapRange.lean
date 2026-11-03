@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.BoundaryCap
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.BoundaryCap
+
+@[expose] public section
 
 section
 

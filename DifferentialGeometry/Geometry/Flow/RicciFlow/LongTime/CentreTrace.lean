@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapExclude
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrefixTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceStep
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapExclude
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrefixTrace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceStep
+
+@[expose] public section
 
 set_option autoImplicit false
 

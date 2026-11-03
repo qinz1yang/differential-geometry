@@ -2,12 +2,16 @@
 Authors: Jack McCarthy
 Modified by: Ziyang Qin
 -/
-import Mathlib.Geometry.Manifold.VectorBundle.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Data.Bundle
-import Mathlib.Analysis.Analytic.IteratedFDeriv
-import DifferentialGeometry.Analysis.Multilinear.Composition
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Data.Bundle
+public import Mathlib.Analysis.Analytic.IteratedFDeriv
+public import DifferentialGeometry.Analysis.Multilinear.Composition
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryResidualFaceDefiningFunction
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HorizontalDiskResidualFaces
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryResidualFaceDefiningFunction
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HorizontalDiskResidualFaces
+
+@[expose] public section
 
 set_option autoImplicit false
 

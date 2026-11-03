@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcsFromIntervals
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcsFromIntervals
+
+@[expose] public section
 
 set_option autoImplicit false
 

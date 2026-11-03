@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
-import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Analysis.Calculus.NoCrossing
-import DifferentialGeometry.Analysis.Calculus.IntegralMeanValue
+module
+
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

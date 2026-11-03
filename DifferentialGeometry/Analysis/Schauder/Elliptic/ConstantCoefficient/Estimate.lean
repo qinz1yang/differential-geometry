@@ -1,6 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatSemigroup.Schauder
-import DifferentialGeometry.Analysis.Schauder.Elliptic.ConstantCoefficient.Operator
-import DifferentialGeometry.Analysis.Schauder.Holder.Scaling
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatSemigroup.Schauder
+public import DifferentialGeometry.Analysis.Schauder.Elliptic.ConstantCoefficient.Operator
+public import DifferentialGeometry.Analysis.Schauder.Holder.Scaling
+import all DifferentialGeometry.Analysis.Schauder.Holder.Scaling
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,7 +21,7 @@ variable {V F : Type*}
   [MeasurableSpace V] [BorelSpace V] [Nontrivial V]
   [NormedAddCommGroup F] [NormedSpace Real F] [CompleteSpace F]
 
-private abbrev Euc (n : Type*) := EuclideanSpace Real n
+abbrev Estimate.Euc (n : Type*) := EuclideanSpace Real n
 
 def laplacianSchauderConst
     (alpha K B : NNReal) (u : BoundedContinuousFunction V F) : NNReal :=
@@ -131,17 +136,17 @@ section PositiveDefinite
 variable {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
 
 def spdMatrixLap (A : Matrix n n Real) (hA : A.PosDef)
-    (d2u : BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F)) :
-    BoundedContinuousFunction (Euc n) F :=
+    (d2u : BoundedContinuousFunction (Estimate.Euc n)
+      (Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] F)) :
+    BoundedContinuousFunction (Estimate.Euc n) F :=
   linPullBoundedContinuousFunction (spdSqrtEquiv A hA).symm
     (coreLap (pullJet2 (spdSqrtEquiv A hA) d2u))
 
 omit [Nonempty n] [CompleteSpace F] in
 @[simp]
 theorem spdMatrixLap_apply (A : Matrix n n Real) (hA : A.PosDef)
-    (d2u : BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F)) (x : Euc n) :
+    (d2u : BoundedContinuousFunction (Estimate.Euc n)
+      (Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] F)) (x : Estimate.Euc n) :
     spdMatrixLap A hA d2u x = matrixLap A (d2u x) := by
   let L := spdSqrtEquiv A hA
   change coreLap (pullJet2 L d2u) (L.symm x) = matrixLap A (d2u x)
@@ -159,9 +164,9 @@ theorem spdMatrixLap_apply (A : Matrix n n Real) (hA : A.PosDef)
 
 def spdLaplacianSchauderConst
     (A : Matrix n n Real) (hA : A.PosDef)
-    (alpha K B : NNReal) (u : BoundedContinuousFunction (Euc n) F) : NNReal :=
+    (alpha K B : NNReal) (u : BoundedContinuousFunction (Estimate.Euc n) F) : NNReal :=
   let L := spdSqrtEquiv A hA
-  let K' := K * ‖(L : Euc n →L[Real] Euc n)‖₊ ^ (alpha : Real)
+  let K' := K * ‖(L : Estimate.Euc n →L[Real] Estimate.Euc n)‖₊ ^ (alpha : Real)
   contDiffHolderLinearEquivConst L alpha
     (laplacianSchauderConst alpha K' B (linPullBoundedContinuousFunction L u))
 
@@ -169,22 +174,22 @@ def spdLaplacianSchauderDefectConst
     (A : Matrix n n Real) (hA : A.PosDef)
     (alpha K B : NNReal) : NNReal :=
   let L := spdSqrtEquiv A hA
-  let K' := K * ‖(L : Euc n →L[Real] Euc n)‖₊ ^ (alpha : Real)
+  let K' := K * ‖(L : Estimate.Euc n →L[Real] Estimate.Euc n)‖₊ ^ (alpha : Real)
   contDiffHolderLinearEquivConst L alpha
-    (heatDuhamelConstSchauderConst (V := Euc n) alpha K' B 1)
+    (heatDuhamelConstSchauderConst (V := Estimate.Euc n) alpha K' B 1)
 
 omit [Nonempty n] [NormedSpace Real F] [CompleteSpace F] in
 theorem spdLaplacianSchauderConst_add_source
     {alpha : NNReal} (halpha1 : alpha < 1)
     (A : Matrix n n Real) (hA : A.PosDef)
     (K₁ K₂ B₁ B₂ : NNReal)
-    (u : BoundedContinuousFunction (Euc n) F) :
+    (u : BoundedContinuousFunction (Estimate.Euc n) F) :
     spdLaplacianSchauderConst A hA alpha
         (K₁ + K₂) (B₁ + B₂) u =
       spdLaplacianSchauderConst A hA alpha K₁ B₁ u +
         spdLaplacianSchauderDefectConst A hA alpha K₂ B₂ := by
   let L := spdSqrtEquiv A hA
-  let q := ‖(L : Euc n →L[Real] Euc n)‖₊ ^ (alpha : Real)
+  let q := ‖(L : Estimate.Euc n →L[Real] Estimate.Euc n)‖₊ ^ (alpha : Real)
   have hK : (K₁ + K₂) * q = K₁ * q + K₂ * q := by ring
   rw [spdLaplacianSchauderConst, spdLaplacianSchauderConst,
     spdLaplacianSchauderDefectConst]
@@ -194,7 +199,7 @@ theorem spdLaplacianSchauderConst_add_source
     contDiffHolderLinearEquivConst L alpha
         (laplacianSchauderConst alpha (K₁ * q) B₁ (linPullBoundedContinuousFunction L u)) +
       contDiffHolderLinearEquivConst L alpha
-        (heatDuhamelConstSchauderConst (V := Euc n) alpha (K₂ * q) B₂ 1)
+        (heatDuhamelConstSchauderConst (V := Estimate.Euc n) alpha (K₂ * q) B₂ 1)
   rw [hK]
   unfold laplacianSchauderConst
   rw [heatDuhamelConstSchauderConst_add halpha1
@@ -209,14 +214,14 @@ theorem spdLaplacianSchauderDefectConst_nnreal_mul
     spdLaplacianSchauderDefectConst A hA alpha (c * K) (c * B) =
       c * spdLaplacianSchauderDefectConst A hA alpha K B := by
   let L := spdSqrtEquiv A hA
-  let q := ‖(L : Euc n →L[Real] Euc n)‖₊ ^ (alpha : Real)
+  let q := ‖(L : Estimate.Euc n →L[Real] Estimate.Euc n)‖₊ ^ (alpha : Real)
   rw [spdLaplacianSchauderDefectConst,
     spdLaplacianSchauderDefectConst]
   change contDiffHolderLinearEquivConst L alpha
-      (heatDuhamelConstSchauderConst (V := Euc n) alpha
+      (heatDuhamelConstSchauderConst (V := Estimate.Euc n) alpha
         ((c * K) * q) (c * B) 1) =
     c * contDiffHolderLinearEquivConst L alpha
-      (heatDuhamelConstSchauderConst (V := Euc n) alpha (K * q) B 1)
+      (heatDuhamelConstSchauderConst (V := Estimate.Euc n) alpha (K * q) B 1)
   rw [show (c * K) * q = c * (K * q) by ring,
     heatDuhamelConstSchauderConst_nnreal_mul]
   unfold contDiffHolderLinearEquivConst
@@ -226,23 +231,23 @@ theorem spd_laplacian_schauder_estimate
     {alpha K B : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
     (A : Matrix n n Real) (hA : A.PosDef)
-    (u : BoundedContinuousFunction (Euc n) F)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
-    (hu : ∀ x : Euc n, HasFDerivAt (u : Euc n → F) (du x) x)
-    (hdu : ∀ x : Euc n,
-      HasFDerivAt (du : Euc n → Euc n →L[Real] F) (d2u x) x)
+    (u : BoundedContinuousFunction (Estimate.Euc n) F)
+    (du : BoundedContinuousFunction (Estimate.Euc n) (Estimate.Euc n →L[Real] F))
+    (d2u : BoundedContinuousFunction (Estimate.Euc n)
+      (Estimate.Euc n →L[Real] Estimate.Euc n →L[Real] F))
+    (hu : ∀ x : Estimate.Euc n, HasFDerivAt (u : Estimate.Euc n → F) (du x) x)
+    (hdu : ∀ x : Estimate.Euc n,
+      HasFDerivAt (du : Estimate.Euc n → Estimate.Euc n →L[Real] F) (d2u x) x)
     (hbound : ‖spdMatrixLap A hA d2u‖ ≤ B)
     (hholder : HolderWith K alpha (spdMatrixLap A hA d2u)) :
-    eContDiffHolderGaugeOn 2 alpha Set.univ (u : Euc n → F) ≤
+    eContDiffHolderGaugeOn 2 alpha Set.univ (u : Estimate.Euc n → F) ≤
       spdLaplacianSchauderConst A hA alpha K B u := by
   let L := spdSqrtEquiv A hA
   let up := linPullBoundedContinuousFunction L u
   let dup := pullJet1 L du
   let d2up := pullJet2 L d2u
   let fp := coreLap d2up
-  let K' := K * ‖(L : Euc n →L[Real] Euc n)‖₊ ^ (alpha : Real)
+  let K' := K * ‖(L : Estimate.Euc n →L[Real] Estimate.Euc n)‖₊ ^ (alpha : Real)
   have hfp : fp = linPullBoundedContinuousFunction L (spdMatrixLap A hA d2u) := by
     apply BoundedContinuousFunction.ext
     intro x
@@ -257,27 +262,27 @@ theorem spd_laplacian_schauder_estimate
     rw [hfp]
     have hraw := hholder.comp L.lipschitzWith.holderWith
     have hraw' : HolderWith K' alpha
-        ((spdMatrixLap A hA d2u : Euc n → F) ∘ L) := by
+        ((spdMatrixLap A hA d2u : Estimate.Euc n → F) ∘ L) := by
       simpa only [K', NNReal.coe_one, NNReal.rpow_one, one_mul, mul_one] using hraw
     let h : HolderWith K' alpha (linPullBoundedContinuousFunction L (spdMatrixLap A hA d2u)) := hraw'
     exact h
-  have hup : ∀ x : Euc n,
-      HasFDerivAt (up : Euc n → F) (dup x) x :=
+  have hup : ∀ x : Estimate.Euc n,
+      HasFDerivAt (up : Estimate.Euc n → F) (dup x) x :=
     fun x ↦ linPull_fderiv L u du hu x
-  have hdup : ∀ x : Euc n,
-      HasFDerivAt (dup : Euc n → Euc n →L[Real] F) (d2up x) x :=
+  have hdup : ∀ x : Estimate.Euc n,
+      HasFDerivAt (dup : Estimate.Euc n → Estimate.Euc n →L[Real] F) (d2up x) x :=
     fun x ↦ pullJet1_fderiv L du d2u hdu x
   have hpull := laplacian_schauder_estimate halpha0 halpha1
     up dup d2up hup hdup hbound' hholder'
   apply eContDiffHolderGaugeOn_linearEquiv_le L alpha
-    (laplacianSchauderConst alpha K' B up) (u : Euc n → F)
+    (laplacianSchauderConst alpha K' B up) (u : Estimate.Euc n → F)
   let h : eContDiffHolderGaugeOn 2 alpha Set.univ (fun x => u (L x)) ≤
       laplacianSchauderConst alpha K' B up := hpull
   exact h
 
 def spdLaplacianSchauderNormConst
     (A : Matrix n n Real) (hA : A.PosDef) (alpha : NNReal)
-    (u : ContDiffHolderSpace (V := Euc n) (F := F) 2 alpha) : NNReal :=
+    (u : ContDiffHolderSpace (V := Estimate.Euc n) (F := F) 2 alpha) : NNReal :=
   let f := contDiffHolderSpaceMatrixLaplacian A alpha u
   spdLaplacianSchauderConst A hA alpha ‖f‖₊ ‖f‖₊
     (contDiffHolderSpaceToBoundedContinuousFunction 2 alpha u)
@@ -285,20 +290,20 @@ def spdLaplacianSchauderNormConst
 theorem spd_laplacian_schauder_norm_estimate
     {alpha : NNReal} (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
     (A : Matrix n n Real) (hA : A.PosDef)
-    (u : ContDiffHolderSpace (V := Euc n) (F := F) 2 alpha) :
+    (u : ContDiffHolderSpace (V := Estimate.Euc n) (F := F) 2 alpha) :
     ‖u‖ ≤ spdLaplacianSchauderNormConst A hA alpha u := by
   let u0 := contDiffHolderSpaceToBoundedContinuousFunction 2 alpha u
   let du := contDiffHolderSpaceFDeriv 2 alpha (by omega) u
   let d2u := contDiffHolderSpaceHessian 2 alpha (by omega) u
   let f := contDiffHolderSpaceMatrixLaplacian A alpha u
   let f0 := boundedHolderSpaceToBoundedContinuousFunction alpha halpha0 f
-  have hu : ∀ x : Euc n, HasFDerivAt (u0 : Euc n → F) (du x) x := by
+  have hu : ∀ x : Estimate.Euc n, HasFDerivAt (u0 : Estimate.Euc n → F) (du x) x := by
     intro x
-    let h : HasFDerivAt (u0 : Euc n → F) (du x) x :=
+    let h : HasFDerivAt (u0 : Estimate.Euc n → F) (du x) x :=
       contDiffHolderSpace_hasFDerivAt 2 alpha (by omega) u x
     exact h
-  have hdu : ∀ x : Euc n,
-      HasFDerivAt (du : Euc n → Euc n →L[Real] F) (d2u x) x := by
+  have hdu : ∀ x : Estimate.Euc n,
+      HasFDerivAt (du : Estimate.Euc n → Estimate.Euc n →L[Real] F) (d2u x) x := by
     intro x
     simpa only [du, d2u] using
       contDiffHolderSpaceFDeriv_hasFDerivAt 2 alpha (by omega) u x
@@ -317,7 +322,7 @@ theorem spd_laplacian_schauder_norm_estimate
     simpa using norm_boundedHolderSpace_apply_le f x
   have hholder : HolderWith ‖f‖₊ alpha (spdMatrixLap A hA d2u) := by
     rw [hcore]
-    let h : HolderWith ‖f‖₊ alpha (f0 : Euc n → F) :=
+    let h : HolderWith ‖f‖₊ alpha (f0 : Estimate.Euc n → F) :=
       boundedHolderSpace_holderWith f
     exact h
   have hgauge := spd_laplacian_schauder_estimate halpha0 halpha1

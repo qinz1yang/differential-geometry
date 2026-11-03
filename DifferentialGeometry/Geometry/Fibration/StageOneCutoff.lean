@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.MarkerLocalitySourceCutoff
-import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
-import DifferentialGeometry.Geometry.Fibration.GlobalDerivative
-import DifferentialGeometry.Geometry.Fibration.RetainedMarkerCloud
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.MarkerLocalitySourceCutoff
+public import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
+public import DifferentialGeometry.Geometry.Fibration.GlobalDerivative
+public import DifferentialGeometry.Geometry.Fibration.RetainedMarkerCloud
+
+@[expose] public section
 
 set_option autoImplicit false
 

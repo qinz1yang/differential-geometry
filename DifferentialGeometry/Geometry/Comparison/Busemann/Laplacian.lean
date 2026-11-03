@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Basic
-import DifferentialGeometry.Geometry.Comparison.Distance.RadialIntegral
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Basic
+public import DifferentialGeometry.Geometry.Comparison.Distance.RadialIntegral
+
+@[expose] public section
 
 set_option autoImplicit false
 

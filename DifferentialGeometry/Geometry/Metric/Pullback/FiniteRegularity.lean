@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
-import DifferentialGeometry.Geometry.Metric.Pullback.FinitePullbackMetric
+module
+
+public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteRegularityProof
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

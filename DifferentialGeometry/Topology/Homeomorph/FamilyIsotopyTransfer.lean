@@ -1,7 +1,11 @@
-import Mathlib.Topology.Homeomorph.Defs
-import Mathlib.Topology.Separation.Hausdorff
-import Mathlib.Topology.Maps.OpenQuotient
-import DifferentialGeometry.Topology.Homeomorph.OpenEmbeddingExtension
+module
+
+public import Mathlib.Topology.Homeomorph.Defs
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.Maps.OpenQuotient
+public import DifferentialGeometry.Topology.Homeomorph.OpenEmbeddingExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Function Topology

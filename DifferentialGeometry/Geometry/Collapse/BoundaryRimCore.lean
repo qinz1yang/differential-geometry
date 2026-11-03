@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCover
-import DifferentialGeometry.Geometry.Collapse.BoundaryRimBase
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBaseSmooth
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCover
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRimBase
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBaseSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 

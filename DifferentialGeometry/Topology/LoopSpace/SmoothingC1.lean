@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.SmoothingDerivatives
-import DifferentialGeometry.Topology.LoopSpace.UniformSmoothing
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.SmoothingDerivatives
+public import DifferentialGeometry.Topology.LoopSpace.UniformSmoothing
+
+@[expose] public section
 
 noncomputable section
 

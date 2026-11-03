@@ -1,7 +1,30 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Covering
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotients
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Covering
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotients
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.Instances.Quotient
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,9 +40,9 @@ local notation "CylinderI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 
 section
 
-private local instance cylinderMeasurableSpace : MeasurableSpace Cylinder := borel Cylinder
+local instance cylinderMeasurableSpace : MeasurableSpace Cylinder := borel Cylinder
 private local instance cylinderBorelSpace : BorelSpace Cylinder := ⟨rfl⟩
-private local instance quotientMeasurableSpace : MeasurableSpace CylinderDiagonalQuotient :=
+local instance quotientMeasurableSpace : MeasurableSpace CylinderDiagonalQuotient :=
   borel CylinderDiagonalQuotient
 private local instance quotientBorelSpace : BorelSpace CylinderDiagonalQuotient := ⟨rfl⟩
 

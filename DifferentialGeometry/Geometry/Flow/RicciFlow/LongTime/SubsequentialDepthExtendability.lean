@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableReindex
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalTerminalSlabTimeControl
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableReindex
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalTerminalSlabTimeControl
+
+@[expose] public section
 
 set_option autoImplicit false
 

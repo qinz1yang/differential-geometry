@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ConePairExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexAvoiding
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConePairExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexAvoiding
+
+@[expose] public section
 
 open Set
 

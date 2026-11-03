@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.ReferenceChange
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompLocalDiffeo
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
-import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.ReferenceChange
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompLocalDiffeo
+public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+
+@[expose] public section
 
 set_option autoImplicit false
 

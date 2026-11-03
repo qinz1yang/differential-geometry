@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCompactness
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletVariationalLaplacian
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCompactness
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletVariationalLaplacian
+
+@[expose] public section
 
 noncomputable section
 

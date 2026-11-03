@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecomposition
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementCentre
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecomposition
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementCentre
+
+@[expose] public section
 
 set_option autoImplicit false
 

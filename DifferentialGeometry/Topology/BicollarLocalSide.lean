@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Topology.Connected.LocallyConnected
-import Mathlib.Tactic.Linarith
-import Mathlib.Order.Interval.Set.IsoIoo
-import DifferentialGeometry.Topology.BicollaredComplement
-import DifferentialGeometry.Topology.Connected.Frontier
+module
+
+public import Mathlib.Topology.Connected.LocallyConnected
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Order.Interval.Set.IsoIoo
+public import DifferentialGeometry.Topology.BicollaredComplement
+public import DifferentialGeometry.Topology.Connected.Frontier
+
+@[expose] public section
 
 open Set Topology
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homeomorph.QuotientDescent
-import DifferentialGeometry.Topology.ThreeManifold.PairedBallGluing
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.QuotientDescent
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallGluing
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,7 +12,7 @@ open Set Metric
 namespace DifferentialGeometry.Topology.PairedBallGluing
 
 universe u v w
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev PairedBallEmpty.E3 := EuclideanSpace ℝ (Fin 3)
 variable {V : Type v} {E : Type w} [IsEmpty E]
   (N : V → ConnectedClosedOrientedManifold.{u} 3)
   (endpoint : E → Bool → V)
@@ -18,7 +22,7 @@ variable {V : Type v} {E : Type w} [IsEmpty E]
 def puncturedFactorHomeomorphOfIsEmpty (v : V) :
     PuncturedFactor N endpoint chart v ≃ₜ (N v).Carrier := by
   let h (x : (N v).Carrier) : (⟨v, x⟩ : Σ v, (N v).Carrier) ∉
-      ⋃ p, flagMap N endpoint chart p '' ball (0 : E3) 1 := by
+      ⋃ p, flagMap N endpoint chart p '' ball (0 : PairedBallEmpty.E3) 1 := by
     intro hx
     obtain ⟨p, _⟩ := mem_iUnion.mp hx
     exact isEmptyElim p.1
@@ -36,8 +40,8 @@ def puncturedFactorHomeomorphOfIsEmpty (v : V) :
 
 def quotientHomeomorphOfIsEmpty
     (hdisj : Pairwise fun p q =>
-      Disjoint (flagMap N endpoint chart p '' closedBall (0 : E3) 2)
-        (flagMap N endpoint chart q '' closedBall (0 : E3) 2))
+      Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallEmpty.E3) 2)
+        (flagMap N endpoint chart q '' closedBall (0 : PairedBallEmpty.E3) 2))
     (attachment : E → BoundaryAttachment) :
     Quot (fun x y => ∃ e, seamRel N endpoint chart hdisj e (attachment e) x y) ≃ₜ
       (Σ v, (N v).Carrier) :=
@@ -46,8 +50,8 @@ def quotientHomeomorphOfIsEmpty
 
 @[simp] theorem quotientHomeomorphOfIsEmpty_mk
     (hdisj : Pairwise fun p q =>
-      Disjoint (flagMap N endpoint chart p '' closedBall (0 : E3) 2)
-        (flagMap N endpoint chart q '' closedBall (0 : E3) 2))
+      Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallEmpty.E3) 2)
+        (flagMap N endpoint chart q '' closedBall (0 : PairedBallEmpty.E3) 2))
     (attachment : E → BoundaryAttachment) (v : V) (x : PuncturedFactor N endpoint chart v) :
     quotientHomeomorphOfIsEmpty N endpoint chart hdisj attachment (Quot.mk _ ⟨v, x⟩) =
       ⟨v, x.val⟩ := rfl

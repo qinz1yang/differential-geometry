@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.CircleRemainderSaturation
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CircleRemainderSaturation
+
+@[expose] public section
 
 set_option autoImplicit false
 

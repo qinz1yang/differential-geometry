@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorSpanningDiskExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RestartBridge
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorSpanningDiskExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RestartBridge
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

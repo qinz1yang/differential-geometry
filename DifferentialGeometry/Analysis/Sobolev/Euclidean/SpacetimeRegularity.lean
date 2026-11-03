@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.FiniteOrder
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Mixed
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Spacetime
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.FiniteOrder
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Mixed
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Spacetime
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree
+
+@[expose] public section
 
 noncomputable section
 

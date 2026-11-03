@@ -1,10 +1,14 @@
-import Batteries.Tactic.Alias
-import Mathlib.Geometry.Manifold.IsManifold.Basic
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Separation.Connected
-import DifferentialGeometry.Topology.Homology.EulerCharacteristic
+module
+
+public import Batteries.Tactic.Alias
+public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Separation.Connected
+public import DifferentialGeometry.Topology.Homology.EulerCharacteristic
+
+@[expose] public section
 
 set_option autoImplicit false
 

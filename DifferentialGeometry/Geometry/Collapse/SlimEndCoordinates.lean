@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.SlimExitChoice
-import DifferentialGeometry.Geometry.Collapse.SlimEndFunctionFibre
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimDomainComponents74
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPiecesOfExits
+
+@[expose] public section
 
 set_option autoImplicit false
 

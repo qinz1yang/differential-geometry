@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskCircleComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellDiskPatchPush
-import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellInnermostTrace
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLDiskCircleComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellDiskPatchPush
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCellInnermostTrace
+
+@[expose] public section
 
 open Set
 

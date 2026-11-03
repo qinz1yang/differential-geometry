@@ -1,6 +1,10 @@
-import Mathlib.Algebra.CharP.Invertible
-import Mathlib.LinearAlgebra.QuadraticForm.Signature
-import Mathlib.Basic.Real.Basic
+module
+
+public import Mathlib.Algebra.CharP.Invertible
+public import Mathlib.LinearAlgebra.QuadraticForm.Signature
+public import Mathlib.Basic.Real.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

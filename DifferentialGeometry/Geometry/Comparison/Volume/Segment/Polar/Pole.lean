@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Intrinsic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Intrinsic
+
+@[expose] public section
 
 set_option autoImplicit false
 

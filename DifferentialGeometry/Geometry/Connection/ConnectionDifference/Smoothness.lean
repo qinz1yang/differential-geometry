@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Topology.VectorBundle.Hom
-import DifferentialGeometry.Geometry.Connection.Regularity
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Topology.VectorBundle.Hom
+public import DifferentialGeometry.Geometry.Connection.Regularity
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Order.Real
-import Mathlib.Topology.Algebra.Ring.Real
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Order.Real
+public import Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 noncomputable section
 

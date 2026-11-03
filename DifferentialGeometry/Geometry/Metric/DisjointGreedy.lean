@@ -1,6 +1,10 @@
-import Mathlib.Data.List.Pairwise
-import Mathlib.Data.Finset.Card
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
+module
+
+public import Mathlib.Data.List.Pairwise
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

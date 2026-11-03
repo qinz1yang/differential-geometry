@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Topology.Algebra.Monoid.Defs
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.UniformSpace.UniformConvergence
+module
+
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Topology.Algebra.Monoid.Defs
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+
+@[expose] public section
 
 set_option autoImplicit false
 

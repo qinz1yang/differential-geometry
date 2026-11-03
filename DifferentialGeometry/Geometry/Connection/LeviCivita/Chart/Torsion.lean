@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
-import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartLieBracket
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import DifferentialGeometry.Geometry.Connection.ChartFrame.ChartLieBracket
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Local
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

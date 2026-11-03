@@ -1,5 +1,9 @@
-import Mathlib.Topology.Compactness.Lindelof
-import Mathlib.MeasureTheory.Measure.Restrict
+module
+
+public import Mathlib.Topology.Compactness.Lindelof
+public import Mathlib.MeasureTheory.Measure.Restrict
+
+@[expose] public section
 
 set_option autoImplicit false
 

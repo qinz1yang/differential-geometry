@@ -1,4 +1,8 @@
-import Mathlib.Topology.Semicontinuity.Basic
+module
+
+public import Mathlib.Topology.Semicontinuity.Basic
+
+@[expose] public section
 
 open Filter
 open scoped Topology

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Real.Sqrt
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
+module
+
+public import Mathlib.Analysis.Real.Sqrt
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
+
+@[expose] public section
 
 noncomputable section
 

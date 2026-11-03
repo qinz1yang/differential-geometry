@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.ProductChartCollar
+module
+
+public import DifferentialGeometry.Topology.Manifold.ProductChartCollar
+import all DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
+
+@[expose] public section
 
 set_option autoImplicit false
 

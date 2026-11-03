@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Periodic.SmoothingFamilies
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Periodic.SmoothingFamilies
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+
+@[expose] public section
 
 noncomputable section
 

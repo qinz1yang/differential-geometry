@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryEdgeModelTags
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeeting
-import DifferentialGeometry.Geometry.Fibration.EdgeGraphModelApplications
-import DifferentialGeometry.Geometry.Fibration.ModelMarkerPlanes
-import DifferentialGeometry.Geometry.Fibration.BlockGraph
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryEdgeModelTags
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSupportRows
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortZeroMeeting
+public import DifferentialGeometry.Geometry.Fibration.ModelMarkerPlanes
+public import DifferentialGeometry.Geometry.Fibration.BlockGraph
+
+@[expose] public section
 
 set_option autoImplicit false
 

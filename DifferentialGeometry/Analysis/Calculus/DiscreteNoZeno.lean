@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.Calculus.FiniteTelescope
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Order.Interval.Finset.Defs
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
+module
+
+public import DifferentialGeometry.Analysis.Calculus.FiniteTelescope
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Order.Interval.Finset.Defs
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

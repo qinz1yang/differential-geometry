@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutChoice
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSmoothBases
-import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBasesEuclid
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutChoice
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSmoothBases
+public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBasesEuclid
+
+@[expose] public section
 
 set_option autoImplicit false
 

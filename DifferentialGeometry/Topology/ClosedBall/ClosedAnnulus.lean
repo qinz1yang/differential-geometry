@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Analysis.Normed.Module.RCLike.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Normed.Module.RCLike.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Filter Topology

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
+public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
+
+@[expose] public section
 
 set_option autoImplicit false
 

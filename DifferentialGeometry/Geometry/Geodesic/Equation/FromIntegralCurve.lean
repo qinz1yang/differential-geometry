@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates.VectorField
+module
+
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Coordinates.VectorField
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceIsometry
-import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.SurfaceIsometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

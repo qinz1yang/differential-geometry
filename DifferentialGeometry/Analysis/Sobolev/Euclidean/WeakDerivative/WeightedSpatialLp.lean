@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.SpatialLp
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.SpatialLp
+
+@[expose] public section
 
 noncomputable section
 

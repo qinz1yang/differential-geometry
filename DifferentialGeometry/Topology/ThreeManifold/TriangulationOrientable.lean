@@ -1,16 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedOrientedStage
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexParametrisation
-import DifferentialGeometry.Topology.ThreeManifold.OrientationParity
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Taming
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Topology.Manifold.Background
-import DifferentialGeometry.Topology.Manifold.ClosedOriented
-import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothTorusReconstruction
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Compression
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ClosedOrientedStage
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexParametrisation
+public import DifferentialGeometry.Topology.ThreeManifold.OrientationParity
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Taming
+
+@[expose] public section
 
 set_option autoImplicit false
 

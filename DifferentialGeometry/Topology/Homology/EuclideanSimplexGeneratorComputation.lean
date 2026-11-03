@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassMinimalHypotheses
-import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassMinimalHypotheses
+
+@[expose] public section
 
 noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicTopology ContinuousMap Metric Set Module

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepRecord
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepTranslate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordModelRestriction.Basic
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepRecord
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepTranslate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordModelRestriction.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

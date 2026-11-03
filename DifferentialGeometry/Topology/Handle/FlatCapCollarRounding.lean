@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Handle.HalfBallCylinderCollar
+module
+
+public import DifferentialGeometry.Topology.Handle.HalfBallCylinderCollar
+
+@[expose] public section
 
 open Set Metric
 open scoped ContDiff Manifold

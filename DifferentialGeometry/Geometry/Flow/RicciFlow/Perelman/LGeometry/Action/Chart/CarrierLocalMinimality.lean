@@ -1,8 +1,11 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Defs
-import DifferentialGeometry.Topology.Manifold.CurveChart.SegmentReplacement
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.CarrierDensity
-import DifferentialGeometry.Analysis.Calculus.Variation.Restriction
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Defs
+public import DifferentialGeometry.Topology.Manifold.CurveChart.SegmentReplacement
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.CarrierDensity
+public import DifferentialGeometry.Analysis.Calculus.Variation.Restriction
+
+@[expose] public section
 
 set_option autoImplicit false
 

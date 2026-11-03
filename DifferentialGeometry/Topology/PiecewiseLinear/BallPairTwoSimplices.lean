@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BallPair
-import DifferentialGeometry.Topology.PiecewiseLinear.SimplexPush
-import DifferentialGeometry.Analysis.Convex.SimplexCut
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallPair
+public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexPush
+public import DifferentialGeometry.Analysis.Convex.SimplexCut
+
+@[expose] public section
 
 open Set
 

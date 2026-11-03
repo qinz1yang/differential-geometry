@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Conformal
-import DifferentialGeometry.Geometry.Metric.Scaling.RiemannianBalls
+module
+
+public import DifferentialGeometry.Geometry.Metric.Conformal
+public import DifferentialGeometry.Geometry.Metric.Scaling.RiemannianBalls
+
+@[expose] public section
 
 namespace DifferentialGeometry.MetricGeometry
 open DifferentialGeometry

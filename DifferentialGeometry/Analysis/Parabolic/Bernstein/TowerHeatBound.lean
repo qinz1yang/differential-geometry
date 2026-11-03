@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Parabolic.Bernstein.Reaction
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Reaction
+
+@[expose] public section
 
 set_option autoImplicit false
 

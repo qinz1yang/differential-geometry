@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.Area.NormalSecondVariation
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle.DiskWeingartenNorm
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.NormalSecondVariation
+public import DifferentialGeometry.Geometry.Submanifold.NormalBundle.DiskWeingartenNorm
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

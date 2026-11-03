@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Analysis.SpecialFunctions.Exp
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.BoundedC0Semigroup
-import Mathlib.Analysis.InnerProductSpace.Adjoint
+module
+
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.BoundedC0Semigroup
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+
+@[expose] public section
 
 noncomputable section
 
@@ -186,17 +190,17 @@ private lemma norm_sq_heatTerm_sum_le (b : HilbertBasis ι ℝ X) {lam : ι → 
   refine le_trans h_dom ?_
   rw [← parseval_norm_sq b v]
 
-private lemma norm_heatTerm_sum_le (b : HilbertBasis ι ℝ X) {lam : ι → ℝ}
+lemma norm_heatTerm_sum_le (b : HilbertBasis ι ℝ X) {lam : ι → ℝ}
     (hlam : ∀ i, 0 ≤ lam i) {t : ℝ} (ht : 0 ≤ t) (v : X) :
     ‖∑' i : ι, heatCoeff lam t i • ⟪b i, v⟫_ℝ • b i‖ ≤ ‖v‖ := by
   have h_sq := norm_sq_heatTerm_sum_le b hlam ht v
   exact (abs_le_of_sq_le_sq' h_sq (norm_nonneg v)).2
 
-private def abstractSpectralSemigroupFun (b : HilbertBasis ι ℝ X)
+def abstractSpectralSemigroupFun (b : HilbertBasis ι ℝ X)
     (lam : ι → ℝ) (t : ℝ) (v : X) : X :=
   ∑' i : ι, heatCoeff lam t i • ⟪b i, v⟫_ℝ • b i
 
-private lemma abstractSpectralSemigroupFun_add (b : HilbertBasis ι ℝ X)
+lemma abstractSpectralSemigroupFun_add (b : HilbertBasis ι ℝ X)
     {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i) {t : ℝ} (ht : 0 ≤ t)
     (v₁ v₂ : X) :
     abstractSpectralSemigroupFun b lam t (v₁ + v₂) =
@@ -210,7 +214,7 @@ private lemma abstractSpectralSemigroupFun_add (b : HilbertBasis ι ℝ X)
   rw [h_sum_eq, Summable.tsum_add
     (summable_heatTerm b hlam ht v₁) (summable_heatTerm b hlam ht v₂)]
 
-private lemma abstractSpectralSemigroupFun_smul (b : HilbertBasis ι ℝ X)
+lemma abstractSpectralSemigroupFun_smul (b : HilbertBasis ι ℝ X)
     {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i) {t : ℝ} (ht : 0 ≤ t)
     (c : ℝ) (v : X) :
     abstractSpectralSemigroupFun b lam t (c • v) =

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.AnalyticData
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.CompactSmoothing
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.AnalyticData
+public import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Boundary.CompactSmoothing
+
+@[expose] public section
 
 set_option autoImplicit false
 

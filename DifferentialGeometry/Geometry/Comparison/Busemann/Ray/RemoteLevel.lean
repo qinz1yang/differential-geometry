@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
-import DifferentialGeometry.Geometry.Curvature.Nonnegative
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
+public import DifferentialGeometry.Geometry.Curvature.Nonnegative
+
+@[expose] public section
 
 set_option autoImplicit false
 

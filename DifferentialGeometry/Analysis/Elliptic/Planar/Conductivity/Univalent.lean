@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LevelSet
-import DifferentialGeometry.Topology.LevelSet.Disk.CoordinateRange
-import DifferentialGeometry.Topology.LevelSet.Disk.Regular
-import DifferentialGeometry.Topology.LocalHomeomorph.Real
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LevelSet
+public import DifferentialGeometry.Topology.LevelSet.Disk.CoordinateRange
+public import DifferentialGeometry.Topology.LevelSet.Disk.Regular
+public import DifferentialGeometry.Topology.LocalHomeomorph.Real
+
+@[expose] public section
 
 section
 

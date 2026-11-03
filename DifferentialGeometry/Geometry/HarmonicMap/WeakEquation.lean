@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.WeakTests
-import DifferentialGeometry.Geometry.HarmonicMap.ChartMetric
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.WeakTests
+public import DifferentialGeometry.Geometry.HarmonicMap.ChartMetric
+
+@[expose] public section
 
 noncomputable section
 

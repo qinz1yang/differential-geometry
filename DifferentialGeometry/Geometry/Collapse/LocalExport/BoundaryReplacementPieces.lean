@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementInterface
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementOriginal
-import DifferentialGeometry.Geometry.Collapse.EdgeChart
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementInterface
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementOriginal
+
+@[expose] public section
 
 set_option autoImplicit false
 

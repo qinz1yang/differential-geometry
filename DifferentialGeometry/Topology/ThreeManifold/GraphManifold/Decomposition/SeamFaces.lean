@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBoundary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesDisjoint
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesSeams
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBoundary
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesDisjoint
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesSeams
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesParams
+
+@[expose] public section
 
 set_option autoImplicit false
 

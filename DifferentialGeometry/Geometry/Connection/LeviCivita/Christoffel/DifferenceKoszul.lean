@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+module
+
+public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.Basic
+
+@[expose] public section
 
 noncomputable section
 

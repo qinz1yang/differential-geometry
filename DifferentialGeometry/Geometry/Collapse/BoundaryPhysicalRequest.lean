@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRequestParameters
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRequestParameters
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import Mathlib.Analysis.Matrix.Normed
-import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivative
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Matrix.Normed
+public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivative
+
+@[expose] public section
 
 noncomputable section
 

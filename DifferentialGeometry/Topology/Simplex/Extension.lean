@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Simplex.HomotopyExtension
+module
+
+public import DifferentialGeometry.Topology.Simplex.HomotopyExtension
+
+@[expose] public section
 
 noncomputable section
 

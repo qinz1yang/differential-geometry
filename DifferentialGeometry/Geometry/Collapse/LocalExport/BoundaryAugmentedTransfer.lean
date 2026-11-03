@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelTable
-import DifferentialGeometry.Geometry.Fibration.StagePlaneData
-import DifferentialGeometry.Analysis.Calculus.FDeriv.Fixed
-import DifferentialGeometry.Analysis.Calculus.FDeriv.LeftInverse
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelTable
+public import DifferentialGeometry.Geometry.Fibration.StagePlaneData
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Fixed
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.LeftInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeThreeCone
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminal
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandConditional
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeThreeCone
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminal
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSummandConditional
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.ModelSideExtension
-import DifferentialGeometry.Geometry.Comparison.SegmentGermAngle
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ModelSideExtension
+public import DifferentialGeometry.Geometry.Comparison.SegmentGermAngle
+
+@[expose] public section
 
 set_option autoImplicit false
 

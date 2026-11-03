@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Cellular.CellularCollapse
+module
+
+public import DifferentialGeometry.Topology.Cellular.CellularCollapse
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

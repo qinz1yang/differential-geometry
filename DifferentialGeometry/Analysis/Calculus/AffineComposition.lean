@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Tactic.Linter.Style
-import DifferentialGeometry.Analysis.Calculus.SecondDerivativeComposition
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Tactic.Linter.Style
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivativeComposition
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
-import DifferentialGeometry.Geometry.Curvature.Bounds.SectionalNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

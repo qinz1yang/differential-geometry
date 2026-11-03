@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.HeightTriangleStability
-import DifferentialGeometry.Topology.PiecewiseLinear.PointedPseudoIsotopy
-import DifferentialGeometry.Topology.PiecewiseLinear.StandardTriangleCoordinates
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightTriangleStability
+public import DifferentialGeometry.Topology.PiecewiseLinear.PointedPseudoIsotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.StandardTriangleCoordinates
+
+@[expose] public section
 
 open Set Topology
 

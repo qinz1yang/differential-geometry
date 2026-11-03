@@ -1,5 +1,28 @@
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+import all Mathlib.Geometry.Manifold.VectorBundle.Hom
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Eq
+import all Mathlib.Topology.Algebra.Group.Defs
+import all Mathlib.Topology.Algebra.Monoid.Defs
+import all Mathlib.Topology.Algebra.MulAction
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -28,7 +51,7 @@ variable {V₂ : M → Type*} [TopologicalSpace (TotalSpace F₂ V₂)]
   [∀ x, ContinuousSMul 𝕜 (V₂ x)] [∀ x, T2Space (V₂ x)]
   [FiberBundle F₂ V₂] [VectorBundle 𝕜 F₂ V₂]
 
-private def mapSection (φ : ∀ x, V₁ x ≃ₗ[𝕜] V₂ x)
+def mapSection (φ : ∀ x, V₁ x ≃ₗ[𝕜] V₂ x)
     (σ : ∀ x, V₁ x) : ∀ x, V₂ x :=
   fun x => φ x (σ x)
 

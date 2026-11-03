@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistence
-import DifferentialGeometry.Analysis.Calculus.Derivative.IntervalInteriorDeriv
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistence
+public import DifferentialGeometry.Analysis.Calculus.Derivative.IntervalInteriorDeriv
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Filter

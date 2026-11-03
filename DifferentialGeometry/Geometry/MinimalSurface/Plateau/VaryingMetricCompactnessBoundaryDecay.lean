@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessBoundaryCap
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessDyadicDecay
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessRotationInvariance
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessBoundaryCap
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessDyadicDecay
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessRotationInvariance
+
+@[expose] public section
 
 set_option autoImplicit false
 

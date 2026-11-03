@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.GraphOrientation
+module
+
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.GraphOrientation
+
+@[expose] public section
 
 open Set
 

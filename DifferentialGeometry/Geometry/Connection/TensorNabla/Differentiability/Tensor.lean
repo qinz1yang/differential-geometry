@@ -1,11 +1,15 @@
-import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-import Mathlib.Geometry.Manifold.MFDeriv.Basic
-import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
-import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -291,7 +295,7 @@ lemma tensor02Scalar_tensorialAt_Z
     rw [h_ZZ', ContinuousLinearMap.map_add]
     abel
 
-private noncomputable def tensor02BilinAt
+noncomputable def tensor02BilinAt
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     {T : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ} {x : M}
     (hT : MDiffAtTensor02 T x) (v : TangentSpace I x) :
@@ -320,7 +324,7 @@ private lemma tensor02BilinAt_apply_extend
   unfold tensor02BilinAt
   exact TensorialAt.mkHom₂_apply _ _ hY hZ
 
-private noncomputable def tensor02XSlot
+noncomputable def tensor02XSlot
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     {T : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ} {x : M}
     (hT : MDiffAtTensor02 T x) :

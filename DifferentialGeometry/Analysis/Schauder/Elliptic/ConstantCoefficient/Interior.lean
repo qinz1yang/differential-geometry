@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Existence
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Laplacian
-import DifferentialGeometry.Analysis.Schauder.Elliptic.ConstantCoefficient.Estimate
+module
+
+public import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Existence
+public import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Laplacian
+public import DifferentialGeometry.Analysis.Schauder.Elliptic.ConstantCoefficient.Estimate
+
+@[expose] public section
 
 noncomputable section
 

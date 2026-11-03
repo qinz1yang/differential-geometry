@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Topology.Connected.Clopen
+
+@[expose] public section
 
 set_option autoImplicit false
 

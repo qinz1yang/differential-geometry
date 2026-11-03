@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
+module
+
+public import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Equation
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Operator.Equation
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Inclusion
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

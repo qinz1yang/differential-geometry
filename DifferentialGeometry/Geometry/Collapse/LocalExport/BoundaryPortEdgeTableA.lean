@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeClauses
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTransport
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeClauses
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

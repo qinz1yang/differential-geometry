@@ -1,8 +1,13 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.DiskFilling
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.CircleAnchor
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.HomogeneousChart
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
-import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.DiskFilling
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.HomogeneousChart
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Energy.Lipschitz
+public import DifferentialGeometry.Topology.MetricSpace.LipschitzExtension
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.Topology.Separation.CompletelyRegular
+
+@[expose] public section
 
 section
 

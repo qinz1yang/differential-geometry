@@ -1,6 +1,21 @@
-import DifferentialGeometry.Geometry.Thurston.ZeroCutHyperbolic
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.FactorInheritance
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Interfaces
+module
+
+public import DifferentialGeometry.Geometry.Thurston.ZeroCutHyperbolic
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.LinearAlgebra.Ray
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -13,7 +28,7 @@ namespace DifferentialGeometry.Topology.TorusDecomposition
 
 universe u
 
-private def opensDiffeomorphOfForall {E H X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+def opensDiffeomorphOfForall {E H X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace X] [ChartedSpace H X]
     [IsManifold I ∞ X] (U : TopologicalSpace.Opens X) (h : ∀ x : X, x ∈ U) :
     U ≃ₘ⟮I, I⟯ X where

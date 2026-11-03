@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Descent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductLine
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Descent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.ProductLine
+
+@[expose] public section
 
 set_option autoImplicit false
 

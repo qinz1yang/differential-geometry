@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedFactorBallChart
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedFactorBallChart
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +14,7 @@ namespace DifferentialGeometry.Topology.ConnectedSumQuotient
 
 universe u v
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev FactorBallImage.E3 := EuclideanSpace ℝ (Fin 3)
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3}
   {N : ConnectedClosedOrientedManifold.{v} 3}
@@ -21,10 +25,10 @@ private theorem image_chart_subset_transport_left
     (e : OrientedBallChart M.toClosedOrientedManifold)
     (e' : OrientedBallChart
       (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.toClosedOrientedManifold)
-    (he : ∀ x ∈ closedBall (0 : E3) 2,
-      ∃ hx : e.chart x ∉ c.chart '' ball (0 : E3) 1,
+    (he : ∀ x ∈ closedBall (0 : FactorBallImage.E3) 2,
+      ∃ hx : e.chart x ∉ c.chart '' ball (0 : FactorBallImage.E3) 1,
         e'.chart x = inl c.toBallChart d.toBallChart a.1.toHomeomorph ⟨e.chart x, hx⟩)
-    (S : Set E3) (hS : S ⊆ closedBall (0 : E3) 2) :
+    (S : Set FactorBallImage.E3) (hS : S ⊆ closedBall (0 : FactorBallImage.E3) 2) :
     (inl c.toBallChart d.toBallChart a.1.toHomeomorph) ⁻¹' (e'.chart '' S) =
       {x : c.Punctured | x.val ∈ e.chart '' S} := by
   ext x
@@ -43,10 +47,10 @@ private theorem image_chart_subset_transport_right
     (e : OrientedBallChart N.toClosedOrientedManifold)
     (e' : OrientedBallChart
       (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.toClosedOrientedManifold)
-    (he : ∀ x ∈ closedBall (0 : E3) 2,
-      ∃ hx : e.chart x ∉ d.chart '' ball (0 : E3) 1,
+    (he : ∀ x ∈ closedBall (0 : FactorBallImage.E3) 2,
+      ∃ hx : e.chart x ∉ d.chart '' ball (0 : FactorBallImage.E3) 1,
         e'.chart x = inr c.toBallChart d.toBallChart a.1.toHomeomorph ⟨e.chart x, hx⟩)
-    (S : Set E3) (hS : S ⊆ closedBall (0 : E3) 2) :
+    (S : Set FactorBallImage.E3) (hS : S ⊆ closedBall (0 : FactorBallImage.E3) 2) :
     (inr c.toBallChart d.toBallChart a.1.toHomeomorph) ⁻¹' (e'.chart '' S) =
       {x : d.Punctured | x.val ∈ e.chart '' S} := by
   ext x
@@ -65,12 +69,12 @@ private theorem inr_preimage_left_chart_subset_empty
     (e : OrientedBallChart M.toClosedOrientedManifold)
     (e' : OrientedBallChart
       (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.toClosedOrientedManifold)
-    (hdisj : ∀ x ∈ closedBall (0 : E3) 2,
-      e.chart x ∉ c.chart '' closedBall (0 : E3) 1)
-    (he : ∀ x ∈ closedBall (0 : E3) 2,
-      ∃ hx : e.chart x ∉ c.chart '' ball (0 : E3) 1,
+    (hdisj : ∀ x ∈ closedBall (0 : FactorBallImage.E3) 2,
+      e.chart x ∉ c.chart '' closedBall (0 : FactorBallImage.E3) 1)
+    (he : ∀ x ∈ closedBall (0 : FactorBallImage.E3) 2,
+      ∃ hx : e.chart x ∉ c.chart '' ball (0 : FactorBallImage.E3) 1,
         e'.chart x = inl c.toBallChart d.toBallChart a.1.toHomeomorph ⟨e.chart x, hx⟩)
-    (S : Set E3) (hS : S ⊆ closedBall (0 : E3) 2) :
+    (S : Set FactorBallImage.E3) (hS : S ⊆ closedBall (0 : FactorBallImage.E3) 2) :
     (inr c.toBallChart d.toBallChart a.1.toHomeomorph) ⁻¹' (e'.chart '' S) = ∅ := by
   apply eq_empty_iff_forall_notMem.mpr
   intro y
@@ -86,12 +90,12 @@ private theorem inl_preimage_right_chart_subset_empty
     (e : OrientedBallChart N.toClosedOrientedManifold)
     (e' : OrientedBallChart
       (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.toClosedOrientedManifold)
-    (hdisj : ∀ x ∈ closedBall (0 : E3) 2,
-      e.chart x ∉ d.chart '' closedBall (0 : E3) 1)
-    (he : ∀ x ∈ closedBall (0 : E3) 2,
-      ∃ hx : e.chart x ∉ d.chart '' ball (0 : E3) 1,
+    (hdisj : ∀ x ∈ closedBall (0 : FactorBallImage.E3) 2,
+      e.chart x ∉ d.chart '' closedBall (0 : FactorBallImage.E3) 1)
+    (he : ∀ x ∈ closedBall (0 : FactorBallImage.E3) 2,
+      ∃ hx : e.chart x ∉ d.chart '' ball (0 : FactorBallImage.E3) 1,
         e'.chart x = inr c.toBallChart d.toBallChart a.1.toHomeomorph ⟨e.chart x, hx⟩)
-    (S : Set E3) (hS : S ⊆ closedBall (0 : E3) 2) :
+    (S : Set FactorBallImage.E3) (hS : S ⊆ closedBall (0 : FactorBallImage.E3) 2) :
     (inl c.toBallChart d.toBallChart a.1.toHomeomorph) ⁻¹' (e'.chart '' S) = ∅ := by
   apply eq_empty_iff_forall_notMem.mpr
   intro y
@@ -107,12 +111,12 @@ theorem preimage_inl_chart_image_ball
     (e : OrientedBallChart M.toClosedOrientedManifold)
     (e' : OrientedBallChart
       (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.toClosedOrientedManifold)
-    (he : ∀ x ∈ closedBall (0 : E3) 2,
-      ∃ hx : e.chart x ∉ c.chart '' ball (0 : E3) 1,
+    (he : ∀ x ∈ closedBall (0 : FactorBallImage.E3) 2,
+      ∃ hx : e.chart x ∉ c.chart '' ball (0 : FactorBallImage.E3) 1,
         e'.chart x = inl c.toBallChart d.toBallChart a.1.toHomeomorph ⟨e.chart x, hx⟩) :
     (inl c.toBallChart d.toBallChart a.1.toHomeomorph) ⁻¹'
-        (e'.chart '' ball (0 : E3) 1) =
-      {x : c.Punctured | x.val ∈ e.chart '' ball (0 : E3) 1} :=
+        (e'.chart '' ball (0 : FactorBallImage.E3) 1) =
+      {x : c.Punctured | x.val ∈ e.chart '' ball (0 : FactorBallImage.E3) 1} :=
   image_chart_subset_transport_left c d a e e' he _
     (ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num)))
 
@@ -120,49 +124,49 @@ theorem preimage_inr_chart_image_ball_of_eq_inl
     (e : OrientedBallChart M.toClosedOrientedManifold)
     (e' : OrientedBallChart
       (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.toClosedOrientedManifold)
-    (hdisj : ∀ x ∈ closedBall (0 : E3) 2,
-      e.chart x ∉ c.chart '' closedBall (0 : E3) 1)
-    (he : ∀ x ∈ closedBall (0 : E3) 2,
-      ∃ hx : e.chart x ∉ c.chart '' ball (0 : E3) 1,
+    (hdisj : ∀ x ∈ closedBall (0 : FactorBallImage.E3) 2,
+      e.chart x ∉ c.chart '' closedBall (0 : FactorBallImage.E3) 1)
+    (he : ∀ x ∈ closedBall (0 : FactorBallImage.E3) 2,
+      ∃ hx : e.chart x ∉ c.chart '' ball (0 : FactorBallImage.E3) 1,
         e'.chart x = inl c.toBallChart d.toBallChart a.1.toHomeomorph ⟨e.chart x, hx⟩) :
     (inr c.toBallChart d.toBallChart a.1.toHomeomorph) ⁻¹'
-        (e'.chart '' ball (0 : E3) 1) = ∅ :=
+        (e'.chart '' ball (0 : FactorBallImage.E3) 1) = ∅ :=
   inr_preimage_left_chart_subset_empty c d a e e' hdisj he _
     (ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num)))
 
 theorem exists_orientedBallChart_inl_preimage
     (e : OrientedBallChart M.toClosedOrientedManifold)
-    (hdisj : ∀ x ∈ closedBall (0 : E3) 2,
-      e.chart x ∉ c.chart '' closedBall (0 : E3) 1) :
+    (hdisj : ∀ x ∈ closedBall (0 : FactorBallImage.E3) 2,
+      e.chart x ∉ c.chart '' closedBall (0 : FactorBallImage.E3) 1) :
     ∃ e' : OrientedBallChart
         (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.toClosedOrientedManifold,
-      (∀ x ∈ closedBall (0 : E3) 2,
-        ∃ hx : e.chart x ∉ c.chart '' ball (0 : E3) 1,
+      (∀ x ∈ closedBall (0 : FactorBallImage.E3) 2,
+        ∃ hx : e.chart x ∉ c.chart '' ball (0 : FactorBallImage.E3) 1,
           e'.chart x = inl c.toBallChart d.toBallChart a.1.toHomeomorph ⟨e.chart x, hx⟩) ∧
       (inl c.toBallChart d.toBallChart a.1.toHomeomorph) ⁻¹'
-          (e'.chart '' ball (0 : E3) 1) =
-        {x : c.Punctured | x.val ∈ e.chart '' ball (0 : E3) 1} ∧
+          (e'.chart '' ball (0 : FactorBallImage.E3) 1) =
+        {x : c.Punctured | x.val ∈ e.chart '' ball (0 : FactorBallImage.E3) 1} ∧
       (inr c.toBallChart d.toBallChart a.1.toHomeomorph) ⁻¹'
-          (e'.chart '' ball (0 : E3) 1) = ∅ := by
+          (e'.chart '' ball (0 : FactorBallImage.E3) 1) = ∅ := by
   obtain ⟨e', he'⟩ := exists_orientedBallChart_inl c d a e hdisj
   exact ⟨e', he', preimage_inl_chart_image_ball c d a e e' he',
     preimage_inr_chart_image_ball_of_eq_inl c d a e e' hdisj he'⟩
 
 theorem exists_orientedBallChart_family_inl_preimage {ι : Type*}
     (e : ι → OrientedBallChart M.toClosedOrientedManifold)
-    (hdisj : ∀ i x, x ∈ closedBall (0 : E3) 2 →
-      (e i).chart x ∉ c.chart '' closedBall (0 : E3) 1) :
+    (hdisj : ∀ i x, x ∈ closedBall (0 : FactorBallImage.E3) 2 →
+      (e i).chart x ∉ c.chart '' closedBall (0 : FactorBallImage.E3) 1) :
     ∃ e' : ι → OrientedBallChart
         (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.toClosedOrientedManifold,
-      (∀ i x, x ∈ closedBall (0 : E3) 2 →
-        ∃ hx : (e i).chart x ∉ c.chart '' ball (0 : E3) 1,
+      (∀ i x, x ∈ closedBall (0 : FactorBallImage.E3) 2 →
+        ∃ hx : (e i).chart x ∉ c.chart '' ball (0 : FactorBallImage.E3) 1,
           (e' i).chart x = inl c.toBallChart d.toBallChart a.1.toHomeomorph
             ⟨(e i).chart x, hx⟩) ∧
       (inl c.toBallChart d.toBallChart a.1.toHomeomorph) ⁻¹'
-          (⋃ i, (e' i).chart '' ball (0 : E3) 1) =
-        {x : c.Punctured | x.val ∈ ⋃ i, (e i).chart '' ball (0 : E3) 1} ∧
+          (⋃ i, (e' i).chart '' ball (0 : FactorBallImage.E3) 1) =
+        {x : c.Punctured | x.val ∈ ⋃ i, (e i).chart '' ball (0 : FactorBallImage.E3) 1} ∧
       (inr c.toBallChart d.toBallChart a.1.toHomeomorph) ⁻¹'
-          (⋃ i, (e' i).chart '' ball (0 : E3) 1) = ∅ := by
+          (⋃ i, (e' i).chart '' ball (0 : FactorBallImage.E3) 1) = ∅ := by
   choose e' he' hleft hright using
     fun i => exists_orientedBallChart_inl_preimage c d a (e i) (hdisj i)
   refine ⟨e', he', ?_, ?_⟩
@@ -175,31 +179,31 @@ theorem exists_orientedBallChart_family_inl_preimage {ι : Type*}
 theorem exists_orientedBallChart_sum_family_preimage {ι κ : Type*}
     (e : ι → OrientedBallChart M.toClosedOrientedManifold)
     (f : κ → OrientedBallChart N.toClosedOrientedManifold)
-    (hec : ∀ i x, x ∈ closedBall (0 : E3) 2 →
-      (e i).chart x ∉ c.chart '' closedBall (0 : E3) 1)
-    (hfd : ∀ i x, x ∈ closedBall (0 : E3) 2 →
-      (f i).chart x ∉ d.chart '' closedBall (0 : E3) 1)
-    (he : Pairwise fun i j => Disjoint ((e i).chart '' closedBall (0 : E3) 2)
-      ((e j).chart '' closedBall (0 : E3) 2))
-    (hf : Pairwise fun i j => Disjoint ((f i).chart '' closedBall (0 : E3) 2)
-      ((f j).chart '' closedBall (0 : E3) 2)) :
+    (hec : ∀ i x, x ∈ closedBall (0 : FactorBallImage.E3) 2 →
+      (e i).chart x ∉ c.chart '' closedBall (0 : FactorBallImage.E3) 1)
+    (hfd : ∀ i x, x ∈ closedBall (0 : FactorBallImage.E3) 2 →
+      (f i).chart x ∉ d.chart '' closedBall (0 : FactorBallImage.E3) 1)
+    (he : Pairwise fun i j => Disjoint ((e i).chart '' closedBall (0 : FactorBallImage.E3) 2)
+      ((e j).chart '' closedBall (0 : FactorBallImage.E3) 2))
+    (hf : Pairwise fun i j => Disjoint ((f i).chart '' closedBall (0 : FactorBallImage.E3) 2)
+      ((f j).chart '' closedBall (0 : FactorBallImage.E3) 2)) :
     ∃ b : ι ⊕ κ → OrientedBallChart
         (smoothConnectedSum M N c d a).toConnectedClosedOrientedManifold.toClosedOrientedManifold,
-      (∀ i x, x ∈ closedBall (0 : E3) 2 →
-        ∃ hx : (e i).chart x ∉ c.chart '' ball (0 : E3) 1,
+      (∀ i x, x ∈ closedBall (0 : FactorBallImage.E3) 2 →
+        ∃ hx : (e i).chart x ∉ c.chart '' ball (0 : FactorBallImage.E3) 1,
           (b (Sum.inl i)).chart x = inl c.toBallChart d.toBallChart a.1.toHomeomorph
             ⟨(e i).chart x, hx⟩) ∧
-      (∀ i x, x ∈ closedBall (0 : E3) 2 →
-        ∃ hx : (f i).chart x ∉ d.chart '' ball (0 : E3) 1,
+      (∀ i x, x ∈ closedBall (0 : FactorBallImage.E3) 2 →
+        ∃ hx : (f i).chart x ∉ d.chart '' ball (0 : FactorBallImage.E3) 1,
           (b (Sum.inr i)).chart x = inr c.toBallChart d.toBallChart a.1.toHomeomorph
             ⟨(f i).chart x, hx⟩) ∧
-      (Pairwise fun i j => Disjoint ((b i).chart '' closedBall (0 : E3) 2)
-        ((b j).chart '' closedBall (0 : E3) 2)) ∧
-      (∀ (S : Set E3), S ⊆ closedBall (0 : E3) 2 →
+      (Pairwise fun i j => Disjoint ((b i).chart '' closedBall (0 : FactorBallImage.E3) 2)
+        ((b j).chart '' closedBall (0 : FactorBallImage.E3) 2)) ∧
+      (∀ (S : Set FactorBallImage.E3), S ⊆ closedBall (0 : FactorBallImage.E3) 2 →
         (inl c.toBallChart d.toBallChart a.1.toHomeomorph) ⁻¹'
             (⋃ i, (b i).chart '' S) =
           {x : c.Punctured | x.val ∈ ⋃ i, (e i).chart '' S}) ∧
-      (∀ (S : Set E3), S ⊆ closedBall (0 : E3) 2 →
+      (∀ (S : Set FactorBallImage.E3), S ⊆ closedBall (0 : FactorBallImage.E3) 2 →
         (inr c.toBallChart d.toBallChart a.1.toHomeomorph) ⁻¹'
             (⋃ i, (b i).chart '' S) =
           {x : d.Punctured | x.val ∈ ⋃ i, (f i).chart '' S}) := by
@@ -207,13 +211,13 @@ theorem exists_orientedBallChart_sum_family_preimage {ι κ : Type*}
   choose e' he' using fun i => exists_orientedBallChart_inl c d a (e i) (hec i)
   choose f' hf' using fun i => exists_orientedBallChart_inr c d a (f i) (hfd i)
   let b := Sum.elim e' f'
-  have hLL (S : Set E3) (hS : S ⊆ closedBall (0 : E3) 2) (i : ι) :=
+  have hLL (S : Set FactorBallImage.E3) (hS : S ⊆ closedBall (0 : FactorBallImage.E3) 2) (i : ι) :=
     image_chart_subset_transport_left c d a (e i) (e' i) (he' i) S hS
-  have hRR (S : Set E3) (hS : S ⊆ closedBall (0 : E3) 2) (i : κ) :=
+  have hRR (S : Set FactorBallImage.E3) (hS : S ⊆ closedBall (0 : FactorBallImage.E3) 2) (i : κ) :=
     image_chart_subset_transport_right c d a (f i) (f' i) (hf' i) S hS
-  have hRL (S : Set E3) (hS : S ⊆ closedBall (0 : E3) 2) (i : ι) :=
+  have hRL (S : Set FactorBallImage.E3) (hS : S ⊆ closedBall (0 : FactorBallImage.E3) 2) (i : ι) :=
     inr_preimage_left_chart_subset_empty c d a (e i) (e' i) (hec i) (he' i) S hS
-  have hLR (S : Set E3) (hS : S ⊆ closedBall (0 : E3) 2) (i : κ) :=
+  have hLR (S : Set FactorBallImage.E3) (hS : S ⊆ closedBall (0 : FactorBallImage.E3) 2) (i : κ) :=
     inl_preimage_right_chart_subset_empty c d a (f i) (f' i) (hfd i) (hf' i) S hS
   refine ⟨b, he', hf', ?_, ?_, ?_⟩
   · intro i j hij
@@ -223,26 +227,26 @@ theorem exists_orientedBallChart_sum_family_preimage {ι κ : Type*}
     · obtain ⟨x, hx, rfl⟩ := hz
       obtain ⟨hx', hxeq⟩ := he' i x hx
       have hzj : inl c.toBallChart d.toBallChart a.1.toHomeomorph ⟨(e i).chart x, hx'⟩ ∈
-          (e' j).chart '' closedBall (0 : E3) 2 := by rwa [← hxeq]
+          (e' j).chart '' closedBall (0 : FactorBallImage.E3) 2 := by rwa [← hxeq]
       have hmem := Set.ext_iff.mp (hLL _ subset_rfl j) ⟨(e i).chart x, hx'⟩
       exact Set.disjoint_left.mp (he (fun h => hij (congrArg Sum.inl h)))
         ⟨x, hx, rfl⟩ (hmem.mp hzj)
     · obtain ⟨x, hx, rfl⟩ := hz
       obtain ⟨hx', hxeq⟩ := he' i x hx
       have hzj : inl c.toBallChart d.toBallChart a.1.toHomeomorph ⟨(e i).chart x, hx'⟩ ∈
-          (f' j).chart '' closedBall (0 : E3) 2 := by rwa [← hxeq]
+          (f' j).chart '' closedBall (0 : FactorBallImage.E3) 2 := by rwa [← hxeq]
       have hmem := Set.ext_iff.mp (hLR _ subset_rfl j) ⟨(e i).chart x, hx'⟩
       exact hmem.mp hzj
     · obtain ⟨x, hx, rfl⟩ := hz
       obtain ⟨hx', hxeq⟩ := hf' i x hx
       have hzj : inr c.toBallChart d.toBallChart a.1.toHomeomorph ⟨(f i).chart x, hx'⟩ ∈
-          (e' j).chart '' closedBall (0 : E3) 2 := by rwa [← hxeq]
+          (e' j).chart '' closedBall (0 : FactorBallImage.E3) 2 := by rwa [← hxeq]
       have hmem := Set.ext_iff.mp (hRL _ subset_rfl j) ⟨(f i).chart x, hx'⟩
       exact hmem.mp hzj
     · obtain ⟨x, hx, rfl⟩ := hz
       obtain ⟨hx', hxeq⟩ := hf' i x hx
       have hzj : inr c.toBallChart d.toBallChart a.1.toHomeomorph ⟨(f i).chart x, hx'⟩ ∈
-          (f' j).chart '' closedBall (0 : E3) 2 := by rwa [← hxeq]
+          (f' j).chart '' closedBall (0 : FactorBallImage.E3) 2 := by rwa [← hxeq]
       have hmem := Set.ext_iff.mp (hRR _ subset_rfl j) ⟨(f i).chart x, hx'⟩
       exact Set.disjoint_left.mp (hf (fun h => hij (congrArg Sum.inr h)))
         ⟨x, hx, rfl⟩ (hmem.mp hzj)

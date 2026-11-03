@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Riemann.FiniteMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 

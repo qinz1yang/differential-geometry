@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.CommonOpposite
-import DifferentialGeometry.Topology.MetricSpace.SegmentExteriorDistance
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CommonOpposite
+public import DifferentialGeometry.Topology.MetricSpace.SegmentExteriorDistance
+
+@[expose] public section
 
 set_option autoImplicit false
 

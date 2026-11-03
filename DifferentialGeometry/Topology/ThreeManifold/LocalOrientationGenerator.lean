@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Homology.EuclideanSimplexGenerator
-import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
-import DifferentialGeometry.Topology.Homology.EuclideanLocalTop
+module
+
+public import DifferentialGeometry.Topology.Homology.EuclideanSimplexGenerator
+public import DifferentialGeometry.Topology.Homology.EuclideanLocalTop
+
+@[expose] public section
 
 noncomputable section
 

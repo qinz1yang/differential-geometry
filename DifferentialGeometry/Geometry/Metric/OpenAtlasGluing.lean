@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.FiniteChartGluing
-import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
+module
+
+public import DifferentialGeometry.Geometry.Metric.FiniteChartGluing
+public import DifferentialGeometry.Topology.Manifold.OpenCoverAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedBaseAtlas
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedBaseBundle
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedBaseAtlas
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedBaseBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 

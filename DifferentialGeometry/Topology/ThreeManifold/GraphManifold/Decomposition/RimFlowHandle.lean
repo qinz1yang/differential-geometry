@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.Ehresmann.SideBoundaryIntervalPreserving
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryIntervalPreserving
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateParts
+public import DifferentialGeometry.Topology.Manifold.OpenTarget
+
+@[expose] public section
 
 set_option autoImplicit false
 

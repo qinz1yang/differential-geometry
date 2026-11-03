@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import DifferentialGeometry.Topology.Embedding.Sphere
-import DifferentialGeometry.Topology.Handle.Manifold
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Embedding.Sphere
+public import DifferentialGeometry.Topology.Handle.Manifold
+
+@[expose] public section
 
 open scoped Manifold ContDiff Topology
 
@@ -13,12 +17,12 @@ variable (k : ℕ) [NeZero k]
 
 attribute [local instance] cellBoundaryChartedSpace cellBoundaryIsManifold
 
-private theorem cellBoundarySphereHomeomorph_contMDiff :
+theorem cellBoundarySphereHomeomorph_contMDiff :
     ContMDiff (𝓡 (k - 1)) (𝓡 (k - 1)) ∞ (cellBoundarySphereHomeomorph k) := by
   exact (cellBoundaryInclusion_contMDiff k).codRestrict_sphere
     (fun x => (cellBoundarySphereHomeomorph k x).property)
 
-private theorem cellBoundarySphereHomeomorph_symm_contMDiff :
+theorem cellBoundarySphereHomeomorph_symm_contMDiff :
     ContMDiff (𝓡 (k - 1)) (𝓡 (k - 1)) ∞ (cellBoundarySphereHomeomorph k).symm := by
   intro x
   let h := cellBoundarySphereHomeomorph k

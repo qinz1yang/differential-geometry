@@ -1,4 +1,9 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.Complexification
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.Complexification
+import all DifferentialGeometry.Analysis.InnerProductSpace.Complexification
+
+@[expose] public section
 
 set_option autoImplicit false
 

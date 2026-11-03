@@ -1,11 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.Inverse.GraphTransversality
-import DifferentialGeometry.Analysis.Elliptic.Planar.RegularZeros
-import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphDifference
-import DifferentialGeometry.Geometry.HarmonicMap.TangentGraphGerms
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryTraceInjectivity
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
-import DifferentialGeometry.Topology.Maps.CoincidentGerms
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.TangentGraphDifference
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Inverse.GraphTransversality
+public import DifferentialGeometry.Analysis.Elliptic.Planar.RegularZeros
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryTraceInjectivity
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
+public import DifferentialGeometry.Topology.Maps.CoincidentGerms
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.TangentGraphDifference
+
+@[expose] public section
 
 noncomputable section
 

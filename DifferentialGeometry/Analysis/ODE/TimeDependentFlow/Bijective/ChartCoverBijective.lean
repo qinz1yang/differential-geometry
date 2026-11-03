@@ -1,6 +1,10 @@
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Geometry.Manifold.MFDeriv.Basic
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.UniformExistence
+module
+
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Geometry.Manifold.MFDeriv.Basic
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.UniformExistence
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.ODE
 

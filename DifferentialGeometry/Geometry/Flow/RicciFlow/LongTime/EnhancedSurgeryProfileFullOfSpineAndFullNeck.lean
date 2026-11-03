@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedCanonicalWindows
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTopPBase
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFullOfPreparedChain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedCanonicalWindows
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTopPBase
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFullOfPreparedChain
+
+@[expose] public section
 
 set_option autoImplicit false
 

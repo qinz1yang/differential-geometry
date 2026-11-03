@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothMap
-import DifferentialGeometry.Analysis.Calculus.Compactness.FiniteJet
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.FiniteJet
+
+@[expose] public section
 
 set_option autoImplicit false
 

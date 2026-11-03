@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsStrategy
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsStrategy
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
+
+@[expose] public section
 
 set_option autoImplicit false
 

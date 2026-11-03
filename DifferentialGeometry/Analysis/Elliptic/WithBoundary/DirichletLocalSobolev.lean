@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Normed.Operator.Extend
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCompactness
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+module
+
+public import Mathlib.Analysis.Normed.Operator.Extend
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCompactness
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
+
+@[expose] public section
 
 noncomputable section
 
@@ -107,13 +110,13 @@ private theorem exists_chartBasis_norm_bound
   intro z hz
   exact (hB ⟨e.symm z, ⟨z, subset_closure hz, rfl⟩, rfl⟩).trans (le_max_left _ _)
 
-private def smoothLocalPartial
+def smoothLocalPartial
     {g : SmoothRiemannianMetric I_hs M} (α : M)
     (i : Fin (Module.finrank ℝ EuN)) (s : SmoothScalarDirichlet g) : EuStd → ℝ :=
   fun z => fderiv ℝ (fun y => s.toFun ((extChartAt I_hs α).symm
     ((toEuclidean (E := EuN)).symm y))) z (EuclideanSpace.single i 1)
 
-private theorem exists_smoothLocalPartial_memLp_bound
+theorem exists_smoothLocalPartial_memLp_bound
     (g : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -170,7 +173,7 @@ private theorem exists_smoothLocalPartial_memLp_bound
   rw [← Lp.enorm_toLp hm, ← ofReal_norm]
   exact ENNReal.ofReal_le_ofReal hn'
 
-private def smoothLocalPartialLp
+def smoothLocalPartialLp
     (g : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -188,7 +191,7 @@ private theorem smoothLocalPartialLp_coeFn
   MemLp.coeFn_toLp
     ((exists_smoothLocalPartial_memLp_bound g α hΩ hΩc hΩs i).choose_spec.2 s).1
 
-private def smoothLocalPartialLinear
+def smoothLocalPartialLinear
     (g : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)
@@ -229,7 +232,7 @@ private def smoothLocalPartialLinear
     rw [fderiv_const_smul ((hd).differentiableAt (by simp))]
     rfl
 
-private def smoothLocalPartialCLM
+def smoothLocalPartialCLM
     (g : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target)

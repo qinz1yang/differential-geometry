@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.AlongCurve
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.CovariantDerivativeRegularity
-import DifferentialGeometry.Geometry.Connection.AlongCurveRegularity
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.AlongCurve
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.CovariantDerivativeRegularity
+
+@[expose] public section
 
 noncomputable section
 

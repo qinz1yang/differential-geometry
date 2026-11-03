@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Family.TimeComposition
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.TimeComposition
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 

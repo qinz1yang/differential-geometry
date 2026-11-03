@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.Operator
-import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Laplacian
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.Operator
+public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Laplacian
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev OperatorEquation.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -30,10 +34,10 @@ open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Sobolev.Hs
 
-variable {g : SmoothRiemannianMetric (I_half n) M}
+variable {g : SmoothRiemannianMetric (OperatorEquation.I_half n) M}
 variable {a T : ℝ}
 
-def timeDirichletHsLaplacian (g : SmoothRiemannianMetric (I_half n) M)
+def timeDirichletHsLaplacian (g : SmoothRiemannianMetric (OperatorEquation.I_half n) M)
     (a : ℝ) {T : ℝ} :
     timeL2 (DirichletHs g (a + 2)) T →L[ℝ]
       timeL2 (DirichletHs g a) T :=

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
-import DifferentialGeometry.Topology.Manifold.DiskPolarRemodel
-import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelBoundaryRegular
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
+public import DifferentialGeometry.Topology.Manifold.DiskPolarRemodel
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelBoundaryRegular
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassRealizationCriterion
-import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFrontier
+module
+
+public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassRealizationCriterion
+public import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFrontier
+
+@[expose] public section
 
 noncomputable section
 

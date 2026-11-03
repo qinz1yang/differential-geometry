@@ -1,6 +1,10 @@
-import Mathlib.Topology.Homotopy.Equiv
-import Mathlib.Geometry.Manifold.Riemannian.Basic
-import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+module
+
+public import Mathlib.Topology.Homotopy.Equiv
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.EdgeSupportLink
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EdgeSupportLink
+
+@[expose] public section
 
 set_option autoImplicit false
 

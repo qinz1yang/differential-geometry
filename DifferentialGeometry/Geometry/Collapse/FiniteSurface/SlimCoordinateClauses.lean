@@ -1,34 +1,19 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Normed
-import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
-import Mathlib.Analysis.Normed.Module.Complemented
-import Mathlib.Dynamics.Flow
-import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Topology.MetricSpace.GromovHausdorff
-import Mathlib.Topology.UniformSpace.Dini
-import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.AngleEstimates
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.LipschitzSmoothing
-import DifferentialGeometry.Geometry.Collapse.RankOneAdaptedCoordinates
-import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
-import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
-import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
-import DifferentialGeometry.Geometry.Comparison.FourPoint
-import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Scalar.HessianNorm
-import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.TensorRS.ChartTensorRSSecondCovariantDerivative
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.CanonicalConnection
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.SmoothAlongExpansion
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.Linearity
-import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
-import DifferentialGeometry.Geometry.Curvature.Bochner.WeitzenbockIdentity
-import DifferentialGeometry.Geometry.Curvature.Components.LocalFrame
-import DifferentialGeometry.Geometry.Curvature.Components.RicciIdentity
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
-import DifferentialGeometry.Geometry.Metric.Approximation.Transport
-import DifferentialGeometry.Geometry.Metric.L2Product
-import DifferentialGeometry.Topology.LocallyLipschitzOperations
-import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Normed
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Normed.Module.Complemented
+public import Mathlib.Dynamics.Flow
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Topology.MetricSpace.GromovHausdorff
+public import Mathlib.Topology.UniformSpace.Dini
+public import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
+public import DifferentialGeometry.Geometry.Metric.L2Product
+public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
+public import DifferentialGeometry.Geometry.Comparison.Soul.EmbeddedSliceManifold
+
+@[expose] public section
 
 set_option autoImplicit false
 

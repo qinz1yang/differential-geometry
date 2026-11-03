@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.ConeAngularMidpoint
-import DifferentialGeometry.Topology.MetricSpace.RestrictedGeodesicMidpoint
+module
+
+public import DifferentialGeometry.Geometry.Metric.ConeAngularMidpoint
+public import DifferentialGeometry.Topology.MetricSpace.RestrictedGeodesicMidpoint
+
+@[expose] public section
 
 set_option autoImplicit false
 

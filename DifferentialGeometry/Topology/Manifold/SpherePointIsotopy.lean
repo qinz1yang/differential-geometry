@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactPointMotion
-import DifferentialGeometry.Topology.Manifold.ChartSupportedExtension
-import DifferentialGeometry.Topology.Manifold.SpherePlanarChart
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactPointMotion
+public import DifferentialGeometry.Topology.Manifold.ChartSupportedExtension
+public import DifferentialGeometry.Topology.Manifold.SpherePlanarChart
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Manifold

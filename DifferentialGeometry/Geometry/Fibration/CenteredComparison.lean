@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.ConstantComparison
-import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+module
+
+public import DifferentialGeometry.Geometry.Fibration.ConstantComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

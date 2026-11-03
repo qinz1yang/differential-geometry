@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.ScaleComparisonConstruction
-import DifferentialGeometry.Geometry.Collapse.SmallZeroRows
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithScaleComparison
+public import DifferentialGeometry.Topology.Manifold.SmallTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

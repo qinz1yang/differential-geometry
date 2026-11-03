@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Morse.EuclideanModel
+module
+
+public import DifferentialGeometry.Topology.Morse.EuclideanModel
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

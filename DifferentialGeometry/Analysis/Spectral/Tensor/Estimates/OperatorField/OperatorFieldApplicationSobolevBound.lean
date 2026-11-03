@@ -1,7 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H1L6
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2Pointwise
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.OperatorField.LpProduct
-import DifferentialGeometry.Analysis.Sobolev.OperatorField.Composition
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.OperatorField.Composition
+
+@[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Sobolev

@@ -1,5 +1,9 @@
-import Mathlib.Topology.MetricSpace.Isometry
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,7 +15,7 @@ variable {p : X} {q : Y} {R ε a : ℝ}
 
 namespace PointedBallApprox
 
-private theorem distortion_le_of_dist_bounds (ha : 0 ≤ a)
+theorem distortion_le_of_dist_bounds (ha : 0 ≤ a)
     (f : BallCarrier p R → Y)
     (hdist : ∀ x x' : BallCarrier p R,
       (1 - a) * dist x.val x'.val ≤ dist (f x) (f x') ∧

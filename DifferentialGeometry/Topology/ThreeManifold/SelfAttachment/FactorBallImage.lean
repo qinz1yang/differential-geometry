@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.CollarAbsorption
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.ConnectedSum
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.CollarAbsorption
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.ConnectedSum
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,66 +12,66 @@ open Set Metric
 namespace DifferentialGeometry.Topology.SelfAttachment
 
 universe u
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev FactorBallImage.E3 := EuclideanSpace ℝ (Fin 3)
 variable (M : ConnectedClosedOrientedManifold.{u} 3)
   (p q : OrientedBallChart M.toClosedOrientedManifold)
   (hpq : Disjoint (p.chart '' closedBall 0 2) (q.chart '' closedBall 0 2))
 
 theorem exists_orientedBallChart_family_complement_homeomorph {ι : Type*}
     (e : ι → OrientedBallChart M.toClosedOrientedManifold)
-    (hep : ∀ i x, x ∈ closedBall (0 : E3) 2 → (e i).chart x ∉ p.chart '' closedBall 0 2)
-    (heq : ∀ i x, x ∈ closedBall (0 : E3) 2 → (e i).chart x ∉ q.chart '' closedBall 0 2)
-    (he : Pairwise fun i j => Disjoint ((e i).chart '' closedBall (0 : E3) 2)
-      ((e j).chart '' closedBall (0 : E3) 2)) :
+    (hep : ∀ i x, x ∈ closedBall (0 : FactorBallImage.E3) 2 → (e i).chart x ∉ p.chart '' closedBall 0 2)
+    (heq : ∀ i x, x ∈ closedBall (0 : FactorBallImage.E3) 2 → (e i).chart x ∉ q.chart '' closedBall 0 2)
+    (he : Pairwise fun i j => Disjoint ((e i).chart '' closedBall (0 : FactorBallImage.E3) 2)
+      ((e j).chart '' closedBall (0 : FactorBallImage.E3) 2)) :
     ∃ s : SmoothSelfAttachment p q hpq boundaryAttachment,
     ∃ F : ClosedOrientedManifold.OrientedDiffeomorph
         s.toConnectedClosedOrientedManifold.toClosedOrientedManifold
         (connectedSum M sphereTwoTimesCircleLift).toClosedOrientedManifold,
     ∃ b : ι → OrientedBallChart (connectedSum M sphereTwoTimesCircleLift).toClosedOrientedManifold,
-      (∀ i x, x ∈ closedBall (0 : E3) 2 →
+      (∀ i x, x ∈ closedBall (0 : FactorBallImage.E3) 2 →
         ∃ hx : (e i).chart x ∈ (p.chart '' ball 0 1 ∪ q.chart '' ball 0 1)ᶜ,
           (b i).chart x = F.val (coreInclusion p.toBallChart q.toBallChart hpq
             boundaryAttachment.val.toHomeomorph ⟨(e i).chart x, hx⟩)) ∧
-      (Pairwise fun i j => Disjoint ((b i).chart '' closedBall (0 : E3) 2)
-        ((b j).chart '' closedBall (0 : E3) 2)) ∧
+      (Pairwise fun i j => Disjoint ((b i).chart '' closedBall (0 : FactorBallImage.E3) 2)
+        ((b j).chart '' closedBall (0 : FactorBallImage.E3) 2)) ∧
       ∃ H : Quot (fun x y : {x : p.toBallChart.DoublePunctured q.toBallChart //
-          x.val ∉ ⋃ i, (e i).chart '' ball (0 : E3) 1} =>
+          x.val ∉ ⋃ i, (e i).chart '' ball (0 : FactorBallImage.E3) 1} =>
           directRel p.toBallChart q.toBallChart hpq boundaryAttachment.val.toHomeomorph x.val
               y.val) ≃ₜ
         {x : (connectedSum M sphereTwoTimesCircleLift).Carrier //
-          x ∉ ⋃ i, (b i).chart '' ball (0 : E3) 1},
+          x ∉ ⋃ i, (b i).chart '' ball (0 : FactorBallImage.E3) 1},
         (∀ x, (H (Quot.mk _ x)).val = F.val (coreToBand p.toBallChart q.toBallChart hpq
           boundaryAttachment.val.toHomeomorph x.val)) ∧
-        (∀ i z (_ : z ∈ closedBall (0 : E3) 2)
+        (∀ i z (_ : z ∈ closedBall (0 : FactorBallImage.E3) 2)
           (hx : (e i).chart z ∈ (p.chart '' ball 0 1 ∪ q.chart '' ball 0 1)ᶜ)
-          (hu : (e i).chart z ∉ ⋃ j, (e j).chart '' ball (0 : E3) 1),
+          (hu : (e i).chart z ∉ ⋃ j, (e j).chart '' ball (0 : FactorBallImage.E3) 1),
           (H (Quot.mk _ ⟨⟨(e i).chart z, hx⟩, hu⟩)).val = (b i).chart z) := by
   obtain ⟨s, F, hF⟩ := exists_smoothSelfAttachment_orientedDiffeomorph_retaining_charts M p q hpq
-  have havoid (i : ι) (x : E3) (hx : x ∈ closedBall (0 : E3) 2) :
+  have havoid (i : ι) (x : FactorBallImage.E3) (hx : x ∈ closedBall (0 : FactorBallImage.E3) 2) :
       (e i).chart x ∉ p.chart '' closedBall 0 1 ∪ q.chart '' closedBall 0 1 := by
     rintro (hp | hq)
     · exact hep i x hx ((image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num))) hp)
     · exact heq i x hx ((image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num))) hq)
   obtain ⟨b, hb⟩ := hF e havoid
   let U : Set (p.toBallChart.DoublePunctured q.toBallChart) :=
-    {x | x.val ∈ ⋃ i, (e i).chart '' ball (0 : E3) 1}
+    {x | x.val ∈ ⋃ i, (e i).chart '' ball (0 : FactorBallImage.E3) 1}
   have hU : IsOpen U := (isOpen_iUnion fun i => (e i).toBallChart.isOpen_chart_image_ball).preimage
     continuous_subtype_val
-  have hball : ball (0 : E3) 1 ⊆ closedBall (0 : E3) 2 :=
+  have hball : ball (0 : FactorBallImage.E3) 1 ⊆ closedBall (0 : FactorBallImage.E3) 2 :=
     ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num))
   have hUp (x : p.toBallChart.DoublePunctured q.toBallChart) (hx : x ∈ U) :
-      x.val ∉ p.chart '' closedBall (0 : E3) 2 := by
+      x.val ∉ p.chart '' closedBall (0 : FactorBallImage.E3) 2 := by
     obtain ⟨i, z, hz, hzx⟩ := mem_iUnion.mp hx
     exact hzx ▸ hep i z (hball hz)
   have hUq (x : p.toBallChart.DoublePunctured q.toBallChart) (hx : x ∈ U) :
-      x.val ∉ q.chart '' closedBall (0 : E3) 2 := by
+      x.val ∉ q.chart '' closedBall (0 : FactorBallImage.E3) 2 := by
     obtain ⟨i, z, hz, hzx⟩ := mem_iUnion.mp hx
     exact hzx ▸ heq i z (hball hz)
   let H₀ := directBandComplementHomeomorph p.toBallChart q.toBallChart hpq
     boundaryAttachment.val.toHomeomorph U hU hUp hUq
   have hmem (y : SelfAttachment.Quotient p.toBallChart q.toBallChart hpq boundaryAttachment.val.toHomeomorph) :
       y ∈ coreInclusion p.toBallChart q.toBallChart hpq boundaryAttachment.val.toHomeomorph '' U ↔
-      F.val y ∈ ⋃ i, (b i).chart '' ball (0 : E3) 1 := by
+      F.val y ∈ ⋃ i, (b i).chart '' ball (0 : FactorBallImage.E3) 1 := by
     constructor
     · rintro ⟨x, hx, rfl⟩
       obtain ⟨i, z, hz, hzx⟩ := mem_iUnion.mp hx
@@ -84,7 +88,7 @@ theorem exists_orientedBallChart_family_complement_homeomorph {ι : Type*}
   let H₁ := F.val.toHomeomorph.subtype
     (p := fun y => y ∉ coreInclusion p.toBallChart q.toBallChart hpq
       boundaryAttachment.val.toHomeomorph '' U)
-    (q := fun y => y ∉ ⋃ i, (b i).chart '' ball (0 : E3) 1)
+    (q := fun y => y ∉ ⋃ i, (b i).chart '' ball (0 : FactorBallImage.E3) 1)
     (fun y => not_congr (hmem y))
   let H := H₀.trans H₁
   refine ⟨s, F, b, hb, ?_, H, fun _ => rfl, ?_⟩

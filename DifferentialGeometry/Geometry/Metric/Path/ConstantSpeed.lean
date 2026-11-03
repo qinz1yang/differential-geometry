@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Riemannian.PathELength
-import Mathlib.Topology.VectorBundle.Riemannian
+module
+
+public import Mathlib.Geometry.Manifold.Riemannian.PathELength
+public import Mathlib.Topology.VectorBundle.Riemannian
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Neck.CrossSectionGraph
-import DifferentialGeometry.Topology.GraphBandChart
+module
+
+public import DifferentialGeometry.Geometry.Neck.CrossSectionGraph
+public import DifferentialGeometry.Topology.GraphBandChart
+
+@[expose] public section
 
 noncomputable section
 open Set DifferentialGeometry

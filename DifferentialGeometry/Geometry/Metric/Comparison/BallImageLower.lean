@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Comparison.BallImage
+module
+
+public import DifferentialGeometry.Geometry.Metric.Comparison.BallImage
+
+@[expose] public section
 
 set_option autoImplicit false
 

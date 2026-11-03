@@ -1,9 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SectionalLowerComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentSurvivor
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Metric.Distance.Component
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Connected
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SectionalLowerComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentSurvivor
+public import DifferentialGeometry.Geometry.Metric.Distance.Component
+
+@[expose] public section
 
 set_option autoImplicit false
 

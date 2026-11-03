@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCusps
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroup
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
+module
+
+public import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCusps
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroup
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Analysis.Calculus.Interpolation.RelativeIntervalExtension
-import DifferentialGeometry.Analysis.Calculus.Inverse.IntervalInverseDerivative
-import DifferentialGeometry.Analysis.Calculus.Diffeomorph.RelativeBox
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.RelativeIntervalExtension
+public import DifferentialGeometry.Analysis.Calculus.Inverse.IntervalInverseDerivative
+public import DifferentialGeometry.Analysis.Calculus.Diffeomorph.RelativeBox
+
+@[expose] public section
 
 noncomputable section
 open Set

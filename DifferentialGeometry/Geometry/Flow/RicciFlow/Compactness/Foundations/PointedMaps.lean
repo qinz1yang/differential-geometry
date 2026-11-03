@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
-import DifferentialGeometry.Geometry.Metric.Convergence.Defs
-import DifferentialGeometry.Geometry.Metric.Pullback.Basic
-import DifferentialGeometry.Topology.Exhaustion
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SourceTarget
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
+public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+public import DifferentialGeometry.Topology.Exhaustion
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SourceTarget
+
+@[expose] public section
 
 set_option autoImplicit false
 

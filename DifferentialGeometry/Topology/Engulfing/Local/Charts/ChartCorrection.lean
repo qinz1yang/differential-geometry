@@ -1,16 +1,20 @@
-import Mathlib.Topology.OpenPartialHomeomorph.Constructions
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Convex.Join
-import Mathlib.Analysis.Convex.Radon
-import Mathlib.Analysis.Convex.SimplicialComplex.Basic
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.Normed.Affine.Convex
-import Mathlib.Tactic
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.MetricSpace.PartitionOfUnity
-import Mathlib.Topology.Semicontinuity.Michael
-import Mathlib.Topology.TietzeExtension
+module
+
+public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Radon
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Tactic
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.MetricSpace.PartitionOfUnity
+public import Mathlib.Topology.Semicontinuity.Michael
+public import Mathlib.Topology.TietzeExtension
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

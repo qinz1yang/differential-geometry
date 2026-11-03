@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Reduction
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Reduction
+
+@[expose] public section
 
 set_option autoImplicit false
 

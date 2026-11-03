@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainCuspFrontRow
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionSourceBufferedFive
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSourceBufferedChoice
-import DifferentialGeometry.Topology.Ehresmann.ArcEndNotInterior
-import DifferentialGeometry.Topology.Ehresmann.SubArc
-import DifferentialGeometry.Topology.Manifold.OneManifold.ArcPieces
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainCuspFrontRow
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionSourceBufferedFive
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSourceBufferedChoice
+public import DifferentialGeometry.Topology.Ehresmann.ArcEndNotInterior
+public import DifferentialGeometry.Topology.Ehresmann.SubArc
+public import DifferentialGeometry.Topology.Manifold.OneManifold.ArcPieces
+
+@[expose] public section
 
 set_option autoImplicit false
 

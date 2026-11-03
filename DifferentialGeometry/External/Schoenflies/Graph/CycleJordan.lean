@@ -6,10 +6,14 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Concatenate
-import DifferentialGeometry.External.Schoenflies.Graph.Cycle
-import DifferentialGeometry.External.Schoenflies.Graph.Drawing
-import DifferentialGeometry.External.Schoenflies.Polygonal
+module
+
+public import DifferentialGeometry.External.Schoenflies.Concatenate
+public import DifferentialGeometry.External.Schoenflies.Graph.Cycle
+public import DifferentialGeometry.External.Schoenflies.Graph.Drawing
+public import DifferentialGeometry.External.Schoenflies.Polygonal
+
+@[expose] public section
 
 /-!
 # The realisation of a cycle is a Jordan curve

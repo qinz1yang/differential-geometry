@@ -1,9 +1,13 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Hom
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
-import Mathlib.MeasureTheory.SpecificCodomains.Pi
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
-import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
-import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Hom
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+public import DifferentialGeometry.Geometry.Exponential.GaussLemma.Pullback
+public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -33,19 +37,19 @@ variable [NeZero (Module.finrank Real E)] [CompleteSpace E]
 variable {I : ModelWithCorners Real E H}
 variable [I.Boundaryless]
 
-private local instance : NormedAddCommGroup (E →L[Real] Real) :=
+local instance Basic.instNormedAddCommGroupContinuousLinearMapRealId_differentialGeometry : NormedAddCommGroup (E →L[Real] Real) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance : NormedSpace Real (E →L[Real] Real) :=
+local instance Basic.instNormedSpaceRealContinuousLinearMapId_differentialGeometry : NormedSpace Real (E →L[Real] Real) :=
   ContinuousLinearMap.toNormedSpace
 
-private local instance : NormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
+local instance Basic.instNormedAddCommGroupContinuousLinearMapRealId_differentialGeometry_1 : NormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance : NormedSpace Real (E →L[Real] E →L[Real] Real) :=
+local instance Basic.instNormedSpaceRealContinuousLinearMapId_differentialGeometry_1 : NormedSpace Real (E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.toNormedSpace
 
-private local instance : NormedAddCommGroup (E →L[Real] E →L[Real] E →L[Real] Real) :=
+local instance Basic.instNormedAddCommGroupContinuousLinearMapRealId_differentialGeometry_2 : NormedAddCommGroup (E →L[Real] E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
 private local instance : NormedSpace Real (E →L[Real] E →L[Real] E →L[Real] Real) :=

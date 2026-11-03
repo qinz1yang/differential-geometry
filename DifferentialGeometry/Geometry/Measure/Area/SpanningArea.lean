@@ -1,32 +1,30 @@
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
-import Mathlib.Analysis.Convex.Measure
-import Mathlib.Analysis.Complex.ReImTopology
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib
-import DifferentialGeometry.Analysis.Calculus.Variation.Lipschitz
-import DifferentialGeometry.Topology.LoopSpace.Loops
-import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
-import DifferentialGeometry.Geometry.Measure.Area.AnnulusCompetitor
-import DifferentialGeometry.Geometry.Measure.Area.SpanningComponent
-import DifferentialGeometry.Geometry.Metric.Comparison.CompactLowerBound
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
-import DifferentialGeometry.Geometry.Metric.ScalarCurveComparison
-import DifferentialGeometry.Topology.StandardModel
-import DifferentialGeometry.Analysis.Matrix.LoewnerDeterminant
-import DifferentialGeometry.Analysis.Calculus.Manifold.ChartReflection
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
-import DifferentialGeometry.Geometry.Metric.LoopLengthBounds
-import DifferentialGeometry.Geometry.Measure.Area.AttachmentArea
-import DifferentialGeometry.Geometry.Metric.Comparison.MetricEquivalence
+module
+
+public import Mathlib.LinearAlgebra.Matrix.BilinearForm
+public import Mathlib.Analysis.Convex.Measure
+public import Mathlib.Analysis.Complex.ReImTopology
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import DifferentialGeometry.Geometry.Measure.Area.AnnulusCompetitor
+public import DifferentialGeometry.Geometry.Measure.Area.SpanningComponent
+public import DifferentialGeometry.Analysis.Matrix.LoewnerDeterminant
+public import DifferentialGeometry.Geometry.Metric.LoopLengthBounds
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import Mathlib.Geometry.Manifold.Sheaf.Basic
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.Topology.Separation.CompletelyRegular
+
+@[expose] public section
 
 noncomputable section
 

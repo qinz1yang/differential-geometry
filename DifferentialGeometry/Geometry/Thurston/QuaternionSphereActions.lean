@@ -1,6 +1,10 @@
-import Mathlib.GroupTheory.SpecificGroups.Quaternion
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormGroup
-import DifferentialGeometry.Geometry.Thurston.SphericalScrew
+module
+
+public import Mathlib.GroupTheory.SpecificGroups.Quaternion
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceFormGroup
+public import DifferentialGeometry.Geometry.Thurston.SphericalScrew
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -100,11 +104,11 @@ theorem quaternionLeftSpaceForm_hopf (H : Subgroup (unitary (Quaternion ℝ)))
     hopfS3 ((@quaternionLeftSpaceFormEquiv H instH γ).val x) = quatRotate γ.val (hopfS3 x) :=
   hopfS3_s3Act (γ.val, 1) x
 
-private def quaternionEightValue : QuaternionGroup 2 → Quaternion ℝ
+def quaternionEightValue : QuaternionGroup 2 → Quaternion ℝ
   | .a i => ![(1 : Quaternion ℝ), ⟨0, 1, 0, 0⟩, -1, ⟨0, -1, 0, 0⟩] i
   | .xa i => ![⟨0, 0, 1, 0⟩, ⟨0, 0, 0, -1⟩, ⟨0, 0, -1, 0⟩, ⟨0, 0, 0, 1⟩] i
 
-private theorem quaternionEightValue_unitary (q : QuaternionGroup 2) :
+theorem quaternionEightValue_unitary (q : QuaternionGroup 2) :
     quaternionEightValue q ∈ unitary (Quaternion ℝ) := by
   apply Unitary.mem_iff.mpr
   have hn : Quaternion.normSq (quaternionEightValue q) = 1 := by
@@ -117,7 +121,7 @@ private theorem quaternionEightValue_unitary (q : QuaternionGroup 2) :
   · rw [Quaternion.self_mul_star, hn]
     rfl
 
-private theorem quaternionEightValue_mul (q r : QuaternionGroup 2) :
+theorem quaternionEightValue_mul (q r : QuaternionGroup 2) :
     quaternionEightValue (q * r) = quaternionEightValue q * quaternionEightValue r := by
   rcases q with i | i <;> rcases r with j | j
   all_goals simp only [QuaternionGroup.a_mul_a, QuaternionGroup.a_mul_xa,
@@ -164,7 +168,7 @@ theorem quaternionEightHom_injective : Function.Injective quaternionEightHom := 
       | rfl
       | norm_num [quaternionEightHom, quaternionEightValue, Quaternion.ext_iff] at hv
 
-private instance instQuaternionEightRangeFinite : Finite quaternionEightHom.range :=
+instance instQuaternionEightRangeFinite : Finite quaternionEightHom.range :=
   Finite.of_surjective quaternionEightHom.rangeRestrict quaternionEightHom.rangeRestrict_surjective
 
 def quaternionEightSpaceForm : SphericalSpaceFormGroup :=

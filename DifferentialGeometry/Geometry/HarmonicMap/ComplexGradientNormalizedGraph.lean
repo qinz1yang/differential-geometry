@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Analysis.Complex.NormalizedGradient
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
+module
+
+public import DifferentialGeometry.Analysis.Complex.NormalizedGradient
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

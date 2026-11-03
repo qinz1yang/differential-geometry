@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.CurveUniqueness
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.HalfSpaceFlowBox
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalCoordinates
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SmoothInverse
+module
+
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.CurveUniqueness
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.HalfSpaceFlowBox
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.NormalCoordinates
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SmoothInverse
+
+@[expose] public section
 
 open Set Function Topology Filter Manifold
 open scoped ContDiff

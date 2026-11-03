@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Schauder.Holder.Scaling
-import DifferentialGeometry.Analysis.Calculus.HolderLocalization
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Schauder.Holder.Scaling
+public import DifferentialGeometry.Analysis.Calculus.HolderLocalization
+
+@[expose] public section
 
 noncomputable section
 

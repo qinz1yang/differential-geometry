@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Lp.QuadraticDomination
+module
+
+public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticDomination
+
+@[expose] public section
 
 noncomputable section
 open Set Filter MeasureTheory

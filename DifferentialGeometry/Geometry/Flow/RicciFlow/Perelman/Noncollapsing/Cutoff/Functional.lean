@@ -1,7 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import DifferentialGeometry.Analysis.Integration.LpNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Estimate
-import DifferentialGeometry.Analysis.Sobolev.Energy
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import DifferentialGeometry.Analysis.Integration.LpNorm
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Estimate
+public import DifferentialGeometry.Analysis.Sobolev.Energy
+public import Mathlib.Algebra.Ring.IsFormallyReal
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

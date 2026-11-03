@@ -1,7 +1,13 @@
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Construction
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.JetBlend
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.LocalPiece
-import DifferentialGeometry.Analysis.Calculus.InverseFunctionTheorem.Stability
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Construction
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.JetBlend
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.LocalPiece
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import DifferentialGeometry.Geometry.Metric.UnitTangentBundle
+
+@[expose] public section
 
 set_option autoImplicit false
 

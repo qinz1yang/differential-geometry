@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Relative
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Relative
+
+@[expose] public section
 
 set_option autoImplicit false
 

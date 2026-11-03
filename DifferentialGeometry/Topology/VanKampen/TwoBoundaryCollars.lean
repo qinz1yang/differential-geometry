@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
-import DifferentialGeometry.Topology.VanKampen.BoundaryCollarRestriction
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarOrientation
+public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarRestriction
+
+@[expose] public section
 
 noncomputable section
 

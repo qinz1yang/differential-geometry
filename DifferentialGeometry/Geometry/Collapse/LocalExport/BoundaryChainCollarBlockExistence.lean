@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarBlockEstimates
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarBlockEstimates
+
+@[expose] public section
 
 set_option autoImplicit false
 

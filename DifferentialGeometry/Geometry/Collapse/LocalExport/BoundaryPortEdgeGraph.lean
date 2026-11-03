@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeGraphPoint
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeZeroComparison
-import DifferentialGeometry.Geometry.Fibration.EdgeGraph
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeGraphPoint
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeZeroComparison
+public import DifferentialGeometry.Geometry.Fibration.EdgeGraph
+
+@[expose] public section
 
 set_option autoImplicit false
 

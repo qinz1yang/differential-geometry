@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrQuad
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricCompare
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciSurvivor
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrQuad
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricCompare
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciSurvivor
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Span
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.Functional
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Span
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.FlowBall.Functional
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.RicciFlow
@@ -32,7 +35,7 @@ variable [IsManifold I 1 M]
 variable [T3Space M] [ConnectedSpace M] [CompactSpace M]
 variable [I.Boundaryless] [BoundarylessManifold I M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
+local instance Basic.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
@@ -108,8 +111,20 @@ theorem noncollapse_after
         fun x => metricScalarAt (I := I) (M := M) (S.base.metric (t : Real)) x := by
       funext x
       rfl
-    rw [flowW, SolutionOn.family_metric, SolutionOn.scalar, hscalar]
-    exact hwupper
+    let g := S.family.metric (t : Real)
+    let f := perelmanPotential (Module.finrank Real E) (B'.radius ^ 2)
+      (fun x => w x * w x)
+    have hwupper_flow :
+        wFunctional (riemannianVolumeMeasure (I := I) (M := M) g)
+          (Module.finrank Real E) (B'.radius ^ 2) (S.scalar (t : Real))
+          (fun x => g.inner x
+            (DifferentialGeometry.Geometry.Operator.gradientFun (I := I) g f x)
+            (DifferentialGeometry.Geometry.Operator.gradientFun (I := I) g f x)) f ≤
+          collapseWConst (Module.finrank Real E) +
+            Real.log (B.volume.toReal / B.radius ^ Module.finrank Real E) + 1 := by
+      simpa only [g, f, SolutionOn.family_metric, SolutionOn.scalar_eq,
+        hscalar] using hwupper
+    simpa only [flowW, g, f] using hwupper_flow
   have hlog :
       L - collapseWConst (Module.finrank Real E) - 1 ≤
         Real.log (B.volume.toReal / B.radius ^ Module.finrank Real E) := by

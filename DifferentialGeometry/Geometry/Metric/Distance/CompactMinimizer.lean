@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
-import DifferentialGeometry.Geometry.Comparison.HopfRinow.RadialSurjectivity
-import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricLocality
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+module
+
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import DifferentialGeometry.Geometry.Comparison.HopfRinow.RadialSurjectivity
+public import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricLocality
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

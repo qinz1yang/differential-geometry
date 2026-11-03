@@ -1,8 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinParam
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.SpaceFormDescend
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
-import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinParam
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SpaceFormDescend
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
+public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+
+@[expose] public section
 
 set_option autoImplicit false
 

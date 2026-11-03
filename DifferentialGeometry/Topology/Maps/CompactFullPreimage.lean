@@ -1,6 +1,10 @@
-import Mathlib.Topology.LocalAtTarget
-import Mathlib.Topology.Maps.Proper.Basic
-import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
+module
+
+public import Mathlib.Topology.LocalAtTarget
+public import Mathlib.Topology.Maps.Proper.Basic
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

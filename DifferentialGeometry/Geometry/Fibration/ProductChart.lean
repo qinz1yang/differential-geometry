@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import DifferentialGeometry.Topology.Manifold.ProductSectionCenteredChart
-import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
+public import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 

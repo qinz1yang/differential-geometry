@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+
+@[expose] public section
 
 set_option autoImplicit false
 

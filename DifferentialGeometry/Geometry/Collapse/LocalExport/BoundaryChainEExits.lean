@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainWithBounds
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCorollaries
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainWithBounds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCorollaries
+
+@[expose] public section
 
 set_option autoImplicit false
 

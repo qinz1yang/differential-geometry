@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homotopy.CubeSphereProjection
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
-import DifferentialGeometry.Topology.Simplex.CubeParametrization
+module
+
+public import DifferentialGeometry.Topology.Homotopy.CubeSphereProjection
+public import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+public import DifferentialGeometry.Topology.Simplex.CubeParametrization
+
+@[expose] public section
 
 noncomputable section
 
@@ -101,7 +105,7 @@ theorem triangleJoin_mem_boundary_iff (p : unitInterval × unitInterval) :
       · exact ⟨2, by simp [triangleJoin, ht]⟩
       · exact ⟨1, by simp [triangleJoin, ht]⟩
 
-private def squareSphereProjection :
+def squareSphereProjection :
     C(unitInterval × unitInterval, Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) where
   toFun p := Topology.cubeSphereProjection 1 ![p.1, p.2]
   continuous_toFun := by
@@ -110,7 +114,7 @@ private def squareSphereProjection :
     intro i
     fin_cases i <;> fun_prop
 
-private theorem squareSphereProjection_factors :
+theorem squareSphereProjection_factors :
     Function.FactorsThrough squareSphereProjection triangleJoin := by
   intro p q h
   rcases (triangleJoin_eq_iff p q).mp h with heq | ⟨hp, hq⟩

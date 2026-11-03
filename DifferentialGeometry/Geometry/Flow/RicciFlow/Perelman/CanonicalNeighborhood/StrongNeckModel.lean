@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderReferenceModel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StrongNeckPartialDiffeomorph
-import DifferentialGeometry.Geometry.Metric.Construction.TensorOpenExtension
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Locality
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderReferenceModel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StrongNeckPartialDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.Construction.TensorOpenExtension
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Locality
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,10 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
-import DifferentialGeometry.Topology.Manifold.SphereOrientation
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SmoothStructure
-import DifferentialGeometry.Analysis.Calculus.InnerProductSpace.Radial
-import DifferentialGeometry.Geometry.Metric.Sphere.RadialReflection
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SmoothStructure
+
+@[expose] public section
 
 open scoped Manifold ContDiff Topology InnerProductSpace
 open Module
@@ -14,7 +14,7 @@ noncomputable section
 namespace DifferentialGeometry.Topology
 namespace ConnectedSumQuotient
 
-private local instance csFact : Fact (Module.finrank ℝ csModel = 2 + 1) := ⟨by simp⟩
+local instance csFact : Fact (Module.finrank ℝ csModel = 2 + 1) := ⟨by simp⟩
 
 private theorem hasFDerivAt_norm_aux {y : csModel} (hy : y ≠ 0) :
     HasFDerivAt (fun x : csModel => ‖x‖) (innerSL ℝ ((‖y‖)⁻¹ • y)) y := by
@@ -114,7 +114,7 @@ theorem mfderiv_unitVecFun_eq_smul {y : csModel} (hy : y ≠ 0)
 
 variable (a : csSphere ≃ₘ⟮𝓡 2, 𝓡 2⟯ csSphere)
 
-private noncomputable def pushCoe : csModel → csModel :=
+noncomputable def pushCoe : csModel → csModel :=
   fun x => ((a (unitVecFun x) : csSphere) : csModel)
 
 theorem mfderiv_pushCoe_apply {y : csModel} (hy : y ≠ 0) (v : csModel) :
@@ -210,7 +210,7 @@ theorem fderiv_reflectMap_dIncl {y : csModel} (hy : y ≠ 0)
     innerSL_apply_apply, neg_apply, fderiv_pushCoe_dIncl a hy b, hinner, neg_zero, zero_smul,
     add_zero, smul_smul]
 
-private noncomputable def stdBasis : Module.Basis (Fin 3) ℝ csModel :=
+noncomputable def stdBasis : Module.Basis (Fin 3) ℝ csModel :=
   (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
 
 theorem det_stdBasis_apply (v : Fin 3 → csModel) :

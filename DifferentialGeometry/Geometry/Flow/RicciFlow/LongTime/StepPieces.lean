@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingMetricPullback
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChartJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingMetricPullback
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

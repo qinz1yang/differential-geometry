@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.LinearMap
-import Mathlib.Geometry.Manifold.Instances.Sphere
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreProperties
-import DifferentialGeometry.Geometry.Fibration.CircleSlimLocalTriviality
-import DifferentialGeometry.Topology.Ehresmann.CircleBundleTrivialization
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreProperties
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimLocalTriviality
+public import DifferentialGeometry.Topology.Ehresmann.CircleBundleTrivialization
+
+@[expose] public section
 
 set_option autoImplicit false
 

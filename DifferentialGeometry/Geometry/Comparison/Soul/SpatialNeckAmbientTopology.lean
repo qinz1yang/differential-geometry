@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.PositiveSoulDiffeomorph
-import DifferentialGeometry.Geometry.Neck.SpatialNeck
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.PositiveSoulDiffeomorph
+public import DifferentialGeometry.Geometry.Neck.SpatialNeck
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Tactic.GCongr
-import DifferentialGeometry.Analysis.Calculus.BilinearBounds
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Tactic.GCongr
+public import DifferentialGeometry.Analysis.Calculus.BilinearBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

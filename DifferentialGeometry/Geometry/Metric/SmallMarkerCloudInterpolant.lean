@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.CloudNormalGraphJets
-import DifferentialGeometry.Geometry.Metric.CloudZeroSetManifold
-import DifferentialGeometry.Geometry.Metric.MarkerCloudApplications
+module
+
+public import DifferentialGeometry.Geometry.Metric.CloudNormalGraphJets
+public import DifferentialGeometry.Geometry.Metric.CloudZeroSetManifold
+public import DifferentialGeometry.Geometry.Metric.MarkerCloudApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

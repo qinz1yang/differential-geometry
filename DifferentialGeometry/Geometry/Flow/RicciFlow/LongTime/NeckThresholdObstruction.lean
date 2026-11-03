@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
-import DifferentialGeometry.Analysis.Calculus.MonotoneInverse
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
+public import DifferentialGeometry.Analysis.Calculus.MonotoneInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 

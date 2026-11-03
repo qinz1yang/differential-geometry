@@ -3,15 +3,19 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Homeomorph.SubsetImage
-import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartBallGeneralPosition
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
-import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereLocallyPlanar
-import DifferentialGeometry.Topology.PiecewiseLinear.ExteriorComponent
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallNeighborhoods
-import DifferentialGeometry.Topology.PiecewiseLinear.FaceTorusHomology
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCurveTriangulation
+module
+
+public import DifferentialGeometry.Topology.Homeomorph.SubsetImage
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartBallGeneralPosition
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereLocallyPlanar
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExteriorComponent
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallNeighborhoods
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceTorusHomology
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCurveTriangulation
+
+@[expose] public section
 
 open Set Topology
 

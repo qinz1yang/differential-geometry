@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Attachment.Restriction
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TriplePunctured
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.RetainedBall
+module
+
+public import DifferentialGeometry.Topology.Attachment.Restriction
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.TriplePunctured
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.RetainedBall
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,10 +14,10 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.SelfAttachment
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : E3) 1
+abbrev PuncturedBall.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev S2 := Metric.sphere (0 : PuncturedBall.E3) 1
 
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [T2Space M] [CompactSpace M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace PuncturedBall.E3 M] [T2Space M] [CompactSpace M]
   (e c d : BallChart 3 (𝓡 3) M)
   (hec : Disjoint (e.chart '' Metric.closedBall 0 2) (c.chart '' Metric.closedBall 0 2))
   (hed : Disjoint (e.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
@@ -26,16 +30,16 @@ def tripleAttachingMap : Bool × S2 → e.TriplePunctured c d
 
 omit [T2Space M] [CompactSpace M] in
 include hec hed in
-private theorem attaching_mem_pairRestriction (q : Bool × S2) :
+theorem attaching_mem_pairRestriction (q : Bool × S2) :
     attachingMap c d hcd a q ∈ e.pairRestriction c d := by
   rcases q with ⟨b, z⟩
   cases b
   · exact c.chart_sphere_not_mem_other_ball e hec.symm z
   · exact d.chart_sphere_not_mem_other_ball e hed.symm (a z)
 
-variable [ChartedSpace E3 (SelfAttachment.Quotient c d hcd a)]
+variable [ChartedSpace PuncturedBall.E3 (SelfAttachment.Quotient c d hcd a)]
   (e' : BallChart 3 (𝓡 3) (SelfAttachment.Quotient c d hcd a))
-  (he' : ∀ x ∈ Metric.closedBall (0 : E3) 2,
+  (he' : ∀ x ∈ Metric.closedBall (0 : PuncturedBall.E3) 2,
     ∃ hx : e.chart x ∈ (c.chart '' Metric.ball 0 1 ∪ d.chart '' Metric.ball 0 1)ᶜ,
       e'.chart x = coreInclusion c d hcd a ⟨e.chart x, hx⟩)
 

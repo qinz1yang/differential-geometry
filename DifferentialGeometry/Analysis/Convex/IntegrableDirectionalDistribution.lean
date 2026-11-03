@@ -1,18 +1,22 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Analysis.Calculus.Rademacher
-import Mathlib.Analysis.Calculus.TaylorIntegral
-import Mathlib.Analysis.Convex.Continuous
-import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Analysis.InnerProductSpace.Dual
-import Mathlib.Analysis.Normed.Module.ContinuousInverse
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
-import Mathlib.Topology.MetricSpace.HausdorffDimension
-import DifferentialGeometry.Analysis.Integration.Convolution.SecondDifference
-import DifferentialGeometry.Analysis.Integration.Fatou
-import DifferentialGeometry.Analysis.Integration.Integral.OneSidedFatou
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.Normed.Module.ContinuousInverse
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import DifferentialGeometry.Analysis.Integration.Convolution.SecondDifference
+public import DifferentialGeometry.Analysis.Integration.Fatou
+public import DifferentialGeometry.Analysis.Integration.Integral.OneSidedFatou
+
+@[expose] public section
 
 noncomputable section
 

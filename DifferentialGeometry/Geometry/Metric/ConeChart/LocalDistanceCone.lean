@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.ConeDistance
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Topology.Homeomorph.EmbeddedNeighborhood
+module
+
+public import DifferentialGeometry.Geometry.Metric.ConeDistance
+public import DifferentialGeometry.Geometry.Metric.Distance.Basic
+public import DifferentialGeometry.Topology.Homeomorph.EmbeddedNeighborhood
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothMap
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothMap
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
-import Mathlib.Topology.Order.Basic
+module
+
+public import DifferentialGeometry.Topology.Maps.RelativeInteriorRemoval
+public import Mathlib.Topology.Order.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

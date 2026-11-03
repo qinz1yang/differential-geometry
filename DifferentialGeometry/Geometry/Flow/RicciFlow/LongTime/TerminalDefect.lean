@@ -1,8 +1,10 @@
-import Mathlib
-import DifferentialGeometry.Geometry.Curvature.RicciJetContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Curvature.Convergence.RicciDefect
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RicciJetContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+public import DifferentialGeometry.Geometry.Curvature.Convergence.RicciDefect
+
+@[expose] public section
 
 set_option autoImplicit false
 

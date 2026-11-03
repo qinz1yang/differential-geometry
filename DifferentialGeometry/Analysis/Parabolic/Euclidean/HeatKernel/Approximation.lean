@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.HolderNorm
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Supremum
-import DifferentialGeometry.Analysis.Calculus.Convolution.Approximation
+module
+
+public import Mathlib.Topology.MetricSpace.HolderNorm
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Supremum
+public import DifferentialGeometry.Analysis.Calculus.Convolution.Approximation
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Estimates.ProductBounds
+module
+
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Estimates.ProductBounds
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis
 

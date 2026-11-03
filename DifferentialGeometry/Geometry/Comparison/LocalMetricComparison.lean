@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.MetricTransfer
+module
+
+public import DifferentialGeometry.Geometry.Comparison.MetricTransfer
+
+@[expose] public section
 
 set_option autoImplicit false
 

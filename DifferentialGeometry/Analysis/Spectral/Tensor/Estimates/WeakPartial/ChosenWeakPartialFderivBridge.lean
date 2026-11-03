@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.WeakDerivative
-import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.WeakDerivative
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
+
+@[expose] public section
 
 noncomputable section
 
@@ -27,7 +31,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private abbrev EuclN (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
+abbrev ChosenWeakPartialFderivBridge.EuclN (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
   EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -38,9 +42,9 @@ theorem chosenWeakPartialOrZero_chartPushed_ae_eq_fderiv_chartSmoothExt
         (d := Module.finrank ℝ E) 2 k
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α u)
         (chartTargetEuclid (I := I) (M := M) α)
-      =ᵐ[(volume : Measure (EuclN E)).restrict
+      =ᵐ[(volume : Measure (ChosenWeakPartialFderivBridge.EuclN E)).restrict
           (chartTargetEuclid (I := I) (M := M) α)]
-      (fun y : EuclN E => fderiv ℝ
+      (fun y : ChosenWeakPartialFderivBridge.EuclN E => fderiv ℝ
         (chartSmoothExt (I := I) (M := M) α
           (fun z : M => ((chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) z * u z)) y
@@ -52,7 +56,7 @@ theorem chosenWeakPartialOrZero_chartPushed_ae_eq_fderiv_chartSmoothExt
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem chartPushed_eq_chartSmoothExt_on_target
-    (α : M) (u : M → ℝ) {y : EuclN E}
+    (α : M) (u : M → ℝ) {y : ChosenWeakPartialFderivBridge.EuclN E}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     chartPushed (I := I) (M := M) (chartAtlasPOU I M) α u y =
       chartSmoothExt (I := I) (M := M) α
@@ -63,7 +67,7 @@ theorem chartPushed_eq_chartSmoothExt_on_target
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem fderiv_chartPushed_eq_fderiv_chartSmoothExt_on_target
-    (α : M) (u : M → ℝ) {y : EuclN E}
+    (α : M) (u : M → ℝ) {y : ChosenWeakPartialFderivBridge.EuclN E}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     fderiv ℝ (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α u) y =
       fderiv ℝ (chartSmoothExt (I := I) (M := M) α
@@ -91,9 +95,9 @@ theorem chosenWeakPartialOrZero_chartPushed_ae_eq_fderiv_chartPushed
         (d := Module.finrank ℝ E) 2 k
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α u)
         (chartTargetEuclid (I := I) (M := M) α)
-      =ᵐ[(volume : Measure (EuclN E)).restrict
+      =ᵐ[(volume : Measure (ChosenWeakPartialFderivBridge.EuclN E)).restrict
           (chartTargetEuclid (I := I) (M := M) α)]
-      (fun y : EuclN E => fderiv ℝ
+      (fun y : ChosenWeakPartialFderivBridge.EuclN E => fderiv ℝ
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α u) y
           (EuclideanSpace.single k (1 : ℝ))) := by
   classical
@@ -101,14 +105,14 @@ theorem chosenWeakPartialOrZero_chartPushed_ae_eq_fderiv_chartPushed
     chosenWeakPartialOrZero_chartPushed_ae_eq_fderiv_chartSmoothExt
       (I := I) (M := M) (α := α) (u := u) hu k
   have h_fderiv_eq_ae :
-      (fun y : EuclN E => fderiv ℝ
+      (fun y : ChosenWeakPartialFderivBridge.EuclN E => fderiv ℝ
         (chartSmoothExt (I := I) (M := M) α
           (fun z : M => ((chartAtlasPOU I M α
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) z * u z)) y
           (EuclideanSpace.single k (1 : ℝ)))
-        =ᵐ[(volume : Measure (EuclN E)).restrict
+        =ᵐ[(volume : Measure (ChosenWeakPartialFderivBridge.EuclN E)).restrict
             (chartTargetEuclid (I := I) (M := M) α)]
-      (fun y : EuclN E => fderiv ℝ
+      (fun y : ChosenWeakPartialFderivBridge.EuclN E => fderiv ℝ
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α u) y
           (EuclideanSpace.single k (1 : ℝ))) := by
     have h_meas : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
@@ -133,9 +137,9 @@ theorem chosenWeakPartialOrZero_chartPushed_tensorChartComponentScalar_ae_eq_fde
           (tensorChartComponentScalar (I := I) (M := M)
             g r s S α Idx Jdx))
         (chartTargetEuclid (I := I) (M := M) β)
-      =ᵐ[(volume : Measure (EuclN E)).restrict
+      =ᵐ[(volume : Measure (ChosenWeakPartialFderivBridge.EuclN E)).restrict
           (chartTargetEuclid (I := I) (M := M) β)]
-      (fun y : EuclN E => fderiv ℝ
+      (fun y : ChosenWeakPartialFderivBridge.EuclN E => fderiv ℝ
         (chartSmoothExt (I := I) (M := M) β
           (fun z : M => ((chartAtlasPOU I M β
             : C^∞⟮I, M; ℝ⟯) : M → ℝ) z *
@@ -161,9 +165,9 @@ theorem chosenWeakPartialOrZero_chartPushed_tensorChartComponentScalar_ae_eq_fde
           (tensorChartComponentScalar (I := I) (M := M)
             g r s S α Idx Jdx))
         (chartTargetEuclid (I := I) (M := M) β)
-      =ᵐ[(volume : Measure (EuclN E)).restrict
+      =ᵐ[(volume : Measure (ChosenWeakPartialFderivBridge.EuclN E)).restrict
           (chartTargetEuclid (I := I) (M := M) β)]
-      (fun y : EuclN E => fderiv ℝ
+      (fun y : ChosenWeakPartialFderivBridge.EuclN E => fderiv ℝ
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) β
           (tensorChartComponentScalar (I := I) (M := M)
             g r s S α Idx Jdx)) y
@@ -185,7 +189,7 @@ theorem eLpNorm_chosenWeakPartialOrZero_chartPushed_eq_eLpNorm_fderiv_chartSmoot
           (chartTargetEuclid (I := I) (M := M) α)) 2
         (volume.restrict (chartTargetEuclid (I := I) (M := M) α)) =
       eLpNorm
-        (fun y : EuclN E => fderiv ℝ
+        (fun y : ChosenWeakPartialFderivBridge.EuclN E => fderiv ℝ
           (chartSmoothExt (I := I) (M := M) α
             (fun z : M => ((chartAtlasPOU I M α
               : C^∞⟮I, M; ℝ⟯) : M → ℝ) z * u z)) y
@@ -206,7 +210,7 @@ theorem eLpNorm_chosenWeakPartialOrZero_chartPushed_eq_eLpNorm_fderiv_chartPushe
           (chartTargetEuclid (I := I) (M := M) α)) 2
         (volume.restrict (chartTargetEuclid (I := I) (M := M) α)) =
       eLpNorm
-        (fun y : EuclN E => fderiv ℝ
+        (fun y : ChosenWeakPartialFderivBridge.EuclN E => fderiv ℝ
           (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α u) y
             (EuclideanSpace.single k (1 : ℝ))) 2
         (volume.restrict (chartTargetEuclid (I := I) (M := M) α)) :=
@@ -231,7 +235,7 @@ theorem
           (chartTargetEuclid (I := I) (M := M) β)) 2
         (volume.restrict (chartTargetEuclid (I := I) (M := M) β)) =
       eLpNorm
-        (fun y : EuclN E => fderiv ℝ
+        (fun y : ChosenWeakPartialFderivBridge.EuclN E => fderiv ℝ
           (chartSmoothExt (I := I) (M := M) β
             (fun z : M => ((chartAtlasPOU I M β
               : C^∞⟮I, M; ℝ⟯) : M → ℝ) z *
@@ -262,7 +266,7 @@ theorem
           (chartTargetEuclid (I := I) (M := M) β)) 2
         (volume.restrict (chartTargetEuclid (I := I) (M := M) β)) =
       eLpNorm
-        (fun y : EuclN E => fderiv ℝ
+        (fun y : ChosenWeakPartialFderivBridge.EuclN E => fderiv ℝ
           (chartPushed (I := I) (M := M) (chartAtlasPOU I M) β
             (tensorChartComponentScalar (I := I) (M := M)
               g r s S α Idx Jdx)) y

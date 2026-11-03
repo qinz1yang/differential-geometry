@@ -1,6 +1,10 @@
-import Mathlib.Analysis.ODE.Basic
-import DifferentialGeometry.Analysis.ODE.Regularity.VariationalConvergence
-import DifferentialGeometry.Topology.Manifold.AddCircle.AffinePeriodicLift
+module
+
+public import Mathlib.Analysis.ODE.Basic
+public import DifferentialGeometry.Analysis.ODE.Regularity.VariationalConvergence
+public import DifferentialGeometry.Topology.Manifold.AddCircle.AffinePeriodicLift
+
+@[expose] public section
 
 noncomputable section
 

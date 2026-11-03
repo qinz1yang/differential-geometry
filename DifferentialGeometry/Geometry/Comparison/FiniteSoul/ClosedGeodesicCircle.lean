@@ -1,6 +1,10 @@
-import Mathlib.Topology.Instances.AddCircle.Real
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicNormal
-import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+module
+
+public import Mathlib.Topology.Instances.AddCircle.Real
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ClosedGeodesicNormal
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
+
+@[expose] public section
 
 set_option autoImplicit false
 

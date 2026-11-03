@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerSmooth
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Block
+module
+
+public import DifferentialGeometry.Geometry.Metric.ExteriorPowerSmooth
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Block
+
+@[expose] public section
 
 set_option autoImplicit false
 

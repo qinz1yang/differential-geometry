@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LiftedSimplex
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CarrierRestriction
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LiftedSimplex
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CarrierRestriction
+
+@[expose] public section
 
 /-! # Evaluating universal original chains through the same singular simplex -/
 

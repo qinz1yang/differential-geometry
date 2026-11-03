@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.CoveringPullback
-import DifferentialGeometry.Topology.Manifold.OrientationCoverDeck
+module
+
+public import DifferentialGeometry.Geometry.Metric.CoveringPullback
+public import DifferentialGeometry.Topology.Manifold.OrientationCoverDeck
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Decay
-import DifferentialGeometry.Analysis.Integration.Integral.MeanSquareDeviation
-import DifferentialGeometry.Analysis.Integration.Integral.QuadraticComparison
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Harmonic
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Decay
+public import DifferentialGeometry.Analysis.Integration.Integral.MeanSquareDeviation
+public import DifferentialGeometry.Analysis.Integration.Integral.QuadraticComparison
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.Harmonic
+
+@[expose] public section
 
 noncomputable section
 open Set Filter MeasureTheory

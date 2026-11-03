@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleBundleTrivialization
-import DifferentialGeometry.Geometry.Bundle.SmoothSubmersionTrivialization
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleBundleTrivialization
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubmersionTrivialization
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Convex.SpacetimeUpperContact
-import DifferentialGeometry.Analysis.Integration.Integral.LipschitzProductIntegrationByParts
+module
+
+public import DifferentialGeometry.Analysis.Convex.SpacetimeUpperContact
+public import DifferentialGeometry.Analysis.Integration.Integral.LipschitzProductIntegrationByParts
+
+@[expose] public section
 
 noncomputable section
 

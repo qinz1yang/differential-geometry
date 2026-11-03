@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.WeightedRicci
+module
+
+public import DifferentialGeometry.Geometry.Curvature.DimensionThree.RicciReaction
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.WeightedRicci
+
+@[expose] public section
 
 set_option autoImplicit false
 

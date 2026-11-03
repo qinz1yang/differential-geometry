@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ColumnPolyhedron
-import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexEngulfingChart
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Simplex.Columns.ColumnPolyhedron
+public import DifferentialGeometry.Topology.Engulfing.Simplex.SimplexEngulfingChart
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

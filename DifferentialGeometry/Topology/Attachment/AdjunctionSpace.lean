@@ -1,5 +1,9 @@
-import Mathlib.Topology.Connected.Basic
-import DifferentialGeometry.Topology.Attachment.Basic
+module
+
+public import Mathlib.Topology.Connected.Basic
+public import DifferentialGeometry.Topology.Attachment.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

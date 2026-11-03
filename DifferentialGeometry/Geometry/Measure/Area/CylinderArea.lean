@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Measure.Area.GeodesicAnnulus
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.GeodesicAnnulus
+
+@[expose] public section
 
 noncomputable section
 

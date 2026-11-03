@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.SimplicialPullback
-import DifferentialGeometry.Topology.SimplicialComplex.Realization.BarycentricRealization
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.SimplicialPullback
+public import DifferentialGeometry.Topology.SimplicialComplex.Realization.BarycentricRealization
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

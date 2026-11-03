@@ -1,9 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.LocallyLipschitz
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.MatrixDrift
-import DifferentialGeometry.Geometry.Coordinates.Fields.ScalarDifferentiability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PositiveRankOneCoefficients
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointChartUpperContact
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.MatrixDrift
+public import DifferentialGeometry.Geometry.Coordinates.Fields.ScalarDifferentiability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.PositiveRankOneCoefficients
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointChartUpperContact
+
+@[expose] public section
 
 noncomputable section
 
@@ -32,11 +34,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
-private local instance : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance : T2Space F.M := F.t2
+local instance PoleEndpointReducedLengthWeakLaplacian.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
+local instance PoleEndpointReducedLengthWeakLaplacian.instChartedSpaceM_3 : ChartedSpace H F.M := F.charted
+local instance PoleEndpointReducedLengthWeakLaplacian.instIsManifoldRealSomeENatTopM_2 : IsManifold I ∞ F.M := F.smooth
+local instance PoleEndpointReducedLengthWeakLaplacian.instSigmaCompactSpaceM_2 : SigmaCompactSpace F.M := F.sigmaCompact
+local instance PoleEndpointReducedLengthWeakLaplacian.instT2SpaceM_2 : T2Space F.M := F.t2
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth

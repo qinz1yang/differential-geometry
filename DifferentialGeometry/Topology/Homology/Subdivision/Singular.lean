@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Subdivision.Universal
+module
+
+public import DifferentialGeometry.Topology.Homology.Subdivision.Universal
+import all DifferentialGeometry.Topology.Homology.Subdivision.Universal
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,9 +1,10 @@
-import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCylinder
-import DifferentialGeometry.Topology.VanKampen.AmalgamatedProduct
-import DifferentialGeometry.Topology.VanKampen.Generation
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGoodness
-import DifferentialGeometry.Topology.FundamentalGroup.TorusHomeomorphMatrixCoherence
+module
+
+public import DifferentialGeometry.Topology.VanKampen.Generation
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGoodness
+public import DifferentialGeometry.Topology.FundamentalGroup.TorusHomeomorphMatrixCoherence
+
+@[expose] public section
 
 set_option autoImplicit false
 

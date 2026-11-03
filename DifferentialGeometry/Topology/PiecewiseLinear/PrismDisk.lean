@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcDecomposition
-import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ArcDecomposition
+public import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskUnion
+
+@[expose] public section
 
 open Set
 

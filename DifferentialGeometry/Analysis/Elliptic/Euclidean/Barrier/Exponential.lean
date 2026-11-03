@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Ball
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Ball
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
+
+@[expose] public section
 
 section
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
+
+@[expose] public section
 
 open Set
 open DifferentialGeometry.Topology.PiecewiseLinear

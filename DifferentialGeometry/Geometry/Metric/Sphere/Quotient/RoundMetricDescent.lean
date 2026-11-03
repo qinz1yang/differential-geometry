@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+module
+
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 set_option autoImplicit false

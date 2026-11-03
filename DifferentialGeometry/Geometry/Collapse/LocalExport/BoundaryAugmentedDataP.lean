@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlot
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlot
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Components.TraceOneForm
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Components.TraceOneForm
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartTransitionRealisation
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneCharts
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarQuarterReading
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarSourceCharts
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MarkedBranchChartPL
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartTransitionRealisation
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneCharts
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarQuarterReading
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarSourceCharts
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MarkedBranchChartPL
+
+@[expose] public section
 
 open Set
 

@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.FiniteDimensional.BilinearPositivity
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.PullbackGeodesics
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullback
-import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
-import DifferentialGeometry.Geometry.Metric.Pullback.CoefficientConvergence
+module
+
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.PullbackGeodesics
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.ChartPullback
+public import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+public import DifferentialGeometry.Geometry.Metric.Pullback.CoefficientConvergence
+import all DifferentialGeometry.Geometry.Geodesic.Equation.MetricSpray
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -26,7 +30,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-private local instance liftEquationDual : DifferentialGeometry.ContinuousDualEquiv E :=
+local instance liftEquationDual : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.MinimalSurface.NeckDiskDistanceProperties
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.MinimalSurface.NeckDiskDistanceProperties
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

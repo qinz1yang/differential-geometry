@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OutgoingSurvivor
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OutgoingSurvivor
+
+@[expose] public section
 
 set_option autoImplicit false
 

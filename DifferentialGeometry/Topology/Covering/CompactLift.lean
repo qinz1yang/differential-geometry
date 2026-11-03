@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Covering.CoveringMap
-import Mathlib.Topology.Compactness.LocallyCompact
+module
+
+public import Mathlib.Topology.Compactness.LocallyCompact
+public import Mathlib.Topology.Covering.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

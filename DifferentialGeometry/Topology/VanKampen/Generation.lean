@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.VanKampen.AmalgamatedProduct
+module
+
+public import DifferentialGeometry.Topology.VanKampen.AmalgamatedProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

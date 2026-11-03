@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
-import DifferentialGeometry.Geometry.Metric.Euclidean
-import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisBracket
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
+
+@[expose] public section
 
 set_option autoImplicit false
 

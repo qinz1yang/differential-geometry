@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.Relative.PairVanishing
-import DifferentialGeometry.Topology.Homology.Spheres.SphereHomology
-import DifferentialGeometry.Topology.Homology.MayerVietoris.OpenRelative
+module
+
+public import DifferentialGeometry.Topology.Homology.Relative.PairVanishing
+public import DifferentialGeometry.Topology.Homology.Spheres.SphereHomology
+public import DifferentialGeometry.Topology.Homology.MayerVietoris.OpenRelative
+
+@[expose] public section
 
 open CategoryTheory Limits
 

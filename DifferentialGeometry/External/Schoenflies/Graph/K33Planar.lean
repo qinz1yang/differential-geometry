@@ -6,9 +6,13 @@ Authors: Álvaro Begué
 /-
 Modified for this project; see MODIFICATIONS.md for the local changes.
 -/
-import DifferentialGeometry.External.Schoenflies.Graph.K33
-import DifferentialGeometry.External.Schoenflies.Graph.Redrawing
-import DifferentialGeometry.External.Schoenflies.AlternatingCrosscuts
+module
+
+public import DifferentialGeometry.External.Schoenflies.Graph.K33
+public import DifferentialGeometry.External.Schoenflies.Graph.Redrawing
+public import DifferentialGeometry.External.Schoenflies.AlternatingCrosscuts
+
+@[expose] public section
 
 /-!
 # Lemma 3.10: the utility graph is not planar, and Corollary 3.11 for its subdivisions

@@ -1,5 +1,9 @@
-import Mathlib.Order.Interval.Set.Infinite
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+module
+
+public import Mathlib.Order.Interval.Set.Infinite
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
+
+@[expose] public section
 
 noncomputable section
 open Set

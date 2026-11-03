@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import Mathlib.Topology.Compactness.SigmaCompact
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import Mathlib.Topology.Compactness.SigmaCompact
+
+@[expose] public section
 
 open Set
 open scoped ContDiff Manifold Topology
@@ -34,14 +38,14 @@ structure StandardModelCopy
 attribute [instance] StandardModelCopy.topos StandardModelCopy.charted StandardModelCopy.mfld
   StandardModelCopy.t2 StandardModelCopy.sigma StandardModelCopy.boundaryless
 
-private noncomputable def modelHomeo
+noncomputable def modelHomeo
     [I.Boundaryless] {F : Type uF}
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     (e : E ≃L[ℝ] F) : H ≃ₜ F :=
   I.toHomeomorph.trans e.toHomeomorph
 
 @[implicit_reducible]
-private noncomputable def standardCharts
+noncomputable def standardCharts
     [I.Boundaryless] {F : Type uF}
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     (e : E ≃L[ℝ] F) : ChartedSpace F M :=
@@ -50,7 +54,7 @@ private noncomputable def standardCharts
     h.toOpenPartialHomeomorph.singletonChartedSpace (by simp [h])
   ChartedSpace.comp F H M
 
-private noncomputable def standard_diffeo
+noncomputable def standard_diffeo
     [I.Boundaryless]
     {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (e : E ≃L[ℝ] F) :
@@ -81,7 +85,7 @@ private noncomputable def standard_diffeo
       rw [(extChartAt 𝓘(ℝ, F) x).right_inv hy.1]
     · simp
 
-private theorem standard_mfld
+theorem standard_mfld
     [I.Boundaryless] [IsManifold I ∞ M]
     {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (e : E ≃L[ℝ] F) :

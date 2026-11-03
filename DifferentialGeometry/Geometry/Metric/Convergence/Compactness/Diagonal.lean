@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
-import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Components
-import DifferentialGeometry.Analysis.Calculus.Compactness.ChartCompactness
+module
+
+public import DifferentialGeometry.Geometry.Metric.Construction.SmoothMetricFromCoefficients
+public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Components
+public import Mathlib.Algebra.Order.Archimedean.Real.Hom
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -71,7 +75,7 @@ theorem mpullback_symm_applyCross
   exact congrArg
     (fun f : TangentSpace I x →L[ℝ] TangentSpace J (Phi x) => f (X x)) hinv
 
-private abbrev pushFwdFieldCross
+abbrev pushFwdFieldCross
     (Phi : M ≃ₘ⟮I, J⟯ N) (X : (p : M) -> TangentSpace I p) :
     (q : N) -> TangentSpace J q :=
   VectorField.mpullback J I (Phi.symm : N -> M) X

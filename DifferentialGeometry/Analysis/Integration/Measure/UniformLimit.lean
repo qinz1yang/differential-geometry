@@ -1,5 +1,9 @@
-import Mathlib.Topology.UniformSpace.Ascoli
-import Mathlib.MeasureTheory.Measure.OpenPos
+module
+
+public import Mathlib.Topology.UniformSpace.Ascoli
+public import Mathlib.MeasureTheory.Measure.OpenPos
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecordHypFar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceFar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSurvive
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformCapWindowSpatialCanonicalWitness
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecordHypFar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceFar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSurvive
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformCapWindowSpatialCanonicalWitness
+
+@[expose] public section
 
 set_option autoImplicit false
 

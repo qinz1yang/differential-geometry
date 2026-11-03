@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.MaximalPairedChart
-import DifferentialGeometry.Geometry.Comparison.PairedChartDistortion
+module
+
+public import DifferentialGeometry.Geometry.Comparison.MaximalPairedChart
+public import DifferentialGeometry.Geometry.Comparison.PairedChartDistortion
+
+@[expose] public section
 
 set_option autoImplicit false
 

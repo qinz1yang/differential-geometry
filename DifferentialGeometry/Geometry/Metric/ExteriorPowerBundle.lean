@@ -1,7 +1,10 @@
-import Mathlib.Geometry.Manifold.VectorBundle.Basic
-import Mathlib.Topology.VectorBundle.FiniteDimensional
-import DifferentialGeometry.Geometry.Metric.ExteriorPowerSmooth
-import DifferentialGeometry.Geometry.TensorField.ExteriorPower.Basic
+module
+
+public import Mathlib.Geometry.Manifold.VectorBundle.Basic
+public import Mathlib.Topology.VectorBundle.FiniteDimensional
+public import DifferentialGeometry.Geometry.TensorField.ExteriorPower.Basic
+
+@[expose] public section
 
 noncomputable section
 

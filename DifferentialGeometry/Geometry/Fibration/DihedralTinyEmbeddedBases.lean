@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.EmbeddedStratumBases
-import DifferentialGeometry.Geometry.Fibration.DihedralTinyCharts
+module
+
+public import DifferentialGeometry.Geometry.Fibration.EmbeddedStratumBases
+public import DifferentialGeometry.Geometry.Fibration.DihedralTinyCharts
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.JacobiJets
+module
+
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.JacobiJets
+
+@[expose] public section
 
 set_option autoImplicit false
 

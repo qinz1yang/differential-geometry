@@ -1,7 +1,11 @@
-import Mathlib.Topology.VectorBundle.FiniteDimensional
-import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
-import DifferentialGeometry.Geometry.Connection.HomBundle.General
-import DifferentialGeometry.Geometry.Metric.BundleHom
+module
+
+public import Mathlib.Topology.VectorBundle.FiniteDimensional
+public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
+public import DifferentialGeometry.Geometry.Connection.HomBundle.General
+public import DifferentialGeometry.Geometry.Metric.BundleHom
+
+@[expose] public section
 
 noncomputable section
 

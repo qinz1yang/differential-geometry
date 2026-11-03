@@ -1,8 +1,12 @@
-import Mathlib.Topology.Piecewise
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.PiecewiseAffineLipschitz
-import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.SmallPerturbation
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PiecewiseLinear
-import DifferentialGeometry.Analysis.Calculus.Inverse.LipschitzPerturbationHomeomorph
+module
+
+public import Mathlib.Topology.Piecewise
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.PiecewiseAffineLipschitz
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.SmallPerturbation
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PiecewiseLinear
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LipschitzPerturbationHomeomorph
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ContinuousFillWindowBoundaryFluxComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataFlux
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvature.ContinuousFillWindowBoundaryFluxComparison
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataFlux
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

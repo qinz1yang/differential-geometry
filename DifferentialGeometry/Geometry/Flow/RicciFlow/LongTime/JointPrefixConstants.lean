@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixSlotsWithoutTransition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixKappaOnlyContradiction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixSlotsWithoutTransition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixKappaOnlyContradiction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixEventContradiction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixTerminalContradiction
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.Laplacian.Radial
-import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimizingSegment
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.IntrinsicLocal
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Laplacian.Radial
+public import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimizingSegment
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.IntrinsicLocal
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
+import all DifferentialGeometry.Geometry.Exponential.Inverse.Radius
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

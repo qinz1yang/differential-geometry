@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Heat.MultiNormHeat
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.Basic
+module
+
+public import DifferentialGeometry.Analysis.Heat.MultiNormHeat
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

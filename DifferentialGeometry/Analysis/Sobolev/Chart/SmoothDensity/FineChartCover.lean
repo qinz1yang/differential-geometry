@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.PouStrictCutoff
-import DifferentialGeometry.Topology.MetricSpace.CompactBuffer
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.PouStrictCutoff
+public import DifferentialGeometry.Topology.MetricSpace.CompactBuffer
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
-import DifferentialGeometry.Topology.Homotopy.RayComplement
-import DifferentialGeometry.Topology.Homology.SphereModels.RayComplement
+module
+
+public import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
+public import DifferentialGeometry.Topology.Homology.SphereModels.RayComplement
+
+@[expose] public section
 
 noncomputable section
 
@@ -76,7 +79,7 @@ def puncturedPositiveRayComplement : Set puncturedThreeSpace.{u} :=
 def puncturedNegativeRayComplement : Set puncturedThreeSpace.{u} :=
   {x | x.val ∈ negativeDiagonalRayComplement}
 
-private def tetrahedronFaceMap (i : Fin 4) :
+def tetrahedronFaceMap (i : Fin 4) :
     C(coordinateSet ℝ (Fin 3), puncturedThreeSpace.{u}) :=
   ⟨fun q => ⟨standardTetrahedronSimplex (orientedSimplexFace i q),
       standardTetrahedronSimplex_face_ne_zero i q⟩,
@@ -92,13 +95,13 @@ theorem integralSimplexChain_comp {X Y : Type u} [TopologicalSpace X] [Topologic
     ((TopCat.toSSetObjEquiv (TopCat.of X) (.op ⦋n⦌)).symm
       (σ.comp ⟨coordinateEquiv ℝ _, (coordinateHomeomorph ℝ _).continuous⟩))
 
-private def tetrahedronPositiveFace (i : Fin 3) :
+def tetrahedronPositiveFace (i : Fin 3) :
     C(coordinateSet ℝ (Fin 3), puncturedPositiveRayComplement.{u}) :=
   ⟨fun q => ⟨tetrahedronFaceMap i.succ q,
       standardTetrahedronSimplex_face_succ_mem_positiveDiagonalRayComplement.{u} i q⟩,
     (tetrahedronFaceMap i.succ).continuous.subtype_mk _⟩
 
-private def tetrahedronNegativeFace :
+def tetrahedronNegativeFace :
     C(coordinateSet ℝ (Fin 3), puncturedNegativeRayComplement.{u}) :=
   ⟨fun q => ⟨tetrahedronFaceMap 0 q,
       standardTetrahedronSimplex_face_zero_mem_negativeDiagonalRayComplement.{u} q⟩,
@@ -196,7 +199,7 @@ theorem tetrahedronFaceBoundaryChain_boundary :
     ((integralSingularChains puncturedNegativeRayComplement).d_comp_d 2 1 0))
       (tetrahedronNegativeFaceChain (ULift.up 1))
 
-private def diagonalVector : liftedSphereSpace.{u} 1 :=
+def diagonalVector : liftedSphereSpace.{u} 1 :=
   ULift.up (WithLp.toLp 2 (fun _ : Fin 3 => (1 : ℝ)))
 
 private theorem diagonalVector_ne_zero : diagonalVector.{u} ≠ 0 := by
@@ -399,7 +402,7 @@ theorem tetrahedronProjection_face_zero :
     simp [standardTriangleSimplex, affineSimplexMap, standardTriangleVertex, coordinateHomeomorph, coordinateEquiv, Fin.sum_univ_succ]
     ring
 
-private theorem tetrahedronProjection_ne_zero
+theorem tetrahedronProjection_ne_zero
     (x : subspaceIntersection puncturedPositiveRayComplement.{u} puncturedNegativeRayComplement) :
     tetrahedronProjection x.val.val.val ≠ 0 := by
   intro h

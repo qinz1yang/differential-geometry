@@ -1,6 +1,12 @@
-import DifferentialGeometry.Topology.Manifold.SmoothLiftedCharts
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreAmbientCoordinates
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSmoothManifold
+module
+
+public import DifferentialGeometry.Topology.Manifold.SmoothLiftedCharts
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreAmbientCoordinates
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreSmoothManifold
+public import Mathlib.Algebra.Order.PUnit
+import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreBoundaryAtlas
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,12 +14,12 @@ open Set Function TopologicalSpace Manifold IsManifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev ImmCollarE3 := EuclideanSpace ℝ (Fin 3)
-private abbrev ImmCollarE2 := EuclideanSpace ℝ (Fin 2)
-private abbrev ImmCollarS2 := Metric.sphere (0 : ImmCollarE3) 1
-private abbrev ImmCollarIR := (𝓡 2).prod (𝓡∂ 1)
-private abbrev ImmCollarIC := (𝓡 2).prod 𝓘(ℝ)
-private abbrev ImmCollarIH := ModelProd ImmCollarE2 (EuclideanHalfSpace 1)
+abbrev ImmCollarE3 := EuclideanSpace ℝ (Fin 3)
+abbrev ImmCollarE2 := EuclideanSpace ℝ (Fin 2)
+abbrev ImmCollarS2 := Metric.sphere (0 : ImmCollarE3) 1
+abbrev ImmCollarIR := (𝓡 2).prod (𝓡∂ 1)
+abbrev ImmCollarIC := (𝓡 2).prod 𝓘(ℝ)
+abbrev ImmCollarIH := ModelProd ImmCollarE2 (EuclideanHalfSpace 1)
 private abbrev ImmCollarH := ModelProd ImmCollarE2 ℝ
 private local instance : Fact (Module.finrank ℝ ImmCollarE3 = 2 + 1) := ⟨by simp⟩
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

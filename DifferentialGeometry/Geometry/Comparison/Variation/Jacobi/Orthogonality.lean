@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Order.Directed
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Order.Directed
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Basic
+
+@[expose] public section
 
 open Set Manifold Bundle
 open scoped Manifold ContDiff

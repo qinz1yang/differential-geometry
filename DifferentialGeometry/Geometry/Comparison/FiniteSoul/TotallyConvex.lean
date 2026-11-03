@@ -1,5 +1,11 @@
-import Mathlib.Analysis.Convex.Function
-import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
+module
+
+public import Mathlib.Analysis.Convex.Function
+public import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.TotallySplit
+
+@[expose] public section
 
 set_option autoImplicit false
 

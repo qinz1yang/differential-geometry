@@ -1,5 +1,9 @@
-import Mathlib.Topology.UniformSpace.Compact
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
+module
+
+public import Mathlib.Topology.UniformSpace.Compact
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

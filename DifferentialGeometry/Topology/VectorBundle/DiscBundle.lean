@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Defs
-import Mathlib.Topology.VectorBundle.Basic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.Topology.VectorBundle.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

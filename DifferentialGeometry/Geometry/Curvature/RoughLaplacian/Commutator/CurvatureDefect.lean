@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.FreeDirection
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RoughLaplacian.Commutator.FreeDirection
+
+@[expose] public section
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

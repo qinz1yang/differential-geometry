@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ComponentDisk
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ComponentDisk
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set Filter

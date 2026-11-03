@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.LinearMap
-import Mathlib.Analysis.Normed.Affine.MazurUlam
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boost
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import Mathlib.Analysis.Normed.Affine.MazurUlam
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boost
+
+@[expose] public section
 
 noncomputable section
 

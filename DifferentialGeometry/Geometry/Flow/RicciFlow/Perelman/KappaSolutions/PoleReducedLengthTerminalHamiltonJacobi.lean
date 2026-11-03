@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointTerminalFirstDerivative
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.HamiltonNormalizationLimit
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointTerminalFirstDerivative
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.HamiltonNormalizationLimit
+
+@[expose] public section
 
 noncomputable section
 
@@ -21,7 +25,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance PoleReducedLengthTerminalHamiltonJacobi.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
@@ -93,9 +97,9 @@ variable {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b) {phi : ℕ → ℕ}
 
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
+local instance instTopologicalSpacePoleReducedLengthTerminalHamiltonJacobi : TopologicalSpace F.M := F.topology
+local instance instChartedSpacePoleReducedLengthTerminalHamiltonJacobi : ChartedSpace H F.M := F.charted
+local instance instIsManifoldPoleReducedLengthTerminalHamiltonJacobi : IsManifold I ∞ F.M := F.smooth
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : T2Space F.M := F.t2
 

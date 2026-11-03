@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExact
-import DifferentialGeometry.Geometry.Fibration.StageChainSubmersion
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExact
+public import DifferentialGeometry.Geometry.Fibration.StageChainSubmersion
+
+@[expose] public section
 
 noncomputable section
 
@@ -72,9 +74,11 @@ theorem edgeDomain_base_coordinate (Ĉ : StageChainWithPlanes L Kj Ξ Γ S eg c 
             ψ (EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector L.toLocalChartFamily L.zero k
               (Ĉ.toChain.E x)) / ρ k.1) := by
   obtain ⟨-, hbij, ψ, hψ, hinv, -⟩ := Ĉ.edgeBase_chart k
-  obtain ⟨-, hΔ, -⟩ := Ĉ.toChain.std
-  have hΔ0 : 0 < Δ := by linarith
   refine ⟨ψ, hψ, fun x hx hη ht => ?_⟩
+  have hΔ0 : 0 < Δ := by
+    have hΔρ : 0 < 100 * Δ * ρ k.1 := pos_of_mem_ball hx
+    exact (mul_pos_iff_of_pos_left (by norm_num : (0 : ℝ) < 100)).mp
+      ((mul_pos_iff_of_pos_right (hρ k.1)).mp hΔρ)
   have hmem := (Ĉ.toChain.submersion_edge Ĉ.rough k hx hη ht).1
   have hmark := (Ĉ.edge_stage_plateau k hx (by linarith)
     (by change L.edge.smoothing x / ρ x < 6 * Δ; linarith)).2

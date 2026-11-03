@@ -1,6 +1,12 @@
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarField
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarJacobian
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldRademacher
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarField
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollarJacobian
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Topology.Separation.CompletelyRegular
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

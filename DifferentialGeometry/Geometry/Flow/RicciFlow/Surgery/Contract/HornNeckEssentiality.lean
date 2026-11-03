@@ -1,10 +1,14 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCoordinates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckSpatialBridge
-import DifferentialGeometry.Geometry.Neck.OpenImageCompactSide
-import DifferentialGeometry.Topology.SphereSeparation.BicollarComponents
-import DifferentialGeometry.Topology.SphereSeparation.BicollarLineReparametrization
-import DifferentialGeometry.Topology.SphereSeparation.ProductEnds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornComponents
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckCoordinates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckSpatialBridge
+public import DifferentialGeometry.Geometry.Neck.OpenImageCompactSide
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarComponents
+public import DifferentialGeometry.Topology.SphereSeparation.BicollarLineReparametrization
+public import DifferentialGeometry.Topology.SphereSeparation.ProductEnds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

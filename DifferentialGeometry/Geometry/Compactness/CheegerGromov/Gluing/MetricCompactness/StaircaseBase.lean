@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Compactness.EventuallyBounded
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.BallRadiusProfile
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.Assumptions
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.BallBounds
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Compactness.EventuallyBounded
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalCoordinates.BallRadiusProfile
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.MetricCompactness.Assumptions
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.BallBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,11 +27,11 @@ variable [FiniteDimensional Real E] [CompleteSpace E] [NeZero (Module.finrank Re
 variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 
-private local instance staircaseBaseFormNormedAddCommGroup :
+local instance staircaseBaseFormNormedAddCommGroup :
     NormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance staircaseBaseFormNormedSpace :
+local instance staircaseBaseFormNormedSpace :
     NormedSpace Real (E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.toNormedSpace
 

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.FiniteMetricLimit
-import DifferentialGeometry.Geometry.Metric.Approximation.ApproximationSequence
-import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction.FiniteCurvature
-import DifferentialGeometry.Geometry.Comparison.CheegerGromov.Limit.SmoothCompactness
-import DifferentialGeometry.Topology.Metric.PathConnected
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.ApproximationSequence
+public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianExtraction.FiniteCurvature
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromov.Limit.SmoothCompactness
+public import DifferentialGeometry.Topology.Metric.PathConnected
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

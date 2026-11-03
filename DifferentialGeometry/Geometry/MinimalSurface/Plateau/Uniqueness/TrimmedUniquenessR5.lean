@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.NoSheetCoincidence
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.DegreeOneR5
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.TrimmedSeedR5
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.NoSheetCoincidence
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.DegreeOneR5
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.TrimmedSeedR5
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

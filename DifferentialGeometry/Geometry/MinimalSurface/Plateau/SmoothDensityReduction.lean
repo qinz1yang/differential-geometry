@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MinimalDiskAreaDensityFrontier
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskAreaDensity
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MinimalDiskAreaDensityFrontier
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskAreaDensity
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CrossModelNoncollapse
-import DifferentialGeometry.Geometry.Metric.Product.ProductVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalCoverNoncollapse
-import DifferentialGeometry.Geometry.Comparison.Volume.ProductNoncollapse
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.ProductNoncollapse
+public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,10 +27,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M]
   [IsManifold (𝓡 2) ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance universalCoverSplitC1N : IsManifold I 1 N :=
+local instance universalCoverSplitC1N : IsManifold I 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance universalCoverSplitC1M : IsManifold (𝓡 2) 1 M :=
+local instance universalCoverSplitC1M : IsManifold (𝓡 2) 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 private local instance universalCoverSplitC1Cover : IsManifold I 1 (UniversalCover N) :=

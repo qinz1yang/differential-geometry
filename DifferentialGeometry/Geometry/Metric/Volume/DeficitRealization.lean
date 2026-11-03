@@ -1,9 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
-import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
-import DifferentialGeometry.Geometry.Measure.LocalIsometry
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
+public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
+public import DifferentialGeometry.Geometry.Measure.LocalIsometry
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +23,7 @@ variable {E H W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless] [TopologicalSpace W] [ChartedSpace H W]
   [IsManifold I ∞ W] [T2Space W] [SigmaCompactSpace W]
 
-private local instance measW : MeasurableSpace W := borel W
+local instance measW : MeasurableSpace W := borel W
 private local instance borelW : BorelSpace W := ⟨rfl⟩
 
 theorem sqrt_mul_scalar_mul_volume_le_deficit

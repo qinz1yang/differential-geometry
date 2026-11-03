@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.L2
-import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Synthesis
-import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.MaximalRegularity
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.Spectral.Synthesis
+public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.MaximalRegularity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

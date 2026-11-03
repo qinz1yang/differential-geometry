@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalTangentGeometry
-import DifferentialGeometry.Geometry.Metric.ConeGeodesicDirections
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalTangentGeometry
+public import DifferentialGeometry.Geometry.Metric.ConeGeodesicDirections
+
+@[expose] public section
 
 set_option autoImplicit false
 

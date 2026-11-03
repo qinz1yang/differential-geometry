@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Surface.Recognition.SublevelSmoothDisk
+module
+
+public import DifferentialGeometry.Topology.Surface.Recognition.SublevelSmoothDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 

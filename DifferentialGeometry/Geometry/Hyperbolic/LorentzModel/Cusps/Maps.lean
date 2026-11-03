@@ -2,8 +2,12 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Affine.Crystallographic.Rigidity
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Correspondence
+module
+
+public import DifferentialGeometry.Geometry.Affine.Crystallographic.Rigidity
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Correspondence
+
+@[expose] public section
 
 noncomputable section
 

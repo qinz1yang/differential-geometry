@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Continuity
-import DifferentialGeometry.Analysis.Integration.Measure.MovingLevelSet
-import DifferentialGeometry.Analysis.Integration.Measure.VolumeDensityContinuity
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.Continuity
+public import DifferentialGeometry.Analysis.Integration.Measure.MovingLevelSet
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,38 @@
-import DifferentialGeometry.Geometry.Neck.InsertionInput
+module
+
+public import DifferentialGeometry.Geometry.Neck.InsertionInput
+import all Mathlib.Algebra.CharZero.Defs
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.GroupWithZero.Nat
+import all Mathlib.Algebra.GroupWithZero.NeZero
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Geometry.Manifold.Algebra.Structures
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Finiteness.Prod
+import all Mathlib.RingTheory.Flat.TorsionFree
+import all Mathlib.RingTheory.SimpleRing.Basic
+import all Mathlib.RingTheory.SimpleRing.Principal
+import all Mathlib.RingTheory.TotallySplit
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -15,12 +49,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
 private local instance : NeZero (Module.finrank ℝ E) := ⟨by rw [show Module.finrank ℝ E = 3 from Fact.out]; decide⟩
 
-private theorem rescaled_scalar_pos (d : normalizedDatum g x₀ δ k) (c : ℝ) (hc : 0 < c) :
+theorem rescaled_scalar_pos (d : normalizedDatum g x₀ δ k) (c : ℝ) (hc : 0 < c) :
     0 < metricScalarAt (scaleMetric c hc g) x₀ := by
   rw [metricScalarAt_scaleMetric]
   exact mul_pos (inv_pos.mpr hc) d.scalar_pos
 
-private theorem rescaled_center_metric (d : normalizedDatum g x₀ δ k) (c : ℝ) (hc : 0 < c) :
+theorem rescaled_center_metric (d : normalizedDatum g x₀ δ k) (c : ℝ) (hc : 0 < c) :
     scaleMetric (metricScalarAt (scaleMetric c hc g) x₀) (rescaled_scalar_pos d c hc)
         (scaleMetric c hc g) = scaleMetric (metricScalarAt g x₀) d.scalar_pos g := by
   apply SmoothRiemannianMetric.ext_inner

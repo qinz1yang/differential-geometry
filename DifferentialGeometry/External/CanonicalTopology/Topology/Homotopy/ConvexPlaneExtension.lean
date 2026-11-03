@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.ContinuousFilling
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SimplyConnectedTarget
-import Mathlib.Analysis.Convex.GaugeRescale
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.ContinuousFilling
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SimplyConnectedTarget
+public import Mathlib.Analysis.Convex.GaugeRescale
+
+@[expose] public section
 
 /-! # Actual extension of planar convex-boundary maps in a simply connected target -/
 

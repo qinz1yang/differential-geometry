@@ -1,7 +1,11 @@
-import Mathlib.Geometry.Manifold.IntegralCurve.Basic
-import Mathlib.Geometry.Manifold.IntegralCurve.Transform
-import DifferentialGeometry.Geometry.Bundle.TangentChart
-import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
+module
+
+public import Mathlib.Geometry.Manifold.IntegralCurve.Basic
+public import Mathlib.Geometry.Manifold.IntegralCurve.Transform
+public import DifferentialGeometry.Geometry.Bundle.TangentChart
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 
@@ -700,7 +704,7 @@ lemma geodesicVectorFieldChartFiber_contMDiffOn
       (geodesicChartDomain (I := I) α) := hΓ.neg
   exact hfst.prodMk_space hsnd
 
-private instance trivializationAt_tangent_tangent_isAtlas (α : M) :
+instance trivializationAt_tangent_tangent_isAtlas (α : M) :
     MemTrivializationAtlas
       (trivializationAt (E × E) (TangentSpace I.tangent)
         (⟨α, (0 : E)⟩ : TangentBundle I M)) :=

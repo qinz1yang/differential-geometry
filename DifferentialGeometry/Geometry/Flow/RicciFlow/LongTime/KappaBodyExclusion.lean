@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaGuardedEventSlabContradiction
-import DifferentialGeometry.Geometry.Neck.ModelWitness
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Analysis.Calculus.EventualDomination
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaGuardedEventSlabContradiction
+public import DifferentialGeometry.Analysis.Calculus.EventualDomination
+
+@[expose] public section
 
 set_option autoImplicit false
 

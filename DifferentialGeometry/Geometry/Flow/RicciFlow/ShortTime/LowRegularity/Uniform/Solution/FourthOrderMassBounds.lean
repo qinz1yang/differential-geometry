@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.L2.Fatou
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.GalerkinCompactness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Solution.FourthOrderBounds
+module
+
+public import DifferentialGeometry.Analysis.Integration.L2.Fatou
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Solution.FourthOrderBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

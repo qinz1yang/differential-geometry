@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.ODE.ExistUnique
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.ODE.ExistUnique
+
+@[expose] public section
 
 open Set Filter Topology
 open scoped ContDiff

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpTimeJets
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
-import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
+module
+
+public import DifferentialGeometry.Geometry.Metric.Construction.TensorBumpTimeJets
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -24,7 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance partialTensorSourceC1 : IsManifold J 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance partialTensorTargetC1 : IsManifold I 1 M :=
+local instance partialTensorTargetC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 omit [CompleteSpace F] [T2Space M] in

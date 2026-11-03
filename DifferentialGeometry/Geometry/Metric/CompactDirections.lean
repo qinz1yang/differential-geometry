@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.DirectionPackingShortening
-import DifferentialGeometry.Topology.MetricSpace.FiniteNets
+module
+
+public import DifferentialGeometry.Geometry.Metric.DirectionPackingShortening
+public import DifferentialGeometry.Topology.MetricSpace.FiniteNets
+
+@[expose] public section
 
 set_option autoImplicit false
 

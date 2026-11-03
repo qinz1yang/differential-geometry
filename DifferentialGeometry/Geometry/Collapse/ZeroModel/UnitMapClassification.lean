@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.FlatTorusInvolution
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.SphereInvolutionApplications
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinParam
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Heat.Parametrix.CoordinateCoefficient
-import DifferentialGeometry.Analysis.Integration.Measure.ParamDensitySmoothness
-import DifferentialGeometry.Geometry.Comparison.Volume.BranchDensityTransport
+module
+
+public import DifferentialGeometry.Analysis.Heat.Parametrix.CoordinateCoefficient
+public import DifferentialGeometry.Analysis.Integration.Measure.ParamDensitySmoothness
+public import DifferentialGeometry.Geometry.Comparison.Volume.BranchDensityTransport
+
+@[expose] public section
 
 noncomputable section
 

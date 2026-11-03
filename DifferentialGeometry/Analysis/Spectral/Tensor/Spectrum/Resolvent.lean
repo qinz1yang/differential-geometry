@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.Defs
+module
+
+public import Mathlib.Analysis.Normed.Operator.Compact.Basic
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.Defs
+
+@[expose] public section
 
 noncomputable section
 

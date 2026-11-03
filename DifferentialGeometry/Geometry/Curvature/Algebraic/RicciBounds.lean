@@ -1,8 +1,12 @@
-import Mathlib.Analysis.InnerProductSpace.Trace
-import Mathlib.LinearAlgebra.Multilinear.Basic
-import Mathlib.Tactic
-import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.LinearAlgebra.Multilinear.Basic
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,57 +16,57 @@ namespace DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open scoped BigOperators InnerProductSpace
 
-private def vec4 {V : Type*} (a b c d : V) : Fin 4 → V := ![a, b, c, d]
+def RicciBounds.vec4 {V : Type*} (a b c d : V) : Fin 4 → V := ![a, b, c, d]
 
-@[simp] private theorem vec4_zero {V : Type*} {a b c d : V} : vec4 a b c d 0 = a := rfl
-@[simp] private theorem vec4_one {V : Type*} {a b c d : V} : vec4 a b c d 1 = b := rfl
-@[simp] private theorem vec4_two {V : Type*} {a b c d : V} : vec4 a b c d 2 = c := rfl
-@[simp] private theorem vec4_three {V : Type*} {a b c d : V} : vec4 a b c d 3 = d := rfl
+@[simp] private theorem vec4_zero {V : Type*} {a b c d : V} : RicciBounds.vec4 a b c d 0 = a := rfl
+@[simp] private theorem vec4_one {V : Type*} {a b c d : V} : RicciBounds.vec4 a b c d 1 = b := rfl
+@[simp] private theorem vec4_two {V : Type*} {a b c d : V} : RicciBounds.vec4 a b c d 2 = c := rfl
+@[simp] private theorem vec4_three {V : Type*} {a b c d : V} : RicciBounds.vec4 a b c d 3 = d := rfl
 
 private theorem vec4_update_zero {V : Type*} (a b c d a' : V) :
-    Function.update (vec4 a b c d) 0 a' = vec4 a' b c d := by
+    Function.update (RicciBounds.vec4 a b c d) 0 a' = RicciBounds.vec4 a' b c d := by
   funext i; fin_cases i <;> simp
 
 private theorem vec4_update_one {V : Type*} (a b c d b' : V) :
-    Function.update (vec4 a b c d) 1 b' = vec4 a b' c d := by
+    Function.update (RicciBounds.vec4 a b c d) 1 b' = RicciBounds.vec4 a b' c d := by
   funext i; fin_cases i <;> simp
 
 private theorem vec4_update_two {V : Type*} (a b c d c' : V) :
-    Function.update (vec4 a b c d) 2 c' = vec4 a b c' d := by
+    Function.update (RicciBounds.vec4 a b c d) 2 c' = RicciBounds.vec4 a b c' d := by
   funext i; fin_cases i <;> simp
 
 private theorem vec4_update_three {V : Type*} (a b c d d' : V) :
-    Function.update (vec4 a b c d) 3 d' = vec4 a b c d' := by
+    Function.update (RicciBounds.vec4 a b c d) 3 d' = RicciBounds.vec4 a b c d' := by
   funext i; fin_cases i <;> simp
 
 private theorem vec4_eq_vecFin {V : Type*} (a b c d : V) :
-    vec4 a b c d = ![a, b, c, d] := by
+    RicciBounds.vec4 a b c d = ![a, b, c, d] := by
   funext i; fin_cases i <;> rfl
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
 
-private noncomputable def ricciCovector
+noncomputable def ricciCovector
     (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ) (v w : V) :
     V →ₗ[ℝ] Module.Dual ℝ V where
   toFun x :=
-    { toFun := fun y => R (vec4 x v w y)
+    { toFun := fun y => R (RicciBounds.vec4 x v w y)
       map_add' := by
         intro y z
-        have h := R.map_update_add (vec4 x v w y) 3 y z
+        have h := R.map_update_add (RicciBounds.vec4 x v w y) 3 y z
         simpa [vec4_update_three] using h
       map_smul' := by
         intro c y
-        have h := R.map_update_smul (vec4 x v w y) 3 c y
+        have h := R.map_update_smul (RicciBounds.vec4 x v w y) 3 c y
         simpa [vec4_update_three, smul_eq_mul] using h }
   map_add' x x' := by
     ext y
-    change R (vec4 (x + x') v w y) = R (vec4 x v w y) + R (vec4 x' v w y)
-    have h := R.map_update_add (vec4 x v w y) 0 x x'
+    change R (RicciBounds.vec4 (x + x') v w y) = R (RicciBounds.vec4 x v w y) + R (RicciBounds.vec4 x' v w y)
+    have h := R.map_update_add (RicciBounds.vec4 x v w y) 0 x x'
     simpa [vec4_update_zero] using h
   map_smul' c x := by
     ext y
-    change R (vec4 (c • x) v w y) = c * R (vec4 x v w y)
-    have h := R.map_update_smul (vec4 x v w y) 0 c x
+    change R (RicciBounds.vec4 (c • x) v w y) = c * R (RicciBounds.vec4 x v w y)
+    have h := R.map_update_smul (RicciBounds.vec4 x v w y) 0 c x
     simpa [vec4_update_zero, smul_eq_mul] using h
 
 omit [FiniteDimensional ℝ V] in
@@ -71,8 +75,8 @@ private theorem ricciCovector_add_input
     ricciCovector R v w (x + x') =
       ricciCovector R v w x + ricciCovector R v w x' := by
   ext y
-  change R (vec4 (x + x') v w y) = R (vec4 x v w y) + R (vec4 x' v w y)
-  have h := R.map_update_add (vec4 x v w y) 0 x x'
+  change R (RicciBounds.vec4 (x + x') v w y) = R (RicciBounds.vec4 x v w y) + R (RicciBounds.vec4 x' v w y)
+  have h := R.map_update_add (RicciBounds.vec4 x v w y) 0 x x'
   simpa [vec4_update_zero] using h
 
 omit [FiniteDimensional ℝ V] in
@@ -80,8 +84,8 @@ private theorem ricciCovector_smul_input
     (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ) (c : ℝ) (v w x : V) :
     ricciCovector R v w (c • x) = c • ricciCovector R v w x := by
   ext y
-  change R (vec4 (c • x) v w y) = c * R (vec4 x v w y)
-  have h := R.map_update_smul (vec4 x v w y) 0 c x
+  change R (RicciBounds.vec4 (c • x) v w y) = c * R (RicciBounds.vec4 x v w y)
+  have h := R.map_update_smul (RicciBounds.vec4 x v w y) 0 c x
   simpa [vec4_update_zero, smul_eq_mul] using h
 
 omit [FiniteDimensional ℝ V] in
@@ -90,8 +94,8 @@ private theorem ricciCovector_add_second
     ricciCovector R (v + v') w x =
       ricciCovector R v w x + ricciCovector R v' w x := by
   ext y
-  change R (vec4 x (v + v') w y) = R (vec4 x v w y) + R (vec4 x v' w y)
-  have h := R.map_update_add (vec4 x v w y) 1 v v'
+  change R (RicciBounds.vec4 x (v + v') w y) = R (RicciBounds.vec4 x v w y) + R (RicciBounds.vec4 x v' w y)
+  have h := R.map_update_add (RicciBounds.vec4 x v w y) 1 v v'
   simpa [vec4_update_one] using h
 
 omit [FiniteDimensional ℝ V] in
@@ -99,8 +103,8 @@ private theorem ricciCovector_smul_second
     (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ) (c : ℝ) (v w x : V) :
     ricciCovector R (c • v) w x = c • ricciCovector R v w x := by
   ext y
-  change R (vec4 x (c • v) w y) = c * R (vec4 x v w y)
-  have h := R.map_update_smul (vec4 x v w y) 1 c v
+  change R (RicciBounds.vec4 x (c • v) w y) = c * R (RicciBounds.vec4 x v w y)
+  have h := R.map_update_smul (RicciBounds.vec4 x v w y) 1 c v
   simpa [vec4_update_one, smul_eq_mul] using h
 
 omit [FiniteDimensional ℝ V] in
@@ -109,8 +113,8 @@ private theorem ricciCovector_add_third
     ricciCovector R v (w + w') x =
       ricciCovector R v w x + ricciCovector R v w' x := by
   ext y
-  change R (vec4 x v (w + w') y) = R (vec4 x v w y) + R (vec4 x v w' y)
-  have h := R.map_update_add (vec4 x v w y) 2 w w'
+  change R (RicciBounds.vec4 x v (w + w') y) = R (RicciBounds.vec4 x v w y) + R (RicciBounds.vec4 x v w' y)
+  have h := R.map_update_add (RicciBounds.vec4 x v w y) 2 w w'
   simpa [vec4_update_two] using h
 
 omit [FiniteDimensional ℝ V] in
@@ -118,11 +122,11 @@ private theorem ricciCovector_smul_third
     (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ) (c : ℝ) (v w x : V) :
     ricciCovector R v (c • w) x = c • ricciCovector R v w x := by
   ext y
-  change R (vec4 x v (c • w) y) = c * R (vec4 x v w y)
-  have h := R.map_update_smul (vec4 x v w y) 2 c w
+  change R (RicciBounds.vec4 x v (c • w) y) = c * R (RicciBounds.vec4 x v w y)
+  have h := R.map_update_smul (RicciBounds.vec4 x v w y) 2 c w
   simpa [vec4_update_two, smul_eq_mul] using h
 
-private noncomputable def ricciEndAt
+noncomputable def RicciBounds.ricciEndAt
     (D : MetricFiberData V) (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ)
     (v w : V) : V →ₗ[ℝ] V :=
   D.sharp.toLinearMap.comp (ricciCovector R v w)
@@ -130,12 +134,12 @@ private noncomputable def ricciEndAt
 noncomputable def algebraicRicciForm
     (D : MetricFiberData V) (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ)
     (v w : V) : ℝ :=
-  LinearMap.trace ℝ V (ricciEndAt D R v w)
+  LinearMap.trace ℝ V (RicciBounds.ricciEndAt D R v w)
 
 private theorem ricciEndAt_add_second
     (D : MetricFiberData V) (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ)
     (v v' w : V) :
-    ricciEndAt D R (v + v') w = ricciEndAt D R v w + ricciEndAt D R v' w := by
+    RicciBounds.ricciEndAt D R (v + v') w = RicciBounds.ricciEndAt D R v w + RicciBounds.ricciEndAt D R v' w := by
   ext x
   change (D.sharp) (ricciCovector R (v + v') w x) =
     (D.sharp) (ricciCovector R v w x) +
@@ -146,7 +150,7 @@ private theorem ricciEndAt_add_second
 private theorem ricciEndAt_smul_second
     (D : MetricFiberData V) (R : MultilinearMap ℝ (fun _ : Fin 4 => V) ℝ)
     (c : ℝ) (v w : V) :
-    ricciEndAt D R (c • v) w = c • ricciEndAt D R v w := by
+    RicciBounds.ricciEndAt D R (c • v) w = c • RicciBounds.ricciEndAt D R v w := by
   ext x
   change (D.sharp) (ricciCovector R (c • v) w x) =
     c • (D.sharp) (ricciCovector R v w x)
@@ -175,7 +179,7 @@ private theorem algebraicRicciForm_add_third
     algebraicRicciForm D R v (w + w') =
       algebraicRicciForm D R v w + algebraicRicciForm D R v w' := by
   unfold algebraicRicciForm
-  have h : ricciEndAt D R v (w + w') = ricciEndAt D R v w + ricciEndAt D R v w' := by
+  have h : RicciBounds.ricciEndAt D R v (w + w') = RicciBounds.ricciEndAt D R v w + RicciBounds.ricciEndAt D R v w' := by
     ext x
     change (D.sharp) (ricciCovector R v (w + w') x) =
       (D.sharp) (ricciCovector R v w x) +
@@ -189,7 +193,7 @@ private theorem algebraicRicciForm_smul_third
     (c : ℝ) (v w : V) :
     algebraicRicciForm D R v (c • w) = c * algebraicRicciForm D R v w := by
   unfold algebraicRicciForm
-  have h : ricciEndAt D R v (c • w) = c • ricciEndAt D R v w := by
+  have h : RicciBounds.ricciEndAt D R v (c • w) = c • RicciBounds.ricciEndAt D R v w := by
     ext x
     change (D.sharp) (ricciCovector R v (c • w) x) =
       c • (D.sharp) (ricciCovector R v w x)
@@ -236,7 +240,7 @@ theorem algebraicRicciForm_eq_sum
     exact hON i j
   let bON : OrthonormalBasis ι ℝ V := b.toOrthonormalBasis hON'
   unfold algebraicRicciForm
-  rw [LinearMap.trace_eq_sum_inner (ricciEndAt D R v w) bON]
+  rw [LinearMap.trace_eq_sum_inner (RicciBounds.ricciEndAt D R v w) bON]
   apply Finset.sum_congr rfl
   intro i _
   rw [real_inner_comm]
@@ -247,7 +251,7 @@ theorem algebraicRicciForm_eq_sum
   rw [MetricFiberData.inner]
   change (D.flat (D.sharp (ricciCovector R v w (b i)))) (b i) = _
   rw [MetricFiberData.sharp, LinearEquiv.apply_symm_apply]
-  change R (vec4 (b i) v w (b i)) = R ![b i, v, w, b i]
+  change R (RicciBounds.vec4 (b i) v w (b i)) = R ![b i, v, w, b i]
   rw [vec4_eq_vecFin]
 
 private theorem algebraicScalar_eq_sum

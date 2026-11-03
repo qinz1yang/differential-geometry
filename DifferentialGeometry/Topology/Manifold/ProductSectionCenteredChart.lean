@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.SmoothEmbedding
-import Mathlib.Geometry.Manifold.ContMDiff.Atlas
-import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
+module
+
+public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+public import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

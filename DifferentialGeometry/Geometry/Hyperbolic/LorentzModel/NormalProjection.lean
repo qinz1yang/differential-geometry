@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.FixedLocusDistance
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.FixedLocusDistance
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Axis
+
+@[expose] public section
 
 noncomputable section
 

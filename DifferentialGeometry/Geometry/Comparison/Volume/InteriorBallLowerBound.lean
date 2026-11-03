@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
-import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
+module
+
+public import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
+public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
+
+@[expose] public section
 
 set_option autoImplicit false
 

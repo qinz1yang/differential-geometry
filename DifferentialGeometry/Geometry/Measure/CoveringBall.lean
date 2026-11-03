@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Measure.LocalIsometryOn
-import DifferentialGeometry.Geometry.Metric.Covering.BallImage
+module
+
+public import DifferentialGeometry.Geometry.Measure.LocalIsometryOn
+public import DifferentialGeometry.Geometry.Metric.Covering.BallImage
+
+@[expose] public section
 
 open scoped Manifold ContDiff
 open DifferentialGeometry.Integral.Measure (riemannianVolumeMeasure)

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.DuhamelTimeRegularity
-import DifferentialGeometry.Analysis.Parabolic.TensorHeat.Duhamel.MildSolution
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.GraphNorm
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.DuhamelTimeRegularity
+public import DifferentialGeometry.Analysis.Parabolic.TensorHeat.Duhamel.MildSolution
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.GraphNorm
+
+@[expose] public section
 
 noncomputable section
 

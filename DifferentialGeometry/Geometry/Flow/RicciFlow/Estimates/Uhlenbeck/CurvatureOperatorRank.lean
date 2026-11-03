@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorRank
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorPositivity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorRegularity
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorRank
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorPositivity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorRegularity
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -29,7 +32,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [ContMDiffVectorBundle ∞ F V I] [IsContMDiffRiemannianBundle I ∞ F V]
     [I.Boundaryless] in
-private theorem riemann_pullback_isAlgCurvForm
+theorem CurvatureOperatorRank.riemann_pullback_isAlgCurvForm
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (x : M)
     (ι : V x ≃L[ℝ] TangentSpace I x) :
     IsAlgCurvForm (fun a b c d =>
@@ -61,7 +64,7 @@ private theorem curvature_pullback_hasDerivAt
       (LeviCivita (S.family.metric t))
     let R := fun s y => exteriorPower.traceNormalizedCurvatureEndomorphism
       ((S.base.rm04 s y).compContinuousLinearMap (fun _ => (ι s y).toContinuousLinearMap))
-      (riemann_pullback_isAlgCurvForm S s y (ι s y))
+      (CurvatureOperatorRank.riemann_pullback_isAlgCurvForm S s y (ι s y))
     HasDerivAt (fun s => R s x)
       (rawBundleEndomorphismConnLap (S.family.metric t) (cov.exteriorPower 2) (R t) x +
         (curvatureOperatorReactionEndomorphism3 (R t x).toLinearMap).toContinuousLinearMap) t := by
@@ -272,7 +275,7 @@ private theorem curvature_pullback_slice_smooth
       (fun x => TotalSpace.mk' ((⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F) x
         (exteriorPower.traceNormalizedCurvatureEndomorphism
           ((S.base.rm04 t x).compContinuousLinearMap (fun _ => (ι x).toContinuousLinearMap))
-          (riemann_pullback_isAlgCurvForm S t x (ι x)))) := by
+          (CurvatureOperatorRank.riemann_pullback_isAlgCurvForm S t x (ι x)))) := by
   let _ : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let _ := Bundle.ExteriorPower.fiberBundle F V 2
@@ -307,7 +310,7 @@ private theorem exists_curvature_pullback_evolution
     letI := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
     let R := fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism
       ((S.base.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))
-      (riemann_pullback_isAlgCurvForm S t x (ι t x))
+      (CurvatureOperatorRank.riemann_pullback_isAlgCurvForm S t x (ι t x))
     ∃ A : ℝ → Cₛ^∞⟮I; (⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F,
         (fun x : M => (⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x))⟯,
       ∃ cov : ℝ → CovariantDerivative I (⋀[ℝ]^2 F) (fun x => ⋀[ℝ]^2 (V x)),
@@ -420,7 +423,7 @@ private theorem curvature_pullback_rank_spreading
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     let R := fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism
       ((S.base.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))
-      (riemann_pullback_isAlgCurvForm S t x (ι t x))
+      (CurvatureOperatorRank.riemann_pullback_isAlgCurvForm S t x (ι t x))
     ∀ s t, 0 ≤ s → s < t → t ≤ T → ∀ x y,
       Module.finrank ℝ (R s x).range ≤ Module.finrank ℝ (R t y).range := by
   dsimp only
@@ -432,7 +435,7 @@ private theorem curvature_pullback_rank_spreading
   let _ := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
   let R := fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism
     ((S.base.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))
-    (riemann_pullback_isAlgCurvForm S t x (ι t x))
+    (CurvatureOperatorRank.riemann_pullback_isAlgCurvForm S t x (ι t x))
   obtain ⟨A, cov, hcovsmooth, hcov, hAeq, hcov_eq, hAspace, hAsymm, hApos, hAcont, hevolA⟩ :=
     exists_curvature_pullback_evolution S hS hdim hJ hJD hT hTJ ι hι hmetric hode hR
   let _ := hcovsmooth
@@ -506,7 +509,7 @@ private theorem curvature_pullback_rank_and_kernel
     letI := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
     let R := fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism
       ((S.base.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))
-      (riemann_pullback_isAlgCurvForm S t x (ι t x))
+      (CurvatureOperatorRank.riemann_pullback_isAlgCurvForm S t x (ι t x))
     (∀ t ∈ Ioc 0 T, ∀ x y,
       Module.finrank ℝ (R t x).range = Module.finrank ℝ (R t y).range) ∧
     (∀ t ∈ Ioc 0 T, ∃ ε ∈ Ioc 0 t, ∀ s ∈ Ioc (t - ε) t, ∀ x,
@@ -652,7 +655,7 @@ theorem exists_uhlenbeck_isometry_with_curvatureOperator_rank_and_kernel
        letI := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
        let R := fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism
          ((S.base.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))
-         (riemann_pullback_isAlgCurvForm S t x (ι t x))
+         (CurvatureOperatorRank.riemann_pullback_isAlgCurvForm S t x (ι t x))
        (∀ s t, 0 ≤ s → s < t → t ≤ T → ∀ x y,
          Module.finrank ℝ (R s x).range ≤ Module.finrank ℝ (R t y).range) ∧
     (∀ t ∈ Ioc 0 T, ∀ x y,

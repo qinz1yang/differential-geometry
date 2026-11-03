@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.LoopSpace.FiniteSelfIntersections
-import DifferentialGeometry.Topology.LoopSpace.ImmersionStability
-import DifferentialGeometry.Topology.LoopSpace.TransversePerturbation
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.FiniteSelfIntersections
+public import DifferentialGeometry.Topology.LoopSpace.ImmersionStability
+public import DifferentialGeometry.Topology.LoopSpace.TransversePerturbation
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,19 +1,21 @@
-import Mathlib.Algebra.BigOperators.Fin
-import DifferentialGeometry.Analysis.Integration.Integral.DominatedConvergenceQuadraticWeight
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedIntervalExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.SmoothTail
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.FiniteVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SpatialMinimum
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.AdditiveCost
-import DifferentialGeometry.Analysis.Combinatorics.FinInterval
-import DifferentialGeometry.Analysis.Integration.Integral.WeightedFamilyLimit
-import DifferentialGeometry.Analysis.Integration.WeightedActionPartition
-import DifferentialGeometry.Topology.Combinatorics.FiniteInterval
-import DifferentialGeometry.Topology.Combinatorics.FiniteInterleaving
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothSurvivorJoins
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.SmoothExtension
+module
+
+public import Mathlib.Algebra.BigOperators.Fin
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedIntervalExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.FiniteVariation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SpatialMinimum
+public import DifferentialGeometry.Analysis.Calculus.CalculusOfVariations.AdditiveCost
+public import DifferentialGeometry.Analysis.Combinatorics.FinInterval
+public import DifferentialGeometry.Analysis.Integration.Integral.WeightedFamilyLimit
+public import DifferentialGeometry.Analysis.Integration.WeightedActionPartition
+public import DifferentialGeometry.Topology.Combinatorics.FiniteInterval
+public import DifferentialGeometry.Topology.Combinatorics.FiniteInterleaving
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothSurvivorJoins
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.SmoothExtension
+public import Mathlib.LinearAlgebra.PiTensorProduct.Basic
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -1053,7 +1055,7 @@ private theorem isLocalMin_smooth_piece_action_of_action_minimum
   filter_upwards [hmin] with epsilon he
   exact (haction 0).symm.le.trans (he.trans (haction epsilon).le)
 
-private def interleavedPieceEquiv (N : ℕ) :
+def IndexEstimate.interleavedPieceEquiv (N : ℕ) :
     (Fin (N + 1) ⊕ (Fin N ⊕ Fin 1)) ≃ Fin (2 * N + 2) := by
   let f : (Fin (N + 1) ⊕ (Fin N ⊕ Fin 1)) → Fin (2 * N + 2)
     | .inl k => ⟨2 * k.val, by omega⟩
@@ -1081,11 +1083,11 @@ private def interleavedPieceEquiv (N : ℕ) :
         omega
 
 private theorem interleavedPieceEquiv_values (N : ℕ) :
-    (∀ k : Fin (N + 1), interleavedPieceEquiv N (.inl k) =
+    (∀ k : Fin (N + 1), IndexEstimate.interleavedPieceEquiv N (.inl k) =
       ⟨2 * k.val, by omega⟩) ∧
-    (∀ k : Fin N, interleavedPieceEquiv N (.inr (.inl k)) =
+    (∀ k : Fin N, IndexEstimate.interleavedPieceEquiv N (.inr (.inl k)) =
       ⟨2 * k.val + 1, by omega⟩) ∧
-    interleavedPieceEquiv N (.inr (.inr 0)) = Fin.last (2 * N + 1) := by
+    IndexEstimate.interleavedPieceEquiv N (.inr (.inr 0)) = Fin.last (2 * N + 1) := by
   exact ⟨fun _ => rfl, fun _ => rfl, rfl⟩
 
 section Carrier
@@ -1095,30 +1097,30 @@ variable (j : Fin (N + 1) ≃ H.StageInterval first last)
 variable (e : Fin N ≃ {i : Fin H.eventCount // first ≤ i.castSucc ∧ i.succ ≤ last})
 variable (W : (k : Fin N) → TopologicalSpace.Opens (H.event (e k).val).incoming.terminalRegularOpen)
 
-private abbrev ActualPieceCarrier : (Fin (N + 1) ⊕ (Fin N ⊕ Fin 1)) → Type u :=
+abbrev ActualPieceCarrier : (Fin (N + 1) ⊕ (Fin N ⊕ Fin 1)) → Type u :=
   Sum.elim (fun k => (H.stage (j k).val).Carrier)
     (Sum.elim (fun k => W k) (fun _ => (H.stage first).Carrier))
 
-private instance actualPieceTop (k) : TopologicalSpace (ActualPieceCarrier H first last j e W k) := by
+instance IndexEstimate.actualPieceTop (k) : TopologicalSpace (ActualPieceCarrier H first last j e W k) := by
   rcases k with k | (k | k) <;> dsimp only [ActualPieceCarrier, Sum.elim] <;> infer_instance
 
-private instance actualPieceChart (k) : ChartedSpace ThreeSpace
+instance IndexEstimate.actualPieceChart (k) : ChartedSpace ThreeSpace
     (ActualPieceCarrier H first last j e W k) := by
-  rcases k with k | (k | k) <;> dsimp only [ActualPieceCarrier, actualPieceTop, Sum.elim] <;>
+  rcases k with k | (k | k) <;> dsimp only [ActualPieceCarrier, IndexEstimate.actualPieceTop, Sum.elim] <;>
     infer_instance
 
-private instance actualPieceManifold (k) : IsManifold ThreeModel ∞
+instance IndexEstimate.actualPieceManifold (k) : IsManifold ThreeModel ∞
     (ActualPieceCarrier H first last j e W k) := by
   rcases k with k | (k | k) <;>
-    dsimp only [ActualPieceCarrier, actualPieceTop, actualPieceChart, Sum.elim] <;> infer_instance
+    dsimp only [ActualPieceCarrier, IndexEstimate.actualPieceTop, IndexEstimate.actualPieceChart, Sum.elim] <;> infer_instance
 
-private instance actualPieceT2 (k) : T2Space (ActualPieceCarrier H first last j e W k) := by
-  rcases k with k | (k | k) <;> dsimp only [ActualPieceCarrier, actualPieceTop, Sum.elim] <;>
+instance IndexEstimate.actualPieceT2 (k) : T2Space (ActualPieceCarrier H first last j e W k) := by
+  rcases k with k | (k | k) <;> dsimp only [ActualPieceCarrier, IndexEstimate.actualPieceTop, Sum.elim] <;>
     infer_instance
 
 end Carrier
 
-private theorem interleaved_actual_flow_variations
+theorem interleaved_actual_flow_variations
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) {N : ℕ}
     (j : Fin (N + 1) ≃ H.StageInterval first last)
     (e : Fin N ≃ {i : Fin H.eventCount // first ≤ i.castSucc ∧ i.succ ≤ last})
@@ -1140,7 +1142,7 @@ private theorem interleaved_actual_flow_variations
       Sum.rec (fun k => SO k) (Sum.rec (fun k => SS k) (fun _ => ST));
     let alpha0 : (k : K) → ℝ → M0 k :=
       Sum.rec (fun k => alphaO k) (Sum.rec (fun k => alphaS k) (fun _ => alphaT));
-    let q := interleavedPieceEquiv N;
+    let q := IndexEstimate.interleavedPieceEquiv N;
     let M : Fin (2 * N + 2) → Type u := fun i => M0 (q.symm i);
     let D : Fin (2 * N + 2) → RealTimeInterval := fun i => D0 (q.symm i);
     let S : (i : Fin (2 * N + 2)) → SolutionOn (I := ThreeModel) (M := M i) (D i) :=
@@ -1277,8 +1279,8 @@ private theorem interleavedJoinEquiv_values (N : ℕ) :
     (∀ k : Fin N, interleavedJoinEquiv N (.inl k) = ⟨2 * k.val, by omega⟩) ∧
     (∀ k : Fin N, interleavedJoinEquiv N (.inr (.inl k)) = ⟨2 * k.val + 1, by omega⟩) ∧
     interleavedJoinEquiv N (.inr (.inr 0)) = Fin.last (2 * N) ∧
-    (∀ k, interleavedPieceEquiv N (L k) = (interleavedJoinEquiv N k).castSucc) ∧
-    (∀ k, interleavedPieceEquiv N (R k) = (interleavedJoinEquiv N k).succ) := by
+    (∀ k, IndexEstimate.interleavedPieceEquiv N (L k) = (interleavedJoinEquiv N k).castSucc) ∧
+    (∀ k, IndexEstimate.interleavedPieceEquiv N (R k) = (interleavedJoinEquiv N k).succ) := by
   intro L R
   refine ⟨fun _ => rfl, fun _ => rfl, rfl, ?_, ?_⟩
   · intro k
@@ -1400,7 +1402,7 @@ private theorem exists_interleaved_actual_joins
       Sum.rec (fun k => SO k) (Sum.rec (fun k => SS k) (fun _ => ST));
     let alpha0 : (k : K) → ℝ → M0 k :=
       Sum.rec (fun k => alphaO k) (Sum.rec (fun k => alphaS k) (fun _ => alphaT));
-    let q := interleavedPieceEquiv N;
+    let q := IndexEstimate.interleavedPieceEquiv N;
     let z := interleavedJoinEquiv N;
     let M : Fin (2 * N + 2) → Type u := fun i => M0 (q.symm i);
     let D : Fin (2 * N + 2) → RealTimeInterval := fun i => D0 (q.symm i);
@@ -1652,10 +1654,10 @@ private theorem interleaved_weighted_trace_bound_of_action_minimum
         (Icc (hi (jn i)) (Real.sqrt (T - H.time i.val.succ)))) →
       lVelocity (I := ThreeModel) alphaT v = 0 →
       StrictMono s → 0 < s 0 →
-    ∀ (_ : ∀ k, s (interleavedPieceEquiv N (.inl k)).castSucc = lo (j k))
-      (_ : ∀ k, s (interleavedPieceEquiv N (.inl k)).succ = hi (j k))
-      (_ : ∀ k, s (interleavedPieceEquiv N (.inr (.inl k))).castSucc = hi (jn (e k)))
-      (_ : ∀ k, s (interleavedPieceEquiv N (.inr (.inl k))).succ = lo (jo (e k)))
+    ∀ (_ : ∀ k, s (IndexEstimate.interleavedPieceEquiv N (.inl k)).castSucc = lo (j k))
+      (_ : ∀ k, s (IndexEstimate.interleavedPieceEquiv N (.inl k)).succ = hi (j k))
+      (_ : ∀ k, s (IndexEstimate.interleavedPieceEquiv N (.inr (.inl k))).castSucc = hi (jn (e k)))
+      (_ : ∀ k, s (IndexEstimate.interleavedPieceEquiv N (.inr (.inl k))).succ = lo (jo (e k)))
       (_ : s (Fin.last (2 * N + 1)).castSucc = hi jf)
       (_ : s (Fin.last (2 * N + 2)) = v)
       (lowO highO : J → ℝ) (lowS highS : E → ℝ) (lowT highT : ℝ),
@@ -1673,7 +1675,7 @@ private theorem interleaved_weighted_trace_bound_of_action_minimum
       (∀ k, EqOn (fun z : W (e k) => cast (congrArg (fun x : J => (H.stage x.val).Carrier) (hjo k).symm) z.val.val) (Fo k) (Fo k).source) →
       alphaO jf =ᶠ[𝓝 (hi jf)] alphaT →
     ∀ (_ : ∀ k : Fin N,
-      let c := s (interleavedPieceEquiv N (.inr (.inl k))).castSucc;
+      let c := s (IndexEstimate.interleavedPieceEquiv N (.inr (.inl k))).castSucc;
       (alphaO (j k.castSucc)) c ∈ (Fn k).symm.source ∧
       ((Fn k).symm : _ → _) ∘ (alphaO (j k.castSucc)) =ᶠ[𝓝 c] (alphaS (e k)) ∧
       (∀ x ∈ (Fn k).symm.source, ∀ V W : TangentSpace ThreeModel x,
@@ -1687,7 +1689,7 @@ private theorem interleaved_weighted_trace_bound_of_action_minimum
       (SO (j k.castSucc)).scalar (T - c ^ 2) ((alphaO (j k.castSucc)) c) = (SS (e k)).scalar (T - c ^ 2) ((alphaS (e k)) c) ∧
       lRegularizedLagrangian (SO (j k.castSucc)) T (alphaO (j k.castSucc)) c = lRegularizedLagrangian (SS (e k)) T (alphaS (e k)) c)
     (_ : ∀ k : Fin N,
-      let d := s (interleavedPieceEquiv N (.inr (.inl k))).succ;
+      let d := s (IndexEstimate.interleavedPieceEquiv N (.inr (.inl k))).succ;
       (alphaS (e k)) d ∈ (Fo k).source ∧
       ((Fo k) : _ → _) ∘ (alphaS (e k)) =ᶠ[𝓝 d] (alphaO (j k.succ)) ∧
       (∀ x ∈ (Fo k).source, ∀ V W : TangentSpace ThreeModel x,
@@ -1714,7 +1716,7 @@ private theorem interleaved_weighted_trace_bound_of_action_minimum
     hOL hOR hSL hSR hTL hEnd lowO highO lowS highS lowT highT
     hmarginO hmarginS hlowT hhighT hregO hregS hregT
     Fn Fo hnewMap holdMap htail hgeomNew hgeomOld
-  let q := interleavedPieceEquiv N
+  let q := IndexEstimate.interleavedPieceEquiv N
   have hOL : ∀ k, s (q (.inl k)).castSucc = lo (j k) := hOL
   have hOR : ∀ k, s (q (.inl k)).succ = hi (j k) := hOR
   have hSL : ∀ k, s (q (.inr (.inl k))).castSucc = hi (jn (e k)) := hSL
@@ -2082,10 +2084,10 @@ private theorem smooth_collar_weighted_trace_bound_of_action_minimum
       (∀ i, ((fun z : W i => FC i z.val) ∘ alphaS i) =ᶠ[𝓝 (hi (jn i))] gamma (jn i)) →
       lVelocity (I := ThreeModel) alphaT v = 0 →
       StrictMono s → 0 < s 0 →
-    ∀ (_ : ∀ k, s (interleavedPieceEquiv N (.inl k)).castSucc = lo (j k))
-      (_ : ∀ k, s (interleavedPieceEquiv N (.inl k)).succ = hi (j k))
-      (_ : ∀ k, s (interleavedPieceEquiv N (.inr (.inl k))).castSucc = hi (jn (e k)))
-      (_ : ∀ k, s (interleavedPieceEquiv N (.inr (.inl k))).succ = lo (jo (e k)))
+    ∀ (_ : ∀ k, s (IndexEstimate.interleavedPieceEquiv N (.inl k)).castSucc = lo (j k))
+      (_ : ∀ k, s (IndexEstimate.interleavedPieceEquiv N (.inl k)).succ = hi (j k))
+      (_ : ∀ k, s (IndexEstimate.interleavedPieceEquiv N (.inr (.inl k))).castSucc = hi (jn (e k)))
+      (_ : ∀ k, s (IndexEstimate.interleavedPieceEquiv N (.inr (.inl k))).succ = lo (jo (e k)))
       (_ : s (Fin.last (2 * N + 1)).castSucc = hi jf)
       (_ : s (Fin.last (2 * N + 2)) = v)
       (lowO highO : J → ℝ) (lowS highS : E → ℝ) (lowT highT : ℝ),
@@ -2187,9 +2189,9 @@ private theorem smooth_collar_weighted_trace_bound_of_action_minimum
     subst r
     exact ⟨Fo0 i, hEqO0 i, hgeomO0 i⟩
   choose Fn hEqn hgeomNew using fun k : Fin N => hN (e k) (j k.castSucc) (hjn k)
-    (s (interleavedPieceEquiv N (.inr (.inl k))).castSucc) (hSL k)
+    (s (IndexEstimate.interleavedPieceEquiv N (.inr (.inl k))).castSucc) (hSL k)
   choose Fo hEqo hgeomOld using fun k : Fin N => hO (e k) (j k.succ) (hjo k)
-    (s (interleavedPieceEquiv N (.inr (.inl k))).succ) (hSR k)
+    (s (IndexEstimate.interleavedPieceEquiv N (.inr (.inl k))).succ) (hSR k)
   have htail : alphaO jf =ᶠ[𝓝 (hi jf)] alphaT :=
     (hGermO jf (hi jf) ⟨(hbounds jf).2.1, le_rfl⟩).trans hGermT.symm
   exact H.interleaved_weighted_trace_bound_of_action_minimum first last hle hv hupper hpast

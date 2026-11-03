@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSeparation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSeparation
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.ContDiff.ConnectionBootstrap
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientTransition
+module
+
+public import DifferentialGeometry.Analysis.Calculus.ContDiff.ConnectionBootstrap
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.CoefficientTransition
+
+@[expose] public section
 
 set_option autoImplicit false
 

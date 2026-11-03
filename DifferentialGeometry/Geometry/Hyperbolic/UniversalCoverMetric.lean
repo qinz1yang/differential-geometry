@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.UniversalCover
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Distance
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.UniversalCover
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Distance
+
+@[expose] public section
 
 open scoped Manifold ContDiff Bundle
 

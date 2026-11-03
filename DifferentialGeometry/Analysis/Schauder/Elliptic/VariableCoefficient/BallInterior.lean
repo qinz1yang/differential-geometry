@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Ball
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.BallHessian
-import DifferentialGeometry.Analysis.Schauder.Elliptic.VariableCoefficient.Interior
+module
+
+public import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Ball
+public import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.BallHessian
+public import DifferentialGeometry.Analysis.Schauder.Elliptic.VariableCoefficient.Interior
+
+@[expose] public section
 
 noncomputable section
 
@@ -9,26 +13,26 @@ open scoped BoundedContinuousFunction NNReal RealInnerProductSpace
 
 namespace DifferentialGeometry.Analysis.Schauder
 
-private abbrev Euc (n : Type*) := EuclideanSpace Real n
+abbrev BallInterior.Euc (n : Type*) := EuclideanSpace Real n
 
 variable {n F : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
   [NormedAddCommGroup F] [NormedSpace Real F] [CompleteSpace F]
 
 def variableBallCutoffSourceSupConst
-    (center : Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (center : BallInterior.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
     (A : n → n → NNReal)
-    (f u : BoundedContinuousFunction (Euc n) F)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F)) : NNReal :=
+    (f u : BoundedContinuousFunction (BallInterior.Euc n) F)
+    (du : BoundedContinuousFunction (BallInterior.Euc n) (BallInterior.Euc n →L[Real] F)) : NNReal :=
   variableCutoffSourceSupConst A
     ‖ballCutoffFDerivBoundedContinuousFunction center hr hrR‖₊ ‖du‖₊
     (Real.toNNReal (ballCutoffFDeriv2Bound r R)) ‖u‖₊
     (ballCutoffBoundedContinuousFunction center hr hrR) f
 
 def variableBallCutoffSourceHolderConst
-    (center : Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (center : BallInterior.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
     (A Ka : n → n → NNReal) (Kf Kdu Kd2chi Ku : NNReal)
-    (f u : BoundedContinuousFunction (Euc n) F)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F)) : NNReal :=
+    (f u : BoundedContinuousFunction (BallInterior.Euc n) F)
+    (du : BoundedContinuousFunction (BallInterior.Euc n) (BallInterior.Euc n →L[Real] F)) : NNReal :=
   variableCutoffSourceHolderConst A Ka
     (ballCutoffHolderConst r R) Kf
     (ballCutoffFDerivHolderConst r R) Kdu Kd2chi Ku
@@ -37,13 +41,13 @@ def variableBallCutoffSourceHolderConst
     (ballCutoffBoundedContinuousFunction center hr hrR) f
 
 def variableBallInteriorSchauderConst
-    (center : Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
-    (a : n → n → BoundedContinuousFunction (Euc n) Real) (x0 : Euc n)
+    (center : BallInterior.Euc n) {r R : Real} (hr : 0 ≤ r) (hrR : r < R)
+    (a : n → n → BoundedContinuousFunction (BallInterior.Euc n) Real) (x0 : BallInterior.Euc n)
     (hA : Matrix.PosDef (fun i j ↦ a i j x0))
     (alpha : NNReal) (A Ka omega : n → n → NNReal)
     (Kf Kdu Kd2chi Ku : NNReal)
-    (f u : BoundedContinuousFunction (Euc n) F)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F)) : NNReal :=
+    (f u : BoundedContinuousFunction (BallInterior.Euc n) F)
+    (du : BoundedContinuousFunction (BallInterior.Euc n) (BallInterior.Euc n →L[Real] F)) : NNReal :=
   (spdLaplacianSchauderConst (fun i j ↦ a i j x0) hA alpha
       (variableBallCutoffSourceHolderConst center hr hrR
         A Ka Kf Kdu Kd2chi Ku f u du)
@@ -55,31 +59,31 @@ def variableBallInteriorSchauderConst
         (∑ i, ∑ j, omega i j))
 
 theorem variable_coefficient_ball_interior_schauder_estimate_of_cutoffJet2_control
-    {center : Euc n} {rho r R : Real}
+    {center : BallInterior.Euc n} {rho r R : Real}
     (hrho : 0 ≤ rho) (hrhor : rho < r) (hrR : r < R)
     {alpha Kf Kdu Kd2chi Ku Kd2w Md2w : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
-    (a : n → n → BoundedContinuousFunction (Euc n) Real) (x0 : Euc n)
+    (a : n → n → BoundedContinuousFunction (BallInterior.Euc n) Real) (x0 : BallInterior.Euc n)
     (hA : Matrix.PosDef (fun i j ↦ a i j x0))
-    (f u : BoundedContinuousFunction (Euc n) F)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
-    (hu : ∀ x, HasFDerivAt (u : Euc n → F) (du x) x)
+    (f u : BoundedContinuousFunction (BallInterior.Euc n) F)
+    (du : BoundedContinuousFunction (BallInterior.Euc n) (BallInterior.Euc n →L[Real] F))
+    (d2u : BoundedContinuousFunction (BallInterior.Euc n)
+      (BallInterior.Euc n →L[Real] BallInterior.Euc n →L[Real] F))
+    (hu : ∀ x, HasFDerivAt (u : BallInterior.Euc n → F) (du x) x)
     (hdu : ∀ x,
-      HasFDerivAt (du : Euc n → Euc n →L[Real] F) (d2u x) x)
+      HasFDerivAt (du : BallInterior.Euc n → BallInterior.Euc n →L[Real] F) (d2u x) x)
     (hsource : ∀ x ∈ Metric.ball center R,
       variableMatrixLap a d2u x = f x)
     (Ka omega : n → n → NNReal)
-    (ha : ∀ i j, HolderWith (Ka i j) alpha (a i j : Euc n → Real))
+    (ha : ∀ i j, HolderWith (Ka i j) alpha (a i j : BallInterior.Euc n → Real))
     (homega : ∀ i j x, ‖a i j x0 - a i j x‖ ≤ omega i j)
-    (hfHolder : HolderWith Kf alpha (f : Euc n → F))
+    (hfHolder : HolderWith Kf alpha (f : BallInterior.Euc n → F))
     (hduHolder : HolderWith Kdu alpha
-      (du : Euc n → Euc n →L[Real] F))
+      (du : BallInterior.Euc n → BallInterior.Euc n →L[Real] F))
     (hd2chiHolder : HolderWith Kd2chi alpha
       (ballCutoffFDeriv2BoundedContinuousFunction center (hrho.trans hrhor.le) hrR :
-        Euc n → Euc n →L[Real] Euc n →L[Real] Real))
-    (huHolder : HolderWith Ku alpha (u : Euc n → F))
+        BallInterior.Euc n → BallInterior.Euc n →L[Real] BallInterior.Euc n →L[Real] Real))
+    (huHolder : HolderWith Ku alpha (u : BallInterior.Euc n → F))
     (hd2wNorm : ∀ x,
       ‖cutoffJet2
         (ballCutoffBoundedContinuousFunction center (hrho.trans hrhor.le) hrR)
@@ -91,13 +95,13 @@ theorem variable_coefficient_ball_interior_schauder_estimate_of_cutoffJet2_contr
         (ballCutoffBoundedContinuousFunction center (hrho.trans hrhor.le) hrR)
         (ballCutoffFDerivBoundedContinuousFunction center (hrho.trans hrhor.le) hrR)
         (ballCutoffFDeriv2BoundedContinuousFunction center (hrho.trans hrhor.le) hrR)
-        u du d2u : Euc n → Euc n →L[Real] Euc n →L[Real] F))
+        u du d2u : BallInterior.Euc n → BallInterior.Euc n →L[Real] BallInterior.Euc n →L[Real] F))
     (hsmall : spdLaplacianSchauderDefectConst
       (fun i j ↦ a i j x0) hA alpha
         (∑ i, ∑ j, (omega i j + Ka i j))
         (∑ i, ∑ j, omega i j) < 1) :
     eContDiffHolderGaugeOn 2 alpha (Metric.closedBall center rho)
-        (u : Euc n → F) ≤
+        (u : BallInterior.Euc n → F) ≤
       variableBallInteriorSchauderConst center (hrho.trans hrhor.le) hrR
         a x0 hA alpha (fun i j ↦ ‖a i j‖₊) Ka omega
         Kf Kdu Kd2chi Ku f u du := by
@@ -112,10 +116,10 @@ theorem variable_coefficient_ball_interior_schauder_estimate_of_cutoffJet2_contr
     intro x hx
     exact ballCutoff_eq_one_of_mem_closedBall hr hrR
       (Metric.ball_subset_closedBall hx)
-  have hchi : ∀ x, HasFDerivAt (chi : Euc n → Real) (dchi x) x :=
+  have hchi : ∀ x, HasFDerivAt (chi : BallInterior.Euc n → Real) (dchi x) x :=
     hasFDerivAt_ballCutoff center r R
   have hdchi : ∀ x,
-      HasFDerivAt (dchi : Euc n → Euc n →L[Real] Real) (d2chi x) x :=
+      HasFDerivAt (dchi : BallInterior.Euc n → BallInterior.Euc n →L[Real] Real) (d2chi x) x :=
     hasFDerivAt_ballCutoffFDeriv center r R
   have hsource' : ∀ x, chi x ≠ 0 → variableMatrixLap a d2u x = f x := by
     intro x hx
@@ -151,37 +155,37 @@ theorem variable_coefficient_ball_interior_schauder_estimate_of_cutoffJet2_contr
   · exact hsmall
 
 theorem variable_coefficient_ball_interior_schauder_estimate_of_global_small_coefficient_oscillation
-    {center : Euc n} {rho r R : Real}
+    {center : BallInterior.Euc n} {rho r R : Real}
     (hrho : 0 ≤ rho) (hrhor : rho < r) (hrR : r < R)
     {alpha Kf Kdu Ku Kd2u Md2u : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
-    (a : n → n → BoundedContinuousFunction (Euc n) Real) (x0 : Euc n)
+    (a : n → n → BoundedContinuousFunction (BallInterior.Euc n) Real) (x0 : BallInterior.Euc n)
     (hA : Matrix.PosDef (fun i j ↦ a i j x0))
-    (f u : BoundedContinuousFunction (Euc n) F)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
-    (hu : ∀ x, HasFDerivAt (u : Euc n → F) (du x) x)
+    (f u : BoundedContinuousFunction (BallInterior.Euc n) F)
+    (du : BoundedContinuousFunction (BallInterior.Euc n) (BallInterior.Euc n →L[Real] F))
+    (d2u : BoundedContinuousFunction (BallInterior.Euc n)
+      (BallInterior.Euc n →L[Real] BallInterior.Euc n →L[Real] F))
+    (hu : ∀ x, HasFDerivAt (u : BallInterior.Euc n → F) (du x) x)
     (hdu : ∀ x,
-      HasFDerivAt (du : Euc n → Euc n →L[Real] F) (d2u x) x)
+      HasFDerivAt (du : BallInterior.Euc n → BallInterior.Euc n →L[Real] F) (d2u x) x)
     (hsource : ∀ x ∈ Metric.ball center R,
       variableMatrixLap a d2u x = f x)
     (Ka omega : n → n → NNReal)
-    (ha : ∀ i j, HolderWith (Ka i j) alpha (a i j : Euc n → Real))
+    (ha : ∀ i j, HolderWith (Ka i j) alpha (a i j : BallInterior.Euc n → Real))
     (homega : ∀ i j x, ‖a i j x0 - a i j x‖ ≤ omega i j)
-    (hfHolder : HolderWith Kf alpha (f : Euc n → F))
+    (hfHolder : HolderWith Kf alpha (f : BallInterior.Euc n → F))
     (hduHolder : HolderWith Kdu alpha
-      (du : Euc n → Euc n →L[Real] F))
-    (huHolder : HolderWith Ku alpha (u : Euc n → F))
+      (du : BallInterior.Euc n → BallInterior.Euc n →L[Real] F))
+    (huHolder : HolderWith Ku alpha (u : BallInterior.Euc n → F))
     (hd2uHolder : HolderWith Kd2u alpha
-      (d2u : Euc n → Euc n →L[Real] Euc n →L[Real] F))
+      (d2u : BallInterior.Euc n → BallInterior.Euc n →L[Real] BallInterior.Euc n →L[Real] F))
     (hd2uNorm : ∀ x, ‖d2u x‖ ≤ Md2u)
     (hsmall : spdLaplacianSchauderDefectConst
       (fun i j ↦ a i j x0) hA alpha
         (∑ i, ∑ j, (omega i j + Ka i j))
         (∑ i, ∑ j, omega i j) < 1) :
     eContDiffHolderGaugeOn 2 alpha (Metric.closedBall center rho)
-        (u : Euc n → F) ≤
+        (u : BallInterior.Euc n → F) ≤
       variableBallInteriorSchauderConst center (hrho.trans hrhor.le) hrR
         a x0 hA alpha (fun i j ↦ ‖a i j‖₊) Ka omega Kf Kdu
         (ballCutoffFDeriv2HolderConst center (hrho.trans hrhor.le) hrR)
@@ -236,41 +240,41 @@ theorem variable_coefficient_ball_interior_schauder_estimate_of_global_small_coe
   · exact hsmall
 
 theorem variable_coefficient_ball_interior_schauder_estimate_of_coefficient_oscillation
-    {center : Euc n} {rho r R : Real}
+    {center : BallInterior.Euc n} {rho r R : Real}
     (hrho : 0 ≤ rho) (hrhor : rho < r) (hrR : r < R)
     {alpha Kf Kdu Ku Kd2u Md2u : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
-    (a : n → n → BoundedContinuousFunction (Euc n) Real)
+    (a : n → n → BoundedContinuousFunction (BallInterior.Euc n) Real)
     (hA : Matrix.PosDef (fun i j ↦ a i j center))
-    (f u : BoundedContinuousFunction (Euc n) F)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
-    (hu : ∀ x, HasFDerivAt (u : Euc n → F) (du x) x)
+    (f u : BoundedContinuousFunction (BallInterior.Euc n) F)
+    (du : BoundedContinuousFunction (BallInterior.Euc n) (BallInterior.Euc n →L[Real] F))
+    (d2u : BoundedContinuousFunction (BallInterior.Euc n)
+      (BallInterior.Euc n →L[Real] BallInterior.Euc n →L[Real] F))
+    (hu : ∀ x, HasFDerivAt (u : BallInterior.Euc n → F) (du x) x)
     (hdu : ∀ x,
-      HasFDerivAt (du : Euc n → Euc n →L[Real] F) (d2u x) x)
+      HasFDerivAt (du : BallInterior.Euc n → BallInterior.Euc n →L[Real] F) (d2u x) x)
     (hsource : ∀ x ∈ Metric.ball center R,
       variableMatrixLap a d2u x = f x)
     (A Ka omega : n → n → NNReal)
     (ha : ∀ i j, HolderWith (Ka i j) alpha
-      ((Metric.ball center R).domRestrict (a i j : Euc n → Real)))
+      ((Metric.ball center R).domRestrict (a i j : BallInterior.Euc n → Real)))
     (homega : ∀ i j x, x ∈ Metric.ball center R →
       ‖a i j center - a i j x‖ ≤ omega i j)
     (haNorm : ∀ i j x, x ∈ Metric.ball center R →
       ‖a i j x‖ ≤ A i j)
-    (hfHolder : HolderWith Kf alpha (f : Euc n → F))
+    (hfHolder : HolderWith Kf alpha (f : BallInterior.Euc n → F))
     (hduHolder : HolderWith Kdu alpha
-      (du : Euc n → Euc n →L[Real] F))
-    (huHolder : HolderWith Ku alpha (u : Euc n → F))
+      (du : BallInterior.Euc n → BallInterior.Euc n →L[Real] F))
+    (huHolder : HolderWith Ku alpha (u : BallInterior.Euc n → F))
     (hd2uHolder : HolderWith Kd2u alpha
-      (d2u : Euc n → Euc n →L[Real] Euc n →L[Real] F))
+      (d2u : BallInterior.Euc n → BallInterior.Euc n →L[Real] BallInterior.Euc n →L[Real] F))
     (hd2uNorm : ∀ x, ‖d2u x‖ ≤ Md2u)
     (hsmall : spdLaplacianSchauderDefectConst
       (fun i j ↦ a i j center) hA alpha
         (∑ i, ∑ j, (omega i j + Ka i j))
         (∑ i, ∑ j, omega i j) < 1) :
     eContDiffHolderGaugeOn 2 alpha (Metric.closedBall center rho)
-        (u : Euc n → F) ≤
+        (u : BallInterior.Euc n → F) ≤
       variableBallInteriorSchauderConst center (hrho.trans hrhor.le) hrR
         a center hA alpha A Ka omega Kf Kdu
         (ballCutoffFDeriv2HolderConst center (hrho.trans hrhor.le) hrR)
@@ -295,10 +299,10 @@ theorem variable_coefficient_ball_interior_schauder_estimate_of_coefficient_osci
     intro x hx
     exact ballCutoff_eq_one_of_mem_closedBall hr hrR
       (Metric.ball_subset_closedBall hx)
-  have hchi : ∀ x, HasFDerivAt (chi : Euc n → Real) (dchi x) x :=
+  have hchi : ∀ x, HasFDerivAt (chi : BallInterior.Euc n → Real) (dchi x) x :=
     hasFDerivAt_ballCutoff center r R
   have hdchi : ∀ x,
-      HasFDerivAt (dchi : Euc n → Euc n →L[Real] Real) (d2chi x) x :=
+      HasFDerivAt (dchi : BallInterior.Euc n → BallInterior.Euc n →L[Real] Real) (d2chi x) x :=
     hasFDerivAt_ballCutoffFDeriv center r R
   have hsource' : ∀ x, chi x ≠ 0 → variableMatrixLap a d2u x = f x := by
     intro x hx
@@ -324,12 +328,12 @@ theorem variable_coefficient_ball_interior_schauder_estimate_of_coefficient_osci
     fun x ↦ by simpa only [coe_nnnorm] using u.norm_coe_le_norm x
   have hduNorm : ∀ x, ‖du x‖ ≤ ‖du‖₊ :=
     fun x ↦ by simpa only [coe_nnnorm] using du.norm_coe_le_norm x
-  have hKchi : HolderWith Kchi alpha (chi : Euc n → Real) :=
+  have hKchi : HolderWith Kchi alpha (chi : BallInterior.Euc n → Real) :=
     ballCutoff_holderWith hr hrR halpha0.le halpha1.le
-  have hKdchi : HolderWith Kdchi alpha (dchi : Euc n → Euc n →L[Real] Real) :=
+  have hKdchi : HolderWith Kdchi alpha (dchi : BallInterior.Euc n → BallInterior.Euc n →L[Real] Real) :=
     ballCutoffFDeriv_holderWith hr hrR halpha0.le halpha1.le
   have hKd2chi : HolderWith Kd2chi alpha
-      (d2chi : Euc n → Euc n →L[Real] Euc n →L[Real] Real) :=
+      (d2chi : BallInterior.Euc n → BallInterior.Euc n →L[Real] BallInterior.Euc n →L[Real] Real) :=
     ballCutoffFDeriv2_holderWith hr hrR halpha0.le halpha1.le
   have hchiSupport : ∀ x, x ∉ Metric.ball center R → chi x = 0 := by
     intro x hx
@@ -371,32 +375,32 @@ theorem variable_coefficient_ball_interior_schauder_estimate_of_coefficient_osci
   · exact hsmall
 
 theorem variable_coefficient_ball_interior_schauder_estimate_of_small_coefficient_oscillation
-    {center : Euc n} {rho r R : Real}
+    {center : BallInterior.Euc n} {rho r R : Real}
     (hrho : 0 ≤ rho) (hrhor : rho < r) (hrR : r < R)
     {alpha Kf Kdu Ku Kd2u Md2u : NNReal}
     (halpha0 : 0 < alpha) (halpha1 : alpha < 1)
-    (a : n → n → BoundedContinuousFunction (Euc n) Real)
+    (a : n → n → BoundedContinuousFunction (BallInterior.Euc n) Real)
     (hA : Matrix.PosDef (fun i j ↦ a i j center))
-    (f u : BoundedContinuousFunction (Euc n) F)
-    (du : BoundedContinuousFunction (Euc n) (Euc n →L[Real] F))
-    (d2u : BoundedContinuousFunction (Euc n)
-      (Euc n →L[Real] Euc n →L[Real] F))
-    (hu : ∀ x, HasFDerivAt (u : Euc n → F) (du x) x)
+    (f u : BoundedContinuousFunction (BallInterior.Euc n) F)
+    (du : BoundedContinuousFunction (BallInterior.Euc n) (BallInterior.Euc n →L[Real] F))
+    (d2u : BoundedContinuousFunction (BallInterior.Euc n)
+      (BallInterior.Euc n →L[Real] BallInterior.Euc n →L[Real] F))
+    (hu : ∀ x, HasFDerivAt (u : BallInterior.Euc n → F) (du x) x)
     (hdu : ∀ x,
-      HasFDerivAt (du : Euc n → Euc n →L[Real] F) (d2u x) x)
+      HasFDerivAt (du : BallInterior.Euc n → BallInterior.Euc n →L[Real] F) (d2u x) x)
     (hsource : ∀ x ∈ Metric.ball center R,
       variableMatrixLap a d2u x = f x)
     (A Ka : n → n → NNReal)
     (ha : ∀ i j, HolderWith (Ka i j) alpha
-      ((Metric.ball center R).domRestrict (a i j : Euc n → Real)))
+      ((Metric.ball center R).domRestrict (a i j : BallInterior.Euc n → Real)))
     (haNorm : ∀ i j x, x ∈ Metric.ball center R →
       ‖a i j x‖ ≤ A i j)
-    (hfHolder : HolderWith Kf alpha (f : Euc n → F))
+    (hfHolder : HolderWith Kf alpha (f : BallInterior.Euc n → F))
     (hduHolder : HolderWith Kdu alpha
-      (du : Euc n → Euc n →L[Real] F))
-    (huHolder : HolderWith Ku alpha (u : Euc n → F))
+      (du : BallInterior.Euc n → BallInterior.Euc n →L[Real] F))
+    (huHolder : HolderWith Ku alpha (u : BallInterior.Euc n → F))
     (hd2uHolder : HolderWith Kd2u alpha
-      (d2u : Euc n → Euc n →L[Real] Euc n →L[Real] F))
+      (d2u : BallInterior.Euc n → BallInterior.Euc n →L[Real] BallInterior.Euc n →L[Real] F))
     (hd2uNorm : ∀ x, ‖d2u x‖ ≤ Md2u)
     (hsmall : spdLaplacianSchauderDefectConst
       (fun i j ↦ a i j center) hA alpha
@@ -404,7 +408,7 @@ theorem variable_coefficient_ball_interior_schauder_estimate_of_small_coefficien
           (holderBallOscillationConst R alpha (Ka i j) + Ka i j))
         (∑ i, ∑ j, holderBallOscillationConst R alpha (Ka i j)) < 1) :
     eContDiffHolderGaugeOn 2 alpha (Metric.closedBall center rho)
-        (u : Euc n → F) ≤
+        (u : BallInterior.Euc n → F) ≤
       variableBallInteriorSchauderConst center (hrho.trans hrhor.le) hrR
         a center hA alpha A Ka
         (fun i j ↦ holderBallOscillationConst R alpha (Ka i j))

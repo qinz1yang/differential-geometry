@@ -1,11 +1,15 @@
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-import Mathlib.MeasureTheory.Measure.Haar.Unique
-import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierMajorant
-import DifferentialGeometry.Geometry.Measure.Area.Positivity
-import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaTwoParameterDerivative
-import DifferentialGeometry.Analysis.Integration.ParametricIntegral
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierMajorant
+public import DifferentialGeometry.Geometry.Measure.Area.Positivity
+public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaTwoParameterDerivative
+public import DifferentialGeometry.Analysis.Integration.ParametricIntegral
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Trace
-import Mathlib.Analysis.InnerProductSpace.Positive
-import DifferentialGeometry.Analysis.InnerProductSpace.SpectralBounds
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import DifferentialGeometry.Analysis.InnerProductSpace.SpectralBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

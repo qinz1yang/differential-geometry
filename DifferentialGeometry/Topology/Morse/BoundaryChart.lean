@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Diffeomorph.Extension
-import DifferentialGeometry.Topology.Morse.BoundaryIsotopy
-import DifferentialGeometry.Topology.Morse.BoundaryModification
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.Extension
+public import DifferentialGeometry.Topology.Morse.BoundaryIsotopy
+public import DifferentialGeometry.Topology.Morse.BoundaryModification
+
+@[expose] public section
 
 open scoped ContDiff Manifold Topology
 

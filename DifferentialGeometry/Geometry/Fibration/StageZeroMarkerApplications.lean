@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.StageZeroMarker
+module
+
+public import DifferentialGeometry.Geometry.Fibration.StageZeroMarker
+
+@[expose] public section
 
 set_option autoImplicit false
 

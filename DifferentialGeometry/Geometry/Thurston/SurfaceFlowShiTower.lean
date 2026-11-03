@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowShiEstimate
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceEntropyBasic
+module
+
+public import DifferentialGeometry.Geometry.Thurston.SurfaceFlowShiEstimate
+
+@[expose] public section
 
 set_option autoImplicit false
 

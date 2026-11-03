@@ -3,11 +3,15 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow
 -/
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.Topology.NatEmbedding
-import DifferentialGeometry.Topology.Connected.BicollarComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchNestedDescent
+module
+
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.NatEmbedding
+public import DifferentialGeometry.Topology.Connected.BicollarComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchNestedDescent
+
+@[expose] public section
 
 open Set Topology
 

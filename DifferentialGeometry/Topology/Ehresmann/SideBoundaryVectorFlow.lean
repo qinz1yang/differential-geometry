@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Pi
-import Mathlib.Geometry.Manifold.Submersion
-import Mathlib.Geometry.Manifold.VectorField.Pullback
-import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
-import DifferentialGeometry.Geometry.Submersion.VectorFieldLift
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Pi
+public import Mathlib.Geometry.Manifold.Submersion
+public import Mathlib.Geometry.Manifold.VectorField.Pullback
+public import DifferentialGeometry.Topology.Ehresmann.SideBoundaryInterval
+
+@[expose] public section
 
 set_option autoImplicit false
 

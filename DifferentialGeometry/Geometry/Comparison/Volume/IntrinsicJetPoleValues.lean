@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.PolarTwoJet
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.PolarTwoJet
+
+@[expose] public section
 
 set_option autoImplicit false
 

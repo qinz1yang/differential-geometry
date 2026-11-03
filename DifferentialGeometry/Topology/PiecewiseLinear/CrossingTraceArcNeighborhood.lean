@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingTraceCircles
-import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDeletion
-import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereLocallyPlanar
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingTraceCircles
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchDeletion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereLocallyPlanar
+
+@[expose] public section
 
 open Set Topology
 

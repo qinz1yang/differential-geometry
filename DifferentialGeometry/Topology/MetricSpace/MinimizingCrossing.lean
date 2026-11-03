@@ -1,7 +1,10 @@
-import Mathlib.Topology.EMetricSpace.Lipschitz
-import DifferentialGeometry.Topology.MetricSpace.CompactMinimizingCurve
-import DifferentialGeometry.Topology.MetricSpace.SegmentConcatenation
-import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
+module
+
+public import Mathlib.Topology.EMetricSpace.Lipschitz
+public import DifferentialGeometry.Topology.MetricSpace.CompactMinimizingCurve
+public import DifferentialGeometry.Topology.SphereSeparation.ComplementPair
+
+@[expose] public section
 
 set_option autoImplicit false
 

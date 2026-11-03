@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterEdgeModel
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterGram
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterRawDelta
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterStaged
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterVolumeExit
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterWholeSupportCountInstance
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterEdgeModel
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterGram
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterRawDelta
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterStaged
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterNbBinding
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalCurveHarnack
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedCurveEnergyBound
-import DifferentialGeometry.Geometry.Curvature.PointedRicciConvergence
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedCurveEnergyBound
+public import DifferentialGeometry.Geometry.Curvature.PointedRicciConvergence
+
+@[expose] public section
 
 noncomputable section
 
@@ -21,16 +22,16 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-private local instance integratedLimitTopology {D : RealTimeInterval}
+local instance integratedLimitTopology {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : TopologicalSpace F.M := F.topology
-private local instance integratedLimitCharted {D : RealTimeInterval}
+local instance integratedLimitCharted {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : ChartedSpace H F.M := F.charted
-private local instance integratedLimitSmooth {D : RealTimeInterval}
+local instance integratedLimitSmooth {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I ∞ F.M := F.smooth
-private local instance integratedLimitC1 {D : RealTimeInterval}
+local instance integratedLimitC1 {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance integratedLimitT2 {D : RealTimeInterval}
+local instance integratedLimitT2 {D : RealTimeInterval}
     (F : PointedFlowData.{u, uE, uH} (I := I) D) : T2Space F.M := F.t2
 
 private local instance integratedMetricTopology
@@ -81,10 +82,8 @@ theorem pointed_limit_compensated_scalar_monotoneOn
       (fun t => Phi.map i (gamma t)) hU hg).comp
       (continuous_id.prodMk continuous_id).continuousOn
       (fun t ht => ⟨hcar ht, hcurve ht⟩)
-  have hdom : ∀ᶠ i in atTop, ∀ t ∈ Icc a b, ‖energy i t‖ ≤ B := by
-    filter_upwards [hbound] with i hi
-    obtain ⟨U, hU, hcurve, hg, hnorm⟩ := hi
-    exact hnorm
+  have hdom : ∀ᶠ i in atTop, ∀ t ∈ Icc a b, ‖energy i t‖ ≤ B :=
+    hbound.mono fun _ hi => hi.choose_spec.2.2.2
   have hmono : ∀ᶠ i in atTop, MonotoneOn
       (fun t => scalar i t + (1 / 2 : ℝ) * ∫ s in a..t, energy i s) (Icc a b) := by
     filter_upwards [hbound] with i hi

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Analysis.Convex.Integral
-import DifferentialGeometry.Analysis.Integration.EntropyMix
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.Convex.Integral
+public import DifferentialGeometry.Analysis.Integration.EntropyMix
+public import DifferentialGeometry.Analysis.Integration.L2.Basic
+public import DifferentialGeometry.Geometry.Operator.Scalar.Calculus
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Operator
 

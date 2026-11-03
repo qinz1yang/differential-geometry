@@ -1,24 +1,13 @@
-import DifferentialGeometry.Analysis.Calculus.AnalyticTransfer
-import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.Family
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
-import DifferentialGeometry.Analysis.Integration.L2.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
-import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Kernel
-import DifferentialGeometry.Analysis.Sobolev.Tools.Translation
-import DifferentialGeometry.External.DeGiorgi.EllipticCoefficients
-import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Approximation
-import DifferentialGeometry.Geometry.Connection.Realization.Basic
-import DifferentialGeometry.Geometry.Metric.Comparison.BallMonotonicity
-import DifferentialGeometry.Geometry.Operator.Hessian.Basic
-import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
-import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
-import DifferentialGeometry.Geometry.TensorField.Product.Basis
-import DifferentialGeometry.Geometry.TensorField.Algebra.Contraction
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Expansion
-import DifferentialGeometry.Geometry.TensorField.Field
-import DifferentialGeometry.Geometry.TensorField.PositiveSemidefinite
-import DifferentialGeometry.Analysis.Elliptic.Coefficients
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
+public import DifferentialGeometry.Analysis.Elliptic.Coefficients
+public import DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
+public import DifferentialGeometry.Geometry.Coordinates.Frame.Chart
+public import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -68,7 +57,7 @@ private lemma gramMatrixOnEuclid_posDef
     (extChartAt I alpha).map_target h_tgt
   have h_base : x ∈ (trivializationAt E (TangentSpace I) alpha).baseSet := by
     change x ∈ (chartAt H alpha).source
-    rwa [extChartAt_source_eq_chartAt_source (I := I)] at h_src
+    rwa [DifferentialGeometry.Tensor.Coordinates.extChartAt_source_eq_chartAt_source (I := I)] at h_src
   have hG :
       (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
         (I := I) g alpha x).PosDef :=

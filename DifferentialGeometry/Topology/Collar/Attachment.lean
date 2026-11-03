@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Collar.AttachmentRescaling
-import DifferentialGeometry.Topology.Order.IntervalPush
+module
+
+public import DifferentialGeometry.Topology.Collar.AttachmentRescaling
+public import DifferentialGeometry.Topology.Order.IntervalPush
+
+@[expose] public section
 
 open Set Function Topology
 set_option autoImplicit false

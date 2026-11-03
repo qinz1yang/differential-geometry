@@ -3,8 +3,12 @@ Copyright (c) 2026 Bennett Chow. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Bennett Chow, OpenAI
 -/
-import DifferentialGeometry.Topology.FundamentalGroup.RealProjective
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSum
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.RealProjective
+public import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSum
+
+@[expose] public section
 
 set_option autoImplicit false
 

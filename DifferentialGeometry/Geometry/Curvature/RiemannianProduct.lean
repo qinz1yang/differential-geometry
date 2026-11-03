@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Product
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Product
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +23,7 @@ section Curvature
 variable [CompleteSpace E]
 variable [I.Boundaryless] [T2Space M]
 
-private local instance upstreamRiemannianProductC1 : IsManifold I 1 M :=
+local instance upstreamRiemannianProductC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 set_option backward.isDefEq.respectTransparency false in

@@ -1,5 +1,9 @@
-import Mathlib.Topology.Order.Compact
-import Mathlib.Analysis.Normed.Group.Continuity
+module
+
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Analysis.Normed.Group.Continuity
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Topology.Order.IntermediateValue
-import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Topology.Order.IntermediateValue
+public import DifferentialGeometry.Topology.SphereSeparation.TwoSidedSeparation
+
+@[expose] public section
 
 open Set Metric
 

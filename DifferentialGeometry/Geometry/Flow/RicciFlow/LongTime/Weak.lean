@@ -1,10 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrCast
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VectorThresholdBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HeqStart
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HimproveEvent
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hreg
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IcoDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrCast
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VectorThresholdBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HeqStart
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HimproveEvent
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hreg
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IcoDatum
+
+@[expose] public section
 
 set_option autoImplicit false
 

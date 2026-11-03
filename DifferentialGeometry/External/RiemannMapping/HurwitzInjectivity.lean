@@ -3,12 +3,16 @@ Copyright (c) 2026 Yury Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury Kudryashov
 -/
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.Analysis.Complex.LocallyUniformLimit
-import Mathlib.Analysis.Calculus.LogDeriv
-import Mathlib.MeasureTheory.Integral.CircleIntegral
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.Topology.DiscreteSubset
+module
+
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
+public import Mathlib.Analysis.Calculus.LogDeriv
+public import Mathlib.MeasureTheory.Integral.CircleIntegral
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Topology.DiscreteSubset
+
+@[expose] public section
 
 /-!
 # Hurwitz limits and injectivity

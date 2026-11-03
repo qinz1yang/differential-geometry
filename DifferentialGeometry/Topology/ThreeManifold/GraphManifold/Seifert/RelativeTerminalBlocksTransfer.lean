@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerKeptPorts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminalSelfSeam
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationContract
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedgerKeptPorts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminalSelfSeam
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationContract
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -30,7 +34,7 @@ theorem relativeKeptIndex_injective {i i' : Fin T.components.count}
       T.contractAlongKeptIndex S K hK hext hk hconn hi') : i = i' :=
   (T.subIndexOf_eq_iff _ _).mp (Fin.castSucc_injective _ he)
 
-private theorem relativeTransfer_leftPiece (c : Fin T.pairing.count) (hc : c ∉ K)
+theorem relativeTransfer_leftPiece (c : Fin T.pairing.count) (hc : c ∉ K)
     (hi : T.leftPiece c ∉ S) :
     (T.contractAlong S K hK hext hk hconn).leftPiece
       (Fintype.equivFin (T.AlongUnpairedSeam K) ⟨c, hc⟩) =
@@ -77,7 +81,7 @@ include hK hG in
 theorem relativeTransfer_arm_not_mem (l : Fin d.fillingCount) : G.arm l ∉ K :=
   fun hl => G.relativeTransfer_solid_not_mem S hG l (hK (G.arm l) hl).1
 
-private theorem relativeTransfer_arm_right (l : Fin d.fillingCount) :
+theorem relativeTransfer_arm_right (l : Fin d.fillingCount) :
     (T.contractAlong S K hK hext hk hconn).rightPiece
       (Fintype.equivFin (T.AlongUnpairedSeam K)
         ⟨G.arm l, G.relativeTransfer_arm_not_mem S K hK hG l⟩) =

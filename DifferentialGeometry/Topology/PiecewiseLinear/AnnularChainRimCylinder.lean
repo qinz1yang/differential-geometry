@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainOpenCellCoordinates
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainOpenCellCylinder
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimCoordinates
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimIncidence
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainOpenCellCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainOpenCellCylinder
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimCoordinates
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularChainRimIncidence
+
+@[expose] public section
 
 open Set Topology
 

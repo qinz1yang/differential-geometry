@@ -2,10 +2,14 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.Topology.TietzeExtension
-import Mathlib.Topology.UniformSpace.Uniformizable
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.TimelikeAveraging
+module
+
+public import Mathlib.Topology.TietzeExtension
+public import Mathlib.Topology.UniformSpace.Uniformizable
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.CrossSections
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.TimelikeAveraging
+
+@[expose] public section
 
 noncomputable section
 

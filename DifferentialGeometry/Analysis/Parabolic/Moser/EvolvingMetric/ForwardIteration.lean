@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.ReverseHolder
-import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.ForwardIteration
-import DifferentialGeometry.Analysis.Integration.Measure.ProductComparison
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.ReverseHolder
+public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.ForwardIteration
+public import DifferentialGeometry.Analysis.Integration.Measure.ProductComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

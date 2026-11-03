@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreData
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelChain
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalSheetTopology
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageLocalSheet
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreData
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleLevelChain
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalSheetTopology
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageLocalSheet
+
+@[expose] public section
 
 set_option autoImplicit false
 

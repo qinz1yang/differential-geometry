@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCompactness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSmall
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Transport
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitBasic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCompactness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitSmall
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Transport
+
+@[expose] public section
 
 set_option autoImplicit false
 

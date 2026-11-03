@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryTimeControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTopAdapter
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryTimeControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCore
+
+@[expose] public section
 
 set_option autoImplicit false
 

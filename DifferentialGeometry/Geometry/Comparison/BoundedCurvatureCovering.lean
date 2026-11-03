@@ -1,12 +1,16 @@
-import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
-import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalLocalCompactness
-import DifferentialGeometry.Geometry.Comparison.LocalChartCovering
-import DifferentialGeometry.Geometry.Comparison.NearbyPairedChart
-import DifferentialGeometry.Geometry.Comparison.RescaleComparison
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
-import DifferentialGeometry.Geometry.Metric.Scaling.RescaleLength
-import DifferentialGeometry.Topology.MetricSpace.ChartNetBound
-import DifferentialGeometry.Topology.MetricSpace.RescaleNetBound
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
+public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalLocalCompactness
+public import DifferentialGeometry.Geometry.Comparison.LocalChartCovering
+public import DifferentialGeometry.Geometry.Comparison.NearbyPairedChart
+public import DifferentialGeometry.Geometry.Comparison.RescaleComparison
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
+public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleLength
+public import DifferentialGeometry.Topology.MetricSpace.ChartNetBound
+public import DifferentialGeometry.Topology.MetricSpace.RescaleNetBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

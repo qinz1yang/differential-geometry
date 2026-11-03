@@ -1,5 +1,10 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalZeroNaturality
-import DifferentialGeometry.External.CanonicalTopology.Topology.Manifold.SphereOutwardOrientation
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.LocalZeroNaturality
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Manifold.SphereOutwardOrientation
+
+@[expose] public section
+
 noncomputable section
 
 open Bundle ContinuousMap Metric Module Set

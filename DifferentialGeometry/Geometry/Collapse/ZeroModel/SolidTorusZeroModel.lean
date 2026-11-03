@@ -1,14 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
-import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection
-import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
-import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelAtlasBridgeApplications
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
-import DifferentialGeometry.Topology.Manifold.SmoothOrientationComposition
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
-import DifferentialGeometry.Topology.VectorBundle.CircleBase.OrthonormalFrame
-import DifferentialGeometry.Topology.VectorBundle.CircleBase.SolidTorusDiscApplications
-import DifferentialGeometry.Topology.VectorBundle.FrameTrivializationApplications
+module
+
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelAtlasBridgeApplications
+public import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
+public import DifferentialGeometry.Topology.VectorBundle.CircleBase.OrthonormalFrame
+public import DifferentialGeometry.Topology.VectorBundle.CircleBase.SolidTorusDiscApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

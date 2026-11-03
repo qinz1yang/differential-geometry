@@ -1,13 +1,16 @@
-import Mathlib.Geometry.Manifold.LocalDiffeomorph
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import Mathlib.MeasureTheory.Measure.WithDensity
-import Mathlib.Topology.ContinuousMap.CompactlySupported
-import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
-import Mathlib.MeasureTheory.Function.LocallyIntegrable
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+module
+
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.WithDensity
+public import Mathlib.Topology.ContinuousMap.CompactlySupported
+public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+public import Mathlib.MeasureTheory.Function.LocallyIntegrable
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+
+@[expose] public section
 
 noncomputable section
 
@@ -32,7 +35,7 @@ section
 variable {Mk : Type*} [TopologicalSpace Mk] [ChartedSpace H Mk]
   [IsManifold I (⊤ : WithTop ℕ∞) Mk] [T2Space Mk] [SigmaCompactSpace Mk]
 
-private local instance : MeasurableSpace Mk := borel Mk
+local instance instMeasurableSpacePushforwardConvergence : MeasurableSpace Mk := borel Mk
 private local instance : BorelSpace Mk := ⟨rfl⟩
 
 def mapRestrictRiemannianVolume
@@ -53,7 +56,7 @@ variable {Mk : ι → Type*} [∀ k, TopologicalSpace (Mk k)] [∀ k, ChartedSpa
   [∀ k, IsManifold I (⊤ : WithTop ℕ∞) (Mk k)] [∀ k, T2Space (Mk k)]
   [∀ k, SigmaCompactSpace (Mk k)]
 
-private local instance instMeasurableSpaceMk (k : ι) : MeasurableSpace (Mk k) := borel (Mk k)
+local instance instMeasurableSpaceMk (k : ι) : MeasurableSpace (Mk k) := borel (Mk k)
 private local instance instBorelSpaceMk (k : ι) : BorelSpace (Mk k) := ⟨rfl⟩
 
 theorem tendsto_integral_map_riemannianVolume_withDensity_of_tendstoLocallyUniformly

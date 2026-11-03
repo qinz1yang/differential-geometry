@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.SectionLimit
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tensor.Chart.Wkp.SectionLimit
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.TensorChartTransition
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -23,7 +27,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-@[reducible] private def rawRSTriv (r s : ℕ) (α : M) :
+@[reducible] def rawRSTriv (r s : ℕ) (α : M) :
     Trivialization (TensorRSModel r s ℝ E)
       (Bundle.TotalSpace.proj (F := TensorRSModel r s ℝ E)
         (E := fun y : M => TensorRSSpace r s I y)) :=

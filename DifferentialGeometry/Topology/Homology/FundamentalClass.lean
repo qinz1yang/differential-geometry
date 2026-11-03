@@ -1,5 +1,10 @@
-import Mathlib.Algebra.Field.ZMod
-import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryHomology
+module
+
+public import Mathlib.Algebra.Field.ZMod
+public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryHomology
+import all DifferentialGeometry.Topology.PiecewiseLinear.OrderedChainCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

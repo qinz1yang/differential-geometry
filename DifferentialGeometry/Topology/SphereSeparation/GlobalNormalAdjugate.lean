@@ -1,11 +1,14 @@
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Matrix.Rank
-import Mathlib.LinearAlgebra.CrossProduct
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.Analysis.Normed.Module.Normalize
-import DifferentialGeometry.Topology.SphereSeparation.GlobalNormal
-import DifferentialGeometry.Analysis.Matrix.AdjugateRank
-import DifferentialGeometry.Analysis.InnerProductSpace.CofactorNormal
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.Normed.Module.Normalize
+public import DifferentialGeometry.Topology.SphereSeparation.GlobalNormal
+public import DifferentialGeometry.Analysis.InnerProductSpace.CofactorNormal
+
+@[expose] public section
 
 open Function Set Matrix
 open scoped ContDiff Manifold Topology Matrix.Norms.Elementwise

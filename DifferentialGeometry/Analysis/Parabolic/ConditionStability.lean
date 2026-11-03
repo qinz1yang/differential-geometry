@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Schauder.Holder.Basic
+module
+
+public import DifferentialGeometry.Analysis.Schauder.Holder.Basic
+
+@[expose] public section
 
 noncomputable section
 

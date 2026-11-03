@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBalls
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTorusDiameter
-import DifferentialGeometry.Analysis.Integration.Measure.ExpDensity
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBalls
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTorusDiameter
+public import DifferentialGeometry.Analysis.Integration.Measure.ExpDensity
+
+@[expose] public section
 
 set_option autoImplicit false
 

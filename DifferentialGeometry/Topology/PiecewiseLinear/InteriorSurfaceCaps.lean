@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.BallPairModel
-import DifferentialGeometry.Topology.PiecewiseLinear.ConeSphereBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellSubcomplex
-import DifferentialGeometry.Topology.PiecewiseLinear.UpperLinkBoundary
-import DifferentialGeometry.Topology.PiecewiseLinear.UpperLinkSubcomplex
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConeSphereBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellSubcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.UpperLinkBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.UpperLinkSubcomplex
+
+@[expose] public section
 
 open Set
 

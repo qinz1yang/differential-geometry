@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BootstrapBallGridTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BadTransitionPersistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BootstrapBallGridTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BadTransitionPersistence
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import DifferentialGeometry.Geometry.Connection.ConnectionForm
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import DifferentialGeometry.Geometry.Connection.ConnectionForm
+
+@[expose] public section
 
 noncomputable section
 

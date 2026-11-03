@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarComparison
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarStatementG
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
-import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarComparison
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarStatementG
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
+public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphSimplexCofaces
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnEndpoints
-import DifferentialGeometry.Topology.PiecewiseLinear.SourceCutOrder
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphSimplexCofaces
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnEndpoints
+public import DifferentialGeometry.Topology.PiecewiseLinear.SourceCutOrder
+
+@[expose] public section
 
 open Set
 

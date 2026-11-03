@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.Caratheodory
-import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.EnclosingSimplex
-import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexUnion
+module
+
+public import Mathlib.Analysis.Convex.Caratheodory
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.EnclosingSimplex
+public import DifferentialGeometry.Topology.SimplicialComplex.Subcomplex.SubcomplexUnion
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

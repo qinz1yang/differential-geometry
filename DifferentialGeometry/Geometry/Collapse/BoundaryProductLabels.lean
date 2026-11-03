@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphPresentationProduct
-import DifferentialGeometry.Geometry.Collapse.BoundaryProductPresentation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryParameterThresholds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphPresentationProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 

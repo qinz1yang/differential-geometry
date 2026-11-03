@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Homology.SimplexBoundarySphereGenerator
-import DifferentialGeometry.Topology.Homology.SphereHurewiczPrecomposition
-import DifferentialGeometry.Topology.Homology.TriangleSpherePairing
+module
+
+public import DifferentialGeometry.Topology.Homology.SimplexBoundarySphereGenerator
+public import DifferentialGeometry.Topology.Homology.SphereHurewiczPrecomposition
+public import DifferentialGeometry.Topology.Homology.TriangleSpherePairing
+
+@[expose] public section
 
 noncomputable section
 

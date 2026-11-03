@@ -1,7 +1,11 @@
-import Mathlib.GroupTheory.Abelianization.Defs
-import Mathlib.GroupTheory.Coprod.Basic
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
-import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
+module
+
+public import Mathlib.GroupTheory.Abelianization.Defs
+public import Mathlib.GroupTheory.Coprod.Basic
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+public import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -11,25 +15,25 @@ universe u v
 
 namespace DifferentialGeometry.Algebra.Group
 
-private def coprodLiftInl (G : Type u) (H : Type v) [Group G] [Group H] :
+def coprodLiftInl (G : Type u) (H : Type v) [Group G] [Group H] :
     Abelianization G →* Abelianization (Monoid.Coprod G H) :=
   Abelianization.lift
     ((Abelianization.of (G := Monoid.Coprod G H)).comp
       (Monoid.Coprod.inl : G →* Monoid.Coprod G H))
 
-private def coprodLiftInr (G : Type u) (H : Type v) [Group G] [Group H] :
+def coprodLiftInr (G : Type u) (H : Type v) [Group G] [Group H] :
     Abelianization H →* Abelianization (Monoid.Coprod G H) :=
   Abelianization.lift
     ((Abelianization.of (G := Monoid.Coprod G H)).comp
       (Monoid.Coprod.inr : H →* Monoid.Coprod G H))
 
-private def coprodToAbelianizationProd (G : Type u) (H : Type v) [Group G] [Group H] :
+def coprodToAbelianizationProd (G : Type u) (H : Type v) [Group G] [Group H] :
     Monoid.Coprod G H →* Abelianization G × Abelianization H :=
   Monoid.Coprod.lift
     ((MonoidHom.inl (Abelianization G) (Abelianization H)).comp (Abelianization.of (G := G)))
     ((MonoidHom.inr (Abelianization G) (Abelianization H)).comp (Abelianization.of (G := H)))
 
-private def abelianizationProdToCoprod (G : Type u) (H : Type v) [Group G] [Group H] :
+def abelianizationProdToCoprod (G : Type u) (H : Type v) [Group G] [Group H] :
     Abelianization G × Abelianization H →* Abelianization (Monoid.Coprod G H) where
   toFun p := coprodLiftInl G H p.1 * coprodLiftInr G H p.2
   map_one' := by simp [coprodLiftInl, coprodLiftInr]
@@ -75,7 +79,7 @@ private theorem coprodToAbelianizationProd_comp_coprodLiftInr
       Abelianization.of (Monoid.Coprod.inr h) from rfl, Abelianization.lift_apply_of]
   rfl
 
-private theorem abelianizationProdToCoprod_comp_coprodToAbelianizationProd
+theorem abelianizationProdToCoprod_comp_coprodToAbelianizationProd
     (G : Type u) (H : Type v) [Group G] [Group H] :
     (abelianizationProdToCoprod G H).comp (Abelianization.lift (coprodToAbelianizationProd G H)) =
       MonoidHom.id (Abelianization (Monoid.Coprod G H)) := by
@@ -88,7 +92,7 @@ private theorem abelianizationProdToCoprod_comp_coprodToAbelianizationProd
     simp only [MonoidHom.comp_apply, Abelianization.lift_apply_of]
     simp [abelianizationProdToCoprod, coprodLiftInl, coprodLiftInr, coprodToAbelianizationProd]
 
-private theorem lift_coprodToAbelianizationProd_comp_abelianizationProdToCoprod
+theorem lift_coprodToAbelianizationProd_comp_abelianizationProdToCoprod
     (G : Type u) (H : Type v) [Group G] [Group H] :
     (Abelianization.lift (coprodToAbelianizationProd G H)).comp (abelianizationProdToCoprod G H) =
       MonoidHom.id (Abelianization G × Abelianization H) := by

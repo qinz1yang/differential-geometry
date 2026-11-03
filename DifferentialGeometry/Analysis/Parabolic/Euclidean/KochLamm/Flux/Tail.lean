@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.FirstDerivative.GaussianSplit
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Kernel
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Tail
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.FirstDerivative.GaussianSplit
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Kernel
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Tail
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanGlobalData
-import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanExpansion
+module
+
+public import DifferentialGeometry.Topology.Engulfing.Newman.Data.NewmanGlobalData
+public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanExpansion
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

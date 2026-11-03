@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Fibration.CircleRemainderBundle
-import DifferentialGeometry.Geometry.Fibration.ZeroSlimEdgePieces
-import DifferentialGeometry.Geometry.Fibration.FourPieceDecomposition
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.ZeroSublevelEdgePieces
+module
+
+public import DifferentialGeometry.Geometry.Fibration.CircleRemainderBundle
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.ZeroSublevelEdgePieces
+
+@[expose] public section
 
 set_option autoImplicit false
 

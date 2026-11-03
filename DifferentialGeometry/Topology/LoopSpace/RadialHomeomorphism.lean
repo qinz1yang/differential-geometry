@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
-import DifferentialGeometry.Topology.LoopSpace.RadialExtension
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
+public import DifferentialGeometry.Topology.LoopSpace.RadialExtension
+
+@[expose] public section
 
 noncomputable section
 

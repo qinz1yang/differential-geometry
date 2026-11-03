@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundarySphere
-import DifferentialGeometry.Topology.PiecewiseLinear.VertexSupportedMoves
-import DifferentialGeometry.Topology.PiecewiseLinear.SupportedSurfaceGeneralPosition
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundarySphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.VertexSupportedMoves
+public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedSurfaceGeneralPosition
+
+@[expose] public section
 
 open Set Topology Function
 

@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallRetentionAcrossSeam
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFlow
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallRetentionAcrossSeam
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 

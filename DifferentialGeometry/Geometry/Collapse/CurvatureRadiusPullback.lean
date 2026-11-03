@@ -1,9 +1,13 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusConvergencePort
-import DifferentialGeometry.Geometry.Curvature.Bounds.PullbackSectionalPinching
-import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphBalls
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.RawRestriction
-import DifferentialGeometry.Geometry.Metric.Pullback.MetricBounds
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusConvergencePort
+public import DifferentialGeometry.Geometry.Curvature.Bounds.PullbackSectionalPinching
+public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphBalls
+public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.RawRestriction
+public import DifferentialGeometry.Geometry.Metric.Pullback.MetricBounds
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

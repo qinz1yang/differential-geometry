@@ -1,6 +1,10 @@
-import DifferentialGeometry.External.Schoenflies.FaceCyclesProof
-import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
-import DifferentialGeometry.External.Schoenflies.JordanSeparates
+module
+
+public import DifferentialGeometry.External.Schoenflies.FaceCyclesProof
+public import DifferentialGeometry.External.Schoenflies.GeneralCrosscut
+public import DifferentialGeometry.External.Schoenflies.JordanSeparates
+
+@[expose] public section
 
 open Set
 

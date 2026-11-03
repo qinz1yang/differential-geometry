@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.Gronwall.EnergyHierarchy
-import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
-import DifferentialGeometry.Analysis.Parabolic.Galerkin.Energy
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Defs
+public import DifferentialGeometry.Analysis.Parabolic.Galerkin.Energy
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

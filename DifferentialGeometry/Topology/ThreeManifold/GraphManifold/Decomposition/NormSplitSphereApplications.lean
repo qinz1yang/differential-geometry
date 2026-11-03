@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormBadModelsApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSplitSphere
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormBadModelsApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSplitSphere
+
+@[expose] public section
 
 set_option autoImplicit false
 

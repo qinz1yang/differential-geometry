@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SingularSubdivisionHomotopy
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SingularSubdivisionHomotopy
+
+@[expose] public section
 
 /-! # Naturality of subdivision and its same homotopy on original singular chains -/
 

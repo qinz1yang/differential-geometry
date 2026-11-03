@@ -1,8 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.GaussianTail
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostTwoPoint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.GaussianTail
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostTwoPoint
+
+@[expose] public section
 
 noncomputable section
 
@@ -36,11 +37,11 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private local instance weightedTailTopology : TopologicalSpace F.M := F.topology
-private local instance weightedTailCharted : ChartedSpace H F.M := F.charted
-private local instance weightedTailSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance weightedTailT2 : T2Space F.M := F.t2
-private local instance weightedTailSigma : SigmaCompactSpace F.M := F.sigmaCompact
+local instance weightedTailTopology : TopologicalSpace F.M := F.topology
+local instance weightedTailCharted : ChartedSpace H F.M := F.charted
+local instance weightedTailSmooth : IsManifold I ∞ F.M := F.smooth
+local instance weightedTailT2 : T2Space F.M := F.t2
+local instance weightedTailSigma : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : MeasurableSpace F.M := borel F.M
 private local instance : BorelSpace F.M := ⟨rfl⟩
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.PartialGraphRealization
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.PartialGraphRealization
+
+@[expose] public section
 
 noncomputable section
 

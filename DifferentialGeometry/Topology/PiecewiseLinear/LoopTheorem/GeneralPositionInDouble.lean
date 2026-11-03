@@ -3,11 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import Mathlib.Analysis.Convex.Caratheodory
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Topology.LocalAtTarget
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDiskBoundaryWord
-import DifferentialGeometry.Topology.LoopSpace.PrimitiveCircleLift
+module
+
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Topology.LocalAtTarget
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDiskBoundaryWord
+
+@[expose] public section
 
 open Set Topology
 

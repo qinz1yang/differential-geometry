@@ -1,4 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ResolventBounds
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ResolventBounds
+public import Mathlib.Analysis.InnerProductSpace.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

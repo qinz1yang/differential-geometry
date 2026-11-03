@@ -1,15 +1,15 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorseBicollar
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorseExistence
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
-import DifferentialGeometry.Topology.VectorField.Pushforward
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinateFlow
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapVertical
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreBoundary
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Topology.Manifold.ImmersionInterior
-import DifferentialGeometry.Topology.Manifold.Interval.Tangent
-import DifferentialGeometry.Topology.Manifold.OpenTarget
-import DifferentialGeometry.Analysis.ODE.FlowBox
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorseBicollar
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorseExistence
+public import DifferentialGeometry.Topology.VectorField.Pushforward
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinateFlow
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapVertical
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreBoundary
+public import DifferentialGeometry.Analysis.ODE.FlowBox
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

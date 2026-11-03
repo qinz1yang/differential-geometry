@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterfaceBoundary
-import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterfaceBoundary
+
+@[expose] public section
 
 set_option autoImplicit false
 

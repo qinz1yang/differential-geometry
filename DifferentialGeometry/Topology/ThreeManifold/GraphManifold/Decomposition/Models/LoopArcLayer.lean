@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopAnnulusData
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopArcEmbedding
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopFaceLayers
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopFaceRegion
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopAnnulusData
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopArcEmbedding
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopFaceLayers
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopFaceRegion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.RankOneContraction
-import DifferentialGeometry.Analysis.Calculus.Derivative.RankOneDivergence
-import DifferentialGeometry.Analysis.Parabolic.WeakEquation.DirectionalDrift
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.RankOneContraction
+public import DifferentialGeometry.Analysis.Calculus.Derivative.RankOneDivergence
+public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.DirectionalDrift
+
+@[expose] public section
 
 noncomputable section
 

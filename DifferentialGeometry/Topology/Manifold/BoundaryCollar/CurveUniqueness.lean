@@ -1,6 +1,10 @@
-import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
-import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
-import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ChartField
+module
+
+public import Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique
+public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
+public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ChartField
+
+@[expose] public section
 
 open Set Function Filter Manifold
 open scoped ContDiff Topology

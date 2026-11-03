@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ClosedRank
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.RegularDisk
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ClosedRank
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.RegularDisk
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

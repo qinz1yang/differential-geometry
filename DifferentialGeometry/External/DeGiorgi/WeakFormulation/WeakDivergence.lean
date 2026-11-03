@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+module
+
+public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.SmoothTests
+
+@[expose] public section
 
 /-!
 # Weak Divergence Pairings

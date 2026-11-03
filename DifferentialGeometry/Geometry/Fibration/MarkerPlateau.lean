@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.MarkerTubeExactness
+module
+
+public import DifferentialGeometry.Geometry.Fibration.MarkerTubeExactness
+
+@[expose] public section
 
 set_option autoImplicit false
 

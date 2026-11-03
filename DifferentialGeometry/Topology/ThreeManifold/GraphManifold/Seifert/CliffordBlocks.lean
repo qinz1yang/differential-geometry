@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoSolidTori
-import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Transport
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoSolidTori
+public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
+
+@[expose] public section
 
 set_option autoImplicit false
 

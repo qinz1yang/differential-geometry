@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+module
+
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Derivative
+
+@[expose] public section
 
 section
 

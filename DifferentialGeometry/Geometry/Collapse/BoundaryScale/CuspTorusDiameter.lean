@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.TorusAreaRatio
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFirstExit
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.TorusAreaRatio
+
+@[expose] public section
 
 set_option autoImplicit false
 

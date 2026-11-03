@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Simplex.CubeParametrization
+module
+
+public import DifferentialGeometry.Topology.Simplex.CubeParametrization
+
+@[expose] public section
 
 noncomputable section
 

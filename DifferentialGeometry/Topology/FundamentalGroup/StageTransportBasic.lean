@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.MarkedMapComposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

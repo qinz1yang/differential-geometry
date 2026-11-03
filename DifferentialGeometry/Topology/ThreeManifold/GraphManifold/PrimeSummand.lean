@@ -1,10 +1,13 @@
-import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedCongruence
-import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceCycleRank
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphereSummand
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
+module
+
+public import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedCongruence
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidenceCycleRank
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SphereSummand
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
+
+@[expose] public section
 
 set_option autoImplicit false
 

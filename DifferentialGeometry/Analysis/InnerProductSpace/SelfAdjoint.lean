@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Algebra.Module.LinearMap.End
-import Mathlib.Tactic
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Algebra.Module.LinearMap.End
+public import Mathlib.Tactic
+
+@[expose] public section
 
 namespace DifferentialGeometry.Analysis.InnerProductSpace
 

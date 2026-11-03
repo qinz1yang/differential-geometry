@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterNbBinding
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterVolumeExit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterNbBinding
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterVolumeExit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterNbBinding
+
+@[expose] public section
 
 set_option autoImplicit false
 

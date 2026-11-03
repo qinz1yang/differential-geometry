@@ -1,8 +1,12 @@
-import DifferentialGeometry.Analysis.ParameterSelection.ThreeStageAdjustmentChoiceBelow
-import DifferentialGeometry.Geometry.Collapse.OneSheetBudget
-import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
-import DifferentialGeometry.Geometry.Fibration.BlockBudgets
-import DifferentialGeometry.Geometry.Metric.CloudSmoothingModulusRow
+module
+
+public import DifferentialGeometry.Analysis.ParameterSelection.ThreeStageAdjustmentChoiceBelow
+public import DifferentialGeometry.Geometry.Collapse.OneSheetBudget
+public import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
+public import DifferentialGeometry.Geometry.Fibration.BlockBudgets
+public import DifferentialGeometry.Geometry.Metric.CloudSmoothingModulusRow
+
+@[expose] public section
 
 set_option autoImplicit false
 

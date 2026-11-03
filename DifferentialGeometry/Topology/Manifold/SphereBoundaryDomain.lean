@@ -1,9 +1,13 @@
-import Mathlib.Data.Nat.Nth
-import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
-import Mathlib.Geometry.Manifold.Instances.Sphere
-import DifferentialGeometry.Topology.Connected.OpenPartition
-import DifferentialGeometry.Topology.Embedding.LocalSeparation
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+module
+
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+public import Mathlib.Geometry.Manifold.Instances.Sphere
+public import DifferentialGeometry.Topology.Connected.OpenPartition
+public import DifferentialGeometry.Topology.Embedding.LocalSeparation
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
+
+@[expose] public section
 
 noncomputable section
 

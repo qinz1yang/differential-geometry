@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellChartCircleRuns
-import DifferentialGeometry.Topology.PiecewiseLinear.ResidualPatchSides
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellChartCircleRuns
+public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualPatchSides
+
+@[expose] public section
 
 open Set Topology
 

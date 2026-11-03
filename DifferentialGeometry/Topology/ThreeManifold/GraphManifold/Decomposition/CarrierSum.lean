@@ -1,6 +1,22 @@
-import DifferentialGeometry.Topology.Manifold.Diffeomorph.Sigma
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
-import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+module
+
+public import DifferentialGeometry.Topology.Manifold.Diffeomorph.Sigma
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapCappedPresentationRealization
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Data.Set.Image
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.Notation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -14,14 +30,14 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.CompactCarrier
 
-private abbrev sumHalfCharts (C : CompactCarrier.{u}) (hC : C.kind = .withBoundary) :
+abbrev sumHalfCharts (C : CompactCarrier.{u}) (hC : C.kind = .withBoundary) :
     ChartedSpace (EuclideanHalfSpace 3) C.Carrier := by
   cases C with
   | mk k A O =>
     cases hC
     exact inferInstance
 
-private theorem sumHalfSmooth (C : CompactCarrier.{u}) (hC : C.kind = .withBoundary) :
+theorem sumHalfSmooth (C : CompactCarrier.{u}) (hC : C.kind = .withBoundary) :
     letI := sumHalfCharts C hC
     IsManifold (𝓡∂ 3) ∞ C.Carrier := by
   cases C with
@@ -29,7 +45,7 @@ private theorem sumHalfSmooth (C : CompactCarrier.{u}) (hC : C.kind = .withBound
     cases hC
     exact inferInstance
 
-private def sumHalfOrientation (C : CompactCarrier.{u}) (hC : C.kind = .withBoundary) :
+def sumHalfOrientation (C : CompactCarrier.{u}) (hC : C.kind = .withBoundary) :
     letI := sumHalfCharts C hC
     letI := sumHalfSmooth C hC
     ManifoldOrientation (𝓡∂ 3) C.Carrier 3 := by
@@ -53,7 +69,7 @@ def withBoundarySum (C D : CompactCarrier.{u}) (hC : C.kind = .withBoundary)
 
 variable (C D : CompactCarrier.{u}) (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary)
 
-private instance sumCarrierCharts :
+instance sumCarrierCharts :
     ChartedSpace (withBoundarySum C D hC hD).kind.Space (C.Carrier ⊕ D.Carrier) :=
   (withBoundarySum C D hC hD).charts
 
@@ -63,7 +79,7 @@ private instance sumCarrierSmooth :
 
 theorem withBoundarySum_kind : (withBoundarySum C D hC hD).kind = .withBoundary := rfl
 
-private theorem withBoundarySum_inl_local :
+theorem withBoundarySum_inl_local :
     IsLocalDiffeomorph C.model (withBoundarySum C D hC hD).model ∞
       (Sum.inl : C.Carrier → (withBoundarySum C D hC hD).Carrier) := by
   cases C with
@@ -74,7 +90,7 @@ private theorem withBoundarySum_inl_local :
       cases hD
       exact isLocalDiffeomorph_sum_inl (I := 𝓡∂ 3) (M := A) (N := B)
 
-private theorem withBoundarySum_inr_local :
+theorem withBoundarySum_inr_local :
     IsLocalDiffeomorph D.model (withBoundarySum C D hC hD).model ∞
       (Sum.inr : D.Carrier → (withBoundarySum C D hC hD).Carrier) := by
   cases C with
@@ -85,7 +101,7 @@ private theorem withBoundarySum_inr_local :
       cases hD
       exact isLocalDiffeomorph_sum_inr (I := 𝓡∂ 3) (M := B) (N := A)
 
-private theorem withBoundarySum_left_exists [Nonempty C.Carrier] :
+theorem withBoundarySum_left_exists [Nonempty C.Carrier] :
     ∃ e : PartialDiffeomorph C.model (withBoundarySum C D hC hD).model
       C.Carrier (withBoundarySum C D hC hD).Carrier ∞,
       e.source = univ ∧ e.target = range Sum.inl ∧ e.toFun = Sum.inl := by
@@ -97,7 +113,7 @@ private theorem withBoundarySum_left_exists [Nonempty C.Carrier] :
   refine ⟨e, hs, ?_, he⟩
   exact ht.trans (image_univ)
 
-private theorem withBoundarySum_right_exists [Nonempty D.Carrier] :
+theorem withBoundarySum_right_exists [Nonempty D.Carrier] :
     ∃ e : PartialDiffeomorph D.model (withBoundarySum C D hC hD).model
       D.Carrier (withBoundarySum C D hC hD).Carrier ∞,
       e.source = univ ∧ e.target = range Sum.inr ∧ e.toFun = Sum.inr := by
@@ -180,12 +196,22 @@ def withBoundarySumInrTangentEquiv (x : D.Carrier) :
 theorem withBoundarySumInlTangentEquiv_apply (x : C.Carrier) (v : TangentSpace C.model x) :
     withBoundarySumInlTangentEquiv C D hC hD x v =
       mfderiv C.model (withBoundarySum C D hC hD).model
-        (Sum.inl : C.Carrier → (withBoundarySum C D hC hD).Carrier) x v := rfl
+        (Sum.inl : C.Carrier → (withBoundarySum C D hC hD).Carrier) x v :=
+  congrArg (fun (F : TangentSpace C.model x →L[ℝ]
+      TangentSpace (withBoundarySum C D hC hD).model
+        (Sum.inl x : (withBoundarySum C D hC hD).Carrier)) => F v)
+    (IsLocalDiffeomorph.mfderivToContinuousLinearEquiv_coe
+      (withBoundarySum_inl_local C D hC hD) (by simp) x)
 
 theorem withBoundarySumInrTangentEquiv_apply (x : D.Carrier) (v : TangentSpace D.model x) :
     withBoundarySumInrTangentEquiv C D hC hD x v =
       mfderiv D.model (withBoundarySum C D hC hD).model
-        (Sum.inr : D.Carrier → (withBoundarySum C D hC hD).Carrier) x v := rfl
+        (Sum.inr : D.Carrier → (withBoundarySum C D hC hD).Carrier) x v :=
+  congrArg (fun (F : TangentSpace D.model x →L[ℝ]
+      TangentSpace (withBoundarySum C D hC hD).model
+        (Sum.inr x : (withBoundarySum C D hC hD).Carrier)) => F v)
+    (IsLocalDiffeomorph.mfderivToContinuousLinearEquiv_coe
+      (withBoundarySum_inr_local C D hC hD) (by simp) x)
 
 theorem withBoundarySumInl_positive (x : C.Carrier) :
     Orientation.map (Fin 3) (withBoundarySumInlTangentEquiv C D hC hD x).toLinearEquiv
@@ -314,12 +340,12 @@ theorem withBoundarySumPieceRight_interior (U : TopologicalSpace.Opens D.Carrier
   ext x
   cases x <;> simp [Set.mem_image, pieceInterior]
 
-private def sumComponentPiece (DC : C.Components) (DD : D.Components) :
+def sumComponentPiece (DC : C.Components) (DD : D.Components) :
     Fin DC.count ⊕ Fin DD.count → TopologicalSpace.Opens (withBoundarySum C D hC hD).Carrier
   | Sum.inl i => withBoundarySumPieceLeft C D hC hD (DC.piece i)
   | Sum.inr j => withBoundarySumPieceRight C D hC hD (DD.piece j)
 
-private theorem sumComponentPiece_closed (DC : C.Components) (DD : D.Components)
+theorem sumComponentPiece_closed (DC : C.Components) (DD : D.Components)
     (i : Fin DC.count ⊕ Fin DD.count) :
     IsClosed (sumComponentPiece C D hC hD DC DD i :
       Set (withBoundarySum C D hC hD).Carrier) := by
@@ -327,7 +353,7 @@ private theorem sumComponentPiece_closed (DC : C.Components) (DD : D.Components)
   | inl i => exact isClosedMap_inl _ (DC.closed i)
   | inr j => exact isClosedMap_inr _ (DD.closed j)
 
-private theorem sumComponentPiece_connected (DC : C.Components) (DD : D.Components)
+theorem sumComponentPiece_connected (DC : C.Components) (DD : D.Components)
     (i : Fin DC.count ⊕ Fin DD.count) :
     ConnectedSpace (sumComponentPiece C D hC hD DC DD i) := by
   apply isConnected_iff_connectedSpace.mp
@@ -339,7 +365,7 @@ private theorem sumComponentPiece_connected (DC : C.Components) (DD : D.Componen
     exact (isConnected_iff_connectedSpace.mpr (DD.connected j)).image Sum.inr
       continuous_inr.continuousOn
 
-private theorem sumComponentPiece_interior_connected (DC : C.Components) (DD : D.Components)
+theorem sumComponentPiece_interior_connected (DC : C.Components) (DD : D.Components)
     (i : Fin DC.count ⊕ Fin DD.count) :
     ConnectedSpace ((withBoundarySum C D hC hD).pieceInterior
       (sumComponentPiece C D hC hD DC DD i)) := by
@@ -360,7 +386,7 @@ private theorem sumComponentPiece_interior_connected (DC : C.Components) (DD : D
     exact (isConnected_iff_connectedSpace.mpr (DD.interior_connected j)).image Sum.inr
       continuous_inr.continuousOn
 
-private theorem sumComponentPiece_disjoint (DC : C.Components) (DD : D.Components) :
+theorem sumComponentPiece_disjoint (DC : C.Components) (DD : D.Components) :
     Pairwise fun i j => Disjoint
       (sumComponentPiece C D hC hD DC DD i : Set (withBoundarySum C D hC hD).Carrier)
       (sumComponentPiece C D hC hD DC DD j : Set (withBoundarySum C D hC hD).Carrier) := by

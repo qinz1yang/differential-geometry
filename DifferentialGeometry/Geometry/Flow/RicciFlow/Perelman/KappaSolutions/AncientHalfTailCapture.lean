@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistanceControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTailEstimates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Neck.ModelWitness
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistanceControl
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTailEstimates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,15 +22,15 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
 
-private local instance complete : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance flowTopology : TopologicalSpace F.M := F.topology
-private local instance flowCharted : ChartedSpace H F.M := F.charted
-private local instance flowSmooth : IsManifold I ∞ F.M := F.smooth
-private local instance flowT2 : T2Space F.M := F.t2
+local instance complete : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance flowTopology : TopologicalSpace F.M := F.topology
+local instance flowCharted : ChartedSpace H F.M := F.charted
+local instance AncientHalfTailCapture.flowSmooth : IsManifold I ∞ F.M := F.smooth
+local instance flowT2 : T2Space F.M := F.t2
 private local instance flowSigma : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance limitTopology : TopologicalSpace L.M := L.topology
-private local instance limitCharted : ChartedSpace H L.M := L.charted
-private local instance limitSmooth : IsManifold I ∞ L.M := L.smooth
+local instance limitTopology : TopologicalSpace L.M := L.topology
+local instance AncientHalfTailCapture.limitCharted : ChartedSpace H L.M := L.charted
+local instance AncientHalfTailCapture.limitSmooth : IsManifold I ∞ L.M := L.smooth
 private local instance limitT2 : T2Space L.M := L.t2
 private local instance limitSigma : SigmaCompactSpace L.M := L.sigmaCompact
 private local instance limitTangentT2 : T2Space (TangentBundle I L.M) := L.t2TangentBundle

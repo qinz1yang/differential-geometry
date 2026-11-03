@@ -1,8 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidBridges
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCorner
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphAngles
-import Mathlib.Analysis.Complex.Trigonometric
-import DifferentialGeometry.Analysis.InnerProductSpace.NormDerivative
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeCorner
+public import Mathlib.Analysis.Complex.Trigonometric
+public import DifferentialGeometry.Analysis.InnerProductSpace.NormDerivative
+
+@[expose] public section
 
 set_option autoImplicit false
 

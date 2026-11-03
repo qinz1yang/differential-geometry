@@ -1,7 +1,11 @@
-import Mathlib.LinearAlgebra.SesquilinearForm.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Analysis.Normed.Operator.Basic
+module
+
+public import Mathlib.LinearAlgebra.SesquilinearForm.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.Normed.Operator.Basic
+
+@[expose] public section
 
 namespace LinearMap
 

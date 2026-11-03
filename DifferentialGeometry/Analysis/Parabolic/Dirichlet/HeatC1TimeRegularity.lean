@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatSecondTimeDerivative
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeSecondWeakDerivative
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatSecondTimeDerivative
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeSecondWeakDerivative
+
+@[expose] public section
 
 noncomputable section
 

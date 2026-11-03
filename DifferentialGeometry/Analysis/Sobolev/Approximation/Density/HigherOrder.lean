@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.FirstOrder
-import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBoundStrictMemWkpHigherOrder
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Approximation.Density.FirstOrder
+public import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBoundStrictMemWkpHigherOrder
+
+@[expose] public section
 
 noncomputable section
 

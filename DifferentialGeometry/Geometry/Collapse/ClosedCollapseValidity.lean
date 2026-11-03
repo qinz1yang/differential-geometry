@@ -1,6 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.ClosedCollapseRegisterConstruction
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidity
-import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
+module
+
+public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseRegisterConstruction
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidity
+public import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroWitnesses
+import all Mathlib.Geometry.Manifold.Submersion
+
+@[expose] public section
 
 set_option autoImplicit false
 

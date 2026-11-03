@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
+
+@[expose] public section
 
 noncomputable section
 

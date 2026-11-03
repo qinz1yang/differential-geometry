@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleEverywhere
-import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleEverywhere
+public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightApproximation
+public import DifferentialGeometry.Topology.Manifold.Boundary.Collar
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

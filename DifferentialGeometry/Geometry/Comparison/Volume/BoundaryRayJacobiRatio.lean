@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryAmbientRay
-import DifferentialGeometry.Geometry.Comparison.Volume.RadialComparison
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryAmbientRay
+public import DifferentialGeometry.Geometry.Comparison.Volume.RadialComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

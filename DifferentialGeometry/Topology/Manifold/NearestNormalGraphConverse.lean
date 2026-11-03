@@ -1,8 +1,9 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraph
-import DifferentialGeometry.Analysis.InnerProductSpace.NearestNormalEquationAllJets
-import DifferentialGeometry.Topology.Manifold.NearestNormalGraphStationarity
-import DifferentialGeometry.Topology.Manifold.NearestPointStationarity
-import DifferentialGeometry.Geometry.Metric.NearestPoint.NearestNormalGraphConverse
+module
+
+public import DifferentialGeometry.Geometry.Metric.NearestPoint.NearestNormalGraphConverse
+public import DifferentialGeometry.Topology.Manifold.NearestNormalProjector
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

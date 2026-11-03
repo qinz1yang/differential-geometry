@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Parallel
-import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.ParallelField
-import DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.Speed
-import DifferentialGeometry.Geometry.Metric.ParallelFlow
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Parallel
+public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.ParallelField
+public import DifferentialGeometry.Geometry.Geodesic.Minimizing.Line.Speed
+public import DifferentialGeometry.Geometry.Metric.ParallelFlow
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -40,7 +44,7 @@ private def smoothGradient
   ⟨fun x : M ↦ gradFun (I := I) g b x,
     gradFun_contMDiff_total (I := I) g hb⟩
 
-private theorem exists_isMIntegralCurve_gradFun_busemann
+theorem exists_isMIntegralCurve_gradFun_busemann
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksSelected
+module
 
-set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksSelected
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Geometry.Manifold.Diffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -28,7 +31,7 @@ local instance relativeSelectedGroup_smooth :
   (T.restrictAlongCarrier G.set G.selected G.selected_internal hext).smooth
 
 include hext in
-private theorem relativeSelectedComplementConnected :
+theorem relativeSelectedComplementConnected :
     IsConnected ((Set.univ :
       Set (T.restrictAlongPairing G.set G.selected G.selected_internal).QuotientSpace) \
         ((T.restrictAlongPairing G.set G.selected G.selected_internal).quotientMap ''
@@ -36,7 +39,7 @@ private theorem relativeSelectedComplementConnected :
   T.restrictAlong_hconn_complement G.set G.selected G.selected_internal hext
     (G.relativeSelected_interior_connected hext)
 
-private def relativeSelectedNativeDiffeomorph (a : Fin G.setᶜ.card ⊕ Unit)
+def relativeSelectedNativeDiffeomorph (a : Fin G.setᶜ.card ⊕ Unit)
     (ha : a = .inr ()) :
     (T.restrictAlongCarrier G.set G.selected G.selected_internal hext).Carrier ≃ₘ⟮
       (T.restrictAlongCarrier G.set G.selected G.selected_internal hext).model,
@@ -56,7 +59,7 @@ private theorem relativeSelectedNativeDiffeomorph_map (a : Fin G.setᶜ.card ⊕
   subst a
   rfl
 
-private theorem relativeSelectedNativeCount (a : Fin G.setᶜ.card ⊕ Unit)
+theorem relativeSelectedNativeCount (a : Fin G.setᶜ.card ⊕ Unit)
     (ha : a = .inr ()) :
     (T.alongPieceGeometry G.set G.selected G.selected_internal hext hk
       (G.relativeSelectedComplementConnected hext) a).torusCount =
@@ -64,7 +67,7 @@ private theorem relativeSelectedNativeCount (a : Fin G.setᶜ.card ⊕ Unit)
   subst a
   rfl
 
-private def relativeSelectedNativePort (a : Fin G.setᶜ.card ⊕ Unit)
+def relativeSelectedNativePort (a : Fin G.setᶜ.card ⊕ Unit)
     (ha : a = .inr ()) : Fin (G.restrictBlock hext).presentation.externalCount ≃
       Fin ((T.alongPieceGeometry G.set G.selected G.selected_internal hext hk
         (G.relativeSelectedComplementConnected hext) a).torusCount) :=
@@ -81,7 +84,7 @@ private theorem relativeSelectedNativeDiffeomorph_collar (a : Fin G.setᶜ.card 
   subst a
   rfl
 
-private theorem relativeSelectedLastGeometry :
+theorem relativeSelectedLastGeometry :
     (T.alongGeometryIndexEquiv G.set).symm (Fin.last G.setᶜ.card) = .inr () :=
   (T.alongGeometryIndexEquiv G.set).symm_apply_eq.mpr rfl
 
@@ -100,8 +103,8 @@ theorem relativeSelectedGroupDiffeomorph_cutMap
     (x : (T.restrictAlongCarrier G.set G.selected G.selected_internal hext).Carrier) :
     (G.relativeSelectedContraction hext hk).cutMap
       (G.relativeSelectedGroupDiffeomorph hext hk x).val =
-      T.restrictAlongMap G.set G.selected G.selected_internal x :=
-  G.relativeSelectedNativeDiffeomorph_map hext hk _ _ x
+      T.restrictAlongMap G.set G.selected G.selected_internal x := by
+  exact G.relativeSelectedNativeDiffeomorph_map hext hk _ _ x
 
 theorem relativeSelectedGroupDiffeomorph_oriented :
     letI := (T.restrictAlongCarrier G.set G.selected G.selected_internal hext).charts
@@ -152,11 +155,17 @@ theorem relativeSelectedGroupDiffeomorph_collar
   let A := T.alongCutSystem G.set G.selected G.selected_internal hext hk
     (G.relativeSelectedComplementConnected hext)
   apply Subtype.ext
-  rw [TorusPresentation.pieceCollar_apply _ _ _ hp]
+  rw [TorusPresentation.pieceCollar_apply (G.relativeSelectedContraction hext hk)
+    (Fin.last G.setᶜ.card) (G.relativeSelectedGroupPort hext hk r) hp]
   change _ = A.toTorusPresentation.sideCollar
     (A.port (Fin.last G.setᶜ.card)
       (G.relativeSelectedNativePort hext hk _ G.relativeSelectedLastGeometry r)).val p
-  rw [A.sideCollar_eq, A.sideOf_port, A.sideCollar_apply]
+  rw [A.sideCollar_eq (A.port (Fin.last G.setᶜ.card)
+      (G.relativeSelectedNativePort hext hk _ G.relativeSelectedLastGeometry r)).val,
+    A.sideOf_port (Fin.last G.setᶜ.card)
+      (G.relativeSelectedNativePort hext hk _ G.relativeSelectedLastGeometry r),
+    A.sideCollar_apply ⟨Fin.last G.setᶜ.card,
+      G.relativeSelectedNativePort hext hk _ G.relativeSelectedLastGeometry r⟩ p]
   exact congrArg (Sigma.mk (Fin.last G.setᶜ.card))
     (G.relativeSelectedNativeDiffeomorph_collar hext hk _ _ r p)
 
@@ -166,6 +175,7 @@ def relativeSelectedGroupBlock : PieceBlock (G.relativeSelectedContraction hext 
   block := (G.restrictBlock hext).transport (G.relativeSelectedGroupDiffeomorph hext hk)
     (G.relativeSelectedGroupDiffeomorph_oriented hext hk)
   port := G.relativeSelectedGroupPort hext hk
-  collar_eq r p hp := G.relativeSelectedGroupDiffeomorph_collar hext hk r p hp
+  collar_eq r p hp := by
+    exact G.relativeSelectedGroupDiffeomorph_collar hext hk r p hp
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert.SelectedStarGroup

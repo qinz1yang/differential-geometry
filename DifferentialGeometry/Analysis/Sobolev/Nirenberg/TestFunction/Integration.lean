@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.MasterInequality.CrossBoundsPointwiseProductBounds
-import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Sobolev
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Sobolev
+
+@[expose] public section
 
 noncomputable section
 

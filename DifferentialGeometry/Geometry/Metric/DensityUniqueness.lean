@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.PositiveWeight
-import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.PositiveWeight
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Properties
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
+
+@[expose] public section
 
 namespace DifferentialGeometry
 

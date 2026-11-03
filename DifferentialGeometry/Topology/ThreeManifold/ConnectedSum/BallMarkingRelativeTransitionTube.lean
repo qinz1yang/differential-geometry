@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarkingRelativeIsotopy
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarkingSupportRegion
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarkingRelativeIsotopy
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BallMarkingSupportRegion
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,26 +14,26 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev BallMarkingRelativeTransitionTube.E3 := EuclideanSpace ℝ (Fin 3)
 
 namespace BallMarking
 
 variable {M : ClosedOrientedManifold.{u} 3} {I : Type u} [Fintype I]
 
 def RelativeTransitionTube (B B' : BallMarking M I) : Prop :=
-  (∀ i, ∀ x ∈ Metric.closedBall (0 : E3) 2,
+  (∀ i, ∀ x ∈ Metric.closedBall (0 : BallMarkingRelativeTransitionTube.E3) 2,
     (B.ball i).chart x ∈ (B'.ball i).chart.target) ∧
-  ∃ V : I → Set E3,
+  ∃ V : I → Set BallMarkingRelativeTransitionTube.E3,
     (∀ i, IsOpen (V i)) ∧
     (∀ i, V i ⊆ (B'.ball i).chart.source) ∧
-    (∀ i, ∀ x ∈ Metric.closedBall (0 : E3) 2,
+    (∀ i, ∀ x ∈ Metric.closedBall (0 : BallMarkingRelativeTransitionTube.E3) 2,
       (B'.ball i).chart.symm ((B.ball i).chart x) ∈ V i) ∧
-    (∀ i, Metric.closedBall (0 : E3) 2 ⊆ V i) ∧
+    (∀ i, Metric.closedBall (0 : BallMarkingRelativeTransitionTube.E3) 2 ⊆ V i) ∧
     (∀ i, ∀ t ∈ Icc (0 : ℝ) 1,
-      (1 - t) • (B'.ball i).chart.symm ((B.ball i).chart 0) + t • (0 : E3) ∈ V i) ∧
+      (1 - t) • (B'.ball i).chart.symm ((B.ball i).chart 0) + t • (0 : BallMarkingRelativeTransitionTube.E3) ∈ V i) ∧
     (∀ i j, i ≠ j →
       Disjoint ((B'.ball i).chart '' V i) ((B'.ball j).chart '' V j)) ∧
-    ∀ i j, i ≠ j → ∀ x ∈ Metric.closedBall (0 : E3) 2,
+    ∀ i j, i ≠ j → ∀ x ∈ Metric.closedBall (0 : BallMarkingRelativeTransitionTube.E3) 2,
       (B.ball i).chart x ∉ (B'.ball j).chart '' V j
 
 theorem isotropic_of_relativeTransitionTube (B B' : BallMarking M I)
@@ -48,9 +52,9 @@ theorem relativeTransitionTube_refl_of_subsingleton (B : BallMarking M I) [Subsi
       ((B.ball i).closedBall_subset_source hx)),
     fun i => (B.ball i).closedBall_subset_source,
     fun i t ht => by
-      have h0 : (0 : E3) ∈ (B.ball i).chart.source :=
+      have h0 : (0 : BallMarkingRelativeTransitionTube.E3) ∈ (B.ball i).chart.source :=
         (B.ball i).closedBall_subset_source (Metric.mem_closedBall_self (by norm_num))
-      have hsymm : (B.ball i).chart.symm ((B.ball i).chart (0 : E3)) = (0 : E3) :=
+      have hsymm : (B.ball i).chart.symm ((B.ball i).chart (0 : BallMarkingRelativeTransitionTube.E3)) = (0 : BallMarkingRelativeTransitionTube.E3) :=
         (B.ball i).chart.toPartialEquiv.left_inv' h0
       simpa only [hsymm, smul_zero, add_zero] using h0,
     fun i j hij => absurd (Subsingleton.elim i j) hij,

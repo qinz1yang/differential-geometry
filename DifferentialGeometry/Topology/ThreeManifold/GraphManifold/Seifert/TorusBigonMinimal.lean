@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonJordan
-import DifferentialGeometry.Analysis.Order.Intervals
-import DifferentialGeometry.Topology.FirstExit
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonJordan
+public import DifferentialGeometry.Analysis.Order.Intervals
+public import DifferentialGeometry.Topology.FirstExit
+
+@[expose] public section
 
 set_option autoImplicit false
 

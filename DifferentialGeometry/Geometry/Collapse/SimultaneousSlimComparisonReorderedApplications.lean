@@ -1,4 +1,15 @@
-import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimComparisonReordered
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimSurfaceFactor
+public import DifferentialGeometry.Geometry.Collapse.SlimFibreChart
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+public import DifferentialGeometry.Topology.Manifold.AddCircle
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+
+@[expose] public section
 
 set_option autoImplicit false
 

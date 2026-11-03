@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCompletion
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCompletion
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
+
+@[expose] public section
 
 set_option autoImplicit false
 

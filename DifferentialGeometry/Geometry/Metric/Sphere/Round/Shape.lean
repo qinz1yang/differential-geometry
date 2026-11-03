@@ -1,5 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Orthogonal
-import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnectionLeviCivita
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Orthogonal
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnectionLeviCivita
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Connection.Realization
 open DifferentialGeometry.Tensor.RicciIdentity

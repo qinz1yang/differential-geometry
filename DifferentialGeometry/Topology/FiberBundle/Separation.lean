@@ -1,6 +1,10 @@
-import Mathlib.Topology.FiberBundle.Basic
-import Mathlib.Topology.Separation.Hausdorff
-import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+module
+
+public import Mathlib.Topology.FiberBundle.Basic
+public import Mathlib.Topology.Separation.Hausdorff
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+
+@[expose] public section
 
 open Bundle Filter
 open scoped Topology

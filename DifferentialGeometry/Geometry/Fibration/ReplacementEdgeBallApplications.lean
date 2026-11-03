@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
-import DifferentialGeometry.Geometry.Fibration.EdgeHeightFactors
-import DifferentialGeometry.Geometry.Fibration.ReplacementEdgeBall
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
+public import DifferentialGeometry.Geometry.Fibration.EdgeHeightFactors
+public import DifferentialGeometry.Geometry.Fibration.ReplacementEdgeBall
+
+@[expose] public section
 
 set_option autoImplicit false
 

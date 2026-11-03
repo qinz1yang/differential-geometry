@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CirclePositiveConjugation
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedSphereBoundaryExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.PositiveBoundaryExtension
-import DifferentialGeometry.Topology.PiecewiseLinear.SphereHoledBoundaryExtension
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CirclePositiveConjugation
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedSphereBoundaryExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.PositiveBoundaryExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereHoledBoundaryExtension
+
+@[expose] public section
 
 open Set
 

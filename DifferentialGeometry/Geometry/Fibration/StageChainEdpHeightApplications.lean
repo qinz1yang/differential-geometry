@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
-import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
-import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleApplications
-import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeight
-import DifferentialGeometry.Topology.Compactness.LevelSet
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+public import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
+public import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleApplications
+public import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeight
+public import DifferentialGeometry.Topology.Compactness.LevelSet
+
+@[expose] public section
 
 noncomputable section
 
@@ -70,7 +72,12 @@ theorem trace_compact
       IsCompact {q : X × ℝ | q.1 ∈ Y ∧ q.2 ∈ Icc (0 : ℝ) 1 ∧
         (1 - q.2) * η q.1 + q.2 * gq q.1 = a ∧ (1 - q.2) * H₀ q.1 + q.2 * Tq q.1 ≤ 4 * Δ} := by
   intro jF η t H₀ A Tq gq Y
-  obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := C.std
+  have hstd : 0 ≤ Λ ∧ 1 ≤ Δ ∧ μ ≤ 1 / 100 ∧ τ ≤ 1 / 100 ∧ 1000000 * Δ * Λ < 1 / 100000 ∧
+      4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax ∧ e < 1 / 40 ∧ 1600 * (1000000 * Δ) ≤ T ∧
+      0 ≤ σs ∧ σs ≤ 1 / 100 ∧ σc ∈ Icc (0 : ℝ) 1 ∧ γc ∈ Icc (0 : ℝ) 1 ∧ εr ∈ Icc (0 : ℝ) 1 := by
+    cases C
+    assumption
+  obtain ⟨hΛ, hΔ, -, -, hLΛ, -⟩ := hstd
   have hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8 := by
     nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ Δ) hΛ]
   obtain ⟨-, hηs, hHs, -, Q, hQc, hQY, hQi⟩ :=
@@ -177,7 +184,12 @@ theorem eventually_rim_points_mem_stratum_and_near_circle {Λ₀ : ℝ} (hΛ₀ 
   filter_upwards [hbind w hw hww hwc Y gY hmY α hα hstand] with i hi
   intro ρY hρY hwin Λ βY Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz hβ3 h3βc
     hβ2 hγ L Kj Ξ Γ S eg cA cw C hcw hSΞ hc hϑ hε0 hε j hj x hx hη ht hg hT4
-  obtain ⟨-, hΔ, -⟩ := C.std
+  have hstd2 : 0 ≤ Λ ∧ 1 ≤ Δ ∧ μ ≤ 1 / 100 ∧ τ ≤ 1 / 100 ∧ 1000000 * Δ * Λ < 1 / 100000 ∧
+      4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax ∧ e < 1 / 40 ∧ 1600 * (1000000 * Δ) ≤ T ∧
+      0 ≤ σs ∧ σs ≤ 1 / 100 ∧ σc ∈ Icc (0 : ℝ) 1 ∧ γc ∈ Icc (0 : ℝ) 1 ∧ εr ∈ Icc (0 : ℝ) 1 := by
+    cases C
+    assumption
+  obtain ⟨-, hΔ, -⟩ := hstd2
   obtain ⟨hhs, -, -⟩ := C.edge_height hcw hSΞ hc hϑ hε0 hε hj
   have htr := C.edge_trace hcw hSΞ hc hϑ hε0 hε hj 1 ⟨zero_le_one, le_rfl⟩ x hx hη ht _ hg
     (by ring) (by rw [sub_self, zero_mul, zero_add, one_mul]; exact le_of_eq hT4)

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+module
+
+public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

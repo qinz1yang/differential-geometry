@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.LocalExtrema
-import DifferentialGeometry.Analysis.Convex.NormalCone
-import Mathlib.Analysis.InnerProductSpace.Calculus
+module
+
+public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
+public import DifferentialGeometry.Analysis.Convex.NormalCone
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+
+@[expose] public section
 
 open Filter Set
 open scoped Topology

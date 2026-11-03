@@ -1,12 +1,16 @@
-import Mathlib.Geometry.Manifold.Instances.Real
-import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
+module
+
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
 open Function Manifold DifferentialGeometry
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Metric
-private abbrev CompE3 := EuclideanSpace ℝ (Fin 3)
+abbrev CompE3 := EuclideanSpace ℝ (Fin 3)
 variable {S T : Type*} [TopologicalSpace S] [ChartedSpace CompE3 S] [IsManifold (𝓡 3) ∞ S]
   [TopologicalSpace T] [ChartedSpace CompE3 T] [IsManifold (𝓡 3) ∞ T]
 variable {E H P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

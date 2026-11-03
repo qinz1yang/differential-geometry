@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFillingClosedBall
-import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesCore
-import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesTwoSided
+module
+
+public import DifferentialGeometry.Topology.SphereSeparation.SmoothSchoenfliesBallFillingClosedBall
+public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesCore
+public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenfliesTwoSided
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,7 +19,7 @@ local notation "S²" => Metric.sphere (0 : ℝ³) 1
 private instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
   ⟨by norm_num [Module.finrank_fin_fun]⟩
 
-private noncomputable def jordanSides (e : S² → ℝ³)
+noncomputable def jordanSides (e : S² → ℝ³)
     (he : Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e) :
     SphereSeparation.SmoothSphereSides (Set.range e) :=
   SphereSeparation.smoothSphereSidesOpenThreeSpace e he (Diffeomorph.refl 𝓘(ℝ, ℝ³) ℝ³ ∞)

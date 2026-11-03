@@ -1,6 +1,17 @@
-import DifferentialGeometry.Topology.Homology.ConeEdgeHomotopy
-import DifferentialGeometry.Topology.Simplex.TetrahedronEdgeIntersection
-import DifferentialGeometry.Topology.Simplex.TetrahedronHomotopyExtension
+module
+
+public import DifferentialGeometry.Topology.Homology.ConeEdgeHomotopy
+public import DifferentialGeometry.Topology.Simplex.TetrahedronEdgeIntersection
+public import DifferentialGeometry.Topology.Simplex.TetrahedronHomotopyExtension
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Geometry.Convex.ConvexSpace.Defs
+import all Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex
+import all Mathlib.Topology.Algebra.Ring.Real
+
+@[expose] public section
 
 noncomputable section
 namespace DifferentialGeometry.Topology

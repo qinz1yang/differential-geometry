@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Complex.NormalizedGradient
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedNormalHessian
+module
+
+public import DifferentialGeometry.Analysis.Complex.NormalizedGradient
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BranchedNormalHessian
+
+@[expose] public section
 
 set_option autoImplicit false
 

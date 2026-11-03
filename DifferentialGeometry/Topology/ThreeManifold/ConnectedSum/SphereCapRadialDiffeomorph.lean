@@ -1,8 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.Calculus
-import DifferentialGeometry.Topology.Manifold.OpenEmbedding
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapProfileSmooth
-import DifferentialGeometry.Analysis.Calculus.NormDerivative
-import DifferentialGeometry.Analysis.Calculus.RadialMapDerivative
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapProfileSmooth
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

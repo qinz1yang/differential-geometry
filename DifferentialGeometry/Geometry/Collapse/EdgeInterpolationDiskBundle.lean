@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeInterpolationTransversality
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.IntervalBundleTrivialization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.EdgeInterpolationTransversality
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.IntervalBundleTrivialization
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Duhamel.Basic
-import DifferentialGeometry.Analysis.SpecialFunctions.Beta
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Duhamel.Basic
+public import DifferentialGeometry.Analysis.SpecialFunctions.Beta
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 noncomputable section
 

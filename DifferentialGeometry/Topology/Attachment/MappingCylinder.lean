@@ -1,6 +1,10 @@
-import Mathlib.Topology.UnitInterval
-import DifferentialGeometry.Topology.Attachment.Basic
-import Mathlib.Topology.Homotopy.Equiv
+module
+
+public import Mathlib.Topology.UnitInterval
+public import DifferentialGeometry.Topology.Attachment.Basic
+public import Mathlib.Topology.Homotopy.Equiv
+
+@[expose] public section
 
 open Set Function Topology
 set_option autoImplicit false
@@ -942,7 +946,7 @@ theorem leftPush_one (i : B → K) (hi : Continuous i) (j : B → L) (b0 : B)
   rw [leftPush, leftPushAt_quotientMap, leftPushRaw_one,
     leftRawRetraction_quotientMap]
 
-private noncomputable def left_homotopy_equiv_of_basepoint (i : B → K) (hi : Continuous i) (j : B → L)
+noncomputable def left_homotopy_equiv_of_basepoint (i : B → K) (hi : Continuous i) (j : B → L)
     (b0 : B) :
     K ≃ₕ ↑(leftPiece i j) where
   toFun := leftCoverInclusion i j

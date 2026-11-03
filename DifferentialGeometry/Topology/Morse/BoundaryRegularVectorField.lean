@@ -1,14 +1,18 @@
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Topology.Order.Compact
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.Topology.Algebra.Support
-import Mathlib.Tactic.ByContra
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.Calculus.SmoothLinearSection
-import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Topology.Algebra.Support
+public import Mathlib.Tactic.ByContra
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.Calculus.SmoothLinearSection
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+
+@[expose] public section
 
 open scoped ContDiff Topology Manifold
 

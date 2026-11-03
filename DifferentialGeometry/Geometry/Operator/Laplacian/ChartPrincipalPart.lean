@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Operator.Laplacian.ChartAdjoint
+module
+
+public import DifferentialGeometry.Geometry.Operator.Laplacian.ChartAdjoint
+
+@[expose] public section
 
 noncomputable section
 

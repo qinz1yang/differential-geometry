@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCornerDescent
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFaceRemoval
-import DifferentialGeometry.Geometry.Collapse.SlimEndCircleFibre
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesHoriz
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLocalFacesHoriz
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCornerDescent
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFaceRemoval
+public import DifferentialGeometry.Geometry.Collapse.SlimEndCircleFibre
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageLocalFacesHoriz
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLocalFacesHoriz
+
+@[expose] public section
 
 set_option autoImplicit false
 

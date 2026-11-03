@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmersion
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileClosedRank
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmersion
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileClosedRank
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

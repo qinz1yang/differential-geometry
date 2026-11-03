@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjectionExistence
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageProjectionExistence
+public import DifferentialGeometry.Topology.Manifold.SmoothChartBaseManifold
+
+@[expose] public section
 
 set_option autoImplicit false
 

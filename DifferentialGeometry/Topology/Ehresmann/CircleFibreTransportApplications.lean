@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
+module
+
+public import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

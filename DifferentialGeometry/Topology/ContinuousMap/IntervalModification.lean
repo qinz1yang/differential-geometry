@@ -1,6 +1,10 @@
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.ProjIcc
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.ProjIcc
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 noncomputable section
 

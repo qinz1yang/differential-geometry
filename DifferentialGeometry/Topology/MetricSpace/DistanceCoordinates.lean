@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Lp.PiLp
-import DifferentialGeometry.Analysis.NormedSpace.OpenImageDimension
+module
+
+public import Mathlib.Analysis.Normed.Lp.PiLp
+public import DifferentialGeometry.Analysis.NormedSpace.OpenImageDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 

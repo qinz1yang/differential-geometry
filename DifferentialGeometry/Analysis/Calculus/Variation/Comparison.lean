@@ -1,4 +1,8 @@
-import Mathlib.Topology.EMetricSpace.BoundedVariation
+module
+
+public import Mathlib.Topology.EMetricSpace.BoundedVariation
+
+@[expose] public section
 
 noncomputable section
 

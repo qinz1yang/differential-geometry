@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Existence
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Lift
-import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.ZeroSectionMatch
+module
+
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Existence
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Rescaling.Lift
+public import DifferentialGeometry.Geometry.Exponential.Smoothness.AtZero.ZeroSectionMatch
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

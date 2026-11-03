@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopCover
-import DifferentialGeometry.Geometry.Metric.Product.Circle
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FixtureC2.SphereLoopCover
+public import DifferentialGeometry.Geometry.Metric.Product.Circle
+import all DifferentialGeometry.Topology.Attachment.CappingComponents
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

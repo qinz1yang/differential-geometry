@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
-import DifferentialGeometry.Geometry.Curvature.ConformalPlane
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianCalculus
+public import DifferentialGeometry.Geometry.Curvature.ConformalPlane
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

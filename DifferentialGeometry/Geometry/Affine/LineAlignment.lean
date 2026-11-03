@@ -1,6 +1,10 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.Module.Defs
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.Module.Defs
+
+@[expose] public section
 
 namespace DifferentialGeometry.Geometry.Affine
 

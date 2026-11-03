@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.AngleTrace
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskBoundaryMetric
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskExtension
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
-import DifferentialGeometry.Geometry.MinimalSurface.Regularity.BoundaryArc
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
+public import DifferentialGeometry.Geometry.MinimalSurface.Regularity.BoundaryArc
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,10 @@
-import Mathlib.Topology.Algebra.GroupWithZero
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.OriginalSourceConeEmbedding
-import DifferentialGeometry.Topology.Homeomorph.EmbeddedNeighborhood
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Metric.ConeChart.LocalDistanceCone
+module
+
+public import Mathlib.Topology.Algebra.GroupWithZero
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.OriginalSourceConeEmbedding
+public import DifferentialGeometry.Geometry.Metric.ConeChart.LocalDistanceCone
+
+@[expose] public section
 
 section
 

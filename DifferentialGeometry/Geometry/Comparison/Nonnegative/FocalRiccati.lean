@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Nonnegative.ParallelVariationRegularity
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.Smoothness
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Nonnegative.ParallelVariationRegularity
+public import DifferentialGeometry.Geometry.Comparison.Variation.Field.Smoothness
+
+@[expose] public section
 
 set_option autoImplicit false
 

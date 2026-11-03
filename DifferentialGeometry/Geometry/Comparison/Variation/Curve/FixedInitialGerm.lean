@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

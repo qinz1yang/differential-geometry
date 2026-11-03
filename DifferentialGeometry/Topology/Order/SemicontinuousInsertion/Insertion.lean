@@ -1,8 +1,12 @@
-import Mathlib.Topology.Semicontinuity.Michael
-import Mathlib.Topology.Semicontinuity.Basic
-import Mathlib.Topology.MetricSpace.PartitionOfUnity
-import Mathlib.Topology.Instances.RealVectorSpace
-import Mathlib.Topology.UrysohnsLemma
+module
+
+public import Mathlib.Topology.Semicontinuity.Michael
+public import Mathlib.Topology.Semicontinuity.Basic
+public import Mathlib.Topology.MetricSpace.PartitionOfUnity
+public import Mathlib.Topology.Instances.RealVectorSpace
+public import Mathlib.Topology.UrysohnsLemma
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

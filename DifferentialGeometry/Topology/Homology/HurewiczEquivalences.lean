@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.HurewiczLowDegrees
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczLowDegrees
+
+@[expose] public section
 
 noncomputable section
 

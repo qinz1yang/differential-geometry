@@ -1,6 +1,10 @@
-import Mathlib.Tactic
-import DifferentialGeometry.Geometry.Thurston.QuaternionPrismAxisSign
-import DifferentialGeometry.Geometry.Thurston.QuaternionProjectiveHopf
+module
+
+public import Mathlib.Tactic
+public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismAxisSign
+public import DifferentialGeometry.Geometry.Thurston.QuaternionProjectiveHopf
+
+@[expose] public section
 
 set_option autoImplicit false
 

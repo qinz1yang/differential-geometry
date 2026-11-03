@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainCuspFront
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCuspFrontFibreSublevel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainCuspFrontWithSlimBaseCusp
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryWholeFiberRows
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCuspFrontFibreSublevel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryWholeFiberRows
+
+@[expose] public section
 
 set_option autoImplicit false
 

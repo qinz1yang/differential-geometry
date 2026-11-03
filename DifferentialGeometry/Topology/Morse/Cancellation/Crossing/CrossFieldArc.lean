@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.CancellingPair
-import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossFieldDynamics
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.CancellingPair
+public import DifferentialGeometry.Topology.Morse.Cancellation.Crossing.CrossFieldDynamics
+
+@[expose] public section
 
 set_option autoImplicit false
 

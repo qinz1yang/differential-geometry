@@ -1,12 +1,16 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Order.Filter.Finite
-import Mathlib.Tactic.Linarith
-import DifferentialGeometry.Analysis.Elliptic.Planar.GradientFactor
-import DifferentialGeometry.Analysis.Elliptic.Planar.GradientFactorPolar
-import DifferentialGeometry.Analysis.Elliptic.Planar.HarmonicAngularMonomial
-import DifferentialGeometry.Analysis.Elliptic.Planar.PolarRoot
-import DifferentialGeometry.Analysis.Elliptic.Planar.PolarZeroLocalization
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Order.Filter.Finite
+public import Mathlib.Tactic.Linarith
+public import DifferentialGeometry.Analysis.Elliptic.Planar.GradientFactor
+public import DifferentialGeometry.Analysis.Elliptic.Planar.GradientFactorPolar
+public import DifferentialGeometry.Analysis.Elliptic.Planar.HarmonicAngularMonomial
+public import DifferentialGeometry.Analysis.Elliptic.Planar.PolarRoot
+public import DifferentialGeometry.Analysis.Elliptic.Planar.PolarZeroLocalization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

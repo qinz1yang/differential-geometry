@@ -3,12 +3,16 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteDerivedNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteGraphCutCells
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphCellCarriers
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphCoreComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualIncidence
-import DifferentialGeometry.Topology.PiecewiseLinear.GraphImageSubdivision
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteDerivedNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteGraphCutCells
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCellCarriers
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCoreComplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualIncidence
+public import DifferentialGeometry.Topology.PiecewiseLinear.GraphImageSubdivision
+
+@[expose] public section
 
 open Set Topology
 

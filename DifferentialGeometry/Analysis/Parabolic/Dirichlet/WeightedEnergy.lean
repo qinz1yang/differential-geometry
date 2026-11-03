@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MovingMassTrace
-import DifferentialGeometry.Analysis.ODE.Gronwall.Integral
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MovingMassTrace
+import all DifferentialGeometry.Analysis.Parabolic.Dirichlet.FormMeasurability
+
+@[expose] public section
 
 noncomputable section
 
@@ -22,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-private abbrev I_half (n : ℕ) [NeZero n] :
+abbrev WeightedEnergy.I_half (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -30,33 +34,33 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem two_mul_dirichletWeakForm_smoothScalarDirichletMul_le
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (h : SmoothRiemannianMetric (I_half n) M)
-    (X : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
-    (a : ℝ) (φ : C^∞⟮I_half n, M; ℝ⟯)
+    {q : SmoothRiemannianMetric (WeightedEnergy.I_half n) M}
+    (h : SmoothRiemannianMetric (WeightedEnergy.I_half n) M)
+    (X : Cₛ^∞⟮WeightedEnergy.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeightedEnergy.I_half n) : M → Type _)⟯)
+    (a : ℝ) (φ : C^∞⟮WeightedEnergy.I_half n, M; ℝ⟯)
     {δ Cφ Cx Cgrad : ℝ} (hδ : 0 < δ)
     (hφ : ∀ x : M, δ ≤ φ x ∧ φ x ≤ Cφ)
     (hX : ∀ x : M, h.inner x (X x) (X x) ≤ Cx)
     (hgrad : ∀ x : M,
-      h.inner x (gradientFun (I := I_half n) h φ x)
-        (gradientFun (I := I_half n) h φ x) ≤ Cgrad)
+      h.inner x (gradientFun (I := WeightedEnergy.I_half n) h φ x)
+        (gradientFun (I := WeightedEnergy.I_half n) h φ x) ≤ Cgrad)
     (u : SmoothScalarDirichlet q) :
     2 * dirichletWeakForm h X a u (smoothScalarDirichletMul q φ u) ≤
       ((2 * Cφ ^ 2 * Cx + 2 * Cgrad) / δ + 2 * |a| * Cφ) *
         dirichletMass h u u := by
-  let μ : Measure M := riemannianVolumeMeasure (I := I_half n) (M := M) h
+  let μ : Measure M := riemannianVolumeMeasure (I := WeightedEnergy.I_half n) (M := M) h
   let v : SmoothScalarDirichlet q := smoothScalarDirichletMul q φ u
   let C : ℝ := (2 * Cφ ^ 2 * Cx + 2 * Cgrad) / δ + 2 * |a| * Cφ
   have hpoint (x : M) :
       2 * (-h.inner x
-          (gradFun (I := I_half n) h u.toFun x)
-          (gradFun (I := I_half n) h v.toFun x) +
-        h.inner x (X x) (gradFun (I := I_half n) h u.toFun x) * v.toFun x -
+          (gradFun (I := WeightedEnergy.I_half n) h u.toFun x)
+          (gradFun (I := WeightedEnergy.I_half n) h v.toFun x) +
+        h.inner x (X x) (gradFun (I := WeightedEnergy.I_half n) h u.toFun x) * v.toFun x -
         a * (u.toFun x * v.toFun x)) ≤ C * (u.toFun x * u.toFun x) := by
-    let A : TangentSpace (I_half n) x := gradientFun (I := I_half n) h u.toFun x
-    let P : TangentSpace (I_half n) x := gradientFun (I := I_half n) h φ x
-    let Y : TangentSpace (I_half n) x := φ x • X x - P
+    let A : TangentSpace (WeightedEnergy.I_half n) x := gradientFun (I := WeightedEnergy.I_half n) h u.toFun x
+    let P : TangentSpace (WeightedEnergy.I_half n) x := gradientFun (I := WeightedEnergy.I_half n) h φ x
+    let Y : TangentSpace (WeightedEnergy.I_half n) x := φ x • X x - P
     have hA : 0 ≤ h.inner x A A := metric_inner_self_nonneg h x A
     have hCx : 0 ≤ Cx := (metric_inner_self_nonneg h x (X x)).trans (hX x)
     have hφpos : 0 < φ x := hδ.trans_le (hφ x).1
@@ -95,7 +99,7 @@ theorem two_mul_dirichletWeakForm_smoothScalarDirichletMul_le
       have h₃ := mul_le_mul_of_nonneg_right (h₁.trans h₂)
         (mul_self_nonneg (u.toFun x))
       nlinarith only [h₃]
-    have hmul : gradFun (I := I_half n) h v.toFun x = φ x • A + u.toFun x • P := by
+    have hmul : gradFun (I := WeightedEnergy.I_half n) h v.toFun x = φ x • A + u.toFun x • P := by
       exact gradientFun_mul h (φ.contMDiff.mdifferentiable (by simp) x)
         (u.smooth.mdifferentiable (by simp) x)
     rw [hmul]
@@ -113,12 +117,12 @@ theorem two_mul_dirichletWeakForm_smoothScalarDirichletMul_le
   have hM := dirichletMass_integrable h u v
   have hC := (dirichletMass_integrable h u u).const_mul C
   have hEn : Integrable (fun x : M =>
-      -h.inner x (gradFun (I := I_half n) h u.toFun x)
-        (gradFun (I := I_half n) h v.toFun x)) μ := hE.neg
+      -h.inner x (gradFun (I := WeightedEnergy.I_half n) h u.toFun x)
+        (gradFun (I := WeightedEnergy.I_half n) h v.toFun x)) μ := hE.neg
   have hED : Integrable (fun x : M =>
-      -h.inner x (gradFun (I := I_half n) h u.toFun x)
-        (gradFun (I := I_half n) h v.toFun x) +
-      h.inner x (X x) (gradFun (I := I_half n) h u.toFun x) * v.toFun x) μ :=
+      -h.inner x (gradFun (I := WeightedEnergy.I_half n) h u.toFun x)
+        (gradFun (I := WeightedEnergy.I_half n) h v.toFun x) +
+      h.inner x (X x) (gradFun (I := WeightedEnergy.I_half n) h u.toFun x) * v.toFun x) μ :=
     hE.neg.add hD
   have hMa : Integrable (fun x : M => a * (u.toFun x * v.toFun x)) μ :=
     hM.const_mul a
@@ -129,24 +133,24 @@ theorem two_mul_dirichletWeakForm_smoothScalarDirichletMul_le
   exact hint
 
 theorem two_mul_dirichletWeakFormCompl_smoothMulH1ComplDirichlet_le
-    {q : SmoothRiemannianMetric (I_half n) M}
-    (h : SmoothRiemannianMetric (I_half n) M)
-    (X : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    {q : SmoothRiemannianMetric (WeightedEnergy.I_half n) M}
+    (h : SmoothRiemannianMetric (WeightedEnergy.I_half n) M)
+    (X : Cₛ^∞⟮WeightedEnergy.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeightedEnergy.I_half n) : M → Type _)⟯)
     (a Cx : ℝ) (hX : ∀ x : M, h.inner x (X x) (X x) ≤ Cx)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (I_half n) x,
+    (hequiv : ∀ x : M, ∀ v : TangentSpace (WeightedEnergy.I_half n) x,
       Cg⁻¹ * q.inner x v v ≤ h.inner x v v ∧
         h.inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := I_half n) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q)
-    (φ : C^∞⟮I_half n, M; ℝ⟯)
+    (hvol : riemannianVolumeMeasure (I := WeightedEnergy.I_half n) (M := M) h ≤
+      Cv • riemannianVolumeMeasure (I := WeightedEnergy.I_half n) (M := M) q)
+    (φ : C^∞⟮WeightedEnergy.I_half n, M; ℝ⟯)
     {δ Cφ Cgrad : ℝ} (hδ : 0 < δ)
     (hφ : ∀ x : M, δ ≤ φ x ∧ φ x ≤ Cφ)
     (hgrad : ∀ x : M,
-      h.inner x (gradientFun (I := I_half n) h φ x)
-        (gradientFun (I := I_half n) h φ x) ≤ Cgrad)
+      h.inner x (gradientFun (I := WeightedEnergy.I_half n) h φ x)
+        (gradientFun (I := WeightedEnergy.I_half n) h φ x) ≤ Cgrad)
     (u : H1ComplDirichlet q) :
     2 * dirichletWeakFormCompl h X a Cx hX hCg hequiv Cv hCv0 hCvtop hvol u
         (smoothMulH1ComplDirichlet q φ u) ≤
@@ -184,21 +188,21 @@ theorem two_mul_dirichletWeakFormCompl_smoothMulH1ComplDirichlet_le
     _ = _ := by rw [hnorm]; ring
 
 theorem abs_dirichletMassVariationCompl_smoothMulH1ComplDirichlet_le
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (WeightedEnergy.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := WeightedEnergy.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := WeightedEnergy.I_half n) (M := M) D G.metric)
     {t : ℝ} (ht : t ∈ D.regular) (B : ℝ)
     (htrace : ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ B)
+      |traceTimeDerivMetric (I := WeightedEnergy.I_half n) G.metric t x| ≤ B)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (I_half n) x,
+    (hequiv : ∀ x : M, ∀ v : TangentSpace (WeightedEnergy.I_half n) x,
       Cg⁻¹ * q.inner x v v ≤ (G.metric t).inner x v v ∧
         (G.metric t).inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := I_half n) (M := M) (G.metric t) ≤
-      Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q)
-    (φ : C^∞⟮I_half n, M; ℝ⟯) {Cφ : ℝ}
+    (hvol : riemannianVolumeMeasure (I := WeightedEnergy.I_half n) (M := M) (G.metric t) ≤
+      Cv • riemannianVolumeMeasure (I := WeightedEnergy.I_half n) (M := M) q)
+    (φ : C^∞⟮WeightedEnergy.I_half n, M; ℝ⟯) {Cφ : ℝ}
     (hφ : ∀ x : M, |φ x| ≤ Cφ)
     (u : H1ComplDirichlet q) :
     |dirichletMassVariationCompl hG ht B htrace hCg hequiv Cv hCv0 hCvtop hvol u
@@ -242,18 +246,18 @@ private theorem two_mul_add_le_of_weighted_bounds
   linarith only [hv, hw]
 
 private theorem exists_uniform_volumeDensity_bounds
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (WeightedEnergy.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := WeightedEnergy.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := WeightedEnergy.I_half n) (M := M) D G.metric)
     {T : ℝ} (hreg : Icc (0 : ℝ) T ⊆ D.regular) :
     ∃ L : ℝ, 1 ≤ L ∧ ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
       L⁻¹ ≤ riemannianVolumeDensity q (G.metric t) x ∧
       riemannianVolumeDensity q (G.metric t) x ≤ L ∧
       (G.metric t).inner x
-        (gradientFun (I := I_half n) (G.metric t)
+        (gradientFun (I := WeightedEnergy.I_half n) (G.metric t)
           (riemannianVolumeDensity q (G.metric t)) x)
-        (gradientFun (I := I_half n) (G.metric t)
+        (gradientFun (I := WeightedEnergy.I_half n) (G.metric t)
           (riemannianVolumeDensity q (G.metric t)) x) ≤ L := by
   let K : Set (ℝ × M) := Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)
   have hK : IsCompact K := isCompact_Icc.prod isCompact_univ
@@ -261,7 +265,7 @@ private theorem exists_uniform_volumeDensity_bounds
   have hσ := riemannianVolumeDensity_swap_contMDiffOn_of_metricFamilySmoothOn hG q
   have hρcont := hρ.continuousOn.mono (Set.prod_mono hreg Set.Subset.rfl)
   have hσcont := hσ.continuousOn.mono (Set.prod_mono hreg Set.Subset.rfl)
-  have hgrad := gradSq_joint (I := I_half n) G.metric D.regular_isOpen
+  have hgrad := gradSq_joint (I := WeightedEnergy.I_half n) G.metric D.regular_isOpen
     (fun α i j => hG.chartGramMatrix_contDiffOn (Set.Subset.rfl) α i j)
     (fun t x => riemannianVolumeDensity q (G.metric t) x) hρ
   have hgradcont := hgrad.continuousOn.mono (Set.prod_mono hreg Set.Subset.rfl)
@@ -275,9 +279,9 @@ private theorem exists_uniform_volumeDensity_bounds
       L⁻¹ ≤ riemannianVolumeDensity q (G.metric t) x ∧
       riemannianVolumeDensity q (G.metric t) x ≤ L ∧
       (G.metric t).inner x
-        (gradientFun (I := I_half n) (G.metric t)
+        (gradientFun (I := WeightedEnergy.I_half n) (G.metric t)
           (riemannianVolumeDensity q (G.metric t)) x)
-        (gradientFun (I := I_half n) (G.metric t)
+        (gradientFun (I := WeightedEnergy.I_half n) (G.metric t)
           (riemannianVolumeDensity q (G.metric t)) x) ≤ L := by
     intro t ht x
     have hρbound := hCρ (t, x) ⟨ht, Set.mem_univ x⟩
@@ -305,10 +309,10 @@ private theorem exists_uniform_volumeDensity_bounds
   exact ⟨L, hL, hbounds⟩
 
 private theorem norm_le_mul_norm_smoothMulLp
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (φ : C^∞⟮I_half n, M; ℝ⟯)
+    (q : SmoothRiemannianMetric (WeightedEnergy.I_half n) M)
+    (φ : C^∞⟮WeightedEnergy.I_half n, M; ℝ⟯)
     {L : ℝ} (hLpos : 0 < L) (hφ : ∀ x : M, L⁻¹ ≤ φ x)
-    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q)) :
+    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := WeightedEnergy.I_half n) (M := M) q)) :
     ‖u‖ ≤ L * ‖smoothMulLp q φ u‖ := by
   apply Lp.norm_le_mul_norm_of_ae_le_mul
   filter_upwards [smoothMulLp_apply_coeFn q φ u] with x hx
@@ -322,28 +326,28 @@ private theorem norm_le_mul_norm_smoothMulLp
     mul_le_mul_of_nonneg_right hmul (norm_nonneg (u x))
 
 theorem exists_uniform_volumeDensity_energy_bound
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (WeightedEnergy.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric)
+    {G : MetricConnectionFamilyOn (I := WeightedEnergy.I_half n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := WeightedEnergy.I_half n) (M := M) D G.metric)
     {T : ℝ} (hreg : Icc (0 : ℝ) T ⊆ D.regular)
-    (X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (X : ℝ → Cₛ^∞⟮WeightedEnergy.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeightedEnergy.I_half n) : M → Type _)⟯)
     (a : ℝ → ℝ) (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     (Bx Bv : ℝ)
     (hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx)
     (htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv)
+      |traceTimeDerivMetric (I := WeightedEnergy.I_half n) G.metric t x| ≤ Bv)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
     (hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M,
-      ∀ v : TangentSpace (I_half n) x,
+      ∀ v : TangentSpace (WeightedEnergy.I_half n) x,
         Cg⁻¹ * q.inner x v v ≤ (G.metric t).inner x v v ∧
           (G.metric t).inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
     (hvol : ∀ t ∈ Icc (0 : ℝ) T,
-      riemannianVolumeMeasure (I := I_half n) (M := M) (G.metric t) ≤
-        Cv • riemannianVolumeMeasure (I := I_half n) (M := M) q) :
+      riemannianVolumeMeasure (I := WeightedEnergy.I_half n) (M := M) (G.metric t) ≤
+        Cv • riemannianVolumeMeasure (I := WeightedEnergy.I_half n) (M := M) q) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Ico (0 : ℝ) T, ∀ u : H1ComplDirichlet q,
       2 * (dirichletMassVariationComplOnIco hG hreg Bv htrace
           hCg hequiv Cv hCv0 hCvtop hvol t u
@@ -375,8 +379,8 @@ theorem exists_uniform_volumeDensity_energy_bound
     rw [abs_of_nonneg (hδ.le.trans (hφ x).1)]
     exact (hφ x).2
   have hgφ : ∀ x : M, (G.metric t).inner x
-      (gradientFun (I := I_half n) (G.metric t) φ x)
-      (gradientFun (I := I_half n) (G.metric t) φ x) ≤ L :=
+      (gradientFun (I := WeightedEnergy.I_half n) (G.metric t) φ x)
+      (gradientFun (I := WeightedEnergy.I_half n) (G.metric t) φ x) ≤ L :=
     fun x => (hbounds t htc x).2.2
   have hv := abs_dirichletMassVariationCompl_smoothMulH1ComplDirichlet_le
     hG (hreg htc) Bv (htrace t ht) hCg (hequiv t htc)
@@ -412,32 +416,32 @@ theorem exists_uniform_volumeDensity_energy_bound
     _ = _ := by simp only [φ, mul_pow, mul_assoc]
 
 theorem IsWeakEvolutionSolution.exists_continuous_l2_representative_with_energy_bound
-    {q : SmoothRiemannianMetric (I_half n) M}
+    {q : SmoothRiemannianMetric (WeightedEnergy.I_half n) M}
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := I_half n) (M := M) D}
-    {hG : MetricFamilySmoothOn (I := I_half n) (M := M) D G.metric}
+    {G : MetricConnectionFamilyOn (I := WeightedEnergy.I_half n) (M := M) D}
+    {hG : MetricFamilySmoothOn (I := WeightedEnergy.I_half n) (M := M) D G.metric}
     {T : ℝ} {hT : 0 ≤ T} {hreg : Icc (0 : ℝ) T ⊆ D.regular}
-    {X : ℝ → Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯}
+    {X : ℝ → Cₛ^∞⟮WeightedEnergy.I_half n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (WeightedEnergy.I_half n) : M → Type _)⟯}
     (hXcont : ContinuousOn
       (fun p : ℝ × M =>
         (TotalSpace.mk' (EuclideanSpace ℝ (Fin n)) p.2 (X p.1 p.2) :
-          TangentBundle (I_half n) M))
+          TangentBundle (WeightedEnergy.I_half n) M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)))
     {a : ℝ → ℝ} (hacont : ContinuousOn a (Icc (0 : ℝ) T))
     {Bx Bv : ℝ}
     {hX : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
       (G.metric t).inner x (X t x) (X t x) ≤ Bx}
     {htrace : ∀ t ∈ Ico (0 : ℝ) T, ∀ x : M,
-      |traceTimeDerivMetric (I := I_half n) G.metric t x| ≤ Bv}
+      |traceTimeDerivMetric (I := WeightedEnergy.I_half n) G.metric t x| ≤ Bv}
     {f₀ : Lp ℝ 2
-      (riemannianVolumeMeasure (I := I_half n) (M := M) q)}
+      (riemannianVolumeMeasure (I := WeightedEnergy.I_half n) (M := M) q)}
     {u : timeL2 (H1ComplDirichlet q) T}
     (hu : IsWeakEvolutionSolution hG hT hreg X a Bx Bv
       hX htrace f₀ u) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∃ U : ℝ → Lp ℝ 2
-          (riemannianVolumeMeasure (I := I_half n) (M := M) q),
+          (riemannianVolumeMeasure (I := WeightedEnergy.I_half n) (M := M) q),
         ContinuousOn U (Icc (0 : ℝ) T) ∧
         (U =ᵐ[timeMeasure T] fun t => H1ComplDirichletToLp q (u t)) ∧
         U 0 = f₀ ∧

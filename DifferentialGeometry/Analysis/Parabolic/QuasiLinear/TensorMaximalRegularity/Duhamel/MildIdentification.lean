@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.FiniteProduct
-import DifferentialGeometry.Analysis.Parabolic.TensorHeat.Duhamel.MildSolution
-import DifferentialGeometry.Analysis.Parabolic.Heat.SpectralFormula
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.FiniteProduct
+public import DifferentialGeometry.Analysis.Parabolic.TensorHeat.Duhamel.MildSolution
+public import DifferentialGeometry.Analysis.Parabolic.Heat.SpectralFormula
+
+@[expose] public section
 
 noncomputable section
 

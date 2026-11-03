@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaFlow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TransportMapAreaBarrier
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaFlow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TransportMapAreaBarrier
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

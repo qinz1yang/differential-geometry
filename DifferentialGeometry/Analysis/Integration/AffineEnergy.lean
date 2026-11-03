@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Affine
-import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Affine
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+
+@[expose] public section
 
 noncomputable section
 

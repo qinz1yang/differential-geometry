@@ -1,7 +1,11 @@
-import Mathlib.Topology.Semicontinuity.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Defs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierActionDilation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCarrierActionLower
+module
+
+public import Mathlib.Topology.Semicontinuity.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CarrierActionDilation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCarrierActionLower
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -15,11 +19,11 @@ open scoped ContDiff Manifold Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardCostSemicontinuity.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem PartialStandardSolution.lCost_upperSemicontinuousWithinAt
     (S : PartialStandardSolution) (T : ℝ) (hT : T ∈ S.domain)
-    (x y : E3) (tau : ℝ) (htau : 0 < tau) (htauT : tau ≤ T) :
+    (x y : StandardCostSemicontinuity.E3) (tau : ℝ) (htau : 0 < tau) (htauT : tau ≤ T) :
     UpperSemicontinuousWithinAt
       (fun r : ℝ ↦ lCost S.toSolutionOn T x y r) (Ioc 0 tau) tau := by
   rw [upperSemicontinuousWithinAt_iff]
@@ -51,7 +55,7 @@ theorem PartialStandardSolution.lCost_upperSemicontinuousWithinAt
     exact ⟨Real.sqrt_pos.mpr hr.1, Real.sqrt_le_sqrt hr.2⟩
   have hnear := (hdil.comp hsqrt).eventually (Iio_mem_nhds hact)
   filter_upwards [hnear, self_mem_nhdsWithin] with r hrA hr
-  let beta : ℝ → E3 := fun s ↦ alpha (Real.sqrt tau * s / Real.sqrt r)
+  let beta : ℝ → StandardCostSemicontinuity.E3 := fun s ↦ alpha (Real.sqrt tau * s / Real.sqrt r)
   have hbeta : ContMDiff (modelWithCornersSelf ℝ ℝ) (𝓡 3) 1 beta := by
     have hclock : ContDiff ℝ 1
         (fun s : ℝ ↦ Real.sqrt tau * s / Real.sqrt r) :=
@@ -72,7 +76,7 @@ theorem PartialStandardSolution.lCost_upperSemicontinuousWithinAt
 
 theorem PartialStandardSolution.redDensity_lowerSemicontinuousWithinAt
     (S : PartialStandardSolution) (T : ℝ) (hT : T ∈ S.domain)
-    (x y : E3) (tau : ℝ) (htau : 0 < tau) (htauT : tau ≤ T) :
+    (x y : StandardCostSemicontinuity.E3) (tau : ℝ) (htau : 0 < tau) (htauT : tau ≤ T) :
     LowerSemicontinuousWithinAt
       (fun r : ℝ ↦ ENNReal.ofReal (redDensity S.toSolutionOn T x y r))
       (Ioc 0 tau) tau := by
@@ -95,7 +99,7 @@ theorem PartialStandardSolution.redDensity_lowerSemicontinuousWithinAt
     change lCost S.toSolutionOn T x y r / (2 * Real.sqrt r) < A
     exact (div_lt_iff₀ (mul_pos (by norm_num) (Real.sqrt_pos.mpr hr.1))).mpr
       (hrC.trans hrDen)
-  let n : ℝ := Module.finrank ℝ E3
+  let n : ℝ := Module.finrank ℝ StandardCostSemicontinuity.E3
   have hlog : ContinuousAt (fun r : ℝ ↦ (n / 2) * Real.log r) tau :=
     continuousAt_const.mul (Real.continuousAt_log htau.ne')
   have hsum : UpperSemicontinuousWithinAt

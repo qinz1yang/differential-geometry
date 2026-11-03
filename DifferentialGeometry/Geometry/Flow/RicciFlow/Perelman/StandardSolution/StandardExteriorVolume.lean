@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSpatialBlowup
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.UniformMetricComparison
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardSpatialBlowup
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.UniformMetricComparison
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Manifold MeasureTheory DifferentialGeometry DifferentialGeometry.Tensor0SBundle
@@ -8,17 +12,17 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private local instance : MeasurableSpace E3 := borel E3
-private local instance : BorelSpace E3 := ⟨rfl⟩
+abbrev StandardExteriorVolume.E3 := EuclideanSpace ℝ (Fin 3)
+local instance instMeasurableSpaceStandardExteriorVolume : MeasurableSpace StandardExteriorVolume.E3 := borel StandardExteriorVolume.E3
+private local instance : BorelSpace StandardExteriorVolume.E3 := ⟨rfl⟩
 
 theorem standard_uniform_exterior_volume_comparison
     {T : ℝ} (hT : 0 < T) (hT1 : T < 1)
     (hTLife : ENNReal.ofReal T ≤ uniformStandardLifetime) :
     ∃ R Λ : ℝ, 0 < R ∧ 0 < Λ ∧ ∀ (S : StandardSolution) (t : ℝ),
-      t ∈ Ico 0 T → ∀ A : Set E3, MeasurableSet A → (∀ x ∈ A, R ≤ ‖x‖) →
-        riemannianVolumeMeasure (𝓡 3) E3 StandardCap.metric A ≤
-          ENNReal.ofReal Λ * riemannianVolumeMeasure (𝓡 3) E3 (S.val.metric t) A := by
+      t ∈ Ico 0 T → ∀ A : Set StandardExteriorVolume.E3, MeasurableSet A → (∀ x ∈ A, R ≤ ‖x‖) →
+        riemannianVolumeMeasure (𝓡 3) StandardExteriorVolume.E3 StandardCap.metric A ≤
+          ENNReal.ofReal Λ * riemannianVolumeMeasure (𝓡 3) StandardExteriorVolume.E3 (S.val.metric t) A := by
   obtain ⟨R, K, hR, hK, hscalar⟩ := standard_uniform_exterior_scalar_bound hT hT1 hTLife
   let Λ := Real.sqrt ((Real.exp (1800 * K * T)) ^ 3)
   have hΛ : 0 < Λ := by dsimp [Λ]; positivity
@@ -64,11 +68,11 @@ theorem standard_uniform_exterior_volume_comparison
 theorem exists_standard_uniform_fixed_ball_volume_lower
     {T : ℝ} (hT : 0 < T) (hT1 : T < 1)
     (hTLife : ENNReal.ofReal T ≤ uniformStandardLifetime) :
-    ∃ (p : E3) (v : ℝ), 0 < v ∧ ∀ (S : StandardSolution) (t : ℝ),
+    ∃ (p : StandardExteriorVolume.E3) (v : ℝ), 0 < v ∧ ∀ (S : StandardSolution) (t : ℝ),
       t ∈ Ico 0 T → ENNReal.ofReal v ≤
-        riemannianVolumeMeasure (𝓡 3) E3 (S.val.metric t) (Metric.ball p 1) := by
+        riemannianVolumeMeasure (𝓡 3) StandardExteriorVolume.E3 (S.val.metric t) (Metric.ball p 1) := by
   obtain ⟨R, Λ, hR, hΛ, hcomp⟩ := standard_uniform_exterior_volume_comparison hT hT1 hTLife
-  let p : E3 := EuclideanSpace.single 0 (R + 2)
+  let p : StandardExteriorVolume.E3 := EuclideanSpace.single 0 (R + 2)
   have hpn : ‖p‖ = R + 2 := by
     simp only [p, EuclideanSpace.single, PiLp.norm_single, Real.norm_eq_abs]
     exact abs_of_pos (by linarith)
@@ -79,7 +83,7 @@ theorem exists_standard_uniform_fixed_ball_volume_lower
     rw [← dist_eq_norm] at hn
     rw [hpn] at hn
     linarith
-  let μ := riemannianVolumeMeasure (𝓡 3) E3 StandardCap.metric
+  let μ := riemannianVolumeMeasure (𝓡 3) StandardExteriorVolume.E3 StandardCap.metric
   let _ : μ.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure _
   have hpos : 0 < μ (Metric.ball p 1) := Metric.isOpen_ball.measure_pos μ ⟨p, Metric.mem_ball_self zero_lt_one⟩
   obtain ⟨c, _, hc, hcμ⟩ := ENNReal.lt_iff_exists_real_btwn.mp hpos

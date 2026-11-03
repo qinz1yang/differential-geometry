@@ -1,19 +1,23 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import DifferentialGeometry.Topology.Homeomorph.NormShift
-import DifferentialGeometry.Topology.Manifold.SectorRounding
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import DifferentialGeometry.Topology.Homeomorph.NormShift
+public import DifferentialGeometry.Topology.Manifold.SectorRounding
+
+@[expose] public section
 
 open Set
 open scoped ContDiff Manifold
 
 namespace Homeomorph
 
-private noncomputable def planeCoordinates : EuclideanSpace ℝ (Fin 2) ≃L[ℝ] (ℝ × ℝ) :=
+noncomputable def planeCoordinates : EuclideanSpace ℝ (Fin 2) ≃L[ℝ] (ℝ × ℝ) :=
   (EuclideanSpace.equiv (Fin 2) ℝ).trans (ContinuousLinearEquiv.finTwoArrow ℝ ℝ)
 
-private noncomputable def diagonal : EuclideanSpace ℝ (Fin 2) :=
+noncomputable def diagonal : EuclideanSpace ℝ (Fin 2) :=
   planeCoordinates.symm ((1 : ℝ) / 2, (1 : ℝ) / 2)
 
-private theorem norm_diagonal_lt : ‖diagonal‖ < 1 := by
+theorem norm_diagonal_lt : ‖diagonal‖ < 1 := by
   have h : ‖diagonal‖ ^ 2 = (1 : ℝ) / 2 := by
     rw [EuclideanSpace.real_norm_sq_eq]
     norm_num [Fin.sum_univ_two, diagonal, planeCoordinates]

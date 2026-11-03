@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Homology.Local.LocalHomology
-import DifferentialGeometry.Topology.Homology.Support
+module
+
+public import DifferentialGeometry.Topology.Homology.Local.LocalHomology
+public import DifferentialGeometry.Topology.Homology.Support
+
+@[expose] public section
 
 open CategoryTheory Limits
 

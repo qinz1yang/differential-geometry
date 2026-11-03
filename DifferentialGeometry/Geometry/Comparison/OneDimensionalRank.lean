@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
-import DifferentialGeometry.Geometry.Comparison.PairedAngleDimension
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
+public import DifferentialGeometry.Geometry.Comparison.PairedAngleDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 

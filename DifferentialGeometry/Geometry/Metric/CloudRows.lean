@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraphAllJets
-import DifferentialGeometry.Geometry.Metric.CloudCoverBindings
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraphAllJets
+public import DifferentialGeometry.Geometry.Metric.CloudCoverBindings
+
+@[expose] public section
 
 set_option autoImplicit false
 

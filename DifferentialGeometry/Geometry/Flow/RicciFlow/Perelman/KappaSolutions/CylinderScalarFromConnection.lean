@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderCurvature
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderScalarNormalization
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderCurvature
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CylinderScalarNormalization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -18,7 +22,7 @@ private local instance cylinderScalarNativeDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 private local instance cylinderScalarNativeSphereC1 : IsManifold (𝓡 2) 1 SphereTwo :=
   IsManifold.of_le (n := ∞) (by decide)
-private local instance cylinderScalarNativeCylinderC1 :
+local instance cylinderScalarNativeCylinderC1 :
     IsManifold SpatialNeckCylinderModel 1 SpatialNeckCylinder :=
   IsManifold.of_le (n := ∞) (by decide)
 

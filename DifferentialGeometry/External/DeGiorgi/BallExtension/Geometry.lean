@@ -1,5 +1,15 @@
 -- Modified 2026-04-28: updated internal import paths for project namespace
-import DifferentialGeometry.External.DeGiorgi.BallExtension.Core
+module
+
+public import DifferentialGeometry.External.DeGiorgi.BallExtension.Core
+public import Mathlib.Analysis.Calculus.FDeriv.Norm
+public import Mathlib.Analysis.InnerProductSpace.NormDet
+public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 /-!
 # Ball Extension Geometry

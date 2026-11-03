@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Quotient.SameFibers
+module
+
+public import DifferentialGeometry.Topology.Quotient.SameFibers
+
+@[expose] public section
 
 set_option autoImplicit false
 

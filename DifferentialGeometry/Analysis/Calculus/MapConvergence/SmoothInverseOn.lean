@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Pi
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverse
+module
+
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Pi
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverse
+
+@[expose] public section
 
 set_option autoImplicit false
 

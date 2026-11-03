@@ -1,16 +1,17 @@
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinctionFromObservedHistory
-import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationTransport
-import DifferentialGeometry.Topology.Manifold.IsotopyOrientation
-import DifferentialGeometry.Topology.Manifold.Orientation.LocalClassTransport
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinctionFromObservedHistory
+import all DifferentialGeometry.Topology.Manifold.Orientation.LocalClassTransport
+
+@[expose] public section
 
 noncomputable section
 
 open Bundle Function Manifold Metric Set
 open scoped ContDiff Manifold Topology
 
-open private preservesTangentOrientation_of_preservesManifoldOrientation from
-  DifferentialGeometry.Topology.Manifold.Orientation.LocalClassTransport
+open DifferentialGeometry.Topology (preservesTangentOrientation_of_preservesManifoldOrientation)
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 

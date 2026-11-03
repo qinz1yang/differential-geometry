@@ -1,10 +1,12 @@
-import Mathlib.Algebra.Order.Floor.Semiring
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
-import DifferentialGeometry.Analysis.Calculus.Descent
-import DifferentialGeometry.Analysis.Calculus.PointSelection
+module
+
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Backward
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+public import DifferentialGeometry.Analysis.Calculus.PointSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

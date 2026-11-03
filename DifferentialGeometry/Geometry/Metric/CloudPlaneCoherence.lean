@@ -1,6 +1,10 @@
-import Mathlib.Tactic.FieldSimp
-import DifferentialGeometry.Geometry.Metric.AffinePlaneCoherence
-import DifferentialGeometry.Topology.MetricSpace.CoarseScaleComparison
+module
+
+public import Mathlib.Tactic.FieldSimp
+public import DifferentialGeometry.Geometry.Metric.AffinePlaneCoherence
+public import DifferentialGeometry.Topology.MetricSpace.CoarseScaleComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

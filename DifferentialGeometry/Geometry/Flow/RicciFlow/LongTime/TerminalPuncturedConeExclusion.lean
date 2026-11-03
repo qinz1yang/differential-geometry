@@ -1,7 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedConeFromTerminalCone
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedConeFromTerminalCone
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedTerminalPointedCompactness
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -22,12 +24,12 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
+local instance TerminalPuncturedConeExclusion.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel) :
+local instance TerminalPuncturedConeExclusion.pointedLimitRegular (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel) :
     RegularSpace L.M := by
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
@@ -35,34 +37,34 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
 attribute [local instance] OrientedThreeStage.topology OrientedThreeStage.charts
   OrientedThreeStage.smooth OrientedThreeStage.hausdorff OrientedThreeStage.compact
 
-private local instance manifoldOne_of_infty {M : Type u} [TopologicalSpace M]
+private local instance TerminalPuncturedConeExclusion.manifoldOne_of_infty {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance manifoldOne_of_infty_v {N : Type v} [TopologicalSpace N]
+local instance manifoldOne_of_infty_v {N : Type v} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N] : IsManifold ThreeModel 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance opensTopology {P : OrientedThreeStage.{u}}
+local instance TerminalPuncturedConeExclusion.opensTopology {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : TopologicalSpace ↥U := inferInstance
 
-private local instance opensCharted {P : OrientedThreeStage.{u}}
+local instance TerminalPuncturedConeExclusion.opensCharted {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : ChartedSpace ThreeSpace ↥U := inferInstance
 
-private local instance opensManifold {P : OrientedThreeStage.{u}}
+local instance opensManifold {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : IsManifold ThreeModel ∞ ↥U := inferInstance
 
 private local instance opensLocallyCompact {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : LocallyCompactSpace ↥U :=
   ChartedSpace.locallyCompactSpace ThreeSpace U
 
-private local instance opensTopologyPM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+local instance opensTopologyPM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
     (U : TopologicalSpace.Opens P.M) : TopologicalSpace ↥U := inferInstance
 
-private local instance opensChartedPM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+local instance opensChartedPM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
     (U : TopologicalSpace.Opens P.M) : ChartedSpace ThreeSpace ↥U := inferInstance
 
-private local instance opensManifoldPM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+local instance opensManifoldPM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
     (U : TopologicalSpace.Opens P.M) : IsManifold ThreeModel ∞ ↥U := inferInstance
 
 private local instance opensLocallyCompactPM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
@@ -77,18 +79,18 @@ private local instance opensManifoldThree {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : IsManifold ThreeModel 3 ↥U :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance opensManifoldTwoPM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+local instance opensManifoldTwoPM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
     (U : TopologicalSpace.Opens P.M) : IsManifold ThreeModel 2 ↥U :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance opensManifoldThreePM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+local instance opensManifoldThreePM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
     (U : TopologicalSpace.Opens P.M) : IsManifold ThreeModel 3 ↥U :=
   IsManifold.of_le (n := ∞) (by decide)
 
-private local instance opensT2 {P : OrientedThreeStage.{u}}
+local instance opensT2 {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : T2Space ↥U := inferInstance
 
-private local instance opensT2PM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
+local instance opensT2PM {P : PointedRiemannianManifold.{u, 0, 0} ThreeModel}
     (U : TopologicalSpace.Opens P.M) : T2Space ↥U := inferInstance
 
 def GuardedCone3Leaf : Prop :=

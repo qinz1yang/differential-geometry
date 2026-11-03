@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+
+@[expose] public section
 
 open Set Topology
 

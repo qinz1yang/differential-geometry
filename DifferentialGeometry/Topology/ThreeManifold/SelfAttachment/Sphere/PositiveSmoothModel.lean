@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Smooth
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.PositiveCoreOrientation
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Smooth
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.PositiveCoreOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,12 +12,12 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Manifold
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E4 := EuclideanSpace ℝ (Fin 4)
-private abbrev S3 := Metric.sphere (0 : E4) 1
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+private abbrev PositiveSmoothModel.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev PositiveSmoothModel.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev PositiveSmoothModel.S3 := Metric.sphere (0 : PositiveSmoothModel.E4) 1
+private local instance : Fact (Module.finrank ℝ PositiveSmoothModel.E4 = 3 + 1) := ⟨by simp⟩
 
-theorem exists_positive_sphere_smoothSelfAttachment (P : S3) :
+theorem exists_positive_sphere_smoothSelfAttachment (P : PositiveSmoothModel.S3) :
     ∃ (c d : OrientedBallChart standardThreeSphere.toClosedOrientedManifold)
       (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2)),
       ∃ s : SmoothSelfAttachment c d hcd boundaryAttachment,
@@ -25,7 +29,7 @@ theorem exists_positive_sphere_smoothSelfAttachment (P : S3) :
     sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target O
   let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
   let Q := R.pullback H
-  let _ : ChartedSpace E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph) := Q.charts
+  let _ : ChartedSpace PositiveSmoothModel.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph) := Q.charts
   let _ : IsManifold (𝓡 3) ∞ (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph) := Q.smooth
   let s : SmoothSelfAttachment c d hcd boundaryAttachment := {
     charts := Q.charts

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.BumpFunction.Normed
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.NormalTubeLocal
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.Normed
+public import DifferentialGeometry.Geometry.Exponential.NormalTube
+
+@[expose] public section
 
 set_option autoImplicit false
 

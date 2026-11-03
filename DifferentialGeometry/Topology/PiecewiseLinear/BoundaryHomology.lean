@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.BettiPolyhedra
-import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
-import DifferentialGeometry.Topology.PiecewiseLinear.OrderedChainCoordinates
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSphereRecognition
-import DifferentialGeometry.Topology.PiecewiseLinear.Boundary.Homology
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.BettiPolyhedra
+public import DifferentialGeometry.Topology.PiecewiseLinear.ComponentComplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSphereRecognition
+public import DifferentialGeometry.Topology.PiecewiseLinear.Boundary.Homology
+import all DifferentialGeometry.Topology.PiecewiseLinear.OrderedChainCoordinates
+
+@[expose] public section
 
 noncomputable section
 

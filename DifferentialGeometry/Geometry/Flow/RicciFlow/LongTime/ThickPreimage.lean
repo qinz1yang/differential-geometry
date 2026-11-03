@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrDef
-import DifferentialGeometry.Geometry.Hyperbolic.OuterThinStatic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedGeom
-import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrDef
+public import DifferentialGeometry.Geometry.Hyperbolic.OuterThinStatic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedGeom
+
+@[expose] public section
 
 set_option autoImplicit false
 

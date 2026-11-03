@@ -1,11 +1,14 @@
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.SecondOrder
-import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.PrincipalSymbol
-import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Symbol.SecondOrderPart
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RemainderPolynomial
-import DifferentialGeometry.Analysis.Calculus.MixedDerivative
-import DifferentialGeometry.Analysis.Calculus.MatrixRiccati
-import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSmoothness
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.SecondOrder
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.PrincipalSymbol
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RemainderPolynomial
+public import DifferentialGeometry.Analysis.Calculus.MixedDerivative
+public import DifferentialGeometry.Analysis.Calculus.MatrixRiccati
+public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.JointSmoothness
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection

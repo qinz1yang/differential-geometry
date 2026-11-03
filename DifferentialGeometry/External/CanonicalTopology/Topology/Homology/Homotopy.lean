@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
-import Mathlib.Topology.Homotopy.Contractible
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Integral
+public import Mathlib.Topology.Homotopy.Contractible
+
+@[expose] public section
 
 /-! # Actual homology under homotopy equivalences and contractions -/
 

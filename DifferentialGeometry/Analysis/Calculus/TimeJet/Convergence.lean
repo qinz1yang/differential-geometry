@@ -1,10 +1,14 @@
-import Mathlib.Analysis.Calculus.ContDiff.Defs
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Calculus.TangentCone.Prod
-import Mathlib.Topology.UniformSpace.UniformConvergence
-import DifferentialGeometry.Analysis.Calculus.ProdWithin
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.TangentCone.Prod
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import DifferentialGeometry.Analysis.Calculus.ProdWithin
+
+@[expose] public section
 
 noncomputable section
 

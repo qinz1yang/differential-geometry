@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrBusemannData
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrBusemannLevelMap
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrRetractionLaws
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrRetractionShift
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrBusemannData
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrBusemannLevelMap
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrRetractionLaws
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrRetractionShift
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -16,13 +20,13 @@ open DifferentialGeometry.Geometry.Riemannian.HopfRinow
 
 namespace DifferentialGeometry.Geometry.Topology
 
-private theorem isCompact_busemann_complement_nonnegative
+theorem isCompact_busemann_complement_nonnegative
     {X : Type*} [MetricSpace X] (c : ℝ≥0 → X)
     (hproper : IsProperMap (busemann c)) (hbelow : BddBelow (range (busemann c))) (d : ℝ) :
     IsCompact {z : X | 0 ≤ d - busemann c z} := by
   simpa only [sub_nonneg] using isCompact_busemann_sublevel_of_proper c hproper hbelow d
 
-private theorem busemann_complement_maximum_of_proper
+theorem busemann_complement_maximum_of_proper
     {X : Type*} [MetricSpace X] (c : ℝ≥0 → X)
     (hproper : IsProperMap (busemann c)) (hbelow : BddBelow (range (busemann c))) (d : ℝ) :
     ∃ q : X, d - busemann c q = d - (⨅ z : X, busemann c z) ∧

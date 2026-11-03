@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactPointMotion
-import DifferentialGeometry.Analysis.ODE.Flow.Planar.PlanarIsotopyJacobian
-import DifferentialGeometry.Topology.Manifold.SphereFixedPointIsotopy
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactPointMotion
+public import DifferentialGeometry.Analysis.ODE.Flow.Planar.PlanarIsotopyJacobian
+public import DifferentialGeometry.Topology.Manifold.SphereFixedPointIsotopy
+
+@[expose] public section
 
 noncomputable section
 open Set Metric Filter Topology Manifold

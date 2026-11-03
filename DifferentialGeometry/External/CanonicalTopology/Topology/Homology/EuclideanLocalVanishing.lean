@@ -1,7 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalTop
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZero
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TotallyDisconnectedZero
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalTop
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeZero
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.TotallyDisconnectedZero
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+@[expose] public section
 
 /-! # Actual local homology is concentrated in the manifold dimension -/
 

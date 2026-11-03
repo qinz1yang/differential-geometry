@@ -1,4 +1,8 @@
-import Mathlib.Topology.SeparatedMap
+module
+
+public import Mathlib.Topology.SeparatedMap
+
+@[expose] public section
 
 set_option autoImplicit false
 

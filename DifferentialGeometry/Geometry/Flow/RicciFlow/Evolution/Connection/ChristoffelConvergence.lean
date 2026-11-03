@@ -1,16 +1,19 @@
-import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointIntegrableLimit
-import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointSpatialDerivative
-import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.ClosedInterval
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialIntegrability
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.CoordinateBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.CoordinateEvolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.CoordinateConvergence
-import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.ConnectionLimits
-import DifferentialGeometry.Topology.Manifold.ChartNeighborhood
-import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Analysis.FiniteSum.LipschitzBound
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointIntegrableLimit
+public import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointSpatialDerivative
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.DifferenceContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Bounds.ClosedInterval
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialIntegrability
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.CoordinateBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.CoordinateEvolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.CoordinateConvergence
+public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.ConnectionLimits
+public import DifferentialGeometry.Topology.Manifold.ChartNeighborhood
+public import DifferentialGeometry.Analysis.FiniteSum.LipschitzBound
+import all DifferentialGeometry.Geometry.TensorField.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 

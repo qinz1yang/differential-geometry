@@ -1,6 +1,12 @@
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientGraphResidualBounds
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalizedConductivity
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientGraphResidualBounds
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalizedConductivity
+public import Mathlib.Algebra.Ring.IsFormallyReal
+public import Mathlib.Analysis.CStarAlgebra.Unitization
+
+@[expose] public section
 
 open Set Metric Filter Manifold Bundle DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Geometry DifferentialGeometry.Tensor.Coordinates

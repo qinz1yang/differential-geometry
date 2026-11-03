@@ -1,5 +1,10 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.AffineSpace.Centroid
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.AffineSpace.Centroid
+public import Mathlib.Algebra.Notation
+
+@[expose] public section
 
 noncomputable section
 

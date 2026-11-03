@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedIntervalExtension
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.Basic
-import DifferentialGeometry.Analysis.Calculus.IntervalPartition
-import DifferentialGeometry.Topology.MetricSpace.IntervalSubordinatePartition
-import DifferentialGeometry.Geometry.Comparison.Variation.Curve.SmoothExtension
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedIntervalExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.Basic
+public import DifferentialGeometry.Topology.MetricSpace.IntervalSubordinatePartition
+public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.SmoothExtension
+
+@[expose] public section
 
 set_option autoImplicit false
 

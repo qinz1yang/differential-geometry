@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Kernel
-import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Contraction
-import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+module
+
+public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Kernel
+public import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Contraction
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
+
+@[expose] public section
 
 set_option autoImplicit false
 

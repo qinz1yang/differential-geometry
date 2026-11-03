@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBarrierWindowCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaClockAttain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaReducedLength
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBarrierWindowCore
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaClockAttain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaReducedLength
+
+@[expose] public section
 
 set_option autoImplicit false
 

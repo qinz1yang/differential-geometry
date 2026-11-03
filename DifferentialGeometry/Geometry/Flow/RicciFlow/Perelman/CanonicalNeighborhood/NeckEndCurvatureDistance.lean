@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.Toponogov.Completion
-import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckCurvatureDistance
-import DifferentialGeometry.Topology.Compactness.ConvergentSeparators
-import DifferentialGeometry.Topology.DenseEmbedding
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.Completion
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.RadialDistance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckCurvatureDistance
+public import DifferentialGeometry.Topology.Compactness.ConvergentSeparators
+public import DifferentialGeometry.Topology.DenseEmbedding
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

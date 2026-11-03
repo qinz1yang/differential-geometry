@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Calculus.ConformalCoordinate
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Analysis.Calculus.ConformalCoordinate
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,7 +11,7 @@ open Set MeasureTheory
 open scoped ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-private def joinHeight (A : ℝ) : ℝ := -2 * A
+def joinHeight (A : ℝ) : ℝ := -2 * A
 
 private theorem smooth_radius_deriv : ContDiff ℝ ∞ (deriv conformalRadius) :=
   (contDiff_infty_iff_deriv.mp contDiff_conformalRadius).2
@@ -19,7 +23,7 @@ private theorem radius_speed (z : ℝ) :
   exact ⟨div_pos (warpingFunction_pos (conformalRadius_pos z)) hs,
     (div_le_one hs).mpr (warpingFunction_le_sqrt_two _)⟩
 
-private def rightVelocity (A z : ℝ) : ℝ :=
+def rightVelocity (A z : ℝ) : ℝ :=
   Real.smoothTransition (z - (joinHeight A - 1)) * deriv conformalRadius z
 
 private theorem smooth_rightVelocity (A : ℝ) : ContDiff ℝ ∞ (rightVelocity A) :=
@@ -41,10 +45,10 @@ private theorem rightVelocity_tail {A z : ℝ} (hz : joinHeight A ≤ z) :
     rightVelocity A z = deriv conformalRadius z := by
   rw [rightVelocity, Real.smoothTransition.one_of_one_le (by linarith), one_mul]
 
-private def rightMass (A : ℝ) : ℝ :=
+def rightMass (A : ℝ) : ℝ :=
   ∫ z in (joinHeight A - 1)..joinHeight A, rightVelocity A z
 
-private def leftMass (A : ℝ) : ℝ := conformalRadius (joinHeight A) - rightMass A
+def leftMass (A : ℝ) : ℝ := conformalRadius (joinHeight A) - rightMass A
 
 private theorem rightMass_nonneg (A : ℝ) : 0 ≤ rightMass A :=
   intervalIntegral.integral_nonneg_of_forall (by linarith) (rightVelocity_nonneg A)
@@ -72,7 +76,7 @@ private theorem leftMass_bounds (A : ℝ) :
 def collapseTip (A : ℝ) : ℝ :=
   joinHeight A - 1 - 3 * leftMass A / 2 - (transitionEnd + 1)
 
-private def leftVelocity (A z : ℝ) : ℝ :=
+def leftVelocity (A z : ℝ) : ℝ :=
   Real.smoothTransition (1 - (z - collapseTip A - leftMass A / 2) / leftMass A)
 
 private theorem smooth_leftVelocity (A : ℝ) : ContDiff ℝ ∞ (leftVelocity A) :=
@@ -106,7 +110,7 @@ private theorem tip_lt_right_start (A : ℝ) : collapseTip A < joinHeight A - 1 
   have he := left_end_lt_right_start A
   linarith [(leftMass_bounds A).1]
 
-private def collapseVelocity (A z : ℝ) : ℝ := leftVelocity A z + rightVelocity A z
+def collapseVelocity (A z : ℝ) : ℝ := leftVelocity A z + rightVelocity A z
 
 private theorem smooth_collapseVelocity (A : ℝ) : ContDiff ℝ ∞ (collapseVelocity A) :=
   (smooth_leftVelocity A).add (smooth_rightVelocity A)

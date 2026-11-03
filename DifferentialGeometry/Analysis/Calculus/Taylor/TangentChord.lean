@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.Taylor.QuadraticBound
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Taylor.QuadraticBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

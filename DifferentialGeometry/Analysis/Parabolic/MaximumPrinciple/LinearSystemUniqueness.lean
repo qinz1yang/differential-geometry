@@ -1,6 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.Pi
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Comparison
-import DifferentialGeometry.Geometry.Operator.LaplacianLinearity
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Pi
+public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Comparison
+public import DifferentialGeometry.Geometry.Operator.LaplacianLinearity
+public import Mathlib.Algebra.Ring.IsFormallyReal
+
+@[expose] public section
 
 set_option autoImplicit false
 

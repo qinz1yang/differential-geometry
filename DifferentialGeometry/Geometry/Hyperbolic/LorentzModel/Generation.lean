@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.HorosphericalGenerators
+module
+
+public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.HorosphericalGenerators
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Analysis.Integration.Periodic
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
-import DifferentialGeometry.Geometry.Metric.Basic
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Integral.MeanInequalities
+module
+
+public import DifferentialGeometry.Analysis.Integration.Periodic
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Integral.MeanInequalities
+
+@[expose] public section
 
 noncomputable section
 

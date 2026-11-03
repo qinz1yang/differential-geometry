@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryMetricEvent
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryMetricEvent
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -41,7 +44,7 @@ private theorem heq_retainedCoreEvent_outputMetric
 
 namespace RetainedCoreHistory
 
-private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
+local instance HistoryMetricEventMetricAlignment.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Evolution
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Evolution
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Christoffel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Evolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Evolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.InverseSmooth
+
+@[expose] public section
 
 open DifferentialGeometry.Tensor.RicciIdentity
 open DifferentialGeometry.RicciFlow

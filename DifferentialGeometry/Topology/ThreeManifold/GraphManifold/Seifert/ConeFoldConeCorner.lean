@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeAngles
-import DifferentialGeometry.Analysis.Calculus.PolarJacobian
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeAngles
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,8 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleBallVertex
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksCharts
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksCollarDomain
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksProfilesApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksCollar
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleBallVertex
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksCharts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksCollar
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

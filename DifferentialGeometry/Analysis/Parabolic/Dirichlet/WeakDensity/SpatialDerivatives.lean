@@ -1,9 +1,13 @@
-import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensityGradientEquation
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.Extension
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.Restriction
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.WeightedDivergenceSource
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.WeightedGradientSource
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialUniqueness
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensityGradientEquation
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.Extension
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.Restriction
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.WeightedDivergenceSource
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.WeightedGradientSource
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialUniqueness
+
+@[expose] public section
 
 noncomputable section
 
@@ -26,7 +30,7 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-private local instance : MeasurableSpace EuStd :=
+local instance SpatialDerivatives.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 private theorem exists_local_lp_second_partial_tree

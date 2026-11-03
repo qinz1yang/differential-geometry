@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
-import DifferentialGeometry.Geometry.Comparison.Distance.SegmentSmoothness
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
+public import DifferentialGeometry.Geometry.Comparison.Distance.SegmentSmoothness
+
+@[expose] public section
 
 set_option autoImplicit false
 

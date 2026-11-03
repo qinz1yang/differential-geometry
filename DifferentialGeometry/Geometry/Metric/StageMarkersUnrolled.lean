@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.CloudCutoffSequence
+module
+
+public import DifferentialGeometry.Geometry.Metric.CloudCutoffSequence
+
+@[expose] public section
 
 set_option autoImplicit false
 

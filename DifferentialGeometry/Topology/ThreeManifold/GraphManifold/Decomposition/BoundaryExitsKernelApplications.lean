@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryExitsKernel
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereAndSlimLoopExits
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryExitsKernel
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereAndSlimLoopExits
+
+@[expose] public section
 
 set_option autoImplicit false
 

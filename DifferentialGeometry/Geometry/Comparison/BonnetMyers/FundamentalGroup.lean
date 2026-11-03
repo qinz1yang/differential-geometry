@@ -1,11 +1,15 @@
-import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-import Mathlib.Topology.Covering.Basic
-import Mathlib.Basic.Finite.Defs
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
-import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
-import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
+module
+
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+public import Mathlib.Topology.Covering.Basic
+public import Mathlib.Basic.Finite.Defs
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.Compactness
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
+public import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
+public import DifferentialGeometry.Topology.Covering.Fiber.Equivalence
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

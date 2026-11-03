@@ -1,18 +1,15 @@
-import Mathlib.Analysis.Convex.PathConnected
-import Mathlib.Geometry.Manifold.MFDeriv.Atlas
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CappingCover
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
-import DifferentialGeometry.Topology.Manifold.CountableAtlas
-import DifferentialGeometry.Topology.Manifold.Paths
-import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
+module
+
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CappingCover
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+public import DifferentialGeometry.Topology.VanKampen.SimplyConnectedUnion
+public import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
+
+@[expose] public section
 
 noncomputable section
 
@@ -104,7 +101,7 @@ private theorem tangentChartEquiv_restrictOpen (U : TopologicalSpace.Opens M) (p
       Trivialization.continuousLinearMapAt_apply_of_mem ℝ
         (trivializationAt ThreeSpace (TangentSpace ThreeModel) p.1) hxM v
 
-private def restrictOrientation (o : TangentOrientationSection M)
+def restrictOrientation (o : TangentOrientationSection M)
     (U : TopologicalSpace.Opens M) : TangentOrientationSection U where
   orientation x := o.orientation x.1
   locally_constant := by

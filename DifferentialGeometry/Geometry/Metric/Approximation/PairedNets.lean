@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.PointedBallApproximation
+
+@[expose] public section
 
 namespace DifferentialGeometry.MetricGeometry.PointedBallApprox
 

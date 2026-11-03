@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.Subdivision.AffineChains
+module
+
+public import DifferentialGeometry.Topology.Homology.Subdivision.AffineChains
+
+@[expose] public section
 
 open CategoryTheory Limits AlgebraicTopology Convexity
 

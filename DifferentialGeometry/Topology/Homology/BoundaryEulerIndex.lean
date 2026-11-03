@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.VectorField.BoundaryCollarPullback
-import DifferentialGeometry.Topology.VectorField.BoundaryEulerFromIndex
-import DifferentialGeometry.Topology.VectorField.PrescribedOutwardBoundary
+module
+
+public import DifferentialGeometry.Topology.VectorField.BoundaryCollarPullback
+public import DifferentialGeometry.Topology.VectorField.BoundaryEulerFromIndex
+public import DifferentialGeometry.Topology.VectorField.PrescribedOutwardBoundary
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

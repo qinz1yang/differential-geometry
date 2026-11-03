@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalVolumeVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.VolumeContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.ODE.PowerNormalized
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalVolumeVariation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.VolumeContinuity
+public import DifferentialGeometry.Topology.ThreeManifold.EventData
+public import DifferentialGeometry.Analysis.ODE.PowerNormalized
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

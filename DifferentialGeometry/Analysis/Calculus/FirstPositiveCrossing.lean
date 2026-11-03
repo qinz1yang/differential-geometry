@@ -1,7 +1,11 @@
-import Mathlib.Topology.Order.Monotone
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.NormNum
-import DifferentialGeometry.Analysis.Calculus.FirstPositiveLevel
+module
+
+public import Mathlib.Topology.Order.Monotone
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.NormNum
+public import DifferentialGeometry.Analysis.Calculus.FirstPositiveLevel
+
+@[expose] public section
 
 set_option autoImplicit false
 

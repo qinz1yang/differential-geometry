@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Schauder.Cutoff.Parabolic.Ball
+module
+
+public import DifferentialGeometry.Analysis.Schauder.Cutoff.Parabolic.Ball
+
+@[expose] public section
 
 noncomputable section
 

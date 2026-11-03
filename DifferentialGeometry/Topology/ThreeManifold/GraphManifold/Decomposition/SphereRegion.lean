@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Corners
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRegionRounding
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Corners
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRegionRounding
+
+@[expose] public section
 
 set_option autoImplicit false
 

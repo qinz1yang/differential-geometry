@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FactorRecognition
-import DifferentialGeometry.Geometry.Metric.Approximation.FactorDimension
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FactorRecognition
+public import DifferentialGeometry.Geometry.Metric.Approximation.FactorDimension
+
+@[expose] public section
 
 set_option autoImplicit false
 

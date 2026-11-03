@@ -1,5 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.OrthogonalLineCoordinates
-import DifferentialGeometry.Geometry.Metric.Approximation.PrefixCoordinateConvergence
+module
+
+public import DifferentialGeometry.Geometry.Comparison.OrthogonalLineCoordinates
+public import DifferentialGeometry.Geometry.Metric.Approximation.PrefixCoordinateConvergence
+import all DifferentialGeometry.Geometry.Comparison.LineSplitting
+
+@[expose] public section
 
 open Set Filter Metric
 open scoped Topology

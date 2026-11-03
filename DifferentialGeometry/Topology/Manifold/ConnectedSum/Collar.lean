@@ -1,6 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
-import DifferentialGeometry.Geometry.Metric.Sphere.RadialReflection
-import DifferentialGeometry.Topology.Attachment.Basic
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
+public import DifferentialGeometry.Geometry.Metric.Sphere.RadialReflection
+
+@[expose] public section
 
 noncomputable section
 

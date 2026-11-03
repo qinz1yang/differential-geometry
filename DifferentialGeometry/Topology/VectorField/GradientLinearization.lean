@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.Gradient.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.SignatureDeterminant
-import DifferentialGeometry.Topology.Morse.Defs
-import DifferentialGeometry.Topology.VectorField.VerticalLinearization
+module
+
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.SignatureDeterminant
+public import DifferentialGeometry.Topology.Morse.Defs
+public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

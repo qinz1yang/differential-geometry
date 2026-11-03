@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.UnitBall
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakLimit
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.UnitBall
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakLimit
+
+@[expose] public section
 
 noncomputable section
 

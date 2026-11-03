@@ -1,5 +1,9 @@
-import Mathlib.Data.Set.Card
-import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarEdge
+module
+
+public import Mathlib.Data.Set.Card
+public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarEdge
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
 

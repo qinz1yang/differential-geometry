@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarLowerApplications
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTorusDiameter
-import DifferentialGeometry.Geometry.Metric.Approximation.ProductComparisonSplitting
-import DifferentialGeometry.Geometry.Metric.L2Product
-import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarLowerApplications
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspTorusDiameter
+public import DifferentialGeometry.Geometry.Metric.Approximation.ProductComparisonSplitting
+public import DifferentialGeometry.Geometry.Metric.L2Product
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
+module
+
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Sections
+
+@[expose] public section
 
 set_option autoImplicit false
 

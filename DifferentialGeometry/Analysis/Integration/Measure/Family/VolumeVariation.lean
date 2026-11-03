@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Metric
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.Metric
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -19,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
+local instance VolumeVariation.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 abbrev metricFamilyForMeasure

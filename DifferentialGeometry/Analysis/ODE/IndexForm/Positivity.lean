@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.IndexForm.Basic
-import DifferentialGeometry.Analysis.Sobolev.Interval.Poincare
+module
+
+public import DifferentialGeometry.Analysis.ODE.IndexForm.Basic
+public import DifferentialGeometry.Analysis.Sobolev.Interval.Poincare
+
+@[expose] public section
 
 open Set intervalIntegral MeasureTheory
 open scoped RealInnerProductSpace

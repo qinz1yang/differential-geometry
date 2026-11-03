@@ -1,10 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Derivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DerivativeW1
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileCapJets
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileScalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain
-import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Derivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DerivativeW1
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileCapJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileScalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain
+
+@[expose] public section
 
 set_option autoImplicit false
 

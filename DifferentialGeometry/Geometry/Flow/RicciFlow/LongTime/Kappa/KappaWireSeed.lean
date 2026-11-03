@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedReducedVolumeWide
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaWire
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RecordsCoarsen
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedReducedVolumeWide
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaWire
+
+@[expose] public section
 
 set_option autoImplicit false
 

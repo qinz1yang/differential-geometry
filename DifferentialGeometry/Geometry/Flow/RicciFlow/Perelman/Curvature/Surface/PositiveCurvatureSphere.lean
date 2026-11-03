@@ -1,10 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Synge.Even
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalSurfaceProductEuclidean
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SimplyConnectedSpaceForm
-import DifferentialGeometry.Geometry.Thurston.SurfaceFlowCurvatureEstimates
-import DifferentialGeometry.Topology.Morse.EuclideanModelReverse
-import DifferentialGeometry.Geometry.Curvature.Surface.PositiveCurvatureSphere
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceIsometryInvariantRoundMetric
+module
+
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SimplyConnectedSpaceForm
+public import DifferentialGeometry.Topology.Morse.EuclideanModelReverse
+public import DifferentialGeometry.Geometry.Curvature.Surface.PositiveCurvatureSphere
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Thurston.SurfaceIsometryInvariantRoundMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 

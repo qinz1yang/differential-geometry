@@ -1,7 +1,11 @@
-import Mathlib.Topology.Connected.LocallyPathConnected
-import Mathlib.Tactic.NormNum
-import DifferentialGeometry.Topology.Connected.Separation
-import DifferentialGeometry.Topology.VanKampen.CoverCycle
+module
+
+public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Tactic.NormNum
+public import DifferentialGeometry.Topology.Connected.Separation
+public import DifferentialGeometry.Topology.VanKampen.CoverCycle
+
+@[expose] public section
 
 open Set
 

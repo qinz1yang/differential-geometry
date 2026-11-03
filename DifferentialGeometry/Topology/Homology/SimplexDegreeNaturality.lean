@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
+module
+
+public import DifferentialGeometry.Topology.Homology.SimplexDegreeChainLevel
+
+@[expose] public section
 
 noncomputable section
 open CategoryTheory CategoryTheory.Limits Set AlgebraicTopology

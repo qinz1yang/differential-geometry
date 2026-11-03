@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimArcPieces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPieceExit
-import DifferentialGeometry.Geometry.Boundary.DefiningFunction.RegularLevelSet
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimArcPieces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPieceExit
+public import DifferentialGeometry.Geometry.Boundary.DefiningFunction.RegularLevelSet
+
+@[expose] public section
 
 set_option autoImplicit false
 

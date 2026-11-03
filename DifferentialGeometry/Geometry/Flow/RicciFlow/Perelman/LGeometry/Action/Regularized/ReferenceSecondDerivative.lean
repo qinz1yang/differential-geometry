@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.FiniteRegularity
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.AccelerationPairing
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.NormalizedSecondVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.NormBounds
-import DifferentialGeometry.Geometry.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Field.FiniteRegularity
+public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.AccelerationPairing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.NormalizedSecondVariation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.NormBounds
+
+@[expose] public section
 
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman

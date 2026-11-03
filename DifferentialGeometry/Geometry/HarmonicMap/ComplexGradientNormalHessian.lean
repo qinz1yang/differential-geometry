@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Analysis.Calculus.BilinearBounds
-import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientEquation
-import DifferentialGeometry.Analysis.Calculus.Complex.BranchBounds
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientEquation
+public import DifferentialGeometry.Analysis.Calculus.Complex.BranchBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

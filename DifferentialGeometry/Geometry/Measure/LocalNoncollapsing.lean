@@ -1,6 +1,9 @@
-import Mathlib
-import DifferentialGeometry.Topology.Manifold.Background
-import DifferentialGeometry.Geometry.Measure.BallComparison
+module
+
+public import DifferentialGeometry.Topology.Manifold.Background
+public import DifferentialGeometry.Geometry.Measure.BallComparison
+
+@[expose] public section
 
 set_option autoImplicit false
 

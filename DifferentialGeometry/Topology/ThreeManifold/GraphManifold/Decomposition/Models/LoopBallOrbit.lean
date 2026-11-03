@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallLatitude
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallRimInverse
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCircleSection
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopArcOrbit
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopBallRimInverse
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCircleSection
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopArcOrbit
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -47,7 +50,7 @@ theorem loopBallRotation_source {x : EuclideanSpace ℝ (Fin 3)}
   rw [loopBallChart_source, mem_ball_zero_iff] at hx ⊢
   rwa [loopBallRotation_norm]
 
-private def ballOrbitAmplitude (x : EuclideanSpace ℝ (Fin 3)) : ℝ :=
+def ballOrbitAmplitude (x : EuclideanSpace ℝ (Fin 3)) : ℝ :=
   (Real.sqrt 2)⁻¹ * ballRatioSq (1 / 16) (‖(ballCoord x).1‖ ^ 2) (ballCoord x).2 *
     ‖(ballCoord x).1‖
 

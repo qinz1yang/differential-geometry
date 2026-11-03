@@ -1,9 +1,8 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExistenceReduction
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenSubmanifoldTransport
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundarySmoothness
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.VaryingMetricCompactnessQuasiMinimality
-import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers
-import DifferentialGeometry.Geometry.MinimalSurface.HoleFilling
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.HoleFilling
+
+@[expose] public section
 
 set_option autoImplicit false
 

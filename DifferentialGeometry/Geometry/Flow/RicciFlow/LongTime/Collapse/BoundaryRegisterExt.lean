@@ -1,12 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyStaged
-import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignment
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementRegister
-import DifferentialGeometry.Geometry.Fibration.StageChainRow
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExt
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyStaged
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseZeroSublevelThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceAssignment
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExt
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyStaged
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceAssignment
+
+@[expose] public section
 
 set_option autoImplicit false
 

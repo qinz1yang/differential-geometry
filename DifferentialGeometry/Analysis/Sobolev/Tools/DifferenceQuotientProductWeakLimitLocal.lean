@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientProductCutoff
-import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientProductWeakLimit
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientProductCutoff
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientProductWeakLimit
+
+@[expose] public section
 
 noncomputable section
 
@@ -12,7 +16,7 @@ variable {d : ℕ} {μ : Measure ℝ} [IsLocallyFiniteMeasure μ]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 local notation "ν" => μ.prod (volume : Measure E)
 
-private local instance : MeasurableSpace E := WithLp.measurableSpace 2 (Fin d → ℝ)
+local instance DifferenceQuotientProductWeakLimitLocal.instMeasurableSpaceEuclideanSpaceRealFin_differentialGeometry : MeasurableSpace E := WithLp.measurableSpace 2 (Fin d → ℝ)
 
 theorem exists_ae_hasWeakPartialDeriv_of_integral_sq_diffQuot_cutoff_le
     {η : E → ℝ} (hη : ContDiff ℝ 1 η) (hηc : HasCompactSupport η) :

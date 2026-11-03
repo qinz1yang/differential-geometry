@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
+module
+
+public import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCapture
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

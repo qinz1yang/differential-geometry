@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.HoroballLoop
-import DifferentialGeometry.Geometry.Comparison.HoroballMain
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.HoroballLoop
+public import DifferentialGeometry.Geometry.Comparison.HoroballMain
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

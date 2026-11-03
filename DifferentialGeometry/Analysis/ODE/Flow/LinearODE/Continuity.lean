@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.GlobalExistence
+module
+
+public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.GlobalExistence
+
+@[expose] public section
 
 noncomputable section
 

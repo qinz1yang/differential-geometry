@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Convolution
-import Mathlib.Topology.MetricSpace.Thickening
+module
+
+public import Mathlib.Analysis.Convolution
+public import Mathlib.Topology.MetricSpace.Thickening
+
+@[expose] public section
 
 noncomputable section
 

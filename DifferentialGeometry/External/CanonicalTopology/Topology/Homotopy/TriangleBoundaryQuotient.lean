@@ -1,5 +1,9 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homotopy.TriangleEdges
-import Mathlib.Topology.ContinuousMap.Compact
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homotopy.TriangleEdges
+public import Mathlib.Topology.ContinuousMap.Compact
+
+@[expose] public section
 
 /-! # The actual triangle frontier as a quotient of its three ordered edges -/
 

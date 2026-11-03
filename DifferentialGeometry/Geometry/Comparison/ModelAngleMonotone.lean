@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.MeanValue
-import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
+
+@[expose] public section
 
 set_option autoImplicit false
 

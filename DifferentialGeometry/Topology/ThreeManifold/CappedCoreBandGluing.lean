@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Attachment.Reparametrization
-import DifferentialGeometry.Topology.ThreeManifold.CoreBandGluing
+module
+
+public import DifferentialGeometry.Topology.Attachment.Reparametrization
+public import DifferentialGeometry.Topology.ThreeManifold.CoreBandGluing
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.TameForcing
-import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.DeTurckEnergy
-import DifferentialGeometry.Analysis.FunctionalAnalysis.CompositionBounds
-import DifferentialGeometry.Analysis.Spectral.HilbertScale.NormGrowth
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.TameForcing
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Galerkin.DeTurckEnergy
+public import DifferentialGeometry.Analysis.Spectral.HilbertScale.NormGrowth
+
+@[expose] public section
 
 noncomputable section
 

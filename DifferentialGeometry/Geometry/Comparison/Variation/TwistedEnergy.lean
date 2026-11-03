@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
-import DifferentialGeometry.Geometry.Comparison.Variation.SmoothEnergy
-import DifferentialGeometry.Geometry.Geodesic.CompactDisplacement
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
+public import DifferentialGeometry.Geometry.Comparison.Variation.SmoothEnergy
+public import DifferentialGeometry.Geometry.Geodesic.CompactDisplacement
+
+@[expose] public section
 
 noncomputable section
 open Bundle Manifold Set MeasureTheory Filter

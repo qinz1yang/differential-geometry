@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.BufferedSectionGraphJets
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.BufferedSectionGraphJets
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

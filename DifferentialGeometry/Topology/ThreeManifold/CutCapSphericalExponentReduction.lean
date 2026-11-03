@@ -1,7 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteLawInstances
-import DifferentialGeometry.Topology.ThreeManifold.CutCapFrontierCanonicalReduction
-import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountInvariance
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapFrontierCanonicalReduction
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountInvariance
+
+@[expose] public section
 
 set_option autoImplicit false
 

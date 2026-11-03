@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalDistanceEstimate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryDistanceBound
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalDistanceEstimate
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryDistanceBound
+
+@[expose] public section
 
 set_option autoImplicit false
 

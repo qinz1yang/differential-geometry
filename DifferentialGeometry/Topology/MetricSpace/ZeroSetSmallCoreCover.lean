@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
+module
+
+public import DifferentialGeometry.Topology.MetricSpace.VariableRadiusCover
+
+@[expose] public section
 
 set_option autoImplicit false
 

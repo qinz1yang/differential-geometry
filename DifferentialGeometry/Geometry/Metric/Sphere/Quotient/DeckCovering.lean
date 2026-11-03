@@ -1,7 +1,11 @@
-import Mathlib.Topology.Covering.Quotient
-import Mathlib.Topology.Homotopy.Lifting
-import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
-import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+module
+
+public import Mathlib.Topology.Covering.Quotient
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.Descent
+public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

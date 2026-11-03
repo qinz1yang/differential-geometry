@@ -1,5 +1,11 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.ReducedVolumeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowActionRegularCrossingBefore
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.ReducedVolumeBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowActionRegularCrossingBefore
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowAction
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -12,8 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open private exists_small_cutoff_precision from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_small_cutoff_precision)
 
 theorem exists_uniform_static_cap_scale_lower_bound_of_recenterConstant_mul_delta_le
     (ρ K : ℝ) (hρ : 0 < ρ) (hK : 0 < K) :
@@ -333,8 +338,7 @@ theorem exists_uniform_sum_stageRegularizedAction_gt_of_nonregular_initial_point
   rw [hclock]
   exact hlabel
 
-open private exists_contMDiff_family_action_lt from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowAction
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_contMDiff_family_action_lt)
 
 theorem exists_uniform_regularCrossing_of_sum_stageRegularizedAction_lt_of_recenter_budget
     (A B E rTerm qDeriv a₀ ρ : ℝ) (Cderiv : ℝ≥0)

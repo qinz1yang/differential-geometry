@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Normed.Operator.Compact.Basic
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib
-import DifferentialGeometry.Analysis.Elliptic.Operator.Variational
+module
+
+public import Mathlib.Analysis.Normed.Operator.Compact.Basic
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import DifferentialGeometry.Analysis.Elliptic.Operator.Variational
+
+@[expose] public section
 
 noncomputable section
 

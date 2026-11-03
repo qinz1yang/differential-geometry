@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryPortPairing
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryTopology
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProductCharts
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryPortPairing
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingProductCharts
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -188,7 +191,7 @@ private theorem doubleLeft_relation {x y : C0.Carrier ⊕ X0.Carrier} :
       exact Or.inr ⟨t, Or.inr ⟨rfl, congrArg Sum.inr (hp0 (f0 t))⟩⟩
 
 include hu0 hp0 in
-private theorem doubleLeft_kernel {x y : C0.Carrier ⊕ X0.Carrier} :
+theorem doubleLeft_kernel {x y : C0.Carrier ⊕ X0.Carrier} :
     leftCut x = leftCut y ↔ (boundaryPortPairing C0 X0 hC0 hX0 Γ0 F0 f0 hrL).quotientMap x =
       (boundaryPortPairing C0 X0 hC0 hX0 Γ0 F0 f0 hrL).quotientMap y := by
   change eSecond ((boundaryPortPairing N C1 hN hC1 EN Γ1 g hrSecond).quotientMap
@@ -234,7 +237,7 @@ private theorem doubleRight_cross {k : C1.Carrier} {y : X1.Carrier} :
     · exact (hΓ1 t).symm.trans (congrArg (Γ1.torusMap 0) (g.apply_symm_apply t).symm)
 
 include hu1 hp1 hENzero hΓ1 in
-private theorem doubleRight_kernel {x y : C1.Carrier ⊕ X1.Carrier} :
+theorem doubleRight_kernel {x y : C1.Carrier ⊕ X1.Carrier} :
     rightCut x = rightCut y ↔ (boundaryPortPairing C1 X1 hC1 hX1 ΓR F1 g.symm hrR).quotientMap
       x = (boundaryPortPairing C1 X1 hC1 hX1 ΓR F1 g.symm hrR).quotientMap y := by
   cases x with
@@ -485,7 +488,7 @@ private theorem doubleFactors_cross {l : (boundaryPortPairing C0 X0 hC0 hX0 Γ0 
       (y := Sum.inr (z1 z)))).mpr ⟨z, rfl, rfl⟩
 
 include hu0 hu1 hp0 hp1 hENzero hΓ1 hcover in
-private theorem doubleFactors_cover : range (FL) ∪ range (FR) = univ := by
+theorem doubleFactors_cover : range (FL) ∪ range (FR) = univ := by
   ext q
   constructor
   · intro hq

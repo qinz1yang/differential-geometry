@@ -1,4 +1,9 @@
-import DifferentialGeometry.Geometry.Thurston.CyclicFibre
+module
+
+public import DifferentialGeometry.Geometry.Thurston.CyclicFibre
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

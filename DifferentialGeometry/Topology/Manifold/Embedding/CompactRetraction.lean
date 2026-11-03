@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.Retraction.Compact
-import DifferentialGeometry.Geometry.Metric.LocalCollapse
-import DifferentialGeometry.Topology.Manifold.Embedding.CompactNeighborhood
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Retraction.Compact
+public import DifferentialGeometry.Geometry.Metric.LocalCollapse
+public import DifferentialGeometry.Topology.Manifold.Embedding.CompactNeighborhood
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+
+@[expose] public section
 
 section
 

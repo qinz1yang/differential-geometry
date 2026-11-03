@@ -1,9 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapCutSphericalGraphSumRealization
-import DifferentialGeometry.Topology.ThreeManifold.CutCapEventSumRealization
-import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountAbelianizationRank
-import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutCappingRealization
-import DifferentialGeometry.Topology.ThreeManifold.SmoothCutCapGraphSumRealization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.SmoothCutCapGraphSumRealization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
+
+@[expose] public section
 
 noncomputable section
 

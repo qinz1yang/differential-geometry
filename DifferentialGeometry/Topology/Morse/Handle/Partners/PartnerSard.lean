@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Morse.Cancellation.CancellingPair
-import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelSetup
-import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerDefs
+module
+
+public import DifferentialGeometry.Topology.Morse.Cancellation.CancellingPair
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancelSetup
+public import DifferentialGeometry.Topology.Morse.Handle.Partners.PartnerDefs
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Data.ENat.BigOperators
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import Mathlib.Topology.Instances.ENat
+module
+
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+public import Mathlib.Topology.Instances.ENat
+
+@[expose] public section
 
 namespace ENat
 

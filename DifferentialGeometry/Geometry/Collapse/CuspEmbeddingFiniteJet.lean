@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingDiffeomorph
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.FiniteJetRealization
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CuspEmbeddingDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.FiniteJetRealization
+
+@[expose] public section
 
 set_option autoImplicit false
 

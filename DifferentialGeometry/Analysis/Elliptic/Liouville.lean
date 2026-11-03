@@ -1,5 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Rellich
-import DifferentialGeometry.Geometry.Conformal.Liouville
+module
+
+public import DifferentialGeometry.Geometry.Conformal.Liouville
+
+@[expose] public section
 
 noncomputable section
 

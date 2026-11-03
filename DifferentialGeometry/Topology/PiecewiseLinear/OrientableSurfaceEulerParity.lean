@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexOrientationCocycle
-import DifferentialGeometry.Topology.PiecewiseLinear.TorusOfOrientableEulerCharZero
-import DifferentialGeometry.Topology.SimplicialComplex.EdgeConnectivity
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexOrientationCocycle
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusOfOrientableEulerCharZero
+public import DifferentialGeometry.Topology.SimplicialComplex.EdgeConnectivity
+
+@[expose] public section
 
 open Set Topology
 

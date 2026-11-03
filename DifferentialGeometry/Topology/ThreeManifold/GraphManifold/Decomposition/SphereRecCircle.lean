@@ -1,6 +1,11 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSides
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecLift
-import DifferentialGeometry.Topology.Maps.Proper.FibreNeighborhood
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSides
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecLift
+public import DifferentialGeometry.Topology.Maps.Proper.FibreNeighborhood
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 set_option autoImplicit false
 

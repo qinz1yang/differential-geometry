@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Hyperbolic.TruncationStability
-import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
+public import DifferentialGeometry.Geometry.Hyperbolic.Stability
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -2,9 +2,13 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.EuclideanCharts
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.TripleCompactness
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.GeodesicFlow
+module
+
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.EuclideanCharts
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.TripleCompactness
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Dynamics.GeodesicFlow
+
+@[expose] public section
 
 noncomputable section
 

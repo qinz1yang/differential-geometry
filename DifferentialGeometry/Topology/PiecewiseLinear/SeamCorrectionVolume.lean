@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.SeamVolumeExtension
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.SeamVolumeExtension
+
+@[expose] public section
 
 open Set
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
-import DifferentialGeometry.Geometry.Metric.Approximation.TargetBasepointRepair
-import DifferentialGeometry.Geometry.Metric.Approximation.Transport
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
+public import DifferentialGeometry.Geometry.Metric.Approximation.TargetBasepointRepair
+public import DifferentialGeometry.Geometry.Metric.Approximation.Transport
+
+@[expose] public section
 
 set_option autoImplicit false
 

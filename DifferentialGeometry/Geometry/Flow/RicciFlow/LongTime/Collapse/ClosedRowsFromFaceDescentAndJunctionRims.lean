@@ -1,8 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.CircleCutTrivialization
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionEdge
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEdgeRankTwo
-import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomainExit
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionSaturated
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromJunctionSaturated
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutDecomposition
+
+@[expose] public section
 
 set_option autoImplicit false
 

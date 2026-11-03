@@ -1,8 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
-import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFamily
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
-import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
-import DifferentialGeometry.Geometry.Metric.ZeroSupportIsolation
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSublevelChartFamily
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
+public import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
+
+@[expose] public section
 
 set_option autoImplicit false
 

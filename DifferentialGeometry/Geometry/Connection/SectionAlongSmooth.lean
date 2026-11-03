@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.TwoParameterFields
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Homotopy.CubicalBoundaryFilling
-import DifferentialGeometry.Topology.Simplex.TetrahedronHomotopyRelation
-import DifferentialGeometry.Topology.Simplex.TetrahedronJoinQuotient
-import DifferentialGeometry.Topology.Simplex.TriangleCubeSphere
+module
+
+public import DifferentialGeometry.Topology.Homotopy.CubicalBoundaryFilling
+public import DifferentialGeometry.Topology.Simplex.TetrahedronHomotopyRelation
+public import DifferentialGeometry.Topology.Simplex.TetrahedronJoinQuotient
+public import DifferentialGeometry.Topology.Simplex.TriangleCubeSphere
+
+@[expose] public section
 
 noncomputable section
 open scoped unitInterval

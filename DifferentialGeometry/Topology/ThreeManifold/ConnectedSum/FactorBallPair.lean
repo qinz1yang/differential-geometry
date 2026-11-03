@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Calculus.FDeriv.Pi
-import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
-import Mathlib.CategoryTheory.ComposableArrows.Basic
-import Mathlib.Data.Nat.Nth
-import Mathlib.Topology.Subpath
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedFactorBallChart
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Pi
+public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+public import Mathlib.CategoryTheory.ComposableArrows.Basic
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Topology.Subpath
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedFactorBallChart
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -13,7 +17,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ConnectedSumQuotient
 
 universe u v
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev FactorBallPair.E3 := EuclideanSpace ℝ (Fin 3)
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3} {N : ConnectedClosedOrientedManifold.{v} 3}
   (m : OrientedBallChart M.toClosedOrientedManifold) (e : OrientedBallChart N.toClosedOrientedManifold)
@@ -25,9 +29,9 @@ theorem exists_orientedBallChart_pair_inr
     (hd : Disjoint (d.chart '' Metric.closedBall 0 2) (e.chart '' Metric.closedBall 0 1))
     (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2)) :
     ∃ c' d' : OrientedBallChart (smoothConnectedSum M N m e a).toConnectedClosedOrientedManifold.toClosedOrientedManifold,
-      (∀ x ∈ Metric.closedBall (0 : E3) 2, ∃ hx,
+      (∀ x ∈ Metric.closedBall (0 : FactorBallPair.E3) 2, ∃ hx,
         c'.chart x = inr m.toBallChart e.toBallChart a.val.toHomeomorph ⟨c.chart x, hx⟩) ∧
-      (∀ x ∈ Metric.closedBall (0 : E3) 2, ∃ hx,
+      (∀ x ∈ Metric.closedBall (0 : FactorBallPair.E3) 2, ∃ hx,
         d'.chart x = inr m.toBallChart e.toBallChart a.val.toHomeomorph ⟨d.chart x, hx⟩) ∧
       Disjoint (c'.chart '' Metric.closedBall 0 2) (d'.chart '' Metric.closedBall 0 2) := by
   obtain ⟨c', hc'⟩ := exists_orientedBallChart_inr m e a c (fun x hx => Set.disjoint_left.mp hc ⟨x, hx, rfl⟩)
@@ -42,7 +46,7 @@ theorem exists_orientedBallChart_pair_inr
 
 variable (c : OrientedBallChart N.toClosedOrientedManifold)
   (c' : OrientedBallChart (smoothConnectedSum M N m e a).toConnectedClosedOrientedManifold.toClosedOrientedManifold)
-  (hc' : ∀ x ∈ Metric.closedBall (0 : E3) 2, ∃ hx,
+  (hc' : ∀ x ∈ Metric.closedBall (0 : FactorBallPair.E3) 2, ∃ hx,
     c'.chart x = inr m.toBallChart e.toBallChart a.val.toHomeomorph ⟨c.chart x, hx⟩)
 
 include hc' in

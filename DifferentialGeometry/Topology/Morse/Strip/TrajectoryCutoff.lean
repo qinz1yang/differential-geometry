@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Morse.Strip.StripFlow
+module
+
+public import DifferentialGeometry.Topology.Morse.Strip.StripFlow
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology
 

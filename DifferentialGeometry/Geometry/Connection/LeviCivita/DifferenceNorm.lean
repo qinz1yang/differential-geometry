@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.ConnectionDifference
+public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
+
+@[expose] public section
 
 noncomputable section
 
@@ -35,7 +39,7 @@ private theorem covDiff_self
   rw [← hσx]
   simpa [CovariantDerivative.difference] using h
 
-private def connectionDifferenceOutAt (g : SmoothRiemannianMetric I M)
+def connectionDifferenceOutAt (g : SmoothRiemannianMetric I M)
     (cov cov' : CovariantDerivative I E (TangentSpace I : M -> Type _)) (x : M) :
     Tensor0SSpace 3 I x :=
   Tensor0SSpace.ofModel (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -43,7 +47,7 @@ private def connectionDifferenceOutAt (g : SmoothRiemannianMetric I M)
       (TensorRSSpace.toModel (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (connectionDifferenceTensorAt (I := I) cov cov' x)))
 
-private def connectionDifferenceStandardPerm : Equiv.Perm (Fin 3) where
+def connectionDifferenceStandardPerm : Equiv.Perm (Fin 3) where
   toFun i := if i = 0 then 2 else if i = 1 then 0 else 1
   invFun i := if i = 0 then 1 else if i = 1 then 2 else 0
   left_inv i := by fin_cases i <;> simp

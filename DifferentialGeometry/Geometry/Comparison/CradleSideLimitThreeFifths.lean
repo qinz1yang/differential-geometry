@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.CradleSequenceThreeFifths
-import DifferentialGeometry.Geometry.Comparison.ModelSideStability
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CradleSequenceThreeFifths
+public import DifferentialGeometry.Geometry.Comparison.ModelSideStability
+
+@[expose] public section
 
 set_option autoImplicit false
 

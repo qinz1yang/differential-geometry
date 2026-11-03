@@ -1,7 +1,10 @@
-import Mathlib.Topology.MetricSpace.Lipschitz
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Boundary
-import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
-import DifferentialGeometry.Geometry.Hyperbolic.Boundary.Conformal
+module
+
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Proper
+public import DifferentialGeometry.Geometry.Hyperbolic.Boundary.Conformal
+
+@[expose] public section
 
 namespace DifferentialGeometry.Hyperboloid
 

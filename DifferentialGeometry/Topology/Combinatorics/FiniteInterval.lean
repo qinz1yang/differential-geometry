@@ -1,4 +1,10 @@
-import Mathlib
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Fintype.Basic
+
+@[expose] public section
 
 namespace DifferentialGeometry
 

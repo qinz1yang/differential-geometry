@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.ClosedBall
-import DifferentialGeometry.Topology.Manifold.HalfCollarExtension
-import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
+module
+
+public import DifferentialGeometry.Topology.Manifold.ClosedBall
+public import DifferentialGeometry.Topology.Manifold.HalfCollarExtension
+public import DifferentialGeometry.Topology.Manifold.SpherePolarCoordinates
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -17,7 +21,7 @@ local notation "Half" => Ico (0 : ℝ) (1 / 2)
 local notation "CI" => ModelWithCorners.prod (𝓡 m) (𝓡∂ 1)
 local notation "PI" => ModelWithCorners.prod (𝓡 m) 𝓘(ℝ, ℝ)
 
-private local instance closedCellCharts : ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
+local instance Collar.closedCellCharts : ChartedSpace (EuclideanHalfSpace (m + 1)) (ClosedCell (m + 1)) :=
   Handle.closedCellChartedSpaceSucc m
 private local instance closedCellSmooth : IsManifold (𝓡∂ (m + 1)) ∞ (ClosedCell (m + 1)) :=
   Handle.closedCellIsManifold m
@@ -27,7 +31,7 @@ private local instance halfCharts : ChartedSpace (EuclideanHalfSpace 1) Half :=
 private local instance halfSmooth : IsManifold (𝓡∂ 1) ∞ Half :=
   halfClosedInterval_isManifold (by norm_num : (0 : ℝ) < 1 / 2)
 
-private theorem norm_radial_le (z : Sphere) {t : ℝ} (ht : 0 ≤ t) (ht' : t ≤ 1) :
+theorem norm_radial_le (z : Sphere) {t : ℝ} (ht : 0 ≤ t) (ht' : t ≤ 1) :
     ‖(1 - t) • z.val‖ ≤ 1 := by
   rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.mpr ht'), norm_eq_of_mem_sphere, mul_one]
   linarith

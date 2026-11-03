@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Homology.ConeEdgeHomotopy
-import DifferentialGeometry.Topology.Homology.TwoCycleRealization
-import DifferentialGeometry.Topology.Simplex.BoundaryHomotopy
-import DifferentialGeometry.Topology.Simplex.TriangleContraction
-import DifferentialGeometry.Topology.Simplex.TriangleSphere
+module
+
+public import DifferentialGeometry.Topology.Homology.ConeEdgeHomotopy
+public import DifferentialGeometry.Topology.Homology.TwoCycleRealization
+public import DifferentialGeometry.Topology.Simplex.BoundaryHomotopy
+public import DifferentialGeometry.Topology.Simplex.TriangleContraction
+public import DifferentialGeometry.Topology.Simplex.TriangleSphere
+
+@[expose] public section
 
 noncomputable section
 

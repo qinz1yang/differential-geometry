@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCollarModel
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCollarModel
+
+@[expose] public section
 
 open Set Topology
 

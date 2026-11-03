@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.CrossProduct
-import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle.UnitNormal
-import DifferentialGeometry.Topology.Manifold.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.LinearAlgebra.CrossProduct
+module
+
+public import Mathlib.LinearAlgebra.CrossProduct
+public import DifferentialGeometry.Geometry.Metric.SourceTangentSmooth
+public import DifferentialGeometry.Geometry.Submanifold.NormalBundle.UnitNormal
+public import DifferentialGeometry.Topology.Manifold.OpenSubtype
+public import DifferentialGeometry.Geometry.Metric.LinearAlgebra.CrossProduct
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearCoercivity
-import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
-import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Compact
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
+public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
+public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Compact
+
+@[expose] public section
 
 set_option autoImplicit false
 

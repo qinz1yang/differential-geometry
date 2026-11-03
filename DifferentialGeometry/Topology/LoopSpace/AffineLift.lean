@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.LoopSpace.Lipschitz
-import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
+module
+
+public import DifferentialGeometry.Topology.LoopSpace.Lipschitz
+public import DifferentialGeometry.Topology.LoopSpace.PeriodicDescent
+
+@[expose] public section
 
 noncomputable section
 

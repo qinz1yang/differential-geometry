@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.ImmersionRange
+module
+
+public import DifferentialGeometry.Topology.Manifold.ImmersionRange
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.SphereSeparation.Manifold
 

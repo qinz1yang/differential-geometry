@@ -1,6 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.LinearMap
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Algebra.Polynomial.AlgebraMap
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LinearMap
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Algebra.Polynomial.AlgebraMap
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Integral.ComplexSquare
-import DifferentialGeometry.Geometry.Measure.Area.ExtendedGeodesicStrip
-import DifferentialGeometry.Geometry.Metric.CurveLength
+module
+
+public import DifferentialGeometry.Analysis.Integration.Integral.ComplexSquare
+public import DifferentialGeometry.Geometry.Measure.Area.ExtendedGeodesicStrip
+public import DifferentialGeometry.Geometry.Metric.CurveLength
+
+@[expose] public section
 
 noncomputable section
 

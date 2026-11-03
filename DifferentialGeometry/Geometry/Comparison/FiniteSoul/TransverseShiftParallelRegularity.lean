@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

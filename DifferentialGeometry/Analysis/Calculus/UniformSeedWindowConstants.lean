@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.SeedWindowScale
+module
+
+public import DifferentialGeometry.Analysis.Calculus.SeedWindowScale
+
+@[expose] public section
 
 set_option autoImplicit false
 

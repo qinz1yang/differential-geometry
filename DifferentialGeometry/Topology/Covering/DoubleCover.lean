@@ -1,8 +1,11 @@
-import Mathlib.Topology.FiberBundle.Constructions
-import Mathlib.Topology.Homotopy.Lifting
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.SpanningDisk
-import DifferentialGeometry.Topology.PiecewiseLinear.DoubleCoverComplex
+module
+
+public import Mathlib.Topology.FiberBundle.Constructions
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import DifferentialGeometry.Topology.PiecewiseLinear.DoubleCoverComplex
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

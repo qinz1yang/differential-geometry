@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckLift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.InjectivityRadius
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoffRemainingFields
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoricalNeckLift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.InjectivityRadius
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 open Set Bundle Manifold
@@ -15,7 +19,7 @@ universe u
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount}
   {first : Fin (H.eventCount + 1)} {hle : first ≤ i.castSucc}
 
-private local instance (K : Set (H.event i).incoming.terminalRegularOpen) :
+local instance HistoricalNeckInjectivity.instSigmaCompactSpaceSubtypeCarrierStageCastSuccMemOpensBackwardSurvivorDomainBackwardSurvivorTerminalFaceBackwardSurvivorFootprintInterior (K : Set (H.event i).incoming.terminalRegularOpen) :
     SigmaCompactSpace (H.backwardSurvivorFootprintInterior first i hle K) := by
   let : SigmaCompactSpace (H.backwardSurvivorDomain first i.castSucc hle) :=
     isSigmaCompact_iff_sigmaCompactSpace.mp

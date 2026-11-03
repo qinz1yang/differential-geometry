@@ -1,4 +1,8 @@
-import Mathlib.Analysis.Convex.Measure
+module
+
+public import Mathlib.Analysis.Convex.Measure
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Splitting.AffineZeroLevelCompleteness
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineZeroLevelCompleteness
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.GaugeRescale
-import Mathlib.Topology.Algebra.Module.FiniteDimension
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+module
+
+public import Mathlib.Analysis.Convex.GaugeRescale
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+
+@[expose] public section
 
 set_option autoImplicit false
 

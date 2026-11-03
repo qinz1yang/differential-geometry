@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.RadialCurvatureSelection
-import DifferentialGeometry.Geometry.Curvature.PointPicking
+module
+
+public import DifferentialGeometry.Geometry.Curvature.RadialCurvatureSelection
+
+@[expose] public section
 
 set_option autoImplicit false
 

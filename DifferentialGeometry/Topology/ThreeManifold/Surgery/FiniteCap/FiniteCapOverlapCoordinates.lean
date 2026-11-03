@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
-import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapLocalOrientations
+module
+
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapLocalOrientations
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -7,8 +11,8 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
+abbrev FiniteCapOverlapCoordinates.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev FiniteCapOverlapCoordinates.IC := (𝓡 2).prod 𝓘(ℝ)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
@@ -17,18 +21,18 @@ variable (hdim : Module.finrank ℝ E = 3) (hL : 0 < L) (hδ : ∀ i, 0 < precis
 variable (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
 variable (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j))))
-variable (hs : ∀ i, IsLocalDiffeomorph IC I ∞ (f i))
+variable (hs : ∀ i, IsLocalDiffeomorph FiniteCapOverlapCoordinates.IC I ∞ (f i))
 local notation "OverlapOrientationQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 
 def finiteCapOldOverlapOpens (b : ι × Bool) : Opens OverlapOrientationQ :=
   finiteCapNeighborhoodOpens hL hδ f hf hdisj b ⊓ finiteCoreInteriorOpens hL hδ f hf hdisj
 
-private theorem overlap_radial_mem (b : ι × Bool)
+theorem overlap_radial_mem (b : ι × Bool)
     (p : finiteCapOldOverlapOpens hL hδ f hf hdisj b) :
-    let : ChartedSpace E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace FiniteCapOverlapCoordinates.E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     finiteCapRadialCoordinateMap I hdim hL hδ f hf hdisj hs b ⟨p.val, p.property.1⟩ ∈
       cuttingAnnulus L (precision b.1) := by
-  let : ChartedSpace E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace FiniteCapOverlapCoordinates.E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   have hp : p.val ∈ (finiteCapOpenChart hL hδ f hf hdisj b).source := by
     rw [finiteCapOpenChart_source]
     exact p.property.1
@@ -42,16 +46,16 @@ private theorem overlap_radial_mem (b : ι × Bool)
   exact hx
 
 def finiteCapOldOverlapRadialMap (b : ι × Bool) :
-    let : ChartedSpace E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace FiniteCapOverlapCoordinates.E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     finiteCapOldOverlapOpens hL hδ f hf hdisj b → cuttingAnnulus L (precision b.1) := by
-  let : ChartedSpace E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace FiniteCapOverlapCoordinates.E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   exact fun p => ⟨finiteCapRadialCoordinateMap I hdim hL hδ f hf hdisj hs b ⟨p.val, p.property.1⟩,
     overlap_radial_mem I hdim hL hδ f hf hdisj hs b p⟩
 
 theorem finiteCapOldOverlapRadialMap_contMDiff (b : ι × Bool) :
-    let : ChartedSpace E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace FiniteCapOverlapCoordinates.E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     ContMDiff (𝓡 3) (𝓡 3) ∞ (finiteCapOldOverlapRadialMap I hdim hL hδ f hf hdisj hs b) := by
-  let : ChartedSpace E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace FiniteCapOverlapCoordinates.E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   apply (ContMDiff.subtypeVal_comp_iff (cuttingAnnulus L (precision b.1))
     (finiteCapOldOverlapRadialMap I hdim hL hδ f hf hdisj hs b)).mp
   exact (finiteCapRadialCoordinateMap_contMDiff I hdim hL hδ f hf hdisj hs b).comp
@@ -60,9 +64,9 @@ theorem finiteCapOldOverlapRadialMap_contMDiff (b : ι × Bool) :
 
 theorem finiteCapOldOverlapRadialMap_mfderiv_bijective (b : ι × Bool)
     (p : finiteCapOldOverlapOpens hL hδ f hf hdisj b) :
-    let : ChartedSpace E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace FiniteCapOverlapCoordinates.E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     Bijective (mfderiv (𝓡 3) (𝓡 3) (finiteCapOldOverlapRadialMap I hdim hL hδ f hf hdisj hs b) p) := by
-  let : ChartedSpace E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace FiniteCapOverlapCoordinates.E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let A := cuttingAnnulus L (precision b.1)
   let F := finiteCapOldOverlapRadialMap I hdim hL hδ f hf hdisj hs b
   have hinc : finiteCapOldOverlapOpens hL hδ f hf hdisj b ≤ finiteCapNeighborhoodOpens hL hδ f hf hdisj b := inf_le_left
@@ -72,7 +76,7 @@ theorem finiteCapOldOverlapRadialMap_mfderiv_bijective (b : ι × Bool)
     intro q
     rw [DifferentialGeometry.mfderiv_opens_incl]
     exact Function.bijective_id
-  have hb : Bijective (mfderiv (𝓡 3) (𝓡 3) ((Subtype.val : A → E3) ∘ F) p) :=
+  have hb : Bijective (mfderiv (𝓡 3) (𝓡 3) ((Subtype.val : A → FiniteCapOverlapCoordinates.E3) ∘ F) p) :=
     bijective_mfderiv_comp (𝓡 3) (𝓡 3) (𝓡 3) j
       (finiteCapRadialCoordinateMap I hdim hL hδ f hf hdisj hs b) hj
       (finiteCapRadialCoordinateMap_contMDiff I hdim hL hδ f hf hdisj hs b) hbj
@@ -82,13 +86,13 @@ theorem finiteCapOldOverlapRadialMap_mfderiv_bijective (b : ι × Bool)
   exact hb
 
 theorem finiteCapOldOverlap_old_coordinate (b : ι × Bool) :
-    let : ChartedSpace E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace FiniteCapOverlapCoordinates.E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     (finiteOldAmbientCoordinateMap I hdim hL hδ f hf hdisj hs ∘
       Opens.inclusion (show finiteCapOldOverlapOpens hL hδ f hf hdisj b ≤
         finiteCoreInteriorOpens hL hδ f hf hdisj from inf_le_right)) =
       (f b.1 ∘ cuttingAnnulusCylinderMap hL (hδ b.1) b.2) ∘
         finiteCapOldOverlapRadialMap I hdim hL hδ f hf hdisj hs b := by
-  let : ChartedSpace E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace FiniteCapOverlapCoordinates.E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   funext p
   let x := finiteCapOldOverlapRadialMap I hdim hL hδ f hf hdisj hs b p
   let c := finiteCapOpenChart hL hδ f hf hdisj b
@@ -111,11 +115,11 @@ theorem finiteCapOldOverlap_old_coordinate (b : ι × Bool) :
 
 theorem finiteCapOldOverlap_radial_mfderiv (b : ι × Bool)
     (p : finiteCapOldOverlapOpens hL hδ f hf hdisj b) :
-    let : ChartedSpace E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace FiniteCapOverlapCoordinates.E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     mfderiv (𝓡 3) (𝓡 3) (finiteCapRadialCoordinateMap I hdim hL hδ f hf hdisj hs b)
       ⟨p.val, p.property.1⟩ =
     mfderiv (𝓡 3) (𝓡 3) (finiteCapOldOverlapRadialMap I hdim hL hδ f hf hdisj hs b) p := by
-  let : ChartedSpace E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace FiniteCapOverlapCoordinates.E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let A := cuttingAnnulus L (precision b.1)
   let C := finiteCapRadialCoordinateMap I hdim hL hδ f hf hdisj hs b
   let r := finiteCapOldOverlapRadialMap I hdim hL hδ f hf hdisj hs b
@@ -128,22 +132,22 @@ theorem finiteCapOldOverlap_radial_mfderiv (b : ι × Bool)
   have h₁ := mfderiv_comp (f := j) (g := C) p
     (hC.mdifferentiable (by simp) (j p)) (hj.mdifferentiable (by simp) p)
   rw [DifferentialGeometry.mfderiv_opens_incl] at h₁
-  have h₁' : (mfderiv (𝓡 3) (𝓡 3) (C ∘ j) p : E3 →L[ℝ] E3) =
+  have h₁' : (mfderiv (𝓡 3) (𝓡 3) (C ∘ j) p : FiniteCapOverlapCoordinates.E3 →L[ℝ] FiniteCapOverlapCoordinates.E3) =
       mfderiv (𝓡 3) (𝓡 3) C ⟨p.val, p.property.1⟩ := h₁
   have h₂ := mfderiv_comp_open_val (𝓡 3) (𝓡 3) A r hr p
-  have h₂' : (mfderiv (𝓡 3) (𝓡 3) (C ∘ j) p : E3 →L[ℝ] E3) =
+  have h₂' : (mfderiv (𝓡 3) (𝓡 3) (C ∘ j) p : FiniteCapOverlapCoordinates.E3 →L[ℝ] FiniteCapOverlapCoordinates.E3) =
       mfderiv (𝓡 3) (𝓡 3) r p := h₂
   exact h₁'.symm.trans h₂'
 
 theorem finiteCapOldOverlap_old_mfderiv (b : ι × Bool)
     (p : finiteCapOldOverlapOpens hL hδ f hf hdisj b) :
-    let : ChartedSpace E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace FiniteCapOverlapCoordinates.E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     mfderiv (𝓡 3) I (finiteOldAmbientCoordinateMap I hdim hL hδ f hf hdisj hs)
       ⟨p.val, p.property.2⟩ =
       (mfderiv (𝓡 3) I (f b.1 ∘ cuttingAnnulusCylinderMap hL (hδ b.1) b.2)
         (finiteCapOldOverlapRadialMap I hdim hL hδ f hf hdisj hs b p)).comp
       (mfderiv (𝓡 3) (𝓡 3) (finiteCapOldOverlapRadialMap I hdim hL hδ f hf hdisj hs b) p) := by
-  let : ChartedSpace E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace FiniteCapOverlapCoordinates.E3 OverlapOrientationQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let σ := finiteOldAmbientCoordinateMap I hdim hL hδ f hf hdisj hs
   let F := f b.1 ∘ cuttingAnnulusCylinderMap hL (hδ b.1) b.2
   let r := finiteCapOldOverlapRadialMap I hdim hL hδ f hf hdisj hs b
@@ -158,15 +162,15 @@ theorem finiteCapOldOverlap_old_mfderiv (b : ι × Bool)
   have h₁ := mfderiv_comp (f := j) (g := σ) p
     (hσ.mdifferentiable (by simp) (j p)) (hj.mdifferentiable (by simp) p)
   rw [DifferentialGeometry.mfderiv_opens_incl] at h₁
-  have h₁' : (mfderiv (𝓡 3) I (σ ∘ j) p : E3 →L[ℝ] E) =
+  have h₁' : (mfderiv (𝓡 3) I (σ ∘ j) p : FiniteCapOverlapCoordinates.E3 →L[ℝ] E) =
       mfderiv (𝓡 3) I σ ⟨p.val, p.property.2⟩ := h₁
   have h₂ := mfderiv_comp (f := r) (g := F) p
     (hF.mdifferentiable (by simp) (r p)) (hr.mdifferentiable (by simp) p)
-  have h₂' : (mfderiv (𝓡 3) I (F ∘ r) p : E3 →L[ℝ] E) =
+  have h₂' : (mfderiv (𝓡 3) I (F ∘ r) p : FiniteCapOverlapCoordinates.E3 →L[ℝ] E) =
       (mfderiv (𝓡 3) I F (r p)).comp (mfderiv (𝓡 3) (𝓡 3) r p) := h₂
-  let D : (finiteCapOldOverlapOpens hL hδ f hf hdisj b → M) → (E3 →L[ℝ] E) :=
+  let D : (finiteCapOldOverlapOpens hL hδ f hf hdisj b → M) → (FiniteCapOverlapCoordinates.E3 →L[ℝ] E) :=
     fun g => mfderiv (𝓡 3) I g p
-  have hd : (mfderiv (𝓡 3) I (σ ∘ j) p : E3 →L[ℝ] E) =
+  have hd : (mfderiv (𝓡 3) I (σ ∘ j) p : FiniteCapOverlapCoordinates.E3 →L[ℝ] E) =
       mfderiv (𝓡 3) I (F ∘ r) p :=
     congrArg D (finiteCapOldOverlap_old_coordinate I hdim hL hδ f hf hdisj hs b)
   exact h₁'.symm.trans (hd.trans h₂')

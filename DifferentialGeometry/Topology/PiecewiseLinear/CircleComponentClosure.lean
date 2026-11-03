@@ -3,11 +3,15 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Connected.ComponentNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.BicollarDiskPair
-import DifferentialGeometry.Topology.PiecewiseLinear.ComplementComponents
-import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleComplement
+module
+
+public import DifferentialGeometry.Topology.Connected.ComponentNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarDiskPair
+public import DifferentialGeometry.Topology.PiecewiseLinear.ComplementComponents
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleComplement
+
+@[expose] public section
 
 open Set Topology
 

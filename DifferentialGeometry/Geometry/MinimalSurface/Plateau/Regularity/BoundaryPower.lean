@@ -1,9 +1,13 @@
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import DifferentialGeometry.Analysis.Integration.Integral.TruncatedBallPower
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.LocalLowerSemicontinuity
-import DifferentialGeometry.Geometry.HarmonicMap.WeakGradientGlobal
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryEnergy
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.InteriorEnergy
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import DifferentialGeometry.Analysis.Integration.Integral.TruncatedBallPower
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.LocalLowerSemicontinuity
+public import DifferentialGeometry.Geometry.HarmonicMap.WeakGradientGlobal
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryEnergy
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.InteriorEnergy
+
+@[expose] public section
 
 noncomputable section
 

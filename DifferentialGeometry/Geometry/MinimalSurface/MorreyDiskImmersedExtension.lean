@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.FixedBoundary.AttainerStability
-import DifferentialGeometry.Geometry.MinimalSurface.MorreyExteriorDiskAttainment
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.FixedBoundary.AttainerStability
+public import DifferentialGeometry.Geometry.MinimalSurface.MorreyExteriorDiskAttainment
+
+@[expose] public section
 
 set_option autoImplicit false
 

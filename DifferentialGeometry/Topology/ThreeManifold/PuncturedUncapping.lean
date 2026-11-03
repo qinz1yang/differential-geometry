@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Diffeomorph.IntervalGerm
-import DifferentialGeometry.Topology.ThreeManifold.CappedCoreCylinderGluing
-import DifferentialGeometry.Topology.ThreeManifold.PuncturedCapping
-import DifferentialGeometry.Analysis.Calculus.Interval
+module
+
+public import DifferentialGeometry.Topology.Diffeomorph.IntervalGerm
+public import DifferentialGeometry.Topology.ThreeManifold.CappedCoreCylinderGluing
+public import DifferentialGeometry.Topology.ThreeManifold.PuncturedCapping
+public import DifferentialGeometry.Analysis.Calculus.Interval
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,7 +24,7 @@ local notation "Cylinder" => S2 × unitInterval
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T)
 
-private def annulusParameter (ρ : ℝ ≃ₘ[ℝ] ℝ)
+def annulusParameter (ρ : ℝ ≃ₘ[ℝ] ℝ)
     (hρ : MapsTo ρ (Icc (1 / 4 : ℝ) 1) (Icc (0 : ℝ) 1)) (side : Bool)
     (r : Icc (1 / 4 : ℝ) 1) : unitInterval :=
   ⟨(1 + (if side then ρ r.val else -ρ r.val)) / 2, by

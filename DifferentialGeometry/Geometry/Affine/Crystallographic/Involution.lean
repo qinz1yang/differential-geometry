@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.LinearAlgebra.Trace
-import DifferentialGeometry.Geometry.Metric.LinearAlgebra.OrthogonalFixedVector
-import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalFiniteTrace
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Trace
+public import DifferentialGeometry.Geometry.Metric.LinearAlgebra.OrthogonalFixedVector
+public import DifferentialGeometry.Geometry.Exponential.Flat.OrthogonalFiniteTrace
+
+@[expose] public section
 
 set_option autoImplicit false
 

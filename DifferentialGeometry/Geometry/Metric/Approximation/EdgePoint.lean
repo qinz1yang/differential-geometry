@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.EdgeRescalingBounds
-import DifferentialGeometry.Geometry.Metric.Approximation.IntervalTargetRescaling
-import DifferentialGeometry.Geometry.Metric.Approximation.RealProductRescaling
-import DifferentialGeometry.Geometry.Metric.Scaling.LipschitzScale
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.EdgeRescalingBounds
+public import DifferentialGeometry.Geometry.Metric.Approximation.IntervalTargetRescaling
+public import DifferentialGeometry.Geometry.Metric.Approximation.RealProductRescaling
+public import DifferentialGeometry.Geometry.Metric.Scaling.LipschitzScale
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set Metric

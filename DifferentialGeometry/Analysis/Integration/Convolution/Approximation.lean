@@ -1,11 +1,15 @@
-import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
-import DifferentialGeometry.Analysis.Calculus.Taylor
-import DifferentialGeometry.Analysis.Integration.Convolution.Derivatives
-import DifferentialGeometry.Analysis.Integration.Integral.Asymptotics
-import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
+public import DifferentialGeometry.Analysis.Calculus.Taylor
+public import DifferentialGeometry.Analysis.Integration.Convolution.Derivatives
+public import DifferentialGeometry.Analysis.Integration.Integral.Asymptotics
+public import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+@[expose] public section
 
 noncomputable section
 open Set Filter MeasureTheory Metric

@@ -1,8 +1,12 @@
-import Mathlib.Topology.ContinuousMap.Bounded.Normed
-import Mathlib.Topology.Sequences
-import Mathlib.Topology.UniformSpace.Pi
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Topology.MetricSpace.HolderNorm
+module
+
+public import Mathlib.Topology.ContinuousMap.Bounded.Normed
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.UniformSpace.Pi
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Topology.MetricSpace.HolderNorm
+
+@[expose] public section
 
 noncomputable section
 

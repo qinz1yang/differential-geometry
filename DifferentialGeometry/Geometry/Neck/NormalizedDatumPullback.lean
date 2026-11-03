@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Neck.NormalizedDatum
-import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
-import DifferentialGeometry.Geometry.Metric.PullbackScaling
+module
+
+public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
+public import DifferentialGeometry.Geometry.Metric.Pullback.LocalComposition
+public import DifferentialGeometry.Geometry.Metric.PullbackScaling
+
+@[expose] public section
 
 noncomputable section
 open Set Manifold
@@ -8,7 +12,7 @@ open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Neck.normalizedDatum
 
-private abbrev Model := (𝓡 2).prod 𝓘(ℝ)
+abbrev Model := (𝓡 2).prod 𝓘(ℝ)
 variable {E F H H' M V : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H]

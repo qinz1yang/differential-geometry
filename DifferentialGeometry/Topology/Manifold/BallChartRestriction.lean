@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.Components
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
+module
+
+public import DifferentialGeometry.Topology.Manifold.Components
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -18,11 +22,11 @@ variable {n : ℕ} {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (c : BallChart n I M) (U : TopologicalSpace.Opens M) (hU : c.chart.target ⊆ U)
 
 include c hU in
-private theorem restrictTarget_nonempty : Nonempty U :=
+theorem restrictTarget_nonempty : Nonempty U :=
   ⟨⟨c.chart 0, hU (c.chart.map_source
     (c.closedBall_subset_source (Metric.mem_closedBall_self (by norm_num))))⟩⟩
 
-private def restrictTargetChart :
+def restrictTargetChart :
     _root_.PartialDiffeomorph (𝓡 n) I (EuclideanSpace ℝ (Fin n)) U ∞ :=
   c.chart.trans (PartialDiffeomorph.subtypeVal (I := I) U (c.restrictTarget_nonempty U hU)).symm
 

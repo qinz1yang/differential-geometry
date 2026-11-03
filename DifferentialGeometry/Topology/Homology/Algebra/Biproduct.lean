@@ -1,6 +1,10 @@
-import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts
-import DifferentialGeometry.Topology.Homology.Algebra.ExactSequenceEuler
-import DifferentialGeometry.Topology.Homology.Algebra.FiniteType
+module
+
+public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts
+public import DifferentialGeometry.Topology.Homology.Algebra.ExactSequenceEuler
+public import DifferentialGeometry.Topology.Homology.Algebra.FiniteType
+
+@[expose] public section
 
 set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits

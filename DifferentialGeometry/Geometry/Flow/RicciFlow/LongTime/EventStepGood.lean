@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNegDefect
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedBall
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNegDefect
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TrackedBall
+
+@[expose] public section
 
 set_option autoImplicit false
 

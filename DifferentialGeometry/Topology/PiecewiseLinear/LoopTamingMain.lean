@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTamingModel
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTamingTransport
-import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Taming
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTamingModel
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTamingTransport
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Taming
+
+@[expose] public section
 
 set_option autoImplicit false
 

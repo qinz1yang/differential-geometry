@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBoundsSectional
+module
+
+public import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBoundsSectional
+
+@[expose] public section
 
 set_option autoImplicit false
 

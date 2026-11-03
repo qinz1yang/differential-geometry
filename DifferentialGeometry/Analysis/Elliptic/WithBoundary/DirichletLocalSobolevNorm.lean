@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletLocalSobolev
+
+@[expose] public section
 
 noncomputable section
 

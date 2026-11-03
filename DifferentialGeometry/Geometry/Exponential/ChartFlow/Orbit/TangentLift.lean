@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.UniformExistence
+module
+
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.UniformExistence
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrRetraction
-import DifferentialGeometry.Topology.Homotopy.DeformationRetract
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrRetraction
+public import DifferentialGeometry.Topology.Homotopy.DeformationRetract
+
+@[expose] public section
 
 set_option autoImplicit false
 

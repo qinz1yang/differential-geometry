@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Viscosity.ColeHopf
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Defs
+module
+
+public import DifferentialGeometry.Analysis.Viscosity.ColeHopf
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Defs
+
+@[expose] public section
 
 noncomputable section
 open Filter

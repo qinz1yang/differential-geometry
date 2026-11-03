@@ -1,6 +1,9 @@
-import Mathlib.Topology.MetricSpace.Thickening
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornTransverseControl
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import Mathlib.Topology.MetricSpace.Thickening
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornTransverseControl
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

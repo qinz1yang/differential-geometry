@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalDirections
-import DifferentialGeometry.Geometry.Metric.TangentGeometry
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalDirections
+public import DifferentialGeometry.Geometry.Metric.TangentGeometry
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierCurvatureApplications
-import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierEuler
+module
+
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierCurvatureApplications
+public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierEuler
+
+@[expose] public section
 
 set_option autoImplicit false
 

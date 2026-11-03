@@ -1,6 +1,8 @@
-import DifferentialGeometry.Geometry.Fibration.ProjectionPreimageSelection
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Geometry.Fibration.ProjectionPreimageSelection
+
+@[expose] public section
 
 noncomputable section
 
@@ -105,6 +107,19 @@ theorem markerLocalitySourceCutoff_maps_near_circleCore (C : StageChain P Kj Ξ 
         (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (f p) ∈
           ball ((gafStageQ P.toLocalChartFamily P.zero 0).starProjection
             (cgpGlobalMap P.toLocalChartFamily P.zero p)) (S 0 * ρ (C.projectionSelector 0 p)) := by
+  have hnumbers : (∀ j, 0 < Ξ j ∧ 0 < S j ∧ 128 * (Ξ j)⁻¹ * S j ≤ 1 / 5 ∧ 0 ≤ eg j) ∧
+    5 / 3 * Ξ 0 * S 0 < c 0 ∧ c 0 ≤ 1 / 512 ∧
+    (5 / 3 * Ξ 0 * S 0 * gafCutoffConstant * gafDerivativeBound +
+        Ξ 0 * gafDerivativeBound + eg 0) < c 0 ∧
+    c 0 ≤ 4 * gafKappa / 5 ∧ c 0 ≤ 3 * S 1 / 10 ∧
+    (c 0 + (5 / 3 * Ξ 1 * S 1 + (1 + Ξ 1) * c 0)) < c 1 ∧ c 1 ≤ 1 / 512 ∧
+    ((5 / 3 * Ξ 1 * S 1 + (1 + Ξ 1) * c 0) * gafCutoffConstant * (gafDerivativeBound + c 0) +
+        Ξ 1 * (gafDerivativeBound + c 0) + eg 1 + 2 * c 0) < c 1 ∧
+    c 1 ≤ 4 * gafKappa / 5 ∧ c 1 ≤ 3 * S 2 / 10 ∧
+    (c 1 + (5 / 3 * Ξ 2 * S 2 + (1 + Ξ 2) * c 1)) < c 2 ∧ c 2 ≤ 1 / 512 ∧
+    ((5 / 3 * Ξ 2 * S 2 + (1 + Ξ 2) * c 1) * gafCutoffConstant * (gafDerivativeBound + c 1) +
+        Ξ 2 * (gafDerivativeBound + c 1) + eg 2 + 2 * c 1) < c 2 :=
+    C.casesOn (fun _ hnumbers _ _ _ _ _ _ _ => hnumbers)
   have cb := C.cutoff_bindings.1
   obtain ⟨κ, hκ, hκS, hrow⟩ := C.cutoff_gate_stability 0 _ isOpen_univ (fun _ => mem_univ _)
     cb.1.contDiffOn _ (isOpen_circleCore P.toLocalChartFamily P.zero)
@@ -119,7 +134,7 @@ theorem markerLocalitySourceCutoff_maps_near_circleCore (C : StageChain P Kj Ξ 
     rw [inter_univ]
     exact hp
   obtain ⟨hA, hd, -⟩ := hloc p hp'
-  have hr : 0 < S 0 * ρ (C.projectionSelector 0 p) := mul_pos (C.numbers.1 0).2.1 (hρ _)
+  have hr : 0 < S 0 * ρ (C.projectionSelector 0 p) := mul_pos (hnumbers.1 0).2.1 (hρ _)
   refine ⟨hA, ?_⟩
   rw [mem_ball, dist_eq_norm]
   linarith
@@ -135,7 +150,24 @@ theorem stageTwoCutoff_maps_near_edgeCore (C : StageChain P Kj Ξ Γ S eg c cw) 
         (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (f p) ∈
           ball ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection
             (cgpGlobalMap P.toLocalChartFamily P.zero p)) (S 1 * ρ (C.projectionSelector 1 p)) := by
-  obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, hLmax, he, hT, hσs, hσs1, -⟩ := C.std
+  have hstd : 0 ≤ Λ ∧ 1 ≤ Δ ∧ μ ≤ 1 / 100 ∧ τ ≤ 1 / 100 ∧ 1000000 * Δ * Λ < 1 / 100000 ∧
+    4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax ∧ e < 1 / 40 ∧ 1600 * (1000000 * Δ) ≤ T ∧
+    0 ≤ σs ∧ σs ≤ 1 / 100 ∧ σc ∈ Icc (0 : ℝ) 1 ∧ γc ∈ Icc (0 : ℝ) 1 ∧ εr ∈ Icc (0 : ℝ) 1 :=
+    C.casesOn (fun hstd _ _ _ _ _ _ _ _ => hstd)
+  have hnumbers : (∀ j, 0 < Ξ j ∧ 0 < S j ∧ 128 * (Ξ j)⁻¹ * S j ≤ 1 / 5 ∧ 0 ≤ eg j) ∧
+    5 / 3 * Ξ 0 * S 0 < c 0 ∧ c 0 ≤ 1 / 512 ∧
+    (5 / 3 * Ξ 0 * S 0 * gafCutoffConstant * gafDerivativeBound +
+        Ξ 0 * gafDerivativeBound + eg 0) < c 0 ∧
+    c 0 ≤ 4 * gafKappa / 5 ∧ c 0 ≤ 3 * S 1 / 10 ∧
+    (c 0 + (5 / 3 * Ξ 1 * S 1 + (1 + Ξ 1) * c 0)) < c 1 ∧ c 1 ≤ 1 / 512 ∧
+    ((5 / 3 * Ξ 1 * S 1 + (1 + Ξ 1) * c 0) * gafCutoffConstant * (gafDerivativeBound + c 0) +
+        Ξ 1 * (gafDerivativeBound + c 0) + eg 1 + 2 * c 0) < c 1 ∧
+    c 1 ≤ 4 * gafKappa / 5 ∧ c 1 ≤ 3 * S 2 / 10 ∧
+    (c 1 + (5 / 3 * Ξ 2 * S 2 + (1 + Ξ 2) * c 1)) < c 2 ∧ c 2 ≤ 1 / 512 ∧
+    ((5 / 3 * Ξ 2 * S 2 + (1 + Ξ 2) * c 1) * gafCutoffConstant * (gafDerivativeBound + c 1) +
+        Ξ 2 * (gafDerivativeBound + c 1) + eg 2 + 2 * c 1) < c 2 :=
+    C.casesOn (fun _ hnumbers _ _ _ _ _ _ _ => hnumbers)
+  obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, hLmax, he, hT, hσs, hσs1, -⟩ := hstd
   have hopen : IsOpen {z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) |
       0 < gafScaleMarker P.toLocalChartFamily P.zero z} :=
     isOpen_lt continuous_const (gafScaleMarker P.toLocalChartFamily P.zero).continuous
@@ -162,7 +194,7 @@ theorem stageTwoCutoff_maps_near_edgeCore (C : StageChain P Kj Ξ Γ S eg c cw) 
   obtain ⟨hfO, hloc, -, -⟩ := hrow f hf
   refine ⟨hfO, fun p hp => ?_⟩
   obtain ⟨hA, hd, -⟩ := hloc p hp
-  have hr : 0 < S 1 * ρ (C.projectionSelector 1 p) := mul_pos (C.numbers.1 1).2.1 (hρ _)
+  have hr : 0 < S 1 * ρ (C.projectionSelector 1 p) := mul_pos (hnumbers.1 1).2.1 (hρ _)
   refine ⟨hA, ?_⟩
   rw [mem_ball, dist_eq_norm]
   linarith
@@ -176,7 +208,24 @@ theorem stageThreeCutoff_maps_near_slimCore (C : StageChain P Kj Ξ Γ S eg c cw
         (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (f p) ∈
           ball ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection
             (cgpGlobalMap P.toLocalChartFamily P.zero p)) (S 2 * ρ (C.projectionSelector 2 p)) := by
-  obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, hLmax, he, hT, hσs, hσs1, -⟩ := C.std
+  have hstd : 0 ≤ Λ ∧ 1 ≤ Δ ∧ μ ≤ 1 / 100 ∧ τ ≤ 1 / 100 ∧ 1000000 * Δ * Λ < 1 / 100000 ∧
+    4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax ∧ e < 1 / 40 ∧ 1600 * (1000000 * Δ) ≤ T ∧
+    0 ≤ σs ∧ σs ≤ 1 / 100 ∧ σc ∈ Icc (0 : ℝ) 1 ∧ γc ∈ Icc (0 : ℝ) 1 ∧ εr ∈ Icc (0 : ℝ) 1 :=
+    C.casesOn (fun hstd _ _ _ _ _ _ _ _ => hstd)
+  have hnumbers : (∀ j, 0 < Ξ j ∧ 0 < S j ∧ 128 * (Ξ j)⁻¹ * S j ≤ 1 / 5 ∧ 0 ≤ eg j) ∧
+    5 / 3 * Ξ 0 * S 0 < c 0 ∧ c 0 ≤ 1 / 512 ∧
+    (5 / 3 * Ξ 0 * S 0 * gafCutoffConstant * gafDerivativeBound +
+        Ξ 0 * gafDerivativeBound + eg 0) < c 0 ∧
+    c 0 ≤ 4 * gafKappa / 5 ∧ c 0 ≤ 3 * S 1 / 10 ∧
+    (c 0 + (5 / 3 * Ξ 1 * S 1 + (1 + Ξ 1) * c 0)) < c 1 ∧ c 1 ≤ 1 / 512 ∧
+    ((5 / 3 * Ξ 1 * S 1 + (1 + Ξ 1) * c 0) * gafCutoffConstant * (gafDerivativeBound + c 0) +
+        Ξ 1 * (gafDerivativeBound + c 0) + eg 1 + 2 * c 0) < c 1 ∧
+    c 1 ≤ 4 * gafKappa / 5 ∧ c 1 ≤ 3 * S 2 / 10 ∧
+    (c 1 + (5 / 3 * Ξ 2 * S 2 + (1 + Ξ 2) * c 1)) < c 2 ∧ c 2 ≤ 1 / 512 ∧
+    ((5 / 3 * Ξ 2 * S 2 + (1 + Ξ 2) * c 1) * gafCutoffConstant * (gafDerivativeBound + c 1) +
+        Ξ 2 * (gafDerivativeBound + c 1) + eg 2 + 2 * c 1) < c 2 :=
+    C.casesOn (fun _ hnumbers _ _ _ _ _ _ _ => hnumbers)
+  obtain ⟨hΛ, hΔ, hμ, hτ, hLΛ, hLmax, he, hT, hσs, hσs1, -⟩ := hstd
   have hF0 := stageThree_cutoff P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1
     (cgpGlobalMap P.toLocalChartFamily P.zero)
     (fun p => by
@@ -204,7 +253,7 @@ theorem stageThreeCutoff_maps_near_slimCore (C : StageChain P Kj Ξ Γ S eg c cw
     rw [inter_univ]
     exact hp
   obtain ⟨hA, hd, -⟩ := hloc p hp'
-  have hr : 0 < S 2 * ρ (C.projectionSelector 2 p) := mul_pos (C.numbers.1 2).2.1 (hρ _)
+  have hr : 0 < S 2 * ρ (C.projectionSelector 2 p) := mul_pos (hnumbers.1 2).2.1 (hρ _)
   refine ⟨hA, ?_⟩
   rw [mem_ball, dist_eq_norm]
   linarith

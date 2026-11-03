@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutDecomposition
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGoodCut
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsOfExports
-import DifferentialGeometry.Geometry.Collapse.ClosedCutTransport
+module
+
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGoodCut
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsOfExports
+public import DifferentialGeometry.Geometry.Collapse.ClosedCutTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

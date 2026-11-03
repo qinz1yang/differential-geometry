@@ -1,5 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothFlowFamilyFromEarlierTime
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothFlowFamilyFromEarlierTime
+
+@[expose] public section
 
 set_option autoImplicit false
 

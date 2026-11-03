@@ -1,4 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.Basic
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Geometry.Coordinates.ChartExtension
+
+@[expose] public section
 
 noncomputable section
 

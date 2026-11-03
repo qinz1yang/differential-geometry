@@ -1,7 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCell
-import DifferentialGeometry.Topology.PiecewiseLinear.EuclideanPolyhedralManifold
-import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushStages
-import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphApproximation
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCell
+
+@[expose] public section
 
 open Set Topology
 

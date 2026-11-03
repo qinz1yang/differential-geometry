@@ -3,9 +3,13 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactBoundaryThinness
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactFacePoset
-import DifferentialGeometry.Topology.PiecewiseLinear.CompactSourceIncidence
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactBoundaryThinness
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactFacePoset
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactSourceIncidence
+
+@[expose] public section
 
 open Set
 

@@ -1,6 +1,38 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
-import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
+public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Prod
+import all Mathlib.Algebra.Notation.Prod
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Calculus.MeanValue
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Group.Uniform
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.FunLike.IsApply
+import all Mathlib.Order.Notation
+import all Mathlib.RingTheory.Noetherian.Basic
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.MulAction
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 noncomputable section
 
@@ -33,7 +65,7 @@ private theorem suspension_time (V : ℝ × E → E)
   simp only [h₀, sub_zero] at h
   linarith
 
-private theorem suspension_complete [CompleteSpace E]
+theorem suspension_complete [CompleteSpace E]
     (V : ℝ × E → E) (hV : ContDiff ℝ 1 V) (hs : HasCompactSupport V) :
     ∀ p : ℝ × E, ∃ γ : ℝ → ℝ × E, γ 0 = p ∧
       IsMIntegralCurve (I := 𝓘(ℝ, ℝ × E)) γ (fun q => (1, V q)) := by
@@ -42,7 +74,7 @@ private theorem suspension_complete [CompleteSpace E]
   simpa only [Prod.mk_sub_mk, sub_self, sub_zero, Function.comp_def] using
     hs.comp_left (g := fun z : E => ((0 : ℝ), z)) rfl
 
-private theorem suspension_transport_comp (V : ℝ × E → E) (hV : ContDiff ℝ 1 V)
+theorem suspension_transport_comp (V : ℝ × E → E) (hV : ContDiff ℝ 1 V)
     (hc : ∀ p : ℝ × E, ∃ γ : ℝ → ℝ × E, γ 0 = p ∧
       IsMIntegralCurve (I := 𝓘(ℝ, ℝ × E)) γ (fun q => (1, V q)))
     (s t u : ℝ) (x : E) :
@@ -62,7 +94,7 @@ private theorem suspension_transport_comp (V : ℝ × E → E) (hV : ContDiff �
   rw [show (t - s) + (u - t) = u - s by ring, hp] at h
   exact congrArg Prod.snd h
 
-private theorem contDiff_suspension_transport [FiniteDimensional ℝ E]
+theorem contDiff_suspension_transport [FiniteDimensional ℝ E]
     (V : ℝ × E → E) (hV : ContDiff ℝ ∞ V)
     (hc : ∀ p : ℝ × E, ∃ γ : ℝ → ℝ × E, γ 0 = p ∧
       IsMIntegralCurve (I := 𝓘(ℝ, ℝ × E)) γ (fun q => (1, V q))) :

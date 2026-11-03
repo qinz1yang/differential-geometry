@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
-import DifferentialGeometry.Geometry.Curvature.DimensionTwo.LineRigidity
+module
+
+public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
+public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.LineRigidity
+
+@[expose] public section
 
 set_option autoImplicit false
 

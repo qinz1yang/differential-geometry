@@ -1,8 +1,12 @@
-import Mathlib.Geometry.Manifold.Diffeomorph
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.UniformBijective
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.Selection
-import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.Basic
+module
+
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.UniformBijective
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.Selection
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.Basic
+
+@[expose] public section
 
 open scoped Manifold Topology ContDiff
 

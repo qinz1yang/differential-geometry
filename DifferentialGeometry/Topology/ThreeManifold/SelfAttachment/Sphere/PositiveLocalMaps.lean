@@ -1,5 +1,25 @@
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.LocalMaps
-import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.PositiveModel
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.LocalMaps
+public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.PositiveModel
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Data.Set.BooleanAlgebra
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Order.BourbakiWitt
+import all Mathlib.Order.Notation
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.Metrizable.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -10,25 +30,25 @@ namespace DifferentialGeometry.Topology
 
 open DifferentialGeometry.Topology.Manifold
 
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E4 := EuclideanSpace ℝ (Fin 4)
-private abbrev S2 := Metric.sphere (0 : E3) 1
-private abbrev S3 := Metric.sphere (0 : E4) 1
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
-private local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-private local instance : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+abbrev PositiveLocalMaps.E3 := EuclideanSpace ℝ (Fin 3)
+abbrev PositiveLocalMaps.E4 := EuclideanSpace ℝ (Fin 4)
+abbrev PositiveLocalMaps.S2 := Metric.sphere (0 : PositiveLocalMaps.E3) 1
+abbrev PositiveLocalMaps.S3 := Metric.sphere (0 : PositiveLocalMaps.E4) 1
+abbrev PositiveLocalMaps.IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
+private local instance : Fact (Module.finrank ℝ PositiveLocalMaps.E3 = 2 + 1) := ⟨by simp⟩
+private local instance : Fact (Module.finrank ℝ PositiveLocalMaps.E4 = 3 + 1) := ⟨by simp⟩
 
-private def angularCollarDiffeomorph (B : E3 ≃ₗᵢ[ℝ] E3) :
-    Diffeomorph IC IC SelfAttachment.CollarDomain SelfAttachment.CollarDomain ∞ :=
+private def angularCollarDiffeomorph (B : PositiveLocalMaps.E3 ≃ₗᵢ[ℝ] PositiveLocalMaps.E3) :
+    Diffeomorph PositiveLocalMaps.IC PositiveLocalMaps.IC SelfAttachment.CollarDomain SelfAttachment.CollarDomain ∞ :=
   (Geometry.sphereDiffeo (n := 2) B).prodCongr
     (Diffeomorph.refl 𝓘(ℝ, ℝ) ConnectedSumQuotient.collarInterval ∞)
 
-private def angularBand (B : E3 ≃ₗᵢ[ℝ] E3) (p : SelfAttachment.bandInterior) :
+private def angularBand (B : PositiveLocalMaps.E3 ≃ₗᵢ[ℝ] PositiveLocalMaps.E3) (p : SelfAttachment.bandInterior) :
     SelfAttachment.bandInterior :=
   ⟨(Geometry.sphereDiffeo (n := 2) B p.val.1, p.val.2), mem_univ _, p.property.2⟩
 
-private theorem angularBand_isLocalDiffeomorph (B : E3 ≃ₗᵢ[ℝ] E3) :
-    IsLocalDiffeomorph IC IC ∞ (angularBand B) := by
+private theorem angularBand_isLocalDiffeomorph (B : PositiveLocalMaps.E3 ≃ₗᵢ[ℝ] PositiveLocalMaps.E3) :
+    IsLocalDiffeomorph PositiveLocalMaps.IC PositiveLocalMaps.IC ∞ (angularBand B) := by
   let F := (Geometry.sphereDiffeo (n := 2) B).prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)
   have hr := DifferentialGeometry.isLocalDiffeomorph_restrict_open SelfAttachment.bandInterior
     (F.isLocalDiffeomorph.isLocalDiffeomorphOn SelfAttachment.bandInterior)
@@ -37,8 +57,8 @@ private theorem angularBand_isLocalDiffeomorph (B : E3 ≃ₗᵢ[ℝ] E3) :
     (fun p : SelfAttachment.bandInterior => show F p.val ∈ SelfAttachment.bandInterior from
       ⟨mem_univ _, p.property.2⟩) (hr x)
 
-private theorem image_closedBall_common_isometry
-    (B : E3 ≃ₗᵢ[ℝ] E3) (c c' : BallChart 3 (𝓡 3) S3)
+theorem image_closedBall_common_isometry
+    (B : PositiveLocalMaps.E3 ≃ₗᵢ[ℝ] PositiveLocalMaps.E3) (c c' : BallChart 3 (𝓡 3) PositiveLocalMaps.S3)
     (h : ∀ x, c'.chart x = c.chart (B x)) :
     c'.chart '' Metric.closedBall 0 1 = c.chart '' Metric.closedBall 0 1 := by
   ext y
@@ -49,10 +69,10 @@ private theorem image_closedBall_common_isometry
     refine ⟨B.symm x, by simpa only [Metric.mem_closedBall, dist_zero_right, B.symm.norm_map] using hx, ?_⟩
     rw [h, B.apply_symm_apply]
 
-variable (P : S3)
+variable (P : PositiveLocalMaps.S3)
   (c d : OrientedBallChart standardThreeSphere.toClosedOrientedManifold)
   (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
-  (B : E3 ≃ₗᵢ[ℝ] E3)
+  (B : PositiveLocalMaps.E3 ≃ₗᵢ[ℝ] PositiveLocalMaps.E3)
   (hc : ∀ x, c.chart x = (stereographicSmallBallChart P).chart (B x))
   (hd : ∀ x, d.chart x = (oppositeStereographicSmallBallChart P).chart (B x))
   (D : ℝ ≃ₘ[ℝ] ℝ) (hI : D '' Icc (0 : ℝ) 1 = Icc (0 : ℝ) 1)
@@ -79,18 +99,18 @@ private theorem positiveSphereAttachmentHomeomorph_upper (p : SelfAttachment.Col
     antipodalAttachment.toHomeomorph _ p
 
 theorem positiveSphereAttachment_lower_localDiffeomorph
-    (hlow : (D : ℝ → ℝ) =ᶠ[𝓝 0] (fun t => t / 15)) (z : S2) :
+    (hlow : (D : ℝ → ℝ) =ᶠ[𝓝 0] (fun t => t / 15)) (z : PositiveLocalMaps.S2) :
     let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
       sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
     let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
-    let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := E3) H
-    IsLocalDiffeomorphAt IC (𝓡 3) ∞
+    let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := PositiveLocalMaps.E3) H
+    IsLocalDiffeomorphAt PositiveLocalMaps.IC (𝓡 3) ∞
       (SelfAttachment.lowerCollar c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph)
       (SelfAttachment.collarZero z) := by
   let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
     sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
   let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
-  let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := E3) H
+  let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := PositiveLocalMaps.E3) H
   let G := DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph (I := 𝓡 3) (n := ∞) H
   have hraw := sphereSelfAttachmentStandard_lower_localDiffeomorph P antipodalAttachment D hI h0 h1
     sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target hlow
@@ -107,18 +127,18 @@ theorem positiveSphereAttachment_lower_localDiffeomorph
   rw [← positiveSphereAttachmentHomeomorph_lower P c d hcd B hc hd p, H.symm_apply_apply]
 
 theorem positiveSphereAttachment_upper_localDiffeomorph
-    (hupp : (D : ℝ → ℝ) =ᶠ[𝓝 1] (fun t => (16 / (2 - t) - 1) / 15)) (z : S2) :
+    (hupp : (D : ℝ → ℝ) =ᶠ[𝓝 1] (fun t => (16 / (2 - t) - 1) / 15)) (z : PositiveLocalMaps.S2) :
     let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
       sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
     let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
-    let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := E3) H
-    IsLocalDiffeomorphAt IC (𝓡 3) ∞
+    let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := PositiveLocalMaps.E3) H
+    IsLocalDiffeomorphAt PositiveLocalMaps.IC (𝓡 3) ∞
       (SelfAttachment.upperCollar c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph)
       (SelfAttachment.collarZero z) := by
   let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
     sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
   let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
-  let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := E3) H
+  let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := PositiveLocalMaps.E3) H
   let G := DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph (I := 𝓡 3) (n := ∞) H
   have hraw := sphereSelfAttachmentStandard_upper_localDiffeomorph P antipodalAttachment D hI h0 h1
     sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
@@ -138,19 +158,19 @@ theorem positiveSphereAttachment_band_localDiffeomorph :
     let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
       sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
     let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
-    let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := E3) H
-    IsLocalDiffeomorph IC (𝓡 3) ∞
+    let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := PositiveLocalMaps.E3) H
+    IsLocalDiffeomorph PositiveLocalMaps.IC (𝓡 3) ∞
       (SelfAttachment.bandInteriorInclusion c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph) := by
   let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
     sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
   let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
-  let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := E3) H
+  let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := PositiveLocalMaps.E3) H
   let G := DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph (I := 𝓡 3) (n := ∞) H
   have hraw := sphereSelfAttachmentStandard_bandInterior_isLocalDiffeomorph P antipodalAttachment D hI h0 h1
     sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target contMDiff_fst contMDiff_fst
   have hcomp := DifferentialGeometry.isLocalDiffeomorph_comp hraw (angularBand_isLocalDiffeomorph B)
   have hback := DifferentialGeometry.isLocalDiffeomorph_comp G.symm.isLocalDiffeomorph hcomp
-  change IsLocalDiffeomorph IC (𝓡 3) ∞
+  change IsLocalDiffeomorph PositiveLocalMaps.IC (𝓡 3) ∞
     (SelfAttachment.bandInteriorInclusion c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph)
   intro x
   refine IsLocalDiffeomorphAt.of_eventuallyEq (Eventually.of_forall fun p => ?_) (hback x)
@@ -163,7 +183,7 @@ theorem positiveSphereAttachment_band_localDiffeomorph :
   rw [← heq, H.symm_apply_apply]
 
 include hc hd in
-private theorem positiveCore_mem_raw (x : SelfAttachment.coreInterior c.toBallChart d.toBallChart) :
+theorem positiveCore_mem_raw (x : SelfAttachment.coreInterior c.toBallChart d.toBallChart) :
     x.val ∈ SelfAttachment.coreInterior (stereographicSmallBallChart P) (oppositeStereographicSmallBallChart P) := by
   change x.val ∉ (stereographicSmallBallChart P).chart '' Metric.closedBall 0 1 ∪
     (oppositeStereographicSmallBallChart P).chart '' Metric.closedBall 0 1
@@ -177,7 +197,7 @@ def positiveSphereAttachmentCoreToRaw (x : SelfAttachment.coreInterior c.toBallC
 
 private theorem positiveSphereAttachmentCoreToRaw_isLocalDiffeomorph :
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (positiveSphereAttachmentCoreToRaw P c d B hc hd) := by
-  let U : TopologicalSpace.Opens S3 := SelfAttachment.coreInterior c.toBallChart d.toBallChart
+  let U : TopologicalSpace.Opens PositiveLocalMaps.S3 := SelfAttachment.coreInterior c.toBallChart d.toBallChart
   have hmem (x : U) : x.val ∈ SelfAttachment.coreInterior
       (stereographicSmallBallChart P) (oppositeStereographicSmallBallChart P) :=
     positiveCore_mem_raw P c d B hc hd x
@@ -197,13 +217,13 @@ theorem positiveSphereAttachment_core_localDiffeomorph :
     let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
       sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
     let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
-    let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := E3) H
+    let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := PositiveLocalMaps.E3) H
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
       (SelfAttachment.coreInteriorInclusion c.toBallChart d.toBallChart hcd antipodalAttachment.toHomeomorph) := by
   let _ := sphereSelfAttachmentStandardCharts P antipodalAttachment D hI h0 h1
     sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target
   let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
-  let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := E3) H
+  let _ := DifferentialGeometry.Manifold.Homeomorph.pullbackChartedSpace (H := PositiveLocalMaps.E3) H
   let G := DifferentialGeometry.Manifold.Homeomorph.pullbackDiffeomorph (I := 𝓡 3) (n := ∞) H
   have hraw := sphereSelfAttachmentStandard_coreInterior_isLocalDiffeomorph P antipodalAttachment D hI h0 h1
     sphereMappingTorusIsotopyRefl sphereMappingTorusIsotopyRefl_target contMDiff_fst contMDiff_fst

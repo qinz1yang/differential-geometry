@@ -1,7 +1,11 @@
-import Mathlib.Analysis.InnerProductSpace.Positive
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorCone
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorRepresentation
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -87,7 +91,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
 omit [FiniteDimensional ℝ E] in
-private theorem tensor04StdAt_eq_apply {x : M}
+theorem tensor04StdAt_eq_apply {x : M}
     (A : Tensor04At (I := I) (M := M) x) (a b c d : TangentSpace I x) :
     tensor04StandardAt A a b c d = A ![a, b, c, d] := by
   unfold tensor04StandardAt

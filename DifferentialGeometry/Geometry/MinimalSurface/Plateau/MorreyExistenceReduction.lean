@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
-import DifferentialGeometry.Analysis.InnerProductSpace.AreaEnergy
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
+public import DifferentialGeometry.Analysis.InnerProductSpace.AreaEnergy
+
+@[expose] public section
 
 noncomputable section
 

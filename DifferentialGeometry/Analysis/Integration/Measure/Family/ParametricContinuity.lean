@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.Decomposition
+
+@[expose] public section
 
 noncomputable section
 

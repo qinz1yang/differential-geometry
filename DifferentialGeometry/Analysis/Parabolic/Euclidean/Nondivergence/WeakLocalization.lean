@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Cutoff
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Cutoff
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Set

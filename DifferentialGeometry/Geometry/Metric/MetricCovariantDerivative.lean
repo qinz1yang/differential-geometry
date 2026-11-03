@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
-import Mathlib.Geometry.Manifold.Riemannian.Basic
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import Mathlib.Geometry.Manifold.Riemannian.Basic
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

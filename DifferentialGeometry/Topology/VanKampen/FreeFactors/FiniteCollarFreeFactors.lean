@@ -1,5 +1,10 @@
-import DifferentialGeometry.Topology.VanKampen.FreeFactors.SeparatedCollarGroups
-import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSimplyConnected
+module
+
+public import DifferentialGeometry.Topology.VanKampen.FreeFactors.SeparatedCollarGroups
+public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSimplyConnected
+import all DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSimplyConnected
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -8,9 +13,7 @@ open scoped ContinuousMap
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
-open private zeroSlices_compl_insert
-  connectedComponentIn_compl_zeroSlices_insert_of_disjoint from
-  DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSimplyConnected
+open DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar (zeroSlices_compl_insert connectedComponentIn_compl_zeroSlices_insert_of_disjoint)
 
 namespace DifferentialGeometry.Topology
 universe u v w

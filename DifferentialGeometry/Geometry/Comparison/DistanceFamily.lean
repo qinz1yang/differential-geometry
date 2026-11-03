@@ -1,13 +1,17 @@
-import Mathlib.Topology.Order.ProjIcc
-import Mathlib.Topology.Semicontinuity.Basic
-import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
-import DifferentialGeometry.Geometry.Comparison.LocalDistanceComparison
-import DifferentialGeometry.Geometry.Comparison.Variation.ArcLengthContinuity
-import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
-import DifferentialGeometry.Geometry.Metric.Family.LocalEquivalence
-import DifferentialGeometry.Topology.CompactFamily
-import DifferentialGeometry.Topology.Order.Interval
-import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
+module
+
+public import Mathlib.Topology.Order.ProjIcc
+public import Mathlib.Topology.Semicontinuity.Basic
+public import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
+public import DifferentialGeometry.Geometry.Comparison.LocalDistanceComparison
+public import DifferentialGeometry.Geometry.Comparison.Variation.ArcLengthContinuity
+public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.Family.LocalEquivalence
+public import DifferentialGeometry.Topology.CompactFamily
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Geometry.Metric.Family.QuadraticBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 

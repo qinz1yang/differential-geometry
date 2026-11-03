@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Double.Rounded.RoundedCollar
-import DifferentialGeometry.Topology.Morse.Strip.ModelTransport
-import DifferentialGeometry.Topology.Morse.Strip.RegularBand
-import DifferentialGeometry.Topology.Schoenflies.CollarRescale
+module
+
+public import DifferentialGeometry.Topology.Double.Rounded.RoundedCollar
+public import DifferentialGeometry.Topology.Morse.Strip.ModelTransport
+public import DifferentialGeometry.Topology.Morse.Strip.RegularBand
+public import DifferentialGeometry.Topology.Schoenflies.CollarRescale
+
+@[expose] public section
 
 namespace DifferentialGeometry.Topology.RoundedDouble
 

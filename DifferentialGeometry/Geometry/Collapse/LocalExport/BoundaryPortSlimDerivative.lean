@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvature
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRawRow
-import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparison
-import DifferentialGeometry.Geometry.Fibration.CircleGram
-import DifferentialGeometry.Geometry.Geodesic.Rescaling
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalChartFamilyWithZeroCurvature
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRawRow
+public import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparison
+public import DifferentialGeometry.Geometry.Geodesic.Rescaling
+
+@[expose] public section
 
 set_option autoImplicit false
 

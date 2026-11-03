@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
-import DifferentialGeometry.Analysis.Convex.Differentiability
-import DifferentialGeometry.Analysis.Convex.Integral
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+public import DifferentialGeometry.Analysis.Convex.Differentiability
+public import DifferentialGeometry.Analysis.Convex.Integral
+
+@[expose] public section
 
 noncomputable section
 open Set MeasureTheory

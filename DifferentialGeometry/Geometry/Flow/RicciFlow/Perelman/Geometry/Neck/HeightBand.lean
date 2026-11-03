@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.ChartDistance.FirstExit
-import DifferentialGeometry.Topology.Manifold.Background
+module
+
+public import DifferentialGeometry.Geometry.Metric.ChartDistance.FirstExit
+public import DifferentialGeometry.Topology.Manifold.Background
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

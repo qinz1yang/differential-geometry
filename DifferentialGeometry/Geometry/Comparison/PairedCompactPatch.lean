@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Comparison.CenteredPairedChart
-import DifferentialGeometry.Topology.MetricSpace.CompactChart
+module
+
+public import DifferentialGeometry.Geometry.Comparison.CenteredPairedChart
+public import DifferentialGeometry.Topology.MetricSpace.CompactChart
+
+@[expose] public section
 
 set_option autoImplicit false
 

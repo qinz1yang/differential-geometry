@@ -3,9 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.External.Schoenflies.Plane
-import DifferentialGeometry.Topology.PiecewiseLinear.RadialBandPush
-import DifferentialGeometry.Topology.MetricSpace.RadialBandPush
+module
+
+public import DifferentialGeometry.External.Schoenflies.Plane
+public import DifferentialGeometry.Topology.PiecewiseLinear.RadialBandPush
+
+@[expose] public section
 
 open Set Metric Topology Schoenflies
 

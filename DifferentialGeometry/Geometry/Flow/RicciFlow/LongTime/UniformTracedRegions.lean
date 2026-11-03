@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionParameterBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubMain
-import DifferentialGeometry.Topology.ThreeManifold.EventData
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionParameterBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubMain
+
+@[expose] public section
 
 set_option autoImplicit false
 

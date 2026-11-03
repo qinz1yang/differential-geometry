@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityCongruence
-import DifferentialGeometry.Geometry.Comparison.Volume.NormalJacobian
-import DifferentialGeometry.Geometry.Exponential.NormalChartCompatibility
+module
+
+public import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityCongruence
+public import DifferentialGeometry.Geometry.Comparison.Volume.NormalJacobian
+public import DifferentialGeometry.Geometry.Exponential.NormalChartCompatibility
+
+@[expose] public section
 
 noncomputable section
 

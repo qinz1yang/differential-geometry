@@ -1,6 +1,10 @@
-import Mathlib.Topology.MetricSpace.Isometry
-import DifferentialGeometry.Geometry.Metric.Completeness.PseudoEMetric
-import DifferentialGeometry.Geometry.Metric.DistancePullback
+module
+
+public import Mathlib.Topology.MetricSpace.Isometry
+public import DifferentialGeometry.Geometry.Metric.Completeness.PseudoEMetric
+public import DifferentialGeometry.Geometry.Metric.DistancePullback
+
+@[expose] public section
 
 noncomputable section
 

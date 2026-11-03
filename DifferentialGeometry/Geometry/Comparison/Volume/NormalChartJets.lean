@@ -1,6 +1,9 @@
-import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
-import DifferentialGeometry.Geometry.Comparison.Volume.NormalGramJets
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
+module
+
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Determinant
+public import DifferentialGeometry.Geometry.Comparison.Volume.NormalGramJets
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexCurveDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexNotion
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexSubdiv
-import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexCurveDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexNotion
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexSubdiv
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

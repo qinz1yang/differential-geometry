@@ -3,8 +3,12 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.Manifold.AnnulusCoreSteps
-import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
+module
+
+public import DifferentialGeometry.Topology.Manifold.AnnulusCoreSteps
+public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
+
+@[expose] public section
 
 open Set Metric Filter Manifold
 open scoped Topology ContDiff Manifold

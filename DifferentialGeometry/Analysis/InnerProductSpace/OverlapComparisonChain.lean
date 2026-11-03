@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
-import DifferentialGeometry.Analysis.InnerProductSpace.AsymmetricTestSaturation
-import DifferentialGeometry.Geometry.Fibration.RiemannianDirectionalComparison
-import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
+module
+
+public import DifferentialGeometry.Analysis.InnerProductSpace.AnchorAlignment
+public import DifferentialGeometry.Analysis.InnerProductSpace.AsymmetricTestSaturation
+public import DifferentialGeometry.Geometry.Fibration.RiemannianDirectionalComparison
+public import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
+
+@[expose] public section
 
 set_option autoImplicit false
 

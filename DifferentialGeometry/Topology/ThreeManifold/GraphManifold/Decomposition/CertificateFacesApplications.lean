@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateFaces
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSides
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateFaces
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSides
+
+@[expose] public section
 
 set_option autoImplicit false
 

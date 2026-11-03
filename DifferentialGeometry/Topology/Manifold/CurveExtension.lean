@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import DifferentialGeometry.Topology.Manifold.Curve
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import DifferentialGeometry.Topology.Manifold.Curve
+
+@[expose] public section
 
 noncomputable section
 

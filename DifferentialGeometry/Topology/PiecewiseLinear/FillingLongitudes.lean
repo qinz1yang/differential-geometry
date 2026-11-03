@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingGenerators
-import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusFundamentalGroup
-import DifferentialGeometry.Topology.Homology.Hurewicz
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularFillingGenerators
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusFundamentalGroup
+public import DifferentialGeometry.Topology.Homology.Hurewicz
+
+@[expose] public section
 
 open Set
 

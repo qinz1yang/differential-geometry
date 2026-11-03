@@ -1,5 +1,8 @@
-import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorphTransport
-import DifferentialGeometry.Topology.Manifold.Orientation.LocalDiffeomorphism
+module
+
+public import DifferentialGeometry.Topology.Manifold.Orientation.LocalDiffeomorphism
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

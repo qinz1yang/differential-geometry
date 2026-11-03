@@ -1,23 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteCurvatureBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeRegularity
-import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.ProductMatching
-import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Weak
-import DifferentialGeometry.Geometry.Connection.MetricTrace.NormBound
-import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.MetricVariation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Solution.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Commutator.Basic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.FirstDerivativeNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.SolutionHeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Frame.Invariant
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.SolutionResidual
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.TowerEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeNorm
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.ConjugatingFlow.Properties
-import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorProductNorm
-import DifferentialGeometry.Geometry.TensorField.Functoriality.Pullback
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CurvatureTimeBounds
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteCurvatureBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CovariantTimeRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CurvatureTimeBounds
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section
@@ -27,9 +14,9 @@ open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor.Coordi
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff BigOperators ENNReal
 namespace DifferentialGeometry.RicciFlow
-private abbrev E3 := EuclideanSpace ℝ (Fin 3)
+abbrev StandardTimeJets.E3 := EuclideanSpace ℝ (Fin 3)
 
-theorem PartialStandardSolution.curvature_time_jet_regular (S : PartialStandardSolution) (a b : ℕ) (x : E3) :
+theorem PartialStandardSolution.curvature_time_jet_regular (S : PartialStandardSolution) (a b : ℕ) (x : StandardTimeJets.E3) :
     let U := iteratedCovariantTimeDerivWithin S.metric
       (fun t => nablaKRm04Field S.toSolutionOn t a x) S.domain b
     ContDiffOn ℝ ∞ U S.domain ∧
@@ -37,7 +24,7 @@ theorem PartialStandardSolution.curvature_time_jet_regular (S : PartialStandardS
   classical
   let T := fun t => nablaKRm04Field S.toSolutionOn t a x
   let basis := coordinateFrameAtToBasis (I := 𝓡 3) x
-  let B := fun t (i j : CoordinateIdx (𝕜 := ℝ) E3) =>
+  let B := fun t (i j : CoordinateIdx (𝕜 := ℝ) StandardTimeJets.E3) =>
     inverseMetricFlatModelInChartComponent (S.metric t) x i j (extChartAt (𝓡 3) x x)
   have hJ := uniqueDiffOn_lifetimeInterval S.lifetime S.lifetime_pos
   have hg := contMDiffOn_chartGramMatrix_of_contMDiffOn_cartesianMetric S.metric S.domain S.smooth
@@ -61,12 +48,12 @@ theorem PartialStandardSolution.curvature_time_jet_regular (S : PartialStandardS
     exact hs.contDiffOn
   have hB (t : ℝ) (_ : t ∈ S.domain) : MetricInverseInBasis (S.metric t) x basis (B t) :=
     gInvBasisAt (S.metric t) x (coordinateFrameAt_mem (I := 𝓡 3) x)
-  have hBs (i j : CoordinateIdx (𝕜 := ℝ) E3) : ContDiffOn ℝ ∞ (fun t => B t i j) S.domain := by
+  have hBs (i j : CoordinateIdx (𝕜 := ℝ) StandardTimeJets.E3) : ContDiffOn ℝ ∞ (fun t => B t i j) S.domain := by
     have hh := inverseComponents_contMDiffOn S.metric S.domain hg x i j
     have hs := hh.comp (contMDiffOn_id.prodMk (contMDiffOn_const (c := x)))
       (fun r hr => ⟨hr, self_mem_chartLeviCivitaGoodSet (I := 𝓡 3) x⟩)
     exact hs.contDiffOn
-  have hR (i j : CoordinateIdx (𝕜 := ℝ) E3) :
+  have hR (i j : CoordinateIdx (𝕜 := ℝ) StandardTimeJets.E3) :
       ContDiffOn ℝ ∞ (fun t => ricciTensor (S.metric t) x (basis i) (basis j)) S.domain := by
     have hh := S.ricci_contDiffOn.comp (contDiffOn_id.prodMk (contDiffOn_const (c := x)))
       (fun r hr => ⟨hr, mem_univ x⟩)
@@ -77,7 +64,7 @@ theorem PartialStandardSolution.curvature_time_jet_regular (S : PartialStandardS
 private theorem uniform_positive_first_time_bound (θ : ℝ) (hθ : 0 ≤ θ)
     (hlt : ENNReal.ofReal θ < uniformStandardLifetime) (N : ℕ) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ S : StandardSolution, ∀ k : ℕ, k + 2 ≤ N →
-      ∀ t ∈ Ioc 0 θ, ∀ x : E3,
+      ∀ t ∈ Ioc 0 θ, ∀ x : StandardTimeJets.E3,
         Real.sqrt (normSq0S (S.val.metric t) x (4 + k)
           (covariantTimeDerivWithin S.val.metric
             (fun r => nablaKRm04Field S.val.toSolutionOn r k x) S.val.domain t)) ≤ B := by
@@ -103,7 +90,7 @@ private theorem uniform_positive_first_time_bound (θ : ℝ) (hθ : 0 ≤ θ)
 theorem uniformStandardLifetime_first_time_curvature_bounds_closed (θ : ℝ) (hθ : 0 ≤ θ)
     (hlt : ENNReal.ofReal θ < uniformStandardLifetime) (N : ℕ) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ S : StandardSolution, ∀ k : ℕ, k + 2 ≤ N →
-      ∀ t ∈ Icc 0 θ, ∀ x : E3,
+      ∀ t ∈ Icc 0 θ, ∀ x : StandardTimeJets.E3,
         Real.sqrt (normSq0S (S.val.metric t) x (4 + k)
           (covariantTimeDerivWithin S.val.metric
             (fun r => nablaKRm04Field S.val.toSolutionOn r k x) S.val.domain t)) ≤ B := by

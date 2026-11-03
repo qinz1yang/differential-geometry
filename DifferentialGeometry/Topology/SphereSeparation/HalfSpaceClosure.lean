@@ -1,7 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-import DifferentialGeometry.Topology.SphereSeparation.LocalNormalForm
-import DifferentialGeometry.Topology.SphereSeparation.SmoothClosure
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
+public import DifferentialGeometry.Topology.SphereSeparation.LocalNormalForm
+public import DifferentialGeometry.Topology.SphereSeparation.SmoothClosure
+public import Mathlib.Tactic.Inclusion.Core.Elab
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -889,7 +894,7 @@ theorem halfSpaceTarget_nonempty
   exact ⟨⟨⟨c.coordinate (e x), hnonneg⟩,
     c.coordinate_mem_target c.base.image_mem_neighborhood⟩⟩
 
-private noncomputable def closureBasePoint
+noncomputable def closureBasePoint
     (c : EmbeddedSphereSideNormalChart e B x) : closure B := by
   have hxcl : e x ∈ closure B := by
     apply (c.mem_closure_iff_coordinate_nonneg
@@ -900,14 +905,14 @@ private noncomputable def closureBasePoint
     cases c.orientation <;> simp [NormalOrientation.orient]
   exact ⟨e x, hxcl⟩
 
-private noncomputable def closureCoordinateInv
+noncomputable def closureCoordinateInv
     (c : EmbeddedSphereSideNormalChart e B x)
     (z : EuclideanHalfSpace 3) : closure B := by
   classical
   exact if h : c.coordinateInv z.1 ∈ closure B then
     ⟨c.coordinateInv z.1, h⟩ else c.closureBasePoint
 
-private theorem continuousOn_closureCoordinateInv
+theorem continuousOn_closureCoordinateInv
     (c : EmbeddedSphereSideNormalChart e B x) :
     ContinuousOn c.closureCoordinateInv
       (Subtype.val ⁻¹' c.coordinateTarget) := by

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
-import DifferentialGeometry.Topology.Simplex.Face
+module
+
+public import DifferentialGeometry.Topology.Simplex.BoundaryRetraction
+public import DifferentialGeometry.Topology.Simplex.Face
+
+@[expose] public section
 
 namespace Convexity.StdSimplex
 

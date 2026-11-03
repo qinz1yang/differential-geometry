@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Geodesic.ScalarHighTail
-import DifferentialGeometry.Geometry.Geodesic.Ray
+module
+
+public import DifferentialGeometry.Geometry.Geodesic.ScalarHighTail
+public import DifferentialGeometry.Geometry.Geodesic.Ray
+
+@[expose] public section
 
 set_option autoImplicit false
 

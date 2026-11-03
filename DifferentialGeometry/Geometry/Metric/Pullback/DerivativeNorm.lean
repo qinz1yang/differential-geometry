@@ -1,9 +1,14 @@
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetRestriction
-import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.SmoothCompatibility
-import DifferentialGeometry.Geometry.Metric.Pullback.Local
-import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
-import DifferentialGeometry.Geometry.Metric.Quotient
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.EuclideanComponents
+module
+
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetRestriction
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.SmoothCompatibility
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricContinuity
+public import DifferentialGeometry.Geometry.Metric.Quotient
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.EuclideanComponents
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+local instance instCompleteSpaceDerivativeNorm : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 def rawPullbackError (g : SmoothRiemannianMetric J N) (G : SmoothRiemannianMetric I M)
     (Fm : M → N) (y : M) : Tensor0SSpace 2 I y :=

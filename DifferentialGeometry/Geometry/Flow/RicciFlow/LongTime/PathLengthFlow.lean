@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.ArcLengthContinuity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothFirstExit
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Comparison.PathLength
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.ArcLengthContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothFirstExit
+public import DifferentialGeometry.Geometry.Comparison.PathLength
+
+@[expose] public section
 
 set_option autoImplicit false
 

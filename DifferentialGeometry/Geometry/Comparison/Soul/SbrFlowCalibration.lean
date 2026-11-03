@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Soul.SbrFlowUniqueness
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Soul.SbrFlowUniqueness
+
+@[expose] public section
 
 set_option autoImplicit false
 

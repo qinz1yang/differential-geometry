@@ -1,7 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularity
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CollisionNodalModel
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.SheetCoincidenceDisk
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Collision.Nodal
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.HarmonicMap.AnalyticRegularity
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.SheetCoincidenceDisk
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Collision.Nodal
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.Function
-import Mathlib.Topology.Algebra.Module.Basic
-import Mathlib.Topology.Order.OrderClosed
+module
+
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Topology.Algebra.Module.Basic
+public import Mathlib.Topology.Order.OrderClosed
+
+@[expose] public section
 
 set_option autoImplicit false
 open Set

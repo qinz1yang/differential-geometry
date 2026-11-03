@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.FDeriv.WithLp
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-import DifferentialGeometry.Analysis.Calculus.Variation.Quadratic
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.WithLp
+public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+public import DifferentialGeometry.Analysis.Calculus.Variation.Quadratic
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition
+
+@[expose] public section
 
 noncomputable section
 

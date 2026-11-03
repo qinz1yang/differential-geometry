@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Quotient
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCover
+module
+
+public import DifferentialGeometry.Geometry.Metric.Quotient
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCover
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -21,7 +25,7 @@ variable {G : Type*} [Group G] [MulAction G M]
   [ProperlyDiscontinuousSMul G M] [ContinuousConstSMul G M]
   [IsCancelSMul G M] [ContMDiffConstSMul I ∞ G M]
 
-private noncomputable def solitonModelQuotientPotentialFn
+noncomputable def solitonModelQuotientPotentialFn
     (Fpot : C^∞⟮I, M; Real⟯)
     (hpotential : ∀ gamma : G, ∀ x : M, Fpot (gamma • x) = Fpot x) :
     MulAction.orbitRel.Quotient G M → Real :=

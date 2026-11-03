@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
+module
+
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Tactic.FinCases
-import DifferentialGeometry.Geometry.Comparison.FourPoint
-import DifferentialGeometry.Geometry.Metric.Approximation.DimensionLimit
-import DifferentialGeometry.Geometry.Metric.Approximation.FiniteConfiguration
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Tactic.FinCases
+public import DifferentialGeometry.Geometry.Comparison.FourPoint
+public import DifferentialGeometry.Geometry.Metric.Approximation.DimensionLimit
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteConfiguration
+
+@[expose] public section
 
 open Filter Set
 open scoped Topology

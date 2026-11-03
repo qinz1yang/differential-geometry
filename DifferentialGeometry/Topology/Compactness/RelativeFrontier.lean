@@ -1,6 +1,10 @@
-import Mathlib.Topology.Compactness.Compact
-import Mathlib.Topology.Closure
-import Mathlib.Data.Set.Subset
+module
+
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.Closure
+public import Mathlib.Data.Set.Subset
+
+@[expose] public section
 
 set_option autoImplicit false
 

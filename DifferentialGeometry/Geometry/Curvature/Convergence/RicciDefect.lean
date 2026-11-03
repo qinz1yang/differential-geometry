@@ -1,6 +1,10 @@
-import Mathlib.Topology.Algebra.Order.Group
-import Mathlib.Topology.Order.OrderClosed
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+module
+
+public import Mathlib.Topology.Algebra.Order.Group
+public import Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
+
+@[expose] public section
 
 set_option autoImplicit false
 

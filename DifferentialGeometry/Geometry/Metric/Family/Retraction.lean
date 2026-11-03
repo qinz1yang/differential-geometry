@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Metric.Family.Product
-import DifferentialGeometry.Geometry.Metric.Family.Pullback
-import DifferentialGeometry.Geometry.Metric.Family.Stationary
-import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
-import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Retraction
+module
+
+public import DifferentialGeometry.Geometry.Metric.Family.Product
+public import DifferentialGeometry.Geometry.Metric.Family.Pullback
+public import DifferentialGeometry.Geometry.Metric.Family.Stationary
+public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
+public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Retraction
+
+@[expose] public section
 
 noncomputable section
 

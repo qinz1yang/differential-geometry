@@ -1,5 +1,9 @@
-import Mathlib.Geometry.Manifold.IntegralCurve.Basic
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import Mathlib.Geometry.Manifold.IntegralCurve.Basic
+public import Mathlib.Analysis.Calculus.MeanValue
+
+@[expose] public section
 
 noncomputable section
 open Set Filter Function Topology Manifold

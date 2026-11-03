@@ -1,9 +1,13 @@
-import Batteries.Tactic.Alias
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import Mathlib.Geometry.Manifold.Diffeomorph
-import DifferentialGeometry.Geometry.Comparison.Soul.CheegerGromoll
-import DifferentialGeometry.Geometry.Comparison.Soul.Point
-import DifferentialGeometry.Geometry.Submanifold.NormalBundle.Point
+module
+
+public import Batteries.Tactic.Alias
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Geometry.Manifold.Diffeomorph
+public import DifferentialGeometry.Geometry.Comparison.Soul.CheegerGromoll
+public import DifferentialGeometry.Geometry.Comparison.Soul.Point
+public import DifferentialGeometry.Geometry.Submanifold.NormalBundle.Point
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelCircle
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelTable
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelBinding
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelCircle
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedModelTable
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
+
+@[expose] public section
 
 set_option autoImplicit false
 

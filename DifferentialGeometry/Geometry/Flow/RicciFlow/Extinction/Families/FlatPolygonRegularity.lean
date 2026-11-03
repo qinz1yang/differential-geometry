@@ -1,7 +1,11 @@
-import DifferentialGeometry.Analysis.Calculus.PartialDerivative.IteratedDeriv
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Preparation
-import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothness
-import DifferentialGeometry.Geometry.Manifold.Embedding.Smoothness
+module
+
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.IteratedDeriv
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Preparation
+public import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothness
+public import DifferentialGeometry.Geometry.Manifold.Embedding.Smoothness
+
+@[expose] public section
 
 section
 

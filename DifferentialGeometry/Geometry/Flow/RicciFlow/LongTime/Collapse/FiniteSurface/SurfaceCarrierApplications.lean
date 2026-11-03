@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierApplications
+module
+
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierApplications
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Hessian.Concavity
-import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
-import DifferentialGeometry.Geometry.Curvature.WarpedProduct.RealFiber
-import DifferentialGeometry.Geometry.Metric.WarpedProduct.Symmetry
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Hessian.Concavity
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.CurvatureOperatorConeMetric
+public import DifferentialGeometry.Geometry.Curvature.WarpedProduct.RealFiber
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct.Symmetry
+
+@[expose] public section
 
 set_option autoImplicit false
 

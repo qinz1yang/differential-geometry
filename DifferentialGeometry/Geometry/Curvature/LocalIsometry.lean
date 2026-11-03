@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Local
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Local
+
+@[expose] public section
 
 noncomputable section
 

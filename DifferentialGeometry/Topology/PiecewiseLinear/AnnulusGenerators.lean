@@ -1,6 +1,10 @@
-import Mathlib.Topology.Order.ProjIcc
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusOnPolyhedralCylinder
-import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
+module
+
+public import Mathlib.Topology.Order.ProjIcc
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusOnPolyhedralCylinder
+public import DifferentialGeometry.Topology.PiecewiseLinear.NonseparatingPolygonCarrier
+
+@[expose] public section
 
 open Set
 

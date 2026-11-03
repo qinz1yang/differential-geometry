@@ -1,7 +1,10 @@
-import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.Curvature
-import DifferentialGeometry.Geometry.Curvature.Line
-import DifferentialGeometry.Geometry.Curvature.Product
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
+public import DifferentialGeometry.Geometry.Curvature.Line
+public import DifferentialGeometry.Geometry.Curvature.Product
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

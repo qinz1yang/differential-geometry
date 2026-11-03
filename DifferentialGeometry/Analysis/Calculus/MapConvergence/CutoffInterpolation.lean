@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import DifferentialGeometry.Analysis.Calculus.MapConvergence.TwoParameter
+module
+
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.TwoParameter
+
+@[expose] public section
 
 set_option autoImplicit false
 

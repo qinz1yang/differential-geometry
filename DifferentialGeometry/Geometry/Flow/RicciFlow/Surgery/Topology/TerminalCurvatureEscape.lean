@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarBall
-import DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
-import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Analysis.Real.EscapeRadius
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarBall
+public import DifferentialGeometry.Geometry.Metric.Distance.SublevelMinimizer
+public import DifferentialGeometry.Analysis.Real.EscapeRadius
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Convex.Contractible
-import DifferentialGeometry.Topology.Homology.SecondHomologyVanishingClosedThreeManifold
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import DifferentialGeometry.Topology.Homology.SecondHomologyVanishingClosedThreeManifold
+
+@[expose] public section
 
 noncomputable section
 

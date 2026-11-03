@@ -1,5 +1,8 @@
-import Mathlib.Analysis.Distribution.Distribution
-import Mathlib
+module
+
+public import Mathlib.Analysis.Distribution.Distribution
+
+@[expose] public section
 
 noncomputable section
 

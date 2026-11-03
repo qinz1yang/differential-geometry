@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCompactness
-import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.CoerciveMassUniqueness
-import DifferentialGeometry.Analysis.Integration.Lp.PointwiseLowerBound
+module
+
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCompactness
+public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.CoerciveMassUniqueness
+public import DifferentialGeometry.Analysis.Integration.Lp.PointwiseLowerBound
+
+@[expose] public section
 
 noncomputable section
 

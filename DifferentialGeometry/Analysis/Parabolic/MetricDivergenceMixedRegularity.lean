@@ -1,6 +1,10 @@
-import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceHigherRegularity
-import DifferentialGeometry.Analysis.Parabolic.SecondOrderWeakRegularity
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.MixedWeakPartial
+module
+
+public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceHigherRegularity
+public import DifferentialGeometry.Analysis.Parabolic.SecondOrderWeakRegularity
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.MixedWeakPartial
+
+@[expose] public section
 
 noncomputable section
 

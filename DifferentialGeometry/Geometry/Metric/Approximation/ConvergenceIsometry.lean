@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottConvergence
-import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
+module
+
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottConvergence
+public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
+
+@[expose] public section
 
 set_option autoImplicit false
 

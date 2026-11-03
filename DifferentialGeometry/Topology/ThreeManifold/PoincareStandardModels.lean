@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
+
+@[expose] public section
 
 noncomputable section
 

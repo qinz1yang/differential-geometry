@@ -1,15 +1,15 @@
-import DifferentialGeometry.Geometry.Metric.CurveVariation
-import DifferentialGeometry.Geometry.Metric.LoopDistance
-import DifferentialGeometry.Topology.LoopSpace.Lipschitz
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Unit
-import DifferentialGeometry.Geometry.Metric.ScalarCurveComparison
-import DifferentialGeometry.Topology.LoopSpace.Loops
-import Mathlib.Analysis.Calculus.FDeriv.Measurable
-import Mathlib.Analysis.Calculus.Rademacher
-import DifferentialGeometry.Analysis.Calculus.Manifold.ChartReflection
-import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
-import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Compact
+module
+
+public import DifferentialGeometry.Geometry.Metric.CurveVariation
+public import DifferentialGeometry.Geometry.Metric.LoopDistance
+public import DifferentialGeometry.Geometry.Metric.CurveVariation.Comparison
+public import DifferentialGeometry.Topology.LoopSpace.Loops
+public import Mathlib.Analysis.Calculus.FDeriv.Measurable
+public import Mathlib.Analysis.Calculus.Rademacher
+public import DifferentialGeometry.Analysis.Calculus.Manifold.ChartReflection
+public import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
+
+@[expose] public section
 
 noncomputable section
 

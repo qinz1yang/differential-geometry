@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBinding
-import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFiniteCurvature
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBinding
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspFiniteCurvature
+
+@[expose] public section
 
 set_option autoImplicit false
 

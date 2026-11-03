@@ -1,7 +1,11 @@
-import Mathlib.Order.Filter.AtTopBot.Basic
-import Mathlib.Data.Rat.Encodable
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Tactic
+module
+
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Data.Rat.Encodable
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 set_option autoImplicit false
 

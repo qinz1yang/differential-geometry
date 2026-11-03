@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
+module
+
+public import DifferentialGeometry.Topology.FundamentalGroup.MarkedFundamentalGroup
+
+@[expose] public section
 
 set_option autoImplicit false
 

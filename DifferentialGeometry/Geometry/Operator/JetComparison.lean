@@ -1,8 +1,10 @@
-import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
-import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
-import DifferentialGeometry.Geometry.Operator.MetricComparison
-import DifferentialGeometry.Analysis.InnerProductSpace.DualNormComparison
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
+public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
+public import DifferentialGeometry.Geometry.Operator.MetricComparison
+
+@[expose] public section
 
 noncomputable section
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness

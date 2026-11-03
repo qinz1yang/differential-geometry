@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
-import DifferentialGeometry.Geometry.Fibration.StageClouds
-import DifferentialGeometry.Geometry.Metric.LargeCloudStageMean
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
+public import DifferentialGeometry.Geometry.Fibration.StageClouds
+public import DifferentialGeometry.Geometry.Metric.LargeCloudStageMean
+
+@[expose] public section
 
 set_option autoImplicit false
 

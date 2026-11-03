@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CommonCircleDerivedNeighborhood
-import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodPolygon
-import DifferentialGeometry.Topology.PiecewiseLinear.DisplacedArcConnected
-import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CommonCircleDerivedNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodPolygon
+public import DifferentialGeometry.Topology.PiecewiseLinear.DisplacedArcConnected
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+
+@[expose] public section
 
 open Set Topology
 

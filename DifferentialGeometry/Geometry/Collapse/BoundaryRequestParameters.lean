@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollarCompletionIndex
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCollarScaleTolerances
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCollarScaleTolerances
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseEstimates
+
+@[expose] public section
 
 set_option autoImplicit false
 

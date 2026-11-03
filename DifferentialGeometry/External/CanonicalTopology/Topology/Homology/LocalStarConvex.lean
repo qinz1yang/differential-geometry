@@ -1,7 +1,11 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homotopy.StarConvexComplement
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeComparison
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainHomotopy
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homotopy.StarConvexComplement
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeComparison
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.CochainHomotopy
+
+@[expose] public section
 
 noncomputable section
 
@@ -21,7 +25,7 @@ private theorem integralSingularChainMap_quasiIso_of_homotopyEquiv
   rw [quasiIsoAt_iff_isIso_homologyMap, ConcreteCategory.isIso_iff_bijective]
   exact (integralSingularHomologyHomotopyEquiv n e).bijective
 
-private theorem integralBoundedStarConvexToLocalChainMap_quasiIso {K : Set E} {c : E}
+theorem integralBoundedStarConvexToLocalChainMap_quasiIso {K : Set E} {c : E}
     (hc : c ∈ K) (hs : StarConvex ℝ c K) (hK : Bornology.IsBounded K) :
     QuasiIso (integralRelativeChainMap (ContinuousMap.id E)
       (compl_subset_compl.mpr (singleton_subset_iff.mpr hc))) := by

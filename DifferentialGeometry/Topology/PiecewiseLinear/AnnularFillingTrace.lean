@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCirclePair
-import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCirclePair
+public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
+
+@[expose] public section
 
 open Set
 

@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
-import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCircleDichotomy
-import DifferentialGeometry.Topology.PiecewiseLinear.InnermostDisk
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellPullback
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCircleDichotomy
+public import DifferentialGeometry.Topology.PiecewiseLinear.InnermostDisk
+
+@[expose] public section
 
 open Set Topology
 

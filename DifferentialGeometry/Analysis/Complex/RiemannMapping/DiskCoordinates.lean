@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Topology.OpenPartialHomeomorph.Composition
-import DifferentialGeometry.Analysis.Calculus.Inverse.Univalent
-import DifferentialGeometry.Analysis.Complex.RiemannMapping.Onto
+module
+
+public import Mathlib.Analysis.Convex.Contractible
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Topology.OpenPartialHomeomorph.Composition
+public import DifferentialGeometry.Analysis.Calculus.Inverse.Univalent
+public import DifferentialGeometry.Analysis.Complex.RiemannMapping.Onto
+
+@[expose] public section
 
 section
 

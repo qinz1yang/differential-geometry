@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialReturnAnnulus
-import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SpatialReturnAnnulus
+public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

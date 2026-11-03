@@ -3,9 +3,13 @@ Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yuan Liao
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.CirclePrismComparison
-import DifferentialGeometry.Topology.PiecewiseLinear.CircleReflection
-import DifferentialGeometry.Topology.PiecewiseLinear.MobiusSquareMap
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.CirclePrismComparison
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleReflection
+public import DifferentialGeometry.Topology.PiecewiseLinear.MobiusSquareMap
+
+@[expose] public section
 
 open Set
 

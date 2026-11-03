@@ -1,6 +1,10 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcResidual
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceRows
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HandleEndOwner
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcResidual
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceRows
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HandleEndOwner
+
+@[expose] public section
 
 set_option autoImplicit false
 

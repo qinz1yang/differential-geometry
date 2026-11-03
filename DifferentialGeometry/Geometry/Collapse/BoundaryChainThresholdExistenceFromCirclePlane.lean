@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCirclePlaneModelExistence
-import DifferentialGeometry.Geometry.Collapse.BoundaryEdgePlaneModelExistence
-import DifferentialGeometry.Geometry.Collapse.BoundarySlimPlaneModelExistence
-import DifferentialGeometry.Geometry.Collapse.BoundaryChainConditions
+module
+
+public import DifferentialGeometry.Geometry.Collapse.BoundaryEdgePlaneModelExistence
+public import DifferentialGeometry.Geometry.Collapse.BoundarySlimPlaneModelExistence
+public import DifferentialGeometry.Geometry.Collapse.BoundaryChainConditions
+
+@[expose] public section
 
 set_option autoImplicit false
 

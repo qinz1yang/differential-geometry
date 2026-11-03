@@ -3,10 +3,14 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Geometry.Measure.Area.ManifoldComposition
-import DifferentialGeometry.Geometry.Measure.Area.RadialCone
-import DifferentialGeometry.Geometry.Metric.CurveLength
-import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.ManifoldComposition
+public import DifferentialGeometry.Geometry.Measure.Area.RadialCone
+public import DifferentialGeometry.Geometry.Metric.CurveLength
+public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
+
+@[expose] public section
 
 noncomputable section
 

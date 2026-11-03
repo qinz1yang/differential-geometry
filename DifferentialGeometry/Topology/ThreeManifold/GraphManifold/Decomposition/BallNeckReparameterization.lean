@@ -1,8 +1,12 @@
-import DifferentialGeometry.Topology.Handle.BallTwoDiskExtensionApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallNeckGerm
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallNeckDeterminant
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CapChart
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialCompression
+module
+
+public import DifferentialGeometry.Topology.Handle.BallTwoDiskExtensionApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallNeckGerm
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallNeckDeterminant
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CapChart
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialCompression
+
+@[expose] public section
 
 set_option autoImplicit false
 

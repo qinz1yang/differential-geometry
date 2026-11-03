@@ -1,9 +1,14 @@
-import Mathlib.Analysis.Calculus.LocalExtr.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimizingSegment
-import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Interior
-import DifferentialGeometry.Geometry.Exponential.Inverse.Radius
-import DifferentialGeometry.Geometry.Operator.Laplacian.Minimum
-import DifferentialGeometry.Analysis.Calculus.FDeriv.Squeeze
+module
+
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimizingSegment
+public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Interior
+public import DifferentialGeometry.Geometry.Exponential.Inverse.Radius
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Squeeze
+public import DifferentialGeometry.Geometry.Operator.Laplacian.MaximumPrinciple
+import all DifferentialGeometry.Geometry.Exponential.Inverse.Radius
+
+@[expose] public section
 
 set_option autoImplicit false
 

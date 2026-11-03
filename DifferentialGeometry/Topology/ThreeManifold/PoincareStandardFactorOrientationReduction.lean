@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSumOrientation
-import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardFactorOrientation
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSumOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardFactorOrientation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

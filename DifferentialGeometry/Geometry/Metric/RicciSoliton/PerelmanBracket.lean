@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.RicciSoliton.TensorForm
+module
+
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.TensorForm
+
+@[expose] public section
 
 set_option autoImplicit false
 

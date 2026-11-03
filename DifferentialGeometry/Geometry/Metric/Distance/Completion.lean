@@ -1,12 +1,14 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.MetricSpace.Completion
-import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
-import DifferentialGeometry.Geometry.Metric.Distance.PathLength
-import DifferentialGeometry.Geometry.Metric.Segment
-import DifferentialGeometry.Topology.MetricSpace.GeodesicCompactness
-import DifferentialGeometry.Topology.MetricSpace.Completion
-import DifferentialGeometry.Topology.MetricSpace.VariationParametrization
-import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.MetricSpace.Completion
+public import DifferentialGeometry.Geometry.Metric.Distance.CompactMinimizer
+public import DifferentialGeometry.Geometry.Metric.Segment
+public import DifferentialGeometry.Topology.MetricSpace.Completion
+public import DifferentialGeometry.Topology.MetricSpace.VariationParametrization
+public import DifferentialGeometry.Geometry.Metric.Path.RiemannianHopfRinow
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.EulerLagrange
-import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Existence
+module
+
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.EulerLagrange
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Existence
+
+@[expose] public section
 
 noncomputable section
 

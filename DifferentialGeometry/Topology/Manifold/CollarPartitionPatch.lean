@@ -1,5 +1,9 @@
-import DifferentialGeometry.Topology.Manifold.OrderedStepPartition
-import DifferentialGeometry.Topology.Manifold.PartitionDerivative
+module
+
+public import DifferentialGeometry.Topology.Manifold.OrderedStepPartition
+public import DifferentialGeometry.Topology.Manifold.PartitionDerivative
+
+@[expose] public section
 
 noncomputable section
 open Set

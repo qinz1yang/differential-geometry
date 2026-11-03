@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellSideAlignment
+module
+
+public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCellSideAlignment
+
+@[expose] public section
 
 open Set Topology
 

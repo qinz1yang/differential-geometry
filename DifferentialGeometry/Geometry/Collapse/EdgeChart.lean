@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
-import DifferentialGeometry.Geometry.Fibration.BorderWitness
-import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeBCutoff
+public import DifferentialGeometry.Geometry.Fibration.BorderWitness
+public import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
+
+@[expose] public section
 
 set_option autoImplicit false
 

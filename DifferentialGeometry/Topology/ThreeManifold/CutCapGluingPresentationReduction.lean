@@ -1,4 +1,8 @@
-import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountInvariance
+module
+
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapSummandCountInvariance
+
+@[expose] public section
 
 noncomputable section
 

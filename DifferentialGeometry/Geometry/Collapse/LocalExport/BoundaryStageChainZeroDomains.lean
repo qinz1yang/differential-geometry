@@ -1,6 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainWithBounds
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMarkerRow
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainPlacement
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainWithBounds
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMarkerRow
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainPlacement
+
+@[expose] public section
 
 set_option autoImplicit false
 

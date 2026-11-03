@@ -1,46 +1,24 @@
-import Mathlib.Topology.Compactness.LocallyFinite
-import DifferentialGeometry.Geometry.Comparison.Toponogov.CompletionRadialNets
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngleKernel
-import DifferentialGeometry.Geometry.Comparison.Toponogov.PuncturedConeApproximation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckEndCurvatureDistance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckEndDirections
-import DifferentialGeometry.Geometry.Neck.SpatialNeckLocallyFinite
-import DifferentialGeometry.Geometry.Neck.SpatialNeckRestriction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckSequence
-import DifferentialGeometry.Geometry.Metric.CurveVariation.Restriction
-import DifferentialGeometry.Geometry.Neck.ScalarSeparation
-import DifferentialGeometry.Geometry.Neck.SpatialTolerance
-import DifferentialGeometry.Topology.Compactness.Cocompact
-import DifferentialGeometry.Topology.Homeomorph.CylinderChain
-import DifferentialGeometry.Topology.Homeomorph.Interior
-import DifferentialGeometry.Topology.LocallyFinite.Frontier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import DifferentialGeometry.Geometry.Comparison.Toponogov.AngleKernel
-import DifferentialGeometry.Geometry.Comparison.Toponogov.Completion
-import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngle
-import DifferentialGeometry.Geometry.Curvature.Metric.Defs
-import DifferentialGeometry.Geometry.Curvature.Naturality.OpenRestriction
-import DifferentialGeometry.Geometry.Curvature.Nonnegative
-import DifferentialGeometry.Geometry.Curvature.RicciRestriction
-import DifferentialGeometry.Geometry.Metric.Basic
-import DifferentialGeometry.Geometry.Metric.Completeness
-import DifferentialGeometry.Geometry.Metric.Distance.Ball
-import DifferentialGeometry.Geometry.Metric.Distance.Basic
-import DifferentialGeometry.Geometry.Metric.Distance.Topology
-import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
-import DifferentialGeometry.Geometry.Metric.Segment
-import DifferentialGeometry.Geometry.Neck.Spatial
-import DifferentialGeometry.Topology.Compactness.ConvergentFamily
-import DifferentialGeometry.Topology.Connected.Frontier
-import DifferentialGeometry.Topology.DenseEmbedding
-import DifferentialGeometry.Topology.Homotopy.LoopModel
-import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Opens
-import DifferentialGeometry.Topology.Manifold.ProductChartCollar
-import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar
-import DifferentialGeometry.Topology.MetricSpace.GeodesicSeparator
-import DifferentialGeometry.Topology.MetricSpace.TotallyBounded
-import DifferentialGeometry.Topology.MetricSpace.InteriorAlongIsometry
+module
+
+public import Mathlib.Topology.Compactness.LocallyFinite
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompletionRadialNets
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngleKernel
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.PuncturedConeApproximation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckEndCurvatureDistance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckEndDirections
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckLocallyFinite
+public import DifferentialGeometry.Geometry.Neck.SpatialNeckRestriction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialNeckSequence
+public import DifferentialGeometry.Geometry.Metric.CurveVariation.Restriction
+public import DifferentialGeometry.Geometry.Neck.ScalarSeparation
+public import DifferentialGeometry.Geometry.Neck.SpatialTolerance
+public import DifferentialGeometry.Topology.Compactness.Cocompact
+public import DifferentialGeometry.Topology.Homeomorph.CylinderChain
+public import DifferentialGeometry.Topology.Homeomorph.Interior
+public import DifferentialGeometry.Topology.LocallyFinite.Frontier
+public import DifferentialGeometry.Topology.MetricSpace.InteriorAlongIsometry
+
+@[expose] public section
 
 noncomputable section
 

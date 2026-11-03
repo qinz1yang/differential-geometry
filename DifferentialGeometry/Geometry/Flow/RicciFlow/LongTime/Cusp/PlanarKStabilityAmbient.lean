@@ -1,6 +1,9 @@
-import DifferentialGeometry.Geometry.Curvature.ConformalScalarPlane
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConformalCoefficient
-import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm
+module
+
+public import DifferentialGeometry.Geometry.Curvature.ConformalScalarPlane
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConformalCoefficient
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

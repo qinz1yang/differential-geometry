@@ -1,10 +1,14 @@
-import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
-import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
-import Mathlib.MeasureTheory.Function.LpSpace.Basic
-import Mathlib.MeasureTheory.Measure.OpenPos
-import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-import Mathlib.Topology.Bornology.BoundedOperation
-import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
+module
+
+public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
+public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
+public import Mathlib.MeasureTheory.Function.LpSpace.Basic
+public import Mathlib.MeasureTheory.Measure.OpenPos
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+public import Mathlib.Topology.Bornology.BoundedOperation
+public import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
+
+@[expose] public section
 
 noncomputable section
 

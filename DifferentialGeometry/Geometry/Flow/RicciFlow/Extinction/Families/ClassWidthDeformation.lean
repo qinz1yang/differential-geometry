@@ -1,8 +1,9 @@
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.Deformation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.EssentialClass
-import DifferentialGeometry.Geometry.Metric.SolutionBasic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ClassWidth
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Families.ClassWidth
+
+@[expose] public section
 
 noncomputable section
 

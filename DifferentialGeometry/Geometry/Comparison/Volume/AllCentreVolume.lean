@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromov
-import DifferentialGeometry.Geometry.Comparison.Volume.LocalRicci
-import DifferentialGeometry.Geometry.Comparison.Volume.Model
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
-import DifferentialGeometry.Geometry.Metric.TensorInner.Tangent.NormDiamond
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromov
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,11 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.FiniteJointFrames
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.FiniteTraceEnergy
-import DifferentialGeometry.Geometry.Metric.Defs
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Variation.Field.FiniteJointFrames
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.FiniteTraceEnergy
+public import DifferentialGeometry.Geometry.Exponential.Smoothness.AwayFromZero.ChartFlow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Algebra
+
+@[expose] public section
 
 set_option autoImplicit false
 

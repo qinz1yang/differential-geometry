@@ -1,4 +1,9 @@
-import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
+module
+
+public import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
+import all DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

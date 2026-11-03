@@ -1,9 +1,8 @@
-import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
-import DifferentialGeometry.Geometry.Measure.Area.Convergence
-import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-import DifferentialGeometry.Geometry.Measure.Area.SmoothDensity
-import DifferentialGeometry.Geometry.MinimalSurface.Approximation
+module
+
+public import DifferentialGeometry.Geometry.MinimalSurface.Approximation
+
+@[expose] public section
 
 noncomputable section
 

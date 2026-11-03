@@ -1,9 +1,11 @@
-import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
-import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Form
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Sectional
-import DifferentialGeometry.Geometry.Curvature.Algebraic.Tensor
-import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+module
+
+public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.Sectional
+public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -24,7 +26,7 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
+local instance RicciScalar.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 
 private def metricPairing0312 : Equiv.Perm (Fin 4) where
   toFun i := ![0, 3, 1, 2] i

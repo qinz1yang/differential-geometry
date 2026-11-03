@@ -1,10 +1,13 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeModelCore
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.TorusFlatness
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
-import DifferentialGeometry.Geometry.Comparison.Distortion
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeModelCore
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.TorusFlatness
+public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
+
+@[expose] public section
 
 set_option autoImplicit false
 

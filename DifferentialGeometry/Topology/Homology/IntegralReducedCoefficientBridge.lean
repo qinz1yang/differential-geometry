@@ -1,7 +1,11 @@
-import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
-import DifferentialGeometry.Topology.Homology.Reduced.Comparison
-import DifferentialGeometry.Topology.Homology.SphereGeneratorCriterion
-import DifferentialGeometry.Topology.LocalDegree.SphereGenerator
+module
+
+public import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
+public import DifferentialGeometry.Topology.Homology.Reduced.Comparison
+public import DifferentialGeometry.Topology.Homology.SphereGeneratorCriterion
+public import DifferentialGeometry.Topology.LocalDegree.SphereGenerator
+
+@[expose] public section
 
 noncomputable section
 
@@ -128,7 +132,7 @@ theorem exists_linearMap_eq_one_iff_exists_reducedLinearMap (n : ℕ) (X : Type)
     refine ⟨ψ.comp (integralReducedSingularHomologyEquiv n X).toLinearMap, ?_⟩
     rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hψ]
 
-private noncomputable def moduleCatIsoAddEquiv {A B : ModuleCat ℤ} (e : A ≅ B) : A ≃+ B where
+noncomputable def moduleCatIsoAddEquiv {A B : ModuleCat ℤ} (e : A ≅ B) : A ≃+ B where
   toFun := fun x => e.hom x
   invFun := fun y => e.inv y
   left_inv := fun x => by

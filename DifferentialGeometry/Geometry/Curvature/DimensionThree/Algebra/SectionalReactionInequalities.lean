@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Matrix.Normed
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
+module
+
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import DifferentialGeometry.Analysis.InnerProductSpace.MatrixEuclidean
+
+@[expose] public section
 
 set_option autoImplicit false
 

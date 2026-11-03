@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Comparison.ConvexStratum
+module
+
+public import DifferentialGeometry.Geometry.Comparison.ConvexStratum
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

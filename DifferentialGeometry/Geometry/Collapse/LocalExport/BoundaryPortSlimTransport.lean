@@ -1,8 +1,12 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySlots
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimGraphApprox
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRowsSupply
-import DifferentialGeometry.Analysis.Normed.FiniteBlock
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySlots
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimGraphApprox
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRowsSupply
+public import DifferentialGeometry.Analysis.Normed.FiniteBlock
+
+@[expose] public section
 
 set_option autoImplicit false
 

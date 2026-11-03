@@ -2,9 +2,13 @@
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Hongzhou Lin
 -/
-import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
-import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Stabilizer
-import DifferentialGeometry.Topology.Algebra.Group.VirtualCyclic
+module
+
+public import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Stabilizer
+public import DifferentialGeometry.Topology.Algebra.Group.VirtualCyclic
+
+@[expose] public section
 
 noncomputable section
 

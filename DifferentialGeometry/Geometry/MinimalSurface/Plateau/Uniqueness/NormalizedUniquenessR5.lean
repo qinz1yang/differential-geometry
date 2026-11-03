@@ -1,7 +1,10 @@
-import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
-import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
-import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Rigidity
+module
+
+public import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
+public import DifferentialGeometry.Analysis.Calculus.DiskTraceApproximation
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Rigidity
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

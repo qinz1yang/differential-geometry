@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
-import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.TorusCollar
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedOriginalMap
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.TorusCollar
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Basic
-import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
+module
+
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.Basic
+public import DifferentialGeometry.Geometry.Geodesic.Equation.Koszul
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -29,19 +33,19 @@ variable [NeZero (Module.finrank Real E)] [CompleteSpace E]
 variable {I : ModelWithCorners Real E H}
 variable [I.Boundaryless]
 
-private local instance : NormedAddCommGroup (E →L[Real] Real) :=
+local instance Bounds.instNormedAddCommGroupContinuousLinearMapRealId_differentialGeometry : NormedAddCommGroup (E →L[Real] Real) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance : NormedSpace Real (E →L[Real] Real) :=
+local instance Bounds.instNormedSpaceRealContinuousLinearMapId_differentialGeometry : NormedSpace Real (E →L[Real] Real) :=
   ContinuousLinearMap.toNormedSpace
 
-private local instance : NormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
+local instance Bounds.instNormedAddCommGroupContinuousLinearMapRealId_differentialGeometry_1 : NormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-private local instance : NormedSpace Real (E →L[Real] E →L[Real] Real) :=
+local instance Bounds.instNormedSpaceRealContinuousLinearMapId_differentialGeometry_1 : NormedSpace Real (E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.toNormedSpace
 
-private local instance : NormedAddCommGroup (E →L[Real] E →L[Real] E →L[Real] Real) :=
+local instance Bounds.instNormedAddCommGroupContinuousLinearMapRealId_differentialGeometry_2 : NormedAddCommGroup (E →L[Real] E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
 private local instance : NormedSpace Real (E →L[Real] E →L[Real] E →L[Real] Real) :=

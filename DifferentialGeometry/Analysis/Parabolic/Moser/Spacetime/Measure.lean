@@ -1,9 +1,12 @@
-import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-import Mathlib.MeasureTheory.Integral.Prod
-import DifferentialGeometry.Analysis.Integration.Holder.Weighted
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.CompactIntegral
-import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Oscillation
-import DifferentialGeometry.Analysis.Integration.Integral.LpSupBound
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+public import Mathlib.MeasureTheory.Integral.Prod
+public import DifferentialGeometry.Analysis.Integration.Holder.Weighted
+public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Oscillation
+public import DifferentialGeometry.Analysis.Integration.Integral.LpSupBound
+
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -23,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 variable [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
 
-private local instance : MeasurableSpace M := borel M
+local instance instMeasurableSpaceMeasure : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 def cutoffWeightedMeasure {g : SmoothRiemannianMetric I M}

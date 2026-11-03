@@ -1,6 +1,10 @@
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.Separation.Connected
-import Mathlib.Data.Set.Prod
+module
+
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Separation.Connected
+public import Mathlib.Data.Set.Prod
+
+@[expose] public section
 
 open Set Function
 

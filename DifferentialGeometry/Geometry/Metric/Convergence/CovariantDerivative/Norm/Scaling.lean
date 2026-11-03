@@ -1,4 +1,8 @@
-import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Scaling
+module
+
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Scaling
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

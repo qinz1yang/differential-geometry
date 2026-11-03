@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import DifferentialGeometry.Topology.Diffeomorph.GraphCap
-import DifferentialGeometry.Topology.Homeomorph.LevelIsotopy
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import DifferentialGeometry.Topology.Diffeomorph.GraphCap
+public import DifferentialGeometry.Topology.Homeomorph.LevelIsotopy
+
+@[expose] public section
 
 open Set Metric Filter
 open scoped ContDiff Manifold Topology

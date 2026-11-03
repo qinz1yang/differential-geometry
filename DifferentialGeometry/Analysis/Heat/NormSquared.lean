@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Calculus.DerivativeTest
-import Mathlib.Tactic.Ring
-import DifferentialGeometry.Analysis.TimeInterval
-import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
+module
+
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Tactic.Ring
+public import DifferentialGeometry.Analysis.TimeInterval
+public import DifferentialGeometry.Geometry.TensorField.Coordinates.Norm
+
+@[expose] public section
 
 set_option autoImplicit false
 

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Convex.Segment
-import DifferentialGeometry.Topology.Compactness.FiniteReplacement
-import DifferentialGeometry.Topology.Planar.PolygonVertexCharts
+module
+
+public import Mathlib.Analysis.Convex.Segment
+public import DifferentialGeometry.Topology.Compactness.FiniteReplacement
+public import DifferentialGeometry.Topology.Planar.PolygonVertexCharts
+
+@[expose] public section
 
 open Set
 

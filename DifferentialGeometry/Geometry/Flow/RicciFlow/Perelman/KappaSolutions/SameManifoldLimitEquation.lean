@@ -1,7 +1,9 @@
-import Mathlib.Analysis.Calculus.UniformLimitsDeriv
-import DifferentialGeometry.Geometry.Curvature.Line
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SameManifoldWindowCompactness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Stationary
+module
+
+public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SameManifoldWindowCompactness
+
+@[expose] public section
 
 set_option autoImplicit false
 

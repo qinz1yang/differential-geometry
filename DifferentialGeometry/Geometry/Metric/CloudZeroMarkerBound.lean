@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.NormedSpace.ScaleVanishing
-import DifferentialGeometry.Geometry.Metric.CloudStagePreservation
+module
+
+public import DifferentialGeometry.Analysis.NormedSpace.ScaleVanishing
+public import DifferentialGeometry.Geometry.Metric.CloudStagePreservation
+
+@[expose] public section
 
 set_option autoImplicit false
 noncomputable section

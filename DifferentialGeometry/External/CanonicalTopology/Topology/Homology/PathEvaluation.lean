@@ -1,4 +1,8 @@
-import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathChains
+module
+
+public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.PathChains
+
+@[expose] public section
 
 /-! # Evaluation of the same original path simplex -/
 

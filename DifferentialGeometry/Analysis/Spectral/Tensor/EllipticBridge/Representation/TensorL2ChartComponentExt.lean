@@ -1,4 +1,8 @@
-import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPull
+module
+
+public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPull
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

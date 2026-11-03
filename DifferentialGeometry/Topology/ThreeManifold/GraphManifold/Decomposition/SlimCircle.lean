@@ -1,7 +1,10 @@
-import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SingletonBase
+module
 
-set_option autoImplicit false
+public import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SingletonBase
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+
+@[expose] public section
 
 noncomputable section
 
@@ -63,7 +66,7 @@ theorem slimSphereMap_derivative (z : ClosureSphere.{0}) :
   intro v w hvw
   apply (slimSphereDown.mfderivToContinuousLinearEquiv (by simp) z).injective
   apply (slimSphereSection_embedding.isImmersion.isDiffImmersionAt (by simp)
-    (slimSphereDown z)).injective
+    (slimSphereDown z)).mfderiv_injective
   apply (slimProduct.symm.mfderivToContinuousLinearEquiv (by simp)
     (slimSphereSection (slimSphereDown z))).injective
   exact hvw

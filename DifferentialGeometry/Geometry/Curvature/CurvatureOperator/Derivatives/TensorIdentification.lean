@@ -1,5 +1,9 @@
-import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.SecondOrder
-import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Slotwise
+module
+
+public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Commutation.SecondOrder
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Slotwise
+
+@[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 

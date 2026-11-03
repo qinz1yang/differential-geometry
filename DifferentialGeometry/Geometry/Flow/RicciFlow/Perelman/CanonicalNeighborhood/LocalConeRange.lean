@@ -1,9 +1,12 @@
-import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AnnularRepresentatives
-import DifferentialGeometry.Geometry.Metric.Distance.ClosedBall
-import DifferentialGeometry.Topology.Compactness.ExtremumNeighborhood
-import DifferentialGeometry.Topology.Compactness.MapLimits
-import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+module
+
+public import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.AnnularRepresentatives
+public import DifferentialGeometry.Geometry.Metric.Distance.ClosedBall
+public import DifferentialGeometry.Topology.Compactness.ExtremumNeighborhood
+public import DifferentialGeometry.Topology.Compactness.MapLimits
+
+@[expose] public section
 
 section
 

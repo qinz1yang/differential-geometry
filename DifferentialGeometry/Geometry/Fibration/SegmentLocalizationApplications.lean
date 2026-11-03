@@ -1,7 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
-import DifferentialGeometry.Geometry.Fibration.FullMarkerContributors
-import DifferentialGeometry.Geometry.Fibration.SegmentLocalization
-import DifferentialGeometry.Geometry.Fibration.ZeroDomainEstimates
+module
+
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
+public import DifferentialGeometry.Geometry.Fibration.FullMarkerContributors
+public import DifferentialGeometry.Geometry.Fibration.SegmentLocalization
+public import DifferentialGeometry.Geometry.Fibration.ZeroDomainEstimates
+
+@[expose] public section
 
 set_option autoImplicit false
 

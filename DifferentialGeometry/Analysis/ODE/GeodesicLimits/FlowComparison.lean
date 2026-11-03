@@ -1,5 +1,9 @@
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.TwoSidedGronwall
-import DifferentialGeometry.Analysis.ODE.GeodesicLimits.UniformLocalFlows
+module
+
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.TwoSidedGronwall
+public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.UniformLocalFlows
+
+@[expose] public section
 
 set_option autoImplicit false
 

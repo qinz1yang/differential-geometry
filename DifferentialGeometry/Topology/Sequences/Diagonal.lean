@@ -1,6 +1,10 @@
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Topology.Sequences
+module
+
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.Topology.Sequences
+
+@[expose] public section
 
 set_option autoImplicit false
 

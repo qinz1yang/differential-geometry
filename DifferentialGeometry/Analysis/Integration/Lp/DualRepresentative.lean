@@ -1,6 +1,12 @@
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Order.Filter.AtTopBot.Finset
+module
+
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Order.Filter.AtTopBot.Finset
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.InnerProductSpace.Dual
+
+@[expose] public section
 
 noncomputable section
 
