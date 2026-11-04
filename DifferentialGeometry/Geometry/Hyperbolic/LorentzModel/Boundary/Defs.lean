@@ -57,7 +57,8 @@ theorem inv_mul_mul_smul_eq {c x : ℝ} (d : ℝ) (hc : c ≠ 0) :
 theorem boundaryRep_smul {w : LorVec n} (c : ℝ) (hc : c ≠ 0) :
     boundaryRep (c • w) = boundaryRep w := by
   funext a
-  have htc : tc (c • w) = c * tc w := tc_smul c w
+  have htc : tc (c • w) = c * tc w := by
+    simpa only [tc, smul_eq_mul] using Pi.smul_apply c w (Sum.inr 0)
   change (tc (c • w))⁻¹ * ((c • w) a) = (tc w)⁻¹ * (w a)
   rw [htc, Pi.smul_apply, smul_eq_mul]
   exact inv_mul_mul_smul_eq (tc w) hc

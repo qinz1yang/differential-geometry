@@ -14,8 +14,7 @@ open scoped Manifold ContDiff Topology ComplexConjugate Real
 
 namespace DifferentialGeometry.Geometry.Collapse.ZeroModel.Klein
 
-local instance finrankComplexFact : Fact (finrank ℝ ℂ = 1 + 1) :=
-  ⟨by rw [Complex.finrank_real_complex]⟩
+attribute [local instance] finrank_real_complex_fact'
 
 def unitCircleOf (z : ℂ) : Circle :=
   if h : z = 0 then 1 else

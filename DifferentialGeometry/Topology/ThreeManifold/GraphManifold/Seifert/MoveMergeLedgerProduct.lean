@@ -123,7 +123,7 @@ theorem exists_selectedPantsMergeProduct (j : Fin σ.toTorus.pairing.count) (b :
     exact Finset.card_pair hn
   obtain ⟨q, hq⟩ := hm.exists_mergeSlope_eq
   exact ⟨annulusPlanarBase, E.exists_normalWholeProduct (σ.selectedIndex j) b hm hkind q hq
-    hc (σ.selectedElementary_pairing_count j h.1)⟩
+    hc (Finset.card_singleton j)⟩
 
 end RelativeNormalization.MixedStage
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

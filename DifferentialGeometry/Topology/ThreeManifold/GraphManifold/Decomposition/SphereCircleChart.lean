@@ -6,8 +6,6 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 open Set Function Metric Filter
@@ -20,7 +18,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance sphereCircleDim : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
+attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin
 
 section Helpers
 

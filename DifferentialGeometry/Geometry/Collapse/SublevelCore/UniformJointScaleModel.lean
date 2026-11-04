@@ -127,8 +127,7 @@ theorem exists_uniform_scale_interval_joint_witnesses {mdim : ℕ}
       (ρ (a (k j)) (z (k j)))⁻¹ (inv_pos.mpr (hρ _ _)))
     (hMc := fun j => ((mM (a (k j))).rescale_completeSpace_iff (ρ (a (k j)) (z (k j)))⁻¹
       (inv_pos.mpr (hρ _ _))).mpr (hMc _))
-    (crM := fun j => radialScaledContinuous (g (a (k j))) (ρ (a (k j)) (z (k j)))⁻¹
-      (inv_pos.mpr (hρ _ _)))
+    (crM := fun j => Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ (a (k j)) (z (k j)))⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ _ _)) 2) (g (a (k j)))).toContinuousRiemannianMetric))
     hdim (gN b) (hgN b) (hsecN b) (n b) (Hc b) (hcone b)
     (fun j => scaleMetric ((ρ (a (k j)) (z (k j)))⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ _ _)) 2)
       (g (a (k j))))

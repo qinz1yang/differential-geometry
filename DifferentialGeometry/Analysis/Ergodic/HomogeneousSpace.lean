@@ -59,10 +59,6 @@ instance continuous_inverseRightAction (Γ : Subgroup G) :
   change Continuous (fun p : G × G => projection Γ (p.2 * p.1⁻¹))
   exact (continuous_projection Γ).comp (continuous_snd.mul continuous_fst.inv)
 
-theorem quotient_secondCountable (Γ : Subgroup G) [SecondCountableTopology G] :
-    SecondCountableTopology (FrameQuotient Γ) :=
-  ContinuousConstSMul.secondCountableTopology
-
 theorem quotient_locallyCompact (Γ : Subgroup G) [LocallyCompactSpace G] :
     LocallyCompactSpace (FrameQuotient Γ) :=
   (isOpenQuotientMap_projection Γ).locallyCompactSpace
@@ -116,7 +112,8 @@ include hn disc
 theorem po_quotient_borel : BorelSpace (FrameQuotient Γ) := by
   let : T3Space (PO n 1) := DifferentialGeometry.ProjectiveOrthogonalGroup.Center.t3Space hn
   let : T2Space (FrameQuotient Γ) := DifferentialGeometry.ProjectiveOrthogonalGroup.Center.t2Space_orbitQuotient hn Γ disc
-  let := quotient_secondCountable Γ
+  let : SecondCountableTopology (FrameQuotient Γ) :=
+    ContinuousConstSMul.secondCountableTopology (Γ := Γ) (T := PO n 1)
   let L := unitary (MatrixSum (Fin n) (Fin 1) ℝ)
   let : PolishSpace (MatrixSum (Fin n) (Fin 1) ℝ) :=
     inferInstanceAs (PolishSpace ((Fin n ⊕ Fin 1) → (Fin n ⊕ Fin 1) → ℝ))
@@ -137,7 +134,8 @@ theorem po_quotient_borel : BorelSpace (FrameQuotient Γ) := by
 theorem po_quotient_innerRegular (ν : Measure (FrameQuotient Γ)) [IsFiniteMeasure ν] :
     ν.InnerRegular := by
   let : T2Space (FrameQuotient Γ) := DifferentialGeometry.ProjectiveOrthogonalGroup.Center.t2Space_orbitQuotient hn Γ disc
-  let := quotient_secondCountable Γ
+  let : SecondCountableTopology (FrameQuotient Γ) :=
+    ContinuousConstSMul.secondCountableTopology (Γ := Γ) (T := PO n 1)
   let := quotient_locallyCompact Γ
   let := po_quotient_borel hn Γ disc
   infer_instance

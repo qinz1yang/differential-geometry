@@ -38,7 +38,10 @@ noncomputable def midPt (y y' : HUpper n) : HUpper n where
   future := by
     have h1 := HUpper.one_le_neg_lorB y y'
     have hpos : (0 : ℝ) < 2 + 2 * (- lorB y.val y'.val) := by linarith
-    rw [tc_smul, tc_add]
+    have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+      intro r v
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+    rw [hsmul, tc_add]
     have h2 := Real.sqrt_pos.mpr hpos
     have h3 := y.future
     have h4 := y'.future

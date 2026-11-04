@@ -9,15 +9,11 @@ public import DifferentialGeometry.Topology.ProjectiveSpace.PuncturedThree
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
-open scoped Manifold ContDiff
+open scoped Manifold ContDiff EuclideanSpace
 open TopologicalSpace
 
 namespace DifferentialGeometry
-
-local instance : Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) := ⟨by simp⟩
-local instance : Fact (Module.finrank Real (EuclideanSpace Real (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
 instance puncturedRealProjectiveThreeSpaceChartedSpace :
     ChartedSpace (EuclideanSpace Real (Fin 3)) PuncturedRealProjectiveThreeSpace :=
@@ -126,6 +122,11 @@ theorem threeSphereAwayFromRealProjectivePunctureToTwoSphereProdReal_contMDiff :
   have hmem (z) : ‖u z‖⁻¹ • u z ∈ Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 := by
     rw [mem_sphere_zero_iff_norm, norm_smul, Real.norm_eq_abs, abs_inv,
       abs_of_nonneg (norm_nonneg _), inv_mul_cancel₀ (norm_ne_zero_iff.mpr (hne z))]
+  have : IsManifold (𝓡 3) ∞ threeSphereAwayFromRealProjectivePuncture :=
+    TopologicalSpace.Opens.instIsManifoldSubtypeMem
+      (⟨threeSphereAwayFromRealProjectivePuncture,
+        isOpen_threeSphereAwayFromRealProjectivePuncture⟩ :
+        Opens (Metric.sphere (0 : EuclideanSpace Real (Fin 4)) 1))
   have hy := (hn.smul hu).codRestrict_sphere (n := 2) hmem
   apply (hy.prodMk (ht.smul hn)).congr
   intro z

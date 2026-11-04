@@ -301,7 +301,7 @@ theorem torusMatrix_meridian (B : SeifertBlock W d) (m : Fin d.fillingCount) :
         torusMatrix (B.presentation.pairing.matching (B.seam m)) 1 0) = -d.fillingSlope m := by
   have h := B.slope m
   rw [meridianSlope, PrimitiveSlope.smul_mk, PrimitiveSlope.mk_eq_mk_iff] at h
-  simp only [smulVec, val_torusUnit, mul_one, mul_zero, add_zero] at h
+  simp only [smulVec, torusUnit, Units.val_mk, mul_one, mul_zero, add_zero] at h
   rcases h with h | h
   · exact Or.inl h.symm
   · exact Or.inr (by rw [h, neg_neg])

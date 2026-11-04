@@ -34,10 +34,6 @@ local instance unitSphereBundleTangentFiberBundle :
     FiberBundle E (TangentSpace I : M → Type _) :=
   TangentSpace.fiberBundle (I := I) (M := M)
 
-local instance unitSphereBundleTangentVectorBundle :
-    VectorBundle ℝ E (TangentSpace I : M → Type _) :=
-  TangentSpace.vectorBundle (I := I) (M := M)
-
 local instance unitSphereBundleTangentSmoothVectorBundle :
     ContMDiffVectorBundle ∞ E (TangentSpace I : M → Type _) I := by
   have h : IsManifold I ∞ M := inferInstance

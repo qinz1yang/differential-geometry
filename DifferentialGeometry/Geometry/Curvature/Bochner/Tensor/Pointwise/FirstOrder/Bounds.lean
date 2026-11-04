@@ -1417,7 +1417,7 @@ private theorem tensorCurv_le_of
     (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from T)
       (unitZeroSec (I := I) (M := M) x) with hT₀
   have hTlift : unitScalarRSLift (I := I) (M := M) x T₀ = T := by
-    apply tensorRSSpace_ext (𝕜 := ℝ) 0 s x
+    apply ContinuousLinearMap.ext
     intro D
     rw [unitScalarRSLift_apply]
     conv_rhs => rw [zeroTensor_eq_smul_unit (I := I) (M := M) x D]

@@ -71,7 +71,7 @@ theorem mixedPoincareHopf
           obtain ⟨a, ha, hnormal⟩ := DifferentialGeometry.Manifold.BoundaryCollar.collar_normal_eq_pos_mul_proj _ Y e hq (hz q hq)
           have hh := hnormal (W q)
           have hpush : mfderiv (J.prod (𝓡∂ 1)) I e q (W q) = V (e q).val :=
-            (isInvertible_mfderiv_diffeomorph e (by simp) q).self_apply_inverse _
+            (Diffeomorph.isInvertible_mfderiv e (by simp) (x := q)).self_apply_inverse _
           rw [hpush] at hh
           erw [hzval q hq] at hh
           change (q.val.1 ∈ A → 0 < DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc q.val.2 (W q).2) ∧
@@ -122,7 +122,7 @@ theorem mixedPoincareHopf
           obtain ⟨a, ha, hnormal⟩ := DifferentialGeometry.Manifold.BoundaryCollar.collar_normal_eq_pos_mul_proj _ Y e hq (hz q hq)
           have hh := hnormal (W q)
           have hpush : mfderiv (J.prod (𝓡∂ 1)) I e q (W q) = V (e q).val :=
-            (isInvertible_mfderiv_diffeomorph e (by simp) q).self_apply_inverse _
+            (Diffeomorph.isInvertible_mfderiv e (by simp) (x := q)).self_apply_inverse _
           rw [hpush] at hh
           erw [hzval q hq] at hh
           change (q.val.1 ∈ A → 0 < DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc q.val.2 (W q).2) ∧

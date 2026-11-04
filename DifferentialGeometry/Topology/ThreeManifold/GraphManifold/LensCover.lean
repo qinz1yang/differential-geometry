@@ -17,7 +17,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-attribute [local instance] fact_finrank_euclideanSpace_four finrank_real_complex_fact'
+attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin finrank_real_complex_fact'
 
 abbrev LensSphere : Type := SphereCarrier.{0}
 

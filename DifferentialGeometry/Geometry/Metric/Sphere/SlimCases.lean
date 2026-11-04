@@ -19,9 +19,12 @@ open scoped Manifold ContDiff
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 attribute [local instance] threeMetric threeUniform threeEMetric threePseudoMetric threeBundle
-  threeRiemannian threeContinuous threeComplete threeSigmaCompact
+  threeRiemannian threeContinuous threeComplete
 
 namespace DifferentialGeometry.Geometry.Collapse
+
+local instance : SigmaCompactSpace sphereCylinderRechart :=
+  sphereCylinderRechartDiffeomorph.symm.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
 
 theorem exists_slimCylinder_modelSurface (τ : ℝ) (hτ : 0 < τ) :
     ∃ Δ β : ℝ, 1 ≤ Δ ∧ 0 < β ∧ β < τ ∧ β < 1 ∧

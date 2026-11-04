@@ -63,7 +63,7 @@ def ricciTimeCorrection {s : ℕ} {x : M} (g : SmoothRiemannianMetric I M)
 theorem ricciTimeCorrection_apply {s : ℕ} {x : M} (g : SmoothRiemannianMetric I M)
     (T : Tensor0SSpace s I x) (v : Fin s → TangentSpace I x) :
     ricciTimeCorrection g T v = ∑ q : Fin s, T (Function.update v q (ricciSharp g x (v q))) := by
-  rw [ricciTimeCorrection, tensor0S_sum_apply]
+  rw [ricciTimeCorrection, sum_apply Finset.univ]
   exact Finset.sum_congr rfl fun q _ => insertEndomorphism_apply T (ricciSharp g x) q v
 
 theorem ricciTimeCorrection_smul {s : ℕ} {x : M} (g : SmoothRiemannianMetric I M)

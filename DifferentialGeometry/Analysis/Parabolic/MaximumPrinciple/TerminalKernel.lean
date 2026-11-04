@@ -169,7 +169,7 @@ theorem exists_parallel_kernel_at_right_endpoint_of_constant_rank
   intro x v hv
   let _ := K.totalSpaceTopology
   let _ := K.fiberBundle
-  let _ := K.vector_bundle
+  let _ := K.vectorPrebundle.toVectorBundle
   let _ := K.contMDiffVectorBundle
   have hvK : v ∈ K.fiber x := by
     rw [hK x]

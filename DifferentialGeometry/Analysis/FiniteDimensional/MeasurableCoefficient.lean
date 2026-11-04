@@ -13,7 +13,6 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 open Set Metric Filter
 open scoped Topology
@@ -146,15 +145,13 @@ end DifferentialGeometry.Analysis
 namespace DifferentialGeometry.Analysis
 
 variable {H : Type*} [MeasurableSpace H] [NormedAddCommGroup H] [NormedSpace ℂ H] [FiniteDimensional ℂ H] [BorelSpace H]
-local instance : ProperSpace H := FiniteDimensional.proper ℂ H
-local instance : ProperSpace (StrongDual ℂ H) := FiniteDimensional.proper ℂ (StrongDual ℂ H)
-local instance : CompleteSpace (StrongDual ℂ H) := FiniteDimensional.complete ℂ (StrongDual ℂ H)
 
 open scoped Topology
 
 private lemma exists_measurable_norming :
     ∃ g : H → StrongDual ℂ H, Measurable g ∧ ∀ x, g x ∈ normingSet x := by
   classical
+  let : ProperSpace (StrongDual ℂ H) := FiniteDimensional.proper ℂ (StrongDual ℂ H)
   let u : ℕ → StrongDual ℂ H := TopologicalSpace.denseSeq (StrongDual ℂ H)
   have hu : DenseRange u := TopologicalSpace.denseRange_denseSeq (StrongDual ℂ H)
   let kaux : ∀ n, {f : H → ℕ // ∀ x, ∃ g ∈ normingSet x,
@@ -231,8 +228,9 @@ private lemma exists_measurable_norming :
     intro x
     refine cauchySeq_of_le_geometric (1 / 2 : ℝ) 3 (by norm_num) (fun n => ?_)
     simpa only [mul_comm] using hstep n x
-  have hlim : ∀ x, ∃ y, Tendsto (fun n => c n x) atTop (𝓝 y) :=
-    fun x => cauchySeq_tendsto_of_complete (hcauchy x)
+  have hlim : ∀ x, ∃ y, Tendsto (fun n => c n x) atTop (𝓝 y) := by
+    let : CompleteSpace (StrongDual ℂ H) := FiniteDimensional.complete ℂ (StrongDual ℂ H)
+    exact fun x => cauchySeq_tendsto_of_complete (hcauchy x)
   let g : H → StrongDual ℂ H := fun x => Classical.choose (hlim x)
   have hglim : ∀ x, Tendsto (fun n => c n x) atTop (𝓝 (g x)) :=
     fun x => Classical.choose_spec (hlim x)
@@ -264,8 +262,6 @@ namespace DifferentialGeometry.Analysis
 
 variable {α H : Type*} [MeasurableSpace α] [MeasurableSpace H]
   [NormedAddCommGroup H] [NormedSpace ℂ H] [FiniteDimensional ℂ H] [BorelSpace H]
-local instance : ProperSpace H := FiniteDimensional.proper ℂ H
-local instance : ProperSpace (H →L[ℂ] H) := FiniteDimensional.proper ℂ (H →L[ℂ] H)
 
 private lemma continuous_eval_clm {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [NormedAddCommGroup F] [NormedSpace ℂ F] :
@@ -300,6 +296,7 @@ theorem exists_measurable_bounded_coefficient
     ∃ A : α → H →L[ℂ] H, Measurable A ∧
       (∀ z, A z (ξ z) = w z) ∧ ∀ z, ‖A z‖ ≤ C := by
   classical
+  let : ProperSpace (H →L[ℂ] H) := FiniteDimensional.proper ℂ (H →L[ℂ] H)
   obtain ⟨g, hg, hgm⟩ := exists_measurable_norming (H := H)
   let A : α → H →L[ℂ] H := fun z =>
     (((‖ξ z‖ : ℝ) : ℂ)⁻¹) • (g (ξ z)).smulRight (w z)

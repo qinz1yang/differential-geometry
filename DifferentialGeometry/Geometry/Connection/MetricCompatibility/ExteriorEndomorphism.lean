@@ -54,7 +54,7 @@ theorem IsMetricCompatible.multilinear_endomorphismTensor
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := Bundle.ExteriorPower.totalSpaceTopology F V k
     letI := Bundle.ExteriorPower.fiberBundle F V k
-    letI := Bundle.ExteriorPower.vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V k
     let c := cov.exteriorPower k
     let D := homBundleCovariantDerivativeGen I M (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x))
@@ -69,7 +69,7 @@ theorem IsMetricCompatible.multilinear_endomorphismTensor
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := Bundle.ExteriorPower.totalSpaceTopology F V k
   let := Bundle.ExteriorPower.fiberBundle F V k
-  let := Bundle.ExteriorPower.vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V k
   let := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := 1) F V k
   intro R hR x X

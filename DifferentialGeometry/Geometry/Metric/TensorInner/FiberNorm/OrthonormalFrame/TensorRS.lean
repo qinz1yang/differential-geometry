@@ -195,7 +195,7 @@ lemma tensorS_dualFrame_expansion
       (fiberNormSqComponent (I := I) (M := M) g x 0 s T n e K₀ J) •
         dualTensorFrameS (I := I) (M := M) g x s e J := by
   classical
-  apply tensorRSSpace_ext (𝕜 := ℝ) 0 s x
+  apply ContinuousLinearMap.ext
   intro τ
   set c : ℝ := tensor00Scalar (I := I) (M := M) x τ with hc_def
   set ωK : Tensor0SSpace 0 I x :=
@@ -329,17 +329,6 @@ lemma exists_tangent_orthonormalBasisS_with_norm_sum
   · intro S
     rfl
 
-protected lemma map_finset_sum {X Y : Type*}
-    [TopologicalSpace X] [AddCommMonoid X] [Module ℝ X]
-    [TopologicalSpace Y] [AddCommMonoid Y] [Module ℝ Y]
-    {ι : Type*} (f : X →L[ℝ] Y) (t : Finset ι) (u : ι → X) :
-    f (∑ i ∈ t, u i) = ∑ i ∈ t, f (u i) := by
-  classical
-  induction t using Finset.induction with
-  | empty => rw [Finset.sum_empty, Finset.sum_empty, ContinuousLinearMap.map_zero]
-  | insert i A hi ih =>
-      rw [Finset.sum_insert hi, Finset.sum_insert hi, ContinuousLinearMap.map_add, ih]
-
 noncomputable def tensorEvalAtFrame
     (x : M) (r : ℕ) {n : ℕ} (e : Fin n → TangentSpace I x) (K : Fin r → Fin n) :
     Tensor0SSpace r I x →L[ℝ] ℝ :=
@@ -431,7 +420,7 @@ lemma tensorRS_dualFrame_expansion
       (fiberNormSqComponent (I := I) (M := M) g x r s T n e K J) •
         dualTensorFrameRS (I := I) (M := M) g x r s e K J := by
   classical
-  apply tensorRSSpace_ext (𝕜 := ℝ) r s x
+  apply ContinuousLinearMap.ext
   intro τ
   set Tclm : Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x := T with hTclm
   have hτexp : τ = ∑ K : Fin r → Fin n,
@@ -441,7 +430,7 @@ lemma tensorRS_dualFrame_expansion
       ∑ K : Fin r → Fin n,
         (τ (fun k : Fin r => e (K k))) • Tclm (coframeS (I := I) (M := M) g x r e K) := by
     conv_lhs => rw [hτexp]
-    rw [TensorMetric.map_finset_sum Tclm]
+    rw [map_sum Tclm]
     refine Finset.sum_congr rfl (fun K _ => ?_)
     rw [ContinuousLinearMap.map_smul]
   have hTcoframe : ∀ K : Fin r → Fin n,

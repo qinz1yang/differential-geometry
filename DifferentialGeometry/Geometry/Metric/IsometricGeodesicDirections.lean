@@ -31,10 +31,11 @@ theorem GeodesicDirections.isometry_map :
   obtain ⟨τ, rfl⟩ := SeparationQuotient.surjective_mk b
   change dist (map f hf σ.geodesicDirection) (map f hf τ.geodesicDirection) =
     dist σ.geodesicDirection τ.geodesicDirection
-  rw [map_geodesicDirection, map_geodesicDirection,
-    GeodesicRepresentative.dist_geodesicDirection,
-    GeodesicRepresentative.dist_geodesicDirection,
-    GeodesicRepresentative.angle_map]
+  rw [map_geodesicDirection, map_geodesicDirection]
+  change dist (SeparationQuotient.mk (σ.map f hf)) (SeparationQuotient.mk (τ.map f hf)) =
+    dist (SeparationQuotient.mk σ) (SeparationQuotient.mk τ)
+  rw [SeparationQuotient.dist_mk, SeparationQuotient.dist_mk]
+  exact σ.angle_map τ f hf
 
 def SpaceOfDirections.map : SpaceOfDirections p → SpaceOfDirections (f p) :=
   Completion.map (GeodesicDirections.map f hf)

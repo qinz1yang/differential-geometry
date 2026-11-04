@@ -121,8 +121,8 @@ theorem heatHessL2_fourier (v w : V)
     (f : Lp ℂ 2 (volume : Measure (WithLp 2 (ℝ × V)))) :
     Lp.fourierTransformₗᵢ (WithLp 2 (ℝ × V)) ℂ (heatHessL2 v w f) =
       heatHessFreq v w (Lp.fourierTransformₗᵢ (WithLp 2 (ℝ × V)) ℂ f) := by
-  rw [heatHessL2_eq_fourierMultiplier,
-    DifferentialGeometry.Analysis.fourierMultiplier_fourier]
+  rw [heatHessL2_eq_fourierMultiplier, DifferentialGeometry.Analysis.fourierMultiplier,
+    LinearIsometryEquiv.apply_symm_apply]
   exact (heatHessFreq_eq_mulLp v w _).symm
 
 theorem heatHessL2_norm (v w : V)

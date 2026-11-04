@@ -1242,7 +1242,7 @@ private theorem hamiltonMFamilyField_hasDerivAt
                   clock.time r (basis (slots 1)))) := by
       funext r
       simp only [moving, hamiltonMFamilyField, hamiltonMOriginField_apply,
-        Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply, smul_eq_mul,
+        add_apply, Tensor0SSpace.smul_apply, smul_eq_mul,
         LinearMap.coe_toContinuousLinearMap',
         A, B, RA, RB, RicEnd, Ric, oneTimeUhlenbeckVector]
     rw [hfun]
@@ -1453,7 +1453,7 @@ private theorem hamiltonK_fixedHeat_component
       Function.update_apply, slots, R, RicComp]
     congr 1
   rw [← hslots]
-  rw [Tensor0SSpace.add_apply, Tensor0SSpace.sub_apply,
+  rw [add_apply, Tensor0SSpace.sub_apply,
     hamiltonTensor0SOfComponents_apply, hrough, haction]
   rw [hswapSlots, hRfun]
   change _ = hamiltonRmReactionComponent R a b d c
@@ -1542,7 +1542,7 @@ private theorem hamiltonM_fixedHeat_component
               (oneTimeUhlenbeckVector (I := I) g clock.time r B)) := by
     funext r
     simp only [moving, hamiltonMFamilyField, hamiltonMOriginField_apply,
-      Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply, smul_eq_mul,
+      add_apply, Tensor0SSpace.smul_apply, smul_eq_mul,
       LinearMap.coe_toContinuousLinearMap', A, B, RA, RB, RicEnd, Ric, g,
       oneTimeUhlenbeckVector]
   have hmoving : HasDerivAt moving (deriv moving clock.time) clock.time := by
@@ -1597,7 +1597,7 @@ private theorem hamiltonM_fixedHeat_component
   change
     (hamiltonTensor0SOfComponents (I := I) basis _ - _ + _)
         (vec2 (I := I) A B) = _
-  rw [Tensor0SSpace.add_apply, Tensor0SSpace.sub_apply, hMdot,
+  rw [add_apply, Tensor0SSpace.sub_apply, hMdot,
     hrough, haction, hfixedDeriv, hmovingDeriv]
   simp only [Mfield, g, Ric, A, B, RA, RB, RicEnd,
     hamiltonMFamilyField]
@@ -2928,7 +2928,7 @@ private theorem hamiltonPFixedHeatAt_component
     rw [show vec3 (I := I) (basis a) (basis b) (basis c) =
       fun i => basis (slots i) from hslots.symm,
       hamiltonPTimeDerivativeAt, hamiltonTensor0SOfComponents_apply]
-  rw [hamiltonPFixedHeatAt, Tensor0SSpace.add_apply,
+  rw [hamiltonPFixedHeatAt, add_apply,
     Tensor0SSpace.sub_apply, htime]
   simpa only [hamiltonPNabla2Field, hamiltonTestRicciEndAt,
     hamiltonTestRicciAt] using

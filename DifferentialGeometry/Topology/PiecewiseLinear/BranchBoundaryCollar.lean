@@ -68,11 +68,6 @@ theorem image_inter_boundary_of_collarExtension
     exact ⟨⟨(z : EuclideanSpace ℝ (Fin 2)), G.frontier_subset_domain z.2, rfl⟩,
       houter ⟨z, rfl⟩⟩
 
-theorem range_boundary_subset_of_collarExtension {G : SingularTwoCell M} {BdM B : Set M}
-    (houter : Set.range G.boundary ⊆ BdM) (hBdB : BdM ⊆ B) :
-    Set.range G.boundary ⊆ B :=
-  houter.trans hBdB
-
 namespace NormalSingularCellData
 
 variable [T2Space M] {D : SingularTwoCell M} {BdM B : Set M}

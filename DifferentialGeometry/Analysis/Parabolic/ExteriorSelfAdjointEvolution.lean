@@ -31,7 +31,7 @@ theorem IsMetricCompatible.hasDerivWithinAt_exteriorPower_selfAdjoint
     letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
     letI := Bundle.ExteriorPower.totalSpaceTopology F V k
     letI := Bundle.ExteriorPower.fiberBundle F V k
-    letI := Bundle.ExteriorPower.vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V k
     letI := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V k
     let S := selfAdjointSubbundle (I := I) (F := ⋀[ℝ]^k F)
@@ -53,7 +53,7 @@ theorem IsMetricCompatible.hasDerivWithinAt_exteriorPower_selfAdjoint
   let : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   let := Bundle.ExteriorPower.totalSpaceTopology F V k
   let := Bundle.ExteriorPower.fiberBundle F V k
-  let := Bundle.ExteriorPower.vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V k
   let := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V k
   let : ContMDiffCovariantDerivative (cov.exteriorPower k) ∞ := cov.exteriorPower_contMDiff k

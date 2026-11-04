@@ -142,11 +142,11 @@ theorem cont_diff_slim_full_tag (i : L.slim.finite_centres.toFinset) (sgn c zsgn
 
 theorem cont_diff_slim_model_graph (i : L.slim.finite_centres.toFinset) (sgn c : X → ℝ) :
     ContDiff ℝ ∞ (modelGraph L Z i sgn c) :=
-  contDiff_orthogonalBlocks (cont_diff_slim_model_tag L Z i sgn c)
+  contDiff_piLp' (p := 2) (cont_diff_slim_model_tag L Z i sgn c)
 
 theorem cont_diff_slim_full_graph (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) :
     ContDiff ℝ ∞ (fullGraph L Z i sgn c zsgn zc) :=
-  contDiff_orthogonalBlocks (cont_diff_slim_full_tag L Z i sgn c zsgn zc)
+  contDiff_piLp' (p := 2) (cont_diff_slim_full_tag L Z i sgn c zsgn zc)
 
 end Model
 

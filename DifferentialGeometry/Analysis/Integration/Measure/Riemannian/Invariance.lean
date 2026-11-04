@@ -108,15 +108,6 @@ theorem euclideanChangeOfVariablesMap
   MeasureTheory.map_withDensity_abs_det_fderiv_eq_addHaar (modelHaar (E := E)) hs hf' hf
 
 omit [Module.Finite ℝ E] in
-lemma tangentCoordChange_eq_fderivWithin
-    (x₀ x₁ : M) {x : M}
-    :
-    tangentCoordChange I x₀ x₁ x =
-      fderivWithin ℝ (extChartAt I x₁ ∘ (extChartAt I x₀).symm) (range I)
-        (extChartAt I x₀ x) :=
-  tangentCoordChange_def
-
-omit [Module.Finite ℝ E] in
 lemma tangentCoordChange_hasFDerivWithinAt
     (x₀ x₁ : M) {x : M}
     (h : x ∈ (extChartAt I x₀).source ∩ (extChartAt I x₁).source) :

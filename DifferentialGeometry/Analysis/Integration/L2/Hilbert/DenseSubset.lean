@@ -127,7 +127,7 @@ theorem smoothCcTensor_eq_of_toL2_eq (S T : SmoothCcTensor g r s)
           ((0 : Cₛ^∞⟮I; TensorRSModel r s ℝ E,
             (fun x : M => TensorRSSpace r s I x)⟯) x) = 0 := by
         rw [ContMDiffSection.coe_zero, Pi.zero_apply, TensorRSSpace.toModel_zero]
-      exact TensorRSSpace.toModel_injective (𝕜 := ℝ) (E := E) (I := I) (M := M)
+      exact (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective
         (hmodel.trans hzero.symm)
     refine SmoothCcTensor.ext ?_
     rw [SmoothCcTensor.toSection_zero]

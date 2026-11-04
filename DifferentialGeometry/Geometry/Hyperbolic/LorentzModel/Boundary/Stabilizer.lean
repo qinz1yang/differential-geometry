@@ -94,7 +94,10 @@ theorem exists_positive_boundary_lift (hn : 1 ≤ n) (g : PO n 1) (ξ : Boundary
       exact map_neg _ _
     change matOf (-A) *ᵥ ξ.val = |tc (matOf A *ᵥ ξ.val)| • ξ.val
     rw [hmat, Matrix.neg_mulVec, he]
-    simp only [tc_smul, ξ.tc_eq, mul_one]
+    have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+      intro r v
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+    simp only [hsmul, ξ.tc_eq, mul_one]
     rw [abs_of_nonpos (le_of_not_ge hpos), neg_smul]
 
 theorem dirTo_boundaryPairPoint (ξ η : BoundaryH n) (hne : ξ ≠ η) :
@@ -154,7 +157,10 @@ theorem smul_axis_ray (hn : 1 ≤ n) (g : PO n 1) (ξ η : BoundaryH n)
     rw [← hA] at hη
     exact (po_boundary_smul_mk hn A η).symm.trans hη
   have hcA : tc (matOf A *ᵥ ξ.val) = c := by
-    rw [hAξ, tc_smul, ξ.tc_eq, mul_one]
+    have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+      intro r v
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+    rw [hAξ, hsmul, ξ.tc_eq, mul_one]
   have hmul := boundary_eigenvalue_mul A hne (boundary_fixed_of_eigen A ξ hc.ne' hAξ) hAη
   rw [hcA] at hmul
   have hcη : tc (matOf A *ᵥ η.val) = c⁻¹ := by

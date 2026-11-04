@@ -11,8 +11,6 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
 
-local instance : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
-
 variable {ι : Type*} [Fintype ι]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

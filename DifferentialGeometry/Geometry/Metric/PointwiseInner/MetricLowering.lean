@@ -139,7 +139,8 @@ lemma loweredCompose_chartModelBasis_eq_lowerAllUpperIndices
         (fun i : Fin (r + s) =>
           chartTrivializationLinearMapSymm (I := I) (M := M) α b
             ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ i))) := by
-  rw [loweredCompose_apply]
+  unfold loweredCompose
+  rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
 
 private theorem trivializationAt_lowered_section_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M)

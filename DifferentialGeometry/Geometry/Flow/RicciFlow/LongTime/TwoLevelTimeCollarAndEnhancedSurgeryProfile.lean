@@ -50,10 +50,6 @@ local instance observedStageSmooth (H : ObservedHistory.{u})
     (j : Fin (H.eventCount + 1)) : IsManifold ThreeModel ∞ (H.stage j).Carrier :=
   (H.stage j).smooth
 
-local instance observedStageSmoothOne (H : ObservedHistory.{u})
-    (j : Fin (H.eventCount + 1)) : IsManifold ThreeModel 1 (H.stage j).Carrier :=
-  inferInstance
-
 local instance observedStageHausdorff (H : ObservedHistory.{u})
     (j : Fin (H.eventCount + 1)) : T2Space (H.stage j).Carrier :=
   (H.stage j).hausdorff
@@ -61,10 +57,6 @@ local instance observedStageHausdorff (H : ObservedHistory.{u})
 local instance observedStageCompact (H : ObservedHistory.{u})
     (j : Fin (H.eventCount + 1)) : CompactSpace (H.stage j).Carrier :=
   (H.stage j).compact
-
-local instance observedStageSigmaCompact (H : ObservedHistory.{u})
-    (j : Fin (H.eventCount + 1)) : SigmaCompactSpace (H.stage j).Carrier :=
-  inferInstance
 
 theorem twoLevelTimeCollar_of_kernel_alternatives (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hkerJx : NotKKernelExpNo.{u}) (hkerJ : NotKKernelDecNo.{u})

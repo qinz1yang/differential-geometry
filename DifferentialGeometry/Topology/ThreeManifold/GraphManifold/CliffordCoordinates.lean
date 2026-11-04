@@ -123,11 +123,7 @@ theorem sphereDown_sphereOfPair (z w : ℂ) (h : ‖z‖ ^ 2 + ‖w‖ ^ 2 = 1) 
     sphereSecond (sphereOfPair.{u} z w h) = w := by
   rw [sphereSecond, sphereDown_sphereOfPair, ContinuousLinearEquiv.apply_symm_apply]
 
-theorem fact_finrank_euclideanSpace_four :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨finrank_euclideanSpace_fin⟩
-
-attribute [local instance] fact_finrank_euclideanSpace_four finrank_real_complex_fact'
+attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin finrank_real_complex_fact'
 
 theorem contMDiff_sphereDown : ContMDiff (𝓡 3) 𝓘(ℝ, EuclideanSpace ℝ (Fin 4)) ∞ sphereDown.{u} :=
   contMDiff_coe_sphere.comp (standardThreeSphereLiftDiffeomorph.{u}.symm.contMDiff :

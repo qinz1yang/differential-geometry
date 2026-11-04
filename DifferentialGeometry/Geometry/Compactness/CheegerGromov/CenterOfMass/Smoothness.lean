@@ -1385,7 +1385,7 @@ theorem centerOfMassChart_cont
       (centerOfMass (I := I) g params₀.1
         (fun i => (NormalCoordinates.normalChartAt (I := I) g p).symm (params₀.2 i)) join p r
         (H params₀)) :=
-    (NormalCoordinates.normalChartAt_contMDiffOn (I := I) g p).continuousOn.continuousAt
+    ((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).continuousOn.continuousAt
       ((NormalCoordinates.normalChartAt (I := I) g p).open_source.mem_nhds hsrc)
   exact hchart.tendsto.comp hcm
 

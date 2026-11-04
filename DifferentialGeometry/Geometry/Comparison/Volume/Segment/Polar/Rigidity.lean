@@ -42,8 +42,6 @@ import all Mathlib.Topology.Separation.Regular
 
 open DifferentialGeometry.Geometry.Curvature
 
-set_option autoImplicit false
-
 noncomputable section
 
 open Set Bundle Manifold MeasureTheory
@@ -132,7 +130,8 @@ theorem segmentBall_vol_lt
   let : Nontrivial E := Module.nontrivial_of_finrank_pos
     (Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E)))
   let : Measure.IsAddHaarMeasure (modelHaar (E := E)) :=
-    DifferentialGeometry.Integral.Measure.modelHaar_isAddHaarMeasure
+    isAddHaarMeasure_basis_addHaar
+      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
   have hRic : RicciBoundedBelow (I := I) g 0 := by
     intro y u
     by_cases hu : u = 0
@@ -203,8 +202,8 @@ theorem segmentBall_vol_lt
     change Real.sqrt (g.inner x (0 : E) 0) < δ
     simpa using hδ
   have hsmall_ne0 : (modelHaar (E := E)) (gBall (I := I) g x δ) ≠ 0 :=
-    (DifferentialGeometry.Integral.Measure.modelHaar_isAddHaarMeasure
-      (E := E)).toIsOpenPosMeasure.open_pos _
+    (isAddHaarMeasure_basis_addHaar
+      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)).toIsOpenPosMeasure.open_pos _
         (isOpen_gBall (I := I) g x δ) hsmall_ne
   have hsmall_pos : 0 < (modelHaar (E := E)) (gBall (I := I) g x δ) :=
     hsmall_ne0.bot_lt

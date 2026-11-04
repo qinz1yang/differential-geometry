@@ -58,9 +58,6 @@ theorem exists_vertex_eq_of_isCombinatorialManifold_zero (hK : IsCombinatorialMa
   rw [ht', Finset.coe_singleton, convexHull_singleton] at hxt
   exact ⟨v, ht' ▸ ht, hxt⟩
 
-theorem subsingleton_euclideanSpace_zero : Subsingleton (EuclideanSpace ℝ (Fin 0)) :=
-  (WithLp.equiv 2 (Fin 0 → ℝ)).subsingleton
-
 noncomputable def zeroChart (hK : IsCombinatorialManifold 0 K) {p : E} (hp : {p} ∈ K.faces) :
     OpenPartialHomeomorph K.space (EuclideanSpace ℝ (Fin 0)) where
   toFun _ := 0
@@ -71,7 +68,7 @@ noncomputable def zeroChart (hK : IsCombinatorialManifold 0 K) {p : E} (hp : {p}
   map_target' _ _ := rfl
   left_inv' _ hx := Subtype.ext hx.symm
   right_inv' _ _ := by
-    have := subsingleton_euclideanSpace_zero
+    have := (WithLp.equiv 2 (Fin 0 → ℝ)).subsingleton
     exact Subsingleton.elim _ _
   open_source := by
     have : Finite K.space := (space_finite_of_isCombinatorialManifold_zero K hK).to_subtype
@@ -116,7 +113,7 @@ theorem isPiecewiseAffineOn_zeroChart (hK : IsCombinatorialManifold 0 K) {p : E}
     (hp : {p} ∈ K.faces) :
     IsPiecewiseAffineOn (fun q => if h : q ∈ K.space then zeroChart K hK hp ⟨q, h⟩ else 0)
       (Subtype.val '' (zeroChart K hK hp).source) := by
-  have := subsingleton_euclideanSpace_zero
+  have := (WithLp.equiv 2 (Fin 0 → ℝ)).subsingleton
   rw [image_zeroChart_source]
   exact (isPiecewiseAffineOn_of_affine_of_isHPolytope
     (AffineMap.const ℝ E (0 : EuclideanSpace ℝ (Fin 0))) (isHPolytope_singleton p)).congr
@@ -170,7 +167,7 @@ theorem zeroChartedSpace_hasGroupoid (hK : IsCombinatorialManifold 0 K) :
     letI := zeroChartedSpace K hK
     HasGroupoid K.space (plGroupoid 0) := by
   let _ := zeroChartedSpace K hK
-  have := subsingleton_euclideanSpace_zero
+  have := (WithLp.equiv 2 (Fin 0 → ℝ)).subsingleton
   constructor
   intro e e' _ _
   exact mem_plGroupoid_of_isPiecewiseAffineOn (isPiecewiseAffineOn_of_subsingleton _ _)

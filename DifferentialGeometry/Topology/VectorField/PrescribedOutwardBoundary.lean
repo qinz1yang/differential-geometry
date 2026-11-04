@@ -51,7 +51,7 @@ theorem exists_outward_with_prescribed_tangential_component
     obtain ⟨c, hc, hnormal⟩ :=
       DifferentialGeometry.Manifold.BoundaryCollar.collar_normal_eq_pos_mul_proj S Y e hq (hzero q hq)
     have hpush : mfderiv (J.prod (𝓡∂ 1)) (𝓡∂ (n + 1)) e q (W q) = V (e q).val :=
-      (isInvertible_mfderiv_diffeomorph e (by simp) q).self_apply_inverse _
+      (Diffeomorph.isInvertible_mfderiv e (by simp) (x := q)).self_apply_inverse _
     have hcoord : DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc q.val.2 (W q).2 =
         c * (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin (n + 1))) (V (e q).val) := by
       rw [hnormal (W q), hpush]
@@ -85,7 +85,7 @@ theorem exists_outward_with_prescribed_tangential_component
       exact hq
     have hval : mfderiv (J.prod (𝓡∂ 1)) (𝓡∂ (n + 1)) e q u = G (e q).val := by
       rw [← hcompq']
-      exact (isInvertible_mfderiv_diffeomorph e (by simp) q).self_apply_inverse _
+      exact (Diffeomorph.isInvertible_mfderiv e (by simp) (x := q)).self_apply_inverse _
     rw [hval] at hv
     erw [he] at hv
     exact hv

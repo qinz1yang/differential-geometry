@@ -16,8 +16,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-local instance cycleIncidenceDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
+attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
 
 theorem cycleBall_false_mem {v : EuclideanSpace ℝ (Fin 3)} :
     cycleBallAmbient false v ∈ range (cycleBallPiece false).map ↔ ‖v‖ ≤ 1 := by

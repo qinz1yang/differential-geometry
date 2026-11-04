@@ -419,7 +419,7 @@ private theorem product_add_right {x : M}
         U.toTensor0S.product W.toTensor0S := by
   ext v
   simp only [DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.product_apply,
-    HamiltonHarnackTwoForm.toTensor0S_add, Tensor0SSpace.add_apply]
+    HamiltonHarnackTwoForm.toTensor0S_add, add_apply]
   ring
 
 omit [FiniteDimensional Real E] in
@@ -430,7 +430,7 @@ private theorem product_add_left {x : M}
         V.toTensor0S.product W.toTensor0S := by
   ext v
   simp only [DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.product_apply,
-    HamiltonHarnackTwoForm.toTensor0S_add, Tensor0SSpace.add_apply]
+    HamiltonHarnackTwoForm.toTensor0S_add, add_apply]
   ring
 
 omit [FiniteDimensional Real E] in

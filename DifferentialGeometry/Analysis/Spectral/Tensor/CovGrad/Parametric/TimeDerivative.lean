@@ -337,7 +337,10 @@ theorem exists_timeDerivCc
       ((timeDerivFib (I := I) (M := M) g b c Φ x t) W) slots = _
     rw [toModel_tensorRS_apply (I := I) b c x
       (timeDerivFib (I := I) (M := M) g b c Φ x t) W]
-    simp only [timeDerivFib, TensorRSSpace.toModel_ofModel]
+    have hof : ∀ f : TensorRSModel b c ℝ E,
+        TensorRSSpace.toModel (TensorRSSpace.ofModel (I := I) (x := x) f) = f :=
+      fun f => (tensorRSSpaceContinuousLinearEquiv (I := I) b c x).apply_symm_apply f
+    simp only [timeDerivFib, hof]
     rfl
   rw [hpath, hvalue]
   exact hderiv

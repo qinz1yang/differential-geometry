@@ -53,7 +53,7 @@ theorem radialScaled_field_pairing_le (g : SmoothRiemannianMetric I M)
     letI := m.rescale R⁻¹ (inv_pos.mpr hR)
     letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-      radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+      Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
     letI : IsRiemannianManifold I M :=
       radialScaledManifold (m := m) g hmetric R⁻¹ (inv_pos.mpr hR)
     letI : CompleteSpace M := (m.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hM

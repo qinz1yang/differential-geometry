@@ -45,7 +45,7 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
 theorem actualZeroFace_isConnected (hεr : εr < 1 / 2) (k : S.ZeroIdx) :
     IsConnected (C.toChain.actualZeroFace k) := by
   rcases C.face_param hεr k with ⟨e₀, he, hr⟩ | ⟨e₀, he, hr⟩
-  · have := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.closureSphere_connectedSpace.{0}
+  · have := (PathConnectedSpace.connectedSpace : ConnectedSpace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.ClosureSphere.{0})
     rw [← hr]
     exact isConnected_range he.isEmbedding.continuous
   · rw [← hr]

@@ -68,8 +68,8 @@ theorem exists_slimCentre_loop {Δ σs vs : ℝ} {K : ℕ} (hΔ : 1 ≤ Δ) (hσ
       letI := radialScaledBundle (loopMetric3 ℓ) ((fun _ : LoopC ℓ => R)
         j)⁻¹ (inv_pos.mpr hR)
       letI : IsContinuousRiemannianBundle E3 (fun x : LoopC ℓ => TangentSpace 𝓘(ℝ, E3) x) :=
-        radialScaledContinuous (loopMetric3 ℓ) ((fun _ : LoopC ℓ => R)
-          j)⁻¹ (inv_pos.mpr hR)
+        Bundle.instIsContinuousRiemannianBundle ((scaleMetric (((fun _ : LoopC ℓ => R)
+          j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) (loopMetric3 ℓ)).toContinuousRiemannianMetric)
       letI : IsRiemannianManifold 𝓘(ℝ, E3) (LoopC ℓ) :=
         radialScaledManifold (m := loop ℓ) (loopMetric3 ℓ)
           (loopMetric3_riemannianEDist_eq_dist ℓ) ((fun _ : LoopC ℓ => R)

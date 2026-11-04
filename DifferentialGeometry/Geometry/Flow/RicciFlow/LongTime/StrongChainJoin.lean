@@ -53,10 +53,13 @@ theorem s16d_translate_translate {P Q : OrientedThreeStage.{u}} {a₀ s₀ : ℝ
   · change E.incoming.flow.base.metric (t - c - a) = E.incoming.flow.base.metric (t - (a + c))
     congr 1
     ring
-  · exact (s16d_rec_heq (translated_terminal_open (E.incoming.timeTranslate a) c).symm
-      (translate_terminal_metric E.terminal a).metric).trans
-      ((s16d_rec_heq (translated_terminal_open E.incoming a).symm E.terminal.metric).trans
-        (s16d_rec_heq (translated_terminal_open E.incoming (a + c)).symm
+  · exact (eqRec_heq (φ := fun O : Opens P.Carrier => SmoothRiemannianMetric ThreeModel O)
+        (translated_terminal_open (E.incoming.timeTranslate a) c).symm
+        (translate_terminal_metric E.terminal a).metric).trans
+      ((eqRec_heq (φ := fun O : Opens P.Carrier => SmoothRiemannianMetric ThreeModel O)
+          (translated_terminal_open E.incoming a).symm E.terminal.metric).trans
+        (eqRec_heq (φ := fun O : Opens P.Carrier => SmoothRiemannianMetric ThreeModel O)
+          (translated_terminal_open E.incoming (a + c)).symm
           E.terminal.metric).symm)
 
 theorem s16d_translate_congr {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}

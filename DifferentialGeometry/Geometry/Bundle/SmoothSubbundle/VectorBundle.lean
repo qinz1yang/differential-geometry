@@ -232,18 +232,11 @@ def fiberBundle
     FiberBundle (Fin S.rank → 𝕜) (fun x => S.fiber x) :=
   S.vectorPrebundle.toFiberBundle
 
-theorem vector_bundle
-    (S : ContMDiffVectorSubbundle (I := I) (F := F) (V := V) (n := n)) :
-    letI := S.totalSpaceTopology
-    letI := S.fiberBundle
-    VectorBundle 𝕜 (Fin S.rank → 𝕜) (fun x => S.fiber x) :=
-  S.vectorPrebundle.toVectorBundle
-
 theorem contMDiffVectorBundle
     (S : ContMDiffVectorSubbundle (I := I) (F := F) (V := V) (n := n)) :
     letI := S.totalSpaceTopology
     letI := S.fiberBundle
-    letI := S.vector_bundle
+    letI := S.vectorPrebundle.toVectorBundle
     ContMDiffVectorBundle n (Fin S.rank → 𝕜) (fun x => S.fiber x) I :=
   S.vectorPrebundle.contMDiffVectorBundle I
 
@@ -304,7 +297,7 @@ theorem contMDiff_subtypeVal
         (⟨z.1, (z.2 : V z.1)⟩ : TotalSpace F V)) := by
   let _ := S.totalSpaceTopology
   let _ := S.fiberBundle
-  let _ := S.vector_bundle
+  let _ := S.vectorPrebundle.toVectorBundle
   let _ := S.contMDiffVectorBundle
   intro z
   obtain ⟨W, s, hW, hzW, hs⟩ := S.exists_frame z.1
@@ -344,7 +337,7 @@ theorem contMDiffOn_section_iff
       (fun x => TotalSpace.mk' F x (σ x : V x)) U := by
   let _ := S.totalSpaceTopology
   let _ := S.fiberBundle
-  let _ := S.vector_bundle
+  let _ := S.vectorPrebundle.toVectorBundle
   let _ := S.contMDiffVectorBundle
   constructor
   · intro hσ
@@ -421,7 +414,7 @@ theorem isEmbedding_subtypeVal
         (⟨z.1, (z.2 : V z.1)⟩ : TotalSpace F V)) := by
   let _ := S.totalSpaceTopology
   let _ := S.fiberBundle
-  let _ := S.vector_bundle
+  let _ := S.vectorPrebundle.toVectorBundle
   let _ := S.contMDiffVectorBundle
   let f : TotalSpace (Fin S.rank → 𝕜) (fun x => S.fiber x) → TotalSpace F V :=
     fun z => ⟨z.1, (z.2 : V z.1)⟩

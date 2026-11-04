@@ -51,7 +51,7 @@ structure LocalChartAtlasWithEdgeDisk (X : Type) [mX : MetricSpace X] [ChartedSp
     letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-      radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+      Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
     letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
       radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     letI : CompleteSpace X :=
@@ -77,7 +77,7 @@ theorem volume_and_curvatureDerivative_bounds_of_normalizedCenterMetric {X : Typ
     letI := mX.rescale r⁻¹ (inv_pos.mpr hr)
     letI := radialScaledBundle g r⁻¹ (inv_pos.mpr hr)
     letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-      radialScaledContinuous g r⁻¹ (inv_pos.mpr hr)
+      Bundle.instIsContinuousRiemannianBundle ((scaleMetric (r⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g).toContinuousRiemannianMetric)
     letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
       radialScaledManifold (m := mX) g hmetric' r⁻¹ (inv_pos.mpr hr)
     let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X := scaleMetric (r⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g
@@ -87,7 +87,7 @@ theorem volume_and_curvatureDerivative_bounds_of_normalizedCenterMetric {X : Typ
   let mR : MetricSpace X := mX.rescale r⁻¹ (inv_pos.mpr hr)
   let bR := radialScaledBundle g r⁻¹ (inv_pos.mpr hr)
   let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g r⁻¹ (inv_pos.mpr hr)
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric (r⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g).toContinuousRiemannianMetric)
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric' r⁻¹ (inv_pos.mpr hr)
   intro gR
@@ -133,7 +133,7 @@ theorem edgeDiskFamily_on_tail {Δ σ μ b γ β ε τ κ b' s' s v a : ℝ} {K 
         letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI : IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x) :=
-          radialScaledContinuous g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+          Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) g).toContinuousRiemannianMetric)
         letI : IsRiemannianManifold 𝓘(ℝ, E3) M :=
           radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) M :=
@@ -148,7 +148,7 @@ theorem edgeDiskFamily_on_tail {Δ σ μ b γ β ε τ κ b' s' s v a : ℝ} {K 
           letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI : IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x) :=
-            radialScaledContinuous g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+            Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) g).toContinuousRiemannianMetric)
           letI : IsRiemannianManifold 𝓘(ℝ, E3) M :=
             radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI : CompleteSpace M :=
@@ -194,7 +194,7 @@ theorem edgeDiskFamily_on_tail {Δ σ μ b γ β ε τ κ b' s' s v a : ℝ} {K 
       letI := (mX).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
       letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
       letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-        radialScaledContinuous g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+        Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) g).toContinuousRiemannianMetric)
       letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
         radialScaledManifold (m := mX) g hmetric (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
       letI : CompleteSpace X :=

@@ -82,14 +82,6 @@ theorem childCore_isManifold (c : ConnectedComponents Q.Carrier) :
   let := E.coreSmooth
   exact inferInstanceAs (IsManifold (𝓡∂ 3) ∞ (E.childCoreOpen c))
 
-theorem childCore_boundary (c : ConnectedComponents Q.Carrier) :
-    let := E.coreCharts
-    let := E.childCoreCharts c
-    (𝓡∂ 3).boundary (E.ChildCore c) =
-      (Subtype.val : E.ChildCore c → E.trace.tubes.core) ⁻¹' (𝓡∂ 3).boundary E.trace.tubes.core := by
-  let := E.coreCharts
-  exact (𝓡∂ 3).boundary_open (u := E.childCoreOpen c)
-
 theorem childCore_interior_nonempty (c : ConnectedComponents Q.Carrier) :
     let := E.childCoreCharts c
     ((𝓡∂ 3).interior (E.ChildCore c)).Nonempty := by

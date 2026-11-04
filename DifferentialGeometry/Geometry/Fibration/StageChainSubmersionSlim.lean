@@ -201,7 +201,7 @@ theorem slim_stage_core (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
         (mvfderiv 𝓘(ℝ, E3) C.g₂ p ((ρ i.1)⁻¹ • v)))) = ρ j.1 * y := by
     rw [map_smul, map_smul]
     exact hv
-  rw [clm_smul_apply, hv', smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ hρj.ne', one_mul]
+  rw [smul_apply, hv', smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ hρj.ne', one_mul]
 
 theorem slimKappa_starProjection (j : P.slim.finite_centres.toFinset) (y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :
     ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
@@ -217,7 +217,7 @@ theorem slimKappa_starProjection (j : P.slim.finite_centres.toFinset) (y : Block
       gafSlimVector P.toLocalChartFamily P.zero j y := by
     rw [gafSlimVector, blockVectorCLM_apply, blockVectorCLM_apply,
       starProjection_apply_of_mem_tags P.toLocalChartAtlas ht]
-  rw [clm_smul_apply, clm_smul_apply, ContinuousLinearMap.comp_apply,
+  rw [smul_apply, smul_apply, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.comp_apply, hsv]
 
 theorem slim_stage_mfderiv (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)

@@ -195,7 +195,7 @@ theorem edge_family_band_two_stratum :
         letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-          radialScaledContinuous g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+          Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) g).toContinuousRiemannianMetric)
         letI : IsRiemannianManifold I M :=
           radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI : CompleteSpace M :=

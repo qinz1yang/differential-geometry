@@ -86,7 +86,6 @@ lemma sq_sqrt_scalarSobolevWeight {g : SmoothRiemannianMetric I M}
       scalarSobolevWeight (I := I) (M := M) i σ :=
   Real.sq_sqrt (scalarSobolevWeight_nonneg (I := I) (M := M) i σ)
 
-
 instance factScalarSobolevWeight {g : SmoothRiemannianMetric I M} (σ : ℝ) :
     Fact (∀ i : EigenIdx (I := I) (M := M) g,
       0 < scalarSobolevWeight (I := I) (M := M) (g := g) i σ) :=
@@ -678,10 +677,6 @@ instance instCompleteSpace :
     CompleteSpace (ScalarHs (I := I) (M := M) g σ) :=
   (rescaleEquivL2 (I := I) (M := M)
     (g := g) (σ := σ)).toIsometryEquiv.completeSpace
-
-theorem completeSpace :
-    CompleteSpace (ScalarHs (I := I) (M := M) g σ) :=
-  (weightedL2IsometryEquiv (g := g) (σ := σ)).toIsometryEquiv.completeSpace
 
 end ScalarHs
 

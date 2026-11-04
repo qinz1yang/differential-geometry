@@ -30,29 +30,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M'] [IsManifold I ∞ M']
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I ∞ M'] in
-theorem extChartAt_sum_inl_eq (p z : M) :
-    extChartAt I (Sum.inl p : M ⊕ M') (Sum.inl z) = extChartAt I p z := by
-  simp only [extChartAt, OpenPartialHomeomorph.extend_coe, Function.comp_apply,
-    ChartedSpace.sum_chartAt_inl,
-    OpenPartialHomeomorph.lift_openEmbedding_apply (chartAt H p) IsOpenEmbedding.inl (x := z)]
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I ∞ M'] in
-theorem extChartAt_sum_inr_eq (p z : M') :
-    extChartAt I (Sum.inr p : M ⊕ M') (Sum.inr z) = extChartAt I p z := by
-  simp only [extChartAt, OpenPartialHomeomorph.extend_coe, Function.comp_apply,
-    ChartedSpace.sum_chartAt_inr,
-    OpenPartialHomeomorph.lift_openEmbedding_apply (chartAt H p) IsOpenEmbedding.inr (x := z)]
-
 omit [FiniteDimensional ℝ E] in
 set_option backward.isDefEq.respectTransparency false in
 theorem mfderiv_extChartAt_sum_inl (p z : M)
     (hzc : Sum.inl z ∈ (chartAt H (Sum.inl p : M ⊕ M')).source) :
     (mfderiv I 𝓘(ℝ,E) (extChartAt I (Sum.inl p : M ⊕ M')) (Sum.inl z) : E →L[ℝ] E) =
       (mfderiv I 𝓘(ℝ,E) (extChartAt I p) z : E →L[ℝ] E) := by
+  have hH : Nonempty H := ‹Nonempty H›
   have hev : (↑(extChartAt I (Sum.inl p : M ⊕ M')) ∘ (@Sum.inl M M')) =ᶠ[𝓝 z]
       (↑(extChartAt I p) : M → E) :=
-    Filter.Eventually.of_forall (fun w => extChartAt_sum_inl_eq p w)
+    Filter.Eventually.of_forall (fun w => extChartAt_inl_apply)
   have h1 : (mfderiv I 𝓘(ℝ,E)
       (↑(extChartAt I (Sum.inl p : M ⊕ M')) ∘ (@Sum.inl M M')) z : E →L[ℝ] E) =
       (mfderiv I 𝓘(ℝ,E) (extChartAt I p) z : E →L[ℝ] E) :=
@@ -76,9 +63,10 @@ theorem mfderiv_extChartAt_sum_inr (p z : M')
     (hzc : Sum.inr z ∈ (chartAt H (Sum.inr p : M ⊕ M')).source) :
     (mfderiv I 𝓘(ℝ,E) (extChartAt I (Sum.inr p : M ⊕ M')) (Sum.inr z) : E →L[ℝ] E) =
       (mfderiv I 𝓘(ℝ,E) (extChartAt I p) z : E →L[ℝ] E) := by
+  have hH : Nonempty H := ‹Nonempty H›
   have hev : (↑(extChartAt I (Sum.inr p : M ⊕ M')) ∘ (@Sum.inr M M')) =ᶠ[𝓝 z]
       (↑(extChartAt I p) : M' → E) :=
-    Filter.Eventually.of_forall (fun w => extChartAt_sum_inr_eq p w)
+    Filter.Eventually.of_forall (fun w => extChartAt_inr_apply)
   have h1 : (mfderiv I 𝓘(ℝ,E)
       (↑(extChartAt I (Sum.inr p : M ⊕ M')) ∘ (@Sum.inr M M')) z : E →L[ℝ] E) =
       (mfderiv I 𝓘(ℝ,E) (extChartAt I p) z : E →L[ℝ] E) :=

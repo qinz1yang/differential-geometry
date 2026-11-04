@@ -110,7 +110,7 @@ theorem IsImmersionAtOfComplement.comp_of_isInteriorPoint
   set s₀ : Set M := A.source ∩ f ⁻¹' C.source with hs₀
   have hfOn : ContMDiffOn I J n f A.source := by
     rw [hA]
-    exact hf.contMDiffOn_domChart
+    exact hf.contMDiffOn
   have hs₀open : IsOpen s₀ := by
     rw [hs₀]
     exact hfOn.continuousOn.isOpen_inter_preimage A.open_source C.open_source

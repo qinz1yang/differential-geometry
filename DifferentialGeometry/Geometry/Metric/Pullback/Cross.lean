@@ -327,10 +327,4 @@ theorem Diffeomorph.pullbackInnerCross_contMDiff
         ((Diffeomorph.pullbackInnerCross g Φ x : E →L[ℝ] E →L[ℝ] ℝ))) :=
   (Diffeomorph.pullbackMetricCross g Φ).contMDiff
 
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] [IsManifold J ∞ N] in
-theorem Diffeomorph.mfderiv_contMDiffCross
-    (Φ : M ≃ₘ⟮I, J⟯ N) :
-    ContMDiff I J ∞ (Φ : M → N) :=
-  Φ.contMDiff
-
 end DifferentialGeometry

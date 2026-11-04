@@ -127,7 +127,7 @@ lemma christoffelCorrection_eq_christoffelCorrectionCLM
   refine Finset.sum_congr rfl (fun k _ => ?_)
   have hround :
       trivToE (I := I) α x (trivFromE (I := I) α x w) = w :=
-    trivToE_trivFromE (I := I) α hx w
+    (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hx w
   rw [hround]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
@@ -338,8 +338,8 @@ lemma inCoordinates_chartLeviCivita_eq
         ((chartLeviCivita (I := I) g α σ x) (trivFromE (I := I) α x w)) := rfl
   rw [hLHS_unfold]
   rw [chartLeviCivita_apply (I := I) g α σ hx (trivFromE (I := I) α x w)]
-  rw [trivToE_trivFromE (I := I) α hx_base]
-  rw [trivToE_trivFromE (I := I) α hx_base]
+  rw [(trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hx_base]
+  rw [(trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hx_base]
   rw [show christoffelCorrection (I := I) g α x
         (chartESectionRepr (I := I) α σ x) (trivFromE (I := I) α x w) =
       christoffelCorrectionCLM (I := I) g α σ x w from

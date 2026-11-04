@@ -260,8 +260,9 @@ theorem hasDerivAt_modelLift {c₀ s r₀ : ℝ} (hr₀ : 0 < r₀) (hs : s < c�
     rw [ModelField.theta_eq hr₀ hbig, hnormsq]
   have hneg : negPart hk (-(ModelField.modelField k r₀ (modelLift hk c₀ s y))) =
       ((-L / (2 * R)) / w) • u := by
-    rw [ModelField.negPart_neg, ModelField.negPart_modelField, htheta, hlift,
-      Morse.CellAttachment.negPart_recombine, smul_smul, ← neg_smul]
+    rw [← ModelField.negPartL_apply (y := -(ModelField.modelField k r₀ (modelLift hk c₀ s y))),
+      ContinuousLinearMap.map_neg, ModelField.negPartL_apply, ModelField.negPart_modelField,
+      htheta, hlift, Morse.CellAttachment.negPart_recombine, smul_smul, ← neg_smul]
     congr 1
     field_simp
   have hpos : posPart hk (-(ModelField.modelField k r₀ (modelLift hk c₀ s y))) =

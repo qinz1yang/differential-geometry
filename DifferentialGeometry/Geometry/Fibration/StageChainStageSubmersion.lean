@@ -123,7 +123,7 @@ theorem coframe_smul {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     (Tm : Set H) (h : ∀ w ∈ Tm, m * ‖w‖ ≤ a * ‖u w‖) :
     ∀ w ∈ Tm, m * ‖w‖ ≤ (a * R) * ‖(R⁻¹ • u) w‖ := by
   intro w hw
-  rw [clm_smul_apply, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hR)]
+  rw [smul_apply, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hR)]
   have hr : a * R * (R⁻¹ * ‖u w‖) = a * ‖u w‖ := by
     field_simp
   rw [hr]
@@ -179,7 +179,7 @@ theorem circle_stage_core (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw
       ((1 + Ξ 0 / 3) * ρ j.1) * ‖((ρ j.1)⁻¹ • gafCircleVector P.toLocalChartAtlas j) w‖ := by
     intro w hw
     have h := hcof w hw
-    rw [clm_smul_apply, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hρj)]
+    rw [smul_apply, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hρj)]
     have hr : ρ j.1 * ((ρ j.1)⁻¹ * ‖gafCircleVector P.toLocalChartAtlas j w‖) =
         ‖gafCircleVector P.toLocalChartAtlas j w‖ := by
       field_simp
@@ -408,7 +408,7 @@ theorem edge_stage_core (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
 theorem edgeAxis_starProjection_two (j : P.edge.finite_centres.toFinset)
     (z : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) :
     ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection z) = ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) z := by
-  rw [clm_smul_apply, clm_smul_apply, ContinuousLinearMap.comp_apply,
+  rw [smul_apply, smul_apply, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.comp_apply, gafEdgeVector, gafStageQ_edgeVector]
 
 theorem edge_stage_hasMFDerivAt (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)

@@ -52,7 +52,7 @@ theorem extportCertificate_defining (l : Fin 2) (c : globalFaces.base) :
 
 theorem extportCertificate_faceOfDefining (l : Fin 2) :
     (extportFaceLink globalFaces).faceOfDefining l = circleFaceEquiv l :=
-  actualFace_faceIdx globalFaces l
+  Equiv.apply_symm_apply globalFaces.actualFace (circleFaceEquiv l)
 
 theorem extportCertificate_counts :
     extportCertificate.1.circ.definingCount = 2 ∧ extportCertificate.1.circ.cornerCount = 0 :=

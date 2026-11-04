@@ -385,9 +385,14 @@ theorem qPerturbationField_eq (y : Fin n → ℝ) : k.qPerturbationField y =
 theorem posPart_qCancellationField {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 < 3 * c.ε) :
     posPart c.d.hk (k.qCancellationField y) = (-k.qDampingCoefficient y) • posPart c.d.hk y := by
   classical
-  rw [k.qCancellationField_eq, ModelField.posPart_add, ModelField.posPart_add, ModelField.posPart_smul,
-    ModelField.posPart_smul, ModelField.posPart_modelField, k.qPerturbationField_eq, ModelField.posPart_smul,
-    c.posPart_e₀', smul_zero, add_zero]
+  rw [k.qCancellationField_eq]
+  simp only [← ModelField.posPartL_apply]
+  simp only [ContinuousLinearMap.map_add, ContinuousLinearMap.map_smul]
+  simp only [ModelField.posPartL_apply, ModelField.posPart_modelField]
+  rw [k.qPerturbationField_eq]
+  simp only [← ModelField.posPartL_apply]
+  simp only [ContinuousLinearMap.map_smul]
+  simp only [ModelField.posPartL_apply, c.posPart_e₀', smul_zero, add_zero]
   by_cases hT : c.d.χ y ∈ c.orientedChartTube
   · rw [c.posPart_qRestrictedTransverseField_of_mem hy hT]
     simp only [qDampingCoefficient]

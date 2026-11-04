@@ -193,16 +193,6 @@ theorem integralCycleFunctionalOfHomology_apply
       g (integralSingularCycleClassLinearMap 0 X z) :=
   rfl
 
-theorem integralCycleFunctionalOfHomology_add
-    (g h : integralSingularHomology 1 X →ₗ[ℤ] ℤ) :
-    integralCycleFunctionalOfHomology (g + h) =
-      integralCycleFunctionalOfHomology g + integralCycleFunctionalOfHomology h := by
-  apply Subtype.ext
-  change (g + h).comp (integralSingularCycleClassLinearMap 0 X) =
-    g.comp (integralSingularCycleClassLinearMap 0 X) +
-      h.comp (integralSingularCycleClassLinearMap 0 X)
-  rw [LinearMap.add_comp]
-
 theorem integralCycleFunctionalOfHomology_zero :
     integralCycleFunctionalOfHomology (0 : integralSingularHomology 1 X →ₗ[ℤ] ℤ) = 0 := by
   apply Subtype.ext
@@ -214,7 +204,12 @@ def integralCycleFunctionalOfHomologyAddMonoidHom :
     (integralSingularHomology 1 X →ₗ[ℤ] ℤ) →+ ↥(integralCycleFunctionalSubmodule X) where
   toFun := integralCycleFunctionalOfHomology
   map_zero' := integralCycleFunctionalOfHomology_zero
-  map_add' := integralCycleFunctionalOfHomology_add
+  map_add' := fun g h => by
+    apply Subtype.ext
+    change (g + h).comp (integralSingularCycleClassLinearMap 0 X) =
+      g.comp (integralSingularCycleClassLinearMap 0 X) +
+        h.comp (integralSingularCycleClassLinearMap 0 X)
+    rw [LinearMap.add_comp]
 
 def integralCohomologyOneEvaluationAddMonoidHom [PathConnectedSpace X] :
     (integralSingularHomology 1 X →ₗ[ℤ] ℤ) →+ integralSingularCohomology 1 X :=
@@ -353,11 +348,6 @@ theorem integralSingularCohomologyOneLinearEquiv_symm [PathConnectedSpace X] :
     (integralSingularCohomologyOneLinearEquiv X).symm =
       integralCohomologyOneEvaluationLinearMap (X := X) :=
   rfl
-
-theorem integralSingularCohomologyOneLinearEquiv_apply_evaluation [PathConnectedSpace X]
-    (g : integralSingularHomology 1 X →ₗ[ℤ] ℤ) :
-    integralSingularCohomologyOneLinearEquiv X (integralCohomologyOneEvaluationLinearMap g) = g :=
-  LinearEquiv.apply_symm_apply _ _
 
 theorem integralCohomologyOneEvaluationLinearMap_apply_linearEquiv [PathConnectedSpace X]
     (y : integralSingularCohomology 1 X) :

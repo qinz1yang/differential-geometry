@@ -19,7 +19,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-attribute [local instance] fact_finrank_euclideanSpace_four finrank_real_complex_fact'
+attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin finrank_real_complex_fact'
 
 def modelPlaneComplex : ModelPlane ≃ₗᵢ[ℝ] ℂ := Complex.orthonormalBasisOneI.repr.symm
 

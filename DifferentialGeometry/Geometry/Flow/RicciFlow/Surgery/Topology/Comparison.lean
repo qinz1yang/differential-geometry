@@ -137,7 +137,9 @@ theorem connectedComponents_mk_eq_of_mem_preconnected {α : Type*} [TopologicalS
 
 theorem capCollapseMap_preconnected (b : G.ChildBoundary c) :
     IsPreconnected (Set.range (G.capCollapseMap c b)) := by
-  have : PreconnectedSpace (Sphere 2) := sphere_connectedSpace.toPreconnectedSpace
+  have : PreconnectedSpace (Sphere 2) :=
+    (Subtype.connectedSpace (isConnected_sphere (E := EuclideanSpace ℝ (Fin 3))
+      (by rw [← Module.finrank_eq_rank]; norm_num) 0 zero_le_one)).toPreconnectedSpace
   have : PreconnectedSpace ↑(Ioo (-(G.static b.1).delta⁻¹) (G.static b.1).delta⁻¹) :=
     G.capCentralDomain_preconnectedSpace c b
   exact isPreconnected_range (G.capCollapseMap_continuous c b)

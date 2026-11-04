@@ -140,8 +140,6 @@ theorem modelDeriv_eq_coordDerivRSAt {r s : ℕ}
     (I := I) (M := M) r s
   let := tensorRSBundleFiber (𝕜 := 𝕜) (E := E) (H := H)
     (I := I) (M := M) r s
-  let := tensorRSBundle_vector (𝕜 := 𝕜) (E := E) (H := H)
-    (I := I) (M := M) r s
   intro upper lower
   let z₀ : E := extChartAt I x₀ x₀
   let S : Set E := ((extChartAt I x₀).symm ⁻¹' Set.univ) ∩ Set.range I

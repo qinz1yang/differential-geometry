@@ -739,7 +739,7 @@ private theorem metricDualField_totalNabla_apply
     fin_cases i <;> simp [hXsec]
   rw [metricDualField]
   rw [hslots, htotal, hnabla, hXsec]
-  rw [Tensor0SSpace.add_apply, freezeFirstTwoArgs0S_apply]
+  rw [add_apply, freezeFirstTwoArgs0S_apply]
   rw [tensor0S_curry_apply_cons, metricTensorField_apply]
   change (0 : Real) + g.inner x ((cov (fun y : M => Y y) x) X) Z = _
   exact zero_add _
@@ -954,7 +954,7 @@ private theorem normalizedWedgeTensorField_totalNabla_zero
       (-1 : Real) • Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1)
         (tensor0SFieldProduct ∞ A B) by simp,
     totalNabla0SFun_add, totalNabla0SFun_smul]
-  rw [Tensor0SSpace.smul_apply, Tensor0SSpace.add_apply,
+  rw [Tensor0SSpace.smul_apply, add_apply,
     Tensor0SSpace.smul_apply]
   rw [totalNabla0SFun_product_one_one_apply (I := I) cov hcov A B]
   rw [totalNabla0SFun_domDomCongr, Tensor0SSpace.domDomCongr_apply]
@@ -991,7 +991,7 @@ private theorem normalizedWedgeTensorField_totalNabla_of_first_eq
       (-1 : Real) • Tensor0SField.domDomCongr ∞ (Equiv.swap (0 : Fin 2) 1)
         (tensor0SFieldProduct ∞ A B) by simp,
     totalNabla0SFun_add, totalNabla0SFun_smul]
-  rw [Tensor0SSpace.smul_apply, Tensor0SSpace.add_apply,
+  rw [Tensor0SSpace.smul_apply, add_apply,
     Tensor0SSpace.smul_apply]
   rw [totalNabla0SFun_product_one_one_apply (I := I) cov hcov A B]
   rw [totalNabla0SFun_domDomCongr, Tensor0SSpace.domDomCongr_apply]
@@ -1039,7 +1039,7 @@ private theorem tensor0SField_sum_apply
     (∑ i : ι, A i) x v = ∑ i : ι, A i x v := by
   classical
   rw [ContMDiffSection.finset_sum_apply]
-  exact tensor0S_sum_apply (I := I) (fun i => A i x) v
+  exact sum_apply Finset.univ (fun i => A i x) v
 
 omit [T2Space M] in
 private theorem tensor0SField_smul_apply
@@ -1188,7 +1188,7 @@ private theorem exists_spatial_test_tensor_fields
   · intro X Y Z
     change totalNabla0SFun (I := I) (M := M) 2 cov (Upar + wedge) x
         ![X, Y, Z] = _
-    rw [totalNabla0SFun_add, Tensor0SSpace.add_apply, hUparNabla,
+    rw [totalNabla0SFun_add, add_apply, hUparNabla,
       Tensor0SSpace.zero_apply, zero_add]
     change totalNabla0SFun (I := I) (M := M) 2 cov
         (normalizedWedgeTensorField (I := I) beta Wpar) x ![X, Y, Z] = _
@@ -1197,7 +1197,7 @@ private theorem exists_spatial_test_tensor_fields
     rw [hWparValue, hWparValue]
   · intro y X Y
     change (Upar y + wedge y) ![X, Y] = -(Upar y + wedge y) ![Y, X]
-    rw [Tensor0SSpace.add_apply, Tensor0SSpace.add_apply, hUparSkew y X Y]
+    rw [add_apply, add_apply, hUparSkew y X Y]
     change
       -Upar y ![Y, X] +
           normalizedWedgeTensorField (I := I) beta Wpar y ![X, Y] =
@@ -1573,14 +1573,14 @@ private theorem hamilton_intrinsic_test_jet_realization
     exact hDW
   · intro X Y Z
     rw [hUtime, hDU]
-    simp only [S, Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply,
+    simp only [S, add_apply, Tensor0SSpace.smul_apply,
       metricTensorField_apply, smul_eq_mul]
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
     field_simp [HarnackClock.elapsed_ne_zero clock]
     ring
   · intro r y X Y
     simp only [U, ContMDiffSection.coe_add, Pi.add_apply,
-      ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.add_apply,
+      ContMDiffSection.coe_smul, Pi.smul_apply, add_apply,
       Tensor0SSpace.smul_apply, Udot, ContMDiffSection.coe_sub, Pi.sub_apply,
       Tensor0SSpace.sub_apply, smul_eq_mul]
     rw [hUskew y X Y,
@@ -1618,7 +1618,7 @@ private theorem hamilton_intrinsic_test_jet_realization
       Geometry.Operator.roughLap0STensor, ContMDiffSection.coe_add,
       ContMDiffSection.coe_sub, Pi.add_apply, Pi.sub_apply,
       ContMDiffSection.coe_smul, Pi.smul_apply,
-      Tensor0SSpace.add_apply, Tensor0SSpace.sub_apply,
+      add_apply, Tensor0SSpace.sub_apply,
       Tensor0SSpace.smul_apply, smul_eq_mul] using htime
 
 theorem hamilton_test_jet_realization

@@ -226,7 +226,7 @@ theorem solution_metricRm04_eq_kulkarni_of_orthonormalBasis
   have h :=
     DifferentialGeometry.Geometry.Curvature.kn_gform (I := I)
       (riemann_from_ricci_trace (I := I) S horth) X Y Z W
-  simp only [Tensor0SSpace.neg_apply] at h
+  simp only [neg_apply] at h
   rw [h]
   ring
 
@@ -1430,7 +1430,7 @@ private theorem lapRm04Kn_apply
   have hadd (A B : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) (2 + 2)) :
       ((A + B) x) v = A x v + B x v := by
-    rw [ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.add_apply]
+    rw [ContMDiffSection.coe_add, Pi.add_apply, add_apply]
   have hsmul (c : Real)
       (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         (n := (∞ : WithTop ℕ∞)) (2 + 2)) :

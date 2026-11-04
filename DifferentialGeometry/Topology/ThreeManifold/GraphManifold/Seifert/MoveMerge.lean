@@ -365,9 +365,9 @@ theorem mergeModel_mergeSlope (q : ℤ) :
   change torusUnit (sectionFilling q).matching • meridianSlope = sectionSlope q
   rw [meridianSlope, PrimitiveSlope.smul_mk, sectionSlope, PrimitiveSlope.mk_eq_mk_iff]
   right
-  simp [smulVec, val_torusUnit, ConeFilling.torusMatrix_matching, ConeFilling.matchingMatrix,
-    ConeFilling.reflectMatrix, ConeFilling.chartMatrix, sectionFilling, Matrix.mul_apply,
-    Fin.sum_univ_two]
+  simp [smulVec, torusUnit, Units.val_mk, ConeFilling.torusMatrix_matching,
+    ConeFilling.matchingMatrix, ConeFilling.reflectMatrix, ConeFilling.chartMatrix,
+    sectionFilling]
 
 theorem mergeModel_isMergeSeam (q : ℤ) : (mergeModel.{u} q).IsMergeSeam (0 : Fin 1) true :=
   ⟨rfl, (by norm_num : 2 ≤ 3),

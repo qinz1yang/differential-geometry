@@ -409,7 +409,8 @@ theorem bridgeZero_refl_zero (z : ℂ) : bridgeZero σ (σ.refl 0 z) = conj (bri
     exact pairCof_conj z
   have hb : cofBridgeZero σ (σ.refl 0 z) = cofBridgeZero σ z := by
     rw [cofBridgeZero, cofBridgeZero, modThree, modThree, modTwo, modTwo, h1, h2, hc]
-  rw [bridgeZero, bridgeZero, modThree, modThree, modTwo, modTwo, h1, h2, hb, CompactShape.wallSide_refl_zero_sph,
+  rw [bridgeZero, bridgeZero, modThree, modThree, modTwo, modTwo, h1, h2, hb,
+    show σ.wallSide 0 (σ.refl 0 z) = -σ.wallSide 0 z from Complex.conj_im z,
     twoCircle_neg]
 
 theorem sideTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) : sideTwo σ (σ.refl 2 z) = -sideTwo σ z := by

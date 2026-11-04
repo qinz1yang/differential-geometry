@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.Diffeomorph
+public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Geometry.Manifold.VectorField.Pullback
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
 
@@ -132,13 +133,6 @@ private theorem mfderiv_diffeomorph_inverse_identities {n : ℕ∞ω}
   exact ⟨hleft, hright⟩
 
 omit [IsManifold I 2 M] [IsManifold J 2 N] in
-theorem isInvertible_mfderiv_diffeomorph {n : ℕ∞ω}
-    (f : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) (x : M) :
-    (mfderiv I J f x).IsInvertible := by
-  obtain ⟨hleft, hright⟩ := mfderiv_diffeomorph_inverse_identities f hn x
-  exact ContinuousLinearMap.IsInvertible.of_inverse hright hleft
-
-omit [IsManifold I 2 M] [IsManifold J 2 N] in
 theorem inverse_mfderiv_diffeomorph {n : ℕ∞ω}
     (f : M ≃ₘ^n⟮I, J⟯ N) (hn : n ≠ 0) (x : M) :
     (mfderiv I J f x).inverse = mfderiv J I f.symm (f x) := by
@@ -176,7 +170,7 @@ theorem tangentMap_mpullback_diffeomorph {n : ℕ∞ω}
   funext x
   simp only [Function.comp_apply, tangentMap, _root_.VectorField.mpullback,
     TotalSpace.mk.injEq, heq_eq_eq, true_and]
-  exact (isInvertible_mfderiv_diffeomorph f hn x).self_apply_inverse (V (f x))
+  exact (Diffeomorph.isInvertible_mfderiv f hn (x := x)).self_apply_inverse (V (f x))
 
 omit [IsManifold I 2 M] [IsManifold J 2 N] in
 theorem mpullback_diffeomorph_eq_zero_iff {n : ℕ∞ω}
@@ -185,7 +179,7 @@ theorem mpullback_diffeomorph_eq_zero_iff {n : ℕ∞ω}
   change (mfderiv I J f x).inverse (V (f x)) = 0 ↔ V (f x) = 0
   constructor
   · intro hp
-    have hh := (isInvertible_mfderiv_diffeomorph f hn x).self_apply_inverse (V (f x))
+    have hh := (Diffeomorph.isInvertible_mfderiv f hn (x := x)).self_apply_inverse (V (f x))
     rw [hp, map_zero] at hh
     exact hh.symm
   · intro hz
@@ -209,7 +203,7 @@ theorem linearizationAtZero_mpullback_diffeomorph {n : ℕ∞ω}
     (mfderiv I J f x).inverse (A v)) hh
   change (mfderiv I J f x).inverse (mfderiv I J f x (linearizationAtZero hP hPzero v)) =
     (mfderiv I J f x).inverse (linearizationAtZero hV hzero (mfderiv I J f x v)) at hh'
-  rw [(isInvertible_mfderiv_diffeomorph f (ne_of_gt (lt_of_lt_of_le (by norm_num) hmn)) x).inverse_apply_self] at hh'
+  rw [(Diffeomorph.isInvertible_mfderiv f (ne_of_gt (lt_of_lt_of_le (by norm_num) hmn)) (x := x)).inverse_apply_self] at hh'
   exact hh'
 
 theorem det_linearizationAtZero_mpullback_diffeomorph {n : ℕ∞ω}
@@ -221,7 +215,7 @@ theorem det_linearizationAtZero_mpullback_diffeomorph {n : ℕ∞ω}
       ((mpullback_diffeomorph_eq_zero_iff f (ne_of_gt (lt_of_lt_of_le (by norm_num) hmn)) V x).mpr hzero)).toLinearMap =
     LinearMap.det (linearizationAtZero hV hzero).toLinearMap := by
   rw [linearizationAtZero_mpullback_diffeomorph f hmn hV hzero]
-  obtain ⟨e, he⟩ := isInvertible_mfderiv_diffeomorph f (ne_of_gt (lt_of_lt_of_le (by norm_num) hmn)) x
+  obtain ⟨e, he⟩ := Diffeomorph.isInvertible_mfderiv f (ne_of_gt (lt_of_lt_of_le (by norm_num) hmn)) (x := x)
   rw [← he, ContinuousLinearMap.inverse_equiv]
   exact LinearMap.det_conj (linearizationAtZero hV hzero).toLinearMap e.symm.toLinearEquiv
 

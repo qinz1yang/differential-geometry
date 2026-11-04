@@ -226,8 +226,8 @@ private lemma cauchySeq_tensorL2_of_componentBounded
       (tensorChartComponentPou (I := I) (M := M) g r s T α Idx Jdx)
       ((tensorChartComponentPou_contMDiff (I := I) (M := M)
           g r s T α Idx Jdx).continuous.memLp_of_hasCompactSupport (μ := μ)
-        (tensorChartComponentPou_hasCompactSupport (I := I) (M := M)
-          g r s T α Idx Jdx))
+        (HasCompactSupport.of_compactSpace
+          (tensorChartComponentPou (I := I) (M := M) g r s T α Idx Jdx)))
   let f : (i : ι) → SmoothCcTensor g r s → MeasureTheory.Lp ℝ 2 μ :=
     fun i T => componentLp i.1 i.2.1 i.2.2 T
   let F : ℕ → SmoothCcTensor g r s := fun j => (S (φ j)).toCcTensor

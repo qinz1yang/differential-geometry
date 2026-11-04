@@ -68,7 +68,7 @@ theorem exists_edgeDiskCollar_of_strong_edge_family {β γ : ℝ} (hβ : 0 < β)
         letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI : IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x) :=
-          radialScaledContinuous g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+          Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) g).toContinuousRiemannianMetric)
         letI : IsRiemannianManifold 𝓘(ℝ, E3) M :=
           radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) M :=
@@ -83,7 +83,7 @@ theorem exists_edgeDiskCollar_of_strong_edge_family {β γ : ℝ} (hβ : 0 < β)
           letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI : IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x) :=
-            radialScaledContinuous g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+            Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) g).toContinuousRiemannianMetric)
           letI : IsRiemannianManifold 𝓘(ℝ, E3) M :=
             radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI : CompleteSpace M :=
@@ -131,7 +131,7 @@ theorem exists_edgeDiskCollar_of_strong_edge_family {β γ : ℝ} (hβ : 0 < β)
   let _ := m.rescale (ρ p)⁻¹ (inv_pos.mpr hr)
   let _ := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr hr)
   let _ : IsContinuousRiemannianBundle E3 (fun x : M => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ p)⁻¹ (inv_pos.mpr hr)
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g).toContinuousRiemannianMetric)
   let _ : IsRiemannianManifold 𝓘(ℝ, E3) M :=
     radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr hr)
   let _ : CompleteSpace M := (m.rescale_completeSpace_iff (ρ p)⁻¹ (inv_pos.mpr hr)).mpr hM

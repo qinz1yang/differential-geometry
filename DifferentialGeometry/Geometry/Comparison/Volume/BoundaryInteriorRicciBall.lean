@@ -22,7 +22,7 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
 
 theorem boundaryInteriorAtlas_ricci_ball_lower (g : SmoothRiemannianMetric I M) (p : M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      Analysis.inftyW_ne_zero (M := M)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     ∀ κ L : ℝ,
@@ -35,7 +35,7 @@ theorem boundaryInteriorAtlas_ricci_ball_lower (g : SmoothRiemannianMetric I M) 
         -2 * κ ^ 2 * (boundaryInteriorAtlasMetric g).inner x v v ≤
           ricciTensor (boundaryInteriorAtlasMetric g) x v v := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    Analysis.inftyW_ne_zero (M := M)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
   let Φ := DifferentialGeometry.Manifold.interiorAtlasDiffeomorph I ∞ (M := U)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)

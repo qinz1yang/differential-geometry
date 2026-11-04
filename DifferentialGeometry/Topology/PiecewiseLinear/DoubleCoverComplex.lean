@@ -109,7 +109,7 @@ noncomputable def toBoolCocycle [Finite K.faces] (ε : SimplicialBoolCocycle K) 
 
 theorem isCoveringMap [Finite K.faces] (ε : SimplicialBoolCocycle K) :
     IsCoveringMap ε.toBoolCocycle.toFiberBundleCore.proj :=
-  ε.toBoolCocycle.isCoveringMap_proj
+  FiberBundle.isCoveringMap
 
 theorem card_fiber [Finite K.faces] (ε : SimplicialBoolCocycle K) (x : K.space) :
     Nat.card (ε.toBoolCocycle.toFiberBundleCore.proj ⁻¹' {x}) = 2 := by

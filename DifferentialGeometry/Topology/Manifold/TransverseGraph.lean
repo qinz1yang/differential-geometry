@@ -88,7 +88,7 @@ theorem exists_diffeomorph_graph_of_transverse_embedding
     exact isLocalDiffeomorphAt_of_hasMFDerivAt_equiv q hq p A
       ((hq.mdifferentiable (by decide) p).hasMFDerivAt)
   let : T2Space M := T2Space.of_injective_continuous hinj he.continuous
-  have hcover := hloc.isLocalHomeomorph.covering_compact
+  have hcover := isLocalHomeomorph_iff_isCoveringMap.mp hloc.isLocalHomeomorph
   have hbij : Function.Bijective q :=
     ⟨DifferentialGeometry.Topology.Covering.injective_of_continuous_fiber_separating_map hcover
       (fun p ↦ (e p).2) (continuous_snd.comp he.continuous)

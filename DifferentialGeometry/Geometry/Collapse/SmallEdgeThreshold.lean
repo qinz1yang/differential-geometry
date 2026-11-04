@@ -43,13 +43,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
     RiemannianBundle (fun x : S.Carrier => TangentSpace I3 x) :=
   ⟨(S.metric g).toRiemannianMetric⟩
 
-theorem smallModel_edgeContinuous (g : SmoothRiemannianMetric I3 M) :
-    letI _smallBundle := smallModel_edgeBundle S g
-    IsContinuousRiemannianBundle E3 (fun x : S.Carrier => TangentSpace I3 x) := by
-  let smallBundle := smallModel_edgeBundle S g
-  exact ⟨⟨(S.metric g).inner, (S.metric g).contMDiff.continuous,
-    fun x v w => rfl⟩⟩
-
 theorem smallModel_edgeManifold (g : SmoothRiemannianMetric I3 M)
     (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) :
     letI _smallMetric := S.metricSpace
@@ -57,7 +50,8 @@ theorem smallModel_edgeManifold (g : SmoothRiemannianMetric I3 M)
     IsRiemannianManifold I3 S.Carrier := by
   let smallMetric := S.metricSpace
   let smallBundle := smallModel_edgeBundle S g
-  let smallContinuous := smallModel_edgeContinuous S g
+  let : IsContinuousRiemannianBundle E3 (fun x : S.Carrier => TangentSpace I3 x) :=
+    Bundle.instIsContinuousRiemannianBundle ((S.metric g).toContinuousRiemannianMetric)
   have hnorm : IsMetricNorm (S.metric g) := isMetricNorm_of_riemannianBundle (S.metric g)
   refine ⟨fun x y => ?_⟩
   rw [← riemannianEDistOf_eq_riemannianEDist (S.metric g) hnorm,

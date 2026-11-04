@@ -36,18 +36,20 @@ private theorem bareVelocity_to_chartDeriv
     (hasMFDerivWithinAt_extChartAt (I := I) hsrc) hd
     (Set.subset_preimage_image _ _)
   have hfmodel :=
-    DifferentialGeometry.HasMFDerivWithinAt.hasFDerivWithinAt_model hcomp
+    _root_.HasMFDerivWithinAt.hasFDerivWithinAt hcomp
   let A : TangentSpace I (γ t) →L[ℝ]
       TangentSpace 𝓘(ℝ, E) (extChartAt I α (γ t)) :=
     mfderiv I I (chartAt H α) (γ t)
   let B : TangentSpace 𝓘(ℝ, ℝ) t →L[ℝ] TangentSpace I (γ t) :=
     (1 : ℝ →L[ℝ] ℝ).smulRight (X t (γ t))
+  have hfmodel' : HasFDerivWithinAt ((extChartAt I α) ∘ γ)
+      (tangentLinearMapToModel (A.comp B)) s t := hfmodel
   have hraw := mfderiv_chartAt_eq_tangentCoordChange (I := I) hsrc
   have hmodel := congrArg
     (fun A : TangentSpace I (γ t) →L[ℝ]
         TangentSpace 𝓘(ℝ, E) (extChartAt I α (γ t)) =>
       tangentLinearMapToModel A) hraw
-  apply hfmodel.hasDerivWithinAt.congr_deriv
+  apply hfmodel'.hasDerivWithinAt.congr_deriv
   change tangentLinearMapToModel (A.comp B) 1 = _
   rw [tangentLinearMapToModel_comp, ContinuousLinearMap.comp_apply]
   have hvel : ((1 : ℝ →L[ℝ] ℝ).smulRight (X t (γ t))) 1 = X t (γ t) := by

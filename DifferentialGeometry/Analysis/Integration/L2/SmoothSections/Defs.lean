@@ -184,8 +184,11 @@ instance : Sub (SmoothCcTensor g r s) where
             (fun x : M => TensorRSSpace.toModel (S.toSection x)) -
               (fun x : M => TensorRSSpace.toModel (T.toSection x)) := by
           funext x
-          simp [ContMDiffSection.coe_sub, Pi.sub_apply,
-            TensorRSSpace.toModel_sub]
+          have hsub : ∀ a b : TensorRSSpace r s I x,
+              TensorRSSpace.toModel (a - b) =
+                TensorRSSpace.toModel a - TensorRSSpace.toModel b :=
+            fun a b => (tensorRSSpaceContinuousLinearEquiv (I := I) r s x).map_sub a b
+          simp [ContMDiffSection.coe_sub, Pi.sub_apply, hsub]
         rw [h]
         exact S.hasCompactSupport.sub T.hasCompactSupport }
 
@@ -297,8 +300,12 @@ instance : Module ℝ (SmoothCcTensor g r s) :=
 @[simp] lemma SmoothCcTensor.toFun_sub (S T : SmoothCcTensor g r s) :
     (S - T).toFun = S.toFun - T.toFun := by
   funext x
+  have hsub : ∀ a b : TensorRSSpace r s I x,
+      TensorRSSpace.toModel (a - b) =
+        TensorRSSpace.toModel a - TensorRSSpace.toModel b :=
+    fun a b => (tensorRSSpaceContinuousLinearEquiv (I := I) r s x).map_sub a b
   simp [SmoothCcTensor.toFun, SmoothCcTensor.toSection_sub,
-    ContMDiffSection.coe_sub, Pi.sub_apply, TensorRSSpace.toModel_sub]
+    ContMDiffSection.coe_sub, Pi.sub_apply, hsub]
 
 @[simp] lemma SmoothCcTensor.toFun_smul (c : ℝ) (S : SmoothCcTensor g r s) :
     (c • S).toFun = c • S.toFun := by

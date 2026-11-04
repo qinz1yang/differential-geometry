@@ -50,7 +50,7 @@ theorem trace_rawBundleEndomorphismConnLap_metric_pullback
     letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
     letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
     letI := Bundle.ExteriorPower.fiberBundle F V 2
-    letI := Bundle.ExteriorPower.vector_bundle F V 2
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     let hι₁ := hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
     let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
@@ -67,7 +67,7 @@ theorem trace_rawBundleEndomorphismConnLap_metric_pullback
   let _ : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let _ := Bundle.ExteriorPower.fiberBundle F V 2
-  let _ := Bundle.ExteriorPower.vector_bundle F V 2
+  let _ := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let _ := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
   intro hι₁ cov T hT R

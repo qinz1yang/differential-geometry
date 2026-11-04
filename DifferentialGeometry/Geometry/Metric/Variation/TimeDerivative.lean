@@ -68,7 +68,7 @@ theorem metricTimeDerivWithin_apply
     t hA.hasDerivWithinAt
   have heq : derivWithin (fun s => A s v) J t = derivWithin A J t v :=
     hev.derivWithin hJ
-  rw [metricTimeDerivWithin, Tensor0SSpace.add_apply,
+  rw [metricTimeDerivWithin, add_apply,
     covariantEndomorphismAction0S_apply, heq]
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

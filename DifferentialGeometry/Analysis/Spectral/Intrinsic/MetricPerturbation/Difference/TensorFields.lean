@@ -68,19 +68,13 @@ attribute [local instance]
   pointwiseTensorRSModelNormedSpace
   pointwiseTensor01TotalSpaceTopology
   pointwiseTensor01FiberBundle
-  pointwiseTensor01VectorBundle
-  pointwiseTensor01ContMDiffVectorBundle
   pointwiseTensor02TotalSpaceTopology
   pointwiseIteratedTensor02FiberBundle
-  pointwiseIteratedTensor02VectorBundle
-  pointwiseIteratedTensor02ContMDiffVectorBundle
   pointwiseTensor03TotalSpaceTopology
   pointwiseTensor03FiberBundle
-  pointwiseTensor03VectorBundle
   pointwiseTensor03ContMDiffVectorBundle
   pointwiseTensor04TotalSpaceTopology
   pointwiseTensor04FiberBundle
-  pointwiseTensor04VectorBundle
   pointwiseTensor04ContMDiffVectorBundle
   pointwiseTensorRSTotalSpaceTopology
   pointwiseTensorRSFiberBundle

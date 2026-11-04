@@ -375,9 +375,6 @@ theorem retained_meets_protected_anti_protectedRadius {ρ₁ ρ₂ : ℝ} (h₁ 
     simpa only [one_div] using one_div_le_one_div_of_le (pow_pos h₁ 2) hsq
   exact ⟨x, hx, hmk, hsc.trans hinv⟩
 
-theorem sumEmpty_symm_apply {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [IsEmpty Y]
-    (x : X) : (Homeomorph.sumEmpty X Y).symm x = Sum.inl x := rfl
-
 def twoBallRetainedCutCap :
     CutCapTopology TubeDomain (ThreeBall ⊕ ThreeBall) PEmpty (ThreeBall ⊕ ThreeBall) where
   tubes := cylinderTubeSystem

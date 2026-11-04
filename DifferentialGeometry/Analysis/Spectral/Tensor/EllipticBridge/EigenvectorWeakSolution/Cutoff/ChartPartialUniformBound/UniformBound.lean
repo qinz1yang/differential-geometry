@@ -83,7 +83,7 @@ private lemma chartPushedRaw_cutoff_contDiff (α : M) :
         (⇑(chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯))) :=
   DifferentialGeometry.Analysis.Laplacian.SmoothFChartResidualBilinearBound.chartPushedRaw_contDiff
     (I := I) (M := M)
-    (chartKernelCutoff_contMDiff (I := I) (M := M) α)
+    (chartKernelCutoff (I := I) (M := M) α).contMDiff
     (cutoffKernelM_subset_chart_source (I := I) (M := M) α)
 
 omit [CompleteSpace E] in
@@ -885,7 +885,7 @@ private lemma exists_const_eLpNorm_cutoffCovDerivComponent_le_uniform
       (I := I) (M := M) g r s α
       (fun x : M => ((chartKernelCutoff (I := I) (M := M) α
         : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
-      (chartKernelCutoff_contMDiff (I := I) (M := M) α).continuous.measurable.aestronglyMeasurable
+      (chartKernelCutoff (I := I) (M := M) α).contMDiff.continuous.measurable.aestronglyMeasurable
       (fun x => (chartKernelCutoff_mem_Icc (I := I) (M := M) α x).1)
       (fun x => (chartKernelCutoff_mem_Icc (I := I) (M := M) α x).2)
       hKα_compact

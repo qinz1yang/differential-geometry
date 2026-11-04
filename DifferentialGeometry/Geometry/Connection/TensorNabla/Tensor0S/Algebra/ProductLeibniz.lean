@@ -168,7 +168,7 @@ theorem tensor0SProductNabla_apply
       nablaA x (Fin.cons X vA) * B x vB +
         A x vA * nablaB x (Fin.cons X vB) := by
   simp only [tensor0SProductNabla, ContMDiffSection.coe_add, Pi.add_apply,
-    Tensor0SSpace.add_apply, Tensor0SField.domDomCongr_apply,
+    add_apply, Tensor0SField.domDomCongr_apply,
     Tensor0SSpace.domDomCongr_apply, tensor0SField_product_apply]
   refine congrArg₂ (· + ·)
     (congrArg₂ (· * ·) (congrArg (nablaA x) ?_) (congrArg (B x) ?_))
@@ -371,7 +371,7 @@ theorem tensor0SProductNabla2_apply
     rw [cons_apply_frontExtendEquiv]
     rw [cons_append_comp_leibnizRight]
   simp only [tensor0SProductNabla2, ContMDiffSection.coe_add, Pi.add_apply,
-    Tensor0SSpace.add_apply, Tensor0SField.domDomCongr_apply,
+    add_apply, Tensor0SField.domDomCongr_apply,
     Tensor0SSpace.domDomCongr_apply]
   change
     tensor0SProductNabla nablaA nabla2A B nablaB x
@@ -433,7 +433,7 @@ theorem tensor0SFieldProduct_hasDerivAt
     HasDerivAt
       (fun r : Real => tensor0SFieldProduct ∞ (A r) (B r) x v)
       ((Adot.product (B t x) + (A t x).product Bdot) v) t := by
-  simp only [tensor0SField_product_apply, Tensor0SSpace.add_apply,
+  simp only [tensor0SField_product_apply, add_apply,
     Tensor0SSpace.product_apply]
   apply hasDerivAt_iff_tendsto_slope.mpr
   have hmul :=

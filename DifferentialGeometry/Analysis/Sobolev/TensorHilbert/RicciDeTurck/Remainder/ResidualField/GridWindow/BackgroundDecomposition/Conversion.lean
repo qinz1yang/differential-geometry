@@ -391,7 +391,7 @@ lemma ricciContractionRemainderField_eq_decomposition (S : SmoothCcTensor g₀ 0
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply tensorRSSpace_ext 2 2 x
+  apply ContinuousLinearMap.ext
   intro D
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
@@ -725,7 +725,7 @@ lemma bgRCommCoeffField_eq_decomposition (g : SmoothRiemannianMetric I M) :
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply tensorRSSpace_ext 2 2 x
+  apply ContinuousLinearMap.ext
   intro D
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
@@ -1226,7 +1226,7 @@ lemma sharpGradKoszulResidualField_eq_decomposition (P : SmoothCcTensor g₀ 0 2
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply tensorRSSpace_ext 2 2 x
+  apply ContinuousLinearMap.ext
   intro D
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext

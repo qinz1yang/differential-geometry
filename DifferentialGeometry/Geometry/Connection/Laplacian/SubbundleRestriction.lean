@@ -35,7 +35,7 @@ theorem rawBundleConnLap_restrict_subtypeVal
         rawBundleConnLap g cov (fun y => (σ y : V y)) x := by
   let _ := S.totalSpaceTopology
   let _ := S.fiberBundle
-  let _ := S.vector_bundle
+  let _ := S.vectorPrebundle.toVectorBundle
   let _ := S.contMDiffVectorBundle
   intro σ x
   let τ : Cₛ^∞⟮I; F, V⟯ :=

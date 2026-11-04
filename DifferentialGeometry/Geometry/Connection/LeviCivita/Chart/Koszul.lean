@@ -177,7 +177,7 @@ theorem chartGramBilin_injective_on_source (g : SmoothRiemannianMetric I M) (p :
     by_contra hn
     exact (ne_of_gt (g.pos x _ hn)) hin
   have hback := congrArg (trivToE (I := I) p x) hz
-  rw [trivToE_trivFromE (I := I) p hbase, map_zero] at hback
+  rw [(trivializationAt E (TangentSpace (I)) (p)).continuousLinearMapAt_symmL (R := ℝ) hbase, map_zero] at hback
   exact sub_eq_zero.mp hback
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

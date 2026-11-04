@@ -16,8 +16,6 @@ namespace DifferentialGeometry.Topology.Surface
 
 open DifferentialGeometry.Topology
 
-local instance factZeroLtOne : Fact ((0 : ℝ) < 1) := ⟨zero_lt_one⟩
-
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 theorem localTrivialization_of_homeomorph_prod {B C F : Type*} [TopologicalSpace B]
@@ -120,12 +118,6 @@ theorem capParam_boundary :
       show (q.2 : ℝ) = capEndT 1
       rw [h1]
       norm_num [capEndT, capSign]
-
-theorem sphere_band_card : Fintype.card (Fin 2) = 2 :=
-  (disk_face_count_row (C := Icc (0 : ℝ) 1) capParam continuous_capParam
-    injective_capParam capParam_disjoint sphereBand isCompact_sphereBand
-    bandProj continuous_bandProj bandProj_locallyTrivial capParam_cover
-    capParam_inter_band capParam_boundary).1 ⟨Homeomorph.refl _⟩
 
 theorem sphere_band_unique {ι : Type*} [Fintype ι] (h : ι → Disk 2 → SphereTwo)
     (hh : ∀ i, Continuous (h i)) (hinj : ∀ i, Injective (h i))

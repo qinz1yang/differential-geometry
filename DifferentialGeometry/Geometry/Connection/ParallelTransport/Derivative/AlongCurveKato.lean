@@ -4,8 +4,6 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 open Set Function Filter Manifold Bundle
@@ -73,27 +71,6 @@ theorem inner_self_kato_along
         g.inner (γ t) (covDerivAlong (I := I) g γ V t)
           (covDerivAlong (I := I) g γ V t))) t :=
   (inner_covDeriv_hasDerivAt_along (I := I) hn g γ V V t hγ hVderiv hV).const_mul 2
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem inner_self_hasDerivAt_along_const
-    (g : SmoothRiemannianMetric I M) (p : M) (w : TangentSpace I p) (t : ℝ) :
-    HasDerivAt (fun _ : ℝ => g.inner p w w) (0 : ℝ) t := by
-  have hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (fun _ : ℝ => p) t := contMDiffAt_const
-  have hVrep : DifferentiableAt ℝ
-      (chartRepAt (I := I) (fun _ : ℝ => p) (fun _ : ℝ => w) t) t := by
-    have hconst : chartRepAt (I := I) (fun _ : ℝ => p) (fun _ : ℝ => w) t =
-        fun _ : ℝ => chartRepAt (I := I) (fun _ : ℝ => p) (fun _ : ℝ => w) t t := rfl
-    rw [hconst]
-    exact differentiableAt_const _
-  have h := inner_self_hasDerivAt_along (I := I)
-    (by simp : (1 : WithTop ℕ∞) ≤ ∞) g (fun _ : ℝ => p) (fun _ : ℝ => w) t hγ hVrep
-  have hzero : covDerivAlong (I := I) g (fun _ : ℝ => p) (fun _ : ℝ => w) t = 0 := by
-    have hderiv : deriv (fun _ : ℝ => (w : E)) t = 0 := deriv_const t w
-    have hconst := covDerivAlong_const (I := I) g p (fun _ : ℝ => w) t
-      (differentiableAt_const w)
-    rw [hconst, hderiv]
-  rw [hzero] at h
-  simpa using h
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem hasDerivAt_deriv_inner_self_along

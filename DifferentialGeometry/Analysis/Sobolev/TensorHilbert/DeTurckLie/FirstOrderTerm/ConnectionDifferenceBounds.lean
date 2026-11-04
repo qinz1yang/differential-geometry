@@ -721,7 +721,7 @@ theorem lieFirstOrder_connectionDifferenceBackground_decomp (g₀ g₁ g_bg : Sm
   rw [deTurckLieFirstOrderBackgroundConnectionDifference_toSection, connectionDifferenceSection_toSection,
     show (lieFirstOrderFixCd (I := I) (M := M) g₀ g_bg).toSection x =
       connectionDifferenceFib (I := I) g₀ g_bg x from rfl]
-  refine tensorRSSpace_ext 1 2 x (fun om => ?_)
+  refine ContinuousLinearMap.ext (fun om => ?_)
   rw [show ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
       (connectionDifferenceFib (I := I) g₁ g₀ x + connectionDifferenceFib (I := I) g₀ g_bg x : TensorRSSpace 1 2 I x)) om) =
       (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from

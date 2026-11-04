@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Tensor0S.Part
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Decomposition
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SInnerLeibniz
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
 @[expose] public section
 
@@ -144,9 +145,9 @@ theorem inner0S_mdiff {s : ℕ}
           (fun y : M => ∑ J0 : Fin s -> Idx,
             (∏ a : Fin s, U y (I0 a) (J0 a)) * cA y I0 * cB y J0) x := by
       intro I0
-      have hsum := DifferentialGeometry.Tensor.Coordinates.mdiffAt_finset_sum_real
-        (I := I) (x := x) (t := (Finset.univ : Finset (Fin s -> Idx)))
-        (fun J0 => fun y : M => (∏ a : Fin s, U y (I0 a) (J0 a)) * cA y I0 * cB y J0)
+      have hsum := MDifferentiableAt.sum
+        (I := I) (t := (Finset.univ : Finset (Fin s -> Idx)))
+        (f := fun J0 => fun y : M => (∏ a : Fin s, U y (I0 a) (J0 a)) * cA y I0 * cB y J0)
         (fun J0 _ => hsummand I0 J0)
       have heqfun :
           (Finset.univ : Finset (Fin s -> Idx)).sum
@@ -156,9 +157,9 @@ theorem inner0S_mdiff {s : ℕ}
               (∏ a : Fin s, U y (I0 a) (J0 a)) * cA y I0 * cB y J0 := by
         funext y; rw [Finset.sum_apply]
       rwa [heqfun] at hsum
-    have hsumI := DifferentialGeometry.Tensor.Coordinates.mdiffAt_finset_sum_real
-      (I := I) (x := x) (t := (Finset.univ : Finset (Fin s -> Idx)))
-      (fun I0 => fun y : M => ∑ J0 : Fin s -> Idx,
+    have hsumI := MDifferentiableAt.sum
+      (I := I) (t := (Finset.univ : Finset (Fin s -> Idx)))
+      (f := fun I0 => fun y : M => ∑ J0 : Fin s -> Idx,
         (∏ a : Fin s, U y (I0 a) (J0 a)) * cA y I0 * cB y J0)
       (fun I0 _ => hinner I0)
     have heqfun :
@@ -295,7 +296,7 @@ theorem nabla_partialEval0S {s : ℕ}
     (freezeFirstTwoArgs0S (I := I) (nabla2T x) (X x) (Y x) +
         tensor0SCurry (I := I) (𝕜 := Real) (M := M) s x (nablaT x)
           ((cov (fun y : M => Y y) x) (X x))) v
-  rw [Tensor0SSpace.add_apply (I := I) s x]
+  rw [add_apply]
   rw [hLHS, hfreeze, hcurry, hRHStot]
   ring
 

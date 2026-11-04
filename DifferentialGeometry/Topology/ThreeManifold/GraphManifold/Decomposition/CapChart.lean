@@ -14,9 +14,6 @@ open scoped Manifold ContDiff Topology InnerProductSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance fact_finrank_three_ASML1bC :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
-
 def southCapInv (q : EuclideanSpace ℝ (Fin 2) × ℝ) : EuclideanSpace ℝ (Fin 3) :=
   (1 + q.2) • ((DifferentialGeometry.Topology.Handle.stereoChart northPole).symm q.1 :
     EuclideanSpace ℝ (Fin 3))

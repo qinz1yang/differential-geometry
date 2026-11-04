@@ -4,11 +4,10 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 public import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.KernelMotion
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorKernel
+public import DifferentialGeometry.Geometry.Connection.AlongCurveAlternating
 public import DifferentialGeometry.Analysis.Matrix.Rank
 
 @[expose] public section
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -24,12 +23,6 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
-
-noncomputable local instance twoFormFiniteDimensional (x : M)
-    [FiniteDimensional Real E] :
-    FiniteDimensional Real (TangentSpace I x [⋀^Fin 2]→L[Real] Real) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
-    (Module.finBasis Real (TangentSpace I x))).finiteDimensional_of_finite
 
 private theorem diagonal_mulVec_apply {q : Fin 3 → Real} {w : Fin 3 → Real} (i : Fin 3) :
     Matrix.mulVec (Matrix.diagonal q) w i = q i * w i := by

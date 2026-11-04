@@ -102,16 +102,6 @@ lemma slotInsertBilinearCurryCLM_add (s : ℕ) (x : M)
   apply ContinuousLinearMap.ext; intro v0
   simp only [add_apply, slotInsertBilinearCurryCLM_apply, map_add]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-lemma slotInsertBilinearCurryCLM_smul (s : ℕ) (x : M) (c : ℝ)
-    (Term : TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x))
-    (D : Tensor0SSpace (s + 1) I x) :
-    slotInsertBilinearCurriedCLM (I := I) (M := M) s x Term (c • D) =
-      c • slotInsertBilinearCurriedCLM (I := I) (M := M) s x Term D := by
-  apply ContinuousLinearMap.ext; intro v0
-  simp only [smul_apply, slotInsertBilinearCurryCLM_apply, map_smul]
-
 def slotInsertBilinearCLM (s : ℕ) (x : M)
     (Term : TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x)) :
     Tensor0SSpace (s + 1) I x →L[ℝ] Tensor0SSpace (s + 1 + 1) I x :=
@@ -122,7 +112,12 @@ def slotInsertBilinearCLM (s : ℕ) (x : M)
       map_add' := fun D D' => by
         rw [slotInsertBilinearCurryCLM_add, curry_symm_add]
       map_smul' := fun c D => by
-        rw [slotInsertBilinearCurryCLM_smul, curry_symm_smul]; rfl }
+        rw [show slotInsertBilinearCurriedCLM (I := I) (M := M) s x Term (c • D) =
+              c • slotInsertBilinearCurriedCLM (I := I) (M := M) s x Term D from
+            ContinuousLinearMap.ext (fun v0 =>
+              map_smul (slotInsertEndoFib (I := I) (M := M) (s + 1) 0 x (Term v0)) c D),
+          curry_symm_smul]
+        rfl }
 
 abbrev slotInsertBilinear (s : ℕ) (x : M)
     (Term : TangentSpace I x →L[ℝ] (TangentSpace I x →L[ℝ] TangentSpace I x)) :

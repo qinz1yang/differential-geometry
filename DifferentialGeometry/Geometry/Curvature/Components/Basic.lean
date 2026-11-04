@@ -81,7 +81,7 @@ theorem tensor0SSpace_sum_apply {ι : Type*} [Fintype ι] {s : ℕ}
     (v : Fin s -> TangentSpace I x) :
     ((∑ i : ι, T i) v) = ∑ i : ι, (T i) v := by
   classical
-  exact Tensor0SSpace.sum_apply (I := I) Finset.univ s x T v
+  exact sum_apply Finset.univ T v
 
 omit [DecidableEq Idx] in
 private theorem basisTensor0S_empty_eq_scalarOne

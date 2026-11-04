@@ -45,7 +45,7 @@ theorem contMDiffWithinAt_traceNormalizedCurvatureEndomorphism
     let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     let := Bundle.ExteriorPower.totalSpaceTopology F V 2
     let := Bundle.ExteriorPower.fiberBundle F V 2
-    let := Bundle.ExteriorPower.vector_bundle F V 2
+    let := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
     ContMDiffWithinAt J (I.prod 𝓘(ℝ, (⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F)) n
       (fun q => TotalSpace.mk' ((⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F)
         (E := fun x => (⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x)) (b q)
@@ -53,7 +53,7 @@ theorem contMDiffWithinAt_traceNormalizedCurvatureEndomorphism
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let := Bundle.ExteriorPower.fiberBundle F V 2
-  let := Bundle.ExteriorPower.vector_bundle F V 2
+  let := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
   have hAs : ContMDiffWithinAt J
       (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin 4 => F) ℝ)) n
       (fun q => TotalSpace.mk'
@@ -103,14 +103,14 @@ theorem contMDiff_traceNormalizedCurvatureEndomorphism (n : ℕ∞ω) (hn : n �
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := totalSpaceTopology F V 2
     letI := fiberBundle F V 2
-    letI := vector_bundle F V 2
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
     ContMDiff I (I.prod 𝓘(ℝ, (⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F)) n
       (fun x => TotalSpace.mk' ((⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F) x
         (exteriorPower.traceNormalizedCurvatureEndomorphism (T x) (hT x))) := by
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := totalSpaceTopology F V 2
   let := fiberBundle F V 2
-  let := vector_bundle F V 2
+  let := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
   intro x
   exact contMDiffWithinAt_univ.mp
     (contMDiffWithinAt_traceNormalizedCurvatureEndomorphism F V n hn T hT
@@ -128,7 +128,7 @@ theorem contMDiffOnSpacetimeEndomorphism_traceNormalizedCurvatureEndomorphism
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
     letI := Bundle.ExteriorPower.fiberBundle F V 2
-    letI := Bundle.ExteriorPower.vector_bundle F V 2
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     ContMDiffOnSpacetimeEndomorphism (I := I) (F := ⋀[ℝ]^2 F)
       (V := fun x => ⋀[ℝ]^2 (V x)) (n := ∞)
@@ -136,7 +136,7 @@ theorem contMDiffOnSpacetimeEndomorphism_traceNormalizedCurvatureEndomorphism
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let := Bundle.ExteriorPower.fiberBundle F V 2
-  let := Bundle.ExteriorPower.vector_bundle F V 2
+  let := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
   let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   apply contMDiffOnSpacetimeEndomorphism_of_contMDiffOn_hom_bundle
   intro p hp
@@ -155,7 +155,7 @@ def traceNormalizedCurvatureSelfAdjointSection
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := totalSpaceTopology F V 2
     letI := fiberBundle F V 2
-    letI := vector_bundle F V 2
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
     letI := contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     letI := isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
     let S := selfAdjointSubbundle (I := I) (F := ⋀[ℝ]^2 F)
@@ -167,7 +167,7 @@ def traceNormalizedCurvatureSelfAdjointSection
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := totalSpaceTopology F V 2
   let := fiberBundle F V 2
-  let := vector_bundle F V 2
+  let := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
   let := contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let := isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
   let S := selfAdjointSubbundle (I := I) (F := ⋀[ℝ]^2 F)
@@ -193,7 +193,7 @@ theorem traceNormalizedCurvatureSelfAdjointSection_coe
     letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
     letI := totalSpaceTopology F V 2
     letI := fiberBundle F V 2
-    letI := vector_bundle F V 2
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
     letI := contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     letI := isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
     ((traceNormalizedCurvatureSelfAdjointSection F V T hT hTsmooth x) :

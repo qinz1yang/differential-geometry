@@ -62,7 +62,8 @@ theorem exists_childCore_interior_point (c : ConnectedComponents Q.Carrier) :
   apply ((𝓡∂ 3).isInteriorPoint_iff_not_isBoundaryPoint x.1).mpr
   intro hb
   have hxc : x ∈ (𝓡∂ 3).boundary (E.ChildCore c) := by
-    rw [E.childCore_boundary c]
+    change x ∈ (𝓡∂ 3).boundary (E.childCoreOpen c)
+    rw [(𝓡∂ 3).boundary_open (u := E.childCoreOpen c)]
     exact hb
   exact ((𝓡∂ 3).isInteriorPoint_iff_not_isBoundaryPoint x).mp hx hxc
 

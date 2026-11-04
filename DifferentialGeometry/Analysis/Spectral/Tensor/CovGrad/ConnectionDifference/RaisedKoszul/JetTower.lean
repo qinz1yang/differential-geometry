@@ -315,7 +315,7 @@ lemma raisedKoszul_eq_cometricRaiseSlot0Field_koszulCovecCc
   apply ContMDiffSection.ext
   intro x
   rw [raisedKoszul_toSection, cometricRaiseSlot0Field_toSection]
-  apply tensorRSSpace_ext 1 2 x
+  apply ContinuousLinearMap.ext
   intro om
   apply ContinuousMultilinearMap.ext
   intro YZ

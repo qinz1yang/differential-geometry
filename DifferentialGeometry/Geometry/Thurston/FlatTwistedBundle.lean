@@ -609,7 +609,7 @@ theorem exists_kleinLens_eq (y : mobiusLens.{u}.Carrier) (hy : mobiusBundleFunct
     hq).mpr (Or.inl ?_)
   rw [modelPoint_kleinPoint, hmodel]
 
-attribute [local instance] fact_finrank_euclideanSpace_four
+attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin
 
 theorem contDiff_kleinWidth : ContDiff ℝ ∞ kleinWidth :=
   (contDiff_const.sub ((Real.contDiff_cos.comp (contDiff_const.mul contDiff_id)).pow 2)).sqrt

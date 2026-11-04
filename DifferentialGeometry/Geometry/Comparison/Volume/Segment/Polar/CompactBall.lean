@@ -8,8 +8,6 @@ public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Integr
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 open Bundle Manifold MeasureTheory Set
@@ -74,7 +72,9 @@ theorem riemannianVolumeMeasure_ball_eq_lintegral_paramDensity_expMap
   have hKL : K ⊆ L := fun _ hv =>
     ⟨extendibleMinimizingDomain_subset_minimizingDomain (I := I) g hEnorm p hv.1, hv.2⟩
   have hdiff : (modelHaar (E := E)) (L \ K) = 0 := by
-    let _ : Measure.IsAddHaarMeasure (modelHaar (E := E)) := modelHaar_isAddHaarMeasure
+    let _ : Measure.IsAddHaarMeasure (modelHaar (E := E)) :=
+      isAddHaarMeasure_basis_addHaar
+        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E)
     apply measure_mono_null ?_
       (measure_minimizingDomain_sdiff_extendibleMinimizingDomain
         (I := I) g p (modelHaar (E := E)))

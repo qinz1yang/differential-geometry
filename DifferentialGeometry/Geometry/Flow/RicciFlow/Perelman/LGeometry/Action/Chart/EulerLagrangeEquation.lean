@@ -108,7 +108,7 @@ private theorem lGramPair_deriv
         (trivializationAt E (TangentSpace I) p).baseSet := by
       rw [TangentBundle.trivializationAt_baseSet]
       exact hssrc
-    exact trivToE_trivFromE (I := I) p hsbase (q s)
+    exact (trivializationAt E (TangentSpace (I)) (p)).continuousLinearMapAt_symmL (R := ℝ) hsbase (q s)
   have hZ_eq : chartRepAtBase (I := I) p alpha Z =ᶠ[nhds r]
       (fun _ : Real ↦ z) := by
     filter_upwards [htarget] with s hs
@@ -120,7 +120,7 @@ private theorem lGramPair_deriv
         (trivializationAt E (TangentSpace I) p).baseSet := by
       rw [TangentBundle.trivializationAt_baseSet]
       exact hssrc
-    exact trivToE_trivFromE (I := I) p hsbase z
+    exact (trivializationAt E (TangentSpace (I)) (p)).continuousLinearMapAt_symmL (R := ℝ) hsbase z
   have hcovA : covDerivAlong (I := I) g alpha A r =
       trivFromE (I := I) p (alpha r)
         (q' + chartChristoffelContraction (I := I) g p
@@ -375,7 +375,7 @@ private theorem lScalPair
   rw [inner_gradientFun]
   have hmf := mfderiv_scalar_eq_chart_fderiv (I := I) p
     (S.scalar t) hxsrc (by simpa only [hright] using hy) hf Y
-  rw [trivToE_trivFromE (I := I) p hxbase w, hright] at hmf
+  rw [(trivializationAt E (TangentSpace (I)) (p)).continuousLinearMapAt_symmL (R := ℝ) hxbase w, hright] at hmf
   exact hmf.symm
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
@@ -409,7 +409,7 @@ private theorem lAccelPair
   change (S.base.metric (T - s ^ 2)).inner x
       (trivFromE (I := I) p x
         (trivToE (I := I) p x (lRegularizedAccel S T s x A))) Y = _
-  rw [trivFromE_trivToE (I := I) p hxbase]
+  rw [(trivializationAt E (TangentSpace (I)) (p)).symmL_continuousLinearMapAt (R := ℝ) hxbase]
   rw [(S.base.metric (T - s ^ 2)).symm x]
   rw [lRegularizedAccel_inner]
   rw [← lScalPair (I := I) S hS p ht hy w]

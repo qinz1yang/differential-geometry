@@ -31,7 +31,7 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
 theorem exists_boundary_physical_minimum (g : SmoothRiemannianMetric I M) (p : M)
     (b : modelBoundary.boundaryE) (hb : extChartAt I p p = modelBoundaryParam I b) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      Analysis.inftyW_ne_zero (M := M)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -86,7 +86,7 @@ theorem exists_boundary_physical_minimum (g : SmoothRiemannianMetric I M) (p : M
                         arcLength k (fun r => boundaryPhasePoint k σ v (r - a)) s t ≤
                           arcLength k η s t) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    Analysis.inftyW_ne_zero (M := M)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g

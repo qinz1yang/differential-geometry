@@ -13,6 +13,7 @@ noncomputable section
 
 open Set Function
 open scoped Manifold ContDiff Topology
+attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -57,12 +58,6 @@ theorem sectionalBoundedBelow_zero_of_euclidean74 {P : ConnectedClosedOrientedMa
   simpa only [pow_two] using (hc x v w).ge
 
 section SphereTwoTimesCircle
-
-local instance sphereTwoDimensionFact : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨by simp⟩
-
-local instance sphereOneDimensionFact : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 1 + 1) :=
-  ⟨by simp⟩
 
 def sphereTwoTimesCircleMetric :
     SmoothRiemannianMetric ((𝓡 2).prod (𝓡 1)) SphereTwoTimesCircle :=

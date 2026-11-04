@@ -28,7 +28,11 @@ namespace DifferentialGeometry.Geometry.Collapse.EdgeCapGeodesic
 
 attribute [local instance] capExampleSigma capExampleMetricSpace capExampleEDist
   capExampleDist capExampleUniform capExampleEMetric capExamplePseudo capExampleBundle
-  capExampleRiemannian capExampleContinuous capExampleComplete capExampleProper capExampleDimension
+  capExampleRiemannian capExampleComplete capExampleProper capExampleDimension
+local instance :
+    IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : E3 → Type _) :=
+  Bundle.instIsContinuousRiemannianBundle capExampleMetric.toContinuousRiemannianMetric
+
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Topology
 

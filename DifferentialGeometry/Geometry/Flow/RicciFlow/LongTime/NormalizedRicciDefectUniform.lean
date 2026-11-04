@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterfaceProps
-public import DifferentialGeometry.Topology.Order.SequenceThreshold
+public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 
 @[expose] public section
 
@@ -46,7 +46,7 @@ theorem eventually_normalizedRicciDefect_lt_of_seq {P : OrientedThreeStage.{u}} 
     obtain ⟨j, hj⟩ := hev.exists
     exact absurd (hj (q j) (hqL j)) (not_lt.mpr (hq j))
   have hmain : ∀ᶠ t in atTop, Good t :=
-    DifferentialGeometry.Topology.eventually_atTop_of_forall_tendsto_atTop hGood
+    Filter.eventually_iff_seq_eventually.2 hGood
   obtain ⟨T, hT⟩ := Filter.eventually_atTop.mp hmain
   exact ⟨T, fun s hs => hT s.time hs s le_rfl⟩
 

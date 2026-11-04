@@ -112,7 +112,7 @@ theorem exists_uniform_zeroModelFamily_with_jointZeroWitness
               (((mX i).rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr
                 (@complete_of_compact (X i) (mX i).toUniformSpace _))
             letI := radialScaledBundle gr lam hlam
-            letI := radialScaledContinuous gr lam hlam
+            letI  : IsContinuousRiemannianBundle E3 (fun x : X i => TangentSpace I3 x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (lam ^ 2) (pow_pos hlam 2) gr).toContinuousRiemannianMetric)
             letI := radialScaledManifold (m := mr) gr hmr lam hlam
             let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) gr
             let ψ := fun x => lam * (η x - η q)
@@ -349,7 +349,7 @@ theorem lpa05_selected_zero_packets_capped_of_WIT
               (((mX i).rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr
                 (@complete_of_compact (X i) (mX i).toUniformSpace _))
             letI := radialScaledBundle gr lam hlam
-            letI := radialScaledContinuous gr lam hlam
+            letI  : IsContinuousRiemannianBundle E3 (fun x : X i => TangentSpace I3 x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (lam ^ 2) (pow_pos hlam 2) gr).toContinuousRiemannianMetric)
             letI := radialScaledManifold (m := mr) gr hmr lam hlam
             let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) gr
             let ψ := fun x => lam * (η x - η q)

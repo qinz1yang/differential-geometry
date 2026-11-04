@@ -42,9 +42,9 @@ theorem rawNorm_eq_all (g : SmoothRiemannianMetric W.model W.Carrier)
     intro y hy v w h
     have hyU : T.cuspMap i y ∈ Uo := hrangeD y hy
     have hfd : MDifferentiableAt (𝓡 3) W.model f (T.cuspMap i y) :=
-      (hf.contMDiffAt (Uo.isOpen.mem_nhds hyU)).mdifferentiableAt infty_ne_zero
+      (hf.contMDiffAt (Uo.isOpen.mem_nhds hyU)).mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
     have hφd : MDifferentiableAt halfCollarModel (𝓡 3) (T.cuspMap i) y :=
-      (T.cuspEmbedding i).contMDiff.mdifferentiableAt infty_ne_zero
+      (T.cuspEmbedding i).contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
     rw [mfderiv_comp y hfd hφd] at h
     exact cuspMap_immersion T i y (himm _ hyU h)
   have hcusp := fun x : cuspDomainOpens =>

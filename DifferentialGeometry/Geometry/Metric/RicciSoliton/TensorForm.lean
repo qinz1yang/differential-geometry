@@ -128,12 +128,12 @@ theorem metricRicciAt_add_hessianSec_eq_smul_metricTensor0S_iff
     have hv := congrArg
       (fun T : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x =>
         T (vec2 (I := I) v w)) (h x)
-    simpa only [Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply,
+    simpa only [add_apply, Tensor0SSpace.smul_apply,
       metricTensor0S_apply, vec2_apply_zero, vec2_apply_one, smul_eq_mul] using hv
   · intro h x
     refine sub_eq_zero.mp ((tensor0S_eq_zero_iff_vec2 (I := I) _).mpr ?_)
     intro v w
-    rw [Tensor0SSpace.sub_apply, Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply,
+    rw [Tensor0SSpace.sub_apply, add_apply, Tensor0SSpace.smul_apply,
       metricTensor0S_apply, vec2_apply_zero, vec2_apply_one, h x v w]
     simp
 

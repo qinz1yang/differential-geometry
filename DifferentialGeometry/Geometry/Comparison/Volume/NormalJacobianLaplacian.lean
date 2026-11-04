@@ -29,7 +29,7 @@ private theorem normalChart_ball_preimage_isOpen
     (g : SmoothRiemannianMetric I M) (p : M) :
     IsOpen ((normalChartAt g p).source ∩
       (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)) :=
-  (normalChartAt_contMDiffOn g p).continuousOn.isOpen_inter_preimage
+  ((normalChartAt g p).contMDiffOn_toFun).continuousOn.isOpen_inter_preimage
     (normalChartAt g p).open_source Metric.isOpen_ball
 
 private theorem normalChart_ball_preimage_mem

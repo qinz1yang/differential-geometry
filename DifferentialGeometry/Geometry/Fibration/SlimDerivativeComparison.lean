@@ -152,7 +152,7 @@ theorem exists_rescaled_minimizing (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
         letI := mX.rescale R⁻¹ (inv_pos.mpr hR)
         letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
         letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-          radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+          Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
         letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
           radialScaledManifold (m := mX) g hmetric R⁻¹ (inv_pos.mpr hR)
         letI : CompleteSpace X := (mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
@@ -215,7 +215,7 @@ theorem SlimCentre.abs_coord_sub_le {β₁ : ℝ} {j : X}
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)
   let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr hr)
   let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr hr)
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g).toContinuousRiemannianMetric)
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr hr)
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr hr)).mpr hMc
@@ -241,7 +241,7 @@ theorem SlimCentre.test_phys {β₁ : ℝ} {j : X} (S : SlimCentre X g hmetric �
       letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
       letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
       letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-        radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+        Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
       letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
         radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
       letI : CompleteSpace X :=
@@ -281,7 +281,7 @@ theorem SlimCentre.test_phys {β₁ : ℝ} {j : X} (S : SlimCentre X g hmetric �
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)
   let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr hr)
   let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr hr)
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g).toContinuousRiemannianMetric)
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr hr)
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr hr)).mpr hMc

@@ -92,7 +92,17 @@ private theorem headFreezeNabla
         funext a
         fin_cases a <;> rfl
       rw [hV2p, hV3p]
-      simp [B, metricTrace_tensor0S_curry_apply_cons, metricTrace_finCons_vec2_eq_vec3]
+      change
+        (((continuousMultilinearCurryLeftEquiv Real
+            (fun _ : Fin (2 + 1) => TangentSpace I p) Real)
+            ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) (2 + 1) p)
+              (A p))
+            (Y p))
+            (vec2 (I := I) (Usec p) (Vsec p))) =
+          A p (vec3 (I := I) (Y p) (Usec p) (Vsec p))
+      rw [continuousMultilinearCurryLeftEquiv_apply]
+      rw [metricTrace_finCons_vec2_eq_vec3]
+      rfl
     rw [hfun]
   have hBcorr :
       (∑ a : Fin 2,
@@ -212,7 +222,17 @@ theorem hessian_metricTrace_eq_sum_secondCovariantDerivative
         B p (vec2 (I := I) (basisp (slots 0)) (basisp (slots 1))) =
           nablaA p (vec3 (I := I) (Ysec p)
             (basisp (slots 0)) (basisp (slots 1))) := by
-      simp [B, metricTrace_tensor0S_curry_apply_cons, metricTrace_finCons_vec2_eq_vec3]
+      change
+        (((continuousMultilinearCurryLeftEquiv Real
+            (fun _ : Fin (2 + 1) => TangentSpace I p) Real)
+            ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) (2 + 1) p)
+              (nablaA p))
+            (Ysec p))
+            (vec2 (I := I) (basisp (slots 0)) (basisp (slots 1)))) =
+          nablaA p (vec3 (I := I) (Ysec p) (basisp (slots 0)) (basisp (slots 1)))
+      rw [continuousMultilinearCurryLeftEquiv_apply]
+      rw [metricTrace_finCons_vec2_eq_vec3]
+      rfl
     rw [hcurry]
     simpa [metricTrace_finCons_vec2_eq_vec3 (I := I)] using hreal
   have hdu_fun :

@@ -503,7 +503,7 @@ theorem metricCov_quotientProductMetric_quotientVerticalUnit [I.Boundaryless] (g
       rw [quotientVerticalUnit_cover A lambda (S.toSource (S.s.symm y)), hsec]
       exact (hQresval (S.s.symm y)).symm
     exact (S.mfderiv_toSource_apply (S.s.symm y) (Qres (S.s.symm y))).symm.trans
-      (((hf.mfderivToContinuousLinearEquiv infty_ne_zero
+      (((hf.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
         (S.toSource (S.s.symm y))).injective (hchain.trans hcv.symm)).trans
         (congrArg CVsec hSz))
   have hmetric : Diffeomorph.pullbackMetricCross
@@ -524,7 +524,7 @@ theorem metricCov_quotientProductMetric_quotientVerticalUnit [I.Boundaryless] (g
     (Phi := S.s) (Y := Qres) ⟨q, S.mem⟩ v
   rw [hmetric] at hpb
   rw [hpush, hcovercov] at hpb
-  have hinjS := ((S.s).mfderivToContinuousLinearEquiv infty_ne_zero ⟨q, S.mem⟩).injective
+  have hinjS := ((S.s).mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) ⟨q, S.mem⟩).injective
   have hzero : (metricCov ((quotientProductMetric A g lambda hlambda).restrictOpen S.U))
       (fun z => Qres z) ⟨q, S.mem⟩ v = 0 := hinjS (by rw [map_zero]; exact hpb)
   have hsec := metricCov_restrictOpen_globalSection (quotientProductMetric A g lambda hlambda)

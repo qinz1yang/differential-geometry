@@ -66,7 +66,7 @@ theorem exists_nonvanishing_collar_pullback_strip
     (fun p => ⟨⟨_, hS p⟩, fun hh => hzero p ((hz ⟨_, hS p⟩).mp hh), rfl⟩)
   refine ⟨hW, hz, ?_, δ, hδ, hδε, ?_, ?_⟩
   · intro q
-    exact (isInvertible_mfderiv_diffeomorph e (by simp) q).self_apply_inverse (V (e q).val)
+    exact (Diffeomorph.isInvertible_mfderiv e (by simp) (x := q)).self_apply_inverse (V (e q).val)
   · intro q hq
     obtain ⟨q', _, hq'⟩ := hδS ⟨q, hq, rfl⟩
     change q'.val = q at hq'

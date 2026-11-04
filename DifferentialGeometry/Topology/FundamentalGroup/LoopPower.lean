@@ -31,10 +31,6 @@ theorem loopZPow_negSucc (p : Path x x) (k : ℕ) :
 theorem refl_map {f : X → Y} (hf : Continuous f) (a : X) :
     (Path.refl a).map hf = Path.refl (f a) := rfl
 
-theorem symm_map (p : Path x x) {f : X → Y} (hf : Continuous f) :
-    p.symm.map hf = (p.map hf).symm :=
-  (Path.map_symm p hf).symm
-
 theorem loopPow_map (p : Path x x) {f : X → Y} (hf : Continuous f) (k : ℕ) :
     (loopPow p k).map hf = loopPow (p.map hf) k := by
   induction k with
@@ -45,7 +41,7 @@ theorem loopZPow_map (p : Path x x) {f : X → Y} (hf : Continuous f) (k : ℤ) 
     (loopZPow p k).map hf = loopZPow (p.map hf) k := by
   cases k with
   | ofNat k => exact loopPow_map p hf k
-  | negSucc k => rw [loopZPow_negSucc, loopPow_map, symm_map, loopZPow_negSucc]
+  | negSucc k => rw [loopZPow_negSucc, loopPow_map, (Path.map_symm p hf).symm, loopZPow_negSucc]
 
 theorem loopPow_homotopic {p q : Path x x} (h : p.Homotopic q) (k : ℕ) :
     (loopPow p k).Homotopic (loopPow q k) := by
@@ -58,8 +54,6 @@ theorem loopZPow_homotopic {p q : Path x x} (h : p.Homotopic q) (k : ℤ) :
   cases k with
   | ofNat k => exact loopPow_homotopic h k
   | negSucc k => exact loopPow_homotopic h.symm₂ (k + 1)
-
-theorem cast_rfl (p : Path x x) : p.cast rfl rfl = p := Path.cast_rfl_rfl p
 
 theorem loopPow_cast {y : X} (p : Path x x) (hx : y = x) (k : ℕ) :
     (loopPow p k).cast hx hx = loopPow (p.cast hx hx) k := by

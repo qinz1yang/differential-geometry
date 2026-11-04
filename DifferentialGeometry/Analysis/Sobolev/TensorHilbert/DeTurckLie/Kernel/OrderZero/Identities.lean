@@ -33,8 +33,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
-
 open MeasureTheory Set Filter Topology Bundle Manifold DifferentialGeometry.Tensor0SBundle
     ContinuousLinearMap
 open scoped ENNReal NNReal BigOperators Manifold ContDiff
@@ -113,7 +111,12 @@ theorem connectionDifference_cocycle (gA gB gC : SmoothRiemannianMetric I M) (x 
     RicciFlow.DeTurck.connectionDifference (I := I) gA gB x u v + RicciFlow.DeTurck.connectionDifference (I := I) gB gC x u v =
       RicciFlow.DeTurck.connectionDifference (I := I) gA gC x u v := by
   classical
-  have hσ := smoothExtensionTangent_mdiff (I := I) x u x
+  have hσ : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
+      (fun b : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) b
+        (smoothExtensionTangent (I := I) x u b)) x :=
+    (ContMDiffSection.mdifferentiable
+      (s := (ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
+        (F := E) (V := (TangentSpace I : M → Type _)) x u).choose)) x
   have hu : smoothExtensionTangent (I := I) x u x = u :=
     smoothExtensionTangent_eq (I := I) x u
   rw [← hu]
@@ -291,8 +294,12 @@ theorem deTurckLieConnectionDifferenceDerivativeCovKernel_backgroundSplit (g₀ 
     (smoothExtensionTangent (I := I) x v0)
     (smoothExtensionTangent (I := I) x p)
     (smoothExtensionTangent (I := I) x q) x
-    (smoothExtensionTangent_mdiff (I := I) x p x)
-    (smoothExtensionTangent_mdiff (I := I) x q x)]
+    ((ContMDiffSection.mdifferentiable
+      (s := (ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
+        (F := E) (V := (TangentSpace I : M → Type _)) x p).choose)) x)
+    ((ContMDiffSection.mdifferentiable
+      (s := (ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
+        (F := E) (V := (TangentSpace I : M → Type _)) x q).choose)) x)]
   simp only [smoothExtensionTangent_eq]
 
 open DifferentialGeometry.Analysis.Spectral.MetricRealization

@@ -417,7 +417,7 @@ theorem tendsto_integral_cutoffHeatParametrix_mul
       simpa only [Metric.mem_ball, dist_zero_right] using hsmall y hy
   have hV : IsOpen ((normalChartAt g p).source ∩
       (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)) :=
-    (normalChartAt_contMDiffOn g p).continuousOn.isOpen_inter_preimage
+    ((normalChartAt g p).contMDiffOn_toFun).continuousOn.isOpen_inter_preimage
       (normalChartAt g p).open_source Metric.isOpen_ball
   have hA : ∀ k ≤ N, ∀ y ∈ tsupport χ, ContinuousAt (heatParametrixCoefficient g p k) y := by
     intro k hk y hy
@@ -466,7 +466,7 @@ theorem eventually_integral_norm_cutoffHeatParametrix_le_two
       simpa only [Metric.mem_ball, dist_zero_right] using hsmall y hy
   have hV : IsOpen ((normalChartAt g p).source ∩
       (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)) :=
-    (normalChartAt_contMDiffOn g p).continuousOn.isOpen_inter_preimage
+    ((normalChartAt g p).contMDiffOn_toFun).continuousOn.isOpen_inter_preimage
       (normalChartAt g p).open_source Metric.isOpen_ball
   have ha : ∀ k, ∀ y ∈ tsupport χ, ContinuousAt (a k) y := by
     intro k y hy

@@ -65,26 +65,6 @@ abbrev KochLammSourceZeroProduct (T : ℝ) :=
 abbrev KochLammSourceOneProduct (T : ℝ) :=
   KochLammL2Family (V := V) T F × KochLammLpFamily (V := V) T F
 
-section Complete
-
-omit [NormedSpace ℝ F] [NormedSpace ℝ G] [Fact (kochLammP V ≠ ∞)] [Fact (1 ≤ kochLammQ V)]
-  [Fact (kochLammQ V ≠ ∞)] in
-theorem kochLammPathProduct_complete (T : ℝ) :
-    CompleteSpace (KochLammPathProduct (V := V) (F := F) (G := G) T) := by
-  infer_instance
-
-omit [NormedSpace ℝ F] [NormedSpace ℝ G] [Fact (1 ≤ kochLammP V)] [Fact (kochLammP V ≠ ∞)]
-  [Fact (kochLammQ V ≠ ∞)] in
-theorem kochLammSourceZeroProduct_complete (T : ℝ) :
-    CompleteSpace (KochLammSourceZeroProduct (V := V) (F := F) T) := by
-  infer_instance
-
-omit [NormedSpace ℝ F] [Fact (kochLammP V ≠ ∞)] [Fact (1 ≤ kochLammQ V)] [Fact (kochLammQ V ≠ ∞)] in
-theorem kochLammSourceOneProduct_complete (T : ℝ) :
-    CompleteSpace (KochLammSourceOneProduct (V := V) (F := F) T) := by
-  infer_instance
-
-end Complete
 
 end Euclidean
 end Parabolic

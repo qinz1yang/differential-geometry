@@ -193,7 +193,7 @@ theorem exists_halfSqDist_md
   let ψ := NormalCoordinates.normalChartAt (I := I) g pt
   let B : E →L[ℝ] E →L[ℝ] ℝ := g.inner pt
   have hψ : ContMDiffAt I 𝓘(ℝ, E) 1 ψ q :=
-    ((NormalCoordinates.normalChartAt_contMDiffOn (I := I) g pt) q hqsrc).contMDiffAt
+    (((NormalCoordinates.normalChartAt (I := I) g pt).contMDiffOn_toFun) q hqsrc).contMDiffAt
       ((NormalCoordinates.normalChartAt (I := I) g pt).open_source.mem_nhds hqsrc)
   have hquad : ContMDiffAt I 𝓘(ℝ, ℝ) 1
       (fun y : M ↦ (1 / 2 : ℝ) * g.inner pt (ψ y) (ψ y)) q := by

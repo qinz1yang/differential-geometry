@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.Expansion
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
 @[expose] public section
 
@@ -928,9 +929,9 @@ theorem deriv4sum
       MDifferentiableAt I 𝓘(Real, Real) (F3 i j k) x := by
     dsimp [F3]
     exact
-      DifferentialGeometry.Tensor.Coordinates.mdiffAt_finset_sum_real
-      (I := I) (x := x) (t := (Finset.univ : Finset Idx))
-      (fun l : Idx => fun y : M => F i j k l y)
+      MDifferentiableAt.sum
+      (I := I) (t := (Finset.univ : Finset Idx))
+      (f := fun l : Idx => fun y : M => F i j k l y)
       (by
         intro l _hl
         exact hmdiff_l i j k l)
@@ -938,9 +939,9 @@ theorem deriv4sum
       MDifferentiableAt I 𝓘(Real, Real) (F2 i j) x := by
     dsimp [F2]
     exact
-      DifferentialGeometry.Tensor.Coordinates.mdiffAt_finset_sum_real
-      (I := I) (x := x) (t := (Finset.univ : Finset Idx))
-      (fun k : Idx => F3 i j k)
+      MDifferentiableAt.sum
+      (I := I) (t := (Finset.univ : Finset Idx))
+      (f := fun k : Idx => F3 i j k)
       (by
         intro k _hk
         exact hF3_mdiff i j k)
@@ -948,9 +949,9 @@ theorem deriv4sum
       MDifferentiableAt I 𝓘(Real, Real) (F1 i) x := by
     dsimp [F1]
     exact
-      DifferentialGeometry.Tensor.Coordinates.mdiffAt_finset_sum_real
-      (I := I) (x := x) (t := (Finset.univ : Finset Idx))
-      (fun j : Idx => F2 i j)
+      MDifferentiableAt.sum
+      (I := I) (t := (Finset.univ : Finset Idx))
+      (f := fun j : Idx => F2 i j)
       (by
         intro j _hj
         exact hF2_mdiff i j)
@@ -958,9 +959,9 @@ theorem deriv4sum
       MDifferentiableAt I 𝓘(Real, Real) F0 x := by
     dsimp [F0]
     exact
-      DifferentialGeometry.Tensor.Coordinates.mdiffAt_finset_sum_real
-      (I := I) (x := x) (t := (Finset.univ : Finset Idx))
-      (fun i : Idx => F1 i)
+      MDifferentiableAt.sum
+      (I := I) (t := (Finset.univ : Finset Idx))
+      (f := fun i : Idx => F1 i)
       (by
         intro i _hi
         exact hF1_mdiff i)

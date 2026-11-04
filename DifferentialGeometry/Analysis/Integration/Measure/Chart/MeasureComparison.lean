@@ -331,9 +331,6 @@ lemma euclideanHaarFactor_ennreal_ne_zero :
     (euclideanHaarFactor E : ℝ≥0∞) ≠ 0 := by
   exact_mod_cast euclideanHaarFactor_ne_zero
 
-lemma euclideanHaarFactor_ennreal_ne_top :
-    (euclideanHaarFactor E : ℝ≥0∞) ≠ ⊤ := ENNReal.coe_ne_top
-
 private lemma map_toEuclidean_modelHaar_eq_smul_volume :
     Measure.map (toEuclidean : E → EuclN E)
         (DifferentialGeometry.Integral.Measure.modelHaar (E := E)) =
@@ -1067,7 +1064,7 @@ theorem lintegral_chartPushedRaw_le_const_mul_lintegral_riemannianMeasure
     have hD_pos : D ≠ 0 := mul_ne_zero euclideanHaarFactor_ennreal_ne_zero
       hM_inf_ennreal_pos
     have hD_ne_top : D ≠ ⊤ := ENNReal.mul_ne_top
-      euclideanHaarFactor_ennreal_ne_top hM_inf_ennreal_ne_top
+      ENNReal.coe_ne_top hM_inf_ennreal_ne_top
     have hC_eq_D_inv : ENNReal.ofReal C_α = D⁻¹ := by
       rw [hC_α_def, hD_def]
       have h_prod_pos : 0 < (euclideanHaarFactor E : ℝ) * M_inf := by
@@ -1442,7 +1439,7 @@ theorem lintegral_chartPushedRaw_le_const_mul_lintegral_riemannianMeasure_unifor
   have hD_pos : D ≠ 0 :=
     mul_ne_zero euclideanHaarFactor_ennreal_ne_zero hM_inf_ennreal_pos
   have hD_ne_top : D ≠ ⊤ :=
-    ENNReal.mul_ne_top euclideanHaarFactor_ennreal_ne_top hM_inf_ennreal_ne_top
+    ENNReal.mul_ne_top ENNReal.coe_ne_top hM_inf_ennreal_ne_top
   have hC_eq_D_inv : ENNReal.ofReal C_K = D⁻¹ := by
     rw [hC_K_def, hD_def]
     have h_prod_pos : 0 < (euclideanHaarFactor E : ℝ) * M_inf := by

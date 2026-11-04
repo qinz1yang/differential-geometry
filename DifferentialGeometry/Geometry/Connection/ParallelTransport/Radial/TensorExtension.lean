@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Tenso
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Radial.Basic
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.Naturality
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
 @[expose] public section
 
@@ -1539,7 +1540,7 @@ private theorem radialTransportTensorExtension_nabla2_diagonal_center_zero
     · simp [Function.update_of_ne hbj]
   have hsumqmd : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => ∑ j : Fin 4, q j y) p := by
     change MDifferentiableAt I 𝓘(ℝ, ℝ) (Finset.univ.sum q) p
-    apply DifferentialGeometry.Tensor.Coordinates.mdiffAt_finset_sum_real
+    apply MDifferentiableAt.sum
     intro j _
     exact (hqsm j).contMDiffAt.mdifferentiableAt (by simp)
   have hGderiv : mvfderiv (I := I) G p (X p) = 0 := by
@@ -1706,7 +1707,7 @@ private theorem flatTensorExtension_apply
         A (fun a => basis (J a)) *
           ∏ a : Fin s, g.inner y (W (J a) y) (v a) := by
   classical
-  rw [flatTensorExtension, tensor0SField_sum_apply, Tensor0SSpace.sum_apply]
+  rw [flatTensorExtension, tensor0SField_sum_apply, sum_apply]
   apply Finset.sum_congr rfl
   intro J _
   rw [ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.smul_apply]
@@ -2019,7 +2020,7 @@ private theorem flatTensorExtension_nabla2_diagonal_center_zero
     simp [Finset.sum_apply]
   have hsumqmd : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => ∑ j : Fin s, q j y) p := by
     rw [hqsum]
-    apply DifferentialGeometry.Tensor.Coordinates.mdiffAt_finset_sum_real
+    apply MDifferentiableAt.sum
     intro j _
     exact (hqsm j).contMDiffAt.mdifferentiableAt (by simp)
   have hGderiv : mvfderiv (I := I) G p (X p) = 0 := by

@@ -175,10 +175,6 @@ local instance tangentFiberBundle :
     FiberBundle E (TangentSpace I : M → Type _) :=
   TangentSpace.fiberBundle (I := I) (M := M)
 
-local instance tangentVectorBundle :
-    VectorBundle ℝ E (TangentSpace I : M → Type _) :=
-  TangentSpace.vectorBundle (I := I) (M := M)
-
 variable {F₁ : Type*} [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
   [FiniteDimensional ℝ F₁]
 variable {V₁ : M → Type*} [TopologicalSpace (TotalSpace F₁ V₁)]

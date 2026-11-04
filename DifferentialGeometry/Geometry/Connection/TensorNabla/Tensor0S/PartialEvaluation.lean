@@ -69,18 +69,6 @@ theorem tensor0SPartialEval_add_T {s : ℕ}
   rfl
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem tensor0SPartialEval_smul_T {s : ℕ}
-    (g : M → ℝ) (T : Π b : M, Tensor0SSpace (s + 1) I b)
-    (Y : Π b : M, TangentSpace I b) :
-    tensor0SPartialEval I M (g • T) Y = g • tensor0SPartialEval I M T Y := by
-  funext b
-  change tensor0SCurry (I := I) (M := M) s b ((g • T) b) (Y b) =
-    g b • tensor0SCurry (I := I) (M := M) s b (T b) (Y b)
-  change tensor0SCurry (I := I) (M := M) s b (g b • T b) (Y b) = _
-  rw [map_smul (tensor0SCurry (I := I) (M := M) s b) (g b) (T b)]
-  rfl
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem tensor0SPartialEval_zero_T {s : ℕ}
     (Y : Π b : M, TangentSpace I b) :
     tensor0SPartialEval I M (0 : Π b : M, Tensor0SSpace (s + 1) I b) Y = 0 := by

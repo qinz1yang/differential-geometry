@@ -556,11 +556,6 @@ theorem contMDiff_coreQuotientMap {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U
 def coreFoldPlane (F : ℂ → ℂ) (p : ModelCoordinates) : ℂ × ℂ :=
   (coreFold F (logPoint p), Complex.exp (((2 * Real.pi * p 2 : ℝ) : ℂ) * Complex.I))
 
-theorem circlePlaneMap_comp_coreFoldMap (F : ℂ → ℂ) :
-    circlePlaneMap ∘ coreFoldMap F = coreFoldPlane F := by
-  funext p
-  simp only [Function.comp_apply, circlePlaneMap, coreFoldMap, coreFoldPlane, Circle.coe_exp]
-
 theorem injective_fderiv_coreFoldPlane {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
     (hΔU : ∀ z : ℍ, z ∈ idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
     (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ wall i ⊆ V ∧
@@ -623,8 +618,10 @@ theorem injective_mfderiv_coreQuotientMap {F : ℂ → ℂ} {U : Set ℂ} (hU : 
   obtain ⟨v, rfl⟩ := e.surjective w
   have hcomp : coreFoldPlane F = circlePlaneMap ∘
       (coreQuotientMap (core_conj_of_mem_wall hwall) ∘
-        (Quotient.mk'' : ModelCoordinates → PantsQuotient)) :=
-    (circlePlaneMap_comp_coreFoldMap F).symm
+        (Quotient.mk'' : ModelCoordinates → PantsQuotient)) := by
+    funext p
+    change coreFoldPlane F p = circlePlaneMap (coreFoldMap F p)
+    simp only [circlePlaneMap, coreFoldMap, coreFoldPlane, Circle.coe_exp]
   have hchain : mfderiv (𝓡 3) 𝓘(ℝ, ℂ × ℂ) (coreFoldPlane F) p v = 0 := by
     rw [hcomp, mfderiv_comp_apply p hι (hF'.comp p hπd), mfderiv_comp_apply p hF' hπd, ← he,
       ContinuousLinearEquiv.coe_coe, hw, map_zero]

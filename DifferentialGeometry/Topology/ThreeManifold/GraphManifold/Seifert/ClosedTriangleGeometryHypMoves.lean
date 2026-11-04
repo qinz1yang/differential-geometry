@@ -243,9 +243,9 @@ theorem rotTwo_injOn {a b : ℂ} (ha : ‖a‖ < 1) (hb' : ‖b‖ < 1) (h : K.�
   have hm := mul_left_cancel₀ (neg_ne_zero.2 (Complex.exp_ne_zero _)) h
   have hv := HypFold.normSq_vertexTwo_ne_one K.hσ
   have hda : 1 - conj K.σ.vertexTwo * a ≠ 0 := by
-    rw [HypFold.conj_vertexTwo (σ := K.σ)]; exact HypFold.one_sub_vertexTwo_mul_ne_zero K.hσ ha
+    rw [(show conj K.σ.vertexTwo = K.σ.vertexTwo from Complex.conj_ofReal _)]; exact HypFold.one_sub_vertexTwo_mul_ne_zero K.hσ ha
   have hdb : 1 - conj K.σ.vertexTwo * b ≠ 0 := by
-    rw [HypFold.conj_vertexTwo (σ := K.σ)]; exact HypFold.one_sub_vertexTwo_mul_ne_zero K.hσ hb'
+    rw [(show conj K.σ.vertexTwo = K.σ.vertexTwo from Complex.conj_ofReal _)]; exact HypFold.one_sub_vertexTwo_mul_ne_zero K.hσ hb'
   rw [← HypFold.mobInv_mob hv hda, hm, HypFold.mobInv_mob hv hdb]
 
 theorem rotTwo_conj_refl_two {z : ℂ} (hz : ‖z‖ < 1) :

@@ -156,7 +156,7 @@ theorem theta_inverse_on_patch (Z : Set H) (u : H →L[ℝ] E) (v : H →L[ℝ] 
       φ ((R⁻¹ • u) y) ∈ markedPatch Z u v R ℓ ∧ Θ (φ ((R⁻¹ • u) y)) = y := by
   rintro y ⟨w, hw, rfl⟩
   have hκ : (R⁻¹ • u) (Θ w) = (R⁻¹ • u) w := by
-    rw [clm_smul_apply, clm_smul_apply, hret w hw]
+    rw [smul_apply, smul_apply, hret w hw]
   have h1 : φ ((R⁻¹ • u) w) = w := hinv.1 hw
   rw [hκ, h1]
   exact ⟨hw, rfl⟩
@@ -173,7 +173,7 @@ theorem theta_patch_param (Z : Set H) (u : H →L[ℝ] E) (v : H →L[ℝ] ℝ) 
   refine ⟨fun b hb => (hΘ (φ b) (hmaps hb)).comp_contDiffWithinAt b (hφ b hb), fun b hb => ?_⟩
   refine ⟨⟨φ b, hmaps hb, rfl⟩, ?_⟩
   have h1 : (R⁻¹ • u) (φ b) = b := hinv.2 hb
-  rw [clm_smul_apply, hret (φ b) (hmaps hb), ← clm_smul_apply, h1]
+  rw [smul_apply, hret (φ b) (hmaps hb), ← smul_apply, h1]
 
 end Theta
 

@@ -7,8 +7,6 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.LineRigidity
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -23,10 +21,6 @@ universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-
-local instance harnackLineContradictionC1 {N : Type*} [TopologicalSpace N]
-    [ChartedSpace H N] [IsManifold I ∞ N] : IsManifold I 1 N :=
-  IsManifold.of_le (I := I) (M := N) (n := ∞) (by decide)
 
 section ExactSequenceTransport
 

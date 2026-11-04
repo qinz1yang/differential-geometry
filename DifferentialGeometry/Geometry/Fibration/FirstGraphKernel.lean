@@ -49,7 +49,8 @@ theorem orthogonalBlocks_support_bounds {φ : ∀ t, E → V t} (hφ : ∀ t, Co
   have hcomp2 : ∀ (x y : E) (t : κ),
       fderiv ℝ (fderiv ℝ (orthogonalBlocks φ)) a x y t = fderiv ℝ (fderiv ℝ (φ t)) a x y := by
     intro x y t
-    have hΦ : ContDiff ℝ 2 (orthogonalBlocks φ) := contDiff_orthogonalBlocks hφ
+    have hΦ : ContDiff ℝ 2 (orthogonalBlocks φ) :=
+      contDiff_piLp' (p := 2) (fun i => hφ i)
     have hDΦ : Differentiable ℝ (fderiv ℝ (orthogonalBlocks φ)) :=
       ((contDiff_succ_iff_fderiv (n := 1)).mp hΦ).2.2.differentiable (by norm_num)
     let π : PiLp 2 V →L[ℝ] V t := PiLp.proj 2 V t

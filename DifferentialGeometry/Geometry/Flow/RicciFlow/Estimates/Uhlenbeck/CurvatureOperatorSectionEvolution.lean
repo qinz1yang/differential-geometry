@@ -41,7 +41,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_section_hasDerivWithinAt_o
     letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
     letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
     letI := Bundle.ExteriorPower.fiberBundle F V 2
-    letI := Bundle.ExteriorPower.vector_bundle F V 2
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     letI := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
     let R := fun s y => exteriorPower.traceNormalizedCurvatureEndomorphism
@@ -66,7 +66,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_section_hasDerivWithinAt_o
   let _ : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let _ := Bundle.ExteriorPower.fiberBundle F V 2
-  let _ := Bundle.ExteriorPower.vector_bundle F V 2
+  let _ := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let _ := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
   let cov : CovariantDerivative I F V := CovariantDerivative.pullbackFiberwiseLinearEquiv
@@ -106,7 +106,7 @@ theorem exists_uhlenbeck_curvatureOperator_sections_evolution {D : RealTimeInter
     letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
     letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
     letI := Bundle.ExteriorPower.fiberBundle F V 2
-    letI := Bundle.ExteriorPower.vector_bundle F V 2
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     letI := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
     ∃ ι : ℝ → ∀ x, V x ≃L[ℝ] TangentSpace I x,
@@ -138,7 +138,7 @@ theorem exists_uhlenbeck_curvatureOperator_sections_evolution {D : RealTimeInter
   let _ : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let _ := Bundle.ExteriorPower.fiberBundle F V 2
-  let _ := Bundle.ExteriorPower.vector_bundle F V 2
+  let _ := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let _ := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
   obtain ⟨ι, hinit, hι, _, hder, hmetric, _⟩ :=

@@ -209,10 +209,6 @@ theorem torusPD_apply (q : ℂ × Circle) : torusPD q = splitCoords.symm (torusV
 theorem torusPD_injOn : InjOn torusPD {q : ℂ × Circle | ‖q.1‖ < 4} :=
   torusPD.toPartialEquiv.injOn
 
-theorem isLocalDiffeomorphAt_torusPD {q : ℂ × Circle} (h : ‖q.1‖ < 4) :
-    IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3) ∞ torusPD q :=
-  torusPD.isLocalDiffeomorphAt _ _ ∞ h
-
 theorem norm_torusPD_le {q : ℂ × Circle} (h : ‖q.1‖ ≤ 3) : ‖torusPD q‖ ≤ 10 := by
   have h4 : ‖q.1‖ < 4 := by linarith
   have e := norm_sq_splitCoords_symm (torusVal q)
@@ -336,8 +332,10 @@ theorem isLocalDiffeomorphAt_shellMap (t : Bool) {x : E3} (hx : x ∈ shellSet) 
   have a3 := isLocalDiffeomorphAt_invFunOn (E.isOpen_liftDom h t)
     (E.liftMap_injOn_liftDom h hlin t) h1 (E.isLocalDiffeomorphAt_liftMap_of_mem h hlin h1)
   rw [h2] at a3
-  have a4 := isLocalDiffeomorphAt_torusPD (q := E.liftInv h hlin t
-    ((E.splitCharts h hlin).tubeMap (shellDir t x))) (by linarith [h1.1])
+  have a4 := torusPD.isLocalDiffeomorphAt _ _ ∞ (x := E.liftInv h hlin t
+    ((E.splitCharts h hlin).tubeMap (shellDir t x))) (by
+      change ‖(E.liftInv h hlin t ((E.splitCharts h hlin).tubeMap (shellDir t x))).1‖ < 4
+      linarith [h1.1])
   exact ((a1.comp (𝓡 3) Q.Carrier a2).comp (𝓘(ℝ, ℂ).prod (𝓡 1)) (ℂ × Circle) a3).comp
     (𝓡 3) E3 a4
 

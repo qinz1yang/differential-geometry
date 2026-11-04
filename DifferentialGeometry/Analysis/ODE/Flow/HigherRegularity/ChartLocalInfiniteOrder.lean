@@ -1227,7 +1227,7 @@ theorem IsLocalFlow.contDiffOn_top_local
        ∀ τ ∈ Icc (t₀ - T_out) (t₀ + T_out),
        ‖fderiv ℝ (f τ) (Φ ⟨x, τ⟩)‖ ≤ M) :
     ContDiffOn ℝ ∞ Φ (ball x₀ ρ ×ˢ Ioo (t₀ - T) (t₀ + T)) := by
-  apply contDiffOn_top_of_forall_nat
+  apply contDiffOn_infty.mpr
   intro n
   set U := (ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)
   have hU_open : IsOpen U := isOpen_ball.prod isOpen_Ioo

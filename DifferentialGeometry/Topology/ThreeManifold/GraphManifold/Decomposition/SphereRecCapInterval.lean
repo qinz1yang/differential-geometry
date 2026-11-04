@@ -40,10 +40,6 @@ local instance ballUliftCharts :
 local instance ballUliftSmooth : IsManifold (𝓡∂ 3) ∞ (ULift.{u} (ClosedCell 3)) :=
   DifferentialGeometry.Topology.isManifold_ulift _ _
 
-local instance sphereDimCapInt :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨by simp⟩
-
 theorem snd_eq_of_isBoundaryPoint_sphereIcc
     {p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × Icc (0 : ℝ) 1}
     (hp : ((𝓡 2).prod (𝓡∂ 1)).IsBoundaryPoint p) : p.2 = iccZero ∨ p.2 = iccOne := by

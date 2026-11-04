@@ -2265,7 +2265,7 @@ private theorem hamiltonPerturbedHarnackQuadraticAt_ge_of_unshifted_coefficients
       funext i
       fin_cases i <;> rfl
     rw [hslots]
-    simp only [hamiltonMAt, Tensor0SSpace.add_apply,
+    simp only [hamiltonMAt, add_apply,
       Tensor0SSpace.smul_apply, smul_eq_mul]
   rw [hMform]
   have hbound := hamiltonPerturbedBlockQuadratic_ge_of_unshifted_bounds clock

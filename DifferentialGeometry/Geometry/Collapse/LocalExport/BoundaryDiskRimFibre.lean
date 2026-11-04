@@ -96,7 +96,7 @@ theorem rim_eq_circleFibre_of_mem_source
   let d : CellBoundary 2 → W.Carrier := fun x => (ed.symm (cellBoundaryInclusion 2 x)).val
   have hf : IsEmbedding f := IsEmbedding.subtypeVal.comp ec.symm.isEmbedding
   have hd : IsEmbedding d := IsEmbedding.subtypeVal.comp
-    (ed.symm.isEmbedding.comp (cellBoundaryInclusion_isEmbedding 2))
+    (ed.symm.isEmbedding.comp ((show Isometry (cellBoundaryInclusion 2) from fun _ _ => rfl).isEmbedding))
   have hrf : range f = Bs.fibre 0 (C.stageMap 0 p) := by
     ext q
     constructor

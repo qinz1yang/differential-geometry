@@ -98,8 +98,8 @@ theorem lapField_covStep (g : SmoothRiemannianMetric I M) {k : ℕ} (A : TF k) :
   rw [← Fin.cons_self_tail v]
   set c := v 0
   set r := Fin.tail v
-  rw [ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.add_apply, lapCommField,
-    ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.add_apply, lapField, lapField,
+  rw [ContMDiffSection.coe_add, Pi.add_apply, add_apply, lapCommField,
+    ContMDiffSection.coe_add, Pi.add_apply, add_apply, lapField, lapField,
     covStep_metricTrace]
   rw [metricTraceFirstTwoField_apply_basis g _ x b _ hinv,
     metricTraceFirstTwoField_apply_basis g _ x b _ hinv,
@@ -252,7 +252,7 @@ theorem ricciSwapField_eq_of_finrank_two [I.Boundaryless] (hdim : Module.finrank
         (Fin.cons X (Fin.cons Y s)) =
       ∑ q : Fin k, (g.inner x Y (s q) * A x (Function.update s q X) -
         g.inner x X (s q) * A x (Function.update s q Y)) := by
-    rw [ContMDiffSection.finset_sum_apply, tensor0S_sum_apply]
+    rw [ContMDiffSection.finset_sum_apply, sum_apply Finset.univ]
     refine Finset.sum_congr rfl fun q _ => ?_
     rw [ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SSpace.sub_apply,
       domDomCongr_product_apply, domDomCongr_product_apply,
@@ -451,7 +451,7 @@ theorem slotVariation_eq_gammaField (g : SmoothRiemannianMetric I M)
   have hinv := metricInverseInBasis_of_orthonormal g b hb
   set dR := mvfderiv I (metricScalarAt g) x with hdR
   rw [gammaField, ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.smul_apply, smul_eq_mul,
-    ContMDiffSection.finset_sum_apply, tensor0S_sum_apply, Finset.mul_sum]
+    ContMDiffSection.finset_sum_apply, sum_apply Finset.univ, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   have hT3 : metricTraceFirstTwoField g (Tensor0SField.domDomCongr (∞ : WithTop ℕ∞) (gammaPermC i)
         (tensor0SFieldProduct (∞ : WithTop ℕ∞)
@@ -477,7 +477,7 @@ theorem slotVariation_eq_gammaField (g : SmoothRiemannianMetric I M)
   simp only [(gammaPermA_apply w v).1] at hT1
   simp only [(gammaPermB_apply i w v).1] at hT2
   rw [ContMDiffSection.coe_sub, Pi.sub_apply, ContMDiffSection.coe_add, Pi.add_apply,
-    Tensor0SSpace.sub_apply, Tensor0SSpace.add_apply, hT1, hT2, hT3]
+    Tensor0SSpace.sub_apply, add_apply, hT1, hT2, hT3]
   have e1 : A x v = ∑ a, g.inner x (v i) (b a) * A x (Function.update v i (b a)) := by
     conv_lhs => rw [← Function.update_eq_self i v]
     exact apply_update_eq_sum_inner g b hb (A x) v i (v i)

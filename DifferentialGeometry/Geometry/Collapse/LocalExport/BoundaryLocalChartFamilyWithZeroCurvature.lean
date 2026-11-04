@@ -48,7 +48,7 @@ structure LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn (X : Type) [mX : Me
     letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-      radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+      Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
     letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
       radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     letI : CompleteSpace X :=
@@ -65,7 +65,7 @@ structure LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn (X : Type) [mX : Me
     letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-      radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+      Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
     letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
       radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     letI : CompleteSpace X :=
@@ -101,7 +101,7 @@ structure LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn (X : Type) [mX : Me
     letI := (mr.rescale_completeSpace_iff lam hlam).mpr
       ((mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hXc)
     letI := radialScaledBundle gr lam hlam
-    letI := radialScaledContinuous gr lam hlam
+    letI  : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (lam ^ 2) (pow_pos hlam 2) gr).toContinuousRiemannianMetric)
     letI := radialScaledManifold (m := mr) gr hmr lam hlam
     let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) gr
     let ψ := fun x => lam * (η x - η q)

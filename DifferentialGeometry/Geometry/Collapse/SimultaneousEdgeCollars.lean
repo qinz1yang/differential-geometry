@@ -70,7 +70,7 @@ theorem exists_edge_collars_of_aligned_family {βc γc : ℝ} (hβc : 0 < βc)
           letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-            radialScaledContinuous g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+            Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) g).toContinuousRiemannianMetric)
           letI : IsRiemannianManifold I M :=
             radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
           letI : CompleteSpace M :=
@@ -214,7 +214,7 @@ theorem eventually_simultaneous_local_cover_with_edge_collars (hdim : Module.fin
             letI := (mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
             letI := ((mX i).rescale_completeSpace_iff (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).mpr hMc
             letI := radialScaledBundle (g i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
-            letI := radialScaledContinuous (g i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+            letI  : IsContinuousRiemannianBundle E (fun x : X i => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) (g i)).toContinuousRiemannianMetric)
             letI := radialScaledManifold (m := mX i) (g i) hmet (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
             ∃ η : X i → ℝ², ∃ hη : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η (ball p 200),
             ∃ hrank : ∀ x ∈ ball p 200, Surjective (mfderiv I 𝓘(ℝ, ℝ²) η x),
@@ -317,7 +317,7 @@ theorem eventually_simultaneous_local_cover_with_edge_collars (hdim : Module.fin
                 letI := (mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
                 letI := radialScaledBundle (g i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
                 letI : IsContinuousRiemannianBundle E (fun x : (X i) => TangentSpace I x) :=
-                  radialScaledContinuous (g i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+                  Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) (g i)).toContinuousRiemannianMetric)
                 letI : IsRiemannianManifold I (X i) :=
                   radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
                 letI : CompleteSpace (X i) :=

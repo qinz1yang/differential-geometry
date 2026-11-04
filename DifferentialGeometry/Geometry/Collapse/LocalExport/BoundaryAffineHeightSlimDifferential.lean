@@ -45,7 +45,7 @@ theorem SlimCentreOn.split_test {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
       letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j));
       letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j));
       letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-        radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j));
+        Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric);
       letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
         radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j));
       letI : CompleteSpace X :=
@@ -69,7 +69,7 @@ theorem SlimCentreOn.split_test {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let kR : CompleteSpace X :=
@@ -120,7 +120,7 @@ theorem slim_differential_of_split {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 
         letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j));
         letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j));
         letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-          radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j));
+          Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric);
         letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
           radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j));
         letI : CompleteSpace X :=
@@ -275,7 +275,7 @@ theorem slim_differential_of_split {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 
       (radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr hρj))
       (radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr hρj))
       ((mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr hρj)).mpr hXc)
-      (radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr hρj))
+      (Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρj) 2) g).toContinuousRiemannianMetric))
       gR hnR c.Z c.instZ j c.z (β 1) c.split a ha c.coord U θ (10 ^ 6 * Δ + 1)
       (950000 * Δ) (10 ^ 6 * Δ) (10 ^ 6 * Δ / σs) (10 ^ 6 * Δ) σs (100 * τ') δN (ρ j) hθ hθ1
       (by linarith only [hβθ, hθ2, hθ1, hθ]) (by linarith only [hΔ])

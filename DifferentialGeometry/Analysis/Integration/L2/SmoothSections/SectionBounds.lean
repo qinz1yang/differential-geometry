@@ -92,7 +92,7 @@ theorem smoothCompactTensor_ext_unitField (g : SmoothRiemannianMetric I M) {s : 
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply tensorRSSpace_ext
+  apply ContinuousLinearMap.ext
   intro D
   rw [rs0_apply_eq_smul (I := I) (M := M) x
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from W₁.toSection x) D,

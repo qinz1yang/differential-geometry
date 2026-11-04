@@ -89,7 +89,7 @@ theorem hasMFDerivWithinAt_iff_hasFDerivWithinAt_extChartAt
       intro x
       simpa using (L.map_smul x (1 : ℝ))
     rw [hL]
-    rw [Connection.trivToE_trivFromE (I := I) α (hsrc t ht) (L 1)] at hbase
+    rw [(trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) (hsrc t ht) (L 1)] at hbase
     exact hbase
 
 

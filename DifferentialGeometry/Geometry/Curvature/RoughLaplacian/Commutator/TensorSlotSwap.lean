@@ -105,23 +105,10 @@ lemma tangentSpaceFiniteDimensional {x : M} :
   unfold TangentSpace
   exact finiteDimensionalE
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-omit [IsManifold I ∞ M] in
-omit finiteDimensionalE in
-lemma tangentSpaceT2 [T2Space E] {x : M} : T2Space (TangentSpace I x) := by
-  exact (tangentSpaceModelContinuousLinearEquiv (I := I) x).toHomeomorph.symm.t2Space
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 lemma tensorRSSpaceFiniteDimensional {r t : ℕ} {x : M} :
     FiniteDimensional ℝ (TensorRSSpace r t I x) := by
-  unfold TensorRSSpace
-  infer_instance
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma tensorRSSpaceT2 {r t : ℕ} {x : M} : T2Space (TensorRSSpace r t I x) := by
   unfold TensorRSSpace
   infer_instance
 
@@ -130,8 +117,6 @@ noncomputable def tangentBilinFlip {r t : ℕ} {x : M}
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TensorRSSpace r t I x :=
   haveI : FiniteDimensional ℝ (TangentSpace I x) :=
     tangentSpaceFiniteDimensional (I := I) (M := M)
-  haveI : T2Space (TangentSpace I x) := tangentSpaceT2 (I := I) (M := M)
-  haveI : T2Space (TensorRSSpace r t I x) := tensorRSSpaceT2 (I := I) (M := M)
   LinearMap.toContinuousLinearMap
     { toFun := fun a => LinearMap.toContinuousLinearMap
         { toFun := fun b => P b a
@@ -219,7 +204,6 @@ noncomputable def swapTwoFib (r t : ℕ) (x : M) :
     TensorRSSpace r (t + 2) I x →L[ℝ] TensorRSSpace r (t + 2) I x :=
   haveI : FiniteDimensional ℝ (TensorRSSpace r (t + 2) I x) :=
     tensorRSSpaceFiniteDimensional (I := I) (M := M)
-  haveI : T2Space (TensorRSSpace r (t + 2) I x) := tensorRSSpaceT2 (I := I) (M := M)
   LinearMap.toContinuousLinearMap
     { toFun := fun T =>
         covGradBundleEquiv (I := I) (M := M) r (t + 1) x
@@ -255,11 +239,14 @@ lemma swapTwoFib_eval (r t : ℕ) (x : M) (T : TensorRSSpace r (t + 2) I x)
   rw [covGradBundleEquiv_apply_eval (I := I) (M := M) r (t + 1) x _ D
     (Fin.cons a (Fin.cons b m))]
   simp only [Fin.cons_zero]
-  rw [vecTail_cons a (Fin.cons b m)]
+  have htail : Matrix.vecTail (Fin.cons a (Fin.cons b m)) = Fin.cons b m :=
+    Matrix.tail_cons a (Fin.cons b m)
+  rw [htail]
   rw [swapTwoCurryFib_apply]
   rw [covGradBundleEquiv_apply_eval (I := I) (M := M) r t x _ D (Fin.cons b m)]
   simp only [Fin.cons_zero]
-  rw [vecTail_cons b m]
+  have htail : Matrix.vecTail (Fin.cons b m) = m := Matrix.tail_cons b m
+  rw [htail]
   rw [tangentBilinFlip_apply]
   exact twoSlotPeel_eval (I := I) (M := M) r t x T b a D m
 

@@ -1083,7 +1083,7 @@ theorem wallSide_zero_pos_of_chart {z : ℂ} (hz : ‖z‖ < 1)
   have hN2 : 0 < normSq (1 - σ.vertexTwo * z) := by
     apply normSq_pos.2
     have := one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz
-    rwa [conj_vertexTwo] at this
+    rwa [(show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)] at this
   have ht := sideTwoThree_lt_one h
   have ht0 := sideTwoThree_pos h
   have hq : 0 < 1 - sideTwoThree σ ^ 2 := by nlinarith only [ht0, ht]

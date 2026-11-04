@@ -5,14 +5,13 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ja
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import Mathlib.Geometry.Euclidean.Inversion.Calculus
+public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Analysis.ODE.IndexForm.Chain
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -25,11 +24,6 @@ section ChartCorrection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
-
-omit [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem IsSmoothVariation.contMDiff_slice {f : ℝ → ℝ → M}
-    (hf : IsSmoothVariation (I := 𝓘(ℝ, E)) f) (u : ℝ) : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 8 (f u) :=
-  hf.comp (contMDiff_const.prodMk contMDiff_id)
 
 omit [IsManifold 𝓘(ℝ, E) ∞ M] in
 theorem IsSmoothVariation.contMDiff_curve {f : ℝ → ℝ → M}
@@ -1002,9 +996,9 @@ theorem boundaryAccel_node (f : (k : ℕ) → ℝ → ℝ → (ch.W k).X)
   rw [hm₁] at hacc₁
   rw [hm₂] at hacc₂
   have hsm₁ : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel (f k 0) c :=
-    ((hf k hk').contMDiff_slice 0 c).mdifferentiableAt (by norm_num)
+    (ContMDiff.curry_right (x := 0) (hf k hk') c).mdifferentiableAt (by norm_num)
   have hsm₂ : MDifferentiableAt 𝓘(ℝ, ℝ) ThreeModel (f (k + 1) 0) c :=
-    ((hf (k + 1) hk).contMDiff_slice 0 c).mdifferentiableAt (by norm_num)
+    (ContMDiff.curry_right (x := 0) (hf (k + 1) hk) c).mdifferentiableAt (by norm_num)
   simp only [boundaryAccel]
   rw [hm₁, hm₂, localPullMetric_inner, localPullMetric_inner]
   refine inner_eq_of_eq_point_and_coe_eq _ ?_ _ _ _ _ ?_ ?_
@@ -1126,7 +1120,7 @@ theorem historyLIndex_nonneg_of_variation (hn : 0 < ch.n) (hle : first ≤ last)
   have hloc : IsLocalMin A 0 := by
     filter_upwards [hmatch] with u hu
     have hmem := ch.sum_mem_regularizedActionValues_of_endpoints hn hle hfloor
-      (fun k => f k u) (fun k hk => ((hf k hk).contMDiff_slice u).of_le (by norm_num))
+      (fun k => f k u) (fun k hk => (ContMDiff.curry_right (x := u) (hf k hk)).of_le (by norm_num))
       hu (hstart u) (hend u)
     have hc := H.regularizedCost_le_of_competitor first last hle T B 0 v _ _ hmem
     rw [← hmin, ch.regularizedExtendedAction_eq_sum hn hfloor hα] at hc
@@ -1175,8 +1169,8 @@ private theorem mfderiv_injective_congr {X N : Type u} [TopologicalSpace X]
       mfderiv ThreeModel ThreeModel F y b) :
     (a : ThreeSpace) = b := by
   subst h
-  rw [← hF.mfderivToContinuousLinearEquiv_coe infty_ne_zero] at hab
-  exact (hF.mfderivToContinuousLinearEquiv infty_ne_zero x).injective hab
+  rw [← hF.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)] at hab
+  exact (hF.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).injective hab
 
 theorem exists_isSmoothVariation_zero (V : ch.Field) (hV : ContMDiff 𝓘(ℝ, ℝ) ThreeModel.tangent 8
     (fun t => (Bundle.TotalSpace.mk' ThreeSpace
@@ -1402,7 +1396,7 @@ theorem exists_testField {k : ℕ} (hk : k + 1 < ch.n)
     (((ch.c (k + 1) - ch.c k) * (ch.c (k + 1) + 1 - ch.c (k + 1)))⁻¹ • P)
   have hF₂ := (ch.W (k + 1)).localDiffeomorph (ch.top hk)
   let Q : TangentSpace ThreeModel (ch.γ (k + 1) (ch.c (k + 1))) :=
-    (hF₂.mfderivToContinuousLinearEquiv infty_ne_zero (ch.γ (k + 1) (ch.c (k + 1)))).symm
+    (hF₂.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (ch.γ (k + 1) (ch.c (k + 1)))).symm
       (mfderiv ThreeModel ThreeModel ((ch.W k).f (ch.bottom hk')) (ch.γ k (ch.c (k + 1))) P)
   obtain ⟨C, hC, -, hCb, hCc⟩ :=
     DifferentialGeometry.Geometry.Riemannian.exists_contMDiff_vectorFieldAlong_zero_endpoints
@@ -1452,7 +1446,7 @@ theorem exists_testField {k : ℕ} (hk : k + 1 < ch.n)
           ((ch.W (j + 1)).f (ch.top hk)) (ch.γ (j + 1) (ch.c (j + 1))) (Ck (ch.c (j + 1)))
       rw [show Ak (ch.c (j + 1)) = P from hAP, show Ck (ch.c (j + 1)) = Q from hCQ]
       exact (ContinuousLinearEquiv.apply_symm_apply
-        (hF₂.mfderivToContinuousLinearEquiv infty_ne_zero _) _).symm
+        (hF₂.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) _) _).symm
     by_cases h₂ : j + 1 = k
     · subst h₂
       rw [hYz j (by omega) (by omega), hYk]

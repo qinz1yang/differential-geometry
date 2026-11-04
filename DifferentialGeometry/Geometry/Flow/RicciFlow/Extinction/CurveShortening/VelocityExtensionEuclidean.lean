@@ -37,12 +37,6 @@ theorem contMDiff_tangentSection_of_contDiff {X : ℝ → E → E}
     rw [trivializationAt_model_space_apply]
 
 omit [FiniteDimensional ℝ E] in
-theorem hasMFDerivWithinAt_smulRight_of_hasDerivWithinAt {f : ℝ → E} {t : ℝ} {v : E}
-    {s : Set ℝ} (h : HasDerivWithinAt f v s t) :
-    HasMFDerivWithinAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) f s t ((1 : ℝ →L[ℝ] ℝ).smulRight v) :=
-  h.hasFDerivWithinAt.hasMFDerivWithinAt
-
-omit [FiniteDimensional ℝ E] in
 theorem contDiff_loopSlice {γ : ℝ → ContinuousFreeLoop E}
     (hγ : ContDiff ℝ ∞ (fun q : ℝ × ℝ => γ q.1 (q.2 : Surgery.Topology.Circle)))
     (z : Surgery.Topology.Circle) : ContDiff ℝ ∞ (fun r : ℝ => γ r z) := by
@@ -63,7 +57,7 @@ theorem hasMFDerivWithinAt_loopSlice_of_deriv_eq {γ : ℝ → ContinuousFreeLoo
   have hd : HasDerivAt (fun r : ℝ => γ r z) (deriv (fun r : ℝ => γ r z) t) t :=
     hdiff.hasDerivAt
   rw [hX]
-  exact hasMFDerivWithinAt_smulRight_of_hasDerivWithinAt hd.hasDerivWithinAt
+  exact _root_.HasFDerivWithinAt.hasMFDerivWithinAt hd.hasDerivWithinAt.hasFDerivWithinAt
 
 omit [FiniteDimensional ℝ E] in
 theorem fderiv_graphLift_apply {γ : ℝ → ContinuousFreeLoop E}
@@ -161,16 +155,15 @@ theorem loopFamilyVelocityExtension_translation (a b : ℝ) (v : E) :
   refine ⟨fun _ p => (v : TangentSpace 𝓘(ℝ, E) p), ?_, ?_, ?_⟩
   · exact contMDiff_tangentSection_of_contDiff (X := fun _ _ => v) contDiff_const
   · intro t ht z
-    refine hasMFDerivWithinAt_smulRight_of_hasDerivWithinAt ?_
-    simpa [ContinuousMap.const_apply] using
-      ((hasDerivAt_id t).smul_const v).hasDerivWithinAt
+    have hd : HasDerivWithinAt (fun s : ℝ => s • v) v (Ici t) t := by
+      simpa only [id_eq, one_smul] using ((hasDerivAt_id t).smul_const v).hasDerivWithinAt
+    exact _root_.HasFDerivWithinAt.hasMFDerivWithinAt hd.hasFDerivWithinAt
   · intro t ht z
-    refine hasMFDerivWithinAt_smulRight_of_hasDerivWithinAt ?_
-    simpa [ContinuousMap.const_apply] using
-      ((hasDerivAt_id t).smul_const v).hasDerivWithinAt
+    have hd : HasDerivWithinAt (fun s : ℝ => s • v) v (Iic t) t := by
+      simpa only [id_eq, one_smul] using ((hasDerivAt_id t).smul_const v).hasDerivWithinAt
+    exact _root_.HasFDerivWithinAt.hasMFDerivWithinAt hd.hasFDerivWithinAt
 
 omit [FiniteDimensional ℝ E] in
-set_option backward.isDefEq.respectTransparency false in
 theorem translation_velocity_eq {a b : ℝ} {v : E}
     {X : ℝ → (p : E) → TangentSpace 𝓘(ℝ, E) p}
     (hX : ∀ t ∈ Ico a b, ∀ z : Surgery.Topology.Circle,
@@ -185,11 +178,12 @@ theorem translation_velocity_eq {a b : ℝ} {v : E}
     have hd : HasDerivWithinAt (fun s : ℝ => s • v) v (Ici t) t := by
       simpa using ((hasDerivAt_id t).smul_const v).hasDerivWithinAt
     simpa only [← ContinuousLinearMap.smulRight_one_eq_toSpanSingleton] using hd.hasFDerivWithinAt
-  have h2 : HasFDerivWithinAt (fun s : ℝ => s • v)
-      ((1 : ℝ →L[ℝ] ℝ).smulRight (X t (t • v))) (Ici t) t := by
-    simpa [ContinuousMap.const_apply] using (hX t ht z).hasFDerivWithinAt
+  have h2 := (hX t ht z).hasFDerivWithinAt
+  change HasFDerivWithinAt (fun s : ℝ => s • v)
+    ((1 : ℝ →L[ℝ] ℝ).smulRight (X t (t • v))) (Ici t) t at h2
   have hval := congrArg (fun L : ℝ →L[ℝ] E => L 1) ((uniqueDiffWithinAt_Ici t).eq h2 h1)
-  simpa [ContinuousLinearMap.smulRight_apply] using hval
+  change (1 : ℝ) • X t (t • v) = (1 : ℝ) • v at hval
+  simpa only [one_smul] using hval
 
 theorem exists_contMDiff_tangentSection_eqOn_of_localCover {ι : Type*} {K : Set (ℝ × E)}
     (hK : IsCompact K) (s : Finset ι) (U : ι → Set (ℝ × E)) (hUo : ∀ i, IsOpen (U i))

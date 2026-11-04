@@ -146,7 +146,7 @@ theorem exists_interior_chartFamily_withCircleAdaptedCentresAndEdgeFamily (K : �
             letI := radialScaledBundle ĝ (ρ j)⁻¹ (inv_pos.mpr (hρ j))
             letI : IsContinuousRiemannianBundle E3
                 (fun x : W.pieceInterior ⊤ => TangentSpace 𝓘(ℝ, E3) x) :=
-              radialScaledContinuous ĝ (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+              Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ).toContinuousRiemannianMetric)
             letI : IsRiemannianManifold 𝓘(ℝ, E3) (W.pieceInterior ⊤) :=
               radialScaledManifold (m := inducedMetricSpace ĝ) ĝ (inducedMetricSpace_hmetric ĝ)
                 (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -173,7 +173,7 @@ theorem exists_interior_chartFamily_withCircleAdaptedCentresAndEdgeFamily (K : �
             letI := radialScaledBundle ĝ (ρ j)⁻¹ (inv_pos.mpr (hρ j))
             letI : IsContinuousRiemannianBundle E3
                 (fun x : W.pieceInterior ⊤ => TangentSpace 𝓘(ℝ, E3) x) :=
-              radialScaledContinuous ĝ (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+              Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ).toContinuousRiemannianMetric)
             letI : IsRiemannianManifold 𝓘(ℝ, E3) (W.pieceInterior ⊤) :=
               radialScaledManifold (m := inducedMetricSpace ĝ) ĝ (inducedMetricSpace_hmetric ĝ)
                 (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -194,7 +194,7 @@ theorem exists_interior_chartFamily_withCircleAdaptedCentresAndEdgeFamily (K : �
             letI := radialScaledBundle ĝ (ρ j)⁻¹ (inv_pos.mpr (hρ j))
             letI : IsContinuousRiemannianBundle E3
                 (fun x : W.pieceInterior ⊤ => TangentSpace 𝓘(ℝ, E3) x) :=
-              radialScaledContinuous ĝ (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+              Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ).toContinuousRiemannianMetric)
             letI : IsRiemannianManifold 𝓘(ℝ, E3) (W.pieceInterior ⊤) :=
               radialScaledManifold (m := inducedMetricSpace ĝ) ĝ (inducedMetricSpace_hmetric ĝ)
                 (ρ j)⁻¹ (inv_pos.mpr (hρ j))

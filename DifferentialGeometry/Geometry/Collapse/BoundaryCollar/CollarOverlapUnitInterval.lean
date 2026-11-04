@@ -35,7 +35,9 @@ theorem torusIccUnitDiffeomorph_mem_iff_bot {a b : ℝ} [Fact (a < b)]
     {S : Set W.Carrier} (hS : ∀ p, D p ∈ S ↔ p.2.1 = a) {p : Topology.Torus × Icc (0 : ℝ) 1} :
     torusIccUnitDiffeomorph D p ∈ S ↔ p.2.1 = 0 := by
   have hba : b - a ≠ 0 := sub_ne_zero.mpr (Fact.out : a < b).ne'
-  rw [torusIccUnitDiffeomorph_apply, hS, affineIntervalDiffeomorph_apply]
+  rw [torusIccUnitDiffeomorph_apply, hS,
+    show ((affineIntervalDiffeomorph a b p.2 : Set.Icc a b) : ℝ) = (b - a) * p.2.1 + a from
+      iccHomeoI_symm_apply_coe a b _ p.2]
   constructor
   · intro h
     have h' : (b - a) * p.2.1 = 0 := by linarith
@@ -49,7 +51,9 @@ theorem torusIccUnitDiffeomorph_mem_iff_top {a b : ℝ} [Fact (a < b)]
     {S : Set W.Carrier} (hS : ∀ p, D p ∈ S ↔ p.2.1 = b) {p : Topology.Torus × Icc (0 : ℝ) 1} :
     torusIccUnitDiffeomorph D p ∈ S ↔ p.2.1 = 1 := by
   have hba : b - a ≠ 0 := sub_ne_zero.mpr (Fact.out : a < b).ne'
-  rw [torusIccUnitDiffeomorph_apply, hS, affineIntervalDiffeomorph_apply]
+  rw [torusIccUnitDiffeomorph_apply, hS,
+    show ((affineIntervalDiffeomorph a b p.2 : Set.Icc a b) : ℝ) = (b - a) * p.2.1 + a from
+      iccHomeoI_symm_apply_coe a b _ p.2]
   constructor
   · intro h
     have h' : (b - a) * (p.2.1 - 1) = 0 := by linarith
@@ -74,7 +78,9 @@ theorem NearlyCuspidalBoundary.product_unit [ConnectedSpace W.Carrier]
   refine ⟨u, a, b, hab, hu, hureg, torusIccUnitDiffeomorph D, fun p => ?_,
     fun _ => torusIccUnitDiffeomorph_mem_iff_bot D hDi,
     fun _ => torusIccUnitDiffeomorph_mem_iff_top D hDj⟩
-  rw [torusIccUnitDiffeomorph_apply, hDu, affineIntervalDiffeomorph_apply]
+  rw [torusIccUnitDiffeomorph_apply, hDu,
+    show ((affineIntervalDiffeomorph a b p.2 : Set.Icc a b) : ℝ) = (b - a) * p.2.1 + a from
+      iccHomeoI_symm_apply_coe a b _ p.2]
   ring
 
 theorem NearlyCuspidalBoundary.product_unit_or_separated_collars [ConnectedSpace W.Carrier]

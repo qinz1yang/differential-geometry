@@ -17736,7 +17736,26 @@ theorem constant_shift_criticalPoint {m : ℕ} {H : Type} [TopologicalSpace H] {
       (Set.range I) (extChartAt I x x) at hfd2Model
   have hcritModel := congrArg (fun A => tangentLinearMapCodomainToModel A) hcrit
   rw [tangentLinearMapCodomainToModel_zero, hfd1Model] at hcritModel
-  apply tangentLinearMapCodomainToModel_injective
+  let emDom : EMetricSpace
+      (TangentSpace I x →L[ℝ] TangentSpace 𝓘(ℝ, ℝ) (f x)) := by
+    letI : NormedAddCommGroup (TangentSpace I x) :=
+      inferInstanceAs (NormedAddCommGroup (MorseModel (m + 1)))
+    letI : NormedSpace ℝ (TangentSpace I x) :=
+      inferInstanceAs (NormedSpace ℝ (MorseModel (m + 1)))
+    letI : NormedAddCommGroup (TangentSpace 𝓘(ℝ, ℝ) (f x)) :=
+      inferInstanceAs (NormedAddCommGroup ℝ)
+    letI : NormedSpace ℝ (TangentSpace 𝓘(ℝ, ℝ) (f x)) :=
+      inferInstanceAs (NormedSpace ℝ ℝ)
+    infer_instance
+  let peCod : PseudoEMetricSpace (TangentSpace I x →L[ℝ] ℝ) := by
+    letI : NormedAddCommGroup (TangentSpace I x) :=
+      inferInstanceAs (NormedAddCommGroup (MorseModel (m + 1)))
+    letI : NormedSpace ℝ (TangentSpace I x) :=
+      inferInstanceAs (NormedSpace ℝ (MorseModel (m + 1)))
+    infer_instance
+  apply Isometry.injective (f := tangentLinearMapCodomainToModel (I := I) (I' := 𝓘(ℝ, ℝ))
+    (x := x) (y := f x))
+  · exact fun _ _ => rfl
   rw [tangentLinearMapCodomainToModel_zero, hfd2Model]
   have hrep : writtenInExtChartAt I 𝓘(ℝ, ℝ) x (fun z : M => f z + a) =
       (fun y : MorseModel (m + 1) => writtenInExtChartAt I 𝓘(ℝ, ℝ) x f y) +

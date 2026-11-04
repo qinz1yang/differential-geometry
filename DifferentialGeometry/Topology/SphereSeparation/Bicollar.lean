@@ -98,14 +98,14 @@ theorem isConnected_negativeHalfImage
     {N : Type*} [TopologicalSpace N] {a : ℝ} (ha : 0 < a)
     (Φ : SphereTwo × AxialInterval a → N) (hΦ : Continuous Φ) :
     IsConnected (negativeHalfImage Φ ha) := by
-  exact (isConnected_sphereTwo.prod (negativeAxis_connected ha)).image Φ
+  exact (isConnected_univ.prod (negativeAxis_connected ha)).image Φ
     hΦ.continuousOn
 
 theorem isConnected_positiveHalfImage
     {N : Type*} [TopologicalSpace N] {a : ℝ} (ha : 0 < a)
     (Φ : SphereTwo × AxialInterval a → N) (hΦ : Continuous Φ) :
     IsConnected (positiveHalfImage Φ ha) := by
-  exact (isConnected_sphereTwo.prod (positiveAxis_connected ha)).image Φ
+  exact (isConnected_univ.prod (positiveAxis_connected ha)).image Φ
     hΦ.continuousOn
 
 theorem bicollar_halves_opposite
@@ -152,7 +152,7 @@ theorem bicollar_halves_opposite
       (I := ((𝓘(ℝ, EuclideanSpace ℝ (Fin 2))).prod 𝓘(ℝ)))
       (J := 𝓘(ℝ, EuclideanThree)) hrank hΦ
   have hzeroNonempty : (zeroSliceImage Φ ha).Nonempty := by
-    obtain ⟨p, hp⟩ := isConnected_sphereTwo.nonempty
+    obtain ⟨p, hp⟩ := (isConnected_univ : IsConnected (Set.univ : Set SphereTwo)).nonempty
     exact ⟨Φ (p, axialZero ha), ⟨(p, axialZero ha), ⟨hp, rfl⟩, rfl⟩⟩
   have hzeroRange : zeroSliceImage Φ ha ⊆ Set.range Φ := by
     rintro y ⟨p, -, rfl⟩

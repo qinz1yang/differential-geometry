@@ -343,7 +343,7 @@ theorem rawTensorConnLap_eq_zero_of_not_mem_tsupport
     have h_model_zero' : TensorRSSpace.toModel (T b) =
         TensorRSSpace.toModel (0 : TensorRSSpace r s I b) := by
       rw [h_model_zero, TensorRSSpace.toModel_zero]
-    exact TensorRSSpace.toModel_injective h_model_zero'
+    exact (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective h_model_zero'
   apply rawTensorConnLap_eq_zero_of_eventually_zero (I := I) g r s
     (T := fun y : M => T y) (U := U) hU_open hxU hT_zero_U
   · exact rawTensorConnLap_T_mdiff_at (I := I) r s T x
@@ -371,7 +371,7 @@ theorem rawTensorConnLap_support_subset_tsupport
   exact rawBundleConnLap_support_subset_tsupport (I := I) g cov T
     (fun x T => TensorRSSpace.toModel T)
     (fun x => TensorRSSpace.toModel_zero)
-    (fun x T₁ T₂ hT => TensorRSSpace.toModel_injective hT)
+    (fun x T₁ T₂ hT => (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective hT)
 
 
 omit [CompleteSpace E] in
@@ -391,7 +391,7 @@ theorem rawTensorConnLap_hasCompactSupport
   exact rawBundleConnLap_hasCompactSupport (I := I) g cov T
     (fun x T => TensorRSSpace.toModel T)
     (fun x => TensorRSSpace.toModel_zero)
-    (fun x T₁ T₂ hT => TensorRSSpace.toModel_injective hT)
+    (fun x T₁ T₂ hT => (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective hT)
     hT_cc
 
 

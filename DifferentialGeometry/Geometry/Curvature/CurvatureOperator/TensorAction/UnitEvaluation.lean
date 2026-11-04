@@ -130,10 +130,6 @@ private lemma riemannSec_tensorRSCov_unitEval (g : SmoothRiemannianMetric I M) (
       (fun y : M => TensorRSSpace 0 t I y)) := tensorRSBundleTopology 0 t
   let _ : FiberBundle (TensorRSModel 0 t ℝ E) (fun y : M => TensorRSSpace 0 t I y) :=
     tensorRSBundleFiber 0 t
-  let _ : VectorBundle ℝ (TensorRSModel 0 t ℝ E) (fun y : M => TensorRSSpace 0 t I y) :=
-    tensorRSBundle_vector 0 t
-  let _ : ContMDiffVectorBundle (∞ : WithTop ℕ∞) (TensorRSModel 0 t ℝ E)
-      (fun y : M => TensorRSSpace 0 t I y) I := tensorRSBundle_smooth ∞ 0 t
   set cov := tensorCov (I := I) g 0 t with hcov_def
   set covS := tensor0SCovariantDerivative I M t (LeviCivita (I := I) g) with hcovS_def
   set A : Π y : M, Tensor0SSpace t I y :=
@@ -498,7 +494,7 @@ theorem riemannianFiberNormSq_riemannOp_tensorCov_dualTensorFrameS_le
   have hcomponent_unit := fiberNormSqComponent_zero_left_unitEval (I := I) (M := M) g t x
   have hdual : dualTensorFrameS (I := I) (M := M) g x t e J =
       unitScalarRSLift (I := I) (M := M) x (coframeS (I := I) (M := M) g x t e J) := by
-    apply tensorRSSpace_ext (𝕜 := ℝ) 0 t x
+    apply ContinuousLinearMap.ext
     intro τ
     rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from
           dualTensorFrameS (I := I) (M := M) g x t e J) τ =

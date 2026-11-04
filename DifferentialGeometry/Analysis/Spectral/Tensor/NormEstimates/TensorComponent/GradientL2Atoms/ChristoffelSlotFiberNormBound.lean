@@ -238,7 +238,7 @@ lemma chartTrivialization_chartLeviCivitaParallelCLM_apply_eq_christoffelCorrect
         (christoffelCorrection (I := I) g α b
           (trivToE (I := I) α b (X b))
           (trivFromE (I := I) α b w))) = _
-  rw [trivToE_trivFromE (I := I) α hb_base]
+  rw [(trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb_base]
 
 omit [CompleteSpace E] in
 include manifold in
@@ -277,7 +277,7 @@ lemma christoffelChartConjugationFactor_basisVector_norm_le_on_pouTsupport
         (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k := by
     change trivToE (I := I) α b
         (trivFromE (I := I) α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) = _
-    exact trivToE_trivFromE (I := I) α hb_base ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+    exact (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb_base ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
   have h_basis_le : ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ ≤ Cvec := by
     rw [hCvec_def]
     exact Finset.le_sup' (f := fun k => ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖) (Finset.mem_univ k)
@@ -292,7 +292,7 @@ lemma christoffelChartConjugationFactor_basisVector_norm_le_on_pouTsupport
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) hb_source w, hX_triv]
     have hround :
         trivToE (I := I) α b (trivFromE (I := I) α b w) = w :=
-      trivToE_trivFromE (I := I) α hb_base w
+      (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb_base w
     have hbound := hCχ_bound (b := b) hb ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
       (trivFromE (I := I) α b w)
     rw [hround] at hbound

@@ -71,8 +71,8 @@ theorem transCoeffE_smooth
   exact contDiff_etaEuclid (I := I) (M := M) β
     (transportCoeffManifold (I := I) (M := M) r s β α P Q)
     (contMDiff_transportCoeffManifold (I := I) (M := M) r s β α P Q)
-    (hasCompactSupport_transportCoeffManifold
-      (I := I) (M := M) r s β α P Q)
+    (HasCompactSupport.of_compactSpace
+      (transportCoeffManifold (I := I) (M := M) r s β α P Q))
     (tsupport_transportCoeffManifold_subset_sourceβ
       (I := I) (M := M) r s β α P Q)
 
@@ -83,8 +83,8 @@ theorem transCoeffE_compact
     HasCompactSupport (transCoeffE (I := I) (M := M) r s β α P Q) := by
   exact hasCompactSupport_etaEuclid (I := I) (M := M) β
     (transportCoeffManifold (I := I) (M := M) r s β α P Q)
-    (hasCompactSupport_transportCoeffManifold
-      (I := I) (M := M) r s β α P Q)
+    (HasCompactSupport.of_compactSpace
+      (transportCoeffManifold (I := I) (M := M) r s β α P Q))
     (tsupport_transportCoeffManifold_subset_sourceβ
       (I := I) (M := M) r s β α P Q)
 

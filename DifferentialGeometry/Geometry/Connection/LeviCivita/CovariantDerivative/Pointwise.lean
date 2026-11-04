@@ -51,15 +51,15 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞
 private noncomputable def inverseMfderivAtImage
     (Φ : M ≃ₘ⟮I, I⟯ M) (x : M) :
     TangentSpace I (Φ x) →L[ℝ] TangentSpace I x :=
-  (Φ.mfderivToContinuousLinearEquiv Analysis.inftyW_ne_zero x).symm
+  (Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).symm
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [SigmaCompactSpace M]
     [T2Space M] [BoundarylessManifold I M] in
 private lemma mfderiv_apply_inverseMfderivAtImage
     (Φ : M ≃ₘ⟮I, I⟯ M) (x : M) (w : TangentSpace I (Φ x)) :
     mfderiv I I (⇑Φ) x (inverseMfderivAtImage (I := I) Φ x w) = w := by
-  change (Φ.mfderivToContinuousLinearEquiv Analysis.inftyW_ne_zero x)
-    ((Φ.mfderivToContinuousLinearEquiv Analysis.inftyW_ne_zero x).symm w) = w
+  change (Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x)
+    ((Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).symm w) = w
   exact ContinuousLinearEquiv.apply_symm_apply _ w
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [SigmaCompactSpace M]
@@ -67,8 +67,8 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞
 private lemma inverseMfderivAtImage_apply_mfderiv
     (Φ : M ≃ₘ⟮I, I⟯ M) (x : M) (v : TangentSpace I x) :
     inverseMfderivAtImage (I := I) Φ x (mfderiv I I (⇑Φ) x v) = v := by
-  change (Φ.mfderivToContinuousLinearEquiv Analysis.inftyW_ne_zero x).symm
-    ((Φ.mfderivToContinuousLinearEquiv Analysis.inftyW_ne_zero x) v) = v
+  change (Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).symm
+    ((Φ.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x) v) = v
   exact ContinuousLinearEquiv.symm_apply_apply _ v
 
 private def conjCovFun
@@ -108,8 +108,8 @@ private lemma pushforward_mdiffAt
   have hΦsymm_smooth : ContMDiffAt I I (∞ : WithTop ℕ∞) (⇑Φ.symm) (Φ x) :=
     Φ.symm.contMDiffAt
   have hinv : (mfderiv I I (⇑Φ.symm) (Φ x)).IsInvertible := by
-    refine ⟨(Diffeomorph.mfderivToContinuousLinearEquiv Φ.symm Analysis.inftyW_ne_zero (Φ x)), ?_⟩
-    exact Diffeomorph.mfderivToContinuousLinearEquiv_coe (Φ := Φ.symm) (x := Φ x) Analysis.inftyW_ne_zero
+    refine ⟨(Diffeomorph.mfderivToContinuousLinearEquiv Φ.symm (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (Φ x)), ?_⟩
+    exact Diffeomorph.mfderivToContinuousLinearEquiv_coe (Φ := Φ.symm) (x := Φ x) (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
   have hmn : (2 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞) := by
     change ((2 : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞)
     exact WithTop.coe_le_coe.mpr le_top
@@ -242,7 +242,7 @@ private lemma conjCovFun_metric_compatible
       exact h_total.2
     exact h_at_scalar
   have hΦ_smooth_at_x : MDifferentiableAt I I (⇑Φ) x :=
-    Φ.mdifferentiable Analysis.inftyW_ne_zero x
+    Φ.mdifferentiable (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   have h_chain := mfderiv_comp (I := I) (I' := I) (I'' := 𝓘(ℝ)) x
     hinner_smooth_at_Φx hΦ_smooth_at_x
   rw [show (fun b : M => (Diffeomorph.pullbackMetric g Φ).inner b (Y b) (Z b))

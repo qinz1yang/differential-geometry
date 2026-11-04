@@ -189,6 +189,11 @@ private theorem deTurckPhiTotPath_integrand_fibreSupremum_le
           (Tensor0SBundle.TensorRSSpace.toModel ((Φ t).toSection x) - Cx) ≤
         fC * κ * (4 * t + (3 / 2) * (1 - t)) := by
   intro t ht
+  have hsub : ∀ a b : Tensor0SBundle.TensorRSSpace 4 2 I x,
+      Tensor0SBundle.TensorRSSpace.toModel (a - b) =
+        Tensor0SBundle.TensorRSSpace.toModel a -
+          Tensor0SBundle.TensorRSSpace.toModel b :=
+    fun a b => (tensorRSSpaceContinuousLinearEquiv (I := I) 4 2 x).map_sub a b
   have ht0 : (0 : ℝ) ≤ t := ht.1
   have ht1 : t ≤ 1 := ht.2
   let g_t : SmoothRiemannianMetric I M :=
@@ -371,8 +376,7 @@ private theorem deTurckPhiTotPath_integrand_fibreSupremum_le
     change Tensor0SBundle.TensorRSSpace.toModel ((Φ t).toSection x) - Cx =
       Tensor0SBundle.TensorRSSpace.toModel
         ((Φ t).toSection x - C1.toSection x - Δ1.toSection x)
-    rw [Tensor0SBundle.TensorRSSpace.toModel_sub,
-      Tensor0SBundle.TensorRSSpace.toModel_sub, hCx_def, sub_sub]
+    rw [hsub, hsub, hCx_def, sub_sub]
   have hexA1 : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x (A1.toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x (Δt.toSection x) := by
     rw [hA1_def]
@@ -429,8 +433,8 @@ private theorem deTurckPhiTotPath_integrand_fibreSupremum_le
       4 * (fC * (t * δ / (1 - t * δ)))
         + fC * ((1 - t) * δ / ((1 - t * δ) * (1 - δ))) := by
     rw [hΨsec]
-    rw [Tensor0SBundle.TensorRSSpace.toModel_add, Tensor0SBundle.TensorRSSpace.toModel_sub,
-      Tensor0SBundle.TensorRSSpace.toModel_sub, Tensor0SBundle.TensorRSSpace.toModel_add]
+    rw [Tensor0SBundle.TensorRSSpace.toModel_add, hsub,
+      hsub, Tensor0SBundle.TensorRSSpace.toModel_add]
     have t4 := tensorPointwiseNorm_add_le (I := I) (M := M) g₀ 4 2 x
       (Tensor0SBundle.TensorRSSpace.toModel (A1.toSection x)
         + Tensor0SBundle.TensorRSSpace.toModel (A2.toSection x)
@@ -536,6 +540,11 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_sub_principalCometricCoe
           _ = 3 * deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ)) := by ring,
       ?_⟩
     intro T₀ hTsymm hball x
+    have hsub : ∀ a b : Tensor0SBundle.TensorRSSpace 4 2 I x,
+        Tensor0SBundle.TensorRSSpace.toModel (a - b) =
+          Tensor0SBundle.TensorRSSpace.toModel a -
+            Tensor0SBundle.TensorRSSpace.toModel b :=
+      fun a b => (tensorRSSpaceContinuousLinearEquiv (I := I) 4 2 x).map_sub a b
     set fC : ℝ := deTurckTermFibreConst (Module.finrank ℝ E) with hfC_def
     have hfC_sqrt : fC = Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 3) := rfl
     set κ : ℝ := δ / (1 - δ) with hκ_def
@@ -607,8 +616,7 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_sub_principalCometricCoe
     have hDmodel : Tensor0SBundle.TensorRSSpace.toModel ((P - C1 - Δ1).toSection x) =
         ∫ t in (0 : ℝ)..1,
           (Tensor0SBundle.TensorRSSpace.toModel ((Φ t).toSection x) - Cx) := by
-      rw [hsecPD, Tensor0SBundle.TensorRSSpace.toModel_sub,
-        Tensor0SBundle.TensorRSSpace.toModel_sub]
+      rw [hsecPD, hsub, hsub]
       rw [show Tensor0SBundle.TensorRSSpace.toModel (P.toSection x) =
           ∫ t in (0 : ℝ)..1, Tensor0SBundle.TensorRSSpace.toModel ((Φ t).toSection x) from by
         rw [hP_def]

@@ -168,7 +168,7 @@ theorem mem_lRegularizedDomain_of_isCompact_range_of_speed_le
         change trivFromE (I := I) y (gamma (tn n))
           (trivToE (I := I) y (gamma (tn n))
             (lVelocity (I := I) gamma (tn n))) = _
-        exact trivFromE_trivToE (I := I) y hbase _
+        exact (trivializationAt E (TangentSpace (I)) (y)).symmL_continuousLinearMapAt (R := ℝ) hbase _
       have hmetric :
           (S.family.metric (T - tn n ^ 2)).inner
             ((extChartAt I y).symm (extChartAt I y (gamma (tn n))))

@@ -389,7 +389,9 @@ theorem cotangentCov_leviCivita_diff_eq_connectionDifference
         - RicciFlow.DeTurck.connectionDifference (I := I) g₁' g₀ x w v := by
     classical
     set Y : Π b : M, TangentSpace I b := smoothExtensionTangent (I := I) x w with hYdef
-    have hY := smoothExtensionTangent_mdiff (I := I) x w x
+    have hY := (ContMDiffSection.mdifferentiable
+      (s := (ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
+        (F := E) (V := (TangentSpace I : M → Type _)) x w).choose)) x
     have hYx : Y x = w := smoothExtensionTangent_eq (I := I) x w
     have e1 := RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₁' (σ := Y) hY v
     have e2 := RicciFlow.DeTurck.connectionDifference_apply (I := I) g₁ g₀ (σ := Y) hY v

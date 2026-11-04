@@ -88,9 +88,6 @@ private lemma coordChangeL_apply_eq_clmAt_symmL
   let _ : FiberBundle (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) :=
     tensorRSBundleFiber r s
-  let _ : VectorBundle ℝ (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) :=
-    tensorRSBundle_vector r s
   have hxγ' : x ∈ (rsTriv (E := E) (I := I) (M := M) r s γ).baseSet := by
     rw [rsTriv_baseSet]; exact hxγ
   have hxα' : x ∈ (rsTriv (E := E) (I := I) (M := M) r s α).baseSet := by
@@ -120,9 +117,6 @@ private lemma tensorTrivProj_chartTransition
   let _ : FiberBundle (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) :=
     tensorRSBundleFiber r s
-  let _ : VectorBundle ℝ (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) :=
-    tensorRSBundle_vector r s
   have hxγ' : x ∈ (rsTriv (E := E) (I := I) (M := M) r s γ).baseSet := by
     rw [rsTriv_baseSet]; exact hxγ
   rw [tensorTrivProj_eq_clmAt (I := I) (M := M) g r s S γ x,
@@ -144,9 +138,6 @@ def transitionCoeff
   let _ : FiberBundle (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) :=
     tensorRSBundleFiber r s
-  let _ : VectorBundle ℝ (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) :=
-    tensorRSBundle_vector r s
   tensorChartComponentProjection (E := E) r s P₀.1 P₀.2
     (((rsTriv (E := E) (I := I) (M := M) r s γ).coordChangeL ℝ
         (rsTriv (E := E) (I := I) (M := M) r s α) x)
@@ -172,12 +163,6 @@ private lemma contMDiffOn_rsCoordChangeL (r s : ℕ) (γ α : M) :
   let _ : FiberBundle (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) :=
     tensorRSBundleFiber r s
-  let _ : VectorBundle ℝ (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) :=
-    tensorRSBundle_vector r s
-  let _ : ContMDiffVectorBundle (∞ : WithTop ℕ∞) (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) I :=
-    tensorRSBundle_smooth ∞ r s
   have h := contMDiffOn_coordChangeL (n := (∞ : WithTop ℕ∞)) (IB := I)
     (F := TensorRSModel r s ℝ E)
     (E := fun y : M => TensorRSSpace r s I y)

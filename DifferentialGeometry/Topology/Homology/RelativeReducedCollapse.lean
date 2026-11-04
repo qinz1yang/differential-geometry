@@ -35,9 +35,6 @@ theorem collapseMap_eq_of_mem {A : Set X} {x y : X} (hx : x ∈ A) (hy : y ∈ A
     collapseMap A x = collapseMap A y :=
   Quotient.sound (Or.inr ⟨hx, hy⟩)
 
-theorem collapseMap_mapsTo (A : Set X) : MapsTo (collapseMap A) A (collapseMap A '' A) :=
-  fun x hx => ⟨x, hx, rfl⟩
-
 theorem collapseMap_image_subsingleton (A : Set X) : (collapseMap A '' A).Subsingleton := by
   rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
   exact collapseMap_eq_of_mem hx hy
@@ -89,11 +86,11 @@ theorem integralAbsoluteToRelative_bijective_of_subsingleton {A : Set X} (hA : A
 
 def collapseRelativeChains (A : Set X) :
     integralRelativeChains A ⟶ integralRelativeChains (collapseMap A '' A) :=
-  integralRelativeChainMap (collapseMap A) (collapseMap_mapsTo A)
+  integralRelativeChainMap (collapseMap A) (Set.mapsTo_image (collapseMap A) A)
 
 def collapseRelativeComparison (n : ℕ) (A : Set X) :
     integralRelativeHomology n A →ₗ[ℤ] integralRelativeHomology n (collapseMap A '' A) :=
-  integralRelativeHomologyMap n (collapseMap A) (collapseMap_mapsTo A)
+  integralRelativeHomologyMap n (collapseMap A) (Set.mapsTo_image (collapseMap A) A)
 
 def CollapseComparisonQuasiIso (A : Set X) : Prop :=
   ∀ n, Function.Bijective (collapseRelativeComparison n A)
@@ -102,15 +99,15 @@ theorem collapseRelativeComparison_absoluteToRelative (n : ℕ) (A : Set X) :
     (integralAbsoluteToRelative n (collapseMap A '' A)).comp
         (integralSingularHomologyMap n (collapseMap A)) =
       (collapseRelativeComparison n A).comp (integralAbsoluteToRelative n A) :=
-  integralAbsoluteToRelative_natural n (collapseMap A) (collapseMap_mapsTo A)
+  integralAbsoluteToRelative_natural n (collapseMap A) (Set.mapsTo_image (collapseMap A) A)
 
 theorem collapseRelativeComparison_connecting (n : ℕ) (A : Set X) :
     (integralSingularHomologyMap n
-        (singularPairRestriction (collapseMap A) (collapseMap_mapsTo A))).comp
+        (singularPairRestriction (collapseMap A) (Set.mapsTo_image (collapseMap A) A))).comp
         (integralRelativeConnecting n A) =
       (integralRelativeConnecting n (collapseMap A '' A)).comp
         (collapseRelativeComparison (n + 1) A) :=
-  integralRelativeConnecting_natural n (collapseMap A) (collapseMap_mapsTo A)
+  integralRelativeConnecting_natural n (collapseMap A) (Set.mapsTo_image (collapseMap A) A)
 
 section
 
@@ -149,7 +146,7 @@ noncomputable def collapseReducedComparison (m : ℕ) (hm : 0 < m) (A : Set P) (
     integralRelativeHomology (m + 1) A →ₗ[ℤ]
       DifferentialGeometry.Homology.reducedSingularHomology (ModuleCat.of ℤ ℤ)
         (TopCat.of (collapseSpace A)) (m + 1) :=
-  integralRelativeReducedComparison m hm (collapseMap A) (collapseMap_mapsTo A)
+  integralRelativeReducedComparison m hm (collapseMap A) (Set.mapsTo_image (collapseMap A) A)
     (collapseMap_image_subsingleton A) (collapseMap_image_nonempty hA)
 
 theorem bijective_collapseReducedComparison_iff (m : ℕ) (hm : 0 < m) (A : Set P)
@@ -158,7 +155,7 @@ theorem bijective_collapseReducedComparison_iff (m : ℕ) (hm : 0 < m) (A : Set 
       Function.Bijective (collapseRelativeComparison (m + 1) A) := by
   simpa only [collapseReducedComparison, collapseRelativeComparison] using
     (bijective_integralRelativeHomologyMap_iff_integralRelativeReducedComparison m hm
-      (collapseMap A) (collapseMap_mapsTo A) (collapseMap_image_subsingleton A)
+      (collapseMap A) (Set.mapsTo_image (collapseMap A) A) (collapseMap_image_subsingleton A)
       (collapseMap_image_nonempty hA)).symm
 
 theorem bijective_collapseReducedComparison_of_quasiIso {A : Set P} (hA : A.Nonempty)

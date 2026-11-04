@@ -191,7 +191,7 @@ private theorem ibp_principal_pair_unconditional
   have hψ_j_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ_j :=
     contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth j
   have hψ_j_cs : HasCompactSupport ψ_j :=
-    hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs j
+    hψ_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single j 1)
   have hψ_j_support : tsupport ψ_j ⊆ chartTargetEuclid (I := I) (M := M) α :=
     (tsupport_fderiv_apply_single_subset ψ j).trans hψ_support
   have h_schwarz : ∀ y : EuclN,
@@ -540,7 +540,7 @@ noncomputable def eigenvectorIteratedTensorChartBilinearDataStep
       have hψ_l_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ_l :=
         contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth l
       have hψ_l_cs : HasCompactSupport ψ_l :=
-        hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs l
+        hψ_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single l 1)
       have hψ_l_support : tsupport ψ_l ⊆ Ω :=
         (tsupport_fderiv_apply_single_subset ψ l).trans hψ_support
       have h_level_m :=

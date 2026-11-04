@@ -261,7 +261,7 @@ theorem strongNeckBackground_scale_time_error_covNorm_le
     ext y w
     simp only [metricTensorField_apply, scaleMetric_inner, ContMDiffSection.coe_sub,
       ContMDiffSection.coe_add, ContMDiffSection.coe_smul, Pi.sub_apply, Pi.add_apply,
-      Pi.smul_apply, Tensor0SSpace.sub_apply, Tensor0SSpace.add_apply,
+      Pi.smul_apply, Tensor0SSpace.sub_apply, add_apply,
       Tensor0SSpace.smul_apply, smul_eq_mul]
     dsimp [A, B, gV]
     simp only [metricTensorField_apply]

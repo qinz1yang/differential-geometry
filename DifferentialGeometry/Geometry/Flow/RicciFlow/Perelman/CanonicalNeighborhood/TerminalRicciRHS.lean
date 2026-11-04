@@ -22,7 +22,6 @@ import all Mathlib.Topology.Order.OrderClosed
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 open Bundle Filter
 open scoped Manifold ContDiff Topology
@@ -37,9 +36,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-
-local instance terminal : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 theorem solution_ricciPairRHS_continuousWithinAt_terminal
     [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]

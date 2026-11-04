@@ -167,12 +167,6 @@ theorem mem_transition_source {q₁ q₂ x : M} (h₁ : x ∈ (chartAt H q₁).s
   rw [(extChartAt I q₁).left_inv (by rwa [extChartAt_source]), extChartAt_source]
   exact h₂
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-theorem contDiffOn_transition (q₁ q₂ : M) {m : ℕ∞} :
-    ContDiffOn ℝ m (extChartAt I q₂ ∘ (extChartAt I q₁).symm)
-      ((extChartAt I q₁).symm ≫ extChartAt I q₂).source :=
-  (contDiffOn_ext_coord_change (I := I) (n := ∞) q₂ q₁).of_le (by exact_mod_cast le_top)
-
 omit [FiniteDimensional ℝ E] in
 theorem mfderiv_extChartAt_eq_fderiv_transition {q₁ q₂ x : M} (h₁ : x ∈ (chartAt H q₁).source)
     (h₂ : x ∈ (chartAt H q₂).source) (v : E) :
@@ -181,7 +175,8 @@ theorem mfderiv_extChartAt_eq_fderiv_transition {q₁ q₂ x : M} (h₁ : x ∈ 
         (mfderiv I 𝓘(ℝ, E) (extChartAt I q₁) x v) := by
   set T := extChartAt I q₂ ∘ (extChartAt I q₁).symm
   have hT : DifferentiableAt ℝ T (extChartAt I q₁ x) :=
-    ((contDiffOn_transition (I := I) q₁ q₂ (m := 1)).contDiffAt
+    (((contDiffOn_ext_coord_change (I := I) (n := ∞) q₂ q₁).of_le (m := 1)
+      (by simp)).contDiffAt
       ((isOpen_transition_source q₁ q₂).mem_nhds (mem_transition_source h₁ h₂))).differentiableAt
       (by norm_num)
   have heq : (T ∘ extChartAt I q₁) =ᶠ[𝓝 x] extChartAt I q₂ := by
@@ -470,7 +465,8 @@ theorem hasDerivWithinAt_chart_of_chart (hr : 1 ≤ r)
       (contDiffOn_chartCoeffFinite g (m := 1) (by exact_mod_cast le_add_self) (by norm_num) q₂)
       (fun z _ u v => chartCoeffFinite_symm g q₂ z u v)
       (fun z hz => isCoercive_chartCoeffFinite g hz)
-      (contDiffOn_transition (I := I) q₁ q₂ (m := 2)) hmaps
+      ((contDiffOn_ext_coord_change (I := I) (n := ∞) q₂ q₁).of_le (m := 2)
+        (by simp)) hmaps
       (fun y hy => isInvertible_fderiv_transition (I := I) hy)
       (fun y hy u v => chartCoeffFinite_transition g hy u v)
       (x := x) (W := W₁) (s := s) (t := t) (u := u₁) hmem

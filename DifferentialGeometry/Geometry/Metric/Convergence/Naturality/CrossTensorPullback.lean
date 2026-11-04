@@ -57,7 +57,7 @@ private def crossTensorPullbackCLM (Phi : M ≃ₘ⟮I, J⟯ N) (x : M) :
       intro A B
       apply tensor0SSpace_ext 2 x
       intro v
-      simp only [crossTensorPullbackValue_apply, Tensor0SSpace.add_apply]
+      simp only [crossTensorPullbackValue_apply, add_apply]
     map_smul' := by
       intro c A
       apply tensor0SSpace_ext 2 x

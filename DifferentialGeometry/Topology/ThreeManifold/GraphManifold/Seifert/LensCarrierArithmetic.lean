@@ -45,7 +45,7 @@ theorem exists_meridianPreserving_lens_normalForm (A : GL (Fin 2) ℤ)
         _ • PrimitiveSlope.mk (1, 0) (by decide)
       rw [PrimitiveSlope.smul_mk, PrimitiveSlope.smul_mk, PrimitiveSlope.mk_eq_mk_iff]
       left
-      simp only [smulVec, lensMatrixUnit_val, Matrix.of_apply, Matrix.cons_val_zero,
+      simp only [smulVec, lensMatrixUnit, lensMatrix, PrimitiveSlope.unitOfDet, Matrix.nonsingInvUnit, unitOfInvertible, Units.val_mk, Matrix.of_apply, Matrix.cons_val_zero,
         Matrix.cons_val_one, mul_one, mul_zero, add_zero, neg_neg, hcast]
     · have hcast : (p : ℤ) = -A.val 1 0 := by
         rw [Int.natCast_natAbs, abs_of_neg (lt_of_not_ge hc0)]
@@ -57,7 +57,7 @@ theorem exists_meridianPreserving_lens_normalForm (A : GL (Fin 2) ℤ)
         _ • PrimitiveSlope.mk (1, 0) (by decide)
       rw [PrimitiveSlope.smul_mk, PrimitiveSlope.smul_mk, PrimitiveSlope.mk_eq_mk_iff]
       right
-      simp only [smulVec, lensMatrixUnit_val, Matrix.of_apply, Matrix.cons_val_zero,
+      simp only [smulVec, lensMatrixUnit, lensMatrix, PrimitiveSlope.unitOfDet, Matrix.nonsingInvUnit, unitOfInvertible, Units.val_mk, Matrix.of_apply, Matrix.cons_val_zero,
         Matrix.cons_val_one, mul_one, mul_zero, add_zero, Prod.neg_mk, hcast, neg_neg]
   obtain ⟨q, hpq, hnormal⟩ := hnormal
   let U := A⁻¹ * lensMatrixUnit p q hpq

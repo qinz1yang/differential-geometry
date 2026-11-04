@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Variation.Connection
 public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Covariant
 public import DifferentialGeometry.Geometry.Curvature.Components.Christoffel
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
 @[expose] public section
 
@@ -613,7 +614,7 @@ theorem traceDerivAt
         (fun y : M => ∑ l : Idx, gInv y p l * metricDot y p l) x := by
     intro p
     have hmd :=
-      DifferentialGeometry.Tensor.Coordinates.mdiffAt_finset_sum_real
+      MDifferentiableAt.sum
         (I := I) (t := (Finset.univ : Finset Idx))
         (f := fun l y => gInv y p l * metricDot y p l)
         (by

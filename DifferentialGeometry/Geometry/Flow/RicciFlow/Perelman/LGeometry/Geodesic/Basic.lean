@@ -376,7 +376,7 @@ theorem lPhaseField_smoothAt
         chartCoord (E := E) k p.2.2 •
           DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 k x := by
       have hcoordA : trivToE (I := I) x0 x A = p.2.2 := by
-        exact trivToE_trivFromE (I := I) x0 hxbase p.2.2
+        exact (trivializationAt E (TangentSpace (I)) (x0)).continuousLinearMapAt_symmL (R := ℝ) hxbase p.2.2
       have hrec := chartBasisVecFiber_recompose (I := I) x0 hxbase A
       rw [hcoordA] at hrec
       simpa only [chartCoord_def] using hrec
@@ -729,7 +729,7 @@ theorem lPhaseVelocity_diff
       rw [TangentBundle.trivializationAt_baseSet]
       exact hrsrc
     simp only [chartRepAtBase_apply, A, lPhaseVelocity, v]
-    exact trivToE_trivFromE (I := I) x0 hrbase (z r).2
+    exact (trivializationAt E (TangentSpace (I)) (x0)).continuousLinearMapAt_symmL (R := ℝ) hrbase (z r).2
   have hrep_diff :
       DifferentiableAt Real (chartRepAtBase (I := I) x0 alpha A) s :=
     hv.congr_of_eventuallyEq hrep_eq
@@ -792,7 +792,7 @@ theorem lPhase_accel
       rw [TangentBundle.trivializationAt_baseSet]
       exact hrsrc
     simp only [chartRepAtBase_apply, A, lPhaseVelocity, v]
-    exact trivToE_trivFromE (I := I) x0 hrbase (z r).2
+    exact (trivializationAt E (TangentSpace (I)) (x0)).continuousLinearMapAt_symmL (R := ℝ) hrbase (z r).2
   have hrep_diff :
       DifferentiableAt Real (chartRepAtBase (I := I) x0 alpha A) s :=
     hv.differentiableAt.congr_of_eventuallyEq hrep_eq
@@ -832,7 +832,7 @@ theorem lPhase_accel
           (trivToE (I := I) x0 (alpha s)
             (lRegularizedAccel S T s (alpha s) (A s))) := by rw [hchart]
     _ = lRegularizedAccel S T s (alpha s) (A s) :=
-      trivFromE_trivToE (I := I) x0 hbase _
+      (trivializationAt E (TangentSpace (I)) (x0)).symmL_continuousLinearMapAt (R := ℝ) hbase _
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -898,7 +898,7 @@ theorem lRegularizedCurve_phase
             (chartRepAtBase (I := I) x0 gamma X) s)) =
       trivToE (I := I) x0 (gamma s)
         (covDerivAlong (I := I) g gamma X s) at hcoord
-    rw [trivToE_trivFromE (I := I) x0 hbase] at hcoord
+    rw [(trivializationAt E (TangentSpace (I)) (x0)).continuousLinearMapAt_symmL (R := ℝ) hbase] at hcoord
     rw [hacc] at hcoord
     simpa only [v, X] using hcoord
   have hvcoord : deriv v s =
@@ -920,7 +920,7 @@ theorem lRegularizedCurve_phase
       (by rwa [extChartAt_source_eq_chartAt_source (I := I)])
   have hround : trivFromE (I := I) x0 (gamma s) (v s) = X s := by
     simpa only [v, chartRepAtBase_apply] using
-      trivFromE_trivToE (I := I) x0 hbase (X s)
+      (trivializationAt E (TangentSpace (I)) (x0)).symmL_continuousLinearMapAt (R := ℝ) hbase (X s)
   have hpair := hqderiv.prodMk hvderiv
   have hphase :
       (v s,
@@ -1015,7 +1015,7 @@ theorem exists_lRegularizedCurve
     change trivFromE (I := I) x (alpha 0) (z 0).2 = 2 • Z
     rw [halpha0, hz0]
     simp only [z0]
-    exact trivFromE_trivToE (I := I) x
+    exact (trivializationAt E (TangentSpace (I)) (x)).symmL_continuousLinearMapAt (R := ℝ)
       (FiberBundle.mem_baseSet_trivializationAt' x) (2 • Z)
   · intro s hs
     have hsdata := hdata s hs

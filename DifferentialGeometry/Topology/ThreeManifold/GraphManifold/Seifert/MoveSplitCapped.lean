@@ -473,7 +473,8 @@ theorem exists_cappedSeam_of_solid_boundary (D : E.SideData h K a δ₂)
       exact E.seamPiece_ne_hostPiece h hH
     rw [hβ] at hcβ
     have := (E.standardPort (E.hostPiece j b) h.2.1).injective (Subtype.ext
-      (hcβ.trans (congrArg Subtype.val (E.standardPort_hostSide h)).symm))
+      (hcβ.trans (congrArg Subtype.val (show E.standardPort (E.hostPiece j b) h.2.1 (E.hostSide h) =
+      ⟨E.seamSide j !b, E.sidePiece_seamSide j !b⟩ from Equiv.apply_symm_apply _ _)).symm))
     exact D.port_ne t this
   obtain ⟨τ, hτ⟩ := exists_cappedSeam_of_sideCollar D hC hc β (D.holonomy t p)
   refine ⟨⟨c, hc⟩, τ, ?_⟩
@@ -521,7 +522,8 @@ theorem standardPort_port_ne_seamSide (D : E.SideData h K a δ₂) (t β : Bool)
     exact E.seamPiece_ne_hostPiece h hH
   rw [hβ] at hcβ
   have := (E.standardPort (E.hostPiece j b) h.2.1).injective (Subtype.ext
-    (hcβ.trans (congrArg Subtype.val (E.standardPort_hostSide h)).symm))
+    (hcβ.trans (congrArg Subtype.val (show E.standardPort (E.hostPiece j b) h.2.1 (E.hostSide h) =
+      ⟨E.seamSide j !b, E.sidePiece_seamSide j !b⟩ from Equiv.apply_symm_apply _ _)).symm))
   exact D.port_ne t this
 
 def recover (D : E.SideData h K a δ₂) :

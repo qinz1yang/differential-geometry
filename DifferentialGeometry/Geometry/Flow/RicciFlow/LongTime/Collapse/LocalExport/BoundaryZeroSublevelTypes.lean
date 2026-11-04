@@ -106,7 +106,7 @@ theorem eventually_zeroModelFamilyOn_certified_boundary_types :
               (((inducedMetricSpace (ĝ n)).rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr
                 (riemannianMetricComplete_iff_inducedMetricSpace.mp (hcomp n)))
             letI := radialScaledBundle gr lam hlam
-            letI := radialScaledContinuous gr lam hlam
+            letI  : IsContinuousRiemannianBundle E3 (fun x : (W n).pieceInterior ⊤ => TangentSpace (𝓡 3) x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (lam ^ 2) (pow_pos hlam 2) gr).toContinuousRiemannianMetric)
             letI := radialScaledManifold (m := mr) gr hmr lam hlam
             let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) gr
             let ψ := fun x => lam * (η x - η q)

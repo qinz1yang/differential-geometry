@@ -59,32 +59,6 @@ noncomputable def liftedMetric (g : SmoothRiemannianMetric I M) :
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ ↦ rfl⟩
   PseudoEMetricSpace.ofRiemannianMetric I _
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-omit [ConnectedSpace M] in
-theorem isRiemannianManifold
-    (g : SmoothRiemannianMetric I
-        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M))
-    [RegularSpace
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)] :
-    letI : RiemannianBundle
-        (fun (x : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) ↦
-          TangentSpace I x) :=
-      ⟨g.toRiemannianMetric⟩
-    letI : PseudoEMetricSpace
-        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :=
-      ucPseudoEMetricSpace (I := I) (M := M) g
-    IsRiemannianManifold I
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) := by
-  let : RiemannianBundle
-      (fun (x : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) ↦
-        TangentSpace I x) :=
-    ⟨g.toRiemannianMetric⟩
-  let : PseudoEMetricSpace
-      (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :=
-    ucPseudoEMetricSpace (I := I) (M := M) g
-  exact ⟨fun _ _ => rfl⟩
-
 omit [SigmaCompactSpace M] [ConnectedSpace M] in
 omit [I.Boundaryless] in
 theorem uc_regularSpace (I : ModelWithCorners ℝ E H) :

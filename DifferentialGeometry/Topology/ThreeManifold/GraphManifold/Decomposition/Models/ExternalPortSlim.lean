@@ -169,32 +169,33 @@ def extportSlim : SlimPieces carrierW extportZeroDomains extportCuspCores where
 theorem extportSlim_piece (j : Fin 1) : extportSlim.piece j = slimPiece :=
   rfl
 
-theorem not_mem_bot {X : Type*} [TopologicalSpace X] (x : X) :
-    x ∉ (⊥ : TopologicalSpace.Opens X) := by
-  simp
-
 instance isEmpty_bot {X : Type*} [TopologicalSpace X] :
     IsEmpty (⊥ : TopologicalSpace.Opens X) :=
-  ⟨fun x => not_mem_bot x.1 x.2⟩
+  Set.isEmpty_coe_sort.mpr rfl
 
 abbrev emptyEdgeBase : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1)) := ⊥
 
 def extportEdgeBundle : EdgeBundle carrierW where
   Base := emptyEdgeBase
   source := ⊥
-  source_interior x hx := (not_mem_bot x hx).elim
-  proj := ⟨isEmptyElim, continuous_of_discreteTopology⟩
-  proj_smooth x := isEmptyElim x
-  proj_submersion x := isEmptyElim x
-  height := isEmptyElim
-  height_smooth x := isEmptyElim x
+  source_interior x hx := (TopologicalSpace.Opens.mem_bot.mp hx).elim
+  proj := ⟨fun x => (TopologicalSpace.Opens.mem_bot.mp x.2).elim,
+    continuous_iff_continuousAt.mpr fun x => (TopologicalSpace.Opens.mem_bot.mp x.2).elim⟩
+  proj_smooth x := (TopologicalSpace.Opens.mem_bot.mp x.2).elim
+  proj_submersion x := (TopologicalSpace.Opens.mem_bot.mp x.2).elim
+  height := fun x => (TopologicalSpace.Opens.mem_bot.mp x.2).elim
+  height_smooth x := (TopologicalSpace.Opens.mem_bot.mp x.2).elim
   level := 0
-  rank_two x := isEmptyElim x
+  rank_two x := (TopologicalSpace.Opens.mem_bot.mp x.2).elim
   proper _ _ := by
-    rw [Set.eq_empty_of_isEmpty {x : (⊥ : TopologicalSpace.Opens carrierW.Carrier) | _},
-      image_empty]
-    exact isCompact_empty
-  fibre_disk c := isEmptyElim c
+    convert isCompact_empty using 2
+    ext x
+    constructor
+    · rintro ⟨y, -, -⟩
+      exact TopologicalSpace.Opens.mem_bot.mp y.2
+    · intro hx
+      exact hx.elim
+  fibre_disk c := (TopologicalSpace.Opens.mem_bot.mp c.2).elim
   cbase := ∅
   cbase_compact := isCompact_empty
   cbase_domain c hc := by
@@ -202,7 +203,7 @@ def extportEdgeBundle : EdgeBundle carrierW where
     exact hc.elim
 
 instance isEmpty_edgeBase : IsEmpty extportEdgeBundle.Base :=
-  inferInstanceAs (IsEmpty emptyEdgeBase)
+  Set.isEmpty_coe_sort.mpr rfl
 
 instance isEmpty_edgeEnd : IsEmpty extportEdgeBundle.EdgeEnd :=
   ⟨fun e => isEmptyElim e.1⟩
@@ -215,7 +216,7 @@ instance isEmpty_edgeBaseComponent : IsEmpty extportEdgeBundle.EdgeBaseComponent
 theorem extportEdge_edgePiece : extportEdgeBundle.edgePiece = ∅ := by
   refine Set.eq_empty_of_forall_notMem ?_
   rintro x ⟨y, -, -⟩
-  exact not_mem_bot _ y.2
+  exact TopologicalSpace.Opens.mem_bot.mp y.2
 
 def extportEdgeModels : EdgeComponentModels extportEdgeBundle where
   intervalCount := 0

@@ -200,7 +200,7 @@ theorem divergence_metricSharp_gradient_eq_inner_divergence_add_hessian
         rfl
       _ = nablaT x (vec3 (I := I) (basis i) (G x) (basis i)) +
             T x (vec2 (I := I) (cov G x (basis i)) (basis i)) := by
-        rw [Tensor0SSpace.add_apply, freezeFirstTwoArgs0S_apply,
+        rw [add_apply, freezeFirstTwoArgs0S_apply,
           tensor0S_curry_one_apply]
         rw [metricTraceInput_one_eq_vec3]
         rfl
@@ -236,7 +236,7 @@ theorem divergence_metricSharp_gradient_eq_inner_divergence_add_hessian
     unfold vec2
     rw [← tensor0S_curry_one_apply (I := I) (T x) (D (basis i)) (basis i)]
     conv_lhs => rw [hD i]
-    rw [map_sum, Tensor0SSpace.sum_apply]
+    rw [map_sum, sum_apply]
     simp only [map_smul]
     apply Finset.sum_congr rfl
     intro j _

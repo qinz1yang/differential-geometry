@@ -22,8 +22,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
-local instance sphereBallsDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
+attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
 
 local instance sphereBallsConnected : ConnectedSpace (ClosedCell 3) :=
   closedCell_three_connectedSpace

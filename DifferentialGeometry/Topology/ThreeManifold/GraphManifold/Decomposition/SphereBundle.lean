@@ -21,9 +21,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-theorem nonempty_unitSphere_three : Nonempty (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
-  (NormedSpace.sphere_nonempty.mpr zero_le_one).to_subtype
-
 theorem nonempty_diffeomorph_sphereTwoTimesCircle_of_orientedSphereBundle {M : Type*}
     [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
     [T2Space M] [CompactSpace M] (o : ManifoldOrientation (𝓡 3) M 3)
@@ -32,7 +29,8 @@ theorem nonempty_diffeomorph_sphereTwoTimesCircle_of_orientedSphereBundle {M : T
     (f : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 → M) (hf : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ f)
     (hr : range f = p ⁻¹' {1}) :
     Nonempty (M ≃ₘ⟮𝓡 3, (𝓡 2).prod (𝓡 1)⟯ SphereTwoTimesCircle) := by
-  have := nonempty_unitSphere_three
+  have : Nonempty (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+    (NormedSpace.sphere_nonempty.mpr zero_le_one).to_subtype
   obtain ⟨A, P, φ, hA, hP, h0, h1, hmeet, hcover⟩ :=
     Ehresmann.CircleFibre.exists_circleSlabs p hp hsub f hf hr
   exact DoubleCylinder.nonempty_diffeomorph_sphereTwoTimesCircle_of_oriented_opposite_slabs

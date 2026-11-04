@@ -13,15 +13,6 @@ namespace DifferentialGeometry.Analysis.ODE.Flow
 open Set Metric Function
 open scoped ContDiff NNReal
 
-theorem contDiffOn_top_of_forall_nat
-    {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
-    [NormedAddCommGroup E] [NormedSpace 𝕜 E]
-    [NormedAddCommGroup F] [NormedSpace 𝕜 F]
-    {f : E → F} {S : Set E}
-    (h : ∀ k : ℕ, ContDiffOn 𝕜 (k : ℕ∞) f S) :
-    ContDiffOn 𝕜 (∞ : WithTop ℕ∞) f S :=
-  contDiffOn_infty.mpr h
-
 section CoefficientRegularity
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
@@ -70,7 +61,7 @@ theorem IsLocalFlow.contDiffOn_top
        ‖fderiv ℝ (f τ) (Φ ⟨x, τ⟩)‖ ≤ M) :
     ContDiffOn ℝ ∞ Φ
       ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)) := by
-  apply contDiffOn_top_of_forall_nat
+  apply contDiffOn_infty.mpr
   intro n
   set U := (ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)
   have hf_Ck : ∀ k : ℕ, ContDiffOn ℝ (k : ℕ∞) (uncurry f) (univ : Set (ℝ × E)) :=

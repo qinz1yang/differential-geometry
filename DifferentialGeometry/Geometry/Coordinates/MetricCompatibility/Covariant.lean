@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
 public import DifferentialGeometry.Geometry.Coordinates.Connection.Christoffel
 public import DifferentialGeometry.Geometry.Coordinates.MetricCompatibility.Inverse
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
 @[expose] public section
 
@@ -286,29 +287,6 @@ theorem metricCompForMetricInFrame_mvfderiv_eq_christoffelAlong
   exact metricComp_extDeriv_tangent (I := I) g cov hmc frame hframe hu hx (X x) a b
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-theorem mdiffAt_finset_sum_real
-    {ι : Type*} (t : Finset ι) (f : ι -> M -> Real) {x : M}
-    (hf : ∀ i ∈ t, MDifferentiableAt I 𝓘(Real, Real) (f i) x) :
-    MDifferentiableAt I 𝓘(Real, Real) (t.sum f) x := by
-  classical
-  induction t using Finset.induction_on with
-  | empty =>
-      have hconst := (mdifferentiableAt_const
-        (I := I) (I' := 𝓘(Real, Real)) (c := (0 : Real)) (x := x))
-      refine hconst.congr_of_eventuallyEq ?_
-      exact Filter.Eventually.of_forall fun y => by
-        change (0 : M → Real) y = 0
-        exact Pi.zero_apply y
-  | insert i t hit ih =>
-      have hfi : MDifferentiableAt I 𝓘(Real, Real) (f i) x := hf i (by simp [hit])
-      have hft : ∀ j ∈ t, MDifferentiableAt I 𝓘(Real, Real) (f j) x := by
-        intro j hj
-        exact hf j (by simp [hj])
-      have hsum : MDifferentiableAt I 𝓘(Real, Real) (t.sum f) x := ih hft
-      have hadd : MDifferentiableAt I 𝓘(Real, Real) (f i + t.sum f) x := hfi.add hsum
-      simpa [Finset.sum_insert, hit] using hadd
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem mvfderiv_finset_sum_real
     {ι : Type*} (t : Finset ι) (f : ι -> M -> Real)
     {x : M} (v : TangentSpace I x)
@@ -325,7 +303,7 @@ theorem mvfderiv_finset_sum_real
         intro j hj
         exact hf j (by simp [hj])
       have hsum : MDifferentiableAt I 𝓘(Real, Real) (t.sum f) x := by
-        exact mdiffAt_finset_sum_real (I := I) t f hft
+        exact MDifferentiableAt.sum (t := t) (f := f) hft
       calc
         mvfderiv (I := I) ((insert i t).sum f) x v
             = mvfderiv (I := I) (f i + t.sum f) x v := by

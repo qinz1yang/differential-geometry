@@ -156,16 +156,6 @@ lemma tsupport_transportCoeffManifold_subset
       (image_eq_zero_of_notMem_tsupport hxβ))
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem hasCompactSupport_transportCoeffManifold
-    (r s : ℕ) (β α : M)
-    (P₀ Q : TensorCompIdx (E := E) r s) :
-    HasCompactSupport (transportCoeffManifold (I := I) (M := M) r s β α P₀ Q) :=
-  HasCompactSupport.of_support_subset_isCompact
-    (transportSupportSet_isCompact (I := I) (M := M) α β)
-    (fun _ hx => tsupport_transportCoeffManifold_subset
-      (I := I) (M := M) r s β α P₀ Q (subset_tsupport _ hx))
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma tsupport_transportCoeffManifold_subset_sourceα
     (r s : ℕ) (β α : M)
     (P₀ Q : TensorCompIdx (E := E) r s) :
@@ -196,7 +186,8 @@ theorem contMDiff_transportCoeffManifold
   let g : M → ℝ := transportCoeffManifold (I := I) (M := M) r s β α P₀ Q
   let f : O → ℝ := fun x => g x
   have hK : IsCompact (tsupport g) :=
-    (hasCompactSupport_transportCoeffManifold (I := I) (M := M) r s β α P₀ Q).isCompact
+    (HasCompactSupport.of_compactSpace
+      (transportCoeffManifold (I := I) (M := M) r s β α P₀ Q)).isCompact
   have hsupp : tsupport f ⊆ Subtype.val ⁻¹' tsupport g := by
     intro x hx
     rw [tsupport, closure_subtype] at hx
@@ -275,8 +266,8 @@ theorem exists_bound_transportCoeffManifold
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ x, |transportCoeffManifold (I := I) (M := M) r s β α P₀ Q x| ≤ C := by
   obtain ⟨C, hC⟩ :=
-    (hasCompactSupport_transportCoeffManifold (I := I) (M := M) r s β α P₀
-      Q).exists_bound_of_continuous
+    (HasCompactSupport.of_compactSpace
+      (transportCoeffManifold (I := I) (M := M) r s β α P₀ Q)).exists_bound_of_continuous
       (continuous_transportCoeffManifold (I := I) (M := M) r s β α P₀ Q)
   refine ⟨max C 0, le_max_right _ _, fun x => ?_⟩
   have hx := hC x

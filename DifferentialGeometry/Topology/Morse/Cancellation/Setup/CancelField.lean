@@ -721,7 +721,8 @@ theorem mem_orientedChartTube_of_eq_flow_z₀ {s : ℝ} (hx : c.D.flow s c.z₀ 
   refine ⟨⟨hx, ?_⟩, ?_⟩
   · change 0 < c.σ * uq c.d.hk c.hkq (c.w (c.D.flow s c.z₀))
     rw [hw]; exact c.σ_uq_w_z₀_pos
-  · rw [c.ζ_def, hw, c.w_z₀, ModelField.posPart_smul, c.posPart_e₀', smul_zero]
+  · rw [c.ζ_def, hw, c.w_z₀, ← ModelField.posPartL_apply,
+      ContinuousLinearMap.map_smul, ModelField.posPartL_apply, c.posPart_e₀', smul_zero]
 
 theorem flow_z₀_mem_pBall' {s : ℝ} (hs : c.transitTime ≤ s) : c.D.flow s c.z₀ ∈ c.pBall' := by
   obtain ⟨l, hl0, hl1, hl⟩ := c.flow_z₀_ray_general hs
@@ -1846,9 +1847,10 @@ theorem cancellationField_ne_zero_q {y : Fin n → ℝ} (hy : morseNorm n y ^ 2 
       have hp := congrArg (posPart c.d.hk) h0
       have hZq : posPart c.d.hk (c.qTransverseField y) = (-c.κ (c.d.χ y) * b) • posPart c.d.hk y := hpv
       rw [hYq] at hp
-      simp only [ModelField.posPart_add, ModelField.posPart_smul, ModelField.posPart_neg,
-        ModelField.posPart_modelField, c.posPart_e₀', hZq, CancelModel.posPart_zero, smul_zero,
-        add_zero] at hp
+      simp only [← ModelField.posPartL_apply, ContinuousLinearMap.map_add,
+        ContinuousLinearMap.map_smul, ContinuousLinearMap.map_neg] at hp
+      simp only [ModelField.posPartL_apply, ModelField.posPart_modelField, c.posPart_e₀', hZq,
+        CancelModel.posPart_zero, smul_zero, add_zero] at hp
       have hp' : (-(ModelField.theta c.d.r₀ y) + -(2 * C * -ModelField.theta c.d.r₀ y) +
           2 * (c.lam * Bc) * (-c.κ (c.d.χ y) * b)) • posPart c.d.hk y = 0 := by
         rw [← hp]; module
@@ -1995,14 +1997,21 @@ def sheet (v : EuclideanSpace ℝ (Fin (n - c.d.k))) : Fin n → ℝ :=
 theorem posPart_sheet (v : EuclideanSpace ℝ (Fin (n - c.d.k))) :
     posPart c.d.hk (c.sheet v) = v := by
   unfold sheet
-  rw [ModelField.posPart_add, ModelField.posPart_smul, c.posPart_e₀', smul_zero, zero_add,
-    Morse.CellAttachment.posPart_recombine]
+  rw [← ModelField.posPartL_apply (y :=
+      (c.σ * Real.sqrt (2 * c.ε₂ + ‖v‖ ^ 2)) • c.e₀' + recombine c.d.hk 0 v),
+    ContinuousLinearMap.map_add, ContinuousLinearMap.map_smul]
+  simp only [ModelField.posPartL_apply]
+  rw [c.posPart_e₀', smul_zero, zero_add, Morse.CellAttachment.posPart_recombine]
 
 theorem negPart_sheet (v : EuclideanSpace ℝ (Fin (n - c.d.k))) :
     negPart c.d.hk (c.sheet v) =
       (c.σ * Real.sqrt (2 * c.ε₂ + ‖v‖ ^ 2)) • negPart c.d.hk c.e₀' := by
   unfold sheet
-  rw [ModelField.negPart_add, ModelField.negPart_smul, Morse.CellAttachment.negPart_recombine, add_zero]
+  rw [← ModelField.negPartL_apply (y :=
+      (c.σ * Real.sqrt (2 * c.ε₂ + ‖v‖ ^ 2)) • c.e₀' + recombine c.d.hk 0 v),
+    ContinuousLinearMap.map_add, ContinuousLinearMap.map_smul]
+  simp only [ModelField.negPartL_apply]
+  rw [Morse.CellAttachment.negPart_recombine, add_zero]
 
 theorem uq_sheet (v : EuclideanSpace ℝ (Fin (n - c.d.k))) :
     uq c.d.hk c.hkq (c.sheet v) = c.σ * Real.sqrt (2 * c.ε₂ + ‖v‖ ^ 2) := by
@@ -2036,8 +2045,13 @@ theorem eq_of_parts {y z : Fin n → ℝ} (h1 : negPart c.d.hk y = negPart c.d.h
 theorem sheet_zero : c.sheet 0 = c.w c.z₀ := by
   rw [c.w_z₀]
   apply c.eq_of_parts
-  · rw [c.negPart_sheet, ModelField.negPart_smul, norm_zero]; simp
-  · rw [c.posPart_sheet, ModelField.posPart_smul, c.posPart_e₀', smul_zero]
+  · rw [c.negPart_sheet]
+    simp only [← ModelField.negPartL_apply]
+    simp only [ContinuousLinearMap.map_smul]
+    simp only [ModelField.negPartL_apply, norm_zero]
+    simp
+  · rw [c.posPart_sheet, ← ModelField.posPartL_apply,
+      ContinuousLinearMap.map_smul, ModelField.posPartL_apply, c.posPart_e₀', smul_zero]
 
 theorem lev_sheet (r : ℝ) (v : EuclideanSpace ℝ (Fin (n - c.d.k))) :
     c.lev r (c.sheet v) = c.sheet (Real.exp (-r) • v) := by

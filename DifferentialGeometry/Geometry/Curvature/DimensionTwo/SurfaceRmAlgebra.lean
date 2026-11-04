@@ -4,8 +4,6 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRicciA
 
 @[expose] public section
 
-set_option autoImplicit false
-
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 noncomputable section
@@ -47,11 +45,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M]
-
-local instance surfaceRmAlgebraManifoldTwo : IsManifold I 2 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-local instance surfaceRmAlgebraManifoldThree : IsManifold I 3 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 theorem metricRm_normSq_eq_scalar_sq_of_finrank_two
     (g : SmoothRiemannianMetric I M) (hdim : Module.finrank ℝ E = 2) (x : M) :

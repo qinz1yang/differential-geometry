@@ -98,7 +98,7 @@ private theorem exists_cutoffHeatParametrix_coefficient_bound
       |g.inner q (gradientFun g χ q) (gradientFun g (heatParametrixCoefficient g p 1) q)| ≤ C := by
   let U := (normalChartAt g p).source ∩
     (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)
-  have hU : IsOpen U := (normalChartAt_contMDiffOn g p).continuousOn.isOpen_inter_preimage
+  have hU : IsOpen U := ((normalChartAt g p).contMDiffOn_toFun).continuousOn.isOpen_inter_preimage
     (normalChartAt g p).open_source Metric.isOpen_ball
   have hKU' : K ⊆ U := fun _ hq => (hKU hq).2
   have hKB : K ⊆ B.dom := fun _ hq => (hKU hq).1
@@ -183,7 +183,7 @@ theorem inner_gradient_heatParametrix_one
   let β := -(2 * t)⁻¹
   have hU : IsOpen ((normalChartAt g p).source ∩
       (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)) :=
-    (normalChartAt_contMDiffOn g p).continuousOn.isOpen_inter_preimage
+    ((normalChartAt g p).contMDiffOn_toFun).continuousOn.isOpen_inter_preimage
       (normalChartAt g p).open_source Metric.isOpen_ball
   have ha₀ : MDifferentiableAt I 𝓘(ℝ, ℝ) a₀ q :=
     ((contMDiffOn_heatParametrixCoefficient g p 0 q hq.2).contMDiffAt
@@ -398,7 +398,7 @@ theorem continuousOn_cutoffHeatParametrixResidual_one
   let V := (normalChartAt g p).source ∩
     (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)
   let U := B.dom ∩ V
-  have hV : IsOpen V := (normalChartAt_contMDiffOn g p).continuousOn.isOpen_inter_preimage
+  have hV : IsOpen V := ((normalChartAt g p).contMDiffOn_toFun).continuousOn.isOpen_inter_preimage
     (normalChartAt g p).open_source Metric.isOpen_ball
   have hU : IsOpen U := B.hom.open_target.inter hV
   intro z hz

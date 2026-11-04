@@ -111,7 +111,7 @@ theorem extChart_mem_frontier_of_mem_source
     (hy : (y : M) ∈ (chartAt H (x : M)).source) :
     I (chartAt H (x : M) (y : M)) ∈ frontier (Set.range I) := by
   have hyx : I.IsBoundaryPoint (y : M) := y.2
-  have hOne : (∞ : WithTop ℕ∞) ≠ 0 := Analysis.inftyW_ne_zero
+  have hOne : (∞ : WithTop ℕ∞) ≠ 0 := (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
   have hAtlas : chartAt H (x : M) ∈ atlas H M := chart_mem_atlas H _
   have h_iff := ModelWithCorners.isBoundaryPoint_iff_of_mem_atlas
     (I := I) (n := ∞) hOne hAtlas hy
@@ -167,7 +167,7 @@ theorem boundaryChartInvFun_val_of_mem_target
         frontier (Set.range I) := by
     rw [h_chart_eq]
     exact (HasSmoothBoundary.mem_range_inclH_iff (I := I) _).mp ⟨z, rfl⟩
-  have hOne : (∞ : WithTop ℕ∞) ≠ 0 := Analysis.inftyW_ne_zero
+  have hOne : (∞ : WithTop ℕ∞) ≠ 0 := (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
   have hAtlas : chartAt H (x : M) ∈ atlas H M := chart_mem_atlas H _
   have h_iff := ModelWithCorners.isBoundaryPoint_iff_of_mem_atlas
     (I := I) (n := ∞) hOne hAtlas h_pre_in_source
@@ -417,7 +417,7 @@ theorem range_coe_eq_boundary :
 
 instance instSigmaCompactSpace [SigmaCompactSpace M] :
     SigmaCompactSpace (BoundaryManifold I M) := by
-  have hOne : (∞ : WithTop ℕ∞) ≠ 0 := Analysis.inftyW_ne_zero
+  have hOne : (∞ : WithTop ℕ∞) ≠ 0 := (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
   have h_closed : IsClosed (I.boundary M) :=
     ModelWithCorners.isClosed_boundary (I := I) (n := ∞) hOne
   exact h_closed.sigmaCompactSpace

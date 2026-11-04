@@ -415,7 +415,7 @@ theorem exists_lieCorrectionZeroInsertion_backgroundDifference_covariantJetNormS
     apply SmoothCcTensor.ext
     apply ContMDiffSection.ext
     intro x
-    apply tensorRSSpace_ext 1 1 x
+    apply ContinuousLinearMap.ext
     intro om
     rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply,
       sub_apply]
@@ -1073,7 +1073,12 @@ private theorem selfLow_bg_sub
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply TensorRSSpace.toModel_injective
+  have hsub : ∀ a b : TensorRSSpace 2 2 I x,
+      TensorRSSpace.toModel (a - b) =
+        TensorRSSpace.toModel a - TensorRSSpace.toModel b :=
+    fun a b => (tensorRSSpaceContinuousLinearEquiv (I := I) 2 2 x).map_sub a b
+  apply (show Function.Injective (fun T : TensorRSSpace _ _ I _ => TensorRSSpace.toModel T) from
+    (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective)
   have hBint : IntervalIntegrable
       (fun s : ℝ => TensorRSSpace.toModel
         ((RicciDeTurckLowOrder.pathIntegrand
@@ -1102,10 +1107,10 @@ private theorem selfLow_bg_sub
     metricPerturbationPathDomain_isOpen hSI hDjointRaw x
   simp only [RicciDeTurckLowOrder.selfLowInt, bgCorrectionInt,
     SmoothCcTensor.toSection_sub,
-    ContMDiffSection.coe_sub, Pi.sub_apply, TensorRSSpace.toModel_sub]
+    ContMDiffSection.coe_sub, Pi.sub_apply, hsub]
   rw [hBmodel, h0model, hDmodel]
   simp only [bgCorrectionFam, SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub,
-    Pi.sub_apply, TensorRSSpace.toModel_sub]
+    Pi.sub_apply, hsub]
   rw [intervalIntegral.integral_sub hBint h0int]
 
 private theorem lowC0_bg_eq

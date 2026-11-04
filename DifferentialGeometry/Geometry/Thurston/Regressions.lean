@@ -500,7 +500,7 @@ section Spherical
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 
-local instance instFactRegressions2 : Fact (Module.finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
 
 def sphereAngle (t : ℝ) : ℝ := Real.arctan (Real.exp t)
 

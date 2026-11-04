@@ -221,13 +221,6 @@ theorem toModelL_apply {s : ℕ} {x : B}
     toModelL (F := F) (E := E) s x T = toModel T := rfl
 
 @[simp]
-theorem toModel_add {s : ℕ} {x : B}
-    (T₁ T₂ : Bundle.continuousMultilinearMap 𝕜 s F E x) :
-    toModel (F := F) (E := E) (T₁ + T₂) =
-      toModel T₁ + toModel T₂ :=
-  map_add (continuousLinearEquivAt (F := F) (E := E) s x) T₁ T₂
-
-@[simp]
 theorem toModel_smul {s : ℕ} {x : B}
     (c : 𝕜) (T : Bundle.continuousMultilinearMap 𝕜 s F E x) :
     toModel (F := F) (E := E) (c • T) = c • toModel T :=

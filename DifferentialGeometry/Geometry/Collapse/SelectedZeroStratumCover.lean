@@ -75,7 +75,7 @@ theorem selected_center_adapted_coordinate_of_original_buffer {β ζ : ℝ}
       letI := (mr.rescale_completeSpace_iff lam hlam).mpr
         ((m.rescale_completeSpace_iff r⁻¹ (inv_pos.mpr hr)).mpr hM)
       letI := radialScaledBundle gr lam hlam
-      letI := radialScaledContinuous gr lam hlam
+      letI  : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (lam ^ 2) (pow_pos hlam 2) gr).toContinuousRiemannianMetric)
       letI := radialScaledManifold (m := mr) gr hmr lam hlam
       let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) gr
       let ψ := fun x => lam * (η x - η q)
@@ -189,7 +189,7 @@ theorem exists_selected_zero_stratum_cover (hE : Module.finrank ℝ E = 3)
               ((m.rescale_completeSpace_iff (r i)⁻¹ (inv_pos.mpr hri)).mpr
                 (inducedMetricSpace_completeSpace g))
             letI := radialScaledBundle gr lam hlam
-            letI := radialScaledContinuous gr lam hlam
+            letI  : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (lam ^ 2) (pow_pos hlam 2) gr).toContinuousRiemannianMetric)
             letI := radialScaledManifold (m := mr) gr hmr lam hlam
             let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) gr
             let ψ := fun x => lam * (η i x - η i q)

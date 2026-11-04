@@ -172,7 +172,7 @@ theorem cc_flux_slot (q h : SmoothRiemannianMetric I M)
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply tensorRSSpace_ext 0 1 x
+  apply ContinuousLinearMap.ext
   intro z
   apply cotangentToDualLinear_injective (I := I) (x := x)
   apply LinearMap.ext
@@ -323,7 +323,7 @@ theorem cc_last_pair
   have hBsec (x : M) :
       B.toSection x = gInvDiffSlotAt (I := I) q h (1 + n) ⟨n, by omega⟩ x
         (A.toSection x) := by
-    apply tensorRSSpace_ext 0 (1 + n) x
+    apply ContinuousLinearMap.ext
     intro d
     dsimp only [B]
     rw [app_slotExt_apply (I := I) (M := M)]
@@ -543,7 +543,7 @@ theorem cc_principal_pair
   have hBsec (x : M) :
       B.toSection x =
         gInvDiffSlotApplied (I := I) q h 0 x (A.toSection x) := by
-    apply tensorRSSpace_ext 0 1 x
+    apply ContinuousLinearMap.ext
     intro z
     apply cotangentToDualLinear_injective (I := I) (x := x)
     apply LinearMap.ext

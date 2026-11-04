@@ -35,7 +35,7 @@ private theorem unitArcLength_of_Ioo (g : SmoothRiemannianMetric I M) (γ : ℝ 
 
 theorem boundaryInterior_positive_ray_distance (g : SmoothRiemannianMetric I M) (p : M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      Analysis.inftyW_ne_zero (M := M)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -51,7 +51,7 @@ theorem boundaryInterior_positive_ray_distance (g : SmoothRiemannianMetric I M) 
       ∀ t ∈ Ioc 0 T, DifferentialGeometry.riemannianEDistOf g p (γ t : M) ≤
         ENNReal.ofReal t := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    Analysis.inftyW_ne_zero (M := M)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g

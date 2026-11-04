@@ -74,7 +74,7 @@ theorem exists_circleChart_with_tests_residual_at_scale :
         letI := mX.rescale r⁻¹ (inv_pos.mpr hr)
         letI := radialScaledBundle g r⁻¹ (inv_pos.mpr hr)
         letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-          radialScaledContinuous g r⁻¹ (inv_pos.mpr hr)
+          Bundle.instIsContinuousRiemannianBundle ((scaleMetric (r⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g).toContinuousRiemannianMetric)
         letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
           radialScaledManifold (m := mX) g hmetric r⁻¹ (inv_pos.mpr hr)
         letI : CompleteSpace X := (mX.rescale_completeSpace_iff r⁻¹ (inv_pos.mpr hr)).mpr hMc

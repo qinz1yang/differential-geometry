@@ -57,17 +57,6 @@ lemma smoothExtensionFiber_contMDiff (x : M) (u : V x) :
   change ContMDiff I (I.prod 𝓘(ℝ, F)) ∞ (T% (fun b => σ b))
   exact σ.contMDiff
 
-omit [CompleteSpace E] [SigmaCompactSpace M] [BoundarylessManifold I M] in
-lemma smoothExtensionTangent_mdiff (x : M) (v : TangentSpace I x) :
-    MDiff (T% (smoothExtensionTangent (I := I) x v)) :=
-  (smoothExtensionTangent_contMDiff (I := I) x v).mdifferentiable (by simp)
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [BoundarylessManifold I M]
-    [∀ (x : M), IsTopologicalAddGroup (V x)] [∀ (x : M), ContinuousSMul ℝ (V x)] in
-lemma smoothExtensionFiber_mdiff (x : M) (u : V x) :
-    MDiff (T% (smoothExtensionFiber (I := I) (F := F) (V := V) x u)) :=
-  (smoothExtensionFiber_contMDiff (I := I) (F := F) (V := V) x u).mdifferentiable (by simp)
-
 variable {cov : CovariantDerivative I F V}
 
 omit [CompleteSpace E] [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M]

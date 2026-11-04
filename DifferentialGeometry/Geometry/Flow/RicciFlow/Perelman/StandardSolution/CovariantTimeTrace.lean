@@ -199,7 +199,7 @@ theorem covariantTimeDerivWithin_metricTrace {ι : Type*} [Finite ι] [Decidable
         metricTraceFirstTwo0STensor (g t) A + metricTraceFirstTwo0STensor (g t) B := by
     apply tensor0SSpace_ext s x
     intro v
-    rw [Tensor0SSpace.add_apply, metricTraceFirstTwo0STensor_apply,
+    rw [add_apply, metricTraceFirstTwo0STensor_apply,
       metricTraceFirstTwo0STensor_apply, metricTraceFirstTwo0STensor_apply]
     exact metricTraceFirstTwo0SAt_add (g t) A B v
   change derivWithin (fun r => metricTraceFirstTwo0STensor (g r) (T r)) J t +

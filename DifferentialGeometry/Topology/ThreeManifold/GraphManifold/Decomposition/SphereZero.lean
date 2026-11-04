@@ -8,8 +8,6 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 open Set Function Metric
@@ -19,8 +17,7 @@ open scoped Manifold ContDiff Topology InnerProductSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance sphereFourDim :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
+attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin
 
 local instance ballCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2

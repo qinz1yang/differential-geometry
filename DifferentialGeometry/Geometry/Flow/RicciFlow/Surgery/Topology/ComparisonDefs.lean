@@ -132,10 +132,6 @@ theorem collarParameter_continuous (b : G.ChildBoundary c) :
     Continuous (G.collarParameter c b) :=
   Continuous.subtype_mk (G.collarBuffer_continuous c b) (fun x => G.collarParameter_mem c b x)
 
-theorem collarSecond_preconnectedSpace (b : G.ChildBoundary c) :
-    PreconnectedSpace ↑(Icc (G.comparisonLevel c b) 0) :=
-  isPreconnected_iff_preconnectedSpace.mp (isPreconnected_Icc (a := G.comparisonLevel c b) (b := 0))
-
 def collarChartFun (b : G.ChildBoundary c) :
     Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0) → (H.stage i.castSucc).Carrier :=
   fun x => ((G.static b.1).neck.chart (G.collarParameter c b x)).1
@@ -178,7 +174,8 @@ theorem collarChartFun_zero_eq_boundarySphere (b : G.ChildBoundary c) (y : Spher
 theorem collarChartFun_mem_parent (b : G.ChildBoundary c)
     (x : Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0)) :
     ConnectedComponents.mk (G.collarChartFun c b x) = G.transition.childParent c := by
-  let : PreconnectedSpace ↑(Icc (G.comparisonLevel c b) 0) := G.collarSecond_preconnectedSpace c b
+  let : PreconnectedSpace ↑(Icc (G.comparisonLevel c b) 0) :=
+    isPreconnected_iff_preconnectedSpace.mp (isPreconnected_Icc (a := G.comparisonLevel c b) (b := 0))
   set z0 : ↑(Icc (G.comparisonLevel c b) 0) :=
     ⟨0, (G.comparisonLevel_negative c b).le, le_rfl⟩ with hz0
   have hcont : Continuous (fun z : ↑(Icc (G.comparisonLevel c b) 0) =>

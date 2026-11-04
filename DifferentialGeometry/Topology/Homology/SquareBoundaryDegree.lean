@@ -115,7 +115,7 @@ theorem squareSegmentChain_east_northEast_mem :
   rw [squareSegmentChain]
   refine Submodule.subset_span ⟨squareAffineSimplex 1 ![squareEast, squareNorthEast], ?_, rfl⟩
   rintro x ⟨t, rfl⟩
-  rw [squareAffineSimplex_coe]
+  rw [squareAffineSimplex, integralSingularSimplexEquiv, Equiv.apply_symm_apply]
   exact squareAffineMap_boundary_east_northEast t
 
 theorem squareSegmentChain_origin_east_mem :
@@ -124,7 +124,7 @@ theorem squareSegmentChain_origin_east_mem :
   rw [squareSegmentChain]
   refine Submodule.subset_span ⟨squareAffineSimplex 1 ![squareOrigin, squareEast], ?_, rfl⟩
   rintro x ⟨t, rfl⟩
-  rw [squareAffineSimplex_coe]
+  rw [squareAffineSimplex, integralSingularSimplexEquiv, Equiv.apply_symm_apply]
   exact squareAffineMap_boundary_origin_east t
 
 theorem squareSegmentChain_north_northEast_mem :
@@ -133,7 +133,7 @@ theorem squareSegmentChain_north_northEast_mem :
   rw [squareSegmentChain]
   refine Submodule.subset_span ⟨squareAffineSimplex 1 ![squareNorth, squareNorthEast], ?_, rfl⟩
   rintro x ⟨t, rfl⟩
-  rw [squareAffineSimplex_coe]
+  rw [squareAffineSimplex, integralSingularSimplexEquiv, Equiv.apply_symm_apply]
   exact squareAffineMap_boundary_north_northEast t
 
 theorem squareSegmentChain_origin_north_mem :
@@ -142,7 +142,7 @@ theorem squareSegmentChain_origin_north_mem :
   rw [squareSegmentChain]
   refine Submodule.subset_span ⟨squareAffineSimplex 1 ![squareOrigin, squareNorth], ?_, rfl⟩
   rintro x ⟨t, rfl⟩
-  rw [squareAffineSimplex_coe]
+  rw [squareAffineSimplex, integralSingularSimplexEquiv, Equiv.apply_symm_apply]
   exact squareAffineMap_boundary_origin_north t
 
 theorem squareFundamentalChain_boundary :

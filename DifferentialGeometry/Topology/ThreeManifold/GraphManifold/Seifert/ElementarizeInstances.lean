@@ -766,12 +766,6 @@ theorem acceptanceClifford_two_piece_seam (c : Fin 1) :
   change (0 : Fin 2) ≠ 1
   decide
 
-theorem acceptanceMobius_two_piece_seam (c : Fin 2) :
-    acceptanceMobiusSystem.{u}.toElementaryPresentation.toTorus.leftPiece c ≠
-      acceptanceMobiusSystem.{u}.toElementaryPresentation.toTorus.rightPiece c := by
-  change c.succ ≠ (0 : Fin 3)
-  exact Fin.succ_ne_zero c
-
 theorem acceptanceMobius_seam (c : Fin 2) :
     acceptanceMobiusSystem.{u}.toElementaryPresentation.toTorus.seam c =
       mobiusPresentation.{u}.seam c := rfl

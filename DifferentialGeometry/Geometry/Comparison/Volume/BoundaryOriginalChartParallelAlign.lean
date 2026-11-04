@@ -31,15 +31,6 @@ variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
   {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H₂ M₂]
   [IsManifold I₂ ∞ M₂] [IsManifold I₂ 1 M₂] [T2Space M₂]
 
-theorem tangentSpace_cast_eq
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {x y : M}
-    (hxy : x = y) (w : TangentSpace I y) :
-    (hxy.symm ▸ w : TangentSpace I x) = w := by
-  cases hxy
-  rfl
-
 omit [IsManifold I₁ 1 M₁] in
 theorem partialIsometry_pullback_parallel_on_target
     (g : SmoothRiemannianMetric I₁ M₁) (h : SmoothRiemannianMetric I₂ M₂)
@@ -84,9 +75,9 @@ theorem partialIsometry_pullback_parallel_on_target
     if heq : Φ (γ s) = δ s then heq.symm ▸ W s else 0
   have hWvec : ∀ᶠ s in 𝓝 t, (W' s : E₂) = (W s : E₂) := by
     filter_upwards [hcurve] with s hs
-    have hval := tangentSpace_cast_eq (I := I₂) (M := M₂) hs (W s)
-    simpa only [W', dite_eq_left hs] using
-      congrArg (fun z : TangentSpace I₂ (Φ (γ s)) => (z : E₂)) hval
+    have hval : ((hs.symm ▸ W s : TangentSpace I₂ (Φ (γ s))) : E₂) = (W s : E₂) :=
+      eq_rec_constant (W s) hs.symm
+    simpa only [W', dite_eq_left hs] using hval
   have hfield : ∀ᶠ s in 𝓝 t,
       mfderiv I₁ I₂ Φ (γ s) (V s) = W' s := by
     filter_upwards [hδ.continuousAt.preimage_mem_nhds
@@ -104,9 +95,8 @@ theorem partialIsometry_pullback_parallel_on_target
       rw [← hinv]
       exact (isInvertible_mfderiv_partialDiffeomorph Φ
         (by simp : (∞ : WithTop ℕ∞) ≠ 0) hsource').self_apply_inverse (W s)
-    have hcast := tangentSpace_cast_eq (I := I₂) (M := M₂) hpoint (W s)
     have hcastVec : ((hpoint.symm ▸ W s : TangentSpace I₂ (Φ (γ s))) : E₂) =
-        (W s : E₂) := congrArg (fun z : TangentSpace I₂ (Φ (γ s)) => (z : E₂)) hcast
+        (W s : E₂) := eq_rec_constant (W s) hpoint.symm
     have hfield0 : mfderiv I₁ I₂ Φ (γ s) (V s) = W' s := by
       simp only [W', dite_eq_left hpoint]
       change (mfderiv I₁ I₂ Φ (γ s) (V s) : E₂) =

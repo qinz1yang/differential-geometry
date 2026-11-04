@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.Bundle
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenDiskBundle
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientation
 public import DifferentialGeometry.Topology.VectorBundle.CircleBase.FrameAlong
@@ -408,16 +409,6 @@ theorem eventually_orientation_sign_iff
       (oV.1 (zeroSection F V (q t))) = Orientation.map (Fin (Module.finrank ℝ (ℝ × F)))
       (D t₀ ht₀1 ht₀2).toLinearEquiv (oV.1 (zeroSection F V (q t₀))) from hΩ]
 
-omit [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-  [∀ b, NormedAddCommGroup (V b)]
-  [∀ b, InnerProductSpace ℝ (V b)] [TopologicalSpace (TotalSpace F V)] [FiberBundle F V]
-  [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
-  [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
-theorem totalSpace_mk_cast {b b' : AddCircle (1 : ℝ)} (h : b = b') (v : V b) :
-    (⟨b', cast (congrArg V h) v⟩ : TotalSpace F V) = ⟨b, v⟩ := by
-  subst h
-  rfl
-
 omit [FiniteDimensional ℝ F] [TopologicalSpace (TotalSpace F V)] [FiberBundle F V]
   [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in
@@ -441,7 +432,7 @@ omit [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 theorem totalSpace_frameShift (u : Fin 2 → (t : ℝ) → V t) (i : Fin 2) (t : ℝ) :
     (⟨(t : AddCircle (1 : ℝ)), frameShift V u i t⟩ : TotalSpace F V) =
       ⟨((t - 1 : ℝ) : AddCircle (1 : ℝ)), u i (t - 1)⟩ :=
-  totalSpace_mk_cast (coe_sub_one_eq t) (u i (t - 1))
+  Bundle.TotalSpace.mk_cast (coe_sub_one_eq t) (u i (t - 1))
 
 omit [FiniteDimensional ℝ F] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, ℝ)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, ℝ) ∞ F V] in

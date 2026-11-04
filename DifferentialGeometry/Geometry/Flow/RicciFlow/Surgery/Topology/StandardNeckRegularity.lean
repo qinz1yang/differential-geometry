@@ -97,12 +97,6 @@ theorem contMDiff_standardNeckTubeFun :
   rwa [show (codRestrict (fun z : TubeDomain => (neckPoint z.1 z.2.1 : NeckE4))
       (Metric.sphere 0 1) _) = standardNeckTubeFun from rfl] at h
 
-theorem standardNeckTube_isImmersion_of_isSmoothEmbedding
-    (h : standardNeckTubeIsSmoothEmbedding) :
-    letI : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-    IsImmersion ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ standardNeckTube :=
-  h.isImmersion
-
 theorem standardNeckTubeIsSmoothEmbedding_of_isImmersion
     (h : letI : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
       IsImmersion ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ standardNeckTube) :

@@ -38,7 +38,7 @@ def cutoff (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) : X → ℝ :=
   letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
   letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   letI : CompleteSpace X :=
@@ -55,7 +55,7 @@ theorem tsupport_cutoff_subset (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
@@ -73,7 +73,7 @@ theorem contMDiff_cutoff (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) 
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
@@ -87,7 +87,7 @@ theorem cutoff_mem_Icc (S : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) (x
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc

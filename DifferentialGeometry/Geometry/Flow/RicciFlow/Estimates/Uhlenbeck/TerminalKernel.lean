@@ -62,7 +62,7 @@ theorem curvatureOperator_kernel_isCovariantlyInvariant_terminal_of_solution
     letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
     letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
     letI := Bundle.ExteriorPower.fiberBundle F V 2
-    letI := Bundle.ExteriorPower.vector_bundle F V 2
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     letI := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
     let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
@@ -80,7 +80,7 @@ theorem curvatureOperator_kernel_isCovariantlyInvariant_terminal_of_solution
   let _ : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let _ := Bundle.ExteriorPower.fiberBundle F V 2
-  let _ := Bundle.ExteriorPower.vector_bundle F V 2
+  let _ := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let _ := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
   let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv

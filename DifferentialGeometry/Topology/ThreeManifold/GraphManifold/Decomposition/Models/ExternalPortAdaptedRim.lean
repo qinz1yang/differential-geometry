@@ -76,10 +76,6 @@ abbrev preparedOf : PreparedGraphManifoldRows carrierW portsE :=
 def faceIdx : Fin 2 ≃ GF.Face :=
   circleFaceEquiv.trans GF.actualFace.symm
 
-theorem actualFace_faceIdx (l : Fin 2) :
-    GF.actualFace (faceIdx GF l) = circleFaceEquiv l :=
-  GF.actualFace.apply_symm_apply _
-
 theorem forall_fn_nonpos_iff_mem_cbase {c : extportRowsW.circle.Base} (hc : c ∈ GF.base) :
     (∀ l, GF.fn (faceIdx GF l) c ≤ 0) ↔ c ∈ extportRowsW.circle.cbase := by
   rw [GF.base_eq]
@@ -186,7 +182,7 @@ def extportCircLink : CircleRestrictionLink extportRowsW.circle (extportCirc GF)
     rw [extportCirc_cornerBase]
     exact extportRowsW.circle.region_restrict GF.base GF.cbase_subset
   ι := Subtype.val
-  ι_isOpenEmbedding := extportRowsW.circle.isOpenEmbedding_val GF.base
+  ι_isOpenEmbedding := TopologicalSpace.Opens.isOpenEmbedding' GF.base
   ι_smooth := extportRowsW.circle.contMDiff_val GF.base
   ι_mfderiv := extportRowsW.circle.mfderiv_val_bijective GF.base
   domain_eq := extportRowsW.circle.restrictDomain_eq GF.base

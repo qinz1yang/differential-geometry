@@ -533,7 +533,7 @@ theorem sphBridgeZero_refl_zero (z : ℂ) :
   apply twoCircle_congr
   · rw [sphModThree, sphModThree, h2]
   · rw [sphModTwo, sphModTwo, h1]
-  · exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.wallSide_refl_zero_sph z
+  · exact Complex.conj_im z
   · rw [sphCofBridgeZero, sphCofBridgeZero, sphModThree, sphModThree, sphModTwo, sphModTwo, h1,
       h2, sphCofZero_refl_zero]
 

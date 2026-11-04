@@ -57,12 +57,6 @@ theorem orientationMap_trans {ι : Type*} (e : V₁ ≃ₗ[ℝ] V₂) (f : V₂ 
     Orientation.map ι (e.trans f) o = Orientation.map ι f (Orientation.map ι e o) := by
   induction o using Module.Ray.ind with | h v hv => rfl
 
-theorem orientationReindex_finCongr_cancel {a b : ℕ} (h : a = b) (h' : b = a)
-    (o : Orientation ℝ V₁ (Fin a)) :
-    Orientation.reindex ℝ V₁ (finCongr h') (Orientation.reindex ℝ V₁ (finCongr h) o) = o := by
-  subst h
-  simp [Orientation.reindex_refl]
-
 theorem orientationMap_eq_iff_det_pos [FiniteDimensional ℝ V₁] (h3 : Module.finrank ℝ V₁ = 3)
     {D : V₁ ≃ₗ[ℝ] V₂} (G : V₂ ≃ₗ[ℝ] V₁) {o : Orientation ℝ V₁ (Fin 3)}
     {oT : Orientation ℝ V₂ (Fin 3)} :
@@ -150,7 +144,11 @@ theorem orientationMap_mfderiv_iff_of_isPreconnected
     intro D
     change Orientation.reindex ℝ F (finCongr D.finrank_eq)
       (Orientation.map _ D (Orientation.reindex ℝ V (finCongr hVF) oV)) = _
-    rw [orientation_map_reindex_comm, orientationReindex_finCongr_cancel]
+    rw [orientation_map_reindex_comm]
+    have hfin : finCongr D.finrank_eq = (finCongr hVF).symm := by
+      rw [← finCongr_symm]
+    rw [hfin, ← Orientation.reindex_symm]
+    exact Equiv.apply_symm_apply (Orientation.reindex ℝ F (finCongr hVF)).symm _
   have h := PartialDiffeomorph.tangentOrientationEquiv_eq_iff_of_isPreconnected Φ
     (euclideanSmoothOrientation V (Orientation.reindex ℝ V (finCongr hVF) oV))
     (smoothOrientationOfManifoldOrientation J oY) hs hsource hx hy

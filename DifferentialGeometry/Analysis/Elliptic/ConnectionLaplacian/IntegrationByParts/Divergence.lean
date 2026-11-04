@@ -732,7 +732,7 @@ private lemma contract_eq_tensor0SAsRS_curry (s : ℕ) (x : M) (v : TangentSpace
         (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x
           ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s+1) I x from A)
             (unitZeroSec (I := I) (M := M) x)) v) := by
-  apply tensorRSSpace_ext 0 s x
+  apply ContinuousLinearMap.ext
   intro D
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
@@ -776,7 +776,7 @@ private lemma rs_zero_recover (s : ℕ) (x : M) (Φ : TensorRSSpace 0 s I x) :
     Φ = tensor0SToTensorRS (I := I) (M := M) x
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from Φ)
         (unitZeroSec (I := I) (M := M) x)) := by
-  apply tensorRSSpace_ext 0 s x
+  apply ContinuousLinearMap.ext
   intro D
   rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
         tensor0SToTensorRS (I := I) (M := M) x
@@ -852,7 +852,7 @@ private lemma contract_covGrad_eq_covDeriv
     contractCovariant 0 s x v ((covGrad (I := I) (M := M) g 0 s T).toSection x) =
       tensorCovDerivAt (I := I) (M := M) g 0 s T x
         (tangentSpaceModelContinuousLinearEquiv (I := I) x v) := by
-  apply tensorRSSpace_ext 0 s x
+  apply ContinuousLinearMap.ext
   intro D
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext

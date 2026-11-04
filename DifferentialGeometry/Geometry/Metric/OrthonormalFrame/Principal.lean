@@ -88,8 +88,8 @@ def orthonormalFramePrebundle :
           (fun x => (r x).toContinuousLinearEquiv) hq hr
         have ht : ContinuousOn (fun x => (q x).symm.trans (r x)) (U ∩ U') := by
           intro x hx
-          have h := LinearIsometryEquiv.isEmbedding_toContinuousLinearMap
-            (k := ℝ) (E := F) (F := F)
+          have h := (LinearIsometryEquiv.isometry_toContinuousLinearMap
+            (k := ℝ) (E := F) (F := F)).isEmbedding
           exact h.isInducing.continuousWithinAt_iff.mpr (htCLM x hx)
         have ht' : ContinuousOn
             (fun z : B × (F ≃ₗᵢ[ℝ] F) => (q z.1).symm.trans (r z.1))
@@ -144,8 +144,8 @@ theorem continuousWithinAt_orthonormalFrame_of_symm
   rw [he]
   change ContinuousWithinAt (fun z => (r (b z)).symm.trans (q z)) s z₀
   have hi : ContinuousWithinAt (fun z => (q z).symm.trans (r (b z))) s z₀ := by
-    have hind := LinearIsometryEquiv.isEmbedding_toContinuousLinearMap
-      (k := ℝ) (E := F) (F := F)
+    have hind := (LinearIsometryEquiv.isometry_toContinuousLinearMap
+      (k := ℝ) (E := F) (F := F)).isEmbedding
     rw [hind.isInducing.continuousWithinAt_iff]
     apply continuousWithinAt_clm_apply.mpr
     intro w

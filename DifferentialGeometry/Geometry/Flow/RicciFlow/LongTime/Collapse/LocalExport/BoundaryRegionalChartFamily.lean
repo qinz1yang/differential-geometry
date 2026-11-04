@@ -119,7 +119,7 @@ theorem exists_regional_chartFamily_withCircleAdaptedCentresAndEdgeFamily_rank_l
             letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-              radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+              Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g).toContinuousRiemannianMetric)
             letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
               radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI : CompleteSpace X :=
@@ -142,7 +142,7 @@ theorem exists_regional_chartFamily_withCircleAdaptedCentresAndEdgeFamily_rank_l
             letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-              radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+              Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g).toContinuousRiemannianMetric)
             letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
               radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI : CompleteSpace X :=
@@ -160,7 +160,7 @@ theorem exists_regional_chartFamily_withCircleAdaptedCentresAndEdgeFamily_rank_l
             letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-              radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+              Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g).toContinuousRiemannianMetric)
             letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
               radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI : CompleteSpace X :=

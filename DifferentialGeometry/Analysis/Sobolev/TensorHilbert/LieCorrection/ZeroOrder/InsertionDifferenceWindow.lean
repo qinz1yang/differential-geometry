@@ -193,7 +193,7 @@ theorem lieCorrectionZeroInsDiffAntidiagonalTupleGridWindow
     apply SmoothCcTensor.ext
     apply ContMDiffSection.ext
     intro y
-    apply tensorRSSpace_ext 1 1 y
+    apply ContinuousLinearMap.ext
     intro om
     dsimp only [AD]
     rw [insAlphaDiff, SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub,

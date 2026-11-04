@@ -57,7 +57,7 @@ theorem ClosedFamilyInstanceAtRegister.collar_circle {K : ℕ} {D : ClosedEarlyD
       letI := M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))
       letI := radialScaledBundle M.gX (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))
       letI : IsContinuousRiemannianBundle E3 (fun x : M.X => TangentSpace 𝓘(ℝ, E3) x) :=
-        radialScaledContinuous M.gX (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))
+        Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((F.ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (F.ρ_pos j)) 2) M.gX).toContinuousRiemannianMetric)
       letI : IsRiemannianManifold 𝓘(ℝ, E3) M.X :=
         radialScaledManifold (m := M.mX) M.gX M.hmetric (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))
       letI : CompleteSpace M.X :=
@@ -89,7 +89,7 @@ theorem on_tail (hv : PartialClosedStaticThresholdValidity K A Wseq gseq D T)
          letI := M.mX.rescale (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))
          letI := radialScaledBundle M.gX (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))
          letI : IsContinuousRiemannianBundle E3 (fun x : M.X => TangentSpace 𝓘(ℝ, E3) x) :=
-           radialScaledContinuous M.gX (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))
+           Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((F.ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (F.ρ_pos j)) 2) M.gX).toContinuousRiemannianMetric)
          letI : IsRiemannianManifold 𝓘(ℝ, E3) M.X :=
            radialScaledManifold (m := M.mX) M.gX M.hmetric (F.ρ j)⁻¹ (inv_pos.mpr (F.ρ_pos j))
          letI : CompleteSpace M.X :=

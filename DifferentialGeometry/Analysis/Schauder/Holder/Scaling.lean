@@ -979,17 +979,6 @@ theorem parabolicTimeCenteredSourceRescaleAt_eq_parabolicSourceRescaleAt
     parabolicSourceRescaleAt_apply,
     parabolicTimeCenteredDilationAt_eq_dilationAt]
 
-theorem parabolicDilation_mapsTo_preimage {V : Type*} [SMul Real V]
-    (r : NNReal) (Q : Set (ParabolicPoint V)) :
-    MapsTo (parabolicDilation r) (parabolicPreimage r Q) Q :=
-  fun _ hp => hp
-
-theorem parabolicDilationAt_mapsTo_preimage
-    {V : Type*} [Add V] [SMul Real V]
-    (r : NNReal) (p0 : ParabolicPoint V) (Q : Set (ParabolicPoint V)) :
-    MapsTo (parabolicDilationAt r p0) (parabolicPreimageAt r p0 Q) Q :=
-  fun _ hp => hp
-
 theorem parabolicHolder_dilation
     {V F : Type*} [NormedAddCommGroup V] [NormedSpace Real V]
     [MetricSpace F] {alpha C : NNReal} {Q : Set (ParabolicPoint V)}

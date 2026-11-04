@@ -33,14 +33,6 @@ theorem boundedPlugCutCollars_source
     ∀ j, (boundedPlugCutCollars d j).source = sphereSignedCollarSource :=
   Function.const (Fin 1) hs
 
-theorem boundedPlugCutCollars_disjoint
-    (d : PartialDiffeomorph sphereSignedCollarModel W.model
-      (ClosureSphere.{u} × ℝ) W.Carrier ∞) :
-    Pairwise fun i j => Disjoint (boundedPlugCutCollars d i).target
-      (boundedPlugCutCollars d j).target := by
-  intro i j hij
-  exact (hij (Subsingleton.elim i j)).elim
-
 variable (d : PartialDiffeomorph sphereSignedCollarModel W.model
   (ClosureSphere.{u} × ℝ) W.Carrier ∞) (hs : d.source = sphereSignedCollarSource)
   (hI : d.target ⊆ W.interior) {n : ℕ} (A : BoundaryTori W n)
@@ -49,11 +41,11 @@ variable (d : PartialDiffeomorph sphereSignedCollarModel W.model
 
 abbrev boundedPlugCutCarrier : CompactCarrier.{u} :=
   sphereCutCarrier (boundedPlugCutCollars d) (boundedPlugCutCollars_source d hs)
-    (boundedPlugCutCollars_disjoint d)
+    (Subsingleton.pairwise)
 
 abbrev boundedPlugCutBoundary : MixedBoundaryCertificate (boundedPlugCutCarrier d hs) :=
   sphereCutMixedBoundary (boundedPlugCutCollars d) (boundedPlugCutCollars_source d hs)
-    (boundedPlugCutCollars_disjoint d) (Function.const (Fin 1) hI) A hA
+    (Subsingleton.pairwise) (Function.const (Fin 1) hI) A hA
       (fun i => Function.const (Fin 1) (hav i))
 
 def boundedPlugCapShellSign (i : Fin 2) : ℝ :=
@@ -102,7 +94,7 @@ theorem boundedPlugCapShellPoint_offZero (i : Fin 2) (p : ClosureSphere.{u} × �
 def boundedPlugCapShellLift (i : Fin 2) (p : ClosureSphere.{u} × ℝ) :
     (boundedPlugCutCarrier d hs).Carrier :=
   sphereCutAmbientPartialDiffeomorph (boundedPlugCutCollars d)
-    (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)
+    (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise)
       (boundedPlugCapShellPoint E h hlin i p)
 
 include heq in
@@ -124,7 +116,7 @@ theorem boundedPlugCapShellLift_coreOpen (i : Fin 2) (p : ClosureSphere.{u} × �
   have hp : (z, halfZero) ∈ sphereHalfCollarSource := by change (0 : ℝ) < 1; norm_num
   change sphereCutFold (boundedPlugCutCollars d)
     (sphereCutFullCollar (boundedPlugCutCollars d) (boundedPlugCutCollars_source d hs)
-      (boundedPlugCutCollars_disjoint d) 0 (sphereCutBoundarySide k) (z, halfZero)) = _ at hf
+      (Subsingleton.pairwise) 0 (sphereCutBoundarySide k) (z, halfZero)) = _ at hf
   rw [sphereCutFullCollar_fold _ _ _ _ _ _ hp] at hf
   rw [boundedPlugCapShellLift_fold d hs E h hlin heq i p hr hr1] at hf
   have hh : d (z, 0) = boundedPlugCapShellPoint E h hlin i p := by
@@ -186,12 +178,12 @@ theorem boundedPlugCapShellLift_local (i : Fin 2) (p : ClosureSphere.{u} × ℝ)
   have hx := boundedPlugCapShellPoint_offZero d E h hlin heq i p hr hr1
   have hsource : boundedPlugCapShellPoint E h hlin i p ∈
       (sphereCutAmbientPartialDiffeomorph (boundedPlugCutCollars d)
-        (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)).source := by
+        (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise)).source := by
     rw [sphereCutAmbientPartialDiffeomorph_source]
     exact hx
   exact (boundedPlugCapShellPoint_local E h hlin i p hr hr1).comp _ _
     ((sphereCutAmbientPartialDiffeomorph (boundedPlugCutCollars d)
-      (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)).isLocalDiffeomorphAt
+      (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise)).isLocalDiffeomorphAt
         W.model (boundedPlugCutCarrier d hs).model ∞ hsource)
 
 include heq in
@@ -233,7 +225,7 @@ theorem boundedPlugCapShell_eq_normal (i : Fin 2) (z : ClosureSphere.{u})
       boundedPlugCapShellPoint E h hlin i (z, r) := by
     change sphereCutFold (boundedPlugCutCollars d)
       (sphereCutFullCollar (boundedPlugCutCollars d) (boundedPlugCutCollars_source d hs)
-        (boundedPlugCutCollars_disjoint d) 0 (sphereCutBoundarySide i) _) = _
+        (Subsingleton.pairwise) 0 (sphereCutBoundarySide i) _) = _
     rw [sphereCutFullCollar_fold _ _ _ _ _ _ hp]
     change d (z, if sphereCutBoundarySide i then -(2 * r - 2) else 2 * r - 2) = _
     rw [heq]
@@ -254,7 +246,7 @@ theorem boundedPlugCapShell_eq_normal (i : Fin 2) (z : ClosureSphere.{u})
   have he : B.sphere i (z, halfSpacePoint (2 * r - 2) hs0) =
       boundedPlugCapShellLift d hs E h hlin i (z, r) :=
     sphereCutFold_injOn_offZero _ (boundedPlugCutCollars_source d hs)
-      (boundedPlugCutCollars_disjoint d) hxo hyo
+      (Subsingleton.pairwise) hxo hyo
       (hf.trans (boundedPlugCapShellLift_fold d hs E h hlin heq i (z, r) hr
         (by linarith)).symm)
   rw [B.boundedPlugCapNormal_positive i z hr.le hr1]

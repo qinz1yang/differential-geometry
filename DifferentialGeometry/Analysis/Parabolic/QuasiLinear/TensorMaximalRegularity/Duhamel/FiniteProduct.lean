@@ -34,7 +34,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-local instance : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
+attribute [local instance] fact_one_le_two_ennreal
 
 variable {ι : Type*} [Fintype ι]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -222,7 +222,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-local instance : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
+attribute [local instance] fact_one_le_two_ennreal
 
 variable {ι : Type*} [Fintype ι]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -426,7 +426,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-local instance : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
+attribute [local instance] fact_one_le_two_ennreal
 
 variable {ι : Type*} [Fintype ι]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -546,7 +546,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
 
-local instance : Fact (1 ≤ (2 : ℝ≥0∞)) := ⟨by norm_num⟩
+attribute [local instance] fact_one_le_two_ennreal
 
 variable {ι : Type*} [Fintype ι]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

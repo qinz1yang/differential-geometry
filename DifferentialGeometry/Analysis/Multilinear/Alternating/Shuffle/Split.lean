@@ -124,12 +124,6 @@ theorem removeNone_sign {α : Type*} [DecidableEq α] [Fintype α]
   conv_rhs => rw [← optionCongr_removeNone_of_fix_none σ h]
   exact (Equiv.optionCongr_sign _).symm
 
-theorem permCongr_sign {α β : Type*} [DecidableEq α] [DecidableEq β]
-    [Fintype α] [Fintype β]
-    (e : α ≃ β) (σ : Equiv.Perm α) :
-    Equiv.Perm.sign (Equiv.permCongr e σ) = Equiv.Perm.sign σ := by
-  exact Equiv.Perm.sign_permCongr _ _
-
 theorem permCongr_inv_mul {α β : Type*}
     (e : α ≃ β) (σ₁ σ₂ : Equiv.Perm α) :
     Equiv.permCongr e (σ₁⁻¹ * σ₂) =

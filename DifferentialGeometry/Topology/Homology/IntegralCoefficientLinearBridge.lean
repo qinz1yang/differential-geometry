@@ -35,9 +35,6 @@ theorem moduleCatIsoLinearEquiv_apply {A B : ModuleCat.{u} ℤ} (e : A ≅ B) (x
 theorem moduleCatIsoLinearEquiv_symm_apply {A B : ModuleCat.{u} ℤ} (e : A ≅ B) (y : B) :
     (moduleCatIsoLinearEquiv e).symm y = e.inv y := rfl
 
-theorem subsingleton_module_int (M : Type u) [AddCommGroup M] : Subsingleton (Module ℤ M) :=
-  inferInstance
-
 noncomputable def integralSingularCoefficientsLinearEquiv :
     integralSingularCoefficients ≃ₗ[ℤ] ModuleCat.of ℤ ℤ :=
   moduleCatIsoLinearEquiv integralSingularCoefficientsIso

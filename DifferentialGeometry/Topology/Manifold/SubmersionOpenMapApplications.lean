@@ -13,31 +13,6 @@ open Set Filter Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.Topology
-
-variable {E E' H H' M M' : Type*}
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
-  [TopologicalSpace H] [TopologicalSpace H']
-  [TopologicalSpace M] [ChartedSpace H M]
-  [TopologicalSpace M'] [ChartedSpace H' M']
-  {I : ModelWithCorners ℝ E H} {I' : ModelWithCorners ℝ E' H'}
-  [I.Boundaryless] [I'.Boundaryless]
-
-include I I' in
-theorem product_fst_map_nhds (x : M × M') :
-    map (Prod.fst : M × M' → M) (𝓝 x) = 𝓝 x.1 := by
-  apply map_nhds_eq_of_mfderiv_surjective_at (I := I.prod I') (I' := I)
-    (contMDiff_fst.contMDiffAt (n := 1))
-  rw [mfderiv_fst]
-  exact fun y => ⟨(y, 0), rfl⟩
-
-include I I' in
-theorem product_fst_isOpenMap : IsOpenMap (Prod.fst : M × M' → M) :=
-  isOpenMap_iff_nhds_le.mpr fun x => (product_fst_map_nhds (I := I) (I' := I') x).ge
-
-end DifferentialGeometry.Topology
-
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleRegion
 
 universe u
@@ -56,7 +31,7 @@ theorem isOpenMap_proj_of_submersion (R : CircleRegion W) : IsOpenMap R.proj := 
   have h1 := (R.trivialization (R.proj a)).toHomeomorph.isOpenMap _ hU'
   have hp : IsOpenMap (Prod.fst : (R.neighborhood (R.proj a)) × Circle →
       R.neighborhood (R.proj a)) :=
-    DifferentialGeometry.Topology.product_fst_isOpenMap (I := 𝓡 2) (I' := 𝓡 1)
+    isOpenMap_fst
   have h2 := hp _ h1
   have h3 := (R.neighborhood (R.proj a)).isOpen.isOpenMap_subtype_val _ h2
   refine ⟨_, ?_, h3, ?_⟩

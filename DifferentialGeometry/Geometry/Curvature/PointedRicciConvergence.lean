@@ -24,10 +24,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-local instance pointedRicciManifoldOne {P : Type*} [TopologicalSpace P]
-    [ChartedSpace H P] [IsManifold I ∞ P] : IsManifold I 1 P :=
-  IsManifold.of_le (I := I) (M := P) (n := ∞) (by decide)
-
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
   (Phi : PointedRiemannianConvergenceMaps (I := I) X L subseq)

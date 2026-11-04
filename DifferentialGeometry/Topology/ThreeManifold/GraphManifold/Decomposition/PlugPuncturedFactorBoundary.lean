@@ -36,14 +36,14 @@ theorem plugPuncturedFactor_sphere_zero (i : Fin 2) (z : ClosureSphere.{u}) :
   have hz := E.plugSideBoundary_sphere_zero h hlin d hs hI heq hc hn hρ hρ1 havρ i z
   change ((Bᵢ i).sphere 0 (z, halfZero)).val = _ at hz
   exact hz.trans (sphereCutFullCollar_zero (boundedPlugCutCollars d)
-    (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)
+    (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise)
     0 (sphereCutBoundarySide i) z)
 
 theorem plugPuncturedFactor_attaching_antipodal (z : ClosureSphere.{u}) :
     ((Kᵢ (1 : Fin 2)).attaching 0).symm ((Kᵢ (0 : Fin 2)).attaching 0 z) =
       ULift.up (boundaryAttachment.1 z.down) := by
   have ha := sphereCutCapMarking_antipodal (boundedPlugCutCollars d)
-    (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)
+    (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise)
     (Function.const (Fin 1) hI) (E.toTorus.external.shrink hρ hρ1)
     (E.toTorus.external_exhausted.trans
       (E.toTorus.external.shrink_image hρ hρ1).symm)

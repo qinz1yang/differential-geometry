@@ -253,8 +253,7 @@ lemma trivToE_metricSharp
   change DifferentialGeometry.Geometry.Connection.trivToE (I := I) α x
       (DifferentialGeometry.Geometry.Connection.trivFromE (I := I) α x
         (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i)) = DifferentialGeometry.Tensor.Coordinates.chartModelBasis E i
-  exact DifferentialGeometry.Geometry.Connection.trivToE_trivFromE
-    (I := I) α hx _
+  exact (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hx _
 
 lemma metricSharpChartCoeff_contMDiffOn
     (g : SmoothRiemannianMetric I M) (α : M)

@@ -370,12 +370,6 @@ lemma substitution_identity_RHS_explicit_eq_symbolic
   rfl
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma K_0_measurableSet
-    {K_0 : Set EuclN} (hK_0_compact : IsCompact K_0) :
-    MeasurableSet K_0 :=
-  hK_0_compact.isClosed.measurableSet
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma cthickening_measurableSet
     {h : ℝ} {K_0 : Set EuclN} :
     MeasurableSet (Metric.cthickening |h| K_0) :=
@@ -447,7 +441,7 @@ lemma densityOnEuclid_aestronglyMeasurable_restrict
     AEStronglyMeasurable (densityOnEuclid (I := I) g α)
       ((volume : Measure EuclN).restrict K_0) :=
   (densityOnEuclid_continuousOn (I := I) g α hK_0_in).aestronglyMeasurable
-    (K_0_measurableSet (E := E) hK_0_compact)
+    hK_0_compact.measurableSet
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma weightedInvGramOnEuclid_aestronglyMeasurable_restrict
@@ -458,7 +452,7 @@ lemma weightedInvGramOnEuclid_aestronglyMeasurable_restrict
     AEStronglyMeasurable (weightedInvGramOnEuclid (I := I) g α i j)
       ((volume : Measure EuclN).restrict K_0) :=
   (weightedInvGramOnEuclid_continuousOn (I := I) g α i j hK_0_in).aestronglyMeasurable
-    (K_0_measurableSet (E := E) hK_0_compact)
+    hK_0_compact.measurableSet
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma hasCompactSupport_nirenbergTestFunction_uChart

@@ -125,13 +125,13 @@ def plugSphereAttaching (i : Fin 2) : SphereTwo ≃ₘ⟮𝓡 2, 𝓡 2⟯ Spher
 
 local notation "aᵢ" i => E.plugSphereAttaching h hlin d hs hI heq hc hn hρ hρ1 havρ i
 
-theorem plugSphereAttaching_up (i : Fin 2) (z : SphereTwo) :
-    ULift.up ((aᵢ i) z) = (Kᵢ i).attaching 0 (ULift.up z) := ULift.up_down _
-
 theorem plugSphereAttaching_antipodal (z : SphereTwo) :
     (aᵢ (1 : Fin 2)) (boundaryAttachment.1 z) = (aᵢ (0 : Fin 2)) z := by
   apply ULift.up_injective
-  rw [E.plugSphereAttaching_up, E.plugSphereAttaching_up]
+  rw [show ULift.up ((aᵢ (1 : Fin 2)) (boundaryAttachment.1 z)) =
+      (Kᵢ (1 : Fin 2)).attaching 0 (ULift.up (boundaryAttachment.1 z)) from ULift.up_down _,
+    show ULift.up ((aᵢ (0 : Fin 2)) z) =
+      (Kᵢ (0 : Fin 2)).attaching 0 (ULift.up z) from ULift.up_down _]
   have ha := E.plugPuncturedFactor_attaching_antipodal h hlin d hs hI heq hc hn
     hρ hρ1 havρ (ULift.up z)
   exact ((Kᵢ (1 : Fin 2)).attaching 0).apply_symm_apply ((Kᵢ (0 : Fin 2)).attaching 0
@@ -143,7 +143,7 @@ private theorem plugSphereHalf_fold (i : Fin 2)
   change sphereCutFold (boundedPlugCutCollars d) (((Bᵢ i).sphere 0 p).val) = _
   rw [E.plugSideBoundary_sphere_apply h hlin d hs hI heq hc hn hρ hρ1 havρ i p hp]
   exact sphereCutFullCollar_fold (boundedPlugCutCollars d)
-    (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)
+    (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise)
     0 (sphereCutBoundarySide i) p hp
 
 variable (K0 K1 : CompactCarrier.{u}) (hK0 : K0.kind = .withBoundary)
@@ -176,7 +176,8 @@ theorem plugSphereCollarChart_positive (z : SphereTwo) (s : ℝ)
     (lt_of_lt_of_le (neg_lt_zero.mpr zero_lt_one) (mul_nonneg zero_le_two hs0)) hs1).trans ?_
   exact congrArg (foldN)
     ((congrArg (fun w : ClosureSphere.{u} => d (w, 2 * s))
-      (E.plugSphereAttaching_up h hlin d hs hI heq hc hn hρ hρ1 havρ (0 : Fin 2) z)).trans
+      (show ULift.up ((aᵢ (0 : Fin 2)) z) =
+          (Kᵢ (0 : Fin 2)).attaching 0 (ULift.up z) from ULift.up_down _)).trans
       (E.plugSphereHalf_fold h hlin d hs hI heq hc hn hρ hρ1 havρ (0 : Fin 2)
         ((Kᵢ (0 : Fin 2)).attaching 0 (ULift.up z), halfSpacePoint (2 * s) (mul_nonneg zero_le_two hs0))
         hs1).symm)
@@ -193,7 +194,8 @@ theorem plugSphereCollarChart_negative (z : SphereTwo) (s : ℝ)
     (lt_of_le_of_lt (neg_nonpos.mpr (mul_nonneg zero_le_two hs0)) zero_lt_one)).trans ?_
   exact congrArg (foldN)
     ((congrArg (fun w : ClosureSphere.{u} => d (w, -(2 * s)))
-      (E.plugSphereAttaching_up h hlin d hs hI heq hc hn hρ hρ1 havρ (1 : Fin 2) z)).trans
+      (show ULift.up ((aᵢ (1 : Fin 2)) z) =
+          (Kᵢ (1 : Fin 2)).attaching 0 (ULift.up z) from ULift.up_down _)).trans
       (E.plugSphereHalf_fold h hlin d hs hI heq hc hn hρ hρ1 havρ (1 : Fin 2)
         ((Kᵢ (1 : Fin 2)).attaching 0 (ULift.up z), halfSpacePoint (2 * s) (mul_nonneg zero_le_two hs0))
         hs1).symm)

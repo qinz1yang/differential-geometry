@@ -70,8 +70,6 @@ noncomputable def homTensorRSCovGradDirCLM (g : SmoothRiemannianMetric I M) (r a
     TangentSpace I x →L[ℝ] TensorRSSpace r c I x :=
   haveI : FiniteDimensional ℝ (TangentSpace I x) :=
     tangentSpaceFiniteDimensional (I := I) (M := M)
-  haveI : T2Space (TensorRSSpace r c I x) :=
-    tensorRSSpaceT2 (I := I) (M := M)
   LinearMap.toContinuousLinearMap
     { toFun := fun v : TangentSpace I x => homTensorRSDirCovDeriv (I := I) (M := M) g r a c Ψ x v d
       map_add' := fun v v' => by rw [homTensorRSCovDirHom_add, add_apply]
@@ -93,8 +91,6 @@ noncomputable def homTensorRSCovGradFib (g : SmoothRiemannianMetric I M) (r a c 
     TensorRSSpace r a I x →L[ℝ] TensorRSSpace r (c + 1) I x :=
   haveI : FiniteDimensional ℝ (TensorRSSpace r a I x) :=
     tensorRSSpaceFiniteDimensional (I := I) (M := M)
-  haveI : T2Space (TensorRSSpace r a I x) :=
-    tensorRSSpaceT2 (I := I) (M := M)
   LinearMap.toContinuousLinearMap
     { toFun := fun d =>
         covGradBundleEquiv (I := I) (M := M) r c x
@@ -126,8 +122,6 @@ lemma homTensorRSCovGradFieldFib_apply_eval (g : SmoothRiemannianMetric I M) (r 
           homTensorRSDirCovDeriv (I := I) (M := M) g r a c Ψ x v0 d) Dlow) vs := by
   let : FiniteDimensional ℝ (TensorRSSpace r a I x) :=
     tensorRSSpaceFiniteDimensional (I := I) (M := M)
-  let : T2Space (TensorRSSpace r a I x) :=
-    tensorRSSpaceT2 (I := I) (M := M)
   have hval : (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (c + 1) I x from
         homTensorRSCovGradFib (I := I) (M := M) g r a c Ψ x d) =
       (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (c + 1) I x from
@@ -158,8 +152,6 @@ lemma homTensorRSCovGradFieldFib_apply_toModel (g : SmoothRiemannianMetric I M) 
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v0) d) Dlow) vs := by
   let : FiniteDimensional ℝ (TensorRSSpace r a I x) :=
     tensorRSSpaceFiniteDimensional (I := I) (M := M)
-  let : T2Space (TensorRSSpace r a I x) :=
-    tensorRSSpaceT2 (I := I) (M := M)
   have hval : (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (c + 1) I x from
         homTensorRSCovGradFib (I := I) (M := M) g r a c Ψ x d) =
       (show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (c + 1) I x from

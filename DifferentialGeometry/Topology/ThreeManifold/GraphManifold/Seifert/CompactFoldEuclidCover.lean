@@ -239,7 +239,7 @@ theorem im_pos_of_cornerOne {z : ℂ} (hz : z ∈ σ.triangle)
     linarith [σ.radOne_lt_altitude]
 
 theorem wallSide_one_vertexTwo' : σ.wallSide 1 σ.vertexTwo = Real.sin σ.θ₁ * Real.sin σ.θ₃ := by
-  rw [wallSide_one_apply, vertexTwo_re', vertexTwo_im']
+  rw [wallSide_one_apply, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, vertexTwo_im']
   ring
 
 theorem abs_wallSide_one_sub_le (z w : ℂ) : |σ.wallSide 1 z - σ.wallSide 1 w| ≤ ‖z - w‖ := by
@@ -314,7 +314,7 @@ theorem foldBlend_lt_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 
   have hcs := Real.sin_sq_add_cos_sq σ.θ₃
   have h2 : ‖z - σ.vertexTwo‖ = Real.sin σ.θ₁ - z.re := by
     rw [← pow_left_inj₀ (norm_nonneg _) (by linarith) two_ne_zero,
-      Geometry.sq_norm_complex, sub_re, sub_im, vertexTwo_re', vertexTwo_im', hy]
+      Geometry.sq_norm_complex, sub_re, sub_im, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, vertexTwo_im', hy]
     ring
   have h1 : ‖z - σ.vertexOne‖ ^ 2 - (Real.sin σ.θ₂ - z.re) ^ 2 =
       2 * z.re * Real.sin σ.θ₂ * (1 - Real.cos σ.θ₃) := by
@@ -373,7 +373,7 @@ theorem foldBlend_gt_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0
     linear_combination (t - Real.sin σ.θ₂) ^ 2 * hcs
   have h2 : ‖z - σ.vertexTwo‖ ^ 2 - (Real.sin σ.θ₁ - t) ^ 2 =
       2 * t * Real.sin σ.θ₁ * (1 - Real.cos σ.θ₃) := by
-    rw [Geometry.sq_norm_complex, sub_re, sub_im, vertexTwo_re', vertexTwo_im', hxr, hyr]
+    rw [Geometry.sq_norm_complex, sub_re, sub_im, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, vertexTwo_im', hxr, hyr]
     linear_combination t ^ 2 * hcs
   have hpos : 0 < 2 * t * Real.sin σ.θ₁ * (1 - Real.cos σ.θ₃) := by
     have : 0 < 1 - Real.cos σ.θ₃ := by linarith

@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 public import Mathlib.Tactic.Linter.Style
 public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockBounds
 public import Mathlib.Analysis.InnerProductSpace.Defs
@@ -35,10 +36,6 @@ variable [∀ i, NormedAddCommGroup (F i)] [∀ i, InnerProductSpace ℝ (F i)]
 noncomputable def orthogonalBlocks (f : ∀ i, E → F i) (x : E) : PiLp 2 F :=
   WithLp.toLp 2 (fun i => f i x)
 
-theorem contDiff_orthogonalBlocks {f : ∀ i, E → F i} {n : WithTop ℕ∞}
-    (hf : ∀ i, ContDiff ℝ n (f i)) : ContDiff ℝ n (orthogonalBlocks f) :=
-  (PiLp.continuousLinearEquiv 2 ℝ F).symm.contDiff.comp (contDiff_pi.mpr hf)
-
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [∀ i, InnerProductSpace ℝ (F i)] in
 theorem norm_orthogonalBlocks_le {f : ∀ i, E → F i} {x : E} {A : ℝ}
     (hA : 0 ≤ A) (hv : ∀ i, ‖f i x‖ ≤ A) :
@@ -52,7 +49,8 @@ theorem norm_iteratedFDeriv_orthogonalBlocks_le {E : Type*} [NormedAddCommGroup 
     (f : ∀ i, E → F i) (hf : ∀ i, ContDiff ℝ 2 (f i)) {n : ℕ} (hn : n ≤ 2) (x : E)
     (b : ι → ℝ) (hb : ∀ i, ‖iteratedFDeriv ℝ n (f i) x‖ ≤ b i) :
     ‖iteratedFDeriv ℝ n (orthogonalBlocks f) x‖ ≤ Real.sqrt (∑ i, b i ^ 2) := by
-  have hW : ContDiff ℝ 2 (orthogonalBlocks f) := contDiff_orthogonalBlocks hf
+  have hW : ContDiff ℝ 2 (orthogonalBlocks f) :=
+    contDiff_piLp' (p := 2) (fun i => hf i)
   have hn' : (n : WithTop ℕ∞) ≤ 2 := by exact_mod_cast hn
   have hcomp : ∀ i (m : Fin n → E), (iteratedFDeriv ℝ n (orthogonalBlocks f) x m) i =
       iteratedFDeriv ℝ n (f i) x m := by
@@ -88,7 +86,8 @@ theorem orthogonalBlocks_derivative_bounds {f : ∀ i, E → F i}
     ‖orthogonalBlocks f x‖ ≤ Real.sqrt (Fintype.card ι : ℝ) * A ∧
       ‖fderiv ℝ (orthogonalBlocks f) x‖ ≤ Real.sqrt (Fintype.card ι : ℝ) * B ∧
       ‖fderiv ℝ (fderiv ℝ (orthogonalBlocks f)) x‖ ≤ Real.sqrt (Fintype.card ι : ℝ) * C := by
-  have hW : ContDiff ℝ 2 (orthogonalBlocks f) := contDiff_orthogonalBlocks hf
+  have hW : ContDiff ℝ 2 (orthogonalBlocks f) :=
+    contDiff_piLp' (p := 2) (fun i => hf i)
   have hWd : DifferentiableAt ℝ (orthogonalBlocks f) x :=
     (hW.differentiable (by norm_num)) x
   let P (i : ι) : PiLp 2 F →L[ℝ] F i :=

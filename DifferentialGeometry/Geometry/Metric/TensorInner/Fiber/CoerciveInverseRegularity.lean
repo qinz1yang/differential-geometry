@@ -47,14 +47,4 @@ theorem contMDiffAt_coerciveBilinearInverse
   have hi := hinv.contMDiffAt.comp x hgram
   exact hi.clm_comp contMDiffAt_const
 
-theorem contDiff_real_inner_inverse (n : ℕ∞ω) :
-    ContDiff ℝ n (fun _point : ℝ => coerciveBilinearInverse (innerSL ℝ : ℝ →L[ℝ] ℝ →L[ℝ] ℝ)) := by
-  have hc : IsCoercive (innerSL ℝ : ℝ →L[ℝ] ℝ →L[ℝ] ℝ) :=
-    ContinuousLinearMap.isCoercive_of_posDef _ (fun v hv => by
-      change 0 < (v : ℝ) * v
-      exact mul_self_pos.mpr hv)
-  apply contMDiff_iff_contDiff.mp
-  intro x
-  exact contMDiffAt_coerciveBilinearInverse (x := x) contMDiffAt_const hc
-
 end DifferentialGeometry

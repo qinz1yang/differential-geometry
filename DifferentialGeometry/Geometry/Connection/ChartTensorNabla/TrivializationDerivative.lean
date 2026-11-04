@@ -60,7 +60,7 @@ theorem fderiv_tensorTrivProj_pullback_apply_eq_triv_intrinsic_aux
     (trivFromE (I := I) α b w)]
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
-  rw [trivToE_trivFromE (I := I) α hb_base w]
+  rw [(trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb_base w]
   unfold tensorRSChartFiberFromModel
   have hb_baseRS : b ∈ (trivializationAt (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) α).baseSet := by

@@ -91,11 +91,6 @@ theorem interiorPiece_target_subset_ungluedLocus [IsManifold I 1 X]
   rw [G.interiorPiece_target hne, ungluedLocus]
   exact Set.image_mono G.interior_subset_compl_iUnion_block
 
-theorem isInteriorPoint_intrinsicInterior [IsManifold I 1 X] (hn : (1 : ℕ∞ω) ≠ 0)
-    (x : DifferentialGeometry.Manifold.intrinsicInterior I 1 hn (M := X)) :
-    I.IsInteriorPoint x :=
-  I.isInteriorPoint_iff_isInteriorPoint_val.mpr x.property
-
 end CollaredGluing
 
 section UnitInterval

@@ -46,7 +46,7 @@ theorem embedded_piece_of_chart (Z : Set H) (u : H →L[ℝ] E) (v : H →L[ℝ]
         (R⁻¹ • u) y ∈ ball (0 : E) (11 / 2 * ℓ) ∧ Θ (φ ((R⁻¹ • u) y)) = y := by
   have hκΘ : ∀ w ∈ markedPatch Z u v R ℓ,
       (R⁻¹ • u) (Θ w) = (R⁻¹ • u) w := fun w hw => by
-    rw [clm_smul_apply, clm_smul_apply, hret w hw]
+    rw [smul_apply, smul_apply, hret w hw]
   have hΘZ : MapsTo Θ (markedPatch Z u v R ℓ)
       (W ∩ markedCondition u v R ℓ) := by
     intro w hw
@@ -107,7 +107,7 @@ theorem theta_injOn_circle (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c c
     (gafCircleMarker P.toLocalChartAtlas) (fun k => ρ k.1) (fun _ => 1) (C.laterTransport 0)
     (fun k w _ => C.theta_retains_circle k w) fun k w₁ h₁ w₂ h₂ h12 =>
       (C.circle_chart_one_sheet R k).1.injOn h₁ h₂ (by
-        rw [clm_smul_apply, clm_smul_apply, h12])
+        rw [smul_apply, smul_apply, h12])
 
 theorem finalBase_circle_chart (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (R : RoughStratumCharts C) (j : P.toLocalChartFamily.circle.finite_centres.toFinset) :
@@ -204,7 +204,7 @@ theorem theta_injOn_edge (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (gafEdgeMarker P.toLocalChartFamily P.zero) (fun k => ρ k.1) (fun _ => Δ) (C.laterTransport 1)
     (fun k w _ => C.theta_retains_edgeAxis k w) fun k w₁ h₁ w₂ h₂ h12 =>
       (C.edge_chart_one_sheet R k).1.injOn h₁ h₂ (by
-        rw [clm_smul_apply, clm_smul_apply, h12])
+        rw [smul_apply, smul_apply, h12])
 
 theorem finalBase_edge_chart (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (R : RoughStratumCharts C) (j : P.edge.finite_centres.toFinset) :
@@ -238,11 +238,6 @@ theorem finalBase_edge_cover (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c
 
 theorem theta_two_eq_id (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) :
     C.laterTransport 2 = id := rfl
-
-theorem theta_injOn_slim (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) :
-    InjOn (C.laterTransport 2) (C.markedBase 2) := by
-  rw [C.theta_two_eq_id]
-  exact injOn_id _
 
 theorem finalBase_inter_slim (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (j : P.slim.finite_centres.toFinset) :
@@ -321,7 +316,7 @@ theorem theta_injOn (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
     (R : RoughStratumCharts C) (st : Fin 3) : InjOn (C.laterTransport st) (C.markedBase st) := by
   exact Fin.cases (C.theta_injOn_circle R) (fun i =>
     Fin.cases (C.theta_injOn_edge R) (fun j =>
-      Fin.cases C.theta_injOn_slim (fun k => Fin.elim0 k) j) i) st
+      Fin.cases (injOn_id _) (fun k => Fin.elim0 k) j) i) st
 
 def carrier (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw) (st : Fin 3) : Set X :=
   gafStagePlateau P.toLocalChartAtlas st ∩ C.stageMap st ⁻¹' C.markedBase st

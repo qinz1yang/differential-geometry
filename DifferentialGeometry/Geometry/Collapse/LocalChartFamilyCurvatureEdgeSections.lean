@@ -40,7 +40,7 @@ structure LocalChartFamilyWithZeroCurvatureAndEdgeSections (X : Type) [mX : Metr
     letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-      radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+      Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
     letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
       radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     letI : CompleteSpace X :=

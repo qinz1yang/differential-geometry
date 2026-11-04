@@ -52,14 +52,21 @@ theorem sheetNeg_zero : c.sheetNeg 0 = c.d.armPt c.hkq c.ε (c.i + 1) := by
 theorem posPart_sheetNeg (v : EuclideanSpace ℝ (Fin (n - c.d.k))) :
     posPart c.d.hk (c.sheetNeg v) = v := by
   unfold sheetNeg
-  rw [ModelField.posPart_add, ModelField.posPart_smul, c.posPart_e₀', smul_zero, zero_add,
-    Morse.CellAttachment.posPart_recombine]
+  rw [← ModelField.posPartL_apply (y :=
+      (-(c.σ * Real.sqrt (2 * c.ε + ‖v‖ ^ 2))) • c.e₀' + recombine c.d.hk 0 v),
+    ContinuousLinearMap.map_add, ContinuousLinearMap.map_smul]
+  simp only [ModelField.posPartL_apply]
+  rw [c.posPart_e₀', smul_zero, zero_add, Morse.CellAttachment.posPart_recombine]
 
 theorem negPart_sheetNeg (v : EuclideanSpace ℝ (Fin (n - c.d.k))) :
     negPart c.d.hk (c.sheetNeg v) =
       (-(c.σ * Real.sqrt (2 * c.ε + ‖v‖ ^ 2))) • negPart c.d.hk c.e₀' := by
   unfold sheetNeg
-  rw [ModelField.negPart_add, ModelField.negPart_smul, Morse.CellAttachment.negPart_recombine, add_zero]
+  rw [← ModelField.negPartL_apply (y :=
+      (-(c.σ * Real.sqrt (2 * c.ε + ‖v‖ ^ 2))) • c.e₀' + recombine c.d.hk 0 v),
+    ContinuousLinearMap.map_add, ContinuousLinearMap.map_smul]
+  simp only [ModelField.negPartL_apply]
+  rw [Morse.CellAttachment.negPart_recombine, add_zero]
 
 theorem uq_sheetNeg (v : EuclideanSpace ℝ (Fin (n - c.d.k))) :
     uq c.d.hk c.hkq (c.sheetNeg v) = -(c.σ * Real.sqrt (2 * c.ε + ‖v‖ ^ 2)) := by

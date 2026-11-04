@@ -500,11 +500,6 @@ theorem norm_eq_sqrt_tsum
   rw [← norm_sq_eq_tsum]
   exact (Real.sqrt_sq (norm_nonneg T)).symm
 
-theorem completeSpace :
-    CompleteSpace (TensorHs (I := I) (M := M) g r s σ) :=
-  (weightedL2IsometryEquiv (I := I) (M := M) (g := g) (r := r) (s := s)
-    (σ := σ)).toIsometryEquiv.completeSpace
-
 end TensorHs
 
 namespace TensorHs

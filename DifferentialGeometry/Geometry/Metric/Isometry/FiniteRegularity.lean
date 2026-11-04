@@ -39,27 +39,4 @@ theorem contDiffOn_of_metric_pullback
   exact DifferentialGeometry.Analysis.fderiv_fderiv_eq_raisedKoszulOp_of_pullback
     hU hV hc1 hcsymm hcco hΦ hΦUV hΦinv hpull hy X u
 
-theorem contDiff_identity_from_metric_pullback (m : ℕ∞) :
-    ContDiff ℝ ((m : ℕ∞ω) + 2) (id : ℝ → ℝ) := by
-  let b : ℝ → ℝ →L[ℝ] ℝ →L[ℝ] ℝ := fun z => ContinuousLinearMap.mul ℝ ℝ
-  have hco : ∀ z ∈ (Set.univ : Set ℝ), IsCoercive (b z) := by
-    intro z hz
-    exact ContinuousLinearMap.isCoercive_of_posDef (F := ℝ) (b z)
-      (fun v hv => by simpa only [b, ContinuousLinearMap.mul_apply', ← pow_two]
-        using sq_pos_of_ne_zero hv)
-  have hs : ∀ z ∈ (Set.univ : Set ℝ), ∀ u v : ℝ, b z u v = b z v u := by
-    intro z hz u v
-    exact mul_comm u v
-  have hi : ∀ y ∈ (Set.univ : Set ℝ), (fderiv ℝ (id : ℝ → ℝ) y).IsInvertible := by
-    intro y hy
-    exact ⟨ContinuousLinearEquiv.refl ℝ ℝ, by simp⟩
-  have hp : ∀ y ∈ (Set.univ : Set ℝ), ∀ u v : ℝ,
-      b y u v = b (id y) (fderiv ℝ (id : ℝ → ℝ) y u)
-        (fderiv ℝ (id : ℝ → ℝ) y v) := by
-    intro y hy u v
-    simp
-  exact contDiffOn_univ.mp (contDiffOn_of_metric_pullback isOpen_univ isOpen_univ
-    (m := m) contDiffOn_const contDiffOn_const hs hco contDiffOn_id
-    (fun y hy => mem_univ _) hi hp)
-
 end DifferentialGeometry.Geometry.MetricIsometry

@@ -433,7 +433,7 @@ private lemma chartLCConj_eq_christoffelCorrectionCLM
         (christoffelCorrection (I := I) g α b
           (trivToE (I := I) α b (X b))
           (chartTrivializationLinearMapSymm (I := I) (M := M) α b w))) = _
-  rw [trivToE_trivFromE (I := I) α hb_base]
+  rw [(trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb_base]
   exact christoffelCorrection_eq_christoffelCorrectionCLM (I := I) g α X hb_base w
 
 omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in

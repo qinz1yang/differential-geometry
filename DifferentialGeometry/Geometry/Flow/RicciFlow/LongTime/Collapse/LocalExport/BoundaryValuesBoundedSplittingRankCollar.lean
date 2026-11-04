@@ -299,7 +299,7 @@ theorem boundary_values_collar
                   letI := radialScaledBundle ĝ (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
                   letI : IsContinuousRiemannianBundle E3
                       (fun x : (W n).pieceInterior ⊤ => TangentSpace 𝓘(ℝ, E3) x) :=
-                    radialScaledContinuous ĝ (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
+                    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) ĝ).toContinuousRiemannianMetric);
                   letI : IsRiemannianManifold 𝓘(ℝ, E3) ((W n).pieceInterior ⊤) :=
                     radialScaledManifold (m := inducedMetricSpace ĝ) ĝ
                       (inducedMetricSpace_hmetric ĝ) (ρ j)⁻¹ (inv_pos.mpr (hρpos j));

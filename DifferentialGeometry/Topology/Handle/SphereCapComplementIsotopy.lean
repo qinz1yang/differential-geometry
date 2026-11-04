@@ -18,8 +18,7 @@ open scoped ContDiff Manifold InnerProductSpace
 
 namespace DifferentialGeometry.Topology.Handle
 
-local instance fact_finrank_three :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
+attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin
 
 def stereoChart (p : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     PartialDiffeomorph (𝓡 2) (𝓡 2) (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)

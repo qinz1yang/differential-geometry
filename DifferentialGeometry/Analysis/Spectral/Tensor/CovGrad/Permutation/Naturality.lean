@@ -298,8 +298,8 @@ private lemma chartTensor0SSlotCorrection_sum_domDomCongr
       (permuteTensor0S (I := I) (M := M) σ
         (∑ k : Fin s, DifferentialGeometry.Geometry.Connection.chartTensor0SSlotCorrection
           (I := I) s g α T X b k)) m
-  rw [Tensor0SSpace.eval_eq, Tensor0SSpace.sum_apply,
-    permuteTensor0S_eval, Tensor0SSpace.eval_eq, Tensor0SSpace.sum_apply]
+  rw [Tensor0SSpace.eval_eq, sum_apply,
+    permuteTensor0S_eval, Tensor0SSpace.eval_eq, sum_apply]
   rw [← Equiv.sum_comp σ.symm
     (fun k => DifferentialGeometry.Geometry.Connection.chartTensor0SSlotCorrection
     (I := I) s g α T X b k (fun i => m (σ i)))]

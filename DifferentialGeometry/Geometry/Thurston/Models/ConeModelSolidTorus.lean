@@ -572,15 +572,23 @@ theorem coneSolidTorusAtlas (m : ConnectionModel) :
   (fibredSolidTorusAtlas m p q).pullback (solidTorusDiffeo p q).symm
 
 def coneSolidTorusGeometry (m : ConnectionModel) (hm : m.baseCurvature ≤ 0) :
-    GeometricStructure (𝓘(ℝ, ℂ).prod (𝓡 1)) (openUnitDisc × Circle) :=
-  (fibredSolidTorusGeometry m hm p q).pullback (solidTorusDiffeo p q).symm
+    letI : LocallyCompactSpace openUnitDisc :=
+      IsOpen.locallyCompactSpace Metric.isOpen_ball
+    GeometricStructure (𝓘(ℝ, ℂ).prod (𝓡 1)) (openUnitDisc × Circle) := by
+  letI : LocallyCompactSpace openUnitDisc :=
+    IsOpen.locallyCompactSpace Metric.isOpen_ball
+  exact (fibredSolidTorusGeometry m hm p q).pullback (solidTorusDiffeo p q).symm
 
 theorem coneSolidTorusGeometry_model (m : ConnectionModel) (hm : m.baseCurvature ≤ 0) :
-    (coneSolidTorusGeometry p q m hm).model = m.thurston :=
+    letI : LocallyCompactSpace openUnitDisc :=
+      IsOpen.locallyCompactSpace Metric.isOpen_ball
+    (coneSolidTorusGeometry p q m hm).model = m.thurston := by
   rfl
 
 theorem coneSolidTorusGeometry_metric (m : ConnectionModel) (hm : m.baseCurvature ≤ 0) :
-    (coneSolidTorusGeometry p q m hm).metric = coneSolidTorusMetric p q m :=
+    letI : LocallyCompactSpace openUnitDisc :=
+      IsOpen.locallyCompactSpace Metric.isOpen_ball
+    (coneSolidTorusGeometry p q m hm).metric = coneSolidTorusMetric p q m := by
   rfl
 
 end SolidTorus

@@ -72,7 +72,7 @@ theorem flow_iterCov_hasDerivAt (hdim : Module.finrank ℝ E = 2)
         errField S A e₀ q s) (hreg q) ih ht x (v 0) (Fin.tail v)
     rw [Fin.cons_self_tail] at h
     refine h.congr_deriv ?_
-    rw [covStep_add, ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.add_apply,
+    rw [covStep_add, ContMDiffSection.coe_add, Pi.add_apply, add_apply,
       surfaceFlow_slotVariation_eq_gammaField hdim S hS ht, Fin.cons_self_tail]
     have hlap := lapField_covStep (S.family.metric t) (iterCov (S.family.metric t) 2 (A t) q)
     have e1 : lapField (S.family.metric t) (2 + (q + 1)) (iterCov (S.family.metric t) 2 (A t)
@@ -87,7 +87,7 @@ theorem flow_iterCov_hasDerivAt (hdim : Module.finrank ℝ E = 2)
           (iterCov (S.family.metric t) 2 (A t) q) -
         lapCommField (S.family.metric t) (2 + q) (iterCov (S.family.metric t) 2 (A t) q))) x v
     simp only [ContMDiffSection.coe_add, ContMDiffSection.coe_sub, Pi.add_apply, Pi.sub_apply,
-      Tensor0SSpace.add_apply, Tensor0SSpace.sub_apply]
+      add_apply, Tensor0SSpace.sub_apply]
     ring
 
 namespace IterCovCtl

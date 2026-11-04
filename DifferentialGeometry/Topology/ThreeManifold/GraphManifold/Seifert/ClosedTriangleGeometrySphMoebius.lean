@@ -17,10 +17,6 @@ namespace ClosedTriangle
 
 namespace Sph
 
-local instance factFinrankEuclideanFourSphM :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨by simp⟩
-
 def suQuat (α β : ℂ) : Quaternion ℝ := ⟨α.re, β.im, β.re, -α.im⟩
 
 theorem suQuat_mem {α β : ℂ} (h : normSq α + normSq β = 1) :

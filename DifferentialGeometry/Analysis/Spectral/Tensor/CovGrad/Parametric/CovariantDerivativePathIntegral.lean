@@ -1008,7 +1008,8 @@ theorem covGrad_pathIntegral_comm
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply Tensor0SBundle.TensorRSSpace.toModel_injective
+  apply (show Function.Injective (fun T : TensorRSSpace _ _ I _ => TensorRSSpace.toModel T) from
+    (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective)
   change TensorRSSpace.toModel
       ((covGrad (I := I) (M := M) g₀ r s
         (pathIntegralCoeffField (I := I) (M := M) g₀ r s Φ S hS hSI hjoint)).toSection x) =

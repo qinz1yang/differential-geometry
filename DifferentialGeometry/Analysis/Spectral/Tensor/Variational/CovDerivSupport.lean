@@ -84,8 +84,7 @@ lemma tensorCovDerivAt_eq_zero_off_tsupport
     have hcomb : TensorRSSpace.toModel (S.toSection y) =
         TensorRSSpace.toModel (0 : TensorRSSpace r s I y) := by
       rw [hto, htoModel_zero]
-    exact TensorRSSpace.toModel_injective
-      (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := y) hcomb
+    exact (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective hcomb
   exact tensorCovDerivAt_eq_zero_of_eventuallyEq_zero
     (I := I) (M := M) g r s S x hev v
 

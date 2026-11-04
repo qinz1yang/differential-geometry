@@ -130,7 +130,7 @@ theorem ricHess_eq_inner
     unfold vec2
     rw [← tensor0S_curry_one_apply (I := I) Ric (D (basis i)) (basis i)]
     conv_lhs => rw [hD i]
-    rw [map_sum, Tensor0SSpace.sum_apply]
+    rw [map_sum, sum_apply]
     simp only [map_smul]
     apply Finset.sum_congr rfl
     intro j _

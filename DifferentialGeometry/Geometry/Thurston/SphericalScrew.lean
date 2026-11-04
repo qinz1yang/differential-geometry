@@ -12,9 +12,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-local instance factFinrankEuclideanFourS3 :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨by simp⟩
+attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
 
 abbrev S3Lift : Type := unitary (Quaternion ℝ) × Multiplicative ℝ
 

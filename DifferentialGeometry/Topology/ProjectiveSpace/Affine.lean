@@ -9,14 +9,10 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 noncomputable section
 
-open scoped Manifold ContDiff
+open scoped Manifold ContDiff EuclideanSpace
 open TopologicalSpace
 
 namespace DifferentialGeometry.ProjectiveSpace
-
-local instance affineDimensionFact (n : ℕ) :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) :=
-  ⟨by simp⟩
 
 noncomputable def affineSplit (n : ℕ) :
     EuclideanSpace ℝ (Fin (n + 1)) ≃L[ℝ]

@@ -75,9 +75,6 @@ theorem refl_refl_one_sph (z : ℂ) : σ.refl 1 (σ.refl 1 z) = z := by
   have := EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
   linear_combination (exp ((σ.θ₃ : ℂ) * I) * exp (-((σ.θ₃ : ℂ) * I)) + 1) * z * this
 
-theorem wallSide_refl_zero_sph (z : ℂ) : σ.wallSide 0 (σ.refl 0 z) = -σ.wallSide 0 z := by
-  simp [wallSide_zero_apply_sph, refl_zero_apply_sph]
-
 theorem wallSide_refl_one_sph (z : ℂ) : σ.wallSide 1 (σ.refl 1 z) = -σ.wallSide 1 z := by
   change (exp ((σ.θ₃ : ℂ) * I) * conj (σ.refl 1 z)).im = -(exp ((σ.θ₃ : ℂ) * I) * conj z).im
   have e : exp ((σ.θ₃ : ℂ) * I) * conj (σ.refl 1 z) =

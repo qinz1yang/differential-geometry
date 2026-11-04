@@ -132,10 +132,6 @@ theorem vertexOne_eq : σ.vertexOne = (sideOneThree σ : ℂ) * exp ((σ.θ₃ :
 omit h in
 theorem vertexTwo_eq : σ.vertexTwo = (sideTwoThree σ : ℂ) := rfl
 
-omit h in
-theorem conj_vertexTwo : conj σ.vertexTwo = σ.vertexTwo := by
-  rw [vertexTwo_eq, Complex.conj_ofReal]
-
 theorem norm_vertexOne : ‖σ.vertexOne‖ = sideOneThree σ := by
   rw [vertexOne_eq, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real,
     Real.norm_eq_abs, abs_of_pos (sideOneThree_pos h)]
@@ -192,7 +188,7 @@ theorem placement_one :
 
 theorem one_sub_vertexTwo_mul_ne_zero {z : ℂ} (hz : ‖z‖ < 1) : 1 - σ.vertexTwo * z ≠ 0 := by
   have := one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz
-  rwa [conj_vertexTwo] at this
+  rwa [(show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)] at this
 
 theorem one_sub_conj_vertexOne_mul_ne_zero {z : ℂ} (hz : ‖z‖ < 1) :
     1 - conj σ.vertexOne * z ≠ 0 :=
@@ -201,7 +197,7 @@ theorem one_sub_conj_vertexOne_mul_ne_zero {z : ℂ} (hz : ‖z‖ < 1) :
 theorem disc_vertexTwo_vertexOne :
     σ.disc σ.vertexTwo σ.vertexOne = -((sideOneTwo σ : ℂ) * exp (-((σ.θ₂ : ℂ) * I))) := by
   have hne := one_sub_vertexTwo_mul_ne_zero h (norm_vertexOne_lt_one h)
-  rw [CompactShape.disc_eq_mob h, mob, conj_vertexTwo, div_eq_iff hne, placement_two h]
+  rw [CompactShape.disc_eq_mob h, mob, (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _), div_eq_iff hne, placement_two h]
 
 theorem disc_vertexOne_vertexTwo :
     σ.disc σ.vertexOne σ.vertexTwo = -((sideOneTwo σ : ℂ) * exp (((σ.θ₁ + σ.θ₃ : ℝ) : ℂ) * I)) := by
@@ -286,9 +282,9 @@ theorem rotOne_eq_mob_rotTwo {z : ℂ} (hz : ‖z‖ < 1) :
   have h3 := one_sub_conj_mul_ne_zero (norm_vertexOne_lt_one h) hz
   have hm := mob_mob_mob (normSq_vertexTwo_ne_one h) h1 h2 h3
   rw [rotTwo_eq_mul_mob h, ← ht, mob_mul_mul (norm_neg_exp σ.θ₂), hm, rotOne_eq_mul_mob h,
-    conj_vertexTwo]
+    (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)]
   have hk := one_sub_mul_vertex_eq h
-  have h1' : 1 - σ.vertexTwo * σ.vertexOne ≠ 0 := by rwa [conj_vertexTwo] at h1
+  have h1' : 1 - σ.vertexTwo * σ.vertexOne ≠ 0 := by rwa [(show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)] at h1
   have e : exp (((σ.θ₁ + σ.θ₂ + σ.θ₃ : ℝ) : ℂ) * I) =
       exp ((σ.θ₁ : ℂ) * I) * exp ((σ.θ₂ : ℂ) * I) * exp ((σ.θ₃ : ℂ) * I) := by
     rw [← Complex.exp_add, ← Complex.exp_add]
@@ -369,7 +365,7 @@ theorem rotTwo_rot_im_mul_normSq (z : ℂ) :
     (exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im * normSq (1 - σ.vertexTwo * z) =
       -((1 - sideTwoThree σ ^ 2) * σ.wallSide 0 z) := by
   have e := im_mob_mul_normSq σ.vertexTwo z
-  rw [conj_vertexTwo] at e
+  rw [(show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)] at e
   rw [exp_neg_mul_rotTwo h, neg_im, neg_mul, e, vertexTwo_eq]
   change -((z - (sideTwoThree σ : ℂ)) * conj (1 - (sideTwoThree σ : ℂ) * z)).im =
     -((1 - sideTwoThree σ ^ 2) * z.im)
@@ -379,7 +375,7 @@ theorem rotTwo_rot_im_mul_normSq (z : ℂ) :
 
 theorem wallSide_two_eq_rotTwo (z : ℂ) :
     σ.wallSide 2 z = (σ.rotTwo z).im * normSq (1 - σ.vertexTwo * z) := by
-  rw [σ.wallSide_two_eq, CompactShape.eps_hyp h, conj_vertexTwo, Complex.ofReal_one, one_mul]
+  rw [σ.wallSide_two_eq, CompactShape.eps_hyp h, (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _), Complex.ofReal_one, one_mul]
 
 theorem rotOne_rot_im_mul_normSq {z : ℂ} (hz : ‖z‖ < 1) :
     (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im *

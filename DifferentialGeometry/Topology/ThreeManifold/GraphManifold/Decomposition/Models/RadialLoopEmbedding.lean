@@ -10,7 +10,7 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
-local instance complexDim : Fact (Module.finrank ℝ ℂ = 1 + 1) := ⟨by simp⟩
+attribute [local instance] finrank_real_complex_fact'
 
 def radialLoopScale : ℂ ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ ℂ where
   toFun z := seamSecond (-(1 / 2 : ℝ)) • z

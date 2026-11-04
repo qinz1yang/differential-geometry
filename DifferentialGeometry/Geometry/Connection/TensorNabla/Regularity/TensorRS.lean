@@ -32,10 +32,6 @@ theorem nablaRS_regularity (r s : ℕ)
     (M := M) r s
   let := tensorRSBundleFiber (𝕜 := 𝕜) (E := E) (H := H) (I := I)
     (M := M) r s
-  let := tensorRSBundle_vector (𝕜 := 𝕜) (E := E) (H := H) (I := I)
-    (M := M) r s
-  let := tensorRSBundle_smooth (𝕜 := 𝕜) (E := E) (H := H) (I := I)
-    (M := M) (n := (∞ : WithTop ℕ∞)) r s
   let : FiniteDimensional 𝕜 (TensorRSModel r s 𝕜 E) := inferInstance
   let F : (p : M) -> TensorRSSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
       (M := M) r s p :=

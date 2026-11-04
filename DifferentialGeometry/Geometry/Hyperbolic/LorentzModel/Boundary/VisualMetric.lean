@@ -284,7 +284,10 @@ def tripleCenter (a b c : BoundaryH n)
       have hu := bratioB_pos hab
       have hv := bratioB_pos hac
       have hw := bratioB_pos hbc
-      simp only [tc_smul, tc_add, a.tc_eq, b.tc_eq, mul_one]
+      have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+        intro r v
+        simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+      simp only [hsmul, tc_add, a.tc_eq, b.tc_eq, mul_one]
       positivity }
 
 theorem tripleCenter_val (a b c : BoundaryH n)

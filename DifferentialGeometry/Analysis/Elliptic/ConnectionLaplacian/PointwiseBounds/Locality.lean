@@ -74,7 +74,7 @@ theorem rawTensorConnLap_tsupport_subset (g : SmoothRiemannianMetric I M) (r s :
     have h_model_zero' : TensorRSSpace.toModel (T y) =
         TensorRSSpace.toModel (0 : TensorRSSpace r s I y) := by
       rw [h_model_zero, TensorRSSpace.toModel_zero]
-    exact TensorRSSpace.toModel_injective h_model_zero'
+    exact (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective h_model_zero'
   have h_zero : rawTensorConnLap (I := I) g r s T x = 0 :=
     rawTensorConnLap_eq_zero_of_eventually_zero_contMDiff (I := I) g r s
       T hT_smooth x h_zero_nhd

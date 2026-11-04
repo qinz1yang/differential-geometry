@@ -63,7 +63,7 @@ theorem mfderiv_flow_eq_chartFderiv_apply
     mfderiv I I F x v
         = trivFromE (I := I) α (F x)
             (trivToE (I := I) α (F x) (mfderiv I I F x v)) :=
-          (trivFromE_trivToE (I := I) α hbase (mfderiv I I F x v)).symm
+          ((trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) hbase (mfderiv I I F x v)).symm
     _ = trivFromE (I := I) α (F x)
             (mfderiv I 𝓘(ℝ, E) (fun y => extChartAt I α (F y)) x v) := by
           rw [hdict]

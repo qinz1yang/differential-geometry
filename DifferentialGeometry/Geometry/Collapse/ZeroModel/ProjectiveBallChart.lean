@@ -68,7 +68,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "S3" => sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 
-local instance finrankFourFactChart : Fact (finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
 
 theorem chartSphere_mem (v : E3) : (√(1 + ‖v‖ ^ 2))⁻¹ • e4Join v 1 ∈ S3 := by
   rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, Real.norm_eq_abs,

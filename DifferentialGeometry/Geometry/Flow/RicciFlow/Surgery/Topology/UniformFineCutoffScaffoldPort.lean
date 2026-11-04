@@ -376,7 +376,7 @@ theorem exists_uniform_horn_cutoff_record_with_volume_debit_of_fineCutNecks_with
   obtain ⟨distanceProjectionfield2, distanceProjectionh3⟩ := distanceProjectionh1
   refine ⟨distanceProjectionfield2.1, ?_⟩
   refine Exists.imp (fun εcoarse distanceProjectionh4 => ?_) distanceProjectionh3
-  refine Geometry.Collapse.and_of_left_of_imp distanceProjectionh4 (fun distanceProjectionh6 => ?_)
+  refine And.imp_right (fun distanceProjectionh6 => ?_) distanceProjectionh4
   intro P₀ g₀ Dtrace Dbig r tol Ctime distanceProjectionx7 distanceProjectionx8 distanceProjectionx9
     distanceProjectionx10 distanceProjectionx11
   have distanceProjectionh12 := @distanceProjectionh6 P₀ g₀ Dtrace Dbig r tol Ctime
@@ -384,29 +384,29 @@ theorem exists_uniform_horn_cutoff_record_with_volume_debit_of_fineCutNecks_with
     distanceProjectionx11
   refine Exists.imp (fun εold projectionTail => ?_) distanceProjectionh12
   refine Exists.imp (fun δold distanceProjectionh13 => ?_) projectionTail
-  refine Geometry.Collapse.and_of_left_of_imp distanceProjectionh13 (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun distanceProjectionh16 => ?_)
+  refine And.imp_right (fun projectionTail => ?_) distanceProjectionh13
+  refine And.imp_right (fun distanceProjectionh16 => ?_) projectionTail
   intro m accuracy distanceProjectionx17 ηrecord distanceProjectionx18
   have distanceProjectionh19 := @distanceProjectionh16 m accuracy distanceProjectionx17 ηrecord
     distanceProjectionx18
   refine Exists.imp (fun δ projectionTail => ?_) distanceProjectionh19
   refine Exists.imp (fun ε₀ projectionTail => ?_) projectionTail
   refine Exists.imp (fun Λq distanceProjectionh20 => ?_) projectionTail
-  refine Geometry.Collapse.and_of_left_of_imp distanceProjectionh20 (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun distanceProjectionh26 => ?_)
+  refine And.imp_right (fun projectionTail => ?_) distanceProjectionh20
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun distanceProjectionh26 => ?_) projectionTail
   intro q0 distanceProjectionx27 Λmax coreFloor distanceProjectionx28 distanceProjectionx29 Qlower
   have distanceProjectionh30 := @distanceProjectionh26 q0 distanceProjectionx27 Λmax coreFloor
     distanceProjectionx28 distanceProjectionx29 Qlower
   refine Exists.imp (fun Q projectionTail => ?_) distanceProjectionh30
   refine Exists.imp (fun v distanceProjectionh31 => ?_) projectionTail
-  refine Geometry.Collapse.and_of_left_of_imp distanceProjectionh31 (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun distanceProjectionh37 => ?_)
+  refine And.imp_right (fun projectionTail => ?_) distanceProjectionh31
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun distanceProjectionh37 => ?_) projectionTail
   intro p₀ distanceProjectionx38 distanceProjectionx39 distanceProjectionx40 H initial
     distanceProjectionx41 ρold distanceProjectionx42 s G L hsing stepParameters
     distanceProjectionx43
@@ -439,39 +439,39 @@ theorem exists_uniform_horn_cutoff_record_with_volume_debit_of_fineCutNecks_with
   refine Exists.imp (fun hδ1 projectionTail => ?_) projectionTail
   refine Exists.imp (fun Nrecord projectionTail => ?_) projectionTail
   refine Exists.imp (fun eOriginal distanceProjectionh55 => ?_) projectionTail
-  refine Geometry.Collapse.and_of_left_of_imp distanceProjectionh55 (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun distanceProjectionh89 => ?_)
+  refine And.imp_right (fun projectionTail => ?_) distanceProjectionh55
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun distanceProjectionh89 => ?_) projectionTail
   exact distanceProjectionh89.1
 
 open OneStepIncoming in
@@ -1061,38 +1061,38 @@ theorem exists_uniform_horn_cutoff_record_with_volume_debit_of_fineCutNecks :
     exists_uniform_horn_cutoff_record_with_volume_debit_of_fineCutNecks_with_radial_coordinates.{u}
   refine Exists.imp (fun fixed projectionTail => ?_) radialProjectionSource
   refine Exists.imp (fun recenterConstant radialProjectionh1 => ?_) projectionTail
-  refine Geometry.Collapse.and_of_left_of_imp radialProjectionh1 (fun radialProjectionh3 => ?_)
+  refine And.imp_right (fun radialProjectionh3 => ?_) radialProjectionh1
   refine Exists.imp (fun εcoarse radialProjectionh4 => ?_) radialProjectionh3
-  refine Geometry.Collapse.and_of_left_of_imp radialProjectionh4 (fun radialProjectionh6 => ?_)
+  refine And.imp_right (fun radialProjectionh6 => ?_) radialProjectionh4
   intro P₀ g₀ Dtrace Dbig r tol Ctime radialProjectionx7 radialProjectionx8 radialProjectionx9
     radialProjectionx10 radialProjectionx11
   have radialProjectionh12 := @radialProjectionh6 P₀ g₀ Dtrace Dbig r tol Ctime radialProjectionx7
     radialProjectionx8 radialProjectionx9 radialProjectionx10 radialProjectionx11
   refine Exists.imp (fun εold projectionTail => ?_) radialProjectionh12
   refine Exists.imp (fun δold radialProjectionh13 => ?_) projectionTail
-  refine Geometry.Collapse.and_of_left_of_imp radialProjectionh13 (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun radialProjectionh16 => ?_)
+  refine And.imp_right (fun projectionTail => ?_) radialProjectionh13
+  refine And.imp_right (fun radialProjectionh16 => ?_) projectionTail
   intro m accuracy radialProjectionx17 ηrecord radialProjectionx18
   have radialProjectionh19 := @radialProjectionh16 m accuracy radialProjectionx17 ηrecord
     radialProjectionx18
   refine Exists.imp (fun δ projectionTail => ?_) radialProjectionh19
   refine Exists.imp (fun ε₀ projectionTail => ?_) projectionTail
   refine Exists.imp (fun Λq radialProjectionh20 => ?_) projectionTail
-  refine Geometry.Collapse.and_of_left_of_imp radialProjectionh20 (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun radialProjectionh26 => ?_)
+  refine And.imp_right (fun projectionTail => ?_) radialProjectionh20
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun radialProjectionh26 => ?_) projectionTail
   intro q0 radialProjectionx27 Λmax coreFloor radialProjectionx28 radialProjectionx29 Qlower
   have radialProjectionh30 := @radialProjectionh26 q0 radialProjectionx27 Λmax coreFloor
     radialProjectionx28 radialProjectionx29 Qlower
   refine Exists.imp (fun Q projectionTail => ?_) radialProjectionh30
   refine Exists.imp (fun v radialProjectionh31 => ?_) projectionTail
-  refine Geometry.Collapse.and_of_left_of_imp radialProjectionh31 (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun radialProjectionh37 => ?_)
+  refine And.imp_right (fun projectionTail => ?_) radialProjectionh31
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun radialProjectionh37 => ?_) projectionTail
   intro p₀ radialProjectionx38 radialProjectionx39 radialProjectionx40 H initial radialProjectionx41
     ρold radialProjectionx42 s G L hsing stepParameters radialProjectionx43
   have radialProjectionh44 := @radialProjectionh37 p₀ radialProjectionx38 radialProjectionx39
@@ -1124,44 +1124,44 @@ theorem exists_uniform_horn_cutoff_record_with_volume_debit_of_fineCutNecks :
   refine Exists.imp (fun hδ1 projectionTail => ?_) projectionTail
   refine Exists.imp (fun Nrecord projectionTail => ?_) projectionTail
   refine Exists.imp (fun eOriginal radialProjectionh55 => ?_) projectionTail
-  refine Geometry.Collapse.and_of_left_of_imp radialProjectionh55 (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun radialProjectionh87 => ?_)
+  refine And.imp_right (fun projectionTail => ?_) radialProjectionh55
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun radialProjectionh87 => ?_) projectionTail
   refine ⟨?_, radialProjectionh87.2⟩
   have radialProjectionh88 := radialProjectionh87.1
   refine Exists.imp (fun Record radialProjectionh89 => ?_) radialProjectionh88
-  refine Geometry.Collapse.and_of_left_of_imp radialProjectionh89 (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun radialProjectionh94 => ?_)
+  refine And.imp_right (fun projectionTail => ?_) radialProjectionh89
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun radialProjectionh94 => ?_) projectionTail
   exact radialProjectionh94.1
 
 open OneStepIncoming in
@@ -1311,48 +1311,48 @@ theorem exists_uniform_horn_cutoff_record_of_fineCutNecks_of_le :
     exists_uniform_horn_cutoff_record_of_fineCutNecks_of_le_with_radial_coordinates.{u}
   refine Exists.imp (fun fixed projectionTail => ?_) radialProjectionSource
   refine Exists.imp (fun recenterConstant radialProjectionh1 => ?_) projectionTail
-  refine Geometry.Collapse.and_of_left_of_imp radialProjectionh1 (fun radialProjectionh3 => ?_)
+  refine And.imp_right (fun radialProjectionh3 => ?_) radialProjectionh1
   intro P₀ g₀ η radialProjectionx4
   have radialProjectionh5 := @radialProjectionh3 P₀ g₀ η radialProjectionx4
   refine Exists.imp (fun εP projectionTail => ?_) radialProjectionh5
   refine Exists.imp (fun εbar radialProjectionh6 => ?_) projectionTail
-  refine Geometry.Collapse.and_of_left_of_imp radialProjectionh6 (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun radialProjectionh11 => ?_)
+  refine And.imp_right (fun projectionTail => ?_) radialProjectionh6
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun radialProjectionh11 => ?_) projectionTail
   intro Dtrace Dbig r tol Ctime radialProjectionx12 radialProjectionx13 radialProjectionx14
     radialProjectionx15 radialProjectionx16
   have radialProjectionh17 := @radialProjectionh11 Dtrace Dbig r tol Ctime radialProjectionx12
     radialProjectionx13 radialProjectionx14 radialProjectionx15 radialProjectionx16
   refine Exists.imp (fun εold projectionTail => ?_) radialProjectionh17
   refine Exists.imp (fun δold radialProjectionh18 => ?_) projectionTail
-  refine Geometry.Collapse.and_of_left_of_imp radialProjectionh18 (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun radialProjectionh21 => ?_)
+  refine And.imp_right (fun projectionTail => ?_) radialProjectionh18
+  refine And.imp_right (fun radialProjectionh21 => ?_) projectionTail
   intro m accuracy radialProjectionx22 ηrecord radialProjectionx23
   have radialProjectionh24 := @radialProjectionh21 m accuracy radialProjectionx22 ηrecord
     radialProjectionx23
   refine Exists.imp (fun δ projectionTail => ?_) radialProjectionh24
   refine Exists.imp (fun εcut radialProjectionh25 => ?_) projectionTail
-  refine Geometry.Collapse.and_of_left_of_imp radialProjectionh25 (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun radialProjectionh31 => ?_)
+  refine And.imp_right (fun projectionTail => ?_) radialProjectionh25
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun radialProjectionh31 => ?_) projectionTail
   intro C1 C2 radialProjectionx32
   have radialProjectionh33 := @radialProjectionh31 C1 C2 radialProjectionx32
   refine Exists.imp (fun C projectionTail => ?_) radialProjectionh33
   refine Exists.imp (fun Λ radialProjectionh34 => ?_) projectionTail
-  refine Geometry.Collapse.and_of_left_of_imp radialProjectionh34 (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun radialProjectionh37 => ?_)
+  refine And.imp_right (fun projectionTail => ?_) radialProjectionh34
+  refine And.imp_right (fun radialProjectionh37 => ?_) projectionTail
   intro qcan originalCoreFloor protectedFloor Kfine radialProjectionx38 radialProjectionx39
     radialProjectionx40 radialProjectionx41
   have radialProjectionh42 := @radialProjectionh37 qcan originalCoreFloor protectedFloor Kfine
     radialProjectionx38 radialProjectionx39 radialProjectionx40 radialProjectionx41
   refine Exists.imp (fun Q projectionTail => ?_) radialProjectionh42
   refine Exists.imp (fun v radialProjectionh43 => ?_) projectionTail
-  refine Geometry.Collapse.and_of_left_of_imp radialProjectionh43 (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun radialProjectionh47 => ?_)
+  refine And.imp_right (fun projectionTail => ?_) radialProjectionh43
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun radialProjectionh47 => ?_) projectionTail
   intro p₀ radialProjectionx48 radialProjectionx49 radialProjectionx50 H initial radialProjectionx51
     ρold radialProjectionx52 s G L hsing stepParameters radialProjectionx53
   have radialProjectionh54 := @radialProjectionh47 p₀ radialProjectionx48 radialProjectionx49
@@ -1365,18 +1365,18 @@ theorem exists_uniform_horn_cutoff_record_of_fineCutNecks_of_le :
     radialProjectionx57 radialProjectionx58 radialProjectionx59 radialProjectionx60
   refine Exists.imp (fun ρ projectionTail => ?_) radialProjectionh61
   refine Exists.imp (fun hρ radialProjectionh62 => ?_) projectionTail
-  refine Geometry.Collapse.and_of_left_of_imp radialProjectionh62 (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun radialProjectionh68 => ?_)
+  refine And.imp_right (fun projectionTail => ?_) radialProjectionh62
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun radialProjectionh68 => ?_) projectionTail
   try dsimp only at radialProjectionh68 ⊢
   refine Exists.imp (fun P radialProjectionh69 => ?_) radialProjectionh68
-  refine Geometry.Collapse.and_of_left_of_imp radialProjectionh69 (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun radialProjectionh75 => ?_)
+  refine And.imp_right (fun projectionTail => ?_) radialProjectionh69
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun radialProjectionh75 => ?_) projectionTail
   refine Exists.imp (fun Qout projectionTail => ?_) radialProjectionh75
   refine Exists.imp (fun E projectionTail => ?_) projectionTail
   refine Exists.imp (fun hOld projectionTail => ?_) projectionTail
@@ -1396,45 +1396,45 @@ theorem exists_uniform_horn_cutoff_record_of_fineCutNecks_of_le :
   refine Exists.imp (fun hδ1 projectionTail => ?_) projectionTail
   refine Exists.imp (fun Nrecord projectionTail => ?_) projectionTail
   refine Exists.imp (fun eOriginal radialProjectionh76 => ?_) projectionTail
-  refine Geometry.Collapse.and_of_left_of_imp radialProjectionh76 (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun radialProjectionh108 => ?_)
+  refine And.imp_right (fun projectionTail => ?_) radialProjectionh76
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun radialProjectionh108 => ?_) projectionTail
   refine ⟨?_, radialProjectionh108.2⟩
   have radialProjectionh109 := radialProjectionh108.1
   refine Exists.imp (fun Record radialProjectionh110 => ?_) radialProjectionh109
-  refine Geometry.Collapse.and_of_left_of_imp radialProjectionh110 (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun projectionTail => ?_)
-  refine Geometry.Collapse.and_of_left_of_imp projectionTail (fun radialProjectionh116 => ?_)
+  refine And.imp_right (fun projectionTail => ?_) radialProjectionh110
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun projectionTail => ?_) projectionTail
+  refine And.imp_right (fun radialProjectionh116 => ?_) projectionTail
   exact radialProjectionh116.2.2
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

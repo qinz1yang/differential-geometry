@@ -35,14 +35,6 @@ theorem iterate_zero {M : ModuleCat R} (f : M ⟶ M) (k : ℕ) :
   | zero => rfl
   | succ k ih => rw [Function.iterate_succ_apply, map_zero, ih]
 
-theorem iterate_add {M : ModuleCat R} (f : M ⟶ M) (k : ℕ) (x y : M) :
-    (f^[k]) (x + y) = (f^[k]) x + (f^[k]) y := by
-  induction k generalizing x y with
-  | zero => rfl
-  | succ k ih =>
-      rw [Function.iterate_succ_apply, map_add, ih,
-        Function.iterate_succ_apply, Function.iterate_succ_apply]
-
 theorem iterate_smul {M : ModuleCat R} (f : M ⟶ M) (k : ℕ) (r : R) (x : M) :
     (f^[k]) (r • x) = r • (f^[k]) x := by
   induction k generalizing x with

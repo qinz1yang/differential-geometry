@@ -45,15 +45,10 @@ def ProductCert.toNative {A : ConnectedClosedOrientedManifold.{u} 3}
     (C : P.ProductCert (P.pieceEquiv z) k) : RelativeCapNativeProduct P.toCutSystem z k :=
   ⟨C.base, C.map, C.port, C.collar⟩
 
-theorem pieceEquiv_portEquiv_symm_fst {A : ConnectedClosedOrientedManifold.{u} 3}
-    (P : MixedClosedSystem.{u} A.Carrier kind) (x : Σ i, Fin (P.torusCount i)) :
-    P.pieceEquiv (P.portEquiv.symm x).1 = x.1 :=
-  congrArg Sigma.fst (P.portEquiv.apply_symm_apply x)
-
 theorem pieceEquiv_side_fst {A : ConnectedClosedOrientedManifold.{u} 3}
     (P : MixedClosedSystem.{u} A.Carrier kind) (d : Fin P.toCutSystem.seamCount) (β : Bool) :
     P.pieceEquiv (P.toCutSystem.side d β).1 = (P.side (P.seamEquiv d) β).1 :=
-  P.pieceEquiv_portEquiv_symm_fst _
+  congrArg Sigma.fst (P.portEquiv.apply_symm_apply (P.side (P.seamEquiv d) β))
 
 end MixedClosedSystem
 

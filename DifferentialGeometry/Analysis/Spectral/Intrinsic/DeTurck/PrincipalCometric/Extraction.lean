@@ -408,7 +408,7 @@ lemma deTurckPrincipalCometricCoeff_eq_operatorFieldComposition_doubleTrace_slot
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  refine tensorRSSpace_ext 4 2 x (fun w => ?_)
+  refine ContinuousLinearMap.ext (fun w => ?_)
   apply Tensor0SSpace.toModel_injective
   refine ContinuousMultilinearMap.ext (fun m => ?_)
   beta_reduce
@@ -810,7 +810,7 @@ theorem ricciDeTurckPrincipalCoefficient_sub_add_self_eq_reindex_sum
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  refine tensorRSSpace_ext 4 2 x (fun w => ?_)
+  refine ContinuousLinearMap.ext (fun w => ?_)
   apply Tensor0SSpace.toModel_injective
   refine ContinuousMultilinearMap.ext (fun m => ?_)
   beta_reduce

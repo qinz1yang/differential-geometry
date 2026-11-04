@@ -299,7 +299,7 @@ private theorem ricciUpperBoundReactAt_of_solution
             (S.ricci t x -
               (1 / 2 * metricTracePair0SAt (I := I) (S.base.metric t) (S.ricci t x)) •
                 metricTensorField (I := I) (S.base.metric t) x)) (vec2 (I := I) v v) from
-      (Tensor0SSpace.neg_apply 2 x (shiftNAt (I := I) (M := M) (1 / 2) 0 (S.base.metric t) x
+      (neg_apply (shiftNAt (I := I) (M := M) (1 / 2) 0 (S.base.metric t) x
             (S.ricci t x -
               (1 / 2 * metricTracePair0SAt (I := I) (S.base.metric t) (S.ricci t x)) •
                 metricTensorField (I := I) (S.base.metric t) x)) (vec2 (I := I) v v)).symm]
@@ -876,7 +876,7 @@ private theorem ricciUpperBoundReact_barrier_eq
             (vec2 (I := I) X Y) =
           (ricciUpperBoundSec S) t x (vec2 (I := I) X Y) +
             (c • metricTensorField (I := I) (S.base.metric t) x) (vec2 (I := I) X Y) :=
-      Tensor0SSpace.add_apply 2 x ((ricciUpperBoundSec S) t x)
+      add_apply ((ricciUpperBoundSec S) t x)
         (c • metricTensorField (I := I) (S.base.metric t) x) (vec2 (I := I) X Y)
     rw [hadd]
     rw [show (c • metricTensorField (I := I) (S.base.metric t) x) (vec2 (I := I) X Y) =

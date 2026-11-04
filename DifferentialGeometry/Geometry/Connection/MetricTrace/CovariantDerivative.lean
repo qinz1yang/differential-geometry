@@ -671,7 +671,7 @@ theorem metricTraceFirstTwoField_add {s : ℕ}
   have hAB : (A + B) x = A x + B x := rfl
   rw [hAB]
   unfold metricTrace0S2InBasis
-  simp only [Tensor0SSpace.add_apply, mul_add, Finset.sum_add_distrib]
+  simp only [add_apply, mul_add, Finset.sum_add_distrib]
 
 theorem metricTraceFirstTwoField_smul {s : ℕ}
     [IsManifold I 1 M]

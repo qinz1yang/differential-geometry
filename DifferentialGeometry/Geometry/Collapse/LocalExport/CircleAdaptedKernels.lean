@@ -73,7 +73,7 @@ private theorem rescaled_rankTwo_tests_original
       letI := m.rescale c⁻¹ (inv_pos.mpr hc)
       letI := radialScaledBundle g c⁻¹ (inv_pos.mpr hc)
       letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-        radialScaledContinuous g c⁻¹ (inv_pos.mpr hc)
+        Bundle.instIsContinuousRiemannianBundle ((scaleMetric (c⁻¹ ^ 2) (pow_pos (inv_pos.mpr hc) 2) g).toContinuousRiemannianMetric)
       letI : IsRiemannianManifold I M := radialScaledManifold (m := m) g hmetric c⁻¹ (inv_pos.mpr hc)
       letI : CompleteSpace M := (m.rescale_completeSpace_iff c⁻¹ (inv_pos.mpr hc)).mpr hM
       let gc : SmoothRiemannianMetric I M := scaleMetric (c⁻¹ ^ 2) (by positivity) g
@@ -132,7 +132,7 @@ theorem rescaled_rankTwo_tests (g : SmoothRiemannianMetric I M)
       letI := m.rescale (201 : ℝ)⁻¹ (by norm_num)
       letI := radialScaledBundle g (201 : ℝ)⁻¹ (by norm_num)
       letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-        radialScaledContinuous g (201 : ℝ)⁻¹ (by norm_num)
+        Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((201 : ℝ)⁻¹ ^ 2) (pow_pos (by norm_num) 2) g).toContinuousRiemannianMetric)
       letI : IsRiemannianManifold I M := radialScaledManifold (m := m) g hmetric (201 : ℝ)⁻¹
         (by norm_num)
       letI : CompleteSpace M := (m.rescale_completeSpace_iff (201 : ℝ)⁻¹ (by norm_num)).mpr hM
@@ -280,7 +280,7 @@ theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}
   let : CompleteSpace M := (m.rescale_completeSpace_iff (201 : ℝ)⁻¹ (by norm_num)).mpr
     instComplete
   let := radialScaledBundle g (201 : ℝ)⁻¹ (by norm_num)
-  let := radialScaledContinuous g (201 : ℝ)⁻¹ (by norm_num)
+  let  : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((201 : ℝ)⁻¹ ^ 2) (pow_pos (by norm_num) 2) g).toContinuousRiemannianMetric)
   let := radialScaledManifold (m := m) g hmetric (201 : ℝ)⁻¹ (by norm_num)
   let gc := scaleMetric ((201 : ℝ)⁻¹ ^ 2) (by positivity) g
   have hn : IsMetricNorm gc := isMetricNorm_of_riemannianBundle gc

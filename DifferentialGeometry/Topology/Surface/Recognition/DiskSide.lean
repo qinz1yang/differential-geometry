@@ -73,6 +73,14 @@ theorem union_eq_range_or_range {n : ℕ} {X : Type*} [TopologicalSpace X] [T2Sp
     {P : Set X} (hP : IsOpen P) (hPc : IsConnected P) (hPC : Disjoint P C)
     (hK : IsClosed (P ∪ C)) :
     P ∪ C = range b₀ ∨ P ∪ C = range b₁ := by
+  have hcell : IsCompact {x : EuclideanSpace ℝ (Fin n) | ‖x‖ ≤ 1} := by
+    have hset : {x : EuclideanSpace ℝ (Fin n) | ‖x‖ ≤ 1} = Metric.closedBall 0 1 := by
+      ext x
+      simp
+    rw [hset]
+    exact isCompact_closedBall 0 1
+  have hcomp : IsCompact (univ : Set (ClosedCell n)) :=
+    isCompact_iff_isCompact_univ.mp hcell
   have hCsub₀ : C ⊆ range b₀ := hC₀ ▸ range_comp_subset_range _ _
   have hCsub₁ : C ⊆ range b₁ := hC₁ ▸ range_comp_subset_range _ _
   have hA₀ : range b₀ \ C = (range b₁)ᶜ := by
@@ -91,8 +99,12 @@ theorem union_eq_range_or_range {n : ℕ} {X : Type*} [TopologicalSpace X] [T2Sp
     · intro hy0
       have hy : y ∈ range b₀ ∪ range b₁ := hcover ▸ mem_univ y
       exact ⟨hy.resolve_left hy0, fun hyC => hy0 (hCsub₀ hyC)⟩
-  have hopen₀ : IsOpen (range b₁)ᶜ := (isCompact_range hb₁).isClosed.isOpen_compl
-  have hopen₁ : IsOpen (range b₀)ᶜ := (isCompact_range hb₀).isClosed.isOpen_compl
+  have hK₀ : IsCompact (range b₀) := by
+    simpa only [image_univ] using hcomp.image_of_continuousOn hb₀.continuousOn
+  have hK₁ : IsCompact (range b₁) := by
+    simpa only [image_univ] using hcomp.image_of_continuousOn hb₁.continuousOn
+  have hopen₀ : IsOpen (range b₁)ᶜ := hK₁.isClosed.isOpen_compl
+  have hopen₁ : IsOpen (range b₀)ᶜ := hK₀.isClosed.isOpen_compl
   have key : ∀ (R : Set X) (b : ClosedCell n → X), Continuous b → Injective b →
       range (b ∘ cellBoundaryInclusion n) = C → C ⊆ R → R = range b → P ⊆ R \ C → P ∪ C = R := by
     intro R b hb hb' hbC hCR hR hPR

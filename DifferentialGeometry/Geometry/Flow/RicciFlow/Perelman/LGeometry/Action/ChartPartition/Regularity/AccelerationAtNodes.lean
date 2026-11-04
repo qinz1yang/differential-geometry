@@ -194,7 +194,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes
     rw [(extChartAt I x).left_inv (by
       simpa only [extChartAt_source] using hrsrc)]
     exact congrArg (fun A : TangentSpace I (gamma r) ↦ (A : E))
-      (trivFromE_trivToE (I := I) x hrbase (X r))
+      ((trivializationAt E (TangentSpace (I)) (x)).symmL_continuousLinearMapAt (R := ℝ) hrbase (X r))
   have hcov :=
     DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
       (I := I) (S.base.metric (T - c ^ 2))
@@ -413,7 +413,7 @@ theorem lRegularizedAction_minimizer_acceleration_eq_at_partition_nodes_of_spati
     rw [(extChartAt I x).left_inv (by
       simpa only [extChartAt_source] using hrsrc)]
     exact congrArg (fun A : TangentSpace I (gamma r) ↦ (A : E))
-      (trivFromE_trivToE (I := I) x hrbase (X r))
+      ((trivializationAt E (TangentSpace (I)) (x)).symmL_continuousLinearMapAt (R := ℝ) hrbase (X r))
   have hcov :=
     DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
       (I := I) (S.base.metric (T - c ^ 2))

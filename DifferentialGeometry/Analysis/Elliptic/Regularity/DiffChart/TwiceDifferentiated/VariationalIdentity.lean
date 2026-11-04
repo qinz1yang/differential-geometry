@@ -690,7 +690,7 @@ theorem twice_differentiated_variational_identity_holds
   have hψl₂_smooth : ContDiff ℝ (⊤ : ℕ∞) ψl₂ :=
     Parabolic.TensorSpectral.contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth l₂
   have hψl₂_cs : HasCompactSupport ψl₂ :=
-    Parabolic.TensorSpectral.hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs l₂
+    hψ_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single l₂ 1)
   have hψl₂_support : tsupport ψl₂ ⊆ Ω :=
     (Parabolic.TensorSpectral.tsupport_fderiv_apply_single_subset ψ l₂).trans hψ_support
   have h_once := differentiated_variational_identity_holds
@@ -708,7 +708,7 @@ theorem twice_differentiated_variational_identity_holds
   have hψj_smooth : ∀ j, ContDiff ℝ (⊤ : ℕ∞) (ψj j) := fun j =>
     Parabolic.TensorSpectral.contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth j
   have hψj_cs : ∀ j, HasCompactSupport (ψj j) := fun j =>
-    Parabolic.TensorSpectral.hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs j
+    hψ_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single j 1)
   have hψj_support : ∀ j, tsupport (ψj j) ⊆ Ω := fun j =>
     (Parabolic.TensorSpectral.tsupport_fderiv_apply_single_subset ψ j).trans hψ_support
   have h_aij_contDiffOn : ∀ i j : Fin (Module.finrank ℝ E),

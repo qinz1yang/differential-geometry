@@ -65,7 +65,7 @@ theorem capRayPoint_edist (θ : AddCircle (1 : ℝ)) (r s : ℝ) (hr : 0 ≤ r) 
 theorem capRayPoint_angular_smooth (r : ℝ) :
     ContMDiff 𝓘(ℝ, ℝ) (𝓡 2) ∞ (fun θ : AddCircle (1 : ℝ) => capRayPoint θ r) :=
   ((r / capExampleEpsilon) • ContinuousLinearMap.id ℝ E2).contDiff.contMDiff.comp
-    (contMDiff_coe_sphere.comp capAngle_smooth)
+    (contMDiff_coe_sphere.comp capAngle.contMDiff)
 
 theorem capRayPoint_polar (r : ℝ) :
     (fun θ : AddCircle (1 : ℝ) => capRayPoint θ r) =

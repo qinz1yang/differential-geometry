@@ -114,14 +114,6 @@ theorem compLpL_proj_piLpEquiv_symm (u : PiLp 2 (fun i => Lp (X i) 2 μ)) (i : �
     (PiLp.proj (𝕜 := 𝕜) 2 X i).compLpL 2 μ ((piLpEquiv (𝕜 := 𝕜) μ).symm u) = u i := by
   rw [← piLpEquiv_apply_eq, LinearIsometryEquiv.apply_symm_apply]
 
-theorem compLpL_proj_comp_piLpEquiv_symm (i : ι) :
-    ((PiLp.proj (𝕜 := 𝕜) 2 X i).compLpL 2 μ).comp
-        (piLpEquiv (𝕜 := 𝕜) (X := X) μ).symm.toContinuousLinearEquiv.toContinuousLinearMap =
-      PiLp.proj (𝕜 := 𝕜) 2 (fun i => Lp (X i) 2 μ) i := by
-  apply ContinuousLinearMap.ext
-  intro u
-  exact compLpL_proj_piLpEquiv_symm (𝕜 := 𝕜) μ u i
-
 variable {Y : ι → Type*} [∀ i, NormedAddCommGroup (Y i)] [∀ i, NormedSpace 𝕜 (Y i)]
 
 theorem piLpEquiv_compLpL (L : ∀ i, X i →L[𝕜] Y i) (u : Lp (PiLp 2 X) 2 μ) :

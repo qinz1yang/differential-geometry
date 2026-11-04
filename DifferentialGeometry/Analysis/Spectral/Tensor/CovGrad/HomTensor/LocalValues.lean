@@ -47,7 +47,7 @@ private noncomputable def toSmoothCcTensor
       ext x
       constructor
       · intro hx h0
-        exact hx (TensorRSSpace.toModel_injective h0)
+        exact hx ((tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective h0)
       · intro hx h0
         exact hx (by rw [h0, TensorRSSpace.toModel_zero])
     have hm : IsCompact (closure {x : M | TensorRSSpace.toModel (s.1 x) ≠ 0}) := by
@@ -67,7 +67,7 @@ private theorem mem_compactlySupportedSections_of_smoothCcTensor
     ext x
     constructor
     · intro hx h0
-      exact hx (TensorRSSpace.toModel_injective h0)
+      exact hx ((tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective h0)
     · intro hx h0
       exact hx (by rw [h0, TensorRSSpace.toModel_zero])
   have hm : IsCompact (closure {x : M | TensorRSSpace.toModel (W.toSection x) ≠ 0}) := by

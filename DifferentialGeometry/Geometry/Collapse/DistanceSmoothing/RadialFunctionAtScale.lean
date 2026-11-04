@@ -86,7 +86,7 @@ theorem exists_radialFunction_of_kleinerLottApprox_at_scale (g : SmoothRiemannia
     simpa only [neg_mul] using hsec y hyR
   let := m.rescale R⁻¹ hRinv
   let := radialScaledBundle g R⁻¹ hRinv
-  let := radialScaledContinuous g R⁻¹ hRinv
+  let  : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos hRinv 2) g).toContinuousRiemannianMetric)
   let := radialScaledManifold (m := m) g hmetric R⁻¹ hRinv
   let gR := scaleMetric (R⁻¹ ^ 2) (pow_pos hRinv 2) g
   have hEnorm : IsMetricNorm gR := isMetricNorm_of_riemannianBundle gR

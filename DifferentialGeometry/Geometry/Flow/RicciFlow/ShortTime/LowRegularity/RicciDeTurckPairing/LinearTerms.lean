@@ -2197,7 +2197,7 @@ lemma slotExtendIter_two_zero_four_apply (g : SmoothRiemannianMetric I M)
     rw [slotExtendFib_apply_eval (I := I) (M := M) 0 4 x _ D₁
       (m 1) (fun j : Fin 4 => m (Fin.natAdd 2 j))]
     rw [tensor0SCurry_zero_apply (I := I) (M := M) x D₁ (m 1)]
-    rw [map_smul_unitTensor (I := I) (M := M) x 4 _ _]
+    rw [ContinuousLinearMap.map_smul]
     rw [← hkappa, Tensor0SSpace.toModel_smul,
       smul_apply, smul_eq_mul]
     have hD₁val : Tensor0SSpace.toModel D₁ (fun _ : Fin 1 => m 1) =
@@ -2267,7 +2267,7 @@ private lemma slotExtendIter_two_zero_two_apply (g : SmoothRiemannianMetric I M)
     rw [slotExtendFib_apply_eval (I := I) (M := M) 0 2 x _ D₁
       (m 1) (fun j : Fin 2 => m (Fin.natAdd 2 j))]
     rw [tensor0SCurry_zero_apply (I := I) (M := M) x D₁ (m 1)]
-    rw [map_smul_unitTensor (I := I) (M := M) x 2 _ _]
+    rw [ContinuousLinearMap.map_smul]
     rw [← hkappa, Tensor0SSpace.toModel_smul,
       smul_apply, smul_eq_mul]
     have hD₁val : Tensor0SSpace.toModel D₁ (fun _ : Fin 1 => m 1) =

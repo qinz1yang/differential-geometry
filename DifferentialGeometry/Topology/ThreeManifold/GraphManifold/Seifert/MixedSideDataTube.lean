@@ -301,8 +301,11 @@ theorem isLocalDiffeomorphAt_shellMap (t : Bool) {x : E3} (hx : x ∈ shellSet) 
   have a3 := isLocalDiffeomorphAt_invFunOn (σ.isOpen_liftDom h t)
     (σ.liftMap_injOn_liftDom h SD hlin t) h1 (σ.isLocalDiffeomorphAt_liftMap_of_mem h SD hlin h1)
   rw [h2] at a3
-  have a4 := isLocalDiffeomorphAt_torusPD (q := σ.liftInv h SD hlin t
-    ((σ.splitCharts SD hlin).tubeMap (shellDir t x))) (by linarith [h1.1])
+  have a4 := torusPD.isLocalDiffeomorphAt _ _ ∞ (x := σ.liftInv h SD hlin t
+    ((σ.splitCharts SD hlin).tubeMap (shellDir t x))) (by
+      change ‖(σ.liftInv h SD hlin t
+        ((σ.splitCharts SD hlin).tubeMap (shellDir t x))).1‖ < 4
+      linarith [h1.1])
   exact ((a1.comp (𝓡 3) Q.Carrier a2).comp (𝓘(ℝ, ℂ).prod (𝓡 1)) (ℂ × Circle) a3).comp
     (𝓡 3) E3 a4
 

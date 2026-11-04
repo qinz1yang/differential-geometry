@@ -304,7 +304,7 @@ private theorem chartRep_map_ev
     fderiv ℝ (writtenInExtChartAt I J (gamma t) (Phi : M → N))
       (chartCurve (I := I) (gamma t) gamma s) w
   have hV : V s = trivFromE (I := I) (gamma t) (gamma s) w := by
-    exact (trivFromE_trivToE (I := I) (gamma t) hbase (V s)).symm
+    exact ((trivializationAt E (TangentSpace (I)) ((gamma t))).symmL_continuousLinearMapAt (R := ℝ) hbase (V s)).symm
   rw [hV]
   simpa [writtenInExtChartAt, chartCurve, Function.comp_def] using
     (triv_mfderiv_nat (I := I) (J := J) Phi (gamma t) (gamma s)
@@ -465,12 +465,12 @@ private theorem covAlong_map_zero
   have hbBase : b ∈ (trivializationAt F (TangentSpace J) b).baseSet := by
     rw [TangentBundle.trivializationAt_baseSet]
     exact hbSource
-  rw [← trivFromE_trivToE (I := J) b hbBase
+  rw [← (trivializationAt F (TangentSpace (J)) (b)).symmL_continuousLinearMapAt (R := ℝ) hbBase
       (mfderiv I J (Phi : M → N) a
         (covDerivAlong (I := I)
           (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
           gamma V t)),
-    ← trivFromE_trivToE (I := J) b hbBase
+    ← (trivializationAt F (TangentSpace (J)) (b)).symmL_continuousLinearMapAt (R := ℝ) hbBase
       (covDerivAlong (I := J) g delta W t), hleftCoord, hrightCoord]
 
 omit [NeZero (Module.finrank ℝ E)] [NeZero (Module.finrank ℝ F)] in

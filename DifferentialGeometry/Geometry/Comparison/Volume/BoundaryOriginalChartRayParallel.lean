@@ -35,12 +35,12 @@ theorem originalCorner_extension_parallel_pullback
       (fun s => (⟨δ s, W s⟩ : TangentBundle (𝓘(ℝ, E)) E)) t)
     (hparallel : covDerivAlong G δ W t = 0)
     (x : DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      Analysis.inftyW_ne_zero (M := M))
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M))
     (hxchart : (x : M) ∈ (DifferentialGeometry.Manifold.interiorChart I ∞ p).source)
     (hxcoord : extChartAt I p (x : M) = δ t)
     (hxO : extChartAt I p (x : M) ∈ O) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      Analysis.inftyW_ne_zero (M := M)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -57,7 +57,7 @@ theorem originalCorner_extension_parallel_pullback
       covDerivAlong k (fun s => Φ.symm (δ s))
         (fun s => mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Φ.symm : E → U) (δ s) (W s)) t = 0 := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    Analysis.inftyW_ne_zero (M := M)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g

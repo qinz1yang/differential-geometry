@@ -171,7 +171,7 @@ theorem hasDerivWithinAt_chartPhaseVF_at_zero_section_within
       tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, ℝ)) t r •
         chartPhaseVF (I := I) g α (extChartAt I.tangent q₀ (f t))
     rw [map_smul, hq₀_def, hval]
-  exact HasMFDerivWithinAt.hasFDerivWithinAt_model hcompClean
+  exact _root_.HasMFDerivWithinAt.hasFDerivWithinAt hcompClean
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
 theorem hasMFDerivWithinAt_of_chartPhase_at_zero_section

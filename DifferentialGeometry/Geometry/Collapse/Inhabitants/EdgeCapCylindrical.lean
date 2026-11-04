@@ -84,8 +84,6 @@ theorem capAngle_coe (t : ℝ) :
     (AddCircle.diffeomorphCircle (t : AddCircle (1 : ℝ))).val = _
   rw [AddCircle.diffeomorphCircle_apply_coe]
 
-theorem capAngle_smooth : ContMDiff 𝓘(ℝ, ℝ) (𝓡 1) ∞ capAngle := capAngle.contMDiff
-
 theorem capAngle_surjective (q : Metric.sphere (0 : E2) 1) :
     ∃ a : AddCircle (1 : ℝ), capAngle a = q :=
   capAngle.surjective q

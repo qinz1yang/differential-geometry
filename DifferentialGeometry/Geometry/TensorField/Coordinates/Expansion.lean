@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.BigOperators.Pi
 public import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
@@ -49,21 +50,6 @@ section Tensor0S
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 variable {s : Nat} {x : M}
 
-omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
-theorem tensor0S_sum_apply {ι : Type*} [Fintype ι]
-    (T : ι -> Tensor0SSpace s I x) (v : Fin s -> TangentSpace I x) :
-    ((∑ i : ι, T i) v) = ∑ i : ι, (T i) v := by
-  classical
-  let S : Finset ι := Finset.univ
-  change ((∑ i ∈ S, T i) v) = ∑ i ∈ S, (T i) v
-  induction S using Finset.induction_on with
-  | empty =>
-      exact Tensor0SSpace.zero_apply s x v
-  | insert a S ha ih =>
-      rw [Finset.sum_insert ha, Finset.sum_insert ha]
-      change T a v + (∑ i ∈ S, T i) v = T a v + ∑ i ∈ S, T i v
-      rw [ih]
-
 omit [DecidableEq Idx] in
 theorem basisTensor0S_apply
     (basis : Module.Basis Idx 𝕜 (TangentSpace I x))
@@ -86,7 +72,7 @@ theorem tensor0S_apply_eq_sum
           ∏ a : Fin s, basis.coord (slots a) (v a) := by
   classical
   conv_lhs => rw [← (tensor0SBasis (I := I) basis s).sum_repr A]
-  rw [tensor0S_sum_apply]
+  rw [sum_apply Finset.univ]
   refine Finset.sum_congr rfl ?_
   intro slots _hslots
   rw [tensor0SBasis_repr]

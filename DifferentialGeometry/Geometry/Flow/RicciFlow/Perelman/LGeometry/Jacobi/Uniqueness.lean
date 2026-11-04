@@ -447,7 +447,7 @@ theorem lRegularizedJacobi_unique
         rw [TangentBundle.trivializationAt_baseSet]
         exact hsrc r r.2
       rw [show a r = trivToE (I := I) x0 (alpha r) (A r) by
-        rfl, trivFromE_trivToE (I := I) x0 hbase]
+        rfl, (trivializationAt E (TangentSpace (I)) (x0)).symmL_continuousLinearMapAt (R := ℝ) hbase]
       rfl
     have hz (r : Real) (hr : r ∈ Ioo c d) :
         HasDerivAt z (C r (z r)) r := by
@@ -486,13 +486,13 @@ theorem lRegularizedJacobi_unique
       exact hsrc r hr
     have hcoord := heq hr
     have hYr : Y r = Y' r := by
-      rw [← trivFromE_trivToE (I := I) x0 hbase (Y r),
-        ← trivFromE_trivToE (I := I) x0 hbase (Y' r)]
+      rw [← (trivializationAt E (TangentSpace (I)) (x0)).symmL_continuousLinearMapAt (R := ℝ) hbase (Y r),
+        ← (trivializationAt E (TangentSpace (I)) (x0)).symmL_continuousLinearMapAt (R := ℝ) hbase (Y' r)]
       exact congrArg (trivFromE (I := I) x0 (alpha r))
         (by with_unfolding_all exact congrArg Prod.fst hcoord)
     have hPr : P r = P' r := by
-      rw [← trivFromE_trivToE (I := I) x0 hbase (P r),
-        ← trivFromE_trivToE (I := I) x0 hbase (P' r)]
+      rw [← (trivializationAt E (TangentSpace (I)) (x0)).symmL_continuousLinearMapAt (R := ℝ) hbase (P r),
+        ← (trivializationAt E (TangentSpace (I)) (x0)).symmL_continuousLinearMapAt (R := ℝ) hbase (P' r)]
       exact congrArg (trivFromE (I := I) x0 (alpha r))
         (by with_unfolding_all exact congrArg Prod.snd hcoord)
     apply Prod.ext

@@ -206,13 +206,4 @@ theorem closedSolidTorusRadialCollar_symm_height (x : ClosedCell 2 × Circle)
   rw [hn, inv_inv]
   ring
 
-theorem closedSolidTorusRadialCollar_symm_axial (x : ClosedCell 2 × Circle)
-    (hx : 1 / 2 < ‖x.1.val‖) :
-    (closedSolidTorusRadialCollar.symm x).1.2 = x.2 := by
-  have hxt : x ∈ closedSolidTorusRadialCollar.target := by
-    rw [closedSolidTorusRadialCollar_target]
-    exact hx
-  have he := congrArg Prod.snd (closedSolidTorusRadialCollar.apply_symm_apply hxt)
-  simpa only [closedSolidTorusRadialCollar_apply_snd] using he
-
 end DifferentialGeometry.Topology.Manifold

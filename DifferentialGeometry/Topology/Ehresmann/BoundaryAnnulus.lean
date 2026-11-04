@@ -49,8 +49,8 @@ theorem exists_boundary_sphere_annulus
   let c (s : Icc a b) := C s
   let Ψ := unitCylinderDiffeomorphOfProduct a b η Θ
   have hΨ (p) : u (Ψ p) = a + (b - a) * p.2.1 := by
-    rw [unitCylinderDiffeomorphOfProduct_apply, hh, affineIntervalDiffeomorph_apply]
-    exact add_comm _ _
+    rw [unitCylinderDiffeomorphOfProduct_apply, hh]
+    exact (iccHomeoI_symm_apply_coe a b _ p.2).trans (add_comm _ _)
   have hlower (z) : Ψ (z, ⟨0, by norm_num⟩) = (η z).1.1 := by
     rw [unitCylinderDiffeomorphOfProduct_lower]
     exact hl (η z)

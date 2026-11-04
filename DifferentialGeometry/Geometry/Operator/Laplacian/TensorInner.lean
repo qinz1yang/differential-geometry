@@ -88,8 +88,8 @@ theorem metricTrace0S2TensorInBasis_tensor0SProductNabla2
     rfl]
   simp_rw [tensor0SProductNabla2_apply A nablaA nabla2A B nablaB nabla2B
     x]
-  simp only [Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply,
-    Tensor0SSpace.sum_apply, Tensor0SSpace.product_apply,
+  simp only [add_apply, Tensor0SSpace.smul_apply,
+    sum_apply, Tensor0SSpace.product_apply,
     tensor0S_curry_apply_cons, smul_eq_mul]
   rw [metricTrace0S2TensorInBasis_apply,
     metricTrace0S2TensorInBasis_apply]
@@ -966,7 +966,7 @@ private theorem tensor0SCurry_tensor0SProductNabla
   rw [show v = Fin.append vA vB from hv.symm]
   rw [tensor0S_curry_apply_cons]
   rw [tensor0SProductNabla_apply A nablaA B nablaB x X vA vB]
-  simp only [Tensor0SSpace.add_apply, Tensor0SSpace.product_apply,
+  simp only [add_apply, Tensor0SSpace.product_apply,
     tensor0S_curry_apply_cons]
   rw [hvA, hvB]
 
@@ -1138,9 +1138,9 @@ theorem inner0S_product_time_deriv_sub_laplacianAt_eq_fixed_metric_orthonormal
       rw [covariantEndomorphismAction0S_product]
       apply tensor0SSpace_ext (I := I) (p + q) x
       intro v
-      simp only [productDot, roughA, roughB, Tensor0SSpace.add_apply,
+      simp only [productDot, roughA, roughB, add_apply,
         Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply,
-        Tensor0SSpace.sum_apply, Tensor0SSpace.product_apply, smul_eq_mul]
+        sum_apply, Tensor0SSpace.product_apply, smul_eq_mul]
       ring
     rw [hfixedProduct]
     have hnabla (e : Idx) :

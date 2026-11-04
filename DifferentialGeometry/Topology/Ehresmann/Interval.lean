@@ -253,20 +253,6 @@ def affineIntervalDiffeomorph (a b : ℝ) [h : Fact (a < b)] :
         (fun x : Set.Icc a b ↦ (x.1 - a) / (b - a))
       exact ((contMDiff_subtypeVal_Icc (x := a) (y := b)).sub contMDiff_const).div_const _
 
-@[simp]
-theorem affineIntervalDiffeomorph_apply (a b : ℝ) [h : Fact (a < b)]
-    (t : Set.Icc (0 : ℝ) 1) :
-    ((affineIntervalDiffeomorph a b t : Set.Icc a b) : ℝ) =
-      (b - a) * t.1 + a := by
-  exact iccHomeoI_symm_apply_coe a b h.out t
-
-@[simp]
-theorem affineIntervalDiffeomorph_symm_apply (a b : ℝ) [h : Fact (a < b)]
-    (t : Set.Icc a b) :
-    (((affineIntervalDiffeomorph a b).symm t : Set.Icc (0 : ℝ) 1) : ℝ) =
-      (t.1 - a) / (b - a) := by
-  exact iccHomeoI_apply_coe a b h.out t
-
 section ProductReparametrization
 
 variable {ES : Type*} [NormedAddCommGroup ES] [NormedSpace ℝ ES]
@@ -319,7 +305,8 @@ theorem unitCylinderDiffeomorphOfProduct_lower
       (sphereToFiber x, affineIntervalDiffeomorph a b ⟨0, by norm_num⟩) = _
   congr 2
   apply Subtype.ext
-  simp
+  change (b - a) * (0 : ℝ) + a = a
+  ring
 
 theorem unitCylinderDiffeomorphOfProduct_upper
     (a b : ℝ) [Fact (a < b)]
@@ -335,7 +322,8 @@ theorem unitCylinderDiffeomorphOfProduct_upper
       (sphereToFiber x, affineIntervalDiffeomorph a b ⟨1, by norm_num⟩) = _
   congr 2
   apply Subtype.ext
-  simp
+  change (b - a) * (1 : ℝ) + a = b
+  ring
 
 end ProductReparametrization
 

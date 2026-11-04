@@ -163,9 +163,6 @@ lemma rsDomDomCongr_sub (g : SmoothRiemannianMetric I M) (r s : ℕ)
         rsDomDomCongrSection (I := I) (M := M) g r s σ Y := by
   let := tensorRSBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r s
   let := tensorRSBundleFiber (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r s
-  let := tensorRSBundle_vector (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r s
-  let := tensorRSBundle_smooth (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
-    (n := (∞ : WithTop ℕ∞)) r s
   apply SmoothCcTensor.ext
   apply DFunLike.ext _ _
   intro x

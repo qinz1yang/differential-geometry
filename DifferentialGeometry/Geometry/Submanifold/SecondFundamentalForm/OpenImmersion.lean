@@ -220,7 +220,7 @@ theorem trivFromE_opens (x p : U) (w : EuclideanSpace ℝ (Fin m)) :
     rw [TangentBundle.trivializationAt_baseSet (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m)))
       (M := U) (x := x)]
     exact opens_chart_source_mem U x p
-  have h := trivToE_trivFromE (I := 𝓘(ℝ, EuclideanSpace ℝ (Fin m))) x hmem w
+  have h := (trivializationAt (EuclideanSpace ℝ (Fin m)) (TangentSpace (𝓘(ℝ, EuclideanSpace ℝ (Fin m)))) (x)).continuousLinearMapAt_symmL (R := ℝ) hmem w
   simpa only [trivToE_opens U x p] using h
 
 private theorem chartESectionRepr_const (x : U) (Y : EuclideanSpace ℝ (Fin m)) :

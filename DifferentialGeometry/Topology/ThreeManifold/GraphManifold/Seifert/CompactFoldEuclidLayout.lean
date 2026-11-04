@@ -227,7 +227,7 @@ theorem inradius_lt_half : σ.inradius < 1 / 2 := by
 
 theorem incenter_re : σ.incenter.re = (Real.sin σ.θ₁ * (Real.sin σ.θ₂ * Real.cos σ.θ₃) +
     Real.sin σ.θ₂ * Real.sin σ.θ₁) / σ.sinSum := by
-  simp only [incenter, add_re, re_ofReal_mul, σ.vertexOne_re', σ.vertexTwo_re']
+  simp only [incenter, add_re, re_ofReal_mul, σ.vertexOne_re', show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _]
   ring
 
 theorem incenter_im : σ.incenter.im =
@@ -258,7 +258,7 @@ theorem wallSide_two_incenter : σ.wallSide 2 σ.incenter = σ.inradius := by
 theorem rotTwo_re_eq (z : ℂ) : (σ.rotTwo z).re = -(Real.cos σ.θ₂ * z.re) +
     Real.cos σ.θ₂ * Real.sin σ.θ₁ + Real.sin σ.θ₂ * z.im := by
   simp only [rotTwo, neg_re, mul_re, sub_re, sub_im, Complex.exp_ofReal_mul_I_re,
-    Complex.exp_ofReal_mul_I_im, σ.vertexTwo_re', σ.vertexTwo_im']
+    Complex.exp_ofReal_mul_I_im, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, σ.vertexTwo_im']
   ring
 
 theorem rotTwo_incenter_re : (σ.rotTwo σ.incenter).re = σ.radTwo := by

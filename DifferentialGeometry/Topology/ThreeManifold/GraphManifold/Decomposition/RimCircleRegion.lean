@@ -283,7 +283,7 @@ theorem PreparedGraphManifoldRows.exists_circleRegion_of_cornerCharts (Pr : Prep
         rw [hCpre]
         exact Pr.rows.circle.region_restrict _ Pr.globalFaces.cbase_subset
       ι := Subtype.val
-      ι_isOpenEmbedding := Pr.rows.circle.isOpenEmbedding_val _
+      ι_isOpenEmbedding := TopologicalSpace.Opens.isOpenEmbedding' _
       ι_smooth := Pr.rows.circle.contMDiff_val _
       ι_mfderiv := Pr.rows.circle.mfderiv_val_bijective _
       domain_eq := Pr.rows.circle.restrictDomain_eq _

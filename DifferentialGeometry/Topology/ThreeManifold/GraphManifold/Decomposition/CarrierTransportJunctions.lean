@@ -33,7 +33,7 @@ def Junctions.mapCarrier (e : W₀.Carrier ≃ₘ⟮W₀.model, W₁.model⟯ W�
       rw [image_iUnion]
       exact iUnion_congr fun a => allPieces_mapCarrier e hk S P R a
     rw [h, J.cover, image_univ]
-    exact (carrier_bijective e).2.range_eq
+    exact (EquivLike.bijective e).2.range_eq
   interiors_disjoint a a' haa' := by
     dsimp only
     rw [allPieces_mapCarrier e hk S P R a, allPieces_mapCarrier e hk S P R a',

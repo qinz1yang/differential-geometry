@@ -74,7 +74,7 @@ theorem chartCoeff_deTurckVF_eq_chartDeTurckVFComp
         (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p := by
       have : DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α p x =
           trivFromE (I := I) α x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p) := rfl
-      rw [this, trivToE_trivFromE (I := I) α hx_base ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p)]
+      rw [this, (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hx_base ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p)]
     rw [htriv, map_smul, Finsupp.smul_apply, Module.Basis.repr_self,
       Finsupp.single_apply, smul_eq_mul]
     by_cases hpk : p = k

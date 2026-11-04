@@ -397,7 +397,7 @@ theorem curvatureQuadraticCombination_component {Idx : Type*} [Fintype Idx] [Dec
     (curvatureQuadraticPairing (I := I) g curvatureQuadraticPairingPermutationZeroThreeOneTwo A A x) (fun p => basis (m p)) = _ at h4
   simp only [curvatureQuadraticCombination, component0S_apply, ContMDiffSection.coe_add,
     ContMDiffSection.coe_sub, Pi.add_apply, Pi.sub_apply,
-    Tensor0SSpace.add_apply, Tensor0SSpace.sub_apply]
+    add_apply, Tensor0SSpace.sub_apply]
   rw [h1, h2, h3, h4]
   simp only [component0S_apply]
   ring

@@ -119,16 +119,13 @@ theorem reorientedParity_eq_false (i j : ι) (x : B)
 
 end Coorientation
 
-theorem isCoveringMap_proj : IsCoveringMap C.toFiberBundleCore.proj := by
-  exact FiberBundle.isCoveringMap
-
 theorem exists_continuous_section
     [SimplyConnectedSpace B] [LocallyPathConnectedSpace B]
     (b₀ : B) (side₀ : Bool) :
     ∃ s : C(B, C.toFiberBundleCore.TotalSpace),
       Function.RightInverse s C.toFiberBundleCore.proj := by
   exact exists_continuous_section_of_isCoveringMap_of_simplyConnected
-    C.isCoveringMap_proj b₀ ⟨b₀, side₀⟩ rfl
+    FiberBundle.isCoveringMap b₀ ⟨b₀, side₀⟩ rfl
 
 theorem nonempty_coorientation
     [SimplyConnectedSpace B] [LocallyPathConnectedSpace B]

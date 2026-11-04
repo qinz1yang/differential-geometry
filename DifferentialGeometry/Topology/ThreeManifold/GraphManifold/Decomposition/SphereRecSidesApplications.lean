@@ -27,7 +27,10 @@ theorem sphereSeam_sides (c : Fin D.sphereSeamCount) :
           (D.vertex (D.sphereSide c b)).piece.map q = (D.sphereSeam c).collar p →
             0 ≤ (if b then (-1 : ℝ) else 1) * p.2 :=
   ⟨D.sphereSide_true_ne_false c, fun b _ _ hp h => by
-    rw [← cutSideSign_sideCopy]
+    have hcut : cutSideSign (sideCopy b) = if b then -1 else 1 := by
+      rw [sideCopy, apply_ite cutSideSign]
+      rfl
+    rw [← hcut]
     exact D.sideVertex_side c b hp h⟩
 
 theorem exists_liftedData (c : Fin D.sphereSeamCount)

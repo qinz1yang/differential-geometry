@@ -5,8 +5,6 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOp
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
@@ -69,14 +67,6 @@ theorem tensor04CurvatureOperatorMatrixAt_sub {x : M}
     (vec4 (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
       (basis (bivectorIndex3 j).2) (basis (bivectorIndex3 j).1))
 
-lemma sum_fin_three {α : Type*} [AddCommMonoid α] (f : Fin 3 → α) :
-    (∑ k : Fin 3, f k) = f 0 + f 1 + f 2 := by
-  classical
-  rw [Fin.sum_univ_succ]
-  rw [Fin.sum_univ_succ]
-  rw [Fin.sum_univ_succ]
-  simp [add_assoc]
-
 private def slots4Equiv : (Fin 4 → Fin 3) ≃ ((((Fin 3 × Fin 3) × Fin 3) × Fin 3)) where
   toFun f := (((f 0, f 1), f 2), f 3)
   invFun p := slots4 p.1.1.1 p.1.1.2 p.1.2 p.2
@@ -121,10 +111,10 @@ lemma sum_eq_four_mul_sum_bivectorIndex3
       (∑ k : Fin 3, ∑ l : Fin 3, X i j k l) =
         2 * (∑ q : Fin 3, X i j (bivectorIndex3 q).1 (bivectorIndex3 q).2) := by
     intro i j
-    rw [sum_fin_three (fun k : Fin 3 => ∑ l : Fin 3, X i j k l)]
-    rw [sum_fin_three (fun l : Fin 3 => X i j 0 l), sum_fin_three (fun l : Fin 3 => X i j 1 l),
-      sum_fin_three (fun l : Fin 3 => X i j 2 l)]
-    rw [sum_fin_three (fun q : Fin 3 => X i j (bivectorIndex3 q).1 (bivectorIndex3 q).2)]
+    rw [Fin.sum_univ_three (fun k : Fin 3 => ∑ l : Fin 3, X i j k l)]
+    rw [Fin.sum_univ_three (fun l : Fin 3 => X i j 0 l), Fin.sum_univ_three (fun l : Fin 3 => X i j 1 l),
+      Fin.sum_univ_three (fun l : Fin 3 => X i j 2 l)]
+    rw [Fin.sum_univ_three (fun q : Fin 3 => X i j (bivectorIndex3 q).1 (bivectorIndex3 q).2)]
     rw [hkl i j 1 0, hkl i j 2 0, hkl i j 2 1, hdj i j 0 0, hdj i j 1 1, hdj i j 2 2]
     simp [bivectorIndex3]
     ring
@@ -133,11 +123,11 @@ lemma sum_eq_four_mul_sum_bivectorIndex3
         2 * (∑ p : Fin 3, X (bivectorIndex3 p).1 (bivectorIndex3 p).2
           (bivectorIndex3 q).1 (bivectorIndex3 q).2) := by
     intro q
-    rw [sum_fin_three (fun i : Fin 3 => ∑ j : Fin 3, X i j (bivectorIndex3 q).1 (bivectorIndex3 q).2)]
-    rw [sum_fin_three (fun j : Fin 3 => X 0 j (bivectorIndex3 q).1 (bivectorIndex3 q).2),
-      sum_fin_three (fun j : Fin 3 => X 1 j (bivectorIndex3 q).1 (bivectorIndex3 q).2),
-      sum_fin_three (fun j : Fin 3 => X 2 j (bivectorIndex3 q).1 (bivectorIndex3 q).2)]
-    rw [sum_fin_three (fun p : Fin 3 => X (bivectorIndex3 p).1 (bivectorIndex3 p).2
+    rw [Fin.sum_univ_three (fun i : Fin 3 => ∑ j : Fin 3, X i j (bivectorIndex3 q).1 (bivectorIndex3 q).2)]
+    rw [Fin.sum_univ_three (fun j : Fin 3 => X 0 j (bivectorIndex3 q).1 (bivectorIndex3 q).2),
+      Fin.sum_univ_three (fun j : Fin 3 => X 1 j (bivectorIndex3 q).1 (bivectorIndex3 q).2),
+      Fin.sum_univ_three (fun j : Fin 3 => X 2 j (bivectorIndex3 q).1 (bivectorIndex3 q).2)]
+    rw [Fin.sum_univ_three (fun p : Fin 3 => X (bivectorIndex3 p).1 (bivectorIndex3 p).2
       (bivectorIndex3 q).1 (bivectorIndex3 q).2)]
     rw [hij 1 0 (bivectorIndex3 q).1 (bivectorIndex3 q).2,
       hij 2 0 (bivectorIndex3 q).1 (bivectorIndex3 q).2,

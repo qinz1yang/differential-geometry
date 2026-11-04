@@ -139,7 +139,7 @@ theorem exists_round_sphere_quotient_cover_of_constant_positive_sectional_curvat
   have hcoverSurj : Function.Surjective cover :=
     S.equiv.symm.surjective.comp (hprojSurj.comp d.surjective)
   have hcovering : IsCoveringMap cover :=
-    hcoverLocal.isLocalHomeomorph.covering_compact
+    isLocalHomeomorph_iff_isCoveringMap.mp hcoverLocal.isLocalHomeomorph
   have hrank : 1 < Module.rank ℝ
       (EuclideanSpace ℝ (Fin (n + 1))) :=
     Module.one_lt_rank_of_one_lt_finrank (by

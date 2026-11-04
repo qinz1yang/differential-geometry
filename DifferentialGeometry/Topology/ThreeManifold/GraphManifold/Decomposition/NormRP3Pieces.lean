@@ -61,12 +61,6 @@ end ChartPoints
 
 section SphereIntervalPiece
 
-local instance closureSphereConnected : ConnectedSpace ClosureSphere.{u} :=
-  have hS : ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
-    isConnected_iff_connectedSpace.mp (isConnected_sphere (by
-      rw [← Module.finrank_eq_rank]; simp) 0 zero_le_one)
-  Homeomorph.ulift.symm.surjective.connectedSpace Homeomorph.ulift.symm.continuous
-
 local instance sphereIccCharts :
     ChartedSpace (EuclideanHalfSpace 3) (ClosureSphere.{u} × Icc (0 : ℝ) 1) :=
   DifferentialGeometry.Manifold.euclideanHalfSpaceProdChartedSpace _

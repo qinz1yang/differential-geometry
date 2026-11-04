@@ -11,8 +11,6 @@ public import DifferentialGeometry.Geometry.TensorField.Coordinates.FieldCompone
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 namespace DifferentialGeometry.Tensor.Coordinates
@@ -107,13 +105,6 @@ theorem mem_overlap {x₀ x₁ x : M} (C : LocalChartAt (I := I) x₀)
 def change {x₀ x₁ : M} (C : LocalChartAt (I := I) x₀)
     (D : LocalChartAt (I := I) x₁) : PartialEquiv E E :=
   ModelWithCorners.extendCoordChange (I := I) C.chart D.chart
-
-omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
-theorem change_symm {x₀ x₁ : M} (C : LocalChartAt (I := I) x₀)
-    (D : LocalChartAt (I := I) x₁) :
-    (C.change D).symm = D.change C := by
-  simpa [change] using
-    (ModelWithCorners.extendCoordChange_symm (I := I) (e := C.chart) (e' := D.chart))
 
 omit [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
 theorem change_smooth {x₀ x₁ : M} (C : LocalChartAt (I := I) x₀)

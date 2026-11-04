@@ -114,7 +114,8 @@ theorem halfCollar_of_boundary_embedding_general {E'' : Type u} [NormedAddCommGr
     (Diffeomorph.refl torusModel Torus ∞).prodCongr (affineIntervalDiffeomorph 0 2).symm
   have hR : ∀ p, ((R p).2 : ℝ) = (p.2 : ℝ) / 2 := fun p => by
     change (((affineIntervalDiffeomorph 0 2).symm p.2 : Icc (0 : ℝ) 1) : ℝ) = _
-    rw [affineIntervalDiffeomorph_symm_apply]
+    rw [show (((affineIntervalDiffeomorph 0 2).symm p.2 : Icc (0 : ℝ) 1) : ℝ) =
+      (p.2.1 - 0) / (2 - 0) from iccHomeoI_apply_coe 0 2 (Fact.out : (0 : ℝ) < 2) p.2]
     norm_num
   have hR1 : ∀ p, (R p).1 = p.1 := fun p => rfl
   let Ψ : Torus × Icc (0 : ℝ) 2 → N := Φ ∘ R

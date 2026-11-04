@@ -59,10 +59,10 @@ theorem mfderiv_comp_partial
         (mfderiv (𝓡 3) (𝓡 3) (Φ : H.Carrier → H.Carrier) x v) := by
   have hf' : MDifferentiableAt (𝓡 3) (𝓡 3) f (Φ x) :=
     (hf.contMDiffAt ((partialImage Φ U hU).isOpen.mem_nhds ⟨x, x.2, rfl⟩)).mdifferentiableAt
-      DifferentialGeometry.infty_ne_zero
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
   have he' : MDifferentiableAt (𝓡 3) (𝓡 3) (Φ : H.Carrier → H.Carrier) x :=
     ((contMDiffOn_partial H Φ U hU).contMDiffAt (U.isOpen.mem_nhds x.2)).mdifferentiableAt
-      DifferentialGeometry.infty_ne_zero
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
   exact mfderiv_comp_apply (I := 𝓡 3) (I' := 𝓡 3) (I'' := 𝓡 3) (x : H.Carrier) hf' he' (v := v)
 
 omit [IsManifold (𝓡 3) ∞ N] in

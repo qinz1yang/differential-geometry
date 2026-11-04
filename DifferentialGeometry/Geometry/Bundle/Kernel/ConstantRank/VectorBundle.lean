@@ -128,7 +128,7 @@ theorem matrixKernelInclusion_contMDiff
   let S := matrixKernelSubbundle A r hA hr
   let _ := S.totalSpaceTopology
   let _ := S.fiberBundle
-  let _ := S.vector_bundle
+  let _ := S.vectorPrebundle.toVectorBundle
   let e := Trivial.trivialization X (Fin d → ℝ)
   let _ : MemTrivializationAtlas e := ⟨by
     change e ∈ {Trivial.trivialization X (Fin d → ℝ)}

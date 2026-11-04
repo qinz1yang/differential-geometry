@@ -23,14 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
 
-local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
-local instance : CompleteSpace F := FiniteDimensional.complete ℝ F
-
-local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-
-local instance : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
-
 private theorem curvCovDeriv_pullbackMetricCross_apply
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N) :
     ∀ (m : ℕ) (x : M) (v : Fin (m + 4) → TangentSpace I x),

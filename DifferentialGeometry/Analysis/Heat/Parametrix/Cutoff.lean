@@ -38,7 +38,7 @@ def heatParametrixLocalDomain
 private theorem isOpen_heatParametrixLocalDomain
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm g} {p : M}
     (B : ExponentialInverseBranch g hEnorm p) : IsOpen (heatParametrixLocalDomain B) :=
-  B.hom.open_target.inter ((normalChartAt_contMDiffOn g p).continuousOn.isOpen_inter_preimage
+  B.hom.open_target.inter (((normalChartAt g p).contMDiffOn_toFun).continuousOn.isOpen_inter_preimage
     (normalChartAt g p).open_source Metric.isOpen_ball)
 
 private theorem centre_mem_heatParametrixLocalDomain
@@ -105,7 +105,7 @@ private theorem contMDiffAt_heatParametrix_joint
   have he := (contMDiffOn_branchEnergy B q hq.1).contMDiffAt
     (B.hom.open_target.mem_nhds hq.1)
   have ha (k : ℕ) := (contMDiffOn_heatParametrixCoefficient g p k q hq.2).contMDiffAt
-    (((normalChartAt_contMDiffOn g p).continuousOn.isOpen_inter_preimage
+    ((((normalChartAt g p).contMDiffOn_toFun).continuousOn.isOpen_inter_preimage
       (normalChartAt g p).open_source Metric.isOpen_ball).mem_nhds hq.2)
   have harg : ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun z : ℝ × M => 4 * Real.pi * z.1) (t, q) :=

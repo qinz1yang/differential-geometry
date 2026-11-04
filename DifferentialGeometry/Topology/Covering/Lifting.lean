@@ -86,9 +86,6 @@ theorem liftPath_interval (γ : C(I, B)) (e : E) (he : γ 0 = p e) (a b : I) :
       (hp.liftPath γ e he).comp (intervalMap a b) := by
   simpa [intervalMap] using liftPath_comp hp γ e he (intervalMap a b)
 
-theorem liftPath_constant (e : E) :
-    hp.liftPath (.const I (p e)) e rfl = .const I e := hp.liftPath_const rfl
-
 theorem liftPath_concat {x y z : B} (e : E) (he : x = p e)
     (γ : Path x y) (δ : Path y z) :
     let Γ := hp.liftPath γ e (γ.source.trans he)

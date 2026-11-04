@@ -248,6 +248,7 @@ instance rp3Set_connected : ConnectedSpace rp3Set :=
 
 def rp3Solid : SolidModel.{0, 0} rp3Set where
   Piece := rp3Set
+  compact := isCompact_iff_compactSpace.mp isClosed_rp3Set.isCompact
   param := Subtype.val
   embedding := rp3Atlas.isSmoothEmbedding_subtype_val
   range_eq := Subtype.range_coe

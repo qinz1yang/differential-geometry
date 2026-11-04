@@ -32,7 +32,7 @@ theorem boundaryInterior_birth_ratio_antitone
     (hcard : Fintype.card ι = Module.finrank ℝ E - 1)
     (hL : 0 < L) (hηL : η < L) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      Analysis.inftyW_ne_zero (M := M)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞
       (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞
@@ -66,7 +66,7 @@ theorem boundaryInterior_birth_ratio_antitone
         (fun t => curveDensity k γ V t / modelRadius (-(κ ^ 2)) t ^ 2)
         (Ioo (0 : ℝ) η) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    Analysis.inftyW_ne_zero (M := M)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞
     (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞

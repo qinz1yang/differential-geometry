@@ -71,16 +71,6 @@ theorem local_chart_pulled
   exact ⟨g, hg_memLp, hg_weak, Ω', hΩ'_open, hΩ''_in_Ω', hΩ'_in,
     hΩ'_compact, C, hC_nn, hbound⟩
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [FiniteDimensional ℝ E] in
-theorem memLp_two_continuous_compactSupport_restrict
-    {f : EuclN → ℝ} (hf_cont : Continuous f) (hf_cs : HasCompactSupport f)
-    (Ω' : Set EuclN) :
-    MemLp f 2 ((volume : Measure EuclN).restrict Ω') := by
-  have h_global : MemLp f 2 (volume : Measure EuclN) :=
-    hf_cont.memLp_of_hasCompactSupport (μ := volume) (p := 2) hf_cs
-  exact h_global.restrict _
-
 theorem local_chart_pulled_manifold
     (g : SmoothRiemannianMetric I M) (α : M)
     {u : M → ℝ} (hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)

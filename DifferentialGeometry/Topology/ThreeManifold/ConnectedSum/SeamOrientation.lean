@@ -213,10 +213,6 @@ theorem fderiv_reflectMap_dIncl {y : csModel} (hy : y ≠ 0)
 noncomputable def stdBasis : Module.Basis (Fin 3) ℝ csModel :=
   (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
 
-theorem det_stdBasis_apply (v : Fin 3 → csModel) :
-    (stdBasis).det v = Matrix.det (fun i j : Fin 3 => (v j) i) :=
-  Module.Basis.det_apply (e := stdBasis) v
-
 theorem sphereOutwardDeterminant_ne_zero_aux (x : csSphere)
     (b : Module.Basis (Fin 2) ℝ (TangentSpace (𝓡 2) x)) :
     sphereOutwardDeterminant 2 x b ≠ 0 := by
@@ -239,8 +235,8 @@ theorem sphereOutwardDeterminant_ne_zero_aux (x : csSphere)
       Module.Basis.det_self, mul_one] at h
     exact h
   have hdet2 : sphereOutwardDeterminant 2 x b = LinearMap.det Φ := by
-    rw [← hdet, det_stdBasis_apply]
-    congr 1
+    rw [← hdet, Module.Basis.det_apply (e := stdBasis)]
+    rfl
   rw [hdet2]
   intro hzero
   have hker : LinearMap.ker Φ ≠ ⊥ :=

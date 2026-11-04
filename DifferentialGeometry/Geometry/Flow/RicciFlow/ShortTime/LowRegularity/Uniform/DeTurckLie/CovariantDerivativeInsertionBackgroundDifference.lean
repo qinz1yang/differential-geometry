@@ -65,7 +65,7 @@ private theorem raise_sub
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply tensorRSSpace_ext 1 1 x
+  apply ContinuousLinearMap.ext
   intro om
   rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply,
     sub_apply]

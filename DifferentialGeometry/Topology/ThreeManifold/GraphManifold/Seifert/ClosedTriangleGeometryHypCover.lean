@@ -381,7 +381,7 @@ theorem mem_cover_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (hw : σ.wallSid
     rw [HypFold.rotTwo_eq_mul_mob hσ] at h'
     have hne : -exp ((σ.θ₂ : ℂ) * I) ≠ 0 := neg_ne_zero.mpr (Complex.exp_ne_zero _)
     have hm := (mul_eq_zero.mp h').resolve_left hne
-    exact eq_of_mob_eq_zero (by rw [HypFold.conj_vertexTwo (σ := σ)]; exact hd2) hm
+    exact eq_of_mob_eq_zero (by rw [(show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)]; exact hd2) hm
   have hrp : 0 < r := lt_of_le_of_ne hr0 (Ne.symm hrne)
   have hr1 : r < 1 := by
     have := HypFold.norm_rotTwo_lt_one hσ hz1

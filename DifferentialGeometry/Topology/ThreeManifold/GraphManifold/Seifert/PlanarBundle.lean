@@ -438,10 +438,6 @@ theorem reflectAt_re (c : ℝ) (z : ℂ) : (reflectAt c z).re = 2 * c - z.re := 
 theorem reflectAt_im (c : ℝ) (z : ℂ) : (reflectAt c z).im = z.im := by
   simp [reflectAt]
 
-theorem conj_re' (z : ℂ) : (Complex.conjCLE.toHomeomorph z).re = z.re := by simp
-
-theorem conj_im' (z : ℂ) : (Complex.conjCLE.toHomeomorph z).im = -z.im := by simp
-
 theorem contractibleSpace_planarBox_inter_holeOut_below {c x₁ x₂ y₁ y₂ : ℝ} (hy₂ : y₂ ≤ 0)
     (hw : y₁ < -(1 / 2) ∨ (x₂ - x₁) ^ 2 < 4 * (1 / 4 - y₁ ^ 2))
     (hne : (planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0).Nonempty) :
@@ -449,7 +445,9 @@ theorem contractibleSpace_planarBox_inter_holeOut_below {c x₁ x₂ y₁ y₂ :
   have h : ∀ z, z ∈ planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0 ↔
       Complex.conjCLE.toHomeomorph z ∈ planarBox x₁ x₂ (-y₂) (-y₁) ∩ holeOut c 0 := by
     intro z
-    simp only [planarBox, holeOut, mem_inter_iff, mem_ofPred_eq, conj_re', conj_im']
+    change z ∈ planarBox x₁ x₂ y₁ y₂ ∩ holeOut c 0 ↔
+      starRingEnd ℂ z ∈ planarBox x₁ x₂ (-y₂) (-y₁) ∩ holeOut c 0
+    simp only [planarBox, holeOut, mem_inter_iff, mem_ofPred_eq, Complex.conj_re, Complex.conj_im]
     constructor <;> rintro ⟨⟨h1, h2, h3, h4⟩, h5⟩ <;>
       refine ⟨⟨h1, h2, by linarith only [h4], by linarith only [h3]⟩, by nlinarith only [h5]⟩
   have : ContractibleSpace ↥(planarBox x₁ x₂ (-y₂) (-y₁) ∩ holeOut c 0) :=

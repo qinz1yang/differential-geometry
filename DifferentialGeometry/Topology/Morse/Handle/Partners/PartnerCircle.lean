@@ -354,11 +354,16 @@ theorem exists_arc_of_rightPt (hf : MorseStrip I f a b) (D : GradientLikeStrip I
   set Y : ℝ → Fin n → ℝ := fun x => Real.cosh x • y₀ + (r * Real.sinh x) • E with hY
   have hnY : ∀ x, negPart d.hk (Y x) = (r * Real.sinh x) • e := by
     intro x
-    simp only [hY, ModelField.negPart_add, ModelField.negPart_smul, hy₀.1, hnE, smul_zero,
-      zero_add]
+    simp only [hY]
+    simp only [← ModelField.negPartL_apply]
+    simp only [ContinuousLinearMap.map_add, ContinuousLinearMap.map_smul]
+    simp only [ModelField.negPartL_apply, hy₀.1, hnE, smul_zero, zero_add]
   have hpY : ∀ x, posPart d.hk (Y x) = Real.cosh x • posPart d.hk y₀ := by
     intro x
-    simp only [hY, ModelField.posPart_add, ModelField.posPart_smul, hpE, smul_zero, add_zero]
+    simp only [hY]
+    simp only [← ModelField.posPartL_apply]
+    simp only [ContinuousLinearMap.map_add, ContinuousLinearMap.map_smul]
+    simp only [ModelField.posPartL_apply, hpE, smul_zero, add_zero]
   have hnY2 : ∀ x, ‖negPart d.hk (Y x)‖ ^ 2 = 2 * ε * Real.sinh x ^ 2 := by
     intro x
     rw [hnY, norm_smul, he1, mul_one, Real.norm_eq_abs, sq_abs, mul_pow, hr2]
@@ -465,8 +470,9 @@ theorem exists_arc_of_rightPt (hf : MorseStrip I f a b) (D : GradientLikeStrip I
     intro h0
     have h1 := congrArg (negPart d.hk) h0
     have hz : negPart d.hk (0 : Fin n → ℝ) = 0 := (ModelField.negPartL d.hk).map_zero
-    rw [ModelField.negPart_add, ModelField.negPart_smul, ModelField.negPart_smul, hy₀.1, hnE,
-      smul_zero, zero_add, hz] at h1
+    simp only [← ModelField.negPartL_apply] at h1
+    simp only [ContinuousLinearMap.map_add, ContinuousLinearMap.map_smul] at h1
+    simp only [ModelField.negPartL_apply, hy₀.1, hnE, smul_zero, zero_add, hz] at h1
     exact smul_ne_zero (mul_ne_zero hr0.ne' (mul_ne_zero (Real.cosh_pos _).ne' hs₀0.ne')) he0 h1
   · intro s hs
     refine ⟨?_, hlevel _⟩

@@ -39,7 +39,7 @@ theorem hasDerivWithinAt_tensor0S_product {s q : ℕ} {x : M}
   convert hh using 1 <;> try rfl
   · funext r
     exact product_eval (A r) (B r) v
-  · exact (Tensor0SSpace.add_apply (s + q) x
+  · exact (add_apply
       (productFun (F := E) (E := TangentSpace I) Adot (B t))
       (productFun (F := E) (E := TangentSpace I) (A t) Bdot) v).trans
         (congrArg₂ (fun z w : ℝ => z + w) (product_eval Adot (B t) v) (product_eval (A t) Bdot v))
@@ -76,7 +76,7 @@ theorem ricciTimeCorrection_product {s q : ℕ} {x : M}
       productFun (F := E) (E := TangentSpace I) A (ricciTimeCorrection g B) : Tensor0SSpace (s + q) I x) v =
         (ricciTimeCorrection g A (v ∘ Fin.castAdd q)) * B (v ∘ Fin.natAdd s) +
           A (v ∘ Fin.castAdd q) * (ricciTimeCorrection g B (v ∘ Fin.natAdd s)) :=
-    (Tensor0SSpace.add_apply (s + q) x _ _ v).trans
+    (add_apply _ _ v).trans
       (congrArg₂ (fun z w : ℝ => z + w) (product_eval (ricciTimeCorrection g A) B v)
         (product_eval A (ricciTimeCorrection g B) v))
   exact (he.trans (hs.trans hsplit)).trans ((hr.trans
@@ -117,7 +117,7 @@ theorem covariantTimeDerivWithin_product {s q : ℕ} {x : M}
   let va := v ∘ Fin.castAdd q
   let vb := v ∘ Fin.natAdd s
   have hv (U V : Tensor0SSpace (s + q) I x) : (U + V) v = U v + V v :=
-    Tensor0SSpace.add_apply (s + q) x U V v
+    add_apply U V v
   let C₁ : Tensor0SSpace (s + q) I x := productFun (F := E) (E := TangentSpace I) C (B t)
   let C₂ : Tensor0SSpace (s + q) I x := productFun (F := E) (E := TangentSpace I) (A t) D
   let Q₁ : Tensor0SSpace (s + q) I x := productFun (F := E) (E := TangentSpace I) (Adot + C) (B t)
@@ -133,9 +133,9 @@ theorem covariantTimeDerivWithin_product {s q : ℕ} {x : M}
         (Adot va + C va) * B t vb + A t va * (Bdot vb + D vb) :=
     (hv _ _).trans (congrArg₂ (fun z w : ℝ => z + w)
       ((product_eval (Adot + C) (B t) v).trans
-        (congrArg (fun z : ℝ => z * B t vb) (Tensor0SSpace.add_apply s x Adot C va)))
+        (congrArg (fun z : ℝ => z * B t vb) (add_apply Adot C va)))
       ((product_eval (A t) (Bdot + D) v).trans
-        (congrArg (fun z : ℝ => A t va * z) (Tensor0SSpace.add_apply q x Bdot D vb))))
+        (congrArg (fun z : ℝ => A t va * z) (add_apply Bdot D vb))))
   exact hL.trans ((by ring :
     (Adot va * B t vb + A t va * Bdot vb) + (C va * B t vb + A t va * D vb) =
       (Adot va + C va) * B t vb + A t va * (Bdot vb + D vb)).trans hR.symm)

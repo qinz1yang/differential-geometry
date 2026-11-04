@@ -74,19 +74,17 @@ theorem chi_eq_zero {u : ℂ} (h : normSq u ≤ 121 / 16) : chi u = 0 :=
 theorem chi_eq_one {u : ℂ} (h : 9 ≤ normSq u) : chi u = 1 :=
   Real.smoothTransition.one_of_one_le (by rw [le_div_iff₀ (by norm_num)]; linarith)
 
-theorem step_conj (u : ℂ) : step (conj u) = step u := by simp [step]
-
 theorem eta_conj (u : ℂ) : eta (conj u) = eta u := by simp [eta]
 
 theorem chi_conj (u : ℂ) : chi (conj u) = chi u := by simp [chi]
 
-theorem lam_conj (u : ℂ) : lam (conj u) = lam u := by simp [lam, step_conj, chi_conj]
+theorem lam_conj (u : ℂ) : lam (conj u) = lam u := by simp [lam, step, Complex.conj_re, chi_conj]
 
 theorem chiOne_conj (u : ℂ) : chiOne (conj u) = chiOne u := by
-  simp [chiOne, eta_conj, step_conj]
+  simp [chiOne, eta_conj, step, Complex.conj_re]
 
 theorem chiTwo_conj (u : ℂ) : chiTwo (conj u) = chiTwo u := by
-  simp [chiTwo, eta_conj, step_conj]
+  simp [chiTwo, eta_conj, step, Complex.conj_re]
 
 theorem psi_add (v z z' : ℂ) : P.psi v z + P.psi v z' = -P.c * planeCrossC v (z + z') / 2 := by
   simp only [psi, planeCrossC, add_re, add_im]

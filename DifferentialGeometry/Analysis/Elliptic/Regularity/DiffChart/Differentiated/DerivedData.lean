@@ -126,7 +126,7 @@ private lemma integral_chosenSecondPartial_mul_eq_integral_chartPushed_mixed
   have hψl_smooth : ContDiff ℝ (⊤ : ℕ∞) ψl :=
     Parabolic.TensorSpectral.contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth l
   have hψl_cs : HasCompactSupport ψl :=
-    Parabolic.TensorSpectral.hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs l
+    hψ_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single l 1)
   have hψl_support : tsupport ψl ⊆ Ω :=
     (Parabolic.TensorSpectral.tsupport_fderiv_apply_single_subset ψ l).trans hψ_support
   set uChart : EuclN → ℝ := chartPushed (I := I) (M := M)

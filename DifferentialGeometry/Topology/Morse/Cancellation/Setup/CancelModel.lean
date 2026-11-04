@@ -604,13 +604,20 @@ def e₀ : Fin n → ℝ := recombine hk (EuclideanSpace.single ⟨0, by omega�
 theorem uq_apply (y : Fin n → ℝ) : uq hk hk1 y = negPart hk y ⟨0, by omega⟩ := rfl
 
 theorem uq_add (y z : Fin n → ℝ) : uq hk hk1 (y + z) = uq hk hk1 y + uq hk hk1 z := by
-  simp only [uq, negPart_add]; rfl
+  simp only [uq]
+  rw [← negPartL_apply (y := y + z), ContinuousLinearMap.map_add,
+    negPartL_apply, negPartL_apply]
+  rfl
 
 theorem uq_smul (a : ℝ) (y : Fin n → ℝ) : uq hk hk1 (a • y) = a * uq hk hk1 y := by
-  simp only [uq, negPart_smul]; rfl
+  simp only [uq]
+  rw [← negPartL_apply (y := a • y), ContinuousLinearMap.map_smul, negPartL_apply]
+  rfl
 
 theorem uq_neg (y : Fin n → ℝ) : uq hk hk1 (-y) = -uq hk hk1 y := by
-  simp only [uq, ModelField.negPart_neg]; rfl
+  simp only [uq]
+  rw [← negPartL_apply (y := -y), ContinuousLinearMap.map_neg, negPartL_apply]
+  rfl
 
 theorem uq_zero : uq hk hk1 (0 : Fin n → ℝ) = 0 := rfl
 
@@ -657,7 +664,8 @@ theorem uq_e₀ : uq hk hk1 (e₀ hk hk1) = 1 := by
   simp
 
 theorem posPart_smul_e₀ (a : ℝ) : posPart hk (a • e₀ hk hk1) = 0 := by
-  rw [posPart_smul, posPart_e₀, smul_zero]
+  rw [← posPartL_apply (y := a • e₀ hk hk1), ContinuousLinearMap.map_smul,
+    posPartL_apply, posPart_e₀, smul_zero]
 
 theorem uq_smul_e₀ (a : ℝ) : uq hk hk1 (a • e₀ hk hk1) = a := by
   rw [uq_smul, uq_e₀, mul_one]
@@ -818,7 +826,10 @@ theorem uq_modelField (r₀ : ℝ) (y : Fin n → ℝ) :
 theorem posPart_modelField_add_qPerturbationField (r₀ : ℝ) (y : Fin n → ℝ) :
     posPart hk (modelField k r₀ y + qPerturbationField hk hk1 δ τ σ m ua ub y) =
       -(theta r₀ y • posPart hk y) := by
-  rw [posPart_add, posPart_qPerturbationField, add_zero, posPart_modelField]
+  rw [← posPartL_apply (y := modelField k r₀ y +
+      qPerturbationField hk hk1 δ τ σ m ua ub y), ContinuousLinearMap.map_add]
+  simp only [posPartL_apply]
+  rw [posPart_qPerturbationField, add_zero, posPart_modelField]
 
 theorem uq_modelField_add_qPerturbationField (r₀ : ℝ) (y : Fin n → ℝ) :
     uq hk hk1 (modelField k r₀ y + qPerturbationField hk hk1 δ τ σ m ua ub y) =

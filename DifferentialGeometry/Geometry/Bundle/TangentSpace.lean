@@ -138,19 +138,6 @@ theorem tangentLinearMapCodomainToModel_apply
       tangentSpaceModelContinuousLinearEquiv (I := I') y (A v) := by
   rfl
 
-theorem tangentLinearMapCodomainToModel_injective
-    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
-    {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
-    {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
-    {x : M} {y : M'} :
-    Function.Injective
-      (tangentLinearMapCodomainToModel (I := I) (I' := I') (x := x) (y := y)) := by
-  intro A B h
-  apply ContinuousLinearMap.ext
-  intro v
-  apply (tangentSpaceModelContinuousLinearEquiv (I := I') y).injective
-  exact DFunLike.congr_fun h v
-
 theorem tangentLinearMapCodomainToModel_zero
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
@@ -188,19 +175,6 @@ theorem modelLinearMapToTangent_toSpanSingleton
         ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(𝕜, E')) y).symm w) := by
   rfl
 
-theorem HasFDerivWithinAt.hasMFDerivWithinAt_model
-    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
-    {f : E → E'} {s : Set E} {x : E} {A : E →L[𝕜] E'}
-    (h : HasFDerivWithinAt f A s x) :
-    HasMFDerivWithinAt 𝓘(𝕜, E) 𝓘(𝕜, E') f s x
-      (modelLinearMapToTangent (x := x) (y := f x) (A := A)) := by
-  have hraw := h.hasMFDerivWithinAt
-  refine hraw.congr_mfderiv ?_
-  apply tangentLinearMapToModel_injective
-  rw [tangentLinearMapToModel_modelLinearMapToTangent]
-  ext v
-  rfl
-
 theorem HasFDerivAt.hasMFDerivAt_model
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     {f : E → E'} {x : E} {A : E →L[𝕜] E'}
@@ -208,51 +182,8 @@ theorem HasFDerivAt.hasMFDerivAt_model
     HasMFDerivAt 𝓘(𝕜, E) 𝓘(𝕜, E') f x
       (modelLinearMapToTangent (x := x) (y := f x) (A := A)) :=
   hasMFDerivWithinAt_univ.mp
-    (HasFDerivWithinAt.hasMFDerivWithinAt_model
+    (_root_.HasFDerivWithinAt.hasMFDerivWithinAt
       (s := Set.univ) h.hasFDerivWithinAt)
-
-theorem HasMFDerivWithinAt.hasFDerivWithinAt_model
-    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
-    {f : E → E'} {s : Set E} {x : E}
-    {A : TangentSpace 𝓘(𝕜, E) x →L[𝕜] TangentSpace 𝓘(𝕜, E') (f x)}
-    (h : HasMFDerivWithinAt 𝓘(𝕜, E) 𝓘(𝕜, E') f s x A) :
-    HasFDerivWithinAt f (tangentLinearMapToModel A) s x := by
-  let : NormedAddCommGroup (TangentSpace 𝓘(𝕜, E) x) :=
-    inferInstanceAs (NormedAddCommGroup E)
-  let : NormedSpace 𝕜 (TangentSpace 𝓘(𝕜, E) x) := {
-    norm_smul_le a b := by
-      change ‖a • (show E from b)‖ ≤ ‖a‖ * ‖(show E from b)‖
-      exact norm_smul_le a (show E from b) }
-  let : NormedAddCommGroup (TangentSpace 𝓘(𝕜, E') (f x)) :=
-    inferInstanceAs (NormedAddCommGroup E')
-  let : NormedSpace 𝕜 (TangentSpace 𝓘(𝕜, E') (f x)) := {
-    norm_smul_le a b := by
-      change ‖a • (show E' from b)‖ ≤ ‖a‖ * ‖(show E' from b)‖
-      exact norm_smul_le a (show E' from b) }
-  let eIn := tangentSpaceModelContinuousLinearEquiv (I := 𝓘(𝕜, E)) x
-  let eOut := tangentSpaceModelContinuousLinearEquiv (I := 𝓘(𝕜, E')) (f x)
-  have hraw := h.hasFDerivWithinAt
-  have hout := eOut.hasFDerivAt.comp_hasFDerivWithinAt x hraw
-  have hin : HasFDerivWithinAt (eIn.symm : E → TangentSpace 𝓘(𝕜, E) x)
-      eIn.symm.toContinuousLinearMap s x :=
-    eIn.symm.hasFDerivAt.hasFDerivWithinAt
-  have hboth := hout.comp x hin (by
-    intro y hy
-    exact hy)
-  convert hboth using 1
-  · ext v
-    rfl
-  · ext v
-    rfl
-
-theorem HasMFDerivAt.hasFDerivAt_model
-    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
-    {f : E → E'} {x : E}
-    {A : TangentSpace 𝓘(𝕜, E) x →L[𝕜] TangentSpace 𝓘(𝕜, E') (f x)}
-    (h : HasMFDerivAt 𝓘(𝕜, E) 𝓘(𝕜, E') f x A) :
-    HasFDerivAt f (tangentLinearMapToModel A) x :=
-  (HasMFDerivWithinAt.hasFDerivWithinAt_model
-    (s := Set.univ) h.hasMFDerivWithinAt).hasFDerivAt_of_univ
 
 noncomputable def tangentBilinearFormToModel [hI : IsManifold I 1 M] (x : M)
     (A : TangentSpace I x →L[𝕜] TangentSpace I x →L[𝕜] 𝕜) :
@@ -275,12 +206,6 @@ theorem tangentBilinearFormToModel_apply [IsManifold I 1 M] (x : M)
 
 noncomputable def constantModelVectorField (v : E) (x : E) : TangentSpace 𝓘(𝕜, E) x :=
   (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(𝕜, E)) x).symm v
-
-theorem constantModelVectorField_apply (v x : E) :
-    tangentSpaceModelContinuousLinearEquiv (I := 𝓘(𝕜, E)) x
-        (constantModelVectorField v x) = v := by
-  exact (tangentSpaceModelContinuousLinearEquiv
-    (I := 𝓘(𝕜, E)) x).apply_symm_apply v
 
 theorem mvfderiv_apply_eq_fderivWithin_writtenInExtChartAt
     {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]

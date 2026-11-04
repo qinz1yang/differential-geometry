@@ -130,7 +130,7 @@ theorem isClosed_totalSpace_hamiltonIveyRegion {K : ℝ} (hK : 0 < K) :
   let S := selfAdjointSubbundle (I := I) (F := F) (V := V) (n := n)
   let := S.totalSpaceTopology
   let := S.fiberBundle
-  let := S.vector_bundle
+  let := S.vectorPrebundle.toVectorBundle
   let := S.contMDiffVectorBundle
   rw [← isOpen_compl_iff, isOpen_iff_mem_nhds]
   intro z hz
@@ -191,7 +191,7 @@ theorem isParallelSet_selfAdjoint_hamiltonIveyRegion
     let S := selfAdjointSubbundle (I := I) (F := F) (V := V) (n := ∞)
     let := S.totalSpaceTopology
     let := S.fiberBundle
-    let := S.vector_bundle
+    let := S.vectorPrebundle.toVectorBundle
     let := S.contMDiffVectorBundle
     (cov.selfAdjoint hmetric).IsParallelSet
       {z : TotalSpace (Fin S.rank → ℝ) (fun x => S.fiber x) |
@@ -251,7 +251,7 @@ theorem isParallelClosedConvexFamily_selfAdjoint_hamiltonIveyRegion
     let S := selfAdjointSubbundle (I := I) (F := F) (V := V) (n := ∞)
     letI := S.totalSpaceTopology
     letI := S.fiberBundle
-    letI := S.vector_bundle
+    letI := S.vectorPrebundle.toVectorBundle
     letI := S.contMDiffVectorBundle
     CovariantDerivative.IsParallelClosedConvexFamily
       (fun q => (cov q).selfAdjoint (hmetric q))
@@ -262,7 +262,7 @@ theorem isParallelClosedConvexFamily_selfAdjoint_hamiltonIveyRegion
   let S := selfAdjointSubbundle (I := I) (F := F) (V := V) (n := ∞)
   let := S.totalSpaceTopology
   let := S.fiberBundle
-  let := S.vector_bundle
+  let := S.vectorPrebundle.toVectorBundle
   let := S.contMDiffVectorBundle
   refine ⟨isClosed_totalSpace_hamiltonIveyRegion (I := I) (F := F) (V := V) hK,
     ?_, ?_, ?_⟩
@@ -296,14 +296,14 @@ theorem isParallelClosedConvexFamily_selfAdjoint_exteriorPower_hamiltonIveyRegio
     let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     let := Bundle.ExteriorPower.totalSpaceTopology F V 2
     let := Bundle.ExteriorPower.fiberBundle F V 2
-    let := Bundle.ExteriorPower.vector_bundle F V 2
+    let := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
     let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     let := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
     let S := selfAdjointSubbundle (I := I) (F := ⋀[ℝ]^2 F)
       (V := fun x => ⋀[ℝ]^2 (V x)) (n := ∞)
     let := S.totalSpaceTopology
     let := S.fiberBundle
-    let := S.vector_bundle
+    let := S.vectorPrebundle.toVectorBundle
     let := S.contMDiffVectorBundle
     CovariantDerivative.IsParallelClosedConvexFamily
       (fun q => ((cov q).exteriorPower 2).selfAdjoint ((hmetric q).exteriorPower 2))
@@ -311,7 +311,7 @@ theorem isParallelClosedConvexFamily_selfAdjoint_exteriorPower_hamiltonIveyRegio
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let := Bundle.ExteriorPower.fiberBundle F V 2
-  let := Bundle.ExteriorPower.vector_bundle F V 2
+  let := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
   let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
   apply isParallelClosedConvexFamily_selfAdjoint_hamiltonIveyRegion

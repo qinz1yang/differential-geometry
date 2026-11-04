@@ -227,10 +227,6 @@ theorem restrictProj_eq (O : TopologicalSpace.Opens R.Base) (x : R.restrictDomai
       R.proj ⟨x, hx⟩ = ((R.restrictProj O x : O) : R.Base) :=
   (R.toSmoothFiberBundle).restrictProj_eq O x
 
-theorem isOpenEmbedding_val (O : TopologicalSpace.Opens R.Base) :
-    Topology.IsOpenEmbedding (Subtype.val : O → R.Base) :=
-  O.isOpen.isOpenEmbedding_subtypeVal
-
 theorem contMDiff_val (O : TopologicalSpace.Opens R.Base) :
     ContMDiff (𝓡 2) (𝓡 2) ∞ (Subtype.val : O → R.Base) :=
   contMDiff_subtype_val

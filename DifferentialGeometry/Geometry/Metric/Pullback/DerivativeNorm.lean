@@ -39,9 +39,9 @@ theorem mfderiv_comp_val (Fm : M → N) (U : Opens M) (hF : ContMDiffOn I J ∞ 
     (v : TangentSpace I x) :
     mfderiv I J (fun z : U => Fm z) x v = mfderiv I J Fm (x : M) v := by
   have hx : ContMDiffAt I J ∞ Fm (x : M) := hF.contMDiffAt (U.isOpen.mem_nhds x.property)
-  have h1 : MDifferentiableAt I J Fm (x : M) := hx.mdifferentiableAt DifferentialGeometry.infty_ne_zero
+  have h1 : MDifferentiableAt I J Fm (x : M) := hx.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
   have h2 : MDifferentiableAt I I (Subtype.val : U → M) x :=
-    (contMDiff_subtype_val (I := I) (U := U)).mdifferentiableAt DifferentialGeometry.infty_ne_zero
+    (contMDiff_subtype_val (I := I) (U := U)).mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
   have := mfderiv_comp (I := I) (I' := I) (I'' := J) x h1 h2
   change mfderiv I J (Fm ∘ (Subtype.val : U → M)) x v = _
   rw [this]

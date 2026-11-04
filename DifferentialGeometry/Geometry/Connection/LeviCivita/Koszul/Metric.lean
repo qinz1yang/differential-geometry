@@ -57,7 +57,12 @@ private theorem dir_const_eval2
         (fun y ↦ B y w u) z =
       fderiv Real B z v w u := by
   unfold directionalDerivAlong
-  rw [mvfderiv_model_apply_eq_fderiv, constantModelVectorField_apply]
+  rw [mvfderiv_model_apply_eq_fderiv]
+  change fderiv ℝ (fun y ↦ B y w u) z
+      ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) z)
+        ((tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) z).symm v)) =
+    fderiv ℝ B z v w u
+  rw [ContinuousLinearEquiv.apply_symm_apply]
   exact fderiv_eval2 hB u v w
 
 omit [FiniteDimensional Real E] in

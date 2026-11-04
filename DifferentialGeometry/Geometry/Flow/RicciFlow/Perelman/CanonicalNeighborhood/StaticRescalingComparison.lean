@@ -78,7 +78,7 @@ def MetricComparisonOn.staticRescale
   have hA (y : N) (v : Fin 2 → TangentSpace I y) :
       A y v = (c • C.pullback t) y v - (scaleMetric q hq (h t)).inner y (v 0) (v 1) := by
     simp only [A, ContMDiffSection.coe_add, ContMDiffSection.coe_smul, Pi.add_apply,
-      Pi.smul_apply, Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply, smul_eq_mul,
+      Pi.smul_apply, add_apply, Tensor0SSpace.smul_apply, smul_eq_mul,
       C.jet_zero, metricTensorField_apply, scaleMetric_inner]
     field_simp
     ring

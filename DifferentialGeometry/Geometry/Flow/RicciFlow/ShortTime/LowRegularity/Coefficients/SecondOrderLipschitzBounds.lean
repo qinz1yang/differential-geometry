@@ -94,7 +94,8 @@ private theorem cc_toFun_ext
   rcases B with ⟨⟨b, hb⟩, hB⟩
   have hab : a = b := by
     funext x
-    apply TensorRSSpace.toModel_injective
+    apply (show Function.Injective (fun T : TensorRSSpace _ _ I _ => TensorRSSpace.toModel T) from
+    (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective)
     exact congrFun h x
   subst b
   rfl
@@ -3970,6 +3971,10 @@ theorem lowerScaleActionCoefficients_secondOrderCoefficient_sub
   rw [RicciDeTurckLowOrder.secondOrderCoefficient_eq, RicciDeTurckLowOrder.secondOrderCoefficient_eq]
   apply cc_toFun_ext (I := I) (M := M) g
   funext x
+  have hsub : ∀ a b : TensorRSSpace 4 2 I x,
+      TensorRSSpace.toModel (a - b) =
+        TensorRSSpace.toModel a - TensorRSSpace.toModel b :=
+    fun a b => (tensorRSSpaceContinuousLinearEquiv (I := I) 4 2 x).map_sub a b
   have hSI : Set.uIcc (0 : ℝ) 1 ⊆
       metricPerturbationPathDomain (δ := δ) (δ' := δ) := by
     rw [Set.uIcc_of_le zero_le_one]
@@ -4032,7 +4037,7 @@ theorem lowerScaleActionCoefficients_secondOrderCoefficient_sub
     SmoothCcTensor.toSection_add, SmoothCcTensor.toSection_sub,
     ContMDiffSection.coe_add, ContMDiffSection.coe_sub,
     Pi.add_apply, Pi.sub_apply, TensorRSSpace.toModel_add,
-    TensorRSSpace.toModel_sub]
+    hsub]
   have hAddT := intervalIntegral.integral_add hRTint hSTint
   have hAddU := intervalIntegral.integral_add hRUint hSUint
   have hSub := intervalIntegral.integral_sub

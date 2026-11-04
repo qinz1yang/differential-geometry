@@ -26,9 +26,6 @@ local instance ballCharts_ASML1bT : ChartedSpace (EuclideanHalfSpace 3) (ClosedC
 local instance ballSmooth_ASML1bT : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-local instance fact_finrank_three_ASML1bT :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
-
 theorem inner_stereoNorth_symm_south (x : EuclideanSpace ℝ (Fin 2)) :
     ⟪((DifferentialGeometry.Topology.Handle.stereoChart northPole).symm x :
         EuclideanSpace ℝ (Fin 3)),

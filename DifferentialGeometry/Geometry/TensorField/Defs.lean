@@ -126,11 +126,8 @@ instance tensor0SSpace_isTopologicalAddGroup (s : ℕ) (x : M) :
 
 instance tensor0SSpace_continuousAdd (s : ℕ) (x : M) :
     ContinuousAdd (Tensor0SSpace s I x) :=
-  @Bundle.continuousMultilinearMap.instContinuousAdd
-    𝕜 _ M _ E _ _ (TangentSpace I : M → Type _)
-    (fun y => tangentSpaceNormedAddCommGroup y)
-    (fun y => tangentSpaceNormedSpace y) _ tangentSpaceFiberBundleExplicit
-    tangentSpace_vectorBundleExplicit s x
+  @IsTopologicalAddGroup.toContinuousAdd (Tensor0SSpace s I x) inferInstance _
+    (tensor0SSpace_isTopologicalAddGroup s x)
 
 instance tensor0SSpace_continuousSMul (s : ℕ) (x : M) :
     ContinuousSMul 𝕜 (Tensor0SSpace s I x) :=
@@ -194,12 +191,6 @@ protected theorem Tensor0SSpace.zero_apply (s : ℕ) (x : M)
 
 omit [FiniteDimensional 𝕜 E] in
 @[simp]
-protected theorem Tensor0SSpace.add_apply (s : ℕ) (x : M)
-    (A B : Tensor0SSpace s I x) (v : Fin s → TangentSpace I x) :
-    (A + B) v = A v + B v := rfl
-
-omit [FiniteDimensional 𝕜 E] in
-@[simp]
 protected theorem Tensor0SSpace.smul_apply (s : ℕ) (x : M)
     (c : 𝕜) (A : Tensor0SSpace s I x) (v : Fin s → TangentSpace I x) :
     (c • A) v = c • A v := rfl
@@ -211,28 +202,10 @@ theorem Tensor0SSpace.nsmul_apply (s : ℕ) (x : M)
     (n • A) v = n • A v := rfl
 
 omit [FiniteDimensional 𝕜 E] in
-protected theorem Tensor0SSpace.neg_apply (s : ℕ) (x : M)
-    (A : Tensor0SSpace s I x) (v : Fin s → TangentSpace I x) :
-    (-A) v = -A v := by
-  rw [show -A = (-1 : 𝕜) • A by exact (neg_one_smul 𝕜 A).symm,
-    Tensor0SSpace.smul_apply, neg_one_smul]
-
-omit [FiniteDimensional 𝕜 E] in
 protected theorem Tensor0SSpace.sub_apply (s : ℕ) (x : M)
     (A B : Tensor0SSpace s I x) (v : Fin s → TangentSpace I x) :
     (A - B) v = A v - B v := by
-  rw [sub_eq_add_neg, Tensor0SSpace.add_apply, Tensor0SSpace.neg_apply,
-    sub_eq_add_neg]
-
-omit [FiniteDimensional 𝕜 E] in
-protected theorem Tensor0SSpace.sum_apply {α : Type*} (t : Finset α) (s : ℕ) (x : M)
-    (A : α → Tensor0SSpace s I x) (v : Fin s → TangentSpace I x) :
-    (∑ i ∈ t, A i) v = ∑ i ∈ t, A i v := by
-  classical
-  induction t using Finset.induction with
-  | empty => simp only [Finset.sum_empty, Tensor0SSpace.zero_apply]
-  | insert a t ha =>
-      simp only [Finset.sum_insert ha, Tensor0SSpace.add_apply, *]
+  rw [sub_eq_add_neg, add_apply, neg_apply, sub_eq_add_neg]
 
 omit [FiniteDimensional 𝕜 E] in
 noncomputable def Tensor0SSpace.domDomCongr {s s' : ℕ} {x : M}
@@ -380,17 +353,6 @@ def TensorRSSpace.toCLM {r s : ℕ} {x : M} (T : TensorRSSpace r s I x) :
 
 def TensorRSSpace.ofCLM {r s : ℕ} {x : M}
     (T : Tensor0SSpace r I x →L[𝕜] Tensor0SSpace s I x) : TensorRSSpace r s I x := T
-
-omit [FiniteDimensional 𝕜 E] in
-@[ext]
-theorem tensorRSSpace_ext (r s : ℕ) (x : M)
-    {T T' : TensorRSSpace r s I x}
-    (h : ∀ v : Tensor0SSpace r I x,
-      (show Tensor0SSpace r I x →L[𝕜] Tensor0SSpace s I x from T) v =
-      (show Tensor0SSpace r I x →L[𝕜] Tensor0SSpace s I x from T') v) : T = T' :=
-  ContinuousLinearMap.ext
-    (f := (show Tensor0SSpace r I x →L[𝕜] Tensor0SSpace s I x from T))
-    (g := (show Tensor0SSpace r I x →L[𝕜] Tensor0SSpace s I x from T')) h
 
 instance (s : ℕ) :
     NormedAddCommGroup (Tensor0SModel s 𝕜 E) := by
@@ -634,7 +596,7 @@ omit [FiniteDimensional 𝕜 E] in
 theorem eval_sum {α : Type*} (t : Finset α) {s : ℕ} {x : M}
     (A : α → Tensor0SSpace s I x) (v : Fin s → TangentSpace I x) :
     eval (∑ i ∈ t, A i) v = ∑ i ∈ t, eval (A i) v := by
-  rw [eval_eq, Tensor0SSpace.sum_apply]
+  rw [eval_eq, sum_apply]
   simp only [eval_eq]
 
 def toModel {s : ℕ} {x : M} (T : Tensor0SSpace s I x) :
@@ -740,11 +702,6 @@ theorem toModel_injective {s : ℕ} {x : M} :
   (tensor0SSpaceContinuousLinearEquiv s x).injective
 
 omit [FiniteDimensional 𝕜 E] in
-theorem toModel_surjective {s : ℕ} {x : M} :
-    Function.Surjective (fun T : Tensor0SSpace s I x => toModel T) :=
-  (tensor0SSpaceContinuousLinearEquiv s x).surjective
-
-omit [FiniteDimensional 𝕜 E] in
 theorem toModel_bijective {s : ℕ} {x : M} :
     Function.Bijective (fun T : Tensor0SSpace s I x => toModel T) :=
   (tensor0SSpaceContinuousLinearEquiv s x).bijective
@@ -835,27 +792,13 @@ theorem toModel_neg {r s : ℕ} {x : M} (T : TensorRSSpace r s I x) :
   (tensorRSSpaceContinuousLinearEquiv (I := I) r s x).toLinearEquiv.map_neg T
 
 @[simp]
-theorem toModel_sub {r s : ℕ} {x : M} (T₁ T₂ : TensorRSSpace r s I x) :
-    toModel (T₁ - T₂) = toModel T₁ - toModel T₂ :=
-  (tensorRSSpaceContinuousLinearEquiv (I := I) r s x).toLinearEquiv.map_sub T₁ T₂
-
-@[simp]
 theorem ofModel_toModel {r s : ℕ} {x : M} (T : TensorRSSpace r s I x) :
     ofModel (toModel T) = T :=
   (tensorRSSpaceContinuousLinearEquiv (I := I) r s x).symm_apply_apply T
 
-@[simp]
-theorem toModel_ofModel {r s : ℕ} {x : M} (f : TensorRSModel r s 𝕜 E) :
-    toModel (ofModel (I := I) (x := x) f) = f :=
-  (tensorRSSpaceContinuousLinearEquiv (I := I) r s x).apply_symm_apply f
-
 theorem toModel_continuous {r s : ℕ} {x : M} :
     Continuous (fun T : TensorRSSpace r s I x => toModel T) :=
   (tensorRSSpaceContinuousLinearEquiv (I := I) r s x).continuous_toFun
-
-theorem toModel_injective {r s : ℕ} {x : M} :
-    Function.Injective (fun T : TensorRSSpace r s I x => toModel T) :=
-  (tensorRSSpaceContinuousLinearEquiv (I := I) r s x).injective
 
 theorem toModel_surjective {r s : ℕ} {x : M} :
     Function.Surjective (fun T : TensorRSSpace r s I x => toModel T) :=

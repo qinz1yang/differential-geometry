@@ -16,10 +16,6 @@ def simplexSphereFaces (g : C(coordinateSet ℝ (Fin (n + 2)), X)) (x : X) :
     Fin (n + 3) → C(coordinateSet ℝ (Fin (n + 2)), X) :=
   Fin.cons g (fun _ => ContinuousMap.const _ x)
 
-@[simp] theorem simplexSphereFaces_zero (g : C(coordinateSet ℝ (Fin (n + 2)), X))
-    (x : X) : simplexSphereFaces g x 0 = g := by
-  exact Fin.cons_zero _ _
-
 @[simp] theorem simplexSphereFaces_succ (g : C(coordinateSet ℝ (Fin (n + 2)), X))
     (x : X) (i : Fin (n + 2)) :
     simplexSphereFaces g x i.succ = ContinuousMap.const _ x := by
@@ -34,13 +30,13 @@ theorem simplexSphereFaces_compatible (g : C(coordinateSet ℝ (Fin (n + 2)), X)
   have h (k : Fin (n + 2)) : g (coordinateMap k.succAbove p) = x :=
     hg _ ⟨k, map_succAbove_apply_pivot k p⟩
   induction i using Fin.cases with
-  | zero => simpa only [simplexSphereFaces_zero, Fin.succAbove_zero,
-      simplexSphereFaces_succ, ContinuousMap.const_apply] using h j
+  | zero => simpa only [simplexSphereFaces, Fin.cons_zero, Fin.succAbove_zero,
+      Fin.cons_succ, ContinuousMap.const_apply] using h j
   | succ i =>
       induction j using Fin.cases with
       | zero =>
-          simpa only [simplexSphereFaces_succ, ContinuousMap.const_apply,
-            Fin.succ_succAbove_zero, simplexSphereFaces_zero] using (h (Fin.predAbove 0 i.succ)).symm
+          simpa only [simplexSphereFaces, Fin.cons_succ, ContinuousMap.const_apply,
+            Fin.succ_succAbove_zero, Fin.cons_zero] using (h (Fin.predAbove 0 i.succ)).symm
       | succ j =>
           simp only [simplexSphereFaces_succ, ContinuousMap.const_apply,
             Fin.succ_succAbove_succ]
@@ -85,7 +81,7 @@ theorem simplexSphereMap_natural {n : ℕ} (g : C(coordinateSet ℝ (Fin (n + 2)
   change simplexSphereMap _ _ _ _ = f (simplexSphereMap _ _ _ _)
   rw [simplexSphereMap_face, simplexSphereMap_face]
   induction i using Fin.cases with
-  | zero => rw [simplexSphereFaces_zero, simplexSphereFaces_zero, comp_apply]
+  | zero => simp only [simplexSphereFaces, Fin.cons_zero, comp_apply]
   | succ i => rw [simplexSphereFaces_succ, simplexSphereFaces_succ, const_apply, const_apply]
 
 end DifferentialGeometry.Simplex

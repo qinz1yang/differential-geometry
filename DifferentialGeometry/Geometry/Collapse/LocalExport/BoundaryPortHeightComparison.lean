@@ -53,7 +53,7 @@ theorem EdgeFamilyOn.collar_height
           letI := mX.rescale R⁻¹ (inv_pos.mpr hR)
           letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
           letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-            radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+            Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
           letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
             radialScaledManifold (m := mX) g hmetric R⁻¹ (inv_pos.mpr hR)
           letI : CompleteSpace X := (mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
@@ -95,7 +95,7 @@ theorem EdgeFamilyOn.collar_height
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
@@ -186,7 +186,7 @@ theorem exists_unit_vector_height_saturation
           letI := mX.rescale R⁻¹ (inv_pos.mpr hR)
           letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
           letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-            radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+            Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
           letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
             radialScaledManifold (m := mX) g hmetric R⁻¹ (inv_pos.mpr hR)
           letI : CompleteSpace X := (mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
@@ -262,7 +262,7 @@ theorem norm_mvfderiv_sub_comp_le_of_long_test
           letI := mX.rescale R⁻¹ (inv_pos.mpr hR)
           letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
           letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-            radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+            Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
           letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
             radialScaledManifold (m := mX) g hmetric R⁻¹ (inv_pos.mpr hR)
           letI : CompleteSpace X := (mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
@@ -450,7 +450,7 @@ theorem height_comparison_of_collar
           letI := mX.rescale R⁻¹ (inv_pos.mpr hR)
           letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
           letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-            radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+            Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
           letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
             radialScaledManifold (m := mX) g hmetric R⁻¹ (inv_pos.mpr hR)
           letI : CompleteSpace X := (mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc

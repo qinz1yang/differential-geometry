@@ -246,7 +246,7 @@ theorem tensor0S_eq_sum_chartFrameBasis (α : M) {b : M}
     _ = (∑ Idx : Fin r → Fin (Module.finrank ℝ E),
         f (fun k : Fin r => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Idx k) b) •
           chartFrameBasisModel (I := I) (M := M) α b r Idx) v := by
-      rw [Tensor0SSpace.sum_apply]
+      rw [sum_apply]
       simp [smul_eq_mul]
 
 
@@ -736,7 +736,7 @@ theorem chartTensorRSInputSlotCorrection_component_eq
         (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm
           (chartTrivializationLinearMapSymm (I := I) (M := M) α b
             ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx i)))) = _
-  rw [Tensor0SSpace.eval_eq, Tensor0SSpace.sum_apply]
+  rw [Tensor0SSpace.eval_eq, sum_apply]
   refine Finset.sum_congr rfl (fun Idx' _ => ?_)
   change Tensor0SSpace.eval
       (Sb (inputSlotCoeff (I := I) (M := M) g r α m k Idx Idx' y •

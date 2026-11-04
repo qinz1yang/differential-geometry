@@ -52,7 +52,7 @@ theorem nabla_metric_two_term
   have hzero := nabla_metric_zero (I := I) cov g hmc X x
   rw [hzero] at hsub
   let N := nabla0SFun 2 cov' X (metricTensorField (I := I) g) x
-  rw [show (0 - N) = 0 + -N by rw [sub_eq_add_neg], Tensor0SSpace.add_apply,
+  rw [show (0 - N) = 0 + -N by rw [sub_eq_add_neg], add_apply,
     Tensor0SSpace.zero_apply, zero_add,
     show -N = (-1 : ℝ) • N by rw [neg_one_smul], Tensor0SSpace.smul_apply,
     neg_one_smul] at hsub

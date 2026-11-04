@@ -23,7 +23,7 @@ abbrev CycleHandles.E2 := EuclideanSpace ℝ (Fin 2)
 abbrev CycleHandles.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CycleHandles.S2 := sphere (0 : CycleHandles.E3) 1
 
-local instance cycleHandlesDimension : Fact (Module.finrank ℝ CycleHandles.E3 = 2 + 1) := ⟨by simp⟩
+attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
 
 def cycleHandleInterval : Set ℝ := Ioo (-1 / 2) (3 / 2)
 

@@ -212,8 +212,7 @@ theorem contDiff_blockModelGraph
         →L[ℝ] ℝ)
     (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) :
     ContDiff ℝ ∞ (blockModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ) :=
-  contDiff_orthogonalBlocks (f := modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ)
-    (contDiff_modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ)
+  contDiff_piLp' (p := 2) (contDiff_modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ)
 
 theorem blockModelGraph_own_apply
     (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs

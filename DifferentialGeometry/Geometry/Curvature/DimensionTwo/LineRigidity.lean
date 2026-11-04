@@ -5,8 +5,6 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceRicciA
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -25,10 +23,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-
-local instance surfaceLineScalarFlatOne {P : Type*} [TopologicalSpace P]
-    [ChartedSpace H P] [IsManifold I ∞ P] : IsManifold I 1 P :=
-  IsManifold.of_le (I := I) (M := P) (n := ∞) (by decide)
 
 section Affine
 

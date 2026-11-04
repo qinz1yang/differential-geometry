@@ -229,7 +229,13 @@ theorem deTurckPhiTotPathIntegral_deviation_fibreWeighted_jetL2_ballUniform
     apply SmoothCcTensor.ext
     apply ContMDiffSection.ext
     intro x
-    apply Tensor0SBundle.TensorRSSpace.toModel_injective
+    have hsub : ∀ a b : Tensor0SBundle.TensorRSSpace 4 2 I x,
+        Tensor0SBundle.TensorRSSpace.toModel (a - b) =
+          Tensor0SBundle.TensorRSSpace.toModel a -
+            Tensor0SBundle.TensorRSSpace.toModel b :=
+      fun a b => (tensorRSSpaceContinuousLinearEquiv (I := I) 4 2 x).map_sub a b
+    apply (show Function.Injective (fun T : TensorRSSpace _ _ I _ => TensorRSSpace.toModel T) from
+    (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective)
     change Tensor0SBundle.TensorRSSpace.toModel
         ((deTurckPhiTotPathIntegral (I := I) (M := M) g₀ T T'
           (lt_of_le_of_lt hδ_le hδ₀) hδ (lt_of_le_of_lt hδ'_le hδ₀) hδ'
@@ -242,7 +248,7 @@ theorem deTurckPhiTotPathIntegral_deviation_fibreWeighted_jetL2_ballUniform
           (lt_of_le_of_lt hδ_le hδ₀) hδ (lt_of_le_of_lt hδ'_le hδ₀) hδ').toSection x
         - (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀).toSection x from by
       rw [SmoothCcTensor.toSection_sub]; rfl]
-    rw [Tensor0SBundle.TensorRSSpace.toModel_sub, hPeq, hPdev_def,
+    rw [hsub, hPeq, hPdev_def,
       DifferentialGeometry.Analysis.Parabolic.TensorSpectral.pathIntegralCoeffField_toModel
         (I := I) (M := M) g₀ 4 2
           (fun s => deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀
@@ -273,7 +279,7 @@ theorem deTurckPhiTotPathIntegral_deviation_fibreWeighted_jetL2_ballUniform
               (metricPerturbationPath (I := I) g₀ T T' hδ hδ' t)).toSection x
             - (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g₀ g₀).toSection x from by
           rw [SmoothCcTensor.toSection_sub]; rfl]
-        rw [Tensor0SBundle.TensorRSSpace.toModel_sub])]
+        rw [hsub])]
     rw [intervalIntegral.integral_sub hint intervalIntegrable_const,
       intervalIntegral.integral_const]
     simp only [sub_zero, one_smul]

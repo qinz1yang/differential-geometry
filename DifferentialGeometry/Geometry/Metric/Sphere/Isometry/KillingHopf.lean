@@ -437,7 +437,7 @@ theorem sphere_diffeo_one
         (Module.one_lt_rank_of_one_lt_finrank hfr) (0 : A) 1)
   let : Nonempty (sphere (0 : A) 1) := ⟨p⟩
   have hcov : IsCoveringMap F :=
-    hFlocal.isLocalHomeomorph.covering_compact
+    isLocalHomeomorph_iff_isCoveringMap.mp hFlocal.isLocalHomeomorph
   let d : Diffeomorph (𝓡 n) J (sphere (0 : A) 1) N ∞ :=
     hcov.diffeomorphSc hFlocal
   refine ⟨d, ?_⟩

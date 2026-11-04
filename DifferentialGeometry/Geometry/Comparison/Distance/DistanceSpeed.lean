@@ -47,7 +47,7 @@ theorem riemannianEDistOf_div_tendsto_speed
   have hpSrc : p ∈ psi.source := by
     exact NormalCoordinates.normalChartAt_source (I := I) g p
   have hpsi : MDifferentiableAt I 𝓘(Real, E) psi p :=
-    ((NormalCoordinates.normalChartAt_contMDiffOn (I := I) g p).mdifferentiableOn
+    (((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
       one_ne_zero p hpSrc).mdifferentiableAt
         ((NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds hpSrc)
   have hc : MDifferentiableAt 𝓘(Real, Real) 𝓘(Real, E) c tau := by

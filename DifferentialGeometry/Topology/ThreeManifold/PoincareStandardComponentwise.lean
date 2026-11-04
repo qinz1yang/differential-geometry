@@ -60,7 +60,7 @@ theorem componentInclusionDiffeomorph_preservesOrientation [PreconnectedSpace D.
     ext v
     rfl
   rw [htangent]
-  exact D.componentInclusion_preservesOrientation C x
+  exact (Orientation.map (Fin 3) (D.componentInclusionTangentEquiv C x)).apply_symm_apply _
 
 noncomputable def componentOrientedDiffeomorph [PreconnectedSpace D.Carrier]
     (C : ConnectedComponents D.Carrier) :

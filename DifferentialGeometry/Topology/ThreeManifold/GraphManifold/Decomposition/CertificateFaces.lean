@@ -37,9 +37,6 @@ theorem diskToCell_cellToDisk (x : ClosedCell 2) : diskToCell (cellToDisk x) = x
 theorem continuous_diskToCell : Continuous diskToCell :=
   continuous_subtype_val.subtype_mk _
 
-theorem injective_diskToCell : Injective diskToCell := fun _ _ h =>
-  Subtype.ext (congrArg (fun c : ClosedCell 2 => c.1) h)
-
 theorem mem_diskSphere_iff_diskToCell_mem_diskRim {x : Disk 2} :
     x ∈ diskSphere 2 ↔ diskToCell x ∈ diskRim := by
   rw [diskRim_eq, mem_diskSphere]
@@ -226,7 +223,7 @@ theorem exists_disk_param (f : Fin D.faceCount) (i : D.FaceEnd f) :
   refine ⟨fun x => ⟨(D.handle h).map (diskToCell x, iccEnd b), hmem _⟩,
     (((D.handle h).continuous_endMap b).comp continuous_diskToCell).subtype_mk _, ?_, ?_, ?_⟩
   · intro x x' hxx'
-    exact injective_diskToCell (congrArg Prod.fst ((D.handle h).injective
+    exact Isometry.injective (f := diskToCell) (fun _ _ => rfl) (congrArg Prod.fst ((D.handle h).injective
       (congrArg Subtype.val hxx')))
   · ext y
     constructor

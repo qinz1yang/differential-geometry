@@ -89,10 +89,16 @@ protected theorem MatrixSum.isClosed_unitary [T1Space α] :
   .inter (isClosed_singleton.preimage <| by fun_prop) (isClosed_singleton.preimage <| by fun_prop)
 
 instance [T1Space α] [LocallyCompactSpace α] :
-    LocallyCompactSpace (unitary (MatrixSum p q α)) :=
-  (MatrixSum.isClosed_unitary ..).isClosedEmbedding_subtypeVal.locallyCompactSpace
+    LocallyCompactSpace (unitary (MatrixSum p q α)) := by
+  let : LocallyCompactSpace (MatrixSum p q α) :=
+    Pi.locallyCompactSpace_of_finite (X := fun _ : p ⊕ q => (p ⊕ q) → α)
+  exact (MatrixSum.isClosed_unitary ..).locallyCompactSpace
 
 instance : IsTopologicalGroup (unitary (MatrixSum p q α)) where
+  continuous_mul := by
+    let : IsTopologicalRing (MatrixSum p q α) :=
+      Matrix.topologicalRing (n := p ⊕ q) (R := α)
+    fun_prop
   continuous_inv := by simp_rw [Inv.inv, star]; fun_prop
 
 end Topology

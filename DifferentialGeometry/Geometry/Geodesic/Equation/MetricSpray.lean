@@ -63,10 +63,6 @@ noncomputable local instance sprayBilinFiniteDim
     FiniteDimensional Real (E →L[Real] E →L[Real] Real) :=
   ContinuousLinearMap.finiteDimensional
 
-noncomputable local instance sprayEndoFiniteDim
-    [FiniteDimensional Real E] : FiniteDimensional Real (E →L[Real] E) :=
-  ContinuousLinearMap.finiteDimensional
-
 noncomputable local instance sprayVecBilinFiniteDim
     [FiniteDimensional Real E] :
     FiniteDimensional Real (E →L[Real] E →L[Real] E) :=

@@ -78,14 +78,14 @@ theorem exteriorPower_apply_congr
     letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
     letI := Bundle.ExteriorPower.totalSpaceTopology F V k
     letI := Bundle.ExteriorPower.fiberBundle F V k
-    letI := Bundle.ExteriorPower.vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     MDifferentiableAt I (I.prod 𝓘(ℝ, ⋀[ℝ]^k F))
       (fun y => (⟨y, u y⟩ : TotalSpace (⋀[ℝ]^k F) (fun z => ⋀[ℝ]^k (V z)))) x →
       D.exteriorPower k u x X = C.exteriorPower k u x X := by
   let : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   let := Bundle.ExteriorPower.totalSpaceTopology F V k
   let := Bundle.ExteriorPower.fiberBundle F V k
-  let := Bundle.ExteriorPower.vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   intro hu
   apply (_root_.exteriorPower.alternatingDualEquiv k).injective
   apply ContinuousLinearMap.ext

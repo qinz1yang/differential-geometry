@@ -567,12 +567,6 @@ lemma chartFiberCoord_contMDiffOn (α : M) :
   exact (hiff.mp hid).2
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-lemma proj_contMDiffOn (s : Set (TangentBundle I M)) :
-    ContMDiffOn I.tangent I ∞
-      (Bundle.TotalSpace.proj : TangentBundle I M → M) s :=
-  (Bundle.contMDiff_proj (TangentSpace I) (n := (∞ : WithTop ℕ∞))).contMDiffOn
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma extChartAt_proj_contMDiffOn (α : M) :
     ContMDiffOn I.tangent 𝓘(ℝ, E) ∞
       (fun p : TangentBundle I M => extChartAt I α p.proj)
@@ -581,7 +575,7 @@ lemma extChartAt_proj_contMDiffOn (α : M) :
   have hproj : ContMDiffOn I.tangent I ∞
       (Bundle.TotalSpace.proj : TangentBundle I M → M)
       (geodesicChartDomain (I := I) α) :=
-    proj_contMDiffOn (I := I) (M := M) _
+    Bundle.contMDiffOn_proj (TangentSpace I) (n := (∞ : WithTop ℕ∞))
   have hchart : ContMDiffOn I 𝓘(ℝ, E) ∞ (extChartAt I α : M → E)
       (chartAt H α).source := contMDiffOn_extChartAt
   have hsubset : geodesicChartDomain (I := I) α ⊆

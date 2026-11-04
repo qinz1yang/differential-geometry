@@ -73,15 +73,15 @@ theorem collapseRelativeComparison_bijective_of_subsingleton {A : Set X} (hA : A
     rw [show e.symm ((collapseMap A) x) = x from e.symm_apply_apply x]
     exact hx
   have hiso : Function.Bijective (integralRelativeHomologyMap n
-      (⟨e, e.continuous⟩ : C(X, collapseSpace A)) (collapseMap_mapsTo A)) := by
+      (⟨e, e.continuous⟩ : C(X, collapseSpace A)) (Set.mapsTo_image (collapseMap A) A)) := by
     have h := ConcreteCategory.bijective_of_isIso
       (integralRelativeHomologyHomeomorphIso n e A (collapseMap A '' A)
-        (collapseMap_mapsTo A) he').hom
+        (Set.mapsTo_image (collapseMap A) A) he').hom
     change Function.Bijective (integralRelativeHomologyMap n
-      (⟨e, e.continuous⟩ : C(X, collapseSpace A)) (collapseMap_mapsTo A)) at h
+      (⟨e, e.continuous⟩ : C(X, collapseSpace A)) (Set.mapsTo_image (collapseMap A) A)) at h
     exact h
   have hmap : collapseRelativeComparison n A = integralRelativeHomologyMap n
-      (⟨e, e.continuous⟩ : C(X, collapseSpace A)) (collapseMap_mapsTo A) := by
+      (⟨e, e.continuous⟩ : C(X, collapseSpace A)) (Set.mapsTo_image (collapseMap A) A) := by
     unfold collapseRelativeComparison
     exact integralRelativeHomologyMap_congr (h := by ext x; rfl) _ _
   rwa [← hmap] at hiso

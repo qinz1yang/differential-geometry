@@ -23,11 +23,13 @@ attribute [local instance] DifferentialGeometry.Geometry.Collapse.sphereDimensio
   DifferentialGeometry.Geometry.Collapse.cylinderDimension
   DifferentialGeometry.Geometry.Collapse.sphereCompact
   DifferentialGeometry.Geometry.Collapse.sphereConnected
-  DifferentialGeometry.Geometry.Collapse.threeSigmaCompact
 
 open private slimSphere_factor_bound from DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
 
 namespace DifferentialGeometry.Geometry.Collapse
+
+local instance : SigmaCompactSpace sphereCylinderRechart :=
+  sphereCylinderRechartDiffeomorph.symm.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
 
 universe u
 

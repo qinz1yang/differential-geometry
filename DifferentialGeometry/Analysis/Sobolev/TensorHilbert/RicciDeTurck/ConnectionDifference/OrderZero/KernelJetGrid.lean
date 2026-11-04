@@ -105,7 +105,7 @@ theorem connectionDifferenceContrInsertionInnerField_eq_reindex_slotExtend
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  refine tensorRSSpace_ext 2 3 x (fun D => ?_)
+  refine ContinuousLinearMap.ext (fun D => ?_)
   apply Tensor0SSpace.toModel_injective
   refine ContinuousMultilinearMap.ext (fun u => ?_)
   have hL : Tensor0SSpace.toModel
@@ -311,7 +311,7 @@ theorem connectionDifferenceGradContrInsertionField_eq_reindex_slotExtend
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  refine tensorRSSpace_ext 2 4 x (fun D => ?_)
+  refine ContinuousLinearMap.ext (fun D => ?_)
   apply Tensor0SSpace.toModel_injective
   refine ContinuousMultilinearMap.ext (fun u => ?_)
   have hvec : Matrix.vecTail u = ![u 1, u 2, u 3] := by

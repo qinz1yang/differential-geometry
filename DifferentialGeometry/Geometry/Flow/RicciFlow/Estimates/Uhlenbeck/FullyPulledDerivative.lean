@@ -7,8 +7,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.I
 
 open DifferentialGeometry.Geometry.Curvature
 
-set_option autoImplicit false
-
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
@@ -29,16 +27,6 @@ noncomputable def uhlenbeckPulledTensor0SAt
     (U : TangentSpace I x →L[Real] TangentSpace I x)
     (A : Tensor0SSpace s I x) : Tensor0SSpace s I x :=
   A.compContinuousLinearMap (fun _ : Fin s ↦ U)
-
-omit [FiniteDimensional Real E] [CompleteSpace E]
-    [IsManifold I ∞ M] [IsManifold I 2 M]
-    [SigmaCompactSpace M] [T2Space M] in
-@[simp] theorem uhlenbeckPulledTensor0SAt_apply
-    {s : Nat} {x : M}
-    (U : TangentSpace I x →L[Real] TangentSpace I x)
-    (A : Tensor0SSpace s I x) (slots : Fin s → TangentSpace I x) :
-    uhlenbeckPulledTensor0SAt (I := I) U A slots = A (fun i ↦ U (slots i)) := by
-  exact ContinuousMultilinearMap.compContinuousLinearMap_apply _ _ _
 
 noncomputable def uhlenbeckPulledCovariantDerivativeAt
     {s : Nat}
@@ -63,7 +51,7 @@ omit [CompleteSpace E] [IsManifold I ∞ M]
     uhlenbeckPulledCovariantDerivativeAt (I := I) cov A x U slots =
       totalNabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
         s cov A x (fun i ↦ U (slots i)) := by
-  exact uhlenbeckPulledTensor0SAt_apply (I := I) U _ slots
+  exact ContinuousMultilinearMap.compContinuousLinearMap_apply _ (fun _ ↦ U) slots
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem uhlenbeckPulledCovariantDerivativeAt_eq_realized
@@ -132,7 +120,8 @@ omit [SigmaCompactSpace M] in
     uhlenbeckPulledNablaKRm04At (I := I) S basisAt iota t x k slots =
       nablaKRm04Field (I := I) S t k x
         (fun a ↦ uhlenbeckEndomorphismAt (basisAt x) iota t (slots a)) := by
-  exact uhlenbeckPulledTensor0SAt_apply (I := I) _ _ slots
+  exact ContinuousMultilinearMap.compContinuousLinearMap_apply _
+    (fun _ ↦ uhlenbeckEndomorphismAt (basisAt x) iota t) slots
 
 omit [SigmaCompactSpace M] in
 theorem uhlenbeckPulledNablaKRm04At_succ

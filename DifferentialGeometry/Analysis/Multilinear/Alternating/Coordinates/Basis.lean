@@ -89,10 +89,9 @@ theorem curryFin_elementaryCovector
     ∑ i : Fin (k + 1), ((-1 : 𝕜) ^ i.val * b (I i) x) •
       elementaryCovector b (I ∘ Fin.succAbove i) := by
   ext v
-  simp only [curryFin_apply, sum_apply, smul_apply, smul_eq_mul]
+  simp only [curryFin, curryLeft_apply_apply, sum_apply, smul_apply, smul_eq_mul]
   rw [elementaryCovector_apply, Matrix.det_succ_column_zero]
   apply Finset.sum_congr rfl; intro i _
-  simp only [Fin.cons_zero]
   congr 1; rw [elementaryCovector_apply]; congr 1
 
 theorem elementaryCovector_basis_eval
@@ -250,7 +249,7 @@ theorem elementaryCovector_span
     intro ι hne
     rw [hσ, Fin.multiKroneckerDelta_symm (R := 𝕜),
       Fin.multiKroneckerDelta_eq_zero]
-    intro τ h; apply hne; apply Equiv.Perm.orderEmb_eq_of_range_eq
+    intro τ h; apply hne; apply OrderEmbedding.eq_of_range_eq
     have := congr_arg Set.range h
     simp [Set.range_comp] at this
     exact this.symm

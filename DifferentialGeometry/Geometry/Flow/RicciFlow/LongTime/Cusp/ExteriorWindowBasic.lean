@@ -5,7 +5,6 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.RicciFlow.Surgery DifferentialGeometry.RicciFlow.LongTime
@@ -20,6 +19,9 @@ instance secondCountable_carrier (S : OrientedThreeStage.{u}) :
 instance sigmaCompact_survivorDomain (H : ObservedHistory.{u})
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) :
     SigmaCompactSpace (H.backwardSurvivorDomain first last hle) := by
+  have : SecondCountableTopology (H.stage last).Carrier :=
+    ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin 3))
+      (H.stage last).Carrier
   have : LocallyCompactSpace (H.backwardSurvivorDomain first last hle) :=
     (H.backwardSurvivorDomain first last hle).isOpen.locallyCompactSpace
   infer_instance

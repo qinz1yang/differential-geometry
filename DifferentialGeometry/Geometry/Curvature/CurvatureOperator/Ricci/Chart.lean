@@ -48,7 +48,7 @@ theorem ricciSharp_chart
   change trivToE (I := I) α x
       (metricSharp (I := I) g x ((ricciTensor (I := I) g x v).toLinearMap)) = _
   have hv : trivFromE (I := I) α x (trivToE (I := I) α x v) = v :=
-    trivFromE_trivToE (I := I) α hx v
+    (trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) hx v
   have hcvx : cv x = (ricciTensor (I := I) g x v).toLinearMap := by
     simp only [cv, hv]
   rw [← hcvx]

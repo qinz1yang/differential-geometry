@@ -91,7 +91,7 @@ theorem exists_with_prescribed_boundary_components
     obtain ⟨c, hc, hnormal⟩ := DifferentialGeometry.Manifold.BoundaryCollar.collar_normal_eq_pos_mul_proj S Y e hq0 hqb
     have hv := hnormal (W q)
     have hpush : mfderiv (J.prod (𝓡∂ 1)) I e q (W q) = V (e q).val :=
-      (isInvertible_mfderiv_diffeomorph e (by simp) q).self_apply_inverse _
+      (Diffeomorph.isInvertible_mfderiv e (by simp) (x := q)).self_apply_inverse _
     rw [hpush] at hv
     have hu := hnormal (T q.val.1,
       (DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc q.val.2).symm (b q.val.1))
@@ -122,6 +122,6 @@ theorem exists_with_prescribed_boundary_components
     (hGU (e q).val (hzero q hq)).self_of_nhds.trans (hUzero q hq)
   change (mfderiv (J.prod (𝓡∂ 1)) I e q).inverse (G (e q).val) = _
   exact (congrArg (mfderiv (J.prod (𝓡∂ 1)) I e q).inverse hval).trans
-    ((isInvertible_mfderiv_diffeomorph e (by simp) q).inverse_apply_self _)
+    ((Diffeomorph.isInvertible_mfderiv e (by simp) (x := q)).inverse_apply_self _)
 
 end DifferentialGeometry.VectorField

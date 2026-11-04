@@ -19,8 +19,7 @@ noncomputable section
 abbrev RoundThree := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 local instance instFactFinrankEuclideanSpaceFinFour :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
-local instance instFactFinrankEuclideanSpaceFinThree :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
+attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
 
 def sphericalModelMetric : SmoothRiemannianMetric (𝓡 3) RoundThree := roundMetric
 

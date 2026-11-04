@@ -140,12 +140,6 @@ theorem Lp.uncurry_curry (hp : p ≠ ⊤) (f : Lp E p (μ.prod ν)) :
   (LinearIsometryEquiv.ofSurjective (Lp.uncurry 𝕜 hp)
     (Lp.uncurry_surjective hp)).apply_symm_apply f
 
-@[simp]
-theorem Lp.curry_uncurry (hp : p ≠ ⊤) (f : Lp (Lp E p ν) p μ) :
-    Lp.curry 𝕜 hp (Lp.uncurry 𝕜 hp f) = f :=
-  (LinearIsometryEquiv.ofSurjective (Lp.uncurry 𝕜 hp)
-    (Lp.uncurry_surjective hp)).symm_apply_apply f
-
 theorem Lp.curry_coeFn (hp : p ≠ ⊤) (f : Lp E p (μ.prod ν)) :
     ∀ᵐ a ∂μ, (Lp.curry 𝕜 hp f a : B → E) =ᵐ[ν] fun b => f (a, b) := by
   have h := Lp.uncurry_coeFn (𝕜 := 𝕜) hp (Lp.curry 𝕜 hp f)

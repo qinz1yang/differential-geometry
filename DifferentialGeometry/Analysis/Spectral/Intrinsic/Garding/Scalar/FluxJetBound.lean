@@ -351,14 +351,21 @@ theorem scalarFlux_eq_slot (q h : SmoothRiemannianMetric I M) :
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply tensorRSSpace_ext 1 1 x
+  apply ContinuousLinearMap.ext
   intro om
   apply cotangentToDualLinear_injective (I := I) (x := x)
   apply LinearMap.ext
   intro w
   rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply]
-  rw [scalarFlux_eval (I := I) (M := M), slotInsertEndoCc_toSection,
-    DifferentialGeometry.Geometry.Connection.cotangent_slot_apply (I := I) (M := M)]
+  rw [scalarFlux_eval (I := I) (M := M)]
+  have hL : ((endoSlotZeroCcTensor (I := I) (M := M) q 0
+        (metricComparisonDifferenceEndomorphismField (I := I) (M := M) q h)).toSection x) om =
+      slotInsertEndoFib (I := I) (M := M) (0 + 1) 0 x
+        ((metricComparisonDifferenceEndomorphismField (I := I) (M := M) q h) x) om :=
+    congrArg (fun L : Tensor0SSpace (0 + 1) I x →L[ℝ] Tensor0SSpace (0 + 1) I x => L om)
+      (slotInsertEndoCc_toSection (I := I) (M := M) q 0
+        (metricComparisonDifferenceEndomorphismField (I := I) (M := M) q h) x)
+  rw [hL, DifferentialGeometry.Geometry.Connection.cotangent_slot_apply (I := I) (M := M)]
   rfl
 
 omit [SigmaCompactSpace M] in

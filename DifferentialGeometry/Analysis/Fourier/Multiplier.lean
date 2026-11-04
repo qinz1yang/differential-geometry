@@ -46,14 +46,6 @@ def fourierMultiplier (m : E → ℂ) (hm : Measurable m) {M : ℝ}
     Lp ℂ 2 (volume : Measure E) :=
   (Lp.fourierTransformₗᵢ E ℂ).symm (mulLp m hm hM (Lp.fourierTransformₗᵢ E ℂ f))
 
-theorem fourierMultiplier_fourier (m : E → ℂ) (hm : Measurable m) {M : ℝ}
-    (hM : ∀ ξ, ‖m ξ‖ ≤ M) (f : Lp ℂ 2 (volume : Measure E)) :
-    Lp.fourierTransformₗᵢ E ℂ (fourierMultiplier m hm hM f) =
-      (memLp_mul_of_bound m hm hM (Lp.fourierTransformₗᵢ E ℂ f)).toLp
-        (fun ξ => m ξ * Lp.fourierTransformₗᵢ E ℂ f ξ) := by
-  unfold fourierMultiplier mulLp
-  exact LinearIsometryEquiv.apply_symm_apply _ _
-
 theorem norm_fourierMultiplier_le (m : E → ℂ) (hm : Measurable m) {M : ℝ}
     (hM : ∀ ξ, ‖m ξ‖ ≤ M) (f : Lp ℂ 2 (volume : Measure E)) :
     ‖fourierMultiplier m hm hM f‖ ≤ M * ‖f‖ := by

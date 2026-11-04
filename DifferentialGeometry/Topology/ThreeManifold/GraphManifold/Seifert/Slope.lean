@@ -119,10 +119,6 @@ def torusUnit (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) : GL (Fin 2)
     by rw [← torusMatrix_trans, Diffeomorph.symm_trans_self, torusMatrix_refl],
     by rw [← torusMatrix_trans, Diffeomorph.self_trans_symm, torusMatrix_refl]⟩
 
-theorem val_torusUnit (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
-    (torusUnit φ : Matrix (Fin 2) (Fin 2) ℤ) = torusMatrix φ :=
-  rfl
-
 theorem torusMatrix_det (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
     (torusMatrix φ).det = 1 ∨ (torusMatrix φ).det = -1 :=
   Int.isUnit_iff.mp (Matrix.isUnits_det_units (torusUnit φ))

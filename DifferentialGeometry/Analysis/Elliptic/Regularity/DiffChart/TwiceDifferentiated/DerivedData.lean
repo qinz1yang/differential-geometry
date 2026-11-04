@@ -73,7 +73,7 @@ private lemma integral_chosenSecond_mul_eq_integral_u_mixed
   have hψj_smooth : ContDiff ℝ (⊤ : ℕ∞) ψj :=
     Parabolic.TensorSpectral.contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth j
   have hψj_cs : HasCompactSupport ψj :=
-    Parabolic.TensorSpectral.hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs j
+    hψ_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single j 1)
   have hψj_support : tsupport ψj ⊆ Ω :=
     (Parabolic.TensorSpectral.tsupport_fderiv_apply_single_subset ψ j).trans hψ_support
   have h_u_memW1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2 u Ω := hu.memW1p

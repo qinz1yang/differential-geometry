@@ -5,6 +5,7 @@ Coauthors: Jack McCarthy
 module
 
 public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.Order.Hom.Set
 public import DifferentialGeometry.Analysis.Multilinear.Alternating.Reindexing.FiniteEquivalence
 
 @[expose] public section
@@ -15,7 +16,7 @@ open Fin
 
 variable {m n p k : ℕ}
 
-@[simps!]
+@[simps! apply_apply]
 def addAssocPerm : Equiv.Perm ((Fin m ⊕ Fin n) ⊕ Fin p) ≃ Equiv.Perm (Fin m ⊕ Fin n ⊕ Fin p) :=
     Equiv.permCongr (Equiv.sumAssoc (Fin m) (Fin n) (Fin p))
 
@@ -148,11 +149,6 @@ def sumCommPermEqFin : Equiv.Perm (Fin m ⊕ Fin m) ≃ Equiv.Perm (Fin m ⊕ Fi
   MulAut.conj (Equiv.sumComm (Fin m) (Fin m))
 
 @[simp]
-lemma sumComm_inv : (Equiv.sumComm (Fin m) (Fin m))⁻¹ = (Equiv.sumComm (Fin m) (Fin m)) := by
-  ext i
-  simp [Equiv.Perm.inv_def]
-
-@[simp]
 lemma sumCommPerm_eqFin_sumCommPerm_eqFin (σ₁ : Equiv.Perm (Fin m ⊕ Fin m)) :
     sumCommPermEqFin (sumCommPermEqFin σ₁) = σ₁ := by
   ext i
@@ -165,7 +161,9 @@ lemma sumCommPerm_eqFin_spec (a b : Equiv.Perm (Fin m ⊕ Fin m))
     := by
   apply Quot.sound
   rw [@QuotientGroup.leftRel_apply] at h ⊢
-  simp only [sumCommPermEqFin, EquivLike.coe_coe, MulAut.conj_apply, sumComm_inv,
+  have hsumComm : (Equiv.sumComm (Fin m) (Fin m))⁻¹ = Equiv.sumComm (Fin m) (Fin m) :=
+    Equiv.sumComm_symm _ _
+  simp only [sumCommPermEqFin, EquivLike.coe_coe, MulAut.conj_apply, hsumComm,
     mul_assoc, mul_inv_rev]
   have this (c) : Equiv.sumComm (Fin m) (Fin m) * (Equiv.sumComm (Fin m) (Fin m) * c) = c := by
     ext
@@ -181,7 +179,9 @@ lemma sumCommPerm_eqFin_spec (a b : Equiv.Perm (Fin m ⊕ Fin m))
 @[simp]
 lemma sign_sumCommPerm_eqFin (σ₁ : Equiv.Perm (Fin m ⊕ Fin m)) :
     Equiv.Perm.sign (sumCommPermEqFin σ₁) = Equiv.Perm.sign σ₁ := by
-  simp only [sumCommPermEqFin, EquivLike.coe_coe, MulAut.conj_apply, sumComm_inv,
+  have hsumComm : (Equiv.sumComm (Fin m) (Fin m))⁻¹ = Equiv.sumComm (Fin m) (Fin m) :=
+    Equiv.sumComm_symm _ _
+  simp only [sumCommPermEqFin, EquivLike.coe_coe, MulAut.conj_apply, hsumComm,
     Equiv.Perm.sign_mul]
   rw[mul_comm, ← mul_assoc]
   simp
@@ -208,17 +208,11 @@ noncomputable instance instFintypeOrderEmbeddingFinDifferentialGeometry :
     (Set.powersetCard.ofFinEmbEquiv
       (I := Fin n) (n := k)).symm
 
-theorem orderEmb_eq_of_range_eq
-    {I J : Fin k ↪o Fin n}
-    (h : Set.range (⇑I) = Set.range (⇑J)) : I = J :=
-  DFunLike.ext'
-    ((I.strictMono.range_inj_of_wellFoundedLT J.strictMono).mp h)
-
 theorem orderEmb_ne_comp_perm
     {I J : Fin k ↪o Fin n} (hIJ : I ≠ J)
     (σ : Equiv.Perm (Fin k)) :
     (⇑I : Fin k → Fin n) ≠ ⇑J ∘ ⇑σ := by
-  intro heq; apply hIJ; apply orderEmb_eq_of_range_eq
+  intro heq; apply hIJ; apply OrderEmbedding.eq_of_range_eq
   rw [heq, Set.range_comp,
     Equiv.range_eq_univ, Set.image_univ]
 

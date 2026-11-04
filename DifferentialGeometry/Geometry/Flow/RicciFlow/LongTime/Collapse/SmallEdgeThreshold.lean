@@ -101,7 +101,8 @@ theorem edgeSourceSlab_disk_bundle_threshold_smallSources {Δ σ ε μ τ : ℝ}
         ∃ S : SmallManifoldModel (I := I3) M,
         letI _smallMetric := S.metricSpace
         letI _smallBundle := smallModel_edgeBundle S g
-        letI _smallContinuous := smallModel_edgeContinuous S g
+        letI _smallContinuous : IsContinuousRiemannianBundle E3 (fun x : S.Carrier => TangentSpace I3 x) :=
+          Bundle.instIsContinuousRiemannianBundle ((S.metric g).toContinuousRiemannianMetric)
         letI _smallRiemannian := smallModel_edgeManifold S g
           (fun a b => DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm a b)
         let pS := S.diffeo.symm p
@@ -158,7 +159,8 @@ theorem edgeSourceSlab_disk_bundle_threshold_smallSources {Δ σ ε μ τ : ℝ}
   let smallMetric := S.metricSpace
   let gS := S.metric g
   let smallBundle := smallModel_edgeBundle S g
-  let smallContinuous := smallModel_edgeContinuous S g
+  let smallContinuous : IsContinuousRiemannianBundle E3 (fun x : S.Carrier => TangentSpace I3 x) :=
+    Bundle.instIsContinuousRiemannianBundle ((S.metric g).toContinuousRiemannianMetric)
   have hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b) :=
     fun a b => DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm a b
   let smallRiemannian := smallModel_edgeManifold S g hmetric

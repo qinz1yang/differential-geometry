@@ -549,12 +549,6 @@ theorem PieceFold.exists_entering (P : PieceFold W) {q : P.Piece}
   rw [inter_univ, inter_univ, range_modelWithCornersEuclideanHalfSpace]
   rfl
 
-theorem extChartAt_handle_apply (p : ClosedCell 2 × Icc (0 : ℝ) 1) :
-    extChartAt ((𝓡∂ 2).prod (𝓡∂ 1)) p p =
-      (extChartAt (𝓡∂ 2) p.1 p.1, extChartAt (𝓡∂ 1) p.2 p.2) := by
-  rw [extChartAt_prod]
-  rfl
-
 theorem isBoundaryPoint_iccEnd (b : Bool) : (𝓡∂ 1).IsBoundaryPoint (iccEnd b) := by
   cases b
   · rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.iccEnd_false_eq_bot]
@@ -610,9 +604,9 @@ theorem EdgeHandle.exists_entering_vertical (H : EdgeHandle W) {x : ClosedCell 2
   have htint : (𝓡∂ 1).IsInteriorPoint t := Icc_isInteriorPoint_interior ⟨ht0, ht1⟩
   refine exists_entering_of_halfSpace DifferentialGeometry.Geometry.Collapse.standardCircleChart_dimension H.smooth H.mfderiv_bijective
     (ℓ := ℓ₁) hℓ₁0 (O := ℓ₂ ⁻¹' Ioi 0) (isOpen_Ioi.preimage ℓ₂.continuous) ?_ ?_ ?_
-  · rw [mem_preimage, extChartAt_handle_apply]
+  · rw [mem_preimage, extChartAt_prod]
     exact extChartAt_coord_pos_of_isInteriorPoint htint
-  · rw [extChartAt_handle_apply]
+  · rw [extChartAt_prod]
     exact extChartAt_coord_eq_zero_of_isBoundaryPoint hx
   · ext p
     simp only [ModelWithCorners.range_prod, range_modelWithCornersEuclideanHalfSpace, mem_inter_iff,
@@ -644,9 +638,9 @@ theorem EdgeHandle.exists_entering_endDisk (H : EdgeHandle W) {x : ClosedCell 2}
     ((𝓡∂ 2).isInteriorPoint_iff_not_isBoundaryPoint x).mpr hx
   refine exists_entering_of_halfSpace DifferentialGeometry.Geometry.Collapse.standardCircleChart_dimension H.smooth H.mfderiv_bijective
     (ℓ := ℓ₂) hℓ₂0 (O := ℓ₁ ⁻¹' Ioi 0) (isOpen_Ioi.preimage ℓ₁.continuous) ?_ ?_ ?_
-  · rw [mem_preimage, extChartAt_handle_apply]
+  · rw [mem_preimage, extChartAt_prod]
     exact extChartAt_coord_pos_of_isInteriorPoint hxint
-  · rw [extChartAt_handle_apply]
+  · rw [extChartAt_prod]
     exact extChartAt_coord_eq_zero_of_isBoundaryPoint (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.isBoundaryPoint_iccEnd b)
   · ext p
     simp only [ModelWithCorners.range_prod, range_modelWithCornersEuclideanHalfSpace, mem_inter_iff,

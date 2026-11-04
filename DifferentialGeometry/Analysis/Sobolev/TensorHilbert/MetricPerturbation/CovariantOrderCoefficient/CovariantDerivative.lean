@@ -405,7 +405,7 @@ theorem covGrad_inverseMetricDifferenceSlotCoefficient_eq_slotInsert_section
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply tensorRSSpace_ext
+  apply ContinuousLinearMap.ext
   intro D
   apply (tensor0SSpaceFiberContinuousLinearEquiv (I := I) 3 x).injective
   apply ContinuousMultilinearMap.ext

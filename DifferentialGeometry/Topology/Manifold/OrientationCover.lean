@@ -189,7 +189,7 @@ theorem tangentOrientation_section (hdim : Module.finrank ℝ E = n)
 theorem tangentOrientationCover_secondCountable_of_compact [CompactSpace M]
     (hdim : Module.finrank ℝ E = n) :
     SecondCountableTopology (tangentOrientationCover (M := M) hdim) := by
-  let : SecondCountableTopology M := secondCountableTopology_of_compact (E := E)
+  let : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact E M
   exact tangentOrientationCover_secondCountable hdim
 
 end DifferentialGeometry.Topology.Manifold

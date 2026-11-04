@@ -122,7 +122,7 @@ lemma tensor0SToTensorRS_unitZeroSec (t : ℕ) (x : M) (W : TensorRSSpace 0 t I 
     tensor0SToTensorRS (I := I) (M := M) x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from W)
           (unitZeroSec (I := I) (M := M) x)) = W := by
-  apply tensorRSSpace_ext (𝕜 := ℝ) 0 t x
+  apply ContinuousLinearMap.ext
   intro τ
   rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from
         tensor0SToTensorRS (I := I) (M := M) x

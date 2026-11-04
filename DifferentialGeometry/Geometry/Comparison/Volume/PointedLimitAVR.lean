@@ -433,17 +433,6 @@ def pointedEmbeddingPreimage
     Set (MetricSourceDomain (I := I) Φ k) :=
   {x | Φ.map k (x : L.M) ∈ A}
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompleteSpace E]
-    [I.Boundaryless] in
-theorem metricSourceSet_mono
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
-    {subseq : ℕ → ℕ}
-    (Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq) (k : ℕ)
-    {A B : Set L.M} (hAB : A ⊆ B) :
-    metricSourceSet (I := I) Φ k A ⊆ metricSourceSet (I := I) Φ k B :=
-  preimage_mono hAB
-
 omit [I.Boundaryless] in
 theorem eventually_pullback_inner_le_on_compact
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}

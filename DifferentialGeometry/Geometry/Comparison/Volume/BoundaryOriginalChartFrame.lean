@@ -32,7 +32,7 @@ theorem boundaryOriginal_chart_partial_isometry
       G.inner y v w = DifferentialGeometry.Geometry.Connection.metricFlatModelInChart
         g p y v w) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      Analysis.inftyW_ne_zero (M := M)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -47,7 +47,7 @@ theorem boundaryOriginal_chart_partial_isometry
             (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ x v)
             (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ x w) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    Analysis.inftyW_ne_zero (M := M)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g

@@ -107,8 +107,7 @@ theorem sphereCover_one
   let :
       IsRiemannianManifold (𝓡 n)
         (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover Q) :=
-    DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.isRiemannianManifold
-      (I := 𝓡 n) (M := Q) gUC
+    instIsRiemannianManifold (𝓡 n)
   have hEnormBase :
       ∀ (x : Q) (v : TangentSpace (𝓡 n) x),
         ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (g₁.inner x v v)) := by

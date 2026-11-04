@@ -341,7 +341,7 @@ lemma palatiniSlotInsertZero_fullRaisedRev_eq_omRecover
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply tensorRSSpace_ext 1 1 x
+  apply ContinuousLinearMap.ext
   intro om
   apply cotangentToDualLinear_injective (I := I) (x := x)
   apply LinearMap.ext
@@ -403,7 +403,7 @@ private lemma palatiniOmRecover_eq_idEndo_add_raise
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply tensorRSSpace_ext 1 1 x
+  apply ContinuousLinearMap.ext
   intro om
   rw [show (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
         (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀) +

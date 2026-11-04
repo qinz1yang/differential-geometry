@@ -120,12 +120,7 @@ instance instSMul : SMul ℝ (DifferentialForm IM M k) :=
     contMDiff_smul_section (IM := IM) (M := M) (k := k) c α.contMDiff_toFun⟩⟩
 
 @[simp] protected theorem zero_apply (x : M) : (0 : DifferentialForm IM M k) x = 0 := rfl
-@[simp] protected theorem add_apply (α β : DifferentialForm IM M k) (x : M) : (α + β) x = α x + β x := rfl
 @[simp] protected theorem neg_apply (α : DifferentialForm IM M k) (x : M) : (-α) x = (-1 : ℝ) • α x := rfl
-@[simp] protected theorem sub_apply (α β : DifferentialForm IM M k) (x : M) : (α - β) x = α x +
-    (-1 : ℝ) • β x := rfl
-@[simp] protected theorem smul_apply (c : ℝ) (α : DifferentialForm IM M k) (x : M) :
-    (c • α) x = c • α x := rfl
 
 instance instAddCommGroup : AddCommGroup (DifferentialForm IM M k) :=
   { zero := 0
@@ -142,7 +137,8 @@ instance instAddCommGroup : AddCommGroup (DifferentialForm IM M k) :=
       intro a
       apply ContMDiffSection.ext
       intro x
-      simp only [DifferentialForm.add_apply, DifferentialForm.neg_apply, DifferentialForm.zero_apply]
+      rw [show (-a + a) x = (-a) x + a x from congrFun (ContMDiffSection.coe_add (-a) a) x,
+        DifferentialForm.neg_apply, DifferentialForm.zero_apply]
       nth_rw 2 [show a x = (1 : ℝ) • a x from (one_smul ℝ (a x)).symm]
       rw [← add_smul]
       norm_num
@@ -401,7 +397,7 @@ theorem wedge_comm {k l : ℕ} (α : DifferentialForm IM M k) (β : Differential
       ((-1 : ℝ)^(k*l) • DifferentialForm.wedge β α) := by
   apply ContMDiffSection.ext
   intro x
-  simp only [DifferentialForm.wedge, reindex_apply, DifferentialForm.smul_apply]
+  simp only [DifferentialForm.wedge, reindex_apply, ContMDiffSection.coe_smul, Pi.smul_apply]
   exact ContinuousAlternatingMap.wedge_antisymm (𝕜 := ℝ) (M := TangentSpace IM x)
     (m := k) (n := l) (α x) (β x)
 

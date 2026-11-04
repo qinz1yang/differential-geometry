@@ -42,15 +42,12 @@ import all Mathlib.Topology.Order.OrderClosed
 
 noncomputable section
 
-open scoped Manifold ContDiff
+open scoped Manifold ContDiff EuclideanSpace
 open TopologicalSpace
 
 namespace DifferentialGeometry
 
 open DifferentialGeometry (realProjectiveThreeSplit realProjectiveThreeScalarLine realProjectiveThreeScalarLine_apply realProjectiveThreeScalarLine_ext realProjectiveThreeScalarLine_smul)
-
-local instance : Fact (Module.finrank Real (EuclideanSpace Real (Fin 4)) = 3 + 1) :=
-  ⟨by simp⟩
 
 def realProjectiveThreeAffineVector (v : EuclideanSpace Real (Fin 3)) :
     EuclideanSpace Real (Fin 4) :=

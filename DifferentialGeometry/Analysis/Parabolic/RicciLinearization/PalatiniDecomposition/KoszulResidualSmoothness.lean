@@ -657,7 +657,7 @@ lemma ricciCovariantTermSharpGradKoszulResidualField_eq_decomposition (g₀ g₁
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply tensorRSSpace_ext 2 2 x
+  apply ContinuousLinearMap.ext
   intro D
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext

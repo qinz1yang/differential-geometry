@@ -110,7 +110,7 @@ theorem mfderiv_tensorTrivProj_apply_eq_triv_intrinsic
     (I := I) (M := M) g r s S α hb_chart hb_int v]
   rw [fderiv_trivialization_eq_covariantDerivative_add_correction
     (I := I) (M := M) g r s α S hb (fun _ => v) (trivToE (I := I) α b v)
-    (trivFromE_trivToE (I := I) α hb_base v).symm]
+    ((trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) hb_base v).symm]
   congr 1
   exact (tensorRSIntrinsicChartCLM_apply_eq_covariantDerivative_sub_corrections
     (I := I) r s g α (fun b' => S.toSection b') (fun _ => v) b).symm
@@ -147,7 +147,7 @@ theorem mfderiv_tensorTrivProj_apply_eq_chart_pushforward_cov
     (I := I) (M := M) g r s S α hb_chart hb_int (X b)]
   exact fderiv_trivialization_eq_covariantDerivative_add_correction
     (I := I) (M := M) g r s α S hb X (trivToE (I := I) α b (X b))
-    (trivFromE_trivToE (I := I) α hb_base (X b)).symm
+    ((trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) hb_base (X b)).symm
 
 end TensorSpectral
 end Parabolic

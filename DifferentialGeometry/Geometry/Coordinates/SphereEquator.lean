@@ -8,21 +8,16 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Clifford
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 open Set Function Metric
 open DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open scoped Manifold ContDiff Topology BigOperators
+open scoped Manifold ContDiff Topology BigOperators EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
 local instance : Fact (Module.finrank ℝ ℂ = 1 + 1) := ⟨by simp [Complex.finrank_real_complex]⟩
-
-local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨finrank_euclideanSpace_fin⟩
 
 def spherePlaneHeightCoordinates : EuclideanSpace ℝ (Fin 3) ≃L[ℝ] ℂ × ℝ :=
   LinearEquiv.toContinuousLinearEquiv

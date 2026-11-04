@@ -3,10 +3,9 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorPositivity
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ScalarPositivity
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorKernel
+public import DifferentialGeometry.Geometry.Connection.AlongCurveAlternating
 
 @[expose] public section
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -22,12 +21,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M]
-
-noncomputable local instance scalarPositivityTwoFormFiniteDimensional
-    (x : M) :
-    FiniteDimensional Real (TangentSpace I x [⋀^Fin 2]→L[Real] Real) :=
-    (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
-    (Module.finBasis Real (TangentSpace I x))).finiteDimensional_of_finite
 
 omit [T2Space M] in
 theorem curvatureOperatorEndomorphismAt_inner_nonneg_of_mem_nonnegativeCone

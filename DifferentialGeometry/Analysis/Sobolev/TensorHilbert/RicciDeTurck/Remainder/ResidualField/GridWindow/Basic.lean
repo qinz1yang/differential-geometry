@@ -1343,7 +1343,7 @@ private lemma ricciOrderZeroAACommCoeffField_eq_decomposition (P : SmoothCcTenso
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply tensorRSSpace_ext 2 2 x
+  apply ContinuousLinearMap.ext
   intro D
   apply Tensor0SSpace.toModel_injective
   apply ContinuousMultilinearMap.ext
@@ -1770,7 +1770,7 @@ theorem decompositionKernelContractionMonomialField_eq_movingMetricPairTraceOper
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  refine tensorRSSpace_ext 2 2 x (fun D => ?_)
+  refine ContinuousLinearMap.ext (fun D => ?_)
   apply Tensor0SSpace.toModel_injective
   refine ContinuousMultilinearMap.ext (fun v => ?_)
   rw [secondMetricPairTraceOperator_apply_toModel (I := I) (M := M) g₀ g₁

@@ -65,7 +65,7 @@ noncomputable def contractCcTensor (g : SmoothRiemannianMetric I M) (r s : ℕ) 
             (f := fun y : M => TensorRSSpace.toModel (T.toSection y)) hxnot
         have hxz : T.toSection x = 0 := by
           have h0 := TensorRSSpace.toModel_zero (I := I) (r := 1 + r) (s := s + 1) (x := x)
-          exact TensorRSSpace.toModel_injective (hTzero.trans h0.symm)
+          exact (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective (hTzero.trans h0.symm)
         change TensorRSSpace.toModel
             (Tensor0SBundle.contractTrace (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) r s x
               (T.toSection x)) = 0

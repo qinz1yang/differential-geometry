@@ -82,7 +82,7 @@ theorem tsupport_cutoff_subset (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ
     let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-      radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+      Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
     let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
       radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
     let kR : CompleteSpace X :=

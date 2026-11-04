@@ -17,11 +17,6 @@ theorem orderedNerveSubcomplex_mono (h : K ≤ L) : orderedNerveSubcomplex K ≤
 def orderedInclusion (h : K ≤ L) : orderedSimplicialSet K ⟶ orderedSimplicialSet L :=
   SSet.Subcomplex.homOfLE (orderedNerveSubcomplex_mono h)
 
-@[simp]
-theorem orderedInclusion_app_val (h : K ≤ L) (n : SimplexCategoryᵒᵖ)
-    (s : (orderedSimplicialSet K).obj n) :
-    ((orderedInclusion h).app n s).val = s.val := rfl
-
 instance mono_orderedInclusion (h : K ≤ L) : Mono (orderedInclusion h) :=
   inferInstanceAs (Mono (SSet.Subcomplex.homOfLE (orderedNerveSubcomplex_mono h)))
 

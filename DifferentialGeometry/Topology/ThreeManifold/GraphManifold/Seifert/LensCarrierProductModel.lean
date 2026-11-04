@@ -51,10 +51,6 @@ theorem productSphere_ext {x y : ProductSphere} (hz : productSpherePlane x = pro
   apply productSphereCoordinates.injective
   exact Prod.ext hz hh
 
-theorem productSpherePlane_ofCoordinates (z : ℂ) (h : ℝ) (he : ‖z‖ ^ 2 + h ^ 2 = 1) :
-    productSpherePlane (productSphereOfCoordinates z h he) = z :=
-  congrArg Prod.fst (productSphereCoordinates.apply_symm_apply (z, h))
-
 theorem productSphereHeight_ofCoordinates (z : ℂ) (h : ℝ) (he : ‖z‖ ^ 2 + h ^ 2 = 1) :
     productSphereHeight (productSphereOfCoordinates z h he) = h :=
   congrArg Prod.snd (productSphereCoordinates.apply_symm_apply (z, h))
@@ -272,7 +268,8 @@ def productSphereEquator (t : Circle) : ProductSphere :=
 private theorem productSphereEquator_eq_sphereEquator (t : Circle) :
     productSphereEquator t = DifferentialGeometry.Geometry.sphereEquator t := by
   apply productSphere_ext
-  · rw [productSphereEquator, productSpherePlane_ofCoordinates]
+  · rw [productSphereEquator, productSpherePlane, productSphereOfCoordinates,
+      ContinuousLinearEquiv.apply_symm_apply]
     change (t : ℂ) = DifferentialGeometry.Geometry.spherePlane
       (DifferentialGeometry.Geometry.sphereEquator t)
     rw [DifferentialGeometry.Geometry.sphereEquator_plane]
@@ -505,7 +502,8 @@ theorem productCarrierSeam_zero (t : Torus) :
   apply congrArg productCarrierCoordinatesDiffeomorph
   apply Prod.ext
   · apply productSphere_ext
-    · rw [productEquatorMap_plane, productSphereEquator, productSpherePlane_ofCoordinates]
+    · rw [productEquatorMap_plane, productSphereEquator, productSpherePlane,
+        productSphereOfCoordinates, ContinuousLinearEquiv.apply_symm_apply]
       simp [productEquatorRadius, seamClamp_of_mem (by norm_num : (-1 : ℝ) ≤ 0)
         (by norm_num : (0 : ℝ) ≤ 1)]
     · rw [productEquatorMap_height, productSphereEquator, productSphereHeight_ofCoordinates]

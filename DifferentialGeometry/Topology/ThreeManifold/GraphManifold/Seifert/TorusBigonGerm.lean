@@ -544,8 +544,6 @@ theorem bigonGerm_axis {γ N : ℝ → ℝ × ℝ} (hγm : γ (-1) = (-1, 0)) (h
 
 def swapCLM : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ) := (ContinuousLinearEquiv.prodComm ℝ ℝ ℝ : _)
 
-theorem swapCLM_apply (q : ℝ × ℝ) : swapCLM q = q.swap := rfl
-
 def bigonHatDeriv (γ N : ℝ → ℝ × ℝ) (p : ℝ × ℝ) : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ) :=
   (1 - lensCutoff (lensRad p)) • bigonTubeDeriv γ N p +
     (-(fderiv ℝ (lensCutoff ∘ lensRad) p)).smulRight (bigonTube γ N p) +
@@ -566,9 +564,10 @@ theorem bigonHatDeriv_apply_of_eq {γ N : ℝ → ℝ × ℝ} {p : ℝ × ℝ}
     (h : bigonTube γ N p = (lensRad p).swap) (q : ℝ × ℝ) :
     bigonHatDeriv γ N p q = (1 - lensCutoff (lensRad p)) • bigonTubeDeriv γ N p q +
       lensCutoff (lensRad p) • (lensRadDeriv p q).swap := by
+  have hswap : swapCLM (lensRadDeriv p q) = (lensRadDeriv p q).swap :=
+    ContinuousLinearEquiv.prodComm_apply ℝ ℝ ℝ (lensRadDeriv p q)
   simp only [bigonHatDeriv, add_apply, ContinuousLinearMap.smulRight_apply, FunLike.coe_smul,
-    Pi.smul_apply, neg_apply, ContinuousLinearMap.comp_apply, swapCLM_apply,
-    h]
+    Pi.smul_apply, neg_apply, ContinuousLinearMap.comp_apply, hswap, h]
   module
 
 theorem bigonHatDeriv_injective_axis {γ N : ℝ → ℝ × ℝ} {σ w : ℝ} (hσ : σ ^ 2 = 1) (hw : w < 1)

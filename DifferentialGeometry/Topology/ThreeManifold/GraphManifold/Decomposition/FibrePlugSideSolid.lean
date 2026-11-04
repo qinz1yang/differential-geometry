@@ -85,7 +85,7 @@ theorem boundedPlugSideLift_offZero {t : Bool} {q : ℂ × Circle}
 def boundedPlugSideRealLift (t : Bool) (q : ℂ × Circle) :
     (boundedPlugCutCarrier d hs).Carrier :=
   sphereCutAmbientPartialDiffeomorph (boundedPlugCutCollars d)
-    (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)
+    (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise)
     (E.boundedPlugSideLiftMap h hlin t q)
 
 include heq in
@@ -107,7 +107,7 @@ theorem boundedPlugSideRealLift_coreOpen {t : Bool} {q : ℂ × Circle}
   have hp : (z, halfZero) ∈ sphereHalfCollarSource := by change (0 : ℝ) < 1; norm_num
   change sphereCutFold (boundedPlugCutCollars d)
     (sphereCutFullCollar (boundedPlugCutCollars d) (boundedPlugCutCollars_source d hs)
-      (boundedPlugCutCollars_disjoint d) 0 (sphereCutBoundarySide k) (z, halfZero)) = _ at hf
+      (Subsingleton.pairwise) 0 (sphereCutBoundarySide k) (z, halfZero)) = _ at hf
   rw [sphereCutFullCollar_fold _ _ _ _ _ _ hp] at hf
   rw [E.boundedPlugSideRealLift_fold h hlin d hs heq hq hlev] at hf
   have hh : d (z, 0) = E.boundedPlugSideLiftMap h hlin t q := by
@@ -141,12 +141,12 @@ theorem boundedPlugSideRealLift_local {t : Bool} {q : ℂ × Circle}
   have hx := E.boundedPlugSideLift_offZero h hlin d heq hq hlev
   have hsource : E.boundedPlugSideLiftMap h hlin t q ∈
       (sphereCutAmbientPartialDiffeomorph (boundedPlugCutCollars d)
-        (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)).source := by
+        (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise)).source := by
     rw [sphereCutAmbientPartialDiffeomorph_source]
     exact hx
   exact (E.boundedPlugSideLiftMap_local h hlin t q hq h3).comp _ _
     ((sphereCutAmbientPartialDiffeomorph (boundedPlugCutCollars d)
-      (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)).isLocalDiffeomorphAt
+      (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise)).isLocalDiffeomorphAt
         W.model (boundedPlugCutCarrier d hs).model ∞ hsource)
 
 include heq in
@@ -209,7 +209,7 @@ theorem boundedPlugSideFake_eq_real {t : Bool} {q : ℂ × Circle} (h3 : ‖q.1�
   exact congrArg (fun y : W.Carrier =>
     (boundedPlugCutBoundary d hs hI A hA hav).sphereCapCore
       (sphereCutAmbientPartialDiffeomorph (boundedPlugCutCollars d)
-        (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d) y))
+        (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise) y))
     ((congrArg (E.boundedSplitTubeMap h hlin) hraw).trans h2.symm)
 
 theorem boundedPlugSideCappedMap_fake {t : Bool} {q : ℂ × Circle} (h3 : ‖q.1‖ < 3)
@@ -262,7 +262,7 @@ theorem boundedPlugSideFakeMap_local {t : Bool} {q : ℂ × Circle} (h4 : ‖q.1
       (E.boundedPlugSideFakeMap h hlin d hs hI A hA hav t) q := by
   let L : E3 ≃L[ℝ] E3 :=
     (LinearEquiv.smulOfUnit (Units.mk0 (2 : ℝ) (by norm_num))).toContinuousLinearEquiv
-  have a1 := isLocalDiffeomorphAt_torusPD h4
+  have a1 := torusPD.isLocalDiffeomorphAt _ _ ∞ (x := q) h4
   have a2 := a1.comp _ _ ((E.boundedPlugSideFillDiffeomorph h hlin t).symm.isLocalDiffeomorph
     (torusPD q))
   have a3 := a2.comp _ _ (L.toDiffeomorph.isLocalDiffeomorph
@@ -466,7 +466,7 @@ theorem boundedPlugSideCappedMap_collar (t : Bool) (p : Torus) {s : ℝ}
       ((3 - 3 * s / 2 : ℝ) • (p.1 : ℂ), p.2) =
         (boundedPlugCutBoundary d hs hI A hA hav).sphereCapCore
           (sphereCutAmbientPartialDiffeomorph (boundedPlugCutCollars d)
-            (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)
+            (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise)
             (E.toTorus.cutMap (E.toTorus.sideCollar (E.boundedPlugSidePort h t)
               (germHol ((E.boundedSplitCharts h hlin).e₀ * (E.boundedSplitCharts h hlin).d)
                 (E.boundedSplitCharts h hlin).e₁ (E.boundedSplitCharts h hlin).he₁ p,
@@ -479,7 +479,7 @@ theorem boundedPlugSideCappedMap_collar (t : Bool) (p : Torus) {s : ℝ}
   exact congrArg (fun y : W.Carrier =>
     (boundedPlugCutBoundary d hs hI A hA hav).sphereCapCore
       (sphereCutAmbientPartialDiffeomorph (boundedPlugCutCollars d)
-        (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d) y))
+        (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise) y))
     (E.boundedPlugSideLiftMap_collar h hlin t p hs0 hs3 hδ)
 
 theorem boundedPlugSideLiftMap_external (hc : E.toTorus.components.count = 2)
@@ -526,10 +526,10 @@ theorem boundedPlugSideCappedMap_retained_collar (hc : E.toTorus.components.coun
   have hret := B.sphereCapRetained_collar r hp
   have hcEq : B.tori.collar r (τ, halfSpacePoint s hs0) =
       sphereCutAmbientPartialDiffeomorph (boundedPlugCutCollars d)
-        (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)
+        (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise)
         (E.toTorus.external.collar r (τ, halfSpacePoint (ρ * s) (mul_nonneg hρ.le hs0))) := by
     change sphereCutAmbientPartialDiffeomorph (boundedPlugCutCollars d)
-      (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)
+      (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise)
       ((E.toTorus.external.shrink hρ hρ1).collar r (τ, halfSpacePoint s hs0)) = _
     rw [BoundaryTori.shrink_collar_apply, halfSpaceScale_halfPoint]
   have hnative : E.boundedPlugSideCappedMap h hlin d hs hI
@@ -538,7 +538,7 @@ theorem boundedPlugSideCappedMap_retained_collar (hc : E.toTorus.components.coun
         (E.toTorus.external.shrink_image hρ hρ1).symm) havρ t
       ((3 - 3 * (ρ * s) / 2 : ℝ) • (p.1 : ℂ), p.2) =
         B.sphereCapCore (sphereCutAmbientPartialDiffeomorph (boundedPlugCutCollars d)
-          (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)
+          (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise)
           (E.toTorus.external.collar r (τ, halfSpacePoint (ρ * s) (mul_nonneg hρ.le hs0)))) := by
     have hn := norm_three_sub_smul (s := ρ * s) (by linarith [mul_nonneg hρ.le hs0]) p.1
     have hgt := E.boundedPlugSideLevel_gt_three h t (q :=
@@ -550,7 +550,7 @@ theorem boundedPlugSideCappedMap_retained_collar (hc : E.toTorus.components.coun
         (E.toTorus.external.shrink_image hρ hρ1).symm) havρ (by linarith)]
     exact congrArg (fun y : W.Carrier => B.sphereCapCore
       (sphereCutAmbientPartialDiffeomorph (boundedPlugCutCollars d)
-        (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d) y)) hl
+        (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise) y)) hl
   exact hnative.trans ((congrArg B.sphereCapCore hcEq).symm.trans hret.symm)
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

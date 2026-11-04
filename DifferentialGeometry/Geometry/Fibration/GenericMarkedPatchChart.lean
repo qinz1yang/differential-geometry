@@ -19,10 +19,6 @@ open DifferentialGeometry.Analysis
 
 section Patch
 
-theorem clm_smul_apply {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
-    [NormedAddCommGroup E] [NormedSpace ℝ E] (c : ℝ) (u : H →L[ℝ] E) (w : H) :
-    (c • u) w = c • u w := rfl
-
 def markedPatch {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E] (Z : Set H) (u : H →L[ℝ] E) (v : H →L[ℝ] ℝ) (R ℓ : ℝ) : Set H :=
   {w | w ∈ Z ∧ 9 / 10 * R < v w ∧ ‖u w‖ < 11 / 2 * ℓ * R}
 
@@ -44,7 +40,7 @@ theorem mapsTo_markedPatch {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ
     (Z : Set H) (u : H →L[ℝ] E) (v : H →L[ℝ] ℝ) {R : ℝ} (ℓ : ℝ)
     (hR : 0 < R) : MapsTo (R⁻¹ • u) (markedPatch Z u v R ℓ) (ball 0 (11 / 2 * ℓ)) := by
   intro w hw
-  rw [mem_ball_zero_iff, clm_smul_apply, norm_smul, Real.norm_eq_abs,
+  rw [mem_ball_zero_iff, smul_apply, norm_smul, Real.norm_eq_abs,
     abs_of_pos (inv_pos.mpr hR), inv_mul_lt_iff₀ hR]
   linarith [hw.2.2]
 
@@ -197,7 +193,7 @@ theorem markedPatch_exists {H E : Type*} [NormedAddCommGroup H] [NormedSpace ℝ
   · rw [hub, norm_smul, Real.norm_eq_abs, abs_of_pos hR]
     rw [mem_ball_zero_iff] at ha
     nlinarith
-  · rw [clm_smul_apply, hub, smul_smul, inv_mul_cancel₀ hR.ne', one_smul]
+  · rw [smul_apply, hub, smul_smul, inv_mul_cancel₀ hR.ne', one_smul]
 
 theorem bijOn_and_exhaustion {H M α : Type*} (V : Set H) (κ : H → α) (D : Set α) (f : M → H)
     (B6 : Set M) (hinj : InjOn κ V) (hmaps : MapsTo κ V D)
@@ -240,7 +236,7 @@ theorem exists_local_section_of_graph {H E : Type*} [NormedAddCommGroup H] [Inne
   set U : Set E := (fun b : E => R • b) ⁻¹' (P ∩ (fun y => G (σ y)) ⁻¹' ball x ρ) with hU
   have hUo : IsOpen U := hopen'.preimage (continuous_const_smul R)
   have hRR (b : H) : R • (R⁻¹ • π) b = π b := by
-    rw [clm_smul_apply, smul_smul, mul_inv_cancel₀ hR.ne', one_smul]
+    rw [smul_apply, smul_smul, mul_inv_cancel₀ hR.ne', one_smul]
   have hw' := hw
   rw [hZ] at hw'
   obtain ⟨⟨t₀, ht₀, hwt⟩, -⟩ := hw'
@@ -263,7 +259,7 @@ theorem exists_local_section_of_graph {H E : Type*} [NormedAddCommGroup H] [Inne
       rw [hZ]
       exact ⟨⟨σ (R • b), hσmaps hbP, rfl⟩, hball⟩
     refine ⟨hZmem.1, ?_⟩
-    rw [clm_smul_apply]
+    rw [smul_apply]
     change R⁻¹ • π (x + orthogonalCoordinateSum L (σ (R • b), g (σ (R • b)))) = b
     have h2 : π (x + orthogonalCoordinateSum L (σ (R • b), g (σ (R • b)))) = R • b := hinv.2 hbP
     rw [h2, smul_smul, inv_mul_cancel₀ hR.ne', one_smul]
@@ -341,7 +337,7 @@ theorem marked_patch_chart {H E : Type*} [NormedAddCommGroup H] [InnerProductSpa
     intro w₁ h₁ w₂ h₂ h12
     refine hu' h₁ h₂ ?_
     have h := congrArg (fun z => R • z) h12
-    simpa only [clm_smul_apply, smul_smul, mul_inv_cancel₀ hR.ne', one_smul]
+    simpa only [smul_apply, smul_smul, mul_inv_cancel₀ hR.ne', one_smul]
       using h
   obtain ⟨hbij, hexh⟩ := bijOn_and_exhaustion V (R⁻¹ • u) _ f B6 hinj hmapsV hex
   have hloc : ∀ w ∈ Z ∩ markedCondition u v R ℓ, ∃ U : Set E, IsOpen U ∧ (R⁻¹ • u) w ∈ U ∧
@@ -421,7 +417,7 @@ theorem one_sheet {H E : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
   obtain ⟨y, sw, hsw, hy, huy, hwy⟩ := hMW w hw
   have huw : u w = R • a := by
     have h := congrArg (fun z => R • z) hwa
-    simpa only [clm_smul_apply, smul_smul, mul_inv_cancel₀ hR.ne', one_smul] using h
+    simpa only [smul_apply, smul_smul, mul_inv_cancel₀ hR.ne', one_smul] using h
   obtain ⟨h1, h2⟩ := sn_lt_quarter_radius hC hR hΦ hDΦ u hu hsw haC hy hxa huy huw hwy hΩ hS
     he hε0 hε hrx
   rw [mem_ball, dist_eq_norm]

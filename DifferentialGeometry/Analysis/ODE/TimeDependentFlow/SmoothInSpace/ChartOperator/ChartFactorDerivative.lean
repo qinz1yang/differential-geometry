@@ -123,7 +123,7 @@ theorem chartCloseTriv_eq_ringInverse_chartMovingTriv
         (chartCloseTriv (I := I) Φ_fam α x s w) = w
     unfold chartCloseTriv chartMovingTriv
     rw [hbsymm]
-    exact trivToE_trivFromE (I := I) α hbase w
+    exact (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hbase w
   have hmul' : chartCloseTriv (I := I) Φ_fam α x s
       * chartMovingTriv (I := I) α (extChartAt I α b) = 1 := by
     rw [ContinuousLinearMap.mul_def]; ext w
@@ -131,7 +131,7 @@ theorem chartCloseTriv_eq_ringInverse_chartMovingTriv
         (chartMovingTriv (I := I) α (extChartAt I α b) w) = w
     unfold chartCloseTriv chartMovingTriv
     rw [hbsymm]
-    exact trivFromE_trivToE (I := I) α hbase w
+    exact (trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) hbase w
   have hunit : IsUnit (chartMovingTriv (I := I) α (extChartAt I α b)) :=
     isUnit_iff_exists_and_exists.mpr
       ⟨⟨chartCloseTriv (I := I) Φ_fam α x s, hmul⟩, ⟨chartCloseTriv (I := I) Φ_fam α x s, hmul'⟩⟩

@@ -67,7 +67,7 @@ theorem exists_edge_collar_circle_chart_bounds (K : ℕ) (hK : 10 ≤ K) (A : �
          letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
          letI := radialScaledBundle (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
          letI : IsContinuousRiemannianBundle E3 (fun x : X i => TangentSpace 𝓘(ℝ, E3) x) :=
-           radialScaledContinuous (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+           Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) (g i)).toContinuousRiemannianMetric)
          letI : IsRiemannianManifold 𝓘(ℝ, E3) (X i) :=
            radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
          letI : CompleteSpace (X i) :=

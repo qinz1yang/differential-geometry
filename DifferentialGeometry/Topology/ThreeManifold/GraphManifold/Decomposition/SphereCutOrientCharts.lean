@@ -92,10 +92,10 @@ variable (DQ : X.Q.Components)
 
 theorem cap_mem_spherePiece (i : Fin X.B.sphereCount) (y : ClosedCell 3) :
     X.capping.cap i y ∈ DQ.piece (X.spherePiece DQ i) := by
-  have := closureSphere_connectedSpace.{u}
+  have := (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u})
   have := closedCell_three_connectedSpace
   let z₀ : ClosureSphere.{u} :=
-    @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ closureSphere_connectedSpace)
+    @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u}))
   have h₀ : X.capping.cap i (closureSphereToBall z₀) ∈ DQ.piece (X.spherePiece DQ i) := by
     rw [X.capping.boundary_eq]
     exact X.sphere_mem_spherePiece DQ i _

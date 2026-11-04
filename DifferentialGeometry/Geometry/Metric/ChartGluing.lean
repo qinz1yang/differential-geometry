@@ -110,9 +110,9 @@ private theorem metricOnImage_inner
     (x : P) (v w : TangentSpace I (f x)) :
     (metricOnImage g f hf hinj).inner (diffeomorphOntoImage f hf hinj x) v w =
       localPushInner g f hf x v w := by
-  let A := hf.mfderivToContinuousLinearEquiv infty_ne_zero x
+  let A := hf.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   have hcoe : (A : TangentSpace I x →L[ℝ] TangentSpace I (f x)) = mfderiv I I f x :=
-    hf.mfderivToContinuousLinearEquiv_coe infty_ne_zero x
+    hf.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   have hpull := congrArg (fun k : SmoothRiemannianMetric I P => k.inner x (A.symm v) (A.symm w))
     (metricOnImage_pullback g f hf hinj)
   rw [Diffeomorph.pullbackMetricCross_inner, mfderiv_diffeomorphOntoImage, ← hcoe] at hpull
@@ -192,9 +192,9 @@ theorem exists_unique_metric_of_localDiffeomorph_cover
   apply SmoothRiemannianMetric.ext_inner
   intro y v w
   obtain ⟨i, x, rfl⟩ := hcover y
-  let A := (hf i).mfderivToContinuousLinearEquiv infty_ne_zero x
+  let A := (hf i).mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   have hcoe : (A : TangentSpace I x →L[ℝ] TangentSpace I (f i x)) = mfderiv I I (f i) x :=
-    (hf i).mfderivToContinuousLinearEquiv_coe infty_ne_zero x
+    (hf i).mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   have he := congrArg (fun k : SmoothRiemannianMetric I (P i) => k.inner x (A.symm v) (A.symm w))
     ((hG' i).trans (hpull i).symm)
   rw [localPullMetric_inner, localPullMetric_inner, ← hcoe] at he
@@ -238,12 +238,12 @@ theorem localPushInner_eq_of_derivative_factorization
     cases h
     rfl
   rw [hcast]
-  let A := hf.mfderivToContinuousLinearEquiv infty_ne_zero x
-  let B := hg.mfderivToContinuousLinearEquiv infty_ne_zero y
+  let A := hf.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
+  let B := hg.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) y
   have hA : (A : TangentSpace I x →L[ℝ] TangentSpace I (f x)) = mfderiv I I f x :=
-    hf.mfderivToContinuousLinearEquiv_coe infty_ne_zero x
+    hf.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   have hB : (B : TangentSpace I y →L[ℝ] TangentSpace I (g y)) = mfderiv I I g y :=
-    hg.mfderivToContinuousLinearEquiv_coe infty_ne_zero y
+    hg.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) y
   have hL (v : TangentSpace I (f x)) : L (A.symm v) = B.symm v := by
     apply B.injective
     have hv := congrArg (fun T : TangentSpace I x →L[ℝ] E => T (A.symm v)) hD

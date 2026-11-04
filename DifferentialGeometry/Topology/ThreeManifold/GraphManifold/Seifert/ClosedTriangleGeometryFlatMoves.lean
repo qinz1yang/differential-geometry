@@ -405,7 +405,7 @@ def rotTwoInv (y : ModelCoordinates) : ModelCoordinates :=
 theorem conj_refl_two (z : ℂ) : conj (K.σ.refl 2 z) =
     K.σ.vertexTwo + (Circle.exp (2 * Real.pi / K.σ.p₂) : ℂ) * (z - K.σ.vertexTwo) := by
   change conj (K.σ.vertexTwo + exp (-(2 * (K.σ.θ₂ : ℂ) * I)) * conj (z - K.σ.vertexTwo)) = _
-  rw [map_add, map_mul, Complex.conj_conj, K.σ.conj_vertexTwo, ← Complex.exp_conj,
+  rw [map_add, map_mul, Complex.conj_conj, (show conj K.σ.vertexTwo = K.σ.vertexTwo from Complex.conj_ofReal _), ← Complex.exp_conj,
     Circle.coe_exp, p_inv_eq K.p₂_pos K.σ.θ₂_mul]
   congr 3
   simp only [map_neg, map_mul, conj_ofReal, conj_I, map_ofNat]

@@ -21,7 +21,7 @@ theorem ricciTimeCorrection_add {s : ℕ} {x : M} (g : SmoothRiemannianMetric I 
     ricciTimeCorrection g (A + B) = ricciTimeCorrection g A + ricciTimeCorrection g B := by
   apply tensor0SSpace_ext s x
   intro v
-  simp only [ricciTimeCorrection_apply, Tensor0SSpace.add_apply, Finset.sum_add_distrib]
+  simp only [ricciTimeCorrection_apply, add_apply, Finset.sum_add_distrib]
 
 theorem covariantTimeDerivWithin_zero {s : ℕ} {x : M}
     (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (t : ℝ) :
@@ -111,7 +111,7 @@ theorem covariantTimeDerivWithin_domDomCongr {s s' : ℕ} {x : M}
     _ = (Tdot + ricciTimeCorrection (g t) (T t)).domDomCongr e := by
       apply tensor0SSpace_ext s' x
       intro v
-      simp only [Tensor0SSpace.add_apply, Tensor0SSpace.domDomCongr_apply]
+      simp only [add_apply, Tensor0SSpace.domDomCongr_apply]
     _ = _ := congrArg (fun U : Tensor0SSpace s I x =>
       (U + ricciTimeCorrection (g t) (T t)).domDomCongr e) he.symm
 end DifferentialGeometry.RicciFlow

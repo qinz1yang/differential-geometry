@@ -309,7 +309,7 @@ theorem isCoveringMap_normalOrientation
     (h : IsImmersionOfComplement ℝ
       (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ E') n f) :
     IsCoveringMap (normalOrientationBoolCocycle hf h).toFiberBundleCore.proj :=
-  (normalOrientationBoolCocycle hf h).isCoveringMap_proj
+  FiberBundle.isCoveringMap
 
 theorem exists_continuous_section_normalOrientation
     {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -345,7 +345,7 @@ theorem isCoveringMap_smoothSphereNormalOrientation
       (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2)))
       (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 3))) n e) :
     IsCoveringMap (smoothSphereNormalOrientationBoolCocycle he).toFiberBundleCore.proj :=
-  (smoothSphereNormalOrientationBoolCocycle he).isCoveringMap_proj
+  FiberBundle.isCoveringMap
 
 theorem exists_continuous_section_smoothSphereNormalOrientation
     {N : Type u} [TopologicalSpace N]

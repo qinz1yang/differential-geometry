@@ -47,7 +47,7 @@ local instance threeRiemannian : IsRiemannianManifold (𝓡 3) C :=
 local instance threeContinuous : IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
     (fun x : C => TangentSpace (𝓡 3) x) :=
   isContinuousRiemannianBundle_of_smoothRiemannianMetric slimSphereThreeMetric
-local instance threeSigmaCompact : SigmaCompactSpace C :=
+local instance : SigmaCompactSpace C :=
   sphereCylinderRechartDiffeomorph.symm.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
 local instance threeComplete : CompleteSpace C :=
   (RiemannianMetricComplete.pullbackCross slimSphereMetric
@@ -63,7 +63,7 @@ local notation "IC" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 
 local instance threeC1 : IsManifold (𝓡 3) 1 C :=
   IsManifold.of_le (n := ∞) (by decide)
-local instance sourceC1 : IsManifold IC 1 M :=
+local instance : IsManifold IC 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
 def slimSphereThreeIsometry : C ≃ᵢ M where

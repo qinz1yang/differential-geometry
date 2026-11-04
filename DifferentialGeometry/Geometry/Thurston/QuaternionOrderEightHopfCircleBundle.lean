@@ -45,13 +45,10 @@ local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 attribute [local instance] uliftChartedSpace isManifold_ulift finrank_real_complex_fact'
+attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
 
 local instance projectivePlaneFinrank :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
-
-local instance sphereFourFinrank :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨finrank_euclideanSpace_fin⟩
 
 local instance sphereCarrierCharts :
     ChartedSpace (EuclideanSpace ℝ (Fin 3)) SphereCarrier :=

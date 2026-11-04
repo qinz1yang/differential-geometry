@@ -75,18 +75,4 @@ theorem weightedIntegral_eq_sum_of_partition {ι : Type*} [Fintype ι]
   exact Finset.sum_congr rfl fun j _ => hpiece j
 
 
-theorem weightedIntegral_eq_of_eqOn (w : ℝ → ℝ) {L L' : ℝ → ℝ} {a b : ℝ}
-    (heq : EqOn L L' (uIoo a b)) :
-    (∫ t in a..b, w t * L t) = ∫ t in a..b, w t * L' t := by
-  apply intervalIntegral.integral_congr_uIoo
-  intro t ht
-  change w t * L t = w t * L' t
-  rw [heq ht]
-
-
-theorem weightedIntegral_eq_of_ae_eq (w : ℝ → ℝ) {L L' : ℝ → ℝ} {a b : ℝ}
-    (h : (fun t => w t * L t) =ᵐ[volume.restrict (Ι a b)] (fun t => w t * L' t)) :
-    (∫ t in a..b, w t * L t) = ∫ t in a..b, w t * L' t :=
-  intervalIntegral.integral_congr_ae_restrict h
-
 end DifferentialGeometry.Analysis.Integration

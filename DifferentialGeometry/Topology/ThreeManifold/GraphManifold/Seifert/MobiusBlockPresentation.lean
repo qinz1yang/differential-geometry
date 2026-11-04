@@ -92,7 +92,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-attribute [local instance] fact_finrank_euclideanSpace_four finrank_real_complex_fact'
+attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin finrank_real_complex_fact'
 
 theorem unitOf_one : unitOf (1 : ℂ) = 1 := by
   have h := unitOf_circle 1
@@ -1474,8 +1474,6 @@ theorem exists_holeOf {j : Fin 3} (hj : j ≠ 0) : ∃ i, holeOf i = j := by
   · exact ⟨0, rfl⟩
   · exact ⟨1, rfl⟩
 
-theorem holeOf_ne_zero (i : Fin 2) : holeOf i ≠ 0 := Fin.succ_ne_zero i
-
 theorem mem_mobiusCutBoundary_iff (x : MobiusCut.{u}) :
     x ∈ (⋃ i, mobiusGluing.{u}.block i) ∪ mobiusCutExternal.image ↔
       (∃ i t, mobiusLeftTorus i t = x) ∨ (∃ i t, mobiusRightTorus i t = x) ∨
@@ -1542,7 +1540,7 @@ theorem mobiusCut_external_disjoint :
   · rw [mobiusLeftTorus_eq, solidInto_apply] at ht
     exact Sum.inr_ne_inl ht
   · rw [mobiusRightTorus_eq] at ht
-    exact ConeFilling.productCollar_ne (holeOf_ne_zero i) t s (Sum.inl_injective ht)
+    exact ConeFilling.productCollar_ne (Fin.succ_ne_zero i) t s (Sum.inl_injective ht)
 
 theorem range_solidInto (i : Fin 2) : range (solidInto.{u} i) = (solidInto.{u} i).target := by
   ext y

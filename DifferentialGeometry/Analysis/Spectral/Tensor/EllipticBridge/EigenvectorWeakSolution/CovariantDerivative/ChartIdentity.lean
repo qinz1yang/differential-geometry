@@ -60,7 +60,6 @@ private lemma tensorChartComponentRaw_covGrad_at_chart
   let topologyS1 := tensor0SBundleTopology (I := I) (M := M) (s + 1)
   let topologyRS1 := tensorRSBundleTopology (I := I) (M := M) r (s + 1)
   let fiberRS1 := tensorRSBundleFiber (I := I) (M := M) r (s + 1)
-  let vectorRS1 := tensorRSBundle_vector (I := I) (M := M) r (s + 1)
   set Φ : TangentSpace I b →L[ℝ] TensorRSSpace r s I b :=
     tensorRSCovariantDerivative I M r s (LeviCivita (I := I) g)
       (fun z : M => S.toSection z) b with hΦ_def

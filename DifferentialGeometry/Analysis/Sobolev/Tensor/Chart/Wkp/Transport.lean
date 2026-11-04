@@ -71,9 +71,6 @@ private theorem coordChange_apply
   let : FiberBundle (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) :=
     tensorRSBundleFiber r s
-  let : VectorBundle ℝ (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) :=
-    tensorRSBundle_vector r s
   have hxγ' : x ∈
       (rawRSTriv (E := E) (I := I) (M := M) r s γ).baseSet := by
     rw [rawRSTriv_base]
@@ -107,9 +104,6 @@ theorem secTriv_trans
   let : FiberBundle (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) :=
     tensorRSBundleFiber r s
-  let : VectorBundle ℝ (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) :=
-    tensorRSBundle_vector r s
   have hxγ' : x ∈
       (rawRSTriv (E := E) (I := I) (M := M) r s γ).baseSet := by
     rw [rawRSTriv_base]

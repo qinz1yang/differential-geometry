@@ -159,7 +159,7 @@ theorem isGeodesic_radialScaled_intrinsicGeodesic (g : SmoothRiemannianMetric I 
     letI := m.rescale R⁻¹ (inv_pos.mpr hR)
     letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-      radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+      Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
     letI : IsRiemannianManifold I M := radialScaledManifold (m := m) g hmetric R⁻¹ (inv_pos.mpr hR)
     letI : CompleteSpace M := (m.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hM
     let gR : SmoothRiemannianMetric I M := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
@@ -169,7 +169,7 @@ theorem isGeodesic_radialScaled_intrinsicGeodesic (g : SmoothRiemannianMetric I 
   let := m.rescale R⁻¹ (inv_pos.mpr hR)
   let := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-    radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
   let : IsRiemannianManifold I M := radialScaledManifold (m := m) g hmetric R⁻¹ (inv_pos.mpr hR)
   let : CompleteSpace M := (m.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hM
   let gR : SmoothRiemannianMetric I M := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
@@ -183,7 +183,7 @@ theorem continuous_radialScaled_intrinsicGeodesic (g : SmoothRiemannianMetric I 
     letI := m.rescale R⁻¹ (inv_pos.mpr hR)
     letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-      radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+      Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
     letI : IsRiemannianManifold I M := radialScaledManifold (m := m) g hmetric R⁻¹ (inv_pos.mpr hR)
     letI : CompleteSpace M := (m.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hM
     let gR : SmoothRiemannianMetric I M := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
@@ -193,7 +193,7 @@ theorem continuous_radialScaled_intrinsicGeodesic (g : SmoothRiemannianMetric I 
   let := m.rescale R⁻¹ (inv_pos.mpr hR)
   let := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-    radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
   let : IsRiemannianManifold I M := radialScaledManifold (m := m) g hmetric R⁻¹ (inv_pos.mpr hR)
   let : CompleteSpace M := (m.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hM
   let gR : SmoothRiemannianMetric I M := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
@@ -207,7 +207,7 @@ theorem radialScaled_intrinsicGeodesic_zero (g : SmoothRiemannianMetric I M)
     letI := m.rescale R⁻¹ (inv_pos.mpr hR)
     letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-      radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+      Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
     letI : IsRiemannianManifold I M := radialScaledManifold (m := m) g hmetric R⁻¹ (inv_pos.mpr hR)
     letI : CompleteSpace M := (m.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hM
     let gR : SmoothRiemannianMetric I M := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
@@ -217,7 +217,7 @@ theorem radialScaled_intrinsicGeodesic_zero (g : SmoothRiemannianMetric I M)
   let := m.rescale R⁻¹ (inv_pos.mpr hR)
   let := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-    radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
   let : IsRiemannianManifold I M := radialScaledManifold (m := m) g hmetric R⁻¹ (inv_pos.mpr hR)
   let : CompleteSpace M := (m.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hM
   let gR : SmoothRiemannianMetric I M := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
@@ -231,7 +231,7 @@ theorem radialScaled_intrinsicGeodesic_mfderiv_zero (g : SmoothRiemannianMetric 
     letI := m.rescale R⁻¹ (inv_pos.mpr hR)
     letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-      radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+      Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
     letI : IsRiemannianManifold I M := radialScaledManifold (m := m) g hmetric R⁻¹ (inv_pos.mpr hR)
     letI : CompleteSpace M := (m.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hM
     let gR : SmoothRiemannianMetric I M := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
@@ -241,7 +241,7 @@ theorem radialScaled_intrinsicGeodesic_mfderiv_zero (g : SmoothRiemannianMetric 
   let := m.rescale R⁻¹ (inv_pos.mpr hR)
   let := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
   let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-    radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
   let : IsRiemannianManifold I M := radialScaledManifold (m := m) g hmetric R⁻¹ (inv_pos.mpr hR)
   let : CompleteSpace M := (m.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hM
   let gR : SmoothRiemannianMetric I M := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
@@ -255,7 +255,7 @@ theorem intrinsicGeodesic_radialScaled_eq (g : SmoothRiemannianMetric I M)
     letI := m.rescale R⁻¹ (inv_pos.mpr hR)
     letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-      radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+      Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
     letI : IsRiemannianManifold I M := radialScaledManifold (m := m) g hmetric R⁻¹ (inv_pos.mpr hR)
     letI : CompleteSpace M := (m.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hM
     let gR : SmoothRiemannianMetric I M := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
@@ -276,7 +276,7 @@ theorem mem_inwardMinimizingDirections_radialScaled_iff {g : SmoothRiemannianMet
       letI := m.rescale R⁻¹ (inv_pos.mpr hR)
       letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
       letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-        radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+        Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
       letI : IsRiemannianManifold I M :=
         radialScaledManifold (m := m) g hmetric R⁻¹ (inv_pos.mpr hR)
       letI : CompleteSpace M := (m.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hM

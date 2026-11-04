@@ -131,7 +131,7 @@ lemma connectionDifferenceSection_eq_cometricRaiseSlot0Field (g₀ g₁ : Smooth
   apply ContMDiffSection.ext
   intro x
   rw [connectionDifferenceSection_toSection, cometricRaiseSlot0Field_toSection]
-  apply tensorRSSpace_ext 1 2 x
+  apply ContinuousLinearMap.ext
   intro om
   apply ContinuousMultilinearMap.ext
   intro YZ
@@ -245,7 +245,7 @@ private lemma flatTermCoeffCc_true_eq_cometricRaiseSlot0Field
   apply ContMDiffSection.ext
   intro x
   rw [flatTermCoeffCc_toSection, cometricRaiseSlot0Field_toSection]
-  apply tensorRSSpace_ext 1 2 x
+  apply ContinuousLinearMap.ext
   intro om
   apply ContinuousMultilinearMap.ext
   intro YZ

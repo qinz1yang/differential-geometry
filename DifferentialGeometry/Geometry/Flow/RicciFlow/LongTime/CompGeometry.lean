@@ -55,9 +55,9 @@ theorem mfderiv_comp_diff (e : H.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ H.Carrier) (
       mfderiv (𝓡 3) (𝓡 3) f (e x) (mfderiv (𝓡 3) (𝓡 3) (e : H.Carrier → H.Carrier) x v) := by
   have hf' : MDifferentiableAt (𝓡 3) (𝓡 3) f (e x) :=
     (hf.contMDiffAt ((diffImage H e U).isOpen.mem_nhds ⟨x, x.2, rfl⟩)).mdifferentiableAt
-      DifferentialGeometry.infty_ne_zero
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
   have he' : MDifferentiableAt (𝓡 3) (𝓡 3) (e : H.Carrier → H.Carrier) x :=
-    e.contMDiff.mdifferentiableAt DifferentialGeometry.infty_ne_zero
+    e.contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
   exact mfderiv_comp_apply (I := 𝓡 3) (I' := 𝓡 3) (I'' := 𝓡 3) (x : H.Carrier) hf' he' (v := v)
 
 omit [IsManifold (𝓡 3) ∞ N] in

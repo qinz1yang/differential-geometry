@@ -49,7 +49,7 @@ theorem circle_differential_of_split {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1
         letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j));
         letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j));
         letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-          radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j));
+          Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric);
         letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
           radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j));
         letI : CompleteSpace X :=
@@ -226,7 +226,7 @@ theorem circle_differential_of_split {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1
       (radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr hρj))
       (radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr hρj))
       ((mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr hρj)).mpr hXc)
-      (radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr hρj))
+      (Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρj) 2) g).toContinuousRiemannianMetric))
       gR hnR Ad.Y Ad.instY j Ad.a (β 2) Ad.split A hA cc U θ γ (θ ^ 2 / 10000000) δN (ρ j) hθ hθ1
       hγpos.le (by positivity) hδN0 hρj.le hγθ le_rfl hβθ hδN hρθ hraw' htest hnc' hnU'
       (fun y hy w hw ℓ hℓ hℓ' => htay y hy w hw ℓ hℓ (by linarith only [hℓ'])) x hxR

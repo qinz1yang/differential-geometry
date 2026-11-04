@@ -51,7 +51,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_contMDiffOnSpacetimeEndomo
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
     letI := Bundle.ExteriorPower.fiberBundle F V 2
-    letI := Bundle.ExteriorPower.vector_bundle F V 2
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     ContMDiffOnSpacetimeEndomorphism (I := I) (F := ⋀[ℝ]^2 F)
       (V := fun x => ⋀[ℝ]^2 (V x)) (n := ∞)
@@ -75,7 +75,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_continuousOn
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
     letI := Bundle.ExteriorPower.fiberBundle F V 2
-    letI := Bundle.ExteriorPower.vector_bundle F V 2
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
     ContinuousOn
       (fun p : ℝ × M => TotalSpace.mk' ((⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F)
         (E := fun x => (⋀[ℝ]^2 (V x)) →L[ℝ] ⋀[ℝ]^2 (V x)) p.2
@@ -101,7 +101,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_continuousOn
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let := Bundle.ExteriorPower.fiberBundle F V 2
-  let := Bundle.ExteriorPower.vector_bundle F V 2
+  let := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
   intro p hp
   exact (Bundle.ExteriorPower.contMDiffWithinAt_traceNormalizedCurvatureEndomorphism
     (I := I) F V 0 (by simp)
@@ -157,7 +157,7 @@ theorem exists_traceNormalizedCurvatureEndomorphism_pullback_sections_on_carrier
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
     letI := Bundle.ExteriorPower.fiberBundle F V 2
-    letI := Bundle.ExteriorPower.vector_bundle F V 2
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     let R := fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism
       ((S.base.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))
@@ -176,7 +176,7 @@ theorem exists_traceNormalizedCurvatureEndomorphism_pullback_sections_on_carrier
   let _ : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let _ := Bundle.ExteriorPower.fiberBundle F V 2
-  let _ := Bundle.ExteriorPower.vector_bundle F V 2
+  let _ := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let R := fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism
     ((S.base.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))
@@ -207,7 +207,7 @@ theorem exists_traceNormalizedCurvatureEndomorphism_pullback_sections
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
     letI := Bundle.ExteriorPower.fiberBundle F V 2
-    letI := Bundle.ExteriorPower.vector_bundle F V 2
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     let R := fun t x => exteriorPower.traceNormalizedCurvatureEndomorphism
       ((S.base.rm04 t x).compContinuousLinearMap (fun _ => (ι t x).toContinuousLinearMap))

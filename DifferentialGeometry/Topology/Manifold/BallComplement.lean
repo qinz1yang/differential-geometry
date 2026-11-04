@@ -2486,8 +2486,7 @@ theorem _root_.DifferentialGeometry.Topology.exists_compact_surface_with_boundar
         γ.source = circleCollarSource ∧
         (∀ p ∈ circleCollarSource, ι (γ p) = ballChartRadial c p) := by
   have hsc : SecondCountableTopology M :=
-    DifferentialGeometry.Topology.Manifold.secondCountableTopology_of_compact
-      (E := EuclideanSpace ℝ (Fin 2))
+    ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin 2)) M
   let K := @puncturedSurface M _ _ _ _ _ _ hsc c
   let ι : K.Carrier → M := Subtype.val
   let γ := @punctureCollar M _ _ _ _ _ _ hsc c

@@ -31,17 +31,11 @@ local instance (y : N) : FiniteDimensional ℝ (TangentSpace J y) := by
   change FiniteDimensional ℝ E'
   infer_instance
 
-theorem mfderiv_hasRightInverse_of_surjective
-    (f : M → N) (x : M)
-    (hsurj : Function.Surjective (mfderiv I J f x)) :
-    (mfderiv I J f x).HasRightInverse :=
-  ContinuousLinearMap.HasRightInverse.of_surjective_of_finiteDimensional hsurj
-
 noncomputable def mfderivRightInverse
     (f : M → N) (x : M)
     (hsurj : Function.Surjective (mfderiv I J f x)) :
     TangentSpace J (f x) →L[ℝ] TangentSpace I x :=
-  (mfderiv_hasRightInverse_of_surjective f x hsurj).rightInverse
+  (ContinuousLinearMap.HasRightInverse.of_surjective_of_finiteDimensional hsurj).rightInverse
 
 @[simp]
 theorem mfderiv_mfderivRightInverse
@@ -49,7 +43,8 @@ theorem mfderiv_mfderivRightInverse
     (hsurj : Function.Surjective (mfderiv I J f x))
     (v : TangentSpace J (f x)) :
     mfderiv I J f x (mfderivRightInverse f x hsurj v) = v :=
-  (mfderiv_hasRightInverse_of_surjective f x hsurj).rightInverse_rightInverse v
+  (ContinuousLinearMap.HasRightInverse.of_surjective_of_finiteDimensional hsurj)
+    |>.rightInverse_rightInverse v
 
 noncomputable def pointwiseDerivativeLift
     (f : M → N)

@@ -708,7 +708,7 @@ lemma sharpFlatEndoCc_eq_insert_fullRaised (g₀ g₁ : SmoothRiemannianMetric I
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply tensorRSSpace_ext 1 1 x
+  apply ContinuousLinearMap.ext
   intro om
   apply cotangentToDualLinear_injective (I := I) (x := x)
   apply LinearMap.ext
@@ -1114,7 +1114,7 @@ lemma connectionDifferenceSection_eq_cometricRaiseSlot0Field (g₀ g₁ : Smooth
   apply ContMDiffSection.ext
   intro x
   rw [connectionDifferenceSection_toSection, cometricRaiseSlot0Field_toSection]
-  apply tensorRSSpace_ext 1 2 x
+  apply ContinuousLinearMap.ext
   intro om
   apply ContinuousMultilinearMap.ext
   intro YZ

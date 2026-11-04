@@ -27,7 +27,7 @@ variable {W : CompactCarrier.{u}} (E : ElementaryPresentation W)
 
 local notation "c₀" => boundedPlugCutCollars d
 local notation "hs₀" => boundedPlugCutCollars_source d hs
-local notation "hd₀" => boundedPlugCutCollars_disjoint d
+local notation "hd₀" => Subsingleton.pairwise
 local notation "D₀" => E.fibrePlugCutComponents h hlin hc hn d hs heq
 local notation "Cᵢ" i => E.plugComponentCutCarrier h hlin d hs heq hc hn i
 local notation "Bᵢ" i => E.plugSideBoundary h hlin d hs hI heq hc hn hρ hρ1 havρ i

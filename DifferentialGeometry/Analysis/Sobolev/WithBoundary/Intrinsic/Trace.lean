@@ -110,8 +110,12 @@ theorem boundaryTotalMeasure_lt_top
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
     (g : DifferentialGeometry.SmoothRiemannianMetric
       (modelWithCornersEuclideanHalfSpace n) M) :
-    boundaryTotalMeasure (n := n) (M := M) g < ⊤ :=
-  measure_lt_top _ _
+    boundaryTotalMeasure (n := n) (M := M) g < ⊤ := by
+  let := surfaceMeasure_isFiniteMeasureOnCompacts
+    (I := modelWithCornersEuclideanHalfSpace n) (M := M) g
+  let := MeasureTheory.CompactSpace.isFiniteMeasure
+    (μ := surfaceMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g)
+  exact measure_lt_top _ _
 
 theorem boundaryTotalMeasure_ne_top
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
@@ -136,6 +140,10 @@ theorem boundaryRestrict_memLp_of_continuous
     {u : M → ℝ} (hu : Continuous u) :
     MemLp (boundaryRestrict (n := n) (M := M) u) p
       (surfaceMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g) := by
+  let := surfaceMeasure_isFiniteMeasureOnCompacts
+    (I := modelWithCornersEuclideanHalfSpace n) (M := M) g
+  let := MeasureTheory.CompactSpace.isFiniteMeasure
+    (μ := surfaceMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g)
   obtain ⟨C, _hC_nonneg, hC⟩ :=
     exists_continuous_bound_of_compact (M := M) hu
   exact MemLp.of_bound

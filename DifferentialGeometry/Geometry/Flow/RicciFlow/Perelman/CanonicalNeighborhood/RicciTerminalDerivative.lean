@@ -7,7 +7,6 @@ public import DifferentialGeometry.Analysis.Calculus.DerivativeTest
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 open Bundle Filter
 open scoped Manifold ContDiff Topology
@@ -22,9 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-
-local instance ricciTerminalC1 : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 theorem ricciPair_hasDerivWithinAt_terminal_of_rhsContinuous
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)

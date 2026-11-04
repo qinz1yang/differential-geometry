@@ -52,9 +52,6 @@ def rescaleHomeomorph (m : MetricSpace X) (c : ℝ) (hc : 0 < c) :
       (m.rescale c hc).toUniformSpace.toTopologicalSpace :=
   @Homeomorph.refl X m.toUniformSpace.toTopologicalSpace
 
-theorem rescaleHomeomorph_apply (m : MetricSpace X) (c : ℝ) (hc : 0 < c) (x : X) :
-    m.rescaleHomeomorph c hc x = x := rfl
-
 theorem lipschitzWith_rescale_id (m : MetricSpace X) (c : ℝ) (hc : 0 < c) :
     @LipschitzWith X X m.toPseudoEMetricSpace (m.rescale c hc).toPseudoEMetricSpace
       ⟨c, hc.le⟩ id := by

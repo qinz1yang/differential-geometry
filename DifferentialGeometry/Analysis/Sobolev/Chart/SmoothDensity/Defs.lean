@@ -106,19 +106,6 @@ lemma tsupport_chartAtlasPOU_mul_subset_chartAt_source
       (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
     (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α)
 
-lemma hasCompactSupport_chartAtlasPOU_mul
-    [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
-    (α : M) (u : M → ℝ) :
-    HasCompactSupport (fun x : M =>
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x *
-          u x) := by
-  have h_subset := DifferentialGeometry.Analysis.Sobolev.Chart.tsupport_pou_mul_fun_subset (I := I) (M := M)
-    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u
-  have h_compact : IsCompact (tsupport
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : M → ℝ)) :=
-    (isClosed_tsupport _).isCompact
-  exact h_compact.of_isClosed_subset (isClosed_tsupport _) h_subset
-
 omit [IsManifold I ∞ M] in
 lemma chartPushed_chartPullback_apply_of_mem
     (ρ : SmoothPartitionOfUnity M I M Set.univ) (α : M)

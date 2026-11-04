@@ -69,7 +69,7 @@ theorem exists_slimCentre_with_formula_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ
           letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-            radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+            Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g).toContinuousRiemannianMetric)
           letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
             radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI : CompleteSpace X :=
@@ -97,7 +97,7 @@ theorem exists_slimCentre_with_formula_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
   let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
   let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g).toContinuousRiemannianMetric)
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
   let kR : CompleteSpace X :=
@@ -212,7 +212,7 @@ theorem eventually_nonempty_localChartFamilyWithResidual
             letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI := radialScaledBundle (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI : IsContinuousRiemannianBundle E3 (fun x : X i => TangentSpace 𝓘(ℝ, E3) x) :=
-              radialScaledContinuous (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+              Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) (g i)).toContinuousRiemannianMetric)
             letI : IsRiemannianManifold 𝓘(ℝ, E3) (X i) :=
               radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI : CompleteSpace (X i) :=
@@ -337,7 +337,7 @@ theorem eventually_nonempty_localChartFamilyWithResidual
         letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
         letI := radialScaledBundle (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
         letI : IsContinuousRiemannianBundle E3 (fun x : X i => TangentSpace 𝓘(ℝ, E3) x) :=
-          radialScaledContinuous (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+          Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) (g i)).toContinuousRiemannianMetric)
         letI : IsRiemannianManifold 𝓘(ℝ, E3) (X i) :=
           radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
         letI : CompleteSpace (X i) :=
@@ -395,7 +395,7 @@ theorem eventually_nonempty_localChartFamilyWithResidual
       letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
       letI := radialScaledBundle (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
       letI : IsContinuousRiemannianBundle E3 (fun x : X i => TangentSpace 𝓘(ℝ, E3) x) :=
-        radialScaledContinuous (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+        Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) (g i)).toContinuousRiemannianMetric)
       letI : IsRiemannianManifold 𝓘(ℝ, E3) (X i) :=
         radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
       letI : CompleteSpace (X i) :=

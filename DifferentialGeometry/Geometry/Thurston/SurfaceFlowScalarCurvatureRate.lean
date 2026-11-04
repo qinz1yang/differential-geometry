@@ -61,8 +61,6 @@ private theorem le_tOf {Tm t₀ s : ℝ} (hTm : 0 < Tm) (ht₀ : t₀ < Tm) (hs 
   unfold tOf at h ⊢
   nlinarith
 
-local instance instU1CManifoldOne : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-
 local instance instU1CManifoldTop : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
   change IsManifold I ∞ M
   infer_instance

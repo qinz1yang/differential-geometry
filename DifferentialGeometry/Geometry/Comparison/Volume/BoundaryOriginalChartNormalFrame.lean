@@ -43,7 +43,7 @@ theorem originalCorner_extension_normal_frame
       G.inner y v w = DifferentialGeometry.Geometry.Connection.metricFlatModelInChart
         g p y v w)
     (ρ : ℝ → DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      Analysis.inftyW_ne_zero (M := M))
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M))
     (δ : ℝ → E) (J : Set ℝ)
     (hρchart : ∀ s ∈ J, (ρ s : M) ∈
       (DifferentialGeometry.Manifold.interiorChart I ∞ p).source)
@@ -62,13 +62,13 @@ theorem originalCorner_extension_normal_frame
       G.inner (δ s) (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) δ s 1)
         (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) δ s 1) = 1)
     (x₀ : DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      Analysis.inftyW_ne_zero (M := M))
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M))
     (hx₀chart : (x₀ : M) ∈
       (DifferentialGeometry.Manifold.interiorChart I ∞ p).source)
     (hx₀coord : extChartAt I p (x₀ : M) = δ 0)
     (hx₀O : δ 0 ∈ O) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      Analysis.inftyW_ne_zero (M := M)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -100,7 +100,7 @@ theorem originalCorner_extension_normal_frame
           (curveVelocity (I := 𝓘(ℝ, E)) (fun r => Φ.symm (δ r)) s)
           (curveVelocity (I := 𝓘(ℝ, E)) (fun r => Φ.symm (δ r)) s) = 1) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    Analysis.inftyW_ne_zero (M := M)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g
@@ -174,8 +174,9 @@ theorem originalCorner_extension_normal_frame
       mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ (Φ.symm (δ s))
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Φ.symm : E → U) (δ s) (W i s)) =
           (hpointInv s hs).symm ▸ W i s := by
-    have hcast := tangentSpace_cast_eq (I := 𝓘(ℝ, E))
-      (hpointInv s hs) (W i s)
+    have hcast : ((hpointInv s hs).symm ▸ W i s :
+        TangentSpace (𝓘(ℝ, E)) (Φ (Φ.symm (δ s)))) = W i s :=
+      eq_rec_constant (W i s) (hpointInv s hs).symm
     exact (hforward i s hs).trans hcast.symm
   have hcurve (s : ℝ) (hs : s ∈ J) :
       (fun r => Φ (Φ.symm (δ r))) =ᶠ[𝓝 s] δ := by
@@ -203,8 +204,10 @@ theorem originalCorner_extension_normal_frame
       mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ (Φ.symm (δ s))
         (curveVelocity (I := 𝓘(ℝ, E)) (fun r => Φ.symm (δ r)) s) =
           (hpointInv s hs).symm ▸ mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) δ s 1 := by
-    have hcast := tangentSpace_cast_eq (I := 𝓘(ℝ, E))
-      (hpointInv s hs) (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) δ s 1)
+    have hcast : ((hpointInv s hs).symm ▸ mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) δ s 1 :
+        TangentSpace (𝓘(ℝ, E)) (Φ (Φ.symm (δ s)))) =
+          mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) δ s 1 :=
+      eq_rec_constant (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) δ s 1) (hpointInv s hs).symm
     exact (hvel s hs).symm.trans hcast.symm
   have hinnerCast (s : ℝ) (hs : s ∈ J)
       (v w : TangentSpace (𝓘(ℝ, E)) (δ s)) :

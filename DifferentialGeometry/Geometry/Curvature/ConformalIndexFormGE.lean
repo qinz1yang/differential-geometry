@@ -48,10 +48,6 @@ def yCoef (ρ : ℂ → ℝ) (c : ℝ → ℂ) (φ : ℝ → ℝ) (s : ℝ) : �
 def potZ (ρ : ℂ → ℝ) (c : ℝ → ℂ) (φ : ℝ → ℝ) (s : ℝ) : ℝ :=
   fderiv ℝ ρ (c s) (deriv c s) * fTil ρ c φ s ^ 2 / ‖deriv c s‖
 
-theorem contDiff_deriv_one {c : ℝ → ℂ} (hc : ContDiff ℝ 2 c) : ContDiff ℝ 1 (deriv c) := by
-  have h : ContDiff ℝ (1 + 1) c := by simpa [one_add_one_eq_two] using hc
-  exact (contDiff_succ_iff_deriv.1 h).2.2
-
 theorem contDiff_of_hasDerivAt {φ φ' : ℝ → ℝ} (hφ : ∀ s, HasDerivAt φ (φ' s) s)
     (hφ' : Continuous φ') : ContDiff ℝ 1 φ := by
   rw [contDiff_one_iff_deriv]
@@ -67,7 +63,7 @@ theorem index_smooth {ρ : ℂ → ℝ} (hρ : ContDiff ℝ 2 ρ) (hρpos : ∀ 
     ContDiff ℝ 1 (fun s => fTil ρ c φ s • nuVec (deriv c s)) ∧
     ContDiff ℝ 1 (fun s => yCoef ρ c φ s • nuVec (deriv c s)) ∧ ContDiff ℝ 1 (potZ ρ c φ) := by
   have hc1 : ContDiff ℝ 1 c := hc.of_le (by norm_num)
-  have hdc := contDiff_deriv_one hc
+  have hdc := hc.deriv' (n := 1)
   have hφ1 := contDiff_of_hasDerivAt hφ hφ'
   have hR : ContDiff ℝ 1 (fun s => ρ (c s)) := (hρ.comp hc).of_le (by norm_num)
   have hf : ContDiff ℝ 1 (fTil ρ c φ) := hφ1.div hR (fun s => (hρpos _).ne')
@@ -112,7 +108,7 @@ theorem hasDerivAt_varX {ρ : ℂ → ℝ} (hρ : ContDiff ℝ 2 ρ) (hρpos : �
     HasDerivAt (varX ρ c φ)
       (fDer ρ c φ φ' s • nuVec (deriv c s) +
         fTil ρ c φ s • nuDeriv (deriv c s) (deriv (deriv c) s)) s := by
-  have hdc := contDiff_deriv_one hc
+  have hdc := hc.deriv' (n := 1)
   have hν := hasDerivAt_nuVec (a := deriv c) ((hdc.differentiable (by norm_num)) s).hasDerivAt
     (hreg s)
   exact ((hasDerivAt_fTil hρ hρpos hc hφ s).smul hν).congr_deriv (add_comm _ _)
@@ -123,7 +119,7 @@ theorem hasDerivAt_varY {ρ : ℂ → ℝ} (hρ : ContDiff ℝ 2 ρ) (hρpos : �
     HasDerivAt (varY ρ c φ)
       (deriv (yCoef ρ c φ) s • nuVec (deriv c s) +
         yCoef ρ c φ s • nuDeriv (deriv c s) (deriv (deriv c) s)) s := by
-  have hdc := contDiff_deriv_one hc
+  have hdc := hc.deriv' (n := 1)
   have hν := hasDerivAt_nuVec (a := deriv c) ((hdc.differentiable (by norm_num)) s).hasDerivAt
     (hreg s)
   have hY := (index_smooth hρ hρpos hc hreg hφ hφ').2.1
@@ -138,7 +134,7 @@ theorem hasDerivAt_potZ {ρ : ℂ → ℝ} (hρ : ContDiff ℝ 2 ρ) (hρpos : �
         fderiv ℝ ρ (c s) (deriv c s) * (2 * fTil ρ c φ s * fDer ρ c φ φ' s) / ‖deriv c s‖ -
         fderiv ℝ ρ (c s) (deriv c s) * fTil ρ c φ s ^ 2 *
           (inner ℝ (deriv c s) (deriv (deriv c) s) / ‖deriv c s‖) / ‖deriv c s‖ ^ 2) s := by
-  have hdc := contDiff_deriv_one hc
+  have hdc := hc.deriv' (n := 1)
   have hρ1 : ContDiff ℝ 1 (fderiv ℝ ρ) := hρ.fderiv_right (m := 1) (by norm_num)
   have ha : HasDerivAt (deriv c) (deriv (deriv c) s) s :=
     ((hdc.differentiable (by norm_num)) s).hasDerivAt

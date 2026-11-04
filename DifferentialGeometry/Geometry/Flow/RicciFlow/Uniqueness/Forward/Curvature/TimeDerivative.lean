@@ -356,7 +356,7 @@ theorem lapDiffFlux_apply_vec (g₁ g₂ : SmoothRiemannianMetric I M)
       lapDiffRem (I := I) g₁ g₂ T x) v =
       covDiv0SField (I := I) g₁ (lapDiffFlux (I := I) g₁ g₂ T) x v +
         lapDiffRem (I := I) g₁ g₂ T x v :=
-    Tensor0SSpace.add_apply (I := I) s x _ _ v
+    add_apply _ _ v
   rw [← hl, ← hr, h]
 
 end LaplacianAlgebra

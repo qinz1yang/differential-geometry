@@ -707,7 +707,7 @@ theorem hasDerivAt_rotOne {z : ℂ} (hz : ‖z‖ < 1) :
 theorem hasDerivAt_rotTwo {z : ℂ} (hz : ‖z‖ < 1) :
     ∃ d : ℂ, d ≠ 0 ∧ HasDerivAt K.σ.rotTwo d z := by
   have hd : 1 - conj K.σ.vertexTwo * z ≠ 0 := by
-    rw [HypFold.conj_vertexTwo (σ := K.σ)]
+    rw [(show conj K.σ.vertexTwo = K.σ.vertexTwo from Complex.conj_ofReal _)]
     exact HypFold.one_sub_vertexTwo_mul_ne_zero K.hσ hz
   have hm := HypFold.hasDerivAt_mob hd
   have e : K.σ.rotTwo = fun w => -exp ((K.σ.θ₂ : ℂ) * I) * HypFold.mob K.σ.vertexTwo w :=
@@ -730,7 +730,7 @@ theorem contDiffOn_rotTwo : ContDiffOn ℝ ∞ K.σ.rotTwo (Metric.ball 0 1) := 
   intro z hz
   rw [mem_ball_zero_iff] at hz
   have hd : 1 - conj K.σ.vertexTwo * z ≠ 0 := by
-    rw [HypFold.conj_vertexTwo (σ := K.σ)]
+    rw [(show conj K.σ.vertexTwo = K.σ.vertexTwo from Complex.conj_ofReal _)]
     exact HypFold.one_sub_vertexTwo_mul_ne_zero K.hσ hz
   have hm := HypFold.contDiffAt_mob hd
   have e : K.σ.rotTwo = fun w => -exp ((K.σ.θ₂ : ℂ) * I) * HypFold.mob K.σ.vertexTwo w :=

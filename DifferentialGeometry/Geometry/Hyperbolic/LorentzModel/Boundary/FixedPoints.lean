@@ -85,8 +85,11 @@ theorem exists_other_boundary_fixed_of_eigen (A : LorGrp n) (ξ : BoundaryH n)
   intro heq
   rw [heq] at hη
   have he : c = c⁻¹ := by
+    have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+      intro r v
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
     have h := congrArg tc (hξ.symm.trans hη)
-    simpa only [tc_smul, ξ.tc_eq, mul_one] using h
+    simpa only [hsmul, ξ.tc_eq, mul_one] using h
   apply hc2
   calc
     c ^ 2 = c * c⁻¹ := by rw [pow_two, ← he]
@@ -215,7 +218,10 @@ theorem smul_boundaryPairPoint_of_two_fixed_scale_one (hn : 1 ≤ n) (g : PO n 1
     change matOf A *ᵥ ((Real.sqrt (-2 * lorB ξ.val η.val))⁻¹ • (ξ.val + η.val)) = _
     rw [Matrix.mulVec_smul, Matrix.mulVec_add, eigen_of_boundary_fixed hAξ,
       eigen_of_boundary_fixed hAη, ← he, ← smul_add]
-    simp only [tc_smul, ξ.tc_eq, mul_one]
+    have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+      intro r v
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+    simp only [hsmul, ξ.tc_eq, mul_one]
     exact smul_comm (Real.sqrt (-2 * lorB ξ.val η.val))⁻¹
       (tc (matOf A *ᵥ ξ.val)) (ξ.val + η.val)
   apply (po_smul_mk hn A p).trans

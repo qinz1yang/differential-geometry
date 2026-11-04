@@ -48,7 +48,7 @@ theorem rawBundleConnLap_selfAdjoint_scaleMetric_const_smul
   let normP : ∀ y, NormedAddCommGroup (P.fiber y) := fun y => inferInstance
   let spaceP : ∀ y, NormedSpace ℝ (P.fiber y) := fun y => inferInstance
   let := P.fiberBundle
-  let := P.vector_bundle
+  let := P.vectorPrebundle.toVectorBundle
   let := P.contMDiffVectorBundle
   dsimp only
   intro A x

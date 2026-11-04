@@ -504,7 +504,7 @@ lemma chartLeviCivita_leibniz (g : SmoothRiemannianMetric I M) (α : M)
   have htriv_round :
       trivFromE (I := I) α x (chartESectionRepr (I := I) α σ x) = σ x := by
     rw [chartE_section_repr_eq_trivToE]
-    exact trivFromE_trivToE (I := I) α
+    exact (trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ)
       (chartLeviCivitaGoodSet_mem_baseSet (I := I) hx) (σ x)
   rw [htriv_round]
   rw [← hmf_to_fderiv, ← hextDeriv]

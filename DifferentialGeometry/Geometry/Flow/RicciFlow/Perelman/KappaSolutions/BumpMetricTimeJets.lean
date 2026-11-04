@@ -53,7 +53,7 @@ theorem exists_bump_metric_time_jets
       C 0 t x + (1 - χ x) • metricTensorField R x := by
     apply tensor0SSpace_ext 2 x
     intro v
-    simp only [metricTensorField_apply, Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
+    simp only [metricTensorField_apply, add_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
     by_cases hx : x ∈ U
     · rw [bumpExtendOpen_inner_of_mem R U (S.base.metric t) χ hχ hχ01 hsupp x hx,
         hCvalue 0 t x hx v, hzero t]

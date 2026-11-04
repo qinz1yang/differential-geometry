@@ -166,9 +166,6 @@ lemma contMDiffOn_tensor_trivialization_section
     have : ((∞ : WithTop ℕ∞) + 1) = ∞ := by
       simp
     rw [this]; infer_instance
-  let : ContMDiffVectorBundle ∞ (TensorRSModel r s ℝ E)
-      (fun x : M => TensorRSSpace r s I x) I :=
-    tensorRSBundle_smooth (n := ∞) r s
   have hbase := tensor_trivialization_baseSet_eq_chart_source (I := I) (M := M) α r s
   have hsmooth_total :
       ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞

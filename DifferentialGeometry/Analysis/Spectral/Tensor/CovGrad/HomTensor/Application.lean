@@ -133,8 +133,6 @@ noncomputable def slotInsertHomTensorRSFib (r a c : ℕ) (x : M)
     TensorRSSpace r (a + 1) I x →L[ℝ] TensorRSSpace r (c + 1) I x :=
   haveI : FiniteDimensional ℝ (TensorRSSpace r (a + 1) I x) :=
     tensorRSSpaceFiniteDimensional (I := I) (M := M)
-  haveI : T2Space (TensorRSSpace r (a + 1) I x) :=
-    tensorRSSpaceT2 (I := I) (M := M)
   LinearMap.toContinuousLinearMap
     { toFun := fun D =>
         covGradBundleEquiv (I := I) (M := M) r c x
@@ -210,8 +208,6 @@ private theorem slotInsertHomTensorRSFib_apply_apply_contMDiff (r a c : ℕ)
       tensorRSModelNormedSpace r (a + 1)
     letI := tensorRSBundleTopology (I := I) (M := M) r (a + 1)
     letI := tensorRSBundleFiber (I := I) (M := M) r (a + 1)
-    letI := tensorRSBundle_vector (I := I) (M := M) r (a + 1)
-    letI := tensorRSBundle_smooth (I := I) (M := M) ∞ r (a + 1)
     ∀ (D : Cₛ^∞⟮I; TensorRSModel r (a + 1) ℝ E,
         (fun z : M => TensorRSSpace r (a + 1) I z)⟯)
       (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯),
@@ -225,8 +221,6 @@ private theorem slotInsertHomTensorRSFib_apply_apply_contMDiff (r a c : ℕ)
     tensorRSModelNormedSpace r (a + 1)
   let := tensorRSBundleTopology (I := I) (M := M) r (a + 1)
   let := tensorRSBundleFiber (I := I) (M := M) r (a + 1)
-  let := tensorRSBundle_vector (I := I) (M := M) r (a + 1)
-  let := tensorRSBundle_smooth (I := I) (M := M) ∞ r (a + 1)
   intro D Y
   have hH :=
     (covGradBundleEquiv_symm_contMDiff_totalSpace (I := I) (M := M) r a).comp D.contMDiff
@@ -249,8 +243,6 @@ private theorem slotInsertHomTensorRSFib_apply_contMDiff (r a c : ℕ)
       tensorRSModelNormedSpace r (a + 1)
     letI := tensorRSBundleTopology (I := I) (M := M) r (a + 1)
     letI := tensorRSBundleFiber (I := I) (M := M) r (a + 1)
-    letI := tensorRSBundle_vector (I := I) (M := M) r (a + 1)
-    letI := tensorRSBundle_smooth (I := I) (M := M) ∞ r (a + 1)
     ∀ (D : Cₛ^∞⟮I; TensorRSModel r (a + 1) ℝ E,
       (fun z : M => TensorRSSpace r (a + 1) I z)⟯),
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] TensorRSModel r c ℝ E)) ∞
@@ -263,8 +255,6 @@ private theorem slotInsertHomTensorRSFib_apply_contMDiff (r a c : ℕ)
     tensorRSModelNormedSpace r (a + 1)
   let := tensorRSBundleTopology (I := I) (M := M) r (a + 1)
   let := tensorRSBundleFiber (I := I) (M := M) r (a + 1)
-  let := tensorRSBundle_vector (I := I) (M := M) r (a + 1)
-  let := tensorRSBundle_smooth (I := I) (M := M) ∞ r (a + 1)
   intro D
   apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
     (V₁ := TangentSpace I) (V₂ := fun z : M => TensorRSSpace r c I z)
@@ -289,8 +279,6 @@ theorem covGradBundleEquiv_section_contMDiff (r c : ℕ)
     tensorRSModelNormedSpace r (c + 1)
   let := tensorRSBundleTopology (I := I) (M := M) r (c + 1)
   let := tensorRSBundleFiber (I := I) (M := M) r (c + 1)
-  let := tensorRSBundle_vector (I := I) (M := M) r (c + 1)
-  let := tensorRSBundle_smooth (I := I) (M := M) ∞ r (c + 1)
   refine ((covGradBundleSmoothEquiv (I := I) (M := M) r c).toDiffeomorph.contMDiff.comp hG).congr ?_
   intro x
   rw [Function.comp_apply,
@@ -313,16 +301,12 @@ theorem slotInsertHomTensorRSFib_contMDiff (r a c : ℕ)
     tensorRSModelNormedSpace r (a + 1)
   let := tensorRSBundleTopology (I := I) (M := M) r (a + 1)
   let := tensorRSBundleFiber (I := I) (M := M) r (a + 1)
-  let := tensorRSBundle_vector (I := I) (M := M) r (a + 1)
-  let := tensorRSBundle_smooth (I := I) (M := M) ∞ r (a + 1)
   let : NormedAddCommGroup (TensorRSModel r (c + 1) ℝ E) :=
     tensorRSModelNormedAddCommGroup r (c + 1)
   let : NormedSpace ℝ (TensorRSModel r (c + 1) ℝ E) :=
     tensorRSModelNormedSpace r (c + 1)
   let := tensorRSBundleTopology (I := I) (M := M) r (c + 1)
   let := tensorRSBundleFiber (I := I) (M := M) r (c + 1)
-  let := tensorRSBundle_vector (I := I) (M := M) r (c + 1)
-  let := tensorRSBundle_smooth (I := I) (M := M) ∞ r (c + 1)
   apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
     (V₁ := fun z : M => TensorRSSpace r (a + 1) I z)
     (V₂ := fun z : M => TensorRSSpace r (c + 1) I z)

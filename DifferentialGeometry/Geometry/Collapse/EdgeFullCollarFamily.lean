@@ -166,7 +166,7 @@ theorem radialScaled_low_collar_gradient (g : SmoothRiemannianMetric I M)
     letI := m.rescale R⁻¹ (inv_pos.mpr hR)
     letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-      radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+      Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
     letI : IsRiemannianManifold I M :=
       radialScaledManifold (m := m) g hmetric R⁻¹ (inv_pos.mpr hR)
     letI : CompleteSpace M := (m.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hM
@@ -317,7 +317,7 @@ theorem exists_edge_full_collar_family {β γ : ℝ} (hβ : 0 < β) (hβγ : β 
         letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-          radialScaledContinuous g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+          Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) g).toContinuousRiemannianMetric)
         letI : IsRiemannianManifold I M :=
           radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI : CompleteSpace M :=
@@ -404,7 +404,7 @@ theorem exists_edge_full_collar_family {β γ : ℝ} (hβ : 0 < β) (hβγ : β 
   let mR : MetricSpace M := m.rescale (ρ p)⁻¹ (inv_pos.mpr hr)
   let _ : CompleteSpace M := (m.rescale_completeSpace_iff (ρ p)⁻¹ (inv_pos.mpr hr)).mpr hM
   let _ := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr hr)
-  let _ := radialScaledContinuous g (ρ p)⁻¹ (inv_pos.mpr hr)
+  let _  : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g).toContinuousRiemannianMetric)
   let _ := radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr hr)
   obtain ⟨hQp', hdist', hheight', hcover', hborder', hbordercover'⟩ := hchart
   have hQα' : ∀ z ∈ ball p (200 * Δ), ((fun z => (ρ p)⁻¹ • Q p z) z).fst = (α.toFun z).fst := by

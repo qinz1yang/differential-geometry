@@ -116,7 +116,7 @@ private theorem ricciSelf_twice_eq
   apply DifferentialGeometry.Integral.L2.SmoothCcTensor.ext
   apply DFunLike.ext _ _
   intro x
-  refine tensorRSSpace_ext 4 2 x (fun w => ?_)
+  refine ContinuousLinearMap.ext (fun w => ?_)
   apply Tensor0SSpace.toModel_injective
   refine ContinuousMultilinearMap.ext (fun m => ?_)
   beta_reduce

@@ -38,11 +38,6 @@ lemma finAddCongr_finAddCongr (i : Fin (m + n)) :
     finAddCongr (finAddCongr i) = i :=
   rfl
 
-@[simp]
-lemma finAddCongr_symm_finAddCongr_symm (i : Fin (m + n)) :
-    finAddCongr.symm (finAddCongr.symm i) = i :=
-  rfl
-
 def finSumCongr : Fin m ⊕ Fin n ≃ Fin n ⊕ Fin m where
   toFun x := x.swap
   invFun x := x.swap

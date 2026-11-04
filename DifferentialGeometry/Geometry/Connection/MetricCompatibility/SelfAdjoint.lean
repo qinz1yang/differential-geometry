@@ -39,7 +39,7 @@ theorem IsMetricCompatible.selfAdjoint
     let S := selfAdjointSubbundle (I := I) (F := F) (V := V) (n := ∞)
     letI := S.totalSpaceTopology
     letI := S.fiberBundle
-    letI := S.vector_bundle
+    letI := S.vectorPrebundle.toVectorBundle
     letI := S.contMDiffVectorBundle
     letI := S.isContMDiffRiemannianBundle (by simp : (1 : WithTop ℕ∞) ≤ ∞)
     (cov.selfAdjoint hcov).IsMetricCompatible := by

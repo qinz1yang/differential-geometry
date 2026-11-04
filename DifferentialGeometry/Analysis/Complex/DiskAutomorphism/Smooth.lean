@@ -5,15 +5,12 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 open Set
 open scoped Manifold ContDiff Topology ComplexConjugate
 
-local instance : Fact (Module.finrank ℝ ℂ = 1 + 1) :=
-  ⟨by rw [Complex.finrank_real_complex_fact.out]⟩
+attribute [local instance] finrank_real_complex_fact'
 
 namespace Complex
 

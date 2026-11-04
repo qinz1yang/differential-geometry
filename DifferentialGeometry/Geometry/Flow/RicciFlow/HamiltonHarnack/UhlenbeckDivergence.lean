@@ -106,7 +106,7 @@ theorem hamiltonMAt_tensor0SPullbackCLE_eq_divergence_add
   rw [multilinear_pullback_hamiltonP_divergence_eq_hamiltonDivPAt
     gSource (S.family.metric clock.time) φ hφ x hiso basis gInv hinv]
   rw [hamiltonMAt_eq_hamiltonDivPAt_add S hS clock ht]
-  simp only [map_add, map_smul, Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply,
+  simp only [map_add, map_smul, add_apply, Tensor0SSpace.smul_apply,
     smul_eq_mul]
 
 theorem hamiltonScalarHessianAt_eq_hessianSec
@@ -227,7 +227,7 @@ theorem multilinear_pullback_hamiltonP_divergence_eq_laplacian_hessian
     rawBundleConnLap_pullback_metricRicci_eq_roughLap0STensor (S.family.metric t) φ hφ x,
     hamiltonDivPAt_eq_rough_laplacian S hS t x,
     hamiltonScalarHessianAt_eq_hessianSec]
-  simp only [map_add, map_sub, map_smul, Tensor0SSpace.add_apply,
+  simp only [map_add, map_sub, map_smul, add_apply,
     Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
   rfl
 

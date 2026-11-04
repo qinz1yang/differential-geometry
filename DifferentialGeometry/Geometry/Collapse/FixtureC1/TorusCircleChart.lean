@@ -223,7 +223,7 @@ def torChart (j : Tor Λ) :
   letI := (torusMetricSpace Λ).rescale R⁻¹ hRi
   letI := radialScaledBundle (torMetric Λ) R⁻¹ hRi
   letI : IsContinuousRiemannianBundle E3 (fun x : Tor Λ => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous (torMetric Λ) R⁻¹ hRi
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos hRi 2) (torMetric Λ)).toContinuousRiemannianMetric)
   letI : IsRiemannianManifold 𝓘(ℝ, E3) (Tor Λ) :=
     radialScaledManifold (m := torusMetricSpace Λ) (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ) R⁻¹ hRi
   letI : CompleteSpace (Tor Λ) :=

@@ -591,7 +591,7 @@ theorem connectionDifferenceSection_eq_operatorFieldComposition_raisedKoszul_sha
   intro x
   rw [connectionDifferenceSection_toSection, operatorFieldComposition_toSection, sharpFlatEndoCc_toSection,
     raisedKoszul_toSection]
-  apply tensorRSSpace_ext 1 2 x
+  apply ContinuousLinearMap.ext
   intro om
   apply ContinuousMultilinearMap.ext
   intro YZ
@@ -1826,7 +1826,7 @@ theorem covGrad_sharpFlatEndoCc_eq_terms (g₀ g₁ : SmoothRiemannianMetric I M
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply tensorRSSpace_ext 1 2 x
+  apply ContinuousLinearMap.ext
   intro D
   apply Tensor0SSpace.toModel_injective (I := I) (M := M)
   apply ContinuousMultilinearMap.ext

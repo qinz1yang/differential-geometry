@@ -31,15 +31,18 @@ open DifferentialGeometry
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff Topology InnerProductSpace
-attribute [local instance] normedAddCommGroupTangentSpaceVectorSpace
-  normedSpaceTangentSpaceVectorSpace
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 attribute [local instance] capExampleSigma capExampleMetricSpace capExampleEDist
   capExampleDist capExampleUniform capExampleEMetric capExamplePseudo capExampleBundle
-  capExampleRiemannian capExampleContinuous capExampleComplete capExampleProper capExampleDimension
+  capExampleRiemannian capExampleComplete capExampleProper capExampleDimension
+local instance :
+    IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : E3 → Type _) :=
+  Bundle.instIsContinuousRiemannianBundle capExampleMetric.toContinuousRiemannianMetric
 
 namespace DifferentialGeometry.Geometry.Collapse.EdgeCapCollarInhabitant
 
@@ -396,10 +399,6 @@ theorem rayParameter_after_plane (a : ℝ × ℝ) :
     rayParameters (planeReferenceIsometry (WithLp.toLp 2 a)) = a := by
   simp [rayParameters, rayParametersCLM]
 
-theorem rayParameter_roundtrip (z : E2) :
-    planeReferenceIsometry (WithLp.toLp 2 (rayParameters z)) = z := by
-  rw [rayParameter_toLp, planeReferenceIsometry.apply_symm_apply]
-
 theorem fixedAngleRay_axisRadius (θ : AddCircle (1 : ℝ)) (z : E2)
     (hr : 0 ≤ (rayParameters z).2) :
     axisRadius (fixedAngleRay θ z) = (rayParameters z).2 := by
@@ -422,7 +421,8 @@ theorem actualJ_fixedAngleRay_of_far (θ : AddCircle (1 : ℝ)) (z : E2)
     _ = planeReferenceIsometry (WithLp.toLp 2 (rayParameters z)) := by
       rw [fixedAngleRay_eq_planeRay,
         physicalPlane_ray θ _ (le_of_lt (lt_of_lt_of_le hε9 hfar))]
-    _ = z := rayParameter_roundtrip z
+    _ = z := by
+      rw [rayParameter_toLp, planeReferenceIsometry.apply_symm_apply]
 
 theorem actualJ_fixedAngleRay_eventually (θ : AddCircle (1 : ℝ)) (z₀ : E2)
     (hfar : 9 * capExampleEpsilon < (rayParameters z₀).2) :
@@ -1032,7 +1032,9 @@ noncomputable def capExampleEdgeDiskChart :
         let _ : ChartedSpace E3 E3 := chartedSpaceSelf E3
         infer_instance)
       capExampleSigma capExampleBundle capExampleRiemannian capExampleComplete
-      capExampleContinuous capExampleMetric capExampleMetricNorm capExampleDelta
+      (Bundle.instIsContinuousRiemannianBundle
+        capExampleMetric.toContinuousRiemannianMetric)
+      capExampleMetric capExampleMetricNorm capExampleDelta
       (1 / 50) (1 / 1000000) capChartB (1 / 50) (1 / 100)
       capThreeAxis (fun _ => 1) capExampleF := by
   refine {

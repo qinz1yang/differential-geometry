@@ -31,12 +31,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
 
-local instance closureSphereConnected_RLE74r : ConnectedSpace ClosureSphere.{0} :=
-  have hS : ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
-    isConnected_iff_connectedSpace.mp (isConnected_sphere (by
-      rw [← Module.finrank_eq_rank]; simp) 0 zero_le_one)
-  Homeomorph.ulift.symm.surjective.connectedSpace Homeomorph.ulift.symm.continuous
-
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}

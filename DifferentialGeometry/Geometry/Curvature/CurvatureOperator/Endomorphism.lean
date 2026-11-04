@@ -6,8 +6,6 @@ public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
@@ -23,7 +21,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M]
 
-noncomputable local instance twoFormFiniteDimensional (x : M) :
+noncomputable local instance twoFormFiberFiniteDimensional (x : M) :
     FiniteDimensional Real
       (TangentSpace I x [⋀^Fin 2]→L[Real] Real) :=
   (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)

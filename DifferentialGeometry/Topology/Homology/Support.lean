@@ -95,7 +95,10 @@ theorem exists_isCompact_mem_range_inclMap (k : ℕ) (c : singularHomology R X k
   obtain ⟨z, hz⟩ := (ModuleCat.epi_iff_surjective ((singularChains R X).homologyπ k)).1 inferInstance c
   obtain ⟨K, hK, w, hw⟩ :=
     exists_isCompact_singSubChainMap_f_eq R X k ((singularChains R X).iCycles k z)
-  obtain ⟨a, ha⟩ := homologyπ_mem_range_homologyMap (singSubChainMap R X K) k z w hw
+  have hmono : ∀ j, Mono ((singSubChainMap R X K).f j) :=
+    fun j => inferInstanceAs (Mono ((SSet.chainComplexMap (singSub X K).pair.hom R).f j))
+  obtain ⟨a, ha⟩ :=
+    @homologyπ_mem_range_homologyMap _ _ (singSubChainMap R X K) hmono k z w hw
   refine ⟨K, hK, (singularSubcomplexHomologyIso X R K k).hom a, ?_⟩
   rw [← ModuleCat.comp_apply, singularSubcomplexHomologyIso_hom_inclMap]
   exact ha.trans hz

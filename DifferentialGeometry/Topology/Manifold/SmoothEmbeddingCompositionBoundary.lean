@@ -109,7 +109,7 @@ theorem IsImmersionAtOfComplement.comp_of_isInteriorPoint_map
   set ef : (E × F) ≃L[𝕜] E' := hf.equiv with hef
   set eg : (E' × F') ≃L[𝕜] E'' := hg.equiv with heg
   have hfOn : ContMDiffOn I J n f A.source := by
-    rw [hA]; exact hf.contMDiffOn_domChart
+    rw [hA]; exact hf.contMDiffOn
   set s₀ : Set M := A.source ∩ f ⁻¹' C.source with hs₀
   have hs₀open : IsOpen s₀ := by
     rw [hs₀]

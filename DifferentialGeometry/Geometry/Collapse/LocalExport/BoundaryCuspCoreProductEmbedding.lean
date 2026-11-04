@@ -139,7 +139,11 @@ theorem cuspCore_labelled_product_embedding (hε : ε ≤ 1 / 1000)
   refine ⟨cs', hman, hval, hbdy,
     unitCylinderDiffeomorphOfProduct (P.levelBase b) 40 (Diffeomorph.refl torusModel Topology.Torus _) D,
     fun p => ?_, fun p => ?_, ?_⟩
-  · rw [unitCylinderDiffeomorphOfProduct_apply, hDX, affineIntervalDiffeomorph_apply]
+  · rw [unitCylinderDiffeomorphOfProduct_apply, hDX,
+      show ((affineIntervalDiffeomorph (P.levelBase b) 40 p.2 :
+          Set.Icc (P.levelBase b) 40) : ℝ) =
+        (40 - P.levelBase b) * p.2.1 + P.levelBase b from
+      iccHomeoI_symm_apply_coe (P.levelBase b) 40 _ p.2]
     constructor
     · intro h
       have h1 : (40 - P.levelBase b) * (p.2 : ℝ) = 0 := by linarith
@@ -150,7 +154,10 @@ theorem cuspCore_labelled_product_embedding (hε : ε ≤ 1 / 1000)
       rw [h]
       ring
   · rw [unitCylinderDiffeomorphOfProduct_apply, Set.mem_ofPred_eq, hDF,
-      affineIntervalDiffeomorph_apply]
+      show ((affineIntervalDiffeomorph (P.levelBase b) 40 p.2 :
+          Set.Icc (P.levelBase b) 40) : ℝ) =
+        (40 - P.levelBase b) * p.2.1 + P.levelBase b from
+      iccHomeoI_symm_apply_coe (P.levelBase b) 40 _ p.2]
     constructor
     · intro h
       have h1 : (40 - P.levelBase b) * ((p.2 : ℝ) - 1) = 0 := by linarith

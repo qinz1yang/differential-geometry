@@ -36,11 +36,6 @@ theorem boundedPlugSidePortSolid (l : Fin 1) :
     Fintype.card_le_one_iff_subsingleton.mp (E.card_ownedSide_seamPiece h).le
   exact Subsingleton.elim _ _
 
-theorem boundedPlugSidePortHost :
-    E.standardPort (E.hostPiece j b) h.2.1 (E.boundedPlugSideHost h) =
-      ⟨E.seamSide j !b, E.sidePiece_seamSide j !b⟩ :=
-  Equiv.apply_symm_apply _ _
-
 def boundedPlugSideSolidPoint (z : ℂ) (w : Circle) : E.toTorus.cutCarrier.Carrier :=
   ((E.splitData h).ΘV (clampDisc z, w) : E.toTorus.cutCarrier.Carrier)
 
@@ -191,7 +186,8 @@ theorem boundedPlugSidePort_ne_host (t : Bool) : E.boundedPlugSidePort h t ≠ E
   intro he
   have h1 : E.standardPort (E.hostPiece j b) h.2.1 (sidePort (E.boundedPlugSideHost h) t) =
       E.standardPort (E.hostPiece j b) h.2.1 (E.boundedPlugSideHost h) := by
-    rw [E.boundedPlugSidePortHost h]
+    unfold boundedPlugSideHost
+    rw [Equiv.apply_symm_apply]
     exact Subtype.ext he
   exact sidePort_ne (E.boundedPlugSideHost h) t ((E.standardPort (E.hostPiece j b)
     h.2.1).injective h1)

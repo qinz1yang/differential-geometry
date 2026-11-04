@@ -45,33 +45,12 @@ theorem scalarFn_add (T₁ T₂ : Π x : M, Tensor0SSpace 0 I x) :
   exact map_add (tensor0Iso I M x) (T₁ x) (T₂ x)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem scalarFn_smul (g : M → ℝ) (T : Π x : M, Tensor0SSpace 0 I x) :
-    scalarFn I M (g • T) = g • scalarFn I M T := by
-  funext x
-  change tensor0Iso I M x ((g • T) x) = g x • tensor0Iso I M x (T x)
-  change tensor0Iso I M x (g x • T x) = _
-  exact map_smul (tensor0Iso I M x) (g x) (T x)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem scalarFn_zero :
     scalarFn I M (0 : Π x : M, Tensor0SSpace 0 I x) = 0 := by
   funext x
   change tensor0Iso I M x ((0 : Π x : M, Tensor0SSpace 0 I x) x) = 0
   change tensor0Iso I M x (0 : Tensor0SSpace 0 I x) = 0
   exact map_zero (tensor0Iso I M x)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem tensor0Iso_symm_scalarFn (T : Π x : M, Tensor0SSpace 0 I x) (x : M) :
-    (tensor0Iso I M x).symm ((scalarFn I M T) x) = T x := by
-  change (tensor0Iso I M x).symm (tensor0Iso I M x (T x)) = T x
-  exact (tensor0Iso I M x).symm_apply_apply (T x)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem tensor0Iso_symm_smul (T : Π x : M, Tensor0SSpace 0 I x)
-    (a : ℝ) (x : M) :
-    (tensor0Iso I M x).symm (a • scalarFn I M T x) = a • T x := by
-  rw [map_smul]
-  exact congr_arg (a • ·) (tensor0Iso_symm_scalarFn I M T x)
 
 noncomputable def curriedSection {s : ℕ} (T : Π x : M, Tensor0SSpace (s+1) I x) :
     Π x : M, TangentSpace I x →L[ℝ] Tensor0SSpace s I x :=
@@ -91,15 +70,6 @@ theorem curriedSection_add {s : ℕ} (T₁ T₂ : Π x : M, Tensor0SSpace (s+1) 
     tensor0SCurry (I := I) (M := M) s x (T₂ x)
   change tensor0SCurry (I := I) (M := M) s x (T₁ x + T₂ x) = _
   exact map_add (tensor0SCurry (I := I) (M := M) s x) (T₁ x) (T₂ x)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem curriedSection_smul {s : ℕ} (g : M → ℝ) (T : Π x : M, Tensor0SSpace (s+1) I x) :
-    curriedSection I M (g • T) = g • curriedSection I M T := by
-  funext x
-  change tensor0SCurry (I := I) (M := M) s x ((g • T) x) =
-    g x • tensor0SCurry (I := I) (M := M) s x (T x)
-  change tensor0SCurry (I := I) (M := M) s x (g x • T x) = _
-  exact map_smul (tensor0SCurry (I := I) (M := M) s x) (g x) (T x)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem curriedSection_zero {s : ℕ} :

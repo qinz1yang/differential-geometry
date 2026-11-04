@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.Set.Inclusion
 public import DifferentialGeometry.Topology.Attachment.SequentialGluing
 public import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationAnalytic
 
@@ -22,17 +23,6 @@ universe u
 
 local notation "S²" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "Tube" => S² × Set.Icc (-2 : ℝ) 2
-
-theorem sphereToClosedCell_injective : Function.Injective sphereToClosedCell := by
-  intro z w h
-  exact Subtype.ext (congrArg (fun u : ClosedCell 3 => (u : EuclideanSpace ℝ (Fin 3))) h)
-
-theorem isEmbedding_sphereToClosedCell : Topology.IsEmbedding sphereToClosedCell :=
-  ⟨Topology.IsInducing.subtypeVal.of_comp_iff.mp
-      (show Topology.IsInducing
-        ((Subtype.val : ClosedCell 3 → EuclideanSpace ℝ (Fin 3)) ∘ sphereToClosedCell)
-        from Topology.IsInducing.subtypeVal),
-    sphereToClosedCell_injective⟩
 
 theorem tubeEndLevel_false_ne_true : tubeEndLevel false ≠ tubeEndLevel true := by
   intro h
@@ -68,11 +58,19 @@ theorem flagBoundary_injective (S : Finset G.Edge) (e : G.Edge) (b : Bool) :
   intro z w h
   have hb : (G.flag e b).ball (sphereToClosedCell z) =
       (G.flag e b).ball (sphereToClosedCell w) := congrArg Subtype.val h
-  exact sphereToClosedCell_injective ((G.flag e b).ball_embedding.isEmbedding.injective hb)
+  exact Set.inclusion_injective
+    (s := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+    (t := {x | ‖x‖ ≤ 1})
+    (fun x hx => le_of_eq (by simpa only [Metric.mem_sphere, dist_zero_right] using hx))
+    ((G.flag e b).ball_embedding.isEmbedding.injective hb)
 
 theorem isEmbedding_flagBoundaryPoint (S : Finset G.Edge) (e : G.Edge) (b : Bool) :
     Topology.IsEmbedding (G.flagBoundaryPoint S e b) :=
-  ((G.flag e b).ball_embedding.isEmbedding.comp isEmbedding_sphereToClosedCell).codRestrict
+  ((G.flag e b).ball_embedding.isEmbedding.comp
+    (Topology.IsEmbedding.inclusion
+      (s := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
+      (t := {x | ‖x‖ ≤ 1})
+      (fun x hx => le_of_eq (by simpa only [Metric.mem_sphere, dist_zero_right] using hx)))).codRestrict
     {x | x ∉ G.removedBallSet S (G.endpoint e b)} fun z => (G.flagBoundaryPoint S e b z).2
 
 def stepLeftLeg (S : Finset G.Edge) (e : G.Edge) : Bool → S² → G.stepCarrier S e

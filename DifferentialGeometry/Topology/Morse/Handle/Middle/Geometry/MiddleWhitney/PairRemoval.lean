@@ -795,7 +795,10 @@ theorem whitney_removes_pair (hf : MorseStrip I f a b) (B : BlockConfig I f a b 
     have hA0 : 0 < A := div_pos hs hE0
     have hA0' : 0 < A' := div_pos hs hE0'
     have h4 : (B.D.chart q hqc).toE v' = (B.D.chart q hqc).toE ((A / A') • v) := by
-      rw [(B.D.chart q hqc).toE_smul, div_eq_inv_mul, ← smul_smul, h3, smul_smul,
+      have hmap : (B.D.chart q hqc).toE ((A / A') • v) =
+          (A / A') • (B.D.chart q hqc).toE v :=
+        (EuclideanSpace.equiv (Fin (B.D.chart q hqc).k) ℝ).symm.map_smul (A / A') v
+      rw [hmap, div_eq_inv_mul, ← smul_smul, h3, smul_smul,
         inv_mul_cancel₀ hA0'.ne', one_smul]
     have h5 : v' = (A / A') • v :=
       (EuclideanSpace.equiv (Fin (B.D.chart q hqc).k) ℝ).symm.injective h4

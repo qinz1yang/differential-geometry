@@ -349,7 +349,8 @@ theorem not_isPartialInvariant_twoVertex (N : ConnectedClosedOrientedManifold.{0
   rintro ⟨P, hP⟩
   refine PartialRealization.not_isPartialInvariant_of_not_reachable
     (v := false) (v' := true) P Z Vlist ?_ ?_ ?_ hP
-  · rw [processedGraph_empty_twoVertex, SimpleGraph.reachable_bot]
+  · rw [show (twoVertex N B B').processedGraph ∅ = ⊥ from Finset.sup_empty,
+      SimpleGraph.reachable_bot]
     exact Bool.false_ne_true
   · exact Classical.choice (nonempty_puncturedCarrier (twoVertex N B B') ∅ false)
   · exact Classical.choice (nonempty_puncturedCarrier (twoVertex N B B') ∅ true)

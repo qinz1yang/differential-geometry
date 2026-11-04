@@ -278,7 +278,7 @@ theorem radialScaled_geodesic_facts (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
       letI := mX.rescale R⁻¹ (inv_pos.mpr hR)
       letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
       letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-        radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+        Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
       letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
         radialScaledManifold (m := mX) g hmetric R⁻¹ (inv_pos.mpr hR)
       letI : CompleteSpace X := (mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
@@ -295,7 +295,7 @@ theorem radialScaled_geodesic_facts (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
   let mR := mX.rescale R⁻¹ (inv_pos.mpr hR)
   let _ := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
   let _ : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
   let _ : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric R⁻¹ (inv_pos.mpr hR)
   let _ : CompleteSpace X := (mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
@@ -349,7 +349,7 @@ theorem taylor_test [ConnectedSpace W.Carrier] (P : BoundaryCollar W g K A w₀ 
         letI := radialScaledBundle ĝ R⁻¹ (inv_pos.mpr hR)
         letI : IsContinuousRiemannianBundle E3
             (fun x : W.pieceInterior ⊤ => TangentSpace (𝓡 3) x) :=
-          radialScaledContinuous ĝ R⁻¹ (inv_pos.mpr hR)
+          Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) ĝ).toContinuousRiemannianMetric)
         letI : IsRiemannianManifold (𝓡 3) (W.pieceInterior ⊤) :=
           radialScaledManifold (m := inducedMetricSpace ĝ) ĝ (inducedMetricSpace_hmetric ĝ) R⁻¹
             (inv_pos.mpr hR)

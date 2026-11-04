@@ -242,7 +242,7 @@ private theorem fix_eq_neg
   rw [SmoothCcTensor.toSection_neg, ContMDiffSection.coe_neg, Pi.neg_apply]
   change connectionDifferenceFib (I := I) g₀ gB x =
     -(connectionDifferenceFib (I := I) gB g₀ x)
-  apply tensorRSSpace_ext 1 2 x
+  apply ContinuousLinearMap.ext
   intro om
   apply ContinuousMultilinearMap.ext
   intro YZ
@@ -643,7 +643,7 @@ private theorem sharp_eq_insert
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply tensorRSSpace_ext 1 1 x
+  apply ContinuousLinearMap.ext
   intro om
   apply cotangentToDualLinear_injective (I := I) (x := x)
   apply LinearMap.ext

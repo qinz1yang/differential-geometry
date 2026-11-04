@@ -178,7 +178,7 @@ theorem CurvatureExpression.eval_ricciAction {D : RealTimeInterval}
       (trace_slot_component g T basis B hB q m)
   calc component0S basis (A.ricciAction.eval S t x) m
       = ∑ q : Fin s, component0S basis (F q x) m := by
-        rw [hsum, component0S_apply, tensor0S_sum_apply]
+        rw [hsum, component0S_apply, sum_apply Finset.univ]
         rfl
     _ = ∑ q : Fin s, ∑ i, ∑ j, B i j * ricciTensor g x (basis (m q)) (basis j) *
         component0S basis T (Function.update m q i) := Finset.sum_congr rfl fun q _ => hcomp q

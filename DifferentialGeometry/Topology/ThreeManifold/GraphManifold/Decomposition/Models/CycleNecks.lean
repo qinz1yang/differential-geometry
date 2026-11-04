@@ -20,7 +20,7 @@ abbrev CycleNecks.E2 := EuclideanSpace ℝ (Fin 2)
 abbrev CycleNecks.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev CycleNecks.S2 := sphere (0 : CycleNecks.E3) 1
 
-local instance cycleNecksDimension : Fact (Module.finrank ℝ CycleNecks.E3 = 2 + 1) := ⟨by simp⟩
+attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
 
 def cycleOuterRadius : PartialDiffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ where
   toFun t := 4 / (1 + t)

@@ -135,7 +135,7 @@ theorem EdgeFamilyOn.exists_split_test
           letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j));
           letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j));
           letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-            radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j));
+            Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric);
           letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
             radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j));
           letI : CompleteSpace X :=
@@ -159,7 +159,7 @@ theorem EdgeFamilyOn.exists_split_test
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
   let kR : CompleteSpace X :=
@@ -225,7 +225,7 @@ theorem edge_differential_of_split {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 
         letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j));
         letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j));
         letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-          radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j));
+          Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric);
         letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
           radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j));
         letI : CompleteSpace X :=
@@ -385,7 +385,7 @@ theorem edge_differential_of_split {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 
       (radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr hρj))
       (radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr hρj))
       ((mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr hρj)).mpr hXc)
-      (radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr hρj))
+      (Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρj) 2) g).toContinuousRiemannianMetric))
       gR hnR Y mY j q b f a ha (E.coordOfMem j hj) U θ (400 * Δ) (20 * Δ) (100 * Δ) (1000 * Δ)
       (100 * Δ) σc (100 * τ') δN (ρ j) hθ hθ1 (hquality b hb6)
       h2L (hlength b hbinv) h20_100 hfar hsep hσc0
@@ -420,7 +420,7 @@ theorem edge_differential_inherited {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ <
         letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j));
         letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j));
         letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-          radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j));
+          Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric);
         letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
           radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j));
         letI : CompleteSpace X :=

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevHalfSpace
+public import Mathlib.Algebra.Notation.Support
 public import Mathlib.Basic.Real.Sign
 public import Mathlib.Topology.UniformSpace.Uniformizable
 public import DifferentialGeometry.Geometry.Bundle.Section
@@ -179,20 +180,14 @@ lemma norm_evenReflect_le_sup_norm_on_closedHalfSpace {n : ℕ} [NeZero n]
   rw [norm_evenReflect_eq]
   exact hfC _ (evenReflectFun_mem_closedHalfSpace y)
 
-lemma support_evenReflect_subset {n : ℕ} [NeZero n]
-    (f : EuclideanSpace ℝ (Fin n) → ℝ) :
-    Function.support (evenReflect n f) ⊆
-      evenReflectFun n ⁻¹' Function.support f := by
-  intro y hy
-  exact hy
-
 lemma tsupport_evenReflect_subset {n : ℕ} [NeZero n]
     (f : EuclideanSpace ℝ (Fin n) → ℝ) :
     tsupport (evenReflect n f) ⊆
       evenReflectFun n ⁻¹' tsupport f := by
   classical
   have h_support : Function.support (evenReflect n f) ⊆
-      evenReflectFun n ⁻¹' Function.support f := support_evenReflect_subset f
+      evenReflectFun n ⁻¹' Function.support f :=
+    (Function.support_comp_eq_preimage f (evenReflectFun n)).le
   have h_support_le_tsupp : evenReflectFun n ⁻¹' Function.support f ⊆
       evenReflectFun n ⁻¹' tsupport f :=
     fun y hy => Set.preimage_mono (subset_tsupport _) hy

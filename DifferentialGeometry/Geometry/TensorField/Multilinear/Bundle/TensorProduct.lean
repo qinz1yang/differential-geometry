@@ -110,7 +110,15 @@ noncomputable def productBilinear (s q : ℕ) (x : B) :
   LinearMap.mk₂ 𝕜 productFun
     (fun α₁ α₂ β => by
       apply toModel_injective (F := F) (E := E)
-      simp only [productFun, toModel_add, toModel_ofModel]
+      have h_toModel : toModel (F := F) (E := E) (α₁ + α₂) =
+          toModel α₁ + toModel α₂ :=
+        map_add (continuousLinearEquivAt (F := F) (E := E) s x) α₁ α₂
+      change (continuousLinearEquivAt (F := F) (E := E) (s + q) x)
+          (productFun (α₁ + α₂) β) =
+        (continuousLinearEquivAt (F := F) (E := E) (s + q) x)
+          (productFun α₁ β + productFun α₂ β)
+      simp only [productFun, ofModel, ContinuousLinearEquiv.apply_symm_apply, map_add,
+        h_toModel]
       ext m
       simp only [ContinuousMultilinearMap.domDomCongr_apply,
                  ContinuousMultilinearMap.uncurrySum_apply,
@@ -129,7 +137,15 @@ noncomputable def productBilinear (s q : ℕ) (x : B) :
       ring)
     (fun α β₁ β₂ => by
       apply toModel_injective (F := F) (E := E)
-      simp only [productFun, toModel_add, toModel_ofModel]
+      have h_toModel : toModel (F := F) (E := E) (β₁ + β₂) =
+          toModel β₁ + toModel β₂ :=
+        map_add (continuousLinearEquivAt (F := F) (E := E) q x) β₁ β₂
+      change (continuousLinearEquivAt (F := F) (E := E) (s + q) x)
+          (productFun α (β₁ + β₂)) =
+        (continuousLinearEquivAt (F := F) (E := E) (s + q) x)
+          (productFun α β₁ + productFun α β₂)
+      simp only [productFun, ofModel, ContinuousLinearEquiv.apply_symm_apply, map_add,
+        h_toModel]
       ext m
       simp only [ContinuousMultilinearMap.domDomCongr_apply,
                  ContinuousMultilinearMap.uncurrySum_apply,
@@ -522,11 +538,11 @@ local instance multilinearTensorVectorBundle {𝕜 : Type*} [NontriviallyNormedF
        ContinuousMultilinearMap 𝕜 (fun _ : Fin q => F) 𝕜)
       (fun x => Bundle.continuousMultilinearMap 𝕜 s F E x ⊗[𝕜]
                  Bundle.continuousMultilinearMap 𝕜 q F E x) :=
-  Bundle.TensorProduct.vectorBundle (𝕜 := 𝕜)
+  (Bundle.TensorProduct.vectorPrebundle (𝕜 := 𝕜)
     (F₁ := ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)
     (F₂ := ContinuousMultilinearMap 𝕜 (fun _ : Fin q => F) 𝕜)
     (E₁ := Bundle.continuousMultilinearMap 𝕜 s F E)
-    (E₂ := Bundle.continuousMultilinearMap 𝕜 q F E)
+    (E₂ := Bundle.continuousMultilinearMap 𝕜 q F E)).toVectorBundle
 
 section BundleEquiv
 
@@ -608,7 +624,12 @@ theorem multilinearTensorFiberwiseEquiv_smooth
   have : ContMDiffVectorBundle n
       ((MLF s) ⊗[𝕜] (MLF q))
       (fun x => Bundle.continuousMultilinearMap 𝕜 s F E x ⊗[𝕜]
-                 Bundle.continuousMultilinearMap 𝕜 q F E x) IB := inferInstance
+                 Bundle.continuousMultilinearMap 𝕜 q F E x) IB :=
+    (Bundle.TensorProduct.vectorPrebundle (𝕜 := 𝕜)
+      (F₁ := ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)
+      (F₂ := ContinuousMultilinearMap 𝕜 (fun _ : Fin q => F) 𝕜)
+      (E₁ := Bundle.continuousMultilinearMap 𝕜 s F E)
+      (E₂ := Bundle.continuousMultilinearMap 𝕜 q F E)).contMDiffVectorBundle IB
   intro p₀
   rw [contMDiffAt_totalSpace]
   refine ⟨?_, ?_⟩
@@ -652,7 +673,12 @@ theorem multilinearTensorFiberwiseEquiv_symm_smooth
   have : ContMDiffVectorBundle n
       ((MLF s) ⊗[𝕜] (MLF q))
       (fun x => Bundle.continuousMultilinearMap 𝕜 s F E x ⊗[𝕜]
-                 Bundle.continuousMultilinearMap 𝕜 q F E x) IB := inferInstance
+                 Bundle.continuousMultilinearMap 𝕜 q F E x) IB :=
+    (Bundle.TensorProduct.vectorPrebundle (𝕜 := 𝕜)
+      (F₁ := ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)
+      (F₂ := ContinuousMultilinearMap 𝕜 (fun _ : Fin q => F) 𝕜)
+      (E₁ := Bundle.continuousMultilinearMap 𝕜 s F E)
+      (E₂ := Bundle.continuousMultilinearMap 𝕜 q F E)).contMDiffVectorBundle IB
   intro p₀
   rw [contMDiffAt_totalSpace]
   refine ⟨?_, ?_⟩

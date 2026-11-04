@@ -29,8 +29,4 @@ theorem exists_annulus_param_example :
   refine ⟨id, id, univ, y, rfl, Topology.IsEmbedding.id, isOpen_univ, by simp, continuous_id,
     injective_id, by simp, fun x z => rfl⟩
 
-theorem circleSphere_symm_apply (x : Circle) :
-    circleSphereHomeomorph.symm (circleSphereHomeomorph x) = x :=
-  circleSphereHomeomorph.symm_apply_apply x
-
 end DifferentialGeometry.Topology

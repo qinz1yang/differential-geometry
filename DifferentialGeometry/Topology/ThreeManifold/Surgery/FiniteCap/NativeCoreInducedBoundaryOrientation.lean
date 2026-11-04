@@ -175,15 +175,6 @@ def nativeCoreTangentOrientationThree (o : SmoothOrientation I M) :
   let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   exact fun p => Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.ER iR.symm ((cutCoreSmoothOrientation I hdim hδ f hf hdisj hs o).val p)
 
-theorem nativeCoreTangentOrientationThree_eq (o : SmoothOrientation I M) (p : cutCore f) :
-    let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-    Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.ER iR (nativeCoreTangentOrientationThree I hdim hδ f hf hdisj hs o p) =
-      (cutCoreSmoothOrientation I hdim hδ f hf hdisj hs o).val p := by
-  let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-  exact (Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.ER iR).apply_symm_apply _
-
 def collarDifferential (b : ι × Bool) :
     let : ChartedSpace NativeCoreInducedBoundaryOrientation.IH (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
     let : IsManifold NativeCoreInducedBoundaryOrientation.IR ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
@@ -359,7 +350,13 @@ private theorem collar_three_push (b : ι × Bool) (o : SmoothOrientation I M)
     induction oc using Module.Ray.ind
     rfl
   apply (Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.ER iR).injective
-  rw [he, nativeCoreTangentOrientationThree_eq]
+  rw [he]
+  rw [show (Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.ER iR)
+      (nativeCoreTangentOrientationThree I hdim hδ f hf hdisj hs o
+        (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b q)) =
+      (cutCoreSmoothOrientation I hdim hδ f hf hdisj hs o).val
+        (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b q) from
+    Equiv.apply_symm_apply (Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.ER iR) _]
   have hc : Orientation.reindex ℝ NativeCoreInducedBoundaryOrientation.ER iR oc = (cuttingCollarSmoothOrientation I hdim hδ f hf hdisj hs b o).val q :=
     (radialCollarTangentOrientationThree_eq hL hB (oE b) q).trans (hmatch q)
   rw [hc]

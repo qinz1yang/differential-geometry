@@ -231,10 +231,6 @@ theorem image_sideVertex (σ : Rw.SharedFace) (b : Bool) :
     (V.vertex (sideVertex Rw V vlink σ b)).image = Rw.slim.rowSet (Rw.sideIndex σ b) := by
   rw [VertexModelLink.image_eq, sideVertex, Equiv.apply_symm_apply]
 
-theorem index_sideVertex (σ : Rw.SharedFace) (b : Bool) :
-    vlink.index (sideVertex Rw V vlink σ b) = Rw.sideIndex σ b :=
-  Equiv.apply_symm_apply _ _
-
 def externalFace (i : Fin n) : ModelBoundaryFace (V.vertex (O.externalOwner i)).piece :=
   Classical.choose (exists_externalFace Rw olink i)
 

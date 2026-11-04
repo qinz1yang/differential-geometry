@@ -65,7 +65,12 @@ theorem path_sub_eq
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro y
-  apply TensorRSSpace.toModel_injective
+  have hsub : ∀ a b : TensorRSSpace r 2 I y,
+      TensorRSSpace.toModel (a - b) =
+        TensorRSSpace.toModel a - TensorRSSpace.toModel b :=
+    fun a b => (tensorRSSpaceContinuousLinearEquiv (I := I) r 2 y).map_sub a b
+  apply (show Function.Injective (fun T : TensorRSSpace _ _ I _ => TensorRSSpace.toModel T) from
+    (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective)
   have hcΦ := jointContMDiff_toModel_continuous_slice
     (I := I) g r 2 Φ (metricPerturbationPathDomain (δ := δ) (δ' := δ')) hΦ y
   have hcΨ := jointContMDiff_toModel_continuous_slice
@@ -88,10 +93,10 @@ theorem path_sub_eq
     (fun t => Φ t - Ψ t) (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
     metricPerturbationPathDomain_isOpen hSI hD y
   simp only [SmoothCcTensor.toSection_sub,
-    ContMDiffSection.coe_sub, Pi.sub_apply, TensorRSSpace.toModel_sub]
+    ContMDiffSection.coe_sub, Pi.sub_apply, hsub]
   rw [hΦmodel, hΨmodel, hDmodel]
   simp only [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub,
-    Pi.sub_apply, TensorRSSpace.toModel_sub]
+    Pi.sub_apply, hsub]
   rw [intervalIntegral.integral_sub hIΦ hIΨ]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
@@ -121,7 +126,12 @@ theorem path_add_sub_eq
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro y
-  apply TensorRSSpace.toModel_injective
+  have hsub : ∀ a b : TensorRSSpace r 2 I y,
+      TensorRSSpace.toModel (a - b) =
+        TensorRSSpace.toModel a - TensorRSSpace.toModel b :=
+    fun a b => (tensorRSSpaceContinuousLinearEquiv (I := I) r 2 y).map_sub a b
+  apply (show Function.Injective (fun T : TensorRSSpace _ _ I _ => TensorRSSpace.toModel T) from
+    (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective)
   have hcΦ := jointContMDiff_toModel_continuous_slice
     (I := I) g r 2 Φ (metricPerturbationPathDomain (δ := δ) (δ' := δ')) hΦ y
   have hcΨ := jointContMDiff_toModel_continuous_slice
@@ -146,11 +156,11 @@ theorem path_add_sub_eq
   simp only [SmoothCcTensor.toSection_add,
     SmoothCcTensor.toSection_sub, ContMDiffSection.coe_add,
     ContMDiffSection.coe_sub, Pi.add_apply, Pi.sub_apply,
-    TensorRSSpace.toModel_add, TensorRSSpace.toModel_sub]
+    TensorRSSpace.toModel_add, hsub]
   rw [hΦmodel, hΨmodel, hKmodel]
   simp only [SmoothCcTensor.toSection_add, SmoothCcTensor.toSection_sub,
     ContMDiffSection.coe_add, ContMDiffSection.coe_sub, Pi.add_apply,
-    Pi.sub_apply, TensorRSSpace.toModel_add, TensorRSSpace.toModel_sub]
+    Pi.sub_apply, TensorRSSpace.toModel_add, hsub]
   rw [intervalIntegral.integral_sub (hIΦ.add hIΨ) intervalIntegrable_const,
     intervalIntegral.integral_add hIΦ hIΨ, intervalIntegral.integral_const]
   norm_num

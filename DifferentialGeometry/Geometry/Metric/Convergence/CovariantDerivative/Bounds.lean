@@ -2129,7 +2129,7 @@ theorem covOneCompDiff
         (I := I) (M := M) 2 covG X alpha x
       change ((0 - NG) slots = _) at hsub
       rw [show (0 - NG) = 0 + -NG by exact sub_eq_add_neg 0 NG,
-        Tensor0SBundle.Tensor0SSpace.add_apply,
+        add_apply,
         Tensor0SBundle.Tensor0SSpace.zero_apply, zero_add,
         show -NG = (-1 : Real) • NG by exact (neg_one_smul Real NG).symm,
         Tensor0SBundle.Tensor0SSpace.smul_apply, neg_one_smul] at hsub

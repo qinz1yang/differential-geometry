@@ -28,7 +28,7 @@ theorem boundaryInteriorChart_metric_isometry
       G.inner y w z = DifferentialGeometry.Geometry.Connection.metricFlatModelInChart
         g p y w z) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      Analysis.inftyW_ne_zero (M := M)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -40,7 +40,7 @@ theorem boundaryInteriorChart_metric_isometry
         k.inner x w z = G.inner (F x) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) F x w)
           (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) F x z) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    Analysis.inftyW_ne_zero (M := M)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g

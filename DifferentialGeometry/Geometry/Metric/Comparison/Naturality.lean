@@ -150,7 +150,7 @@ def comp_model_isometry
     change (pullbackTensor02FieldCross T (C.jet 0 s) + correction T h s) y v =
       pullbackTensor02FieldCross T (C.pullback s) y v -
         (h s).inner y (v 0) (v 1)
-    rw [ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.add_apply,
+    rw [ContMDiffSection.coe_add, Pi.add_apply, add_apply,
       pullbackTensor02FieldCross_apply, correction_apply,
       C.jet_zero s (T y) (fun q => mfderiv J J T y (v q)),
       pullbackTensor02FieldCross_apply, metricTensorField_apply, metricTensorField_apply]
@@ -158,7 +158,7 @@ def comp_model_isometry
     ring
   · intro b s hs y hy v
     change (pullbackTensor02FieldCross T (C.jet (b + 1) s) + correction T h s) y v = _
-    rw [ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.add_apply,
+    rw [ContMDiffSection.coe_add, Pi.add_apply, add_apply,
       pullbackTensor02FieldCross_apply,
       C.jet_succ b s hs (T y) hy (fun q => mfderiv J J T y (v q)),
       correction_apply_eq_zero T h (hT s hs) y v, add_zero]
@@ -166,7 +166,7 @@ def comp_model_isometry
         (pullbackTensor02FieldCross T (C.jet b a) + correction T h a) y v =
           pullbackTensor02FieldCross T (C.jet b a) y v := by
       intro a ha
-      rw [ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.add_apply,
+      rw [ContMDiffSection.coe_add, Pi.add_apply, add_apply,
         correction_apply_eq_zero T h (hT a ha) y v, add_zero]
     have hs' : (pullbackTensor02FieldCross T (C.jet b s) + correction T h s) y v =
         pullbackTensor02FieldCross T (C.jet b s) y v :=

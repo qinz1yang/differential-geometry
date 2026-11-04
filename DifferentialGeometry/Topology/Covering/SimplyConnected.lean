@@ -39,11 +39,6 @@ theorem surjective_compact
     exact Set.mem_univ x
   exact hx
 
-theorem covering_compact
-    [CompactSpace E] [T2Space E] [T2Space X]
-    (hf : IsLocalHomeomorph f) : IsCoveringMap f := by
-  exact isLocalHomeomorph_iff_isCoveringMap.mp hf
-
 end IsLocalHomeomorph
 
 namespace IsCoveringMap

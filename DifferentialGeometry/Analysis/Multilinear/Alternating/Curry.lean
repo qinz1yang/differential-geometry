@@ -86,28 +86,20 @@ theorem uncurryFin_uncurryFinCLM_comp_of_symmetric {f : E →L[𝕜] E →L[𝕜
 def curryFin (f : E [⋀^Fin (n + 1)]→L[𝕜] F) : E →L[𝕜] E [⋀^Fin n]→L[𝕜] F :=
   f.curryLeft
 
-theorem curryFin_apply (f : E [⋀^Fin (n + 1)]→L[𝕜] F) (x : E) (m : Fin n → E) :
-    curryFin f x m = f (Fin.cons x m) :=
-  rfl
-
 theorem norm_curryFin_le (f : E [⋀^Fin (n + 1)]→L[𝕜] F) :
     ‖curryFin f‖ ≤ ‖f‖ := by
   refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) (fun x => ?_)
   refine ContinuousAlternatingMap.opNorm_le_bound _
     (mul_nonneg (norm_nonneg _) (norm_nonneg _)) (fun m => ?_)
-  rw [curryFin_apply]
+  change ‖(curryLeft f x) m‖ ≤ ‖f‖ * ‖x‖ * ∏ i, ‖m i‖
+  rw [curryLeft_apply_apply]
   exact f.1.norm_map_cons_le x m
-
-theorem curryFin_add (f g : E [⋀^Fin (n + 1)]→L[𝕜] F) :
-    curryFin (f + g) = curryFin f + curryFin g := by
-  ext e v
-  simp [curryFin_apply]
 
 theorem curryFin_smul {M : Type*} [Monoid M] [DistribMulAction M F] [ContinuousConstSMul M F]
     [SMulCommClass 𝕜 M F] (c : M) (f : E [⋀^Fin (n + 1)]→L[𝕜] F) :
     curryFin (c • f) = c • curryFin f := by
   ext e v
-  simp [curryFin_apply]
+  simp [curryFin, curryLeft_apply_apply]
 
 theorem uncurryFin_curryFin (f : E [⋀^Fin (n + 1)]→L[𝕜] F) :
     uncurryFin (curryFin f) = (n + 1 : ℕ) • f := by
@@ -125,7 +117,10 @@ def curryFinRight
   let g : (E [⋀^Fin (n + 1)]→L[𝕜] G) →L[𝕜] (E [⋀^Fin n]→L[𝕜] G) :=
     LinearMap.mkContinuous
       { toFun := fun f => curryFin f x
-        map_add' := fun f₁ f₂ => by rw [curryFin_add]; rfl
+        map_add' := fun f₁ f₂ => by
+          change curryLeft (f₁ + f₂) x = curryLeft f₁ x + curryLeft f₂ x
+          rw [curryLeft_add]
+          rfl
         map_smul' := fun c f => by rw [curryFin_smul]; rfl }
       ‖x‖
       (fun f => by
@@ -141,8 +136,9 @@ def curryFinRight
     (F : E [⋀^Fin (m + 1)]→L[𝕜] E [⋀^Fin (n + 1)]→L[𝕜] G)
     (x : E) (v : Fin (m + 1) → E) (w : Fin n → E) :
     curryFinRight F x v w = F v (Fin.cons x w) := by
-  change curryFin (F v) x w = F v (Fin.cons x w)
-  rw [curryFin_apply]
+  change curryLeft (F v) x w = F v (Fin.cons x w)
+  rw [curryLeft_apply_apply]
+  rfl
 
 variable [DecidableEq ι] [DecidableEq ι']
 
@@ -527,9 +523,14 @@ theorem curryFin_sum_smul_clm {κ : Type*} {p : ℕ}
   induction s using Finset.induction_on with
   | empty =>
     simp only [Finset.sum_empty]
-    ext y v; simp [curryFin_apply]
-  | insert _ _ hni ih =>
-    rw [Finset.sum_insert hni, curryFin_add, curryFin_smul, ih, Finset.sum_insert hni]
+    ext y v; simp [curryFin]
+  | insert a s hni ih =>
+    rw [Finset.sum_insert hni, Finset.sum_insert hni]
+    change curryLeft (c a • f a + ∑ i ∈ s, c i • f i) =
+      c a • curryLeft (f a) + ∑ i ∈ s, c i • curryLeft (f i)
+    rw [curryLeft_add, curryLeft_smul]
+    rw [show curryLeft (∑ i ∈ s, c i • f i) =
+      ∑ i ∈ s, c i • curryLeft (f i) from ih]
 
 theorem curryFin_sum_smul {κ : Type*} {p : ℕ}
     (s : Finset κ) (c : κ → 𝕜)

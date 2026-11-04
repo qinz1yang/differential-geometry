@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Connection.CovariantDerivativeRestri
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 open Bundle Set Manifold Filter TopologicalSpace DifferentialGeometry.TensorLieDeriv
 open scoped Manifold ContDiff Topology
@@ -17,10 +16,6 @@ open Geometry.Curvature
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-
-local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-local instance : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
 
 private theorem metricCov_restrictOpen_tangentConst (G : SmoothRiemannianMetric I M) (U : Opens M)
     [T2Space U] (x : U) (v : E) (w : TangentSpace I x) :

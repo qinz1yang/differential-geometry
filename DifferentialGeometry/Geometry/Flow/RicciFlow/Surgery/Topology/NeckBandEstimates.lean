@@ -185,11 +185,11 @@ theorem NormalizedNeck.height_dz_sq_le (N : NormalizedNeck h δ k) (hk : 2 ≤ k
   rw [N.height_chart] at hz
   have hx : x ∈ neckClosedTest δ := abs_le.mp (hz.le.trans h20)
   let e : TangentSpace NeckCylinderModel x ≃L[ℝ] TangentSpace ThreeModel (N.chart x) :=
-    N.isLocalDiffeomorph_chart.mfderivToContinuousLinearEquiv Analysis.inftyW_ne_zero x
+    N.isLocalDiffeomorph_chart.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   have he : (e : TangentSpace NeckCylinderModel x →L[ℝ]
       TangentSpace ThreeModel (N.chart x)) =
       mfderiv NeckCylinderModel ThreeModel (N.chart : neckBuffer δ → M) x :=
-    N.isLocalDiffeomorph_chart.mfderivToContinuousLinearEquiv_coe Analysis.inftyW_ne_zero x
+    N.isLocalDiffeomorph_chart.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   have hsurj : Function.Surjective
       (mfderiv NeckCylinderModel ThreeModel (N.chart : neckBuffer δ → M) x) :=
     (congrArg (fun f : TangentSpace NeckCylinderModel x →L[ℝ]

@@ -28,7 +28,7 @@ theorem boundary_original_phase_density_jacobi (g : SmoothRiemannianMetric I M)
     (hgeo : ∀ q ∈ V, HasGeodesicEquationAt g (fun t => R (q.1, t)) q.2)
     (v₀ : E) (a : ℝ) (hva : (v₀, a) ∈ V) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      Analysis.inftyW_ne_zero (M := M)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -48,7 +48,7 @@ theorem boundary_original_phase_density_jacobi (g : SmoothRiemannianMetric I M)
           (fun r => (⟨boundaryPhasePoint k σ v₀ r,
             boundaryPhaseJacobiLinear k σ v₀ r w⟩ : TangentBundle 𝓘(ℝ, E) U)) t := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    Analysis.inftyW_ne_zero (M := M)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g

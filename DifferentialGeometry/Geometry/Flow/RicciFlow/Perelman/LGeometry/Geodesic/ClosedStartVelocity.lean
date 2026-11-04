@@ -62,7 +62,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Perelman
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection (trivToE trivFromE_trivToE)
+open DifferentialGeometry.Geometry.Connection (trivToE)
 open DifferentialGeometry.Geometry.Operator (gradientFun inner_gradientFun)
 
 section ChartLowerBound
@@ -320,7 +320,7 @@ theorem exists_tendsto_lVelocity_of_isLRegularizedGeodesicOn_of_closedStart [Com
       (extChartAt I y).left_inv hsrc'
     have hl := hlow (T - s ^ 2, extChartAt I y (γ s)) ⟨htime s hs.1, hs.2.2⟩ (z s).2
     have htriv : (trivializationAt E (TangentSpace I) y).symmL ℝ (γ s) (z s).2 =
-        lVelocity (I := I) γ s := trivFromE_trivToE (I := I) y hbase _
+        lVelocity (I := I) γ s := (trivializationAt E (TangentSpace (I)) (y)).symmL_continuousLinearMapAt (R := ℝ) hbase _
     have hmet : ∀ x : M, x = γ s → (S.base.metric (T - s ^ 2)).inner x
         ((trivializationAt E (TangentSpace I) y).symmL ℝ x (z s).2)
         ((trivializationAt E (TangentSpace I) y).symmL ℝ x (z s).2) =

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Integra
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.HomFieldActionL2JetBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.SlotExtension.Parallelism
+public import Mathlib.Data.Fin.Tuple.Basic
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -50,7 +51,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -229,11 +229,6 @@ theorem rawTensorConnLapSmooth_eq_operatorFieldApplication_cometricDoubleTrace_o
     (mem_smoothOrthoFrameNeighborhood_self (I := I) (M := M) x)
     (unitModel (I := I) (M := M) g₀ (t + 2) (iteratedCovGrad (I := I) g₀ 0 t 2 W) x) v).symm
 
-lemma vecTail_cons_eq {α : Type*} {n : ℕ} (a : α) (w : Fin n → α) :
-    Matrix.vecTail (Fin.cons a w) = w := by
-  funext j
-  simp [Matrix.vecTail, Fin.cons_succ]
-
 omit [SigmaCompactSpace M] in
 theorem covDivergence_eq_cometricDoubleTrace_apply_covGrad
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) (V : SmoothCcTensor g₀ 0 (s + 1)) :
@@ -294,8 +289,8 @@ theorem covDivergence_eq_cometricDoubleTrace_apply_covGrad
           (smoothOrthoFrame (I := I) g₀ x i x)) v))
   rw [tensorCovDerivAt_def] at hcov
   rw [unitModel_eq_toModel_unitEval_gen]
-  simpa only [ContinuousLinearEquiv.symm_apply_apply, vecTail_cons_eq,
-    Fin.cons_zero] using hcov.symm
+  simpa only [ContinuousLinearEquiv.symm_apply_apply, Matrix.vecTail,
+    Fin.cons_comp_succ, Fin.cons_zero] using hcov.symm
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem l2Inner_sub_left_cc (g : SmoothRiemannianMetric I M) (r s : ℕ)

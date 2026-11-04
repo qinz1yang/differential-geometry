@@ -221,16 +221,24 @@ def quotMVSnakeInput : ShortComplex.SnakeInput (ChainComplex (ModuleCat.{u} ℤ)
   w₀₂ := zero_comp
   w₁₃ := mvToSplit_splitToQuotMV A B R
   h₀ := (by
+    have hInf : Mono (subι R (A ⊓ B)) :=
+      inferInstanceAs (Mono (SSet.chainComplexMap (A ⊓ B).pair.hom R))
+    have hA : Mono (subι R A) :=
+      inferInstanceAs (Mono (SSet.chainComplexMap A.pair.hom R))
+    have hB : Mono (subι R B) :=
+      inferInstanceAs (Mono (SSet.chainComplexMap B.pair.hom R))
+    have hSup : Mono (subι R (A ⊔ B)) :=
+      inferInstanceAs (Mono (SSet.chainComplexMap (A ⊔ B).pair.hom R))
     apply ShortComplex.isLimitOfIsLimitπ
     · refine (KernelFork.isLimitMapConeEquiv _ _).symm
         (KernelFork.IsLimit.ofMonoOfIsZero _ ?_ (isZero_zero _))
-      exact mono_subι R (A ⊓ B)
+      exact hInf
     · refine (KernelFork.isLimitMapConeEquiv _ _).symm
         (KernelFork.IsLimit.ofMonoOfIsZero _ ?_ (isZero_zero _))
-      exact biprod.map_mono _ _
+      exact @biprod.map_mono _ _ _ _ _ _ _ (subι R A) (subι R B) hA hB _ _
     · refine (KernelFork.isLimitMapConeEquiv _ _).symm
         (KernelFork.IsLimit.ofMonoOfIsZero _ ?_ (isZero_zero _))
-      exact mono_subι R (A ⊔ B)
+      exact hSup
     : IsLimit (@KernelFork.ofι (ShortComplex (ChainComplex (ModuleCat.{u} ℤ) ℕ)) _ _
         (mvShortComplex A B R)
         (splitShortComplex (K.chainComplex R))

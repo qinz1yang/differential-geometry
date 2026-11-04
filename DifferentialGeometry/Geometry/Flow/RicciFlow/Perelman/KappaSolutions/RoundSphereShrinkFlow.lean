@@ -10,7 +10,6 @@ import all Mathlib.Analysis.InnerProductSpace.ExteriorPower
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -27,11 +26,10 @@ instance roundSphereShrinkFlowFinrank :
 
 abbrev RoundSphereShrinkSpace := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 
-local instance roundSphereShrinkSpaceConnected : ConnectedSpace RoundSphereShrinkSpace := by
-  refine Subtype.connectedSpace
-    (isConnected_sphere (E := EuclideanSpace ℝ (Fin 4)) ?_ 0 zero_le_one)
-  rw [← Module.finrank_eq_rank]
-  simp
+local instance : ConnectedSpace RoundSphereShrinkSpace :=
+  Subtype.connectedSpace
+    (isConnected_sphere (E := EuclideanSpace ℝ (Fin 4))
+      (by rw [← Module.finrank_eq_rank]; norm_num) 0 zero_le_one)
 
 abbrev roundSphereShrinkFlowMetric : SmoothRiemannianMetric (𝓡 3) RoundSphereShrinkSpace :=
   Geometry.roundSphereShrinkerMetric (A := EuclideanSpace ℝ (Fin 4)) (n := 3) (by decide)
@@ -359,7 +357,7 @@ theorem roundSphereShrinkFlow_kLim_iff_noncollapsed {kappa : ℝ} (hkappa : 0 < 
         kappa_pos := hkappa
         carrier_eq := rfl
         regular_eq := rfl
-        connected := roundSphereShrinkSpaceConnected
+        connected := inferInstance
         complete := roundSphereShrinkFlow_complete
         nonnegativeCurvatureOperator := roundSphereShrinkFlow_nonnegativeCurvatureOperator
         noncollapsed := hnc

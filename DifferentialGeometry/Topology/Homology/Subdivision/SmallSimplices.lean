@@ -268,7 +268,10 @@ def ρ : simplicialChains R X ⟶ ((small X U : (TopCat.toSSet.obj X).Subcomplex
   f j := ρf R U hU j
   comm' i j hij := by
     obtain rfl : j + 1 = i := hij
-    rw [← cancel_mono ((smallInc R U).f j), Category.assoc, Category.assoc,
+    have hmono : Mono ((smallInc R U).f j) :=
+      SSetPair.instMonoFNatChainComplexMapHomSSet (ModuleCat ℤ) R (small X U).pair j
+    apply hmono.right_cancellation
+    rw [Category.assoc, Category.assoc,
       ← (smallInc R U).comm (j + 1) j, ← Category.assoc, ρf_comp_smallChainMap_f,
       ρf_comp_smallChainMap_f, (ρbig R U hU).comm]
 
@@ -281,7 +284,10 @@ theorem smallChainMap_comp_ρ : smallInc R U ≫ ρ R U hU = 𝟙 _ := by
   refine HomologicalComplex.hom_ext _ _ fun j => ?_
   rw [HomologicalComplex.comp_f, HomologicalComplex.id_f]
   refine SSet.chainComplex_hom_ext fun σ => ?_
-  rw [← cancel_mono ((smallInc R U).f j), Category.assoc, Category.assoc, ρ_f,
+  have hmono : Mono ((smallInc R U).f j) :=
+    SSetPair.instMonoFNatChainComplexMapHomSSet (ModuleCat ℤ) R (small X U).pair j
+  apply hmono.right_cancellation
+  rw [Category.assoc, Category.assoc, ρ_f,
     ρf_comp_smallChainMap_f, Category.comp_id, ι_smallInc_f_assoc,
     ι_ρbig_of_mem_small R U hU σ.2, ι_smallInc_f]
 

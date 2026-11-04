@@ -64,10 +64,6 @@ private lemma exists_smooth_tensorRS_section_eq (r s : ℕ) (x : M) (T₀ : Tens
       (fun y : M => TensorRSSpace r s I y)) := tensorRSBundleTopology r s
   let : FiberBundle (TensorRSModel r s ℝ E) (fun y : M => TensorRSSpace r s I y) :=
     tensorRSBundleFiber r s
-  let : VectorBundle ℝ (TensorRSModel r s ℝ E) (fun y : M => TensorRSSpace r s I y) :=
-    tensorRSBundle_vector r s
-  let : ContMDiffVectorBundle (∞ : WithTop ℕ∞) (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) I := tensorRSBundle_smooth ∞ r s
   exact ⟨smoothExtensionFiber (I := I) (F := TensorRSModel r s ℝ E)
       (V := fun b => TensorRSSpace r s I b) x T₀,
     smoothExtensionFiber_eq (I := I) (F := TensorRSModel r s ℝ E)
@@ -135,10 +131,6 @@ theorem riemannOp_tensorCovRS_apply_eval
       (fun y : M => TensorRSSpace r s I y)) := tensorRSBundleTopology r s
   let : FiberBundle (TensorRSModel r s ℝ E) (fun y : M => TensorRSSpace r s I y) :=
     tensorRSBundleFiber r s
-  let : VectorBundle ℝ (TensorRSModel r s ℝ E) (fun y : M => TensorRSSpace r s I y) :=
-    tensorRSBundle_vector r s
-  let : ContMDiffVectorBundle (∞ : WithTop ℕ∞) (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) I := tensorRSBundle_smooth ∞ r s
   set X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ContMDiffSection.mk (smoothExtensionTangent (I := I) x v)
       (smoothExtensionTangent_contMDiff (I := I) x v)

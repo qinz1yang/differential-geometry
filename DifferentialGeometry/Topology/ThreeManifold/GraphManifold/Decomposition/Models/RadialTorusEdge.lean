@@ -236,12 +236,16 @@ local instance edgeDiscConnected : ConnectedSpace UnitDisc.{0} :=
 instance radialEdgeConnected : ConnectedSpace radialEdgeSet :=
   edgeProduct.toHomeomorph.connectedSpace_iff.mp inferInstance
 
-def radialEdgePiece : GraphManifold.PieceEmbedding carrier where
-  Piece := radialEdgeSet
-  map := edgeToCarrier
-  smooth := edgeToCarrier_smooth
-  mfderiv_bijective := edgeToCarrier_mfderiv
-  injective := edgeToCarrier_injective
+def radialEdgePiece : GraphManifold.PieceEmbedding carrier := by
+  letI : CompactSpace radialEdgeSet :=
+    isCompact_iff_compactSpace.mp
+      (isClosed_le edgeCoreDefiner_smooth.continuous continuous_const).isCompact
+  exact
+    { Piece := radialEdgeSet
+      map := edgeToCarrier
+      smooth := edgeToCarrier_smooth
+      mfderiv_bijective := edgeToCarrier_mfderiv
+      injective := edgeToCarrier_injective }
 
 local instance edgeCellCharts : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   Handle.closedCellChartedSpaceSucc 1

@@ -50,7 +50,7 @@ open scoped Manifold ContDiff Topology
 
 attribute [local instance] uliftChartedSpace isManifold_ulift finrank_real_complex_fact'
 
-attribute [local instance] projectivePlaneFinrank sphereFourFinrank
+attribute [local instance] projectivePlaneFinrank EuclideanSpace.instFactEqNatFinrankFin
 
 namespace DifferentialGeometry.Geometry.QuaternionPrismCircleBundleRaw
 

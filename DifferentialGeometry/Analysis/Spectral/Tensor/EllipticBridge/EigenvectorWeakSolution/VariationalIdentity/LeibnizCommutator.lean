@@ -55,14 +55,6 @@ lemma contDiff_fderiv_apply_single
   exact h_eval.comp h_fderiv
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma hasCompactSupport_fderiv_apply_single
-    {ψ : EuclN → ℝ} (hψ_cs : HasCompactSupport ψ)
-    (l : Fin (Module.finrank ℝ E)) :
-    HasCompactSupport (fun y : EuclN =>
-      (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) :=
-  hψ_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single l 1)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma tsupport_fderiv_apply_single_subset
     (ψ : EuclN → ℝ) (l : Fin (Module.finrank ℝ E)) :
     tsupport (fun y : EuclN => (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) ⊆
@@ -326,7 +318,7 @@ theorem chartBilinear_diff_variational_identity
   have hψ_l_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ_l :=
     contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth l
   have hψ_l_cs : HasCompactSupport ψ_l :=
-    hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs l
+    hψ_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single l 1)
   have hψ_l_support : tsupport ψ_l ⊆ Ω :=
     (tsupport_fderiv_apply_single_subset ψ l).trans hψ_support
   let A_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
@@ -364,7 +356,7 @@ theorem chartBilinear_diff_variational_identity
     have hψ_j_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ_j :=
       contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth j
     have hψ_j_cs : HasCompactSupport ψ_j :=
-      hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs j
+      hψ_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single j 1)
     have hψ_j_support : tsupport ψ_j ⊆ Ω :=
       (tsupport_fderiv_apply_single_subset ψ j).trans hψ_support
     have h_lhs_schwarz : LHS_m_pair i j =
@@ -441,7 +433,7 @@ theorem chartBilinear_diff_variational_identity
   have hψ_partial_cs : ∀ j : Fin (Module.finrank ℝ E),
       HasCompactSupport (fun y : EuclN =>
         (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) :=
-    fun j => hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs j
+    fun j => hψ_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single j 1)
   have hψ_partial_support : ∀ j : Fin (Module.finrank ℝ E),
       tsupport (fun y : EuclN => (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) ⊆ Ω :=
     fun j => (tsupport_fderiv_apply_single_subset ψ j).trans hψ_support
@@ -451,7 +443,7 @@ theorem chartBilinear_diff_variational_identity
   have hψ_l_partial_cs : ∀ j : Fin (Module.finrank ℝ E),
       HasCompactSupport (fun y : EuclN =>
         (fderiv ℝ ψ_l y) (EuclideanSpace.single j 1)) :=
-    fun j => hasCompactSupport_fderiv_apply_single (ψ := ψ_l) hψ_l_cs j
+    fun j => hψ_l_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single j 1)
   have hψ_l_partial_support : ∀ j : Fin (Module.finrank ℝ E),
       tsupport (fun y : EuclN => (fderiv ℝ ψ_l y) (EuclideanSpace.single j 1)) ⊆ Ω :=
     fun j => (tsupport_fderiv_apply_single_subset ψ_l j).trans hψ_l_support

@@ -1598,26 +1598,6 @@ def recollarBase (P : PlanarBase.{u} k)
 
 end Recollar
 
-section Finite
-
-theorem finite_components_of_compact {X : Type*} [TopologicalSpace X] [CompactSpace X]
-    [LocallyConnectedSpace X] : Finite (ConnectedComponents X) := by
-  have hcover : (univ : Set X) ⊆ ⋃ x : X, connectedComponent x := by
-    intro x hx
-    exact mem_iUnion.mpr ⟨x, mem_connectedComponent⟩
-  obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun x : X => connectedComponent x)
-    (fun x => isOpen_connectedComponent) hcover
-  have hsurj : Surjective fun x : t => ConnectedComponents.mk (x : X) := by
-    intro c
-    obtain ⟨y, rfl⟩ := ConnectedComponents.surjective_coe c
-    have hy := ht (mem_univ y)
-    obtain ⟨x, hx, hyx⟩ := mem_iUnion₂.mp hy
-    refine ⟨⟨x, hx⟩, ?_⟩
-    exact ConnectedComponents.coe_eq_coe.mpr (connectedComponent_eq hyx)
-  exact Finite.of_surjective _ hsurj
-
-end Finite
-
 section HalfCollar
 
 variable {f : B.Carrier → ℝ} {a b : ℝ}
@@ -2819,7 +2799,7 @@ theorem finite_slabComponents (i : Fin D.m) : Finite (ConnectedComponents (slabS
     ChartedSpace.locallyConnectedSpace (EuclideanHalfSpace 2) _
   have : CompactSpace (slabS D i) := isCompact_iff_compactSpace.mp
     (isCompact_ambientSlab D.smooth (level_castSucc_lt_succ D i) (slab_interior D i))
-  exact finite_components_of_compact
+  exact inferInstance
 
 end Glue2
 

@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open _root_.Bundle Filter _root_.Manifold Set
@@ -19,7 +18,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {subseq : ℕ → ℕ}
-attribute [local instance] pointedScalarManifoldOne pointedScalarLimitTopology
+attribute [local instance] pointedScalarLimitTopology
   pointedScalarLimitCharted pointedScalarLimitSmooth pointedScalarLimitT2 pointedScalarLimitSigma
 section NormalizedTerminalSequence
 

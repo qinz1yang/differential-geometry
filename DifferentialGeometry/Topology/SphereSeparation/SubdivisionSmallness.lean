@@ -497,15 +497,6 @@ noncomputable def iteratedBarycentricPieceOfSingularSimplex
     (singularSimplexIteratedBarycentricPiece (X.toSSetObjEquiv _ s) w)
 
 @[simp]
-theorem toSSetObjEquiv_iteratedBarycentricPieceOfSingularSimplex
-    (X : TopCat) {n k : ℕ}
-    (s : (TopCat.toSSet.obj X) _⦋n⦌) (w : BarycentricWord n k) :
-    X.toSSetObjEquiv _
-        (iteratedBarycentricPieceOfSingularSimplex X s w) =
-      singularSimplexIteratedBarycentricPiece (X.toSSetObjEquiv _ s) w :=
-  Equiv.apply_symm_apply _ _
-
-@[simp]
 theorem iteratedBarycentricPieceOfSingularSimplex_zero
     (X : TopCat) {n : ℕ}
     (s : (TopCat.toSSet.obj X) _⦋n⦌) (w : BarycentricWord n 0) :
@@ -655,7 +646,7 @@ noncomputable def smallIteratedBarycentricSimplex
     (smallSingularSubcomplex X V W : SSet) _⦋n⦌ :=
   ⟨iteratedBarycentricPieceOfSingularSimplex X s w,
     mem_smallSingularSubcomplex_of_smallFor X V W _ (by
-      simpa only [toSSetObjEquiv_iteratedBarycentricPieceOfSingularSimplex]
+      simpa only [iteratedBarycentricPieceOfSingularSimplex, Equiv.apply_symm_apply]
         using hw)⟩
 
 noncomputable def smallChainLiftOfSubdivisionGenerator
@@ -814,21 +805,6 @@ theorem kernel_persists_under_iterate
       rw [Function.iterate_succ_apply']
       exact hstable _ (ih x hx)
 
-theorem ModuleEndomorphism.iterate_zsmul
-    {M : ModuleCat ℤ} (f : M ⟶ M) (k : ℕ) (r : ℤ) (x : M) :
-    (f^[k]) (r • x) = r • (f^[k]) x := by
-  induction k generalizing x with
-  | zero => rfl
-  | succ k ih =>
-      calc
-        (f^[k + 1]) (r • x) = f ((f^[k]) (r • x)) :=
-          Function.iterate_succ_apply' f k (r • x)
-        _ = f (r • (f^[k]) x) := congrArg (fun y ↦ f y) (ih x)
-        _ = r • f ((f^[k]) x) :=
-          f.hom.toAddMonoidHom.map_zsmul r _
-        _ = r • (f^[k + 1]) x := congrArg (fun y ↦ r • y)
-          (Function.iterate_succ_apply' f k x).symm
-
 def eventuallyKernelSubmodule
     {M Q : ModuleCat ℤ} (f : M ⟶ M) (q : M ⟶ Q)
     (hstable : ∀ x : M, q x = 0 → q (f x) = 0) :
@@ -841,7 +817,10 @@ def eventuallyKernelSubmodule
     obtain ⟨k, hk⟩ := hx
     obtain ⟨l, hl⟩ := hy
     refine ⟨k + l, ?_⟩
-    rw [ModuleEndomorphism.iterate_add, map_add]
+    have hadd : (f^[k + l]) (x + y) =
+        (f^[k + l]) x + (f^[k + l]) y :=
+      iterate_map_add (f.hom.toAddMonoidHom) (k + l) x y
+    rw [hadd, map_add]
     have hx' : q ((f^[k + l]) x) = 0 := by
       rw [Nat.add_comm, Function.iterate_add_apply]
       exact kernel_persists_under_iterate f q hstable l _ hk
@@ -852,7 +831,8 @@ def eventuallyKernelSubmodule
   smul_mem' r x hx := by
     obtain ⟨k, hk⟩ := hx
     refine ⟨k, ?_⟩
-    have hiter := ModuleEndomorphism.iterate_zsmul f k r x
+    have hiter : (f^[k]) (r • x) = r • (f^[k]) x :=
+      iterate_map_zsmul (f.hom.toAddMonoidHom) k x r
     have hz : q ((f^[k]) (r • x)) = 0 := by
       calc
         q ((f^[k]) (r • x)) = q (r • (f^[k]) x) :=

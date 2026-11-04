@@ -326,7 +326,7 @@ theorem boundaryOriginal_cornerPole_noConj_of_index
     [IsManifold I ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric I M) (p : M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      Analysis.inftyW_ne_zero (M := M)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -357,7 +357,7 @@ theorem boundaryOriginal_cornerPole_noConj_of_index
             (perpFrameLift (I := 𝓘(ℝ, E)) F Z)
             (perpFrameLift (I := 𝓘(ℝ, E)) F Z)) → False := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    Analysis.inftyW_ne_zero (M := M)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g

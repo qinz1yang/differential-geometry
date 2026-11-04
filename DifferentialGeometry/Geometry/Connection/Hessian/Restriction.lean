@@ -30,14 +30,14 @@ theorem restrict_hessian_subtypeVal
     (base : CovariantDerivative I E (TangentSpace I : M → Type _)) :
     letI := S.totalSpaceTopology
     letI := S.fiberBundle
-    letI := S.vector_bundle
+    letI := S.vectorPrebundle.toVectorBundle
     ∀ (σ : Cₛ^∞⟮I; Fin S.rank → ℝ, fun x => S.fiber x⟯)
       (x : M) (X Y : TangentSpace I x),
       ((cov.restrict S hS).hessian base σ x X Y : V x) =
         cov.hessian base (fun y => (σ y : V y)) x X Y := by
   let _ := S.totalSpaceTopology
   let _ := S.fiberBundle
-  let _ := S.vector_bundle
+  let _ := S.vectorPrebundle.toVectorBundle
   let _ := S.contMDiffVectorBundle
   intro σ x X Y
   let D := cov.restrict S hS

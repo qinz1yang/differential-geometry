@@ -84,13 +84,13 @@ theorem exists_soulNormalBundle
   let V : B → Type := fun s => Sb.fiber s
   let tOld : TopologicalSpace (TotalSpace (Fin k → ℝ) V) := Sb.totalSpaceTopology
   let fbOld : FiberBundle (Fin k → ℝ) V := Sb.fiberBundle
-  have vbOld : VectorBundle ℝ (Fin k → ℝ) V := Sb.vector_bundle
+  have vbOld : VectorBundle ℝ (Fin k → ℝ) V := Sb.vectorPrebundle.toVectorBundle
   have cvbOld : ContMDiffVectorBundle ∞ (Fin k → ℝ) V 𝓘(ℝ, EB) := Sb.contMDiffVectorBundle
   let L : (Fin k → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin k) := (EuclideanSpace.equiv (Fin k) ℝ).symm
   let tE : TopologicalSpace (TotalSpace (EuclideanSpace ℝ (Fin k)) V) :=
     remodelTopology (Fin k → ℝ) (EuclideanSpace ℝ (Fin k)) V
   have hσ : IsInducing (remodelEquiv (Fin k → ℝ) (EuclideanSpace ℝ (Fin k)) V) :=
-    isInducing_remodelEquiv
+    Topology.IsInducing.induced (remodelEquiv (Fin k → ℝ) (EuclideanSpace ℝ (Fin k)) V)
   let fbE : FiberBundle (EuclideanSpace ℝ (Fin k)) V := remodelFiberBundle L hσ
   have vbE : VectorBundle ℝ (EuclideanSpace ℝ (Fin k)) V := remodelVectorBundle L hσ
   have cvbE : ContMDiffVectorBundle ∞ (EuclideanSpace ℝ (Fin k)) V 𝓘(ℝ, EB) :=
@@ -107,7 +107,7 @@ theorem exists_soulNormalBundle
     by
       let _ := Sb.totalSpaceTopology
       let _ := Sb.fiberBundle
-      let _ := Sb.vector_bundle
+      let _ := Sb.vectorPrebundle.toVectorBundle
       let _ := Sb.contMDiffVectorBundle
       exact Sb.contMDiff_subtypeVal.comp (contMDiff_remodelEquiv (IB := 𝓘(ℝ, EB)) L hσ)
   have rbE : IsContMDiffRiemannianBundle 𝓘(ℝ, EB) ∞ (EuclideanSpace ℝ (Fin k)) V := by

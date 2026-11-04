@@ -3,7 +3,6 @@ module
 public import Mathlib.Topology.MetricSpace.Contracting
 public import Mathlib.Topology.ContinuousMap.Compact
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.Contraction
-public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousMapComplete
 
 @[expose] public section
 
@@ -19,10 +18,6 @@ namespace QuasiLinear
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [CompleteSpace X]
-
-instance instCompleteSpaceContinuousMapIcc {T : ℝ} :
-    CompleteSpace C(↑(Set.Icc (0 : ℝ) T), X) :=
-  ContinuousMap.instCompleteSpace
 
 def pathOfCM {T : ℝ} (hT0 : (0 : ℝ) ≤ T)
     (u : C(↑(Set.Icc (0 : ℝ) T), X)) : ℝ → X :=

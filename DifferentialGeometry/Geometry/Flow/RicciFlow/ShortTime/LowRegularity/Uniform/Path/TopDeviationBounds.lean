@@ -117,7 +117,12 @@ theorem top_path_dev_uniform
     apply SmoothCcTensor.ext
     apply ContMDiffSection.ext
     intro x
-    apply TensorRSSpace.toModel_injective
+    have hsub : ∀ a b : TensorRSSpace 4 2 I x,
+        TensorRSSpace.toModel (a - b) =
+          TensorRSSpace.toModel a - TensorRSSpace.toModel b :=
+      fun a b => (tensorRSSpaceContinuousLinearEquiv (I := I) 4 2 x).map_sub a b
+    apply (show Function.Injective (fun T : TensorRSSpace _ _ I _ => TensorRSSpace.toModel T) from
+    (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective)
     change TensorRSSpace.toModel
         ((rhsTopPathIntegral (I := I) (M := M) g T T'
           hδ_lt hδ hδ'_lt hδ' -
@@ -130,7 +135,7 @@ theorem top_path_dev_uniform
           hδ_lt hδ hδ'_lt hδ').toSection x -
           (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g).toSection x from by
       rw [SmoothCcTensor.toSection_sub]; rfl]
-    rw [TensorRSSpace.toModel_sub, hPeq]
+    rw [hsub, hPeq]
     dsimp only [Pdev]
     rw [pathIntegralCoeffField_toModel (I := I) (M := M) g 4 2
         (fun s => deTurckMetricPrincipalDefectTotal (I := I) (M := M) g
@@ -160,7 +165,7 @@ theorem top_path_dev_uniform
                 (metricPerturbationPath (I := I) g T T' hδ hδ' t)).toSection x -
               (deTurckMetricPrincipalDefectTotal (I := I) (M := M) g g).toSection x from by
           rw [SmoothCcTensor.toSection_sub]; rfl]
-        rw [TensorRSSpace.toModel_sub])]
+        rw [hsub])]
     rw [intervalIntegral.integral_sub hint intervalIntegrable_const,
       intervalIntegral.integral_const]
     norm_num

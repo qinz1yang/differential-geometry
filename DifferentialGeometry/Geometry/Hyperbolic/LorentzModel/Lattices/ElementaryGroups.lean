@@ -153,7 +153,10 @@ def boundaryPairPoint (ξ η : BoundaryH n) (hne : ξ ≠ η) : HUpper n where
     have hpos : 0 < -2 * lorB ξ.val η.val := by
       have := lorB_boundary_neg_of_ne hne
       linarith
-    simp only [tc_smul, tc_add, ξ.tc_eq, η.tc_eq]
+    have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+      intro r v
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+    simp only [hsmul, tc_add, ξ.tc_eq, η.tc_eq]
     positivity
 
 theorem boundary_eigenvalue_mul (A : LorGrp n) {ξ η : BoundaryH n}
@@ -188,7 +191,10 @@ theorem smul_boundaryPairPoint_of_three_fixed (hn : 1 ≤ n) (g : PO n 1)
     change matOf A *ᵥ ((Real.sqrt (-2 * lorB ξ.val η.val))⁻¹ • (ξ.val + η.val)) = _
     rw [Matrix.mulVec_smul, Matrix.mulVec_add, eigen_of_boundary_fixed hAξ,
       eigen_of_boundary_fixed hAη, ← he, ← smul_add]
-    simp only [tc_smul, ξ.tc_eq, mul_one]
+    have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+      intro r v
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+    simp only [hsmul, ξ.tc_eq, mul_one]
     exact smul_comm (Real.sqrt (-2 * lorB ξ.val η.val))⁻¹
       (tc (matOf A *ᵥ ξ.val)) (ξ.val + η.val)
   apply (po_smul_mk hn A p).trans

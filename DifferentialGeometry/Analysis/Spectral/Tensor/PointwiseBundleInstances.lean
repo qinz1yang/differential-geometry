@@ -434,28 +434,6 @@ private theorem pointwiseTensor01FiberBundle_eq_general :
     pointwiseTensor01FiberBundle (E := E) (I := I) (M := M) =
       DifferentialGeometry.Geometry.Connection.pointwiseTensor01FiberBundle (E := E) (I := I) (M := M) := rfl
 
-local instance pointwiseTensor01VectorBundle :
-    VectorBundle ℝ (E →L[ℝ] ℝ) (fun x : M => TangentSpace I x →L[ℝ] ℝ) :=
-  Bundle.ContinuousLinearMap.vectorBundle (RingHom.id ℝ)
-    E (TangentSpace I) ℝ (fun _ : M => ℝ)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem pointwiseTensor01VectorBundle_eq_general :
-    pointwiseTensor01VectorBundle (E := E) (I := I) (M := M) =
-      DifferentialGeometry.Geometry.Connection.pointwiseTensor01VectorBundle (E := E) (I := I) (M := M) := rfl
-
-local instance pointwiseTensor01ContMDiffVectorBundle :
-    ContMDiffVectorBundle ∞ (E →L[ℝ] ℝ)
-      (fun x : M => TangentSpace I x →L[ℝ] ℝ) I :=
-  ContMDiffVectorBundle.continuousLinearMap
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem pointwiseTensor01ContMDiffVectorBundle_eq_general :
-    pointwiseTensor01ContMDiffVectorBundle (E := E) (I := I) (M := M) =
-      DifferentialGeometry.Geometry.Connection.pointwiseTensor01ContMDiffVectorBundle (E := E) (I := I) (M := M) := rfl
-
 local instance pointwiseTensor02TotalSpaceTopology :
     TopologicalSpace
       (TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
@@ -480,29 +458,6 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
 private theorem pointwiseIteratedTensor02FiberBundle_eq_general :
     pointwiseIteratedTensor02FiberBundle (E := E) (I := I) (M := M) =
       DifferentialGeometry.Geometry.Connection.pointwiseIteratedTensor02FiberBundle (E := E) (I := I) (M := M) := rfl
-
-local instance pointwiseIteratedTensor02VectorBundle :
-    VectorBundle ℝ (E →L[ℝ] E →L[ℝ] ℝ)
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
-  Bundle.ContinuousLinearMap.vectorBundle (RingHom.id ℝ)
-    E (TangentSpace I) (E →L[ℝ] ℝ) (fun x : M => TangentSpace I x →L[ℝ] ℝ)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem pointwiseIteratedTensor02VectorBundle_eq_general :
-    pointwiseIteratedTensor02VectorBundle (E := E) (I := I) (M := M) =
-      DifferentialGeometry.Geometry.Connection.pointwiseIteratedTensor02VectorBundle (E := E) (I := I) (M := M) := rfl
-
-local instance pointwiseIteratedTensor02ContMDiffVectorBundle :
-    ContMDiffVectorBundle ∞ (E →L[ℝ] E →L[ℝ] ℝ)
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) I :=
-  ContMDiffVectorBundle.continuousLinearMap
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem pointwiseIteratedTensor02ContMDiffVectorBundle_eq_general :
-    pointwiseIteratedTensor02ContMDiffVectorBundle (E := E) (I := I) (M := M) =
-      DifferentialGeometry.Geometry.Connection.pointwiseIteratedTensor02ContMDiffVectorBundle (E := E) (I := I) (M := M) := rfl
 
 local instance pointwiseTensor03TotalSpaceTopology :
     TopologicalSpace
@@ -531,19 +486,6 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
 private theorem pointwiseTensor03FiberBundle_eq_general :
     pointwiseTensor03FiberBundle (E := E) (I := I) (M := M) =
       DifferentialGeometry.Geometry.Connection.pointwiseTensor03FiberBundle (E := E) (I := I) (M := M) := rfl
-
-local instance pointwiseTensor03VectorBundle :
-    VectorBundle ℝ (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
-  Bundle.ContinuousLinearMap.vectorBundle (RingHom.id ℝ)
-    E (TangentSpace I) (E →L[ℝ] E →L[ℝ] ℝ)
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem pointwiseTensor03VectorBundle_eq_general :
-    pointwiseTensor03VectorBundle (E := E) (I := I) (M := M) =
-      DifferentialGeometry.Geometry.Connection.pointwiseTensor03VectorBundle (E := E) (I := I) (M := M) := rfl
 
 local instance pointwiseTensor03ContMDiffVectorBundle :
     ContMDiffVectorBundle ∞ (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)
@@ -586,35 +528,6 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
 private theorem pointwiseTensor04FiberBundle_eq_general :
     pointwiseTensor04FiberBundle (E := E) (I := I) (M := M) =
       DifferentialGeometry.Geometry.Connection.pointwiseTensor04FiberBundle (E := E) (I := I) (M := M) := rfl
-
-local instance pointwiseTensor04VectorBundle :
-    VectorBundle ℝ (E →L[ℝ] E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ]
-        TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
-  @Bundle.ContinuousLinearMap.vectorBundle
-    ℝ (@DenselyNormedField.toNontriviallyNormedField ℝ Real.denselyNormedField)
-    ℝ (@DenselyNormedField.toNontriviallyNormedField ℝ Real.denselyNormedField)
-    (RingHom.id ℝ) M E inferInstance inferInstance
-    (TangentSpace I) inferInstance inferInstance inferInstance
-    (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)
-    (pointwiseModelTrilinearNormedAddCommGroup (E := E))
-    (pointwiseModelTrilinearNormedSpace (E := E))
-    (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ]
-      TangentSpace I x →L[ℝ] ℝ)
-    (pointwiseTangentTrilinearAddCommGroup (E := E) (H := H) (I := I) (M := M))
-    (pointwiseTangentTrilinearModule (E := E) (H := H) (I := I) (M := M))
-    (pointwiseTensor03TotalSpaceTopology (E := E) (H := H) (I := I) (M := M))
-    inferInstance inferInstance inferInstance inferInstance
-    (pointwiseTangentTrilinearTopology (E := E) (H := H) (I := I) (M := M))
-    (pointwiseTensor03FiberBundle (E := E) (H := H) (I := I) (M := M))
-    (pointwiseTensor03VectorBundle (E := E) (H := H) (I := I) (M := M))
-    inferInstance inferInstance inferInstance
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem pointwiseTensor04VectorBundle_eq_general :
-    pointwiseTensor04VectorBundle (E := E) (I := I) (M := M) =
-      DifferentialGeometry.Geometry.Connection.pointwiseTensor04VectorBundle (E := E) (I := I) (M := M) := rfl
 
 local instance pointwiseTensor04ContMDiffVectorBundle :
     ContMDiffVectorBundle ∞ (E →L[ℝ] E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)

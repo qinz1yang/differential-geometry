@@ -248,11 +248,11 @@ theorem contDiff_sgpFullTag (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc 
 
 theorem contDiff_sgpModelGraph (i : L.slim.finite_centres.toFinset) (sgn c : X → ℝ) :
     ContDiff ℝ ∞ (sgpModelGraph L Z i sgn c) :=
-  contDiff_orthogonalBlocks (contDiff_sgpModelTag L Z i sgn c)
+  contDiff_piLp' (p := 2) (contDiff_sgpModelTag L Z i sgn c)
 
 theorem contDiff_sgpFullGraph (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) :
     ContDiff ℝ ∞ (sgpFullGraph L Z i sgn c zsgn zc) :=
-  contDiff_orthogonalBlocks (contDiff_sgpFullTag L Z i sgn c zsgn zc)
+  contDiff_piLp' (p := 2) (contDiff_sgpFullTag L Z i sgn c zsgn zc)
 
 end Model
 

@@ -94,7 +94,7 @@ theorem exists_simultaneous_annular_radial_production {β ζ : ℝ}
       let := m.rescale lam hlam
       letI := (m.rescale_completeSpace_iff lam hlam).mpr inferInstance
       letI := radialScaledBundle g lam hlam
-      letI := radialScaledContinuous g lam hlam
+      letI  : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (lam ^ 2) (pow_pos hlam 2) g).toContinuousRiemannianMetric)
       letI := radialScaledManifold (m := m) g hmetric lam hlam
       let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) g
       let ψ := fun x => lam * (η x - η q)

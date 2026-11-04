@@ -81,17 +81,6 @@ def covariantFourTracePerm : Equiv.Perm (Fin 4) where
     fin_cases q <;> simp
 
 omit [FiniteDimensional ℝ E] in
-theorem metricTrace_tensor0S_curry_apply_cons
-    {x : M} (s : ℕ)
-    (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (s + 1) x)
-    (X : TangentSpace I x) (tail : Fin s -> TangentSpace I x) :
-    (tensor0SCurry (I := I) (𝕜 := Real) (M := M) s x A X) tail =
-      A (Fin.cons X tail) := by
-  exact Tensor0SBundle.tensor0S_curry_apply_cons
-    (I := I) (M := M) s A X tail
-
-omit [FiniteDimensional ℝ E] in
 theorem metricTrace_tensor0S_update_zero {s : ℕ} {x : M}
     (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) s x)
     (slots : Fin s -> TangentSpace I x) (a : Fin s) :

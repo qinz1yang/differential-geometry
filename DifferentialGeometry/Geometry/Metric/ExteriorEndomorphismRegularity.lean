@@ -42,7 +42,7 @@ theorem contMDiff_endomorphismTensor_hom (k : ℕ) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := totalSpaceTopology F V k
     letI := fiberBundle F V k
-    letI := vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     let P : ∀ x, ((⋀[ℝ]^k (V x)) →L[ℝ] ⋀[ℝ]^k (V x)) →L[ℝ]
         Bundle.continuousMultilinearMap ℝ (k + k) F V x :=
       fun x => endomorphismTensorHom F V k x
@@ -55,7 +55,7 @@ theorem contMDiff_endomorphismTensor_hom (k : ℕ) :
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := totalSpaceTopology F V k
   let := fiberBundle F V k
-  let := vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   let := contMDiffVectorBundle (IB := I) (n := ∞) F V k
   have hpointwise
       (R : Cₛ^∞⟮I; (⋀[ℝ]^k F) →L[ℝ] ⋀[ℝ]^k F,
@@ -79,7 +79,7 @@ theorem contMDiff_of_endomorphismTensor (k : ℕ) (n : ℕ∞ω) (hn : n ≤ ∞
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := totalSpaceTopology F V k
     letI := fiberBundle F V k
-    letI := vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     ∀ (R : ∀ x, (⋀[ℝ]^k (V x)) →L[ℝ] ⋀[ℝ]^k (V x)),
     ContMDiff I
       (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin (k + k) => F) ℝ)) n
@@ -92,7 +92,7 @@ theorem contMDiff_of_endomorphismTensor (k : ℕ) (n : ℕ∞ω) (hn : n ≤ ∞
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := totalSpaceTopology F V k
   let := fiberBundle F V k
-  let := vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   intro R hR
   exact ContMDiff.of_clm_bundle_apply_of_injective
     ((contMDiff_endomorphismTensor_hom (I := I) F V k).of_le hn)

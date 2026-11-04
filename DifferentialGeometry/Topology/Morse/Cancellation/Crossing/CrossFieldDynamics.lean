@@ -802,7 +802,7 @@ theorem flow_ray_unstable (D : GradientLikeStrip I f a b crit) (hfs : ContMDiff 
     exact (pow_le_pow_iff_left₀ (norm_nonneg _) ht'.1.le two_ne_zero).1 h4
   have hcont : ContinuousOn (fun τ => ‖negPart (D.chart r hr).hk (γ τ)‖) (Icc (-S) 0) :=
     (continuous_norm.comp (ModelField.negPartL (D.chart r hr).hk).continuous).comp_continuousOn
-      (ModelField.continuousOn_curve hγ)
+      (HasDerivAt.continuousOn hγ)
   have hstart : ‖negPart (D.chart r hr).hk (γ 0)‖ = t := by rw [hγ0, hneg_y, hnorm_te]
   obtain ⟨σ, hσ, hσeq⟩ := intermediate_value_Icc (by linarith : -S ≤ 0) hcont
     ⟨hend, by rw [hstart]; exact ht'.2⟩

@@ -30,7 +30,7 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
 theorem exists_boundary_common_metric_frame (g : SmoothRiemannianMetric I M) (p : M)
     (b : modelBoundary.boundaryE) (hb : extChartAt I p p = modelBoundaryParam I b) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      Analysis.inftyW_ne_zero (M := M)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -67,7 +67,7 @@ theorem exists_boundary_common_metric_frame (g : SmoothRiemannianMetric I M) (p 
             v = fderiv ℝ (modelBoundaryParam I) b w + c • modelBoundary.inwardCoordE) →
             ∃ ε : ℝ, 0 < ε ∧ ∀ t ∈ Ioo 0 ε, (v, t) ∈ V := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    Analysis.inftyW_ne_zero (M := M)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g
@@ -86,7 +86,7 @@ theorem exists_boundary_common_metric_frame (g : SmoothRiemannianMetric I M) (p 
       (hρ.contMDiffAt (V.isOpen.mem_nhds hq)).comp (f := fun u : E => (u, q.2)) q.1
         (contMDiffAt_id.prodMk contMDiffAt_const)
     have hval := DifferentialGeometry.Manifold.contMDiff_intrinsicInterior_val
-      I ∞ Analysis.inftyW_ne_zero (M := M)
+      I ∞ (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
     have hcomp := mfderiv_comp q.1
       ((hval.contMDiffAt (x := ρ q)).mdifferentiableAt (by simp))
       (hrho.mdifferentiableAt (by simp))

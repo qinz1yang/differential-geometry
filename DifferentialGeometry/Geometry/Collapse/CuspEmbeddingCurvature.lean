@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CuspWarpedCurvature
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
 public import DifferentialGeometry.Geometry.Metric.Pullback.FiniteCovariantJets
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.CompactExtension
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
 
 @[expose] public section
 
@@ -21,17 +22,6 @@ open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Topology.ThreeMani
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
-
-local instance cuspPickCircleHausdorff : T2Space Circle := inferInstance
-
-local instance cuspPickTorusHausdorff : T2Space Topology.Torus :=
-  inferInstanceAs (T2Space (Circle × Circle))
-
-local instance cuspPickHalfSpaceHausdorff : T2Space (EuclideanHalfSpace 1) :=
-  inferInstanceAs (T2Space {x : EuclideanSpace ℝ (Fin 1) | 0 ≤ x 0})
-
-local instance cuspPickHalfSpaceProdHausdorff : T2Space CuspHalfSpace :=
-  inferInstanceAs (T2Space (Topology.Torus × EuclideanHalfSpace 1))
 
 universe u
 

@@ -39,13 +39,12 @@ namespace MorseNormalChart
 
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {q : M} (e : MorseNormalChart I f q)
 
-theorem toE_smul (t : ℝ) (w : Fin e.k → ℝ) : e.toE (t • w) = t • e.toE w :=
-  (EuclideanSpace.equiv (Fin e.k) ℝ).symm.map_smul t w
-
 theorem sphereParam_smul (ε : ℝ) {t : ℝ} (ht : 0 < t) {w : Fin e.k → ℝ} (hw : w ≠ 0) :
     e.sphereParam ε (t • w) = e.sphereParam ε w := by
   unfold sphereParam
-  rw [toE_smul, norm_smul, Real.norm_eq_abs, abs_of_pos ht, smul_smul]
+  have htoE : e.toE (t • w) = t • e.toE w :=
+    (EuclideanSpace.equiv (Fin e.k) ℝ).symm.map_smul t w
+  rw [htoE, norm_smul, Real.norm_eq_abs, abs_of_pos ht, smul_smul]
   congr 2
   have h : ‖e.toE w‖ ≠ 0 := norm_ne_zero_iff.2 (e.toE_ne_zero hw)
   field_simp

@@ -298,7 +298,7 @@ theorem local_faces : ∀ c ∈ frontier extportCircle.cbase,
 theorem extportEdge_vertical : extportEdgeBundle.vertical = ∅ := by
   refine Set.eq_empty_of_forall_notMem ?_
   rintro x ⟨y, -, -⟩
-  exact not_mem_bot _ y.2
+  exact TopologicalSpace.Opens.mem_bot.mp y.2
 
 theorem shared_eq : ∀ e F, extportSlim.endKind e = some F →
     extportSlim.endSet e = neighbourSet F := by

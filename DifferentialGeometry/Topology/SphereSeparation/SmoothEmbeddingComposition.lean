@@ -67,24 +67,12 @@ theorem postcomp_diffeomorph
 
 end IsImmersionOfComplement
 
-namespace IsImmersion
-
-theorem postcomp_diffeomorph
-    (hf : IsImmersion I J n f) (ψ : Diffeomorph J J N N' n) :
-    IsImmersion I J n (ψ ∘ f) := by
-  rcases hf with ⟨F, hFgroup, hFspace, hf⟩
-  let _ := hFgroup
-  let _ := hFspace
-  exact ⟨F, inferInstance, inferInstance, hf.postcomp_diffeomorph ψ⟩
-
-end IsImmersion
-
 namespace IsSmoothEmbedding
 
 theorem postcomp_diffeomorph
     (hf : IsSmoothEmbedding I J n f) (ψ : Diffeomorph J J N N' n) :
     IsSmoothEmbedding I J n (ψ ∘ f) :=
-  ⟨hf.isImmersion.postcomp_diffeomorph ψ,
+  ⟨hf.isImmersion.comp_diffeomorph ψ,
     ψ.toHomeomorph.isEmbedding.comp hf.isEmbedding⟩
 
 end IsSmoothEmbedding

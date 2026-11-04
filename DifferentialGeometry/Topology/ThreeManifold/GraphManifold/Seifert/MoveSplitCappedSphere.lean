@@ -351,11 +351,6 @@ theorem standardPort_seamPiece (h : E.IsSplitSeam j b) (l : Fin 1) :
     Fintype.card_le_one_iff_subsingleton.mp (E.card_ownedSide_seamPiece h).le
   exact Subsingleton.elim _ _
 
-theorem standardPort_hostSide (h : E.IsSplitSeam j b) :
-    E.standardPort (E.hostPiece j b) h.2.1 (E.hostSide h) =
-      ⟨E.seamSide j !b, E.sidePiece_seamSide j !b⟩ :=
-  Equiv.apply_symm_apply _ _
-
 theorem seamMap_neg (h : E.IsSplitSeam j b) (t : Torus) {r : ℝ}
     (hr : -min ((E.splitData h).δ / 2) (1 / 2) < r) (hr0 : r < 0) :
     E.seamMap j b (t, r) = E.solidMap h ((3 + 3 * r / 2 : ℝ) • (t.1 : ℂ), t.2) := by
@@ -405,7 +400,9 @@ theorem seamMap_pos (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j) (t : Torus
   have e2 := (E.splitData h).hH (E.hostSide h) (E.crossMap j b t, halfSpacePoint r hr0.le) hp (by
     change r < (E.splitData h).δ
     linarith)
-  rw [E.standardPort_hostSide h] at e2
+  have hport : E.standardPort (E.hostPiece j b) h.2.1 (E.hostSide h) =
+      ⟨E.seamSide j !b, E.sidePiece_seamSide j !b⟩ := Equiv.apply_symm_apply _ _
+  rw [hport] at e2
   rw [← e1, e2]
   change E.toTorus.cutMap ((E.splitData h).ΘH (pantsPlanarBase.{u}.collar (E.hostSide h)
     ((E.crossMap j b t).1, halfSpacePoint r hr0.le), (E.crossMap j b t).2) :

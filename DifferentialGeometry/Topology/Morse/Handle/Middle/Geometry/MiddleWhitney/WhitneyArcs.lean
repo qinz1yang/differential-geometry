@@ -713,7 +713,12 @@ theorem exists_whitney_arcs (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
             rw [smul_smul, mul_inv_cancel₀ hc1.ne', one_smul]
         _ = _ := by rw [h', smul_smul]
     have e2 : w₁ = (‖(D.chart q hq).toE w₁‖ * ‖(D.chart q hq).toE w₂‖⁻¹) • w₂ := by
-      rw [← (D.chart q hq).toE_smul] at e1
+      have hmap : (D.chart q hq).toE
+            ((‖(D.chart q hq).toE w₁‖ * ‖(D.chart q hq).toE w₂‖⁻¹) • w₂) =
+          (‖(D.chart q hq).toE w₁‖ * ‖(D.chart q hq).toE w₂‖⁻¹) •
+            (D.chart q hq).toE w₂ :=
+        (EuclideanSpace.equiv (Fin (D.chart q hq).k) ℝ).symm.map_smul _ w₂
+      rw [← hmap] at e1
       exact (EuclideanSpace.equiv (Fin (D.chart q hq).k) ℝ).symm.injective e1
     have hn := congrArg norm e2
     rw [norm_smul, hw₁'.2.1, hw₂'.2.1, mul_one, Real.norm_eq_abs, abs_of_pos (mul_pos hc1 (inv_pos.2 hc2))] at hn

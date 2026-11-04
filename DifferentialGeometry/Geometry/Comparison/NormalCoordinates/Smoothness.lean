@@ -113,7 +113,7 @@ theorem normal_chart_at_cont_mdiff_at_infty
   have heqEv : normalChartAt (I := I) g p =ᶠ[nhds q] (Φ.symm ∘ χ) := by
     have hUopen : IsOpen ((normalChartAt (I := I) g p).source ∩
         normalChartAt (I := I) g p ⁻¹' Φ.source) :=
-      ((normalChartAt_contMDiffOn (I := I) g p).continuousOn).isOpen_inter_preimage
+      (((normalChartAt (I := I) g p).contMDiffOn_toFun).continuousOn).isOpen_inter_preimage
         (normalChartAt (I := I) g p).open_source Φ.open_source
     have hqU : q ∈ (normalChartAt (I := I) g p).source ∩
         normalChartAt (I := I) g p ⁻¹' Φ.source :=

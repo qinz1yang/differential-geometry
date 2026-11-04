@@ -159,7 +159,7 @@ theorem exists_large_ball_rankTwo_coordinate_parameters {γ : ℝ}
   let : CompleteSpace M := (m.rescale_completeSpace_iff (1 / 201) (by norm_num)).mpr
     instComplete
   let := radialScaledBundle g (1 / 201) (by norm_num)
-  let := radialScaledContinuous g (1 / 201) (by norm_num)
+  let  : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((1 / 201) ^ 2) (pow_pos (by norm_num) 2) g).toContinuousRiemannianMetric)
   let := radialScaledManifold (m := m) g hmetric (1 / 201) (by norm_num)
   let gc := scaleMetric ((1 / 201 : ℝ) ^ 2) (by positivity) g
   have hn : IsMetricNorm gc := isMetricNorm_of_riemannianBundle gc

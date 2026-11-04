@@ -19,7 +19,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-attribute [local instance] fact_finrank_euclideanSpace_four finrank_real_complex_fact'
+attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin finrank_real_complex_fact'
 
 abbrev mobiusCover : TwistedCover 4 (lensCoeffQ 4 (-1) isCoprime_four_neg_one)
     (LensCarrier 4 (-1) isCoprime_four_neg_one) :=

@@ -38,6 +38,9 @@ variable {n : ℕ}
 theorem countable_of_isDiscrete (Γ : Subgroup (PO n 1))
     (disc : IsDiscrete (SetLike.coe Γ)) : Countable ↥Γ := by
   have dT : DiscreteTopology ↥Γ := SetLike.isDiscrete_iff_discreteTopology.mp disc
+  have : SecondCountableTopology ↥(unitary (MatrixSum (Fin n) (Fin 1) ℝ)) :=
+    TopologicalSpace.secondCountableTopology_induced _ _ (Subtype.val :
+      ↥(unitary (MatrixSum (Fin n) (Fin 1) ℝ)) → MatrixSum (Fin n) (Fin 1) ℝ)
   have sep : TopologicalSpace.SeparableSpace ↥Γ := inferInstance
   exact TopologicalSpace.separableSpace_iff_countable.mp sep
 
@@ -45,6 +48,9 @@ theorem covolume_ne_zero (Γ : Subgroup (PO n 1))
     (disc : IsDiscrete (SetLike.coe Γ)) [hfd : HasFundamentalDomain Γ (PO n 1)] :
     covolume Γ (PO n 1) ≠ 0 := by
   have : Countable ↥Γ := countable_of_isDiscrete Γ disc
+  have : Measure.IsHaarMeasure (volume : Measure (PO n 1)) := by
+    rw [show (volume : Measure (PO n 1)) = Measure.haar from rfl]
+    exact Measure.isHaarMeasure_haarMeasure (Classical.arbitrary _)
   have hμ : (volume : Measure (PO n 1)) ≠ 0 := NeZero.ne _
   unfold MeasureTheory.covolume
   rw [dite_eq_left hfd]

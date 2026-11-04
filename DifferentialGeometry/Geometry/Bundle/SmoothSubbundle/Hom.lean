@@ -36,14 +36,14 @@ theorem contMDiffWithinAt_hom_section_iff
     (A : ∀ x, W x →L[𝕜] S.fiber x) (U : Set M) (x₀ : M) :
     letI := S.totalSpaceTopology
     letI := S.fiberBundle
-    letI := S.vector_bundle
+    letI := S.vectorPrebundle.toVectorBundle
     ContMDiffWithinAt I (I.prod 𝓘(𝕜, G →L[𝕜] (Fin S.rank → 𝕜))) n
       (fun x => TotalSpace.mk' (G →L[𝕜] (Fin S.rank → 𝕜)) x (A x)) U x₀ ↔
     ContMDiffWithinAt I (I.prod 𝓘(𝕜, G →L[𝕜] F)) n
       (fun x => TotalSpace.mk' (G →L[𝕜] F) x ((S.fiber x).subtypeL.comp (A x))) U x₀ := by
   let _ := S.totalSpaceTopology
   let _ := S.fiberBundle
-  let _ := S.vector_bundle
+  let _ := S.vectorPrebundle.toVectorBundle
   let _ := S.contMDiffVectorBundle
   constructor
   · intro hA
@@ -88,14 +88,14 @@ theorem contMDiffAt_hom_section_iff
     (A : ∀ x, W x →L[𝕜] S.fiber x) (x₀ : M) :
     letI := S.totalSpaceTopology
     letI := S.fiberBundle
-    letI := S.vector_bundle
+    letI := S.vectorPrebundle.toVectorBundle
     ContMDiffAt I (I.prod 𝓘(𝕜, G →L[𝕜] (Fin S.rank → 𝕜))) n
       (fun x => TotalSpace.mk' (G →L[𝕜] (Fin S.rank → 𝕜)) x (A x)) x₀ ↔
     ContMDiffAt I (I.prod 𝓘(𝕜, G →L[𝕜] F)) n
       (fun x => TotalSpace.mk' (G →L[𝕜] F) x ((S.fiber x).subtypeL.comp (A x))) x₀ := by
   let _ := S.totalSpaceTopology
   let _ := S.fiberBundle
-  let _ := S.vector_bundle
+  let _ := S.vectorPrebundle.toVectorBundle
   simpa only [contMDiffWithinAt_univ] using S.contMDiffWithinAt_hom_section_iff A univ x₀
 
 theorem contMDiffOn_hom_section_iff
@@ -103,14 +103,14 @@ theorem contMDiffOn_hom_section_iff
     (A : ∀ x, W x →L[𝕜] S.fiber x) (U : Set M) :
     letI := S.totalSpaceTopology
     letI := S.fiberBundle
-    letI := S.vector_bundle
+    letI := S.vectorPrebundle.toVectorBundle
     ContMDiffOn I (I.prod 𝓘(𝕜, G →L[𝕜] (Fin S.rank → 𝕜))) n
       (fun x => TotalSpace.mk' (G →L[𝕜] (Fin S.rank → 𝕜)) x (A x)) U ↔
     ContMDiffOn I (I.prod 𝓘(𝕜, G →L[𝕜] F)) n
       (fun x => TotalSpace.mk' (G →L[𝕜] F) x ((S.fiber x).subtypeL.comp (A x))) U := by
   let _ := S.totalSpaceTopology
   let _ := S.fiberBundle
-  let _ := S.vector_bundle
+  let _ := S.vectorPrebundle.toVectorBundle
   exact forall₂_congr fun x _ => S.contMDiffWithinAt_hom_section_iff A U x
 
 theorem contMDiff_hom_section_iff
@@ -118,14 +118,14 @@ theorem contMDiff_hom_section_iff
     (A : ∀ x, W x →L[𝕜] S.fiber x) :
     letI := S.totalSpaceTopology
     letI := S.fiberBundle
-    letI := S.vector_bundle
+    letI := S.vectorPrebundle.toVectorBundle
     ContMDiff I (I.prod 𝓘(𝕜, G →L[𝕜] (Fin S.rank → 𝕜))) n
       (fun x => TotalSpace.mk' (G →L[𝕜] (Fin S.rank → 𝕜)) x (A x)) ↔
     ContMDiff I (I.prod 𝓘(𝕜, G →L[𝕜] F)) n
       (fun x => TotalSpace.mk' (G →L[𝕜] F) x ((S.fiber x).subtypeL.comp (A x))) := by
   let _ := S.totalSpaceTopology
   let _ := S.fiberBundle
-  let _ := S.vector_bundle
+  let _ := S.vectorPrebundle.toVectorBundle
   exact forall_congr' fun x => S.contMDiffAt_hom_section_iff A x
 
 end ContMDiffVectorSubbundle

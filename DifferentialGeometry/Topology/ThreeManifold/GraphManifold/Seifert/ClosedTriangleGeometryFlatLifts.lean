@@ -232,7 +232,7 @@ theorem not_mem_discOne_of_conj_main {z : ℂ} (hm : conj z ∈ mainSet D) : z �
 
 theorem conj_mem_discTwo {z : ℂ} (hd : z ∈ discTwo D) : conj z ∈ discTwo D := by
   change ‖conj z - σ.vertexTwo‖ < radTwo D
-  rw [← σ.conj_vertexTwo, ← map_sub, Complex.norm_conj]
+  rw [← (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _), ← map_sub, Complex.norm_conj]
   exact hd
 
 theorem conj_mem_discThree {z : ℂ} (hd : z ∈ discThree D) : conj z ∈ discThree D := by
@@ -464,9 +464,9 @@ theorem planeCrossC_eq_im (v w : ℂ) : planeCrossC v w = (conj v * w).im := by
 
 theorem psi_vertexTwo_conj (z : ℂ) :
     K.phase.psi K.σ.vertexTwo (conj z) = -K.phase.psi K.σ.vertexTwo z := by
-  simp only [PhaseData.psi, planeCrossC_eq_im, K.σ.conj_vertexTwo]
+  simp only [PhaseData.psi, planeCrossC_eq_im, (show conj K.σ.vertexTwo = K.σ.vertexTwo from Complex.conj_ofReal _)]
   have : K.σ.vertexTwo * conj z = conj (K.σ.vertexTwo * z) := by
-    rw [map_mul, K.σ.conj_vertexTwo]
+    rw [map_mul, (show conj K.σ.vertexTwo = K.σ.vertexTwo from Complex.conj_ofReal _)]
   rw [this, conj_im]
   ring
 

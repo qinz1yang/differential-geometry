@@ -35,36 +35,6 @@ noncomputable def loweredCompose
       DifferentialGeometry.Tensor.Tensor0SRiemannian.chartTrivializationLinearMapSymm
         (I := I) (M := M) α b)
 
-@[simp] lemma loweredCompose_apply
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M)
-    (T : TensorRSModel r s ℝ E) (v : Fin (r + s) → E) :
-    loweredCompose (I := I) (M := M) g r s α b T v =
-      lowerAllUpperIndices (I := I) (M := M) g r s b T
-        (fun i =>
-          DifferentialGeometry.Tensor.Tensor0SRiemannian.chartTrivializationLinearMapSymm
-            (I := I) (M := M) α b (v i)) := by
-  unfold loweredCompose
-  rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
-
-lemma loweredCompose_add
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M)
-    (T₁ T₂ : TensorRSModel r s ℝ E) :
-    loweredCompose (I := I) (M := M) g r s α b (T₁ + T₂) =
-      loweredCompose (I := I) (M := M) g r s α b T₁ +
-        loweredCompose (I := I) (M := M) g r s α b T₂ := by
-  unfold loweredCompose
-  rw [ContinuousLinearMap.map_add]
-  rfl
-
-lemma loweredCompose_smul
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M)
-    (c : ℝ) (T : TensorRSModel r s ℝ E) :
-    loweredCompose (I := I) (M := M) g r s α b (c • T) =
-      c • loweredCompose (I := I) (M := M) g r s α b T := by
-  unfold loweredCompose
-  rw [ContinuousLinearMap.map_smul]
-  rfl
-
 lemma loweredCompose_zero
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M) :
     loweredCompose (I := I) (M := M) g r s α b (0 : TensorRSModel r s ℝ E) =
@@ -95,7 +65,14 @@ lemma chartTensorInnerPointwise_add_left
       chartTensorInnerPointwise (I := I) (M := M) g α r s b T₁ S +
         chartTensorInnerPointwise (I := I) (M := M) g α r s b T₂ S := by
   rw [chartTensorInnerPointwise_apply, chartTensorInnerPointwise_apply,
-    chartTensorInnerPointwise_apply, loweredCompose_add]
+    chartTensorInnerPointwise_apply]
+  have h : loweredCompose (I := I) (M := M) g r s α b (T₁ + T₂) =
+      loweredCompose (I := I) (M := M) g r s α b T₁ +
+        loweredCompose (I := I) (M := M) g r s α b T₂ := by
+    unfold loweredCompose
+    rw [ContinuousLinearMap.map_add]
+    rfl
+  rw [h]
   exact chartTensorInnerPointwise_0s_add_left
     (I := I) (M := M) g α b (r + s) _ _ _
 
@@ -106,7 +83,14 @@ lemma chartTensorInnerPointwise_add_right
       chartTensorInnerPointwise (I := I) (M := M) g α r s b T S₁ +
         chartTensorInnerPointwise (I := I) (M := M) g α r s b T S₂ := by
   rw [chartTensorInnerPointwise_apply, chartTensorInnerPointwise_apply,
-    chartTensorInnerPointwise_apply, loweredCompose_add]
+    chartTensorInnerPointwise_apply]
+  have h : loweredCompose (I := I) (M := M) g r s α b (S₁ + S₂) =
+      loweredCompose (I := I) (M := M) g r s α b S₁ +
+        loweredCompose (I := I) (M := M) g r s α b S₂ := by
+    unfold loweredCompose
+    rw [ContinuousLinearMap.map_add]
+    rfl
+  rw [h]
   exact chartTensorInnerPointwise_0s_add_right
     (I := I) (M := M) g α b (r + s) _ _ _
 
@@ -115,8 +99,13 @@ lemma chartTensorInnerPointwise_smul_left
     (c : ℝ) (T S : TensorRSModel r s ℝ E) :
     chartTensorInnerPointwise (I := I) (M := M) g α r s b (c • T) S =
       c * chartTensorInnerPointwise (I := I) (M := M) g α r s b T S := by
-  rw [chartTensorInnerPointwise_apply, chartTensorInnerPointwise_apply,
-    loweredCompose_smul]
+  rw [chartTensorInnerPointwise_apply, chartTensorInnerPointwise_apply]
+  have h : loweredCompose (I := I) (M := M) g r s α b (c • T) =
+      c • loweredCompose (I := I) (M := M) g r s α b T := by
+    unfold loweredCompose
+    rw [ContinuousLinearMap.map_smul]
+    rfl
+  rw [h]
   exact chartTensorInnerPointwise_0s_smul_left
     (I := I) (M := M) g α b (r + s) c _ _
 
@@ -125,8 +114,13 @@ lemma chartTensorInnerPointwise_smul_right
     (c : ℝ) (T S : TensorRSModel r s ℝ E) :
     chartTensorInnerPointwise (I := I) (M := M) g α r s b T (c • S) =
       c * chartTensorInnerPointwise (I := I) (M := M) g α r s b T S := by
-  rw [chartTensorInnerPointwise_apply, chartTensorInnerPointwise_apply,
-    loweredCompose_smul]
+  rw [chartTensorInnerPointwise_apply, chartTensorInnerPointwise_apply]
+  have h : loweredCompose (I := I) (M := M) g r s α b (c • S) =
+      c • loweredCompose (I := I) (M := M) g r s α b S := by
+    unfold loweredCompose
+    rw [ContinuousLinearMap.map_smul]
+    rfl
+  rw [h]
   exact chartTensorInnerPointwise_0s_smul_right
     (I := I) (M := M) g α b (r + s) c _ _
 

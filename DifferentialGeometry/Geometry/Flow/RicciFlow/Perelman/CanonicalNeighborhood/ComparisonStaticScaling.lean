@@ -73,7 +73,7 @@ def MetricComparisonOn.rescaleStatic
   have hzero (y : N) (v : Fin 2 → TangentSpace I y) :
       A y v = (d • C.pullback t) y v - (scaleMetric c hc h).inner y (v 0) (v 1) := by
     simp only [A, ContMDiffSection.coe_add, ContMDiffSection.coe_smul, Pi.add_apply,
-      Pi.smul_apply, Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply, smul_eq_mul,
+      Pi.smul_apply, add_apply, Tensor0SSpace.smul_apply, smul_eq_mul,
       metricTensorField_apply, scaleMetric_inner, C.jet_zero]
     ring
   have hclose (a : ℕ) (ha : a ≤ order) (y : N) (hy : y ∈ K) :

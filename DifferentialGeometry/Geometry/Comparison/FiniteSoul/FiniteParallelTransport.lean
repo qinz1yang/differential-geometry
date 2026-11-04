@@ -135,7 +135,8 @@ theorem continuousWithinAt_chartRepFinite_of_chart (hr : 1 ≤ r)
     (continuousAt_extChartAt' (I := I) (by rwa [extChartAt_source])).comp hcont.continuousAt
   have hD : ContinuousOn (fderiv ℝ (extChartAt I q₂ ∘ (extChartAt I q₁).symm))
       ((extChartAt I q₁).symm ≫ extChartAt I q₂).source :=
-    (contDiffOn_transition (I := I) q₁ q₂ (m := 1)).continuousOn_fderiv_of_isOpen
+    ((contDiffOn_ext_coord_change (I := I) (n := ∞) q₂ q₁).of_le (m := 1)
+      (by simp)).continuousOn_fderiv_of_isOpen
       (isOpen_transition_source q₁ q₂) le_rfl
   have hDx : ContinuousAt (fun σ => fderiv ℝ (extChartAt I q₂ ∘ (extChartAt I q₁).symm)
       (extChartAt I q₁ (g.geodesicFlow p σ).proj)) τ :=
@@ -180,12 +181,6 @@ theorem continuousWithinAt_iff_chartRepFinite (hr : 1 ≤ r)
     refine ⟨hcont.continuousWithinAt, ?_⟩
     exact (continuousWithinAt_chartRepFinite_of_chart hr g hdom hq hself h).congr_of_eventuallyEq
       hev h0
-
-omit [I.Boundaryless] [T2Space M] in
-theorem pvf_mono {n : ℕ∞ω} {g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)}
-    {p : TangentBundle I M} {V : ℝ → E} {s s' : Set ℝ} (h : PVF[H, g, p, V, s]) (hs : s' ⊆ s) :
-    PVF[H, g, p, V, s'] :=
-  fun t ht q hq => (h t (hs ht) q hq).mono hs
 
 omit [I.Boundaryless] [T2Space M] in
 theorem pvf_congr {n : ℕ∞ω} {g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)}
@@ -426,8 +421,9 @@ theorem exists_pvf_extend (hr : 1 ≤ r)
   have ht₁J : a ⊔ a' ∈ Icc (a ⊔ a') (b ⊓ b') := hJ ▸ ⟨ht₁ab, ht₁'⟩
   have hov : EqOn V Vc (Icc a b ∩ Icc a' b') := by
     rw [hJ]
-    exact eqOn_Icc_of_pvf hr g hdom (hVc.mono hJ₁) (hVcC.mono hJ₂) (pvf_mono hV hJ₁)
-      (pvf_mono hVcP hJ₂) ht₁J hVc1.symm
+    exact eqOn_Icc_of_pvf hr g hdom (hVc.mono hJ₁) (hVcC.mono hJ₂)
+      (fun t ht q hq => (hV t (hJ₁ ht) q hq).mono hJ₁)
+      (fun t ht q hq => (hVcP t (hJ₂ ht) q hq).mono hJ₂) ht₁J hVc1.symm
   set V' : ℝ → E := fun τ => if τ ∈ Icc a b then V τ else Vc τ with hV'
   have hE₁ : EqOn V' V (Icc a b) := fun τ hτ => ite_eq_left hτ
   have hE₂ : EqOn V' Vc (Icc a' b') := by
@@ -610,7 +606,8 @@ theorem exists_parallelTransport_geodesicFlow
       rw [hpos σ]
       exact Icc_subset_Icc (by linarith [min_le_right |R| (|σ| + 1)]) (min_le_right _ _)
     exact eqOn_Icc_of_pvf hr g hdom ((hVsolc _ v).mono hsub₂) ((hVsolc R v).mono hsub₁)
-      (pvf_mono (hVsolP _ v) hsub₂) (pvf_mono (hVsolP R v) hsub₁) ⟨by linarith, hm0⟩
+      (fun t ht q hq => (hVsolP _ v t (hsub₂ ht) q hq).mono hsub₂)
+      (fun t ht q hq => (hVsolP R v t (hsub₁ ht) q hq).mono hsub₁) ⟨by linarith, hm0⟩
       ((hVsol0 _ v).trans (hVsol0 R v).symm) hσm
   have hnhds : ∀ t : ℝ, Icc (-|(|t| + 1)|) |(|t| + 1)| ∈ 𝓝 t := fun t => by
     rw [hpos t]
@@ -642,8 +639,10 @@ theorem exists_parallelTransport_geodesicFlow
     have ht : t ∈ Icc (-|(|t| + 1)|) |(|t| + 1)| := mem_of_mem_nhds (hnhds t)
     exact eqOn_Icc_of_pvf hr g hdom (hPfc (a • v + w)).continuousOn
       (continuousOn_linear hr hdom (hPfc v).continuousOn (hPfc w).continuousOn a)
-      (pvf_mono (hPfP (a • v + w)) (subset_univ _))
-      (pvf_mono (pvf_linear hr hdom (hPfP v) (hPfP w) a) (subset_univ _)) (h0mem t)
+      (fun t ht q hq => (hPfP (a • v + w) t (subset_univ _ ht) q hq).mono (subset_univ _))
+      (fun t ht q hq =>
+        (pvf_linear hr hdom (hPfP v) (hPfP w) a t (subset_univ _ ht) q hq).mono
+          (subset_univ _)) (h0mem t)
       (by simp only [hPf0]) ht
   have hPfzero : ∀ t : ℝ, Pf t 0 = 0 := by
     intro t
@@ -670,14 +669,17 @@ theorem exists_parallelTransport_geodesicFlow
       (hPf0 p.snd).trans (by rw [g.geodesicFlow_zero hr p])
     exact eqOn_Icc_of_pvf (V₂ := fun σ => ((g.geodesicFlow p σ).snd : E)) hr g hdom
       (hPfc p.snd).continuousOn (continuous_geodesicFlow_of_forall_mem hr g hdom).continuousOn
-      (pvf_mono (hPfP p.snd) (subset_univ _)) (pvf_mono hvel (subset_univ _)) (h0mem t) h0 ht
+      (fun t ht q hq => (hPfP p.snd t (subset_univ _ ht) q hq).mono (subset_univ _))
+      (fun t ht q hq => (hvel t (subset_univ _ ht) q hq).mono (subset_univ _))
+      (h0mem t) h0 ht
   · intro a b V ha hb hVc hV t ht
     rcases lt_or_ge a b with hab | hab
     · have hVP : PVF[H, g, p, V, Icc a b] :=
         (isParallelAlongFinite_geodesicFlow_iff hr (fun t _ => hdom t)
           (fun t ht => uniqueDiffOn_Icc hab t ht)).1 hV
       exact eqOn_Icc_of_pvf hr g hdom hVc (hPfc (V 0)).continuousOn hVP
-        (pvf_mono (hPfP (V 0)) (subset_univ _)) ⟨ha, hb⟩ (hPf0 (V 0)).symm ht
+        (fun t ht q hq => (hPfP (V 0) t (subset_univ _ ht) q hq).mono (subset_univ _))
+        ⟨ha, hb⟩ (hPf0 (V 0)).symm ht
     · have ht0 : t = 0 := by linarith [ht.1, ht.2]
       rw [ht0]
       exact (hPf0 (V 0)).symm

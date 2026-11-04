@@ -194,63 +194,6 @@ theorem IsImmersionAtOfComplement.hasFDerivWithinAt_writtenInCharts_comp
   · simpa only [Function.comp_apply] using
       (hf.writtenInCharts_comp hg hsopen hsub (v := v₀) hvT)
 
-theorem IsImmersionAtOfComplement.contMDiffOn_domChart
-    (hf : IsImmersionAtOfComplement F I J n f x) :
-    ContMDiffOn I J n f hf.domChart.source := by
-  intro y hy
-  set A := hf.domChart with hA
-  set B := hf.codChart with hB
-  set ef := hf.equiv with hef
-  have hmemA : A ∈ IsManifold.maximalAtlas I n M := hf.domChart_mem_maximalAtlas
-  have hmemB : B ∈ IsManifold.maximalAtlas J n N := hf.codChart_mem_maximalAtlas
-  have hkey : ∀ z ∈ A.source, J (B (f z)) = ef (((A.extend I) z), 0) := by
-    intro z hz
-    have hz' : (A.extend I) z ∈ (A.extend I).target :=
-      (A.extend I).map_source (by rwa [OpenPartialHomeomorph.extend_source])
-    have h := hf.writtenInCharts hz'
-    simp only [Function.comp_apply] at h
-    rw [(A.extend I).left_inv (by rwa [OpenPartialHomeomorph.extend_source])] at h
-    simpa only [OpenPartialHomeomorph.extend_coe, Function.comp_apply] using h
-  have h1 : ContMDiffWithinAt I 𝓘(𝕜, E) n (A.extend I) A.source y :=
-    (A.contMDiffOn_extend hmemA) y hy
-  have h2 : ContMDiffWithinAt 𝓘(𝕜, E) 𝓘(𝕜, E') n (fun v : E => ef (v, 0))
-      ((A.extend I) '' A.source) ((A.extend I) y) := by
-    rw [contMDiffWithinAt_iff_contDiffWithinAt]
-    exact (ef.toContinuousLinearMap.comp (ContinuousLinearMap.inl 𝕜 E F)).contDiff.contDiffWithinAt
-  have h3 : ContMDiffWithinAt 𝓘(𝕜, E') J n J.symm (range J) (ef (((A.extend I) y), 0)) :=
-    (J.contMDiffOn_symm (n := n)) _ ⟨B (f y), hkey y hy⟩
-  have h4 : ContMDiffWithinAt 𝓘(𝕜, E) J n (fun v : E => J.symm (ef (v, 0)))
-      ((A.extend I) '' A.source) ((A.extend I) y) :=
-    h3.comp ((A.extend I) y) h2 (by
-      intro v hv
-      obtain ⟨z, hz, rfl⟩ := hv
-      exact ⟨B (f z), hkey z hz⟩)
-  have hJy : J.symm (ef (((A.extend I) y), 0)) = B (f y) := by
-    rw [← hkey y hy]
-    exact J.left_inv _
-  have h5 : ContMDiffWithinAt J J n B.symm B.target (J.symm (ef (((A.extend I) y), 0))) := by
-    rw [hJy]
-    exact (contMDiffOn_symm_of_mem_maximalAtlas hmemB) _
-      (B.map_source (hf.source_subset_preimage_source hy))
-  have h45 : ContMDiffWithinAt 𝓘(𝕜, E) J n (fun v : E => B.symm (J.symm (ef (v, 0))))
-      ((A.extend I) '' A.source) ((A.extend I) y) :=
-    h5.comp ((A.extend I) y) h4 (by
-      intro v hv
-      obtain ⟨z, hz, rfl⟩ := hv
-      simp only []
-      rw [← hkey z hz, J.left_inv]
-      exact B.map_source (hf.source_subset_preimage_source hz))
-  have h6 : ContMDiffWithinAt I J n (fun z => B.symm (J.symm (ef ((A.extend I) z, 0))))
-      A.source y :=
-    h45.comp y h1 (by
-      intro z hz
-      exact ⟨z, hz, rfl⟩)
-  refine h6.congr (fun z hz => ?_) ?_
-  · rw [← hkey z hz, J.left_inv]
-    exact (B.left_inv (hf.source_subset_preimage_source hz)).symm
-  · rw [← hkey y hy, J.left_inv]
-    exact (B.left_inv (hf.source_subset_preimage_source hy)).symm
-
 theorem StructureGroupoid.trans_mem_maximalAtlas {H : Type*} [TopologicalSpace H]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] (G : StructureGroupoid H)
     {e : OpenPartialHomeomorph M H} (he : e ∈ G.maximalAtlas M)
@@ -328,9 +271,9 @@ theorem IsImmersionAtOfComplement.comp_of_extend_target_mem_nhds
   set ef : (E × F) ≃L[𝕜] E' := hf.equiv with hef
   set eg : (E' × F') ≃L[𝕜] E'' := hg.equiv with heg
   have hfOn : ContMDiffOn I J n f A.source := by
-    rw [hA]; exact hf.contMDiffOn_domChart
+    rw [hA]; exact hf.contMDiffOn
   have hgOn : ContMDiffOn J J' n g C.source := by
-    rw [hC]; exact hg.contMDiffOn_domChart
+    rw [hC]; exact hg.contMDiffOn
   set s₀ : Set M := A.source ∩ f ⁻¹' C.source with hs₀
   have hs₀open : IsOpen s₀ := by
     rw [hs₀]
@@ -706,7 +649,7 @@ theorem IsImmersionAtOfComplement.comp
     IsImmersionAtOfComplement (F × F') I J' n (g ∘ f) x := by
   let s₀ : Set M := hf.domChart.source ∩ f ⁻¹' hg.domChart.source
   have hs₀open : IsOpen s₀ :=
-    hf.contMDiffOn_domChart.continuousOn.isOpen_inter_preimage
+    hf.contMDiffOn.continuousOn.isOpen_inter_preimage
       hf.domChart.open_source hg.domChart.open_source
   let A' := hf.domChart.restr s₀
   have hxsrc : x ∈ hf.domChart.source ∩ s₀ :=

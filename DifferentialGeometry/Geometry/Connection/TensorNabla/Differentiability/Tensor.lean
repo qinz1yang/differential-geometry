@@ -60,16 +60,6 @@ local instance tensor02FiberBundle :
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
   inferInstance
 
-local instance tensor02VectorBundle :
-    VectorBundle ℝ (E →L[ℝ] E →L[ℝ] ℝ)
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
-  inferInstance
-
-local instance tensor02ContMDiffVectorBundle :
-    ContMDiffVectorBundle ∞ (E →L[ℝ] E →L[ℝ] ℝ)
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) I :=
-  inferInstance
-
 def MDiffAtTensor02
     (T : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) (x : M) : Prop :=
   MDifferentiableAt I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ))
@@ -97,26 +87,19 @@ lemma tensor02Scalar_def
         - T x (Y x) (cov Z x (X x)) := rfl
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma mdifferentiableAt_tensor02_apply_one
-    {T : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ}
-    {Y : Π x : M, TangentSpace I x} {x : M}
-    (hT : MDiffAtTensor02 T x) (hY : MDiffAt (T% Y) x) :
-    MDifferentiableAt I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ))
-      (fun b : M => TotalSpace.mk' (E →L[ℝ] ℝ)
-        (E := fun x : M => TangentSpace I x →L[ℝ] ℝ) b (T b (Y b))) x := by
-  exact MDifferentiableAt.clm_bundle_apply
-    (E₁ := fun x : M => TangentSpace I x)
-    (E₂ := fun x : M => TangentSpace I x →L[ℝ] ℝ)
-    (b := fun b : M => b)
-    (ϕ := fun b => T b) (v := fun b => Y b) hT hY
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma mdifferentiableAt_tensor02_pairing
     {T : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ}
     {Y Z : Π x : M, TangentSpace I x} {x : M}
     (hT : MDiffAtTensor02 T x) (hY : MDiffAt (T% Y) x) (hZ : MDiffAt (T% Z) x) :
     MDifferentiableAt I 𝓘(ℝ, ℝ) (fun b : M => T b (Y b) (Z b)) x := by
-  have h1 := mdifferentiableAt_tensor02_apply_one hT hY
+  have h1 : MDifferentiableAt I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ))
+      (fun b : M => TotalSpace.mk' (E →L[ℝ] ℝ)
+        (E := fun x : M => TangentSpace I x →L[ℝ] ℝ) b (T b (Y b))) x :=
+    MDifferentiableAt.clm_bundle_apply
+      (E₁ := fun x : M => TangentSpace I x)
+      (E₂ := fun x : M => TangentSpace I x →L[ℝ] ℝ)
+      (b := fun b : M => b)
+      (ϕ := fun b => T b) (v := fun b => Y b) hT hY
   have h2 : MDifferentiableAt I (I.prod 𝓘(ℝ, ℝ))
       (fun m => TotalSpace.mk' ℝ (E := fun _ : M => ℝ) m (T m (Y m) (Z m))) x :=
     MDifferentiableAt.clm_bundle_apply

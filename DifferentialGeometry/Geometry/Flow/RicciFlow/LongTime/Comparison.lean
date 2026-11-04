@@ -21,19 +21,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem contMDiff_codRestrict_opens {M M' : Type u}
-    [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
-    [TopologicalSpace M'] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M']
-    (U' : Opens M') (F : M → U') (hF : ContMDiff (𝓡 3) (𝓡 3) ∞ (fun x => (F x : M'))) :
-    ContMDiff (𝓡 3) (𝓡 3) ∞ F := by
-  intro x
-  rw [contMDiffAt_iff_target]
-  refine ⟨(continuous_induced_rng.2 hF.continuous).continuousAt, ?_⟩
-  have h2 := (contMDiffAt_iff_target.1 (hF x)).2
-  convert h2 using 1
-  funext y
-  rfl
-
 theorem isSmoothEmbedding_invFunOn_comp {M M' N : Type u}
     [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
     [TopologicalSpace M'] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M'] [IsManifold (𝓡 3) ∞ M']

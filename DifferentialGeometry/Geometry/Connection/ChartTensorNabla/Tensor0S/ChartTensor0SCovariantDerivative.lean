@@ -44,7 +44,7 @@ lemma chartE_section_repr_chartParallelExtend
   unfold chartParallelExtend
   change trivToE (I := I) α b' (trivFromE (I := I) α b' (trivToE (I := I) α b v))
       = trivToE (I := I) α b v
-  exact trivToE_trivFromE (I := I) α hb' _
+  exact (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb' _
 
 def chartLeviCivitaParallelCLM
     (g : SmoothRiemannianMetric I M) (α b : M)

@@ -420,14 +420,17 @@ theorem isConnected_mobiusSet : IsConnected mobiusSet.{u} := by
 instance : CompactSpace mobiusSet.{u} := isCompact_iff_compactSpace.mp isCompact_mobiusSet
 
 instance : SecondCountableTopology mobiusSet.{u} :=
+  letI : CompactSpace mobiusSet.{u} := isCompact_iff_compactSpace.mp isCompact_mobiusSet
   ChartedSpace.secondCountable_of_sigmaCompact (EuclideanHalfSpace 2) mobiusSet.{u}
 
-def mobiusSurface : CompactSurface.{u} where
-  kind := .withBoundary
-  Carrier := mobiusSet.{u}
-  charts := (inferInstance : ChartedSpace (EuclideanHalfSpace 2) mobiusSet.{u})
-  smooth := (inferInstance : IsManifold (𝓡∂ 2) ∞ mobiusSet.{u})
-  connected := isConnected_iff_connectedSpace.mp isConnected_mobiusSet
+def mobiusSurface : CompactSurface.{u} := by
+  haveI : CompactSpace mobiusSet.{u} := isCompact_iff_compactSpace.mp isCompact_mobiusSet
+  exact
+    { kind := .withBoundary
+      Carrier := mobiusSet.{u}
+      charts := (inferInstance : ChartedSpace (EuclideanHalfSpace 2) mobiusSet.{u})
+      smooth := (inferInstance : IsManifold (𝓡∂ 2) ∞ mobiusSet.{u})
+      connected := isConnected_iff_connectedSpace.mp isConnected_mobiusSet }
 
 end Lift
 
@@ -953,6 +956,7 @@ theorem injective_mobiusEmbed_set :
 theorem isSmoothEmbedding_mobiusEmbed :
     Manifold.IsSmoothEmbedding (𝓡∂ 2) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞
       (fun w : mobiusSet.{u} => mobiusEmbed w.val.down) :=
+  letI : CompactSpace mobiusSet.{u} := isCompact_iff_compactSpace.mp isCompact_mobiusSet
   ⟨isImmersion_mobiusEmbed, (Continuous.isClosedEmbedding
     (contMDiff_mobiusEmbed_down.continuous.comp continuous_subtype_val)
     injective_mobiusEmbed_set).isEmbedding⟩

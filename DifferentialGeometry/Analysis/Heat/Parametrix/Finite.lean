@@ -117,7 +117,7 @@ theorem laplacian_heatParametrix
   let F : ℕ → M → ℝ := fun k y => c * (Real.exp (b * e y) * (t ^ k * a k y))
   have hV : IsOpen ((normalChartAt g p).source ∩
       (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)) :=
-    (normalChartAt_contMDiffOn g p).continuousOn.isOpen_inter_preimage
+    ((normalChartAt g p).contMDiffOn_toFun).continuousOn.isOpen_inter_preimage
       (normalChartAt g p).open_source Metric.isOpen_ball
   have ha : ∀ k, ContMDiffAt I 𝓘(ℝ, ℝ) 2 (a k) q := fun k =>
     ((contMDiffOn_heatParametrixCoefficient g p k q hqC).contMDiffAt
@@ -223,7 +223,7 @@ theorem heatParametrix_residual
     simpa using hx
   have hV : IsOpen ((normalChartAt g p).source ∩
       (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)) :=
-    (normalChartAt_contMDiffOn g p).continuousOn.isOpen_inter_preimage
+    ((normalChartAt g p).contMDiffOn_toFun).continuousOn.isOpen_inter_preimage
       (normalChartAt g p).open_source Metric.isOpen_ball
   let C : ℕ → ℝ := fun k => heatParametrixCoefficient g p k q
   let L : ℕ → ℝ := fun k => laplacian (LeviCivita g) g (heatParametrixCoefficient g p k) q

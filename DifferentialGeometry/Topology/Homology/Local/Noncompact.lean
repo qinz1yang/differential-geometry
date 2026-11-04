@@ -26,7 +26,7 @@ lemma relπ_eq_zero_of_mem_range_inclMap {X : TopCat.{u}} {K B : Set X} (hKB : K
   rfl
 
 lemma relπ_comp_relativeHomologyMap_id {X : TopCat.{u}} {A B : Set X} (h : A ⊆ B) (n : ℕ) :
-    relπ R X A n ≫ relativeHomologyMap R (𝟙 X) (id_mapsTo h) n = relπ R X B n := by
+    relπ R X A n ≫ relativeHomologyMap R (𝟙 X) ((by simpa using (Set.mapsTo_id _).mono_right h)) n = relπ R X B n := by
   rw [relπ_natural, singularHomologyMap_id, Category.id_comp]
 
 theorem eq_zero_of_relπ_eq_zero_of_isOpen {X : TopCat.{u}} {P Q : Set X} (hP : IsOpen P)

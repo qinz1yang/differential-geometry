@@ -80,9 +80,6 @@ theorem tensorChartComponentRaw_prependCovGradSlot
   let : FiberBundle (TensorRSModel r (s + 1) ℝ E)
       (fun y : M => TensorRSSpace r (s + 1) I y) :=
     tensorRSBundleFiber r (s + 1)
-  let : VectorBundle ℝ (TensorRSModel r (s + 1) ℝ E)
-      (fun y : M => TensorRSSpace r (s + 1) I y) :=
-    tensorRSBundle_vector r (s + 1)
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
     rw [TangentBundle.trivializationAt_baseSet]
     exact hb

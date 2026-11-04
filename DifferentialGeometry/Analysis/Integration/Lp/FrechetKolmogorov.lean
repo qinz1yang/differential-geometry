@@ -60,17 +60,6 @@ private lemma lipschitz_of_contDiff_compactSupport
     show ‖x - y‖ = dist x y from (dist_eq_norm _ _).symm]
   exact hdist
 
-lemma measurePreserving_constSub (z : E) :
-    MeasurePreserving (fun t : E => z - t) μ μ := by
-  have h_neg : MeasurePreserving (fun t : E => -t) μ μ :=
-    Measure.measurePreserving_neg μ
-  have h_addL : MeasurePreserving (fun t : E => z + t) μ μ :=
-    measurePreserving_add_left μ z
-  have heq : (fun t : E => z - t) = (fun t : E => z + (-t)) := by
-    funext t; rw [sub_eq_add_neg]
-  rw [heq]
-  exact h_addL.comp h_neg
-
 private theorem convolution_sup_le_holder
     {f η : E → ℝ}
     (hf_int : Integrable f μ)
@@ -81,7 +70,7 @@ private theorem convolution_sup_le_holder
   classical
   have hη_meas_sub :
       AEStronglyMeasurable (fun t : E => η (x - t)) μ :=
-    hη_meas.comp_measurePreserving (measurePreserving_constSub x)
+    hη_meas.comp_measurePreserving (μ.measurePreserving_sub_left x)
   have hpt : ∀ t : E, ‖f t • η (x - t)‖ ≤ M * ‖f t‖ := by
     intro t
     rw [norm_smul, mul_comm M ‖f t‖]

@@ -375,8 +375,12 @@ private theorem tensorRSModel_selfPairing_continuousOn_local
   refine hscalar.congr ?_
   intro p _
   dsimp only
+  have hof : ∀ f : Tensor0SBundle.TensorRSModel 0 2 ℝ E,
+      Tensor0SBundle.TensorRSSpace.toModel
+        (Tensor0SBundle.TensorRSSpace.ofModel (I := I) (x := p.1) f) = f :=
+    fun f => (Tensor0SBundle.tensorRSSpaceContinuousLinearEquiv (I := I) 0 2 p.1).apply_symm_apply f
   rw [DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorRSRiemannianInnerCLM_apply,
-    Tensor0SBundle.TensorRSSpace.toModel_ofModel]
+    hof]
 
 set_option backward.isDefEq.respectTransparency false in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]

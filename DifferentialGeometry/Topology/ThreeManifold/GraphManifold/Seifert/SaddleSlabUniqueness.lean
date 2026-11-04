@@ -281,8 +281,10 @@ theorem exists_annulus_diffeomorph_of_regularSlab {g : M → ℝ} {a b : ℝ} (h
   have hΨ : ∀ x, g ((circleIccAnnulus.{w}.symm.trans Ψ) x) = a + (b - a) * annulusLevel x := by
     intro x
     change g (Ψ (circleIccAnnulus.symm x)) = _
-    rw [unitCylinderDiffeomorphOfProduct_apply, hh, affineIntervalDiffeomorph_apply,
-      circleIccAnnulus_symm_snd]
+    rw [unitCylinderDiffeomorphOfProduct_apply, hh]
+    change (b - a) * ((circleIccAnnulus.{w}.symm x).2 : ℝ) + a =
+      a + (b - a) * annulusLevel x
+    rw [circleIccAnnulus_symm_snd]
     ring
   refine ⟨circleIccAnnulus.symm.trans Ψ, hΨ, fun t => ?_, fun t => ?_⟩
   · have h := hΨ (annulusPlanarBase.{w}.collar 1 (t, halfZero))

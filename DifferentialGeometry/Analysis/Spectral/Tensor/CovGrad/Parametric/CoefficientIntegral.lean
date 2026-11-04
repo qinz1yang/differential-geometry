@@ -145,7 +145,10 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
     (Φ : ℝ → SmoothCcTensor g₀ r s) (x : M) :
     TensorRSSpace.toModel (pathIntegralFib (I := I) (M := M) g₀ r s Φ x) =
       ∫ t in (0 : ℝ)..1, (TensorRSSpace.toModel ((Φ t).toSection x)) := by
-  rw [pathIntegralFib, TensorRSSpace.toModel_ofModel]
+  have hof : ∀ f : TensorRSModel r s ℝ E,
+      TensorRSSpace.toModel (TensorRSSpace.ofModel (I := I) (x := x) f) = f :=
+    fun f => (tensorRSSpaceContinuousLinearEquiv (I := I) r s x).apply_symm_apply f
+  rw [pathIntegralFib, hof]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in

@@ -138,7 +138,10 @@ theorem confFactor_mul (g h : LorGrp n) (ξ : BoundaryH n) :
       _ = matOf g *ᵥ (tc (matOf h *ᵥ ξ.val) • (h • ξ).val) := congrArg (matOf g *ᵥ ·) hw'
       _ = tc (matOf h *ᵥ ξ.val) • (matOf g *ᵥ (h • ξ).val) := Matrix.mulVec_smul _ _ _
   change |tc (matOf (g * h) *ᵥ ξ.val)| = |tc (matOf h *ᵥ ξ.val)| * |tc (matOf g *ᵥ (h • ξ).val)|
-  rw [veckey, tc_smul, abs_mul]
+  have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+    intro r v
+    simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+  rw [veckey, hsmul, abs_mul]
 
 theorem busemann_smul_of_eigen (g : LorGrp n) (ξ : BoundaryH n) (c : ℝ)
     (heig : matOf g *ᵥ ξ.val = c • ξ.val) (x : HUpper n) :
@@ -154,8 +157,15 @@ theorem busemann_smul_of_eigen (g : LorGrp n) (ξ : BoundaryH n) (c : ℝ)
     change boundaryRep (matOf g *ᵥ ξ.val) = ξ.val
     rw [heig]
     change (tc (c • ξ.val))⁻¹ • (c • ξ.val) = ξ.val
-    rw [tc_smul, ξ.tc_eq, mul_one, smul_smul, inv_mul_cancel₀ hc, one_smul]
-  have htc : tc (matOf g *ᵥ ξ.val) = c := by rw [heig, tc_smul, ξ.tc_eq, mul_one]
+    have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+      intro r v
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+    rw [hsmul, ξ.tc_eq, mul_one, smul_smul, inv_mul_cancel₀ hc, one_smul]
+  have htc : tc (matOf g *ᵥ ξ.val) = c := by
+    have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+      intro r v
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+    rw [heig, hsmul, ξ.tc_eq, mul_one]
   have h := busemann_smul g ξ x
   rw [hfix, htc] at h
   exact h

@@ -19,8 +19,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-local instance cycleBallsDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
+attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
 
 local instance cycleBallsConnected : ConnectedSpace (ClosedCell 3) :=
   closedCell_three_connectedSpace

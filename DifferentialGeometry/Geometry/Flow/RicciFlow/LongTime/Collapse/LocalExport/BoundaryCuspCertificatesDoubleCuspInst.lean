@@ -474,7 +474,7 @@ theorem exists_double_cusp_boundary_with_localChartFamily_rank_le_two
     (exists_boundaryCollar_and_zeroModelRankTwoLocalChartFamily_successor K hK A (fun w _ _ => hApos w)) fun δStar a₂ hR => ?_
   intro γ hγ hγ1
   refine exists_and_map_right (hR γ hγ hγ1) fun β₀ hR => ?_
-  refine and_of_left_of_imp hR fun hR => ?_
+  refine And.imp_right (fun hR => ?_) hR
   intro βc γc hβc hβγ hγc hγc1
   refine exists_exists_and_map_right (hR βc γc hβc hβγ hγc hγc1) fun σ₀ Δ₀ hR => ?_
   intro β₂ Δ hβ₂ hβ₂β₀ hβ₂small hΔ hΔ₀Δ
@@ -483,7 +483,7 @@ theorem exists_double_cusp_boundary_with_localChartFamily_rank_le_two
   refine Exists.imp (fun a₀ hR => ?_)
     (hR σc ε μ τ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12 s b' s' i1 i2 i3 i4 i5 i6 i7 i8)
   refine exists_and_map_right hR fun b₁ hR => ?_
-  refine and_of_left_of_imp hR fun hR => ?_
+  refine And.imp_right (fun hR => ?_) hR
   intro σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6
   refine exists_and_map_right (hR σ j1 j2 j3 j4 Λ hΛ k1 k2 k3 k4 k5 k6) fun w₀ hR => ?_
   intro w hw hww hwc

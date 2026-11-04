@@ -190,7 +190,9 @@ theorem nonempty_homeomorph_level_diff (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       rw [(D.chart p hp).hnorm _ (hm.le.trans (D.r₀_lt_R p hp).le), hnf,
         DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
         DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split,
-        ModelField.negPart_smul, ModelField.posPart_smul, norm_smul, norm_smul,
+        ← ModelField.negPartL_apply (y := l • y), ContinuousLinearMap.map_smul,
+        ModelField.negPartL_apply, ← ModelField.posPartL_apply (y := l • y),
+        ContinuousLinearMap.map_smul, ModelField.posPartL_apply, norm_smul, norm_smul,
         Real.norm_eq_abs, mul_pow, mul_pow, sq_abs]
       ring
     by_contra hne

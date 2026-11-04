@@ -27,7 +27,6 @@ local notation "Tube" => S2 × Interval
 local notation "CI" => ModelWithCorners.prod (𝓡 2) (𝓡∂ 1)
 
 local instance instFactTubeFrameSign : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
-local instance instFactTubeFrameSign2 : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 def intervalBasis (t : Interval) : Basis (Fin 1) ℝ (TangentSpace (𝓡∂ 1) t) :=
   (Basis.singleton (Fin 1) ℝ).map

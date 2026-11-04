@@ -138,11 +138,6 @@ local instance covariantDerivativeTensor01VectorBundle :
   Bundle.ContinuousLinearMap.vectorBundle (RingHom.id ℝ)
     E (TangentSpace I) ℝ (fun _ : M => ℝ)
 
-local instance covariantDerivativeTensor01ContMDiffVectorBundle :
-    ContMDiffVectorBundle ∞ (E →L[ℝ] ℝ)
-      (fun x : M => TangentSpace I x →L[ℝ] ℝ) I :=
-  ContMDiffVectorBundle.continuousLinearMap
-
 local instance covariantDerivativeTensor02TotalSpaceTopology :
     TopologicalSpace
       (TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
@@ -161,11 +156,6 @@ local instance covariantDerivativeIteratedTensor02VectorBundle :
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
   Bundle.ContinuousLinearMap.vectorBundle (RingHom.id ℝ)
     E (TangentSpace I) (E →L[ℝ] ℝ) (fun x : M => TangentSpace I x →L[ℝ] ℝ)
-
-local instance covariantDerivativeIteratedTensor02ContMDiffVectorBundle :
-    ContMDiffVectorBundle ∞ (E →L[ℝ] E →L[ℝ] ℝ)
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) I :=
-  ContMDiffVectorBundle.continuousLinearMap
 
 local instance covariantDerivativeTensor03TotalSpaceTopology :
     TopologicalSpace

@@ -36,11 +36,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-theorem cellBoundaryInclusion_isEmbedding (n : ℕ) :
-    Topology.IsEmbedding (cellBoundaryInclusion n) :=
-  (continuous_cellBoundaryInclusion n).isClosedEmbedding
-    (injective_cellBoundaryInclusion n) |>.isEmbedding
-
 theorem circle_range_eq_boundary {Y : Type*} [TopologicalSpace Y] {f : Circle → Y}
     {d : CellBoundary 2 → Y} (hf : Topology.IsEmbedding f) (hd : Topology.IsEmbedding d)
     (hsub : range f ⊆ range d) : range f = range d := by
@@ -145,7 +140,7 @@ theorem rim_at_height_eq_whole_circle_fibre (C : StageChainWithAdjustmentBound P
     obtain ⟨hp, ht⟩ := C.toChain.edgeRim_data_eq_of_E_eq hy'
     exact ⟨hp, ht.trans hT⟩
   have hdemb : Topology.IsEmbedding (φ ∘ cellBoundaryInclusion 2) :=
-    hφ.isEmbedding.comp (cellBoundaryInclusion_isEmbedding 2)
+    hφ.isEmbedding.comp ((show Isometry (cellBoundaryInclusion 2) from fun _ _ => rfl).isEmbedding)
   have hkern := circle_range_eq_boundary hf.isEmbedding hdemb (by
     intro y hy
     exact hbd.symm ▸ hfibE y hy)

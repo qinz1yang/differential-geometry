@@ -23,7 +23,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-attribute [local instance] fact_finrank_euclideanSpace_three
+attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin
 
 abbrev ClosureSphere : Type u := ULift.{u} SphereTwo
 

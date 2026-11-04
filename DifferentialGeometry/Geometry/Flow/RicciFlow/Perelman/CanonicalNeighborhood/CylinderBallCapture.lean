@@ -4,17 +4,14 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set
-open scoped Topology Manifold ContDiff ENNReal
+open scoped Topology Manifold ContDiff ENNReal EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-
-local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 theorem CylinderReference.closedBall_subset_slab (C : CylinderReference)
     (p : Cylinder) {R : ℝ} (hR : 0 ≤ R) :

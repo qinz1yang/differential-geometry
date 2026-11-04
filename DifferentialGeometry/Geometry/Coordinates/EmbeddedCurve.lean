@@ -31,7 +31,7 @@ private theorem chartMetricBilin_pos (g : SmoothRiemannianMetric I M) (a : M)
   calc
     v = Connection.trivToE I a ((extChartAt I a).symm z)
         (Connection.trivFromE I a ((extChartAt I a).symm z) v) :=
-      (Connection.trivToE_trivFromE I a hp v).symm
+      ((trivializationAt E (TangentSpace (I)) (a)).continuousLinearMapAt_symmL (R := ℝ) hp v).symm
     _ = 0 := by rw [hzero, map_zero]
 
 omit [FiniteDimensional ℝ E] in

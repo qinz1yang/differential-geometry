@@ -43,7 +43,7 @@ theorem rawBundleConnLap_multilinear_eq_roughLap0STensor
   intro tail
   simp only [roughLap0STensor_apply,
     metricTraceFirstTwo0SAt_eq_sum_smoothOrthoFrame]
-  erw [Tensor0SSpace.sum_apply]
+  erw [sum_apply (F := Tensor0SSpace s I x)]
   apply Finset.sum_congr rfl
   intro i _
   let _ : NeZero (Module.finrank ℝ E) :=

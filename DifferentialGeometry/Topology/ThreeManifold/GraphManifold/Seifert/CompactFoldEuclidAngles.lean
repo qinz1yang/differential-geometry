@@ -157,9 +157,6 @@ theorem vertexOne_im' : σ.vertexOne.im = Real.sin σ.θ₂ * Real.sin σ.θ₃ 
   simp only [vertexOne, mul_im, ofReal_re, ofReal_im, Complex.exp_ofReal_mul_I_re,
     Complex.exp_ofReal_mul_I_im, zero_mul, add_zero]
 
-theorem vertexTwo_re' : σ.vertexTwo.re = Real.sin σ.θ₁ := by
-  simp only [vertexTwo, ofReal_re]
-
 theorem vertexTwo_im' : σ.vertexTwo.im = 0 := by
   simp only [vertexTwo, ofReal_im]
 
@@ -176,14 +173,14 @@ theorem inner_circOne_two (z : ℂ) :
   have he := σ.sin_θ₁_eq
   rw [wallSide_two_apply]
   simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, σ.vertexOne_re', σ.vertexOne_im',
-    σ.vertexTwo_re', σ.vertexTwo_im']
+    show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, σ.vertexTwo_im']
   linear_combination z.im * he
 
 theorem inner_circTwo_zero (z : ℂ) :
     z.re * ((z - σ.vertexTwo) * I).re + z.im * ((z - σ.vertexTwo) * I).im =
       -(Real.sin σ.θ₁ * σ.wallSide 0 z) := by
   rw [wallSide_zero_apply]
-  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, σ.vertexTwo_re', σ.vertexTwo_im']
+  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, σ.vertexTwo_im']
   ring
 
 theorem inner_circTwo_one (z : ℂ) :
@@ -192,14 +189,14 @@ theorem inner_circTwo_one (z : ℂ) :
   have he := σ.sin_θ₁_eq
   rw [wallSide_two_apply]
   simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, σ.vertexOne_re', σ.vertexOne_im',
-    σ.vertexTwo_re', σ.vertexTwo_im']
+    show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, σ.vertexTwo_im']
   linear_combination (-(z.im)) * he
 
 theorem inner_circThree_two (z : ℂ) :
     (z - σ.vertexTwo).re * (z * I).re + (z - σ.vertexTwo).im * (z * I).im =
       Real.sin σ.θ₁ * σ.wallSide 0 z := by
   rw [wallSide_zero_apply]
-  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, σ.vertexTwo_re', σ.vertexTwo_im']
+  simp only [mul_re, mul_im, sub_re, sub_im, I_re, I_im, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _, σ.vertexTwo_im']
   ring
 
 theorem inner_circThree_one (z : ℂ) :
@@ -528,7 +525,7 @@ theorem exists_hasDerivAt_angleZeroAtTwo {z : ℂ} (hz : z ∈ σ.domZero)
   split_ifs with hw
   · have hr : 0 < (σ.vertexTwo - z).re := by
       apply DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph
-      · rw [← norm_neg, neg_sub, sub_re, σ.vertexTwo_re']
+      · rw [← norm_neg, neg_sub, sub_re, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _]
         exact hz.2.1
       · rw [sub_im, σ.vertexTwo_im', zero_sub, neg_eq_zero]
         exact hw

@@ -27,11 +27,6 @@ theorem isCompact_supportRegion (G : GeometricCutoffRecord H i parameters)
     exact isCompact_range (G.transition.childCoreIntoParent c).continuous
   · exact isCompact_iUnion fun b => isCompact_range (G.collarMap c b).continuous
 
-theorem sphere_connectedSpace : ConnectedSpace (Sphere 2) :=
-  isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (E := EuclideanSpace ℝ (Fin 3))
-      (by rw [← Module.finrank_eq_rank]; norm_num) 0 zero_le_one)
-
 theorem isConnected_supportRegion (G : GeometricCutoffRecord H i parameters)
     (c : ConnectedComponents (H.stage i.succ).Carrier) :
     IsConnected (supportRegion G c) := by
@@ -58,7 +53,9 @@ theorem isConnected_supportRegion (G : GeometricCutoffRecord H i parameters)
     exact himg
   have hC : ∀ b : G.ChildBoundary c, IsConnected (Set.range (G.collarMap c b)) := by
     intro b
-    let : ConnectedSpace (Sphere 2) := sphere_connectedSpace
+    let : ConnectedSpace (Sphere 2) :=
+      Subtype.connectedSpace (isConnected_sphere (E := EuclideanSpace ℝ (Fin 3))
+        (by rw [← Module.finrank_eq_rank]; norm_num) 0 zero_le_one)
     let : ConnectedSpace ↑(Icc (G.comparisonLevel c b) 0) :=
       { toPreconnectedSpace := isPreconnected_iff_preconnectedSpace.mp isPreconnected_Icc
         toNonempty := ⟨⟨0, (G.comparisonLevel_negative c b).le, le_rfl⟩⟩ }

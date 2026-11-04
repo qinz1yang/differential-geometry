@@ -36,7 +36,7 @@ def halfMetricC_OX124 : SmoothRiemannianMetric (𝓡∂ 3) (EuclideanHalfSpace 3
       exact Function.injective_id)
 
 abbrev halfInteriorC_OX124 : Opens (EuclideanHalfSpace 3) :=
-  Manifold.intrinsicInterior (𝓡∂ 3) ∞ Analysis.inftyW_ne_zero
+  Manifold.intrinsicInterior (𝓡∂ 3) ∞ (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
 
 private abbrev halfYC_OX124 : EuclideanSpace ℝ (Fin 3) :=
   extChartAt (𝓡∂ 3) (0 : EuclideanHalfSpace 3) 0

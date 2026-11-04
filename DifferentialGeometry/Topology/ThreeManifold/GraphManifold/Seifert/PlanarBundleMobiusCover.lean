@@ -504,8 +504,6 @@ theorem injective_annEmb : Function.Injective annEmb.{u} :=
 def annMk (w : ℂ) (hw : w ∈ annulus) : annulusSurface.{u}.Carrier :=
   ⟨ULift.up w, (mem_planarSet_iff (Or.inl rfl) (ULift.up w)).mpr (planarModel_two_eq ▸ hw)⟩
 
-theorem annEmb_annMk (w : ℂ) (hw : w ∈ annulus) : annEmb (annMk.{u} w hw) = w := rfl
-
 theorem annMk_annEmb (x : annulusSurface.{u}.Carrier) : annMk (annEmb x) (annEmb_mem x) = x :=
   injective_annEmb rfl
 
@@ -639,7 +637,7 @@ theorem surjective_cover : Function.Surjective (cover.{u} hrange) := by
   have hb : E b ∈ mobiusModel := hrange ▸ mem_range_self b
   obtain ⟨w, hw, hwb⟩ := mobiusModel_subset hb
   refine ⟨annMk w hw, hE.isEmbedding.injective ?_⟩
-  rw [E_cover hrange, annEmb_annMk, hwb]
+  rw [E_cover hrange, show annEmb (annMk w hw) = w from @ULift.down_up.{0, u} ℂ w, hwb]
 
 include hE in
 theorem injOn_cover (z₀ : ℂ) : InjOn (cover.{u} hrange) (sheet z₀) := by
@@ -693,7 +691,12 @@ theorem localSection_cover {z₀ : ℂ} (hz₀ : ‖z₀‖ = 1) {x : annulusSur
     exact localInv_model hz₀ (annEmb_mem x) hx
   rw [localSection, dite_eq_left (h ▸ annEmb_mem x)]
   apply injective_annEmb
-  rw [annEmb_annMk, h]
+  rw [annEmb_apply]
+  change (ULift.up.{u, 0} (localInv z₀ (E (cover hrange x)))).down = annEmb x
+  rw [show (ULift.up.{u, 0} (localInv z₀ (E (cover hrange x)))).down =
+      localInv z₀ (E (cover hrange x)) from
+    @ULift.down_up.{0, u} ℂ (localInv z₀ (E (cover hrange x)))]
+  exact h
 
 theorem cover_localSection {z₀ : ℂ} (hz₀ : ‖z₀‖ = 1) {b : B.Carrier}
     (hb : b ∈ cover.{u} hrange '' sheet z₀) :

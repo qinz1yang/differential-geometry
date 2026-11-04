@@ -31,7 +31,7 @@ theorem mixedCurvatureTensor_succ_apply (S : SolutionOn (I := ThreeSpaceModel) (
         ∑ j : Fin (4 + a), mixedCurvatureTensor S a b t x
           (Function.update v j (ricciSharp (I := ThreeSpaceModel) (S.base.metric t) x (v j))) := by
   simp only [mixedCurvatureTensor, iteratedMetricTimeDerivWithin_succ, metricTimeDerivWithin,
-    Tensor0SSpace.add_apply, covariantEndomorphismAction0S_apply]
+    add_apply, covariantEndomorphismAction0S_apply]
 
 end TensorSucc
 

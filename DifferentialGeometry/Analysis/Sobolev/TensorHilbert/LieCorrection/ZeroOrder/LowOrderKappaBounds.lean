@@ -251,7 +251,7 @@ theorem pbLow_raise (g₀ gB : SmoothRiemannianMetric I M)
   apply ContMDiffSection.ext
   intro x
   rw [cometricRaiseSlot0Field_toSection, operatorFieldComposition_toSection]
-  apply tensorRSSpace_ext 1 2 x
+  apply ContinuousLinearMap.ext
   intro om
   apply ContinuousMultilinearMap.ext
   intro YZ

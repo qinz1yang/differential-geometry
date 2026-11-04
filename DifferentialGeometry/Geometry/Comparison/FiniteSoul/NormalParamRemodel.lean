@@ -33,10 +33,6 @@ variable (F F' V) in
     TopologicalSpace (TotalSpace F' V) :=
   TopologicalSpace.induced (remodelEquiv F F' V) ‹_›
 
-theorem isInducing_remodelEquiv [TopologicalSpace (TotalSpace F V)] :
-    @IsInducing _ _ (remodelTopology F F' V) _ (remodelEquiv F F' V) :=
-  @IsInducing.mk _ _ (remodelTopology F F' V) _ _ rfl
-
 variable [TopologicalSpace (TotalSpace F V)] [TopologicalSpace (TotalSpace F' V)]
 
 def remodelHomeomorph (hσ : IsInducing (remodelEquiv F F' V)) :

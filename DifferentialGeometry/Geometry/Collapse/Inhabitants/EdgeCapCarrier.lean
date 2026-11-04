@@ -47,9 +47,9 @@ local instance capExampleBundle : RiemannianBundle (TangentSpace (𝓡 3) : E3 �
   ⟨capExampleMetric.toRiemannianMetric⟩
 local instance capExampleRiemannian : IsRiemannianManifold (𝓡 3) E3 :=
   inducedMetricSpace_isRiemannianManifold capExampleMetric
-local instance capExampleContinuous :
+local instance :
     IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : E3 → Type _) :=
-  isContinuousRiemannianBundle_of_smoothRiemannianMetric capExampleMetric
+  Bundle.instIsContinuousRiemannianBundle capExampleMetric.toContinuousRiemannianMetric
 local instance capExampleComplete : CompleteSpace E3 :=
   (capThreeComplete capExampleEpsilon capExampleEpsilon_pos).complete
 local instance capExampleProper : ProperSpace E3 :=

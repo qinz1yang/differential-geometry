@@ -1197,7 +1197,7 @@ private theorem trivToE_connection_apply_chart
     (LeviCivita_eq_leviCivitaConnectionOfMetric (I := I) (B.family.metric r)).symm
   rw [hconn, LeviCivita_chart_apply (I := I) (B.family.metric r) β hgood hmd A,
     chartLeviCivita_apply (I := I) (B.family.metric r) β σ hgood A,
-    trivToE_trivFromE (I := I) β hbase]
+    (trivializationAt E (TangentSpace (I)) (β)).continuousLinearMapAt_symmL (R := ℝ) hbase]
   rw [hfderiv, zero_add, hrep,
     christoffelCorrection_basepoint_apply (I := I) (B.family.metric r) β ((trivToE (I := I) β β) W) A]
   calc (∑ i, ∑ j, ∑ k,
@@ -1318,7 +1318,7 @@ theorem trivToE_connectionVariation
         * chartCoord (E := E) i (trivToE (I := I) β β A)
         * chartCoord (E := E) j (trivToE (I := I) β β W))
         • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k) := by
-    rw [← trivFromE_trivToE (I := I) β hbase
+    rw [← (trivializationAt E (TangentSpace (I)) (β)).symmL_continuousLinearMapAt (R := ℝ) hbase
       (B.family.connection r (tangentConstAt (I := I) β W) β A)]
     exact congrArg (trivFromE (I := I) β β)
       (trivToE_connection_apply_chart B β r A W)
@@ -1331,7 +1331,7 @@ theorem trivToE_connectionVariation
         * chartCoord (E := E) j (trivToE (I := I) β β W))
         • DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)) (Icc s u) t :=
     hhas.congr (fun r _ => hpoint r) (hpoint t)
-  rw [connectionVariation, hderiv.derivWithin huniq, trivToE_trivFromE (I := I) β hbase]
+  rw [connectionVariation, hderiv.derivWithin huniq, (trivializationAt E (TangentSpace (I)) (β)).continuousLinearMapAt_symmL (R := ℝ) hbase]
 
 omit [SigmaCompactSpace M] in
 theorem trivToE_connectionVariation_curveMap

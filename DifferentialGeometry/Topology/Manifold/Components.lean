@@ -145,13 +145,6 @@ def componentOrientation (C : ConnectedComponents M.Carrier) :
   orientation := componentTangentOrientation M C
   locally_constant := componentTangentOrientation_locally_constant M C
 
-theorem componentInclusion_preservesOrientation (C : ConnectedComponents M.Carrier)
-    (x : componentOpen M C) :
-    Orientation.map (Fin n) (componentInclusionTangentEquiv M C x)
-      ((componentOrientation M C).orientation x) =
-        M.orientation.orientation (componentInclusion M C x) :=
-  (Orientation.map (Fin n) (componentInclusionTangentEquiv M C x)).apply_symm_apply _
-
 def component (C : ConnectedComponents M.Carrier) : ConnectedClosedOrientedManifold.{u} n where
   Carrier := componentOpen M C
   compact := isCompact_iff_compactSpace.mp (isCompact_componentSet M C)

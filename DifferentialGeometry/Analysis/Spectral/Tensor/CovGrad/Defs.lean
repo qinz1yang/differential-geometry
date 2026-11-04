@@ -94,12 +94,6 @@ noncomputable def covGradSmoothSection
   letI : FiberBundle (TensorRSModel r (s + 1) ℝ E)
       (fun y : M => TensorRSSpace r (s + 1) I y) :=
     tensorRSBundleFiber r (s + 1)
-  letI : VectorBundle ℝ (TensorRSModel r (s + 1) ℝ E)
-      (fun y : M => TensorRSSpace r (s + 1) I y) :=
-    tensorRSBundle_vector r (s + 1)
-  letI : ContMDiffVectorBundle (∞ : WithTop ℕ∞) (TensorRSModel r (s + 1) ℝ E)
-      (fun y : M => TensorRSSpace r (s + 1) I y) I :=
-    tensorRSBundle_smooth ∞ r (s + 1)
   have hcomp :
       ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r (s + 1) ℝ E)) ∞
         ((covGradBundleSmoothEquiv (I := I) (M := M) r s).toDiffeomorph ∘
@@ -169,7 +163,8 @@ lemma covGradSmoothSection_hasCompactSupport
       exact hx (by rw [hzero, TensorRSSpace.toModel_zero])
     · intro hx hmodel
       apply hx
-      apply TensorRSSpace.toModel_injective
+      apply (show Function.Injective (fun T : TensorRSSpace _ _ I _ => TensorRSSpace.toModel T) from
+    (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective)
       simpa [TensorRSSpace.toModel_zero] using hmodel
   have hw_compact : IsCompact (closure {x : M | w.toSection x ≠ 0}) := by
     rw [← hw_supp]
@@ -189,7 +184,7 @@ lemma covGradSmoothSection_hasCompactSupport
           (fun T : TangentSpace I x →L[ℝ] TensorRSSpace r s I x =>
             TensorRSSpace.toModel
               ((covGradBundleEquiv (I := I) (M := M) r s x) T)) :=
-        TensorRSSpace.toModel_injective.comp
+        (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective.comp
           (covGradBundleEquiv (I := I) (M := M) r s x).injective
       apply hinj
       simpa [TensorRSSpace.toModel_zero] using hmodel

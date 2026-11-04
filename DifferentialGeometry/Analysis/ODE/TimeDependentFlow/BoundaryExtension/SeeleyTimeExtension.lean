@@ -256,7 +256,7 @@ private theorem lift_extended_reading_contMDiffOn
   rw [← chartE_section_repr_eq_trivialization_snd (I := I) α (Yfib q.1) hq2]
   change trivToE (I := I) α q.2 ((trivFromE (I := I) α q.2) (gext q.1 (extChartAt I α q.2)))
     = gext q.1 (extChartAt I α q.2)
-  rw [trivToE_trivFromE (I := I) α hq2]
+  rw [(trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hq2]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
 theorem seeley_time_extend
@@ -340,7 +340,7 @@ theorem seeley_time_extend
           = X t x
         rw [hsymm]
         rw [chartE_section_repr_eq_trivToE (I := I) α (X t) x]
-        exact trivFromE_trivToE (I := I) α hxbase (X t x)
+        exact (trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) hxbase (X t x)
       rw [hYval]
     have hsum1 : ∑ᶠ α, ρ α x = 1 := ρ.sum_eq_one (mem_univ x)
     have hfin : HasFiniteSupport fun α : M => ρ α x :=

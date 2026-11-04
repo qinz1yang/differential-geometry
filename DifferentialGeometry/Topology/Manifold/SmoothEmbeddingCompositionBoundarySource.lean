@@ -70,9 +70,9 @@ theorem IsImmersionAtOfComplement.comp_of_smoothBoundary
   set ef : (E × F) ≃L[ℝ] E' := hf.equiv with hef
   set eg : (E' × F') ≃L[ℝ] E'' := hg.equiv with heg
   have hfOn : ContMDiffOn I J ∞ f A.source := by
-    rw [hA]; exact hf.contMDiffOn_domChart
+    rw [hA]; exact hf.contMDiffOn
   have hgOn : ContMDiffOn J J' ∞ g C.source := by
-    rw [hC]; exact hg.contMDiffOn_domChart
+    rw [hC]; exact hg.contMDiffOn
   set s₀ : Set M := A.source ∩ f ⁻¹' C.source with hs₀
   have hs₀open : IsOpen s₀ := by
     rw [hs₀]

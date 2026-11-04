@@ -964,7 +964,7 @@ theorem lRegularizedFamily_step_of
     rw [hphaseVelocity]
     change trivFromE (I := I) x0 (gamma s0) (z s0).2 = _
     rw [hgamma0, hzs0, hseedVelocity]
-    exact trivFromE_trivToE (I := I) x0 hbase _
+    exact (trivializationAt E (TangentSpace (I)) (x0)).symmL_continuousLinearMapAt (R := ℝ) hbase _
   have hmatch : ∀ Z ∈ W,
       Set.EqOn (fun s => alpha (Z, s)) (fun s => eta (Z, s)) (J ∩ K) := by
     intro Z hZ

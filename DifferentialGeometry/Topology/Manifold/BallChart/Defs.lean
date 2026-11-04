@@ -66,9 +66,6 @@ theorem continuous_boundaryMap : Continuous c.boundaryMap := by
 protected theorem continuous_inclusion : Continuous (Subtype.val : c.Punctured → M) :=
   continuous_subtype_val
 
-theorem inclusion_injective : Function.Injective (Subtype.val : c.Punctured → M) :=
-  Subtype.val_injective
-
 theorem isOpen_chart_image_ball : IsOpen (c.chart '' Metric.ball 0 1) :=
   c.chart.toOpenPartialHomeomorph.isOpen_image_of_subset_source Metric.isOpen_ball
     c.ball_subset_source

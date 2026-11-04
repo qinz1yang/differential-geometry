@@ -139,9 +139,6 @@ theorem wallReflection_mul_self (i : Fin 3) : wallReflection i * wallReflection 
   convert map_one (GeneralLinearGroup.map (n := Fin 2) (Int.castRingHom ℝ))
   exact Units.ext (wallMatrix_mul_self i)
 
-theorem wallReflection_inv (i : Fin 3) : (wallReflection i)⁻¹ = wallReflection i :=
-  inv_eq_of_mul_eq_one_right (wallReflection_mul_self i)
-
 theorem wallReflection_smul_smul (i : Fin 3) (z : ℍ) :
     wallReflection i • wallReflection i • z = z := by
   rw [← mul_smul, wallReflection_mul_self, one_smul]
@@ -413,15 +410,11 @@ def wallWord (l : List (Fin 3)) : GL (Fin 2) ℝ :=
 
 theorem wallWord_nil : wallWord [] = 1 := rfl
 
-theorem wallWord_cons (i : Fin 3) (l : List (Fin 3)) :
-    wallWord (i :: l) = wallReflection i * wallWord l := by
-  simp [wallWord]
-
 theorem wallWord_mem_triangleGroup (l : List (Fin 3)) : wallWord l ∈ triangleGroup := by
   induction l with
   | nil => exact triangleGroup.one_mem
   | cons i l ih =>
-    rw [wallWord_cons]
+    rw [wallWord, List.map_cons, List.prod_cons]
     exact mul_mem (wallReflection_mem_triangleGroup i) ih
 
 theorem exists_isChain_wallWord_eq_mul (i : Fin 3) {l : List (Fin 3)}
@@ -433,8 +426,11 @@ theorem exists_isChain_wallWord_eq_mul (i : Fin 3) {l : List (Fin 3)}
     by_cases hij : i = j
     · subst hij
       refine ⟨l, hl.of_cons, ?_⟩
-      rw [wallWord_cons, ← mul_assoc, wallReflection_mul_self, one_mul]
-    · exact ⟨i :: j :: l, List.isChain_cons_cons.2 ⟨hij, hl⟩, wallWord_cons _ _⟩
+      conv_rhs => rw [wallWord, List.map_cons, List.prod_cons]
+      rw [← mul_assoc, wallReflection_mul_self, one_mul]
+      rfl
+    · exact ⟨i :: j :: l, List.isChain_cons_cons.2 ⟨hij, hl⟩,
+        by simp only [wallWord, List.map_cons, List.prod_cons]⟩
 
 theorem exists_isChain_wallWord_eq {w : GL (Fin 2) ℝ} (hw : w ∈ triangleGroup) :
     ∃ l : List (Fin 3), l.IsChain (· ≠ ·) ∧ wallWord l = w := by
@@ -447,7 +443,7 @@ theorem exists_isChain_wallWord_eq {w : GL (Fin 2) ℝ} (hw : w ∈ triangleGrou
   | inv_mul_cancel x hx y _ ih =>
     obtain ⟨i, rfl⟩ := hx
     obtain ⟨l, hl, rfl⟩ := ih
-    rw [wallReflection_inv]
+    rw [inv_eq_of_mul_eq_one_right (wallReflection_mul_self i)]
     exact exists_isChain_wallWord_eq_mul i hl
 
 theorem pos_wallSide_of_mem_idealTriangle {i : Fin 3} {z : ℍ} (hz : z ∈ idealTriangle)
@@ -462,15 +458,20 @@ theorem wallSide_wallWord_smul_neg {z : ℍ} (hz : z ∈ idealTriangle) :
     by_cases h : z ∈ wall i
     · exact Or.inr ⟨rfl, h⟩
     · left
-      rw [wallWord_cons, wallWord_nil, mul_one, wallSide_wallReflection_smul_neg_iff]
+      rw [wallWord, List.map_cons, List.prod_cons, List.map_nil, List.prod_nil, mul_one,
+        wallSide_wallReflection_smul_neg_iff]
       exact pos_wallSide_of_mem_idealTriangle hz h
   | j :: l, i, h => by
     rw [List.isChain_cons_cons] at h
     left
-    rw [wallWord_cons, mul_smul, wallSide_wallReflection_smul_neg_iff]
+    have hwall : wallWord (i :: j :: l) = wallReflection i * wallWord (j :: l) := by
+      rw [wallWord, List.map_cons, List.prod_cons]
+      rfl
+    rw [hwall, mul_smul, wallSide_wallReflection_smul_neg_iff]
     rcases wallSide_wallWord_smul_neg hz l j h.2 with h' | ⟨rfl, hj⟩
     · exact pos_wallSide_of_wallSide_neg h.1 h'
-    · rw [wallWord_cons, wallWord_nil, mul_one, wallReflection_smul_of_mem_wall hj]
+    · rw [wallWord, List.map_cons, List.prod_cons, List.map_nil, List.prod_nil, mul_one,
+        wallReflection_smul_of_mem_wall hj]
       exact pos_wallSide_of_mem_idealTriangle hz
         fun hi ↦ Set.disjoint_left.1 (wall_disjoint h.1) hi hj
 
@@ -483,7 +484,7 @@ theorem smul_mem_idealTriangle {w : GL (Fin 2) ℝ} (hw : w ∈ triangleGroup) {
   | cons i l =>
     rcases wallSide_wallWord_smul_neg hz l i hl with h | ⟨rfl, hi⟩
     · exact absurd ((mem_idealTriangle_iff _).1 hwz i) (not_le.2 h)
-    · rw [wallWord_cons, wallWord_nil, mul_one]
+    · rw [wallWord, List.map_cons, List.prod_cons, List.map_nil, List.prod_nil, mul_one]
       exact ⟨wallReflection_smul_of_mem_wall hi, Or.inr ⟨i, hi, rfl⟩⟩
 
 theorem eq_one_of_smul_mem_idealTriangle {w : GL (Fin 2) ℝ} (hw : w ∈ triangleGroup) {z : ℍ}
@@ -512,8 +513,9 @@ theorem val_det_wallWord (l : List (Fin 3)) : (wallWord l).det.val = (-1) ^ l.le
   induction l with
   | nil => simp [wallWord_nil]
   | cons i l ih =>
-    rw [wallWord_cons, map_mul, Units.val_mul, val_det_wallReflection, ih, List.length_cons,
-      pow_succ]
+    simp only [wallWord] at ih
+    rw [wallWord, List.map_cons, List.prod_cons, map_mul, Units.val_mul,
+      val_det_wallReflection, ih, List.length_cons, pow_succ]
     ring
 
 theorem val_det_eq_one_or_of_mem_triangleGroup {w : GL (Fin 2) ℝ} (hw : w ∈ triangleGroup) :
@@ -562,9 +564,11 @@ theorem wallWord_mem_closure : ∀ l : List (Fin 3), Even l.length →
       simpa [List.length_cons, Nat.even_add_one] using h
     have hab : wallReflection a * wallReflection b =
         (wallReflection a * wallReflection 0) * (wallReflection b * wallReflection 0)⁻¹ := by
-      rw [_root_.mul_inv_rev, wallReflection_inv, wallReflection_inv, mul_assoc,
+      rw [_root_.mul_inv_rev, inv_eq_of_mul_eq_one_right (wallReflection_mul_self 0),
+        inv_eq_of_mul_eq_one_right (wallReflection_mul_self b), mul_assoc,
         ← mul_assoc (wallReflection 0), wallReflection_mul_self, one_mul]
-    rw [wallWord_cons, wallWord_cons, ← mul_assoc, hab]
+    rw [wallWord, List.map_cons, List.prod_cons, List.map_cons, List.prod_cons,
+      ← mul_assoc, hab]
     exact mul_mem (mul_mem (wallReflection_mul_zero_mem_closure a)
       (inv_mem (wallReflection_mul_zero_mem_closure b))) (wallWord_mem_closure l hl)
 

@@ -69,7 +69,7 @@ private lemma cartan_trivFromE_self_apply (x : M) (w : E) :
   classical
   have hbase : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt' x
-  have h := trivToE_trivFromE (I := I) x hbase w
+  have h := (trivializationAt E (TangentSpace (I)) (x)).continuousLinearMapAt_symmL (R := ℝ) hbase w
   rwa [trivToE_self_apply (I := I) x (trivFromE (I := I) x x w)] at h
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in

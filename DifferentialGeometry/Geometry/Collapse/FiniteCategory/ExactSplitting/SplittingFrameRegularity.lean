@@ -42,8 +42,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {F Y : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [MetricSpace Y]
 
-local instance frameRegularityComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 omit [I.Boundaryless] [IsRiemannianManifold I M] [CompleteSpace M] in
 private def frameLocalMetric
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))

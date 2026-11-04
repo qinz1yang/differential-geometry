@@ -173,8 +173,12 @@ abbrev lensComponents : (lensCutCarrier p q hpq).Components where
     · exact isClosed_range_inr
   connected i := by
     fin_cases i
-    · exact isConnected_iff_connectedSpace.mp (isConnected_range continuous_inl)
-    · exact isConnected_iff_connectedSpace.mp (isConnected_range continuous_inr)
+    · have hconn : ConnectedSpace (lensLeftCover p q hpq).pieceSet :=
+        (lensLeftCover p q hpq).pieceDiffeo.toHomeomorph.connectedSpace_iff.mpr inferInstance
+      exact isConnected_iff_connectedSpace.mp (isConnected_range continuous_inl)
+    · have hconn : ConnectedSpace (lensRightCover p q hpq).pieceSet :=
+        (lensRightCover p q hpq).pieceDiffeo.toHomeomorph.connectedSpace_iff.mpr inferInstance
+      exact isConnected_iff_connectedSpace.mp (isConnected_range continuous_inr)
   disjoint i j h := by
     fin_cases i <;> fin_cases j
     · exact (h rfl).elim
@@ -406,11 +410,6 @@ theorem lensSpaceRawGraphPresentation_matching (t : Torus) :
 theorem lensSpaceRawGraphPresentation_matching_eq :
     (lensSpaceRawGraphPresentation p q hpq).pairing.matching (0 : Fin 1) =
       DifferentialGeometry.Topology.ThreeManifold.Seifert.linearTorusDiffeomorph (lensMatrixUnit p q hpq) := rfl
-
-omit [NeZero p] in
-theorem lensMatrixUnit_val :
-    ((lensMatrixUnit p q hpq : GL (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) =
-      !![-q, lensCoeffP p q hpq; (p : ℤ), lensCoeffQ p q hpq] := rfl
 
 theorem lensSpaceRawGraphPresentation_leftParam_coordinates (t : Torus) :
     ((lensLeftCover p q hpq).pieceDiffeo ((lensLeftCover p q hpq).torusPoint t)).1.down.val =

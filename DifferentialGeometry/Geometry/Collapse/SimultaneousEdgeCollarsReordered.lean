@@ -35,10 +35,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-theorem and_of_left_of_imp {P Q R : Prop} (h : P ∧ Q) (f : Q → R) :
-    P ∧ R :=
-  ⟨h.1, f h.2⟩
-
 theorem eventually_simultaneous_local_cover_with_edge_collars_reordered
     (hdim : Module.finrank ℝ E = 3) :
     ∃ a₂ : ℝ, 0 < a₂ ∧ ∀ γ : ℝ, 0 < γ → γ < 1 / 10 → ∃ β₀ : ℝ, 0 < β₀ ∧ β₀ ≤ a₂ ∧
@@ -104,7 +100,7 @@ theorem eventually_simultaneous_local_cover_with_edge_collars_reordered
             letI := (mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
             letI := ((mX i).rescale_completeSpace_iff (ρ p)⁻¹ (inv_pos.mpr (hρpos p))).mpr hMc
             letI := radialScaledBundle (g i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
-            letI := radialScaledContinuous (g i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+            letI  : IsContinuousRiemannianBundle E (fun x : (X i) => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) (g i)).toContinuousRiemannianMetric)
             letI := radialScaledManifold (m := mX i) (g i) hmet (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
             ∃ η : X i → ℝ², ∃ hη : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η (ball p 200),
             ∃ hrank : ∀ x ∈ ball p 200, Surjective (mfderiv I 𝓘(ℝ, ℝ²) η x),
@@ -207,7 +203,7 @@ theorem eventually_simultaneous_local_cover_with_edge_collars_reordered
                 letI := (mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
                 letI := radialScaledBundle (g i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
                 letI : IsContinuousRiemannianBundle E (fun x : (X i) => TangentSpace I x) :=
-                  radialScaledContinuous (g i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+                  Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) (g i)).toContinuousRiemannianMetric)
                 letI : IsRiemannianManifold I (X i) :=
                   radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
                 letI : CompleteSpace (X i) :=
@@ -339,40 +335,40 @@ theorem eventually_simultaneous_local_cover_with_edge_collars_reordered
   have hρlip := hρdata.2.1
   have hsecL := hρdata.2.2.2.1
   refine ⟨ρ, hρpos, ?_⟩
-  refine and_of_left_of_imp hρdata fun htail =>
-    and_of_left_of_imp htail fun htail =>
-    and_of_left_of_imp htail fun htail =>
-    and_of_left_of_imp htail fun htail =>
-    and_of_left_of_imp htail fun htail =>
-    and_of_left_of_imp htail fun htail =>
-    and_of_left_of_imp htail fun htail =>
-    and_of_left_of_imp htail fun htail =>
-    and_of_left_of_imp htail fun htail =>
-    ?_
+  refine And.imp_right (fun htail =>
+    And.imp_right (fun htail =>
+    And.imp_right (fun htail =>
+    And.imp_right (fun htail =>
+    And.imp_right (fun htail =>
+    And.imp_right (fun htail =>
+    And.imp_right (fun htail =>
+    And.imp_right (fun htail =>
+    And.imp_right (fun htail =>
+    ?_) htail) htail) htail) htail) htail) htail) htail) htail) hρdata
   obtain ⟨J, hJdata⟩ := htail
   refine ⟨J, ?_⟩
-  refine and_of_left_of_imp hJdata fun htail =>
-    and_of_left_of_imp htail fun htail =>
-    and_of_left_of_imp htail fun htail =>
-    and_of_left_of_imp htail fun htail =>
-    and_of_left_of_imp htail fun htail =>
-    ?_
+  refine And.imp_right (fun htail =>
+    And.imp_right (fun htail =>
+    And.imp_right (fun htail =>
+    And.imp_right (fun htail =>
+    And.imp_right (fun htail =>
+    ?_) htail) htail) htail) htail) hJdata
   obtain ⟨Js, Je, hJsedata⟩ := htail
   have hJefin := hJsedata.2.2.2.2.2.1
   have hJeE := hJsedata.2.2.2.2.2.2.1
   refine ⟨Js, Je, ?_⟩
-  refine and_of_left_of_imp hJsedata fun htail =>
-    and_of_left_of_imp htail fun htail =>
-    and_of_left_of_imp htail fun htail =>
-    and_of_left_of_imp htail fun htail =>
-    and_of_left_of_imp htail fun htail =>
-    and_of_left_of_imp htail fun htail =>
-    and_of_left_of_imp htail fun htail =>
-    and_of_left_of_imp htail fun htail =>
-    and_of_left_of_imp htail fun htail =>
-    and_of_left_of_imp htail fun htail =>
-    and_of_left_of_imp htail fun htail =>
-    ?_
+  refine And.imp_right (fun htail =>
+    And.imp_right (fun htail =>
+    And.imp_right (fun htail =>
+    And.imp_right (fun htail =>
+    And.imp_right (fun htail =>
+    And.imp_right (fun htail =>
+    And.imp_right (fun htail =>
+    And.imp_right (fun htail =>
+    And.imp_right (fun htail =>
+    And.imp_right (fun htail =>
+    And.imp_right (fun htail =>
+    ?_) htail) htail) htail) htail) htail) htail) htail) htail) htail) htail) hJsedata
   have hsecκ : ∀ p ∈ Je, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
       SectionalBoundedBelowAt (g i) z (-(κ₀ / ρ p) ^ 2) := by
     intro p _ z hz

@@ -578,7 +578,7 @@ private lemma g_inner_chartLeviCivita_Y_Z_expand
             (extChartAt I α x) (trivToE (I := I) α x v) +
           christoffelCorrection (I := I) g α x
             (chartESectionRepr (I := I) α Y x) v) from
-    trivToE_trivFromE (I := I) α hx_base _]
+    (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hx_base _]
   rw [show ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
         (fderiv ℝ
           (chartESectionRepr (I := I) α Y ∘ (extChartAt I α).symm)
@@ -652,7 +652,7 @@ private lemma g_inner_Y_chartLeviCivita_Z_expand
             (extChartAt I α x) (trivToE (I := I) α x v) +
           christoffelCorrection (I := I) g α x
             (chartESectionRepr (I := I) α Z x) v) from
-    trivToE_trivFromE (I := I) α hx_base _]
+    (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hx_base _]
   rw [show ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
         (fderiv ℝ
           (chartESectionRepr (I := I) α Z ∘ (extChartAt I α).symm)

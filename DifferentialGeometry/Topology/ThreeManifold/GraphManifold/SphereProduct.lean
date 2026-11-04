@@ -96,9 +96,7 @@ theorem ofClosedCircleFibration_fibration (i : Fin (ofClosedCircleFibration P F)
 
 end RawGraphPresentation
 
-local instance : Fact (Module.finrank ℝ ℂ = 1 + 1) := ⟨by simp⟩
-local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 1 + 1) := ⟨by simp⟩
-local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
+attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin finrank_real_complex_fact'
 
 abbrev planeComplex : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] ℂ :=
   Complex.orthonormalBasisOneI.repr.symm
@@ -126,18 +124,15 @@ def sphereOneDiffeomorphCircle :
     (planeComplex.symm.contDiff.contMDiff.comp contMDiff_coe_sphere).codRestrict_sphere
       planeComplex_symm_mem_sphere
 
-theorem connectedSpace_sphereTwo :
-    ConnectedSpace (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
-  isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
-      (0 : EuclideanSpace ℝ (Fin 3)) (by norm_num))
-
 def sphereTwoSurface : CompactSurface.{0} where
   kind := .closed
   Carrier := sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
   charts := inferInstanceAs (ChartedSpace (EuclideanSpace ℝ (Fin 2)) _)
   smooth := inferInstanceAs (IsManifold (𝓡 2) ∞ (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1))
-  connected := connectedSpace_sphereTwo
+  connected :=
+    isConnected_iff_connectedSpace.mp
+      (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
+        (0 : EuclideanSpace ℝ (Fin 3)) (r := 1) (by norm_num))
 
 abbrev productChart :
     sphereTwoTimesCircleLift.Carrier ≃ₘ⟮𝓡 3, (𝓡 2).prod (𝓡 1)⟯

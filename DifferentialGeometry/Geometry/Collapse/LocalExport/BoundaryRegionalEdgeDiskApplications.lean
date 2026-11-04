@@ -42,7 +42,7 @@ theorem EdgeFamilyOn.zeroFibre_disk_section {X : Type} [mX : MetricSpace X]
       letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
       letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
       letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-        radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+        Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g).toContinuousRiemannianMetric)
       letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
         radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
       letI : CompleteSpace X :=
@@ -58,7 +58,7 @@ theorem EdgeFamilyOn.zeroFibre_disk_section {X : Type} [mX : MetricSpace X]
       letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
       letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
       letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-        radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+        Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g).toContinuousRiemannianMetric)
       letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
         radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
       letI : CompleteSpace X :=
@@ -72,7 +72,7 @@ theorem EdgeFamilyOn.zeroFibre_disk_section {X : Type} [mX : MetricSpace X]
     letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
     letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
     letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-      radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+      Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g).toContinuousRiemannianMetric)
     letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
       radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
     letI : CompleteSpace X :=
@@ -90,7 +90,7 @@ theorem EdgeFamilyOn.zeroFibre_disk_section {X : Type} [mX : MetricSpace X]
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
   let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
   let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g).toContinuousRiemannianMetric)
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρpos j))).mpr hMc

@@ -102,33 +102,6 @@ def unitSegmentSquarePath : Path (0 : ℝ) 1 where
   source' := by norm_num
   target' := by norm_num
 
-theorem unitSegmentPath_homotopic_unitSegmentSquarePath :
-    unitSegmentPath.Homotopic unitSegmentSquarePath := by
-  have hsq : ∀ t : unitInterval, (t : ℝ) ^ 2 ∈ unitInterval := fun t =>
-    ⟨sq_nonneg _, by nlinarith [t.property.1, t.property.2]⟩
-  have hcont : Continuous fun t : unitInterval => (⟨(t : ℝ) ^ 2, hsq t⟩ : unitInterval) := by
-    fun_prop
-  have hzero : (⟨((0 : unitInterval) : ℝ) ^ 2, hsq 0⟩ : unitInterval) = 0 :=
-    Subtype.ext (by norm_num)
-  have hone : (⟨((1 : unitInterval) : ℝ) ^ 2, hsq 1⟩ : unitInterval) = 1 :=
-    Subtype.ext (by norm_num)
-  have hrep : unitSegmentSquarePath =
-      unitSegmentPath.reparam (fun t => ⟨(t : ℝ) ^ 2, hsq t⟩) hcont hzero hone := by
-    ext t
-    rfl
-  have hrange : Set.range unitSegmentPath = Set.range unitSegmentSquarePath := by
-    rw [hrep, Path.range_reparam]
-  have hinj : Function.Injective unitSegmentSquarePath := by
-    intro s t hst
-    have hsquare : (s : ℝ) ^ 2 = (t : ℝ) ^ 2 := hst
-    have hfac : ((s : ℝ) - (t : ℝ)) * ((s : ℝ) + (t : ℝ)) = 0 := by
-      have h : ((s : ℝ) - (t : ℝ)) * ((s : ℝ) + (t : ℝ)) = (s : ℝ) ^ 2 - (t : ℝ) ^ 2 := by ring
-      rw [h, hsquare, sub_self]
-    rcases mul_eq_zero.mp hfac with h | h
-    · exact Subtype.ext (by linarith)
-    · exact Subtype.ext (by linarith [s.property.1, t.property.1])
-  exact Path.Homotopic.of_injective_of_range_eq hinj hrange
-
 theorem unitSegmentPath_ne_unitSegmentSquarePath :
     unitSegmentPath ≠ unitSegmentSquarePath := by
   intro hEq

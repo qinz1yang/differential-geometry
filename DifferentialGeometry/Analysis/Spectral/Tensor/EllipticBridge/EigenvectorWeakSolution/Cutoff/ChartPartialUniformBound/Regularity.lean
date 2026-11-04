@@ -37,13 +37,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-lemma chartKernelCutoff_contMDiff (α : M) :
-    ContMDiff I 𝓘(ℝ, ℝ) ∞
-      (fun x : M => ((chartKernelCutoff (I := I) (M := M) α
-        : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) :=
-  (chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯).contMDiff
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 lemma euclidPartial_contDiff_of_contDiff
     {u : EuclN → ℝ} (hu : ContDiff ℝ ∞ u) (k : Fin (Module.finrank ℝ E)) :

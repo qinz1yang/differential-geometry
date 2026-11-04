@@ -87,7 +87,7 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
 
 theorem boundaryInteriorAtlas_ricci (g : SmoothRiemannianMetric I M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      Analysis.inftyW_ne_zero (M := M)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
     let Φ := DifferentialGeometry.Manifold.interiorAtlasDiffeomorph I ∞ (M := U)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
@@ -96,7 +96,7 @@ theorem boundaryInteriorAtlas_ricci (g : SmoothRiemannianMetric I M) :
         ricciTensor (g.restrictOpen U) (Φ.symm x)
           (mfderiv 𝓘(ℝ, E) I Φ.symm x v) (mfderiv 𝓘(ℝ, E) I Φ.symm x w) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    Analysis.inftyW_ne_zero (M := M)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
   let Φ := DifferentialGeometry.Manifold.interiorAtlasDiffeomorph I ∞ (M := U)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
@@ -109,7 +109,7 @@ theorem boundaryInteriorAtlas_ricci (g : SmoothRiemannianMetric I M) :
 
 theorem boundaryInteriorAtlas_ricci_lower (g : SmoothRiemannianMetric I M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      Analysis.inftyW_ne_zero (M := M)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     ∀ κ : ℝ, (∀ (x : U) (v : TangentSpace I x),
@@ -118,7 +118,7 @@ theorem boundaryInteriorAtlas_ricci_lower (g : SmoothRiemannianMetric I M) :
         -2 * κ ^ 2 * (boundaryInteriorAtlasMetric g).inner x v v ≤
           ricciTensor (boundaryInteriorAtlasMetric g) x v v := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    Analysis.inftyW_ne_zero (M := M)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
   let Φ := DifferentialGeometry.Manifold.interiorAtlasDiffeomorph I ∞ (M := U)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)

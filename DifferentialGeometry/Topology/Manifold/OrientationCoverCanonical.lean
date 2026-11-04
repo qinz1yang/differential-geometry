@@ -33,20 +33,6 @@ def tangentOrientationCanonical (hdim : Module.finrank ℝ E = n) :
     ((tangentOrientationProjection_isLocalDiffeomorph hdim).mfderivToContinuousLinearEquiv
       (by decide) z).toLinearEquiv.symm z.snd
 
-theorem tangentOrientationCanonical_projects (hdim : Module.finrank ℝ E = n) :
-    letI := tangentOrientationChartedSpace (M := M) hdim
-    ∀ z : tangentOrientationCover (M := M) hdim,
-      Orientation.map (Fin n)
-        ((tangentOrientationProjection_isLocalDiffeomorph hdim).mfderivToContinuousLinearEquiv
-          (by decide) z).toLinearEquiv
-        (tangentOrientationCanonical hdim z) = z.snd := by
-  let := tangentOrientationChartedSpace (M := M) hdim
-  intro z
-  unfold tangentOrientationCanonical
-  exact (Orientation.map (Fin n)
-    ((tangentOrientationProjection_isLocalDiffeomorph hdim).mfderivToContinuousLinearEquiv
-      (by decide) z).toLinearEquiv).apply_symm_apply z.snd
-
 theorem tangentOrientationCanonical_basis_iff (hdim : Module.finrank ℝ E = n) :
     letI := tangentOrientationChartedSpace (M := M) hdim
     ∀ (z : tangentOrientationCover (M := M) hdim)
@@ -56,7 +42,7 @@ theorem tangentOrientationCanonical_basis_iff (hdim : Module.finrank ℝ E = n) 
           (by decide) z).toLinearEquiv).orientation = z.snd := by
   let := tangentOrientationChartedSpace (M := M) hdim
   intro z b
-  rw [Module.Basis.orientation_map, ← tangentOrientationCanonical_projects hdim z]
+  rw [Module.Basis.orientation_map, ← (Orientation.map (Fin n) ((tangentOrientationProjection_isLocalDiffeomorph hdim).mfderivToContinuousLinearEquiv (by decide) z).toLinearEquiv).apply_symm_apply z.snd]
   exact (Orientation.map (Fin n) _).injective.eq_iff.symm
 
 theorem tangentOrientationDeck_reverses_canonical (hdim : Module.finrank ℝ E = n) :
@@ -88,9 +74,9 @@ theorem tangentOrientationDeck_reverses_canonical (hdim : Module.finrank ℝ E =
   change Orientation.map (Fin n) Q (Orientation.map (Fin n) D _) =
     Orientation.map (Fin n) Q (-tangentOrientationCanonical hdim (τ z))
   rw [map_orientation_trans_between, hcomp, Orientation.map_neg]
-  exact (tangentOrientationCanonical_projects hdim z).trans
+  exact ((Orientation.map (Fin n) P).apply_symm_apply z.snd).trans
     ((@neg_neg (Orientation ℝ E (Fin n)) inferInstance z.snd).symm.trans
       (congrArg (fun o : Orientation ℝ E (Fin n) => -o)
-        (tangentOrientationCanonical_projects hdim (τ z))).symm)
+        ((Orientation.map (Fin n) Q).apply_symm_apply (τ z).snd)).symm)
 
 end DifferentialGeometry.Topology.Manifold

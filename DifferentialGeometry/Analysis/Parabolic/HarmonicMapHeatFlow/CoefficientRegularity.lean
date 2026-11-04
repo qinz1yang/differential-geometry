@@ -545,7 +545,7 @@ private theorem harmonicMapFlowUnitLift
     Tensor0SSpace.toTensorRSSpace
         (unitEvalSection (I := I) (M := M) q 1 S x) =
       S.toSection x := by
-  apply tensorRSSpace_ext (I := I) (M := M) 0 1 x
+  apply ContinuousLinearMap.ext
   intro c
   have hc : c = (tensor0SSpaceEvalScalar
       (𝕜 := ℝ) (I := I) (M := M) x) c •

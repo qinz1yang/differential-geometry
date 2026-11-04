@@ -37,11 +37,6 @@ theorem exists_orientation_adjusting_linearEquiv (q : Orientation ℝ Constructi
   rw [h1]
   exact Module.Basis.orientation_adjustToOrientation b q
 
-theorem mem_baseSet_chartAt {M : Type*} [TopologicalSpace M] [ChartedSpace Construction.E3 M]
-    [IsManifold (𝓡 3) ∞ M] (p y : M) (hy : y ∈ (chartAt Construction.E3 p).source) :
-    y ∈ (trivializationAt Construction.E3 (TangentSpace (𝓡 3)) p).baseSet := by
-  rwa [TangentBundle.trivializationAt_baseSet]
-
 theorem tangentChartEquiv_congr {M : Type*} [TopologicalSpace M] [ChartedSpace Construction.E3 M]
     [IsManifold (𝓡 3) ∞ M] (p y : M)
     (h₁ h₂ : y ∈ (trivializationAt Construction.E3 (TangentSpace (𝓡 3)) p).baseSet) :
@@ -80,17 +75,19 @@ theorem isLocallyConstant_chartOrientation {M : Type*} [TopologicalSpace M] [Cha
     IsLocallyConstant fun y : ↥((chartAt Construction.E3 p).source) =>
       Orientation.map (Fin 3)
         (DifferentialGeometry.tangentChartEquiv (𝓡 3) M p y.1
-          (mem_baseSet_chartAt p y.1 y.2))
+          (by simpa only [TangentBundle.trivializationAt_baseSet] using y.2))
         (o.orientation y.1) := by
   rw [IsLocallyConstant.iff_exists_open]
   intro x
   have hxbase : x.1 ∈ (trivializationAt Construction.E3 (TangentSpace (𝓡 3)) p).baseSet :=
-    mem_baseSet_chartAt p x.1 x.2
+    by simpa only [TangentBundle.trivializationAt_baseSet] using x.2
   obtain ⟨U, hUopen, hxU, hUsub, hconst⟩ := o.locally_constant p x.1 hxbase
   refine ⟨Subtype.val ⁻¹' U, hUopen.preimage continuous_subtype_val, hxU, fun y hy => ?_⟩
   have hybase : y.1 ∈ (trivializationAt Construction.E3 (TangentSpace (𝓡 3)) p).baseSet := hUsub hy
-  rw [tangentChartEquiv_congr p y.1 (mem_baseSet_chartAt p y.1 y.2) hybase,
-    tangentChartEquiv_congr p x.1 hxbase (mem_baseSet_chartAt p x.1 x.2)]
+  rw [tangentChartEquiv_congr p y.1
+      (by simpa only [TangentBundle.trivializationAt_baseSet] using y.2) hybase,
+    tangentChartEquiv_congr p x.1 hxbase
+      (by simpa only [TangentBundle.trivializationAt_baseSet] using x.2)]
   exact hconst y.1 hy
 
 private theorem exists_oriented_ball_chart_data (M : ConnectedClosedOrientedManifold.{u} 3) :
@@ -114,7 +111,7 @@ private theorem exists_oriented_ball_chart_data (M : ConnectedClosedOrientedMani
     rw [extChartAt_source]
     exact mem_chart_source Construction.E3 p
   have hp_base : p ∈ (trivializationAt Construction.E3 (TangentSpace (𝓡 3)) p).baseSet :=
-    mem_baseSet_chartAt p p (mem_chart_source Construction.E3 p)
+    by simpa only [TangentBundle.trivializationAt_baseSet] using mem_chart_source Construction.E3 p
   set c : Construction.E3 := e p with hc
   obtain ⟨ρ, hρpos, hρsub⟩ : ∃ ρ > 0, Metric.closedBall c ρ ⊆ e.target := by
     obtain ⟨ρ, hρpos, hρsub⟩ := Metric.mem_nhds_iff.mp (e.open_target.mem_nhds (e.map_source hp))
@@ -273,7 +270,7 @@ private theorem exists_oriented_ball_chart_data (M : ConnectedClosedOrientedMani
     let H₀ : ↥((chartAt Construction.E3 p).source) → Orientation ℝ Construction.E3 (Fin 3) := fun w =>
       Orientation.map (Fin 3)
         (DifferentialGeometry.tangentChartEquiv (𝓡 3) M.Carrier p w.1
-          (mem_baseSet_chartAt p w.1 w.2))
+          (by simpa only [TangentBundle.trivializationAt_baseSet] using w.2))
         (o.orientation w.1)
     have hH₀ : IsLocallyConstant H₀ := isLocallyConstant_chartOrientation o p
     let Φ : ↥(Metric.ball (0 : Construction.E3) 3) → ↥((chartAt Construction.E3 p).source) :=
@@ -304,20 +301,20 @@ private theorem exists_oriented_ball_chart_data (M : ConnectedClosedOrientedMani
       @IsLocallyConstant.apply_eq_of_preconnectedSpace _ _ _ hpre H' hH'LC ⟨x, hx⟩ ⟨0, h0mem⟩
     have hclaim1 : Orientation.map (Fin 3)
         (DifferentialGeometry.tangentChartEquiv (𝓡 3) M.Carrier p (φfun x)
-          (mem_baseSet_chartAt p (φfun x) (hmem ⟨x, hx⟩)))
+          (by simpa only [TangentBundle.trivializationAt_baseSet] using hmem ⟨x, hx⟩))
         (o.orientation (φfun x)) = q := hconst.trans h0val
     set Bz : TangentSpace (𝓡 3) (φfun x) ≃ₗ[ℝ] Construction.E3 :=
       DifferentialGeometry.tangentChartEquiv (𝓡 3) M.Carrier p (φfun x)
-        (mem_baseSet_chartAt p (φfun x) (hmem ⟨x, hx⟩)) with hBz
+        (by simpa only [TangentBundle.trivializationAt_baseSet] using hmem ⟨x, hx⟩) with hBz
     have hBz_eq : Bz = DifferentialGeometry.tangentChartEquiv (𝓡 3) M.Carrier p (φfun x)
-        (mem_baseSet_chartAt p (φfun x) (hmem ⟨x, hx⟩)) := hBz
+        (by simpa only [TangentBundle.trivializationAt_baseSet] using hmem ⟨x, hx⟩) := hBz
     set Bclm : TangentSpace (𝓡 3) (φfun x) →L[ℝ] Construction.E3 :=
       Bundle.Trivialization.continuousLinearMapAt ℝ
         (trivializationAt Construction.E3 (TangentSpace (𝓡 3)) p) (φfun x) with hBclm
     have hBz_clm : (Bz : TangentSpace (𝓡 3) (φfun x) →ₗ[ℝ] Construction.E3) = (Bclm : _ →ₗ[ℝ] Construction.E3) := by
       rw [hBz_eq, hBclm]
       exact tangentChartEquiv_eq_continuousLinearMapAt p (φfun x)
-        (mem_baseSet_chartAt p (φfun x) (hmem ⟨x, hx⟩))
+        (by simpa only [TangentBundle.trivializationAt_baseSet] using hmem ⟨x, hx⟩)
     have hBz_apply : ∀ v : TangentSpace (𝓡 3) (φfun x), Bz v = Bclm v := by
       intro v
       have h := congrArg (fun (F : TangentSpace (𝓡 3) (φfun x) →ₗ[ℝ] Construction.E3) => F v) hBz_clm
@@ -325,7 +322,7 @@ private theorem exists_oriented_ball_chart_data (M : ConnectedClosedOrientedMani
     have hBclm_eq : Bclm = mfderiv (𝓡 3) 𝓘(ℝ, Construction.E3) (⇑e) (φfun x) := by
       rw [hBclm]
       exact TangentBundle.continuousLinearMapAt_trivializationAt
-        (mem_baseSet_chartAt p (φfun x) (hmem ⟨x, hx⟩))
+        (by simpa only [TangentBundle.trivializationAt_baseSet] using hmem ⟨x, hx⟩)
     have hone : ((⇑e) ∘ (⇑e.symm)) =ᶠ[nhds (τ x)] id :=
       Filter.eventuallyEq_of_mem (e.open_target.mem_nhds hτx)
         (fun y hy => e.toPartialEquiv.right_inv hy)

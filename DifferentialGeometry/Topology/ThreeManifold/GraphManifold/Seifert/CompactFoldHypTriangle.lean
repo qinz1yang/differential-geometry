@@ -113,7 +113,7 @@ theorem wallSide_refl (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) :
   fin_cases i
   · refine ⟨1, one_pos, ?_⟩
     change σ.wallSide 0 (σ.refl 0 z) = -1 * σ.wallSide 0 z
-    rw [CompactShape.wallSide_refl_zero_sph]
+    rw [show σ.wallSide 0 (σ.refl 0 z) = -σ.wallSide 0 z from Complex.conj_im z]
     ring
   · refine ⟨1, one_pos, ?_⟩
     change σ.wallSide 1 (σ.refl 1 z) = -1 * σ.wallSide 1 z

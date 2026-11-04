@@ -36,10 +36,6 @@ local instance cotangentFiberBundle :
     FiberBundle (E →L[ℝ] ℝ) (fun x : M => TangentSpace I x →L[ℝ] ℝ) :=
   inferInstance
 
-local instance cotangentVectorBundle :
-    VectorBundle ℝ (E →L[ℝ] ℝ) (fun x : M => TangentSpace I x →L[ℝ] ℝ) :=
-  inferInstance
-
 def MDiffAtCotangent
     (θ : Π x : M, TangentSpace I x →L[ℝ] ℝ) (x : M) : Prop :=
   MDifferentiableAt I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ))

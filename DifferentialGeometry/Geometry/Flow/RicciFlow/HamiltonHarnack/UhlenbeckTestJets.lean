@@ -89,7 +89,7 @@ private theorem tensor0S_pullback_hasDerivWithinAt_laplacian
   · rfl
   · change roughLap0SField g (A t) x (fun q => φ t x (v q)) +
       B x (fun q => φ t x (v q)) = _
-    rw [Tensor0SSpace.add_apply]
+    rw [add_apply]
     rfl
 
 theorem hamilton_test_jet_realization_pullback

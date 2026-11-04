@@ -241,7 +241,7 @@ theorem PLPieceIn.isCombinatorialManifold_zero {X : Type u} [TopologicalSpace X]
     have hsrc : (chartAt (EuclideanSpace ℝ (Fin 0)) (T.map v)).source = {T.map v} := by
       apply Subset.antisymm
       · intro y hy
-        have := subsingleton_euclideanSpace_zero
+        have := (WithLp.equiv 2 (Fin 0 → ℝ)).subsingleton
         exact (chartAt (EuclideanSpace ℝ (Fin 0)) (T.map v)).injOn hy (mem_chart_source _ _)
           (Subsingleton.elim _ _)
       · rintro y rfl

@@ -9,8 +9,6 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 open Set Function Manifold
@@ -22,8 +20,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance shellDim : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨finrank_euclideanSpace_fin⟩
+attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin
 
 def shellAffine (a b : ℝ) (hb : 0 < b) : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ where
   toFun t := a + b * (t - 1)

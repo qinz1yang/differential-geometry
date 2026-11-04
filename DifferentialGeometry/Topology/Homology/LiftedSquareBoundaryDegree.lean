@@ -263,7 +263,8 @@ theorem squareAffineSimplex_eq_iff (n : ℕ) (v v' : Fin (n + 1) → Square) :
   constructor
   · intro h
     have h' : squareAffineMap n v = squareAffineMap n v' := by
-      rw [← squareAffineSimplex_val, ← squareAffineSimplex_val, h]
+      simpa only [squareAffineSimplex, integralSingularSimplexEquiv, Equiv.apply_symm_apply]
+        using congrArg (integralSingularSimplexEquiv n Square) h
     funext j
     rw [← squareAffineMap_vertex n v j, ← squareAffineMap_vertex n v' j, h']
   · intro h

@@ -1519,7 +1519,7 @@ lemma radialTransportSectionDomain_isOpen (g : SmoothRiemannianMetric I M) (p : 
   classical
   unfold radialTransportSectionDomain
   have hcont : ContinuousOn (normalChartAt (I := I) g p) (normalChartAt (I := I) g p).source :=
-    (normalChartAt_contMDiffOn (I := I) g p).continuousOn
+    ((normalChartAt (I := I) g p).contMDiffOn_toFun).continuousOn
   have hopen1 : IsOpen ((normalChartAt (I := I) g p).source ∩
       (normalChartAt (I := I) g p) ⁻¹' (ball (0 : E) (radialRadius (I := I) g p))) :=
     hcont.isOpen_inter_preimage (normalChartAt (I := I) g p).open_source isOpen_ball
@@ -1724,7 +1724,7 @@ theorem radialTransportSection_contMDiffOn (g : SmoothRiemannianMetric I M) (p :
     have hsrc_nhd : (normalChartAt (I := I) g p).source ∈ 𝓝 p :=
       (normalChartAt_open_source (I := I) g p).mem_nhds (normalChartAt_source (I := I) g p)
     have hNC_at : ContMDiffAt I 𝓘(ℝ, E) 1 (normalChartAt (I := I) g p) p :=
-      (normalChartAt_contMDiffOn (I := I) g p p (normalChartAt_source (I := I) g p)).contMDiffAt
+      ((normalChartAt (I := I) g p).contMDiffOn_toFun p (normalChartAt_source (I := I) g p)).contMDiffAt
         hsrc_nhd
     exact hNC_at.continuousAt
   have hBρ_p : {y : M | ‖normalChartAt (I := I) g p y‖ < ρ} ∈ 𝓝 p := by

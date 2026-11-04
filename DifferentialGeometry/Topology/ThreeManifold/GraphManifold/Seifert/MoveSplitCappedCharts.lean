@@ -191,11 +191,6 @@ theorem contMDiff_tubeFibre (e : ℤ) (s : Bool) :
     ContMDiff 𝓘(ℝ, ℝ) (𝓡 1) ∞ (tubeFibre e s) :=
   contMDiff_circleExp.comp ((contDiff_const.mul contDiff_hostTheta).contMDiff)
 
-theorem coe_tubeFibre (e : ℤ) (s : Bool) (h : ℝ) :
-    (tubeFibre e s h : ℂ) =
-      Complex.exp (((e * (if s then 1 else -1) * hostTheta h : ℝ) : ℂ) * Complex.I) :=
-  Circle.coe_exp _
-
 theorem isLocalDiffeomorphAt_tubeFibre {e : ℤ} (he : e = 1 ∨ e = -1) (s : Bool) (h : ℝ) :
     IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) (𝓡 1) ∞ (tubeFibre e s) h := by
   refine isLocalDiffeomorphAt_of_injective_mfderiv (contMDiff_tubeFibre e s).contMDiffOn
@@ -214,7 +209,7 @@ theorem isLocalDiffeomorphAt_tubeFibre {e : ℤ} (he : e = 1 ∨ e = -1) (s : Bo
   have hcomp : ((fun z : Circle => (z : ℂ)) ∘ tubeFibre e s) =
       fun t : ℝ => Complex.exp ((((c * hostTheta t : ℝ)) : ℂ) * Complex.I) := by
     funext t
-    exact coe_tubeFibre e s t
+    exact Circle.coe_exp _
   apply injective_mfderiv_of_comp (g := fun z : Circle => (z : ℂ))
     (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.contMDiff_circle_coe.mdifferentiableAt (by simp))
     ((contMDiff_tubeFibre e s).mdifferentiableAt (by simp))
@@ -286,8 +281,6 @@ theorem tubeFibre_injOn {e : ℤ} (he : e = 1 ∨ e = -1) {s s' : Bool} {h h' : 
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
-
-local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 def sgnR (s : Bool) : ℝ := if s then 1 else -1
 

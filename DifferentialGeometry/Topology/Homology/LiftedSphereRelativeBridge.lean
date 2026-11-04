@@ -44,10 +44,6 @@ theorem linearEquiv_symm_toLinearMap_apply {M N : Type u} [AddCommGroup M] [Modu
     e.symm.toLinearMap (e y) = y :=
   LinearEquiv.symm_apply_apply e y
 
-theorem linearEquiv_toLinearMap_apply {M N : Type u} [AddCommGroup M] [Module ℤ M]
-    [AddCommGroup N] [Module ℤ N] (e : M ≃ₗ[ℤ] N) (y : M) :
-    e.toLinearMap y = e y := rfl
-
 theorem exists_linearMap_eq_one_iff_of_linearEquiv {M N : Type u} [AddCommGroup M] [Module ℤ M]
     [AddCommGroup N] [Module ℤ N] (e : M ≃ₗ[ℤ] N) (x : M) :
     (∃ φ : M →ₗ[ℤ] ℤ, φ x = 1) ↔ ∃ ψ : N →ₗ[ℤ] ℤ, ψ (e x) = 1 := by
@@ -57,7 +53,7 @@ theorem exists_linearMap_eq_one_iff_of_linearEquiv {M N : Type u} [AddCommGroup 
     rw [LinearMap.comp_apply, linearEquiv_symm_toLinearMap_apply, hφ]
   · rintro ⟨ψ, hψ⟩
     refine ⟨ψ.comp e.toLinearMap, ?_⟩
-    rw [LinearMap.comp_apply, linearEquiv_toLinearMap_apply, hψ]
+    rw [LinearMap.comp_apply, congrFun (LinearEquiv.coe_coe e) x, hψ]
 
 theorem isSphereHomologyGenerator_iff_exists_relative_functional (n : ℕ) (hn : 0 < n)
     (b : liftedHomotopySphere.{u} n)

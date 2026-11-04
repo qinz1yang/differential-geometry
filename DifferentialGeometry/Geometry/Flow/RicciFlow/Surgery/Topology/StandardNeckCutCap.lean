@@ -88,11 +88,6 @@ local instance : ChartedSpace ThreeSpace PEmpty where
   mem_chart_source := fun x => PEmpty.elim x
   chart_mem_atlas := fun x => PEmpty.elim x
 
-local instance : IsManifold ThreeModel ∞ PEmpty where
-  compatible := by
-    intro e _ he _
-    exact he.elim
-
 def emptyTangentOrientationSection : TangentOrientationSection PEmpty where
   orientation := fun x => PEmpty.elim x
   locally_constant := fun p => PEmpty.elim p

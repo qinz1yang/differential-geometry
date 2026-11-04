@@ -5,8 +5,6 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.B
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 namespace DifferentialGeometry.PartialDiffeomorph
@@ -15,8 +13,6 @@ open scoped Manifold ContDiff ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
-
-local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]

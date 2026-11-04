@@ -132,15 +132,13 @@ lemma relativeHomologyInfIso_hom (k : ℕ) :
 
 variable {P Q}
 
-lemma id_mapsTo {A B : Set X} (h : A ⊆ B) : Set.MapsTo (𝟙 X) A B := h
-
 lemma id_comp_mapsTo {A B : Set X} (h : A ⊆ B) : Set.MapsTo (𝟙 X ≫ 𝟙 X) A B := h
 
 lemma restr_id_eq_inclOfLE {A B : Set X} (h : A ⊆ B) :
-    restr (𝟙 X) (id_mapsTo h) = inclOfLE h := rfl
+    restr (𝟙 X) ((by simpa using (Set.mapsTo_id _).mono_right h)) = inclOfLE h := rfl
 
 lemma singSubPairIso_hom_pairMap_id {A B : Set X} (h : A ⊆ B) :
-    (singSubPairIso X A).hom ≫ pairMap (𝟙 X) (id_mapsTo h) =
+    (singSubPairIso X A).hom ≫ pairMap (𝟙 X) ((by simpa using (Set.mapsTo_id _).mono_right h)) =
       pairOfLE (singSub_mono X h) ≫ (singSubPairIso X B).hom := by
   refine MorphismProperty.Comma.Hom.ext' (CommaMorphism.ext ?_ ?_)
   · change (singSubIso X A).hom ≫ TopCat.toSSet.map (restr (𝟙 X) h) =
@@ -151,7 +149,7 @@ lemma singSubPairIso_hom_pairMap_id {A B : Set X} (h : A ⊆ B) :
     rw [CategoryTheory.Functor.map_id]
 
 lemma singularSubcomplexRelativeHomologyIso_hom_relativeHomologyMap_id {A B : Set X} (h : A ⊆ B) (k : ℕ) :
-    (singularSubcomplexRelativeHomologyIso X R A k).hom ≫ relativeHomologyMap R (𝟙 X) (id_mapsTo h) k =
+    (singularSubcomplexRelativeHomologyIso X R A k).hom ≫ relativeHomologyMap R (𝟙 X) ((by simpa using (Set.mapsTo_id _).mono_right h)) k =
       quotHomologyMap R (singSub_mono X h) k ≫ (singularSubcomplexRelativeHomologyIso X R B k).hom := by
   rw [singularSubcomplexRelativeHomologyIso_hom, singularSubcomplexRelativeHomologyIso_hom]
   change SSetPair.homologyMap _ R k ≫ SSetPair.homologyMap _ R k =
@@ -162,12 +160,12 @@ lemma singularSubcomplexRelativeHomologyIso_hom_relativeHomologyMap_id {A B : Se
 variable (P Q)
 
 abbrev relMVLift (k : ℕ) : relativeHomology R X (P ∩ Q) k ⟶ relativeHomology R X P k ⊞ relativeHomology R X Q k :=
-  biprod.lift (relativeHomologyMap R (𝟙 X) (id_mapsTo (Set.inter_subset_left : P ∩ Q ⊆ P)) k)
-    (-(relativeHomologyMap R (𝟙 X) (id_mapsTo (Set.inter_subset_right : P ∩ Q ⊆ Q)) k))
+  biprod.lift (relativeHomologyMap R (𝟙 X) ((by simpa using (Set.mapsTo_id _).mono_right (Set.inter_subset_left : P ∩ Q ⊆ P))) k)
+    (-(relativeHomologyMap R (𝟙 X) ((by simpa using (Set.mapsTo_id _).mono_right (Set.inter_subset_right : P ∩ Q ⊆ Q))) k))
 
 abbrev relMVDesc (k : ℕ) : relativeHomology R X P k ⊞ relativeHomology R X Q k ⟶ relativeHomology R X (P ∪ Q) k :=
-  biprod.desc (relativeHomologyMap R (𝟙 X) (id_mapsTo (Set.subset_union_left : P ⊆ P ∪ Q)) k)
-    (relativeHomologyMap R (𝟙 X) (id_mapsTo (Set.subset_union_right : Q ⊆ P ∪ Q)) k)
+  biprod.desc (relativeHomologyMap R (𝟙 X) ((by simpa using (Set.mapsTo_id _).mono_right (Set.subset_union_left : P ⊆ P ∪ Q))) k)
+    (relativeHomologyMap R (𝟙 X) ((by simpa using (Set.mapsTo_id _).mono_right (Set.subset_union_right : Q ⊆ P ∪ Q))) k)
 
 abbrev biprodRelativeHomologyIso (k : ℕ) :
     ((singSub X P).pair.homology R k ⊞ (singSub X Q).pair.homology R k) ≅
@@ -270,8 +268,10 @@ lemma biprod_eq_zero_of_fst_snd {M N : ModuleCat.{u} ℤ} (z : ↑(M ⊞ N))
 
 theorem relMV_injective (hP : IsOpen P) (hQ : IsOpen Q) (k : ℕ)
     (h : IsZero (relativeHomology R X (P ∪ Q) (k + 1))) (a : relativeHomology R X (P ∩ Q) k)
-    (ha : relativeHomologyMap R (𝟙 X) (id_mapsTo (Set.inter_subset_left : P ∩ Q ⊆ P)) k a = 0)
-    (hb : relativeHomologyMap R (𝟙 X) (id_mapsTo (Set.inter_subset_right : P ∩ Q ⊆ Q)) k a = 0) :
+    (ha : relativeHomologyMap (B := P) R (𝟙 X)
+      (by simpa using (Set.mapsTo_id _).mono_right (Set.inter_subset_left : P ∩ Q ⊆ P)) k a = 0)
+    (hb : relativeHomologyMap (B := Q) R (𝟙 X)
+      (by simpa using (Set.mapsTo_id _).mono_right (Set.inter_subset_right : P ∩ Q ⊆ Q)) k a = 0) :
     a = 0 := by
   have hmono := mono_relMVLift R hP hQ k h
   apply (ModuleCat.mono_iff_injective (relMVLift R P Q k)).1 hmono
@@ -279,15 +279,15 @@ theorem relMV_injective (hP : IsOpen P) (hQ : IsOpen Q) (k : ℕ)
   apply biprod_eq_zero_of_fst_snd
   · rw [← ModuleCat.comp_apply, biprod.lift_fst, ha]
   · rw [← ModuleCat.comp_apply, biprod.lift_snd]
-    change -(relativeHomologyMap R (𝟙 X) (id_mapsTo (Set.inter_subset_right : P ∩ Q ⊆ Q)) k a) = 0
+    change -(relativeHomologyMap R (𝟙 X) ((by simpa using (Set.mapsTo_id _).mono_right (Set.inter_subset_right : P ∩ Q ⊆ Q))) k a) = 0
     rw [hb, neg_zero]
 
 theorem isZero_relativeHomology_inter_of_isZero (hP : IsOpen P) (hQ : IsOpen Q) (k : ℕ)
     (h₁ : IsZero (relativeHomology R X (P ∪ Q) (k + 1))) (h₂ : IsZero (relativeHomology R X P k))
     (h₃ : IsZero (relativeHomology R X Q k)) : IsZero (relativeHomology R X (P ∩ Q) k) := by
-  have hP' : relativeHomologyMap R (𝟙 X) (id_mapsTo (Set.inter_subset_left : P ∩ Q ⊆ P)) k = 0 :=
+  have hP' : relativeHomologyMap R (𝟙 X) ((by simpa using (Set.mapsTo_id _).mono_right (Set.inter_subset_left : P ∩ Q ⊆ P))) k = 0 :=
     h₂.eq_zero_of_tgt _
-  have hQ' : relativeHomologyMap R (𝟙 X) (id_mapsTo (Set.inter_subset_right : P ∩ Q ⊆ Q)) k = 0 :=
+  have hQ' : relativeHomologyMap R (𝟙 X) ((by simpa using (Set.mapsTo_id _).mono_right (Set.inter_subset_right : P ∩ Q ⊆ Q))) k = 0 :=
     h₃.eq_zero_of_tgt _
   have : Subsingleton (relativeHomology R X (P ∩ Q) k) := by
     refine ⟨fun a b ↦ ?_⟩

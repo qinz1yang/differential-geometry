@@ -274,16 +274,6 @@ local instance tensor01FiberBundle :
   Bundle.ContinuousLinearMap.fiberBundle (RingHom.id ℝ)
     E (TangentSpace I) ℝ (fun _ : M => ℝ)
 
-local instance tensor01VectorBundle :
-    VectorBundle ℝ (E →L[ℝ] ℝ) (fun x : M => TangentSpace I x →L[ℝ] ℝ) :=
-  Bundle.ContinuousLinearMap.vectorBundle (RingHom.id ℝ)
-    E (TangentSpace I) ℝ (fun _ : M => ℝ)
-
-local instance tensor01ContMDiffVectorBundle :
-    ContMDiffVectorBundle ∞ (E →L[ℝ] ℝ)
-      (fun x : M => TangentSpace I x →L[ℝ] ℝ) I :=
-  ContMDiffVectorBundle.continuousLinearMap
-
 local instance tensor02TotalSpaceTopology :
     TopologicalSpace
       (TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)

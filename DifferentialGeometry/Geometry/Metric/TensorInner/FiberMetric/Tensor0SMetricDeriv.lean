@@ -387,7 +387,7 @@ omit [FiniteDimensional Real E] in
     covariantEndomorphismAction0S (I := I) A L v =
       ∑ b : Fin s, A (Function.update v b (L (v b))) := by
   classical
-  rw [covariantEndomorphismAction0S, Tensor0SSpace.sum_apply]
+  rw [covariantEndomorphismAction0S, sum_apply]
   refine Finset.sum_congr rfl fun b _ => ?_
   change
     ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x A).compContinuousLinearMap
@@ -458,7 +458,7 @@ theorem covariantEndomorphismAction0S_product
       simp only [Function.comp_apply, vB]
       rw [Function.update_of_ne]
       exact fun h => hbj (Fin.natAdd_injective _ _ h)
-  rw [covariantEndomorphismAction0S_apply, Tensor0SSpace.add_apply,
+  rw [covariantEndomorphismAction0S_apply, add_apply,
     Tensor0SSpace.product_apply, Tensor0SSpace.product_apply,
     covariantEndomorphismAction0S_apply,
     covariantEndomorphismAction0S_apply]

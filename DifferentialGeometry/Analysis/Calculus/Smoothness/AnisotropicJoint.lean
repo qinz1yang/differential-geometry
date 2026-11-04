@@ -20,9 +20,6 @@ section PdIter
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-lemma inftyW_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 :=
-  WithTop.coe_ne_zero.mpr ENat.top_ne_zero
-
 noncomputable def dirDeriv (v : X) (u : X → ℝ) : X → ℝ := fun y => fderiv ℝ u y v
 
 noncomputable def iteratedDirDeriv : List X → (X → ℝ) → X → ℝ
@@ -63,7 +60,7 @@ lemma pdIter_contDiffOn {V : Set X} (hV : IsOpen V) {u : X → ℝ}
 
 lemma differentiableAt_of_contDiffOn_isOpen {V : Set X} (hV : IsOpen V) {u : X → ℝ}
     (hu : ContDiffOn ℝ ∞ u V) {y : X} (hy : y ∈ V) : DifferentiableAt ℝ u y := by
-  have hdo : DifferentiableOn ℝ u V := hu.differentiableOn inftyW_ne_zero
+  have hdo : DifferentiableOn ℝ u V := hu.differentiableOn (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
   exact (hdo y hy).differentiableAt (hV.mem_nhds hy)
 
 lemma pdDir_add_eqOn {V : Set X} (hV : IsOpen V) {u₁ u₂ : X → ℝ}

@@ -31,7 +31,10 @@ theorem roundTwoSphereShrinkerMetric_not_flat :
         (M := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
         roundTwoSphereShrinkerMetric x v w z u = 0 := by
   intro hflat
-  have := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.connectedSpace_sphereTwo
+  have :=
+    isConnected_iff_connectedSpace.mp
+      (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
+        (0 : EuclideanSpace ℝ (Fin 3)) (r := 1) (by norm_num))
   have : Nonempty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     ConnectedSpace.toNonempty
   let x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 := Classical.arbitrary _
@@ -49,7 +52,10 @@ theorem roundTwoSphereShrinkerMetric_not_flat :
 theorem exists_scalar_pos_roundTwoSphere_of_flat_or_positive :
     ∃ h : SmoothRiemannianMetric (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1),
       ∀ x, 0 < metricScalarAt (I := 𝓡 2) h x :=
-  have := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.connectedSpace_sphereTwo
+  have :=
+    isConnected_iff_connectedSpace.mp
+      (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
+        (0 : EuclideanSpace ℝ (Fin 3)) (r := 1) (by norm_num))
   (flat_or_exists_scalar_pos_of_sectional_nonneg_euclidean_two roundTwoSphereShrinkerMetric
     roundTwoSphereShrinkerMetric_sectionalBoundedBelow_zero).resolve_left
     roundTwoSphereShrinkerMetric_not_flat

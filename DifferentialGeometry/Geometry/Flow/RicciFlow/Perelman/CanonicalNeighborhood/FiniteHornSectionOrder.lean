@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 open Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
@@ -19,10 +18,6 @@ universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
 
 local instance instFactFiniteHornSectionOrder : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
-local instance : ConnectedSpace (Sphere 2) := isConnected_iff_connectedSpace.mp
-  (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank
-    (by simp [ThreeSpace] : 1 < Module.finrank ℝ ThreeSpace)) (0 : ThreeSpace)
-    (by norm_num : (0 : ℝ) ≤ 1))
 
 private theorem height_map (T : GlobalNeckTube W) (p : Sphere 2)
     {q : ℝ} (hq : q ∈ Ioo (0 : ℝ) 1) : T.height (T.map (p, q)) = q := by
@@ -31,6 +26,10 @@ private theorem height_map (T : GlobalNeckTube W) (p : Sphere 2)
 
 private theorem isConnected_upper_side (T : GlobalNeckTube W)
     {q : ℝ} (hq : q ∈ Ioo (0 : ℝ) 1) : IsConnected {x : W | q ≤ T.height x} := by
+  let : ConnectedSpace (Sphere 2) := Subtype.connectedSpace
+    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank
+      (by simp [ThreeSpace] : 1 < Module.finrank ℝ ThreeSpace)) (0 : ThreeSpace)
+      (by norm_num : (0 : ℝ) ≤ 1))
   have himage : T.map '' (univ ×ˢ Ico q 1) = {x : W | q ≤ T.height x} := by
     ext x
     constructor
@@ -53,7 +52,10 @@ private theorem not_isCompact_upper_half (T : GlobalNeckTube W) :
     ¬ IsCompact {x : W | (1 / 2 : ℝ) ≤ T.height x} := by
   classical
   intro hcompact
-  let p : Sphere 2 := Classical.choice inferInstance
+  let p : Sphere 2 := Classical.choice
+    (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank
+      (by simp [ThreeSpace] : 1 < Module.finrank ℝ ThreeSpace)) (0 : ThreeSpace)
+      (by norm_num : (0 : ℝ) ≤ 1)).nonempty.to_subtype
   have hne : ({x : W | (1 / 2 : ℝ) ≤ T.height x} : Set W).Nonempty := by
     refine ⟨T.map (p, 1 / 2), ?_⟩
     change (1 / 2 : ℝ) ≤ T.height (T.map (p, 1 / 2))

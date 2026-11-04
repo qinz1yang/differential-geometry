@@ -42,7 +42,7 @@ theorem collar_circle
       letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
       letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
       letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-        radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
+        Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
       letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
         radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
       letI : CompleteSpace X :=
@@ -86,7 +86,7 @@ theorem eventually_collar_point_mem_two_stratum_and_near_circle_centre {Λ₀ : 
          letI := (mY i).rescale (ρY j)⁻¹ (inv_pos.mpr (hρY j))
          letI := radialScaledBundle (gY i) (ρY j)⁻¹ (inv_pos.mpr (hρY j))
          letI : IsContinuousRiemannianBundle E3 (fun x : Y i => TangentSpace 𝓘(ℝ, E3) x) :=
-           radialScaledContinuous (gY i) (ρY j)⁻¹ (inv_pos.mpr (hρY j))
+           Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρY j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρY j)) 2) (gY i)).toContinuousRiemannianMetric)
          letI : IsRiemannianManifold 𝓘(ℝ, E3) (Y i) :=
            radialScaledManifold (m := mY i) (gY i) (hmY i) (ρY j)⁻¹ (inv_pos.mpr (hρY j))
          letI : CompleteSpace (Y i) :=

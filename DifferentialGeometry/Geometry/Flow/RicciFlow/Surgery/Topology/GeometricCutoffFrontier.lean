@@ -287,10 +287,4 @@ theorem nonempty_geometricCutoffFrontier_iff_nonempty_record :
       Nonempty (GeometricCutoffRecord H i parameters) :=
   ⟨fun ⟨F⟩ => ⟨GeometricCutoffRecord.ofFrontier F⟩, fun ⟨R⟩ => ⟨R.toFrontier⟩⟩
 
-theorem pairwise_disjoint_range_of_isEmpty_index [IsEmpty (H.event i).transition.trace.tubes.Index]
-    {Z Y : Type*} (f : (H.event i).transition.trace.tubes.Index → Z → Y) :
-    _root_.Pairwise fun a b => Disjoint (Set.range (f a)) (Set.range (f b)) := by
-  intro a
-  exact isEmptyElim a
-
 end DifferentialGeometry.RicciFlow.Surgery.Topology

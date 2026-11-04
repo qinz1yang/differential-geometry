@@ -498,9 +498,14 @@ theorem sourceFibre_boundary :
 end NativeSource
 
 section ActualDistance
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
 attribute [local instance] capExampleSigma capExampleMetricSpace capExampleEDist
   capExampleDist capExampleUniform capExampleEMetric capExamplePseudo capExampleBundle
-  capExampleRiemannian capExampleContinuous capExampleComplete capExampleProper capExampleDimension
+  capExampleRiemannian capExampleComplete capExampleProper capExampleDimension
+local instance :
+    IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : E3 → Type _) :=
+  Bundle.instIsContinuousRiemannianBundle capExampleMetric.toContinuousRiemannianMetric
 
 theorem sourceSlab_subset_ball :
     (sourceSlab : Set E3) ⊆ ball (capExampleAxis 0) (20 * capExampleDelta) := by

@@ -217,7 +217,7 @@ omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
 private lemma flatTermFib_self_eq_zero (g₀ : SmoothRiemannianMetric I M) (kind : Bool) (x : M) :
     flatTermFib (I := I) g₀ g₀ kind x = (0 : TensorRSSpace 1 2 I x) := by
-  apply tensorRSSpace_ext 1 2 x
+  apply ContinuousLinearMap.ext
   intro om
   rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
         (0 : TensorRSSpace 1 2 I x)) om = (0 : Tensor0SSpace 2 I x) from rfl]
@@ -278,7 +278,7 @@ private lemma omRecoverEndoCc_eq_idEndo_add_raise
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply tensorRSSpace_ext 1 1 x
+  apply ContinuousLinearMap.ext
   intro om
   rw [SmoothCcTensor.toSection_add]
   change g0FlatCLM (I := I) g₁ x (inverseMetricSharpFib (I := I) g₀ x om) =

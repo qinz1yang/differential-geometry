@@ -169,7 +169,7 @@ theorem lPhaseField_contDiffOn_of_jointContMDiffOn (S : SolutionOn (I := I) (M :
           chartCoord (E := E) k p.2.2 •
             DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x0 k x := by
         have hcoordA : trivToE (I := I) x0 x A = p.2.2 := by
-          exact trivToE_trivFromE (I := I) x0 hxbase p.2.2
+          exact (trivializationAt E (TangentSpace (I)) (x0)).continuousLinearMapAt_symmL (R := ℝ) hxbase p.2.2
         have hrec := chartBasisVecFiber_recompose (I := I) x0 hxbase A
         rw [hcoordA] at hrec
         simpa only [chartCoord_def] using hrec

@@ -22,29 +22,28 @@ theorem not_simplyConnectedSpace_univ_bool : ¬ SimplyConnectedSpace ↥(univ : 
   fun h => not_simplyConnectedSpace_bool
     ((Homeomorph.Set.univ Bool).toHomotopyEquiv.simplyConnectedSpace_iff.mp h)
 
-theorem simplyConnectedSpace_singleton_bool (b : Bool) :
-    SimplyConnectedSpace ↥({b} : Set Bool) := by
-  have : Subsingleton ↥({b} : Set Bool) :=
-    ⟨fun x y => Subtype.ext (x.2.trans y.2.symm)⟩
-  have : Nonempty ↥({b} : Set Bool) := ⟨⟨b, rfl⟩⟩
-  exact SimplyConnectedSpace.ofContractible ↥({b} : Set Bool)
-
 theorem exists_open_cover_simplyConnected_left_not_simplyConnected_right :
     ∃ (X : Type) (_ : TopologicalSpace X) (U V : Set X) (x₀ : X),
       IsOpen U ∧ IsOpen V ∧ U ∪ V = univ ∧ x₀ ∈ U ∩ V ∧
-      SimplyConnectedSpace ↥U ∧ ¬ SimplyConnectedSpace ↥V ∧ ¬ SimplyConnectedSpace X :=
-  ⟨Bool, inferInstance, {true}, univ, true,
+      SimplyConnectedSpace ↥U ∧ ¬ SimplyConnectedSpace ↥V ∧ ¬ SimplyConnectedSpace X := by
+  have : Subsingleton ↥({true} : Set Bool) :=
+    ⟨fun x y => Subtype.ext (x.2.trans y.2.symm)⟩
+  have : Nonempty ↥({true} : Set Bool) := ⟨⟨true, rfl⟩⟩
+  exact ⟨Bool, inferInstance, {true}, univ, true,
     isOpen_discrete _, isOpen_univ, by simp, ⟨rfl, mem_univ _⟩,
-    simplyConnectedSpace_singleton_bool true, not_simplyConnectedSpace_univ_bool,
-    not_simplyConnectedSpace_bool⟩
+    SimplyConnectedSpace.ofContractible ↥({true} : Set Bool),
+    not_simplyConnectedSpace_univ_bool, not_simplyConnectedSpace_bool⟩
 
 theorem exists_open_cover_simplyConnected_right_not_simplyConnected_left :
     ∃ (X : Type) (_ : TopologicalSpace X) (U V : Set X) (x₀ : X),
       IsOpen U ∧ IsOpen V ∧ U ∪ V = univ ∧ x₀ ∈ U ∩ V ∧
-      ¬ SimplyConnectedSpace ↥U ∧ SimplyConnectedSpace ↥V ∧ ¬ SimplyConnectedSpace X :=
-  ⟨Bool, inferInstance, univ, {true}, true,
+      ¬ SimplyConnectedSpace ↥U ∧ SimplyConnectedSpace ↥V ∧ ¬ SimplyConnectedSpace X := by
+  have : Subsingleton ↥({true} : Set Bool) :=
+    ⟨fun x y => Subtype.ext (x.2.trans y.2.symm)⟩
+  have : Nonempty ↥({true} : Set Bool) := ⟨⟨true, rfl⟩⟩
+  exact ⟨Bool, inferInstance, univ, {true}, true,
     isOpen_univ, isOpen_discrete _, by simp, ⟨mem_univ _, rfl⟩,
-    not_simplyConnectedSpace_univ_bool, simplyConnectedSpace_singleton_bool true,
-    not_simplyConnectedSpace_bool⟩
+    not_simplyConnectedSpace_univ_bool,
+    SimplyConnectedSpace.ofContractible ↥({true} : Set Bool), not_simplyConnectedSpace_bool⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology

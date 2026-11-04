@@ -8,8 +8,6 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Compactnes
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -27,9 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] [CompactSpace M]
-
-local instance compactEntropyConvergenceOne : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 local instance compactEntropyConvergenceTopSucc :
     IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by

@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-attribute [local instance] fact_finrank_euclideanSpace_four finrank_real_complex_fact'
+attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin finrank_real_complex_fact'
 
 theorem cliffordSeamMap_circle_mul (u v a b : Circle) (s : ℝ) :
     cliffordSeamMap.{0} ((u * a, v * b), s) = circlePairAct u v (cliffordSeamMap ((a, b), s)) := by

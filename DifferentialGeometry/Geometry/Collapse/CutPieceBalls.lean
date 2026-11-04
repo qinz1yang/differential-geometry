@@ -209,6 +209,7 @@ instance (D : TorusDecomposition M) (i : Fin D.components.count) :
 
 def cutPiecePartialDiffeomorph (D : TorusDecomposition M) (i : Fin D.components.count) :
     PartialDiffeomorph (D.component i).model (𝓡 3) (D.component i).Carrier M.Carrier ∞ :=
+  letI : Nonempty (D.component i).Carrier := (D.components.connected i).toNonempty
   partialDiffeomorphOfInjOn (cutPieceMap D i) (D.component i).interior
     (contMDiff_cutPieceMap D i).contMDiffOn (isLocalDiffeomorph_cutPieceInteriorMap D i)
     (injOn_cutPieceMap_interior D i)

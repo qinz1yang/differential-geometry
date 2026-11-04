@@ -99,7 +99,11 @@ noncomputable def rayTo (o : HUpper n) (ξ : BoundaryH n) (t : ℝ) : HUpper n w
         · rw [hu0.symm, mul_zero]
           exact mul_pos hcosh hA
         · exact mul_lt_mul hsinc hB.le hupos hcosh.le
-    rw [tc_add, tc_smul, tc_smul]
+    have hcosh_tc : tc (Real.cosh t • o.val) = Real.cosh t * tc o.val := by
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply (Real.cosh t) o.val (Sum.inr 0)
+    have hsinh_tc : tc (Real.sinh t • dirTo o ξ) = Real.sinh t * tc (dirTo o ξ) := by
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply (Real.sinh t) (dirTo o ξ) (Sum.inr 0)
+    rw [tc_add, hcosh_tc, hsinh_tc]
     linarith [hstep1, hstep2, hA, hcosh]
 
 theorem rayTo_zero (o : HUpper n) (ξ : BoundaryH n) : rayTo o ξ 0 = o := by
@@ -147,7 +151,11 @@ theorem radial_rayTo (o : HUpper n) (ξ : BoundaryH n) (t : ℝ) :
   have htc : tc (rayTo o ξ t).val
       = Real.cosh t * tc o.val + Real.sinh t * tc (dirTo o ξ) := by
     change tc (Real.cosh t • o.val + Real.sinh t • dirTo o ξ) = _
-    rw [tc_add, tc_smul, tc_smul]
+    have hcosh_tc : tc (Real.cosh t • o.val) = Real.cosh t * tc o.val := by
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply (Real.cosh t) o.val (Sum.inr 0)
+    have hsinh_tc : tc (Real.sinh t • dirTo o ξ) = Real.sinh t * tc (dirTo o ξ) := by
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply (Real.sinh t) (dirTo o ξ) (Sum.inr 0)
+    rw [tc_add, hcosh_tc, hsinh_tc]
   have hc : (0:ℝ) < Real.cosh t := Real.cosh_pos t
   have h1 : Real.cosh t * tc o.val + Real.sinh t * tc (dirTo o ξ)
       = Real.cosh t * (tc o.val + (Real.sinh t / Real.cosh t) * tc (dirTo o ξ)) := by
@@ -214,7 +222,10 @@ theorem tendsto_rayTo (o : HUpper n) (ξ : BoundaryH n) :
         neg_add_cancel, add_zero]
     exact this
   have hid2 : tc o.val + tc (dirTo o ξ) = (- lorB o.val ξ.val)⁻¹ := by
-    rw [← tc_add, hid1, tc_smul, ξ.tc_eq, mul_one]
+    have hsmul : tc ((- lorB o.val ξ.val)⁻¹ • ξ.val) =
+        (- lorB o.val ξ.val)⁻¹ * tc ξ.val := by
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply (- lorB o.val ξ.val)⁻¹ ξ.val (Sum.inr 0)
+    rw [← tc_add, hid1, hsmul, ξ.tc_eq, mul_one]
   have hlimid : (tc o.val + tc (dirTo o ξ))⁻¹ • (o.val + dirTo o ξ) = ξ.val := by
     rw [hid2, hid1, smul_smul, inv_mul_cancel₀ (inv_ne_zero (neg_ne_zero.mpr hL)),
       one_smul]

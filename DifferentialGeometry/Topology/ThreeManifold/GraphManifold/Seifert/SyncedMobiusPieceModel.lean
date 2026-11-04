@@ -71,13 +71,11 @@ set_option autoImplicit false
 noncomputable section
 open Set
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open scoped Manifold ContDiff Topology ComplexConjugate
+open scoped Manifold ContDiff Topology ComplexConjugate EuclideanSpace
 
 universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
 namespace MobiusModelChart
 

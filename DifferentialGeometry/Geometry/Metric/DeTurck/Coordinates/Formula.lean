@@ -46,7 +46,7 @@ lemma chartBasisVecFiber_eq_chartParallelExtend_on_baseSet
   have hround : trivToE (I := I) α b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) =
       (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j := by
     rw [hcoe b]
-    exact trivToE_trivFromE (I := I) α hb ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
+    exact (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
   rw [hround]
   exact hcoe b'
 
@@ -143,7 +143,7 @@ lemma LeviCivita_chartBasisVecFiber_eq
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j := by
     change trivToE (I := I) α b
         (trivFromE (I := I) α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j
-    exact trivToE_trivFromE (I := I) α hb_base ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
+    exact (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb_base ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
   rw [htriv]
 
 omit [BoundarylessManifold I M] in
@@ -192,7 +192,7 @@ lemma coord_christoffelCorrection_chartBasis_pair
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x) = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k := by
     change trivToE (I := I) α x
         (trivFromE (I := I) α x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)) = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k
-    exact trivToE_trivFromE (I := I) α hx_base ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
+    exact (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hx_base ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)
   rw [htriv]
   rw [map_sum]
   rw [Finset.sum_eq_single k]

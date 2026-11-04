@@ -39,13 +39,6 @@ def dirichletSmoothInitialData
     Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletMildData.I_half n) (M := M) g) :=
   smoothToLpDirichlet g u₀
 
-omit [T2Space M] in
-theorem smoothScalarDirichlet_hasCompactSupport
-    (g : SmoothRiemannianMetric (DirichletMildData.I_half n) M)
-    (u₀ : SmoothScalarDirichlet g) :
-    HasCompactSupport u₀.toFun :=
-  HasCompactSupport.of_compactSpace _
-
 omit [T2Space M] [CompactSpace M] in
 theorem smoothScalarDirichlet_contMDiff
     (g : SmoothRiemannianMetric (DirichletMildData.I_half n) M)

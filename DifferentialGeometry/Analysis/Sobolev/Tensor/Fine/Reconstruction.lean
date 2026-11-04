@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Sobolev.Tensor.Fine.Projection
+public import Mathlib.Topology.Algebra.Support
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -41,7 +42,6 @@ import all Mathlib.Topology.Neighborhoods
 open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
@@ -66,15 +66,6 @@ local notation "EuclN" =>
   EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem canonChi_compact
-    (rFine : M → ℝ) (hr : ∀ α, 0 < rFine α)
-    (z : CanonicalFineFlatIndex (I := I) (M := M) rFine hr) :
-    HasCompactSupport
-      (((canonicalFlatChi (I := I) (M := M) rFine hr z :
-        C^∞⟮I, M; ℝ⟯) : M → ℝ)) :=
-  (isClosed_tsupport _).isCompact
-
-omit [NeZero (Module.finrank ℝ E)] in
 theorem canonChi_source
     (rFine : M → ℝ) (hr : ∀ α, 0 < rFine α)
     (z : CanonicalFineFlatIndex (I := I) (M := M) rFine hr) :
@@ -89,15 +80,6 @@ theorem canonChi_source
   change x ∈ (chartAt H z.1.1).source
   rw [← extChartAt_source (I := I)]
   exact ((canonicalFineChartCover (I := I) (M := M) rFine hr z.1.1).chi_support z.2 hx).1
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem canonPsi_compact
-    (rFine : M → ℝ) (hr : ∀ α, 0 < rFine α)
-    (z : CanonicalFineFlatIndex (I := I) (M := M) rFine hr) :
-    HasCompactSupport
-      (((canonicalFlatPsi (I := I) (M := M) rFine hr z :
-        C^∞⟮I, M; ℝ⟯) : M → ℝ)) :=
-  (isClosed_tsupport _).isCompact
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem canonPsi_source
@@ -150,7 +132,9 @@ theorem canonicalCut_smooth
     (((canonicalFlatChi (I := I) (M := M) rFine hr z :
       C^∞⟮I, M; ℝ⟯) : M → ℝ))
     (canonicalFlatChi (I := I) (M := M) rFine hr z).contMDiff
-    (canonChi_compact (I := I) (M := M) rFine hr z)
+    (HasCompactSupport.of_compactSpace
+      (((canonicalFlatChi (I := I) (M := M) rFine hr z :
+        C^∞⟮I, M; ℝ⟯) : M → ℝ)))
     (canonChi_source (I := I) (M := M) rFine hr z)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -162,7 +146,9 @@ theorem canonicalCut_compact
     (canonicalFlatBase (I := I) (M := M) rFine hr z)
     (((canonicalFlatChi (I := I) (M := M) rFine hr z :
       C^∞⟮I, M; ℝ⟯) : M → ℝ))
-    (canonChi_compact (I := I) (M := M) rFine hr z)
+    (HasCompactSupport.of_compactSpace
+      (((canonicalFlatChi (I := I) (M := M) rFine hr z :
+        C^∞⟮I, M; ℝ⟯) : M → ℝ)))
     (canonChi_source (I := I) (M := M) rFine hr z)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -179,7 +165,9 @@ theorem canonicalCut_support
     (canonicalFlatBase (I := I) (M := M) rFine hr z)
     (((canonicalFlatChi (I := I) (M := M) rFine hr z :
       C^∞⟮I, M; ℝ⟯) : M → ℝ))
-    (canonChi_compact (I := I) (M := M) rFine hr z)
+    (HasCompactSupport.of_compactSpace
+      (((canonicalFlatChi (I := I) (M := M) rFine hr z :
+        C^∞⟮I, M; ℝ⟯) : M → ℝ)))
     (canonChi_source (I := I) (M := M) rFine hr z)
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -357,14 +345,6 @@ def fineTransSupport
         C^∞⟮I, M; ℝ⟯) : M → ℝ))
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem fineTransSupport_compact
-    (rFine : M → ℝ) (hr : ∀ α, 0 < rFine α)
-    (z : CanonicalFineFlatIndex (I := I) (M := M) rFine hr) (α : M) :
-    IsCompact (fineTransSupport (I := I) (M := M) rFine hr z α) :=
-  (chartKernelCutoff_hasCompactSupport (I := I) (M := M) α).inter_right
-    (isClosed_tsupport _)
-
-omit [NeZero (Module.finrank ℝ E)] in
 private theorem fineTransSupport_source
     (rFine : M → ℝ) (hr : ∀ α, 0 < rFine α)
     (z : CanonicalFineFlatIndex (I := I) (M := M) rFine hr) (α : M) :
@@ -420,18 +400,6 @@ theorem fineTrans_support
   · by_contra hright
     exact hx (fineTrans_zero_right (I := I) (M := M)
       rFine hr r s z α P Q (image_eq_zero_of_notMem_tsupport hright))
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem fineTrans_compact
-    (rFine : M → ℝ) (hr : ∀ α, 0 < rFine α)
-    (r s : ℕ) (z : CanonicalFineFlatIndex (I := I) (M := M) rFine hr)
-    (α : M) (P Q : TensorCompIdx (E := E) r s) :
-    HasCompactSupport
-      (fineTransCoeff (I := I) (M := M) rFine hr r s z α P Q) :=
-  HasCompactSupport.of_support_subset_isCompact
-    (fineTransSupport_compact (I := I) (M := M) rFine hr z α)
-    (fun _ hx => fineTrans_support (I := I) (M := M)
-      rFine hr r s z α P Q (subset_tsupport _ hx))
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem fineTrans_smooth
@@ -497,7 +465,8 @@ theorem fineCoeff_smooth
     (canonicalFlatBase (I := I) (M := M) rFine hr z)
     (fineTransCoeff (I := I) (M := M) rFine hr r s z α P Q)
   · exact fineTrans_smooth (I := I) (M := M) rFine hr r s z α P Q
-  · exact fineTrans_compact (I := I) (M := M) rFine hr r s z α P Q
+  · exact HasCompactSupport.of_compactSpace
+      (fineTransCoeff (I := I) (M := M) rFine hr r s z α P Q)
   · exact (fineTrans_support (I := I) (M := M)
       rFine hr r s z α P Q).trans
         (fineTransSupport_source (I := I) (M := M) rFine hr z α)
@@ -512,7 +481,8 @@ theorem fineCoeff_compact
   apply hasCompactSupport_etaEuclid (I := I) (M := M)
     (canonicalFlatBase (I := I) (M := M) rFine hr z)
     (fineTransCoeff (I := I) (M := M) rFine hr r s z α P Q)
-  · exact fineTrans_compact (I := I) (M := M) rFine hr r s z α P Q
+  · exact HasCompactSupport.of_compactSpace
+      (fineTransCoeff (I := I) (M := M) rFine hr r s z α P Q)
   · exact (fineTrans_support (I := I) (M := M)
       rFine hr r s z α P Q).trans
         (fineTransSupport_source (I := I) (M := M) rFine hr z α)
@@ -629,7 +599,9 @@ theorem fineTerm_joint
       (K_α := tsupport
         (((canonicalFlatChi (I := I) (M := M) rFine hr z :
           C^∞⟮I, M; ℝ⟯) : M → ℝ)))
-      (canonChi_compact (I := I) (M := M) rFine hr z)
+      (HasCompactSupport.of_compactSpace
+      (((canonicalFlatChi (I := I) (M := M) rFine hr z :
+        C^∞⟮I, M; ℝ⟯) : M → ℝ)))
       (canonChi_source (I := I) (M := M) rFine hr z)
   have hnorm {a b c : ℝ≥0∞}
       (hab : a ≤ ENNReal.ofReal K_cross * b)

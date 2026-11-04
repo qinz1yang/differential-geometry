@@ -83,7 +83,7 @@ theorem metricScalarAt_hasDerivWithinAt_of_ricci_ode
   let _ : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let _ := Bundle.ExteriorPower.fiberBundle F V 2
-  let _ := Bundle.ExteriorPower.vector_bundle F V 2
+  let _ := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let hV : RiemannianMetric V := RiemannianMetric.ofInnerProductSpace V
   let hmetric_t := hmetric t ht
@@ -113,7 +113,7 @@ where
       letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
       letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
       letI := Bundle.ExteriorPower.fiberBundle F V 2
-      letI := Bundle.ExteriorPower.vector_bundle F V 2
+      letI := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
       letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
       let hι₁ := hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
       let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
@@ -130,7 +130,7 @@ where
     letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
     letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
     letI := Bundle.ExteriorPower.fiberBundle F V 2
-    letI := Bundle.ExteriorPower.vector_bundle F V 2
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     intro hι₁ cov R
     exact traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_of_ricci_ode

@@ -198,7 +198,7 @@ omit [FiniteDimensional ℝ E] in
 private lemma boundaryInclusion_mdifferentiableAt (x : BoundaryManifold I M) :
     MDifferentiableAt hI.boundaryI I (boundaryInclusion I M) x :=
   (boundaryInclusion_contMDiff (I := I) (M := M)).mdifferentiableAt
-    Analysis.inftyW_ne_zero
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
 
 omit [FiniteDimensional ℝ E] in
 theorem boundaryInclusionMfderiv_model_eq_fderiv (x : BoundaryManifold I M) :

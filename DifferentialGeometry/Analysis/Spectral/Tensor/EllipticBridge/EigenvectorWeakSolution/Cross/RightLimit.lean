@@ -228,12 +228,6 @@ noncomputable def covDerivAlongSection
   letI : FiberBundle (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) :=
     tensorRSBundleFiber r s
-  letI : VectorBundle ℝ (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) :=
-    tensorRSBundle_vector r s
-  letI : ContMDiffVectorBundle (∞ : WithTop ℕ∞) (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) I :=
-    tensorRSBundle_smooth ∞ r s
   (ContMDiffSection.mk
       (fun x : M => tensorCovDerivAt (I := I) (M := M) g r s S x
         (tangentSpaceModelContinuousLinearEquiv (I := I) x (V x)))
@@ -298,7 +292,8 @@ lemma covDerivAlongSection_hasCompactSupport
       exact hx (by rw [hzero, TensorRSSpace.toModel_zero])
     · intro hx hmodel
       apply hx
-      apply TensorRSSpace.toModel_injective
+      apply (show Function.Injective (fun T : TensorRSSpace _ _ I _ => TensorRSSpace.toModel T) from
+    (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective)
       simpa [TensorRSSpace.toModel_zero] using hmodel
   have hS_compact : IsCompact (closure {x : M | S.toSection x ≠ 0}) := by
     rw [← hS_supp]
@@ -315,7 +310,8 @@ lemma covDerivAlongSection_hasCompactSupport
       exact hx (by rw [hzero, TensorRSSpace.toModel_zero])
     · intro hx hmodel
       apply hx
-      apply TensorRSSpace.toModel_injective
+      apply (show Function.Injective (fun T : TensorRSSpace _ _ I _ => TensorRSSpace.toModel T) from
+    (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective)
       simpa [TensorRSSpace.toModel_zero] using hmodel
   rw [HasCompactSupport, tsupport, hsupp]
   exact hS_compact.of_isClosed_subset isClosed_closure
@@ -369,7 +365,8 @@ lemma covDerivAlong_tsupport_subset
       exact hx (by rw [hzero, TensorRSSpace.toModel_zero])
     · intro hx hmodel
       apply hx
-      apply TensorRSSpace.toModel_injective
+      apply (show Function.Injective (fun T : TensorRSSpace _ _ I _ => TensorRSSpace.toModel T) from
+    (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective)
       simpa [TensorRSSpace.toModel_zero] using hmodel
   have hcov_supp : Function.support
       (covDerivAlong (I := I) (M := M) g r s S V).toFun =
@@ -390,7 +387,8 @@ lemma covDerivAlong_tsupport_subset
       exact hx (by rw [hzero, TensorRSSpace.toModel_zero])
     · intro hx hmodel
       apply hx
-      apply TensorRSSpace.toModel_injective
+      apply (show Function.Injective (fun T : TensorRSSpace _ _ I _ => TensorRSSpace.toModel T) from
+    (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective)
       simpa [TensorRSSpace.toModel_zero] using hmodel
   rw [tsupport, tsupport]
   change closure (Function.support (covDerivAlong (I := I) (M := M) g r s S V).toFun) ⊆
@@ -455,7 +453,8 @@ lemma covDerivAlongGrad_tsupport_subset
       exact hx (by rw [hzero, TensorRSSpace.toModel_zero])
     · intro hx hmodel
       apply hx
-      apply TensorRSSpace.toModel_injective
+      apply (show Function.Injective (fun T : TensorRSSpace _ _ I _ => TensorRSSpace.toModel T) from
+    (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective)
       simpa [TensorRSSpace.toModel_zero] using hmodel
   rw [tsupport, hcov_supp]
   exact covariantDerivativeAlong_gradient_tsupport_subset

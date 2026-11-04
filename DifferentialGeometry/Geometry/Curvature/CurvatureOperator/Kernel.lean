@@ -75,7 +75,7 @@ private theorem twoFormTensorProduct_add_left {x : M}
   intro v
   rw [Tensor0SSpace.product_apply]
   change (a + b) (v ∘ Fin.castAdd 2) * c (v ∘ Fin.natAdd 2) = _
-  rw [Tensor0SSpace.add_apply, Tensor0SSpace.product_apply,
+  rw [ContinuousAlternatingMap.add_apply, add_apply, Tensor0SSpace.product_apply,
     Tensor0SSpace.product_apply]
   change (a (v ∘ Fin.castAdd 2) + b (v ∘ Fin.castAdd 2)) *
       c (v ∘ Fin.natAdd 2) =
@@ -156,7 +156,7 @@ private theorem twoFormTensorProduct_add_right {x : M}
   intro v
   rw [Tensor0SSpace.product_apply]
   change a (v ∘ Fin.castAdd 2) * (b + c) (v ∘ Fin.natAdd 2) = _
-  rw [Tensor0SSpace.add_apply, Tensor0SSpace.product_apply,
+  rw [ContinuousAlternatingMap.add_apply, add_apply, Tensor0SSpace.product_apply,
     Tensor0SSpace.product_apply]
   change a (v ∘ Fin.castAdd 2) *
       (b (v ∘ Fin.natAdd 2) + c (v ∘ Fin.natAdd 2)) =

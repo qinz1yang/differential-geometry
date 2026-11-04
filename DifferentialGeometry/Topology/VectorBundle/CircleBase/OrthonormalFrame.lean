@@ -71,7 +71,7 @@ theorem exists_orthonormal_frame_of_periodic_along {D : Set ℝ} (hD : IsOpen D)
   let s : Fin 2 → (b : AddCircle (1 : ℝ)) → V b := fun i b =>
     cast (congrArg V (hrep b)) (w i (rep b))
   have hs : ∀ i b, (⟨b, s i b⟩ : TotalSpace F V) = ⟨((rep b : ℝ) : AddCircle (1 : ℝ)), w i (rep b)⟩ :=
-    fun i b => totalSpace_mk_cast (hrep b) (w i (rep b))
+    fun i b => Bundle.TotalSpace.mk_cast (hrep b) (w i (rep b))
   have hDmem : ∀ b, rep b ∈ D := fun b => hIcc (Ico_subset_Icc_self (hrepmem b))
   refine ⟨s, fun i => ?_, fun b => ?_⟩
   · intro b

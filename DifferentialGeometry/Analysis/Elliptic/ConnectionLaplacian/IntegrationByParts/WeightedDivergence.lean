@@ -106,7 +106,7 @@ private theorem covDivergence_unit_of_eventuallyEq
     covDivergenceBilinear (I := I) g s Vc x
       (smoothOrthoFrame (I := I) g x i x) (smoothOrthoFrame (I := I) g x i x))
       (unitZeroSec (I := I) x)) slots = _
-  rw [sum_apply, Tensor0SSpace.sum_apply]
+  rw [sum_apply, sum_apply]
   apply Finset.sum_congr rfl
   intro i _
   have hsmooth := (smoothOrthoFrame_smooth (I := I) g x i).contMDiffAt.mdifferentiableAt (x := x)

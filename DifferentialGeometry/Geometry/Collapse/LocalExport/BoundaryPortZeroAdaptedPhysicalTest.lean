@@ -86,7 +86,7 @@ theorem intrinsicGeodesic_rescale_radial (g : SmoothRiemannianMetric 𝓘(ℝ, E
         letI := mX.rescale R⁻¹ (inv_pos.mpr hR)
         letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
         letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-          radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+          Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
         letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
           radialScaledManifold (m := mX) g hmetric R⁻¹ (inv_pos.mpr hR)
         letI : CompleteSpace X := (mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
@@ -103,7 +103,7 @@ theorem intrinsicGeodesic_rescale_radial (g : SmoothRiemannianMetric 𝓘(ℝ, E
       ((mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr
         (‹_› : @CompleteSpace X mX.toUniformSpace))
     letI := radialScaledBundle gr lam hlam
-    letI := radialScaledContinuous gr lam hlam
+    letI  : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (lam ^ 2) (pow_pos hlam 2) gr).toContinuousRiemannianMetric)
     letI := radialScaledManifold (m := mr) gr hmr lam hlam
     let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) gr
     ∀ hEnorm : IsMetricNorm h, intrinsicGeodesic h hEnorm x (lam⁻¹ • v) (dist x y) = y := by
@@ -113,7 +113,7 @@ theorem intrinsicGeodesic_rescale_radial (g : SmoothRiemannianMetric 𝓘(ℝ, E
     (radialScaledManifold (m := mX) g hmetric R⁻¹ (inv_pos.mpr hR))
     ((mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr
       (‹_› : @CompleteSpace X mX.toUniformSpace))
-    (radialScaledContinuous (m := mX.rescale R⁻¹ (inv_pos.mpr hR)) g R⁻¹ (inv_pos.mpr hR))
+    (Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric))
     (scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g)
     (isMetricNorm_of_riemannianBundle _) lam hlam x y v h0
   intro mr gr hmr _ h hEnorm
@@ -150,7 +150,7 @@ theorem zero_adapted_physical
         letI := mX.rescale R⁻¹ (inv_pos.mpr hR)
         letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
         letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-          radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+          Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
         letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
           radialScaledManifold (m := mX) g hmetric R⁻¹ (inv_pos.mpr hR)
         letI : CompleteSpace X := (mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc

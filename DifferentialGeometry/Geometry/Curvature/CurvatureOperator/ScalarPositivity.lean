@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Exterior
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff BigOperators RealInnerProductSpace
@@ -17,7 +16,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensio
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-noncomputable local instance scalarTwoFormFiniteDimensional (x : M) :
+noncomputable local instance twoFormTraceFiniteDimensional (x : M) :
     FiniteDimensional Real (TangentSpace I x [⋀^Fin 2]→L[Real] Real) :=
   (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
     (Module.finBasis Real (TangentSpace I x))).finiteDimensional_of_finite

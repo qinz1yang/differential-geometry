@@ -38,7 +38,7 @@ private lemma integrable_convergence_integrand
   rcases NirenbergCrossBoundsNonSmooth.exists_bound_of_continuous_compactSupport hφ_cont hφ_compact with ⟨M, hM_nn, hM_bnd⟩
   have hφ_meas_sub : AEStronglyMeasurable (fun t : E => φ (x - t)) volume :=
     hφ_cont.aestronglyMeasurable.comp_measurePreserving
-      (measurePreserving_const_sub x)
+      ((volume : Measure E).measurePreserving_sub_left x)
   have hum : AEStronglyMeasurable u volume := hu.aestronglyMeasurable
   have h_meas : AEStronglyMeasurable (fun t => u t * φ (x - t)) volume :=
     hum.mul hφ_meas_sub
@@ -187,7 +187,7 @@ private lemma lintegral_constSub
     (x : E) (f : E → ℝ≥0∞) :
     ∫⁻ t, f (x - t) ∂(volume : Measure E) =
       ∫⁻ t, f t ∂(volume : Measure E) := by
-  have hMP := measurePreserving_const_sub (d := d) x
+  have hMP := (volume : Measure E).measurePreserving_sub_left x
   exact hMP.lintegral_comp_emb (Homeomorph.subLeft x).measurableEmbedding f
 
 omit [NeZero d] in

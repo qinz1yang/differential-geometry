@@ -46,8 +46,8 @@ private theorem mfderiv_apply_symm_apply
     mfderiv I I (Phi : M → N) x
         (mfderiv I I (Phi.symm : N → M) (Phi x) Y) = Y := by
   rw [← mfderiv_symm_apply (I := I) Phi x Y]
-  rw [← Phi.mfderivToContinuousLinearEquiv_coe Analysis.inftyW_ne_zero]
-  exact (Phi.mfderivToContinuousLinearEquiv Analysis.inftyW_ne_zero x).apply_symm_apply Y
+  rw [← Phi.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)]
+  exact (Phi.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).apply_symm_apply Y
 
 omit [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] [I.Boundaryless]
@@ -58,8 +58,8 @@ private theorem mfderiv_symm_apply_apply
     mfderiv I I (Phi.symm : N → M) (Phi x)
         (mfderiv I I (Phi : M → N) x X) = X := by
   rw [← mfderiv_symm_apply (I := I) Phi x]
-  rw [← Phi.mfderivToContinuousLinearEquiv_coe Analysis.inftyW_ne_zero]
-  exact (Phi.mfderivToContinuousLinearEquiv Analysis.inftyW_ne_zero x).symm_apply_apply X
+  rw [← Phi.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)]
+  exact (Phi.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).symm_apply_apply X
 
 omit [InnerProductSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] [I.Boundaryless]
@@ -102,8 +102,8 @@ theorem lRegularizedAccel_pull
             (SP.scalar t) x) =
         gradientFun (I := I) g (S.scalar t) (Phi x) := by
     rw [hscalar, hgrad]
-    rw [← Phi.mfderivToContinuousLinearEquiv_coe Analysis.inftyW_ne_zero]
-    exact (Phi.mfderivToContinuousLinearEquiv Analysis.inftyW_ne_zero x).apply_symm_apply _
+    rw [← Phi.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)]
+    exact (Phi.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).apply_symm_apply _
   have hric :
       SP.ricciAt t x (vec2 (Yback Y) A) =
         S.ricciAt t (Phi x)
@@ -161,7 +161,7 @@ theorem isLRegularizedCurve_pull
     exact map_nsmul (mfderiv I I (Phi : M → N) x) 2 Z
   · intro s hs
     obtain ⟨ht, hmd, hvel, hacc⟩ := halpha.2.2 s hs
-    refine ⟨ht, (Phi.contMDiff.mdifferentiableAt Analysis.inftyW_ne_zero).comp s hmd, ?_, ?_⟩
+    refine ⟨ht, (Phi.contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)).comp s hmd, ?_, ?_⟩
     · have hmap := chartRep_map_diff (I := I) Phi alpha
         (fun r => lVelocity (I := I) alpha r) s hmd hvel
       have heq :

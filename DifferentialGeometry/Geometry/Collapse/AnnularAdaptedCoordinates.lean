@@ -98,12 +98,12 @@ def radialScaledBundle (g : SmoothRiemannianMetric I M) (lam : ℝ) (hlam : 0 < 
   ⟨(scaleMetric (lam ^ 2) (pow_pos hlam 2) g).toRiemannianMetric⟩
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem radialScaledContinuous (g : SmoothRiemannianMetric I M) (lam : ℝ) (hlam : 0 < lam) :
+theorem radialScaledBundle_isContinuous (g : SmoothRiemannianMetric I M) (lam : ℝ)
+    (hlam : 0 < lam) :
     let := radialScaledBundle g lam hlam
-    IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := by
-  let := radialScaledBundle g lam hlam
-  let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) g
-  exact ⟨⟨h.inner, h.contMDiff.continuous, by intro x v w; rfl⟩⟩
+    IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
+  Bundle.instIsContinuousRiemannianBundle
+    ((scaleMetric (lam ^ 2) (pow_pos hlam 2) g).toContinuousRiemannianMetric)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem radialScaledManifold (g : SmoothRiemannianMetric I M)
@@ -115,7 +115,7 @@ theorem radialScaledManifold (g : SmoothRiemannianMetric I M)
   let := m.rescale lam hlam
   let := radialScaledBundle g lam hlam
   refine ⟨fun a b => ?_⟩
-  let := radialScaledContinuous g lam hlam
+  let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (lam ^ 2) (pow_pos hlam 2) g).toContinuousRiemannianMetric)
   let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) g
   have hn : IsMetricNorm h := isMetricNorm_of_riemannianBundle h
   rw [← riemannianEDistOf_eq_riemannianEDist h hn, edistOf_scale, hmetric,
@@ -159,7 +159,7 @@ theorem exists_prescribed_annular_adapted_parameters {β ζ : ℝ}
       let := m.rescale lam hlam
       letI := (m.rescale_completeSpace_iff lam hlam).mpr inferInstance
       letI := radialScaledBundle g lam hlam
-      letI := radialScaledContinuous g lam hlam
+      letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (lam ^ 2) (pow_pos hlam 2) g).toContinuousRiemannianMetric)
       letI := radialScaledManifold (m := m) g hmetric lam hlam
       let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) g
       let ψ := fun x => lam * (η x - η q)
@@ -210,7 +210,7 @@ theorem exists_prescribed_annular_adapted_parameters {β ζ : ℝ}
     let := m.rescale lam hlam
     let : CompleteSpace M := (m.rescale_completeSpace_iff lam hlam).mpr inferInstance
     let := radialScaledBundle g lam hlam
-    let := radialScaledContinuous g lam hlam
+    let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (lam ^ 2) (pow_pos hlam 2) g).toContinuousRiemannianMetric)
     let := radialScaledManifold (m := m) g hmetric lam hlam
     let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) g
     let ψ := fun x => lam * (η x - η q)

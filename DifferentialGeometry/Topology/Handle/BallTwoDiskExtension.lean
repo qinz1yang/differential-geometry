@@ -69,8 +69,7 @@ open scoped ContDiff Manifold InnerProductSpace Topology
 
 namespace DifferentialGeometry.Topology.Handle
 
-local instance fact_finrank_three_eq_two_add_one :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
+attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin
 
 theorem image_unitSphere_of_image_closedBall (Q : EuclideanSpace ℝ (Fin 3) ≃ₜ EuclideanSpace ℝ (Fin 3))
     (hQ : Q '' closedBall 0 1 = closedBall 0 1) : Q '' sphere 0 1 = sphere 0 1 := by

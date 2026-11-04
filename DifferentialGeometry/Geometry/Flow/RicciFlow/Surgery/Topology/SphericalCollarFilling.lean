@@ -298,7 +298,10 @@ theorem collarFillingModel_apply (z : Sphere 2 × Icc (0 : ℝ) 1) :
     collarFillingModel z = (z.1, collarHeight z.2) := by
   rw [collarFillingModel, Diffeomorph.coe_prodCongr, Prod.map]
   refine Prod.ext rfl (Subtype.ext ?_)
-  rw [collarHeight, DifferentialGeometry.Topology.Ehresmann.affineIntervalDiffeomorph_apply]
+  rw [collarHeight,
+    show ((DifferentialGeometry.Topology.Ehresmann.affineIntervalDiffeomorph (-2) 2 z.2 :
+        Set.Icc (-2 : ℝ) 2) : ℝ) = (2 - (-2)) * z.2.1 + (-2) from
+      iccHomeoI_symm_apply_coe (-2) 2 _ z.2]
   ring
 
 theorem isSmoothEmbedding_collarFillingModel :
@@ -527,11 +530,6 @@ theorem nonempty_markedBall_of_collarFillingEmbedding
   ⟨DifferentialGeometry.Topology.MarkedBall.ofBallEmbedding
     (fun x => T.tube a (e x))
     (IsSmoothEmbedding.comp_of_smoothBoundary (T.smooth a) he)⟩
-
-theorem isSmoothEmbedding_id_collarModel :
-    IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ((𝓡 2).prod (𝓡∂ 1)) ∞
-      (id : TubeDomain → TubeDomain) :=
-  IsSmoothEmbedding.id
 
 theorem range_collarFilling_ne_univ : range collarFilling ≠ univ := by
   intro h

@@ -30,7 +30,6 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 open Bundle Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
@@ -79,9 +78,6 @@ private theorem scalar_nonnegative_of_secLower {g : SmoothRiemannianMetric Three
       exact absurd (Finset.mem_univ i) hi
   rw [htrace]
   exact Finset.sum_nonneg fun i _ => ricci_nonnegative_of_secLower hsec hx (β i)
-
-local instance coneTerminalC1 : IsManifold ThreeSpaceModel 1 M :=
-  IsManifold.of_le (I := ThreeSpaceModel) (M := M) (n := ∞) (by decide)
 
 theorem solution_cone_terminal_exclusion
     {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (hS : IsSolutionOn S)

@@ -318,7 +318,7 @@ lemma chartPushedRaw_memLp_chartPulledWeighted
     ne_of_gt h_c_E_pos
   have h_c_E_ne_top : (DifferentialGeometry.Analysis.Sobolev.Chart.euclideanHaarFactor E : ℝ≥0∞) ≠
     ⊤ :=
-    DifferentialGeometry.Analysis.Sobolev.Chart.euclideanHaarFactor_ennreal_ne_top
+    ENNReal.coe_ne_top
   have h_bound :=
     lintegral_density_chartPushedRaw_pow_le (I := I) (M := M) g α (p := 2) hF_meas
       (by norm_num : (0 : ℝ) < 2)

@@ -46,7 +46,7 @@ private theorem heatParametrixCoefficientInCoordinates_eventuallyEq_of_inverse_e
   let V : Set M := (normalChartAt g p).source ∩
     (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)
   have hV : IsOpen V :=
-    (normalChartAt_contMDiffOn g p).continuousOn.isOpen_inter_preimage
+    ((normalChartAt g p).contMDiffOn_toFun).continuousOn.isOpen_inter_preimage
       (normalChartAt g p).open_source Metric.isOpen_ball
   have hpV : p ∈ V := by
     refine ⟨normalChartAt_source g p, ?_⟩
@@ -182,7 +182,7 @@ theorem laplacian_heatParametrixCoefficientInTrivialization_eventuallyEq
   let V : Set M := (normalChartAt g p).source ∩
     (normalChartAt g p) ⁻¹' Metric.ball (0 : E) (expMapC2Radius g p)
   have hV : IsOpen V :=
-    (normalChartAt_contMDiffOn g p).continuousOn.isOpen_inter_preimage
+    ((normalChartAt g p).contMDiffOn_toFun).continuousOn.isOpen_inter_preimage
       (normalChartAt g p).open_source Metric.isOpen_ball
   have hpV : p ∈ V := by
     refine ⟨normalChartAt_source g p, ?_⟩

@@ -94,7 +94,7 @@ theorem slim_level_standard (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 
   let mR : MetricSpace X := mX.rescale (ρ i.1)⁻¹ (inv_pos.mpr hri)
   let bR := radialScaledBundle g (ρ i.1)⁻¹ (inv_pos.mpr hri)
   let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ i.1)⁻¹ (inv_pos.mpr hri)
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ i.1)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hri) 2) g).toContinuousRiemannianMetric)
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric (ρ i.1)⁻¹ (inv_pos.mpr hri)
   let kR : CompleteSpace X :=

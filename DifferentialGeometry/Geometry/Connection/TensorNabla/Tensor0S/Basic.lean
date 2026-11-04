@@ -67,10 +67,15 @@ theorem tensor0SCovariantDerivative_zero_fun_leibniz_section
   change (tensor0Iso I M x).symm (mvfderiv (I := I) (scalarFn I M (g • T)) x v) =
     (g x • tensor0SCovariantDerivativeZeroFun I M T x +
       (mvfderiv (I := I) g x).smulRight (T x)) v
-  rw [scalarFn_smul]
+  rw [show scalarFn I M (g • T) = g • scalarFn I M T by
+    funext y
+    exact ContinuousLinearEquiv.map_smul (tensor0Iso I M y) (g y) (T y)]
   rw [mvfderiv_smul hg hT]
   simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply]
-  rw [map_add, map_smul, map_smul, tensor0Iso_symm_scalarFn]
+  rw [map_add, map_smul, map_smul]
+  rw [show (tensor0Iso I M x).symm (scalarFn I M T x) = T x by
+    change (tensor0Iso I M x).symm (tensor0Iso I M x (T x)) = T x
+    exact (tensor0Iso I M x).symm_apply_apply (T x)]
   rfl
 noncomputable def tensor0SCovariantDerivativeSuccFun {s : ℕ}
     (cov_TM : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -222,8 +227,9 @@ noncomputable def tensor0SCovariantDerivativeSucc {s : ℕ}
       have h_homLeib := (HomConnection.homBundleCovariantDerivative I M E (TangentSpace I)
         (Tensor0SModel s ℝ E) (fun x : M => Tensor0SSpace s I x)
         cov_TM cov_s).isCovariantDerivativeOnUniv.leibniz hC hg
-      have h_curried_smul : curriedSection I M (g • T) = g • curriedSection I M T :=
-        curriedSection_smul (I := I) (M := M) g T
+      have h_curried_smul : curriedSection I M (g • T) = g • curriedSection I M T := by
+        funext y
+        exact ContinuousLinearEquiv.map_smul (tensor0SCurry (I := I) (M := M) s y) (g y) (T y)
       refine ContinuousLinearMap.ext (fun v => ?_)
       simp only [tensor0SCovariantDerivative_succ_fun_apply]
       rw [h_curried_smul]

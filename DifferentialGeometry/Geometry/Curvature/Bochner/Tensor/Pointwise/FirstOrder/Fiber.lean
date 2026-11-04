@@ -43,7 +43,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 private lemma tensor0SAsRS_add_local {t : ℕ} (x : M) (C D : Tensor0SSpace t I x) :
     tensor0SToTensorRS (I := I) (M := M) x (C + D) =
       tensor0SToTensorRS (I := I) (M := M) x C + tensor0SToTensorRS (I := I) (M := M) x D := by
-  apply tensorRSSpace_ext (𝕜 := ℝ) 0 t x
+  apply ContinuousLinearMap.ext
   intro τ
   rw [tensor0SAsRS_apply (I := I) (M := M) x (C + D) τ]
   rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from
@@ -61,7 +61,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [Boundary
 private lemma tensor0SAsRS_smul_local {t : ℕ} (x : M) (c : ℝ) (C : Tensor0SSpace t I x) :
     tensor0SToTensorRS (I := I) (M := M) x (c • C) =
       c • tensor0SToTensorRS (I := I) (M := M) x C := by
-  apply tensorRSSpace_ext (𝕜 := ℝ) 0 t x
+  apply ContinuousLinearMap.ext
   intro τ
   rw [tensor0SAsRS_apply (I := I) (M := M) x (c • C) τ]
   rw [show (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from
@@ -134,7 +134,7 @@ lemma slot0SliceFib_eq_covGradBundleEquiv_symm (x : M) (s : ℕ) (v : TangentSpa
       (show TangentSpace I x →L[ℝ] TensorRSSpace 0 s I x from
         (covGradBundleEquiv (I := I) (M := M) 0 s x).symm T) v := by
   classical
-  apply tensorRSSpace_ext (𝕜 := ℝ) 0 s x
+  apply ContinuousLinearMap.ext
   intro D
   apply (tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x).injective
   refine ContinuousMultilinearMap.ext (fun m => ?_)
@@ -537,7 +537,7 @@ private noncomputable def curvatureGradContractionBilin
   letI : AddCommGroup (TensorRSSpace 0 s I x) := tensorRSSpaceAddCommGroup 0 s x
   letI : Module ℝ (TensorRSSpace 0 s I x) := tensorRSSpaceModule 0 s x
   letI : ContinuousAdd (TensorRSSpace 0 s I x) := tensorRSSpace_continuousAdd 0 s x
-  letI : ContinuousSMul ℝ (TensorRSSpace 0 s I x) := tensorRSSpace_continuousSMul 0 s x
+  letI : ContinuousSMul ℝ (TensorRSSpace 0 s I x) := ContinuousLinearMap.continuousSMul
   haveI iFD : FiniteDimensional ℝ (TensorRSSpace 0 s I x) :=
     inferInstanceAs (FiniteDimensional ℝ (Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x))
   haveI iT2 : T2Space (TensorRSSpace 0 s I x) :=
@@ -699,7 +699,7 @@ lemma gradTermDirCLM_frame_independent
           (unitZeroSec (I := I) (M := M) x) =
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from U)
           (unitZeroSec (I := I) (M := M) x)) : T = U := by
-    apply tensorRSSpace_ext (𝕜 := ℝ) 0 s x
+    apply ContinuousLinearMap.ext
     intro D
     conv_lhs => rw [tensor0S_zero_span (I := I) (M := M) x D, ContinuousLinearMap.map_smul]
     conv_rhs => rw [tensor0S_zero_span (I := I) (M := M) x D, ContinuousLinearMap.map_smul]

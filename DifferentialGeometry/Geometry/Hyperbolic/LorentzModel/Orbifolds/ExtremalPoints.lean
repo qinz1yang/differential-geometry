@@ -39,10 +39,15 @@ theorem isClosed_futureCone : IsClosed (futureCone (n := n)) :=
 
 theorem smul_mem_futureCone {v : LorVec n} (hv : v ∈ futureCone)
     {c : ℝ} (hc : 0 ≤ c) : c • v ∈ futureCone := by
-  refine ⟨by rw [tc_smul]; exact mul_nonneg hc hv.1, ?_⟩
-  rw [lorB_smul_left, lorB_smul_right]
-  exact mul_nonpos_of_nonneg_of_nonpos hc
-    (mul_nonpos_of_nonneg_of_nonpos hc hv.2)
+  refine ⟨?_, ?_⟩
+  · have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+      intro r v
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+    rw [hsmul]
+    exact mul_nonneg hc hv.1
+  · rw [lorB_smul_left, lorB_smul_right]
+    exact mul_nonpos_of_nonneg_of_nonpos hc
+      (mul_nonpos_of_nonneg_of_nonpos hc hv.2)
 
 theorem add_mem_futureCone {u v : LorVec n}
     (hu : u ∈ futureCone) (hv : v ∈ futureCone) : u + v ∈ futureCone := by

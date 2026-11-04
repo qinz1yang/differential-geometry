@@ -73,7 +73,7 @@ theorem slimCentre_comparison_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ)
           letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-            radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+            radialScaledBundle_isContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
             radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI : CompleteSpace X :=
@@ -102,7 +102,7 @@ theorem slimCentre_comparison_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ)
         letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
         letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
         letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-          radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+          radialScaledBundle_isContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
         letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
           radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
         letI : CompleteSpace X :=
@@ -169,7 +169,7 @@ theorem slimCentre_comparison_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ)
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
   let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
   let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+    radialScaledBundle_isContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
   let kR : CompleteSpace X :=
@@ -301,7 +301,7 @@ theorem eventually_simultaneous_slim_cover_with_sphere_or_torus_comparison
             letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI := radialScaledBundle (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI : IsContinuousRiemannianBundle E3 (fun x : X i => TangentSpace 𝓘(ℝ, E3) x) :=
-              radialScaledContinuous (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+              radialScaledBundle_isContinuous (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI : IsRiemannianManifold 𝓘(ℝ, E3) (X i) :=
               radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI : CompleteSpace (X i) :=
@@ -367,7 +367,7 @@ theorem eventually_simultaneous_slim_cover_with_sphere_or_torus_comparison
             letI := (mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
             letI := radialScaledBundle (g i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
             letI : IsContinuousRiemannianBundle E3 (fun x : X i => TangentSpace 𝓘(ℝ, E3) x) :=
-              radialScaledContinuous (g i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+              radialScaledBundle_isContinuous (g i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
             letI : IsRiemannianManifold 𝓘(ℝ, E3) (X i) :=
               radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
             letI : CompleteSpace (X i) :=

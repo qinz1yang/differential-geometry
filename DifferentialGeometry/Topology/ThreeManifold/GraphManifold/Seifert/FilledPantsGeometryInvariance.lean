@@ -143,9 +143,6 @@ theorem tubeOne_rhoOne {p : ModelCoordinates} (hV : zOf p ∈ D.V 1)
 
 variable {n}
 
-theorem exp_mul_I_eq_circle (t : ℝ) : exp ((t : ℂ) * I) = (Circle.exp t : ℂ) :=
-  (Circle.coe_exp t).symm
-
 theorem coneDisc_rot_one {z : ℂ} (hz : 0 < z.im) :
     coneDisc σ.vertexOne (σ.refl 1 (σ.refl 2 z)) =
       exp (((-2 * σ.θ₁ : ℝ) : ℂ) * I) * coneDisc σ.vertexOne z := by
@@ -184,8 +181,10 @@ theorem tubeOne_screw (hθ₁ : σ.θ₁ * n.p₁ = Real.pi) (hb₁ : (n.p₁ : 
   apply Prod.ext
   · change coneDisc σ.vertexOne (zOf (rhoOne σ (rhoTwo σ n.k₁ p))) * (eC _ : ℂ) =
       coneDisc σ.vertexOne (zOf p) * (eC _ : ℂ)
-    rw [hz, hrot, exp_mul_I_eq_circle, mul_comm, ← mul_assoc, ← Circle.coe_mul, eC, eC,
-      ← Circle.exp_add, mul_comm]
+    rw [hz, hrot,
+      show exp (((-2 * σ.θ₁ : ℝ) : ℂ) * I) = (Circle.exp (-2 * σ.θ₁) : ℂ)
+        from (Circle.coe_exp (-2 * σ.θ₁)).symm,
+      mul_comm, ← mul_assoc, ← Circle.coe_mul, eC, eC, ← Circle.exp_add, mul_comm]
     congr 2
     have hb' : (n.p₁ : ℝ) * n.b₁ - n.a₁ * n.q₁ = 1 := by exact_mod_cast hb₁
     have : 2 * Real.pi * (n.a₁ * (p 2 - n.k₁ + betaOne D n (zOf p))) + -2 * σ.θ₁ =
@@ -251,7 +250,10 @@ theorem tubeTwo_screw (hθ₂ : σ.θ₂ * n.p₂ = Real.pi) (hb₂ : (n.p₂ : 
         linear_combination hb'
       rw [this, Circle.exp_add _ ((-n.b₂ : ℤ) * (2 * Real.pi) : ℝ), Circle.exp_int_mul_two_pi,
         mul_one]
-    rw [hz, hrot, exp_mul_I_eq_circle (-2 * σ.θ₂), ← key, Circle.coe_mul]
+    rw [hz, hrot,
+      show exp (((-2 * σ.θ₂ : ℝ) : ℂ) * I) = (Circle.exp (-2 * σ.θ₂) : ℂ)
+        from (Circle.coe_exp (-2 * σ.θ₂)).symm,
+      ← key, Circle.coe_mul]
     ring
   · change eC _ = eC _
     rw [show (n.p₂ : ℝ) * (p 2 - n.k₂ + betaTwo D n (zOf p)) =

@@ -45,7 +45,7 @@ def connTraceEvalLin
           (extChartAt I x x))
       (A β) Fin.elim0
   map_add' β γ := by
-    simp only [metricTrace0S2InBasis, map_add, Tensor0SSpace.add_apply]
+    simp only [metricTrace0S2InBasis, map_add, add_apply]
     rw [← Finset.sum_add_distrib]
     apply Finset.sum_congr rfl
     intro i _

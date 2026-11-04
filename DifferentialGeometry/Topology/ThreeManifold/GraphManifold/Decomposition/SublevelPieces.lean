@@ -17,10 +17,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-theorem locallyConnectedSpace_euclideanHalfSpace_three :
-    LocallyConnectedSpace (EuclideanHalfSpace 3) :=
-  DifferentialGeometry.Topology.Manifold.locallyConnectedSpace_euclideanHalfSpace_three
-
 section Sublevel
 
 variable (W : CompactCarrier.{u})

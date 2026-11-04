@@ -200,11 +200,14 @@ def slimProduct :
 instance slimConnected : ConnectedSpace slimSet :=
   slimProduct.toHomeomorph.connectedSpace_iff.mp inferInstance
 
-def slimPiece : GraphManifold.PieceEmbedding carrier where
-  Piece := slimSet
-  map := slimToCarrier
-  smooth := slimToCarrier_smooth
-  mfderiv_bijective := slimToCarrier_mfderiv
-  injective := slimToCarrier_injective
+def slimPiece : GraphManifold.PieceEmbedding carrier := by
+  letI : SecondCountableTopology slimSet :=
+    TopologicalSpace.secondCountableTopology_induced slimSet SphereCarrier.{0} Subtype.val
+  exact
+    { Piece := slimSet
+      map := slimToCarrier
+      smooth := slimToCarrier_smooth
+      mfderiv_bijective := slimToCarrier_mfderiv
+      injective := slimToCarrier_injective }
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand

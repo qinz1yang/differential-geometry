@@ -63,9 +63,6 @@ def componentEquiv : (Σ w : R.Group, {K // K ∈ R.factors w}) ≃
     rfl
   right_inv _ := rfl
 
-theorem source_reconstructed_without_loss :
-    Function.Bijective R.reconstruct := R.reconstruct.bijective
-
 end CutCapSumData
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology

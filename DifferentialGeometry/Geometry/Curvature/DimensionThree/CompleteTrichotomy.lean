@@ -9,8 +9,6 @@ public import DifferentialGeometry.Geometry.Metric.UniversalCover.ParallelLineSp
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 open DifferentialGeometry.Geometry.Connection
@@ -27,12 +25,6 @@ variable {I : ModelWithCorners ℝ
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
 variable [SigmaCompactSpace M] [ConnectedSpace M] [Nonempty M]
-
-noncomputable local instance completeTrichotomyTwoFormFiniteDimensional
-    (x : M) :
-    FiniteDimensional Real (TangentSpace I x [⋀^Fin 2]→L[Real] Real) :=
-    (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
-    (Module.finBasis Real (TangentSpace I x))).finiteDimensional_of_finite
 
 omit [SigmaCompactSpace M] [ConnectedSpace M] [Nonempty M] in
 private theorem riemannOp_eq_zero_of_curvatureOperatorEndomorphismAt_eq_zero

@@ -131,7 +131,7 @@ private lemma orthonormal_riemannianFiberNormSq_exists_basis
       rw [hTm0]
       exact (map_zero (tensorRSSpaceContinuousLinearEquiv (𝕜 := ℝ) (E := E) (I := I) (M := M)
         0 t x)).symm
-    exact TensorRSSpace.toModel_injective (𝕜 := ℝ) (E := E) (I := I) (M := M) hT0model
+    exact (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective hT0model
   have hdt_le_nt : (d : ℕ) ^ t ≤ n ^ t := by
     have hle := LinearMap.finrank_le_finrank_of_injective hΦ_inj
     rw [finrank_tensorRSSpace_zero_eq (I := I) (M := M) t x, hdE.symm] at hle

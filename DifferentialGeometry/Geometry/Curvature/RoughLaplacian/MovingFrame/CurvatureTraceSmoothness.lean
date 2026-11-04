@@ -486,7 +486,7 @@ private noncomputable def pureRValuedBilinAt
   letI : AddCommGroup (TensorRSSpace 0 s I y) := tensorRSSpaceAddCommGroup 0 s y
   letI : Module ℝ (TensorRSSpace 0 s I y) := tensorRSSpaceModule 0 s y
   letI : ContinuousAdd (TensorRSSpace 0 s I y) := tensorRSSpace_continuousAdd 0 s y
-  letI : ContinuousSMul ℝ (TensorRSSpace 0 s I y) := tensorRSSpace_continuousSMul 0 s y
+  letI : ContinuousSMul ℝ (TensorRSSpace 0 s I y) := ContinuousLinearMap.continuousSMul
   letI : AddCommMonoid (TensorRSSpace 0 s I y →L[ℝ] TensorRSSpace 0 s I y) :=
     ContinuousLinearMap.addCommMonoid
   letI : ContinuousAdd (TensorRSSpace 0 s I y →L[ℝ] TensorRSSpace 0 s I y) :=

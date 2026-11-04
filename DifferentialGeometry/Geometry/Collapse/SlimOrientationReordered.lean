@@ -67,7 +67,7 @@ private theorem slimOrientation_normalized_bounds
         curvatureDerivativeNorm (normalizedCenterMetric g r hr) k y ≤ A R) :
     letI _slimMetricR := slimMetricX.rescale r⁻¹ (inv_pos.mpr hr)
     letI _slimBundleR := radialScaledBundle g r⁻¹ (inv_pos.mpr hr)
-    letI _slimContinuousR := radialScaledContinuous g r⁻¹ (inv_pos.mpr hr)
+    letI _slimContinuousR := radialScaledBundle_isContinuous g r⁻¹ (inv_pos.mpr hr)
     letI _slimRiemannianR := radialScaledManifold (m := slimMetricX) g hmetric
       r⁻¹ (inv_pos.mpr hr)
     let gR := scaleMetric (r⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g
@@ -76,7 +76,7 @@ private theorem slimOrientation_normalized_bounds
     (∀ y ∈ ball p β⁻¹, SectionalBoundedBelowAt gR y (-β ^ 2)) := by
   let slimMetricR := slimMetricX.rescale r⁻¹ (inv_pos.mpr hr)
   let slimBundleR := radialScaledBundle g r⁻¹ (inv_pos.mpr hr)
-  let slimContinuousR := radialScaledContinuous g r⁻¹ (inv_pos.mpr hr)
+  let slimContinuousR := radialScaledBundle_isContinuous g r⁻¹ (inv_pos.mpr hr)
   let slimRiemannianR := radialScaledManifold (m := slimMetricX) g hmetric r⁻¹ (inv_pos.mpr hr)
   let gR := scaleMetric (r⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g
   have hn : IsMetricNorm (I := 𝓡 3) (M := X) gR := isMetricNorm_of_riemannianBundle gR
@@ -128,7 +128,7 @@ theorem slimCentre_orientation_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ
           letI _slimScale3 := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI _slimScale4 : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3)
             x) :=
-            radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+            radialScaledBundle_isContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI _slimScale5 : IsRiemannianManifold 𝓘(ℝ, E3) X :=
             radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI _slimScale6 : CompleteSpace X :=
@@ -158,7 +158,7 @@ theorem slimCentre_orientation_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ
         letI _slimScale9 := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
         letI _slimScale10 : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x)
           :=
-          radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+          radialScaledBundle_isContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
         letI _slimScale11 : IsRiemannianManifold 𝓘(ℝ, E3) X :=
           radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
         letI _slimScale12 : CompleteSpace X :=
@@ -241,7 +241,7 @@ theorem slimCentre_orientation_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ
   let slimBundleR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
   let slimContinuousR : IsContinuousRiemannianBundle E3
       (fun x : X => TangentSpace (𝓡 3) x) :=
-    radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+    radialScaledBundle_isContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
   let slimRiemannianR : IsRiemannianManifold (𝓡 3) X :=
     radialScaledManifold (m := mX) g hmetric
     (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
@@ -295,7 +295,7 @@ private theorem slimOrientationTailBound_apply {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) 
           letI _slimScale3 := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI _slimScale4 : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3)
             x) :=
-            radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+            radialScaledBundle_isContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI _slimScale5 : IsRiemannianManifold 𝓘(ℝ, E3) X :=
             radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI _slimScale6 : CompleteSpace X :=
@@ -325,7 +325,7 @@ private theorem slimOrientationTailBound_apply {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) 
         letI _slimScale9 := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
         letI _slimScale10 : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x)
           :=
-          radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+          radialScaledBundle_isContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
         letI _slimScale11 : IsRiemannianManifold 𝓘(ℝ, E3) X :=
           radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
         letI _slimScale12 : CompleteSpace X :=
@@ -479,7 +479,7 @@ theorem eventually_simultaneous_slim_cover_with_orientation
             letI _slimScale5 := radialScaledBundle (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI _slimScale6 : IsContinuousRiemannianBundle E3 (fun x : X i => TangentSpace 𝓘(ℝ,
               E3) x) :=
-              radialScaledContinuous (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+              radialScaledBundle_isContinuous (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI _slimScale7 : IsRiemannianManifold 𝓘(ℝ, E3) (X i) :=
               radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI _slimScale8 : CompleteSpace (X i) :=
@@ -564,7 +564,7 @@ theorem eventually_simultaneous_slim_cover_with_orientation
             letI _slimScale10 := radialScaledBundle (g i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
             letI _slimScale11 : IsContinuousRiemannianBundle E3 (fun x : X i => TangentSpace 𝓘(ℝ,
               E3) x) :=
-              radialScaledContinuous (g i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+              radialScaledBundle_isContinuous (g i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
             letI _slimScale12 : IsRiemannianManifold 𝓘(ℝ, E3) (X i) :=
               radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
             letI _slimScale13 : CompleteSpace (X i) :=

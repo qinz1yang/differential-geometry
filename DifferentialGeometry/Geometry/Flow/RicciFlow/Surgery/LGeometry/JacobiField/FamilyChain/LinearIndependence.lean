@@ -230,8 +230,8 @@ theorem linearIndependent_historyLJacobiField {B₀ : ℝ}
         (ch.γ k₀ (ch.c (k₀ + 1))) (ch.jacobiFieldOf B k₀ (ch.c (k₀ + 1)))) =
         mfderiv ThreeModel ThreeModel ((ch.W k₀).f (ch.bottom hk'))
           (ch.γ k₀ (ch.c (k₀ + 1))) 0 := hFd.trans (map_zero _).symm
-    rw [← hF.mfderivToContinuousLinearEquiv_coe DifferentialGeometry.infty_ne_zero] at h2
-    exact (hF.mfderivToContinuousLinearEquiv DifferentialGeometry.infty_ne_zero _).injective h2
+    rw [← hF.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)] at h2
+    exact (hF.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) _).injective h2
   have hG : ∀ Y ∈ range ch.jacobiField, ch.toLWindowChain.IsGlued Y := by
     rintro _ ⟨i, rfl⟩
     exact ch.isGlued_jacobiField i

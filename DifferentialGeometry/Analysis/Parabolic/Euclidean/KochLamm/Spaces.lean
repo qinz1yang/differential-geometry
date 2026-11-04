@@ -43,17 +43,13 @@ theorem kochLammP_ne_zero : kochLammP V ≠ 0 := by
   simp [kochLammP]
 
 omit [FiniteDimensional ℝ V] in
-theorem kochLammP_ne_top : kochLammP V ≠ ∞ := by
-  simp [kochLammP]
-
-omit [FiniteDimensional ℝ V] in
 theorem kochLammQ_ne_zero : kochLammQ V ≠ 0 := by
   simp [kochLammQ, kochLammP]
 
 omit [FiniteDimensional ℝ V] in
 theorem kochLammQ_ne_top : kochLammQ V ≠ ∞ := by
-  unfold kochLammQ
-  exact ENNReal.div_ne_top (kochLammP_ne_top (V := V)) (by norm_num)
+  unfold kochLammQ kochLammP
+  exact ENNReal.div_ne_top (ENNReal.natCast_ne_top (Module.finrank ℝ V + 4)) (by norm_num)
 
 def kochLammL2ScaleR (R : ℝ) : ℝ :=
   R ^ (-kochLammDim V / 2)

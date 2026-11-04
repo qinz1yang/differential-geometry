@@ -142,7 +142,7 @@ theorem exists_shared_edge_smoothing_normalized (g : SmoothRiemannianMetric I M)
         letI := m.rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI := radialScaledBundle g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-          radialScaledContinuous g (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+          Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) g).toContinuousRiemannianMetric)
         letI : IsRiemannianManifold I M :=
           radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
         letI : CompleteSpace M :=
@@ -200,7 +200,7 @@ theorem exists_shared_edge_smoothing_normalized (g : SmoothRiemannianMetric I M)
   let mR : MetricSpace M := m.rescale (ρ p)⁻¹ hri
   let _ : CompleteSpace M := (m.rescale_completeSpace_iff (ρ p)⁻¹ hri).mpr hM
   let _ := radialScaledBundle g (ρ p)⁻¹ hri
-  let _ := radialScaledContinuous g (ρ p)⁻¹ hri
+  let _  : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos hri 2) g).toContinuousRiemannianMetric)
   let _ := radialScaledManifold (m := m) g hmetric (ρ p)⁻¹ hri
   intro gR hnR C
   have hdR : ∀ x y : M, dist x y = (ρ p)⁻¹ * @dist M m.toDist x y := fun _ _ => rfl

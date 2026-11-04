@@ -72,14 +72,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
   [IsManifold I ∞ N]
 
-theorem infty_ne_zero : (∞ : WithTop ℕ∞) ≠ 0 := by decide
-
 noncomputable def localPushInner
     (g : SmoothRiemannianMetric I M) (f : M → N)
     (hf : IsLocalDiffeomorph I I ∞ f) (x : M) :
     TangentSpace I (f x) →L[Real] TangentSpace I (f x) →L[Real] Real :=
   let D : TangentSpace I (f x) →L[Real] TangentSpace I x :=
-    (hf.mfderivToContinuousLinearEquiv infty_ne_zero x).symm
+    (hf.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).symm
   (ContinuousLinearMap.precomp Real D).comp ((g.inner x).comp D)
 
 omit [FiniteDimensional Real E] [IsManifold I ∞ N] in
@@ -89,8 +87,8 @@ theorem localPushInner_apply
     (v w : TangentSpace I (f x)) :
     localPushInner g f hf x v w =
       g.inner x
-        ((hf.mfderivToContinuousLinearEquiv infty_ne_zero x).symm v)
-        ((hf.mfderivToContinuousLinearEquiv infty_ne_zero x).symm w) := by
+        ((hf.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).symm v)
+        ((hf.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).symm w) := by
   simp only [localPushInner, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.precomp_apply]
   rfl
@@ -197,8 +195,8 @@ theorem cast_localPushInner_apply
     (v w : TangentSpace I y) :
     (hxy ▸ localPushInner g f hf x) v w =
       g.inner x
-        ((hxy ▸ hf.mfderivToContinuousLinearEquiv infty_ne_zero x).symm v)
-        ((hxy ▸ hf.mfderivToContinuousLinearEquiv infty_ne_zero x).symm w) := by
+        ((hxy ▸ hf.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).symm v)
+        ((hxy ▸ hf.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).symm w) := by
   cases hxy
   exact localPushInner_apply g f hf x v w
 
@@ -215,14 +213,14 @@ theorem localPushInner_eq_of_fiber_preserving_isometry
       localPushInner g f hf x := by
   let hmap : f (Phi x) = f x := congrFun hcomp x
   let A : TangentSpace I (Phi x) ≃L[Real] TangentSpace I (f x) :=
-    hmap ▸ hf.mfderivToContinuousLinearEquiv infty_ne_zero (Phi x)
+    hmap ▸ hf.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (Phi x)
   let B : TangentSpace I x ≃L[Real] TangentSpace I (f x) :=
-    hf.mfderivToContinuousLinearEquiv infty_ne_zero x
+    hf.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   let C : TangentSpace I x ≃L[Real] TangentSpace I (Phi x) :=
-    Phi.mfderivToContinuousLinearEquiv infty_ne_zero x
+    Phi.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   have hchain := mfderiv_comp x
-    (hf.contMDiff.mdifferentiableAt infty_ne_zero)
-    (Phi.contMDiff.mdifferentiableAt infty_ne_zero)
+    (hf.contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero))
+    (Phi.contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero))
   rw [hcomp] at hchain
   have hAC (u : TangentSpace I x) : A (C u) = B u := by
     have hu := ContinuousLinearMap.ext_iff.mp hchain u
@@ -331,7 +329,7 @@ theorem descendedInner_pos
   intro a ha
   rw [localPushInner_apply]
   apply g.pos
-  exact (hf.mfderivToContinuousLinearEquiv infty_ne_zero x).symm.map_ne_zero_iff.mpr ha
+  exact (hf.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).symm.map_ne_zero_iff.mpr ha
 
 noncomputable def tangentOpenEquiv
     (U : Opens N) (x : U) :
@@ -406,9 +404,9 @@ theorem mfderiv_toSource_apply
     mfderiv I I S.toSource z v = mfderiv I I S.s z v := by
   have hval : MDifferentiableAt I I
       (Subtype.val : S.V → M) (S.s z) :=
-    (contMDiff_subtype_val (I := I)).mdifferentiableAt infty_ne_zero
+    (contMDiff_subtype_val (I := I)).mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
   have hs : MDifferentiableAt I I (S.s : S.U → S.V) z :=
-    S.s.contMDiff.mdifferentiableAt infty_ne_zero
+    S.s.contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
   rw [show S.toSource = (Subtype.val : S.V → M) ∘ (S.s : S.U → S.V) from rfl,
     mfderiv_comp_apply z hval hs v, mfderiv_subtype_val_apply]
 
@@ -418,8 +416,8 @@ theorem dproj_sec
     (mfderiv I I f (S.toSource z)).comp (mfderiv I I S.toSource z) =
       mfderiv I I (Subtype.val : S.U → N) z := by
   have hcomp := mfderiv_comp z
-    (hf.contMDiff.mdifferentiableAt infty_ne_zero)
-    (S.toSource_contMDiff.mdifferentiableAt infty_ne_zero)
+    (hf.contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero))
+    (S.toSource_contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero))
   have heq : f ∘ S.toSource = (Subtype.val : S.U → N) := by
     funext z'
     exact S.isSec z'
@@ -432,7 +430,7 @@ theorem inverse_mfderiv_eq
     (hsec : f (S.toSource z) = (z : N))
     (v : TangentSpace I (z : N)) :
     (hsec ▸ hf.mfderivToContinuousLinearEquiv
-        infty_ne_zero (S.toSource z)).symm v =
+        (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (S.toSource z)).symm v =
       mfderiv I I S.toSource z (tangentOpenEquiv S.U z v) := by
   have hright := ContinuousLinearMap.ext_iff.mp (S.dproj_sec hf z)
     (tangentOpenEquiv S.U z v)
@@ -440,21 +438,21 @@ theorem inverse_mfderiv_eq
   rw [hsec] at hright
   rw [mfderiv_subtype_val_tangentOpenEquiv] at hright
   let D : TangentSpace I (S.toSource z) ≃L[Real] TangentSpace I (z : N) :=
-    hsec ▸ hf.mfderivToContinuousLinearEquiv infty_ne_zero (S.toSource z)
+    hsec ▸ hf.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (S.toSource z)
   change D.symm v = mfderiv I I S.toSource z (tangentOpenEquiv S.U z v)
   apply D.symm_apply_eq.mpr
   rw [show D (mfderiv I I S.toSource z (tangentOpenEquiv S.U z v)) =
       hsec ▸ (hf.mfderivToContinuousLinearEquiv
-        infty_ne_zero (S.toSource z))
+        (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (S.toSource z))
           (mfderiv I I S.toSource z (tangentOpenEquiv S.U z v)) by
         exact cast_continuousLinearEquiv_apply hsec _ _]
   have heq :
-      (hf.mfderivToContinuousLinearEquiv infty_ne_zero (S.toSource z))
+      (hf.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (S.toSource z))
           (mfderiv I I S.toSource z (tangentOpenEquiv S.U z v)) =
         mfderiv I I f (S.toSource z)
           (mfderiv I I S.toSource z (tangentOpenEquiv S.U z v)) := by
     have hcoe := hf.mfderivToContinuousLinearEquiv_coe
-      infty_ne_zero (S.toSource z)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (S.toSource z)
     exact congrArg
       (fun L : TangentSpace I (S.toSource z) →L[Real]
           TangentSpace I (f (S.toSource z)) =>
@@ -577,11 +575,11 @@ theorem localPullMetric_descendedMetric
   rw [localPullMetric_inner, descendedMetric_inner,
     descendedInner_eq_localPushInner g f hf hsurj hcompat,
     localPushInner_apply]
-  let D := hf.mfderivToContinuousLinearEquiv infty_ne_zero x
+  let D := hf.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   change g.inner x (D.symm (mfderiv I I f x v))
       (D.symm (mfderiv I I f x w)) = g.inner x v w
   have hcoe : (D : TangentSpace I x →L[Real] TangentSpace I (f x)) =
-      mfderiv I I f x := hf.mfderivToContinuousLinearEquiv_coe infty_ne_zero x
+      mfderiv I I f x := hf.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   rw [← hcoe]
   have hv : D.symm ((D : TangentSpace I x →L[Real]
       TangentSpace I (f x)) v) = v := D.symm_apply_apply v
@@ -598,13 +596,13 @@ theorem localPullMetric_injective_of_surjective
   apply SmoothRiemannianMetric.ext_inner
   intro y v w
   obtain ⟨x, rfl⟩ := hsurj y
-  let D := hf.mfderivToContinuousLinearEquiv infty_ne_zero x
+  let D := hf.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   have hinner := congrArg
     (fun k : SmoothRiemannianMetric I M =>
       k.inner x (D.symm v) (D.symm w)) heq
   rw [localPullMetric_inner, localPullMetric_inner] at hinner
   have hcoe : (D : TangentSpace I x →L[Real] TangentSpace I (f x)) =
-      mfderiv I I f x := hf.mfderivToContinuousLinearEquiv_coe infty_ne_zero x
+      mfderiv I I f x := hf.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   rw [← hcoe] at hinner
   have hv : (D : TangentSpace I x →L[Real]
       TangentSpace I (f x)) (D.symm v) = v := D.apply_symm_apply v
@@ -840,16 +838,16 @@ theorem pullbackMetricCross_eq_of_common_local_isometry
   intro y v w
   obtain ⟨x, rfl⟩ := hqsurj y
   let D : TangentSpace J x ≃L[Real] TangentSpace K (q x) :=
-    hqld.mfderivToContinuousLinearEquiv infty_ne_zero x
+    hqld.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   have hD (u : TangentSpace K (q x)) :
       mfderiv J K q x (D.symm u) = u := by
-    rw [← hqld.mfderivToContinuousLinearEquiv_coe infty_ne_zero x]
+    rw [← hqld.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x]
     exact D.apply_symm_apply u
   have hcomp : (e : Q → M) ∘ q = p := funext he
   have hderiv : mfderiv K I e (q x) ∘L mfderiv J K q x = mfderiv J I p x := by
     have hd := mfderiv_comp x
-      (e.contMDiff.mdifferentiableAt infty_ne_zero)
-      (hqld.contMDiff.mdifferentiableAt infty_ne_zero)
+      (e.contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero))
+      (hqld.contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero))
     rw [hcomp] at hd
     exact hd.symm
   have heD (u : TangentSpace K (q x)) :

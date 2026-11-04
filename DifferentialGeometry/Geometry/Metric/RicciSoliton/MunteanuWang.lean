@@ -404,7 +404,7 @@ theorem normalizedGradientRicciSoliton_exists_ricci_reciprocalPotentialBarrier_l
           (vec2 (I := I) v₀ v₀) =
         2 * curvatureRicciContractionAt (I := I) (M := M) g x₀
           (vec2 (I := I) v₀ v₀) := by
-    rw [two_smul, Tensor0SSpace.add_apply]
+    rw [two_smul, add_apply]
     ring
   rw [htwo] at hweightedT
   have hcB_le : c * B x₀ ≤

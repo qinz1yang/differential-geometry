@@ -60,7 +60,7 @@ private theorem pushed_section_eq_original_off {C : Set N}
   change mfderiv J I e (e.symm y)
     ((mfderiv J I e (e.symm y)).inverse (V (e (e.symm y)).val)) = V y.val
   erw [e.apply_symm_apply]
-  exact (isInvertible_mfderiv_diffeomorph e (by simp) (e.symm y)).self_apply_inverse _
+  exact (Diffeomorph.isInvertible_mfderiv e (by simp) (x := e.symm y)).self_apply_inverse _
 
 theorem contMDiff_patchThroughDiffeomorph [IsManifold I 1 M] [IsManifold J 1 N] [T2Space M]
     (hV : ContMDiff I I.tangent ∞ (fun x => (⟨x, V x⟩ : TangentBundle I M)))

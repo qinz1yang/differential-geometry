@@ -12,8 +12,11 @@ open DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
 open DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
 open DifferentialGeometry.Geometry.Collapse.EdgeCapDistance
 open DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier
+open Bundle
 open DifferentialGeometry.Analysis
 open scoped Manifold ContDiff
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
 
 namespace DifferentialGeometry.Geometry.Collapse.EdgeCapHeight
 
@@ -98,7 +101,10 @@ theorem capCollarHeight_le_radius (ε : ℝ) (hε : 0 ≤ ε) (x : E2) :
 
 attribute [local instance] capExampleSigma capExampleMetricSpace capExampleEDist
   capExampleDist capExampleUniform capExampleEMetric capExamplePseudo capExampleBundle
-  capExampleRiemannian capExampleContinuous capExampleComplete capExampleProper capExampleDimension
+  capExampleRiemannian capExampleComplete capExampleProper capExampleDimension
+local instance :
+    IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : E3 → Type _) :=
+  Bundle.instIsContinuousRiemannianBundle capExampleMetric.toContinuousRiemannianMetric
 
 def capExampleF (x : E3) : ℝ :=
   capCollarHeight capExampleEpsilon (capProductCoordinates.symm x).2

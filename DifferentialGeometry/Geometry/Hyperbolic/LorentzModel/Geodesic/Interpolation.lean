@@ -117,7 +117,11 @@ noncomputable def geodFromTo (y y' : HUpper n) (hd : y ≠ y') (t : ℝ) : HUppe
         · rw [hu0.symm, mul_zero]
           exact mul_pos hcosh hA
         · exact mul_lt_mul hsinc hB.le hupos hcosh.le
-    rw [tc_add, tc_smul, tc_smul]
+    have hcosh_tc : tc (Real.cosh t • y.val) = Real.cosh t * tc y.val := by
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply (Real.cosh t) y.val (Sum.inr 0)
+    have hsinh_tc : tc (Real.sinh t • dirVec y y') = Real.sinh t * tc (dirVec y y') := by
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply (Real.sinh t) (dirVec y y') (Sum.inr 0)
+    rw [tc_add, hcosh_tc, hsinh_tc]
     linarith [hstep1, hstep2, hA, hcosh]
 
 theorem geodFromTo_zero {y y' : HUpper n} (hd : y ≠ y') : geodFromTo y y' hd 0 = y := by

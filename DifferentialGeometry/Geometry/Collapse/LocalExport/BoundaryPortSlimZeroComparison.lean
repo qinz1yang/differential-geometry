@@ -178,7 +178,7 @@ theorem intrinsic_geodesic_zero_chain (g : SmoothRiemannianMetric 𝓘(ℝ, E3) 
       letI := mX.rescale R⁻¹ (inv_pos.mpr hR)
       letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
       letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-        radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+        Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
       letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
         radialScaledManifold (m := mX) g hmetric R⁻¹ (inv_pos.mpr hR)
       letI : CompleteSpace X := (mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
@@ -194,7 +194,7 @@ theorem intrinsic_geodesic_zero_chain (g : SmoothRiemannianMetric 𝓘(ℝ, E3) 
       ((mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr
         ((‹_› : @CompleteSpace X mX.toUniformSpace)))
     letI := radialScaledBundle gr lam hlam
-    letI := radialScaledContinuous gr lam hlam
+    letI  : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (lam ^ 2) (pow_pos hlam 2) gr).toContinuousRiemannianMetric)
     letI := radialScaledManifold (m := mr) gr hmr lam hlam
     let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) gr
     ∀ (hEnorm : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) h) (c t : ℝ), c * t = 1 →
@@ -205,7 +205,7 @@ theorem intrinsic_geodesic_zero_chain (g : SmoothRiemannianMetric 𝓘(ℝ, E3) 
   let _ := mX.rescale R⁻¹ (inv_pos.mpr hR)
   let _ := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
   let _ : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
   let _ : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric R⁻¹ (inv_pos.mpr hR)
   let _ : CompleteSpace X := (mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
@@ -230,7 +230,7 @@ theorem LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.zero_adapted_phys
         letI := mX.rescale R⁻¹ (inv_pos.mpr hR)
         letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
         letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-          radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+          Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
         letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
           radialScaledManifold (m := mX) g hmetric R⁻¹ (inv_pos.mpr hR)
         letI : CompleteSpace X := (mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc

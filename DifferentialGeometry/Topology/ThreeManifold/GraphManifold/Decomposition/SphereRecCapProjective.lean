@@ -478,7 +478,7 @@ theorem capUnion_eq_componentPiece_of_boundaryImage (b : Bool)
   have hclopen : IsClopen U := ⟨hUc.isClosed, hU⟩
   have hpi : IsClopen (DQ.piece i : Set X.Q.Carrier) := isClopen_componentsPiece DQ i
   let z₀ : ClosureSphere.{u} :=
-    @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ closureSphere_connectedSpace)
+    @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u}))
   have hx₀i : X.capping.core (X.cutSphere (sideCopy b) z₀) ∈ (DQ.piece i : Set X.Q.Carrier) :=
     X.sphere_mem_spherePiece DQ _ z₀
   have hx₀U : X.capping.core (X.cutSphere (sideCopy b) z₀) ∈ U :=

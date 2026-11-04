@@ -359,12 +359,16 @@ theorem bandToCarrier_mfderiv (p : BandPiece B) :
       (bandToCarrier B p))
     (g := mfderiv (𝓡∂ 3) (𝓡∂ 3) (bandToCarrier B) p) hcomp hw.1
 
-def bandPiece : PieceEmbedding annulusCircleCarrier.{0} where
-  Piece := BandPiece B
-  map := bandToCarrier B
-  smooth := bandToCarrier_smooth B
-  mfderiv_bijective := bandToCarrier_mfderiv B
-  injective := bandToCarrier_injective B
+def bandPiece : PieceEmbedding annulusCircleCarrier.{0} := by
+  letI : SecondCountableTopology (BandPiece B) :=
+    TopologicalSpace.secondCountableTopology_induced (BandPiece B)
+      (PlaneLift.{0} × Circle) Subtype.val
+  exact
+    { Piece := BandPiece B
+      map := bandToCarrier B
+      smooth := bandToCarrier_smooth B
+      mfderiv_bijective := bandToCarrier_mfderiv B
+      injective := bandToCarrier_injective B }
 
 theorem bandPiece_map : (bandPiece B).map = bandToCarrier B :=
   rfl

@@ -52,7 +52,7 @@ theorem normalized_volume_and_derivatives {X : Type} [mX : MetricSpace X] [Chart
     letI := mX.rescale r⁻¹ (inv_pos.mpr hr)
     letI := radialScaledBundle g r⁻¹ (inv_pos.mpr hr)
     letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-      radialScaledContinuous g r⁻¹ (inv_pos.mpr hr)
+      Bundle.instIsContinuousRiemannianBundle ((scaleMetric (r⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g).toContinuousRiemannianMetric)
     letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
       radialScaledManifold (m := mX) g hmetric' r⁻¹ (inv_pos.mpr hr)
     let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X := scaleMetric (r⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g
@@ -62,7 +62,7 @@ theorem normalized_volume_and_derivatives {X : Type} [mX : MetricSpace X] [Chart
   let mR : MetricSpace X := mX.rescale r⁻¹ (inv_pos.mpr hr)
   let bR := radialScaledBundle g r⁻¹ (inv_pos.mpr hr)
   let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous g r⁻¹ (inv_pos.mpr hr)
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric (r⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g).toContinuousRiemannianMetric)
   let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric' r⁻¹ (inv_pos.mpr hr)
   intro gR

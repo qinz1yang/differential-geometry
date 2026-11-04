@@ -84,13 +84,6 @@ theorem orientation_map_map_trans (e : M₁ ≃ₗ[R] M₂) (f : M₂ ≃ₗ[R] 
       rfl
     simp only [Orientation.map_apply, hfun2]
 
-theorem orientation_map_symm_map_self (e : M₁ ≃ₗ[R] M₂) (o : Orientation R M₂ ι) :
-    Orientation.map ι e (Orientation.map ι e.symm o) = o := by
-  rw [orientation_map_map_trans e.symm e o]
-  have h : e.symm.trans e = LinearEquiv.refl R M₂ := LinearEquiv.ext (fun v => e.apply_symm_apply v)
-  rw [h, Orientation.map_refl]
-  rfl
-
 end OrientationIndexBridge
 
 section OrientationReindexBridge
@@ -180,11 +173,6 @@ theorem gL_spec (hLq : AtlasLeft c d aD) (x : qL c d aD hLq) :
 def gR (hRq : AtlasRight c d aD) (x : qR c d aD hRq) : d.toBallChart.interior :=
   Classical.choose x.2
 
-theorem gR_spec (hRq : AtlasRight c d aD) (x : qR c d aD hRq) :
-    interiorRight c.toBallChart d.toBallChart aD (gR c d aD hRq x)
-      = (x : ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph) :=
-  Classical.choose_spec x.2
-
 theorem gL_apply (hLq : AtlasLeft c d aD) (u : c.toBallChart.interior) :
     gL c d aD hLq ⟨interiorLeft c.toBallChart d.toBallChart aD u, ⟨u, rfl⟩⟩ = u :=
   interiorLeft_injective c.toBallChart d.toBallChart aD
@@ -193,7 +181,7 @@ theorem gL_apply (hLq : AtlasLeft c d aD) (u : c.toBallChart.interior) :
 theorem gR_apply (hRq : AtlasRight c d aD) (v : d.toBallChart.interior) :
     gR c d aD hRq ⟨interiorRight c.toBallChart d.toBallChart aD v, ⟨v, rfl⟩⟩ = v :=
   interiorRight_injective c.toBallChart d.toBallChart aD
-    (by rw [gR_spec])
+    (Set.apply_rangeSplitting (interiorRight c.toBallChart d.toBallChart aD) _)
 
 theorem gL_eventuallyEq_localInverse (hLq : AtlasLeft c d aD) (x : qL c d aD hLq) :
     gL c d aD hLq =ᶠ[𝓝 x]
@@ -229,7 +217,7 @@ theorem gR_eventuallyEq_localInverse (hRq : AtlasRight c d aD) (x : qR c d aD hR
   let hf := interiorRight_isLocalDiffeomorph c.toBallChart d.toBallChart aD hRq (gR c d aD hRq x)
   have hx : interiorRight c.toBallChart d.toBallChart aD (gR c d aD hRq x)
       = (x : ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph) :=
-    gR_spec c d aD hRq x
+    Set.apply_rangeSplitting (interiorRight c.toBallChart d.toBallChart aD) x
   have hmem : (x : ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph)
       ∈ hf.localInverse.source := by
     rw [← hx]
@@ -241,7 +229,7 @@ theorem gR_eventuallyEq_localInverse (hRq : AtlasRight c d aD) (x : qR c d aD hR
   intro y hy
   have h1 : interiorRight c.toBallChart d.toBallChart aD (gR c d aD hRq y)
       = (y : ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph) :=
-    gR_spec c d aD hRq y
+    Set.apply_rangeSplitting (interiorRight c.toBallChart d.toBallChart aD) y
   have h2 : interiorRight c.toBallChart d.toBallChart aD (hf.localInverse ↑y)
       = (y : ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph) :=
     hf.localInverse_right_inv hy
@@ -268,7 +256,7 @@ theorem contMDiffAt_gR (hRq : AtlasRight c d aD) (x : qR c d aD hRq) :
     ContMDiffAt (𝓡 3) (𝓡 3) ∞ (gR c d aD hRq) x := by
   have hx : interiorRight c.toBallChart d.toBallChart aD (gR c d aD hRq x)
       = (x : ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph) :=
-    gR_spec c d aD hRq x
+    Set.apply_rangeSplitting (interiorRight c.toBallChart d.toBallChart aD) x
   have hfinv : ContMDiffAt (𝓡 3) (𝓡 3) ∞
       (interiorRight_isLocalDiffeomorph c.toBallChart d.toBallChart aD hRq
         (gR c d aD hRq x)).localInverse
@@ -317,7 +305,7 @@ theorem mfderiv_interiorRight_comp_section (hRq : AtlasRight c d aD) (x : qR c d
       (Subtype.val : qR c d aD hRq →
         ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph) := by
     funext y
-    exact gR_spec c d aD hRq y
+    exact Set.apply_rangeSplitting (interiorRight c.toBallChart d.toBallChart aD) y
   rw [heq, DifferentialGeometry.mfderiv_subtype_val] at hcomp
   exact hcomp.symm
 
@@ -964,8 +952,12 @@ theorem orientation_eq_map_chartTangentEquiv (c : OrientedBallChart M) {x : csMo
       Orientation.map (Fin 3) (chartTangentEquiv c hx).toLinearEquiv (stdOrientation x) := by
   have h := congrArg (Orientation.map (Fin 3) (chartTangentEquiv c hx).toLinearEquiv)
     (orientation_map_chartTangentEquiv_symm c hx)
-  rw [orientation_map_symm_map_self (chartTangentEquiv c hx).toLinearEquiv
-    (M.orientation.orientation (c.chart x))] at h
+  rw [show Orientation.map (Fin 3) (chartTangentEquiv c hx).toLinearEquiv
+      (Orientation.map (Fin 3) (chartTangentEquiv c hx).toLinearEquiv.symm
+        (M.orientation.orientation (c.chart x)))
+      = M.orientation.orientation (c.chart x) from
+    Equiv.apply_symm_apply (Orientation.map (Fin 3) (chartTangentEquiv c hx).toLinearEquiv)
+      (M.orientation.orientation (c.chart x))] at h
   exact h
 
 theorem seamDifferential_symm_eq (hLq : AtlasLeft c d aD)
@@ -1069,7 +1061,9 @@ theorem exists_right_coordinate (x : qR c d aD hRq)
     intro h1
     refine inl_ne_interiorRight c d aD hRq (puncturedOfCoord c.toBallChart w hw h1) x ?_
     rw [← seamMap_eq_inl_puncturedOfCoord c.toBallChart d.toBallChart aD.toHomeomorph w hw h1,
-      hwmap, ← gR_spec c d aD hRq x]
+      hwmap, ← (show interiorRight c.toBallChart d.toBallChart aD (gR c d aD hRq x)
+        = (x : ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph) from
+        Set.apply_rangeSplitting (interiorRight c.toBallChart d.toBallChart aD) x)]
   have hlt : ‖w‖ < 1 := not_le.mp hnotle
   have hkey : puncturedOfCoord d.toBallChart (reflectMap aD.toHomeomorph w)
       (reflectMap_mem_SeamShell aD.toHomeomorph w hw)
@@ -1083,7 +1077,7 @@ theorem exists_right_coordinate (x : qR c d aD hRq)
           (d.toBallChart.interiorToPunctured (gR c d aD hRq x))
       rw [← seamMap_eq_inr_puncturedOfCoord c.toBallChart d.toBallChart aD.toHomeomorph w hw hlt,
         hwmap]
-      exact (gR_spec c d aD hRq x).symm)
+      exact (Set.apply_rangeSplitting (interiorRight c.toBallChart d.toBallChart aD) x).symm)
   have hy_eq : ((gR c d aD hRq x : d.toBallChart.interior) : N.Carrier) =
       d.toBallChart.chart (reflectMap aD.toHomeomorph w) := by
     rw [← BallChart.interiorToPunctured_val (c := d.toBallChart) (gR c d aD hRq x), ← hkey]
@@ -1236,7 +1230,9 @@ theorem seam_interiorRight_chain
   have hSx : MDifferentiableAt (𝓡 3) (𝓡 3)
       (seamChartX c.toBallChart d.toBallChart aD.toHomeomorph)
       (interiorRight c.toBallChart d.toBallChart aD (gR c d aD hRq x)) := by
-    rw [gR_spec c d aD hRq x]
+    rw [show interiorRight c.toBallChart d.toBallChart aD (gR c d aD hRq x)
+      = (x : ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph) from
+      Set.apply_rangeSplitting (interiorRight c.toBallChart d.toBallChart aD) x]
     exact mdifferentiableAt_seamChartX_of_atlas c d aD hS _ hxsrc
   have hIR : MDifferentiableAt (𝓡 3) (𝓡 3)
       (interiorRight c.toBallChart d.toBallChart aD) (gR c d aD hRq x) :=
@@ -1327,7 +1323,9 @@ theorem seam_interiorRight_chain
       (interiorRight c.toBallChart d.toBallChart aD (gR c d aD hRq x)) =
       mfderiv (𝓡 3) (𝓡 3) (seamChartFun c d aD)
         ⟨(x : ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph), hSp⟩ := by
-    rw [gR_spec c d aD hRq x,
+    rw [show interiorRight c.toBallChart d.toBallChart aD (gR c d aD hRq x)
+      = (x : ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph) from
+      Set.apply_rangeSplitting (interiorRight c.toBallChart d.toBallChart aD) x,
       ← mfderiv_seamChartFun c d aD hS
         ⟨(x : ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph), hSp⟩]
   rw [← hSfun]

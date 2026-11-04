@@ -87,7 +87,9 @@ theorem cutMap_solidPt_three (τ : Torus) :
     E.toTorus.cutMap (E.solidPt h ((3 : ℝ) • (τ.1 : ℂ)) τ.2) =
       E.toTorus.cutMap (E.hostPt h (planarCollarFormula 3 (E.hostSide h)
         (((E.crossMap j b τ).1 : ℂ), 0)) (E.crossMap j b τ).2) := by
-  rw [E.solidPt_three_smul h, E.hostPt_collar h, E.standardPort_hostSide h]
+  have hport : E.standardPort (E.hostPiece j b) h.2.1 (E.hostSide h) =
+      ⟨E.seamSide j !b, E.sidePiece_seamSide j !b⟩ := Equiv.apply_symm_apply _ _
+  rw [E.solidPt_three_smul h, E.hostPt_collar h, hport]
   have e0 := E.cutMap_sideCollar_eq_seam j b τ 0 le_rfl zero_lt_one
   have e1 := E.cutMap_sideCollar_eq_seam j (!b) (E.crossMap j b τ) 0 le_rfl zero_lt_one
   rw [E.leftOfSide_not_crossMap, sideHeight_not] at e1

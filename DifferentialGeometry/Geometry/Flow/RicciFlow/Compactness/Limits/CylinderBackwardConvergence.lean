@@ -55,7 +55,6 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 open Set Filter Bundle
 open DifferentialGeometry.Geometry.Curvature
@@ -68,26 +67,8 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 local instance CylinderBackwardConvergence.instFactEqNatFinrankRealThreeSpaceHAddOfNat : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 
-local instance (priority := high) instNeckBufferManifold (δ : ℝ) :
-    IsManifold NeckCylinderModel ∞ (neckBuffer δ) :=
-  inferInstance
-
-local instance (priority := high) instNeckBufferT2 (δ : ℝ) : T2Space (neckBuffer δ) :=
-  inferInstance
 local instance (priority := high) instNeckBufferManifoldOne (δ : ℝ) :
     IsManifold NeckCylinderModel 1 (neckBuffer δ) :=
-  inferInstance
-
-local instance (priority := high) instNeckBufferManifoldTwo (δ : ℝ) :
-    IsManifold NeckCylinderModel 2 (neckBuffer δ) :=
-  inferInstance
-
-local instance (priority := high) instNeckBufferManifoldThree (δ : ℝ) :
-    IsManifold NeckCylinderModel 3 (neckBuffer δ) :=
-  inferInstance
-
-local instance (priority := high) instNeckBufferInfT2 (δ₁ δ₂ : ℝ) :
-    T2Space ↥(neckBuffer δ₁ ⊓ neckBuffer δ₂ : TopologicalSpace.Opens NeckCylinder) :=
   inferInstance
 
 local instance (priority := high) instNeckBufferSigmaCompact (δ : ℝ) : SigmaCompactSpace (neckBuffer δ) :=
@@ -114,10 +95,6 @@ local instance (priority := high) instNeckModelNormedSpace :
 
 local instance (priority := high) instNeckModelFiniteDimensional :
     FiniteDimensional ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) :=
-  inferInstance
-
-local instance (priority := high) instNeckModelCompleteSpace :
-    CompleteSpace (EuclideanSpace ℝ (Fin 2) × ℝ) :=
   inferInstance
 
 private theorem exists_nat_mul_bounds_of_pos {h a b : ℝ}
@@ -251,19 +228,19 @@ private theorem exists_subsequence_cylinder_convergence_on_finite_steps
   have hNeckManifold : IsManifold NeckCylinderModel ∞ NeckCylinder := inferInstance
   have hNeckT2 : T2Space NeckCylinder := inferInstance
   have hModelFinite : FiniteDimensional ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
-  have hModelComplete : CompleteSpace (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
+  have hModelComplete : CompleteSpace (EuclideanSpace ℝ (Fin 2) × ℝ) := CompleteSpace.prod
   have hBufferManifold (n : ℕ) : IsManifold NeckCylinderModel ∞ (neckBuffer (δ n)) :=
-    inferInstance
+    TopologicalSpace.Opens.instIsManifoldSubtypeMem (neckBuffer (δ n))
   have hBufferManifold1 (n : ℕ) : IsManifold NeckCylinderModel 1 (neckBuffer (δ n)) :=
     inferInstance
   have hBufferManifold2 (n : ℕ) : IsManifold NeckCylinderModel 2 (neckBuffer (δ n)) :=
-    inferInstance
+    TopologicalSpace.Opens.instIsManifoldSubtypeMem (neckBuffer (δ n))
   have hBufferManifold3 (n : ℕ) : IsManifold NeckCylinderModel 3 (neckBuffer (δ n)) :=
-    inferInstance
-  have hBufferT2 (n : ℕ) : T2Space (neckBuffer (δ n)) := inferInstance
+    TopologicalSpace.Opens.instIsManifoldSubtypeMem (neckBuffer (δ n))
+  have hBufferT2 (n : ℕ) : T2Space (neckBuffer (δ n)) := instT2SpaceSubtype
   have hBufferInfT2 (n m : ℕ) :
       T2Space ↥(neckBuffer (δ n) ⊓ neckBuffer (δ m) : TopologicalSpace.Opens NeckCylinder) :=
-    inferInstance
+    instT2SpaceSubtype
   let base (n i : ℕ) :=
     @SolutionOn.base _ _ _ _ _ NeckCylinderModel (neckBuffer (δ n))
       _ _ (hBufferManifold n) D (S n i)

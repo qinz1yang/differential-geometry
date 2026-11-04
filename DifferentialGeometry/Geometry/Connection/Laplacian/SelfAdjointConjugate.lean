@@ -45,10 +45,10 @@ theorem map_selfAdjoint_hessian_conjugate
     let S₂ := selfAdjointSubbundle (I := I) (F := F₂) (V := V₂) (n := ∞)
     letI := S₁.totalSpaceTopology
     letI := S₁.fiberBundle
-    letI := S₁.vector_bundle
+    letI := S₁.vectorPrebundle.toVectorBundle
     letI := S₂.totalSpaceTopology
     letI := S₂.fiberBundle
-    letI := S₂.vector_bundle
+    letI := S₂.vectorPrebundle.toVectorBundle
     ∀ (A : Cₛ^∞⟮I; Fin S₂.rank → ℝ, fun x => S₂.fiber x⟯)
       (x : M) (X Y : TangentSpace I x),
       (φ x).toContinuousLinearEquiv.toContinuousLinearMap.comp
@@ -60,11 +60,11 @@ theorem map_selfAdjoint_hessian_conjugate
   let S₂ := selfAdjointSubbundle (I := I) (F := F₂) (V := V₂) (n := ∞)
   let _ := S₁.totalSpaceTopology
   let _ := S₁.fiberBundle
-  let _ := S₁.vector_bundle
+  let _ := S₁.vectorPrebundle.toVectorBundle
   let _ := S₁.contMDiffVectorBundle
   let _ := S₂.totalSpaceTopology
   let _ := S₂.fiberBundle
-  let _ := S₂.vector_bundle
+  let _ := S₂.vectorPrebundle.toVectorBundle
   let _ := S₂.contMDiffVectorBundle
   change ∀ (A : Cₛ^∞⟮I; Fin S₂.rank → ℝ, fun y => S₂.fiber y⟯)
     (x : M) (X Y : TangentSpace I x), _
@@ -174,11 +174,11 @@ theorem map_rawBundleConnLap_selfAdjoint_conjugate
   let S₂ := selfAdjointSubbundle (I := I) (F := F₂) (V := V₂) (n := ∞)
   let _ := S₁.totalSpaceTopology
   let _ := S₁.fiberBundle
-  let _ := S₁.vector_bundle
+  let _ := S₁.vectorPrebundle.toVectorBundle
   let _ := S₁.contMDiffVectorBundle
   let _ := S₂.totalSpaceTopology
   let _ := S₂.fiberBundle
-  let _ := S₂.vector_bundle
+  let _ := S₂.vectorPrebundle.toVectorBundle
   let _ := S₂.contMDiffVectorBundle
   dsimp only
   intro A x

@@ -46,17 +46,12 @@ def boundaryLevel (u : M → ℝ) (a b : ℝ) (hab : a ≠ b) (hu : Continuous u
 
 variable [hI : HasSmoothBoundary E H I] [IsManifold I ∞ M]
 
-theorem boundaryLevel_isManifold (u : M → ℝ) (a b : ℝ) (hab : a ≠ b) (hu : Continuous u)
-    (hboundary : ∀ x, I.IsBoundaryPoint x → u x = a ∨ u x = b) :
-    IsManifold hI.boundaryI ∞ (boundaryLevel u a b hab hu hboundary) := inferInstance
-
 theorem contMDiff_boundaryLevelInclusion (u : M → ℝ) (a b : ℝ) (hab : a ≠ b) (hu : Continuous u)
     (hboundary : ∀ x, I.IsBoundaryPoint x → u x = a ∨ u x = b) :
     ContMDiff hI.boundaryI I ∞
       (fun x : boundaryLevel u a b hab hu hboundary ↦ x.1.1) :=
   boundaryInclusion_contMDiff.comp contMDiff_subtype_val
 
-set_option backward.isDefEq.respectTransparency false in
 theorem mfderiv_boundaryLevelInclusion (u : M → ℝ) (a b : ℝ) (hab : a ≠ b) (hu : Continuous u)
     (hboundary : ∀ x, I.IsBoundaryPoint x → u x = a ∨ u x = b)
     (x : boundaryLevel u a b hab hu hboundary) :

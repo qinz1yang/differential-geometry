@@ -244,10 +244,6 @@ theorem riemannCurvatureAt_contMDiff
       (M := M) 1 3
     letI := tensorRSBundleFiber (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) 1 3
-    letI := tensorRSBundle_vector (𝕜 := Real) (E := E) (H := H) (I := I)
-      (M := M) 1 3
-    letI := tensorRSBundle_smooth (𝕜 := Real) (E := E) (H := H) (I := I)
-      (M := M) (n := (∞ : WithTop ℕ∞)) 1 3
     ContMDiff I (I.prod 𝓘(Real, TensorRSModel 1 3 Real E)) (∞ : WithTop ℕ∞)
       (fun x : M =>
         (⟨x, riemannCurvatureAt (I := I) cov hcov x⟩ :
@@ -261,10 +257,6 @@ theorem riemannCurvatureAt_contMDiff
     (M := M) 1 3
   let := tensorRSBundleFiber (𝕜 := Real) (E := E) (H := H) (I := I)
     (M := M) 1 3
-  let := tensorRSBundle_vector (𝕜 := Real) (E := E) (H := H) (I := I)
-    (M := M) 1 3
-  let := tensorRSBundle_smooth (𝕜 := Real) (E := E) (H := H) (I := I)
-    (M := M) (n := (∞ : WithTop ℕ∞)) 1 3
   let : FiniteDimensional Real (TensorRSModel 1 3 Real E) := inferInstance
   intro x₀
   rw [contMDiffAt_section]

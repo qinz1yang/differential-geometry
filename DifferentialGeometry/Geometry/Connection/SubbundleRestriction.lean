@@ -68,7 +68,7 @@ def projectedCovariantDerivative
     CovariantDerivative I (Fin S.rank → ℝ) (fun x => S.fiber x) := by
   letI := S.totalSpaceTopology
   letI := S.fiberBundle
-  letI := S.vector_bundle
+  letI := S.vectorPrebundle.toVectorBundle
   letI := S.contMDiffVectorBundle
   let D := fun (σ : (x : M) → S.fiber x) (x : M) =>
     (S.fiberRetraction x).comp (cov (fun y => (σ y : V y)) x)
@@ -185,11 +185,11 @@ theorem contMDiff_restrict [IsManifold I ∞ M]
     (hD : ContMDiffCovariantDerivative cov ∞) :
     letI := S.totalSpaceTopology
     letI := S.fiberBundle
-    letI := S.vector_bundle
+    letI := S.vectorPrebundle.toVectorBundle
     ContMDiffCovariantDerivative (cov.restrict S hS) ∞ := by
   let _ := S.totalSpaceTopology
   let _ := S.fiberBundle
-  let _ := S.vector_bundle
+  let _ := S.vectorPrebundle.toVectorBundle
   let _ := S.contMDiffVectorBundle
   refine ⟨⟨?_⟩⟩
   intro σ hσ

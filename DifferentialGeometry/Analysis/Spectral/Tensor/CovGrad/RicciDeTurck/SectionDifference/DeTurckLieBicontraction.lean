@@ -313,8 +313,12 @@ theorem deTurckLieConnectionDifferenceDerivativeCovKernel_apply_extend (g₁ g_b
         (smoothExtensionTangent (I := I) x v0)
         (smoothExtensionTangent (I := I) x p)
         (smoothExtensionTangent (I := I) x q) x := by
-  have hp := smoothExtensionTangent_mdiff (I := I) x p x
-  have hq := smoothExtensionTangent_mdiff (I := I) x q x
+  have hp := (ContMDiffSection.mdifferentiable
+    (s := (ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
+      (F := E) (V := (TangentSpace I : M → Type _)) x p).choose)) x
+  have hq := (ContMDiffSection.mdifferentiable
+    (s := (ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
+      (F := E) (V := (TangentSpace I : M → Type _)) x q).choose)) x
   have h := TensorialAt.mkHom₂_apply (F := E) (F' := E)
     (V := (TangentSpace I : M → Type _)) (V' := (TangentSpace I : M → Type _))
     (Φ := fun Y Z => deTurckConnectionDifferenceCovDeriv (I := I) g₁ g_bg

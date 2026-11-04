@@ -33,12 +33,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
 
-local instance closureSphereConnected_R74b : ConnectedSpace ClosureSphere.{0} :=
-  have hS : ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
-    isConnected_iff_connectedSpace.mp (isConnected_sphere (by
-      rw [← Module.finrank_eq_rank]; simp) 0 zero_le_one)
-  Homeomorph.ulift.symm.surjective.connectedSpace Homeomorph.ulift.symm.continuous
-
 theorem arcEnds_of_sets {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
     {Z : ZeroDomains W} {Cu : CuspCores W E} {pieceSet A : Set W.Carrier}
     {slice : Bool → Set W.Carrier} (S : Bool → Set W.Carrier) (hp : pieceSet = A)

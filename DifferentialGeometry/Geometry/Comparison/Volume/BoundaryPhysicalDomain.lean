@@ -24,7 +24,7 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
 theorem boundaryPhase_positive_physical_domain (g : SmoothRiemannianMetric I M)
     (p : M) (hp : I.IsBoundaryPoint p) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      Analysis.inftyW_ne_zero (M := M)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -38,7 +38,7 @@ theorem boundaryPhase_positive_physical_domain (g : SmoothRiemannianMetric I M)
         ∀ s t : ℝ, 0 < s → s ≤ t → (σ v, t - a) ∈ k.geodesicFlowDomain →
           (σ v, s - a) ∈ k.geodesicFlowDomain := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    Analysis.inftyW_ne_zero (M := M)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g
@@ -50,7 +50,7 @@ theorem boundaryPhase_positive_physical_domain (g : SmoothRiemannianMetric I M)
       simpa only [zero_sub] using hz
     have hphysical := (boundaryPhase_physical_geodesic k W σ hσ v hv a 0 hz').1
     have hval := DifferentialGeometry.Manifold.contMDiff_intrinsicInterior_val
-      I ∞ Analysis.inftyW_ne_zero (M := M)
+      I ∞ (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
     have hcont : ContMDiffAt 𝓘(ℝ) I ∞
         (fun r => ((boundaryPhasePoint k σ v (r - a) : U) : M)) 0 :=
       hval.contMDiffAt.comp (f := fun r : ℝ =>

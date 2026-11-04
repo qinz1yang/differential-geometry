@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.VariationalEquation.FlatPairing
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.BoundedC0Semigroup
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
@@ -27,27 +28,6 @@ variable
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [CompactSpace M] [BoundarylessManifold I M]
       [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
-    [T2Space M] [SigmaCompactSpace M] in
-theorem basepoint_metric_along_curve
-    (g : SmoothRiemannianMetric I M) (X : Cₛ^∞⟮I; E, (TangentSpace I)⟯)
-    (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M)) (t : ℝ) (x : M) (v w : TangentSpace I x)
-    (horbit : HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => (Φ_fam s : M → M) x)
-        (Set.Ici (0 : ℝ)) t
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (-(X (Φ_fam t x)))))
-    (D : ℝ)
-    (h_regularity : HasDerivWithinAt
-      (fun s : ℝ => g.inner ((Φ_fam s : M → M) x)
-        (mfderiv I I (Φ_fam t : M → M) x v) (mfderiv I I (Φ_fam t : M → M) x w))
-      D (Set.Ici 0) t)
-    (h_compat : D = -metricTransportResidual (I := I) g X Φ_fam t x v w) :
-    HasDerivWithinAt
-      (fun s : ℝ => g.inner ((Φ_fam s : M → M) x)
-        (mfderiv I I (Φ_fam t : M → M) x v) (mfderiv I I (Φ_fam t : M → M) x w))
-      (-metricTransportResidual (I := I) g X Φ_fam t x v w) (Set.Ici 0) t := by
-  let _ := horbit
-  rwa [h_compat] at h_regularity
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -77,8 +57,7 @@ theorem basepoint_motion_datum
         (-metricTransportResidual (I := I) (g_DT t)
             (deTurckVF (I := I) (g_DT t) g_bg) Φ_fam t x v w) (Set.Ici 0) t := by
   intro t ht x v w
-  exact basepoint_metric_along_curve (I := I) (g_DT t)
-    (deTurckVF (I := I) (g_DT t) g_bg) Φ_fam t x v w (horbit t ht x)
-    (D t x v w) (h_regularity t ht x v w) (h_compat t ht x v w)
+  let _ := horbit t ht x
+  exact (h_regularity t ht x v w).congr_deriv (h_compat t ht x v w)
 
 end DifferentialGeometry.RicciFlow

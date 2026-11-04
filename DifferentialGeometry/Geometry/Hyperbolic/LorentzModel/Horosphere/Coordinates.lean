@@ -32,7 +32,7 @@ theorem vHeight_add (v w : LorVec (m + 1)) :
 
 theorem vHeight_smul (c : ℝ) (v : LorVec (m + 1)) :
     vHeight (c • v) = c * vHeight v := by
-  simp only [vHeight, tc_smul, Pi.smul_apply, smul_eq_mul]
+  simp only [vHeight, tc, Pi.smul_apply, smul_eq_mul]
   ring
 
 theorem lorB_ptInfty (v : LorVec (m + 1)) :
@@ -102,7 +102,14 @@ theorem lorB_ofCoordsVec_self (x : Horizontal m) {h : ℝ} (hh : h ≠ 0) :
 
 theorem tc_ofCoordsVec_pos (x : Horizontal m) {h : ℝ} (hh : 0 < h) :
     0 < tc (ofCoordsVec x h) := by
-  rw [ofCoordsVec, tc_add, tc_smul, tc_smul, tc_horoVec, ptInfty.tc_eq]
+  have hleft : tc (h⁻¹ • horoVec (fun i => x i)) =
+      h⁻¹ * tc (horoVec (fun i => x i)) := by
+    simpa only [tc, smul_eq_mul] using Pi.smul_apply h⁻¹ (horoVec (fun i => x i)) (Sum.inr 0)
+  have hright : tc ((h / 2) • (ptInfty : BoundaryH (m + 1)).val) =
+      (h / 2) * tc (ptInfty : BoundaryH (m + 1)).val := by
+    simpa only [tc, smul_eq_mul] using
+      Pi.smul_apply (h / 2) (ptInfty : BoundaryH (m + 1)).val (Sum.inr 0)
+  rw [ofCoordsVec, tc_add, hleft, hright, tc_horoVec, ptInfty.tc_eq]
   have := normSq_nonneg (fun i => x i)
   positivity
 

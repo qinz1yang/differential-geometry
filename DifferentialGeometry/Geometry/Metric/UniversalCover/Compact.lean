@@ -47,7 +47,7 @@ theorem universalCover_compactSpace_of_positiveSectional
   have hcoverNorm : IsMetricNorm (I := I) h :=
     fun x v => tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) h x v
   let : PseudoEMetricSpace (UniversalCover M) := UniversalCover.ucPseudoEMetricSpace h
-  let : IsRiemannianManifold I (UniversalCover M) := UniversalCover.isRiemannianManifold h
+  let : IsRiemannianManifold I (UniversalCover M) := instIsRiemannianManifold I
   let : CompleteSpace (UniversalCover M) :=
     UniversalCover.completeSpace_of_complete g hbaseNorm hcoverNorm
   obtain ⟨k, hk, hRic⟩ := hsec.exists_positive_ricci_bound hdim

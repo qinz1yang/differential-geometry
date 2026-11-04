@@ -153,12 +153,6 @@ lemma normalChartAt_symm_apply (g : SmoothRiemannianMetric I M) (p : M)
   exact expMapDiffeo_apply_eq (I := I) g p hv'
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma normalChartAt_contMDiffOn (g : SmoothRiemannianMetric I M) (p : M) :
-    ContMDiffOn I 𝓘(ℝ, E) 1 (normalChartAt (I := I) g p)
-      (normalChartAt (I := I) g p).source :=
-  (normalChartAt (I := I) g p).contMDiffOn_toFun
-
-omit [NeZero (Module.finrank ℝ E)] in
 lemma normalChartAt_symm_contMDiffOn (g : SmoothRiemannianMetric I M) (p : M) :
     ContMDiffOn 𝓘(ℝ, E) I 1 (normalChartAt (I := I) g p).symm
       (normalChartAt (I := I) g p).target :=

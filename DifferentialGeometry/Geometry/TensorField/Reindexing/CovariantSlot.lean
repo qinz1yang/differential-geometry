@@ -384,9 +384,6 @@ noncomputable def covGradBundleSmoothEquiv (r s : ℕ) :=
   letI : FiberBundle (TensorRSModel r (s + 1) ℝ E)
       (fun y : M => TensorRSSpace r (s + 1) I y) :=
     tensorRSBundleFiber r (s + 1)
-  letI : VectorBundle ℝ (TensorRSModel r (s + 1) ℝ E)
-      (fun y : M => TensorRSSpace r (s + 1) I y) :=
-    tensorRSBundle_vector r (s + 1)
   (ContMDiffVectorBundleEquiv.ofFiberwiseLinearEquiv
     (fun x => (covGradBundleEquiv (I := I) (M := M) r s x).toLinearEquiv)
     (covGradBundleEquiv_contMDiff_totalSpace (I := I) (M := M) r s)

@@ -26,10 +26,6 @@ theorem proj_trivialization_symm (b : R.Base) (y : R.neighborhood b × Circle) :
   rw [← R.projection_trivialization b ((R.trivialization b).symm y),
     Diffeomorph.apply_symm_apply]
 
-theorem mem_comap_neighborhood (b : R.Base) {x : R.domain} (hx : R.proj x ∈ R.neighborhood b) :
-    x ∈ TopologicalSpace.Opens.comap R.proj (R.neighborhood b) :=
-  hx
-
 theorem proj_preimage_eq_image_trivialization_symm (b : R.Base) {A : Set R.Base}
     (hA : A ⊆ R.neighborhood b) :
     R.proj ⁻¹' A = Subtype.val '' ((R.trivialization b).symm ''

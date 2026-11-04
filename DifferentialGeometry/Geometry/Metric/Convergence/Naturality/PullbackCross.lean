@@ -42,7 +42,7 @@ private theorem mvfderiv_comp_diffeomorphCross
       mvfderiv (I := J) f (Phi x)
         (mfderiv I J (Phi : M → N) x v) := by
   have hPhi : MDifferentiableAt I J (Phi : M → N) x :=
-    Phi.mdifferentiable Analysis.inftyW_ne_zero x
+    Phi.mdifferentiable (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   rw [mvfderiv_real_eq_mfderiv, mvfderiv_real_eq_mfderiv]
   simpa [Function.comp_def] using
     mfderiv_comp_apply (I := I) (I' := J) (I'' := 𝓘(Real, Real)) x hf hPhi v
@@ -135,7 +135,7 @@ theorem ricciTensor_cross
     DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
       (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) x
   let dPhi : TangentSpace I x ≃L[Real] TangentSpace J (Phi x) :=
-    Diffeomorph.mfderivToContinuousLinearEquiv Phi Analysis.inftyW_ne_zero x
+    Diffeomorph.mfderivToContinuousLinearEquiv Phi (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   let idxEquiv :
       Fin (Module.finrank Real (TangentSpace I x)) ≃
         Fin (Module.finrank Real (TangentSpace J (Phi x))) :=
@@ -149,7 +149,7 @@ theorem ricciTensor_cross
     intro u
     have hco :=
       Diffeomorph.mfderivToContinuousLinearEquiv_coe
-        (Φ := Phi) (x := x) Analysis.inftyW_ne_zero
+        (Φ := Phi) (x := x) (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
     exact congrArg
       (fun f : TangentSpace I x →L[Real] TangentSpace J (Phi x) => f u) hco
   have hbasis'_apply : ∀ j,
@@ -278,7 +278,7 @@ theorem normSq0S_pullbackCross_eval_of_orthonormal
   classical
   let : Fintype Idx := Fintype.ofFinite Idx
   let dPhi : TangentSpace I x ≃L[Real] TangentSpace J (Phi x) :=
-    Diffeomorph.mfderivToContinuousLinearEquiv Phi Analysis.inftyW_ne_zero x
+    Diffeomorph.mfderivToContinuousLinearEquiv Phi (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   let basis' : Module.Basis Idx Real (TangentSpace J (Phi x)) :=
     basis.map dPhi.toLinearEquiv
   have hdPhi_apply : ∀ v : TangentSpace I x,
@@ -286,7 +286,7 @@ theorem normSq0S_pullbackCross_eval_of_orthonormal
     intro v
     have h :=
       Diffeomorph.mfderivToContinuousLinearEquiv_coe
-        (Φ := Phi) (x := x) Analysis.inftyW_ne_zero
+        (Φ := Phi) (x := x) (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
     exact congrArg (fun f : TangentSpace I x →L[Real] TangentSpace J (Phi x) => f v) h
   have hbasis'_apply : ∀ i : Idx,
       basis' i = mfderiv I J (Phi : M → N) x (basis i) := by
@@ -342,7 +342,7 @@ theorem metricScalar_cross
     DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
       (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi) x
   let dPhi : TangentSpace I x ≃L[Real] TangentSpace J (Phi x) :=
-    Diffeomorph.mfderivToContinuousLinearEquiv Phi Analysis.inftyW_ne_zero x
+    Diffeomorph.mfderivToContinuousLinearEquiv Phi (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x
   let basis' : Module.Basis _ Real (TangentSpace J (Phi x)) :=
     basis.map dPhi.toLinearEquiv
   have hbasis'_apply : ∀ i,
@@ -350,7 +350,7 @@ theorem metricScalar_cross
     intro i
     have hco :=
       Diffeomorph.mfderivToContinuousLinearEquiv_coe
-        (Φ := Phi) (x := x) Analysis.inftyW_ne_zero
+        (Φ := Phi) (x := x) (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
     change (basis.map dPhi.toLinearEquiv) i = _
     rw [Module.Basis.map_apply]
     exact congrArg

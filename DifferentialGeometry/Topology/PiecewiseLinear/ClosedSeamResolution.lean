@@ -83,13 +83,10 @@ theorem exists_spliceArcFlip_ne_self : ∃ p ∈ spliceArcPos, spliceArcFlip p �
   rw [spliceArcFlip_apply_right]
   norm_num
 
-theorem swap_comp_swap_eqOn_spliceArcPos :
-    EqOn (Prod.swap ∘ Prod.swap) id spliceArcPos := fun p _ => Prod.swap_swap p
-
 theorem exists_swap_comp_swap_ne_spliceArcFlip :
     ∃ p ∈ spliceArcPos, (Prod.swap ∘ Prod.swap) p ≠ spliceArcFlip p := by
   obtain ⟨p, hp, hne⟩ := exists_spliceArcFlip_ne_self
-  exact ⟨p, hp, fun h => hne (h.symm.trans (swap_comp_swap_eqOn_spliceArcPos hp))⟩
+  exact ⟨p, hp, fun h => hne (h.symm.trans (Prod.swap_swap p))⟩
 
 theorem spliceArc_inter_lateral_eq_crossingArc :
     (spliceArcPos ∪ spliceArcNeg) ∩ spliceSquareBoundary

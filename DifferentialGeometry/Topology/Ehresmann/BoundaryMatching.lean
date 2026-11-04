@@ -66,8 +66,8 @@ theorem exists_prescribed_boundary_matching_of_isotopy :
   intro Θ P hh hl hP η₀ η₁ A Ainv hleft hright hA hAinv hzero hone
   let Hprod := unitCylinderDiffeomorphOfProduct a b η₀ Θ
   have hheight (p : S × unitInterval) : u (Hprod p) = a + (b - a) * p.2.1 := by
-    rw [unitCylinderDiffeomorphOfProduct_apply, hh, affineIntervalDiffeomorph_apply]
-    ring
+    rw [unitCylinderDiffeomorphOfProduct_apply, hh]
+    exact (iccHomeoI_symm_apply_coe a b _ p.2).trans (add_comm _ _)
   have hδ (x : S) : η₀ (A 1 x) = P.symm (η₁ x) := by
     rw [hone]
     exact η₀.apply_symm_apply (P.symm (η₁ x))

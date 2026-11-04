@@ -194,8 +194,6 @@ def cliffordMatching : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus :=
 
 theorem cliffordMatching_apply (t : Torus) : cliffordMatching t = t.swap := rfl
 
-theorem cliffordMatching_symm_apply (t : Torus) : cliffordMatching.symm t = t.swap := rfl
-
 def cliffordLeftParam : Torus ≃ₜ range cliffordLeftTorus.{u} :=
   isEmbedding_cliffordLeftTorus.toHomeomorph
 

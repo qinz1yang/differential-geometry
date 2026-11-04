@@ -195,11 +195,6 @@ theorem invert_po_smul_horo (x : Fin m → ℝ) (hx : x ≠ 0) :
     rw [invertLor_matOf]
     exact signMat_last_mulVec_horoVec x hx)
 
-theorem conjTranspose_eq_transpose (M : Matrix (Fin (m + 1) ⊕ Fin 1) (Fin (m + 1) ⊕ Fin 1) ℝ) :
-    Mᴴ = Mᵀ := by
-  ext a b
-  rw [Matrix.conjTranspose_apply, Matrix.transpose_apply, star_trivial]
-
 theorem single_dotProduct_mulVec_single
     (N : Matrix (Fin (m + 1) ⊕ Fin 1) (Fin (m + 1) ⊕ Fin 1) ℝ) (a b : Fin (m + 1) ⊕ Fin 1) :
     (Pi.single a (1:ℝ)) ⬝ᵥ (N *ᵥ (Pi.single b (1:ℝ))) = N a b := by
@@ -222,7 +217,7 @@ theorem exists_lorGrp_of_lorB_preserving
     rw [← lorB_mulVec, single_dotProduct_mulVec_single, lorB_eq_dotProduct,
       single_dotProduct_mulVec_single] at hab
     exact hab
-  have hMT : Mᴴ = Mᵀ := conjTranspose_eq_transpose M
+  have hMT : Mᴴ = Mᵀ := Matrix.conjTranspose_eq_transpose_of_trivial M
   have hQM : pmOneMat * Mᵀ * pmOneMat * M = 1 := by
     have he : pmOneMat * Mᵀ * pmOneMat * M = pmOneMat * (Mᵀ * pmOneMat * M) := by
       simp only [Matrix.mul_assoc]

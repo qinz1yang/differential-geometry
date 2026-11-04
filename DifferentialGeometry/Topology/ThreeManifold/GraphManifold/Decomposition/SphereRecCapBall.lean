@@ -30,10 +30,6 @@ local instance ballChartsCapBall : ChartedSpace (EuclideanHalfSpace 3) (ClosedCe
 local instance ballSmoothCapBall : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-local instance sphereDimFourCapBall :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨by simp⟩
-
 theorem range_subset_interior_of_boundary_eq_zeroSphere {W : CompactCarrier.{u}}
     {S : SphereSeam W} (P : PieceEmbedding W)
     (hbd : P.map '' (𝓡∂ 3).boundary P.Piece = S.zeroSphere) : range P.map ⊆ W.interior := by
@@ -187,7 +183,10 @@ theorem halfCollar_mem_image (b : Bool) (z : ClosureSphere.{u}) {s : ℝ} (hs0 :
     (hs1 : s < 1) :
     (D.sphereSeam c).collar (z, cutSideSign (sideCopy b) * s) ∈
       range (D.vertex (D.sphereSide c b)).piece.map := by
-  rw [← Vertex.image_eq_range_piece, cutSideSign_sideCopy]
+  have hcut : cutSideSign (sideCopy b) = if b then -1 else 1 := by
+    rw [sideCopy, apply_ite cutSideSign]
+    rfl
+  rw [← Vertex.image_eq_range_piece, hcut]
   cases b
   · simp only [Bool.false_eq_true, ↓reduceIte, one_mul]
     exact D.sphereSide_pos c z s hs0 hs1
@@ -250,7 +249,7 @@ theorem capUnion_eq_componentPiece (b : Bool) (hk : (D.vertex (D.sphereSide c b)
   have hclopen : IsClopen U := ⟨hUc.isClosed, hU⟩
   have hpi : IsClopen (DQ.piece i : Set X.Q.Carrier) := isClopen_componentsPiece DQ i
   let z₀ : ClosureSphere.{u} :=
-    @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ closureSphere_connectedSpace)
+    @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u}))
   have hx₀i : X.capping.core (X.cutSphere (sideCopy b) z₀) ∈ (DQ.piece i : Set X.Q.Carrier) :=
     X.sphere_mem_spherePiece DQ _ z₀
   have hx₀U : X.capping.core (X.cutSphere (sideCopy b) z₀) ∈ U :=

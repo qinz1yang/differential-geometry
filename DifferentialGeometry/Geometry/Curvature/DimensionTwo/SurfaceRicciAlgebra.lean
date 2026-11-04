@@ -5,8 +5,6 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Scaling
 
 @[expose] public section
 
-set_option autoImplicit false
-
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 noncomputable section
@@ -23,14 +21,6 @@ variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M]
-
-local instance surfaceRicciAlgebra_manifoldTwo : IsManifold I 2 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞)
-    (by decide : (2 : WithTop ℕ∞) ≤ ∞)
-
-local instance surfaceRicciAlgebra_manifoldThree : IsManifold I 3 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞)
-    (by decide : (3 : WithTop ℕ∞) ≤ ∞)
 
 theorem metricRicciAt_eq_half_scalar_smul_metric_of_finrank_two
     (g : SmoothRiemannianMetric I M) (hdim : Module.finrank Real E = 2) (x : M) :

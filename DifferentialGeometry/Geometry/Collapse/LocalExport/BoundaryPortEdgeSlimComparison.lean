@@ -183,7 +183,7 @@ theorem slim_edge_saturation_of_meeting_ball
     letI := mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)
     letI := radialScaledBundle g (ρ i)⁻¹ (inv_pos.mpr hri)
     letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-      radialScaledContinuous g (ρ i)⁻¹ (inv_pos.mpr hri)
+      Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hri) 2) g).toContinuousRiemannianMetric)
     letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
       radialScaledManifold (m := mX) g hmetric (ρ i)⁻¹ (inv_pos.mpr hri)
     letI : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ i)⁻¹ (inv_pos.mpr hri)).mpr hMc

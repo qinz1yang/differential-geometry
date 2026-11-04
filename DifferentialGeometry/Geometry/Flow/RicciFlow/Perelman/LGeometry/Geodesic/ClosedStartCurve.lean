@@ -299,7 +299,7 @@ theorem exists_lRegularizedFamily_of_start (S : SolutionOn (I := I) (M := M) D)
       lPhaseSeed_velocity (I := I) x0 ((hcurves Z hZ₁.1.1.1).2.2 s₁ hs₁K).2.1 hsrcZ
     change trivFromE (I := I) x0 (lPhaseCurve (I := I) x0 z s₁) (z s₁).2 = _
     rw [hηs₁, hzs₁, hseedZ]
-    exact trivFromE_trivToE (I := I) x0 hbaseZ _
+    exact (trivializationAt E (TangentSpace (I)) (x0)).symmL_continuousLinearMapAt (R := ℝ) hbaseZ _
   have hβη : EqOn (fun s => β₁ (Z, s)) (lPhaseCurve (I := I) x0 z) (Kf ∩ L) :=
     lRegularizedSolution_eqOn S hS T hKfo hKfc hs₁Kf isOpen_Ioo isPreconnected_Ioo hs₁L
       hcurveZ.2.2 hηreg (by rw [hηs₁]; exact (hαβ ⟨hs₁K, hs₁Kf⟩).symm)

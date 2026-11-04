@@ -338,7 +338,7 @@ theorem continuousOn_rotTwo : ContinuousOn σ.rotTwo (Metric.ball 0 1) := by
   intro z hz
   rw [mem_ball_zero_iff] at hz
   have hne : 1 - conj σ.vertexTwo * z ≠ 0 := by
-    rw [HypFold.conj_vertexTwo (σ := σ)]; exact HypFold.one_sub_vertexTwo_mul_ne_zero hσ hz
+    rw [(show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)]; exact HypFold.one_sub_vertexTwo_mul_ne_zero hσ hz
   have hm := (HypFold.contDiffAt_mob hne).continuousAt
   have e : σ.rotTwo = fun z => -exp ((σ.θ₂ : ℂ) * I) * HypFold.mob σ.vertexTwo z :=
     funext (HypFold.rotTwo_eq_mul_mob hσ)
@@ -469,7 +469,7 @@ theorem disjoint_discOne_discOneMirror : Disjoint (discOne D) (discOneMirror D) 
 
 theorem norm_rotTwo_conj (z : ℂ) : ‖σ.rotTwo (conj z)‖ = ‖σ.rotTwo z‖ := by
   rw [HypFold.norm_rotTwo hσ, HypFold.norm_rotTwo hσ]
-  conv_lhs => rw [← HypFold.conj_vertexTwo (σ := σ)]
+  conv_lhs => rw [← (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)]
   rw [HypFold.mob_conj_conj, Complex.norm_conj]
 
 theorem conj_mem_discTwo {z : ℂ} (hz : z ∈ discTwo D) : conj z ∈ discTwo D :=
@@ -501,7 +501,7 @@ theorem f_of_mem_discOne {z : ℂ} (hz : z ∈ discOne D) :
 theorem f_of_mem_discTwo {z : ℂ} (hz : z ∈ discTwo D) :
     z ∈ D.U ∧ D.f z = -(3 / 2) + σ.rotTwo z ^ σ.p₂ / 2 := by
   refine D.f_apexTwo z ⟨?_, ?_⟩
-  · rw [CompactShape.eps_of_hyp σ hσ, ofReal_one, one_mul, HypFold.conj_vertexTwo (σ := σ)]
+  · rw [CompactShape.eps_of_hyp σ hσ, ofReal_one, one_mul, (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)]
     exact HypFold.one_sub_vertexTwo_mul_ne_zero hσ hz.1
   · rw [CompactShape.disc_eq_mob hσ, ← HypFold.norm_rotTwo hσ]
     exact hz.2.trans_le (radTwo_le_apex D)

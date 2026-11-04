@@ -29,11 +29,11 @@ theorem isContMDiffRiemannianBundle
     (S : ContMDiffVectorSubbundle (I := I) (F := F) (V := V) (n := n)) (hmn : m ≤ n) :
     letI := S.totalSpaceTopology
     letI := S.fiberBundle
-    letI := S.vector_bundle
+    letI := S.vectorPrebundle.toVectorBundle
     IsContMDiffRiemannianBundle I m (Fin S.rank → ℝ) (fun x => S.fiber x) := by
   let _ := S.totalSpaceTopology
   let _ := S.fiberBundle
-  let _ := S.vector_bundle
+  let _ := S.vectorPrebundle.toVectorBundle
   let _ := S.contMDiffVectorBundle
   obtain ⟨g, hg, hinner⟩ :=
     IsContMDiffRiemannianBundle.exists_contMDiff (IB := I) (n := m) (F := F) (E := V)

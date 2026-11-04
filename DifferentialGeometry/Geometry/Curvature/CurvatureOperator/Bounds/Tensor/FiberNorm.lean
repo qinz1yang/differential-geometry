@@ -91,7 +91,7 @@ lemma riemannOp_tensorCov_frame_expand_rs
   have hw : w = ∑ j : Fin n, g.inner x (e j) w • e j := hv_expand w
   have hRv : R v = ∑ i : Fin n, g.inner x (e i) v • R (e i) := by
     conv_lhs => rw [hv]
-    rw [TensorMetric.map_finset_sum R]
+    rw [map_sum R]
     refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [ContinuousLinearMap.map_smul]
   have hRvw : R v w = ∑ i : Fin n, g.inner x (e i) v • R (e i) w := by
@@ -102,7 +102,7 @@ lemma riemannOp_tensorCov_frame_expand_rs
       ∑ j : Fin n, g.inner x (e j) w • R (e i) (e j) := by
     intro i
     conv_lhs => rw [hw]
-    rw [TensorMetric.map_finset_sum (R (e i))]
+    rw [map_sum (R (e i))]
     refine Finset.sum_congr rfl (fun j _ => ?_)
     rw [ContinuousLinearMap.map_smul]
   have hRvwT : R v w T = ∑ i : Fin n, g.inner x (e i) v • (R (e i) w) T := by

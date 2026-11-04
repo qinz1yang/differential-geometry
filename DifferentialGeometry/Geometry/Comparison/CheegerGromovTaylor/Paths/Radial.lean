@@ -88,8 +88,9 @@ private theorem radialFlat_extend_eq_radialPath
       (radialPath g p (normalFrame g p u) (by
         rw [expDomain_eq_univ_of_completeSpace g hEnorm p]
         trivial)).withSittingInstants t
-    rw [Path.withSittingInstants_apply, radialPath_apply]
-    simp only [flatTime, intrinsicFrame_apply, map_smul, expMap_eq_expMapIntrinsic g hEnorm p]
+    simp only [Path.withSittingInstants, Path.coe_reparam, Function.comp_apply,
+      radialPath_apply, flatTime, intrinsicFrame_apply, map_smul,
+      expMap_eq_expMapIntrinsic g hEnorm p]
   exact congrArg (IccExtend zero_le_one) hco
 
 theorem radialFlat_extend

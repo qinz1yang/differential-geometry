@@ -20,12 +20,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [BoundarylessManifold I M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M] [T2Space M] in
-theorem flowFamily_contMDiff_fixed_time
-    (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M)) (s : ℝ) :
-    ContMDiff I I ∞ (Φ_fam s : M → M) :=
-  (Φ_fam s).contMDiff
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M] [T2Space M] in
 theorem flowFamily_mdifferentiableAt_fixed_time
     (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M)) (s : ℝ) (x : M) :
     MDifferentiableAt I I (Φ_fam s : M → M) x := by
@@ -77,18 +71,6 @@ theorem flowFamily_hasMFDerivWithinAt_time
       ((1 : ℝ →L[ℝ] ℝ).smulRight (X s (Φ_fam s x))) :=
   hbare s hs hsT x
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M] [T2Space M]
-    [CompactSpace M] [SigmaCompactSpace M] in
-theorem flowFamily_continuousWithinAt_time
-    (X : ℝ → ∀ x : M, TangentSpace I x)
-    (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
-    (hbare : ∀ s : ℝ, 0 < s → s < T → ∀ x : M,
-      HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun u : ℝ => Φ_fam u x) (Ici 0) s
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (X s (Φ_fam s x))))
-    (s : ℝ) (hs : 0 < s) (hsT : s < T) (x : M) :
-    ContinuousWithinAt (fun u : ℝ => Φ_fam u x) (Ici 0) s :=
-  (hbare s hs hsT x).continuousWithinAt
-
 end TimeRegularity
 
 section RegularityPackage
@@ -120,7 +102,7 @@ private theorem flowFamily_regularity
         ((1 : ℝ →L[ℝ] ℝ).smulRight (X s (Φ_fam s x)))) ∧
     (∀ s : ℝ, 0 < s → s < T → ∀ x : M,
       ContinuousWithinAt (fun u : ℝ => Φ_fam u x) (Ici 0) s) :=
-  ⟨fun s => flowFamily_contMDiff_fixed_time Φ_fam s,
+  ⟨fun s => (Φ_fam s).contMDiff,
    fun s _Y hY => flowFamily_pushforward_contMDiff Φ_fam s hY,
    fun s x => flowFamily_mdifferentiableAt_fixed_time Φ_fam s x,
    hbare,

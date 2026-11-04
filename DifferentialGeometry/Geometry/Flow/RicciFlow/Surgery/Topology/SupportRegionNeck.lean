@@ -495,7 +495,9 @@ theorem exists_childCore_boundary_sphere_of_not_interior (x : G.transition.Child
       ConnectedComponents.mk (G.transition.trace.tubes.coreBoundarySphere b' y') =
         G.transition.childCoreComponent c := by
     intro y'
-    let : ConnectedSpace (Sphere 2) := sphere_connectedSpace
+    let : ConnectedSpace (Sphere 2) :=
+      Subtype.connectedSpace (isConnected_sphere (E := EuclideanSpace ℝ (Fin 3))
+        (by rw [← Module.finrank_eq_rank]; norm_num) 0 zero_le_one)
     have hpre : IsPreconnected
         (Set.range (G.transition.trace.tubes.coreBoundarySphere b')) :=
       isPreconnected_range (G.transition.trace.tubes.coreBoundarySphere b').continuous
@@ -878,12 +880,13 @@ private theorem exists_collarDiffeomorph (b : G.ChildBoundary c) :
     rw [hq]
     exact (G.levelSphere_eq_staticNeckPoint c b q).symm
 
-attribute [local instance] sphere_connectedSpace
-
 theorem exists_smoothBoundaryAtlas :
     Nonempty (DifferentialGeometry.Topology.SmoothBoundaryAtlas ThreeModel 3
       (supportRegion G c)) := by
   classical
+  let : ConnectedSpace (Sphere 2) :=
+    Subtype.connectedSpace (isConnected_sphere (E := EuclideanSpace ℝ (Fin 3))
+      (by rw [← Module.finrank_eq_rank]; norm_num) 0 zero_le_one)
   choose e he hlevel using fun b : G.ChildBoundary c => G.exists_collarDiffeomorph c b
   have hzero : ∀ (b : G.ChildBoundary c) (q : Sphere 2), (q, (0 : ℝ)) ∈ (e b).source :=
     fun b q => he b q

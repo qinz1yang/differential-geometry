@@ -22,7 +22,7 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
 
 theorem boundaryInteriorFlow_original_velocity (g : SmoothRiemannianMetric I M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      Analysis.inftyW_ne_zero (M := M)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -31,7 +31,7 @@ theorem boundaryInteriorFlow_original_velocity (g : SmoothRiemannianMetric I M) 
         mfderiv 𝓘(ℝ, E) I (Subtype.val : U → M) (k.geodesicFlow seed t).proj
           (k.geodesicFlow seed t).snd := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    Analysis.inftyW_ne_zero (M := M)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g
@@ -61,7 +61,7 @@ theorem boundaryInteriorFlow_original_velocity (g : SmoothRiemannianMetric I M) 
 
 theorem boundaryInteriorFlow_original_speed (g : SmoothRiemannianMetric I M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-      Analysis.inftyW_ne_zero (M := M)
+      (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
     let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
     let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
@@ -73,7 +73,7 @@ theorem boundaryInteriorFlow_original_speed (g : SmoothRiemannianMetric I M) :
         (mfderiv 𝓘(ℝ, E) I (Subtype.val : U → M) seed.proj seed.snd)
         (mfderiv 𝓘(ℝ, E) I (Subtype.val : U → M) seed.proj seed.snd) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
-    Analysis.inftyW_ne_zero (M := M)
+    (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
   let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
   let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g

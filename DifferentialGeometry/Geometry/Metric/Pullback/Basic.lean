@@ -247,12 +247,6 @@ theorem Diffeomorph.pullbackInner_contMDiff
         ((Diffeomorph.pullbackInner g Φ x : E →L[ℝ] E →L[ℝ] ℝ))) :=
   (Diffeomorph.pullbackMetric g Φ).contMDiff
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I ∞ N] in
-theorem Diffeomorph.mfderiv_contMDiff
-    (Φ : M ≃ₘ⟮I, I⟯ N) :
-    ContMDiff I I ∞ (Φ : M → N) :=
-  Φ.contMDiff
-
 omit [FiniteDimensional ℝ E] in
 theorem bilinear_comp_self_contMDiff :
     ContMDiff

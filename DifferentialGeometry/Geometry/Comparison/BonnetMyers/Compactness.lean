@@ -27,15 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H]
 
-omit [NeZero (Module.finrank ℝ E)] in
-theorem tangent_closedBall_isCompact
-    {M : Type*}
-    (I : ModelWithCorners ℝ E H)
-    [TopologicalSpace M] [ChartedSpace H M]
-    (p : M) {R : ℝ} :
-    IsCompact (Metric.closedBall (0 : TangentSpace I p) R) := by
-  have : ProperSpace E := FiniteDimensional.proper_real E
-  exact isCompact_closedBall (0 : TangentSpace I p) R
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem isCompact_image_closedBall_under_expMapIntrinsic

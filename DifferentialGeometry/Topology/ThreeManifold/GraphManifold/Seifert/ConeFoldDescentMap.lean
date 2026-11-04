@@ -142,7 +142,8 @@ theorem unitOf_three_mul {w : ℂ} (hw : w ≠ 0) : unitOf (3 * w) = unitOf w :=
   exact h
 
 theorem coe_logPoint' (p : ModelCoordinates) : (logPoint p : ℂ) = ⟨p 0, Real.exp (p 1)⟩ := by
-  rw [coe_logPoint]
+  rw [show (logPoint p : ℂ) = (p 0 : ℂ) + (Real.exp (p 1) : ℂ) * Complex.I from
+    UpperHalfPlane.coe_mk _ _]
   apply Complex.ext <;> simp [-Complex.ofReal_exp]
 
 theorem logPoint_im_pos (p : ModelCoordinates) : 0 < (logPoint p : ℂ).im := by

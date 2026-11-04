@@ -20,16 +20,6 @@ namespace Topology
 
 universe u v
 
-theorem simplyConnectedSpace_of_homotopyEquiv_of_pathConnected
-    {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
-    (e : X ≃ₕ Y) [PathConnectedSpace X] [SimplyConnectedSpace Y] :
-    SimplyConnectedSpace X := by
-  obtain ⟨x₀⟩ := (inferInstance : Nonempty X)
-  refine (VanKampen.simplyConnectedSpace_iff_fundamentalGroup_subsingleton X x₀).mpr ?_
-  exact @Equiv.subsingleton _ _
-    (fundamentalGroupMulEquivOfHomotopyEquiv e x₀ (e.toFun x₀) rfl).toEquiv
-    (inferInstance : Subsingleton (FundamentalGroup Y (e.toFun x₀)))
-
 end Topology
 
 end DifferentialGeometry
@@ -48,10 +38,9 @@ def cappedChildHomotopyEquivalentCore (c : ConnectedComponents Q.Carrier) : Prop
 theorem childCore_simplyConnected_of_cappedChildHomotopyEquivalentCore
     (c : ConnectedComponents Q.Carrier)
     (hcap : cappedChildHomotopyEquivalentCore E c)
-    [PathConnectedSpace (E.ChildCore c)] [SimplyConnectedSpace Q.Carrier] :
+    [SimplyConnectedSpace Q.Carrier] :
     SimplyConnectedSpace (E.ChildCore c) :=
-  DifferentialGeometry.Topology.simplyConnectedSpace_of_homotopyEquiv_of_pathConnected
-    hcap.some
+  ContinuousMap.HomotopyEquiv.simplyConnectedSpace hcap.some
 
 end SmoothCutCapTransition
 

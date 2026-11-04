@@ -175,14 +175,6 @@ def fiberBundle (k : ℕ) :
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   exact (vectorPrebundle F V k).toFiberBundle
 
-theorem vector_bundle (k : ℕ) :
-    letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
-    letI := totalSpaceTopology F V k
-    letI := fiberBundle F V k
-    VectorBundle ℝ (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) := by
-  let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
-  exact (vectorPrebundle F V k).toVectorBundle
-
 def trivialization (k : ℕ) (e : Trivialization F (π F V)) [he : MemTrivializationAtlas e] :
     letI := totalSpaceTopology F V k
     Trivialization (⋀[ℝ]^k F) (π (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x))) := by
@@ -244,7 +236,7 @@ theorem contMDiffVectorBundle (k : ℕ) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := totalSpaceTopology F V k
     letI := fiberBundle F V k
-    letI := vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     ContMDiffVectorBundle n (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) IB := by
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let : (vectorPrebundle F V k).IsContMDiff IB n := vectorPrebundle_isContMDiff F V k
@@ -272,10 +264,10 @@ private theorem map_inCoordinates (k : ℕ) (x y : B)
     letI : ∀ z, FiniteDimensional ℝ (V₂ z) := fun z => VectorBundle.finiteDimensional ℝ F₂ V₂ z
     letI := totalSpaceTopology F₁ V₁ k
     letI := fiberBundle F₁ V₁ k
-    letI := vector_bundle F₁ V₁ k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F₁ V₁ k).toVectorBundle
     letI := totalSpaceTopology F₂ V₂ k
     letI := fiberBundle F₂ V₂ k
-    letI := vector_bundle F₂ V₂ k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F₂ V₂ k).toVectorBundle
     ContinuousLinearMap.inCoordinates (⋀[ℝ]^k F₁) (fun z => ⋀[ℝ]^k (V₁ z))
         (⋀[ℝ]^k F₂) (fun z => ⋀[ℝ]^k (V₂ z)) x y x y
         (exteriorPower.mapContinuousLinearMap k φ) =
@@ -285,10 +277,10 @@ private theorem map_inCoordinates (k : ℕ) (x y : B)
   let : ∀ z, FiniteDimensional ℝ (V₂ z) := fun z => VectorBundle.finiteDimensional ℝ F₂ V₂ z
   let := totalSpaceTopology F₁ V₁ k
   let := fiberBundle F₁ V₁ k
-  let := vector_bundle F₁ V₁ k
+  let := (Bundle.ExteriorPower.vectorPrebundle F₁ V₁ k).toVectorBundle
   let := totalSpaceTopology F₂ V₂ k
   let := fiberBundle F₂ V₂ k
-  let := vector_bundle F₂ V₂ k
+  let := (Bundle.ExteriorPower.vectorPrebundle F₂ V₂ k).toVectorBundle
   apply ContinuousLinearMap.ext
   intro u
   have h₁e : y ∈ (trivializationAt (⋀[ℝ]^k F₁) (fun z => ⋀[ℝ]^k (V₁ z)) x).baseSet := h₁
@@ -317,10 +309,10 @@ theorem contMDiff_mapContinuousLinearMap (k : ℕ) (n : ℕ∞ω)
     letI : ∀ z, FiniteDimensional ℝ (V₂ z) := fun z => VectorBundle.finiteDimensional ℝ F₂ V₂ z
     letI := totalSpaceTopology F₁ V₁ k
     letI := fiberBundle F₁ V₁ k
-    letI := vector_bundle F₁ V₁ k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F₁ V₁ k).toVectorBundle
     letI := totalSpaceTopology F₂ V₂ k
     letI := fiberBundle F₂ V₂ k
-    letI := vector_bundle F₂ V₂ k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F₂ V₂ k).toVectorBundle
     ContMDiff IB (IB.prod 𝓘(ℝ, (⋀[ℝ]^k F₁) →L[ℝ] ⋀[ℝ]^k F₂)) n
       (fun x => (⟨x, exteriorPower.mapContinuousLinearMap k (φ x)⟩ :
         TotalSpace ((⋀[ℝ]^k F₁) →L[ℝ] ⋀[ℝ]^k F₂)
@@ -329,10 +321,10 @@ theorem contMDiff_mapContinuousLinearMap (k : ℕ) (n : ℕ∞ω)
   let : ∀ z, FiniteDimensional ℝ (V₂ z) := fun z => VectorBundle.finiteDimensional ℝ F₂ V₂ z
   let := totalSpaceTopology F₁ V₁ k
   let := fiberBundle F₁ V₁ k
-  let := vector_bundle F₁ V₁ k
+  let := (Bundle.ExteriorPower.vectorPrebundle F₁ V₁ k).toVectorBundle
   let := totalSpaceTopology F₂ V₂ k
   let := fiberBundle F₂ V₂ k
-  let := vector_bundle F₂ V₂ k
+  let := (Bundle.ExteriorPower.vectorPrebundle F₂ V₂ k).toVectorBundle
   intro x
   have hx := hφ x
   rw [contMDiffAt_hom_bundle] at hx ⊢

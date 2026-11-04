@@ -16,11 +16,6 @@ attribute [local instance] MeasureTheory.Measure.Subtype.measureSpace
 
 namespace DifferentialGeometry.Integral
 
-local instance : IsFiniteMeasure (volume : Measure (Icc (0 : ℝ) 1)) where
-  measure_univ_lt_top := by
-    rw [MeasureTheory.Measure.Subtype.volume_univ measurableSet_Icc.nullMeasurableSet]
-    exact isCompact_Icc.measure_lt_top
-
 private theorem radialIntegral_eq_integral_subtype
     {E F : Type*} [AddCommMonoid E] [Module ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (k : ℕ) (f : E → F) (x : E) :
@@ -37,6 +32,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem continuousOn_radialIntegral (k : ℕ) {f : E → F} {U : Set E}
     (hstar : StarConvex ℝ 0 U) (hf : ContinuousOn f U) :
     ContinuousOn (radialIntegral k f) U := by
+  have : IsFiniteMeasureOnCompacts (volume : Measure (Icc (0 : ℝ) 1)) :=
+    IsFiniteMeasureOnCompacts.comap' (volume : Measure ℝ) continuous_subtype_val
+      (MeasurableEmbedding.subtype_coe measurableSet_Icc)
+  have : IsFiniteMeasure (volume : Measure (Icc (0 : ℝ) 1)) :=
+    MeasureTheory.CompactSpace.isFiniteMeasure
   have hF : ContinuousOn
       (fun p : E × Icc (0 : ℝ) 1 => (p.2 : ℝ) ^ k • f ((p.2 : ℝ) • p.1))
       (U ×ˢ univ) := by
@@ -53,6 +53,11 @@ theorem hasFDerivAt_radialIntegral (k : ℕ) {f : E → F} {U : Set E}
     (hU : IsOpen U) (hstar : StarConvex ℝ 0 U) (hf : ContDiffOn ℝ 1 f U)
     {x : E} (hx : x ∈ U) :
     HasFDerivAt (radialIntegral k f) (radialIntegral (k + 1) (fderiv ℝ f) x) x := by
+  have : IsFiniteMeasureOnCompacts (volume : Measure (Icc (0 : ℝ) 1)) :=
+    IsFiniteMeasureOnCompacts.comap' (volume : Measure ℝ) continuous_subtype_val
+      (MeasurableEmbedding.subtype_coe measurableSet_Icc)
+  have : IsFiniteMeasure (volume : Measure (Icc (0 : ℝ) 1)) :=
+    MeasureTheory.CompactSpace.isFiniteMeasure
   let A := fun v : E => fun s : Icc (0 : ℝ) 1 => (s : ℝ) ^ k • f ((s : ℝ) • v)
   let A' := fun v : E => fun s : Icc (0 : ℝ) 1 =>
     (s : ℝ) ^ (k + 1) • fderiv ℝ f ((s : ℝ) • v)
@@ -100,6 +105,11 @@ theorem contDiffOn_radialIntegral_joint
     (hstar : StarConvex ℝ 0 U) {f : P → E → F}
     (hf : ContDiffOn ℝ n (Function.uncurry f) (S ×ˢ U)) :
     ContDiffOn ℝ n (fun p : P × E => radialIntegral k (f p.1) p.2) (S ×ˢ U) := by
+  have : IsFiniteMeasureOnCompacts (volume : Measure (Icc (0 : ℝ) 1)) :=
+    IsFiniteMeasureOnCompacts.comap' (volume : Measure ℝ) continuous_subtype_val
+      (MeasurableEmbedding.subtype_coe measurableSet_Icc)
+  have : IsFiniteMeasure (volume : Measure (Icc (0 : ℝ) 1)) :=
+    MeasureTheory.CompactSpace.isFiniteMeasure
   let A : (P × E) × ℝ → P × E := fun z => (z.1.1, z.2 • z.1.2)
   let Ω := A ⁻¹' (S ×ˢ U)
   have hA : ContDiff ℝ n A := by fun_prop

@@ -98,7 +98,7 @@ private lemma chart_christoffel_expansion_nabla_W_alpha_chartBasis
     rw [hv_def]
     have heq : DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x =
         trivFromE (I := I) α x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := rfl
-    rw [heq, trivToE_trivFromE (I := I) α hx_base ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)]
+    rw [heq, (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hx_base ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)]
   have hLC_apply :
       (LeviCivita (I := I) g) (W : ∀ x : M, TangentSpace I x) x v =
         chartLeviCivita (I := I) g α (W : ∀ x : M, TangentSpace I x) x v :=
@@ -118,7 +118,7 @@ private lemma chart_christoffel_expansion_nabla_W_alpha_chartBasis
           christoffelCorrection (I := I) g α x
             (chartESectionRepr (I := I) α
               (W : ∀ x : M, TangentSpace I x) x) v from
-      trivToE_trivFromE (I := I) α hx_base _]
+      (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hx_base _]
   rw [map_add, Finsupp.add_apply]
   congr 1
   · rw [h_trivToE_v]
@@ -472,12 +472,12 @@ theorem chartLieDerivMetricMatrix_eq_lieDerivMetric_chartBasis
     rw [hvα_def]
     have heq : DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x =
         trivFromE (I := I) α x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) := rfl
-    rw [heq, trivToE_trivFromE (I := I) α hx_base ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)]
+    rw [heq, (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hx_base ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)]
   have h_trivToE_wα : trivToE (I := I) α x wα = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j := by
     rw [hwα_def]
     have heq : DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x =
         trivFromE (I := I) α x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := rfl
-    rw [heq, trivToE_trivFromE (I := I) α hx_base ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)]
+    rw [heq, (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hx_base ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)]
   have hgram : ∀ a b : Fin (Module.finrank ℝ E),
       chartGramOnE (I := I) g α a b (extChartAt I α x) =
         DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g α x a b := by

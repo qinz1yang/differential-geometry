@@ -316,7 +316,8 @@ lemma isSmall.affSing_mem {m : ℕ} {σ : C(Δ m, X)} {k : ℕ} (h : isSmall U �
   obtain ⟨i, hi⟩ :=
     h (Set.range (affineSimplex w)) ((diam_image_range_affineSimplex_le w).trans hw)
   refine ⟨i, (mem_singSub_iff X (U i) _).mpr ?_⟩
-  rw [toSSetObjEquiv_affSing]
+  rw [show X.toSSetObjEquiv _ (affSing σ w) = σ.comp (affineSimplex w) from
+    Equiv.apply_symm_apply _ _]
   rintro _ ⟨t, rfl⟩
   exact hi ⟨affineSimplex w t, ⟨t, rfl⟩, rfl⟩
 

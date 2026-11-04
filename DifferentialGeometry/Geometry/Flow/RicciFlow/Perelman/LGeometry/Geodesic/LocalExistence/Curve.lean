@@ -106,7 +106,7 @@ theorem exists_lRegularizedCurve_at
     change trivFromE (I := I) x (alpha s0) (z s0).2 = A0
     rw [halpha0, hz0]
     simp only [z0]
-    exact trivFromE_trivToE (I := I) x
+    exact (trivializationAt E (TangentSpace (I)) (x)).symmL_continuousLinearMapAt (R := ℝ)
       (FiberBundle.mem_baseSet_trivializationAt' x) A0
   · intro s hs
     have hsdata := hdata s hs

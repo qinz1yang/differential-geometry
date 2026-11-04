@@ -137,7 +137,7 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
       chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
     have hYb_eq : chartParallelExtend (I := I) α b v b = v := by
       unfold chartParallelExtend
-      exact trivFromE_trivToE (I := I) α hb_base v
+      exact (trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) hb_base v
     have hτ_at :
         MDifferentiableAt I (I.prod 𝓘(ℝ, E →L[ℝ] Tensor0SModel 0 ℝ E))
           (fun y : M => TotalSpace.mk' (E →L[ℝ] Tensor0SModel 0 ℝ E)
@@ -297,7 +297,7 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
       chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
     have hYb_eq : chartParallelExtend (I := I) α b v b = v := by
       unfold chartParallelExtend
-      exact trivFromE_trivToE (I := I) α hb_base v
+      exact (trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) hb_base v
     have hτ_at :
         MDifferentiableAt I (I.prod 𝓘(ℝ, E →L[ℝ] Tensor0SModel (s + 1) ℝ E))
           (fun y : M => TotalSpace.mk' (E →L[ℝ] Tensor0SModel (s + 1) ℝ E)

@@ -318,7 +318,7 @@ theorem boundedPlugSideBallMap_outer (i : Fin 2) (x : EuclideanSpace ℝ (Fin 3)
     boundedPlugSideBallMap d hs hI A hA hav E h hlin i x =
       (boundedPlugCutBoundary d hs hI A hA hav).sphereCapCore
         (sphereCutAmbientPartialDiffeomorph (boundedPlugCutCollars d)
-          (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)
+          (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise)
           (E.boundedSplitTubeMap h hlin
             (sphereDirection SplitTube.poleS2 x, boundedPlugCapShellSign i * ‖x‖))) := by
   rw [boundedPlugSideBallMap_shell d hs hI A hA hav E h hlin i x (by linarith)]

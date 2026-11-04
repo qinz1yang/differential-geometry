@@ -112,18 +112,6 @@ omit [CompleteSpace E]
   [NeZero (Module.finrank ℝ E)]
   [T2Space M] [BoundarylessManifold I M] in
 @[simp]
-lemma lowerAllUpperIndicesEquiv_symm_apply_apply
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
-    (T : TensorRSModel r s ℝ E) :
-    (lowerAllUpperIndicesEquiv (I := I) (M := M) g r s x).symm
-        (TensorMetric.lowerAllUpperIndices (I := I) (M := M) g r s x T) = T := by
-  have h := (lowerAllUpperIndicesEquiv (I := I) (M := M) g r s x).symm_apply_apply T
-  rwa [lowerAllUpperIndicesEquiv_apply] at h
-
-omit [CompleteSpace E]
-  [NeZero (Module.finrank ℝ E)]
-  [T2Space M] [BoundarylessManifold I M] in
-@[simp]
 lemma lowerAllUpperIndicesEquiv_apply_symm_apply
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
     (U : Tensor0SModel (r + s) ℝ E) :

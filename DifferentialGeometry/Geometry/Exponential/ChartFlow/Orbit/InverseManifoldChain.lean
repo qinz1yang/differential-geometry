@@ -64,9 +64,14 @@ theorem eventually_hasDerivAt_chartPhaseVF_at_zero_section
   have hf_extsrc : f s ∈ (extChartAt I.tangent q₀).source := by
     rw [extChartAt_source]; exact hf_chsrc
   rw [hasDerivAt_iff_hasFDerivAt]
-  refine (DifferentialGeometry.HasMFDerivAt.hasFDerivAt_model
+  refine (_root_.HasMFDerivAt.hasFDerivAt
     (HasMFDerivAt.comp s (hasMFDerivAt_extChartAt (I := I.tangent) hf_chsrc)
       hHas)).congr_fderiv ?_
+  change tangentLinearMapToModel (I := 𝓘(ℝ, ℝ)) (I' := I.tangent)
+      (x := s) (y := (chartAt (ModelProd H E) q₀) (f s))
+      ((mfderiv I.tangent I.tangent (chartAt (ModelProd H E) q₀) (f s)).comp
+        ((1 : ℝ →L[ℝ] ℝ).smulRight
+          (geodesicVectorFieldChart (I := I) g α (f s)))) = _
   refine (tangentLinearMapToModel_comp _ _).trans ?_
   apply ContinuousLinearMap.ext
   intro a

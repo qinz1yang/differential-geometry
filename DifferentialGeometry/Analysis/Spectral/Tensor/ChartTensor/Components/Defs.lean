@@ -6,6 +6,7 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Mathlib.Topology.Algebra.Module.Multilinear.Basic
 public import Mathlib.Topology.Algebra.Module.Multilinear.Topology
 public import Mathlib.Analysis.Normed.Operator.Bilinear
+public import Mathlib.Topology.Algebra.Support
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
 public import DifferentialGeometry.Analysis.Calculus.ChartPushforward
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
@@ -525,24 +526,6 @@ theorem tensorChartComponentPou_contMDiff
     (tensorChartComponentRaw_contMDiffOn_chart_source
       (I := I) (M := M) g r s S α Idx Jdx)
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem tensorChartComponentPou_hasCompactSupport
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    HasCompactSupport (tensorChartComponentPou (I := I) (M := M)
-      g r s S α Idx Jdx) := by
-  classical
-  have hsub :
-      tsupport (tensorChartComponentPou (I := I) (M := M)
-        g r s S α Idx Jdx) ⊆
-        (Set.univ : Set M) := fun _ _ => trivial
-  have hcompact : IsCompact (Set.univ : Set M) := isCompact_univ
-  have htsupp_closed : IsClosed (tsupport (tensorChartComponentPou (I := I) (M := M)
-      g r s S α Idx Jdx)) := isClosed_tsupport _
-  exact (hcompact.of_isClosed_subset htsupp_closed hsub)
-
 end RawComponentSmoothness
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -557,7 +540,8 @@ theorem tensorChartComponent_contMDiff
   exact (DifferentialGeometry.Analysis.Calculus.contMDiff_chartPushedRaw_of_tsupport_subset
     (I := I) (M := M) α
     (tensorChartComponentPou_contMDiff (I := I) (M := M) g r s S α Idx Jdx)
-    (tensorChartComponentPou_hasCompactSupport (I := I) (M := M) g r s S α Idx Jdx)
+    (HasCompactSupport.of_compactSpace
+      (tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx))
     (tensorChartComponentPou_support_subset_chart_source
       (I := I) (M := M) g r s S α Idx Jdx)).1
 
@@ -571,7 +555,8 @@ theorem tensorChartComponent_hasCompactSupport
       (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) := by
   exact DifferentialGeometry.Analysis.Calculus.hasCompactSupport_chartPushedRaw_of_tsupport_subset
     (I := I) (M := M) α
-    (tensorChartComponentPou_hasCompactSupport (I := I) (M := M) g r s S α Idx Jdx)
+    (HasCompactSupport.of_compactSpace
+      (tensorChartComponentPou (I := I) (M := M) g r s S α Idx Jdx))
     (tensorChartComponentPou_support_subset_chart_source
       (I := I) (M := M) g r s S α Idx Jdx)
 

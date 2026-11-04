@@ -28,11 +28,6 @@ theorem preimageValHomeomorph_apply {X : Type*} [TopologicalSpace X] (U : Set X)
     (h : A ⊆ U) (x : (Subtype.val ⁻¹' A : Set U)) :
     (preimageValHomeomorph U A h x : X) = x.1.1 := rfl
 
-@[simp]
-theorem preimageValHomeomorph_symm_apply {X : Type*} [TopologicalSpace X] (U : Set X)
-    (A : Set X) (h : A ⊆ U) (y : A) :
-    ((preimageValHomeomorph U A h).symm y : X) = y.1 := rfl
-
 namespace TorusPresentation
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (S : Finset (Fin T.components.count))

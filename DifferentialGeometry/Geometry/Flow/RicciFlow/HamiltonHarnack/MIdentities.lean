@@ -537,7 +537,7 @@ theorem hamiltonMAt_apply
           metricRicci (I := I) (M := M) (S.family.metric clock.time) x (vec2 A B) := by
   have h := hamiltonMAt_eq_hamiltonDivPAt_add (I := I) S hS clock ht x
   have hAB := congrArg (fun T => T (vec2 A B)) h
-  simpa only [Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply, smul_eq_mul] using hAB
+  simpa only [add_apply, Tensor0SSpace.smul_apply, smul_eq_mul] using hAB
 
 omit [SigmaCompactSpace M] in
 theorem hamiltonMAt_apply_basis
@@ -957,7 +957,7 @@ theorem hamiltonMbarAt_symm
     have hsquare := hamiltonRicciSquareAt_symm (I := I) g basis gInv hinv a b
     have hcurv := hamiltonCurvatureRicciAt_symm (I := I) g basis gInv hinv a b
     simp only [hamiltonMbarAt, two_smul, Tensor0SSpace.sub_apply,
-      Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
+      add_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
     rw [hrough, hhess, hcurv, hsquare]
   have hsymm :=
     DifferentialGeometry.Tensor.Coordinates.tensor0S_two_symm_of_coordFrame
@@ -985,7 +985,7 @@ theorem hamiltonMAt_symm
         metricRicci (I := I) (M := M) (S.family.metric clock.time) x (vec2 B A) := by
     simpa using
       metricRicciAt_symm (I := I) (M := M) (S.family.metric clock.time) x A B
-  simp only [hamiltonMAt, Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply]
+  simp only [hamiltonMAt, add_apply, Tensor0SSpace.smul_apply]
   rw [hamiltonMbarAt_symm (I := I), hRic]
 
 end DifferentialGeometry.RicciFlow

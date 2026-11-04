@@ -1,8 +1,8 @@
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import DifferentialGeometry.Analysis.Convex.Differentiability
-public import DifferentialGeometry.Analysis.Convex.Integral
 
 @[expose] public section
 
@@ -16,7 +16,7 @@ theorem ConvexOn.convolution_left
     (hκ : ∀ᵐ z ∂μ, 0 ≤ κ z)
     (hi : ConvolutionExists κ f (ContinuousLinearMap.lsmul ℝ ℝ) μ) :
     ConvexOn ℝ univ (κ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] f) := by
-  apply convexOn_integral convex_univ _ (fun x _ => hi x)
+  apply integral_convexOn_of_integrand_ae convex_univ _ (fun x _ => hi x)
   filter_upwards [hκ] with z hz
   refine ⟨convex_univ, fun x _ y _ a b ha hb hab => ?_⟩
   have heq : (a • x + b • y) - z = a • (x - z) + b • (y - z) := by
@@ -58,7 +58,7 @@ theorem ConvexOn.convolution_add_quadratic
     have h : Integrable (fun z => κ z * f (x - z) + κ z * Q x) μ :=
       (hint x).add (hκi.mul_const (Q x))
     simpa only [mul_add] using h
-  have h := convexOn_integral convex_univ
+  have h := integral_convexOn_of_integrand_ae convex_univ
     (hκ.mono fun z hz => (hconv z).smul hz) (fun x _ => hi' x)
   apply h.congr
   intro x _

@@ -69,7 +69,10 @@ theorem faces_ball {W : CompactCarrier.{u}} (P : PieceEmbedding W)
     (e : P.Piece ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3) :
     Finite (ModelBoundaryFace P) ∧ ∀ m : ModelBoundaryFace P,
       Nonempty (P.map '' m.1 ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := by
-  have _ := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.connectedSpace_sphereTwo
+  have _ :=
+    isConnected_iff_connectedSpace.mp
+      (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
+        (0 : EuclideanSpace ℝ (Fin 3)) (r := 1) (by norm_num))
   have hS : ∀ x : ClosedCell 3, (𝓡∂ 3).IsBoundaryPoint x ↔ ‖x.1‖ = 1 := fun x =>
     Set.ext_iff.mp (DifferentialGeometry.Topology.Manifold.closedCell_boundary_eq_sphere 2) x
   have hbd : ∀ q : P.Piece, q ∈ (𝓡∂ 3).boundary P.Piece ↔ ‖(e q).1‖ = 1 := fun q =>
@@ -98,7 +101,10 @@ theorem faces_puncturedProjectiveThreeSpace {W : CompactCarrier.{u}} (P : PieceE
     (hr : range f = {x | x ∉ c.chart '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1}) :
     Finite (ModelBoundaryFace P) ∧ ∀ m : ModelBoundaryFace P,
       Nonempty (P.map '' m.1 ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := by
-  have _ := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.connectedSpace_sphereTwo
+  have _ :=
+    isConnected_iff_connectedSpace.mp
+      (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
+        (0 : EuclideanSpace ℝ (Fin 3)) (r := 1) (by norm_num))
   have hc2 := c.closedBall_subset_source
   have hc1 : Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 ⊆ c.chart.source :=
     (_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans hc2
@@ -138,7 +144,10 @@ theorem faces_sphereInterval {W : CompactCarrier.{u}} (P : PieceEmbedding W)
     (e : (ClosureSphere.{u} × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), 𝓡∂ 3⟯ P.Piece) :
     Finite (ModelBoundaryFace P) ∧ ∀ m : ModelBoundaryFace P,
       Nonempty (P.map '' m.1 ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := by
-  have _ := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.connectedSpace_sphereTwo
+  have _ :=
+    isConnected_iff_connectedSpace.mp
+      (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
+        (0 : EuclideanSpace ℝ (Fin 3)) (r := 1) (by norm_num))
   let g : Bool → Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 → P.Piece := fun b z =>
     e (ULift.up z, iccEnd b)
   have hend : ∀ b b' : Bool, iccEnd b = iccEnd b' → b = b' := fun b b' h =>

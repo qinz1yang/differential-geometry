@@ -196,7 +196,7 @@ private theorem regularityAt_of_punct
     rw [← hrepr]
     simp only [chartRepAtBase_apply]
     exact congrArg (fun A : TangentSpace I (alpha r) ↦ (A : E))
-      (trivFromE_trivToE (I := I) x hrbase (X r))
+      ((trivializationAt E (TangentSpace (I)) (x)).symmL_continuousLinearMapAt (R := ℝ) hrbase (X r))
   have hcov :=
     DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve
       (I := I) (S.base.metric (T - c ^ 2))
@@ -394,13 +394,13 @@ theorem exists_lRegularizedExtOn
     change trivToE (I := I) xa (eta a) (lVelocity (I := I) eta a) = va a
     rw [heta0, hetaVelocity]
     simp only [Aa]
-    exact trivToE_trivFromE (I := I) xa
+    exact (trivializationAt E (TangentSpace (I)) (xa)).continuousLinearMapAt_symmL (R := ℝ)
       (FiberBundle.mem_baseSet_trivializationAt' xa) (va a)
   have vtheta_b : vtheta b = vb b := by
     change trivToE (I := I) xb (theta b) (lVelocity (I := I) theta b) = vb b
     rw [htheta0, hthetaVelocity]
     simp only [Ab]
-    exact trivToE_trivFromE (I := I) xb
+    exact (trivializationAt E (TangentSpace (I)) (xb)).continuousLinearMapAt_symmL (R := ℝ)
       (FiberBundle.mem_baseSet_trivializationAt' xb) (vb b)
   let vA : Real → E := fun s ↦ if s < a then veta s else va s
   let vB : Real → E := fun s ↦ if s ≤ b then vb s else vtheta s

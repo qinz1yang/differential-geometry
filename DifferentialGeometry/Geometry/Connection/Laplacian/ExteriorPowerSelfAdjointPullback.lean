@@ -33,7 +33,7 @@ local instance exteriorFiberBundle (k : ℕ) : FiberBundle (⋀[ℝ]^k F) (fun x
   Bundle.ExteriorPower.fiberBundle F V k
 
 local instance exteriorVectorBundle (k : ℕ) : VectorBundle ℝ (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) :=
-  Bundle.ExteriorPower.vector_bundle F V k
+  (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
 
 local instance exteriorContMDiffVectorBundle (k : ℕ) :
     ContMDiffVectorBundle ∞ (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) I :=
@@ -59,7 +59,7 @@ local instance selfAdjointFiberBundle (k : ℕ) : FiberBundle
 local instance selfAdjointVectorBundle (k : ℕ) : VectorBundle ℝ
     (Fin (exteriorSelfAdjoint (I := I) (F := F) (V := V) k).rank → ℝ)
     (fun x => (exteriorSelfAdjoint (I := I) (F := F) (V := V) k).fiber x) :=
-  (exteriorSelfAdjoint (I := I) (F := F) (V := V) k).vector_bundle
+  (exteriorSelfAdjoint (I := I) (F := F) (V := V) k).vectorPrebundle.toVectorBundle
 
 def exteriorSelfAdjointConnection (k : ℕ)
     (cov : CovariantDerivative I F V) (hcov : cov.IsMetricCompatible) :

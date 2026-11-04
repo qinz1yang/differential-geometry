@@ -67,11 +67,6 @@ local instance instBorelSpaceEuclidean : BorelSpace E := ⟨rfl⟩
 
 open Tensor.Coordinates
 
-omit [FiniteDimensional ℝ E] in
-theorem extChartAt_modelWithCornersSelf (x₀ : E) :
-    extChartAt 𝓘(ℝ, E) x₀ = PartialEquiv.refl E := by
-  ext x <;> simp [chartAt_self_eq]
-
 theorem chartBasisVecFiber_modelWithCornersSelf (x₀ x : E) (i : Fin (Module.finrank ℝ E)) :
     chartBasisVecFiber (I := 𝓘(ℝ, E)) x₀ i x = chartModelBasis E i := by
   rw [chartBasisVecFiber, TangentBundle.symmL_model_space]
@@ -115,7 +110,7 @@ theorem addHaar_withDensity_sqrt_det_gramMatrix_eq_volume
 theorem chartLocalMeasure_euclideanMetric (x₀ : E) :
     chartLocalMeasure (I := 𝓘(ℝ, E)) (M := E) (euclideanMetric (E := E)) x₀ =
       (volume : Measure E) := by
-  rw [chartLocalMeasure_def, extChartAt_modelWithCornersSelf x₀]
+  rw [chartLocalMeasure_def, extChartAt_model_space_eq_id ℝ x₀]
   simp only [PartialEquiv.refl_symm, PartialEquiv.refl_target, PartialEquiv.refl_coe,
     Measure.restrict_univ, Measure.map_id, id_eq]
   have hdens : (fun y : E => ENNReal.ofReal

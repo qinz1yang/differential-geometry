@@ -510,7 +510,7 @@ theorem connBack_along_sq
       apply congrArg N
       funext a
       fin_cases a <;> rfl
-    simp only [R, Tensor0SSpace.neg_apply, hham]
+    simp only [R, neg_apply, hham]
     simp [vec3]
     ring
   have hc : ∀ K, HasDerivAt (c K)

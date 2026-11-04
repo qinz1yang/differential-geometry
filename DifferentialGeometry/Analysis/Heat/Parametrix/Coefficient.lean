@@ -65,7 +65,7 @@ theorem contMDiffOn_heatParametrixCoefficient
   let U := Metric.ball (0 : E) (expMapC2Radius g p)
   let V := (normalChartAt g p).source ∩ (normalChartAt g p) ⁻¹' U
   have hV : IsOpen V :=
-    (normalChartAt_contMDiffOn g p).continuousOn.isOpen_inter_preimage
+    ((normalChartAt g p).contMDiffOn_toFun).continuousOn.isOpen_inter_preimage
       (normalChartAt g p).open_source Metric.isOpen_ball
   have hchart : ContMDiffOn I 𝓘(ℝ, E) ∞ (normalChartAt g p) V := by
     apply (normal_chart_at_cont_mdiff_on_infty g p).mono

@@ -182,7 +182,7 @@ lemma curvatureCommutatorRemainderSection_value_local
     (curvatureCommutatorRemainderSection (I := I) (M := M) g s S₁).toSection x =
       (curvatureCommutatorRemainderSection (I := I) (M := M) g s S₂).toSection x := by
   classical
-  apply tensorRSSpace_ext (𝕜 := ℝ) 0 (s + 1) x
+  apply ContinuousLinearMap.ext
   intro D
   apply tensor0SSpace_ext (𝕜 := ℝ) (s + 1) x
   intro v

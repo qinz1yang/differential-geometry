@@ -51,7 +51,7 @@ theorem exists_circleFiberBundle_at_scale :
       letI := m.rescale r⁻¹ (inv_pos.mpr hr)
       letI := (m.rescale_completeSpace_iff r⁻¹ (inv_pos.mpr hr)).mpr hM
       letI := radialScaledBundle g r⁻¹ (inv_pos.mpr hr)
-      letI := radialScaledContinuous g r⁻¹ (inv_pos.mpr hr)
+      letI  : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (r⁻¹ ^ 2) (pow_pos (inv_pos.mpr hr) 2) g).toContinuousRiemannianMetric)
       letI := radialScaledManifold (m := m) g hmetric r⁻¹ (inv_pos.mpr hr)
       ∃ η : M → ℝ², ∃ hη : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η (ball q 200),
       ∃ hrank : ∀ x ∈ ball q 200, Surjective (mfderiv I 𝓘(ℝ, ℝ²) η x),
@@ -106,7 +106,7 @@ theorem exists_circleFiberBundle_at_scale :
   let mr : MetricSpace M := m.rescale r⁻¹ hrinv
   let : CompleteSpace M := (m.rescale_completeSpace_iff r⁻¹ hrinv).mpr hM
   let := radialScaledBundle g r⁻¹ hrinv
-  let := radialScaledContinuous g r⁻¹ hrinv
+  let  : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (r⁻¹ ^ 2) (pow_pos hrinv 2) g).toContinuousRiemannianMetric)
   let := radialScaledManifold (m := m) g hmetric r⁻¹ hrinv
   have hβpos : 0 < β := F.error_pos
   have hEnorm : IsMetricNorm (scaleMetric (r⁻¹ ^ 2) (pow_pos hrinv 2) g) :=
@@ -185,7 +185,7 @@ theorem exists_circleFiberBundle_family :
         letI := m.rescale (ρ i)⁻¹ (inv_pos.mpr (hρpos i))
         letI := (m.rescale_completeSpace_iff (ρ i)⁻¹ (inv_pos.mpr (hρpos i))).mpr hMc
         letI := radialScaledBundle g (ρ i)⁻¹ (inv_pos.mpr (hρpos i))
-        letI := radialScaledContinuous g (ρ i)⁻¹ (inv_pos.mpr (hρpos i))
+        letI  : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ i)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos i)) 2) g).toContinuousRiemannianMetric)
         letI := radialScaledManifold (m := m) g hmet (ρ i)⁻¹ (inv_pos.mpr (hρpos i))
         ∃ η : M → ℝ², ∃ hη : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η (ball i 200),
         ∃ hrank : ∀ x ∈ ball i 200, Surjective (mfderiv I 𝓘(ℝ, ℝ²) η x),

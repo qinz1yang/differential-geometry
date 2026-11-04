@@ -371,7 +371,7 @@ private theorem extend_lRegularizedGeodesicFamily_of_phaseFlow
     rw [hgamma0, hzt] at hphaseVelocity
     exact hphaseVelocity.trans (by
       rw [hseedVelocity]
-      exact trivFromE_trivToE (I := I) x0 hbase _)
+      exact (trivializationAt E (TangentSpace (I)) (x0)).symmL_continuousLinearMapAt (R := ℝ) hbase _)
   have hmatch : ∀ A ∈ W,
       Set.EqOn (fun r ↦ alpha (A, r)) (fun r ↦ eta (A, r)) (J ∩ K) := by
     intro A hA

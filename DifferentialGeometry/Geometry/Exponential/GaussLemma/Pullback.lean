@@ -1520,7 +1520,7 @@ theorem radial_chain_mfderiv
     (expMap_contMDiffAt2_of_norm_lt_radius (I := I) g p hball).mdifferentiableAt (by decide)
   have hψ_diff : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ψ t := by
     have hc_diff : MDifferentiableAt I 𝓘(ℝ, E) c (γ t) :=
-      ((NormalCoordinates.normalChartAt_contMDiffOn (I := I) g p).mdifferentiableOn one_ne_zero
+      (((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn one_ne_zero
         (γ t) hsrc).mdifferentiableAt
         ((NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds hsrc)
     exact hc_diff.comp t hγdiff

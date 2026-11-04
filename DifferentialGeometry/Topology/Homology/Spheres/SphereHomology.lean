@@ -158,10 +158,11 @@ instance pathConnectedSpace_ulift_succ (n : ℕ) : PathConnectedSpace (ULift.{u}
   Homeomorph.ulift.symm.pathConnectedSpace
 
 instance totallyDisconnectedSpace_ulift_zero : TotallyDisconnectedSpace (ULift.{u} (unitSphere 0)) :=
-  inferInstance
-
-theorem isZero_singularHomology_sphere_zero (k : ℕ) (hk : k ≠ 0) : IsZero (singularHomology R (liftedSphere.{u} 0) k) :=
-  isZero_singularHomologyFunctor_of_totallyDisconnectedSpace _ k R (liftedSphere.{u} 0) hk
+  haveI : Finite (ULift.{u} (unitSphere 0)) :=
+    Finite.of_equiv _ (sphere0Equiv.symm.trans Equiv.ulift.symm)
+  haveI : DiscreteTopology (ULift.{u} (unitSphere 0)) := Finite.instDiscreteTopology
+  haveI : TotallySeparatedSpace (ULift.{u} (unitSphere 0)) := TotallySeparatedSpace.of_discrete _
+  TotallySeparatedSpace.totallyDisconnectedSpace _
 
 def reducedHomologyZeroLiftedZeroSphereIso : reducedHomologyZero R (liftedSphere.{u} 0) ≅ R :=
   reducedHomologyZeroIsoOfTwoPoints R (liftedSphere.{u} 0) ⟨northPole 0⟩ ⟨southPole 0⟩
@@ -197,7 +198,7 @@ theorem homology_sphere_aux (n : ℕ) :
     (∀ k, k ≠ n → k ≠ 0 → IsZero (singularHomology R (liftedSphere.{u} n) k)) ∧
       (n ≠ 0 → Nonempty (singularHomology R (liftedSphere.{u} n) n ≅ R)) := by
   induction n with
-  | zero => exact ⟨fun k _ hk => isZero_singularHomology_sphere_zero R k hk, fun h => absurd rfl h⟩
+  | zero => exact ⟨fun k _ hk => isZero_singularHomologyFunctor_of_totallyDisconnectedSpace _ k R (liftedSphere.{u} 0) hk, fun h => absurd rfl h⟩
   | succ n ih =>
     refine ⟨fun k hk hk0 => ?_, fun _ => ?_⟩
     · obtain _ | _ | k := k

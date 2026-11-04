@@ -20,10 +20,6 @@ universe u v w t
 
 namespace DifferentialGeometry.Topology.VanKampen
 
-@[simp] theorem fullSubgroupoid_coe_id {C : Type u} [Groupoid C]
-    (D : Set C) (x : (CategoryTheory.Subgroupoid.full D).objs) :
-    (𝟙 x : x ⟶ x).1 = 𝟙 x.1 := rfl
-
 @[simp] theorem fullSubgroupoid_coe_comp {C : Type u} [Groupoid C]
     (D : Set C) {x y z : (CategoryTheory.Subgroupoid.full D).objs}
     (f : x ⟶ y) (g : y ⟶ z) :
@@ -132,7 +128,10 @@ theorem pointedDelooping_hom_inv_id {Y : Type u} [TopologicalSpace Y]
     subst y
     apply heq_of_eq
     apply Subtype.ext
-    simp [pointedDeloopingFunctor, pointedDeloopingInverse]
+    have hId : ∀ x : FundamentalGroupoidOn Y A, (𝟙 x : x ⟶ x).1 = 𝟙 x.1 := fun x =>
+      (CategoryTheory.Subgroupoid.hom (CategoryTheory.Subgroupoid.full
+        {z : FundamentalGroupoid Y | z.as ∈ A})).map_id x
+    simp [pointedDeloopingFunctor, pointedDeloopingInverse, hId]
 
 theorem fundamentalGroupoidMapOn_comp_pointedDeloopingFunctor
     {Y Z : Type u} [TopologicalSpace Y] [TopologicalSpace Z]

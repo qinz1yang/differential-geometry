@@ -81,7 +81,7 @@ theorem hasEuclideanUniversalCover_of_riemannOp_eq_zero
       (fun x : UniversalCover M => TangentSpace I x) :=
     ⟨gtilde.inner, gtilde.contMDiff.continuous, by intro x v w; rfl⟩
   let : IsRiemannianManifold I (UniversalCover M) :=
-    isRiemannianManifold (I := I) (M := M) gtilde
+    instIsRiemannianManifold I
   have hgtilde : DifferentialGeometry.RiemannianMetricComplete (I := I) gtilde :=
     liftedMetric_complete (I := I) (M := M) g hg
   let : CompleteSpace (UniversalCover M) := hgtilde.complete

@@ -56,7 +56,7 @@ theorem hasFDerivWithinAt_chartReading_of_hasMFDerivWithinAt
       ((1 : ℝ →L[ℝ] ℝ).smulRight (trivFromE (I := I) α (c t) (L 1))) := by
     have hL : L 1 = trivToE (I := I) α (c t) v := by
       simp [L, ContinuousLinearMap.smulRight_apply]
-    rw [hL, trivFromE_trivToE (I := I) α hbase v]
+    rw [hL, (trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) hbase v]
     exact h
   simpa [L] using
     (DifferentialGeometry.Geometry.hasMFDerivWithinAt_iff_hasFDerivWithinAt_extChartAt
@@ -164,7 +164,7 @@ theorem injective_fderiv_chartGraph
   have hne : fderiv ℝ (fun p : ℝ × ℝ => gE p.1 p.2) (t₀, x₀) (0, 1) ≠ 0 := by
     rw [← hslice_one, hval]
     intro h0
-    have h1 := trivFromE_trivToE (I := I) (γ t₀ (x₀ : Surgery.Topology.Circle)) hbase
+    have h1 := (trivializationAt E (TangentSpace (I)) ((γ t₀ (x₀ : Surgery.Topology.Circle)))).symmL_continuousLinearMapAt (R := ℝ) hbase
       ((curveOfLoopFamily γ).X x₀ t₀)
     rw [h0, map_zero] at h1
     exact hi x₀ t₀ ht₀ h1.symm

@@ -65,7 +65,7 @@ theorem eventually_circle_fiber_bundle_family (hdim : Module.finrank ℝ E = 3) 
             letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI := ((mX i).rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρpos j))).mpr hMc
             letI := radialScaledBundle (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
-            letI := radialScaledContinuous (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+            letI  : IsContinuousRiemannianBundle E (fun x : X i => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) (g i)).toContinuousRiemannianMetric)
             letI := radialScaledManifold (m := mX i) (g i) hmet (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             ∃ η : X i → ℝ², ∃ hη : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η (ball j 200),
             ∃ hrank : ∀ x ∈ ball j 200, Surjective (mfderiv I 𝓘(ℝ, ℝ²) η x),

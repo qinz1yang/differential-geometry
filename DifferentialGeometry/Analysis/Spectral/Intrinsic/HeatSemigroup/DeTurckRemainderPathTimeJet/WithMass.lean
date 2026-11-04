@@ -1148,7 +1148,11 @@ private theorem smoothCcTensor_timeJet_jointSmooth_section
       (Rjt t).toFun x = jetD x t := by
     intro t ht x
     have : (Rjt t).toFun x = Tensor0SBundle.TensorRSSpace.toModel ((Rjt t).toSection x) := rfl
-    rw [this, hRjtSection t ht x, Tensor0SBundle.TensorRSSpace.toModel_ofModel]
+    have hof : ∀ f : Tensor0SBundle.TensorRSModel 0 2 ℝ E,
+        Tensor0SBundle.TensorRSSpace.toModel
+          (Tensor0SBundle.TensorRSSpace.ofModel (I := I) (x := x) f) = f :=
+      fun f => (Tensor0SBundle.tensorRSSpaceContinuousLinearEquiv (I := I) 0 2 x).apply_symm_apply f
+    rw [this, hRjtSection t ht x, hof]
   refine ⟨Rjt, ?_, ?_⟩
   · intro i t ht
     have _ : IsFiniteMeasure

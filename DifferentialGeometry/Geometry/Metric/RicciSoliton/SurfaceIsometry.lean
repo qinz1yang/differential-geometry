@@ -47,17 +47,12 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 open Bundle Manifold
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
-
-local instance : IsManifold (𝓡 2) ∞
-    (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1) := inferInstance
 
 local instance : IsManifold (𝓡 2) ∞ RealProjectivePlane := inferInstance
 

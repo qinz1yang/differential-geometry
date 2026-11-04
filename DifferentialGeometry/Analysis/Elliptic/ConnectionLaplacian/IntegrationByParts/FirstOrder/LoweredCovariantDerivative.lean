@@ -121,7 +121,7 @@ lemma loweredCovDerivAlongVFraw_eq_zero_off_tsupport
       have : TensorRSSpace.toModel (S b) =
           TensorRSSpace.toModel (0 : TensorRSSpace r s I b) := by
         rw [h_model_zero, TensorRSSpace.toModel_zero]
-      exact TensorRSSpace.toModel_injective this
+      exact (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective this
     rw [liftedTensorSection_apply, hS_b_zero, TensorRSSpace.toModel_zero, map_zero]
     rfl
   have hLift_diff_y : MDifferentiableAt I (I.prod 𝓘(ℝ, Tensor0SModel (r + s) ℝ E))

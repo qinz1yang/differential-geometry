@@ -41,7 +41,11 @@ noncomputable def normalGeodesic (p : HUpper n) (e : LorVec n)
         · rw [← hu0]
           simpa using mul_pos hcosh hA
         · exact mul_lt_mul hsinc hB.le hupos hcosh.le
-    rw [tc_add, tc_smul, tc_smul]
+    have hcosh_tc : tc (Real.cosh t • p.val) = Real.cosh t * tc p.val := by
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply (Real.cosh t) p.val (Sum.inr 0)
+    have hsinh_tc : tc (Real.sinh t • e) = Real.sinh t * tc e := by
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply (Real.sinh t) e (Sum.inr 0)
+    rw [tc_add, hcosh_tc, hsinh_tc]
     linarith
 
 @[simp] theorem normalGeodesic_zero (p : HUpper n) (e : LorVec n)

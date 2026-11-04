@@ -28,7 +28,7 @@ local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "S3" => sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 local notation "T2" => AddCircle (1 : ℝ) × AddCircle (1 : ℝ)
 
-local instance finrankFourFact : Fact (finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
 
 theorem sq_sub_sq_lensUnitAction {ε : Circle} (hε : ε ^ 4 = 1) (p : ℂ × ℂ) :
     (lensUnitAction ε p).1 ^ 2 - (lensUnitAction ε p).2 ^ 2 =

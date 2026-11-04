@@ -212,7 +212,7 @@ private lemma decompose_in_chartBasisα (α : M) {b : M}
           ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k : E) :=
     ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr (trivToE (I := I) α b (B i))).symm
   calc B i = trivFromE (I := I) α b (trivToE (I := I) α b (B i)) :=
-            (trivFromE_trivToE (I := I) α hb (B i)).symm
+            ((trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) hb (B i)).symm
     _ = trivFromE (I := I) α b
           (∑ k : Fin (Module.finrank ℝ E),
             (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α b (B i)) k •

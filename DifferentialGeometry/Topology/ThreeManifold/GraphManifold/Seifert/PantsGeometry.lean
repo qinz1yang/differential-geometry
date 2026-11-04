@@ -24,16 +24,16 @@ abbrev PantsGeometry.coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
 def logPoint (p : ModelCoordinates) : ℍ :=
   ⟨(p 0 : ℂ) + (Real.exp (p 1) : ℂ) * Complex.I, by simp [-Complex.ofReal_exp, Real.exp_pos]⟩
 
-theorem coe_logPoint (p : ModelCoordinates) :
-    (logPoint p : ℂ) = (p 0 : ℂ) + (Real.exp (p 1) : ℂ) * Complex.I :=
-  rfl
-
 @[simp] theorem logPoint_re (p : ModelCoordinates) : (logPoint p).re = p 0 := by
-  rw [← coe_re, coe_logPoint]
+  have hcoe : (logPoint p : ℂ) = (p 0 : ℂ) + (Real.exp (p 1) : ℂ) * Complex.I :=
+    UpperHalfPlane.coe_mk _ _
+  rw [← coe_re, hcoe]
   simp
 
 @[simp] theorem logPoint_im (p : ModelCoordinates) : (logPoint p).im = Real.exp (p 1) := by
-  rw [← coe_im, coe_logPoint]
+  have hcoe : (logPoint p : ℂ) = (p 0 : ℂ) + (Real.exp (p 1) : ℂ) * Complex.I :=
+    UpperHalfPlane.coe_mk _ _
+  rw [← coe_im, hcoe]
   simp [-Complex.ofReal_exp]
 
 def logCoords (z : ℍ) (t : ℝ) : ModelCoordinates :=
@@ -119,7 +119,9 @@ theorem hasFDerivAt_logPoint (q : ModelCoordinates) :
     Complex.ofRealCLM.hasFDerivAt.comp q (PantsGeometry.coord 1).hasFDerivAt.exp
   have hfun : (fun p : ModelCoordinates => (logPoint p : ℂ)) =
       fun p => ((p 0 : ℝ) : ℂ) + Complex.I * ((Real.exp (p 1) : ℝ) : ℂ) :=
-    funext fun p => by rw [coe_logPoint, mul_comm]
+    funext fun p => by
+      rw [show (logPoint p : ℂ) = (p 0 : ℂ) + (Real.exp (p 1) : ℂ) * Complex.I from
+        UpperHalfPlane.coe_mk _ _, mul_comm]
   rw [hfun]
   exact h0.add (h1.const_mul Complex.I)
 

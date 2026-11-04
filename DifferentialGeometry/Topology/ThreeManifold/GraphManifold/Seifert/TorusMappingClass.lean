@@ -34,7 +34,10 @@ theorem torusMappingClassLinear_of_isotopic_refl
   have hL : torusMatrix L.symm * torusMatrix φ = 1 := by
     have hu : torusUnit L = torusUnit φ := torusUnit_linearTorusDiffeomorph _
     have h1 : torusMatrix L.symm = ((torusUnit L)⁻¹ : GL (Fin 2) ℤ) := rfl
-    rw [h1, hu, ← val_torusUnit φ, ← Units.val_mul, inv_mul_cancel, Units.val_one]
+    have hval : (torusUnit φ : Matrix (Fin 2) (Fin 2) ℤ) = torusMatrix φ :=
+      Units.val_mk (torusMatrix φ) (torusMatrix φ.symm)
+        (torusUnit φ).val_inv (torusUnit φ).inv_val
+    rw [h1, hu, ← hval, ← Units.val_mul, inv_mul_cancel, Units.val_one]
   obtain ⟨F, hF, hF', h0, h1⟩ := h (φ.trans L.symm) (by rw [torusMatrix_trans]; exact hL)
   refine ⟨fun t => (F t).trans L, L.contMDiff.comp hF, hF'.comp
     (contMDiff_fst.prodMk (L.symm.contMDiff.comp contMDiff_snd)), ?_, ?_⟩

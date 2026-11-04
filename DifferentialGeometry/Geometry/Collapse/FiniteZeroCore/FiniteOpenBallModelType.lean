@@ -155,7 +155,7 @@ theorem exists_scale_eventually_open_ball_model_type_finite {mdim : ℕ}
     (rbM := fun i => radialScaledBundle (gSeq i) R⁻¹ hRi)
     (rmM := fun i => radialScaledManifold (m := mM i) (gSeq i) (hmetricM i) R⁻¹ hRi)
     (cM := fun i => ((mM i).rescale_completeSpace_iff R⁻¹ hRi).mpr (hMc i))
-    (crM := fun i => radialScaledContinuous (gSeq i) R⁻¹ hRi)
+    (crM := fun i => Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos hRi 2) (gSeq i)).toContinuousRiemannianMetric))
     (mN := mN.rescale R⁻¹ hRi) (pN := properSpace_rescale_of_properSpace mN R⁻¹ hRi pN)
     hdim (fun i => scaleMetric (R⁻¹ ^ 2) (pow_pos hRi 2) (gSeq i))
     (fun i => isMetricNorm_of_riemannianBundle _) n j ?hsrc ?hdist ?hcov V

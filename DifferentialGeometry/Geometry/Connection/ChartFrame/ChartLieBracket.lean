@@ -321,7 +321,7 @@ theorem mlieBracket_eq_chart_fderiv_diff
     erw [← hLHS, hpb, hRHS_subst, hmL_eq_L, hL_unfold, hVE_y₀, hWE_y₀]
   have hround : trivFromE (I := I) α x (trivToE (I := I) α x (VectorField.mlieBracket I X Y x)) =
       VectorField.mlieBracket I X Y x :=
-    trivFromE_trivToE (I := I) α hx_base _
+    (trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) hx_base _
   rw [← hround, hkey]
 
 omit [FiniteDimensional ℝ E] in

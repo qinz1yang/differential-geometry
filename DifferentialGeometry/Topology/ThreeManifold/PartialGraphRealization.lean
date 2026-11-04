@@ -204,15 +204,11 @@ abbrev twoVertex (N : ConnectedClosedOrientedManifold.{0} 3)
   attach := fun _ b => (if b then B' else B).ball ∘ sphereToClosedCell
   attach_eq := fun _ _ _ => rfl
 
-theorem processedGraph_empty_twoVertex (N : ConnectedClosedOrientedManifold.{0} 3)
-    (B B' : MarkedBall N.toClosedOrientedManifold) :
-    (twoVertex N B B').processedGraph (∅ : Finset PUnit) = ⊥ :=
-  Finset.sup_empty
-
 theorem not_reachable_twoVertex_empty (N : ConnectedClosedOrientedManifold.{0} 3)
     (B B' : MarkedBall N.toClosedOrientedManifold) :
     ¬ ((twoVertex N B B').processedGraph ∅).Reachable false true := by
-  rw [processedGraph_empty_twoVertex, SimpleGraph.reachable_bot]
+  rw [show (twoVertex N B B').processedGraph (∅ : Finset PUnit) = ⊥ from Finset.sup_empty,
+    SimpleGraph.reachable_bot]
   exact Bool.false_ne_true
 
 theorem reachable_twoVertex_insert (N : ConnectedClosedOrientedManifold.{0} 3)

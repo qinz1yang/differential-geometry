@@ -52,8 +52,8 @@ theorem chartMetricBilin_trivToE (g : SmoothRiemannianMetric I M)
     (extChartAt I a).left_inv hp'
   change g.inner _ (trivFromE (I := I) a _ (trivToE (I := I) a p u))
     (trivFromE (I := I) a _ (trivToE (I := I) a p v)) = _
-  rw [heq, trivFromE_trivToE (I := I) a hb,
-    trivFromE_trivToE (I := I) a hb]
+  rw [heq, (trivializationAt E (TangentSpace (I)) (a)).symmL_continuousLinearMapAt (R := ℝ) hb,
+    (trivializationAt E (TangentSpace (I)) (a)).symmL_continuousLinearMapAt (R := ℝ) hb]
 
 variable [FiniteDimensional ℝ E]
 

@@ -62,12 +62,12 @@ theorem contMDiff_selfAdjoint
     let S := Bundle.selfAdjointSubbundle (I := I) (F := F) (V := V) (n := ∞)
     letI := S.totalSpaceTopology
     letI := S.fiberBundle
-    letI := S.vector_bundle
+    letI := S.vectorPrebundle.toVectorBundle
     ContMDiffCovariantDerivative (cov.selfAdjoint hcov) ∞ := by
   let S := Bundle.selfAdjointSubbundle (I := I) (F := F) (V := V) (n := ∞)
   let _ := S.totalSpaceTopology
   let _ := S.fiberBundle
-  let _ := S.vector_bundle
+  let _ := S.vectorPrebundle.toVectorBundle
   exact (DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V cov cov)
     |>.contMDiff_restrict S
       (DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_isCovariantlyInvariant_selfAdjoint

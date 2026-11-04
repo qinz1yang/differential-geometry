@@ -98,10 +98,6 @@ theorem finiteConnectedSumStatement_nil :
   letI : SimplyConnectedSpace
       (finiteConnectedSum ([] : List (ConnectedClosedOrientedManifold.{u} 3))).Carrier :=
     (Homeomorph.ulift (X := SphereThree)).toHomotopyEquiv.simplyConnectedSpace
-  letI : PathConnectedSpace
-      (finiteConnectedSum ([] : List (ConnectedClosedOrientedManifold.{u} 3))).Carrier :=
-    instPathConnectedSpaceCarrier
-      (finiteConnectedSum ([] : List (ConnectedClosedOrientedManifold.{u} 3)))
   letI : Subsingleton
       (FundamentalGroup
         (finiteConnectedSum ([] : List (ConnectedClosedOrientedManifold.{u} 3))).Carrier y) :=
@@ -125,6 +121,11 @@ theorem finiteConnectedSumStatement_singleton (M : ConnectedClosedOrientedManifo
     FiniteConnectedSumStatement [M] := by
   intro x y
   refine ⟨?_⟩
+  let : LocallyPathConnectedSpace (finiteConnectedSum [M]).Carrier :=
+    ChartedSpace.locallyPathConnectedSpace (EuclideanSpace ℝ (Fin 3))
+      (finiteConnectedSum [M]).Carrier
+  let : PathConnectedSpace (finiteConnectedSum [M]).Carrier :=
+    PathConnectedSpace.of_locallyPathConnectedSpace
   exact (FundamentalGroup.fundamentalGroupMulEquivOfPathConnected y (x 0)).trans
     (DifferentialGeometry.Algebra.Group.coprodIFinOneEquiv
       (H := fun i : Fin 1 =>
@@ -145,6 +146,19 @@ theorem finiteConnectedSumFreeProduct_of_connectedSumBased
       | cons N R' =>
           intro x y
           refine ⟨?_⟩
+          let : LocallyPathConnectedSpace M.Carrier :=
+            ChartedSpace.locallyPathConnectedSpace (EuclideanSpace ℝ (Fin 3)) M.Carrier
+          let : PathConnectedSpace M.Carrier := PathConnectedSpace.of_locallyPathConnectedSpace
+          let : LocallyPathConnectedSpace (finiteConnectedSum (N :: R')).Carrier :=
+            ChartedSpace.locallyPathConnectedSpace (EuclideanSpace ℝ (Fin 3))
+              (finiteConnectedSum (N :: R')).Carrier
+          let : PathConnectedSpace (finiteConnectedSum (N :: R')).Carrier :=
+            PathConnectedSpace.of_locallyPathConnectedSpace
+          let : LocallyPathConnectedSpace (finiteConnectedSum (M :: N :: R')).Carrier :=
+            ChartedSpace.locallyPathConnectedSpace (EuclideanSpace ℝ (Fin 3))
+              (finiteConnectedSum (M :: N :: R')).Carrier
+          let : PathConnectedSpace (finiteConnectedSum (M :: N :: R')).Carrier :=
+            PathConnectedSpace.of_locallyPathConnectedSpace
           let q : (finiteConnectedSum (N :: R')).Carrier :=
             Classical.choice (inferInstance : Nonempty (finiteConnectedSum (N :: R')).Carrier)
           let xtail : (i : Fin (N :: R').length) → ((N :: R').get i).Carrier :=
@@ -194,6 +208,12 @@ theorem connectedSumBasedFreeProduct_of_open_cover
     ∀ M N : ConnectedClosedOrientedManifold.{u} 3,
       connectedSumBasedFreeProduct M N := by
   intro M N
+  let : LocallyPathConnectedSpace M.Carrier :=
+    ChartedSpace.locallyPathConnectedSpace (EuclideanSpace ℝ (Fin 3)) M.Carrier
+  let : PathConnectedSpace M.Carrier := PathConnectedSpace.of_locallyPathConnectedSpace
+  let : LocallyPathConnectedSpace N.Carrier :=
+    ChartedSpace.locallyPathConnectedSpace (EuclideanSpace ℝ (Fin 3)) N.Carrier
+  let : PathConnectedSpace N.Carrier := PathConnectedSpace.of_locallyPathConnectedSpace
   obtain ⟨BM, BN, U, V, hU, hV, hUV, hx, ⟨eU⟩, ⟨eV⟩, hUVsconn⟩ := h M N
   refine ⟨?_⟩
   letI : PathConnectedSpace BM.complement :=
@@ -235,6 +255,17 @@ theorem connectedSumBasedFreeProduct_of_neck_realization
     ∀ M N : ConnectedClosedOrientedManifold.{u} 3,
       connectedSumBasedFreeProduct M N := by
   intro M N
+  let : LocallyPathConnectedSpace M.Carrier :=
+    ChartedSpace.locallyPathConnectedSpace (EuclideanSpace ℝ (Fin 3)) M.Carrier
+  let : PathConnectedSpace M.Carrier := PathConnectedSpace.of_locallyPathConnectedSpace
+  let : LocallyPathConnectedSpace N.Carrier :=
+    ChartedSpace.locallyPathConnectedSpace (EuclideanSpace ℝ (Fin 3)) N.Carrier
+  let : PathConnectedSpace N.Carrier := PathConnectedSpace.of_locallyPathConnectedSpace
+  let : LocallyPathConnectedSpace (connectedSum M N).Carrier :=
+    ChartedSpace.locallyPathConnectedSpace (EuclideanSpace ℝ (Fin 3))
+      (connectedSum M N).Carrier
+  let : PathConnectedSpace (connectedSum M N).Carrier :=
+    PathConnectedSpace.of_locallyPathConnectedSpace
   obtain ⟨BM, BN, glue, ⟨φ⟩⟩ := h M N
   let b : CellBoundary 3 := ThreeManifold.connectedSumNeckBoundaryBasepoint
   refine ⟨(FundamentalGroup.fundamentalGroupMulEquivOfPathConnected

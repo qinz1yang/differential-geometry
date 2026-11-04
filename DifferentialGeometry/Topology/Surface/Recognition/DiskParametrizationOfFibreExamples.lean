@@ -23,8 +23,4 @@ theorem exists_diskParam_plane :
         {x : ClosedCell 2 | ‖x.1‖ = 1}) :=
   exists_diskParam_of_fibre planeDiskFibre rfl
 
-theorem isCompact_planeDiskFibre :
-    IsCompact (closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1) :=
-  isCompact_of_homeomorph_closedCell planeDiskFibre
-
 end DifferentialGeometry.Topology.Surface

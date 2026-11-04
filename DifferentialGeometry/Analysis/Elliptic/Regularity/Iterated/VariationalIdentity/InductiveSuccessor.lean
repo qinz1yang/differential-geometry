@@ -346,7 +346,7 @@ private theorem ibp_principal_pair
   have hψ_j_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ_j :=
     Parabolic.TensorSpectral.contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth j
   have hψ_j_cs : HasCompactSupport ψ_j :=
-    Parabolic.TensorSpectral.hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs j
+    hψ_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single j 1)
   have hψ_j_support : tsupport ψ_j ⊆ chartTargetEuclid (I := I) (M := M) α :=
     (Parabolic.TensorSpectral.tsupport_fderiv_apply_single_subset ψ j).trans hψ_support
   have h_schwarz : ∀ y : EuclN,
@@ -637,7 +637,7 @@ noncomputable def iteratedDiffChartBilinearDataStep
       have hψ_l_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ_l :=
         Parabolic.TensorSpectral.contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth l
       have hψ_l_cs : HasCompactSupport ψ_l :=
-        Parabolic.TensorSpectral.hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs l
+        hψ_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single l 1)
       have hψ_l_support : tsupport ψ_l ⊆ Ω :=
         (Parabolic.TensorSpectral.tsupport_fderiv_apply_single_subset ψ l).trans hψ_support
       have h_level_m :=

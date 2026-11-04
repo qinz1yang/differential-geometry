@@ -28,9 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
-local instance metricCurvatureDifferenceOne : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-
 local instance metricCurvatureDifferenceTopSucc : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
   change IsManifold I ∞ M
   infer_instance

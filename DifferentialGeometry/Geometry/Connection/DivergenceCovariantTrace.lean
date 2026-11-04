@@ -167,7 +167,7 @@ lemma trivToE_chartBasisVecFiber
     ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) := by
     unfold DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber trivFromE
     rfl
-  rw [hcoe, trivToE_trivFromE (I := I) α hb]
+  rw [hcoe, (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb]
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -197,7 +197,7 @@ lemma chartCoord_leviCivita_chartBasis
     (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)]
   rw [chartLeviCivita_apply (I := I) g α Z.toFun hb
     (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)]
-  rw [trivToE_trivFromE (I := I) α hb_base]
+  rw [(trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb_base]
   rw [trivToE_chartBasisVecFiber (I := I) α m hb_base]
   rw [map_add]
   rw [Finsupp.add_apply]
@@ -308,7 +308,7 @@ lemma eq_sum_repr_smul_chartBasisVecFiber
         ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α b w)) k • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k :=
     ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).sum_repr (trivToE (I := I) α b w)).symm
   calc w = trivFromE (I := I) α b (trivToE (I := I) α b w) :=
-            (trivFromE_trivToE (I := I) α hb w).symm
+            ((trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) hb w).symm
     _ = trivFromE (I := I) α b
           (∑ k : Fin (Module.finrank ℝ E),
             ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (trivToE (I := I) α b w)) k •

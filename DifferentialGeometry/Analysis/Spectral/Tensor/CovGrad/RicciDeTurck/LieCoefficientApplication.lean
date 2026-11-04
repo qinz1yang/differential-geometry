@@ -1004,7 +1004,7 @@ private lemma leviCivita_toFun_chartBasis_eval_of_localComponents
     change trivToE (I := I) x ((extChartAt I x).symm y)
         (trivFromE (I := I) x ((extChartAt I x).symm y) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p)) =
       (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p
-    exact trivToE_trivFromE (I := I) x hb_base ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p)
+    exact (trivializationAt E (TangentSpace (I)) (x)).continuousLinearMapAt_symmL (R := ℝ) hb_base ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p)
   have hfder : fderiv ℝ (chartESectionRepr (I := I) x σ ∘ (extChartAt I x).symm)
       (extChartAt I x x) ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) =
       ∑ p : Fin (Module.finrank ℝ E),

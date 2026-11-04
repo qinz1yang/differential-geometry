@@ -65,7 +65,7 @@ theorem fibrePlugCut_germ :
 
 def fibrePlugCutComponents : (boundedPlugCutCarrier d hs).Components :=
   sphereCutComponents (boundedPlugCutCollars d) (boundedPlugCutCollars_source d hs)
-    (boundedPlugCutCollars_disjoint d) (fibrePlugCutSides E h hlin)
+    (Subsingleton.pairwise) (fibrePlugCutSides E h hlin)
     (fun a => E.fibrePlugSide_connected h hlin (!a))
     (fun a => E.fibrePlugSide_isOpen h hlin hn hc (!a))
     (E.fibrePlugSide_disjoint h hlin hn).symm
@@ -87,7 +87,7 @@ theorem fibrePlugCutComponents_zero_mem (i : Fin 2) (a : Bool) (z : ClosureSpher
     sphereCutZero (boundedPlugCutCollars d) 0 a z ∈
       (E.fibrePlugCutComponents h hlin hc hn d hs heq).piece i ↔ a = sphereCutBoundarySide i :=
   sphereCutComponents_zero_mem (boundedPlugCutCollars d) (boundedPlugCutCollars_source d hs)
-    (boundedPlugCutCollars_disjoint d) (fibrePlugCutSides E h hlin)
+    (Subsingleton.pairwise) (fibrePlugCutSides E h hlin)
     (fun a => E.fibrePlugSide_connected h hlin (!a))
     (fun a => E.fibrePlugSide_isOpen h hlin hn hc (!a))
     (E.fibrePlugSide_disjoint h hlin hn).symm
@@ -96,10 +96,10 @@ theorem fibrePlugCutComponents_zero_mem (i : Fin 2) (a : Bool) (z : ClosureSpher
 set_option backward.isDefEq.respectTransparency false in
 theorem fibrePlugCutComponents_fullSphere_owned (i : Fin 2) :
     (sphereCutFullCollar (boundedPlugCutCollars d) (boundedPlugCutCollars_source d hs)
-      (boundedPlugCutCollars_disjoint d) 0 (sphereCutBoundarySide i)).target ⊆
+      (Subsingleton.pairwise) 0 (sphereCutBoundarySide i)).target ⊆
         (E.fibrePlugCutComponents h hlin hc hn d hs heq).piece i :=
   sphereCutComponents_fullCollar_owned (boundedPlugCutCollars d)
-    (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)
+    (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise)
     (fibrePlugCutSides E h hlin) (fun a => E.fibrePlugSide_connected h hlin (!a))
     (fun a => E.fibrePlugSide_isOpen h hlin hn hc (!a))
     (E.fibrePlugSide_disjoint h hlin hn).symm
@@ -133,7 +133,7 @@ theorem fibrePlugCutComponents_fullTorus_owned (i : Fin 2) :
       (E.fibrePlugCutPortEquiv h hc hn i)).target ⊆
         (E.fibrePlugCutComponents h hlin hc hn d hs heq).piece i := by
   apply sphereCutComponents_retained_full_owned (boundedPlugCutCollars d)
-    (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)
+    (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise)
     (fibrePlugCutSides E h hlin) (fun a => E.fibrePlugSide_connected h hlin (!a))
     (fun a => E.fibrePlugSide_isOpen h hlin hn hc (!a))
     (E.fibrePlugSide_disjoint h hlin hn).symm

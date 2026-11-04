@@ -22,10 +22,6 @@ variable {n : ℕ}
 abbrev RationalSingularHomologyOne (X : TopCat.{0}) : Type :=
   (((singularHomologyFunctor (ModuleCat.{0} ℚ) 1).obj (ModuleCat.of ℚ ℚ)).obj X)
 
-theorem boundarylessManifold_closedOrientedManifold (M : ClosedOrientedManifold.{u} n) :
-    BoundarylessManifold (𝓘(ℝ, EuclideanSpace ℝ (Fin n))) M.Carrier :=
-  inferInstance
-
 theorem finiteHomologyType_closedOrientedManifold (M : ClosedOrientedManifold.{0} n)
     (k : Type) [Field k] :
     DifferentialGeometry.Homology.finiteHomologyType k (TopCat.of M.Carrier) :=
@@ -138,7 +134,10 @@ theorem moduleFinite_rat_tensor_additive_abelianization_standardThreeSphereLift
     Module.Finite ℚ (ℚ ⊗[ℤ] Additive (Abelianization
       (FundamentalGroup standardThreeSphereLift.{0}.Carrier p))) :=
   moduleFinite_rat_tensor_additive_abelianization_of_groupFG
-    (groupFG_fundamentalGroup_standardThreeSphereLift p)
+    (by
+      have hsc : SimplyConnectedSpace standardThreeSphereLift.{0}.Carrier :=
+        (Homeomorph.ulift (X := SphereThree)).toHomotopyEquiv.simplyConnectedSpace
+      exact instIsMulFGOfFinite)
 
 theorem moduleFinite_rat_tensor_additive_abelianization_sphereTwoTimesCircleLift
     (p : sphereTwoTimesCircleLift.Carrier) :

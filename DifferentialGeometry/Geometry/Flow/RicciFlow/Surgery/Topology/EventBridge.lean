@@ -249,23 +249,22 @@ theorem sumInlCorestrict_val {Q D : Type*} [TopologicalSpace Q] [TopologicalSpac
 noncomputable def sumInlRangeInv {Q D : Type*} [TopologicalSpace Q] [TopologicalSpace D]
     (u : sumInlRange Q D) : Q := Classical.choose u.2
 
-theorem sumInlRangeInv_spec {Q D : Type*} [TopologicalSpace Q] [TopologicalSpace D]
-    (u : sumInlRange Q D) : Sum.inl (sumInlRangeInv u) = u.1 := Classical.choose_spec u.2
-
 theorem sumInlRangeInv_corestrict {Q D : Type*} [TopologicalSpace Q] [TopologicalSpace D]
-    (q : Q) : sumInlRangeInv (sumInlCorestrict (D := D) q) = q :=
-  Sum.inl_injective (by rw [sumInlRangeInv_spec]; rfl)
+    (q : Q) : sumInlRangeInv (sumInlCorestrict (D := D) q) = q := by
+  apply Sum.inl_injective (α := Q) (β := D)
+  exact Set.apply_rangeSplitting (Sum.inl : Q → Q ⊕ D) (sumInlCorestrict (D := D) q)
 
 theorem sumInlCorestrict_rangeInv {Q D : Type*} [TopologicalSpace Q] [TopologicalSpace D]
-    (u : sumInlRange Q D) : sumInlCorestrict (D := D) (sumInlRangeInv u) = u :=
-  Subtype.ext (sumInlRangeInv_spec u)
+    (u : sumInlRange Q D) : sumInlCorestrict (D := D) (sumInlRangeInv u) = u := by
+  apply Subtype.ext
+  exact Set.apply_rangeSplitting (Sum.inl : Q → Q ⊕ D) u
 
 theorem continuous_sumInlRangeInv {Q D : Type*} [TopologicalSpace Q] [TopologicalSpace D] :
     Continuous (sumInlRangeInv (Q := Q) (D := D)) := by
   refine (Topology.IsEmbedding.inl (X := Q) (Y := D)).continuous_iff.mpr ?_
   have h : (Sum.inl ∘ sumInlRangeInv (Q := Q) (D := D)) =
       (Subtype.val : sumInlRange Q D → Q ⊕ D) :=
-    funext fun u => sumInlRangeInv_spec u
+    funext fun u => Set.apply_rangeSplitting (Sum.inl : Q → Q ⊕ D) u
   rw [h]
   exact continuous_subtype_val
 
@@ -281,7 +280,7 @@ theorem contMDiff_sumInlRangeInv {Q D : Type*} [TopologicalSpace Q]
   refine ⟨continuous_sumInlRangeInv.continuousAt, ?_⟩
   have h : (Sum.inl ∘ sumInlRangeInv (Q := Q) (D := D)) =
       (Subtype.val : sumInlRange Q D → Q ⊕ D) :=
-    funext fun u => sumInlRangeInv_spec u
+    funext fun u => Set.apply_rangeSplitting (Sum.inl : Q → Q ⊕ D) u
   rw [h]
   exact contMDiff_subtype_val.contMDiffAt
 

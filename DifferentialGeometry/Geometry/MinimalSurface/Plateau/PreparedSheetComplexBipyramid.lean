@@ -34,10 +34,6 @@ theorem mk3_coord (p : Euclidean3) :
   rw [coord_mk3]
   ext i; fin_cases i <;> rfl
 
-theorem coord_add (p q : Euclidean3) (i : Fin 3) :
-    coord (p + q) i = coord p i + coord q i := by
-  simp [coord]
-
 theorem coord_smul (a : ℝ) (p : Euclidean3) (i : Fin 3) :
     coord (a • p) i = a * coord p i := by
   simp [coord]
@@ -239,7 +235,11 @@ theorem bipyramid_faces_finite : bipyramid.faces.Finite :=
 def bipyramidSet : Set Euclidean3 := {p | triGauge (planarProjection p) + |pzCLM p| ≤ 1}
 
 theorem add (p q : Euclidean3) : planarProjection (p + q) = planarProjection p + planarProjection q := by
-  refine Complex.ext ?_ ?_ <;> simp [planarProjection, coord_add]
+  refine Complex.ext ?_ ?_
+  · change (p + q : Euclidean3) 0 = p 0 + q 0
+    exact PiLp.add_apply (x := p) (y := q) (i := 0)
+  · change (p + q : Euclidean3) 1 = p 1 + q 1
+    exact PiLp.add_apply (x := p) (y := q) (i := 1)
 
 theorem smul (a : ℝ) (p : Euclidean3) : planarProjection (a • p) = a • planarProjection p := by
   refine Complex.ext ?_ ?_ <;> simp [planarProjection, coord_smul]

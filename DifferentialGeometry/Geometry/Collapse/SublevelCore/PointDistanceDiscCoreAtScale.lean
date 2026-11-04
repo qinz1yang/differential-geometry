@@ -145,7 +145,7 @@ theorem exists_point_distance_discCore_at_every_scale
   let _instScaledMetric := m.rescale R⁻¹ hRi
   let _instScaledBundle := radialScaledBundle g R⁻¹ hRi
   let _instScaledContinuous : IsContinuousRiemannianBundle E
-      (fun x : M => TangentSpace I x) := radialScaledContinuous g R⁻¹ hRi
+      (fun x : M => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos hRi 2) g).toContinuousRiemannianMetric)
   let _instScaledRiemannian : IsRiemannianManifold I M :=
     radialScaledManifold (m := m) g hmetric R⁻¹ hRi
   let _instScaledComplete : CompleteSpace M :=

@@ -159,7 +159,7 @@ private lemma chartE_section_repr_covApply_linExt_eventuallyEq
   simp only [Function.comp_apply, chartE_section_repr_eq_trivToE,
     DifferentialGeometry.Geometry.Curvature.covApply_apply]
   rw [LeviCivita_covApply_linExt_firstLayer_pointwise (I := I) g x₀ w v hy_good hb1]
-  rw [trivToE_trivFromE (I := I) x₀ hbbase]
+  rw [(trivializationAt E (TangentSpace (I)) (x₀)).continuousLinearMapAt_symmL (R := ℝ) hbbase]
   rw [christoffelCorrection_apply (I := I) g x₀ b (tangentCoord (I := I) x₀ w)
     (linearExtensionTangent (I := I) x₀ v b)]
   have hreprVb :
@@ -543,7 +543,7 @@ lemma chartE_section_repr_polyCoordExtensionTangent_eventuallyEq
     change chartESectionRepr (I := I) x₀ (polyCoordExtensionTangent (I := I) x₀ P) b = P
       (φ b - φ x₀)
     rw [chartE_section_repr_eq_trivToE, hWb]
-    exact trivToE_trivFromE (I := I) x₀ hbbase _
+    exact (trivializationAt E (TangentSpace (I)) (x₀)).continuousLinearMapAt_symmL (R := ℝ) hbbase _
   have hsymm_cont : ContinuousAt φ.symm (φ x₀) := continuousAt_extChartAt_symm x₀
   have hsymm_pt : φ.symm (φ x₀) = x₀ := extChartAt_to_inv x₀
   have hpre : φ.symm ⁻¹' {b : M | chartESectionRepr (I := I) x₀
@@ -573,7 +573,7 @@ lemma chartE_section_repr_polyCoordExtensionTangent_eq
         P (extChartAt I x₀ b - extChartAt I x₀ x₀) := by
   classical
   rw [chartE_section_repr_eq_trivToE, polyCoordExtensionTangent_apply, map_smul]
-  rw [trivToE_trivFromE (I := I) x₀ hb]
+  rw [(trivializationAt E (TangentSpace (I)) (x₀)).continuousLinearMapAt_symmL (R := ℝ) hb]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -702,7 +702,7 @@ private lemma LeviCivita_covApply_polyCoordExt_firstLayer_pointwise
       change chartESectionRepr (I := I) x₀ (polyCoordExtensionTangent (I := I) x₀ P) d = P
         (φ d - c)
       rw [chartE_section_repr_eq_trivToE, hWd]
-      exact trivToE_trivFromE (I := I) x₀ hdbase _
+      exact (trivializationAt E (TangentSpace (I)) (x₀)).continuousLinearMapAt_symmL (R := ℝ) hdbase _
     have htgt : φ.target ∈ 𝓝 (φ b) :=
       Filter.mem_of_superset (isOpen_interior.mem_nhds
         (chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hb)) interior_subset
@@ -741,7 +741,7 @@ private lemma LeviCivita_covApply_polyCoordExt_firstLayer_pointwise
         trivFromE (I := I) x₀ b (P (φ b - c)) := by
       rw [polyCoordExtensionTangent_apply, hb1.self_of_nhds, one_smul]
     rw [chartE_section_repr_eq_trivToE, hWb]
-    exact trivToE_trivFromE (I := I) x₀ hb_base _
+    exact (trivializationAt E (TangentSpace (I)) (x₀)).continuousLinearMapAt_symmL (R := ℝ) hb_base _
   rw [hreprb]
 
 omit [CompactSpace M] in
@@ -799,7 +799,7 @@ private lemma chartE_section_repr_covApply_polyCoordExt_eventuallyEq
   rw [LeviCivita_covApply_polyCoordExt_firstLayer_pointwise (I := I) g x₀ hP u hy_good hb1]
   have hbbase : b ∈ (trivializationAt E (TangentSpace I) x₀).baseSet :=
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hy_good
-  rw [trivToE_trivFromE (I := I) x₀ hbbase]
+  rw [(trivializationAt E (TangentSpace (I)) (x₀)).continuousLinearMapAt_symmL (R := ℝ) hbbase]
   rw [christoffelCorrection_apply (I := I) g x₀ b (P (φ b - c))
     (linearExtensionTangent (I := I) x₀ u b)]
   have hreadrepr :

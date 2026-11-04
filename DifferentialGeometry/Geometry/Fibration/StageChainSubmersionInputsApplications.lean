@@ -22,13 +22,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem surjective_of_rank_le_id :
-    Surjective ((LinearMap.id : ℝ² →ₗ[ℝ] ℝ²) ∘ₗ (LinearMap.id : ℝ² →ₗ[ℝ] ℝ²) ∘ₗ
-      (LinearMap.id : ℝ² →ₗ[ℝ] ℝ²)) := by
-  refine DifferentialGeometry.Analysis.surjective_of_rank_le LinearMap.id LinearMap.id ⊤ le_top LinearMap.id
-    (fun a _ b _ h => h) (finrank_top ℝ ℝ²) ?_
-  rw [LinearMap.id_comp, LinearMap.range_id, finrank_top]
-
 theorem StageOutput.ambient_injOn_tangent {H E : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [FiniteDimensional ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E]
     {k K : ℕ} {ε cw : ℝ} {Sc T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}

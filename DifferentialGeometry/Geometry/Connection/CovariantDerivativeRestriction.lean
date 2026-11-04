@@ -29,8 +29,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section Restriction
 
-local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-local instance : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
 local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 variable {U : TopologicalSpace.Opens M}

@@ -49,10 +49,9 @@ theorem NormalizedNeck.scale_ratio_of_common_point {g : SmoothRiemannianMetric T
   have h4 : 4 * (4323 * max δ₁ δ₂) = 17292 * max δ₁ δ₂ := by ring
   linarith only [h, h4]
 
-theorem isPreconnected_sphereTwo_univ : IsPreconnected (Set.univ : Set (Sphere 2)) := by
-  rw [← Topology.IsInducing.subtypeVal.isPreconnected_image, Set.image_univ, Subtype.range_val]
-  exact isPreconnected_sphere (E := EuclideanSpace ℝ (Fin 3))
-    (Module.one_lt_rank_of_one_lt_finrank (by simp)) 0 1
+local instance instPreconnectedSpaceSphereTwo : PreconnectedSpace (Sphere 2) :=
+  Subtype.preconnectedSpace (isPreconnected_sphere (E := EuclideanSpace ℝ (Fin 3))
+    (Module.one_lt_rank_of_one_lt_finrank (by simp)) 0 1)
 
 omit [T2Space M] in
 theorem NormalizedNeck.isPreconnected_upperSide {g : SmoothRiemannianMetric ThreeModel M}
@@ -60,7 +59,7 @@ theorem NormalizedNeck.isPreconnected_upperSide {g : SmoothRiemannianMetric Thre
     IsPreconnected (N.chart '' {z : neckBuffer δ | 2 < z.1.2}) := by
   have hprod : IsPreconnected
       ((Set.univ : Set (Sphere 2)) ×ˢ Set.Ioo (2 : ℝ) (δ⁻¹ + 1)) :=
-    isPreconnected_sphereTwo_univ.prod isPreconnected_Ioo
+    PreconnectedSpace.isPreconnected_univ.prod isPreconnected_Ioo
   have hset : Subtype.val '' {z : neckBuffer δ | 2 < z.1.2} =
       (Set.univ : Set (Sphere 2)) ×ˢ Set.Ioo (2 : ℝ) (δ⁻¹ + 1) := by
     ext q
@@ -86,7 +85,7 @@ theorem NormalizedNeck.isPreconnected_lowerSide {g : SmoothRiemannianMetric Thre
     IsPreconnected (N.chart '' {z : neckBuffer δ | z.1.2 < -2}) := by
   have hprod : IsPreconnected
       ((Set.univ : Set (Sphere 2)) ×ˢ Set.Ioo (-δ⁻¹ - 1) (-2 : ℝ)) :=
-    isPreconnected_sphereTwo_univ.prod isPreconnected_Ioo
+    PreconnectedSpace.isPreconnected_univ.prod isPreconnected_Ioo
   have hset : Subtype.val '' {z : neckBuffer δ | z.1.2 < -2} =
       (Set.univ : Set (Sphere 2)) ×ˢ Set.Ioo (-δ⁻¹ - 1) (-2 : ℝ) := by
     ext q

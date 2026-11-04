@@ -190,7 +190,7 @@ private lemma weightedInvGram_ibp_per_pair
   have hψ_test_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ_test :=
     Parabolic.TensorSpectral.contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth j
   have hψ_test_cs : HasCompactSupport ψ_test :=
-    Parabolic.TensorSpectral.hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs j
+    hψ_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single j 1)
   have hψ_test_support : tsupport ψ_test ⊆ Ω :=
     (Parabolic.TensorSpectral.tsupport_fderiv_apply_single_subset ψ j).trans hψ_support
   have h_ibp_ext :=
@@ -782,7 +782,7 @@ theorem differentiated_variational_identity_holds
   have hψl_smooth : ContDiff ℝ (⊤ : ℕ∞) ψl :=
     Parabolic.TensorSpectral.contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth l
   have hψl_cs : HasCompactSupport ψl :=
-    Parabolic.TensorSpectral.hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs l
+    hψ_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single l 1)
   have hψl_support : tsupport ψl ⊆ Ω :=
     (Parabolic.TensorSpectral.tsupport_fderiv_apply_single_subset ψ l).trans hψ_support
   have h_base_id := D_base.variational_identity ψl hψl_smooth hψl_cs hψl_support

@@ -73,33 +73,6 @@ lemma chartChristoffelBilin_add_first
           chartChristoffelBilin (I := I) (M := M) g α b v₂ from map_add _ _ _,
       add_apply]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma chartChristoffelBilin_smul_first
-    (g : SmoothRiemannianMetric I M) (α : M) (b : M) (c : ℝ) (v w : E) :
-    chartChristoffelBilin (I := I) (M := M) g α b (c • v) w =
-      c • chartChristoffelBilin (I := I) (M := M) g α b v w := by
-  rw [show chartChristoffelBilin (I := I) (M := M) g α b (c • v) =
-        c • chartChristoffelBilin (I := I) (M := M) g α b v from map_smul _ _ _,
-      smul_apply]
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma chartChristoffelBilin_add_second
-    (g : SmoothRiemannianMetric I M) (α : M) (b : M) (v w₁ w₂ : E) :
-    chartChristoffelBilin (I := I) (M := M) g α b v (w₁ + w₂) =
-      chartChristoffelBilin (I := I) (M := M) g α b v w₁ +
-        chartChristoffelBilin (I := I) (M := M) g α b v w₂ :=
-  map_add _ _ _
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma chartChristoffelBilin_smul_second
-    (g : SmoothRiemannianMetric I M) (α : M) (b : M) (v : E) (c : ℝ) (w : E) :
-    chartChristoffelBilin (I := I) (M := M) g α b v (c • w) =
-      c • chartChristoffelBilin (I := I) (M := M) g α b v w :=
-  map_smul _ _ _
-
 end TensorSpectral
 end Parabolic
 end Analysis

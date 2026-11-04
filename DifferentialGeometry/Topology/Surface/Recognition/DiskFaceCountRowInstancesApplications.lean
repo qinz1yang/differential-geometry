@@ -16,8 +16,6 @@ namespace DifferentialGeometry.Topology.Surface
 
 open DifferentialGeometry.Topology
 
-local instance factZeroLtOneApp : Fact ((0 : ℝ) < 1) := ⟨zero_lt_one⟩
-
 theorem sphere_band_two_disks {ι : Type*} [Fintype ι] (h : ι → Disk 2 → SphereTwo)
     (hh : ∀ i, Continuous (h i)) (hinj : ∀ i, Injective (h i))
     (hdisj : Pairwise (Disjoint on fun i => range (h i)))

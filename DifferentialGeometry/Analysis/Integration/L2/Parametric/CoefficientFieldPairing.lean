@@ -189,7 +189,8 @@ theorem pathIntegralCoeffField_add_const
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply TensorRSSpace.toModel_injective
+  apply (show Function.Injective (fun T : TensorRSSpace _ _ I _ => TensorRSSpace.toModel T) from
+    (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective)
   have hcontA := jointContMDiff_toModel_continuous_slice
     (I := I) g b c A S hA x
   have hAInt : IntervalIntegrable

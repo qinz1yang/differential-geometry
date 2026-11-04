@@ -34,17 +34,13 @@ instance instMetricSpace : MetricSpace (E ≃ₗᵢ[k] F) where
 theorem isometry_toContinuousLinearMap :
     Isometry (fun e : E ≃ₗᵢ[k] F => (e : E →L[k] F)) := fun _ _ => rfl
 
-theorem isEmbedding_toContinuousLinearMap :
-    IsEmbedding (fun e : E ≃ₗᵢ[k] F => (e : E →L[k] F)) :=
-  isometry_toContinuousLinearMap.isEmbedding
-
 theorem continuous_toContinuousLinearMap :
     Continuous (fun e : E ≃ₗᵢ[k] F => (e : E →L[k] F)) :=
   isometry_toContinuousLinearMap.continuous
 
 theorem continuous_iff {X : Type*} [TopologicalSpace X] {f : X → E ≃ₗᵢ[k] F} :
     Continuous f ↔ Continuous (fun x => (f x : E →L[k] F)) :=
-  isEmbedding_toContinuousLinearMap.isInducing.continuous_iff
+  isometry_toContinuousLinearMap.isEmbedding.isInducing.continuous_iff
 
 theorem continuous_apply : Continuous (fun z : (E ≃ₗᵢ[k] F) × E => z.1 z.2) :=
   (continuous_toContinuousLinearMap.comp continuous_fst).clm_apply continuous_snd

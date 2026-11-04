@@ -12,6 +12,7 @@ noncomputable section
 
 open Set Filter Bundle Metric Function Manifold Topology
 open scoped Manifold ContDiff ENNReal Topology NNReal
+attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -179,9 +180,6 @@ theorem exists_isSmoothEmbedding_frontier_of_level
 end Assembly
 
 section Ball
-
-local instance sphereTwoDim : Fact (Module.finrank ℝ E3 = 2 + 1) :=
-  ⟨finrank_euclideanSpace_fin⟩
 
 theorem sphereTwo_val_mfderiv_injective (v : Metric.sphere (0 : E3) 1) :
     Injective (mfderiv (𝓡 2) I3 ((↑) : Metric.sphere (0 : E3) 1 → E3) v) := by
@@ -393,9 +391,6 @@ end Tori
 
 section Projective
 
-local instance sphereTwoDimP : Fact (Module.finrank ℝ E3 = 2 + 1) :=
-  ⟨finrank_euclideanSpace_fin⟩
-
 variable {M : Type} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M] [T2Space M]
   {Nc : Type} [TopologicalSpace Nc] [ChartedSpace E3 Nc]
   {A : Set M}
@@ -494,9 +489,6 @@ end Projective
 section Summary
 
 open DifferentialGeometry.Topology.ThreeManifold
-
-local instance sphereTwoDimS : Fact (Module.finrank ℝ E3 = 2 + 1) :=
-  ⟨finrank_euclideanSpace_fin⟩
 
 variable {M : Type} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M] [T2Space M]
   {Nc : Type} [TopologicalSpace Nc] [ChartedSpace E3 Nc] {A : Set M}

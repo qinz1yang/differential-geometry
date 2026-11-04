@@ -862,7 +862,12 @@ private theorem lowerScaleFirstOrderCoefficient_backgroundDifference_eq_pathInte
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply TensorRSSpace.toModel_injective
+  have hsub : ∀ a b : TensorRSSpace 3 2 I x,
+      TensorRSSpace.toModel (a - b) =
+        TensorRSSpace.toModel a - TensorRSSpace.toModel b :=
+    fun a b => (tensorRSSpaceContinuousLinearEquiv (I := I) 3 2 x).map_sub a b
+  apply (show Function.Injective (fun T : TensorRSSpace _ _ I _ => TensorRSSpace.toModel T) from
+    (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective)
   have hSI : Set.uIcc (0 : ℝ) 1 ⊆
       metricPerturbationPathDomain (δ := δ) (δ' := δ) := by
     rw [Set.uIcc_of_le zero_le_one]
@@ -895,12 +900,12 @@ private theorem lowerScaleFirstOrderCoefficient_backgroundDifference_eq_pathInte
     (hScont.mono hSI).intervalIntegrable
   simp only [lowerScaleFirstOrderCoefficientBackgroundDifference, lowerScaleActionCoefficients,
     SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply,
-    TensorRSSpace.toModel_sub]
+    hsub]
   rw [ricciDeTurckRemainderFirstOrderPathIntegral_toModel,
     ricciDeTurckRemainderFirstOrderPathIntegral_toModel]
   rw [lowerScaleFirstOrderCoefficient_backgroundDifferencePathIntegral_toModel]
   simp only [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply,
-    TensorRSSpace.toModel_sub]
+    hsub]
   rw [intervalIntegral.integral_sub hBint hSint]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in

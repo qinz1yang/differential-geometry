@@ -68,7 +68,7 @@ private lemma trivToE_chartBasisVecFiber_eq_chartModelBasis
   classical
   change trivToE (I := I) α b
       (trivFromE (I := I) α b (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E m)) = _
-  exact trivToE_trivFromE (I := I) α hb _
+  exact (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb _
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

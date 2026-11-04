@@ -24,11 +24,6 @@ def turnLoop (H : (ContinuousMap.id X).Homotopy (ContinuousMap.id X)) (x : X) :
     FundamentalGroup X x :=
   FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (H.evalAt x))
 
-theorem map_id_path {x y : X} (p : Path x y) :
-    p.map (ContinuousMap.id X).continuous = p := by
-  ext t
-  rfl
-
 theorem commute_turnLoop (H : (ContinuousMap.id X).Homotopy (ContinuousMap.id X)) (x : X)
     (g : FundamentalGroup X x) : g * turnLoop H x = turnLoop H x * g := by
   induction g using Path.Homotopic.Quotient.ind with
@@ -36,7 +31,7 @@ theorem commute_turnLoop (H : (ContinuousMap.id X).Homotopy (ContinuousMap.id X)
     let ℓ : Path x x := H.evalAt x
     have h : (p.trans ℓ).Homotopic (ℓ.trans p) := by
       have h' := Path.Homotopic.map_trans_evalAt H p
-      rw [map_id_path] at h'
+      rw [show p.map (ContinuousMap.id X).continuous = p from Path.map_id p] at h'
       exact h'
     change Path.Homotopic.Quotient.mk (ℓ.trans p) = Path.Homotopic.Quotient.mk (p.trans ℓ)
     exact Path.Homotopic.Quotient.eq.mpr h.symm
@@ -51,7 +46,7 @@ theorem turnLoop_naturality (H : (ContinuousMap.id X).Homotopy (ContinuousMap.id
   let ℓy : Path y y := H.evalAt y
   have h : (γ.trans ℓy).Homotopic (ℓx.trans γ) := by
     have h' := Path.Homotopic.map_trans_evalAt H γ
-    rw [map_id_path] at h'
+    rw [show γ.map (ContinuousMap.id X).continuous = γ from Path.map_id γ] at h'
     exact h'
   change Path.Homotopic.Quotient.mk ((γ.map f.continuous).trans (ℓy.map f.continuous)) =
     Path.Homotopic.Quotient.mk ((ℓx.map f.continuous).trans (γ.map f.continuous))

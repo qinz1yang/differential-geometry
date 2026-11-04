@@ -331,7 +331,7 @@ private lemma fiberNormSqSummand_at_eg_le_chartAlpha_sum
         ∑ J' : Fin s → Fin (Module.finrank ℝ E),
           (∏ k : Fin r, A (K k) (I' k)) *
             ((∏ l : Fin s, A (J l) (J' l)) * Yfn (I', J')) := by
-    rw [hXKJ_def, h_T_apply, Tensor0SSpace.eval_eq, Tensor0SSpace.sum_apply]
+    rw [hXKJ_def, h_T_apply, Tensor0SSpace.eval_eq, sum_apply]
     refine Finset.sum_congr rfl (fun I' _ => ?_)
     change Tensor0SSpace.eval ((∏ k : Fin r, A (K k) (I' k)) • _) _ = _
     rw [Tensor0SSpace.eval_smul, smul_eq_mul, h_eval, Finset.mul_sum]

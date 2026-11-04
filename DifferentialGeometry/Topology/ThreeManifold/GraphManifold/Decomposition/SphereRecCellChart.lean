@@ -70,9 +70,6 @@ local instance closedCellBallChartedSpaceSucc : ChartedSpace (EuclideanHalfSpace
 local instance ballSmoothSucc : IsManifold (𝓡∂ (2 + 1)) ∞ (ClosedCell (2 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-local instance euclideanSpaceFinrankThree : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨by simp⟩
-
 local instance sphereDimFour :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
   ⟨by simp⟩

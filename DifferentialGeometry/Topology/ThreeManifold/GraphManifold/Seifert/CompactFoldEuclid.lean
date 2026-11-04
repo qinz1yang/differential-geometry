@@ -261,9 +261,6 @@ theorem exp_two_mul_conj (θ : ℝ) (w : ℂ) :
 theorem exp_neg_mul_exp (a : ℂ) (w : ℂ) : exp (-a) * (exp a * w) = w := by
   rw [← mul_assoc, ← Complex.exp_add, neg_add_cancel, Complex.exp_zero, one_mul]
 
-theorem conj_vertexTwo : conj σ.vertexTwo = σ.vertexTwo := by
-  rw [vertexTwo, Complex.conj_ofReal]
-
 theorem conj_vertexOne : conj σ.vertexOne = exp (-(2 * (σ.θ₃ : ℂ) * I)) * σ.vertexOne := by
   rw [vertexOne, map_mul, Complex.conj_ofReal, ← Complex.exp_conj, mul_left_comm,
     ← Complex.exp_add]
@@ -299,7 +296,7 @@ theorem rotTwo_refl_zero (z : ℂ) :
     σ.rotTwo (σ.refl 0 z) = exp (2 * (σ.θ₂ : ℂ) * I) * conj (σ.rotTwo z) := by
   change -(exp ((σ.θ₂ : ℂ) * I) * (conj z - σ.vertexTwo)) =
     exp (2 * (σ.θ₂ : ℂ) * I) * conj (-(exp ((σ.θ₂ : ℂ) * I) * (z - σ.vertexTwo)))
-  rw [map_neg, map_mul, map_sub, σ.conj_vertexTwo, ← Complex.exp_conj, mul_neg, ← mul_assoc,
+  rw [map_neg, map_mul, map_sub, show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _, ← Complex.exp_conj, mul_neg, ← mul_assoc,
     ← Complex.exp_add]
   congr 3
   simp only [map_mul, Complex.conj_ofReal, Complex.conj_I]

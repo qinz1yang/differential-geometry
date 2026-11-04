@@ -37,8 +37,6 @@ import all Mathlib.Topology.VectorBundle.Constructions
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 open Bundle DifferentialGeometry Set Function
@@ -50,8 +48,6 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem euclideanCover_domain_simplyConnected : SimplyConnectedSpace E2 := inferInstance
 
 def euclideanFiniteMetric : ContMDiffRiemannianMetric (𝓡 2) 4 E2
     (TangentSpace (𝓡 2) : E2 → Type _) :=
@@ -112,6 +108,6 @@ theorem exists_universalEuclideanCover_of_finite_flat {r : ℕ∞}
   obtain ⟨p⟩ := (inferInstance : Nonempty Z)
   obtain ⟨f, hf0, hfc, hfl, hfi, hcover, hsurj⟩ :=
     exists_euclideanCover_of_finite_flat k hr hnorm hflat p
-  exact ⟨f, euclideanCover_domain_simplyConnected, hfc, hfl, hfi, hcover, hsurj⟩
+  exact ⟨f, SimplyConnectedSpace.ofContractible E2, hfc, hfl, hfi, hcover, hsurj⟩
 
 end DifferentialGeometry.Geometry.FiniteFlatSurface

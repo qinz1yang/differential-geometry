@@ -30,7 +30,7 @@ theorem selfAdjoint_hessian_subtypeVal
     let S := Bundle.selfAdjointSubbundle (I := I) (F := F) (V := V) (n := ∞)
     letI := S.totalSpaceTopology
     letI := S.fiberBundle
-    letI := S.vector_bundle
+    letI := S.vectorPrebundle.toVectorBundle
     ∀ (A : Cₛ^∞⟮I; Fin S.rank → ℝ, fun x => S.fiber x⟯)
       (x : M) (X Y : TangentSpace I x),
       ((cov.selfAdjoint hcov).hessian base A x X Y : V x →L[ℝ] V x) =
@@ -39,7 +39,7 @@ theorem selfAdjoint_hessian_subtypeVal
   let S := Bundle.selfAdjointSubbundle (I := I) (F := F) (V := V) (n := ∞)
   let _ := S.totalSpaceTopology
   let _ := S.fiberBundle
-  let _ := S.vector_bundle
+  let _ := S.vectorPrebundle.toVectorBundle
   exact (DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen I M F V F V cov cov)
     |>.restrict_hessian_subtypeVal S
       (DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_isCovariantlyInvariant_selfAdjoint

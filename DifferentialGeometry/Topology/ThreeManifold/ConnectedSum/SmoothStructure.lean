@@ -139,18 +139,11 @@ theorem seamChartX_source :
     (isOpenEmbedding_seamMap c d a)
 
 omit [IsManifold (𝓡 3) ∞ M] [IsManifold (𝓡 3) ∞ N] [T2Space M] [T2Space N] in
-theorem seamShellChart_inv (x : Seam) :
-    ((isOpenEmbedding_seamMap c d a).toOpenPartialHomeomorph (seamMap c d a)).symm
-      (seamMap c d a x) = x := by
-  rw [← congrFun (IsOpenEmbedding.toOpenPartialHomeomorph_apply (seamMap c d a)
-    (isOpenEmbedding_seamMap c d a)) x]
-  exact OpenPartialHomeomorph.left_inv _ (Set.mem_univ x)
-
-omit [IsManifold (𝓡 3) ∞ M] [IsManifold (𝓡 3) ∞ N] [T2Space M] [T2Space N] in
 theorem seamChartX_apply_seamMap (x : Seam) :
     seamChartX c d a (seamMap c d a x) = (x : csModel) := by
   simp only [seamChartX, OpenPartialHomeomorph.trans_apply]
-  rw [seamShellChart_inv c d a x, seamShellChart_apply]
+  rw [IsOpenEmbedding.toOpenPartialHomeomorph_left_inv (seamMap c d a)
+    (isOpenEmbedding_seamMap c d a), seamShellChart_apply]
 
 omit [IsManifold (𝓡 3) ∞ M] [IsManifold (𝓡 3) ∞ N] [T2Space M] [T2Space N] in
 theorem seamChartX_symm_apply (x : Seam) :

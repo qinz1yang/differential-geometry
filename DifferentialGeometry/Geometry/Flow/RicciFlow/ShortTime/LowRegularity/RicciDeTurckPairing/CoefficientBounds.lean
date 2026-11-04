@@ -3073,7 +3073,12 @@ theorem lowOrderZeroCoefficientPathIntegral_sub
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply TensorRSSpace.toModel_injective
+  have hsub : ∀ a b : TensorRSSpace 2 2 I x,
+      TensorRSSpace.toModel (a - b) =
+        TensorRSSpace.toModel a - TensorRSSpace.toModel b :=
+    fun a b => (tensorRSSpaceContinuousLinearEquiv (I := I) 2 2 x).map_sub a b
+  apply (show Function.Injective (fun T : TensorRSSpace _ _ I _ => TensorRSSpace.toModel T) from
+    (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective)
   have hSI : Set.uIcc (0 : ℝ) 1 ⊆
       metricPerturbationPathDomain (δ := δ) (δ' := δ) := by
     rw [Set.uIcc_of_le zero_le_one]
@@ -3102,7 +3107,7 @@ theorem lowOrderZeroCoefficientPathIntegral_sub
     (hUcont.mono hSI).intervalIntegrable
   simp only [affineLowOrderZeroCoefficientPathIntegral, affineLowOrderZeroCoefficientPathIntegralDifference, pathIntegralCoeffField_toModel,
     SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply,
-    TensorRSSpace.toModel_sub]
+    hsub]
   rw [intervalIntegral.integral_sub hTint hUint]
 
 theorem exists_affineLowOrderZeroCoefficientPathIntegral_pairing_secondOrder_bound
@@ -6667,7 +6672,12 @@ theorem lowOrderFirstDerivativePathIntegral_sub
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply TensorRSSpace.toModel_injective
+  have hsub : ∀ a b : TensorRSSpace 3 2 I x,
+      TensorRSSpace.toModel (a - b) =
+        TensorRSSpace.toModel a - TensorRSSpace.toModel b :=
+    fun a b => (tensorRSSpaceContinuousLinearEquiv (I := I) 3 2 x).map_sub a b
+  apply (show Function.Injective (fun T : TensorRSSpace _ _ I _ => TensorRSSpace.toModel T) from
+    (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective)
   have hSI : Set.uIcc (0 : ℝ) 1 ⊆
       metricPerturbationPathDomain (δ := δ) (δ' := δ) := by
     rw [Set.uIcc_of_le zero_le_one]
@@ -6696,7 +6706,7 @@ theorem lowOrderFirstDerivativePathIntegral_sub
     (hUcont.mono hSI).intervalIntegrable
   simp only [lowOrderFirstDerivativePathIntegral, lowOrderFirstDerivativePathIntegralDifference, pathIntegralCoeffField_toModel,
     SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply,
-    TensorRSSpace.toModel_sub]
+    hsub]
   rw [intervalIntegral.integral_sub hTint hUint]
 
 theorem exists_connectionDifferenceInsertionInnerDerivativeCoefficient_pairing_secondOrder_bound

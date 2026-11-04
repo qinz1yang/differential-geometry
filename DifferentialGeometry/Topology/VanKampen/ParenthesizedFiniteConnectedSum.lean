@@ -184,18 +184,6 @@ noncomputable instance ParenthesizedConnectedSumConstruction.orderedFactorFundam
   infer_instance
 
 @[simp]
-theorem ParenthesizedConnectedSumConstruction.factorManifold_combine_inl
-    {r s : ℕ} {ι κ : Type}
-    {leftResult rightResult : BasedConnectedClosedSmoothThreeManifold}
-    (left : ParenthesizedConnectedSumConstruction r ι leftResult) (left_nonempty : 0 < r)
-    (right : ParenthesizedConnectedSumConstruction s κ rightResult) (right_nonempty : 0 < s)
-    (result : BasedConnectedClosedSmoothThreeManifold)
-    (step : ConnectedSumStep leftResult rightResult result) (i : ι) :
-    (ParenthesizedConnectedSumConstruction.combine left left_nonempty right right_nonempty
-      result step).factorManifold (Sum.inl i) = left.factorManifold i := by
-  simp [ParenthesizedConnectedSumConstruction.factorManifold]
-
-@[simp]
 theorem ParenthesizedConnectedSumConstruction.factorManifold_combine_inr
     {r s : ℕ} {ι κ : Type}
     {leftResult rightResult : BasedConnectedClosedSmoothThreeManifold}
@@ -218,8 +206,9 @@ noncomputable def combineLeftFactorEquiv
       result step).factorFundamentalGroup (Sum.inl i) ≃*
       left.factorFundamentalGroup i :=
   basedFundamentalGroupEquivOfEq
-    (ParenthesizedConnectedSumConstruction.factorManifold_combine_inl
-      left left_nonempty right right_nonempty result step i)
+    (show (ParenthesizedConnectedSumConstruction.combine left left_nonempty right
+        right_nonempty result step).factorManifold (Sum.inl i) = left.factorManifold i from
+      Sum.elim_inl left.factorManifold right.factorManifold i)
 
 noncomputable def combineRightFactorEquiv
     {r s : ℕ} {ι κ : Type}

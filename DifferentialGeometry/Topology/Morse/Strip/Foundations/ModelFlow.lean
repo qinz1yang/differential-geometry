@@ -33,7 +33,7 @@ theorem model_flow_scaling {r₀ R t : ℝ} (hr₀ : 0 < r₀)
   have haeq : a = min 0 t := rfl
   have hbeq : b = max 0 t := rfl
   have hΘ : ContinuousOn (fun s => theta r₀ (γ s)) (Icc a b) :=
-    (continuous_theta hr₀).comp_continuousOn (continuousOn_curve hγ)
+    (continuous_theta hr₀).comp_continuousOn (HasDerivAt.continuousOn hγ)
   set Θ' : ℝ → ℝ := fun s => theta r₀ (γ ((projIcc a b hab s : Icc a b) : ℝ))
     with hΘ'def
   have hΘ'c : Continuous Θ' :=

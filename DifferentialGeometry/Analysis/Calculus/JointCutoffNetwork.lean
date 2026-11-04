@@ -27,8 +27,7 @@ theorem contDiff_jointCutoffNetwork {f g h χ : ℝ → ℝ} {n : WithTop ℕ∞
     (hf : ContDiff ℝ n f) (hg : ContDiff ℝ n g) (hh : ContDiff ℝ n h) (hχ : ContDiff ℝ n χ)
     (Δ : ℝ) (s : ι → ℝ) (u : ι → E →L[ℝ] ℝ) (v : E →L[ℝ] ℝ) :
     ContDiff ℝ n (jointCutoffNetwork Δ s f g h χ u v) := by
-  apply contDiff_orthogonalBlocks
-  intro i
+  refine contDiff_piLp' (p := 2) (fun i => ?_)
   cases i with
   | none => exact contDiff_weightedCoordinateCutoff (contDiff_jointEdgeCutoff hf hg hh hχ Δ u v) 1 v
   | some i => exact contDiff_weightedCoordinateCutoff (contDiff_edgeCutoff hf hg Δ (u i) v) (s i) (u i)

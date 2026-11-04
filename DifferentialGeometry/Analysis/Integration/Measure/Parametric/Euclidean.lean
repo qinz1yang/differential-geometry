@@ -58,7 +58,7 @@ theorem riemannianVolumeMeasure_euclideanMetric_image_eq
     rw [h1, chartDensity_euclideanMetric]
     have hchart : (fun z : E => extChartAt 𝓘(ℝ, E) (Ψ x) (Ψ z)) = Ψ := by
       funext z
-      rw [extChartAt_modelWithCornersSelf]
+      rw [extChartAt_model_space_eq_id ℝ (Ψ x)]
       rfl
     rw [hchart, mul_comm]
   rw [riemannianVolumeMeasure_image_eq (I := 𝓘(ℝ, E)) (M := E)

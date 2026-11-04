@@ -5,21 +5,17 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.Stat
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold.Attachment
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
-open scoped Manifold ContDiff ENNReal
+open scoped Manifold ContDiff ENNReal EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-local instance fact_finrank_three : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 local instance quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace ThreeSpace (StandardCap.InsertionQuotient hB) :=

@@ -74,7 +74,7 @@ theorem CuspEmbedding.exists_sublevel_embedding_torus_unitIcc {W : CompactCarrie
     (Diffeomorph.refl torusModel Topology.Torus ∞).prodCongr
       (DifferentialGeometry.Topology.Ehresmann.affineIntervalDiffeomorph a r)
   have hR : ∀ p, ((R p).2 : ℝ) = (r - a) * (p.2 : ℝ) + a := fun p =>
-    DifferentialGeometry.Topology.Ehresmann.affineIntervalDiffeomorph_apply a r p.2
+    iccHomeoI_symm_apply_coe a r (Fact.out : a < r) p.2
   refine ⟨Φ ∘ R, hΦ.comp_diffeomorph R, ?_, fun p => ?_, fun p => ?_⟩
   · have hRs : range R = univ := R.toEquiv.surjective.range_eq
     rw [range_comp, hRs, image_univ]

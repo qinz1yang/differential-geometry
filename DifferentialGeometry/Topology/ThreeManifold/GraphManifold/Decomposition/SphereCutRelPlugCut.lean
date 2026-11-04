@@ -36,27 +36,27 @@ def boundedSphereCutCapped : SphereCutCapped W (boundedSphereSeam d hs hI) A whe
   fold := sphereCutFold (boundedPlugCutCollars d)
   kind := rfl
   smooth := sphereCutFold_smooth (boundedPlugCutCollars d) (boundedPlugCutCollars_source d hs)
-    (boundedPlugCutCollars_disjoint d)
+    (Subsingleton.pairwise)
   surjective := sphereCut_projection_surjective (boundedPlugCutCollars d)
   oriented x := by
     let := sphereCutChartedSpace (boundedPlugCutCollars d) (boundedPlugCutCollars_source d hs)
-      (boundedPlugCutCollars_disjoint d)
+      (Subsingleton.pairwise)
     let L := Manifold.differentialEquivOfBijective (𝓡∂ 3) W.model
       (sphereCutFold (boundedPlugCutCollars d))
       (sphereCutFold_mfderiv_bijective (boundedPlugCutCollars d)
-        (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)) x
+        (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise)) x
     exact ⟨L.toLinearEquiv, fun v => rfl, sphereCutFold_orientation_map (boundedPlugCutCollars d)
-      (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d) x⟩
+      (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise) x⟩
   tori i p hp := sphereCutRetainedCollar_fold (boundedPlugCutCollars d)
-    (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d) A
+    (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise) A
     (fun r _ => hav r) i p hp
   spheres i z s hs0 hs1 := by
     have hp : (z, halfSpacePoint s hs0) ∈ sphereHalfCollarSource := hs1
     have hf := sphereCutFullCollar_fold (boundedPlugCutCollars d)
-      (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d) 0
+      (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise) 0
       (sphereCutBoundarySide i) _ hp
     change sphereCutFold (boundedPlugCutCollars d) (sphereCutFullCollar (boundedPlugCutCollars d)
-      (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d) 0
+      (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise) 0
       (sphereCutBoundarySide i) (z, halfSpacePoint s hs0)) = d (z, if i.val = 0 then s else -s)
     rw [hf]
     fin_cases i <;> rfl
@@ -64,11 +64,11 @@ def boundedSphereCutCapped : SphereCutCapped W (boundedSphereSeam d hs hI) A whe
     have hz : ∀ (b : Bool) (z : ClosureSphere.{u}),
         sphereCutZero (boundedPlugCutCollars d) 0 b z =
           sphereCutFullCollar (boundedPlugCutCollars d) (boundedPlugCutCollars_source d hs)
-            (boundedPlugCutCollars_disjoint d) 0 b (z, halfZero) := fun b z =>
+            (Subsingleton.pairwise) 0 b (z, halfZero) := fun b z =>
       (sphereCutFullCollar_zero (boundedPlugCutCollars d) (boundedPlugCutCollars_source d hs)
-        (boundedPlugCutCollars_disjoint d) 0 b z).symm
+        (Subsingleton.pairwise) 0 b z).symm
     rcases (sphereCutFold_fibre_relation (boundedPlugCutCollars d)
-      (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d) x y).mp hxy with
+      (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise) x y).mp hxy with
       h | ⟨z, ⟨h1, h2⟩ | ⟨h1, h2⟩⟩
     · exact Or.inl h
     · exact Or.inr ⟨z, Or.inl ⟨h1.trans (hz false z), h2.trans (hz true z)⟩⟩

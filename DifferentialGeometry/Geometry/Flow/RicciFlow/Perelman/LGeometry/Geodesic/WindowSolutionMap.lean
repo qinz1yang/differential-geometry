@@ -18,8 +18,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 
 open DifferentialGeometry.Analysis.ODE.Flow (exists_flow_on)
 open DifferentialGeometry.Geometry.Curvature (RealTimeInterval)
-open DifferentialGeometry.Geometry.Connection (trivToE trivFromE trivToE_trivFromE
-  trivFromE_trivToE)
+open DifferentialGeometry.Geometry.Connection (trivToE trivFromE)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -176,7 +175,7 @@ theorem eqOn_lPhaseCurve_of_isLRegularizedGeodesicOn (S : SolutionOn (I := I) (M
     rw [lPhase_velocity (I := I) x0 z s₁ hq (hz s₁ hs₁K).2.2]
     change _ = trivFromE (I := I) x0 (lPhaseCurve (I := I) x0 z s₁) (z s₁).2
     rw [← hpos, hzs₁]
-    exact (trivFromE_trivToE (I := I) x0 hbase _).symm
+    exact ((trivializationAt E (TangentSpace (I)) (x0)).symmL_continuousLinearMapAt (R := ℝ) hbase _).symm
   exact lRegularizedSolution_eqOn S hS T hJ hJc hs₁J hK hKc hs₁K hα
     (isLRegularizedGeodesicOn_lPhaseCurve S T x0 hK hz) hpos hvel
 
@@ -240,7 +239,7 @@ theorem lPhaseState_eqOn (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn
     rw [h]
     refine Prod.ext ((extChartAt I x0).right_inv htgt).symm ?_
     rw [lPhase_velocity (I := I) x0 z' s₁ hq' hint']
-    exact (trivToE_trivFromE (I := I) x0 hbase _).symm
+    exact ((trivializationAt E (TangentSpace (I)) (x0)).continuousLinearMapAt_symmL (R := ℝ) hbase _).symm
   have hc := eqOn_lPhaseCurve_of_isLRegularizedGeodesicOn S hS T x0 hK' hKc'
     (isLRegularizedGeodesicOn_lPhaseCurve S T x0 hK' hz') hK hKc hz hs₁K' hs₁K hsrc hzs₁
   exact eqOn_of_lPhaseCurve_eqOn x0 (hK.inter hK')

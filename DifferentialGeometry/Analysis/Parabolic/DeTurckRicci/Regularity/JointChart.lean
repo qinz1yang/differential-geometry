@@ -243,7 +243,7 @@ lemma gramOnE_partialDeriv_joint_contDiffOn
         rw [← fderivWithin_of_isOpen (𝕜 := ℝ) hVopen hy]
         exact fderivWithin_spatial_slice_eq G t y hVopen hy
           (fun y' hy' => Set.mk_mem_prod ht hy')
-          (hGV.differentiableOn Analysis.inftyW_ne_zero (t, y) ⟨ht, hy⟩) _)
+          (hGV.differentiableOn (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (t, y) ⟨ht, hy⟩) _)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
@@ -517,7 +517,7 @@ private lemma param_spatial_partialDeriv_contDiffOn
         rw [← fderivWithin_of_isOpen (𝕜 := ℝ) hVopen hy]
         exact fderivWithin_spatial_slice_eq G t y hVopen hy
           (fun y' hy' => Set.mk_mem_prod ht hy')
-          (hG.differentiableOn Analysis.inftyW_ne_zero (t, y) ⟨ht, hy⟩) _)
+          (hG.differentiableOn (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (t, y) ⟨ht, hy⟩) _)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in

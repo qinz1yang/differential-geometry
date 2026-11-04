@@ -7,7 +7,6 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 open Set
 open scoped ContDiff
@@ -71,9 +70,5 @@ theorem contDiffAt_normalGramProjector {n : WithTop ℕ∞} {A : X → E →L[�
 theorem normalGramProjector_identity : normalGramProjector (ContinuousLinearMap.id ℝ E) = 0 := by
   rw [normalGramProjector_eq_starProjection _ Function.injective_id]
   simp
-
-theorem contDiff_normalGramProjector_identity :
-    ContDiff ℝ ∞ (fun _x : E => normalGramProjector (ContinuousLinearMap.id ℝ E)) :=
-  contDiff_const
 
 end DifferentialGeometry.MetricGeometry

@@ -63,9 +63,6 @@ theorem inner_planeProj (v w : E3) :
 
 def cuspChart (cov : E2 → Topology.Torus) (x : E3) : CuspHalfSpace := (cov (planeProj x), depthPt x)
 
-theorem hasMFDerivAt_planeProj (x : E3) : HasMFDerivAt 𝓘(ℝ, E3) 𝓘(ℝ, E2) planeProj x planeProj :=
-  planeProj.hasFDerivAt.hasMFDerivAt
-
 universe u
 
 theorem hasMFDerivAt_cuspChart {cov : E2 → Topology.Torus}
@@ -75,7 +72,7 @@ theorem hasMFDerivAt_cuspChart {cov : E2 → Topology.Torus}
   have h1 : HasMFDerivAt 𝓘(ℝ, E3) torusModel (fun y => cov (planeProj y)) x
       (mfderiv 𝓘(ℝ, E2) torusModel cov (planeProj x) ∘L planeProj) :=
     ((hcov.mdifferentiableAt (by simp) (x := planeProj x)).hasMFDerivAt).comp x
-      (hasMFDerivAt_planeProj x)
+      (ContinuousLinearMap.hasMFDerivAt planeProj (x := x))
   exact h1.prodMk (hasMFDerivAt_depthPt hx)
 
 theorem cuspChart_metric (C : HyperbolicCusp) (Hm : FiniteVolumeHyperbolicModel.{u})

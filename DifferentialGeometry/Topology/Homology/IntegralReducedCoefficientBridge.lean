@@ -39,11 +39,6 @@ def integralSingularHomologyCoeffIso (n : ℕ) (X : Type) [TopologicalSpace X] :
       (TopCat.toSSet.obj (TopCat.of X)).homology (ModuleCat.of ℤ ℤ) n :=
   HomologicalComplex.homologyMapIso (integralSingularChainsCoeffIso X) n
 
-theorem integralSingularHomologyCoeffIso_hom (n : ℕ) (X : Type) [TopologicalSpace X] :
-    (integralSingularHomologyCoeffIso n X).hom =
-      HomologicalComplex.homologyMap (integralSingularChainsCoeffIso X).hom n :=
-  HomologicalComplex.homologyMapIso_hom _ n
-
 theorem integralSingularHomologyMap_eq_homologyMap (n : ℕ) {X Y : Type} [TopologicalSpace X]
     [TopologicalSpace Y] (f : C(X, Y)) (c : integralSingularHomology n X) :
     (HomologicalComplex.homologyMap (SSet.chainComplexMap
@@ -62,7 +57,7 @@ theorem integralSingularHomologyCoeffIso_hom_naturality (n : ℕ) {X Y : Type} [
   have h := congrArg (fun k => HomologicalComplex.homologyMap k n)
     (integralSingularChainsCoeffIso_naturality f)
   rw [HomologicalComplex.homologyMap_comp, HomologicalComplex.homologyMap_comp] at h
-  rw [integralSingularHomologyCoeffIso_hom, integralSingularHomologyCoeffIso_hom]
+  rw [integralSingularHomologyCoeffIso, HomologicalComplex.homologyMapIso_hom]
   exact h
 
 theorem integralSingularHomologyCoeffIso_naturality (n : ℕ) {X Y : Type} [TopologicalSpace X]
@@ -73,7 +68,7 @@ theorem integralSingularHomologyCoeffIso_naturality (n : ℕ) {X Y : Type} [Topo
         ((integralSingularHomologyCoeffIso n X).hom c) := by
   have h := congrArg (fun k => k c) (integralSingularHomologyCoeffIso_hom_naturality n f)
   simp only [ModuleCat.comp_apply] at h
-  rw [integralSingularHomologyCoeffIso_hom]
+  rw [integralSingularHomologyCoeffIso, HomologicalComplex.homologyMapIso_hom]
   rw [← integralSingularHomologyMap_eq_homologyMap n f c]
   exact h.symm
 

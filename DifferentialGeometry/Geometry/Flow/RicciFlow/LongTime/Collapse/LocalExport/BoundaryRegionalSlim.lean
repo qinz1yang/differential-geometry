@@ -78,7 +78,7 @@ theorem exists_regional_slimFamily {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs : 0 < 
           letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-            radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+            Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g).toContinuousRiemannianMetric)
           letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
             radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
           letI : CompleteSpace X :=
@@ -134,7 +134,7 @@ theorem exists_regional_slimFamily {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs : 0 < 
       letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
       letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
       letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-        radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+        Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g).toContinuousRiemannianMetric)
       letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
         radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
       letI : CompleteSpace X :=
@@ -152,7 +152,7 @@ theorem exists_regional_slimFamily {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs : 0 < 
     let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
     let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
     let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-      radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+      Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g).toContinuousRiemannianMetric)
     let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
       radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
     let kR : CompleteSpace X :=

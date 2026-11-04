@@ -47,11 +47,6 @@ theorem collaredSphereGluing_jointly_surjective (M N : ConnectedClosedOrientedMa
       ∃ y, ConnectedSumQuotient.inr c.toBallChart d.toBallChart a.1.toHomeomorph y = x :=
   ConnectedSumQuotient.jointly_surjective c.toBallChart d.toBallChart a.1.toHomeomorph x
 
-theorem preconnectedSpace_collaredSphereGluing (M N : ConnectedClosedOrientedManifold.{u} 3)
-    (c : OrientedBallChart M.toClosedOrientedManifold)
-    (d : OrientedBallChart N.toClosedOrientedManifold) (a : BoundaryAttachment) :
-    PreconnectedSpace (collaredSphereGluing M N c d a).Carrier := inferInstance
-
 theorem orientedDiffeomorph_collaredSphereGluing_of_charts
     (M N : ConnectedClosedOrientedManifold.{u} 3)
     (c c' : OrientedBallChart M.toClosedOrientedManifold)

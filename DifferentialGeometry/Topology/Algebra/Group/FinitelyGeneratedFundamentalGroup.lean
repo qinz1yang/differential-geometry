@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.AffineMonoid.Basic
 public import Mathlib.GroupTheory.Abelianization.Finite
 public import Mathlib.GroupTheory.CoprodI
 public import Mathlib.RingTheory.TensorProduct.Finite
@@ -21,22 +22,10 @@ namespace DifferentialGeometry.Topology
 
 universe u v
 
-theorem groupFG_of_subsingleton {G : Type u} [Group G] [Subsingleton G] : Group.FG G := by
-  rw [Group.fg_def]
-  have h : (⊤ : Subgroup G) = ⊥ := by
-    rw [Subgroup.eq_bot_iff_forall]
-    intro x _
-    exact Subsingleton.elim x 1
-  rw [h]
-  exact Subgroup.FG.bot
-
 theorem groupFG_of_mulEquiv {G : Type u} {H : Type v} [Group G] [Group H] (e : G ≃* H)
     (h : Group.FG H) : Group.FG G := by
   have := h
   exact Group.fg_of_surjective (f := (e.symm : H →* G)) e.symm.surjective
-
-theorem groupFG_multiplicative_int : Group.FG (Multiplicative ℤ) :=
-  AddGroup.fg_iff_mul_fg.mp (Module.Finite.iff_addGroup_fg.mp (Module.Finite.self ℤ))
 
 theorem groupFG_abelianization {G : Type u} [Group G] (h : Group.FG G) :
     Group.FG (Abelianization G) := by
@@ -122,20 +111,16 @@ theorem groupFG_fundamentalGroup_finiteConnectedSum_chosenPoint
     Group.FG (FundamentalGroup (finiteConnectedSum L).Carrier y) :=
   groupFG_fundamentalGroup_finiteConnectedSum L (fun i => chosenPoint (L.get i)) h y
 
-theorem groupFG_fundamentalGroup_sphereTwo (x : SphereTwo) :
-    Group.FG (FundamentalGroup SphereTwo x) :=
-  groupFG_of_subsingleton
-
 theorem groupFG_fundamentalGroup_sphereThree (x : SphereThree) :
     Group.FG (FundamentalGroup SphereThree x) :=
-  groupFG_of_subsingleton
+  instIsMulFGOfFinite
 
 theorem groupFG_fundamentalGroup_circle (x : Circle) :
     Group.FG (FundamentalGroup Circle x) :=
   groupFG_of_mulEquiv
     ((FundamentalGroup.fundamentalGroupMulEquivOfPathConnected (1 : Circle) x).symm.trans
       fundamentalGroupCircleEquivInt)
-    groupFG_multiplicative_int
+    IsAffineMonoid.toIsMulFG
 
 theorem groupFG_fundamentalGroup_circleTimesCircle (x : Circle × Circle) :
     Group.FG (FundamentalGroup (Circle × Circle) x) :=
@@ -146,14 +131,7 @@ theorem groupFG_fundamentalGroup_circleTimesCircle (x : Circle × Circle) :
 theorem groupFG_fundamentalGroup_sphereTwoTimesCircle (x : SphereTwoTimesCircle) :
     Group.FG (FundamentalGroup SphereTwoTimesCircle x) :=
   groupFG_of_mulEquiv (exists_fundamentalGroupMulEquivInt_sphereTwoTimesCircle x).some
-    groupFG_multiplicative_int
-
-theorem groupFG_fundamentalGroup_standardThreeSphereLift
-    (x : ULift.{u} SphereThree) :
-    Group.FG (FundamentalGroup (ULift.{u} SphereThree) x) := by
-  have hsc : SimplyConnectedSpace (ULift.{u} SphereThree) :=
-    Homeomorph.ulift.toHomotopyEquiv.simplyConnectedSpace
-  exact groupFG_of_subsingleton
+    IsAffineMonoid.toIsMulFG
 
 theorem groupFG_fundamentalGroup_sphereTwoTimesCircleLift
     (x : sphereTwoTimesCircleLift.Carrier) :
@@ -161,7 +139,7 @@ theorem groupFG_fundamentalGroup_sphereTwoTimesCircleLift
   groupFG_of_mulEquiv
     ((fundamentalGroupMulEquivOfHomotopyEquiv Homeomorph.ulift.toHomotopyEquiv x x.down rfl).trans
       (exists_fundamentalGroupMulEquivInt_sphereTwoTimesCircle x.down).some)
-    groupFG_multiplicative_int
+    IsAffineMonoid.toIsMulFG
 
 theorem groupFG_fundamentalGroup_sphericalSpaceFormQuotient (G : SphericalSpaceFormGroup)
     (p : G.manifold.Carrier) :
@@ -199,7 +177,10 @@ theorem finiteConnectedSumSummandCountUnique_of_finitelyGeneratedFundamentalGrou
 
 theorem finitelyGeneratedFundamentalGroup_standardThreeSphereLift :
     FinitelyGeneratedFundamentalGroup standardThreeSphereLift.{u} :=
-  fun x => groupFG_fundamentalGroup_standardThreeSphereLift x
+  fun x => by
+    have hsc : SimplyConnectedSpace standardThreeSphereLift.{u}.Carrier :=
+      (Homeomorph.ulift (X := SphereThree)).toHomotopyEquiv.simplyConnectedSpace
+    exact instIsMulFGOfFinite
 
 theorem finitelyGeneratedFundamentalGroup_sphereTwoTimesCircleLift :
     FinitelyGeneratedFundamentalGroup sphereTwoTimesCircleLift :=

@@ -405,7 +405,7 @@ theorem frozenDiffeo_oriented (c : ConnectedComponents X.capped.Carrier)
       ((contMDiff_subtype_val (n := ∞)).mdifferentiableAt (by simp))
       (cutMap_orientedAt (capStage D hC c).toTorus _ y)
       ⟨_, fun v => ClosedOrientedManifold.componentInclusionTangentEquiv_apply X.capped c _ v,
-        ClosedOrientedManifold.componentInclusion_preservesOrientation X.capped c _⟩
+        (Orientation.map (Fin 3) (ClosedOrientedManifold.componentInclusionTangentEquiv X.capped c _)).apply_symm_apply _⟩
 
 def capFrozenLedger (c : ConnectedComponents X.capped.Carrier)
     (z : Fin (capCutSystem D hC c).count)

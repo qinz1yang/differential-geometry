@@ -34,7 +34,7 @@ local notation "S3" => sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 
 abbrev rpGroup : SphericalSpaceFormGroup := SphericalSpaceFormGroup.antipodal
 
-local instance finrankFourFactProj : Fact (finrank ℝ E4 = 3 + 1) := ⟨by simp⟩
+attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
 
 def e4Join (v : E3) (s : ℝ) : E4 := !₂[v 0, v 1, v 2, s]
 

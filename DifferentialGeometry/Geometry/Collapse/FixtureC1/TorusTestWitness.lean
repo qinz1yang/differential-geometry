@@ -68,7 +68,7 @@ theorem torIntrinsic_line (xt v : E3) :
     letI := (torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
     letI := radialScaledBundle (torMetric Λ) R⁻¹ (inv_pos.mpr hR)
     letI : IsContinuousRiemannianBundle E3 (fun x : Tor Λ => TangentSpace 𝓘(ℝ, E3) x) :=
-      radialScaledContinuous (torMetric Λ) R⁻¹ (inv_pos.mpr hR)
+      Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) (torMetric Λ)).toContinuousRiemannianMetric)
     letI : IsRiemannianManifold 𝓘(ℝ, E3) (Tor Λ) :=
       radialScaledManifold (m := torusMetricSpace Λ) (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ) R⁻¹
         (inv_pos.mpr hR)
@@ -85,7 +85,7 @@ theorem torIntrinsic_line (xt v : E3) :
   let _ := (torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
   let _ := radialScaledBundle (torMetric Λ) R⁻¹ (inv_pos.mpr hR)
   let _ : IsContinuousRiemannianBundle E3 (fun x : Tor Λ => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous (torMetric Λ) R⁻¹ (inv_pos.mpr hR)
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) (torMetric Λ)).toContinuousRiemannianMetric)
   let _ : IsRiemannianManifold 𝓘(ℝ, E3) (Tor Λ) :=
     radialScaledManifold (m := torusMetricSpace Λ) (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ) R⁻¹
       (inv_pos.mpr hR)
@@ -138,7 +138,7 @@ theorem torTest_witness (j : Tor Λ) (hLp : 404 * R ≤ planePeriod Λ) :
     letI := (torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
     letI := radialScaledBundle (torMetric Λ) R⁻¹ (inv_pos.mpr hR)
     letI : IsContinuousRiemannianBundle E3 (fun x : Tor Λ => TangentSpace 𝓘(ℝ, E3) x) :=
-      radialScaledContinuous (torMetric Λ) R⁻¹ (inv_pos.mpr hR)
+      Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) (torMetric Λ)).toContinuousRiemannianMetric)
     letI : IsRiemannianManifold 𝓘(ℝ, E3) (Tor Λ) :=
       radialScaledManifold (m := torusMetricSpace Λ) (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ) R⁻¹
         (inv_pos.mpr hR)
@@ -179,7 +179,7 @@ theorem torTest_witness (j : Tor Λ) (hLp : 404 * R ≤ planePeriod Λ) :
   let _ := (torusMetricSpace Λ).rescale R⁻¹ (inv_pos.mpr hR)
   let _ := radialScaledBundle (torMetric Λ) R⁻¹ (inv_pos.mpr hR)
   let _ : IsContinuousRiemannianBundle E3 (fun x : Tor Λ => TangentSpace 𝓘(ℝ, E3) x) :=
-    radialScaledContinuous (torMetric Λ) R⁻¹ (inv_pos.mpr hR)
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) (torMetric Λ)).toContinuousRiemannianMetric)
   let _ : IsRiemannianManifold 𝓘(ℝ, E3) (Tor Λ) :=
     radialScaledManifold (m := torusMetricSpace Λ) (torMetric Λ) (torusMetricSpace_riemannianEDist_eq_dist Λ) R⁻¹
       (inv_pos.mpr hR)

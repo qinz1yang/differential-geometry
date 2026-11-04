@@ -210,8 +210,8 @@ theorem tensorRSRiemannianInnerCLM_pos
     intro h
     apply hT
     have hinj :=
-      Tensor0SBundle.TensorRSSpace.toModel_injective
-        (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b)
+      (tensorRSSpaceContinuousLinearEquiv (𝕜 := ℝ) (E := E) (I := I) (M := M)
+        r s b).injective
     have hzero :
         Tensor0SBundle.TensorRSSpace.toModel
           (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := r) (s := s) (x := b)

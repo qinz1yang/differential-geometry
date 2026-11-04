@@ -80,10 +80,6 @@ theorem restrictDomain_eq_preimage (O : TopologicalSpace.Opens B) :
   · rintro ⟨y, hy, rfl⟩
     exact ⟨y.2, hy⟩
 
-theorem isOpenEmbedding_restrictDomain_subtypeVal (O : TopologicalSpace.Opens B) :
-    Topology.IsOpenEmbedding (Subtype.val : p.restrictDomain O → E) :=
-  (p.restrictDomain O).isOpen.isOpenEmbedding_subtypeVal
-
 def restrictProj (O : TopologicalSpace.Opens B) : C(p.restrictDomain O, O) where
   toFun x :=
     ⟨p.proj (TopologicalSpace.Opens.inclusion (p.restrictDomain_le O) x), x.2.snd⟩

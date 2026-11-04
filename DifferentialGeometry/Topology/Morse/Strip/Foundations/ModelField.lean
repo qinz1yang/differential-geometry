@@ -30,16 +30,6 @@ def posPartL : (Fin n → ℝ) →L[ℝ] EuclideanSpace ℝ (Fin (n - k)) :=
 theorem negPart_apply (y : Fin n → ℝ) (i : Fin k) : negPart hk y i = y (negIdx hk i) := rfl
 theorem posPart_apply (y : Fin n → ℝ) (j : Fin (n - k)) : posPart hk y j = y (posIdx hk j) := rfl
 
-theorem negPart_smul (a : ℝ) (y : Fin n → ℝ) : negPart hk (a • y) = a • negPart hk y :=
-  (negPartL hk).map_smul a y
-theorem posPart_smul (a : ℝ) (y : Fin n → ℝ) : posPart hk (a • y) = a • posPart hk y :=
-  (posPartL hk).map_smul a y
-theorem negPart_add (y z : Fin n → ℝ) : negPart hk (y + z) = negPart hk y + negPart hk z :=
-  (negPartL hk).map_add y z
-theorem posPart_add (y z : Fin n → ℝ) : posPart hk (y + z) = posPart hk y + posPart hk z :=
-  (posPartL hk).map_add y z
-protected theorem negPart_neg (y : Fin n → ℝ) : negPart hk (-y) = -negPart hk y :=
-  (negPartL hk).map_neg y
 protected theorem posPart_neg (y : Fin n → ℝ) : posPart hk (-y) = -posPart hk y :=
   (posPartL hk).map_neg y
 
@@ -201,11 +191,13 @@ theorem modelField_zero (r₀ : ℝ) : modelField k r₀ (0 : Fin n → ℝ) = 0
 
 theorem negPart_modelField (r₀ : ℝ) (y : Fin n → ℝ) :
     negPart hk (modelField k r₀ y) = theta r₀ y • negPart hk y := by
-  rw [modelField, negPart_smul, negPart_modelDesc]
+  rw [modelField, ← negPartL_apply (y := theta r₀ y • modelDesc k y),
+    ContinuousLinearMap.map_smul, negPartL_apply, negPart_modelDesc]
 
 theorem posPart_modelField (r₀ : ℝ) (y : Fin n → ℝ) :
     posPart hk (modelField k r₀ y) = -(theta r₀ y • posPart hk y) := by
-  rw [modelField, posPart_smul, posPart_modelDesc, smul_neg]
+  rw [modelField, ← posPartL_apply (y := theta r₀ y • modelDesc k y),
+    ContinuousLinearMap.map_smul, posPartL_apply, posPart_modelDesc, smul_neg]
 
 theorem fderiv_nf_modelField (c r₀ : ℝ) (y : Fin n → ℝ) :
     fderiv ℝ (morseNormalForm hk c) y (modelField k r₀ y) =
@@ -279,10 +271,6 @@ theorem hasDerivAt_nf_curve (c : ℝ)
   have := (hasFDerivAt_nf hk c (γ t)).comp_hasDerivAt t (hγ t ht)
   rw [← fderiv_nf_modelField hk c r₀ (γ t), (hasFDerivAt_nf hk c (γ t)).fderiv]
   exact this
-
-theorem continuousOn_curve (hγ : ∀ t ∈ Icc t₀ t₁, HasDerivAt γ (modelField k r₀ (γ t)) t) :
-    ContinuousOn γ (Icc t₀ t₁) :=
-  HasDerivAt.continuousOn hγ
 
 theorem normSq_negPart_mul_posPart_const
     (hγ : ∀ t ∈ Icc t₀ t₁, HasDerivAt γ (modelField k r₀ (γ t)) t) :
@@ -376,7 +364,7 @@ theorem exists_theta_bound {r₀ : ℝ} (hr₀ : 0 < r₀)
     (hγ : ∀ t ∈ Icc t₀ t₁, HasDerivAt γ (modelField k r₀ (γ t)) t) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ t ∈ Icc t₀ t₁, theta r₀ (γ t) ≤ C := by
   obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn
-    ((continuous_theta hr₀).comp_continuousOn (continuousOn_curve hγ))
+    ((continuous_theta hr₀).comp_continuousOn (HasDerivAt.continuousOn hγ))
   refine ⟨max C 0, le_max_right _ _, fun t ht => ?_⟩
   exact le_trans (le_abs_self _) (le_trans (hC t ht) (le_max_left _ _))
 

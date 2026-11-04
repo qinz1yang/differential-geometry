@@ -89,9 +89,6 @@ theorem closedTriangleRoot_ne_inv (p q : ℤ) (hp : 2 ≤ p) (hpq : Int.gcd p q 
 def closedTriangleUnit (M : Matrix (Fin 2) (Fin 2) ℂ) (h : M.det = 1) : ClosedTriangleGL :=
   Matrix.nonsingInvUnit M (h.symm ▸ isUnit_one)
 
-theorem val_closedTriangleUnit (M : Matrix (Fin 2) (Fin 2) ℂ) (h : M.det = 1) :
-    (closedTriangleUnit M h : Matrix (Fin 2) (Fin 2) ℂ) = M := rfl
-
 theorem closedTriangle_neg_one_zpow_val (q : ℤ) :
     (((-1 : ClosedTriangleGL) ^ q : ClosedTriangleGL) : Matrix (Fin 2) (Fin 2) ℂ) =
       ((-1 : ℂ) ^ q) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
@@ -121,11 +118,6 @@ def closedTriangleMatrixHom (X Y : ClosedTriangleGL) :
     (fun _ n => by
       rw [zpowersHom_apply]
       exact closedTriangle_commute_neg_one_zpow _ (toAdd n))
-
-theorem closedTriangleMatrixHom_apply (X Y : ClosedTriangleGL) (w : FreeGroup (Fin 2)) (n : ℤ) :
-    closedTriangleMatrixHom X Y (w, ofAdd n) = FreeGroup.lift ![X, Y] w * (-1) ^ n := by
-  change FreeGroup.lift ![X, Y] w * zpowersHom ClosedTriangleGL (-1) (ofAdd n) = _
-  rw [zpowersHom_apply, toAdd_ofAdd]
 
 def closedTriangleMatX (t : ℂ) : Matrix (Fin 2) (Fin 2) ℂ := !![t, 1; -1, 0]
 
@@ -187,9 +179,14 @@ theorem exists_closedTriangleMatrixHom (P Q : Fin 3 → ℤ) (hP : ∀ j, 2 ≤ 
       (hP 0) (hPQ 0) (trace_closedTriangleMatY_mul_closedTriangleMatX _ _ _) (det_closedTriangleMatY_mul_closedTriangleMatX _ _ _ hu0))
   have e0 : FreeGroup.lift ![X, Y] (FreeGroup.of 0) = X := by simp
   have e1 : FreeGroup.lift ![X, Y] (FreeGroup.of 1) = Y := by simp
+  have hmap : ∀ (w : FreeGroup (Fin 2)) (n : ℤ),
+      closedTriangleMatrixHom X Y (w, ofAdd n) = FreeGroup.lift ![X, Y] w * (-1) ^ n := by
+    intro w n
+    change FreeGroup.lift ![X, Y] w * zpowersHom ClosedTriangleGL (-1) (ofAdd n) = _
+    rw [zpowersHom_apply, toAdd_ofAdd]
   refine ⟨closedTriangleMatrixHom X Y, ?_, fun j => ?_⟩
-  · rw [closedTriangleMatrixHom_apply, map_one, one_mul, zpow_one]
-  · rw [closedTriangleMatrixHom_apply]
+  · rw [hmap, map_one, one_mul, zpow_one]
+  · rw [hmap]
     fin_cases j
     · change FreeGroup.lift ![X, Y] ((FreeGroup.of 1 * FreeGroup.of 0)⁻¹ ^ P 0) * (-1) ^ Q 0 = 1
       rw [map_zpow, map_inv, map_mul, e0, e1, inv_zpow, hYX, inv_mul_cancel]

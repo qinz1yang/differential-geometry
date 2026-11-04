@@ -396,7 +396,7 @@ private lemma contract_eq_covGradBundleEquiv_symm_local
     (s : ℕ) (x : M) (v : TangentSpace I x) (A : TensorRSSpace 0 (s + 1) I x) :
     Tensor0SBundle.contractCovariant 0 s x v A =
       (Tensor0SBundle.covGradBundleEquiv (I := I) (M := M) 0 s x).symm A v := by
-  apply tensorRSSpace_ext 0 s x
+  apply ContinuousLinearMap.ext
   intro D
   apply (tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x).injective
   refine ContinuousMultilinearMap.ext (fun m => ?_)

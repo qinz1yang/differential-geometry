@@ -61,34 +61,6 @@ noncomputable def freeProductToFundamentalGroup
       GrpCat.of (FundamentalGroup X x₀) :=
   GrpCat.ofHom (Monoid.CoprodI.lift (fundamentalGroupFactorToAmbient U V x₀ hx₀))
 
-theorem fundamentalGroupFreeProductLeft_toFundamentalGroup
-    {X : Type u} [TopologicalSpace X]
-    (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) :
-    fundamentalGroupFreeProductLeft U V x₀ hx₀ ≫
-        freeProductToFundamentalGroup U V x₀ hx₀ =
-      fundamentalGroupLeftToAmbient U x₀ hx₀.1 := by
-  apply GrpCat.ext
-  intro g
-  change Monoid.CoprodI.lift (fundamentalGroupFactorToAmbient U V x₀ hx₀)
-      (Monoid.CoprodI.of (M := fundamentalGroupFactor U V x₀ hx₀) (i := false) g) =
-    (fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom g
-  rw [Monoid.CoprodI.lift_of]
-  rfl
-
-theorem fundamentalGroupFreeProductRight_toFundamentalGroup
-    {X : Type u} [TopologicalSpace X]
-    (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) :
-    fundamentalGroupFreeProductRight U V x₀ hx₀ ≫
-        freeProductToFundamentalGroup U V x₀ hx₀ =
-      fundamentalGroupRightToAmbient V x₀ hx₀.2 := by
-  apply GrpCat.ext
-  intro g
-  change Monoid.CoprodI.lift (fundamentalGroupFactorToAmbient U V x₀ hx₀)
-      (Monoid.CoprodI.of (M := fundamentalGroupFactor U V x₀ hx₀) (i := true) g) =
-    (fundamentalGroupRightToAmbient V x₀ hx₀.2).hom g
-  rw [Monoid.CoprodI.lift_of]
-  rfl
-
 noncomputable def fundamentalGroupToFreeProduct
     {X : Type u} [TopologicalSpace X]
     (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
@@ -134,10 +106,30 @@ theorem freeProductCanonicalMaps_forward_inverse
         freeProductToFundamentalGroup U V x₀ hx₀ =
       𝟙 (GrpCat.of (FundamentalGroup X x₀)) := by
   apply (fundamentalGroup_isPushout U V hU hV hcover x₀ hx₀).hom_ext
-  · rw [← Category.assoc, fundamentalGroupLeftToAmbient_toFreeProduct,
-      fundamentalGroupFreeProductLeft_toFundamentalGroup, Category.comp_id]
-  · rw [← Category.assoc, fundamentalGroupRightToAmbient_toFreeProduct,
-      fundamentalGroupFreeProductRight_toFundamentalGroup, Category.comp_id]
+  · have hleft : fundamentalGroupFreeProductLeft U V x₀ hx₀ ≫
+          freeProductToFundamentalGroup U V x₀ hx₀ =
+        fundamentalGroupLeftToAmbient U x₀ hx₀.1 := by
+      apply GrpCat.ext
+      intro g
+      change Monoid.CoprodI.lift (fundamentalGroupFactorToAmbient U V x₀ hx₀)
+          (Monoid.CoprodI.of (M := fundamentalGroupFactor U V x₀ hx₀) (i := false) g) =
+        (fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom g
+      rw [Monoid.CoprodI.lift_of]
+      rfl
+    rw [← Category.assoc, fundamentalGroupLeftToAmbient_toFreeProduct,
+      hleft, Category.comp_id]
+  · have hright : fundamentalGroupFreeProductRight U V x₀ hx₀ ≫
+          freeProductToFundamentalGroup U V x₀ hx₀ =
+        fundamentalGroupRightToAmbient V x₀ hx₀.2 := by
+      apply GrpCat.ext
+      intro g
+      change Monoid.CoprodI.lift (fundamentalGroupFactorToAmbient U V x₀ hx₀)
+          (Monoid.CoprodI.of (M := fundamentalGroupFactor U V x₀ hx₀) (i := true) g) =
+        (fundamentalGroupRightToAmbient V x₀ hx₀.2).hom g
+      rw [Monoid.CoprodI.lift_of]
+      rfl
+    rw [← Category.assoc, fundamentalGroupRightToAmbient_toFreeProduct,
+      hright, Category.comp_id]
 
 theorem freeProductCanonicalMaps_inverse_forward
     {X : Type u} [TopologicalSpace X]
@@ -153,20 +145,40 @@ theorem freeProductCanonicalMaps_inverse_forward
   intro i
   cases i with
   | false =>
+      have hbase : fundamentalGroupFreeProductLeft U V x₀ hx₀ ≫
+            freeProductToFundamentalGroup U V x₀ hx₀ =
+          fundamentalGroupLeftToAmbient U x₀ hx₀.1 := by
+        apply GrpCat.ext
+        intro g
+        change Monoid.CoprodI.lift (fundamentalGroupFactorToAmbient U V x₀ hx₀)
+            (Monoid.CoprodI.of (M := fundamentalGroupFactor U V x₀ hx₀) (i := false) g) =
+          (fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom g
+        rw [Monoid.CoprodI.lift_of]
+        rfl
       have hleft : fundamentalGroupFreeProductLeft U V x₀ hx₀ ≫
             (freeProductToFundamentalGroup U V x₀ hx₀ ≫
               fundamentalGroupToFreeProduct U V hU hV hcover x₀ hx₀) =
           fundamentalGroupFreeProductLeft U V x₀ hx₀ ≫ 𝟙 _ := by
-        rw [← Category.assoc, fundamentalGroupFreeProductLeft_toFundamentalGroup,
+        rw [← Category.assoc, hbase,
           fundamentalGroupLeftToAmbient_toFreeProduct, Category.comp_id]
       simpa only [fundamentalGroupFreeProductLeft, GrpCat.hom_comp,
         GrpCat.hom_id, GrpCat.hom_ofHom] using congrArg GrpCat.Hom.hom hleft
   | true =>
+      have hbase : fundamentalGroupFreeProductRight U V x₀ hx₀ ≫
+            freeProductToFundamentalGroup U V x₀ hx₀ =
+          fundamentalGroupRightToAmbient V x₀ hx₀.2 := by
+        apply GrpCat.ext
+        intro g
+        change Monoid.CoprodI.lift (fundamentalGroupFactorToAmbient U V x₀ hx₀)
+            (Monoid.CoprodI.of (M := fundamentalGroupFactor U V x₀ hx₀) (i := true) g) =
+          (fundamentalGroupRightToAmbient V x₀ hx₀.2).hom g
+        rw [Monoid.CoprodI.lift_of]
+        rfl
       have hright : fundamentalGroupFreeProductRight U V x₀ hx₀ ≫
             (freeProductToFundamentalGroup U V x₀ hx₀ ≫
               fundamentalGroupToFreeProduct U V hU hV hcover x₀ hx₀) =
           fundamentalGroupFreeProductRight U V x₀ hx₀ ≫ 𝟙 _ := by
-        rw [← Category.assoc, fundamentalGroupFreeProductRight_toFundamentalGroup,
+        rw [← Category.assoc, hbase,
           fundamentalGroupRightToAmbient_toFreeProduct, Category.comp_id]
       simpa only [fundamentalGroupFreeProductRight, GrpCat.hom_comp,
         GrpCat.hom_id, GrpCat.hom_ofHom] using congrArg GrpCat.Hom.hom hright
@@ -195,8 +207,13 @@ theorem fundamentalGroupEquivFreeProduct_comp_left
     (fundamentalGroupEquivFreeProduct U V hU hV hcover x₀ hx₀).toMonoidHom.comp
         (fundamentalGroupFreeProductLeft U V x₀ hx₀).hom =
       (fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom := by
-  exact congrArg GrpCat.Hom.hom
-    (fundamentalGroupFreeProductLeft_toFundamentalGroup U V x₀ hx₀)
+  apply MonoidHom.ext
+  intro g
+  change Monoid.CoprodI.lift (fundamentalGroupFactorToAmbient U V x₀ hx₀)
+      (Monoid.CoprodI.of (M := fundamentalGroupFactor U V x₀ hx₀) (i := false) g) =
+    (fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom g
+  rw [Monoid.CoprodI.lift_of]
+  rfl
 
 theorem fundamentalGroupEquivFreeProduct_comp_right
     {X : Type u} [TopologicalSpace X]
@@ -207,7 +224,12 @@ theorem fundamentalGroupEquivFreeProduct_comp_right
     (fundamentalGroupEquivFreeProduct U V hU hV hcover x₀ hx₀).toMonoidHom.comp
         (fundamentalGroupFreeProductRight U V x₀ hx₀).hom =
       (fundamentalGroupRightToAmbient V x₀ hx₀.2).hom := by
-  exact congrArg GrpCat.Hom.hom
-    (fundamentalGroupFreeProductRight_toFundamentalGroup U V x₀ hx₀)
+  apply MonoidHom.ext
+  intro g
+  change Monoid.CoprodI.lift (fundamentalGroupFactorToAmbient U V x₀ hx₀)
+      (Monoid.CoprodI.of (M := fundamentalGroupFactor U V x₀ hx₀) (i := true) g) =
+    (fundamentalGroupRightToAmbient V x₀ hx₀.2).hom g
+  rw [Monoid.CoprodI.lift_of]
+  rfl
 
 end DifferentialGeometry.Topology.VanKampen

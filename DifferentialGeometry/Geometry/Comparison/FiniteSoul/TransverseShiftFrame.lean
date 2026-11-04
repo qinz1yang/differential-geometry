@@ -201,7 +201,8 @@ theorem finiteRm04_eq_chart (hr : 1 ≤ r)
   have h := DifferentialGeometry.Analysis.coefficientRm04_transition (isOpen_transition_source y q)
     (isOpen_extChartAt_target q) ((contDiffOn_chartCoeffFinite g h2 (WithTop.coe_le_coe.mpr le_top) q))
     (fun z _ u v => chartCoeffFinite_symm g q z u v) (fun z hz => isCoercive_chartCoeffFinite g hz)
-    (contDiffOn_transition y q) hmaps (fun z hz => isInvertible_fderiv_transition hz)
+    ((contDiffOn_ext_coord_change (I := I) (n := ∞) q y).of_le (m := 3) (by simp)) hmaps
+    (fun z hz => isInvertible_fderiv_transition hz)
     (fun z hz u v => chartCoeffFinite_transition g hz u v) hmem
     (mfderiv I 𝓘(ℝ, E) (extChartAt I y) y X) (mfderiv I 𝓘(ℝ, E) (extChartAt I y) y Y)
     (mfderiv I 𝓘(ℝ, E) (extChartAt I y) y Z) (mfderiv I 𝓘(ℝ, E) (extChartAt I y) y W)

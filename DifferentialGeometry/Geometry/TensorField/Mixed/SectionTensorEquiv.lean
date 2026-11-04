@@ -108,25 +108,13 @@ local instance instDTVB (r s : ℕ) :
        ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)
       (fun x => Bundle.continuousMultilinearMap 𝕜 r (F →L[𝕜] 𝕜) (Bundle.dual 𝕜 E) x ⊗[𝕜]
                 Bundle.continuousMultilinearMap 𝕜 s F E x) :=
-  Bundle.TensorProduct.vectorBundle (𝕜:=𝕜) (B:=B)
-    (F₁:=ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜)
-    (F₂:=ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)
-    (E₁ := fun x => Bundle.continuousMultilinearMap 𝕜 r (F →L[𝕜] 𝕜) (Bundle.dual 𝕜 E) x)
-    (E₂ := fun x => Bundle.continuousMultilinearMap 𝕜 s F E x)
-
-variable (n : WithTop ℕ∞) [ContMDiffVectorBundle n F E IB]
-
-local instance instDTCMDVB (r s : ℕ) :
-    ContMDiffVectorBundle n
-      (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜 ⊗[𝕜]
-       ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)
-      (fun x => Bundle.continuousMultilinearMap 𝕜 r (F →L[𝕜] 𝕜) (Bundle.dual 𝕜 E) x ⊗[𝕜]
-                Bundle.continuousMultilinearMap 𝕜 s F E x) IB :=
   (Bundle.TensorProduct.vectorPrebundle (𝕜:=𝕜) (B:=B)
     (F₁:=ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜)
     (F₂:=ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)
     (E₁ := fun x => Bundle.continuousMultilinearMap 𝕜 r (F →L[𝕜] 𝕜) (Bundle.dual 𝕜 E) x)
-    (E₂ := fun x => Bundle.continuousMultilinearMap 𝕜 s F E x)).contMDiffVectorBundle IB
+    (E₂ := fun x => Bundle.continuousMultilinearMap 𝕜 s F E x)).toVectorBundle
+
+variable (n : WithTop ℕ∞) [ContMDiffVectorBundle n F E IB]
 
 abbrev DualTensorMultilinearSection (r s : ℕ) :=
   ContMDiffSection IB

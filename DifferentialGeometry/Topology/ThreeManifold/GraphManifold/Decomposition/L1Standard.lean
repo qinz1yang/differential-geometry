@@ -26,9 +26,6 @@ local instance ballSmooth_ASML1Std : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :
 local instance diskCharts_ASML1Std : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance fact_finrank_three_ASML1Std :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
-
 def planeOfCircle (θ : Circle) : EuclideanSpace ℝ (Fin 2) :=
   Complex.orthonormalBasisOneI.repr (θ : ℂ)
 

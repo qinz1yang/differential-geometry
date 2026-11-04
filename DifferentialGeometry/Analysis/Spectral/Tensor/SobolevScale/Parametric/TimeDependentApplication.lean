@@ -303,7 +303,13 @@ private theorem coeff_secant
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply TensorRSSpace.toModel_injective
+  let ar : ℕ := b
+  have hsub : ∀ a b : TensorRSSpace ar c I x,
+      TensorRSSpace.toModel (a - b) =
+        TensorRSSpace.toModel a - TensorRSSpace.toModel b :=
+    fun a b => (tensorRSSpaceContinuousLinearEquiv (I := I) ar c x).map_sub a b
+  apply (show Function.Injective (fun T : TensorRSSpace _ _ I _ => TensorRSSpace.toModel T) from
+    (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective)
   apply ContinuousLinearMap.ext
   intro A₀
   apply ContinuousMultilinearMap.ext
@@ -391,7 +397,7 @@ private theorem coeff_secant
     rw [← ContinuousLinearMap.intervalIntegral_comp_comm L hΨAppInt]
     refine intervalIntegral.integral_congr (fun θ _ => ?_)
     simp only [Ψ, SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub,
-      Pi.sub_apply, TensorRSSpace.toModel_sub, sub_apply,
+      Pi.sub_apply, hsub, sub_apply,
       f']
     rw [L.map_sub]
     change
@@ -413,7 +419,7 @@ private theorem coeff_secant
     ring
   simpa only [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub,
     Pi.sub_apply, SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul,
-    Pi.smul_apply, TensorRSSpace.toModel_sub, TensorRSSpace.toModel_smul,
+    Pi.smul_apply, hsub, TensorRSSpace.toModel_smul,
     sub_apply, smul_apply,
     sub_apply, smul_apply,
     smul_eq_mul, eval_eq, f, f'] using hscalar

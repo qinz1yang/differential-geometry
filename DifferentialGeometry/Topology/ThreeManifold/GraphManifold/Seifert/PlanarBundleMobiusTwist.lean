@@ -1010,7 +1010,11 @@ theorem exists_positive_pullCoord :
       (fun x _ => by
         change Φ.symm ((pullFibration F hE hrange).projection x, (Φ x).2) = x
         rw [← hΦ x, Prod.mk.eta, Diffeomorph.symm_apply_apply])
-  obtain ⟨τ, hτ, -⟩ := τ₀.exists_isPositive (annOrientation.restrictOpen ⊤)
+  obtain ⟨τ, hτ, -⟩ := @FibreCoordinate.exists_isPositive _ _ _ ⊤
+    (isConnected_iff_connectedSpace.mp (by
+      rw [TopologicalSpace.Opens.coe_top]
+      exact isConnected_univ))
+    τ₀ (annOrientation.restrictOpen ⊤)
   exact ⟨τ, hτ⟩
 
 theorem exists_upperCoord (τ : FibreCoordinate (pullFibration F hE hrange) ⊤)

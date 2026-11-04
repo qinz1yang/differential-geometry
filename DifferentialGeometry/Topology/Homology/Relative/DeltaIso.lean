@@ -102,8 +102,8 @@ lemma relativeHomologyMap_comp_id {X Y : TopCat.{u}} {A A' : Set X} {B B' : Set 
 
 def relativeHomologyIsoOfEq (X : TopCat.{u}) {A A' : Set X} (h : A = A') (n : ℕ) :
     relativeHomology R X A n ≅ relativeHomology R X A' n where
-  hom := relativeHomologyMap R (𝟙 X) (id_mapsTo h.le) n
-  inv := relativeHomologyMap R (𝟙 X) (id_mapsTo h.ge) n
+  hom := relativeHomologyMap R (𝟙 X) ((by simpa using (Set.mapsTo_id _).mono_right h.le)) n
+  inv := relativeHomologyMap R (𝟙 X) ((by simpa using (Set.mapsTo_id _).mono_right h.ge)) n
   hom_inv_id := by
     subst h
     rw [relativeHomologyMap_id, Category.id_comp]

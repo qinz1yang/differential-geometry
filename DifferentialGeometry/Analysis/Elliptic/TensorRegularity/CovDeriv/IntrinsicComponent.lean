@@ -122,7 +122,7 @@ theorem tensorRSIntrinsicChartCLM_component_eq_euclidPartial
         DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k := by
     change trivToE (I := I) α b
         (trivFromE (I := I) α b (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)) = _
-    exact trivToE_trivFromE (I := I) α hb_base (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)
+    exact (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb_base (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E k)
   rw [htriv_basis, DifferentialGeometry.Tensor.Coordinates.chartModelBasis_apply, hphi_b]
   rw [euclidPartial_def]
   have hpushed_eq :

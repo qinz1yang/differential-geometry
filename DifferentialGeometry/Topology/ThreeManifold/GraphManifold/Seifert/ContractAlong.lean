@@ -87,10 +87,6 @@ theorem restrictAlong_t2Space
   DifferentialGeometry.Topology.t2Space_quotient_of_isClosed_rel
     (T.restrictAlong_rel_closed S K hK)
 
-theorem restrictAlong_compactSpace
-    (hK : ∀ k ∈ K, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S) :
-    CompactSpace (T.restrictAlongPairing S K hK).QuotientSpace := inferInstance
-
 theorem restrictAlongPairing_count
     (hK : ∀ k ∈ K, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S) :
     (T.restrictAlongPairing S K hK).count = K.card := rfl

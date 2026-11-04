@@ -88,7 +88,7 @@ theorem canRmSecond_nabla
     intro slots
     change (nablaRm04 y + nablaRmCyc y + nablaRmCyc2 y) slots =
       (0 : Tensor0SSpace 5 I y) slots
-    rw [Tensor0SSpace.add_apply, Tensor0SSpace.add_apply, Tensor0SSpace.zero_apply]
+    rw [add_apply, add_apply, Tensor0SSpace.zero_apply]
     dsimp only [nablaRmCyc, nablaRmCyc2]
     change nablaRm04 y slots + nablaRm04 y (slots ∘ rmBianchiCyc) +
       nablaRm04 y (slots ∘ rmBianchiCyc2) = 0

@@ -929,7 +929,7 @@ private theorem valid_three_of_norm_le_one {z : ℂ} (hn : ‖z‖ ≤ 1)
       rw [sub_im, vertexTwo_im']
       exact (sub_neg.mpr himp).ne
     have := norm_add_re_pos_of_im_ne hne
-    rwa [← norm_neg, neg_sub, sub_re, vertexTwo_re'] at this
+    rwa [← norm_neg, neg_sub, sub_re, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _] at this
   have hκ : (0 : ℝ) ≤ 2 / 5 := by norm_num
   have hupper : (3 : ℝ) / 2 + (2 / 5) * 2 ≤ 13 / 5 := by norm_num
   have hM3 : 13 / 5 ≤ σ.modThree z := by

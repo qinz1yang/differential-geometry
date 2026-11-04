@@ -92,12 +92,14 @@ end SphereSeam
 def sideCopy (b : Bool) : Fin 2 :=
   if b then 1 else 0
 
-theorem cutSideSign_sideCopy (b : Bool) : cutSideSign (sideCopy b) = if b then -1 else 1 := by
-  cases b <;> rfl
-
 theorem cutSideSign_sideCopy_not (b : Bool) :
     cutSideSign (sideCopy (!b)) = -cutSideSign (sideCopy b) := by
-  cases b <;> simp [cutSideSign_sideCopy]
+  have hcut : ∀ b : Bool, cutSideSign (sideCopy b) = if b then -1 else 1 := by
+    intro b
+    rw [sideCopy, apply_ite cutSideSign]
+    rfl
+  rw [hcut (!b), hcut b]
+  cases b <;> norm_num
 
 theorem exists_sideCopy_eq (j : Fin 2) : ∃ b, sideCopy b = j := by
   fin_cases j
@@ -112,7 +114,10 @@ theorem openHalf_subset_image (c : Fin D.sphereSeamCount) (b : Bool) :
     (D.sphereSeam c).openHalf (sideCopy b) ⊆ (D.vertex (D.sphereSide c b)).image := by
   rintro _ ⟨p, ⟨hp, hpos⟩, rfl⟩
   have hs := (D.sphereSeam c).mem_source_iff.mp hp
-  rw [cutSideSign_sideCopy] at hpos
+  have hcut : cutSideSign (sideCopy b) = if b then -1 else 1 := by
+    rw [sideCopy, apply_ite cutSideSign]
+    rfl
+  rw [hcut] at hpos
   cases b
   · simp only [Bool.false_eq_true, ↓reduceIte, one_mul] at hpos
     exact D.sphereSide_pos c p.1 p.2 hpos.le hs.2
@@ -139,7 +144,7 @@ theorem sphereSide_true_ne_false (c : Fin D.sphereSeamCount) :
   have hTi : (D.sphereSeam c).collar.target ⊆ interior (D.vertex k).image :=
     interior_maximal hT (D.sphereSeam c).collar.open_target
   let z₀ : ClosureSphere.{u} :=
-    @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ closureSphere_connectedSpace)
+    @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u}))
   obtain ⟨f, hfo, hfk⟩ := D.sphereSeam_face c true
   have hface := (D.face_sphereSeam f c true hfk).1
   have hx : (D.sphereSeam c).collar (z₀, 0) ∈ D.face f := by

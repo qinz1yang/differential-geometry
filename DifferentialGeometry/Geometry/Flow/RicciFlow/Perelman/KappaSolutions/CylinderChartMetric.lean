@@ -85,12 +85,12 @@ theorem cylinder_trivFromE (p x : SpatialNeckCylinder)
   let w := trivFromE (I := SpatialNeckCylinderModel) p x v
   have hpair : (trivToE (I := 𝓡 2) p.1 x.1 w.1, w.2) = v :=
     (cylinder_trivToE p x hx w).symm.trans
-      (trivToE_trivFromE (I := SpatialNeckCylinderModel) p hprod v)
+      ((trivializationAt CylinderChartMetric.CylinderModel (TangentSpace (SpatialNeckCylinderModel)) (p)).continuousLinearMapAt_symmL (R := ℝ) hprod v)
   have hsecond := congrArg (fun z : CylinderChartMetric.CylinderModel => z.2) hpair
   change (w : CylinderChartMetric.CylinderModel) = (trivFromE (I := 𝓡 2) p.1 x.1 v.1, v.2)
   apply Prod.ext
   · have hh := congrArg (trivFromE (I := 𝓡 2) p.1 x.1) (congrArg Prod.fst hpair)
-    exact (trivFromE_trivToE (I := 𝓡 2) p.1 hsphere w.1).symm.trans hh
+    exact ((trivializationAt CylinderChartMetric.SphereModel (TangentSpace (𝓡 2)) (p.1)).symmL_continuousLinearMapAt (R := ℝ) hsphere w.1).symm.trans hh
   · exact hsecond
 
 theorem shrinkingCylinder_chartGramBilin (s : ℝ) (hs : s < 1)

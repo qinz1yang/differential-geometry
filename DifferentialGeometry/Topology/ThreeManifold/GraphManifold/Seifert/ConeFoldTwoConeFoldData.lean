@@ -379,19 +379,19 @@ theorem nonempty_foldData₂ : Nonempty σ.FoldData := by
     · intro z hz hw
       have hc := σ.not_core_of_wall h₁ h₂ hz.1 hw
       simp only [hfdef]
-      rw [neg_conj_re, hF1 z fun h' => by linarith only [h'.2, hc]]
+      rw [Complex.neg_re (conj (F z)), Complex.conj_re, hF1 z fun h' => by linarith only [h'.2, hc]]
       linarith only [σ.foldE₂_wall_zero_re hθ h₁ h₂ (p := p) hq hz hw]
     · intro z hz hw
       have hc := σ.not_core_of_wall h₁ h₂ hz.1 hw
       have hx : z.re = σ.width := by
         change σ.width - z.re = 0 at hw; linarith only [hw]
       simp only [hfdef]
-      rw [neg_conj_re, hF1 z fun h' => by linarith only [h'.2, hc]]
+      rw [Complex.neg_re (conj (F z)), Complex.conj_re, hF1 z fun h' => by linarith only [h'.2, hc]]
       linarith only [σ.foldE₂_wall_one_re hθ h₁ h₂ (q := q) hp hz hx]
     · intro z hz hw
       have hc := σ.not_core_of_wall h₁ h₂ hz.1 hw
       simp only [hfdef]
-      rw [neg_conj_re, hF1 z fun h' => by linarith only [h'.2, hc]]
+      rw [Complex.neg_re (conj (F z)), Complex.conj_re, hF1 z fun h' => by linarith only [h'.2, hc]]
       have := σ.foldE₂_wall_two_re hθ h₁ h₂ hp hq hpθ hqθ hz hw
       constructor <;> linarith only [this.1, this.2]
     · have := hfapex.self_of_nhds

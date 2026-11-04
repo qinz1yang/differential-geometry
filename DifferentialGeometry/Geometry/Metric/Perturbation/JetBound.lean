@@ -327,7 +327,7 @@ theorem metricTensorField_convexCombPath (g₀ gBase : SmoothRiemannianMetric I 
   refine DFunLike.ext _ _ (fun x => ?_)
   refine DFunLike.ext _ _ (fun v => ?_)
   simp only [ContMDiffSection.coe_add, ContMDiffSection.coe_smul, Pi.add_apply, Pi.smul_apply,
-    Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply, metricTensorField_apply,
+    add_apply, Tensor0SSpace.smul_apply, metricTensorField_apply,
     convexCombPath_inner, smul_eq_mul]
 
 omit [NeZero (Module.finrank ℝ E)]

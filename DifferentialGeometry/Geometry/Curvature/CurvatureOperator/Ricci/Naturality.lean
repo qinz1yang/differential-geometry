@@ -203,9 +203,9 @@ theorem ricciTensor_pullback
       ricciTensor_apply (I := I) g (Φ x) (mfderiv I I (⇑Φ) x v) (mfderiv I I (⇑Φ) x w)]
   rw [ricciEndo_conjugation (I := I) g Φ x v w]
   set e : TangentSpace I x ≃L[ℝ] TangentSpace I (Φ x) :=
-    Diffeomorph.mfderivToContinuousLinearEquiv (I := I) Φ Analysis.inftyW_ne_zero x with he_def
+    Diffeomorph.mfderivToContinuousLinearEquiv (I := I) Φ (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x with he_def
   have he_coe : (e : TangentSpace I x →L[ℝ] TangentSpace I (Φ x)) = mfderiv I I (⇑Φ) x :=
-    Diffeomorph.mfderivToContinuousLinearEquiv_coe (Φ := Φ) (x := x) Analysis.inftyW_ne_zero
+    Diffeomorph.mfderivToContinuousLinearEquiv_coe (Φ := Φ) (x := x) (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
   have hsymm_coe : (e.symm : TangentSpace I (Φ x) →L[ℝ] TangentSpace I x)
       = mfderiv I I (⇑Φ.symm) (Φ x) := by
     apply ContinuousLinearMap.ext

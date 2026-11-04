@@ -19,18 +19,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [SigmaCompactSpace M]
-    [T2Space M] [BoundarylessManifold I M] in
-theorem mfderiv_time_derivative_along_flow
-    (Φ_fam : ℝ → M ≃ₘ⟮I, I⟯ M)
-    (t : ℝ) (x : M) (v : TangentSpace I x)
-    {V : ℝ → TangentSpace I (Φ_fam t x)}
-    {V' : TangentSpace I (Φ_fam t x)}
-    (h_eq : V =ᶠ[nhds t] fun s => mfderiv I I (Φ_fam s : M → M) x v)
-    (h_deriv : HasDerivAt V V' t) :
-    HasDerivAt (fun s => mfderiv I I (Φ_fam s : M → M) x v) V' t :=
-  h_deriv.congr_of_eventuallyEq h_eq.symm
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
 theorem pullback_metric_derivative_decomposition

@@ -94,7 +94,10 @@ theorem planeProject_future (ξ η : BoundaryH n) (hne : ξ ≠ η) (x : HUpper 
   have hb := lorB_boundary_neg_of_ne hne
   have hξ := AsymptoticRays.lorB_hUpper_boundary_neg x ξ
   have hη := AsymptoticRays.lorB_hUpper_boundary_neg x η
-  rw [planeProject, tc_add, tc_smul, tc_smul, ξ.tc_eq, η.tc_eq, mul_one, mul_one]
+  have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+    intro r v
+    simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+  rw [planeProject, tc_add, hsmul, hsmul, ξ.tc_eq, η.tc_eq, mul_one, mul_one]
   exact add_pos (div_pos_of_neg_of_neg hη hb) (div_pos_of_neg_of_neg hξ hb)
 
 theorem normal_norm_eq (ξ η : BoundaryH n) (hne : ξ ≠ η) (x : HUpper n) :
@@ -139,7 +142,10 @@ def axisFoot (ξ η : BoundaryH n) (hne : ξ ≠ η) (x : HUpper n) : HUpper n w
         -(axisRadius ξ η x ^ 2) by linarith [axisRadius_sq ξ η hne x]]
     field_simp [(axisRadius_pos ξ η hne x).ne']
   future := by
-    rw [tc_smul]
+    have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+      intro r v
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+    rw [hsmul]
     exact mul_pos (inv_pos.mpr (axisRadius_pos ξ η hne x)) (planeProject_future ξ η hne x)
 
 theorem axisFoot_mem (ξ η : BoundaryH n) (hne : ξ ≠ η) (x : HUpper n) :

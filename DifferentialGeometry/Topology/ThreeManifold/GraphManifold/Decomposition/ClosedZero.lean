@@ -4,8 +4,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 open Set Function
@@ -14,8 +12,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
 
-local instance sphereDimension : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨by simp⟩
+attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin
 
 def zeroW : CompactCarrier.{0} := NoCuts.carrier standardThreeSphere
 

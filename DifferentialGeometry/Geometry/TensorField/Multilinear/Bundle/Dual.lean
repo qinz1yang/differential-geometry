@@ -840,7 +840,6 @@ theorem dualMultilinearFiberwiseEquiv_smooth (r : ℕ)
             (fun x => Bundle.continuousMultilinearMap 𝕜 r
               (F →L[𝕜] 𝕜) (Bundle.dual 𝕜 E) x))) := by
   let _ := hE
-  let := dualBundleSmoothVectorBundle (𝕜 := 𝕜) (B := B) (F := F) (E := E) IB n r
   intro p₀
   rw [contMDiffAt_totalSpace]
   refine ⟨?_, ?_⟩
@@ -981,12 +980,6 @@ theorem fromDualBundleSection_add {r : ℕ}
     (fromDualBundleSection n (ψ₁ + ψ₂)).1 x =
     (fromDualBundleSection n ψ₁).1 x + (fromDualBundleSection n ψ₂).1 x :=
   map_add _ (ψ₁ x) (ψ₂ x)
-
-theorem fromDualBundleSection_smul {r : ℕ}
-    (c : 𝕜) (ψ : DualBundleSection 𝕜 F IB E n r) (x : B) :
-    (fromDualBundleSection n (c • ψ)).1 x =
-    c • (fromDualBundleSection n ψ).1 x :=
-  map_smul _ c (ψ x)
 
 theorem toDualBundleSection_add {r : ℕ}
     (α β : MultilinearSection 𝕜 (F →L[𝕜] 𝕜) IB (Bundle.dual 𝕜 E) n r) (x : B) :

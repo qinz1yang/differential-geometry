@@ -1023,10 +1023,6 @@ theorem solidAnnulusInteriorProduct_val (z : planarOpen 2 × Circle) :
 def solidNormalInnerPort : Fin 2 ⊕ Fin 1 ≃ Fin 3 :=
   (finSumFinEquiv : Fin 2 ⊕ Fin 1 ≃ Fin 3).trans (Equiv.swap (1 : Fin 3) 2)
 
-theorem solidNormalInnerPort_filled : solidNormalInnerPort (.inr 0) = 1 := by
-  change Equiv.swap (1 : Fin 3) 2 (2 : Fin 3) = 1
-  simp
-
 theorem solidNormalInnerPort_retained : solidNormalInnerPort (.inl 1) = 2 := by
   change Equiv.swap (1 : Fin 3) 2 (1 : Fin 3) = 2
   simp
@@ -1062,7 +1058,9 @@ def SeifertBlockCharts.solidNormalReferenceCharts (C : SeifertBlockCharts W d)
     SeifertBlockCharts (C.solidNormalReference m hn).filledCarrier.{u}
       (normalT2IntervalDatum (d.fillingSlope m).2) :=
   (C.solidNormalReference m hn).normalInnerReferenceCharts rfl
-    solidNormalInnerPort solidNormalInnerPort_filled
+    solidNormalInnerPort (by
+      change Equiv.swap (1 : Fin 3) 2 (2 : Fin 3) = 1
+      exact Equiv.swap_apply_right _ _)
 
 theorem SeifertBlockCharts.solidNormalReferenceCharts_matrix
     (C : SeifertBlockCharts W d) (m : Fin d.fillingCount)
@@ -1083,7 +1081,9 @@ def SeifertBlockCharts.solidInnerNormalRegionDiffeomorph
     exact Prod.ext hn rfl
   have hp : Fin.cast hk (C.port (.inr m)) = D.port (.inr 0) := by
     change Fin.cast hk (C.port (.inr m)) = solidNormalInnerPort (.inr 0)
-    rw [solidNormalInnerPort_filled]
+    rw [show solidNormalInnerPort (.inr 0) = 1 from by
+      change Equiv.swap (1 : Fin 3) 2 (2 : Fin 3) = 1
+      exact Equiv.swap_apply_right _ _]
     exact hport
   exact C.compareSelectedFillingInterior D hk m 0 hs hp
     (C.solidNormalReferenceCharts_matrix m hn) rfl
@@ -1103,7 +1103,9 @@ theorem SeifertBlockCharts.solidInnerNormalRegionDiffeomorph_product
     exact Prod.ext hn rfl
   have hp : Fin.cast hk (C.port (.inr m)) = D.port (.inr 0) := by
     change Fin.cast hk (C.port (.inr m)) = solidNormalInnerPort (.inr 0)
-    rw [solidNormalInnerPort_filled]
+    rw [show solidNormalInnerPort (.inr 0) = 1 from by
+      change Equiv.swap (1 : Fin 3) 2 (2 : Fin 3) = 1
+      exact Equiv.swap_apply_right _ _]
     exact hport
   exact C.compareSelectedFillingInterior_product D hk m 0 hs hp
     (C.solidNormalReferenceCharts_matrix m hn) rfl z

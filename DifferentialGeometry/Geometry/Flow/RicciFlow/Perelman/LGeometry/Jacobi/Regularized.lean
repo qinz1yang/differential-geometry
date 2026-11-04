@@ -2102,7 +2102,7 @@ noncomputable def lFix2LM
     map_add' := by
       intro B C
       ext W
-      simp only [lCovLast2_apply, Tensor0SSpace.add_apply, LinearMap.add_apply]
+      simp only [lCovLast2_apply, add_apply, LinearMap.add_apply]
     map_smul' := by
       intro c B
       ext W
@@ -2117,7 +2117,7 @@ noncomputable def lFix3LM
     map_add' := by
       intro B C
       ext W
-      simp only [lCovLast3_apply, Tensor0SSpace.add_apply, LinearMap.add_apply]
+      simp only [lCovLast3_apply, add_apply, LinearMap.add_apply]
     map_smul' := by
       intro c B
       ext W
@@ -2337,7 +2337,7 @@ theorem lRegularizedJacobi_state
           (chartCovDerivAlong (I := I) q x0 alpha y s)) =
       trivToE (I := I) x0 (alpha s)
         (covDerivAlong (I := I) q alpha Y s) at hcoord
-    rw [trivToE_trivFromE (I := I) x0 hbase] at hcoord
+    rw [(trivializationAt E (TangentSpace (I)) (x0)).continuousLinearMapAt_symmL (R := ℝ) hbase] at hcoord
     change chartCovDerivAlong (I := I) q x0 alpha y s = p s at hcoord
     exact hcoord
   have hDP : covDerivAlong (I := I) q alpha P s =
@@ -2356,7 +2356,7 @@ theorem lRegularizedJacobi_state
           (chartCovDerivAlong (I := I) q x0 alpha p s)) =
       trivToE (I := I) x0 (alpha s)
         (covDerivAlong (I := I) q alpha P s) at hcoord
-    rw [trivToE_trivFromE (I := I) x0 hbase, hDP] at hcoord
+    rw [(trivializationAt E (TangentSpace (I)) (x0)).continuousLinearMapAt_symmL (R := ℝ) hbase, hDP] at hcoord
     exact hcoord
   have hyderiv : deriv y s =
       p s - Geometry.Riemannian.Geodesic.chartChristoffelContraction (I := I) q x0
@@ -2435,8 +2435,8 @@ theorem lRegularizedJacobi_state_clm
                 (chartCurve (I := I) x0 alpha s)) := by
     rw [lRegularizedJacobiCLM_apply, lRegularizedForceChart_apply]
     simp only [q, z, y, p, chartRepAtBase_apply]
-    rw [trivFromE_trivToE (I := I) x0 hbase,
-      trivFromE_trivToE (I := I) x0 hbase]
+    rw [(trivializationAt E (TangentSpace (I)) (x0)).symmL_continuousLinearMapAt (R := ℝ) hbase,
+      (trivializationAt E (TangentSpace (I)) (x0)).symmL_continuousLinearMapAt (R := ℝ) hbase]
   exact hstate.congr_deriv hcoeff.symm
 
 end normedSpaceCompatibility

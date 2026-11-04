@@ -338,7 +338,7 @@ theorem disjoint_discTwo_discOneMirror : Disjoint (discTwo D) (discOneMirror D) 
   intro z h2 h1
   have h2' : conj z ∈ discTwo D := by
     simp only [discTwo, mem_ofPred_eq] at h2 ⊢
-    rw [← σ.conj_vertexTwo, ← map_sub, Complex.norm_conj]
+    rw [← (show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _), ← map_sub, Complex.norm_conj]
     exact h2
   exact Set.disjoint_left.mp (disjoint_discOne_discTwo D) ((mem_discOneMirror_iff D).1 h1) h2'
 

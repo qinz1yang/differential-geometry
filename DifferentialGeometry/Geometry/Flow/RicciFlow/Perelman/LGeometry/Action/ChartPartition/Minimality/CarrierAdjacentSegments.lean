@@ -220,10 +220,10 @@ theorem lChartAction_adjacent_pair_le_of_lRegularizedAction_minimizer_of_carrier
             omega
           exact Or.inr (Fin.mk_lt_mk.mpr hjk)
       rcases hcases with hleft | hright
-      · have hle : t k.succ ≤ t i.castSucc := htmono (fin_segment_right hleft)
+      · have hle : t k.succ ≤ t i.castSucc := htmono (Fin.succ_le_castSucc_iff.mpr hleft)
         have heq : s = t i.castSucc := le_antisymm (hs.2.trans hle) hsw.1
         simpa only [heq] using hgammaV_left
-      · have hle : t j.succ ≤ t k.castSucc := htmono (fin_segment_right hright)
+      · have hle : t j.succ ≤ t k.castSucc := htmono (Fin.succ_le_castSucc_iff.mpr hright)
         have heq : s = t j.succ := le_antisymm hsw.2 (hle.trans hs.1)
         simpa only [heq] using hgammaV_right
     · exact hgammaV_out hsw

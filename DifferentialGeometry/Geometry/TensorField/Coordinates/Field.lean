@@ -53,7 +53,6 @@ def tensorRSFieldSmulByFun
   letI := tensorRSBundleTopology (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
   ⟨fun x => φ x • α x, by
     let := tensorRSBundleFiber (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
-    let := tensorRSBundle_vector (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) r s
     intro x₀
     rw [contMDiffAt_section]
     have hα := α.contMDiff x₀

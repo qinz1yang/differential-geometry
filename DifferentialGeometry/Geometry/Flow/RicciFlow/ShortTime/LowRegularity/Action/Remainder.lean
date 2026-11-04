@@ -1310,7 +1310,7 @@ private theorem cc22_ext
   classical
   refine SmoothCcTensor.ext ?_
   refine ContMDiffSection.ext fun x => ?_
-  refine tensorRSSpace_ext 2 2 x fun u => ?_
+  refine ContinuousLinearMap.ext fun u => ?_
   let V : TensorRSSpace 0 2 I x :=
     (show TensorRSSpace 0 2 I x from
       ((MixedSection.eval₀ (F := E)
@@ -2950,7 +2950,12 @@ private theorem path_add_sub_h2
     apply SmoothCcTensor.ext
     apply ContMDiffSection.ext
     intro y
-    apply TensorRSSpace.toModel_injective
+    have hsub : ∀ a b : TensorRSSpace r 2 I y,
+        TensorRSSpace.toModel (a - b) =
+          TensorRSSpace.toModel a - TensorRSSpace.toModel b :=
+      fun a b => (tensorRSSpaceContinuousLinearEquiv (I := I) r 2 y).map_sub a b
+    apply (show Function.Injective (fun T : TensorRSSpace _ _ I _ => TensorRSSpace.toModel T) from
+    (tensorRSSpaceContinuousLinearEquiv (I := I) _ _ _).injective)
     have hcΦ := jointContMDiff_toModel_continuous_slice
       (I := I) g r 2 Φ
       (metricPerturbationPathDomain (δ := δ) (δ' := δ')) hΦ y
@@ -2969,7 +2974,7 @@ private theorem path_add_sub_h2
     simp only [SmoothCcTensor.toSection_add, SmoothCcTensor.toSection_sub,
       ContMDiffSection.coe_add, ContMDiffSection.coe_sub,
       Pi.add_apply, Pi.sub_apply, TensorRSSpace.toModel_add,
-      TensorRSSpace.toModel_sub]
+      hsub]
     rw [pathIntegralCoeffField_toModel (I := I) (M := M) g r 2 Φ
         (metricPerturbationPathDomain (δ := δ) (δ' := δ'))
         metricPerturbationPathDomain_isOpen hSI hΦ y,
@@ -2982,7 +2987,7 @@ private theorem path_add_sub_h2
     simp only [K, SmoothCcTensor.toSection_add, SmoothCcTensor.toSection_sub,
       ContMDiffSection.coe_add, ContMDiffSection.coe_sub,
       Pi.add_apply, Pi.sub_apply, TensorRSSpace.toModel_add,
-      TensorRSSpace.toModel_sub]
+      hsub]
     rw [intervalIntegral.integral_sub (hIΦ.add hIΨ)
         intervalIntegrable_const,
       intervalIntegral.integral_add hIΦ hIΨ,
@@ -5215,7 +5220,7 @@ private theorem sharp_eq_slot0
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
-  apply tensorRSSpace_ext 1 1 x
+  apply ContinuousLinearMap.ext
   intro om
   apply cotangentToDualLinear_injective (I := I) (x := x)
   apply LinearMap.ext

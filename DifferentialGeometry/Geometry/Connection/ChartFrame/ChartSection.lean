@@ -281,24 +281,6 @@ variable (I) in
 abbrev trivFromE (α x : M) : E →L[ℝ] TangentSpace I x :=
   (trivializationAt E (TangentSpace I) α).symmL ℝ x
 
-variable (I) in
-omit [FiniteDimensional ℝ E] in
-lemma trivFromE_trivToE
-    (α : M) {x : M}
-    (hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet)
-    (v : TangentSpace I x) :
-    trivFromE (I := I) α x (trivToE (I := I) α x v) = v :=
-  (trivializationAt E (TangentSpace I) α).symmL_continuousLinearMapAt (R := ℝ) hx v
-
-variable (I) in
-omit [FiniteDimensional ℝ E] in
-lemma trivToE_trivFromE
-    (α : M) {x : M}
-    (hx : x ∈ (trivializationAt E (TangentSpace I) α).baseSet)
-    (w : E) :
-    trivToE (I := I) α x (trivFromE (I := I) α x w) = w :=
-  (trivializationAt E (TangentSpace I) α).continuousLinearMapAt_symmL (R := ℝ) hx w
-
 omit [FiniteDimensional ℝ E] in
 @[simp] lemma chartE_section_repr_eq_trivToE
     (α : M) (σ : Π x : M, TangentSpace I x) (x : M) :
@@ -385,7 +367,7 @@ theorem contMDiffOn_trivFromE_comp
   rw [← chartE_section_repr_eq_trivialization_snd (I := I) α (Y q.1) hq2]
   change trivToE (I := I) α q.2
       ((trivFromE (I := I) α q.2) (g q.1 (extChartAt I α q.2))) = g q.1 (extChartAt I α q.2)
-  rw [trivToE_trivFromE (I := I) α hq2]
+  rw [(trivializationAt E (TangentSpace I) α).continuousLinearMapAt_symmL (R := ℝ) hq2]
 
 omit [FiniteDimensional ℝ E] in
 theorem mfderiv_eq_fderiv_extChartAt {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]

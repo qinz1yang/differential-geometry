@@ -175,9 +175,20 @@ noncomputable def freezeHeadFieldOfRankThree
         (e.linearEquivAt Real y hye).symm (b (σ 1))
       rw [e.symmL_apply hye, e.linearEquivAt_symm_apply]
   rw [hslot]
-  rw [metricTrace_tensor0S_curry_apply_cons]
+  conv_lhs =>
+    change
+      (((continuousMultilinearCurryLeftEquiv Real
+          (fun _ : Fin (2 + 1) => TangentSpace I y) Real)
+          ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) (2 + 1) y)
+            (A y))
+          (Y y))
+          (vec2 (I := I)
+            (coordinateFrameAt (I := I) x₀ (σ 0) y)
+            (coordinateFrameAt (I := I) x₀ (σ 1) y)))
+  rw [continuousMultilinearCurryLeftEquiv_apply]
   rw [metricTrace_finCons_vec2_eq_vec3]
   rw [freezeHead03Slots_vec3]
+  rfl
 
 @[simp] theorem freezeHeadFieldOfRankThree_apply
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)

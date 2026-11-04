@@ -25,10 +25,6 @@ private theorem unitSphere_connected :
     norm_num [EuclideanThree, Module.finrank_fin_fun]
   · positivity
 
-theorem isConnected_sphereTwo : IsConnected (Set.univ : Set SphereTwo) := by
-  let _ : ConnectedSpace SphereTwo := Subtype.connectedSpace unitSphere_connected
-  exact isConnected_univ
-
 theorem exterior_connected :
     IsConnected ((closedBall (0 : EuclideanThree) 1)ᶜ) := by
   let f : EuclideanThree × ℝ → EuclideanThree := fun p => p.2 • p.1

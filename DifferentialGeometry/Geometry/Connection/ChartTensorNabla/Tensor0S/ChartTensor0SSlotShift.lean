@@ -189,7 +189,7 @@ theorem chartTensor0SSlotCorrection_succ_eq_partialEval_of_mem
   classical
   have hcollapse : chartParallelExtend (I := I) α b v b = v := by
     unfold chartParallelExtend
-    exact trivFromE_trivToE (I := I) α hb v
+    exact (trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) hb v
   rw [show
       (Fin.cons v m : Fin (s + 1) → TangentSpace I b) =
         Fin.cons (chartParallelExtend (I := I) α b v b) m from by

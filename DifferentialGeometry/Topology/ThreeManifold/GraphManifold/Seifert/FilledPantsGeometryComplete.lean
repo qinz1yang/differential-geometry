@@ -248,9 +248,6 @@ theorem exhaustFn_of_discTwo {q : ModelCoordinates} (hd : zOf q ∈ discTwo D h�
   rw [foldMap_of_discTwo C m₁ m₂ hk D hθ₁ hθ₂ hd]
   exact twoConeExhaust_tubeMap C hk hj hp D m₂ (norm_tubeTwo_fst C m₁ m₂ D hθ₂ hd) _
 
-theorem contDiff_rhoZero (c : ℝ) : ContDiff ℝ ∞ (rhoZero c) :=
-  contMDiff_iff_contDiff.1 (rhoZero c).contMDiff
-
 include hj hp hc₁ hc₂ in
 theorem contDiffOn_exhaustFn :
     ContDiffOn ℝ ∞ (exhaustFn C m₁ m₂ hk D hθ₁ hθ₂) (foldDomain C m₁ m₂ D hθ₁ hθ₂) := by
@@ -284,7 +281,7 @@ theorem contDiffOn_exhaustFn :
     have hf : ContDiffAt ℝ ∞ D.f (zOf (rhoZero 0 q)) :=
       D.contDiffOn_f.contDiffAt (D.isOpen_U.mem_nhds (mainSet_props D hθ₁ hθ₂ h').1)
     exact (D.contDiffAt_outerExhaust_norm (norm_f_lt_three_of_mainSet D hθ₁ hθ₂ h')).comp q
-      (hf.comp q (contDiff_zOf.contDiffAt.comp q (contDiff_rhoZero 0).contDiffAt))
+      (hf.comp q (contDiff_zOf.contDiffAt.comp q (Diffeomorph.contDiff (rhoZero 0)).contDiffAt))
   · exact hzero _ (isOpen_discOne D hθ₁) h fun q' hq' =>
       exhaustFn_of_discOne C m₁ m₂ hk hj hp D hθ₁ hθ₂ hq'
   · exact hzero _ (isOpen_mirrorSet (isOpen_discOne D hθ₁)) h fun q' hq' =>

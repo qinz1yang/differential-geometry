@@ -98,12 +98,12 @@ theorem mfderiv_cuspInteriorDiffeo (y : cuspInterior) (v : TangentSpace halfColl
         TangentSpace (𝓡 3) ((cuspInteriorDiffeo T i y : H.Carrier))) =
       mfderiv halfCollarModel (𝓡 3) (T.cuspMap i) (y : CuspHalfSpace) v := by
   have hD : MDifferentiableAt halfCollarModel (𝓡 3) (cuspInteriorDiffeo T i) y :=
-    ((cuspInteriorDiffeo T i).contMDiff).mdifferentiableAt DifferentialGeometry.infty_ne_zero
+    ((cuspInteriorDiffeo T i).contMDiff).mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
   have hval : MDifferentiableAt (𝓡 3) (𝓡 3)
       (Subtype.val : (isLocalDiffeomorph_cuspInterior T i).image → H.Carrier)
       (cuspInteriorDiffeo T i y) :=
     (contMDiff_subtype_val (I := 𝓡 3)
-      (U := (isLocalDiffeomorph_cuspInterior T i).image)).mdifferentiableAt DifferentialGeometry.infty_ne_zero
+      (U := (isLocalDiffeomorph_cuspInterior T i).image)).mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
   have hcomp := mfderiv_comp (I := halfCollarModel) (I' := 𝓡 3) (I'' := 𝓡 3) y hval hD
   have hfun : ((Subtype.val : (isLocalDiffeomorph_cuspInterior T i).image → H.Carrier) ∘
       (cuspInteriorDiffeo T i)) = cuspInteriorMap T i := rfl
@@ -143,9 +143,9 @@ theorem interior_rawNorm_eq (g : SmoothRiemannianMetric W.model W.Carrier)
     intro y hy v w h
     have hyU : T.cuspMap i y ∈ Uo := hrange y (cuspInterior_subset hy)
     have hfd : MDifferentiableAt (𝓡 3) W.model f (T.cuspMap i y) :=
-      (hf.contMDiffAt (Uo.isOpen.mem_nhds hyU)).mdifferentiableAt DifferentialGeometry.infty_ne_zero
+      (hf.contMDiffAt (Uo.isOpen.mem_nhds hyU)).mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
     have hφd : MDifferentiableAt halfCollarModel (𝓡 3) (T.cuspMap i) y :=
-      (T.cuspEmbedding i).contMDiff.mdifferentiableAt DifferentialGeometry.infty_ne_zero
+      (T.cuspEmbedding i).contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
     rw [mfderiv_comp y hfd hφd] at h
     exact cuspMap_immersion T i y (himm _ hyU h)
   rw [rawNorm_eq_metricDerivNorm g (T.cusp i).metric (f ∘ T.cuspMap i) cuspInterior hfe
@@ -185,11 +185,11 @@ theorem interior_rawNorm_eq (g : SmoothRiemannianMetric W.model W.Carrier)
   refine main _ _ _ _ ?_ ?_
   · intro y v w
     have hF2 : ContMDiff (𝓡 3) W.model ∞ (fun z : V => f z) := contMDiff_restrict f V hfV
-    have hDd : MDifferentiableAt halfCollarModel (𝓡 3) D y := D.contMDiff.mdifferentiableAt DifferentialGeometry.infty_ne_zero
+    have hDd : MDifferentiableAt halfCollarModel (𝓡 3) D y := D.contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
     have hc : mfderiv halfCollarModel W.model (fun z : cuspInterior => (f ∘ T.cuspMap i) z) y =
         (mfderiv (𝓡 3) W.model (fun z : V => f z) (D y)).comp
           (mfderiv halfCollarModel (𝓡 3) D y) :=
-      mfderiv_comp y (hF2.mdifferentiableAt DifferentialGeometry.infty_ne_zero) hDd
+      mfderiv_comp y (hF2.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)) hDd
     change localPullInner (I := halfCollarModel) (J := W.model) g
         (fun z : cuspInterior => (f ∘ T.cuspMap i) z) y v w =
       localPullInner (I := 𝓡 3) (J := W.model) g (fun z : V => f z) (D y)

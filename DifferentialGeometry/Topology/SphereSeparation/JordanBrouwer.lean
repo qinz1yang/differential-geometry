@@ -93,7 +93,7 @@ noncomputable def topologicalSphereSidesOfComponentCountOfLocallyTwoSided
     complementPairOfComponentCount hcompact.isClosed.isOpen_compl hcount
   have hconnected : IsConnected (Set.range e) :=
     by simpa only [image_univ] using
-      isConnected_sphereTwo.image e he.contMDiff.continuous.continuousOn
+      isConnected_univ.image e he.contMDiff.continuous.continuousOn
   have happroach :
       Set.range e ⊆ closure p.left ∧ Set.range e ⊆ closure p.right :=
     p.both_components_approach_of_locallyTwoSided hconnected hlocal

@@ -357,7 +357,9 @@ private lemma lrCovDerivConnectionDifference_self_zero (g₀ : SmoothRiemannianM
   have hσX : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
       (fun b : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) b
         (smoothExtensionTangent (I := I) x v0 b)) x :=
-    smoothExtensionTangent_mdiff (I := I) x v0 x
+    (ContMDiffSection.mdifferentiable
+      (s := (ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
+        (F := E) (V := (TangentSpace I : M → Type _)) x v0).choose)) x
   have hsmul := (LeviCivita (I := I) g₀).isCovariantDerivativeOnUniv.smul_const
     (σ := smoothExtensionTangent (I := I) x v0) (x := x) (0 : ℝ) hσX (Set.mem_univ x)
   rw [hsmul, smul_apply]
@@ -460,7 +462,9 @@ private theorem lrKernel_inner (g₀ : SmoothRiemannianMetric I M)
       (hΨ_smooth x).mdifferentiableAt (by simp)
     have hσZ1 : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
         (fun b : M => TotalSpace.mk' E (E := fun z : M => TangentSpace I z) b (Z1 b)) x :=
-      smoothExtensionTangent_mdiff (I := I) x v1 x
+      (ContMDiffSection.mdifferentiable
+        (s := (ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
+          (F := E) (V := (TangentSpace I : M → Type _)) x v1).choose)) x
     have hexpand : covDerivConnectionDifference (I := I) g₀ gs X0 Qe Pe x =
         (LeviCivita (I := I) g₀).toFun
             (diffSec (LeviCivita (I := I) g₀) (LeviCivita (I := I) gs) Qe Pe) x (X0 x)

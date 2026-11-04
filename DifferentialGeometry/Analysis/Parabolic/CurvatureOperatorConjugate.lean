@@ -55,11 +55,11 @@ private theorem hom_exterior_pulled_leviCivita_initial_map_eq_zero
     letI : ∀ y, FiniteDimensional ℝ (W y) := fun y => VectorBundle.finiteDimensional ℝ G W y
     letI := Bundle.ExteriorPower.totalSpaceTopology F V k
     letI := Bundle.ExteriorPower.fiberBundle F V k
-    letI := Bundle.ExteriorPower.vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V k
     letI := Bundle.ExteriorPower.totalSpaceTopology G W k
     letI := Bundle.ExteriorPower.fiberBundle G W k
-    letI := Bundle.ExteriorPower.vector_bundle G W k
+    letI := (Bundle.ExteriorPower.vectorPrebundle G W k).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) G W k
     homBundleCovariantDerivativeGen I M _ _ _ _ (d.exteriorPower k) (c.exteriorPower k)
       (fun y => exteriorPower.mapContinuousLinearMap k (U y).toContinuousLinearMap) = 0 := by
@@ -72,11 +72,11 @@ private theorem hom_exterior_pulled_leviCivita_initial_map_eq_zero
   let _ : ∀ y, FiniteDimensional ℝ (W y) := fun y => VectorBundle.finiteDimensional ℝ G W y
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V k
   let _ := Bundle.ExteriorPower.fiberBundle F V k
-  let _ := Bundle.ExteriorPower.vector_bundle F V k
+  let _ := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V k
   let _ := Bundle.ExteriorPower.totalSpaceTopology G W k
   let _ := Bundle.ExteriorPower.fiberBundle G W k
-  let _ := Bundle.ExteriorPower.vector_bundle G W k
+  let _ := (Bundle.ExteriorPower.vectorPrebundle G W k).toVectorBundle
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) G W k
   change homBundleCovariantDerivativeGen I M _ _ _ _ (d.exteriorPower k) (c.exteriorPower k)
     (fun y => exteriorPower.mapContinuousLinearMap k (U y).toContinuousLinearMap) = 0
@@ -103,7 +103,7 @@ private def pulledMetricCurvatureSliceSmooth
   letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
   letI := Bundle.ExteriorPower.fiberBundle F V 2
-  letI := Bundle.ExteriorPower.vector_bundle F V 2
+  letI := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
   letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   letI := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
   let P := selfAdjointSubbundle (I := I) (F := ⋀[ℝ]^2 F)
@@ -131,7 +131,7 @@ private theorem pulledMetricCurvatureSlice_contMDiff
   let _ : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let _ := Bundle.ExteriorPower.fiberBundle F V 2
-  let _ := Bundle.ExteriorPower.vector_bundle F V 2
+  let _ := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let _ := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
   let _ := P.totalSpaceTopology
@@ -188,7 +188,7 @@ private def metricCurvatureHeat
   letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
   letI := Bundle.ExteriorPower.fiberBundle F V 2
-  letI := Bundle.ExteriorPower.vector_bundle F V 2
+  letI := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
   letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   letI := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
   let P := selfAdjointSubbundle (I := I) (F := ⋀[ℝ]^2 F)
@@ -238,12 +238,12 @@ private theorem metric_curvature_heat_gauge_iff
   let _ : ∀ x, FiniteDimensional ℝ (W x) := fun x => VectorBundle.finiteDimensional ℝ G W x
   let _ := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let _ := Bundle.ExteriorPower.fiberBundle F V 2
-  let _ := Bundle.ExteriorPower.vector_bundle F V 2
+  let _ := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let _ := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
   let _ := Bundle.ExteriorPower.totalSpaceTopology G W 2
   let _ := Bundle.ExteriorPower.fiberBundle G W 2
-  let _ := Bundle.ExteriorPower.vector_bundle G W 2
+  let _ := (Bundle.ExteriorPower.vectorPrebundle G W 2).toVectorBundle
   let _ := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) G W 2
   let _ := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) G W 2
   let T := fun s x => metricRm04At (g s) x

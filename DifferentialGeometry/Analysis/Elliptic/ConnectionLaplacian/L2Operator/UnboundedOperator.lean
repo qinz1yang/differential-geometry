@@ -91,7 +91,7 @@ def connLaplacianL2Action (g : SmoothRiemannianMetric I M) (r s : ℕ) :
         rfl
       rw [hLHS, hsum_section, hRHS₁, hRHS₂]
       exact hsum
-    rw [h_lap_add, SmoothCcTensor.toL2_add]
+    rw [h_lap_add, ContinuousLinearMap.map_add]
   map_smul' c T := by
     have h_lap_smul :
         rawTensorConnLapSmooth (I := I) g r s (c • T) =
@@ -123,7 +123,7 @@ def connLaplacianL2Action (g : SmoothRiemannianMetric I M) (r s : ℕ) :
         rfl
       rw [hLHS, hsmul_section, hRHS]
       exact hsmul
-    rw [h_lap_smul, SmoothCcTensor.toL2_smul]
+    rw [h_lap_smul, ContinuousLinearMap.map_smul]
     rfl
 
 omit [CompactSpace M] in

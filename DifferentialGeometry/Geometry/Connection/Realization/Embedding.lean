@@ -75,12 +75,6 @@ noncomputable def vectorFieldActionSmooth
     ext x
     rfl⟩
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
-    [T2Space M] in
-theorem contMDiffMap_mdifferentiableAt (f : C^∞⟮I, M; ℝ⟯) (x : M) :
-    MDifferentiableAt I 𝓘(ℝ, ℝ) f x :=
-  f.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem vectorFieldActionSmooth_add
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)

@@ -30,9 +30,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance sphereDim : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨by simp⟩
-
 abbrev radialPushProfile (η r : ℝ) : ℝ :=
   DifferentialGeometry.Topology.Manifold.radialPushProfile η r
 

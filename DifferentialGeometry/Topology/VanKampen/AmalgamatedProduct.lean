@@ -97,44 +97,6 @@ noncomputable def amalgamatedProductToFundamentalGroup {X : Type u} [Topological
       (fundamentalGroupInterToLeft U V x₀ hx₀).hom)
     (fundamentalGroupFactorToAmbient_compatible U V x₀ hx₀)
 
-theorem fundamentalGroupAmalgamatedProductLeft_toFundamentalGroup
-    {X : Type u} [TopologicalSpace X]
-    (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) :
-    fundamentalGroupAmalgamatedProductLeft U V x₀ hx₀ ≫
-        amalgamatedProductToFundamentalGroup U V x₀ hx₀ =
-      fundamentalGroupLeftToAmbient U x₀ hx₀.1 := by
-  apply GrpCat.ext
-  intro g
-  change (Monoid.PushoutI.lift
-      (fundamentalGroupFactorToAmbient U V x₀ hx₀)
-      ((fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom.comp
-        (fundamentalGroupInterToLeft U V x₀ hx₀).hom)
-      (fundamentalGroupFactorToAmbient_compatible U V x₀ hx₀))
-      (Monoid.PushoutI.of
-        (φ := fundamentalGroupAmalgamation U V x₀ hx₀) false g) =
-    (fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom g
-  rw [Monoid.PushoutI.lift_of]
-  rfl
-
-theorem fundamentalGroupAmalgamatedProductRight_toFundamentalGroup
-    {X : Type u} [TopologicalSpace X]
-    (U V : Set X) (x₀ : X) (hx₀ : x₀ ∈ U ∩ V) :
-    fundamentalGroupAmalgamatedProductRight U V x₀ hx₀ ≫
-        amalgamatedProductToFundamentalGroup U V x₀ hx₀ =
-      fundamentalGroupRightToAmbient V x₀ hx₀.2 := by
-  apply GrpCat.ext
-  intro g
-  change (Monoid.PushoutI.lift
-      (fundamentalGroupFactorToAmbient U V x₀ hx₀)
-      ((fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom.comp
-        (fundamentalGroupInterToLeft U V x₀ hx₀).hom)
-      (fundamentalGroupFactorToAmbient_compatible U V x₀ hx₀))
-      (Monoid.PushoutI.of
-        (φ := fundamentalGroupAmalgamation U V x₀ hx₀) true g) =
-    (fundamentalGroupRightToAmbient V x₀ hx₀.2).hom g
-  rw [Monoid.PushoutI.lift_of]
-  rfl
-
 noncomputable def fundamentalGroupToAmalgamatedProduct
     {X : Type u} [TopologicalSpace X]
     (U V : Set X) (hU : IsOpen U) (hV : IsOpen V) (hcover : U ∪ V = univ)
@@ -176,10 +138,40 @@ theorem canonicalMaps_forward_inverse
         amalgamatedProductToFundamentalGroup U V x₀ hx₀ =
       𝟙 (GrpCat.of (FundamentalGroup X x₀)) := by
   apply (fundamentalGroup_isPushout U V hU hV hcover x₀ hx₀).hom_ext
-  · rw [← Category.assoc, fundamentalGroupLeftToAmbient_toAmalgamatedProduct,
-      fundamentalGroupAmalgamatedProductLeft_toFundamentalGroup, Category.comp_id]
-  · rw [← Category.assoc, fundamentalGroupRightToAmbient_toAmalgamatedProduct,
-      fundamentalGroupAmalgamatedProductRight_toFundamentalGroup, Category.comp_id]
+  · have hleft : fundamentalGroupAmalgamatedProductLeft U V x₀ hx₀ ≫
+          amalgamatedProductToFundamentalGroup U V x₀ hx₀ =
+        fundamentalGroupLeftToAmbient U x₀ hx₀.1 := by
+      apply GrpCat.ext
+      intro g
+      change (Monoid.PushoutI.lift
+          (fundamentalGroupFactorToAmbient U V x₀ hx₀)
+          ((fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom.comp
+            (fundamentalGroupInterToLeft U V x₀ hx₀).hom)
+          (fundamentalGroupFactorToAmbient_compatible U V x₀ hx₀))
+          (Monoid.PushoutI.of
+            (φ := fundamentalGroupAmalgamation U V x₀ hx₀) false g) =
+        (fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom g
+      rw [Monoid.PushoutI.lift_of]
+      rfl
+    rw [← Category.assoc, fundamentalGroupLeftToAmbient_toAmalgamatedProduct,
+      hleft, Category.comp_id]
+  · have hright : fundamentalGroupAmalgamatedProductRight U V x₀ hx₀ ≫
+          amalgamatedProductToFundamentalGroup U V x₀ hx₀ =
+        fundamentalGroupRightToAmbient V x₀ hx₀.2 := by
+      apply GrpCat.ext
+      intro g
+      change (Monoid.PushoutI.lift
+          (fundamentalGroupFactorToAmbient U V x₀ hx₀)
+          ((fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom.comp
+            (fundamentalGroupInterToLeft U V x₀ hx₀).hom)
+          (fundamentalGroupFactorToAmbient_compatible U V x₀ hx₀))
+          (Monoid.PushoutI.of
+            (φ := fundamentalGroupAmalgamation U V x₀ hx₀) true g) =
+        (fundamentalGroupRightToAmbient V x₀ hx₀.2).hom g
+      rw [Monoid.PushoutI.lift_of]
+      rfl
+    rw [← Category.assoc, fundamentalGroupRightToAmbient_toAmalgamatedProduct,
+      hright, Category.comp_id]
 
 theorem canonicalMaps_inverse_forward
     {X : Type u} [TopologicalSpace X]
@@ -194,20 +186,50 @@ theorem canonicalMaps_inverse_forward
   intro i
   cases i with
   | false =>
+      have hbase : fundamentalGroupAmalgamatedProductLeft U V x₀ hx₀ ≫
+            amalgamatedProductToFundamentalGroup U V x₀ hx₀ =
+          fundamentalGroupLeftToAmbient U x₀ hx₀.1 := by
+        apply GrpCat.ext
+        intro g
+        change (Monoid.PushoutI.lift
+            (fundamentalGroupFactorToAmbient U V x₀ hx₀)
+            ((fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom.comp
+              (fundamentalGroupInterToLeft U V x₀ hx₀).hom)
+            (fundamentalGroupFactorToAmbient_compatible U V x₀ hx₀))
+            (Monoid.PushoutI.of
+              (φ := fundamentalGroupAmalgamation U V x₀ hx₀) false g) =
+          (fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom g
+        rw [Monoid.PushoutI.lift_of]
+        rfl
       have hleft : fundamentalGroupAmalgamatedProductLeft U V x₀ hx₀ ≫
             (amalgamatedProductToFundamentalGroup U V x₀ hx₀ ≫
               fundamentalGroupToAmalgamatedProduct U V hU hV hcover x₀ hx₀) =
           fundamentalGroupAmalgamatedProductLeft U V x₀ hx₀ ≫ 𝟙 _ := by
-        rw [← Category.assoc, fundamentalGroupAmalgamatedProductLeft_toFundamentalGroup,
+        rw [← Category.assoc, hbase,
           fundamentalGroupLeftToAmbient_toAmalgamatedProduct, Category.comp_id]
       simpa only [fundamentalGroupAmalgamatedProductLeft, GrpCat.hom_comp,
         GrpCat.hom_id, GrpCat.hom_ofHom] using congrArg GrpCat.Hom.hom hleft
   | true =>
+      have hbase : fundamentalGroupAmalgamatedProductRight U V x₀ hx₀ ≫
+            amalgamatedProductToFundamentalGroup U V x₀ hx₀ =
+          fundamentalGroupRightToAmbient V x₀ hx₀.2 := by
+        apply GrpCat.ext
+        intro g
+        change (Monoid.PushoutI.lift
+            (fundamentalGroupFactorToAmbient U V x₀ hx₀)
+            ((fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom.comp
+              (fundamentalGroupInterToLeft U V x₀ hx₀).hom)
+            (fundamentalGroupFactorToAmbient_compatible U V x₀ hx₀))
+            (Monoid.PushoutI.of
+              (φ := fundamentalGroupAmalgamation U V x₀ hx₀) true g) =
+          (fundamentalGroupRightToAmbient V x₀ hx₀.2).hom g
+        rw [Monoid.PushoutI.lift_of]
+        rfl
       have hright : fundamentalGroupAmalgamatedProductRight U V x₀ hx₀ ≫
             (amalgamatedProductToFundamentalGroup U V x₀ hx₀ ≫
               fundamentalGroupToAmalgamatedProduct U V hU hV hcover x₀ hx₀) =
           fundamentalGroupAmalgamatedProductRight U V x₀ hx₀ ≫ 𝟙 _ := by
-        rw [← Category.assoc, fundamentalGroupAmalgamatedProductRight_toFundamentalGroup,
+        rw [← Category.assoc, hbase,
           fundamentalGroupRightToAmbient_toAmalgamatedProduct, Category.comp_id]
       simpa only [fundamentalGroupAmalgamatedProductRight, GrpCat.hom_comp,
         GrpCat.hom_id, GrpCat.hom_ofHom] using congrArg GrpCat.Hom.hom hright
@@ -234,8 +256,18 @@ theorem fundamentalGroupEquivAmalgamatedProduct_comp_left
     (fundamentalGroupEquivAmalgamatedProduct U V hU hV hcover x₀ hx₀).toMonoidHom.comp
         (fundamentalGroupAmalgamatedProductLeft U V x₀ hx₀).hom =
       (fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom := by
-  exact congrArg GrpCat.Hom.hom
-    (fundamentalGroupAmalgamatedProductLeft_toFundamentalGroup U V x₀ hx₀)
+  apply MonoidHom.ext
+  intro g
+  change (Monoid.PushoutI.lift
+      (fundamentalGroupFactorToAmbient U V x₀ hx₀)
+      ((fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom.comp
+        (fundamentalGroupInterToLeft U V x₀ hx₀).hom)
+      (fundamentalGroupFactorToAmbient_compatible U V x₀ hx₀))
+      (Monoid.PushoutI.of
+        (φ := fundamentalGroupAmalgamation U V x₀ hx₀) false g) =
+    (fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom g
+  rw [Monoid.PushoutI.lift_of]
+  rfl
 
 theorem fundamentalGroupEquivAmalgamatedProduct_comp_right
     {X : Type u} [TopologicalSpace X]
@@ -245,7 +277,17 @@ theorem fundamentalGroupEquivAmalgamatedProduct_comp_right
     (fundamentalGroupEquivAmalgamatedProduct U V hU hV hcover x₀ hx₀).toMonoidHom.comp
         (fundamentalGroupAmalgamatedProductRight U V x₀ hx₀).hom =
       (fundamentalGroupRightToAmbient V x₀ hx₀.2).hom := by
-  exact congrArg GrpCat.Hom.hom
-    (fundamentalGroupAmalgamatedProductRight_toFundamentalGroup U V x₀ hx₀)
+  apply MonoidHom.ext
+  intro g
+  change (Monoid.PushoutI.lift
+      (fundamentalGroupFactorToAmbient U V x₀ hx₀)
+      ((fundamentalGroupLeftToAmbient U x₀ hx₀.1).hom.comp
+        (fundamentalGroupInterToLeft U V x₀ hx₀).hom)
+      (fundamentalGroupFactorToAmbient_compatible U V x₀ hx₀))
+      (Monoid.PushoutI.of
+        (φ := fundamentalGroupAmalgamation U V x₀ hx₀) true g) =
+    (fundamentalGroupRightToAmbient V x₀ hx₀.2).hom g
+  rw [Monoid.PushoutI.lift_of]
+  rfl
 
 end DifferentialGeometry.Topology.VanKampen

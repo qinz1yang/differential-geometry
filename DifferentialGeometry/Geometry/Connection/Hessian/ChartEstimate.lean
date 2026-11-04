@@ -49,7 +49,7 @@ omit [FiniteDimensional ℝ E] in
 theorem chartESectionRepr_chartConstField {α y : M}
     (hy : y ∈ (trivializationAt E (TangentSpace I) α).baseSet) (w : E) :
     chartESectionRepr (I := I) α (chartConstField I α w) y = w :=
-  trivToE_trivFromE I α hy w
+  (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hy w
 
 omit [FiniteDimensional ℝ E] in
 theorem chartESectionRepr_chartConstField_eventuallyEq {α x : M}
@@ -105,7 +105,7 @@ theorem hessian_chartConstField [T2Space M] (g : SmoothRiemannianMetric I M) {α
   simp only [CovariantDerivative.trivial_apply]
   have hfd : MDiffAt f x := hf.mdifferentiableAt (by norm_num)
   rw [leviCivita_chartConstField g hx w X, mfderiv_scalar_eq_chart_fderiv I α f hsrc hint hfd,
-    trivToE_trivFromE I α hbase]
+    (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hbase]
   congr 1
   set G : E → ℝ := fun z => fderiv ℝ F z w with hG
   have hGd : DifferentiableAt ℝ G (ψ x) := hdF.clm_apply (differentiableAt_const w)
@@ -130,7 +130,7 @@ theorem hessian_chartConstField [T2Space M] (g : SmoothRiemannianMetric I M) {α
     change mvfderiv I f y (trivFromE I α y w) = G (ψ y)
     rw [mfderiv_scalar_eq_chart_fderiv I α f hysrc
       (chartLeviCivitaGoodSet_extChartAt_mem_interior hyg) hfy,
-      trivToE_trivFromE I α (chartLeviCivitaGoodSet_mem_baseSet hyg)]
+      (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) (chartLeviCivitaGoodSet_mem_baseSet hyg)]
   have hcongr : mvfderiv I (fun y => mvfderiv I f y (chartConstField I α w y)) x =
       mvfderiv I (G ∘ ψ) x := mvfderiv_eq_of_eventuallyEq hev
   have hGψ : MDiffAt (G ∘ ψ) x :=
@@ -215,7 +215,7 @@ theorem abs_hessian_le_chart [T2Space M] (g : SmoothRiemannianMetric I M) {α x 
           christoffelBound g α (extChartAt I α x)) *
         ‖trivToE I α x X‖ * ‖trivToE I α x Y‖ := by
   have hY : Y = chartConstField I α (trivToE I α x Y) x :=
-    (trivFromE_trivToE I α (chartLeviCivitaGoodSet_mem_baseSet hx) Y).symm
+    ((trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) (chartLeviCivitaGoodSet_mem_baseSet hx) Y).symm
   conv_lhs => rw [hY]
   rw [hessian_chartConstField g hx hf X]
   set D2 := fderiv ℝ (fderiv ℝ (f ∘ (extChartAt I α).symm)) (extChartAt I α x)
@@ -324,7 +324,7 @@ theorem exists_norm_trivToE_le_sqrt_inner (g : SmoothRiemannianMetric I M) (α :
         _ = trivFromE I α y (trivToE I α y X) := by rw [hsum]
     rw [hAapply]
     rw [← hQ, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_dotProduct_mulVec,
-      hbasis, trivFromE_trivToE I α (hSb' hy)]
+      hbasis, (trivializationAt E (TangentSpace (I)) (α)).symmL_continuousLinearMapAt (R := ℝ) (hSb' hy)]
   obtain ⟨C, hC0, hC⟩ :=
     DifferentialGeometry.Analysis.Calculus.exists_norm_le_const_mul_sqrt_inner_of_isCompact
       hS A hAc hApos

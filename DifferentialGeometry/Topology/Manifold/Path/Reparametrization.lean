@@ -23,16 +23,8 @@ def withSittingInstants (p : Path x y) : Path x y :=
     (Subtype.ext (Real.smoothTransition.zero_of_nonpos (by norm_num)))
     (Subtype.ext (Real.smoothTransition.one_of_one_le (by norm_num)))
 
-@[simp] theorem withSittingInstants_apply (p : Path x y) (t : unitInterval) :
-    p.withSittingInstants t = p
-      ⟨Real.smoothTransition (3 * t - 1),
-        Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩ := rfl
-
 @[simp] theorem range_withSittingInstants (p : Path x y) :
     range p.withSittingInstants = range p := Path.range_reparam _ _ _ _
-
-@[simp] theorem withSittingInstants_refl (x : X) :
-    (Path.refl x).withSittingInstants = Path.refl x := Path.refl_reparam _ _ _
 
 theorem extend_withSittingInstants (p : Path x y) :
     p.withSittingInstants.extend =

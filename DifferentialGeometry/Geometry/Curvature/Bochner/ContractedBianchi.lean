@@ -514,7 +514,7 @@ theorem metricTraceFirstTwo_nabla2Ric_eq_half_hessian_add_ricciSquare_sub_curvat
   simp only [component0S_apply, hslots]
   rw [metricTraceFirstTwo_divPPerm_apply_orthonormal (I := I) g x basis horth
     (basis a) (basis b)]
-  simp only [Tensor0SSpace.add_apply, Tensor0SSpace.sub_apply,
+  simp only [add_apply, Tensor0SSpace.sub_apply,
     Tensor0SSpace.smul_apply, smul_eq_mul]
   have hRicci := metricRicciIdentityAt (I := I) (M := M) g x
   have hstep (i : Fin (Module.finrank ℝ (TangentSpace I x))) :

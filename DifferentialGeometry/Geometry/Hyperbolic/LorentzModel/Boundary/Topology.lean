@@ -258,7 +258,13 @@ noncomputable def geodesicRay (ξ : BoundaryH n) (t : ℝ) : HUpper n where
     linarith
   future := by
     show 0 < tc (Real.cosh t • eTime + Real.sinh t • spatialEmbed (spatial ξ))
-    rw [tc_add, tc_smul, tc_smul, tc_eTime, tc_spatialEmbed, mul_one, mul_zero, add_zero]
+    have hcosh_tc : tc (Real.cosh t • (eTime : LorVec n)) = Real.cosh t * tc (eTime : LorVec n) := by
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply (Real.cosh t) (eTime : LorVec n) (Sum.inr 0)
+    have hsinh_tc : tc (Real.sinh t • spatialEmbed (spatial ξ)) =
+        Real.sinh t * tc (spatialEmbed (spatial ξ)) := by
+      simpa only [tc, smul_eq_mul] using
+        Pi.smul_apply (Real.sinh t) (spatialEmbed (spatial ξ)) (Sum.inr 0)
+    rw [tc_add, hcosh_tc, hsinh_tc, tc_eTime, tc_spatialEmbed, mul_one, mul_zero, add_zero]
     exact Real.cosh_pos t
 
 theorem geodesicRay_radial (ξ : BoundaryH n) (t : ℝ) :
@@ -266,7 +272,13 @@ theorem geodesicRay_radial (ξ : BoundaryH n) (t : ℝ) :
       = eTime + (Real.sinh t / Real.cosh t) • spatialEmbed (spatial ξ) := by
   have htc : tc ((geodesicRay ξ t).val) = Real.cosh t := by
     change tc (Real.cosh t • eTime + Real.sinh t • spatialEmbed (spatial ξ)) = Real.cosh t
-    rw [tc_add, tc_smul, tc_smul, tc_eTime, tc_spatialEmbed, mul_one, mul_zero, add_zero]
+    have hcosh_tc : tc (Real.cosh t • (eTime : LorVec n)) = Real.cosh t * tc (eTime : LorVec n) := by
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply (Real.cosh t) (eTime : LorVec n) (Sum.inr 0)
+    have hsinh_tc : tc (Real.sinh t • spatialEmbed (spatial ξ)) =
+        Real.sinh t * tc (spatialEmbed (spatial ξ)) := by
+      simpa only [tc, smul_eq_mul] using
+        Pi.smul_apply (Real.sinh t) (spatialEmbed (spatial ξ)) (Sum.inr 0)
+    rw [tc_add, hcosh_tc, hsinh_tc, tc_eTime, tc_spatialEmbed, mul_one, mul_zero, add_zero]
   rw [htc]
   change (Real.cosh t)⁻¹ • (Real.cosh t • eTime + Real.sinh t • spatialEmbed (spatial ξ)) = _
   rw [smul_add, smul_smul, smul_smul, inv_mul_cancel₀ (ne_of_gt (Real.cosh_pos t)),

@@ -302,7 +302,8 @@ theorem portSide_ne_seamSide_not (t : Bool) : E.portSide' h t ≠ E.seamSide j (
   intro he
   have h1 : E.standardPort (E.hostPiece j b) h.2.1 (sidePort (E.hostSide h) t) =
       E.standardPort (E.hostPiece j b) h.2.1 (E.hostSide h) := by
-    rw [E.standardPort_hostSide h]
+    rw [show E.standardPort (E.hostPiece j b) h.2.1 (E.hostSide h) =
+      ⟨E.seamSide j !b, E.sidePiece_seamSide j !b⟩ from Equiv.apply_symm_apply _ _]
     exact Subtype.ext he
   exact sidePort_ne (E.hostSide h) t ((E.standardPort (E.hostPiece j b) h.2.1).injective h1)
 

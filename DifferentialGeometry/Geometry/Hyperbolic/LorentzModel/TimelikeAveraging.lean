@@ -37,7 +37,10 @@ protected def normalize (v : LorVec n) (hv : v ∈ timelikeCone) : HUpper n wher
     field_simp
     nlinarith
   future := by
-    rw [tc_smul]
+    have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+      intro r v
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+    rw [hsmul]
     exact mul_pos (inv_pos.mpr (Real.sqrt_pos.mpr (neg_pos.mpr hv.2))) hv.1
 
 theorem normalize_rescale (v : LorVec n) (hv : v ∈ timelikeCone) :
@@ -48,7 +51,10 @@ theorem normalize_rescale (v : LorVec n) (hv : v ∈ timelikeCone) :
 theorem smul_val_mem_timelikeCone (p : HUpper n) {a : ℝ} (ha : 0 < a) :
     a • p.val ∈ timelikeCone := by
   constructor
-  · rw [tc_smul]
+  · have hsmul : ∀ (r : ℝ) (v : LorVec n), tc (r • v) = r * tc v := by
+      intro r v
+      simpa only [tc, smul_eq_mul] using Pi.smul_apply r v (Sum.inr 0)
+    rw [hsmul]
     exact mul_pos ha p.future
   · rw [lorB_smul_left, lorB_smul_right, p.is_unit]
     nlinarith

@@ -33,7 +33,7 @@ theorem operatorFieldApply_ext {a b : ℕ} {g : SmoothRiemannianMetric I M}
   classical
   refine SmoothCcTensor.ext ?_
   refine ContMDiffSection.ext (fun x => ?_)
-  refine tensorRSSpace_ext a b x (fun u => ?_)
+  refine ContinuousLinearMap.ext (fun u => ?_)
   let V : TensorRSSpace 0 a I x :=
     (show TensorRSSpace 0 a I x from
       ((MixedSection.eval₀ (F := E) (E := (TangentSpace I : M → Type _)) x).smulRight u))

@@ -31,10 +31,6 @@ local instance differenceHomFiberBundle :
     FiberBundle (E →L[ℝ] F) (fun x : M => TangentSpace I x →L[ℝ] V x) :=
   Bundle.ContinuousLinearMap.fiberBundle (RingHom.id ℝ) E (TangentSpace I) F V
 
-local instance differenceHomVectorBundle :
-    VectorBundle ℝ (E →L[ℝ] F) (fun x : M => TangentSpace I x →L[ℝ] V x) :=
-  Bundle.ContinuousLinearMap.vectorBundle (RingHom.id ℝ) E (TangentSpace I) F V
-
 omit [IsManifold I ∞ M] in
 private lemma exists_bump_tsupport_subset {U : Set M} (hU : IsOpen U) {x₀ : M}
     (hx₀ : x₀ ∈ U) :

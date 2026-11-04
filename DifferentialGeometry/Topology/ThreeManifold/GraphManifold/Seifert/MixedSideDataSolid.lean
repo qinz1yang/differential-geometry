@@ -74,7 +74,7 @@ theorem isLocalDiffeomorphAt_fakeMap {q : ℂ × Circle} (h4 : ‖q.1‖ < 4)
   let L : E3 ≃L[ℝ] E3 :=
     (LinearEquiv.smulOfUnit (Units.mk0 (2 : ℝ) (by norm_num))).toContinuousLinearEquiv
   have a1 : IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3) ∞ torusPD q :=
-    isLocalDiffeomorphAt_torusPD h4
+    torusPD.isLocalDiffeomorphAt _ _ ∞ (x := q) h4
   have a2 := a1.comp _ _ (S.G.symm.isLocalDiffeomorph (torusPD q))
   have a3 := a2.comp _ _ (L.toDiffeomorph.isLocalDiffeomorph (S.G.symm (torusPD q)))
   exact a3.comp _ _ (S.loc _ h5)

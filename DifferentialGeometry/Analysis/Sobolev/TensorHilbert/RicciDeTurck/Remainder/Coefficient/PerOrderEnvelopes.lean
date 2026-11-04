@@ -1715,12 +1715,15 @@ theorem cometricDoubleTraceCast_eq_add_operatorFieldComp
     apply SmoothCcTensor.ext
     apply ContMDiffSection.ext
     intro x
-    refine tensorRSSpace_ext 3 1 x (fun w => ?_)
+    refine ContinuousLinearMap.ext (fun w => ?_)
     apply Tensor0SSpace.toModel_injective
     refine ContinuousMultilinearMap.ext (fun m => ?_)
     beta_reduce
-    rw [cometricCastG0_sub_doubleTrace_clm (I := I) g₀ g₁ x,
-      cometricDoubleTraceFib_sub_toModel_eq (I := I) g₀ g₁ 1 x w m,
+    have hL : ((cometricDoubleTraceCastG0 (I := I) g₀ g₁ - cometricDoubleTraceField (I := I) g₀ 1).toSection x) w =
+        ((cometricDoubleTraceFib (I := I) g₁ 1 x - cometricDoubleTraceFib (I := I) g₀ 1 x) w) :=
+      congrArg (fun L : Tensor0SSpace 3 I x →L[ℝ] Tensor0SSpace 1 I x => L w)
+        (cometricCastG0_sub_doubleTrace_clm (I := I) g₀ g₁ x)
+    rw [hL, cometricDoubleTraceFib_sub_toModel_eq (I := I) g₀ g₁ 1 x w m,
       operatorFieldComposition_toSection, ContinuousLinearMap.comp_apply,
       cometricDoubleTraceField_toSection, cometricDoubleTraceFib_toModel,
       modelDoubleTrace_apply]

@@ -143,8 +143,8 @@ private theorem localPullMetric_comp_diffeomorph
   intro x v w
   simp only [localPullMetric_inner, Diffeomorph.pullbackMetricCross_inner,
     mfderiv_comp (x := x) (f := (e : Cylinder → N₁)) (g := Phi)
-      (hPhi.contMDiff.mdifferentiableAt infty_ne_zero)
-      (e.contMDiff.mdifferentiableAt infty_ne_zero)]
+      (hPhi.contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero))
+      (e.contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero))]
   rfl
 
 theorem mem_orbit_bot_iff {X : Type*} [MulAction (Equiv.Perm X) X] (a b : X) :

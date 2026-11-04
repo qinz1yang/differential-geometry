@@ -6,8 +6,6 @@ public import DifferentialGeometry.Analysis.Calculus.Compactness.BoundedOnBall
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 universe u uE uH
@@ -40,11 +38,6 @@ omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless
 theorem offShell_orders_unbounded {n j m : Nat} :
     ∃ q : Nat, m ≤ q ∧ ¬ n + q ≤ j :=
   ⟨max m (j + 1), le_max_left m (j + 1), by omega⟩
-
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless] in
-theorem eventually_onShell_index {n q : Nat} :
-    ∀ᶠ j : Nat in Filter.atTop, n + q ≤ j :=
-  Filter.eventually_atTop.mpr ⟨n + q, fun _ hj => hj⟩
 
 omit [CompleteSpace E] in
 def offShellDerivCeil

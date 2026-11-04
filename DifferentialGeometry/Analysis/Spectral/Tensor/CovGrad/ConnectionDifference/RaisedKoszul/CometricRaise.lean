@@ -64,12 +64,6 @@ noncomputable def cometricRaiseSlot0FieldSection (g₀ : SmoothRiemannianMetric 
   letI : FiberBundle (TensorRSModel 1 (s + 1) ℝ E)
       (fun y : M => TensorRSSpace 1 (s + 1) I y) :=
     Tensor0SBundle.tensorRSBundleFiber 1 (s + 1)
-  letI : VectorBundle ℝ (TensorRSModel 1 (s + 1) ℝ E)
-      (fun y : M => TensorRSSpace 1 (s + 1) I y) :=
-    Tensor0SBundle.tensorRSBundle_vector 1 (s + 1)
-  letI : ContMDiffVectorBundle (∞ : WithTop ℕ∞) (TensorRSModel 1 (s + 1) ℝ E)
-      (fun y : M => TensorRSSpace 1 (s + 1) I y) I :=
-    Tensor0SBundle.tensorRSBundle_smooth ∞ 1 (s + 1)
   (⟨cometricRaiseSlot0FieldFun (I := I) (M := M) g₀ s S,
       cometricRaiseSlot0Fib_section_contMDiff (I := I) g₀ s
         (fun x : M =>

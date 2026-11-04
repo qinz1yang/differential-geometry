@@ -504,28 +504,6 @@ theorem mvfderiv_mul_at
   rw [hsmul]
   simpa [smul_eq_mul] using congr($(mvfderiv_mul (I := I) hf hg) v)
 
-theorem mdifferentiableAt_finset_sum
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    {ι : Type*} (t : Finset ι) (f : ι → M → ℝ)
-    {x : M}
-    (hf : ∀ i ∈ t, MDifferentiableAt I 𝓘(ℝ, ℝ) (f i) x) :
-    MDifferentiableAt I 𝓘(ℝ, ℝ) (t.sum f) x := by
-  classical
-  induction t using Finset.induction_on with
-  | empty =>
-      change MDifferentiableAt I 𝓘(ℝ, ℝ) (fun _ : M ↦ (0 : ℝ)) x
-      exact mdifferentiableAt_const (I := I) (I' := 𝓘(ℝ, ℝ))
-        (c := (0 : ℝ)) (x := x)
-  | insert i t hit ih =>
-      have hfi : MDifferentiableAt I 𝓘(ℝ, ℝ) (f i) x := hf i (by simp [hit])
-      have hft : ∀ j ∈ t, MDifferentiableAt I 𝓘(ℝ, ℝ) (f j) x := by
-        intro j hj
-        exact hf j (by simp [hj])
-      have hsum : MDifferentiableAt I 𝓘(ℝ, ℝ) (t.sum f) x := ih hft
-      simpa [Finset.sum_insert, hit] using hfi.add hsum
-
 theorem mvfderiv_finset_sum_at
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -544,7 +522,7 @@ theorem mvfderiv_finset_sum_at
         intro j hj
         exact hf j (by simp [hj])
       have hsum : MDifferentiableAt I 𝓘(ℝ, ℝ) (t.sum f) x :=
-        mdifferentiableAt_finset_sum t f hft
+        MDifferentiableAt.sum (t := t) (f := f) hft
       calc
         mvfderiv (I := I) ((insert i t).sum f) x v =
             mvfderiv (I := I) (f i + t.sum f) x v := by

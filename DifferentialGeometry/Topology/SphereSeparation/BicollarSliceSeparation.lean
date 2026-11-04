@@ -48,7 +48,7 @@ noncomputable def bicollarSliceSidesOfAlexanderDualityCertificate
     isCompact_range hcont
   have hconnected : IsConnected (Set.range (bicollarSliceMap Φ c)) := by
     simpa only [image_univ] using
-      isConnected_sphereTwo.image (bicollarSliceMap Φ c)
+      isConnected_univ.image (bicollarSliceMap Φ c)
         hcont.continuousOn
   rw [← range_bicollarSliceMap Φ c]
   exact topologicalSphereSidesOfAlexanderDualityData

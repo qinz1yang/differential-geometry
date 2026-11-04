@@ -88,11 +88,6 @@ def squareAffineSimplex (n : ℕ) (v : Fin (n + 1) → Square) :
     integralSingularSimplex n Square :=
   (integralSingularSimplexEquiv n Square).symm (squareAffineMap n v)
 
-@[simp] theorem squareAffineSimplex_val (n : ℕ) (v : Fin (n + 1) → Square) :
-    (TopCat.of Square).toSSetObjEquiv (Opposite.op ⦋n⦌) (squareAffineSimplex n v) =
-      squareAffineMap n v :=
-  Equiv.apply_symm_apply _ _
-
 theorem squareAffineSimplex_face_eval (n : ℕ) (v : Fin (n + 2) → Square)
     (i : Fin (n + 2)) (t : Convexity.StdSimplex ℝ (Fin (n + 1))) (i' : Fin 2) :
     (((integralSingularSimplexEquiv n Square)
@@ -102,7 +97,7 @@ theorem squareAffineSimplex_face_eval (n : ℕ) (v : Fin (n + 2) → Square)
         (squareAffineSimplex n (fun j => v (i.succAbove j)))) t i' : ℝ) := by
   simp only [integralSingularSimplexEquiv]
   rw [TopCat.toSSetObjEquiv_δ_apply]
-  rw [squareAffineSimplex_val, squareAffineSimplex_val]
+  rw [squareAffineSimplex, integralSingularSimplexEquiv, Equiv.apply_symm_apply]
   change Simplex.vertexMap (fun j => (v j i' : ℝ))
     (Convexity.StdSimplex.coordinateEquiv ℝ _ (Convexity.StdSimplex.map i.succAbove t)) = _
   rw [Convexity.StdSimplex.coordinateEquiv_map]

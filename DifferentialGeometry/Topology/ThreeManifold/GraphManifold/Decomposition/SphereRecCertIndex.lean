@@ -138,7 +138,7 @@ theorem isPreconnected_signedCollarSource : IsPreconnected signedCollarSource :=
 
 theorem isPreconnected_sphereSignedCollarSource :
     IsPreconnected (sphereSignedCollarSource.{u}) := by
-  have := closureSphere_connectedSpace.{u}
+  have := (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u})
   exact isPreconnected_univ.prod isPreconnected_Ioo
 
 theorem TorusSeam.isPreconnected_target {W : CompactCarrier.{u}} (T : TorusSeam W) :
@@ -162,7 +162,7 @@ theorem range_cap_subset_spherePiece (j : Fin 2) :
       DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm j)) := by
   have := closedCell_three_connectedSpace
   let z₀ : ClosureSphere.{u} :=
-    @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ closureSphere_connectedSpace)
+    @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u}))
   exact subset_piece_of_mem (isConnected_range (X.capping.cap _).continuous).isPreconnected
     (X.core_cutSphere_mem_range_cap j z₀) (X.sphere_mem_spherePiece DQ _ z₀)
 
@@ -182,10 +182,6 @@ theorem ccEquiv_symm_apply_val {α : Type*} [Finite α] {P : α → Prop} (a : �
 theorem ccEquiv_symm_injective {α : Type*} [Finite α] {P : α → Prop} {a b : α} {ha : P a}
     {hb : P b} (h : (ccEquiv P).symm ⟨a, ha⟩ = (ccEquiv P).symm ⟨b, hb⟩) : a = b :=
   congrArg Subtype.val ((ccEquiv P).symm.injective h)
-
-theorem ccEquiv_symm_val {α : Type*} [Finite α] {P : α → Prop} (k : Fin (Nat.card {a // P a})) :
-    (ccEquiv P).symm ⟨(ccEquiv P k).1, (ccEquiv P k).2⟩ = k := by
-  rw [Subtype.coe_eta, Equiv.symm_apply_apply]
 
 namespace DecompositionCertificate
 
@@ -331,7 +327,7 @@ theorem image_boundary_liftVertex_of_notMem (k : Fin D.vertexCount)
 theorem spherePiece_eq_of_ccV (b : Bool) (hk : D.ccV c X DQ i (D.sphereSide c b)) :
     X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b)) = i := by
   let z₀ : ClosureSphere.{u} :=
-    @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ closureSphere_connectedSpace)
+    @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u}))
   have hz := D.zeroSphere_subset_image c b ⟨z₀, rfl⟩
   rw [Vertex.image_eq_range_piece] at hz
   obtain ⟨q, hq⟩ := hz
@@ -641,7 +637,7 @@ theorem ccS_of_face {f : Fin D.faceCount} (hf : D.ccF c X DQ i f) {c' : Fin D.sp
     rintro rfl
     exact hf.1 b hk
   let z₀ : ClosureSphere.{u} :=
-    @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ closureSphere_connectedSpace)
+    @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u}))
   have hx : (D.sphereSeam c').collar (z₀, 0) ∈ D.face f := by rw [hface]; exact ⟨z₀, rfl⟩
   exact ccS_of_mem hc ((D.sphereSeam c').collar.map_source ((D.sphereSeam c').zero_mem_source z₀))
     (transport_face_subset hf ⟨_, hx, rfl⟩)

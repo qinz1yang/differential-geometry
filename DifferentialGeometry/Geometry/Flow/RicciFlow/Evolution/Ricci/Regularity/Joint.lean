@@ -335,7 +335,7 @@ theorem ricciSharp_family_contMDiffOn [I.Boundaryless]
     (ricciSharp (I := I) (S.family.metric q.1) q.2
       (trivFromE (I := I) α q.2 v)) = coord q
   rw [ricciSharp_chart (I := I) (S.family.metric q.1) α hbaseq]
-  simp only [coord, trivToE_trivFromE (I := I) α hbaseq]
+  simp only [coord, (trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hbaseq]
   simp_rw [chartInvGramOnE_def, hleft]
   simp_rw [SolutionOn.ricciAt_eq, SolutionFamily.ricciAt,
     metricRicciAt_apply_eq_ricciTensor]

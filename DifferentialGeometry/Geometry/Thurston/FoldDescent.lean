@@ -204,8 +204,8 @@ theorem metricFiberCompatible_of_foldPairs [IsManifold I ∞ M] [T2Space M]
     erw [mfderiv_opens_incl] at hright
     change mfderiv I I (F ∘ ι) u v = mfderiv I I F y v at hright
     exact hleft.symm.trans hright
-  let A := hF.mfderivToContinuousLinearEquiv infty_ne_zero y
-  let B := hF.mfderivToContinuousLinearEquiv infty_ne_zero y'
+  let A := hF.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) y
+  let B := hF.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) y'
   have hinv (v : E) : B.symm v = mfderiv I I γ (y : X) (A.symm v) := by
     apply B.injective
     erw [B.apply_symm_apply]
@@ -264,7 +264,7 @@ theorem foldMetric_complete_of_proper [SigmaCompactSpace M]
   apply RiemannianMetricComplete.of_isProperMap_of_mfderiv_bound _ hf hp hC
   intro x v
   obtain ⟨y, rfl⟩ := hsurj x
-  let D := hF.mfderivToContinuousLinearEquiv infty_ne_zero y
+  let D := hF.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) y
   have hD : mfderiv I I F y (D.symm v) = v := D.apply_symm_apply v
   have hder := mfderiv_comp_apply y (hf.mdifferentiableAt (by decide))
     (hF.contMDiff.mdifferentiableAt (by decide)) (D.symm v)

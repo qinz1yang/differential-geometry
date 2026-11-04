@@ -74,7 +74,7 @@ theorem surfaceFlow_tracelessHess_normSq_evolution [NeZero (Module.finrank ℝ E
     intro v
     have h := surfaceFlow_tracelessHess_tensor_evolution hdim S hS hscal f hf hfeq hft Mf hM t ht
       x v
-    rw [hMdot, Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
+    rw [hMdot, add_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
     exact h.hasDerivWithinAt
   have hflow : ∀ v w : TangentSpace I x, HasDerivWithinAt
       (fun r => (S.family.metric r).inner x v w) (-2 * ricciTensor g x v w) univ t := by

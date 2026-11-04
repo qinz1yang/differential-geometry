@@ -54,7 +54,7 @@ theorem isConnected_lowerHalfImage
     (Φ : SphereTwo × AxialInterval a → N) (hΦ : Continuous Φ)
     (c : AxialInterval a) :
     IsConnected (lowerHalfImage Φ c) :=
-  (isConnected_sphereTwo.prod (lowerAxis_connected c)).image Φ
+  (isConnected_univ.prod (lowerAxis_connected c)).image Φ
     hΦ.continuousOn
 
 theorem isConnected_upperHalfImage
@@ -62,7 +62,7 @@ theorem isConnected_upperHalfImage
     (Φ : SphereTwo × AxialInterval a → N) (hΦ : Continuous Φ)
     (c : AxialInterval a) :
     IsConnected (upperHalfImage Φ c) :=
-  (isConnected_sphereTwo.prod (upperAxis_connected c)).image Φ
+  (isConnected_univ.prod (upperAxis_connected c)).image Φ
     hΦ.continuousOn
 
 theorem bicollar_halves_opposite_at
@@ -109,7 +109,7 @@ theorem bicollar_halves_opposite_at
       (I := ((𝓘(ℝ, EuclideanSpace ℝ (Fin 2))).prod 𝓘(ℝ)))
       (J := 𝓘(ℝ, EuclideanThree)) hrank hΦ
   have hsliceNonempty : (sliceImage Φ c).Nonempty := by
-    obtain ⟨p, hp⟩ := isConnected_sphereTwo.nonempty
+    obtain ⟨p, hp⟩ := (isConnected_univ : IsConnected (Set.univ : Set SphereTwo)).nonempty
     exact ⟨Φ (p, c), ⟨(p, c), ⟨hp, rfl⟩, rfl⟩⟩
   have hsliceRange : sliceImage Φ c ⊆ Set.range Φ := by
     rintro y ⟨p, -, rfl⟩
@@ -196,10 +196,10 @@ private theorem positive_slice_oriented
     exact (d z).isOpen_compactSide.union
       (hΦopen.isOpenMap _ (isOpen_univ.prod isOpen_Iio))
   have hlowerConn : IsConnected (lowerHalfImage Φ c) :=
-    (isConnected_sphereTwo.prod (lowerAxis_connected c)).image Φ
+    (isConnected_univ.prod (lowerAxis_connected c)).image Φ
       hΦ.contMDiff.continuous.continuousOn
   have hinter : ((d z).compactSide ∩ lowerHalfImage Φ c).Nonempty := by
-    obtain ⟨p, hp⟩ := isConnected_sphereTwo.nonempty
+    obtain ⟨p, hp⟩ := (isConnected_univ : IsConnected (Set.univ : Set SphereTwo)).nonempty
     let r : AxialInterval a :=
       ⟨-a / 2, by linarith, by linarith⟩
     have hrz : r < z := by
@@ -306,10 +306,10 @@ private theorem negative_slice_oriented
     exact (d z).isOpen_endSide.union
       (hΦopen.isOpenMap _ (isOpen_univ.prod isOpen_Ioi))
   have hupperConn : IsConnected (upperHalfImage Φ c) :=
-    (isConnected_sphereTwo.prod (upperAxis_connected c)).image Φ
+    (isConnected_univ.prod (upperAxis_connected c)).image Φ
       hΦ.contMDiff.continuous.continuousOn
   have hinter : ((d z).endSide ∩ upperHalfImage Φ c).Nonempty := by
-    obtain ⟨p, hp⟩ := isConnected_sphereTwo.nonempty
+    obtain ⟨p, hp⟩ := (isConnected_univ : IsConnected (Set.univ : Set SphereTwo)).nonempty
     let r : AxialInterval a :=
       ⟨a / 2, by linarith, by linarith⟩
     have hzr : z < r := by

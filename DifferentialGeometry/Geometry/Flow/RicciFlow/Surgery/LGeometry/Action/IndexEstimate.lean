@@ -3659,8 +3659,8 @@ private theorem survivor_lift_weighted_action_on_shrunk_collar
     (intervalIntegrable_congr_ae hrightWeighted).mp hintRight, ?_⟩
   rw [← intervalIntegral.integral_add_adjacent_intervals hintLeft hintRight]
   exact congrArg₂ (fun x y : ℝ => x + y)
-    (DifferentialGeometry.Analysis.Integration.weightedIntegral_eq_of_ae_eq (w := weight) hleftWeighted)
-    (DifferentialGeometry.Analysis.Integration.weightedIntegral_eq_of_ae_eq (w := weight) hrightWeighted)
+    (intervalIntegral.integral_congr_ae_restrict hleftWeighted)
+    (intervalIntegral.integral_congr_ae_restrict hrightWeighted)
 
 private theorem exists_smooth_survivor_piece
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1))
@@ -4109,8 +4109,9 @@ private theorem weighted_integral_eq_stage_of_eqOn
     (heq : EqOn beta gamma (uIoo a b)) :
     (∫ r in a..b, w r * lRegularizedLagrangian S T beta r) =
       ∫ r in a..b, w r * H.stageRegularizedLagrangian j T gamma r := by
-  apply DifferentialGeometry.Analysis.Integration.weightedIntegral_eq_of_eqOn (w := w)
+  apply intervalIntegral.integral_congr_uIoo
   intro r hr
+  apply congrArg (fun z => w r * z)
   have hev : beta =ᶠ[𝓝 r] gamma := heq.eventuallyEq_of_mem (isOpen_Ioo.mem_nhds hr)
   have hvel : lVelocity (I := ThreeModel) beta r = lVelocity (I := ThreeModel) gamma r := by
     unfold lVelocity

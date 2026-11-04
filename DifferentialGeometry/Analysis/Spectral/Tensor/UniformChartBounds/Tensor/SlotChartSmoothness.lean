@@ -168,7 +168,7 @@ private lemma chartLeviCivitaParallelCLM_trivImage_eq_christoffelCorrectionCLM
     rfl
   rw [hLHS_unfold]
   rw [chartLeviCivitaParallelCLM_apply (I := I) g α b X (trivFromE (I := I) α b w)]
-  rw [trivToE_trivFromE (I := I) α hb_base]
+  rw [(trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb_base]
   have hY :
       trivToE (I := I) α b (X b) =
         chartESectionRepr (I := I) α X b := rfl
@@ -354,7 +354,7 @@ theorem chartLeviCivitaParallelCLM_chartBasisVec_trivImage_contMDiffOn_chartSour
   rw [hLHS_unfold']
   rw [chartLeviCivitaParallelCLM_apply (I := I) g α b
     (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j) (trivFromE (I := I) α b w)]
-  rw [trivToE_trivFromE (I := I) α hb_base]
+  rw [(trivializationAt E (TangentSpace (I)) (α)).continuousLinearMapAt_symmL (R := ℝ) hb_base]
   have hY :
       trivToE (I := I) α b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j b) =
         chartESectionRepr (I := I) α

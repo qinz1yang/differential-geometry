@@ -8,8 +8,6 @@ public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 namespace DifferentialGeometry.PartialDiffeomorph
@@ -18,8 +16,6 @@ open scoped Manifold ContDiff _root_.Topology ENNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
-
-local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]

@@ -174,7 +174,9 @@ theorem portSide_ne_seamSide_not (t : Bool) : σ.portSide' h t ≠ σ.seamSide j
   have h1 : σ.standardPort (σ.hostPiece j b) (σ.hostPiece_not_frozen h) h.2.2.1
       (sidePort (σ.hostSide h) t) =
       σ.standardPort (σ.hostPiece j b) (σ.hostPiece_not_frozen h) h.2.2.1 (σ.hostSide h) := by
-    rw [σ.standardPort_hostSide h]
+    rw [show σ.standardPort (σ.hostPiece j b) (σ.hostPiece_not_frozen h) h.2.2.1
+        (σ.hostSide h) = ⟨σ.seamSide j !b, σ.sidePiece_seamSide j !b⟩
+      from Equiv.apply_symm_apply _ _]
     exact Subtype.ext he
   exact sidePort_ne (σ.hostSide h) t
     ((σ.standardPort (σ.hostPiece j b) (σ.hostPiece_not_frozen h) h.2.2.1).injective h1)

@@ -94,7 +94,8 @@ theorem integralSimplexImageGen_squareSegment (f : C(Square, X)) (P Q : Square)
       (integralSingularSimplexEquiv 1 X σ) t) :
     singularSimplexImageGen 1 f (squareAffineSimplex 1 ![P, Q]) = σ := by
   apply (integralSingularSimplexEquiv 1 X).injective
-  rw [singularSimplexImageGen_apply_val, squareAffineSimplex_coe]
+  rw [singularSimplexImageGen_apply_val, squareAffineSimplex, integralSingularSimplexEquiv,
+    Equiv.apply_symm_apply]
   apply ContinuousMap.ext
   intro t
   rw [ContinuousMap.comp_apply]

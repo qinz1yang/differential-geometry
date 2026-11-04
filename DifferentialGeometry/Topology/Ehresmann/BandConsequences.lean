@@ -83,7 +83,8 @@ theorem exists_unitCylinderDiffeomorph_of_compact_regular_band
   rcases exists_regularBandDiffeomorph f a b hab hf hcompact hregular with ⟨d, hh, hl⟩
   refine ⟨unitCylinderDiffeomorphOfProduct a b sphereToFiber d, ?_, ?_⟩
   · intro p
-    rw [unitCylinderDiffeomorphOfProduct_apply, hh, affineIntervalDiffeomorph_apply]
+    rw [unitCylinderDiffeomorphOfProduct_apply, hh]
+    exact iccHomeoI_symm_apply_coe a b _ p.2
   · intro x
     rw [unitCylinderDiffeomorphOfProduct_lower]
     exact hl (sphereToFiber x)

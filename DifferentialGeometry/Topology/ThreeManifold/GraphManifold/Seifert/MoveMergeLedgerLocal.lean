@@ -82,12 +82,6 @@ def selectedElementary (j : Fin σ.toTorus.pairing.count) (hj : j ∉ σ.prot) :
 theorem selectedElementary_toTorus (j : Fin σ.toTorus.pairing.count) (hj : j ∉ σ.prot) :
     (σ.selectedElementary j hj).toTorus = σ.selectedTorus j := rfl
 
-theorem selectedElementary_pairing_count (j : Fin σ.toTorus.pairing.count)
-    (hj : j ∉ σ.prot) :
-    (σ.selectedElementary j hj).toTorus.pairing.count = 1 := by
-  change ({j} : Finset (Fin σ.toTorus.pairing.count)).card = 1
-  exact Finset.card_singleton j
-
 abbrev selectedIndex (j : Fin σ.toTorus.pairing.count) :
     Fin ({j} : Finset (Fin σ.toTorus.pairing.count)).card := ⟨0, by simp⟩
 

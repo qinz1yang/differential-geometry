@@ -85,12 +85,6 @@ lemma tensor0SCurry_zero_apply (x : M) (D : Tensor0SSpace 1 I x) (v₀ : E) :
   refine Fin.cases ?_ (fun j => j.elim0) k
   rfl
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma map_smul_unitTensor (x : M) (s : ℕ)
-    (A : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x) (c : ℝ) :
-    A (c • unitTensor (I := I) (M := M) x) =
-      c • A (unitTensor (I := I) (M := M) x) := A.map_smul c _
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 lemma slotExtendIter_rank_two_by_rank_three_apply (g₀ : SmoothRiemannianMetric I M)
     (K : SmoothCcTensor g₀ 0 3) (x : M) (D : Tensor0SSpace 2 I x) :
@@ -137,7 +131,7 @@ lemma slotExtendIter_rank_two_by_rank_three_apply (g₀ : SmoothRiemannianMetric
     rw [DifferentialGeometry.Integral.Connection.slotExtendFib_apply_eval (I := I) (M := M) 0 3 x _ D₁
       (m 1) (fun j : Fin 3 => m (Fin.natAdd 2 j))]
     rw [tensor0SCurry_zero_apply (I := I) (M := M) x D₁ (m 1)]
-    rw [map_smul_unitTensor (I := I) (M := M) x 3 _ _]
+    rw [ContinuousLinearMap.map_smul]
     rw [← hκ, Tensor0SSpace.toModel_smul,
       smul_apply, smul_eq_mul]
     have hD₁val : Tensor0SSpace.toModel D₁ (fun _ : Fin 1 => m 1) =

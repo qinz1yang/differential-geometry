@@ -44,13 +44,9 @@ local instance solidProdCharts11 :
       (UnitDisc.{u} × Circle) :=
   solidProdCharts
 
-local instance solidProdSmooth :
-    IsManifold ((𝓡∂ 2).prod (𝓡 1)) ∞ (UnitDisc.{u} × Circle) :=
-  IsManifold.prod UnitDisc Circle
-
 local instance solidProdSmooth11 :
     IsManifold ((𝓡∂ (1 + 1)).prod (𝓡 1)) ∞ (UnitDisc.{u} × Circle) :=
-  solidProdSmooth
+  IsManifold.prod (I := 𝓡∂ 2) (I' := 𝓡 1) UnitDisc Circle
 
 local instance solidHalfCharts : ChartedSpace (EuclideanHalfSpace 3) (UnitDisc.{u} × Circle) :=
   euclideanHalfSpaceProdLeftChartedSpace 1 1 (UnitDisc.{u} × Circle)

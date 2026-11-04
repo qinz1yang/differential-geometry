@@ -395,7 +395,7 @@ theorem projectedSliceCovariantDerivative_torsion
   change embeddedSliceTangentProjection g hS p
     (trivFromE (I := I) p.1 p.1 (trivToE (I := I) p.1 p.1
       (di (VectorField.mlieBracket 𝓘(ℝ, Fin d → ℝ) X Y p)))) = _
-  rw [trivFromE_trivToE (I := I) p.1
+  rw [(trivializationAt E (TangentSpace (I)) (p.1)).symmL_continuousLinearMapAt (R := ℝ)
     (mem_baseSet_trivializationAt E (TangentSpace I) p.1)]
   exact embeddedSliceTangentProjection_inclusion g hS p _
 

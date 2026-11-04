@@ -163,12 +163,6 @@ theorem s16d_shift_core {P P' : OrientedThreeStage.{u}} (hP : P' = P) {O : Opens
     change f + c ≤ τ + c ∧ τ + c < s + c
     exact ⟨by linarith [h.1], by linarith [h.2]⟩
 
-theorem s16d_rec_heq {P : OrientedThreeStage.{u}} {T T' : Opens P.Carrier} (h : T = T')
-    (m : SmoothRiemannianMetric ThreeModel T) :
-    HEq (h ▸ m : SmoothRiemannianMetric ThreeModel T') m := by
-  subst h
-  rfl
-
 theorem s16d_translated_terminal {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ) {E' : RetainedCoreEvent P' Q' a' s'}
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a + c) (hs : s' = s + c)
@@ -190,7 +184,8 @@ theorem s16d_translated_terminal {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s'
   · have h1 : ¬ τ + -c < s := fun h => hτ (by linarith)
     simp only [OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric, hτ, h1,
       ↓reduceIte]
-    exact s16d_rec_heq hT.symm E.terminal.metric
+    exact eqRec_heq (φ := fun O : Opens P'.Carrier => SmoothRiemannianMetric ThreeModel O)
+      hT.symm E.terminal.metric
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 

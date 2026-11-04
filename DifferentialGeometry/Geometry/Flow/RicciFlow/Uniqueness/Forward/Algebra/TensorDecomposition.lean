@@ -56,7 +56,7 @@ private theorem fieldAdd_eval
     (A + B) x v = A x v + B x v := by
   have h : (A + B) x = A x + B x := rfl
   rw [h]
-  exact Tensor0SSpace.add_apply (I := I) s x _ _ v
+  exact add_apply _ _ v
 
 omit [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
     [I.Boundaryless] [BoundarylessManifold I M] in

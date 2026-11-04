@@ -54,7 +54,7 @@ theorem riemannCurvatureAt_lcOfMetric_eq_leviCivita
   classical
   have hcov₁ := metricCov_smooth (I := I) g
   have hcov₂ := leviCivita_contMDiffCovariantDerivativeLocally (I := I) g
-  apply tensorRSSpace_ext (𝕜 := ℝ) 1 3 x
+  apply ContinuousLinearMap.ext
   intro α
   apply ContinuousMultilinearMap.ext
   intro v

@@ -473,8 +473,6 @@ theorem det_neg_symm_neg (L : E ≃ₗ[ℝ] E) (hL : (LinearEquiv.det L : ℝ) <
   rw [LinearEquiv.det_symm, map_inv, Units.val_inv_eq_inv_val]
   exact inv_lt_zero'.mpr hL
 
-theorem exists_det_neg : ∃ σ : ℝ, σ < 0 := ⟨-1, by norm_num⟩
-
 end OrientationSign
 
 end DifferentialGeometry.Topology

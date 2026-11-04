@@ -109,10 +109,6 @@ theorem theta0_cgSel (Ctime : ℝ≥0) :
 theorem q_le_cg_mul {Q R Cg : ℝ} (hQ : Q ≤ R) (hR : 0 ≤ R) (hCg : 1 ≤ Cg) : Q ≤ Cg * R := by
   nlinarith
 
-theorem strictMono_comp {φ ψ : ℕ → ℕ} (hφ : StrictMono φ) (hψ : StrictMono ψ) :
-    StrictMono (φ ∘ ψ) :=
-  hφ.comp hψ
-
 theorem exists_refine {Tno : ℕ → ℝ} (h : Tendsto Tno atTop atTop) {φ : ℕ → ℕ}
     (hφ : StrictMono φ) (Θ : ℕ → ℝ) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ n, Θ n ≤ Tno (φ (ψ n)) := by

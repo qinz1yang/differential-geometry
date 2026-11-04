@@ -63,8 +63,6 @@ theorem sdot_smul_right (c : ℝ) (x y : LorVec n) : sdot x (c • y) = c * sdot
 
 theorem tc_add (x y : LorVec n) : tc (x + y) = tc x + tc y := rfl
 
-theorem tc_smul (c : ℝ) (x : LorVec n) : tc (c • x) = c * tc x := rfl
-
 theorem tc_neg (x : LorVec n) : tc (-x) = -tc x := rfl
 
 theorem lorB_comm (x y : LorVec n) : lorB x y = lorB y x := by
@@ -74,7 +72,7 @@ theorem lorB_add_left (x y z : LorVec n) : lorB (x + y) z = lorB x z + lorB y z 
   simp [lorB, sdot_add_left, tc_add]; ring
 
 theorem lorB_smul_left (c : ℝ) (x y : LorVec n) : lorB (c • x) y = c * lorB x y := by
-  simp [lorB, sdot_smul_left, tc_smul]; ring
+  simp [lorB, sdot_smul_left, tc, Pi.smul_apply, smul_eq_mul]; ring
 
 theorem lorB_add_right (x y z : LorVec n) : lorB x (y + z) = lorB x y + lorB x z := by
   rw [lorB_comm, lorB_add_left, lorB_comm y x, lorB_comm z x]

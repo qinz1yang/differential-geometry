@@ -149,9 +149,6 @@ theorem CuspCores.mapCarrier_union (C : CuspCores W₀ E) :
   rw [image_iUnion]
   exact iUnion_congr fun b => (C.mapCarrier_range e b).1
 
-theorem carrier_bijective : Bijective (e : W₀.Carrier → W₁.Carrier) :=
-  e.toEquiv.bijective
-
 theorem carrier_injective : Injective (e : W₀.Carrier → W₁.Carrier) :=
   e.toEquiv.injective
 
@@ -159,7 +156,7 @@ theorem regionM1_mapCarrier74 (Z : ZeroDomains W₀) (C : CuspCores W₀ E) :
     zeroCuspComplement (Z.mapCarrier e) (C.mapCarrier e) = e '' zeroCuspComplement Z C := by
   unfold zeroCuspComplement
   rw [Z.mapCarrier_union e, C.mapCarrier_union e, ← image_union, ← image_interior e,
-    image_compl_eq (carrier_bijective e)]
+    image_compl_eq (EquivLike.bijective e)]
 
 theorem regionM2_mapCarrier74 (S : SlimPieces W₀ Z C) :
     slimExcisedRegion (S.mapCarrier e) = e '' slimExcisedRegion S := by

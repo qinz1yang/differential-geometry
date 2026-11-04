@@ -90,9 +90,6 @@ theorem eC_zpow (t : ℝ) (n : ℤ) : eC t ^ n = eC (n * t) := by
   congr 1
   ring
 
-theorem coe_eC (t : ℝ) : (eC t : ℂ) = exp (((2 * Real.pi * t : ℝ) : ℂ) * I) := by
-  rw [eC, Circle.coe_exp]
-
 theorem conjPair_conjPair (y : ℂ × Circle) : conjPair (conjPair y) = y := by
   simp [conjPair]
 
@@ -139,7 +136,7 @@ theorem seamBwd_conjPair (c : ℝ) (P : ℕ) (p q a b : ℤ) (y : ℂ × Circle)
 
 theorem coe_logPoint_flipMap (c : ℝ) (p : ModelCoordinates) :
     zOf (flipMap c p) = -conj (zOf p) := by
-  apply Complex.ext <;> simp [zOf, coe_logPoint, flipMap_zero, flipMap_one]
+  apply Complex.ext <;> simp [zOf, logPoint, UpperHalfPlane.coe_mk, flipMap_zero, flipMap_one]
 
 theorem isLocalDiffeomorphAt_of_plane {G : ModelCoordinates → ℂ × Circle}
     {U : Set ModelCoordinates} (hU : IsOpen U) {p : ModelCoordinates} (hp : p ∈ U)
@@ -204,12 +201,12 @@ theorem hasFDerivAt_eC_two (p : ModelCoordinates) :
     · ext v
       simp [ContinuousLinearMap.smulRight_apply]
       ring
-  refine ⟨_, h1.cexp.congr_of_eventuallyEq (Filter.Eventually.of_forall fun x => coe_eC _), ?_⟩
+  refine ⟨_, h1.cexp.congr_of_eventuallyEq (Filter.Eventually.of_forall fun x => Circle.coe_exp (2 * Real.pi * x 2)), ?_⟩
   intro v
   simp only [Fin.isValue, ofReal_mul, ofReal_ofNat, ContinuousLinearMap.comp_smulₛₗ,
     Real.ringHom_apply, smul_apply, ContinuousLinearMap.smulRight_apply,
     ContinuousLinearMap.comp_apply, PiLp.proj_apply, ofRealCLM_apply, real_smul, smul_eq_mul]
-  rw [coe_eC]
+  rw [eC, Circle.coe_exp]
   push_cast
   ring
 
@@ -226,12 +223,12 @@ theorem hasFDerivAt_eC_comp {g : ModelCoordinates → ℝ} {g' : ModelCoordinate
     · ext v
       simp [ContinuousLinearMap.smulRight_apply]
       ring
-  refine ⟨_, h1.cexp.congr_of_eventuallyEq (Filter.Eventually.of_forall fun x => coe_eC _), ?_⟩
+  refine ⟨_, h1.cexp.congr_of_eventuallyEq (Filter.Eventually.of_forall fun x => Circle.coe_exp (2 * Real.pi * g x)), ?_⟩
   intro v
   simp only [ofReal_mul, ofReal_ofNat, ContinuousLinearMap.comp_smulₛₗ, Real.ringHom_apply,
     smul_apply, ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.comp_apply,
     ofRealCLM_apply, real_smul, smul_eq_mul]
-  rw [coe_eC]
+  rw [eC, Circle.coe_exp]
   push_cast
   ring
 

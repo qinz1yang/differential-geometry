@@ -147,7 +147,7 @@ theorem at_zero (o : IsAxiallyOriented Φ d) (ha : 0 < a) :
 omit [TopologicalSpace N] in
 private theorem sliceImage_nonempty (c : AxialInterval a) :
     (sliceImage Φ c).Nonempty := by
-  obtain ⟨p, hp⟩ := isConnected_sphereTwo.nonempty
+  obtain ⟨p, hp⟩ := (isConnected_univ : IsConnected (Set.univ : Set SphereTwo)).nonempty
   exact ⟨Φ (p, c), ⟨(p, c), ⟨hp, rfl⟩, rfl⟩⟩
 
 omit [TopologicalSpace N] in
@@ -244,7 +244,7 @@ theorem compactClosure_ssubset_later_compact
   have hrt : r < t := by
     change ((s : ℝ) + (t : ℝ)) / 2 < (t : ℝ)
     linarith
-  obtain ⟨p, hp⟩ := isConnected_sphereTwo.nonempty
+  obtain ⟨p, hp⟩ := (isConnected_univ : IsConnected (Set.univ : Set SphereTwo)).nonempty
   let x := Φ (p, r)
   have hxBt : x ∈ (d t).compactSide :=
     o.lower_subset_compact t ⟨(p, r), ⟨hp, hrt⟩, rfl⟩

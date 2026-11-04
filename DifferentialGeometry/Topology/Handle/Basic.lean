@@ -114,16 +114,6 @@ theorem injective_beltSphereInclusionBeltRegion (k l : ℕ) :
   intro x y h
   simpa [beltSphereInclusionBeltRegion] using congrArg Prod.snd h
 
-theorem isClosedEmbedding_attachingInclusion (k l : ℕ) : Topology.IsClosedEmbedding (attachingInclusion k l) := by
-  exact Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap
-    (continuous_attachingInclusion k l) (injective_attachingInclusion k l)
-    ((continuous_attachingInclusion k l).isClosedMap)
-
-theorem isClosedEmbedding_beltInclusion (k l : ℕ) : Topology.IsClosedEmbedding (beltInclusion k l) := by
-  exact Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap
-    (continuous_beltInclusion k l) (injective_beltInclusion k l)
-    ((continuous_beltInclusion k l).isClosedMap)
-
 theorem isClosedEmbedding_cornerInclusion (k l : ℕ) : Topology.IsClosedEmbedding (cornerInclusion k l) := by
   exact Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap
     (continuous_cornerInclusion k l) (injective_cornerInclusion k l)
@@ -164,19 +154,18 @@ theorem isClosedEmbedding_beltSphereInclusion (k l : ℕ) :
     ((continuous_beltSphereInclusion k l).isClosedMap)
 
 theorem isEmbedding_attachingInclusion (k l : ℕ) : Topology.IsEmbedding (attachingInclusion k l) :=
-  (isClosedEmbedding_attachingInclusion k l).isEmbedding
+  (Isometry.isClosedEmbedding
+    (show Isometry (attachingInclusion k l) from fun _ _ => rfl)).isEmbedding
 
 theorem isEmbedding_beltInclusion (k l : ℕ) : Topology.IsEmbedding (beltInclusion k l) :=
-  (isClosedEmbedding_beltInclusion k l).isEmbedding
+  (Isometry.isClosedEmbedding
+    (show Isometry (beltInclusion k l) from fun _ _ => rfl)).isEmbedding
 
 theorem isEmbedding_cornerInclusion (k l : ℕ) : Topology.IsEmbedding (cornerInclusion k l) :=
   (isClosedEmbedding_cornerInclusion k l).isEmbedding
 
 theorem isEmbedding_attachingCornerInclusion (k l : ℕ) : Topology.IsEmbedding (attachingCornerInclusion k l) :=
   (isClosedEmbedding_attachingCornerInclusion k l).isEmbedding
-
-theorem isEmbedding_beltCornerInclusion (k l : ℕ) : Topology.IsEmbedding (beltCornerInclusion k l) :=
-  (isClosedEmbedding_beltCornerInclusion k l).isEmbedding
 
 theorem isEmbedding_coreDiskInclusion (k l : ℕ) : Topology.IsEmbedding (coreDiskInclusion k l) :=
   (isClosedEmbedding_coreDiskInclusion k l).isEmbedding

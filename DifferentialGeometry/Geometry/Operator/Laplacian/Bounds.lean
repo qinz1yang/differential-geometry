@@ -99,7 +99,7 @@ private theorem normSqAdd_le {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
   have hsplit : component0S (I := I) basis (A + B) φ =
       component0S (I := I) basis A φ + component0S (I := I) basis B φ := by
     rw [component0S_apply, component0S_apply, component0S_apply]
-    exact Tensor0SSpace.add_apply (I := I) k x A B _
+    exact add_apply A B _
   rw [hsplit]
   nlinarith [sq_nonneg (component0S (I := I) basis A φ - component0S (I := I) basis B φ)]
 

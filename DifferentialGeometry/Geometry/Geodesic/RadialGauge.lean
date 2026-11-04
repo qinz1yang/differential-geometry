@@ -1008,7 +1008,7 @@ private lemma chartE_covDerivAt (g : SmoothRiemannianMetric I M) (p : M)
   have hc := correction_eq_contr (I := I) g p y (chartESectionRepr (I := I) p σ y) v
   rw [h1, h2]
   rw [hc]
-  rw [trivToE_trivFromE (I := I) p (chartLeviCivitaGoodSet_mem_baseSet (I := I) hy)]
+  rw [(trivializationAt E (TangentSpace (I)) (p)).continuousLinearMapAt_symmL (R := ℝ) (chartLeviCivitaGoodSet_mem_baseSet (I := I) hy)]
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem covDeriv_center_eq_zero_of_chartODE
@@ -1106,7 +1106,7 @@ theorem covDeriv_center_eq_zero_of_chartODE
   have hzero : trivToE (I := I) p p ((LeviCivita (I := I) g).toFun σ p X) = 0 := by
     rw [hchart, trivToE_self_eq, heq]
     abel
-  rw [← trivFromE_trivToE (I := I) p hbase ((LeviCivita (I := I) g).toFun σ p X),
+  rw [← (trivializationAt E (TangentSpace (I)) (p)).symmL_continuousLinearMapAt (R := ℝ) hbase ((LeviCivita (I := I) g).toFun σ p X),
     hzero, map_zero]
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] in
@@ -1169,7 +1169,7 @@ theorem secondCovDeriv_center_eq_zero_of_chartODE
       (smul_eq_zero.mp hzero).resolve_left (ne_of_gt hd_pos)
     have hchart := chartE_covDerivAt (I := I) g p (σ := σ)
       (self_mem_chartLeviCivitaGoodSet (I := I) p) hσmd (trivFromE (I := I) p p v)
-    rw [hzero', map_zero, trivToE_trivFromE (I := I) p hbase v] at hchart
+    rw [hzero', map_zero, (trivializationAt E (TangentSpace (I)) (p)).continuousLinearMapAt_symmL (R := ℝ) hbase v] at hchart
     exact hchart.symm
   set W' : Π y : M, TangentSpace I y := fun y =>
     (LeviCivita (I := I) g).toFun σ y (coordExtensionTangent (I := I) p w y) with hW'

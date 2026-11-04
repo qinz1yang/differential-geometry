@@ -79,9 +79,6 @@ theorem SphereCutCapped.fold_eq_iff {W : CompactCarrier.{u}} {S : SphereSeam W} 
   · rw [h0, h1]
   · rw [h0, h1]
 
-theorem closureSphere_connectedSpace : ConnectedSpace ClosureSphere.{u} :=
-  Homeomorph.ulift.symm.surjective.connectedSpace Homeomorph.ulift.symm.continuous
-
 theorem closedCell_three_connectedSpace : ConnectedSpace (ClosedCell 3) := by
   have hset : {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ ≤ 1} = Metric.closedBall 0 1 := by
     ext x
@@ -106,14 +103,14 @@ variable {W : CompactCarrier.{u}} {S : SphereSeam W} {n : ℕ} {E : BoundaryTori
 
 def spherePiece (DQ : X.Q.Components) (j : Fin X.B.sphereCount) : Fin DQ.count :=
   (exists_mem_componentsPiece DQ (X.capping.core (X.B.sphereMap j
-    (@Nonempty.some _ (@ConnectedSpace.toNonempty _ _ closureSphere_connectedSpace))))).choose
+    (@Nonempty.some _ (@ConnectedSpace.toNonempty _ _ (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u})))))).choose
 
 theorem sphere_mem_spherePiece (DQ : X.Q.Components) (j : Fin X.B.sphereCount)
     (z : ClosureSphere.{u}) :
     X.capping.core (X.B.sphere j (z, halfZero)) ∈ DQ.piece (X.spherePiece DQ j) := by
-  have := closureSphere_connectedSpace.{u}
+  have := (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u})
   let z₀ : ClosureSphere.{u} :=
-    @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ closureSphere_connectedSpace)
+    @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u}))
   have h₀ : X.capping.core (X.B.sphereMap j z₀) ∈ DQ.piece (X.spherePiece DQ j) :=
     (exists_mem_componentsPiece DQ (X.capping.core (X.B.sphereMap j z₀))).choose_spec
   have hconn : IsConnected (range fun w => X.capping.core (X.B.sphereMap j w)) :=
@@ -124,7 +121,7 @@ theorem sphere_mem_spherePiece (DQ : X.Q.Components) (j : Fin X.B.sphereCount)
 
 theorem spherePiece_surjective [ConnectedSpace W.Carrier] (DQ : X.Q.Components) :
     Surjective (X.spherePiece DQ) := by
-  have := closureSphere_connectedSpace.{u}
+  have := (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u})
   have := closedCell_three_connectedSpace
   intro i
   by_contra hmiss'
@@ -159,7 +156,7 @@ theorem spherePiece_surjective [ConnectedSpace W.Carrier] (DQ : X.Q.Components) 
     rw [hAB]
     exact hBc.isOpen_compl
   let z₀ : ClosureSphere.{u} :=
-    @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ closureSphere_connectedSpace)
+    @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u}))
   let j₀ : Fin X.B.sphereCount := Fin.cast X.h2.symm 0
   rcases isClopen_iff.mp ⟨hAc, hAo⟩ with hA | hA
   · have hU : U = ∅ := image_eq_empty.mp hA

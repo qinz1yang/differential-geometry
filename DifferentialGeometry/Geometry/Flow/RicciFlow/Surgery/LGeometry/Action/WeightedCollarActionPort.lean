@@ -133,8 +133,9 @@ private theorem weighted_integral_eq_stage_of_eqOn
     (heq : EqOn beta gamma (uIoo a b)) :
     (∫ r in a..b, w r * lRegularizedLagrangian S T beta r) =
       ∫ r in a..b, w r * H.stageRegularizedLagrangian j T gamma r := by
-  apply DifferentialGeometry.Analysis.Integration.weightedIntegral_eq_of_eqOn (w := w)
+  apply intervalIntegral.integral_congr_uIoo
   intro r hr
+  apply congrArg (fun z => w r * z)
   have hev : beta =ᶠ[𝓝 r] gamma := heq.eventuallyEq_of_mem (isOpen_Ioo.mem_nhds hr)
   have hvel : lVelocity (I := ThreeModel) beta r = lVelocity (I := ThreeModel) gamma r := by
     unfold lVelocity

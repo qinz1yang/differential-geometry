@@ -41,10 +41,6 @@ def sphereExitsData : StageIdentData zeroW.Carrier PUnit.{1} where
   eO := ∅
   cO := ∅
 
-local instance isEmpty_slimEmptyBase :
-    IsEmpty (SlimSubmersion.empty zeroW).toSmoothSubmersion.Base :=
-  inferInstanceAs (IsEmpty PEmpty.{1})
-
 local instance isEmpty_edgeEmptyBase :
     IsEmpty (EdgeHeightSubmersion.empty zeroW).toSmoothSubmersion.Base :=
   inferInstanceAs (IsEmpty PEmpty.{1})
@@ -60,7 +56,10 @@ def sphereStageKernel : StageGeometryKernelU (Equiv.refl zeroW.Carrier) zeroDoma
   ιslim := fun b => PEmpty.elim b
   ιedge := fun b => PEmpty.elim b
   ιcircle := fun b => PEmpty.elim b
-  slim_ident := stageIdent_of_isEmpty _ _ _ _
+  slim_ident :=
+    letI : IsEmpty (SlimSubmersion.empty zeroW).toSmoothSubmersion.Base :=
+      PEmpty.instIsEmpty
+    stageIdent_of_isEmpty _ _ _ _
   edge_ident := ⟨Topology.IsEmbedding.of_subsingleton _,
     fun x => (CircleRegion.false_of_bot zeroW x).elim, by
       change ((⊥ : TopologicalSpace.Opens zeroW.Carrier) : Set zeroW.Carrier) = _

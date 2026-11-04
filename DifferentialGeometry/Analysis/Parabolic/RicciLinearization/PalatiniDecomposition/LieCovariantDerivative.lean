@@ -220,7 +220,7 @@ theorem curvatureDecompositionMonomialCoeffField_unitValue_add
   rw [SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply,
     curvatureDecompositionMonomialCoeffField_toSection, curvatureDecompositionMonomialCoeffField_toSection,
     curvatureDecompositionMonomialCoeffField_toSection]
-  refine tensorRSSpace_ext 4 2 x (fun G => ?_)
+  refine ContinuousLinearMap.ext (fun G => ?_)
   refine Tensor0SSpace.toModel_injective ?_
   refine ContinuousMultilinearMap.ext (fun v => ?_)
   have hadd : (show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
@@ -261,7 +261,7 @@ theorem curvatureDecompositionMonomialCoeffField_unitValue_smul
   refine ContMDiffSection.ext (fun x => ?_)
   rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply,
     curvatureDecompositionMonomialCoeffField_toSection, curvatureDecompositionMonomialCoeffField_toSection]
-  refine tensorRSSpace_ext 4 2 x (fun G => ?_)
+  refine ContinuousLinearMap.ext (fun G => ?_)
   refine Tensor0SSpace.toModel_injective ?_
   refine ContinuousMultilinearMap.ext (fun v => ?_)
   have hsmul : (show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from

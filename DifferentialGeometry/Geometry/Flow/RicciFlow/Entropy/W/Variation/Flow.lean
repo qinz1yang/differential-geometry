@@ -322,7 +322,7 @@ theorem revGradSq_time
           (-2 : Real) * Q (fun a : Fin 2 => if a = 0 then X else Y) := by
       dsimp only [Q]
       rw [show (fun a : Fin 2 => if a = 0 then X else Y) = vec2 X Y by rfl]
-      rw [Tensor0SSpace.neg_apply]
+      rw [neg_apply]
       ring
     have h := hcomp.congr_deriv hderiv
     have hfun : ((fun r : Real => (S.family.metric r).inner x X Y) ∘
@@ -360,7 +360,7 @@ theorem revGradSq_time
       vec2
         (gradientFun (I := I) (G.metric s) (f s) x)
         (gradientFun (I := I) (G.metric s) (f s) x) by rfl]
-    rw [Tensor0SSpace.neg_apply]
+    rw [neg_apply]
     ring
   simpa only [G, f, ft] using hmain.congr_deriv hderiv
 

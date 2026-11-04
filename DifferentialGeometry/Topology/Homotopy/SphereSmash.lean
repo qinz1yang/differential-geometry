@@ -406,26 +406,17 @@ noncomputable def sphereOnePointHomeomorph (m : ℕ) :
   (onePointEquivSphereOfFinrankEq (V := EuclideanSpace ℝ (Fin m)) (ι := Fin (m + 1))
     (by simp)).symm
 
-theorem sphereOnePointHomeomorph_point (m : ℕ) :
-    sphereOnePointHomeomorph m (PointedSpace.point : Sphere m) = OnePoint.infty := by
-  change (onePointEquivSphereOfFinrankEq (V := EuclideanSpace ℝ (Fin m)) (ι := Fin (m + 1))
-    (by simp)).symm
-      ((onePointEquivSphereOfFinrankEq (V := EuclideanSpace ℝ (Fin m)) (ι := Fin (m + 1))
-        (by simp)) OnePoint.infty) = OnePoint.infty
-  exact Homeomorph.symm_apply_apply _ _
-
 theorem sphere_smash_sphere_homeomorph (m n : ℕ) :
     Nonempty (SmashProduct (Sphere m) (Sphere n) ≃ₜ Sphere (m + n)) := by
   refine ⟨?_⟩
   exact (smashCongr (sphereOnePointHomeomorph m) (sphereOnePointHomeomorph n)
-      (sphereOnePointHomeomorph_point m) (sphereOnePointHomeomorph_point n)).trans
+      (Homeomorph.symm_apply_apply _ _) (Homeomorph.symm_apply_apply _ _)).trans
     ((onePointSmashProdHomeomorph (A := EuclideanSpace ℝ (Fin m))
         (B := EuclideanSpace ℝ (Fin n))).trans
       ((Homeomorph.onePointCongr
           (EuclideanSpace.finAddEquivProd (𝕜 := ℝ) (n := m) (m := n)).toHomeomorph.symm).trans
         (onePointEquivSphereOfFinrankEq (V := EuclideanSpace ℝ (Fin (m + n)))
           (ι := Fin (m + n + 1)) (by simp))))
-
 
 end DifferentialGeometry.Topology
 
@@ -866,8 +857,8 @@ private lemma sp_two_norm_sq_sub (p : ℝ × ℝ) :
       4 / (p.1 ^ 2 + p.2 ^ 2 + 1) := by
   have hd := sq_add_sq_add_one_ne_zero p
   rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_three]
-  simp only [PiLp.sub_apply, euclideanSpace_single_two_one_apply_zero, euclideanSpace_single_two_one_apply_one, euclideanSpace_single_two_one_apply_two, sub_zero,
-    sphereTwoInteriorParam, Matrix.cons_val_zero, Matrix.cons_val_one, matrix_cons_apply_two]
+  simp [PiLp.sub_apply, PiLp.single_eq_same, sub_zero,
+    sphereTwoInteriorParam, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two]
   field_simp
   ring
 
@@ -988,7 +979,7 @@ private lemma sp_two_recover (v : ThreeSpace) (hv : ‖v‖ = 1)
     ne_of_gt (pow_pos (norm_pos_iff.mpr (sub_ne_zero.mpr hne)) 2)
   have hT : ‖v - EuclideanSpace.single 2 1‖ ^ 2 = 2 - 2 * (v 2) := by
     rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_three]
-    simp only [PiLp.sub_apply, euclideanSpace_single_two_one_apply_zero, euclideanSpace_single_two_one_apply_one, euclideanSpace_single_two_one_apply_two, sub_zero]
+    simp only [PiLp.sub_apply, euclideanSpace_single_two_one_apply_zero, euclideanSpace_single_two_one_apply_one, PiLp.single_eq_same, sub_zero]
     nlinarith only [hv2]
   rw [sp_two_recover_aux (v 0) (v 1) (v 2) _ hTne hv2 hT]
   apply PiLp.ext

@@ -35,7 +35,7 @@ theorem exists_orthogonal
       ∀ x v, v ∈ T.fiber x ↔ ∀ w ∈ S.fiber x, g.inner x w v = 0 := by
   let _ := S.totalSpaceTopology
   let _ := S.fiberBundle
-  let _ := S.vector_bundle
+  let _ := S.vectorPrebundle.toVectorBundle
   let _ := S.contMDiffVectorBundle
   let _ : RiemannianBundle V := ⟨g.toRiemannianMetric⟩
   let A := fun x => ((g.inner x).comp (S.fiber x).subtypeL).flip

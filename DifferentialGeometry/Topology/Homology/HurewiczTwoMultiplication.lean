@@ -509,10 +509,6 @@ theorem genLoop_boundary_property {N : Type*} {X : Type u} [TopologicalSpace X] 
     (Γ : GenLoop N X x) : ∀ t ∈ Cube.boundary N, Γ.val t = x :=
   Γ.property
 
-theorem squareAffineSimplex_coe (n : ℕ) (v : Fin (n + 1) → Square) :
-    integralSingularSimplexEquiv n Square (squareAffineSimplex n v) = squareAffineMap n v :=
-  squareAffineSimplex_val n v
-
 theorem squareAffineMap_mem_boundary_of_coord (n : ℕ) {v : Fin (n + 1) → Square} {i : Fin 2}
     {c : unitInterval} (hc : c = 0 ∨ c = 1) (hv : ∀ j, v j i = c)
     (t : Convexity.StdSimplex ℝ (Fin (n + 1))) :
@@ -542,8 +538,8 @@ theorem singularChainImageGen_squareTriangleChain_eq_const (f : C(Square, Y)) (y
   rw [squareTriangleChain, singularChainImageGen_simplex]
   congr 1
   apply (integralSingularSimplexEquiv 2 Y).injective
-  rw [singularSimplexImageGen_apply_val, squareAffineSimplex_coe, integralConstSimplex,
-    Equiv.apply_symm_apply]
+  rw [singularSimplexImageGen_apply_val, squareAffineSimplex, integralSingularSimplexEquiv,
+    Equiv.apply_symm_apply, integralConstSimplex, Equiv.apply_symm_apply]
   exact ContinuousMap.ext (fun t => hf _ (hv t))
 
 theorem singularChainImageGen_squareSegmentChain_eq_const (f : C(Square, Y)) (y : Y)
@@ -554,8 +550,8 @@ theorem singularChainImageGen_squareSegmentChain_eq_const (f : C(Square, Y)) (y 
   rw [squareSegmentChain, singularChainImageGen_simplex]
   congr 1
   apply (integralSingularSimplexEquiv 1 Y).injective
-  rw [singularSimplexImageGen_apply_val, squareAffineSimplex_coe, integralConstSimplex,
-    Equiv.apply_symm_apply]
+  rw [singularSimplexImageGen_apply_val, squareAffineSimplex, integralSingularSimplexEquiv,
+    Equiv.apply_symm_apply, integralConstSimplex, Equiv.apply_symm_apply]
   exact ContinuousMap.ext (fun t => hf _ (hv t))
 
 theorem squareAffineMap_boundary_east_northEast (t : Convexity.StdSimplex ℝ (Fin 2)) :

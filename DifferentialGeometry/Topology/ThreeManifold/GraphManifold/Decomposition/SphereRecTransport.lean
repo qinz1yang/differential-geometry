@@ -197,7 +197,7 @@ theorem contMDiffOn_cutInverse :
     (fun x _ => X.mfderiv_fold_bijective x)
 
 theorem nonempty_C : Nonempty X.C.Carrier :=
-  ⟨X.cutSphere 0 (@Nonempty.some _ (@ConnectedSpace.toNonempty _ _ closureSphere_connectedSpace))⟩
+  ⟨X.cutSphere 0 (@Nonempty.some _ (@ConnectedSpace.toNonempty _ _ (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u})))⟩
 
 def capSet : Set X.Q.Carrier :=
   ⋃ j, range (X.capping.cap j)

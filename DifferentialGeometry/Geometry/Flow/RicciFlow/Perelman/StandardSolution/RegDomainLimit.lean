@@ -192,7 +192,7 @@ private theorem original_domain_of_compact_range_speed
         change trivFromE (I := I) p (gamma (tn n))
           (trivToE (I := I) p (gamma (tn n))
             (lVelocity (I := I) gamma (tn n))) = _
-        exact trivFromE_trivToE (I := I) p hbase _
+        exact (trivializationAt E (TangentSpace (I)) (p)).symmL_continuousLinearMapAt (R := ℝ) hbase _
       rw [chartGramOp_inner, (extChartAt I p).left_inv hsrc', htriv] at hlow
       have hlow' : c * ‖vel n‖ ^ 2 ≤ lRegularizedSpeedSq S T gamma (tn n) := by
         simpa only [lRegularizedSpeedSq, SolutionOn.family_metric] using hlow

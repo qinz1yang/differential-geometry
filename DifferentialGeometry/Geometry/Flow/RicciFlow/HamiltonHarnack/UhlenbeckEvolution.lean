@@ -165,8 +165,8 @@ private theorem hamiltonMOrigin_time_differentiableAt
     funext s
     change hamiltonMOriginField clock.origin s (S.base.metric s) x
       (fun q => A s (basis (m q))) = _
-    rw [hamiltonMOriginField_apply, Tensor0SSpace.add_apply,
-      Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
+    rw [hamiltonMOriginField_apply, add_apply,
+      add_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
     have hslots : (fun q => A s (basis (m q))) =
         vec2 (oneTimeUhlenbeckVector (S.base.metric clock.time) clock.time s (basis (m 0)))
           (oneTimeUhlenbeckVector (S.base.metric clock.time) clock.time s (basis (m 1))) := by
@@ -263,7 +263,7 @@ theorem hamiltonMOrigin_pullback_components_hasDerivWithinAt_of_ricci_ode
             (oneTimeUhlenbeckVector (S.base.metric clock.time) clock.time s (B b))) := by
     funext s
     change hamiltonMOriginField clock.origin s (S.base.metric s) x _ = _
-    rw [hamiltonMOriginField_apply, Tensor0SSpace.add_apply, Tensor0SSpace.add_apply,
+    rw [hamiltonMOriginField_apply, add_apply, add_apply,
       Tensor0SSpace.smul_apply, smul_eq_mul]
     have hv : (fun q : Fin 2 => oneTimeUhlenbeckVector (S.base.metric clock.time)
         clock.time s (B (![a, b] q))) =

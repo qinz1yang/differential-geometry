@@ -108,7 +108,8 @@ private theorem squareTriangleCoordinate_lower_chain :
   change integralSimplexChain 2 _ = integralSimplexChain 2 _
   congr 1
   apply (integralSingularSimplexEquiv 2 _).injective
-  rw [singularSimplexImageGen_apply_val, squareAffineSimplex_coe]
+  rw [singularSimplexImageGen_apply_val, squareAffineSimplex, integralSingularSimplexEquiv,
+    Equiv.apply_symm_apply]
   exact squareTriangleCoordinate_lower
 
 private theorem squareTriangleCoordinate_upper_mem :
@@ -119,7 +120,8 @@ private theorem squareTriangleCoordinate_upper_mem :
   apply Submodule.subset_span
   refine ⟨_, ?_, rfl⟩
   rintro _ ⟨t, rfl⟩
-  rw [singularSimplexImageGen_apply_val, squareAffineSimplex_coe]
+  rw [singularSimplexImageGen_apply_val, squareAffineSimplex, integralSingularSimplexEquiv,
+    Equiv.apply_symm_apply]
   exact squareTriangleCoordinate_upper_ne_zero t
 
 private theorem integralRelativeProjection_eq_zero_of_mem {X : Type u} [TopologicalSpace X]

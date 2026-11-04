@@ -63,8 +63,9 @@ theorem boundedPlugSideSolidMap_host_boundary (τ : Torus) :
     E.toTorus.cutMap (E.boundedPlugSideHostPoint h
       (planarCollarFormula 3 (E.boundedPlugSideHost h) (((E.crossMap j b τ).1 : ℂ), 0))
       (E.crossMap j b τ).2)
-  rw [E.boundedPlugSideSolidPoint_boundary h, E.boundedPlugSideHostPoint_collar h,
-    E.boundedPlugSidePortHost h]
+  rw [E.boundedPlugSideSolidPoint_boundary h, E.boundedPlugSideHostPoint_collar h]
+  unfold boundedPlugSideHost
+  rw [Equiv.apply_symm_apply]
   have e0 := E.cutMap_sideCollar_eq_seam j b τ 0 le_rfl zero_lt_one
   have e1 := E.cutMap_sideCollar_eq_seam j (!b) (E.crossMap j b τ) 0 le_rfl zero_lt_one
   rw [E.leftOfSide_not_crossMap, sideHeight_not] at e1
@@ -221,7 +222,7 @@ theorem boundedPlugSideBallMap_cover_tube (t : Bool) (z : SphereTwo) {s : ℝ}
       boundedPlugSideBallMap d hs hI A hA hav E h hlin (boundedPlugSideSolidIndex t) x =
         (boundedPlugCutBoundary d hs hI A hA hav).sphereCapCore
           (sphereCutAmbientPartialDiffeomorph (boundedPlugCutCollars d)
-            (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)
+            (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise)
             (E.boundedSplitTubeMap h hlin (z, sgnR t * s))) := by
   let r := boundedPlugCapProfileDiffeomorph.symm s
   have hr : boundedPlugCapProfile r = s := by
@@ -253,7 +254,7 @@ theorem boundedPlugSideBallMap_cover_tube (t : Bool) (z : SphereTwo) {s : ℝ}
     (boundedPlugSideSolidIndex t)) hp).trans
       (congrArg (fun q : SphereTwo × ℝ => (boundedPlugCutBoundary d hs hI A hA hav).sphereCapCore
         (sphereCutAmbientPartialDiffeomorph (boundedPlugCutCollars d)
-          (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d)
+          (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise)
           (E.boundedSplitTubeMap h hlin q))) hraw))
 
 theorem boundedPlugSideCappedMap_cover_real {t : Bool} {q : ℂ × Circle}
@@ -287,7 +288,7 @@ theorem boundedPlugSideCappedMap_cover_real {t : Bool} {q : ℂ × Circle}
     refine ⟨q', hq', he.trans (hm.trans ?_)⟩
     exact congrArg (fun y : W.Carrier => (boundedPlugCutBoundary d hs hI A hA hav).sphereCapCore
       (sphereCutAmbientPartialDiffeomorph (boundedPlugCutCollars d)
-        (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d) y)) htube
+        (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise) y)) htube
 variable (hc : E.toTorus.components.count = 2) (hn : E.toTorus.pairing.count = 1)
   {ρ : ℝ} (hρ : 0 < ρ) (hρ1 : ρ ≤ 1)
   (havρ : ∀ r, Disjoint ((E.toTorus.external.shrink hρ hρ1).collar r).target d.target)
@@ -417,7 +418,7 @@ theorem boundedPlugSideCore_cover_component (t : Bool)
       exact hnot ⟨z.down, hz⟩
     have hreal : E.boundedPlugSideRealLift h hlin d hs t q = x := by
       refine sphereCutFold_injOn_offZero (boundedPlugCutCollars d)
-        (boundedPlugCutCollars_source d hs) (boundedPlugCutCollars_disjoint d) ?_ ho ?_
+        (boundedPlugCutCollars_source d hs) (Subsingleton.pairwise) ?_ ho ?_
       · change sphereCutFold (boundedPlugCutCollars d)
           (E.boundedPlugSideRealLift h hlin d hs t q) ∉
             sphereCutAmbientZero (boundedPlugCutCollars d)

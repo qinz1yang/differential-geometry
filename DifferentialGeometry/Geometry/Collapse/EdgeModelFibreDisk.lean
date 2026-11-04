@@ -258,16 +258,6 @@ theorem closedCell_two_connectedSpace : ConnectedSpace (ClosedCell 2) := by
     exact (convex_closedBall 0 1).isConnected (nonempty_closedBall.mpr zero_le_one)
   exact isConnected_iff_connectedSpace.mp hc
 
-omit [ChartedSpace H' Z] in
-theorem closedCell_two_compactSpace : CompactSpace (ClosedCell 2) := by
-  have hset : {x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} = closedBall 0 1 := by
-    ext x
-    simp
-  have hc : IsCompact {x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} := by
-    rw [hset]
-    exact isCompact_closedBall 0 1
-  exact isCompact_iff_compactSpace.mp hc
-
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
 theorem edgeModelCylinder_fibre_closedCell [J.Boundaryless] [IsManifold J ∞ Z]
@@ -310,7 +300,13 @@ theorem edgeModelCylinder_fibre_closedCell [J.Boundaryless] [IsManifold J ∞ Z]
     (edgeModelCylinder_contMDiff_height hW hW9 hh Δ (4 * Δ))
     (edgeModelCylinder_regular J z₀ Δ (4 * Δ) h)
     (edgeModelCylinder_regular_boundary hW hW9 hh h4 hΔ) hb hrange'
-  have _ := closedCell_two_compactSpace
+  have hcell : IsCompact ({x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} : Set (EuclideanSpace ℝ (Fin 2))) := by
+    rw [show ({x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} : Set (EuclideanSpace ℝ (Fin 2))) =
+      closedBall 0 1 by
+      ext x
+      simp]
+    exact isCompact_closedBall 0 1
+  have _ : CompactSpace (ClosedCell 2) := isCompact_iff_compactSpace.mp hcell
   have _ := closedCell_two_connectedSpace
   refine ⟨⟨φ⟩, φ.toHomeomorph.compactSpace,
     φ.toHomeomorph.surjective.connectedSpace φ.toHomeomorph.continuous, fun y => ?_⟩
@@ -437,7 +433,13 @@ theorem edgeModelCylinder_disk_bundle
     (edgeModelCylinder_contMDiff_map hW hW9 hh Δ) hu hval hrow hpair hQ hQw henc hprop ha₀ h0 hb₀
   obtain ⟨⟨e₁⟩, -, -, -⟩ := edgeModelCylinder_fibre_closedCell hF hW hW9 hh h4 hb hrange hΔ
   let φ := e₁.trans e₀
-  have _ := closedCell_two_compactSpace
+  have hcell : IsCompact ({x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} : Set (EuclideanSpace ℝ (Fin 2))) := by
+    rw [show ({x : EuclideanSpace ℝ (Fin 2) | ‖x‖ ≤ 1} : Set (EuclideanSpace ℝ (Fin 2))) =
+      closedBall 0 1 by
+      ext x
+      simp]
+    exact isCompact_closedBall 0 1
+  have _ : CompactSpace (ClosedCell 2) := isCompact_iff_compactSpace.mp hcell
   have _ := closedCell_two_connectedSpace
   exact ⟨⟨φ⟩, φ.toHomeomorph.compactSpace,
     φ.toHomeomorph.surjective.connectedSpace φ.toHomeomorph.continuous, hΘ, hbd⟩

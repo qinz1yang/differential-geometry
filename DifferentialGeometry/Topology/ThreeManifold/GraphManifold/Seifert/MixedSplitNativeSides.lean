@@ -99,7 +99,9 @@ theorem standardPort_port_ne_seamSide (t β : Bool) :
     exact σ.seamPiece_ne_hostPiece h hH
   rw [hβ] at hcβ
   have := (σ.standardPort (σ.hostPiece j b) (σ.hostPiece_not_frozen h) h.2.2.1).injective
-    (Subtype.ext (hcβ.trans (congrArg Subtype.val (σ.standardPort_hostSide h)).symm))
+    (Subtype.ext (hcβ.trans (congrArg Subtype.val (Equiv.apply_symm_apply
+      (σ.standardPort (σ.hostPiece j b) (σ.hostPiece_not_frozen h) h.2.2.1)
+      ⟨σ.seamSide j !b, σ.sidePiece_seamSide j !b⟩)).symm))
   exact D.port_ne t this
 
 theorem recover_injective : Injective (recover D hC) := by

@@ -45,8 +45,6 @@ import all Mathlib.Topology.Metrizable.Basic
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -361,18 +359,6 @@ theorem terminalCurvatureDichotomy_of_terminalSurfaceProduct
     (hprod : Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0))) :
     TerminalCurvatureDichotomy (I := I) F :=
   fun _ => Or.inr hprod
-
-theorem terminal_curvature_trichotomy_of_terminalCurvatureDichotomy
-    (hdichotomy : TerminalCurvatureDichotomy (I := I) F) :
-    DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I) (F.S.base.metric 0) ∨
-      (∀ x : F.M, F.rmNormSq (I := I) 0 x = 0) ∨
-      Nonempty (TerminalSurfaceProduct (I := I) (F.S.base.metric 0)) := by
-  by_cases hpos : DifferentialGeometry.Geometry.HasPositiveSectionalCurvature (I := I)
-    (F.S.base.metric 0)
-  · exact Or.inl hpos
-  · rcases hdichotomy hpos with hflat | hprod
-    · exact Or.inr (Or.inl hflat)
-    · exact Or.inr (Or.inr hprod)
 
 theorem terminalCurvatureDichotomy_of_terminalNullPlaneSplitting {kappa : ℝ}
     (hK : KLim (I := I) kappa F) (hdim : Module.finrank ℝ E = 3)

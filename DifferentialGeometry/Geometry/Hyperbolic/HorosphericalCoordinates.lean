@@ -74,9 +74,17 @@ private theorem horosphericalLogDiffeomorph_symm_time (m : ℕ) (p : Horizontal 
     (ofCoords p.1 (Real.exp p.2) (Real.exp_pos p.2))).time = _
   rw [hUpperIsometryEquiv_time]
   change Hyperbolic.tc (ofCoordsVec p.1 (Real.exp p.2)) = _
-  simp only [ofCoordsVec, Hyperbolic.tc_add, Hyperbolic.tc_smul,
-    MobiusBoundary.tc_horoVec, MobiusBoundary.ptInfty.tc_eq, mul_one,
-    normSq_horizontal, Real.exp_neg]
+  have hleft : Hyperbolic.tc ((Real.exp p.2)⁻¹ • MobiusBoundary.horoVec (fun i => p.1 i)) =
+      (Real.exp p.2)⁻¹ * Hyperbolic.tc (MobiusBoundary.horoVec (fun i => p.1 i)) := by
+    simpa only [Hyperbolic.tc, smul_eq_mul] using
+      Pi.smul_apply (Real.exp p.2)⁻¹ (MobiusBoundary.horoVec (fun i => p.1 i)) (Sum.inr 0)
+  have hright : Hyperbolic.tc ((Real.exp p.2 / 2) • (MobiusBoundary.ptInfty : HyperbolicBoundary.BoundaryH (m + 1)).val) =
+      (Real.exp p.2 / 2) * Hyperbolic.tc (MobiusBoundary.ptInfty : HyperbolicBoundary.BoundaryH (m + 1)).val := by
+    simpa only [Hyperbolic.tc, smul_eq_mul] using
+      Pi.smul_apply (Real.exp p.2 / 2) (MobiusBoundary.ptInfty : HyperbolicBoundary.BoundaryH (m + 1)).val (Sum.inr 0)
+  rw [ofCoordsVec, Hyperbolic.tc_add, hleft, hright,
+    MobiusBoundary.tc_horoVec, MobiusBoundary.ptInfty.tc_eq, mul_one]
+  simp only [normSq_horizontal, Real.exp_neg]
 
 private theorem horosphericalLogDiffeomorph_symm_space_castSucc (m : ℕ)
     (p : Horizontal m × ℝ) (i : Fin m) :

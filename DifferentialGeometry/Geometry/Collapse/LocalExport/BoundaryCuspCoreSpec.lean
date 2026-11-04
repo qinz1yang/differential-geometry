@@ -105,7 +105,10 @@ theorem cuspCore_labelled_product (hε : ε ≤ 1 / 1000)
     DifferentialGeometry.Topology.Ehresmann.unitCylinderDiffeomorphOfProduct (P.levelBase b) 40
       (Diffeomorph.refl torusModel Topology.Torus _) D, fun p => ?_, fun p => ?_⟩
   · rw [DifferentialGeometry.Topology.Ehresmann.unitCylinderDiffeomorphOfProduct_apply, hDX,
-      DifferentialGeometry.Topology.Ehresmann.affineIntervalDiffeomorph_apply]
+      show ((DifferentialGeometry.Topology.Ehresmann.affineIntervalDiffeomorph
+          (P.levelBase b) 40 p.2 : Set.Icc (P.levelBase b) 40) : ℝ) =
+        (40 - P.levelBase b) * p.2.1 + P.levelBase b from
+      iccHomeoI_symm_apply_coe (P.levelBase b) 40 _ p.2]
     constructor
     · intro h
       have h1 : (40 - P.levelBase b) * (p.2 : ℝ) = 0 := by linarith
@@ -116,7 +119,11 @@ theorem cuspCore_labelled_product (hε : ε ≤ 1 / 1000)
       rw [h]
       ring
   · rw [DifferentialGeometry.Topology.Ehresmann.unitCylinderDiffeomorphOfProduct_apply,
-      Set.mem_ofPred_eq, hDF, DifferentialGeometry.Topology.Ehresmann.affineIntervalDiffeomorph_apply]
+      Set.mem_ofPred_eq, hDF,
+      show ((DifferentialGeometry.Topology.Ehresmann.affineIntervalDiffeomorph
+          (P.levelBase b) 40 p.2 : Set.Icc (P.levelBase b) 40) : ℝ) =
+        (40 - P.levelBase b) * p.2.1 + P.levelBase b from
+      iccHomeoI_symm_apply_coe (P.levelBase b) 40 _ p.2]
     constructor
     · intro h
       have h1 : (40 - P.levelBase b) * ((p.2 : ℝ) - 1) = 0 := by linarith

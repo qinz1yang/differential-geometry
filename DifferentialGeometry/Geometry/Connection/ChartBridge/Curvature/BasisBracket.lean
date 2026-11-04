@@ -183,7 +183,7 @@ private lemma chartE_section_repr_chartBasisVec_baseSet
   rw [show DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x i b
         = trivFromE (I := I) x b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) from
       chartBasisVecFiber_symmL_apply (I := I) x i b]
-  exact trivToE_trivFromE (I := I) x hb ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
+  exact (trivializationAt E (TangentSpace (I)) (x)).continuousLinearMapAt_symmL (R := ℝ) hb ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i)
 
 omit [InnerProductSpace ℝ E] [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -346,7 +346,7 @@ private lemma chartE_section_repr_covApply_eventuallyEq
             chartChristoffel (I := I) g x k i m (extChartAt I x b) •
               (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) m) from
       LeviCivita_covApply_firstLayer_pointwise (I := I) g x i k hy_good (hXp_nhds i) hvk]
-  rw [trivToE_trivFromE (I := I) x hb_base]
+  rw [(trivializationAt E (TangentSpace (I)) (x)).continuousLinearMapAt_symmL (R := ℝ) hb_base]
   rw [hb_def, (extChartAt I x).right_inv hy_target]
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in

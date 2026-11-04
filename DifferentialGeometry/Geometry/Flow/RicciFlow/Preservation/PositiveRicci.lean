@@ -855,7 +855,7 @@ theorem pinchLipSec_apply
         S.scalar t x * (S.base.metric t).inner x v w := by
   simp only [pinchLipSec, tensor0SField_smulByFun_apply,
     ContMDiffSection.coe_add, Pi.add_apply, ContMDiffSection.coe_smul,
-    Pi.smul_apply, Tensor0SSpace.add_apply,
+    Pi.smul_apply, add_apply,
     Tensor0SSpace.smul_apply, smul_eq_mul]
   rw [metricTensorField_apply]
   have h0 : vec2 (I := I) v w 0 = v := by
@@ -880,7 +880,7 @@ theorem pinchSec_eq
   simp only [pinchSec, pinchTensor, twoTensorSecToFamily,
     ContMDiffSection.coe_add, Pi.add_apply, ContMDiffSection.coe_smul,
     Pi.smul_apply, tensor0SField_smulByFun_apply,
-    Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply,
+    add_apply, Tensor0SSpace.smul_apply,
     smul_eq_mul]
   change
     ((S.ricci t) x) (vec2 (I := I) v w) +
@@ -1254,7 +1254,7 @@ private theorem ricciQuadAt_comp_basis
           (fun _ : Fin 1 => basis j) by
     funext q
     fin_cases q <;> rfl]
-  rw [← DifferentialGeometry.Tensor.RSTensor.metricTrace_tensor0S_curry_apply_cons
+  rw [← Tensor0SBundle.tensor0S_curry_apply_cons
     (I := I) (M := M) (s := 1) Ric
       (∑ k : Idx,
         basis.repr (DifferentialGeometry.Geometry.Curvature.ricciEndAt (I := I) g Ric (basis i)) k
@@ -1270,7 +1270,7 @@ private theorem ricciQuadAt_comp_basis
         (fun _ : Fin 1 => basis j) =
       DifferentialGeometry.Geometry.Curvature.ricciQuadraticAt (I := I) basis gInv Ric i j
   rw [map_sum]
-  simp [DifferentialGeometry.Tensor.RSTensor.metricTrace_tensor0S_curry_apply_cons,
+  simp [Tensor0SBundle.tensor0S_curry_apply_cons,
     finCons1_eq_vec2,
     ricciEnd_repr_basis (I := I) (M := M) basis gInv hinv Ric,
     DifferentialGeometry.Geometry.Curvature.ricciQuadraticAt,
@@ -1439,7 +1439,7 @@ private theorem actualRm04_comp_signed
     metricTrace_comp_orthonormal (I := I) (M := M) basis horth Ric
   rw [rm04CompAt_apply] at hformula
   rw [hformula, htraceRic]
-  simp only [ricciCompAt_apply, Tensor0SSpace.neg_apply,
+  simp only [ricciCompAt_apply, neg_apply,
     standardRmOfRic3, ricciScal3, Finset.sum_neg_distrib]
   ring
 

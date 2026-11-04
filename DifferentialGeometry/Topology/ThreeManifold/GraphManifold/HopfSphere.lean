@@ -15,12 +15,8 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 universe u
 
-theorem fact_finrank_euclideanSpace_three :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨finrank_euclideanSpace_fin⟩
-
-attribute [local instance] uliftChartedSpace isManifold_ulift finrank_real_complex_fact'
-  fact_finrank_euclideanSpace_three
+attribute [local instance] uliftChartedSpace isManifold_ulift
+attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin finrank_real_complex_fact'
 
 def planeHeightCoordinates : EuclideanSpace ℝ (Fin 3) ≃L[ℝ] ℂ × ℝ :=
   LinearEquiv.toContinuousLinearEquiv
@@ -92,10 +88,6 @@ def sphereTwoOfPair (w : ℂ) (t : ℝ) (h : ‖w‖ ^ 2 + t ^ 2 = 1) : SphereTw
     sphereTwoPlane (sphereTwoOfPair.{u} w t h) = w := by
   rw [sphereTwoPlane, sphereTwoOfPair, ContinuousLinearEquiv.apply_symm_apply]
 
-@[simp] theorem sphereTwoHeight_sphereTwoOfPair (w : ℂ) (t : ℝ) (h : ‖w‖ ^ 2 + t ^ 2 = 1) :
-    sphereTwoHeight (sphereTwoOfPair.{u} w t h) = t := by
-  rw [sphereTwoHeight, sphereTwoOfPair, ContinuousLinearEquiv.apply_symm_apply]
-
 theorem contMDiff_sphereTwoDown : ContMDiff (𝓡 2) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞
     (fun b : SphereTwoLift.{u} => (b.down : EuclideanSpace ℝ (Fin 3))) :=
   contMDiff_coe_sphere.comp
@@ -144,8 +136,8 @@ def hopfMap (p : SphereCarrier.{u}) : SphereTwoLift.{u} :=
   sphereTwoPlane_sphereTwoOfPair _ _ _
 
 @[simp] theorem sphereTwoHeight_hopfMap (p : SphereCarrier.{u}) :
-    sphereTwoHeight (hopfMap p) = cliffordHeight p :=
-  sphereTwoHeight_sphereTwoOfPair _ _ _
+    sphereTwoHeight (hopfMap p) = cliffordHeight p := by
+  rw [sphereTwoHeight, hopfMap, sphereTwoOfPair, ContinuousLinearEquiv.apply_symm_apply]
 
 theorem contMDiff_hopfPlane : ContMDiff (𝓡 3) 𝓘(ℝ, ℂ) ∞ hopfPlane.{u} :=
   ((contDiff_const (c := (2 : ℂ))).mul contDiff_id).contMDiff.comp

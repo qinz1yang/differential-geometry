@@ -100,8 +100,6 @@ lemma small_le_iff {ι : Type*} (U : ι → Set X) (S : (TopCat.toSSet.obj X).Su
     small X U ≤ S ↔ ∀ i, singSub X (U i) ≤ S :=
   iSup_le_iff
 
-lemma small_le_top {ι : Type*} (U : ι → Set X) : small X U ≤ ⊤ := le_top
-
 lemma small_le_singSub_iUnion {ι : Type*} (U : ι → Set X) :
     small X U ≤ singSub X (⋃ i, U i) :=
   (small_le_iff U _).2 fun i ↦ singSub_mono X (Set.subset_iUnion U i)

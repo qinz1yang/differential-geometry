@@ -371,7 +371,7 @@ theorem surfaceFlow_tracelessHess_derivative_decay (hdim : Module.finrank ℝ E 
     have hl : lapField (S.family.metric t) 2 (Mf t) x =
         roughLap0STensor (S.family.metric t) (iterCov (S.family.metric t) 2 (Mf t) 2 x) := by
       rw [lapField, metricTraceFirstTwoField_apply]; rfl
-    rw [ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.add_apply, hl, he₀]
+    rw [ContMDiffSection.coe_add, Pi.add_apply, add_apply, hl, he₀]
     simp only [ContMDiffSection.coe_sub, ContMDiffSection.coe_smul, Pi.sub_apply, Pi.smul_apply,
       Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply, tensor0SField_smulByFun_apply,
       smul_eq_mul]

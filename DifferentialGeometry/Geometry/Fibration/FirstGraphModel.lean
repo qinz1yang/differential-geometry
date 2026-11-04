@@ -448,7 +448,7 @@ theorem contDiff_tcpModelGraph
     (Ac : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ²) (cc : GlobalBlockIndex L Z → ℝ²) (A1 : GlobalBlockIndex L Z → ℝ² →L[ℝ] ℝ)
     (c1 : GlobalBlockIndex L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) :
     ContDiff ℝ ∞ (tcpModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ) :=
-  contDiff_orthogonalBlocks (contDiff_tcpModelComponent L Z i S Se Ac cc A1 c1 Bτ cτ)
+  contDiff_piLp' (p := 2) (contDiff_tcpModelComponent L Z i S Se Ac cc A1 c1 Bτ cτ)
 
 theorem tcpModelGraph_own
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)

@@ -311,10 +311,6 @@ theorem contMDiff_circlePlaneMap :
 def pantsFoldPlane (p : ModelCoordinates) : ℂ × ℂ :=
   (pantsFold (logPoint p), Complex.exp (((2 * Real.pi * p 2 : ℝ) : ℂ) * Complex.I))
 
-theorem circlePlaneMap_comp : circlePlaneMap ∘ pantsFoldMap = pantsFoldPlane := by
-  funext p
-  simp only [Function.comp_apply, circlePlaneMap, pantsFoldMap, pantsFoldPlane, Circle.coe_exp]
-
 theorem injective_fderiv_pantsFoldPlane (hJ : PantsFoldJacobianBound) (p : ModelCoordinates) :
     Function.Injective (fderiv ℝ pantsFoldPlane p) := by
   have hu : 0 < ((logPoint p : ℂ)).im := (logPoint p).im_pos
@@ -364,8 +360,10 @@ theorem injective_mfderiv_pantsQuotientMap (hJ : PantsFoldJacobianBound) (q : Pa
   intro w hw
   obtain ⟨v, rfl⟩ := e.surjective w
   have hcomp : pantsFoldPlane = circlePlaneMap ∘
-      (pantsQuotientMap ∘ (Quotient.mk'' : ModelCoordinates → PantsQuotient)) :=
-    circlePlaneMap_comp.symm
+      (pantsQuotientMap ∘ (Quotient.mk'' : ModelCoordinates → PantsQuotient)) := by
+    funext p
+    change pantsFoldPlane p = circlePlaneMap (pantsFoldMap p)
+    simp only [circlePlaneMap, pantsFoldMap, pantsFoldPlane, Circle.coe_exp]
   have hchain : mfderiv (𝓡 3) 𝓘(ℝ, ℂ × ℂ) pantsFoldPlane p v = 0 := by
     rw [hcomp, mfderiv_comp_apply p hι (hF.comp p hπd), mfderiv_comp_apply p hF hπd, ← he,
       ContinuousLinearEquiv.coe_coe, hw, map_zero]

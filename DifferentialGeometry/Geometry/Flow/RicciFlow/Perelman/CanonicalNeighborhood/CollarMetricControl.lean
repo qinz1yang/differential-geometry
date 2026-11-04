@@ -7,16 +7,13 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 open Bundle Filter Manifold MeasureTheory Set
-open scoped Topology Manifold ContDiff ENNReal
+open scoped Topology Manifold ContDiff ENNReal EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-
-local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

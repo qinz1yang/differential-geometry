@@ -37,7 +37,7 @@ theorem hessFun_add_mul_add_const (g : SmoothRiemannianMetric I M) {u w : M → 
     refine tensor0SSpace_ext (I := I) 1 y fun s => ?_
     have hs : s = ![s 0] := by funext i; fin_cases i; rfl
     change duSec _ hF y s = (duSec u hu y + β • duSec w hw y) s
-    rw [hs, Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply, duSec_apply_vec, duSec_apply_vec,
+    rw [hs, add_apply, Tensor0SSpace.smul_apply, duSec_apply_vec, duSec_apply_vec,
       duSec_apply_vec]
     have hmu : MDifferentiableAt I 𝓘(ℝ, ℝ) u y := (hu y).mdifferentiableAt (by simp)
     have hmw : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => β * w y) y :=

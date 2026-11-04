@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.Covariant
+public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
 @[expose] public section
 
@@ -516,7 +517,7 @@ private theorem metricTrace_deriv_eq_sum
       ext y
       simp
     rw [hsumfun_l]
-    exact mdiffAt_finset_sum_real (I := I)
+    exact MDifferentiableAt.sum (I := I)
       (t := (Finset.univ : Finset ι))
       (f := fun l y => G y k l * B y k l)
       (fun l _hl => (hG k l).mul (hB k l))
@@ -738,7 +739,7 @@ theorem contractedTrace23_mdiffAt
     ext y
     simp
   rw [hsumfun]
-  refine mdiffAt_finset_sum_real (I := I)
+  refine MDifferentiableAt.sum (I := I)
     (t := (Finset.univ : Finset Idx))
     (f := fun k y => ∑ l : Idx, gInv t y k l * nablaRic t y j k l) ?_
   intro k _hk
@@ -749,7 +750,7 @@ theorem contractedTrace23_mdiffAt
     ext y
     simp
   rw [hsumfun_l]
-  exact mdiffAt_finset_sum_real (I := I)
+  exact MDifferentiableAt.sum (I := I)
     (t := (Finset.univ : Finset Idx))
     (f := fun l y => gInv t y k l * nablaRic t y j k l)
     (fun l _hl => (hginv_mdiff k l).mul (hN_mdiff j k l))

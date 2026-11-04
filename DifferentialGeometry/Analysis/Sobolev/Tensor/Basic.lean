@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Chart.AtlasNorm.Atlas
 public import DifferentialGeometry.Analysis.Sobolev.Tensor.Defs
+public import Mathlib.Data.Subtype
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
 
@@ -355,14 +356,6 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
     (c : ℝ) (T : WtwokTwo (I := I) (M := M) g r s k) :
     wtwokTwoFun (c • T) = c • wtwokTwoFun T := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-lemma wtwokTwoFun_injective
-    {g : SmoothRiemannianMetric I M} {r s : ℕ} {k : ℕ} :
-    Function.Injective
-      (wtwokTwoFun (I := I) (M := M) (g := g) (r := r) (s := s) (k := k)) := by
-  intro T₁ T₂ h
-  exact Subtype.ext h
-
 instance instNormWtwokTwo
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (k : ℕ) :
     Norm (WtwokTwo (I := I) (M := M) g r s k) where
@@ -408,8 +401,7 @@ lemma wtwokTwo_normedSpace_core
         exact (ENNReal.toReal_eq_zero_iff _).mp hzero |>.resolve_right hne
       have hfun0 : wtwokTwoFun T = (0 : SmoothCcTensor g r s) :=
         eq_zero_of_wtwokTwoNorm_zero (I := I) (M := M) g hnorm0
-      apply wtwokTwoFun_injective (I := I) (M := M)
-      rw [hfun0, wtwokTwoFun_zero]
+      exact Subtype.val_injective hfun0
     · intro hT
       rw [hT, norm_wtwokTwo_def, wtwokTwoFun_zero]
       exact wtwokTwoNormReal_zero_section (I := I) (M := M) g k

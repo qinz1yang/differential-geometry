@@ -19,10 +19,6 @@ namespace ClosedTriangle
 
 namespace Sph
 
-local instance factFinrankEuclideanFourSph :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨by simp⟩
-
 def hopfLift (u : RoundThree) : ModelCoordinates :=
   hopfChartAmbient (arg (hopfAngleCoord 0 (u : EuclideanSpace ℝ (Fin 4))))
     (u : EuclideanSpace ℝ (Fin 4))

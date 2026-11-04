@@ -42,8 +42,6 @@ private theorem tangentBilinFlip_curry_apply_apply_contMDiff (r t : ℕ) :
       tensorRSModelNormedSpace r (t + 2)
     letI := tensorRSBundleTopology (I := I) (M := M) r (t + 2)
     letI := tensorRSBundleFiber (I := I) (M := M) r (t + 2)
-    letI := tensorRSBundle_vector (I := I) (M := M) r (t + 2)
-    letI := tensorRSBundle_smooth (I := I) (M := M) ∞ r (t + 2)
     ∀ (Z : Cₛ^∞⟮I; TensorRSModel r (t + 2) ℝ E,
         (fun z : M => TensorRSSpace r (t + 2) I z)⟯)
       (Yv Yu : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯),
@@ -62,11 +60,6 @@ private theorem tangentBilinFlip_curry_apply_apply_contMDiff (r t : ℕ) :
   let : FiberBundle (TensorRSModel r (t + 2) ℝ E)
       (fun y : M => TensorRSSpace r (t + 2) I y) :=
     tensorRSBundleFiber r (t + 2)
-  let : VectorBundle ℝ (TensorRSModel r (t + 2) ℝ E)
-      (fun y : M => TensorRSSpace r (t + 2) I y) :=
-    tensorRSBundle_vector r (t + 2)
-  let : ContMDiffVectorBundle (∞ : WithTop ℕ∞) (TensorRSModel r (t + 2) ℝ E)
-      (fun y : M => TensorRSSpace r (t + 2) I y) I := tensorRSBundle_smooth ∞ r (t + 2)
   intro Z Yv Yu
   have hA :=
     (covGradBundleEquiv_symm_contMDiff_totalSpace (I := I) (M := M) r (t + 1)).comp Z.contMDiff
@@ -92,11 +85,6 @@ private theorem tangentBilinFlip_curry_apply_contMDiff (r t : ℕ)
     letI : FiberBundle (TensorRSModel r (t + 2) ℝ E)
         (fun y : M => TensorRSSpace r (t + 2) I y) :=
       tensorRSBundleFiber r (t + 2)
-    letI : VectorBundle ℝ (TensorRSModel r (t + 2) ℝ E)
-        (fun y : M => TensorRSSpace r (t + 2) I y) :=
-      tensorRSBundle_vector r (t + 2)
-    letI : ContMDiffVectorBundle (∞ : WithTop ℕ∞) (TensorRSModel r (t + 2) ℝ E)
-        (fun y : M => TensorRSSpace r (t + 2) I y) I := tensorRSBundle_smooth ∞ r (t + 2)
     ∀ (Z : Cₛ^∞⟮I; TensorRSModel r (t + 2) ℝ E,
         (fun z : M => TensorRSSpace r (t + 2) I z)⟯)
       (Yv : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯),
@@ -115,11 +103,6 @@ private theorem tangentBilinFlip_curry_apply_contMDiff (r t : ℕ)
   let : FiberBundle (TensorRSModel r (t + 2) ℝ E)
       (fun y : M => TensorRSSpace r (t + 2) I y) :=
     tensorRSBundleFiber r (t + 2)
-  let : VectorBundle ℝ (TensorRSModel r (t + 2) ℝ E)
-      (fun y : M => TensorRSSpace r (t + 2) I y) :=
-    tensorRSBundle_vector r (t + 2)
-  let : ContMDiffVectorBundle (∞ : WithTop ℕ∞) (TensorRSModel r (t + 2) ℝ E)
-      (fun y : M => TensorRSSpace r (t + 2) I y) I := tensorRSBundle_smooth ∞ r (t + 2)
   intro Z Yv
   apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
     (V₁ := TangentSpace I) (V₂ := fun z : M => TensorRSSpace r t I z)
@@ -141,11 +124,6 @@ private theorem swapTwoCurryFib_apply_contMDiff (r t : ℕ) :
     letI : FiberBundle (TensorRSModel r (t + 2) ℝ E)
         (fun y : M => TensorRSSpace r (t + 2) I y) :=
       tensorRSBundleFiber r (t + 2)
-    letI : VectorBundle ℝ (TensorRSModel r (t + 2) ℝ E)
-        (fun y : M => TensorRSSpace r (t + 2) I y) :=
-      tensorRSBundle_vector r (t + 2)
-    letI : ContMDiffVectorBundle (∞ : WithTop ℕ∞) (TensorRSModel r (t + 2) ℝ E)
-        (fun y : M => TensorRSSpace r (t + 2) I y) I := tensorRSBundle_smooth ∞ r (t + 2)
     ∀ (Z : Cₛ^∞⟮I; TensorRSModel r (t + 2) ℝ E,
         (fun x : M => TensorRSSpace r (t + 2) I x)⟯)
       (Yv : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯),
@@ -172,11 +150,6 @@ private theorem swapTwoCurryFib_contMDiff (r t : ℕ) :
     letI : FiberBundle (TensorRSModel r (t + 2) ℝ E)
         (fun y : M => TensorRSSpace r (t + 2) I y) :=
       tensorRSBundleFiber r (t + 2)
-    letI : VectorBundle ℝ (TensorRSModel r (t + 2) ℝ E)
-        (fun y : M => TensorRSSpace r (t + 2) I y) :=
-      tensorRSBundle_vector r (t + 2)
-    letI : ContMDiffVectorBundle (∞ : WithTop ℕ∞) (TensorRSModel r (t + 2) ℝ E)
-        (fun y : M => TensorRSSpace r (t + 2) I y) I := tensorRSBundle_smooth ∞ r (t + 2)
     ∀ Z : Cₛ^∞⟮I; TensorRSModel r (t + 2) ℝ E,
       (fun x : M => TensorRSSpace r (t + 2) I x)⟯,
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] TensorRSModel r (t + 1) ℝ E)) ∞
@@ -193,11 +166,6 @@ private theorem swapTwoCurryFib_contMDiff (r t : ℕ) :
   let : FiberBundle (TensorRSModel r (t + 2) ℝ E)
       (fun y : M => TensorRSSpace r (t + 2) I y) :=
     tensorRSBundleFiber r (t + 2)
-  let : VectorBundle ℝ (TensorRSModel r (t + 2) ℝ E)
-      (fun y : M => TensorRSSpace r (t + 2) I y) :=
-    tensorRSBundle_vector r (t + 2)
-  let : ContMDiffVectorBundle (∞ : WithTop ℕ∞) (TensorRSModel r (t + 2) ℝ E)
-      (fun y : M => TensorRSSpace r (t + 2) I y) I := tensorRSBundle_smooth ∞ r (t + 2)
   intro Z
   apply contMDiff_clm_section_of_pointwise (I := I) (M := M)
     (V₁ := TangentSpace I) (V₂ := fun z : M => TensorRSSpace r (t + 1) I z)
@@ -224,8 +192,6 @@ private theorem swapTwoFib_apply_contMDiff (r t : ℕ) :
       tensorRSModelNormedSpace r (t + 2)
     letI := tensorRSBundleTopology (I := I) (M := M) r (t + 2)
     letI := tensorRSBundleFiber (I := I) (M := M) r (t + 2)
-    letI := tensorRSBundle_vector (I := I) (M := M) r (t + 2)
-    letI := tensorRSBundle_smooth (I := I) (M := M) ∞ r (t + 2)
     ∀ Z : Cₛ^∞⟮I; TensorRSModel r (t + 2) ℝ E,
       (fun x : M => TensorRSSpace r (t + 2) I x)⟯,
     ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r (t + 2) ℝ E)) ∞
@@ -242,11 +208,6 @@ private theorem swapTwoFib_apply_contMDiff (r t : ℕ) :
   let : FiberBundle (TensorRSModel r (t + 2) ℝ E)
       (fun y : M => TensorRSSpace r (t + 2) I y) :=
     tensorRSBundleFiber r (t + 2)
-  let : VectorBundle ℝ (TensorRSModel r (t + 2) ℝ E)
-      (fun y : M => TensorRSSpace r (t + 2) I y) :=
-    tensorRSBundle_vector r (t + 2)
-  let : ContMDiffVectorBundle (∞ : WithTop ℕ∞) (TensorRSModel r (t + 2) ℝ E)
-      (fun y : M => TensorRSSpace r (t + 2) I y) I := tensorRSBundle_smooth ∞ r (t + 2)
   intro Z
   have hΨ := swapTwoCurryFib_contMDiff (I := I) (M := M) r t Z
   let : NormedAddCommGroup (TensorRSModel r (t + 1) ℝ E) :=
@@ -255,8 +216,6 @@ private theorem swapTwoFib_apply_contMDiff (r t : ℕ) :
     tensorRSModelNormedSpace r (t + 1)
   let := tensorRSBundleTopology (I := I) (M := M) r (t + 1)
   let := tensorRSBundleFiber (I := I) (M := M) r (t + 1)
-  let := tensorRSBundle_vector (I := I) (M := M) r (t + 1)
-  let := tensorRSBundle_smooth (I := I) (M := M) ∞ r (t + 1)
   have hcomp : ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r (t + 2) ℝ E)) ∞
       ((covGradBundleSmoothEquiv (I := I) (M := M) r (t + 1)).toDiffeomorph ∘
         (fun x : M => (⟨x,

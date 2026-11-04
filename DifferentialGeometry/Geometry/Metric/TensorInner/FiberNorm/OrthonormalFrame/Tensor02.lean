@@ -158,9 +158,9 @@ lemma tensor02_coframe_expansion
           (A (fun k : Fin 2 => e ((![a, b] : Fin 2 → Fin n) k))) •
             coframePair (I := I) (M := M) g x e a b)
         (fun i : Fin 2 => e (v i)) = _
-    rw [Tensor0SSpace.sum_apply]
+    rw [sum_apply]
     refine Finset.sum_congr rfl (fun a _ => ?_)
-    rw [Tensor0SSpace.sum_apply]
+    rw [sum_apply]
     refine Finset.sum_congr rfl (fun b _ => ?_)
     rw [Tensor0SSpace.smul_apply, smul_eq_mul]
   change Acmm (fun i : Fin 2 => e (v i)) = _
@@ -266,7 +266,7 @@ lemma tensor_dualFrame_expansion
       (fiberNormSqComponent (I := I) (M := M) g x 0 2 T n e K₀ (![a, b])) •
         dualTensorFrame (I := I) (M := M) g x e a b := by
   classical
-  apply tensorRSSpace_ext (𝕜 := ℝ) 0 2 x
+  apply ContinuousLinearMap.ext
   intro τ
   set c : ℝ := tensor00Scalar (I := I) (M := M) x τ with hc_def
   set ωK : Tensor0SSpace 0 I x :=

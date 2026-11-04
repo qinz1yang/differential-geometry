@@ -28,7 +28,7 @@ theorem isCovariantlyInvariantSubmoduleFamily_musical_iff
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := Bundle.ExteriorPower.totalSpaceTopology F V k
     letI := Bundle.ExteriorPower.fiberBundle F V k
-    letI := Bundle.ExteriorPower.vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V k
     IsCovariantlyInvariantSubmoduleFamily (CovariantDerivative.alternating cov k)
       (fun x => (S x).map (exteriorPower.musicalEquiv (E := V x) k).toLinearMap) ↔
@@ -36,7 +36,7 @@ theorem isCovariantlyInvariantSubmoduleFamily_musical_iff
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := Bundle.ExteriorPower.totalSpaceTopology F V k
   let := Bundle.ExteriorPower.fiberBundle F V k
-  let := Bundle.ExteriorPower.vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V k
   have hmus := Bundle.ExteriorPower.contMDiff_musicalEquiv (IB := I) (n := ∞) F V k
   apply isCovariantlyInvariantSubmoduleFamily_map_iff
@@ -59,7 +59,7 @@ theorem isCovariantlyInvariantSubmoduleFamily_musical_pullback
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := Bundle.ExteriorPower.totalSpaceTopology F V k
     letI := Bundle.ExteriorPower.fiberBundle F V k
-    letI := Bundle.ExteriorPower.vector_bundle F V k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V k
     let D := CovariantDerivative.pullbackFiberwiseLinearEquiv
       (fun x => (ι x).toLinearEquiv) (hι.of_le (show (1 : ℕ∞ω) ≤ ∞ by simp)).clm_bundle_map
@@ -73,7 +73,7 @@ theorem isCovariantlyInvariantSubmoduleFamily_musical_pullback
   let : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
   let := Bundle.ExteriorPower.totalSpaceTopology F V k
   let := Bundle.ExteriorPower.fiberBundle F V k
-  let := Bundle.ExteriorPower.vector_bundle F V k
+  let := (Bundle.ExteriorPower.vectorPrebundle F V k).toVectorBundle
   let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V k
   intro D hD hS
   let e := fun x => (exteriorPower.musicalEquiv (E := V x) k).trans

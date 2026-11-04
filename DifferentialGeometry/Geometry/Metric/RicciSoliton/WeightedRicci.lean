@@ -152,7 +152,7 @@ theorem gradientRicciSoliton_nablaRic_comm
   change nablaRic x (vec3 (I := I) X Y Z) -
       nablaRic x (vec3 (I := I) Y X Z) =
     Rm13 x (duSec (I := I) f f.contMDiff x) (vec3 (I := I) X Y Z)
-  simp only [Tensor0SSpace.neg_apply] at hcomm
+  simp only [neg_apply] at hcomm
   linear_combination -hcomm
 
 omit [SigmaCompactSpace M] in
@@ -197,7 +197,7 @@ private theorem gradientRicciSoliton_nablaRic_codazzi_field
       (vec3 (I := I) (slots 0) (slots 1) (slots 2)) =
     partialEval0SField (I := I) rotatedRm gradSection x
       (vec3 (I := I) (slots 0) (slots 1) (slots 2))
-  rw [Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply,
+  rw [add_apply, Tensor0SSpace.smul_apply,
     partialEval0SField_apply, tensor0S_curry_apply_cons]
   dsimp only [swapped, rotatedRm]
   rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
@@ -343,7 +343,7 @@ private theorem gradientRicciSoliton_nabla2Ric_comm
         nablaRm04 x (vec5 (I := I) D X Y Z (gradSection x)) +
           Rm04 x (vec4 (I := I) X Y Z (cov gradSection x D)) := by
     rw [hDsec] at hright
-    rw [Tensor0SSpace.add_apply, freezeFirstTwoArgs0S_apply,
+    rw [add_apply, freezeFirstTwoArgs0S_apply,
       tensor0S_curry_apply_cons] at hright
     dsimp only [nablaRotatedRm, rotatedRm] at hright
     rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
@@ -368,7 +368,7 @@ private theorem gradientRicciSoliton_nabla2Ric_comm
       nabla2Ric x (vec4 (I := I) D Y X Z) =
     nablaRm04 x (vec5 (I := I) D X Y Z (gradSection x)) +
       Rm04 x (vec4 (I := I) X Y Z (cov gradSection x D))
-  rw [Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply] at hderEval
+  rw [add_apply, Tensor0SSpace.smul_apply] at hderEval
   rw [hleft, hswap, hright'] at hderEval
   simpa only [sub_eq_add_neg, smul_eq_mul, neg_one_mul] using hderEval
 
@@ -454,7 +454,7 @@ private theorem gradientRicciSoliton_hessian_scalar
         nablaRic x (vec3 (I := I) X (gradSection x) Y) +
           Ric x (vec2 (I := I) (cov gradSection x X) Y) := by
     rw [hXsec] at hright
-    rw [Tensor0SSpace.add_apply, freezeFirstTwoArgs0S_apply,
+    rw [add_apply, freezeFirstTwoArgs0S_apply,
       tensor0S_curry_one_apply] at hright
     have hfirst :
         metricTraceInput (I := I) X (gradSection x) (fun _ : Fin 1 => Y) =
@@ -1015,7 +1015,7 @@ private theorem gradientRicciSoliton_roughRicci_component
       (basis b)
     rw [hfun] at hcurry
     rw [hcurry.symm]
-    rw [_root_.map_sum, Tensor0SSpace.sum_apply]
+    rw [_root_.map_sum, sum_apply]
     simp only [map_smul, Tensor0SSpace.smul_apply, smul_eq_mul,
       tensor0S_curry_one_apply]
     apply Finset.sum_congr rfl
@@ -1278,7 +1278,7 @@ theorem gradientRicciSoliton_weightedRoughLaplacian_ricci
         2 * curvatureRicciContractionAt (I := I) (M := M) g x
           (vec2 (I := I) (basis (slots 0)) (basis (slots 1))) := by
       rw [two_smul]
-      rw [Tensor0SSpace.add_apply]
+      rw [add_apply]
       ring
     rw [hsmul]
     rw [hcurv]

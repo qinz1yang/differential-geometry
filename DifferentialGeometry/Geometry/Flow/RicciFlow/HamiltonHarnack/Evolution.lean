@@ -444,7 +444,7 @@ theorem differentiatedTensorRicciIdentityComponents_of_orthonormalBasis
       (f := fun y : M => ∑ r : Fin q, F r y) (basis e)
       (by
         rw [hsumfun]
-        exact mdifferentiableAt_finset_sum (I := I) (Finset.univ : Finset (Fin q)) F
+        exact MDifferentiableAt.sum (t := (Finset.univ : Finset (Fin q))) (f := F)
           (fun r _ => hFdiff r))
     rw [hneg, hsumfun]
     rw [mvfderiv_finset_sum_at (I := I) (Finset.univ : Finset (Fin q))
@@ -2051,7 +2051,7 @@ private theorem hamiltonCurvatureRicciRoughLaplacianField_apply_orthonormal
     enter [2, c]
     rw [hslots e d c]
   simp only [hamiltonCurvatureRicciProductNabla2Field,
-    ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.add_apply,
+    ContMDiffSection.coe_add, Pi.add_apply, add_apply,
     Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
     tensor0SField_product_apply]
   let V : Fin n -> Fin n -> Fin n -> Fin 8 -> TangentSpace I x :=
@@ -2194,7 +2194,7 @@ private theorem ricciFlowConnectionVariationField_apply
         metricNablaRic (I := I) (M := M) g x (vec3 (I := I) C A B) := by
   rw [ricciFlowConnectionVariationField]
   simp only [ContMDiffSection.coe_add, Pi.add_apply,
-    ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.add_apply,
+    ContMDiffSection.coe_smul, Pi.smul_apply, add_apply,
     Tensor0SSpace.smul_apply, smul_eq_mul, neg_one_mul,
     Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply]
   have hswap :
@@ -2290,7 +2290,7 @@ private theorem hamiltonPTimeDerivativeField_apply_orthonormal
               (vec2 (I := I) (basis p) (basis a)) := by
   rw [hamiltonPTimeDerivativeField]
   simp only [ContMDiffSection.coe_add, Pi.add_apply, ContMDiffSection.coe_sub,
-    Pi.sub_apply, Tensor0SSpace.add_apply, Tensor0SSpace.sub_apply,
+    Pi.sub_apply, add_apply, Tensor0SSpace.sub_apply,
     Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply]
   rw [connectionVariationRicciFirstField_apply_orthonormal
     (I := I) g basis horth,
@@ -2411,7 +2411,7 @@ private theorem nablaRicPActionField_apply_orthonormal
           hamiltonPField (I := I) g x
             (vec3 (I := I) (basis a) (basis b) (basis p)) := by
   rw [nablaRicPActionField]
-  simp only [ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.add_apply]
+  simp only [ContMDiffSection.coe_add, Pi.add_apply, add_apply]
   rw [nablaRicPFirstField_apply_orthonormal (I := I) g basis horth,
     nablaRicPSecondField_apply_orthonormal (I := I) g basis horth,
     nablaRicPThirdField_apply_orthonormal (I := I) g basis horth]
@@ -2523,7 +2523,7 @@ private theorem ricciNablaPActionField_apply_orthonormal
           hamiltonNablaPField (I := I) g x
             (vec4 (I := I) (basis q) (basis a) (basis b) (basis p)) := by
   rw [ricciNablaPActionField]
-  simp only [ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.add_apply]
+  simp only [ContMDiffSection.coe_add, Pi.add_apply, add_apply]
   rw [ricciNablaPFirstField_apply_orthonormal (I := I) g basis horth,
     ricciNablaPSecondField_apply_orthonormal (I := I) g basis horth,
     ricciNablaPThirdField_apply_orthonormal (I := I) g basis horth]
@@ -2598,7 +2598,7 @@ private theorem hamiltonNablaPHeatField_apply_orthonormal
                 (Fin.cons (basis b) (fun _ : Fin 1 => basis c)))))) := by
   rw [hamiltonNablaPHeatField]
   simp only [ContMDiffSection.coe_add, Pi.add_apply, ContMDiffSection.coe_sub,
-    Pi.sub_apply, Tensor0SSpace.add_apply, Tensor0SSpace.sub_apply]
+    Pi.sub_apply, add_apply, Tensor0SSpace.sub_apply]
   rw [metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   refine congrArg (fun z =>
       hamiltonNablaPTimeDerivativeField (I := I) g x
@@ -3109,7 +3109,7 @@ private theorem hamiltonPHeatField_apply_orthonormal
             (vec5 (I := I) (basis d) (basis d) (basis a) (basis b) (basis c)) := by
   rw [hamiltonPHeatField]
   simp only [ContMDiffSection.coe_add, Pi.add_apply, ContMDiffSection.coe_sub,
-    Pi.sub_apply, Tensor0SSpace.add_apply, Tensor0SSpace.sub_apply]
+    Pi.sub_apply, add_apply, Tensor0SSpace.sub_apply]
   rw [hamiltonPRoughLaplacianField_apply_orthonormal (I := I) g basis horth]
 
 private theorem ricciPFirstField_apply_orthonormal
@@ -3219,7 +3219,7 @@ private theorem ricciPActionField_apply_orthonormal
             hamiltonPField (I := I) g x
               (vec3 (I := I) (basis a) (basis b) (basis p)) := by
   rw [ricciPActionField]
-  simp only [ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.add_apply]
+  simp only [ContMDiffSection.coe_add, Pi.add_apply, add_apply]
   rw [ricciPFirstField_apply_orthonormal (I := I) g basis horth,
     ricciPSecondField_apply_orthonormal (I := I) g basis horth,
     ricciPThirdField_apply_orthonormal (I := I) g basis horth]
@@ -3468,7 +3468,7 @@ private theorem hamiltonPEvolutionReactionField_apply_orthonormal
           (vec3 (I := I) (basis i) (basis j) (basis k))) a b c := by
   rw [hamiltonPEvolutionReactionField]
   simp only [ContMDiffSection.coe_add, Pi.add_apply,
-    ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.add_apply,
+    ContMDiffSection.coe_smul, Pi.smul_apply, add_apply,
     Tensor0SSpace.smul_apply, smul_eq_mul]
   rw [curvaturePFirstField_apply_orthonormal (I := I) g basis horth,
     curvaturePSecondField_apply_orthonormal (I := I) g basis horth,
@@ -3504,7 +3504,7 @@ private theorem hamiltonNablaPEvolutionReactionField_apply_orthonormal
   rw [hamiltonNablaPEvolutionReactionField]
   simp only [ContMDiffSection.coe_add, Pi.add_apply,
     ContMDiffSection.coe_sub, Pi.sub_apply,
-    ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.add_apply,
+    ContMDiffSection.coe_smul, Pi.smul_apply, add_apply,
     Tensor0SSpace.sub_apply, Tensor0SSpace.smul_apply, smul_eq_mul]
   rw [nablaRPFourthFirstField_apply_orthonormal (I := I) g basis horth,
     RnablaPFourthFirstField_apply_orthonormal (I := I) g basis horth,
@@ -3758,7 +3758,7 @@ private theorem hamiltonReactionField_eq_actual
         (fun q : Fin 2 => basis (slots q))
   rw [hslots]
   simp only [ContMDiffSection.coe_add, Pi.add_apply,
-    ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.add_apply,
+    ContMDiffSection.coe_smul, Pi.smul_apply, add_apply,
     Tensor0SSpace.smul_apply, smul_eq_mul]
   rw [hCurvField, hSquareField, hCurv, hSquare]
   have hActual' :
@@ -3793,11 +3793,11 @@ private theorem metricRicciTimeDerivativeField_hasDerivWithinAt_of_solution
   have hReactionEval := congrArg
     (fun T : Tensor02At (I := I) (M := M) x => T (vec2 (I := I) v w)) hReaction
   simp only [ContMDiffSection.coe_add, Pi.add_apply,
-    ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.add_apply,
+    ContMDiffSection.coe_smul, Pi.smul_apply, add_apply,
     Tensor0SSpace.smul_apply, smul_eq_mul] at hReactionEval
   rw [metricRicciTimeDerivativeField]
   simp only [ContMDiffSection.coe_add, Pi.add_apply,
-    ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.add_apply,
+    ContMDiffSection.coe_smul, Pi.smul_apply, add_apply,
     Tensor0SSpace.smul_apply, smul_eq_mul]
   rw [metricTraceFirstTwoField_apply, metricTraceFirstTwo0STensor_apply,
     ← hNabla2]
@@ -4982,7 +4982,7 @@ private theorem hamiltonPTimeDerivativeField_apply_coordinateFrame
     rw [hgamma p]
   rw [hamiltonPTimeDerivativeField]
   simp only [ContMDiffSection.coe_add, Pi.add_apply, ContMDiffSection.coe_sub,
-    Pi.sub_apply, Tensor0SSpace.add_apply, Tensor0SSpace.sub_apply,
+    Pi.sub_apply, add_apply, Tensor0SSpace.sub_apply,
     Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply]
   have hswap :
       (fun q => vec3 (I := I) (frame a x0) (frame b x0) (frame c x0)
@@ -5817,7 +5817,7 @@ private theorem hamiltonDivPTimeDerivativeField_apply_basis
           (vec2 (I := I) A B) := by
   rw [hamiltonDivPTimeDerivativeField]
   simp only [ContMDiffSection.coe_add, Pi.add_apply,
-    ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.add_apply,
+    ContMDiffSection.coe_smul, Pi.smul_apply, add_apply,
     Tensor0SSpace.smul_apply, smul_eq_mul]
   rw [metricTraceFirstTwoField_apply, metricTraceFirstTwo0STensor_apply,
     metricTraceFirstTwo0SAt_eq_sum_basis (I := I) g basis gInv hinv]
@@ -6041,7 +6041,7 @@ theorem hamiltonMOriginField_apply
         (I := I) g basis gInv hinv A B).symm
   rw [hamiltonMOriginField]
   simp only [ContMDiffSection.coe_add, Pi.add_apply,
-    ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.add_apply,
+    ContMDiffSection.coe_smul, Pi.smul_apply, add_apply,
     Tensor0SSpace.smul_apply]
   rw [hdiv, hamiltonCurvatureRicciField_eq_at_basis
     (I := I) g basis gInv hinv A B]
@@ -7652,7 +7652,7 @@ private theorem metricRicciTimeDerivativeField_add_ricciEnd_eq_heat_of_orthonorm
     ring
   rw [metricRicciTimeDerivativeField]
   simp only [ContMDiffSection.coe_add, Pi.add_apply,
-    ContMDiffSection.coe_smul, Pi.smul_apply, Tensor0SSpace.add_apply,
+    ContMDiffSection.coe_smul, Pi.smul_apply, add_apply,
     Tensor0SSpace.smul_apply, smul_eq_mul]
   rw [hcurv, hsquare, hfirst, hsecond']
   unfold hamiltonRicciReactionComponent hamiltonCurvatureRicciComponent
@@ -7972,7 +7972,7 @@ private theorem hamiltonNablaRicciSquareField_apply_orthonormal
     fin_cases q <;> rfl
   rw [hslots, hamiltonRicciSquareProductNablaField]
   simp only [ContMDiffSection.coe_add, Pi.add_apply,
-    Tensor0SSpace.add_apply]
+    add_apply]
   rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
     tensor0SField_product_apply, Tensor0SField.domDomCongr_apply,
     Tensor0SSpace.domDomCongr_apply, tensor0SField_product_apply]
@@ -8048,7 +8048,7 @@ private theorem hamiltonCurvatureRicciInnerNablaField_apply_orthonormal
     fin_cases q <;> rfl
   rw [hslots, hamiltonCurvatureRicciProductNablaField]
   simp only [ContMDiffSection.coe_add, Pi.add_apply,
-    Tensor0SSpace.add_apply]
+    add_apply]
   rw [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
     tensor0SField_product_apply, Tensor0SField.domDomCongr_apply,
     Tensor0SSpace.domDomCongr_apply, tensor0SField_product_apply]
@@ -8204,7 +8204,7 @@ private theorem hamiltonNablaRawRicciReactionComponent_of_solution
       (I := I) (S.base.metric t))
   simp only [metricNablaRicciTimeDerivativeExpandedField,
     ContMDiffSection.coe_add, Pi.add_apply, ContMDiffSection.coe_smul,
-    Pi.smul_apply, Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply,
+    Pi.smul_apply, add_apply, Tensor0SSpace.smul_apply,
     smul_eq_mul] at hExpanded
   have hRough := metricNablaRoughRicciField_apply_orthonormal
     (I := I) (S.base.metric t) basis horth a b c
@@ -10523,7 +10523,7 @@ private theorem ricciPFirstContractionField_nabla_eq
   rw [component0S_apply, component0S_apply, hslots]
   rw [congrFun (ricciPContractionField_nabla_eq
     (I := I) g ricciPFirstFieldPerm) x]
-  simp only [Pi.add_apply, Tensor0SSpace.add_apply]
+  simp only [Pi.add_apply, add_apply]
   rw [nablaRicPFirstField_apply_orthonormal (I := I) g basis horth,
     ricciNablaPFirstField_apply_orthonormal (I := I) g basis horth]
   simp_rw [metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
@@ -10551,7 +10551,7 @@ private theorem ricciPFirstContractionField_nabla_eq
             (vec4 (I := I) (basis (slots 0)) (basis p)
               (basis (slots 2)) (basis (slots 3))) := by
     simp only [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
-      ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.add_apply,
+      ContMDiffSection.coe_add, Pi.add_apply, add_apply,
       tensor0SField_product_apply]
     congr 1
     · congr 2
@@ -10587,7 +10587,7 @@ private theorem ricciPSecondContractionField_nabla_eq
   rw [component0S_apply, component0S_apply, hslots]
   rw [congrFun (ricciPContractionField_nabla_eq
     (I := I) g ricciPSecondFieldPerm) x]
-  simp only [Pi.add_apply, Tensor0SSpace.add_apply]
+  simp only [Pi.add_apply, add_apply]
   rw [nablaRicPSecondField_apply_orthonormal (I := I) g basis horth,
     ricciNablaPSecondField_apply_orthonormal (I := I) g basis horth]
   simp_rw [metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
@@ -10615,7 +10615,7 @@ private theorem ricciPSecondContractionField_nabla_eq
             (vec4 (I := I) (basis (slots 0)) (basis (slots 1))
               (basis p) (basis (slots 3))) := by
     simp only [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
-      ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.add_apply,
+      ContMDiffSection.coe_add, Pi.add_apply, add_apply,
       tensor0SField_product_apply]
     congr 1
     · congr 2
@@ -10651,7 +10651,7 @@ private theorem ricciPThirdContractionField_nabla_eq
   rw [component0S_apply, component0S_apply, hslots]
   rw [congrFun (ricciPContractionField_nabla_eq
     (I := I) g ricciPThirdFieldPerm) x]
-  simp only [Pi.add_apply, Tensor0SSpace.add_apply]
+  simp only [Pi.add_apply, add_apply]
   rw [nablaRicPThirdField_apply_orthonormal (I := I) g basis horth,
     ricciNablaPThirdField_apply_orthonormal (I := I) g basis horth]
   simp_rw [metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
@@ -10679,7 +10679,7 @@ private theorem ricciPThirdContractionField_nabla_eq
             (vec4 (I := I) (basis (slots 0)) (basis (slots 1))
               (basis (slots 2)) (basis p)) := by
     simp only [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
-      ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.add_apply,
+      ContMDiffSection.coe_add, Pi.add_apply, add_apply,
       tensor0SField_product_apply]
     congr 1
     · congr 2
@@ -10760,7 +10760,7 @@ private theorem uhlenbeckNablaHeatPComponent_eq_hamiltonPHeatFieldNabla_of_ortho
     congrFun (hamiltonPHeatField_nabla_eq (I := I) g) x]
   simp only [uhlenbeckCovariantDerivativeOfTimeDerivative,
     covariantDerivativeRoughLaplacianComponents,
-    Pi.add_apply, Pi.sub_apply, Tensor0SSpace.add_apply, Tensor0SSpace.sub_apply]
+    Pi.add_apply, Pi.sub_apply, add_apply, Tensor0SSpace.sub_apply]
   rw [nablaRicPActionField_apply_orthonormal (I := I) g basis horth,
     ricciNablaPActionField_apply_orthonormal (I := I) g basis horth,
     metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
@@ -11075,7 +11075,7 @@ theorem hamiltonP_fixed_heat_component_of_ricci_flow
           rw [htime, hsecond, hrough, ← hslots, haction, hslots]
           simp only [hamiltonPHeatField, hamiltonPRoughLaplacianField,
             ContMDiffSection.coe_sub, Pi.sub_apply, ContMDiffSection.coe_add,
-            Pi.add_apply, Tensor0SSpace.sub_apply, Tensor0SSpace.add_apply]
+            Pi.add_apply, Tensor0SSpace.sub_apply, add_apply]
           ring
     _ = hamiltonPHeatComponent
         (fun i j => metricRicci (I := I) (M := M) g x
@@ -11285,7 +11285,7 @@ private theorem curvaturePFirstField_nabla_eq
   simp only [Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply]
   simp_rw [metricTraceFirstTwoField_apply_orthonormal_basis (I := I) g basis horth]
   simp only [D, Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
-    ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.add_apply,
+    ContMDiffSection.coe_add, Pi.add_apply, add_apply,
     tensor0SField_product_apply]
   have htraceInputs
       (i j : Fin (Module.finrank Real (TangentSpace I x))) :
@@ -11633,7 +11633,7 @@ private theorem curvaturePSecondField_nabla_eq
     RnablaPFourthSecondField_apply_orthonormal (I := I) g basis horth,
     doubleTraceNablaField_apply_orthonormal (I := I) g basis horth]
   simp only [D, Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
-    ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.add_apply,
+    ContMDiffSection.coe_add, Pi.add_apply, add_apply,
     tensor0SField_product_apply]
   have htail :
       (fun r : Fin 3 =>
@@ -11830,7 +11830,7 @@ private theorem curvaturePThirdField_nabla_eq
     RnablaPFourthThirdField_apply_orthonormal (I := I) g basis horth,
     doubleTraceNablaField_apply_orthonormal (I := I) g basis horth]
   simp only [D, Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
-    ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.add_apply,
+    ContMDiffSection.coe_add, Pi.add_apply, add_apply,
     tensor0SField_product_apply]
   have htail :
       (fun r : Fin 3 =>
@@ -11983,7 +11983,7 @@ private theorem ricciNablaRmField_nabla_eq
     ricciNabla2RmFourthField_apply_orthonormal (I := I) g basis horth,
     doubleTraceNablaField_apply_orthonormal (I := I) g basis horth]
   simp only [D, Tensor0SField.domDomCongr_apply, Tensor0SSpace.domDomCongr_apply,
-    ContMDiffSection.coe_add, Pi.add_apply, Tensor0SSpace.add_apply,
+    ContMDiffSection.coe_add, Pi.add_apply, add_apply,
     tensor0SField_product_apply]
   have htail :
       (fun r : Fin 3 =>
@@ -13013,7 +13013,7 @@ theorem hamiltonMOriginField_rough_laplacian_component
             (vec2 (I := I) (basis a) (basis b)) := by
     simp only [metricTrace0S2TensorInBasis_apply, metricTrace0S2InBasis,
       ContMDiffSection.coe_add, Pi.add_apply, ContMDiffSection.coe_smul,
-      Pi.smul_apply, Tensor0SSpace.add_apply, Tensor0SSpace.smul_apply,
+      Pi.smul_apply, add_apply, Tensor0SSpace.smul_apply,
       smul_eq_mul, mul_add, Finset.sum_add_distrib, Finset.mul_sum]
     simp only [mul_left_comm]
   rw [show (CanonicalSpatialDerivs0S.ofSmoothConnection

@@ -32,15 +32,6 @@ def MetricVariationEquationDerivAt
       ((-2 : Real) * Ric t x X Y)
       t
 
-theorem metric_deriv_eq_neg_two_ricci_of_metricVariationEquationDerivAt
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
-    (Ric : RicciTensorField (I := I) (M := M) Real) {t : Real}
-    (hEq : MetricVariationEquationDerivAt (I := I) G Ric t)
-    (x : M) (X Y : TangentSpace I x) :
-    deriv (fun s : Real => (G.metric s).inner x X Y) t =
-      (-2 : Real) * Ric t x X Y :=
-  (hEq x X Y).deriv
-
 section Interval
 
 variable [FiniteDimensional Real E] [CompleteSpace E]

@@ -45,7 +45,7 @@ theorem exists_unit_mvfderiv_gt_of_edge_test {Δ σ b : ℝ} (hΔ : 1 ≤ Δ) (h
     letI := m.rescale R⁻¹ (inv_pos.mpr hR)
     letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
     letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-      radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+      Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
     letI : IsRiemannianManifold I M :=
       radialScaledManifold (m := m) g hmetric R⁻¹ (inv_pos.mpr hR)
     letI : CompleteSpace M := (m.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
@@ -61,7 +61,7 @@ theorem exists_unit_mvfderiv_gt_of_edge_test {Δ σ b : ℝ} (hΔ : 1 ≤ Δ) (h
   let mR : MetricSpace M := m.rescale R⁻¹ (inv_pos.mpr hR)
   let bR := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
   let cR : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
-    radialScaledContinuous g R⁻¹ (inv_pos.mpr hR)
+    Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
   let iR : IsRiemannianManifold I M :=
     radialScaledManifold (m := m) g hmetric R⁻¹ (inv_pos.mpr hR)
   let kR : CompleteSpace M := (m.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
@@ -158,7 +158,7 @@ theorem eventually_simultaneous_local_cover_with_regular_edge_slabs
             letI := (mX i).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI := radialScaledBundle (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI : IsContinuousRiemannianBundle E (fun x : X i => TangentSpace I x) :=
-              radialScaledContinuous (g i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
+              Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) (g i)).toContinuousRiemannianMetric)
             letI : IsRiemannianManifold I (X i) :=
               radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ j)⁻¹ (inv_pos.mpr (hρpos j))
             letI : CompleteSpace (X i) :=
@@ -189,7 +189,7 @@ theorem eventually_simultaneous_local_cover_with_regular_edge_slabs
             letI := (mX i).rescale (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
             letI := radialScaledBundle (g i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
             letI : IsContinuousRiemannianBundle E (fun x : X i => TangentSpace I x) :=
-              radialScaledContinuous (g i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
+              Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ p)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos p)) 2) (g i)).toContinuousRiemannianMetric)
             letI : IsRiemannianManifold I (X i) :=
               radialScaledManifold (m := mX i) (g i) (hmetric i) (ρ p)⁻¹ (inv_pos.mpr (hρpos p))
             letI : CompleteSpace (X i) :=

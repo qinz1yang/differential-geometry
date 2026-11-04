@@ -64,8 +64,7 @@ open scoped ContDiff Manifold InnerProductSpace Topology
 
 namespace DifferentialGeometry.Topology.Handle
 
-local instance fact_finrank_euclideanSpace_three :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
+attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin
 
 theorem exists_partialDiffeomorph_sphereChartComp
     (F : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3))

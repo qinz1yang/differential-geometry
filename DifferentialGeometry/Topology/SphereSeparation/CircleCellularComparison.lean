@@ -357,10 +357,8 @@ noncomputable def singularChainsBoolHomotopyEquivTwoSingleZero :
 
 section FiniteComparisonFormula
 
-local instance singleZeroPreservesBinaryBiproducts :
-    PreservesBinaryBiproducts
-      (HomologicalComplex.single (ModuleCat ℤ) (ComplexShape.down ℕ) 0) :=
-  preservesBinaryBiproducts_of_preservesBinaryProducts _
+attribute [local instance]
+  preservesBinaryBiproducts_of_preservesBinaryProducts
 
 set_option backward.isDefEq.respectTransparency false in
 lemma singularChainsBoolHomotopyEquivTwoSingleZero_hom_f_zero_ι

@@ -93,9 +93,9 @@ theorem totalNabla0SFun_add {s : ℕ}
     | zero => rw [Fin.cons_zero]; exact hX.symm
     | succ j => rw [Fin.cons_succ]
   rw [component0S_apply, component0S_apply, hcons]
-  rw [Tensor0SSpace.add_apply, totalNabla0SFun_apply_section,
+  rw [add_apply, totalNabla0SFun_apply_section,
     totalNabla0SFun_apply_section, totalNabla0SFun_apply_section, nabla0SFun_add]
-  rw [Tensor0SSpace.add_apply]
+  rw [add_apply]
 
 end Tensor0SBundle
 end DifferentialGeometry

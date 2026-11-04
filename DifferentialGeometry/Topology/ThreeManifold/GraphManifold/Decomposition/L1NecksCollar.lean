@@ -378,13 +378,6 @@ theorem isOpen_bijective_inner_pos
       (continuous_fst.inner (continuous_snd.clm_apply continuous_const))
   exact hF.isOpen_inter_preimage hD (hT1.inter hT2)
 
-theorem bijective_of_mem_range_coe {L : (EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ]
-    EuclideanSpace ℝ (Fin 3)}
-    (h : L ∈ range ((↑) : ((EuclideanSpace ℝ (Fin 2) × ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin 3)) →
-      (EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ] EuclideanSpace ℝ (Fin 3))) : Bijective L := by
-  obtain ⟨e, rfl⟩ := h
-  exact e.bijective
-
 theorem mem_range_coe_of_bijective {L : (EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ]
     EuclideanSpace ℝ (Fin 3)} (h : Bijective L) :
     L ∈ range ((↑) : ((EuclideanSpace ℝ (Fin 2) × ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin 3)) →
@@ -737,7 +730,7 @@ theorem exists_ballSideCollar (H : EdgeHandle W) (b : Bool)
       (fun s hs' => (hGs.contDiffAt (hD.mem_nhds (hmem s hs').1)).differentiableAt (by simp))
       (fun s hs' => (hmem s hs').2.2) (hsph q.1 hz) ⟨(abs_lt.mp hq.2).1, hs⟩
   refine ⟨η, hη, G, hGs.mono (fun q hq => (hCV q hq).1), ?_,
-    fun q hq => bijective_of_mem_range_coe (hCV q hq).2.1, ?_, ?_, hneg⟩
+    fun q hq => ContinuousLinearMap.IsInvertible.bijective (hCV q hq).2.1, ?_, ?_, hneg⟩
   · intro q hq
     rcases le_or_gt 0 q.2 with hs | hs
     · have hqD := (hCV q hq).1

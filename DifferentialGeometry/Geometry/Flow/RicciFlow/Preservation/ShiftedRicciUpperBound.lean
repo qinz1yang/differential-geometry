@@ -66,7 +66,7 @@ theorem ricciUpperBoundReact_add_smul_metric
     rw [rawSym2_eq_of_symm (I := I) (M := M) hsymSh X Y]
     rw [show (TA + c • metricTensorField (I := I) g x) (vec2 (I := I) X Y) =
         TA (vec2 (I := I) X Y) + (c • metricTensorField (I := I) g x) (vec2 (I := I) X Y) from
-      Tensor0SSpace.add_apply 2 x TA (c • metricTensorField (I := I) g x) (vec2 (I := I) X Y)]
+      add_apply TA (c • metricTensorField (I := I) g x) (vec2 (I := I) X Y)]
     rw [show (c • metricTensorField (I := I) g x) (vec2 (I := I) X Y) =
         c * metricTensorField (I := I) g x (vec2 (I := I) X Y) from
       Tensor0SSpace.smul_apply 2 x c (metricTensorField (I := I) g x) (vec2 (I := I) X Y)]

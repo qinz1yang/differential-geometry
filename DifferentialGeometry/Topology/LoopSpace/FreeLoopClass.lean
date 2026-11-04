@@ -51,16 +51,12 @@ private lemma sphereCubeVector_eq_param (x : I^(Fin 2)) (hx : x ∉ Cube.boundar
   classical
   simp only [sphereCubeVector, ite_eq_right hx, sphereCubeInteriorParam, openCubeCoordinate]
 
-lemma matrix_cons_apply_two (a b c : ℝ) : (![a, b, c] : Fin 3 → ℝ) 2 = c := by
-  rw [Matrix.cons_val_two]
-  rfl
-
 private lemma norm_sq_sphereCubeInteriorParam (p : ℝ × ℝ) :
     ‖sphereCubeInteriorParam p‖ ^ 2 = 1 := by
   have hd : 1 + p.1 ^ 2 + p.2 ^ 2 ≠ 0 := by positivity
   rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_three]
-  simp only [sphereCubeInteriorParam, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    matrix_cons_apply_two]
+  simp [sphereCubeInteriorParam, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+    Matrix.cons_val_two]
   field_simp
   ring
 
@@ -68,7 +64,7 @@ private lemma inner_sphereCubeInteriorParam_single (p : ℝ × ℝ) :
     inner ℝ (sphereCubeInteriorParam p) (EuclideanSpace.single 2 1) =
       (p.1 ^ 2 + p.2 ^ 2 - 1) / (1 + p.1 ^ 2 + p.2 ^ 2) := by
   rw [EuclideanSpace.inner_single_right]
-  simp only [sphereCubeInteriorParam, PiLp.toLp_apply, matrix_cons_apply_two]
+  simp only [sphereCubeInteriorParam, PiLp.toLp_apply, Matrix.cons_val_two]
   simp
 
 private lemma norm_single_two : ‖(EuclideanSpace.single 2 1 : ThreeSpace)‖ ^ 2 = 1 := by
@@ -312,10 +308,6 @@ lemma euclideanSpace_single_two_one_apply_one : ((EuclideanSpace.single 2 1 : Th
   have h : ¬ ((1 : Fin 3) = 2) := by decide
   simp only [euclideanSpace_single_two_one_eq_piLp_single, PiLp.single_apply, h, ite_false]
 
-lemma euclideanSpace_single_two_one_apply_two : ((EuclideanSpace.single 2 1 : ThreeSpace)) 2 = 1 := by
-  simp only [euclideanSpace_single_two_one_eq_piLp_single, PiLp.single_apply]
-  norm_num
-
 private lemma sf_param_zero (p : ℝ × ℝ) :
     sfParam p 0 = 2 * p.1 / (1 + p.1 ^ 2 + p.2 ^ 2) := by
   simp only [sfParam, PiLp.toLp_apply, Matrix.cons_val_zero]
@@ -346,7 +338,7 @@ private lemma sf_norm_sq_sub (p : ℝ × ℝ) :
     ‖sfParam p - EuclideanSpace.single 2 1‖ ^ 2 = 4 / (p.1 ^ 2 + p.2 ^ 2 + 1) := by
   have hd := sq_add_sq_add_one_ne_zero p
   rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_three]
-  simp only [PiLp.sub_apply, euclideanSpace_single_two_one_apply_zero, euclideanSpace_single_two_one_apply_one, euclideanSpace_single_two_one_apply_two, sub_zero,
+  simp only [PiLp.sub_apply, euclideanSpace_single_two_one_apply_zero, euclideanSpace_single_two_one_apply_one, PiLp.single_eq_same, sub_zero,
     sf_param_zero, sf_param_one, sf_param_two]
   field_simp
   ring
@@ -514,7 +506,7 @@ private lemma sf_param_recover (v : ThreeSpace) (hv : ‖v‖ = 1)
     ne_of_gt (pow_pos (norm_pos_iff.mpr (sub_ne_zero.mpr hne)) 2)
   have hT : ‖v - EuclideanSpace.single 2 1‖ ^ 2 = 2 - 2 * (v 2) := by
     rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_three]
-    simp only [PiLp.sub_apply, euclideanSpace_single_two_one_apply_zero, euclideanSpace_single_two_one_apply_one, euclideanSpace_single_two_one_apply_two, sub_zero]
+    simp only [PiLp.sub_apply, euclideanSpace_single_two_one_apply_zero, euclideanSpace_single_two_one_apply_one, PiLp.single_eq_same, sub_zero]
     nlinarith [hv2]
   rw [sf_param_recover_aux (v 0) (v 1) (v 2) _ hTne hv2 hT]
   apply PiLp.ext

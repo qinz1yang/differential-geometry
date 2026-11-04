@@ -145,8 +145,6 @@ theorem not_core_of_wall {z : ℂ} (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ R
 
 theorem neg_conj_im (u : ℂ) : (-conj u).im = u.im := by simp
 
-theorem neg_conj_re (u : ℂ) : (-conj u).re = -u.re := by simp
-
 theorem norm_neg_conj_add (u : ℂ) : ‖-conj u + 3 / 2‖ = ‖u - 3 / 2‖ := by
   rw [show -conj u + 3 / 2 = conj (-(u - 3 / 2)) by simp [map_ofNat]; ring, Complex.norm_conj,
     norm_neg]
@@ -368,19 +366,19 @@ theorem nonempty_foldData : Nonempty σ.FoldData := by
     · intro z hz hw
       have hc := σ.not_core_of_wall h₁ h₂ hz.1 hw
       simp only [hfdef]
-      rw [neg_conj_re, hF1 z fun h' => by linarith [h'.2]]
+      rw [Complex.neg_re (conj (F z)), Complex.conj_re, hF1 z fun h' => by linarith [h'.2]]
       linarith [σ.foldE_wall_zero_re hθ h₁ (p := p) hz hw]
     · intro z hz hw
       have hc := σ.not_core_of_wall h₁ h₂ hz.1 hw
       have hx : z.re = σ.width := by
         change σ.width - z.re = 0 at hw; linarith
       simp only [hfdef]
-      rw [neg_conj_re, hF1 z fun h' => by linarith [h'.2]]
+      rw [Complex.neg_re (conj (F z)), Complex.conj_re, hF1 z fun h' => by linarith [h'.2]]
       linarith [σ.foldE_wall_one_re hθ h₁ hp hz hx]
     · intro z hz hw
       have hc := σ.not_core_of_wall h₁ h₂ hz.1 hw
       simp only [hfdef]
-      rw [neg_conj_re, hF1 z fun h' => by linarith [h'.2]]
+      rw [Complex.neg_re (conj (F z)), Complex.conj_re, hF1 z fun h' => by linarith [h'.2]]
       have := σ.foldE_wall_two_re hθ h₁ hp hpθ hz hw
       constructor <;> linarith [this.1, this.2]
     · have := hfapex.self_of_nhds

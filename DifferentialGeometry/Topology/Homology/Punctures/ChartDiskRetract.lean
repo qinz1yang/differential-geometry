@@ -181,10 +181,6 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M]
 noncomputable def isChartDisk.rangeHomeomorph (he : isChartDisk e) : Disk n ≃ₜ range e :=
   he.isClosedEmbedding.isEmbedding.toHomeomorph
 
-@[simp] theorem isChartDisk.rangeHomeomorph_symm_apply (he : isChartDisk e) (v : Disk n) :
-    he.rangeHomeomorph.symm ⟨e v, mem_range_self v⟩ = v :=
-  _root_.Topology.IsEmbedding.toHomeomorph_symm_apply _ v
-
 noncomputable def isChartDisk.annulusHomotopy (he : isChartDisk e) (p : I × M) : M := by
   classical
   exact if hx : p.2 ∈ range e then
@@ -192,7 +188,7 @@ noncomputable def isChartDisk.annulusHomotopy (he : isChartDisk e) (p : I × M) 
 
 theorem isChartDisk.annulusHomotopy_apply (he : isChartDisk e) (t : I) (v : Disk n) :
     he.annulusHomotopy (t, e v) = e (annulusDeform n (t, v)) := by
-  simp [isChartDisk.annulusHomotopy, mem_range_self v]
+  simp [isChartDisk.annulusHomotopy, isChartDisk.rangeHomeomorph, mem_range_self v]
 
 theorem isChartDisk.annulusHomotopy_of_notMem (he : isChartDisk e) (t : I) {x : M}
     (hx : x ∉ range e) : he.annulusHomotopy (t, x) = x := by
@@ -236,7 +232,7 @@ theorem isChartDisk.continuousOn_annulusHomotopy (he : isChartDisk e) {S : Set (
     obtain ⟨v, hv, hq⟩ := q.2.2
     have : (⟨(q : I × M).2, hmem q⟩ : range e) = ⟨e v, mem_range_self v⟩ := Subtype.ext hq.symm
     change (he.rangeHomeomorph.symm ⟨(q : I × M).2, hmem q⟩ : EuclideanSpace ℝ (Fin n)) ≠ 0
-    rw [this, he.rangeHomeomorph_symm_apply]
+    rw [this, isChartDisk.rangeHomeomorph, _root_.Topology.IsEmbedding.toHomeomorph_symm_apply]
     exact hS v hv
 
 theorem isChartDisk.isHomotopyEquivInclusion_annulus (he : isChartDisk e) {ρ : ℝ} (hρ : 0 ≤ ρ)

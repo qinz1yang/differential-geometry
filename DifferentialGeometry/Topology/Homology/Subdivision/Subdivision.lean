@@ -185,11 +185,6 @@ variable (R : ModuleCat.{u} ℤ)
 
 open AffChain
 
-lemma toSSetObjEquiv_affSing {X : TopCat.{u}} {m : ℕ} (σ : C(Δ m, X)) {k : ℕ}
-    (w : Fin (k + 1) → Δ m) :
-    X.toSSetObjEquiv _ (affSing σ w) = σ.comp (affineSimplex w) :=
-  Equiv.apply_symm_apply _ _
-
 lemma sing_toSSetObjEquiv {X : TopCat.{u}} {k : ℕ} (τ : Sing X k) :
     sing (X.toSSetObjEquiv _ τ) = τ :=
   Equiv.symm_apply_apply _ _
@@ -225,7 +220,7 @@ lemma toChain_barycentricSubdivisionComponent {X : TopCat.{u}} {m : ℕ} (σ : C
       (toChain R σ k).comp (barycentricSubdivision k).toAddMonoidHom from DFunLike.congr_fun this c
   ext w : 2
   simp only [AddMonoidHom.comp_apply, Finsupp.singleAddHom_apply, toChain_single, one_smul,
-    rightComp_apply_eq, ι_barycentricSubdivisionComponent, toSSetObjEquiv_affSing]
+    rightComp_apply_eq, ι_barycentricSubdivisionComponent, affSing, sing, Equiv.apply_symm_apply]
   rw [← toChain_push, push_barycentricSubdivision, push_single, push_affineSimplex_comp_idVerts]
   rfl
 
@@ -245,7 +240,7 @@ lemma toChain_subdivisionHomotopyComponent {X : TopCat.{u}} {m : ℕ} (σ : C(Δ
       (toChain R σ (k + 1)).comp (subdivisionHomotopyMap k).toAddMonoidHom from DFunLike.congr_fun this c
   ext w : 2
   simp only [AddMonoidHom.comp_apply, Finsupp.singleAddHom_apply, toChain_single, one_smul,
-    rightComp_apply_eq, ι_subdivisionHomotopyComponent, toSSetObjEquiv_affSing]
+    rightComp_apply_eq, ι_subdivisionHomotopyComponent, affSing, sing, Equiv.apply_symm_apply]
   rw [← toChain_push, push_subdivisionHomotopyMap, push_single, push_affineSimplex_comp_idVerts]
   rfl
 

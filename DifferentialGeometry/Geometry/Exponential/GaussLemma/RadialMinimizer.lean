@@ -160,7 +160,7 @@ private theorem radialDist_endpoint_le_pathELength
     with hφ_def
   have hγcont : ContinuousOn γ (Set.Icc a b) := hγ.continuousOn
   have hψcont : ContinuousOn ψ ψ.source :=
-    (NormalCoordinates.normalChartAt_contMDiffOn (I := I) g p).continuousOn
+    ((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).continuousOn
   have hccont : ContinuousOn c (Set.Icc a b) := hψcont.comp hγcont hsrc
   have hρc : ContinuousOn ρ (Set.Icc a b) :=
     ((psd_sqrt_lipschitz B hBsym hBnn).continuous.comp_continuousOn hccont)
@@ -216,7 +216,7 @@ private theorem radialDist_endpoint_le_pathELength
       have hγdiff : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ (Set.Icc a b) x :=
         (hγ.mdifferentiableOn (by norm_num)) x hxIcc
       have hψdiff : MDifferentiableWithinAt I 𝓘(ℝ, E) ψ ψ.source (γ x) :=
-        (NormalCoordinates.normalChartAt_contMDiffOn (I := I) g p).mdifferentiableOn
+        ((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
           one_ne_zero (γ x) (hsrc x hxIcc)
       have hcomp : MDifferentiableWithinAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c (Set.Icc a b) x :=
         hψdiff.comp x hγdiff (fun t ht => hsrc t ht)
@@ -274,7 +274,7 @@ private theorem radialDist_endpoint_le_pathELength
           have hγdiff : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ (Set.Icc a b) x :=
             (hγ.mdifferentiableOn (by norm_num)) x hxIcc
           have hψdiff : MDifferentiableWithinAt I 𝓘(ℝ, E) ψ ψ.source (γ x) :=
-            (NormalCoordinates.normalChartAt_contMDiffOn (I := I) g p).mdifferentiableOn
+            ((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
               one_ne_zero (γ x) (hsrc x hxIcc)
           have hchain := mfderivWithin_comp (I := 𝓘(ℝ, ℝ)) (I' := I) (I'' := 𝓘(ℝ, E))
             (f := γ) (g := ψ) (s := Set.Icc a b) (u := ψ.source) x hψdiff hγdiff
@@ -298,7 +298,7 @@ private theorem radialDist_endpoint_le_pathELength
       have hγdiff : MDifferentiableAt 𝓘(ℝ, ℝ) I γ x :=
         ((hγ.mdifferentiableOn (by norm_num)) x hxIcc).mdifferentiableAt hmem
       have hψdiff : MDifferentiableAt I 𝓘(ℝ, E) ψ (γ x) :=
-        ((NormalCoordinates.normalChartAt_contMDiffOn (I := I) g p).mdifferentiableOn
+        (((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
           one_ne_zero (γ x) (hsrc x hxIcc)).mdifferentiableAt
           ((NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds (hsrc x hxIcc))
       have hcdiff : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c x := hψdiff.comp x hγdiff
@@ -396,7 +396,7 @@ private theorem mfderiv_expMap_injective_of_norm_lt_radius
     rw [hψ_def, NormalCoordinates.normalChartAt_source_eq]
     exact Φ.map_source hsrc
   have hψ_diff : MDifferentiableAt I 𝓘(ℝ, E) ψ (Φ u) :=
-    ((NormalCoordinates.normalChartAt_contMDiffOn (I := I) g p).mdifferentiableOn
+    (((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
       one_ne_zero (Φ u) hΦu_target).mdifferentiableAt
       ((NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds hΦu_target)
   have hchain := mfderiv_comp (I := 𝓘(ℝ, E)) (I' := I) (I'' := 𝓘(ℝ, E))
@@ -450,7 +450,7 @@ theorem normalBall_radial_length_le_riemannianEDist
   have hγ1' : γ 1 = q := by simp [hq_def, hγ1]
   set hM : M → ℝ := fun x => nE (ψ x) with hhM_def
   have hψcont : ContinuousOn ψ ψ.source :=
-    (NormalCoordinates.normalChartAt_contMDiffOn (I := I) g p).continuousOn
+    ((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).continuousOn
   have hhM_cont : ContinuousOn hM ψ.source := hnE_cont.comp_continuousOn hψcont
   have hγcont : Continuous γ := hγ_smooth.continuous
   have hψp : ψ p = 0 := by rw [hψ_def]; exact NormalCoordinates.normalChartAt_centre (I := I) g p
@@ -703,7 +703,7 @@ private theorem minimizer_confined_to_C2_ball
   set ρ : ℝ → ℝ := fun t => Real.sqrt (B (c t) (c t)) with hρ_def
   have hγcont : ContinuousOn γ (Set.Icc a b) := hγ.continuousOn
   have hψcont : ContinuousOn ψ ψ.source :=
-    (NormalCoordinates.normalChartAt_contMDiffOn (I := I) g p).continuousOn
+    ((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).continuousOn
   have hccont : ContinuousOn c (Set.Icc a b) := hψcont.comp hγcont hγ_inBall
   have hρc : ContinuousOn ρ (Set.Icc a b) :=
     ((psd_sqrt_lipschitz B hBsym hBnn).continuous.comp_continuousOn hccont)
@@ -849,7 +849,7 @@ private theorem radial_minimizer_radiality
     fun t ht => mem_expDomain_of_norm_lt_radius (I := I) g p (hbball t ht)
   have hγcont : ContinuousOn γ (Set.Icc a b) := hγ.continuousOn
   have hψcont : ContinuousOn ψ ψ.source :=
-    (NormalCoordinates.normalChartAt_contMDiffOn (I := I) g p).continuousOn
+    ((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).continuousOn
   have hccont : ContinuousOn c (Set.Icc a b) := hψcont.comp hγcont hγ_inBall
   have hρc : ContinuousOn ρ (Set.Icc a b) :=
     ((psd_sqrt_lipschitz B hBsym hBnn).continuous.comp_continuousOn hccont)
@@ -906,7 +906,7 @@ private theorem radial_minimizer_radiality
       have hγdiff : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ (Set.Icc a b) x :=
         (hγ.mdifferentiableOn (by norm_num)) x hxIcc
       have hψdiff : MDifferentiableWithinAt I 𝓘(ℝ, E) ψ ψ.source (γ x) :=
-        (NormalCoordinates.normalChartAt_contMDiffOn (I := I) g p).mdifferentiableOn
+        ((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
           one_ne_zero (γ x) (hsrc x hxIcc)
       have hcomp : MDifferentiableWithinAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c (Set.Icc a b) x :=
         hψdiff.comp x hγdiff (fun t ht => hsrc t ht)
@@ -964,7 +964,7 @@ private theorem radial_minimizer_radiality
           have hγdiff : MDifferentiableWithinAt 𝓘(ℝ, ℝ) I γ (Set.Icc a b) x :=
             (hγ.mdifferentiableOn (by norm_num)) x hxIcc
           have hψdiff : MDifferentiableWithinAt I 𝓘(ℝ, E) ψ ψ.source (γ x) :=
-            (NormalCoordinates.normalChartAt_contMDiffOn (I := I) g p).mdifferentiableOn
+            ((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
               one_ne_zero (γ x) (hsrc x hxIcc)
           have hchain := mfderivWithin_comp (I := 𝓘(ℝ, ℝ)) (I' := I) (I'' := 𝓘(ℝ, E))
             (f := γ) (g := ψ) (s := Set.Icc a b) (u := ψ.source) x hψdiff hγdiff
@@ -988,7 +988,7 @@ private theorem radial_minimizer_radiality
       have hγdiff : MDifferentiableAt 𝓘(ℝ, ℝ) I γ x :=
         ((hγ.mdifferentiableOn (by norm_num)) x hxIcc).mdifferentiableAt hmem
       have hψdiff : MDifferentiableAt I 𝓘(ℝ, E) ψ (γ x) :=
-        ((NormalCoordinates.normalChartAt_contMDiffOn (I := I) g p).mdifferentiableOn
+        (((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
           one_ne_zero (γ x) (hsrc x hxIcc)).mdifferentiableAt
           ((NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds (hsrc x hxIcc))
       have hcdiff : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c x := hψdiff.comp x hγdiff
@@ -1128,7 +1128,7 @@ private theorem radial_minimizer_radiality
     have hγdiff : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t :=
       ((hγ.mdifferentiableOn (by norm_num)) t htIcc).mdifferentiableAt hmem
     have hψdiff : MDifferentiableAt I 𝓘(ℝ, E) ψ (γ t) :=
-      ((NormalCoordinates.normalChartAt_contMDiffOn (I := I) g p).mdifferentiableOn
+      (((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
         one_ne_zero (γ t) (hsrc t htIcc)).mdifferentiableAt
         ((NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds (hsrc t htIcc))
     have hcdiff : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c t := hψdiff.comp t hγdiff
@@ -1318,7 +1318,7 @@ theorem normalBall_radial_minimizer_equality_engine
       have hγdiff : MDifferentiableAt 𝓘(ℝ, ℝ) I γ t :=
         ((hγ.mdifferentiableOn (by norm_num)) t htIcc).mdifferentiableAt hmem
       have hψdiff : MDifferentiableAt I 𝓘(ℝ, E) ψ (γ t) :=
-        ((NormalCoordinates.normalChartAt_contMDiffOn (I := I) g p).mdifferentiableOn
+        (((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).mdifferentiableOn
           one_ne_zero (γ t) (hγ_inBall t htIcc)).mdifferentiableAt
           ((NormalCoordinates.normalChartAt_open_source (I := I) g p).mem_nhds (hγ_inBall t htIcc))
       have hcdiff : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, E) c t := hψdiff.comp t hγdiff
@@ -1328,7 +1328,7 @@ theorem normalBall_radial_minimizer_equality_engine
       exact @HasFDerivAt.hasDerivAt ℝ _ E _ _ _ c t
         IsBoundedSMul.continuousSMul _ hmf
     have hccont : ContinuousOn c (Set.Icc a b) :=
-      ((NormalCoordinates.normalChartAt_contMDiffOn (I := I) g p).continuousOn).comp
+      (((NormalCoordinates.normalChartAt (I := I) g p).contMDiffOn_toFun).continuousOn).comp
         hγ.continuousOn hγ_inBall
     have hρc : ContinuousOn ρ (Set.Icc a b) :=
       ((psd_sqrt_lipschitz B hBsym hBnn).continuous.comp_continuousOn hccont)
@@ -1604,7 +1604,7 @@ private theorem exists_forward_confinement_to_smallBall
   have hρt₀ : ρ t₀ = 0 := by
     rw [hρ_def]; simp only [hq, hψq, map_zero, Real.sqrt_zero]
   have hψcont : ContinuousOn ψ ψ.source := by
-    rw [hψ_def]; exact (NormalCoordinates.normalChartAt_contMDiffOn (I := I) g q).continuousOn
+    rw [hψ_def]; exact ((NormalCoordinates.normalChartAt (I := I) g q).contMDiffOn_toFun).continuousOn
   have hρ_contWithin : ContinuousWithinAt ρ (Set.Icc a b ∩ γ ⁻¹' ψ.source) t₀ := by
     have hcomp : ContinuousWithinAt (fun t => ψ (γ t))
         (Set.Icc a b ∩ γ ⁻¹' ψ.source) t₀ := by
@@ -1783,7 +1783,7 @@ private theorem path_confined_to_normalBall
     rw [hψ_def]; exact NormalCoordinates.normalChartAt_open_source (I := I) g c
   have hγcont : ContinuousOn γ (Set.Icc (0 : ℝ) 1) := hγ.continuousOn
   have hψcont : ContinuousOn ψ ψ.source := by
-    rw [hψ_def]; exact (NormalCoordinates.normalChartAt_contMDiffOn (I := I) g c).continuousOn
+    rw [hψ_def]; exact ((NormalCoordinates.normalChartAt (I := I) g c).contMDiffOn_toFun).continuousOn
   set S : Set ℝ := {t : ℝ | t ∈ Set.Icc (0 : ℝ) 1 ∧
       ∀ s ∈ Set.Icc (0 : ℝ) t, γ s ∈ ψ.source ∧ ρ s ≤ L₀} with hS_def
   suffices hS1 : (1 : ℝ) ∈ S by

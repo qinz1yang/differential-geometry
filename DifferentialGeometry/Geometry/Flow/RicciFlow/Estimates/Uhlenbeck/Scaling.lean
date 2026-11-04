@@ -175,7 +175,7 @@ private local instance exteriorFiberBundle : FiberBundle (⋀[ℝ]^2 F) (fun y =
   Bundle.ExteriorPower.fiberBundle F V 2
 
 private local instance exteriorVectorBundle : VectorBundle ℝ (⋀[ℝ]^2 F) (fun y => ⋀[ℝ]^2 (V y)) :=
-  Bundle.ExteriorPower.vector_bundle F V 2
+  (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
 
 private local instance exteriorSmooth :
     ContMDiffVectorBundle ∞ (⋀[ℝ]^2 F) (fun y => ⋀[ℝ]^2 (V y)) I :=
@@ -336,7 +336,7 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_evolution_parabolic_scaling
     letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
     letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
     letI := Bundle.ExteriorPower.fiberBundle F V 2
-    letI := Bundle.ExteriorPower.vector_bundle F V 2
+    letI := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     letI := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
     let P := selfAdjointSubbundle (I := I) (F := ⋀[ℝ]^2 F)

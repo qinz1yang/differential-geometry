@@ -153,13 +153,17 @@ theorem leftLoop_eq_of_le (D : GradientLikeStrip I f a b crit) {q : M} (hq : q �
       morseNorm n (c • y) ^ 2 = c ^ 2 * (2 * ε') := by
     intro y hy c
     rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
-      (D.chart q hq).hk, ModelField.negPart_smul, ModelField.posPart_smul, hy.1, smul_zero,
-      norm_zero, norm_smul, mul_pow, hy.2, Real.norm_eq_abs, sq_abs]
+      (D.chart q hq).hk, ← ModelField.negPartL_apply (y := c • y),
+      ContinuousLinearMap.map_smul, ModelField.negPartL_apply,
+      ← ModelField.posPartL_apply (y := c • y), ContinuousLinearMap.map_smul,
+      ModelField.posPartL_apply, hy.1, smul_zero, norm_zero, norm_smul, mul_pow, hy.2,
+      Real.norm_eq_abs, sq_abs]
     ring
   have hpos0 : ∀ y ∈ (D.chart q hq).leftModelSphere ε', ∀ c : ℝ,
       posPart (D.chart q hq).hk (c • y) = 0 := by
     intro y hy c
-    rw [ModelField.posPart_smul, hy.1, smul_zero]
+    rw [← ModelField.posPartL_apply (y := c • y), ContinuousLinearMap.map_smul,
+      ModelField.posPartL_apply, hy.1, smul_zero]
   have hball : ∀ y ∈ (D.chart q hq).leftModelSphere ε', ∀ s ∈ Icc 0 (ε - ε'),
       Real.sqrt (1 + s / ε') • y ∈ Metric.ball (0 : Fin n → ℝ) (D.chart q hq).R' ∧
         (D.chart q hq).r₀ ^ 2 < morseNorm n (Real.sqrt (1 + s / ε') • y) ^ 2 := by
@@ -311,7 +315,9 @@ theorem leftLoop_eq_of_le (D : GradientLikeStrip I f a b crit) {q : M} (hq : q �
   · intro y hy
     refine ⟨Real.sqrt (1 + (ε - ε') / ε') • y, ⟨hpos0 y hy _, ?_⟩,
       (hmain y hy _ ⟨sub_nonneg.2 hε'ε, le_rfl⟩).symm⟩
-    rw [ModelField.negPart_smul, norm_smul, mul_pow, hy.2, Real.norm_eq_abs, sq_abs,
+    rw [← ModelField.negPartL_apply (y := Real.sqrt (1 + (ε - ε') / ε') • y),
+      ContinuousLinearMap.map_smul, ModelField.negPartL_apply, norm_smul, mul_pow, hy.2,
+      Real.norm_eq_abs, sq_abs,
       Real.sq_sqrt (by have := div_nonneg (sub_nonneg.2 hε'ε) hε'.le; linarith only [this])]
     field_simp
     ring

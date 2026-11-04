@@ -88,15 +88,15 @@ theorem pullbackOfImmersion_eq_cross {P Q N : Type u}
         (gN.pullbackOfImmersion (I := 𝓡 3) F hF hFinj) e := by
   have heinj : ∀ x, Function.Injective (mfderiv (𝓡 3) (𝓡 3) (e : P → Q) x) := by
     intro x
-    rw [← e.mfderivToContinuousLinearEquiv_coe infty_ne_zero]
-    exact (e.mfderivToContinuousLinearEquiv infty_ne_zero x).injective
+    rw [← e.mfderivToContinuousLinearEquiv_coe (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)]
+    exact (e.mfderivToContinuousLinearEquiv (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) x).injective
   have hcomp := SmoothRiemannianMetric.pullbackOfImmersion_comp
     (g := gN) (h := F) (f := (e : P → Q)) hF e.contMDiff hFinj heinj
   have hleft : gN.pullbackOfImmersion (I := 𝓡 3) G hG hGinj =
       gN.pullbackOfImmersion (I := 𝓡 3) (F ∘ (e : P → Q)) (hF.comp e.contMDiff)
         (fun x => by
-          rw [mfderiv_comp x (hF.mdifferentiableAt infty_ne_zero)
-            (e.contMDiff.mdifferentiableAt infty_ne_zero)]
+          rw [mfderiv_comp x (hF.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero))
+            (e.contMDiff.mdifferentiableAt (WithTop.coe_ne_zero.mpr ENat.top_ne_zero))]
           exact (hFinj ((e : P → Q) x)).comp (heinj x)) := by
     apply SmoothRiemannianMetric.ext_inner
     intro x v w

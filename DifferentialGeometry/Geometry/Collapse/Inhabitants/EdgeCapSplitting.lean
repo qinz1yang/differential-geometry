@@ -14,12 +14,14 @@ open DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
 open DifferentialGeometry.Geometry.Collapse.EdgeCapDistance
 open DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier
 open scoped Manifold ContDiff Topology
-attribute [local instance] capExampleSigma capExampleMetricSpace capExampleEDist
-  capExampleDist capExampleUniform capExampleEMetric capExamplePseudo capExampleBundle
-  capExampleRiemannian capExampleContinuous capExampleComplete capExampleProper capExampleDimension
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
+attribute [local instance] capExampleSigma capExampleMetricSpace capExampleEDist
+  capExampleDist capExampleUniform capExampleEMetric capExamplePseudo capExampleBundle
+  capExampleRiemannian capExampleComplete capExampleProper capExampleDimension
+local instance :
+    IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : E3 → Type _) :=
+  Bundle.instIsContinuousRiemannianBundle capExampleMetric.toContinuousRiemannianMetric
 
 namespace DifferentialGeometry.Geometry.Collapse.EdgeCapSplitting
 
@@ -89,10 +91,10 @@ local instance capSurfaceBundle : RiemannianBundle (TangentSpace (𝓡 2) : E2 �
   ⟨(scaledCapMetric capExampleEpsilon capExampleEpsilon_pos).toRiemannianMetric⟩
 local instance capSurfaceRiemannian : IsRiemannianManifold (𝓡 2) E2 :=
   inducedMetricSpace_isRiemannianManifold (scaledCapMetric capExampleEpsilon capExampleEpsilon_pos)
-local instance capSurfaceContinuous :
+local instance :
     IsContinuousRiemannianBundle E2 (TangentSpace (𝓡 2) : E2 → Type _) :=
-  isContinuousRiemannianBundle_of_smoothRiemannianMetric
-    (scaledCapMetric capExampleEpsilon capExampleEpsilon_pos)
+  Bundle.instIsContinuousRiemannianBundle
+    (scaledCapMetric capExampleEpsilon capExampleEpsilon_pos).toContinuousRiemannianMetric
 local instance capSurfaceComplete : CompleteSpace E2 :=
   (scaledCapComplete capExampleEpsilon capExampleEpsilon_pos).complete
 local instance capSurfaceProper : ProperSpace E2 :=

@@ -9,8 +9,6 @@ public import DifferentialGeometry.Topology.Manifold.ExtChartAt
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 open Asymptotics Bundle Set Function Filter
@@ -39,10 +37,6 @@ local instance endomorphismTopology :
 local instance endomorphismFiberBundle :
     FiberBundle (F →L[ℝ] F) (fun x => V x →L[ℝ] V x) :=
   Bundle.ContinuousLinearMap.fiberBundle (RingHom.id ℝ) F V F V
-
-local instance endomorphismVectorBundle :
-    VectorBundle ℝ (F →L[ℝ] F) (fun x => V x →L[ℝ] V x) :=
-  Bundle.ContinuousLinearMap.vectorBundle (RingHom.id ℝ) F V F V
 
 private theorem continuousLinearMap_comp_hasDerivAt
     {G K : Type*} [AddCommGroup G] [Module ℝ G] [TopologicalSpace G]

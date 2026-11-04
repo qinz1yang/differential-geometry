@@ -146,7 +146,10 @@ theorem mvShortComplex_shortExact : (mvShortComplex A B R).ShortExact where
   exact := (isPushout A B R).exact_shortComplex
   mono_f := by
     dsimp [mvShortComplex]
-    exact mono_of_mono_fac (biprod.lift_fst _ _)
+    have hι₁ : Mono (ι₁ A B R) :=
+      inferInstanceAs (Mono (SSet.chainComplexMap
+        (SSetPair.of (SSet.Subcomplex.homOfLE (inf_le_left : A ⊓ B ≤ A))).hom R))
+    exact @biprod.mono_lift_of_mono_left _ _ _ _ _ _ _ _ _ hι₁
   epi_g := (isPushout A B R).epi_shortComplex_g
 
 def mvδ (n : ℕ) :

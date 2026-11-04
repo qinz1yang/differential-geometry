@@ -313,7 +313,7 @@ private lemma pureRGenuineEndoFib_eq_comp
       TensorRSSpace.ofCLM
         ((pureREndoOpFib (I := I) (M := M) g m x).comp
           (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (m + 1) I x from W.toSection x)) := by
-  apply tensorRSSpace_ext (𝕜 := ℝ) 0 (m + 1) x
+  apply ContinuousLinearMap.ext
   intro d
   apply tensor0SSpace_ext (𝕜 := ℝ) (m + 1) x
   intro v

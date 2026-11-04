@@ -97,7 +97,7 @@ variable {D c X DQ i}
 theorem ccV_sphereSide {c' : Fin D.sphereSeamCount} (hc : D.ccS c X DQ i c') (b : Bool) :
     D.ccV c X DQ i (D.sphereSide c' b) := by
   let z₀ : ClosureSphere.{u} :=
-    @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ closureSphere_connectedSpace)
+    @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u}))
   have hT := (D.sphereSeam c').zeroSphere_subset_target ⟨z₀, rfl⟩
   exact ccV_of_transport_mem (D.zeroSphere_subset_image c' b ⟨z₀, rfl⟩)
     (D.sphereTarget_subset_compl hc.1 hT) (hc.2 ⟨_, hT, rfl⟩)
@@ -355,7 +355,7 @@ theorem cc_cover :
     have hsp : X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b)) = i :=
       (piece_eq_of_mem x.2 (X.range_cap_subset_spherePiece DQ (sideCopy b) hj)).symm
     let z₀ : ClosureSphere.{u} :=
-      @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ closureSphere_connectedSpace)
+      @Nonempty.some _ (@ConnectedSpace.toNonempty _ _ (PathConnectedSpace.connectedSpace : ConnectedSpace ClosureSphere.{u}))
     have hz := D.zeroSphere_subset_image c b ⟨z₀, rfl⟩
     rw [Vertex.image_eq_range_piece] at hz
     obtain ⟨q, hq⟩ := hz
@@ -797,7 +797,7 @@ theorem cc_torusSeam_face (d : Fin (Nat.card {d // D.ccT c X DQ i d})) (b : Bool
   refine ⟨(ccEquiv _).symm ⟨f, hF⟩, ?_, ?_⟩
   · rw [ccFaceOwner_eq_iff, Equiv.apply_symm_apply]
     exact hfo
-  · rw [ccFaceKind_symm, hfk, ccKind_torusSeam (ccEquiv _ d).2, ccEquiv_symm_val]
+  · rw [ccFaceKind_symm, hfk, ccKind_torusSeam (ccEquiv _ d).2, Equiv.symm_apply_apply]
 
 theorem cc_face_sphereSeam (f : Fin (Nat.card {f // D.ccF c X DQ i f}))
     (d : Fin (Nat.card {c' // D.ccS c X DQ i c'})) (b : Bool)
@@ -828,7 +828,7 @@ theorem cc_sphereSeam_face (d : Fin (Nat.card {c' // D.ccS c X DQ i c'})) (b : B
     unfold ccSphereSide
     congr 1
     exact Subtype.ext hfo
-  · rw [ccFaceKind_symm, hfk, ccKind_sphereSeam (ccEquiv _ d).2, ccEquiv_symm_val]
+  · rw [ccFaceKind_symm, hfk, ccKind_sphereSeam (ccEquiv _ d).2, Equiv.symm_apply_apply]
 
 end DecompositionCertificate
 

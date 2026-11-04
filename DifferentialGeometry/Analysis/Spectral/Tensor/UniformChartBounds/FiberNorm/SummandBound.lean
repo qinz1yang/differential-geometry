@@ -359,7 +359,7 @@ private lemma section_omega_eIdx_apply_eq_sum_gram_components
             ((dualCoordinateProductMultilinearMap (E := E) r Idx').compContinuousLinearMap
               (fun _ : Fin r => T.continuousLinearMapAt ℝ b))))
     (fun k : Fin s => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α (Jdx k) b) = _
-  rw [Tensor0SSpace.eval_eq, Tensor0SSpace.sum_apply]
+  rw [Tensor0SSpace.eval_eq, sum_apply]
   refine Finset.sum_congr rfl ?_
   intro Idx' _
   rw [map_smul]

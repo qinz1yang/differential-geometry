@@ -33,7 +33,7 @@ theorem gradientRicciSoliton_iff_normSq0S_eq_zero
     apply (normSq0S_eq_zero_iff (I := I) g x 2 _).mpr
     apply (tensor0S_eq_zero_iff_vec2 (I := I) _).mpr
     intro v w
-    simp only [Tensor0SSpace.sub_apply, Tensor0SSpace.add_apply,
+    simp only [Tensor0SSpace.sub_apply, add_apply,
       Tensor0SSpace.smul_apply, metricTensor0S_apply, smul_eq_mul]
     change metricRicciAt (I := I) g x (vec2 v w) +
       hessianSec (I := I) (metricCov (I := I) g) (metricCov_smooth (I := I) g)
@@ -42,7 +42,7 @@ theorem gradientRicciSoliton_iff_normSq0S_eq_zero
   · intro h x v w
     have hx := (normSq0S_eq_zero_iff (I := I) g x 2 _).mp (h x)
     have hv := (tensor0S_eq_zero_iff_vec2 (I := I) _).mp hx v w
-    simp only [Tensor0SSpace.sub_apply, Tensor0SSpace.add_apply,
+    simp only [Tensor0SSpace.sub_apply, add_apply,
       Tensor0SSpace.smul_apply, metricTensor0S_apply, smul_eq_mul] at hv
     exact sub_eq_zero.mp hv
 

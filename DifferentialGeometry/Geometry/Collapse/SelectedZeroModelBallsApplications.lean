@@ -113,7 +113,7 @@ theorem exists_selected_zero_stratum_cover_with_model_balls (hE : Module.finrank
               ((m.rescale_completeSpace_iff (r i)⁻¹ (inv_pos.mpr hri)).mpr
                 (inducedMetricSpace_completeSpace (g α)))
             letI := radialScaledBundle gr lam hlam
-            letI := radialScaledContinuous gr lam hlam
+            letI  : IsContinuousRiemannianBundle E (fun x : M α => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (lam ^ 2) (pow_pos hlam 2) gr).toContinuousRiemannianMetric)
             letI := radialScaledManifold (m := mr) gr hmr lam hlam
             let h := scaleMetric (lam ^ 2) (pow_pos hlam 2) gr
             let ψ := fun x => lam * (η i x - η i q)

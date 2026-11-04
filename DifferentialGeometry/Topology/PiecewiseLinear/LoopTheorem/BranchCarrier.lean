@@ -89,16 +89,6 @@ def branchVertex (T : NormalSingularSetTriangulation D BdM) (c : T.Branch)
   subst x
   exact ⟨v.1, v.2, rfl⟩
 
-theorem branchVertex_injective
-    (T : NormalSingularSetTriangulation D BdM) (c : T.Branch) :
-    Function.Injective (T.branchVertex c) := by
-  intro u v huv
-  apply Subtype.ext
-  apply Subtype.ext
-  exact congrArg
-    (fun z : (T.branchComplex c).vertices =>
-      (z : EuclideanSpace ℝ (Fin T.piece.ambientDim))) huv
-
 theorem branchVertex_surjective
     (T : NormalSingularSetTriangulation D BdM) (c : T.Branch) :
     Function.Surjective (T.branchVertex c) := by
@@ -113,7 +103,8 @@ theorem branchVertex_surjective
 noncomputable def branchVertexEquiv
     (T : NormalSingularSetTriangulation D BdM) (c : T.Branch) :
     c.supp ≃ (T.branchComplex c).vertices :=
-  Equiv.ofBijective (T.branchVertex c) ⟨T.branchVertex_injective c, T.branchVertex_surjective c⟩
+  Equiv.ofBijective (T.branchVertex c) ⟨Isometry.injective (fun _ _ => rfl),
+    T.branchVertex_surjective c⟩
 
 @[simp]
 theorem branchVertexEquiv_apply

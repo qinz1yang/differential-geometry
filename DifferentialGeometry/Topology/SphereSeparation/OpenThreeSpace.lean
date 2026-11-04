@@ -105,7 +105,7 @@ noncomputable def topologicalSphereSidesOpenThreeSpaceOfLocallyTwoSided
     complementPairOfComponentCount hcompact.isClosed.isOpen_compl hcount
   have hconnected : IsConnected (Set.range (ψ ∘ e)) := by
     simpa only [image_univ] using
-      isConnected_sphereTwo.image (ψ ∘ e) heℝ.contMDiff.continuous.continuousOn
+      isConnected_univ.image (ψ ∘ e) heℝ.contMDiff.continuous.continuousOn
   have happroach :
       Set.range (ψ ∘ e) ⊆ closure p.left ∧
         Set.range (ψ ∘ e) ⊆ closure p.right :=
@@ -135,7 +135,7 @@ theorem topologicalSphereSidesOpenThreeSpaceOfLocallyTwoSided_eq_sphereSidesOfOp
           complementPairOfComponentCount hcompact.isClosed.isOpen_compl hcount
         have hconnected : IsConnected (Set.range (ψ ∘ e)) := by
           simpa only [image_univ] using
-            isConnected_sphereTwo.image (ψ ∘ e)
+            isConnected_univ.image (ψ ∘ e)
               heℝ.contMDiff.continuous.continuousOn
         have happroach :
             Set.range (ψ ∘ e) ⊆ closure p.left ∧
@@ -167,7 +167,7 @@ noncomputable def topologicalSphereSidesOpenThreeSpaceOfAlexanderDualityCertific
     complementPairOfComponentCount hcompact.isClosed.isOpen_compl hcount
   have hconnected : IsConnected (Set.range (ψ ∘ e)) := by
     simpa only [image_univ] using
-      isConnected_sphereTwo.image (ψ ∘ e) heℝ.contMDiff.continuous.continuousOn
+      isConnected_univ.image (ψ ∘ e) heℝ.contMDiff.continuous.continuousOn
   have happroach :
       Set.range (ψ ∘ e) ⊆ closure p.left ∧
         Set.range (ψ ∘ e) ⊆ closure p.right :=
@@ -200,7 +200,7 @@ theorem topologicalSphereSidesOpenThreeSpaceOfAlexanderDualityCertificate_eq_sph
           complementPairOfComponentCount hcompact.isClosed.isOpen_compl hcount
         have hconnected : IsConnected (Set.range (ψ ∘ e)) := by
           simpa only [image_univ] using
-            isConnected_sphereTwo.image (ψ ∘ e)
+            isConnected_univ.image (ψ ∘ e)
               heℝ.contMDiff.continuous.continuousOn
         have happroach :
             Set.range (ψ ∘ e) ⊆ closure p.left ∧

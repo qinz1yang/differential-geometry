@@ -67,7 +67,8 @@ theorem tensorChartComponentScalar_hasCompactSupport
     (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
     HasCompactSupport
       (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx) :=
-  tensorChartComponentPou_hasCompactSupport (I := I) (M := M) g r s S α Idx Jdx
+  HasCompactSupport.of_compactSpace
+    (tensorChartComponentScalar (I := I) (M := M) g r s S α Idx Jdx)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem tensorChartComponentScalar_add

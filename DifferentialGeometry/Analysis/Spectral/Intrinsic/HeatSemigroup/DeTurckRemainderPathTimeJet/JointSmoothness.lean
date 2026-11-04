@@ -416,7 +416,9 @@ theorem loweredCompose_zero_basis_eval_jointContMDiffOn
           (fun j : Fin 2 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α
             (φ (Fin.natAdd 0 j)) p.1) := by
     intro p
-    rw [loweredCompose_apply, lowerAllUpperIndices_apply, separableFormAt_zero, harm p]
+    unfold loweredCompose
+    rw [ContinuousMultilinearMap.compContinuousLinearMap_apply, lowerAllUpperIndices_apply,
+      separableFormAt_zero, harm p]
     congr 1
   refine ContMDiffOn.congr ?_ (fun p _ => heval p)
   have hv : ∀ j : Fin 2, ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, E)) ∞

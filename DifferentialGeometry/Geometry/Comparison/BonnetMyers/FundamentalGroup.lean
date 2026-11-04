@@ -110,22 +110,21 @@ theorem bonnet_myers_finite_fundamentalGroup_of_ricci_bound
         (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :=
     DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.ucPseudoEMetricSpace
       (I := I) (M := M) gLift
-  have hRiemUC :
-      IsRiemannianManifold I
-        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :=
-    DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.isRiemannianManifold
-      (I := I) (M := M) gLift
-  have hCompUC :
-      CompleteSpace
-        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :=
-    DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.completeSpace_of_complete
-      (I := I) (M := M) g hEnormBase hEnormCover
   have hCRBcover :
       IsContinuousRiemannianBundle E
         (fun (x' :
             DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) ↦
           TangentSpace I x') :=
     ⟨gLift.inner, gLift.contMDiff.continuous, fun _ _ _ => rfl⟩
+  have hRiemUC :
+      IsRiemannianManifold I
+        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :=
+    instIsRiemannianManifold I
+  have hCompUC :
+      CompleteSpace
+        (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :=
+    DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover.completeSpace_of_complete
+      (I := I) (M := M) g hEnormBase hEnormCover
   have hT2TanCover :
       T2Space (TangentBundle I
         (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)) :=

@@ -80,11 +80,11 @@ theorem map_secondCovDeriv_hom_exteriorPower_conjugate
     letI : ∀ z, FiniteDimensional ℝ (V₂ z) := fun z => VectorBundle.finiteDimensional ℝ F₂ V₂ z
     letI := Bundle.ExteriorPower.totalSpaceTopology F₁ V₁ k
     letI := Bundle.ExteriorPower.fiberBundle F₁ V₁ k
-    letI := Bundle.ExteriorPower.vector_bundle F₁ V₁ k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F₁ V₁ k).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F₁ V₁ k
     letI := Bundle.ExteriorPower.totalSpaceTopology F₂ V₂ k
     letI := Bundle.ExteriorPower.fiberBundle F₂ V₂ k
-    letI := Bundle.ExteriorPower.vector_bundle F₂ V₂ k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F₂ V₂ k).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F₂ V₂ k
     ∀ (A : ContMDiffSection I ((⋀[ℝ]^k F₂) →L[ℝ] ⋀[ℝ]^k F₂) ∞
         (fun y => (⋀[ℝ]^k (V₂ y)) →L[ℝ] ⋀[ℝ]^k (V₂ y)))
@@ -103,11 +103,11 @@ theorem map_secondCovDeriv_hom_exteriorPower_conjugate
   let : ∀ z, FiniteDimensional ℝ (V₂ z) := fun z => VectorBundle.finiteDimensional ℝ F₂ V₂ z
   let := Bundle.ExteriorPower.totalSpaceTopology F₁ V₁ k
   let := Bundle.ExteriorPower.fiberBundle F₁ V₁ k
-  let := Bundle.ExteriorPower.vector_bundle F₁ V₁ k
+  let := (Bundle.ExteriorPower.vectorPrebundle F₁ V₁ k).toVectorBundle
   let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F₁ V₁ k
   let := Bundle.ExteriorPower.totalSpaceTopology F₂ V₂ k
   let := Bundle.ExteriorPower.fiberBundle F₂ V₂ k
-  let := Bundle.ExteriorPower.vector_bundle F₂ V₂ k
+  let := (Bundle.ExteriorPower.vectorPrebundle F₂ V₂ k).toVectorBundle
   let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F₂ V₂ k
   let := cov.exteriorPower_contMDiff k
   intro A Y x X
@@ -129,11 +129,11 @@ theorem map_rawBundleConnLap_hom_exteriorPower_conjugate
     letI : ∀ z, FiniteDimensional ℝ (V₂ z) := fun z => VectorBundle.finiteDimensional ℝ F₂ V₂ z
     letI := Bundle.ExteriorPower.totalSpaceTopology F₁ V₁ k
     letI := Bundle.ExteriorPower.fiberBundle F₁ V₁ k
-    letI := Bundle.ExteriorPower.vector_bundle F₁ V₁ k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F₁ V₁ k).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F₁ V₁ k
     letI := Bundle.ExteriorPower.totalSpaceTopology F₂ V₂ k
     letI := Bundle.ExteriorPower.fiberBundle F₂ V₂ k
-    letI := Bundle.ExteriorPower.vector_bundle F₂ V₂ k
+    letI := (Bundle.ExteriorPower.vectorPrebundle F₂ V₂ k).toVectorBundle
     letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F₂ V₂ k
     ∀ (A : ContMDiffSection I ((⋀[ℝ]^k F₂) →L[ℝ] ⋀[ℝ]^k F₂) ∞
         (fun y => (⋀[ℝ]^k (V₂ y)) →L[ℝ] ⋀[ℝ]^k (V₂ y))) (x : M),
@@ -149,11 +149,11 @@ theorem map_rawBundleConnLap_hom_exteriorPower_conjugate
   let : ∀ z, FiniteDimensional ℝ (V₂ z) := fun z => VectorBundle.finiteDimensional ℝ F₂ V₂ z
   let := Bundle.ExteriorPower.totalSpaceTopology F₁ V₁ k
   let := Bundle.ExteriorPower.fiberBundle F₁ V₁ k
-  let := Bundle.ExteriorPower.vector_bundle F₁ V₁ k
+  let := (Bundle.ExteriorPower.vectorPrebundle F₁ V₁ k).toVectorBundle
   let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F₁ V₁ k
   let := Bundle.ExteriorPower.totalSpaceTopology F₂ V₂ k
   let := Bundle.ExteriorPower.fiberBundle F₂ V₂ k
-  let := Bundle.ExteriorPower.vector_bundle F₂ V₂ k
+  let := (Bundle.ExteriorPower.vectorPrebundle F₂ V₂ k).toVectorBundle
   let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F₂ V₂ k
   intro A x
   apply ContinuousLinearMap.ext
