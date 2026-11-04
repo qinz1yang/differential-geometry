@@ -45,39 +45,6 @@ theorem isLocalDiffeomorphAt_graphMap {F : ℝ × N → M} {J : Set ℝ} {U : Se
     (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ F (J ×ˢ U))
     (himm : ∀ t ∈ J, ∀ x ∈ U, Function.Injective (mfderiv I I (fun y => F (t, y)) x))
     {p : ℝ × N} (hp : p ∈ J ×ˢ U) :
-    IsLocalDiffeomorphAt (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞ (DifferentialGeometry.Topology.Manifold.Isotopy.graphMap F) p := by
-  have hopen : IsOpen (J ×ˢ U) := hJ.prod hU
-  have hG : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞ (DifferentialGeometry.Topology.Manifold.Isotopy.graphMap F) (J ×ˢ U) :=
-    contMDiffOn_fst.prodMk hF
-  refine DifferentialGeometry.Topology.isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible_mfderiv
-    hopen hp hG ?_
-  have hFd : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) I F p :=
-    (hF.contMDiffAt (hopen.mem_nhds hp)).mdifferentiableAt (by simp)
-  have hfst : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) (Prod.fst : ℝ × N → ℝ) p :=
-    mdifferentiableAt_fst
-  have hder : mfderiv (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) (DifferentialGeometry.Topology.Manifold.Isotopy.graphMap F) p =
-      (ContinuousLinearMap.fst ℝ ℝ E).prod (mfderiv (𝓘(ℝ, ℝ).prod I) I F p) := by
-    have := mfderiv_prodMk hfst hFd
-    rw [mfderiv_fst] at this
-    exact this
-  rw [hder]
-  apply isInvertible_of_injective
-  intro v w hvw
-  have hvw' : (v.1, mfderiv (𝓘(ℝ, ℝ).prod I) I F p v) = (w.1, mfderiv (𝓘(ℝ, ℝ).prod I) I F p w) :=
-    hvw
-  have h1 : v.1 = w.1 := (Prod.ext_iff.mp hvw').1
-  obtain ⟨t, x⟩ := p
-  have hslice := mfderiv_slice hFd
-  have hinj := himm t hp.1 x hp.2
-  let A : (ℝ × E) →L[ℝ] E := mfderiv (𝓘(ℝ, ℝ).prod I) I F (t, x)
-  have h2 : A v = A w := (Prod.ext_iff.mp hvw').2
-  have : v.2 = w.2 := by
-    apply hinj
-    rw [hslice]
-    change A (0, v.2) = A (0, w.2)
-    have hv : ((0 : ℝ), v.2) = v - (v.1, 0) := by ext <;> simp
-    have hw : ((0 : ℝ), w.2) = w - (w.1, 0) := by ext <;> simp
-    rw [hv, hw, map_sub, map_sub, h2, h1]
-  exact Prod.ext h1 this
-
+    IsLocalDiffeomorphAt (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞ (DifferentialGeometry.Topology.Manifold.Isotopy.graphMap F) p :=
+  DifferentialGeometry.Topology.Manifold.Isotopy.isLocalDiffeomorphAt_graphMap hJ hU hF himm hp
 end DifferentialGeometry.RicciFlow.LongTime

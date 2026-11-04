@@ -13,7 +13,7 @@ namespace DifferentialGeometry
 open Bundle Set
 open Geometry.Curvature Geometry.Connection Geometry.Operator Integral.Measure
 open Tensor.Coordinates
-open scoped Manifold ContDiff BigOperators Topology
+open scoped Manifold ContDiff BigOperators _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

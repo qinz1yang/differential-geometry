@@ -159,4 +159,67 @@ theorem opNorm_sq_le_sum_sq_basisEval
 
 end ContinuousMultilinearMap
 
+namespace DifferentialGeometry.Tensor
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+theorem sum_sq_basisEval_le_of_apply_le
+    (b : OrthonormalBasis (Fin (Module.finrank ℝ E)) ℝ E)
+    (T : E →L[ℝ] E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ) {C : ℝ}
+    (h : ∀ a b c d, |T a b c d| ≤ C * ‖a‖ * ‖b‖ * ‖c‖ * ‖d‖) :
+    (∑ i, ∑ j, ∑ k, ∑ l, (T (b i) (b j) (b k) (b l)) ^ 2) ≤
+      (Module.finrank ℝ E : ℝ) ^ 4 * C ^ 2 := by
+  classical
+  have hcomp : ∀ i j k l : Fin (Module.finrank ℝ E),
+      |T (b i) (b j) (b k) (b l)| ≤ C := by
+    intro i j k l
+    simpa only [b.norm_eq_one, mul_one] using h (b i) (b j) (b k) (b l)
+  calc
+    (∑ i, ∑ j, ∑ k, ∑ l, (T (b i) (b j) (b k) (b l)) ^ 2)
+        ≤ ∑ _i : Fin (Module.finrank ℝ E),
+            ∑ _j : Fin (Module.finrank ℝ E),
+              ∑ _k : Fin (Module.finrank ℝ E),
+                ∑ _l : Fin (Module.finrank ℝ E), C ^ 2 := by
+          refine Finset.sum_le_sum fun i _ => ?_
+          refine Finset.sum_le_sum fun j _ => ?_
+          refine Finset.sum_le_sum fun k _ => ?_
+          refine Finset.sum_le_sum fun l _ => ?_
+          rw [← sq_abs]
+          exact pow_le_pow_left₀ (abs_nonneg _) (hcomp i j k l) 2
+    _ = (Module.finrank ℝ E : ℝ) ^ 4 * C ^ 2 := by
+      simp [Finset.sum_const, Fintype.card_fin]
+      ring
+
+theorem sum_sq_basisEval_le_of_apply_le_of_orthonormal
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (b : Module.Basis ι ℝ E) (G : E →L[ℝ] E →L[ℝ] ℝ)
+    (hON : ∀ i j, G (b i) (b j) = if i = j then 1 else 0)
+    (T : ContinuousMultilinearMap ℝ (fun _ : Fin 4 => E) ℝ) {C : ℝ}
+    (h : ∀ v : Fin 4 → E,
+      |T v| ≤ C * ∏ k, Real.sqrt (G (v k) (v k))) :
+    (∑ slots : Fin 4 → ι, (T (fun k => b (slots k))) ^ 2) ≤
+      (Fintype.card ι : ℝ) ^ 4 * C ^ 2 := by
+  classical
+  have hcomp : ∀ slots : Fin 4 → ι,
+      |T (fun k => b (slots k))| ≤ C := by
+    intro slots
+    have hprod : (∏ k : Fin 4,
+        Real.sqrt (G (b (slots k)) (b (slots k))) : ℝ) = 1 := by
+      refine Finset.prod_eq_one fun k _ => ?_
+      rw [hON]
+      simp
+    simpa [hprod] using h (fun k => b (slots k))
+  calc
+    (∑ slots : Fin 4 → ι, (T (fun k => b (slots k))) ^ 2)
+        ≤ ∑ _slots : Fin 4 → ι, C ^ 2 := by
+          refine Finset.sum_le_sum fun slots _ => ?_
+          rw [← sq_abs]
+          exact pow_le_pow_left₀ (abs_nonneg _) (hcomp slots) 2
+    _ = (Fintype.card ι : ℝ) ^ 4 * C ^ 2 := by
+      rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Fintype.card_fun]
+      norm_num
+
+end DifferentialGeometry.Tensor
+
 end

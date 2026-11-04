@@ -137,8 +137,7 @@ theorem dihedralEndMap_metric_pullback (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L) 
 
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
   (absAxialCoordinate)
-open private absAxialCoordinate_proj continuous_absAxialCoordinate
-from DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
+open private absAxialCoordinate_proj continuous_absAxialCoordinate from DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
 def dihedralEndHeight (q : dihedralEndCarrier) : ℝ :=
   absAxialCoordinate (dihedralEndRechart.symm q)
 theorem dihedralEndHeight_projection (z : sphereCylinderRechart) :
@@ -159,8 +158,7 @@ theorem dihedralEndHeight_nonneg (q : dihedralEndCarrier) : 0 ≤ dihedralEndHei
   rw [dihedralEndHeight_projection]
   exact abs_nonneg _
 
-open private localPullMetric_eq_pullbackMetricCross
-from DifferentialGeometry.Geometry.Metric.DistancePullback
+open private localPullMetric_eq_pullbackMetricCross from DifferentialGeometry.Geometry.Metric.DistancePullback
 theorem dihedralEndHeight_distance_le (ε : ℝ) (hε : 0 < ε) (x y : dihedralEndCarrier) :
     ENNReal.ofReal |dihedralEndHeight x - dihedralEndHeight y| ≤
       riemannianEDistOf (dihedralEndMetric ε hε) x y := by

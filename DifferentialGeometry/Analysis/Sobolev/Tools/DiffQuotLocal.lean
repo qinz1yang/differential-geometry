@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.WeakDerivativeBound
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.WeakDerivative
 
 @[expose] public section
 
@@ -160,3 +162,108 @@ theorem eLpNorm_diffQuot_le_eLpNorm_weakPartial_local
       eLpNorm_congr_ae ((ae_restrict_mem hΩ'.measurableSet).mono hweq)
 
 end DifferentialGeometry.Analysis.Sobolev
+
+namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
+
+open DifferentialGeometry.Analysis.Sobolev
+
+variable {d : ℕ}
+
+local notation "E" => EuclideanSpace ℝ (Fin d)
+
+private theorem eLpNorm_translate_two_eq (k : Fin d) (h : ℝ) (u : E → ℝ) :
+    eLpNorm (Sobolev.translate k h u) 2 volume = eLpNorm u 2 volume := by
+  let τ : E ≃ₜ E := Homeomorph.addRight (h • EuclideanSpace.single k 1)
+  have hMP : MeasurePreserving τ volume volume := by
+    change MeasurePreserving (fun x : E => x + h • EuclideanSpace.single k 1) volume volume
+    exact measurePreserving_add_right volume _
+  change eLpNorm (u ∘ τ) 2 volume = eLpNorm u 2 volume
+  calc
+    eLpNorm (u ∘ τ) 2 volume = eLpNorm u 2 (Measure.map τ volume) :=
+      (τ.measurableEmbedding.eLpNorm_map_measure (g := u) (p := 2)).symm
+    _ = eLpNorm u 2 volume := by rw [hMP.map_eq]
+
+private theorem eLpNorm_diffQuot_le_inv
+    (k : Fin d) (h : ℝ) {u : E → ℝ} :
+    eLpNorm (diffQuot k h u) 2 volume ≤
+      ENNReal.ofReal (2 * |h|⁻¹) * eLpNorm u 2 volume := by
+  by_cases hh : h = 0
+  · simp [hh]
+  have heq : diffQuot k h u = h⁻¹ • (Sobolev.translate k h u - u) := by
+    funext x
+    simp only [diffQuot_apply_of_ne k hh, Pi.smul_apply, Pi.sub_apply, smul_eq_mul,
+      Sobolev.translate, div_eq_mul_inv, mul_comm]
+  have hnorm := eLpNorm_translate_two_eq k h u
+  rw [heq, eLpNorm_const_smul, Real.enorm_eq_ofReal_abs]
+  calc
+    ENNReal.ofReal |h⁻¹| * eLpNorm (Sobolev.translate k h u - u) 2 volume ≤
+        ENNReal.ofReal |h⁻¹| * (eLpNorm u 2 volume + eLpNorm u 2 volume) :=
+      mul_le_mul' le_rfl (by
+        simpa only [hnorm] using
+          eLpNorm_sub_le (f := Sobolev.translate k h u) (g := u) (μ := volume)
+            (by norm_num : (1 : ℝ≥0∞) ≤ 2))
+    _ = ENNReal.ofReal (2 * |h|⁻¹) * eLpNorm u 2 volume := by
+      rw [ENNReal.ofReal_mul (by norm_num), ENNReal.ofReal_ofNat, ← two_mul, abs_inv,
+        ← mul_assoc, mul_comm (ENNReal.ofReal |h|⁻¹) 2]
+
+theorem memWkp_diffQuot
+    {u : E → ℝ} (hu : MemWkp 1 2 u univ) (k : Fin d) (h : ℝ) :
+    MemWkp 1 2 (diffQuot k h u) univ ∧
+      iteratedWeakSobolevNorm 1 2 (diffQuot k h u) univ ≤
+        ENNReal.ofReal (2 * |h|⁻¹) * iteratedWeakSobolevNorm 1 2 u univ ∧
+      ∀ j : Fin d, chosenWeakPartialOrZero 2 j (diffQuot k h u) univ =ᵐ[volume]
+        diffQuot k h (chosenWeakPartialOrZero 2 j u univ) := by
+  have huLp : MemLp u 2 volume := by simpa only [Measure.restrict_univ] using hu.memLp
+  have hmem : MemWkp 1 2 (diffQuot k h u) univ := by
+    apply MemWkp.one_iff_memW1p.mpr
+    refine ⟨?_, fun j => ?_⟩
+    · simpa only [Measure.restrict_univ] using memLp_diffQuot k h huLp
+    · let g := chosenWeakPartialOrZero 2 j u univ
+      have hgLp : MemLp g 2 volume := by
+        simpa only [Measure.restrict_univ] using chosenWeakPartialOrZero_memLp_of_mem hu.memW1p j
+      refine ⟨diffQuot k h g, ?_, ?_⟩
+      · simpa only [Measure.restrict_univ] using memLp_diffQuot k h hgLp
+      · exact hasWeakPartialDeriv_diffQuot k j h
+          (hu.memLp.locallyIntegrable (by norm_num))
+          ((chosenWeakPartialOrZero_memLp_of_mem hu.memW1p j).locallyIntegrable (by norm_num))
+          (chosenWeakPartialOrZero_isWeakPartial_of_mem hu.memW1p j)
+  refine ⟨hmem, ?_, ?_⟩
+  · classical
+    rw [wkpNorm_succ_eq_eLpNorm_add_sum_partial 0, wkpNorm_succ_eq_eLpNorm_add_sum_partial 0]
+    simp only [wkpNorm_zero, Measure.restrict_univ, mul_add, Finset.mul_sum]
+    apply add_le_add
+    · exact eLpNorm_diffQuot_le_inv k h
+    · apply Finset.sum_le_sum
+      intro j _
+      have hg := chosenWeakPartialOrZero_memLp_of_mem hu.memW1p j
+      have hgLp : MemLp (chosenWeakPartialOrZero 2 j u univ) 2 volume := by
+        simpa only [Measure.restrict_univ] using hg
+      have hqg : MemLp (diffQuot k h (chosenWeakPartialOrZero 2 j u univ)) 2
+          (volume.restrict univ) := by
+        simpa only [Measure.restrict_univ] using memLp_diffQuot k h hgLp
+      have heq := DeGiorgi.HasWeakPartialDeriv.ae_eq isOpen_univ
+        (chosenWeakPartialOrZero_isWeakPartial_of_mem hmem.memW1p j)
+        (hasWeakPartialDeriv_diffQuot k j h
+          (hu.memLp.locallyIntegrable (by norm_num)) (hg.locallyIntegrable (by norm_num))
+          (chosenWeakPartialOrZero_isWeakPartial_of_mem hu.memW1p j))
+        ((chosenWeakPartialOrZero_memLp_of_mem hmem.memW1p j).locallyIntegrable (by norm_num))
+        (hqg.locallyIntegrable (by norm_num))
+      rw [eLpNorm_congr_ae (by simpa only [Measure.restrict_univ] using heq)]
+      exact eLpNorm_diffQuot_le_inv k h
+  · intro j
+    have hg := chosenWeakPartialOrZero_memLp_of_mem hu.memW1p j
+    have hgLp : MemLp (chosenWeakPartialOrZero 2 j u univ) 2 volume := by
+      simpa only [Measure.restrict_univ] using hg
+    have hqg : MemLp (diffQuot k h (chosenWeakPartialOrZero 2 j u univ)) 2
+        (volume.restrict univ) := by
+      simpa only [Measure.restrict_univ] using memLp_diffQuot k h hgLp
+    have heq := DeGiorgi.HasWeakPartialDeriv.ae_eq isOpen_univ
+      (chosenWeakPartialOrZero_isWeakPartial_of_mem hmem.memW1p j)
+      (hasWeakPartialDeriv_diffQuot k j h
+        (hu.memLp.locallyIntegrable (by norm_num)) (hg.locallyIntegrable (by norm_num))
+        (chosenWeakPartialOrZero_isWeakPartial_of_mem hu.memW1p j))
+      ((chosenWeakPartialOrZero_memLp_of_mem hmem.memW1p j).locallyIntegrable (by norm_num))
+      (hqg.locallyIntegrable (by norm_num))
+    simpa only [Measure.restrict_univ] using heq
+
+end DifferentialGeometry.Analysis.Sobolev.Euclidean

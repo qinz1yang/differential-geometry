@@ -22,9 +22,8 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-open private PointedRiemannianConvergenceMaps.changeSourceMetric
-  canonicalSourceData_derivNormSupOn_eq_of_source_metric_eqOn from
-  DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.MetricAgreement
+open DifferentialGeometry.CheegerGromovCompactness.PointedRiemannianConvergenceMaps (changeSourceMetric)
+open DifferentialGeometry.CheegerGromovCompactness (canonicalSourceData_derivNormSupOn_eq_of_source_metric_eqOn)
 
 private theorem eventually_lt_nat_add_one (R : ℝ) : ∀ᶠ n : ℕ in atTop, R < (n : ℝ) + 1 := by
   filter_upwards [tendsto_natCast_atTop_atTop.eventually_gt_atTop R] with n hn

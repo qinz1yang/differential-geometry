@@ -93,7 +93,7 @@ private theorem coordinateFrame_coeff_contMDiffAt_of_contMDiffAt
     (Module.finBasis 𝕜 E) hy]
   rw [hbasis]
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [CompleteSpace 𝕜] in
 theorem oneForm_eval_coordinateFrame_contMDiffAt
     (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 1)

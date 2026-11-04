@@ -126,7 +126,7 @@ theorem mfderiv_comp_ne_zero_of_surjective (φ : M → N) (g : N → H) (x : M)
     unfold mvfderiv
     rw [h0]
     simp
-  rw [hg.mvfderiv_comp hφ] at h1
+  rw [_root_.mvfderiv_comp x hg hφ] at h1
   exact clm_eq_zero_of_comp_surjective _ _ hs h1
 
 theorem surjective_mfderiv_of_isLocalDiffeomorphAt {f : M → N} {x : M}

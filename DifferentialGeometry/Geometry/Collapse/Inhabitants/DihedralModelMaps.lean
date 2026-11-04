@@ -303,8 +303,7 @@ private theorem dihedralThinDilationMetric (ε L : ℝ) (hε : 0 < ε) (hL : 0 <
     field_simp
   norm_num only
   rw [← mul_assoc, he, one_mul]
-open private localPullMetric_eq_pullbackMetricCross
-from DifferentialGeometry.Geometry.Metric.DistancePullback
+open private localPullMetric_eq_pullbackMetricCross from DifferentialGeometry.Geometry.Metric.DistancePullback
 theorem dihedralPhysicalMap_metric_pullback (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L)
     (γ : CylinderIsometry) :
     localPullMetric (dihedralMetric.{u} ε L hε hL) (dihedralPhysicalMap L hL γ)

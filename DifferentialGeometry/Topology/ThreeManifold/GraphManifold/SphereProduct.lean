@@ -139,16 +139,6 @@ def sphereTwoSurface : CompactSurface.{0} where
   smooth := inferInstanceAs (IsManifold (𝓡 2) ∞ (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1))
   connected := connectedSpace_sphereTwo
 
-def univOpensDiffeomorph {M : Type*} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] (U : TopologicalSpace.Opens M)
-    (h : ∀ x : M, x ∈ U) : U ≃ₘ⟮𝓡 3, 𝓡 3⟯ M where
-  toFun := Subtype.val
-  invFun x := ⟨x, h x⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  contMDiff_toFun := contMDiff_subtype_val
-  contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff U _).mp contMDiff_id
-
 abbrev productChart :
     sphereTwoTimesCircleLift.Carrier ≃ₘ⟮𝓡 3, (𝓡 2).prod (𝓡 1)⟯
       SphereTwoTimesCircle :=
@@ -171,7 +161,7 @@ def sphereTwoTimesCircleCircleFibration :
   neighborhood _ := ⊤
   mem_neighborhood _ := trivial
   trivialization _ :=
-    (univOpensDiffeomorph (TopologicalSpace.Opens.comap sphereTwoTimesCircleProjection ⊤)
+    (Diffeomorph.opensOfForallMem (TopologicalSpace.Opens.comap sphereTwoTimesCircleProjection ⊤)
         (fun _ => trivial)).trans
       ((topOpensDiffeomorph (I := 𝓡 3)
           (NoCuts.carrier sphereTwoTimesCircleLift).Carrier).trans

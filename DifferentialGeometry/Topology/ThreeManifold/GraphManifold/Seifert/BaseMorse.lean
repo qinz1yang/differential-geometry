@@ -78,6 +78,8 @@ import all Mathlib.Topology.Order.Compact
 import all Mathlib.Topology.Order.OrderClosed
 import all Mathlib.Topology.Separation.GDelta
 import all Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Topology.Morse.RegularLevel.Superlevel
+public import DifferentialGeometry.Topology.Morse.RelativePerturbationChart
 
 @[expose] public section
 
@@ -264,9 +266,9 @@ theorem superlevelAtlas_isBoundaryPoint_iff {f : M → ℝ} (hf : ContMDiff I �
     (hreg : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) (x : {x | a ≤ f x}) :
     letI := (superlevelAtlas hf hint hreg).toChartedSpace
     (𝓡∂ 2).IsBoundaryPoint x ↔ f x = a := by
-  rw [(superlevelAtlas hf hint hreg).isBoundaryPoint_iff]
-  exact (Classical.choose_spec (exists_superlevelChart hf hint hreg x)).2.2.1 x.val
-    (Classical.choose_spec (exists_superlevelChart hf hint hreg x)).1
+  convert DifferentialGeometry.Topology.Morse.RegularLevel.superlevelAtlas_isBoundaryPoint_iff
+    (m := 1) (by norm_num) hf hint hreg x using 1
+  rfl
 
 private def interiorModelInverse (I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 2)) H) :
     PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) I (EuclideanSpace ℝ (Fin 2)) H ∞ where
@@ -302,49 +304,9 @@ theorem isSmoothEmbedding_superlevelAtlas_val {f : M → ℝ} (hf : ContMDiff I 
     (hreg : ∀ x, f x = a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :
     letI := (superlevelAtlas hf hint hreg).toChartedSpace
     Manifold.IsSmoothEmbedding (𝓡∂ 2) I ∞ (Subtype.val : {x | a ≤ f x} → M) := by
-  set C := superlevelAtlas hf hint hreg
-  let _ := C.toChartedSpace
-  let _ := C.isManifold
-  refine ⟨Manifold.IsImmersionOfComplement.isImmersion (F := PUnit.{1}) ?_,
-    _root_.Topology.IsEmbedding.subtypeVal⟩
-  intro x
-  let A := C.ambientChart x
-  have hAx : A x.val ≠ 0 := (Classical.choose_spec (exists_superlevelChart hf hint hreg x)).2.2.2
-  obtain ⟨w, hw, hw0⟩ := exists_mem_interior_range_ne_zero I
-  obtain ⟨L, hL⟩ := SeparatingDual.exists_continuousLinearEquiv_apply_eq (R := ℝ) hAx hw0
-  let b := (A.trans L.toDiffeomorph.toPartialDiffeomorph).trans (interiorModelInverse I)
-  have hbx : x.val ∈ b.source :=
-    ⟨⟨C.mem_source x, mem_univ _⟩, show L (A x.val) ∈ interior (range I) by rw [hL]; exact hw⟩
-  have hbmax : b.toOpenPartialHomeomorph ∈ IsManifold.maximalAtlas I ∞ M :=
-    b.toOpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
-      b.contMDiffOn_toFun b.contMDiffOn_invFun
-  let s : Set {x | a ≤ f x} := Subtype.val ⁻¹' b.source
-  have hs : IsOpen s := b.open_source.preimage continuous_subtype_val
-  let d := (C.chart x).restr s
-  have hdsource : d.source = (C.chart x).source ∩ s := by
-    rw [OpenPartialHomeomorph.restr_source, hs.interior_eq]
-  have hdmax : d ∈ IsManifold.maximalAtlas (𝓡∂ 2) ∞ {x | a ≤ f x} :=
-    restr_mem_maximalAtlas (contDiffGroupoid ∞ (𝓡∂ 2)) (IsManifold.chart_mem_maximalAtlas x) hs
-  have hformula (y : {x | a ≤ f x}) (hy : y ∈ (C.chart x).source) (hyb : y.val ∈ b.source) :
-      b.toOpenPartialHomeomorph.extend I y.val = L ((C.chart x).extend (𝓡∂ 2) y) := by
-    change I (I.symm (L (A y.val))) = L ((C.chart x y).val)
-    rw [I.right_inv (interior_subset (show L (A y.val) ∈ interior (range I) from hyb.2))]
-    exact congrArg L (OpenPartialHomeomorph.restrictSubtypes_apply
-      (C.ambientChart x).toOpenPartialHomeomorph {x | a ≤ f x}
-      {v : EuclideanSpace ℝ (Fin 2) | 0 ≤ v 0} x (0 : EuclideanHalfSpace 2)
-      (C.mem_iff x) y hy).symm
-  refine Manifold.IsImmersionAtOfComplement.mk_of_charts
-    ((ContinuousLinearEquiv.prodUnique ℝ (EuclideanSpace ℝ (Fin 2)) PUnit.{1}).trans L)
-    d b.toOpenPartialHomeomorph (by rw [hdsource]; exact ⟨C.mem_source x, hbx⟩) hbx hdmax hbmax
-    (fun y hy => by rw [hdsource] at hy; exact hy.2) ?_
-  intro u hu
-  let y := (d.extend (𝓡∂ 2)).symm u
-  have hy : y ∈ d.source := by
-    simpa only [OpenPartialHomeomorph.extend_source] using (d.extend (𝓡∂ 2)).map_target hu
-  rw [hdsource] at hy
-  change b.toOpenPartialHomeomorph.extend I y.val = L u
-  rw [hformula y hy.1 hy.2]
-  exact congrArg L ((d.extend (𝓡∂ 2)).right_inv hu)
+  convert DifferentialGeometry.Topology.Morse.RegularLevel.isSmoothEmbedding_superlevel_val
+    (m := 1) (by norm_num) hf hint hreg using 1
+  rfl
 
 private theorem isOpen_superlevelComponents {X : Type*} [TopologicalSpace X]
     [LocallyConnectedSpace X] {g : X → ℝ} (hg : Continuous g) (hgpos : ∀ y, 0 < g y) (p : X) :
@@ -386,69 +348,55 @@ theorem isPreconnected_superlevel [CompactSpace M] [T2Space M] [SecondCountableT
     (hpos : ∀ x, I.IsInteriorPoint x → 0 < f x) (hint : ∀ x, 0 < f x → I.IsInteriorPoint x)
     (hreg : ∀ x, 0 < f x → f x ≤ a → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :
     IsPreconnected {x | a ≤ f x} := by
-  let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞ (by simp) (M := M)
-  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 2)) U :=
-    DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  have _ : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) ∞ U :=
-    DifferentialGeometry.Manifold.interiorIsManifold I ∞
-  have : LocallyConnectedSpace U := ChartedSpace.locallyConnectedSpace (EuclideanSpace ℝ (Fin 2)) U
-  have : LocallyCompactSpace U := ChartedSpace.locallyCompactSpace (EuclideanSpace ℝ (Fin 2)) U
-  have : PreconnectedSpace U := isPreconnected_iff_preconnectedSpace.mp
-    (DifferentialGeometry.Topology.Manifold.isPreconnected_manifold_interior (I := I))
-  let g : U → ℝ := fun y => f y
-  have hgold : ContMDiff I 𝓘(ℝ, ℝ) ∞ g := hf.comp contMDiff_subtype_val
-  have hg : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, ℝ) ∞ g :=
-    hf.comp (DifferentialGeometry.Manifold.contMDiff_intrinsicInterior_val I ∞ (by simp))
-  have hgpos (y : U) : 0 < g y := hpos y y.2
-  have hgreg (y : U) (hy : g y ≤ a) : ¬ IsCriticalPointAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) g y := by
-    intro hcrit
-    have ho : (show EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ from
-        mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, ℝ) g y) =
-        (show EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ from mfderiv I 𝓘(ℝ, ℝ) g y) :=
-      DifferentialGeometry.Manifold.mfderiv_interiorAtlas I hgold y
-    have hu := DifferentialGeometry.Manifold.mfderiv_openRestriction I hf y y.2
-    exact hreg y (hgpos y) hy (hu.symm.trans (ho.symm.trans hcrit))
-  have himage : {x : M | a ≤ f x} = Subtype.val '' {y : U | a ≤ g y} := by
-    ext x
+  have hnonneg : ∀ x, 0 ≤ f x := by
+    have hsub : I.interior M ⊆ {x | 0 ≤ f x} := fun x hx => (hpos x hx).le
+    have hclosed : IsClosed {x | 0 ≤ f x} := isClosed_le continuous_const hf.continuous
+    intro x
+    exact closure_minimal hsub hclosed (by
+      rw [DifferentialGeometry.Topology.Manifold.dense_manifold_interior.closure_eq]
+      exact mem_univ x)
+  have hzero : ∀ x, f x = 0 ↔ I.IsBoundaryPoint x := by
+    intro x
     constructor
     · intro hx
-      exact ⟨⟨x, hint x (ha.trans_le hx)⟩, hx, rfl⟩
-    · rintro ⟨y, hy, rfl⟩
-      exact hy
-  rw [himage]
-  refine IsPreconnected.image ?_ _ continuous_subtype_val.continuousOn
-  rcases eq_empty_or_nonempty {y : U | a ≤ g y} with he | ⟨p, hp⟩
-  · rw [he]
+      by_contra hb
+      have hi : I.IsInteriorPoint x := (I.isInteriorPoint_iff_not_isBoundaryPoint x).mpr hb
+      exact (hpos x hi).ne' hx
+    · intro hb
+      have hle : f x ≤ 0 := by
+        by_contra h
+        exact ((I.isBoundaryPoint_iff_not_isInteriorPoint x).mp hb)
+          (hint x (lt_of_not_ge h))
+      exact le_antisymm hle (hnonneg x)
+  by_cases hne : ({x | a ≤ f x} : Set M).Nonempty
+  · obtain ⟨x, hx⟩ := hne
+    have hnotle : ¬ ∀ y, f y ≤ a := by
+      intro hle
+      have hxa : f x = a := le_antisymm (hle x) hx
+      have hxint : I.IsInteriorPoint x := hint x (by rw [hxa]; exact ha)
+      let c := DifferentialGeometry.Manifold.interiorChart I ∞ x
+      have hxc : x ∈ c.source :=
+        (DifferentialGeometry.Manifold.mem_interiorChart_source_iff I ∞ x).mpr hxint
+      have hcx : c.symm.toPartialEquiv (c.toPartialEquiv x) = x := c.left_inv hxc
+      have hlocalmax : IsLocalMax (fun z : EuclideanSpace ℝ (Fin 2) => f (c.symm z)) (c x) :=
+        Filter.Eventually.of_forall fun z => by
+          change f (c.symm.toPartialEquiv z) ≤
+            f (c.symm.toPartialEquiv (c.toPartialEquiv x))
+          rw [hcx, hxa]
+          exact hle (c.symm z)
+      have hgrad : fderiv ℝ (fun z : EuclideanSpace ℝ (Fin 2) => f (c.symm z)) (c x) = 0 :=
+        hlocalmax.fderiv_eq_zero
+      have hcrit : mfderiv I 𝓘(ℝ, ℝ) f x = 0 := by
+        have h := (DifferentialGeometry.Morse.fderiv_scalar_partialDiffeomorph_symm_eq_zero_iff
+          hf c (c.map_source hxc)).mp hgrad
+        rwa [hcx] at h
+      exact hreg x (by rw [hxa]; exact ha) hxa.le hcrit
+    obtain ⟨y, hy⟩ := not_forall.mp hnotle
+    have hlt : ∃ y, a < f y := ⟨y, lt_of_not_ge hy⟩
+    exact (DifferentialGeometry.Topology.Morse.isConnected_superlevel_of_boundaryDefining
+      (I := I) (M := M) hf hnonneg hzero ha hreg hlt).isPreconnected
+  · rw [not_nonempty_iff_eq_empty.mp hne]
     exact isPreconnected_empty
-  have hW := (isOpen_superlevelComponents hg.continuous hgpos p).eq_univ
-    ⟨p, a, ha, mem_connectedComponentIn hp⟩
-  have hsub : {y : U | a ≤ g y} ⊆ connectedComponentIn {y : U | a ≤ g y} p := by
-    intro q hq
-    obtain ⟨t, ht, hqt⟩ : ∃ t, 0 < t ∧ q ∈ connectedComponentIn {z | t ≤ g z} p := by
-      have h := hW ▸ mem_univ q
-      exact h
-    set r := min t a
-    have hr : 0 < r := lt_min ht ha
-    have hqr : q ∈ connectedComponentIn {z | r ≤ g z} p :=
-      connectedComponentIn_mono p (fun y (hy : t ≤ g y) => show r ≤ g y from
-        (min_le_left _ _).trans hy) hqt
-    have hcompact : IsCompact (g ⁻¹' Icc r a) := by
-      refine Subtype.isCompact_iff.mpr ?_
-      have heq : Subtype.val '' (g ⁻¹' Icc r a) = f ⁻¹' Icc r a := by
-        ext x
-        constructor
-        · rintro ⟨y, hy, rfl⟩
-          exact hy
-        · intro hx
-          exact ⟨⟨x, hint x (hr.trans_le hx.1)⟩, hx, rfl⟩
-      rw [heq]
-      exact (isClosed_Icc.preimage hf.continuous).isCompact
-    have h := connectedComponentIn_superlevel_inter_eq_of_no_critical_values hg (min_le_right t a)
-      hcompact (fun y hy => hgreg y hy.2) hp
-    rw [← h]
-    exact ⟨hqr, hq⟩
-  rw [subset_antisymm hsub (connectedComponentIn_subset _ _)]
-  exact isPreconnected_connectedComponentIn
 
 end Superlevel
 
@@ -494,11 +442,10 @@ def coreAtlas : SmoothBoundaryAtlas (SurfaceModel.model B.kind) 2 {x | D.level 0
   superlevelAtlas D.smooth (fun _ hx => D.isInteriorPoint_of_pos (D.level_zero_pos.trans_le hx))
     (fun _ hx => D.mfderiv_ne_zero_of_le hx.le)
 
-theorem isConnected_core : IsConnected {x | D.level 0 ≤ D.f x} := by
-  obtain ⟨x, hx⟩ := D.exists_level_zero_lt
-  refine ⟨⟨x, hx.le⟩, isPreconnected_superlevel D.smooth D.level_zero_pos
-    (fun _ hy => D.pos_of_isInteriorPoint hy) (fun _ hy => D.isInteriorPoint_of_pos hy)
-    (fun _ _ hy => D.mfderiv_ne_zero_of_le hy)⟩
+theorem isConnected_core : IsConnected {x | D.level 0 ≤ D.f x} :=
+  DifferentialGeometry.Topology.Morse.isConnected_superlevel_of_boundaryDefining
+    (I := SurfaceModel.model B.kind) (M := B.Carrier) D.smooth D.nonneg D.eq_zero_iff
+    D.level_zero_pos (fun _ _ hy => D.mfderiv_ne_zero_of_le hy) D.exists_level_zero_lt
 
 def core : CompactSurface.{u} where
   kind := .withBoundary

@@ -2,9 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.SurgeryEventControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapse.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingRoom
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefixTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryRestriction
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapse.Basic
 
 @[expose] public section
 
@@ -17,7 +17,7 @@ open scoped Manifold ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (volume_lower_bound_of_stage_index rm_bound_of_stage_eq)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (volume_ball_ge_of_noncollapsedBefore trace_normSq_eq_of_stage_eq)
 
 namespace RetainedCoreHistory
 variable (H : RetainedCoreHistory.{u})
@@ -86,7 +86,7 @@ theorem noncollapsedBefore_restrict (a : Icc (0 : ℝ) H.horizon) {κ ρ t₀ : 
     H.toHistory.restrict_activeStage a b
   have hkb := L.toHistory.activeStage_mono hbt
   rw [hmetric]
-  refine RetainedCoreHistory.volume_lower_bound_of_stage_index H hH τ' (hτ.trans ha)
+  refine DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.volume_ball_ge_of_noncollapsedBefore H hH τ' (hτ.trans ha)
     (cast (L.toHistory.activeStage τ)) hAτ.symm p hr0 hr b'
     hbt hb (cast (L.toHistory.activeStage b)) hAb.le
     (Fin.le_def.mpr (Fin.le_def.mp hkb)) ?_
@@ -107,11 +107,13 @@ theorem noncollapsedBefore_restrict (a : Icc (0 : ℝ) H.horizon) {κ ρ t₀ : 
     have hvt' : vL ≤ τ := show (v : ℝ) ≤ τ from hvt
     have h := hA1 vL hbv' hvt'
     rw [hmetric] at h
-    refine RetainedCoreHistory.rm_bound_of_stage_eq _
-      (m' := cast (L.toHistory.activeStage vL))
-      (m := H.toHistory.activeStage v) hAv _ _
+    rw [← RetainedCoreHistory.trace_normSq_eq_of_stage_eq
+      (H.backwardPointTraceOfPrefix (H.toHistory.activeStage a)
+        ⟨A.point, A.endpoint_eq, A.crossing⟩)
+      (j := cast (L.toHistory.activeStage vL))
+      (k := H.toHistory.activeStage v) hAv
       (Fin.le_def.mpr (Fin.le_def.mp (L.toHistory.activeStage_mono hbv')))
-      (Fin.le_def.mpr (Fin.le_def.mp (L.toHistory.activeStage_mono hvt'))) v r ?_
+      (Fin.le_def.mpr (Fin.le_def.mp (L.toHistory.activeStage_mono hvt'))) _ _ v]
     exact h
   · intro i hi hil
     have hil' : i.val + 1 ≤ (L.toHistory.activeStage τ).val := Fin.le_def.mp hil

@@ -29,14 +29,14 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
   (g : SmoothRiemannianMetric ThreeSpaceModel M) (eps : ℝ)
 
-private structure RecordedNeckSphere where
+structure RecordedNeckSphere where
   point : M
   neck : SpatialNeck g eps point
   level : ℝ
   bound : |level| ≤ 4
   param : Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2
 
-private def RecordedNeckSphere.map (S : RecordedNeckSphere g eps) (q : Sphere 2) : M :=
+def RecordedNeckSphere.map (S : RecordedNeckSphere g eps) (q : Sphere 2) : M :=
   S.neck.map (S.param q, S.level)
 
 omit [T2Space M] in
@@ -65,7 +65,7 @@ private theorem RecordedNeckSphere.closed_range (S : RecordedNeckSphere g eps) :
 
 variable (ι : Type v)
 
-private structure NeckFrontierState where
+structure NeckFrontierState where
   region : Set M
   compact : IsCompact region
   nonempty : region.Nonempty

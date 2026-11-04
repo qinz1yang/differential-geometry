@@ -1,8 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.ChartPullbackFormula
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.FirstDerivative
-public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.IntrinsicFirstDerivative
 
 @[expose] public section
 
@@ -33,50 +31,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma intrinsicPiece_differentiableAt
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (T : SmoothCcTensor g r s)
-    (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    {b : M} (hb_good : b ∈ chartLeviCivitaGoodSet (I := I) α)
-    (hF2_diff : DifferentiableAt ℝ
-      (fderiv ℝ
-        (tensorRSChartESectionRepr (I := I) r s α
-          (fun y : M => T.toSection y) ∘ (extChartAt I α).symm))
-      (extChartAt I α b)) :
-    DifferentiableAt ℝ
-      (fun y : E =>
-        fderiv ℝ
-          (tensorRSChartESectionRepr (I := I) r s α
-            (fun y' : M => T.toSection y') ∘ (extChartAt I α).symm) y
-          (trivToE (I := I) α ((extChartAt I α).symm y)
-            (B.toFun ((extChartAt I α).symm y))))
-      (extChartAt I α b) := by
-  classical
-  have hU_open :
-      IsOpen ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
-    chartLeviCivitaGoodSet_image_isOpen (I := I) α
-  have hx_mem :
-      extChartAt I α b ∈
-        (extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α :=
-    ⟨b, hb_good, rfl⟩
-  have hu_cd : ContDiffOn ℝ ∞
-      (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
-      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
-    contDiffOn_chartESectionRepr_comp_extChartAt_symm_on_chartLeviCivitaGoodSet (I := I) α B
-  have hu_diff : DifferentiableAt ℝ
-      (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
-      (extChartAt I α b) := by
-    have hne : (∞ : WithTop ℕ∞) ≠ 0 := by
-      intro h; exact absurd h (by simp)
-    exact ((hu_cd.differentiableOn hne) (extChartAt I α b) hx_mem).differentiableAt
-      (hU_open.mem_nhds hx_mem)
-  exact hF2_diff.clm_apply hu_diff
-
 omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma inputSlotPiece_differentiableAt
+lemma differentiableAt_chartTensorRSInputSlotCorrection_comp_extChartAt_symm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T : SmoothCcTensor g r s)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -160,7 +117,7 @@ private lemma inputSlotPiece_differentiableAt
 
 omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma outputSlotPiece_differentiableAt
+lemma differentiableAt_chartTensorRSOutputSlotCorrection_comp_extChartAt_symm
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T : SmoothCcTensor g r s)
     (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -241,63 +198,6 @@ private lemma outputSlotPiece_differentiableAt
         (by rw [hx'_inv]; exact hx'_source) l
     exact h_factor
   exact (h_evt.differentiableAt_iff).mpr h_clm_diff
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-private lemma chart_pulled_covApply_repr_eventuallyEq
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (T : SmoothCcTensor g r s)
-    (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    {b : M} (hb_good : b ∈ chartLeviCivitaGoodSet (I := I) α) :
-    (tensorRSChartESectionRepr (I := I) r s α
-        (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-          (LeviCivita (I := I) g)) B.toFun
-          (fun y : M => T.toSection y)) ∘ (extChartAt I α).symm)
-      =ᶠ[𝓝 (extChartAt I α b)]
-      (fun y : E =>
-        fderiv ℝ
-          (tensorRSChartESectionRepr (I := I) r s α
-            (fun y' : M => T.toSection y') ∘ (extChartAt I α).symm) y
-          (trivToE (I := I) α ((extChartAt I α).symm y)
-            (B.toFun ((extChartAt I α).symm y)))
-        + ∑ k : Fin r,
-            (trivializationAt (TensorRSModel r s ℝ E)
-                (fun y' : M => TensorRSSpace r s I y') α).continuousLinearMapAt
-              ℝ ((extChartAt I α).symm y)
-              (chartTensorRSInputSlotCorrection (I := I) r s g α
-                (fun y' : M => T.toSection y') B.toFun
-                ((extChartAt I α).symm y) k)
-        - ∑ l : Fin s,
-            (trivializationAt (TensorRSModel r s ℝ E)
-                (fun y' : M => TensorRSSpace r s I y') α).continuousLinearMapAt
-              ℝ ((extChartAt I α).symm y)
-              (chartTensorRSOutputSlotCorrection (I := I) r s g α
-                (fun y' : M => T.toSection y') B.toFun
-                ((extChartAt I α).symm y) l)) := by
-  classical
-  have hU_open :
-      IsOpen ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
-    chartLeviCivitaGoodSet_image_isOpen (I := I) α
-  have hmem :
-      extChartAt I α b ∈
-        (extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α :=
-    ⟨b, hb_good, rfl⟩
-  refine Filter.eventually_of_mem (hU_open.mem_nhds hmem) ?_
-  intro y hy
-  rcases hy with ⟨x, hx_good, hxy⟩
-  have hx_source : x ∈ (chartAt H α).source :=
-    chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hx_good
-  have hx_extsrc : x ∈ (extChartAt I α).source := by
-    rw [extChartAt_source]; exact hx_source
-  have hy_target : y ∈ (extChartAt I α).target := by
-    rw [← hxy]; exact (extChartAt I α).map_source hx_extsrc
-  have hx_inv : (extChartAt I α).symm y = x := by
-    rw [← hxy]; exact (extChartAt I α).left_inv hx_extsrc
-  have hsymm_good :
-      (extChartAt I α).symm y ∈ chartLeviCivitaGoodSet (I := I) α := by
-    rw [hx_inv]; exact hx_good
-  exact chart_pulled_covApply_explicit_formula_target_smoothCc
-    (I := I) (M := M) g r s α T B hy_target hsymm_good
 
 end Elliptic
 end Analysis

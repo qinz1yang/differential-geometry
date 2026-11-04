@@ -46,6 +46,7 @@ import all Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import all Mathlib.Topology.Order.DenselyOrdered
 import all Mathlib.Topology.Order.LiminfLimsup
 import all Mathlib.Topology.Order.Real
+public import DifferentialGeometry.Topology.Order.ENNRealLiminf
 
 @[expose] public section
 
@@ -165,13 +166,7 @@ private theorem le_liminf_of_eventually_le_mul {a : ℝ≥0∞} {t : ℝ}
   have hm : Tendsto m (𝓝[<] t) (𝓝 1) := by
     simpa only [m, Function.comp_def, one_pow, _root_.ENNReal.ofReal_one] using
       ENNReal.continuous_ofReal.continuousAt.tendsto.comp (hell.pow 2)
-  have hsup : limsup m (𝓝[<] t) = 1 := hm.limsup_eq
-  have hprod : liminf (m * v) (𝓝[<] t) ≤ liminf v (𝓝[<] t) := by
-    have hmul := ENNReal.liminf_mul_le (u := m) (v := v) (f := 𝓝[<] t)
-      (Or.inl (by rw [hsup]; exact one_ne_zero))
-      (Or.inl (by rw [hsup]; exact ENNReal.one_ne_top))
-    simpa only [hsup, one_mul] using hmul
-  exact (Filter.le_liminf_of_le (by isBoundedDefault) h).trans hprod
+  exact ENNReal.le_liminf_of_eventually_le_mul hm h
 
 section FixedCarriers
 

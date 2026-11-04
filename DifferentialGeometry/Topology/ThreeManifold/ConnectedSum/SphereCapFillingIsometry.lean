@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
 public import DifferentialGeometry.Topology.Manifold.StereographicChart
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFillingSmooth
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SmoothOrientationPartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPartialDiffeomorph
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

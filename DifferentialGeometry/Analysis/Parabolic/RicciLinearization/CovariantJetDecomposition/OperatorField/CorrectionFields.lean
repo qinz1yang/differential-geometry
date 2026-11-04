@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ConnectionDifference.Bounds.JointSmoothness
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.CoefficientBounds
 import all DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.OperatorField.CoefficientBounds
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.PointwiseJetBound
 
 @[expose] public section
 
@@ -67,14 +68,10 @@ theorem exists_Csob_sub_pointwise_jet3_le
                 Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
               ‖(iteratedCovGrad (I := I) g₀ 0 2 j (T - T')).toSection x‖)) ≤ Csub * R := by
   classical
-  set k : ℕ := Module.finrank ℝ E / 2 + 3 with hk_def
-  have hk_super : 2 * k > Module.finrank ℝ E + 4 := by rw [hk_def]; omega
-  have h4k_le : 4 * k ≤ a + 2 := by rw [hk_def]; omega
-  obtain ⟨Cc, hCc_pos, hCc⟩ :=
-    iteratedCovGrad_toSobolev_embedding_C2_singleNorm (I := I) (M := M) g₀ k hk_super
-  obtain ⟨Ch, hCh_nn, hCh⟩ :=
-    exists_toHs_norm_le_iteratedCovGrad_tensorL2Norm_sum (I := I) (M := M) g₀ 0 2 (2 * k)
-  refine ⟨Cc * Ch * ((4 * k + 1 : ℕ) : ℝ) * 2, by positivity, ?_⟩
+  obtain ⟨Cgen, hCgen_pos, hCgen⟩ :=
+    DifferentialGeometry.Analysis.Sobolev.exists_forall_sum_norm_iteratedCovGrad_le_l2
+      (I := I) (M := M) g₀ 0 2 3 (a + 2) (by omega)
+  refine ⟨Cgen * ((a + 3 : ℕ) : ℝ) * 2 + 1, by positivity, ?_⟩
   intro T T' R _hR hbudgetT hbudgetT' x
   set W : SmoothCcTensor g₀ 0 2 := T - T' with hW_def
   have hWbudget : ∀ j : ℕ, j ≤ a + 2 →
@@ -82,47 +79,44 @@ theorem exists_Csob_sub_pointwise_jet3_le
     intro j hj
     rw [hW_def, iteratedCovGrad_sub]
     refine le_trans (norm_sub_le _ _) ?_
-    have := hbudgetT j hj
-    have := hbudgetT' j hj
+    have hT := hbudgetT j hj
+    have hT' := hbudgetT' j hj
     linarith
-  have hCol := hCc W x
-  set Mn : ℝ := ‖DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev.SmoothCcTensor.toHs
-    (g := g₀) (r := 0) (s := 2) (2 * k) W‖
-    with hMn_def
-  have hMn_nn : 0 ≤ Mn := norm_nonneg _
-  have hHebey : Mn ≤ Ch * ∑ j ∈ Finset.range (2 * (2 * k) + 1),
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖ := by
-    refine le_trans (hCh W) ?_
-    refine mul_le_mul_of_nonneg_left ?_ hCh_nn
-    refine le_of_eq (Finset.sum_congr rfl (fun j _ => ?_))
-    exact (SmoothCcTensor.norm_def (iteratedCovGrad (I := I) g₀ 0 2 j W)).symm
-  have hSumBudget : ∑ j ∈ Finset.range (2 * (2 * k) + 1),
-      ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖ ≤ ((4 * k + 1 : ℕ) : ℝ) * (2 * R) := by
-    have hterm : ∀ j ∈ Finset.range (2 * (2 * k) + 1),
-        ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖ ≤ 2 * R := by
-      intro j hj
-      have hjle : j ≤ a + 2 := by
-        have := Finset.mem_range.mp hj; omega
-      exact hWbudget j hjle
-    calc ∑ j ∈ Finset.range (2 * (2 * k) + 1),
-            ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖
-        ≤ ∑ _j ∈ Finset.range (2 * (2 * k) + 1), (2 * R) := Finset.sum_le_sum hterm
-      _ = ((2 * (2 * k) + 1 : ℕ) : ℝ) * (2 * R) := by
+  have hsum_eq : (∑ j ∈ Finset.range 3,
+        (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
+          Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
+        ‖(iteratedCovGrad (I := I) g₀ 0 2 j W).toSection x‖)) =
+      ∑ j ∈ Finset.range 3,
+        Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
+          ((iteratedCovGrad (I := I) g₀ 0 2 j W).toSection x)) := by
+    refine Finset.sum_congr rfl ?_
+    intro j _hj
+    exact DifferentialGeometry.Analysis.Sobolev.norm_toSection_eq_sqrt_riemannianFiberNormSq
+      (I := I) (M := M) g₀ 0 (2 + j) x (iteratedCovGrad (I := I) g₀ 0 2 j W)
+  have hS_le : (∑ j ∈ Finset.range (a + 2 + 1),
+      ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖) ≤ ((a + 3 : ℕ) : ℝ) * (2 * R) := by
+    calc (∑ j ∈ Finset.range (a + 2 + 1),
+        ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖)
+        ≤ ∑ _j ∈ Finset.range (a + 2 + 1), (2 * R) := by
+          refine Finset.sum_le_sum ?_
+          intro j hj
+          exact hWbudget j (by
+            have hj' := Finset.mem_range.mp hj
+            omega)
+      _ = ((a + 3 : ℕ) : ℝ) * (2 * R) := by
           rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-      _ = ((4 * k + 1 : ℕ) : ℝ) * (2 * R) := by
-          congr 2
-          omega
-  have hMn_le : Mn ≤ Ch * (((4 * k + 1 : ℕ) : ℝ) * (2 * R)) := by
-    refine le_trans hHebey ?_
-    exact mul_le_mul_of_nonneg_left hSumBudget hCh_nn
+  have hgen := hCgen W x
+  rw [hsum_eq]
   calc (∑ j ∈ Finset.range 3,
-          (letI : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 (2 + j) I b) :=
-            Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 (2 + j)
-          ‖(iteratedCovGrad (I := I) g₀ 0 2 j W).toSection x‖))
-      ≤ Cc * Mn := hCol
-    _ ≤ Cc * (Ch * (((4 * k + 1 : ℕ) : ℝ) * (2 * R))) :=
-        mul_le_mul_of_nonneg_left hMn_le hCc_pos.le
-    _ = (Cc * Ch * ((4 * k + 1 : ℕ) : ℝ) * 2) * R := by ring
+        Real.sqrt (riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
+          ((iteratedCovGrad (I := I) g₀ 0 2 j W).toSection x)))
+      ≤ Cgen * ∑ j ∈ Finset.range (a + 2 + 1),
+          ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖ := hgen
+    _ ≤ Cgen * (((a + 3 : ℕ) : ℝ) * (2 * R)) :=
+        mul_le_mul_of_nonneg_left hS_le hCgen_pos.le
+    _ = Cgen * ((a + 3 : ℕ) : ℝ) * 2 * R := by ring
+    _ ≤ (Cgen * ((a + 3 : ℕ) : ℝ) * 2 + 1) * R := by
+        nlinarith [_hR]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in

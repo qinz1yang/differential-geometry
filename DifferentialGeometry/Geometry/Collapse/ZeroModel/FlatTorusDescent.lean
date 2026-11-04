@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Topology.Diffeomorph.FiniteProduct
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.PeriodicCover
+public import DifferentialGeometry.Topology.Manifold.PeriodicCover
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 
 @[expose] public section

@@ -5,6 +5,7 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.BoundedGeometry.NormalChart.Defs
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Convergence.Support
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.DistanceComparison
+public import DifferentialGeometry.Topology.MetricSpace.BallPersistence
 
 @[expose] public section
 
@@ -85,36 +86,35 @@ theorem BoundedGeometryNormalChartData.source_stay
     hdata.core_on inp P L r hr d.chart U C0 C1 aInf Jinf Jbarinf alpha
   have hIntU : interior (C0 alpha) ⊆ U alpha :=
     interior_subset.trans (hC01.trans (interior_subset.trans hC1U))
-  let q : Real := min (eta / 8) ((S - R) / 8)
-  have hq : 0 < q := by
-    dsimp only [q]
-    exact lt_min (by positivity) (by linarith)
-  have hqEta : q ≤ eta / 8 := min_le_left _ _
-  have hqGap : q ≤ (S - R) / 8 := min_le_right _ _
-  have hzclose : ∀ᶠ n in atTop, dist (z n) zInf < q := by
-    rw [eventually_atTop]
-    exact (Metric.tendsto_atTop.1 hzconv) q hq
-  obtain ⟨Nclose, hNclose⟩ := eventually_atTop.mp hzclose
-  have hclose0 : dist (z Nclose) zInf < q := hNclose Nclose le_rfl
-  refine ⟨q, hq, Metric.isOpen_ball, ?_, ?_, ?_, ?_⟩
-  · rw [closure_ball zInf hq.ne']
-    exact isCompact_closedBall zInf q
-  · rw [closure_ball zInf hq.ne']
-    exact Metric.closedBall_subset_ball (by linarith)
-  · intro w hw
-    have hwz : dist w (z Nclose) < eta := by
-      calc
-        dist w (z Nclose) ≤ dist w zInf + dist zInf (z Nclose) :=
-          dist_triangle _ _ _
-        _ < 2 * q + q := by
-          have hw' : dist w zInf < 2 * q := Metric.mem_ball.mp hw
-          rw [dist_comm zInf (z Nclose)]
-          exact add_lt_add hw' hclose0
-        _ < eta := by linarith
-    exact hbuffer Nclose (Metric.mem_closedBall.mpr hwz.le)
-  · filter_upwards [hzclose] with n hn
-    dsimp only
-    let Lphi := L.subseq hphi
+  let Lphi := L.subseq hphi
+  let chi : ∀ n, E → (X.obj (Lphi.φ (kn n))).M := fun n =>
+    let Yk := X.obj (Lphi.φ (kn n))
+    let : TopologicalSpace Yk.M := Yk.topology
+    let : ChartedSpace H Yk.M := Yk.charted
+    let : IsManifold I ∞ Yk.M := Yk.smooth
+    let : T2Space Yk.M := Yk.t2
+    let : T2Space (TangentBundle I Yk.M) := Yk.t2TangentBundle
+    let : MetricSpace Yk.M := (P (Lphi.φ (kn n))).ms
+    (d.chart (Lphi.φ (kn n))
+      (seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat))).hom
+  let y0 : ∀ n, (X.obj (Lphi.φ (kn n))).M := fun n =>
+    (X.obj (Lphi.φ (kn n))).basepoint
+  let : ∀ n, PseudoMetricSpace ((X.obj (Lphi.φ (kn n))).M) := fun n =>
+    (P (Lphi.φ (kn n))).ms.toPseudoMetricSpace
+  have hsource' : ∀ n, dist (chi n (z n)) (y0 n) ≤ R := by
+    intro n
+    let Yk := X.obj (Lphi.φ (kn n))
+    let : TopologicalSpace Yk.M := Yk.topology
+    let : ChartedSpace H Yk.M := Yk.charted
+    let : IsManifold I ∞ Yk.M := Yk.smooth
+    let : T2Space Yk.M := Yk.t2
+    let : T2Space (TangentBundle I Yk.M) := Yk.t2TangentBundle
+    let : MetricSpace Yk.M := (P (Lphi.φ (kn n))).ms
+    simpa only [chi, y0, NetLimitData.hatSourceBall, Metric.mem_closedBall, Lphi, Yk] using hsource n
+  have hLip : ∀ n x y, x ∈ Metric.closedBall (z n) eta →
+      y ∈ Metric.closedBall (z n) eta →
+      dist (chi n x) (chi n y) ≤ Real.sqrt 2 * dist x y := by
+    intro n x y hx hy
     let Yk := X.obj (Lphi.φ (kn n))
     let : TopologicalSpace Yk.M := Yk.topology
     let : ChartedSpace H Yk.M := Yk.charted
@@ -124,52 +124,31 @@ theorem BoundedGeometryNormalChartData.source_stay
     let : MetricSpace Yk.M := (P (Lphi.φ (kn n))).ms
     let ck := seqCenterD inp.decay P Lphi (kn n) (alpha.1 : Nat)
     let chiK := d.chart (Lphi.φ (kn n)) ck
-    intro w hw
-    have hwzq : dist w (z n) < 3 * q := by
-      calc
-        dist w (z n) ≤ dist w zInf + dist zInf (z n) := dist_triangle _ _ _
-        _ < 2 * q + q := by
-          have hw' : dist w zInf < 2 * q := Metric.mem_ball.mp hw
-          rw [dist_comm zInf (z n)]
-          exact add_lt_add hw' hn
-        _ = 3 * q := by ring
-    have hwz : dist w (z n) < eta := by linarith
-    have hsegInt : segment Real w (z n) ⊆ interior (C0 alpha) := by
-      refine (segment_subset_closedBall_right w (z n)).trans ?_
-      exact (_root_.Metric.closedBall_subset_closedBall hwz.le).trans (hbuffer n)
     obtain ⟨hRad, _hMaps⟩ :=
-      hdata.geom_on inp P L r hr d.chart U C0 C1 aInf Jinf Jbarinf
-        (kn n) alpha
+      hdata.geom_on inp P L r hr d.chart U C0 C1 aInf Jinf Jbarinf (kn n) alpha
     have hEquiv : chiK.MetricEquivOn Yk.metric (U alpha) := by
       intro v hv xi
       exact d.metric_equiv (Lphi.φ (kn n)) ck v (hRad hv) xi
     have hUsrc : U alpha ⊆ chiK.hom.source := by
       intro v hv
       exact chiK.ball_subset (hRad hv)
+    have hseg : segment ℝ x y ⊆ U alpha :=
+      ((convex_closedBall (z n) eta).segment_subset hx hy).trans
+        ((hbuffer n).trans hIntU)
     have hman := NormalBallChart.MetricEquivOn.hom_dist_le
-      (J := I) Yk (P (Lphi.φ (kn n))) chiK hEquiv hUsrc
-        (hsegInt.trans hIntU)
-    have hsqrt : Real.sqrt 2 ≤ 2 := by
-      linarith [Real.sqrt_two_lt_three_halves]
-    have hlocal : dist (chiK.hom w) (chiK.hom (z n)) < S - R := by
-      calc
-        dist (chiK.hom w) (chiK.hom (z n)) ≤
-            Real.sqrt 2 * dist w (z n) := hman
-        _ ≤ 2 * dist w (z n) :=
-          mul_le_mul_of_nonneg_right hsqrt dist_nonneg
-        _ < S - R := by linarith
-    have hzSource : dist (chiK.hom (z n)) Yk.basepoint ≤ R := by
-      simpa only [NetLimitData.hatSourceBall, Metric.mem_closedBall,
-        chiK, ck, Yk, Lphi] using hsource n
-    have hdist : dist (chiK.hom w) Yk.basepoint < S := by
-      calc
-        dist (chiK.hom w) Yk.basepoint ≤
-            dist (chiK.hom w) (chiK.hom (z n)) +
-              dist (chiK.hom (z n)) Yk.basepoint := dist_triangle _ _ _
-        _ < (S - R) + R := add_lt_add_of_lt_of_le hlocal hzSource
-        _ = S := by ring
-    change dist (chiK.hom w) Yk.basepoint ≤ S
-    exact hdist.le
+      (J := I) Yk (P (Lphi.φ (kn n))) chiK hEquiv hUsrc hseg
+    simpa only [chi, chiK, ck, Lphi, Yk] using hman
+  obtain ⟨q, hq, hWint, hstay⟩ :=
+    @DifferentialGeometry.Topology.eventually_mapsTo_closedBall_of_tendsto
+      E _ (fun n => (X.obj (Lphi.φ (kn n))).M)
+      (fun n => (P (Lphi.φ (kn n))).ms.toPseudoMetricSpace)
+      (C0 alpha) chi z zInf y0 R S eta heta hzconv hbuffer hLip hsource' hRS
+  refine ⟨q, hq, Metric.isOpen_ball, ?_, ?_, hWint, ?_⟩
+  · rw [closure_ball zInf hq.ne']
+    exact isCompact_closedBall zInf q
+  · rw [closure_ball zInf hq.ne']
+    exact Metric.closedBall_subset_ball (by linarith)
+  · simpa only [chi, y0, NetLimitData.hatSourceBall, Lphi] using hstay
 
 end CheegerGromovCompactness
 end DifferentialGeometry

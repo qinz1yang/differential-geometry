@@ -11,6 +11,8 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.ImageGermRange
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UniqueContinuation
 public import Mathlib.RingTheory.Coalgebra.IsFrobenius
 public import Mathlib.RingTheory.HopfAlgebra.Basic
+public import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchy.Uniqueness
+import all DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchy.Uniqueness
 
 @[expose] public section
 
@@ -22,40 +24,19 @@ open DifferentialGeometry.Analysis DifferentialGeometry.Topology
 open DifferentialGeometry.Tensor.Coordinates
 open scoped Topology ContDiff Manifold
 
+open DifferentialGeometry.Analysis (pair_eq_zero_on_half_ball_of_dbar_bound)
+
 namespace DifferentialGeometry.Geometry
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
 
-private theorem pair_eq_zero_on_half_ball_of_dbar_bound
+private nonrec theorem pair_eq_zero_on_half_ball_of_dbar_bound
     (a : ℂ) (R C : ℝ) (hR : 0 < R) (hC : 0 ≤ C) (hk : 4 * R * C < 1 / 2)
     (Z : ℂ → ℂ × ℂ) (hZ : ContDiffOn ℝ 1 Z (ball a R))
     (hbound : ∀ z ∈ ball a R, ‖complexDbar Z z‖ ≤ C * ‖Z z‖)
     {b : ℂ} (hb : b ∈ ball a (R / 2)) (hzero : Z =ᶠ[𝓝 b] 0) :
-    EqOn Z 0 (ball a (R / 2)) := by
-  have hk' : 4 * R * C < 1 / 2 := hk
-  clear hk'
-  let S : Set ℂ := {x | x ∈ ball a (R / 2) ∧ Z =ᶠ[𝓝 x] 0}
-  have hSopen : IsOpen S := isOpen_ball.inter isOpen_setOfPred_eventually_nhds
-  have hSsub : S ⊆ interior (Z ⁻¹' ({0} : Set (ℂ × ℂ))) := by
-    intro x hx
-    apply mem_interior_iff_mem_nhds.mpr
-    filter_upwards [hx.2] with y hy
-    simpa only [Pi.zero_apply, mem_preimage, mem_singleton_iff] using hy
-  have hclosure : closure S ∩ ball a (R / 2) ⊆ S := by
-    intro x hx
-    have hxacc : x ∈ closure (interior (Z ⁻¹' ({0} : Set (ℂ × ℂ)))) :=
-      closure_mono hSsub hx.1
-    have hxR : x ∈ ball a R :=
-      ball_subset_ball (by linarith : R / 2 ≤ R) hx.2
-    have hxz : Z =ᶠ[𝓝 x] 0 :=
-      eventually_eq_zero_of_norm_complexDbar_le_mul_norm isOpen_ball hZ hC hbound hxR hxacc
-    exact ⟨hx.2, hxz⟩
-  have hbS : b ∈ S := ⟨hb, hzero⟩
-  have hS : ball a (R / 2) ⊆ S :=
-    (convex_ball a (R / 2)).isPreconnected.subset_of_closure_inter_subset hSopen
-      ⟨b, hb, hbS⟩ hclosure
-  intro z hz
-  simpa only [Pi.zero_apply] using (hS hz).2.self_of_nhds
+    EqOn Z 0 (ball a (R / 2)) :=
+  pair_eq_zero_on_half_ball_of_dbar_bound a R C hR hC hk Z hZ hbound hb hzero
 
 private theorem scalar_zero_germ_of_closure_interior_zero
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {v : ℂ → ℝ} {B : ℂ → ℂ} {q : ℂ → ℝ}

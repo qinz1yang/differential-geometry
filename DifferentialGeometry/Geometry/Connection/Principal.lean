@@ -148,8 +148,8 @@ private theorem mvfderiv_equivariant_smul (ρ : ContRepresentation k G W)
   have hg : MDifferentiableAt IP IP (fun q : P => g • q) p :=
     ((ContMDiffSMul.contMDiff_const_smul (I := I) (I' := IP) (n := 1) g).contMDiffAt :
       ContMDiffAt IP IP 1 (fun q : P => g • q) p).mdifferentiableAt (by simp)
-  have h := MDifferentiableAt.mvfderiv_comp_apply
-    (f := fun q : P => g • q) (g := f) (x := p) (ρ.mdifferentiableAt_equivariant_smul (I := I) heq hf g) hg X
+  have h := _root_.mvfderiv_comp_apply p
+    (ρ.mdifferentiableAt_equivariant_smul (I := I) heq hf g) hg X
   have hc := congrArg (fun L => L X)
     ((mdifferentiableAt_const (c := ρ g)).mvfderiv_clm_apply hf)
   simp only [mvfderiv_const, ContinuousLinearMap.comp_zero, add_zero,

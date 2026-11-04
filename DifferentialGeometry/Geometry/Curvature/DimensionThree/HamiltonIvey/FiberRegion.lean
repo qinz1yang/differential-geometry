@@ -17,7 +17,7 @@ open Bundle Set
 open DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Analysis.InnerProductSpace
 open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff Topology RealInnerProductSpace BigOperators
+open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
@@ -732,7 +732,6 @@ theorem fiberHamiltonIveyRegion_normal
     rw [h4]
     exact hle
   exact (le_div_iff₀' (by norm_num : (0 : ℝ) < 4)).mpr hle4
-
 
 private theorem infDist_subtype_eq_of_subset {E : Type*} [PseudoMetricSpace E]
     {s T : Set E} (hT : T ⊆ s) {x : E} (hx : x ∈ s) :

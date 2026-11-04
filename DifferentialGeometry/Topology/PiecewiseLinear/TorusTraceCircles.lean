@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusSubsurfaceCarrier
+public import DifferentialGeometry.Topology.Homology.CircleHomology
 
 @[expose] public section
 
@@ -26,9 +27,9 @@ theorem IsTopologicalSolidTorus.nontrivial_integralSingularHomology_one
   let e : S ≃ₕ T := φ.toHomotopyEquiv.trans
     ((Homeomorph.prodComm D T).toHomotopyEquiv.trans
       (DifferentialGeometry.HomotopyEquiv.productConvex T (convex_closedBall _ _) p))
-  let eH : integralSingularHomology 1 S ≃ₗ[ℤ] ℤ :=
-    (integralSingularHomologyHomotopyEquiv 1 e).trans
-      (integralSphereTopHomologyEquiv 0 (EuclideanSpace ℝ (Fin 2)) (by simp))
+  obtain ⟨eH⟩ :=
+    DifferentialGeometry.Topology.nontrivial_integralSingularHomology_one_of_homotopyEquiv_circle
+      (E := EuclideanSpace ℝ (Fin 2)) (by simp) e
   exact ⟨⟨eH.symm 0, eH.symm 1, fun heq => zero_ne_one (eH.symm.injective heq)⟩⟩
 
 theorem exists_surjective_trace_circle {ι : Type*} [Finite ι] {T : Set E3}

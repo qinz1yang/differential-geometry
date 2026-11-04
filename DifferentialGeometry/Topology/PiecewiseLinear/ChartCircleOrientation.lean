@@ -8,6 +8,7 @@ module
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleOrientationParity
 public import DifferentialGeometry.Topology.PiecewiseLinear.CirclePositiveConjugation
+public import Mathlib.Algebra.Field.ZMod
 
 @[expose] public section
 

@@ -27,13 +27,7 @@ theorem doublePointSet_congr {X Y : Type*} {f g : X → Y} {P : Set X} (h : EqOn
 
 theorem doublePointSet_comp_of_bijOn {X Y Z : Type*} {e : X → Y} {f : Y → Z} {P : Set X}
     {Q : Set Y} (he : BijOn e P Q) : doublePointSet (f ∘ e) P = doublePointSet f Q := by
-  apply Subset.antisymm
-  · rintro y ⟨x, hx, z, hz, hxz, hfx, hfz⟩
-    exact ⟨e x, he.mapsTo hx, e z, he.mapsTo hz, fun h => hxz (he.injOn hx hz h), hfx, hfz⟩
-  · rintro y ⟨a, ha, b, hb, hab, hfa, hfb⟩
-    obtain ⟨x, hx, rfl⟩ := he.surjOn ha
-    obtain ⟨z, hz, rfl⟩ := he.surjOn hb
-    exact ⟨x, hx, z, hz, fun h => hab (congrArg e h), hfa, hfb⟩
+  exact DoublePointSet.doublePointSet_comp_of_bijOn he
 
 theorem image_doublePointSet_of_injOn {X Y Z : Type*} {f : X → Y} {g : Y → Z} {P : Set X}
     (hg : InjOn g (f '' P)) : doublePointSet (g ∘ f) P = g '' doublePointSet f P := by

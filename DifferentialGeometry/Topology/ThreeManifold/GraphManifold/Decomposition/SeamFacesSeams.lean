@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBase
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.EndSliceEmbedding
+public import DifferentialGeometry.Topology.Manifold.EndSliceEmbedding
 
 @[expose] public section
 

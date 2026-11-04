@@ -30,7 +30,8 @@ theorem exists_ambient_homeo_of_smooth_family [T2Space P] [SigmaCompactSpace P]
     (hfs : ∀ x ∈ K, fs x = ιs (F (s, x))) (hft : ∀ x ∈ K, ft x = ιt (F (t, x))) :
     ∃ Φ : Ys ≃ₜ Yt, ∀ x ∈ K, Φ (fs x) = ft x := by
   obtain ⟨Ψ, C, hCc, hsm, hself, hcoc, hsupp, hmap⟩ :=
-    exists_ambient_isotopy_of_smooth_family hJ hU hK hKU hab hJab hF himm hinj
+    DifferentialGeometry.Topology.Manifold.Isotopy.exists_ambient_isotopy_of_smooth_family
+      hJ hU hK hKU hab hJab hF himm hinj
   let ψ : P ≃ₜ P := DifferentialGeometry.Topology.Manifold.Isotopy.isotopyHomeo Ψ hsm.continuous hself hcoc s t
   obtain ⟨ψ', hψ', -⟩ := Topology.Homeomorph.exists_extension_of_isOpenEmbedding hιs hCc ψ (fun x hx => hsupp s t x hx)
   refine ⟨ψ'.trans e, fun x hx => ?_⟩

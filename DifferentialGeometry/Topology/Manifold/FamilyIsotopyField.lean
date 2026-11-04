@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.FiniteOrder.Suspension
 public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyBasic
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.Isotopy.VelocityField
 
 @[expose] public section
 
@@ -203,19 +204,6 @@ theorem exists_field [T2Space M] [SigmaCompactSpace M]
         (fun q : ℝ × M => (⟨q.2, W q.1 q.2⟩ : TangentBundle I M)) ∧
       (∀ s y, y ∉ C → W s y = 0) ∧
       ∀ s ∈ Icc c d, ∀ x ∈ K,
-        W s (F (s, x)) = mfderiv (𝓘(ℝ, ℝ).prod I) I F (s, x) ((1 : ℝ), (0 : E)) := by
-  obtain ⟨T, X, hT, hST, hXsm, hXval⟩ := exists_localField hJ hU hK hKU hJcd hF himm hinj
-  have hS'c : IsCompact (DifferentialGeometry.Topology.Manifold.Isotopy.graphMap F '' (Icc c d ×ˢ K)) := by
-    have hGcont : ContinuousOn (DifferentialGeometry.Topology.Manifold.Isotopy.graphMap F) (J ×ˢ U) :=
-      (contMDiffOn_fst.prodMk hF).continuousOn
-    exact (isCompact_Icc.prod hK).image_of_continuousOn
-      (hGcont.mono (prod_mono hJcd hKU))
-  obtain ⟨Z, L, hLc, hLT, hZsm, hZ0, hZX⟩ := exists_bumpSection hT hS'c hST hXsm
-  refine ⟨Z, Prod.snd '' L, hLc.image continuous_snd, hZsm, ?_, ?_⟩
-  · intro s y hy
-    exact hZ0 s y (fun h => hy ⟨(s, y), h, rfl⟩)
-  · intro s hs x hx
-    rw [hZX s (F (s, x)) ⟨(s, x), ⟨hs, hx⟩, rfl⟩]
-    exact hXval s hs x hx
-
+        W s (F (s, x)) = mfderiv (𝓘(ℝ, ℝ).prod I) I F (s, x) ((1 : ℝ), (0 : E)) :=
+  DifferentialGeometry.Topology.Manifold.Isotopy.exists_velocityField hJ hU hK hKU hJcd hF himm hinj
 end DifferentialGeometry.RicciFlow.LongTime

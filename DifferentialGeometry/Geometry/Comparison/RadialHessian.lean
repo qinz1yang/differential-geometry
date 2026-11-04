@@ -9,8 +9,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-set_option autoImplicit false
-
 noncomputable section
 
 open Bundle Filter Function Manifold Set
@@ -38,7 +36,7 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-private theorem intrinsicJacobi_endpoint_deriv_le
+theorem intrinsicJacobi_endpoint_deriv_le_of_nonneg_curvature
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p : M) (u w : TangentSpace I p) (L : Real)
@@ -144,7 +142,7 @@ private theorem intrinsicJacobi_endpoint_deriv_le
   rw [halg] at hmono
   exact hbound'.trans hmono
 
-private theorem bilinear_le_of_radial_decomposition
+theorem _root_.DifferentialGeometry.Analysis.bilinear_le_of_orthogonal_decomposition
     {F : Type*} [NormedAddCommGroup F] [NormedSpace Real F]
     (Q : F →L[Real] F →L[Real] Real)
     (T : F →ₗ[Real] F →ₗ[Real] Real)

@@ -14,7 +14,7 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open scoped Manifold ContDiff Topology BigOperators RealInnerProductSpace
+open scoped Manifold ContDiff _root_.Topology BigOperators RealInnerProductSpace
 open Bundle Filter Set
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]

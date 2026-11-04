@@ -1,10 +1,11 @@
 module
 
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.FiniteNormalCharts
+public import DifferentialGeometry.Analysis.Calculus.Inverse.FiniteFamilyBounds
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.FiniteJetBounds
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Bounds.InjectivityRadius
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
 
 @[expose] public section
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -25,24 +26,18 @@ section
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-private local instance normalChartFormNormedAdd : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance normalChartFormNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private def rotateForm (Q : E ≃ₗᵢ[ℝ] E) :
+def rotateForm (Q : E ≃ₗᵢ[ℝ] E) :
     (E →L[ℝ] E →L[ℝ] ℝ) →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ :=
   (ContinuousLinearMap.compL ℝ E (E →L[ℝ] ℝ) (E →L[ℝ] ℝ)
     (ContinuousLinearMap.precomp ℝ Q.toContinuousLinearEquiv.toContinuousLinearMap)).comp
       ((ContinuousLinearMap.compL ℝ E E (E →L[ℝ] ℝ)).flip
         Q.toContinuousLinearEquiv.toContinuousLinearMap)
 
-private theorem rotateForm_apply (Q : E ≃ₗᵢ[ℝ] E)
+theorem rotateForm_apply (Q : E ≃ₗᵢ[ℝ] E)
     (B : E →L[ℝ] E →L[ℝ] ℝ) (v w : E) :
     rotateForm Q B v w = B (Q v) (Q w) := rfl
 
-private theorem rotateForm_norm_le (Q : E ≃ₗᵢ[ℝ] E) : ‖rotateForm Q‖ ≤ 1 := by
+theorem rotateForm_norm_le (Q : E ≃ₗᵢ[ℝ] E) : ‖rotateForm Q‖ ≤ 1 := by
   apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
   intro B
   rw [one_mul]
@@ -54,7 +49,7 @@ private theorem rotateForm_norm_le (Q : E ≃ₗᵢ[ℝ] E) : ‖rotateForm Q‖
 
 variable [CompleteSpace E]
 
-private theorem gramCLM_norm_le : ‖(IsCoercive.gramCLM :
+theorem _root_.IsCoercive.gramCLM_norm_le : ‖(IsCoercive.gramCLM :
     (E →L[ℝ] E →L[ℝ] ℝ) →L[ℝ] E →L[ℝ] E)‖ ≤ 1 := by
   apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
   intro B
@@ -66,7 +61,7 @@ private theorem gramCLM_norm_le : ‖(IsCoercive.gramCLM :
   exact B.le_opNorm v
 
 omit [CompleteSpace E] in
-private theorem rotated_metric_derivative_le
+theorem rotated_metric_derivative_le
     (Q : E ≃ₗᵢ[ℝ] E) (B : E → E →L[ℝ] E →L[ℝ] ℝ)
     (hB : ContDiff ℝ ∞ B) (x : E) (k : ℕ) :
     ‖iteratedFDeriv ℝ k (fun y => rotateForm Q (B (Q y))) x‖ ≤
@@ -81,7 +76,7 @@ private theorem rotated_metric_derivative_le
     _ = ‖iteratedFDeriv ℝ k B (Q x)‖ := by
       rw [one_mul, Q.norm_iteratedFDeriv_comp_right]
 
-private theorem inverse_metric_derivative_le
+theorem inverse_metric_derivative_le
     (K : ℕ) (D : ℝ) (B : E → E →L[ℝ] E →L[ℝ] ℝ)
     (hB : ContDiff ℝ ∞ B) (U : Set E) (hU : IsOpen U)
     (hlower : ∀ x ∈ U, ∀ v : E, (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ B x v v)
@@ -89,25 +84,9 @@ private theorem inverse_metric_derivative_le
     ContDiffOn ℝ K (fun x => Ring.inverse (IsCoercive.gramCLM (B x))) U ∧
       ∀ k, k ≤ K → ∀ x ∈ U,
         ‖iteratedFDeriv ℝ k (fun y => Ring.inverse (IsCoercive.gramCLM (B y))) x‖ ≤
-          (K.factorial : ℝ) * ((K.factorial : ℝ) * 2 ^ (K + 1)) * max D 1 ^ K := by
-  let G : E → E →L[ℝ] E := fun x => IsCoercive.gramCLM (B x)
-  have hG : ContDiff ℝ ∞ G := (IsCoercive.gramCLM (F := E)).contDiff.comp hB
-  have hGderiv : ∀ k, 1 ≤ k → k ≤ K → ∀ x ∈ U,
-      ‖iteratedFDeriv ℝ k G x‖ ≤ D := by
-    intro k _ hk x hx
-    have hb := IsCoercive.gramCLM.norm_iteratedFDeriv_comp_left
-      (x := x) hB.contDiffAt (show (k : ℕ∞ω) ≤ ∞ from by simp)
-    refine hb.trans ((mul_le_mul_of_nonneg_right gramCLM_norm_le (norm_nonneg _)).trans ?_)
-    simpa only [one_mul] using hderiv k hk x hx
-  have h := Analysis.uniform_iteratedFDeriv_ringInverse_bound K 2 D
-    (fun _ : Unit => G) U hU
-    (fun _ => hG.contDiffOn.of_le (by simp))
-    (fun _ x hx => (inverse_gram_norm_le_of_coercive (hlower x hx)).1)
-    (fun _ x hx => (inverse_gram_norm_le_of_coercive (hlower x hx)).2)
-    (fun _ => hGderiv)
-  refine ⟨h.1 (), ?_⟩
-  intro k hk x hx
-  simpa only [max_eq_left (by norm_num : (1 : ℝ) ≤ 2)] using h.2 () k hk x hx
+          (K.factorial : ℝ) * ((K.factorial : ℝ) * 2 ^ (K + 1)) * max D 1 ^ K :=
+  contDiffOn_ringInverse_gramCLM K D hU
+    (hB.contDiffOn.of_le (show (K : ℕ∞ω) ≤ ∞ from by simp)) hlower hderiv
 
 end
 
@@ -117,7 +96,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem pullbackMetricCoefficients_rotate
+theorem pullbackMetricCoefficients_rotate
     (g : SmoothRiemannianMetric I M) (F : E → M)
     (hF : ContMDiff 𝓘(ℝ, E) I ∞ F) (Q : E ≃ₗᵢ[ℝ] E) (x : E) :
     pullbackMetricCoefficients g (F ∘ Q) x =

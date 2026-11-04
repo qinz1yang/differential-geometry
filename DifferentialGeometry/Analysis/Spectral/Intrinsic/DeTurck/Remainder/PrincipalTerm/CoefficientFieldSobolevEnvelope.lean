@@ -155,7 +155,7 @@ lemma iteratedCovGrad_le_of_sq_envelope_bound (g₀ : SmoothRiemannianMetric I M
   refine le_of_sq_le_sq ?_ hrhs_nn
   have hsq_sum : ∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ^ 2 ≤
       (∑ j ∈ Finset.range (i + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖) ^ 2 :=
-    DifferentialGeometry.Analysis.sum_sq_le_sq_sum_of_nonneg _ (fun j => norm_nonneg _)
+    Finset.sum_sq_le_sq_sum_of_nonneg (fun j _ => norm_nonneg _)
   have hKsq : Real.sqrt (Kc i) ^ 2 = Kc i := Real.sq_sqrt (hKc_nn i)
   have h := henv i
   nlinarith [h, hsq_sum, hKc_nn i, hS_nn, Real.sqrt_nonneg (Kc i), hεa_nn,
@@ -383,7 +383,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_oneMinusConnLapSmoothIter_le_sq_tens
       ((∑ t ∈ Finset.range w, CC (γ + t) q) * (1 + fT)) ^ 2 := by
     have h1 : ∑ t ∈ Finset.range w, (CC (γ + t) q * (1 + fT)) ^ 2 ≤
         (∑ t ∈ Finset.range w, CC (γ + t) q * (1 + fT)) ^ 2 :=
-      DifferentialGeometry.Analysis.sum_sq_le_sq_sum_of_nonneg _ (fun t => mul_nonneg (hCC_nn (γ + t) q) (by linarith))
+      Finset.sum_sq_le_sq_sum_of_nonneg (fun t _ => mul_nonneg (hCC_nn (γ + t) q) (by linarith))
     rw [← Finset.sum_mul] at h1
     exact h1
   calc Csh γ ^ 2 * ∑ t ∈ Finset.range w, (CC (γ + t) q * (1 + fT)) ^ 2
@@ -481,7 +481,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_rawTensorConnLapSmooth_le_sq_tensorH
       ((∑ t ∈ Finset.range w, CDL (l + t)) * fT) ^ 2 := by
     have h1 : ∑ t ∈ Finset.range w, (CDL (l + t) * fT) ^ 2 ≤
         (∑ t ∈ Finset.range w, CDL (l + t) * fT) ^ 2 :=
-      DifferentialGeometry.Analysis.sum_sq_le_sq_sum_of_nonneg _ (fun t => mul_nonneg (hCDL_nn (l + t)) hfT_nn)
+      Finset.sum_sq_le_sq_sum_of_nonneg (fun t _ => mul_nonneg (hCDL_nn (l + t)) hfT_nn)
     rw [← Finset.sum_mul] at h1
     exact h1
   calc Csh l ^ 2 * ∑ t ∈ Finset.range w, (CDL (l + t) * fT) ^ 2
@@ -535,7 +535,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_le_sq_tensorHs (g₀ : SmoothRiemann
       ((∑ t ∈ Finset.range w, CJ (β + t)) * fT) ^ 2 := by
     have h1 : ∑ t ∈ Finset.range w, (CJ (β + t) * fT) ^ 2 ≤
         (∑ t ∈ Finset.range w, CJ (β + t) * fT) ^ 2 :=
-      DifferentialGeometry.Analysis.sum_sq_le_sq_sum_of_nonneg _ (fun t => mul_nonneg (hCJ_nn (β + t)) hfT_nn)
+      Finset.sum_sq_le_sq_sum_of_nonneg (fun t _ => mul_nonneg (hCJ_nn (β + t)) hfT_nn)
     rw [← Finset.sum_mul] at h1
     exact h1
   calc Csh β ^ 2 * ∑ t ∈ Finset.range w, (CJ (β + t) * fT) ^ 2

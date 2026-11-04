@@ -17,23 +17,21 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem surgeryHalfCollar_isBoundaryPoint_iff (p : Torus × EuclideanHalfSpace 1) :
     halfCollarModel.IsBoundaryPoint p ↔ p.2.val 0 = 0 := by
-  have hi : halfCollarModel.IsInteriorPoint p ↔ 0 < p.2.val 0 := by
-    change p ∈ halfCollarModel.interior (Torus × EuclideanHalfSpace 1) ↔ 0 < p.2.val 0
-    rw [ModelWithCorners.interior_prod]
-    constructor
-    · intro hp
-      have hh := hp.2
-      change (modelWithCornersEuclideanHalfSpace 1).IsInteriorPoint p.2 at hh
-      rw [ModelWithCorners.IsInteriorPoint,
-        interior_range_modelWithCornersEuclideanHalfSpace] at hh
-      exact hh
-    · intro hp
-      refine ⟨BoundarylessManifold.isInteriorPoint, ?_⟩
-      change (modelWithCornersEuclideanHalfSpace 1).IsInteriorPoint p.2
-      rw [ModelWithCorners.IsInteriorPoint, interior_range_modelWithCornersEuclideanHalfSpace]
-      exact hp
-  rw [ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint, hi, not_lt]
-  exact ⟨fun hp => le_antisymm hp p.2.property, fun hp => hp.le⟩
+  have ht : ¬ torusModel.IsBoundaryPoint p.1 := by
+    intro hp
+    change p.1 ∈ torusModel.boundary Torus at hp
+    rw [ModelWithCorners.Boundaryless.boundary_eq_empty (I := torusModel) (M := Torus)] at hp
+    exact hp
+  have hh : (𝓡∂ 1).IsBoundaryPoint p.2 ↔ p.2.val 0 = 0 := by
+    have hi : (𝓡∂ 1).IsInteriorPoint p.2 ↔ 0 < p.2.val 0 := by
+      change (𝓡∂ 1) p.2 ∈ interior (range (𝓡∂ 1)) ↔ 0 < p.2.val 0
+      rw [interior_range_modelWithCornersEuclideanHalfSpace]
+      rfl
+    rw [(𝓡∂ 1).isBoundaryPoint_iff_not_isInteriorPoint, hi, not_lt]
+    exact ⟨fun hp => le_antisymm hp p.2.property, fun hp => hp.le⟩
+  change (torusModel.prod (𝓡∂ 1)).IsBoundaryPoint p ↔ p.2.val 0 = 0
+  rw [ModelWithCorners.isBoundaryPoint_prod_iff]
+  simp [ht, hh]
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert
 

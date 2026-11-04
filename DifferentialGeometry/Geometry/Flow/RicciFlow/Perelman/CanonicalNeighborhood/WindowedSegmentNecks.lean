@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedNeckRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedUniformCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LongSegmentNecks
+public import DifferentialGeometry.Geometry.Metric.QuasiIsometry
 
 @[expose] public section
 
@@ -118,39 +119,24 @@ theorem WindowedModelWitness.almost_isometric_inverse_segment_of_center_distance
         riemannianEDistOf_triangle h _ _ _
       _ ≤ ENNReal.ofReal B + ENNReal.ofReal A := add_le_add hcenter hd
       _ = ENNReal.ofReal (A + B) := by rw [← ENNReal.ofReal_add hB hA.le, add_comm]
-  refine ⟨?_, ?_⟩
-  · have hp := (hcontrol.2 (W.embedding W.model.basepoint) hbaseBall
-      (γ 0) (hball 0 ⟨neg_nonpos.mpr hA.le, hA.le⟩)).1
-    rw [hinvBase, W.base_map] at hp
-    exact hp.trans ((mul_le_mul_right hcenter (ENNReal.ofReal L)).trans_eq
-      (ENNReal.ofReal_mul hL.le).symm)
-  · intro s hs r hr
-    have hp := hcontrol.2 (γ s) (hball s hs) (γ r) (hball r hr)
-    rw [hsegment s hs r hr] at hp
-    have hupper : riemannianEDistOf g (W.embedding.symm (γ s)) (W.embedding.symm (γ r)) ≤
-        ENNReal.ofReal (L * |s - r|) := by
-      rw [ENNReal.ofReal_mul hL.le]
-      exact hp.1
-    have hfinite := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hupper
-    have hreal := ENNReal.toReal_mono
-      (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hfinite) hp.2
-    rw [ENNReal.toReal_ofReal (abs_nonneg _), ENNReal.toReal_mul,
-      ENNReal.toReal_ofReal hL.le] at hreal
-    have hlower : (1 - delta) * |s - r| ≤
-        (riemannianEDistOf g (W.embedding.symm (γ s)) (W.embedding.symm (γ r))).toReal := by
-      have hb := mul_le_mul_of_nonneg_left hreal (sub_nonneg.mpr hdelta_one.le)
-      have hn := ENNReal.toReal_nonneg
-        (a := riemannianEDistOf g (W.embedding.symm (γ s)) (W.embedding.symm (γ r)))
-      calc
-        _ ≤ (1 - delta) * (L *
-            (riemannianEDistOf g (W.embedding.symm (γ s)) (W.embedding.symm (γ r))).toReal) := hb
-        _ = (riemannianEDistOf g (W.embedding.symm (γ s)) (W.embedding.symm (γ r))).toReal -
-            delta ^ 2 *
-              (riemannianEDistOf g (W.embedding.symm (γ s)) (W.embedding.symm (γ r))).toReal := by
-          dsimp only [L]
-          ring
-        _ ≤ _ := sub_le_self _ (mul_nonneg (sq_nonneg delta) hn)
-    exact ⟨(ENNReal.ofReal_le_ofReal hlower).trans_eq (ENNReal.ofReal_toReal hfinite), hupper⟩
+  have hcenterBase : riemannianEDistOf h (W.embedding W.model.basepoint) (γ 0) ≤
+      ENNReal.ofReal B := by
+    simpa only [W.base_map] using hcenter
+  have hcmp : ∀ z w : M,
+      riemannianEDistOf h (W.embedding W.model.basepoint) z ≤ ENNReal.ofReal (A + B) →
+      riemannianEDistOf h (W.embedding W.model.basepoint) w ≤ ENNReal.ofReal (A + B) →
+      riemannianEDistOf g (W.embedding.symm z) (W.embedding.symm w) ≤
+        ENNReal.ofReal (1 + delta) * riemannianEDistOf h z w ∧
+      riemannianEDistOf h z w ≤ ENNReal.ofReal (1 + delta) *
+        riemannianEDistOf g (W.embedding.symm z) (W.embedding.symm w) := by
+    intro z w hz hw
+    simpa only [L] using hcontrol.2 z hz w hw
+  exact DifferentialGeometry.biLipschitzOn_of_quasiIsometry_geodesic
+    (riemannianEDistOf (I := ThreeSpaceModel) g)
+    (riemannianEDistOf (I := ThreeSpaceModel) h)
+    (fun z => riemannianEDistOf_self (I := ThreeSpaceModel) h z)
+    (fun x y z => riemannianEDistOf_triangle (I := ThreeSpaceModel) h x y z)
+    W.embedding.symm hinvBase hA hB hdelta hdelta_one γ hcenterBase hsegment hcmp
 
 omit [SigmaCompactSpace M] in
 theorem WindowedModelWitness.almost_isometric_inverse_segment

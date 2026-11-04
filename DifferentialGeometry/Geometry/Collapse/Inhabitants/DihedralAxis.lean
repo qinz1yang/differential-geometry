@@ -25,8 +25,7 @@ attribute [local instance] DifferentialGeometry.Geometry.Collapse.sphereDimensio
   DifferentialGeometry.Geometry.Collapse.sphereConnected
   DifferentialGeometry.Geometry.Collapse.threeSigmaCompact
 
-open private slimSphere_factor_bound
-from DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
+open private slimSphere_factor_bound from DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
 
 namespace DifferentialGeometry.Geometry.Collapse
 

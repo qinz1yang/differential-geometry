@@ -36,17 +36,27 @@ noncomputable def tensor0SPullbackCLM (s : ℕ) {x y : M}
   let ey := tensor0SSpaceContinuousLinearEquiv (I := I) s y
   ex.symm.toContinuousLinearMap.comp (L.toContinuousLinearMap.comp ey.toContinuousLinearMap)
 
+private theorem tensor0SPullbackCLM_eq_compContinuousLinearEquiv (s : ℕ) {x y : M}
+    (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y) :
+    tensor0SPullbackCLM (I := I) (M := M) s e =
+      (tensor0SSpaceContinuousLinearEquiv (I := I) s x).symm.toContinuousLinearMap.comp
+        ((ContinuousMultilinearMap.compContinuousLinearEquiv
+          (tensor0SPullbackModelEquiv (I := I) e) s).toContinuousLinearMap.comp
+          (tensor0SSpaceContinuousLinearEquiv (I := I) s y).toContinuousLinearMap) :=
+  rfl
+
 @[simp]
 theorem tensor0SPullbackCLM_apply (s : ℕ) {x y : M}
     (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y)
     (A : Tensor0SSpace s I y) (v : Fin s → TangentSpace I x) :
     tensor0SPullbackCLM (I := I) (M := M) s e A v = A (fun i ↦ e (v i)) := by
+  rw [tensor0SPullbackCLM_eq_compContinuousLinearEquiv]
   change (tensor0SSpaceContinuousLinearEquiv (I := I) s x).symm
-      ((ContinuousLinearEquiv.continuousMultilinearMapCongrLeft Real
-        (fun _ : Fin s => tensor0SPullbackModelEquiv (I := I) e))
+      ((ContinuousMultilinearMap.compContinuousLinearEquiv
+        (tensor0SPullbackModelEquiv (I := I) e) s)
         (Tensor0SSpace.toModel A)) v = A (fun i ↦ e (v i))
   rw [tensor0SSpace_continuousLinearEquiv_symm_apply_apply]
-  rw [ContinuousLinearEquiv.continuousMultilinearMapCongrLeft_apply]
+  rw [ContinuousMultilinearMap.compContinuousLinearEquiv_apply]
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
   rw [Tensor0SSpace.toModel_apply_model_vector]
   refine congrArg A ?_

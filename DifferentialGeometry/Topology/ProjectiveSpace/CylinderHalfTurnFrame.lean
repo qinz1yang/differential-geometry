@@ -73,7 +73,7 @@ theorem cylinderHalfTurnBasis_continuous (i : Fin 3) :
       (M := S) (M' := ℝ) (n := ∞)).continuous
   have hzero : Continuous (fun t : ℝ =>
       TotalSpace.mk' V (E := TangentSpace (𝓡 2)) (sphereEquator t) 0) :=
-    (continuous_zeroSection ℝ (F := V) (E := TangentSpace (𝓡 2))).comp
+    (Bundle.Trivialization.continuous_zeroSection ℝ (F := V) (E := TangentSpace (𝓡 2))).comp
       sphereEquator_smooth.continuous
   fin_cases i
   · change Continuous (fun t : ℝ =>

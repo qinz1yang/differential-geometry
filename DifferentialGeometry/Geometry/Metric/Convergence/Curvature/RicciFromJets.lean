@@ -21,13 +21,13 @@ noncomputable section
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open scoped Manifold ContDiff Topology BigOperators
+open scoped Manifold ContDiff _root_.Topology BigOperators
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
-open Filter Topology
+open Filter _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]

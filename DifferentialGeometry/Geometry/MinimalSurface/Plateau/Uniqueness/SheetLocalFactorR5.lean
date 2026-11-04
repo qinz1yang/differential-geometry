@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
 public import DifferentialGeometry.Analysis.InnerProductSpace.ConformalComposition
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.LocalImmersionFactor
+public import DifferentialGeometry.Topology.Manifold.LocalImmersionFactor
 
 @[expose] public section
 

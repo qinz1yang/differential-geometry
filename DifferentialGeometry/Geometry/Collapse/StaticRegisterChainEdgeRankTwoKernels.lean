@@ -35,9 +35,9 @@ theorem pair_realized_of_comp {E₁ H₁ E₂ H₂ : Type*} [NormedAddCommGroup 
   intro r s
   obtain ⟨v, h1, h2⟩ := h r s
   refine ⟨mfderiv I₁ I₂ φ p v, ?_, ?_⟩
-  · rw [← hG₁.mvfderiv_comp_apply hφ]
+  · rw [← _root_.mvfderiv_comp_apply p hG₁ hφ]
     exact h1
-  · rw [← hG₂.mvfderiv_comp_apply hφ]
+  · rw [← _root_.mvfderiv_comp_apply p hG₂ hφ]
     exact h2
 
 private theorem exists_descended_functional_of_linear_factorization_ORK
@@ -56,7 +56,7 @@ private theorem exists_descended_functional_of_linear_factorization_ORK
         u (mfderiv I₁ I₂ F x w) = mvfderiv I₁ G x w := by
   have hcomp : MDifferentiableAt I₁ 𝓘(ℝ, Z) (ι ∘ F) x := hι.comp x hF
   have hchain : mvfderiv I₁ (ι ∘ F) x =
-      (mvfderiv I₂ ι (F x)).comp (mfderiv I₁ I₂ F x) := hι.mvfderiv_comp hF
+      (mvfderiv I₂ ι (F x)).comp (mfderiv I₁ I₂ F x) := _root_.mvfderiv_comp x hι hF
   have heq : (fun z : N₁ => ℓ ((ι ∘ F) z)) = G := funext hfactor
   let u : TangentSpace I₂ (F x) →L[ℝ] ℝ := ℓ.comp (mvfderiv I₂ ι (F x))
   refine ⟨u.toLinearMap, fun w => ?_⟩

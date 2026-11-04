@@ -302,17 +302,6 @@ theorem sqrt_sq_add_sq_le_of_two_step_bounds
     _ = a₃ + Real.sqrt (1 + q₁ + q₂) * a₂ :=
       Real.sqrt_sq (add_nonneg ha₃ (mul_nonneg (Real.sqrt_nonneg _) ha₂))
 
-theorem sum_sq_le_sq_sum_of_nonneg
-    {n : ℕ} (u : ℕ → ℝ) (hu : ∀ i, 0 ≤ u i) :
-    ∑ i ∈ Finset.range n, u i ^ 2 ≤ (∑ i ∈ Finset.range n, u i) ^ 2 := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-      rw [Finset.sum_range_succ, Finset.sum_range_succ]
-      have hsum : 0 ≤ ∑ i ∈ Finset.range n, u i :=
-        Finset.sum_nonneg fun i _ => hu i
-      nlinarith [ih, hu n, sq_nonneg (u n)]
-
 theorem prod_le_pow_card_mul_pow_of_sum_le {ι : Type*} (s : Finset ι) (d : ι → ℕ)
     (f : ι → ℝ) {D ρ : ℝ} {w : ℕ} (hD : 0 ≤ D) (hρ : 1 ≤ ρ)
     (hf : ∀ i ∈ s, 0 ≤ f i) (hb : ∀ i ∈ s, f i ≤ D * ρ ^ d i)

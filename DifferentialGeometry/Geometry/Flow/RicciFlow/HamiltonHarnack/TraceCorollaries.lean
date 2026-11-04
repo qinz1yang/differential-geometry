@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciUpper
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
 public import DifferentialGeometry.Analysis.Convex.Optimization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.TraceHarnack
+public import DifferentialGeometry.Analysis.Convex.QuadraticOptimization
 
 @[expose] public section
 
@@ -963,6 +964,132 @@ theorem hamilton_trace_harnack_distance
         (mul_le_mul_of_nonneg_left hexp hratio) hscalar
     _ ≤ S.scalar t₂ y := hpath
 
+private theorem exists_ricci_preimage
+    [I.Boundaryless] [NeZero (Module.finrank Real E)]
+    {D : RealTimeInterval}
+    (S : SolutionOn (I := I) (M := M) D)
+    (hS : IsSolutionOn (I := I) S)
+    (hcomplete : ∀ t ∈ D.regular,
+      RiemannianMetricComplete (I := I) (S.base.metric t))
+    (hcurv : ∀ a b : Real, Set.Icc a b ⊆ D.regular →
+      ∃ C : Real, ∀ t ∈ Set.Icc a b, ∀ x : M,
+        normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) ≤ C)
+    (hR : ∀ t ∈ D.regular, ∀ x : M,
+      metricAlgebraicCurvatureTensorAt
+        (I := I) (M := M) (S.base.metric t) x ∈
+          algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
+    (clock : HarnackClock)
+    (hclock : Set.Icc clock.origin clock.time ⊆ D.regular)
+    (x : M) :
+    ∃ Y : TangentSpace I x,
+      ∀ Z : TangentSpace I x,
+        metricRicci (I := I) (M := M) (S.base.metric clock.time) x
+            (vec2 Y Z) =
+          (S.base.metric clock.time).inner x
+            (gradientAt (I := I) (flowG (I := I) S) clock.time
+              (S.scalar clock.time) x) Z := by
+  classical
+  let g := S.base.metric clock.time
+  let gradR := gradientAt (I := I) (flowG (I := I) S) clock.time
+    (S.scalar clock.time) x
+  let RicT := metricRicci (I := I) (M := M) g x
+  obtain ⟨basis, _hON⟩ := exists_orthonormal_basis (I := I) g x
+  let Ric : Fin (Module.finrank Real (TangentSpace I x)) →
+      Fin (Module.finrank Real (TangentSpace I x)) → Real :=
+    fun a b => RicT (vec2 (basis a) (basis b))
+  let dR : Fin (Module.finrank Real (TangentSpace I x)) → Real :=
+    fun a => g.inner x gradR (basis a)
+  let c := deriv (fun s : Real => S.scalar s x) clock.time +
+    S.scalar clock.time x / clock.elapsed
+  have hpair (z : Fin (Module.finrank Real (TangentSpace I x)) → Real) :
+      ricciCovectorPairing dR z =
+        g.inner x gradR (basis.equivFun.symm z) := by
+    let V := basis.equivFun.symm z
+    have hrepr : ∀ a, basis.repr V a = z a := by
+      intro a
+      have h := congrFun (basis.equivFun.apply_symm_apply z) a
+      simpa only [Module.Basis.equivFun_apply] using h
+    have hsum : ∑ a, z a • basis a = V := by
+      rw [← basis.sum_repr V]
+      apply Finset.sum_congr rfl
+      intro a _
+      rw [hrepr]
+    calc
+      ricciCovectorPairing dR z =
+          ∑ a, z a * g.inner x gradR (basis a) := by
+        unfold ricciCovectorPairing
+        apply Finset.sum_congr rfl
+        intro a _
+        simp only [dR]
+        ring
+      _ = g.inner x gradR (∑ a, z a • basis a) := by
+        rw [map_sum]
+        apply Finset.sum_congr rfl
+        intro a _
+        rw [map_smul]
+        simp [smul_eq_mul]
+      _ = g.inner x gradR V := by rw [hsum]
+  have hquad (z : Fin (Module.finrank Real (TangentSpace I x)) → Real) :
+      ricciQuadratic Ric z =
+        RicT (vec2 (basis.equivFun.symm z) (basis.equivFun.symm z)) := by
+    have hrepr : ∀ a, basis.repr (basis.equivFun.symm z) a = z a := by
+      intro a
+      have h := congrFun (basis.equivFun.apply_symm_apply z) a
+      simpa only [Module.Basis.equivFun_apply] using h
+    unfold ricciQuadratic
+    symm
+    rw [tensor02_apply_eq_coordinate_sum (I := I) basis RicT]
+    simp only [Ric]
+    simp_rw [hrepr]
+  have htraceCoordinates : ∀ z, 0 ≤ c +
+      2 * ricciCovectorPairing dR z + 2 * ricciQuadratic Ric z := by
+    intro z
+    have htrace := hamilton_trace_harnack (I := I) S hS hcomplete hcurv hR
+      clock hclock x (basis.equivFun.symm z)
+    change 0 ≤ c +
+      2 * g.inner x gradR (basis.equivFun.symm z) +
+      2 * RicT (vec2 (basis.equivFun.symm z) (basis.equivFun.symm z)) at htrace
+    rw [← hpair z, ← hquad z] at htrace
+    exact htrace
+  have hsym : ∀ a b, Ric a b = Ric b a := by
+    intro a b
+    exact metricRicciAt_symm (I := I) g x (basis a) (basis b)
+  obtain ⟨Yc, hYc, _hchoice, _hoptimized⟩ :=
+    DifferentialGeometry.Analysis.Convex.exists_bilinForm_eq_of_nonneg_quadratic
+      Ric hsym dR c htraceCoordinates
+  let Y := basis.equivFun.symm Yc
+  have hYrepr : ∀ a, basis.repr Y a = Yc a := by
+    intro a
+    have h := congrFun (basis.equivFun.apply_symm_apply Yc) a
+    simpa only [Y, Module.Basis.equivFun_apply] using h
+  have hproducer : ∀ Z : TangentSpace I x,
+      RicT (vec2 Y Z) = g.inner x gradR Z := by
+    intro Z
+    calc
+      RicT (vec2 Y Z) = RicT (vec2 Z Y) :=
+        metricRicciAt_symm (I := I) g x Y Z
+      _ = ∑ a, ∑ b, Ric a b * basis.repr Z a * Yc b := by
+        rw [tensor02_apply_eq_coordinate_sum (I := I) basis RicT]
+        simp only [Ric]
+        simp_rw [hYrepr]
+      _ = ∑ a, dR a * basis.repr Z a := by
+        apply Finset.sum_congr rfl
+        intro a _
+        calc
+          ∑ b, Ric a b * basis.repr Z a * Yc b =
+              (∑ b, Ric a b * Yc b) * basis.repr Z a := by
+            rw [Finset.sum_mul]
+            apply Finset.sum_congr rfl
+            intro b _
+            ring
+          _ = dR a * basis.repr Z a := by rw [hYc a]
+      _ = ricciCovectorPairing dR (basis.equivFun Z) := by
+        unfold ricciCovectorPairing
+        simp only [Module.Basis.equivFun_apply]
+      _ = g.inner x gradR Z := by
+        simpa using hpair (basis.equivFun Z)
+  exact ⟨Y, hproducer⟩
+
 theorem hamilton_trace_ricci_kernel_annihilation_at
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
     {D : RealTimeInterval}
@@ -986,44 +1113,18 @@ theorem hamilton_trace_ricci_kernel_annihilation_at
     (S.base.metric clock.time).inner x
       (gradientAt (I := I) (flowG (I := I) S) clock.time
         (S.scalar clock.time) x) Z = 0 := by
-  let c := deriv (fun s : Real => S.scalar s x) clock.time +
-    S.scalar clock.time x / clock.elapsed
-  let p := (S.base.metric clock.time).inner x
-    (gradientAt (I := I) (flowG (I := I) S) clock.time
-      (S.scalar clock.time) x) Z
-  have hbound : ∀ s : Real, 0 ≤ c + 2 * s * p := by
-    intro s
-    have htrace := hamilton_trace_harnack (I := I) S hS hcomplete hcurv hR
-      clock hclock x (s • Z)
-    have hinner :
-        (S.base.metric clock.time).inner x
-          (gradientAt (I := I) (flowG (I := I) S) clock.time
-            (S.scalar clock.time) x) (s • Z) = s * p := by
-      rw [map_smul]
-      simp [p, smul_eq_mul]
-    have hric :
-        metricRicci (I := I) (M := M) (S.base.metric clock.time) x
-          (vec2 (s • Z) (s • Z)) = 0 := by
-      have hscale := tensor02_smul2 (I := I) (M := M)
-        (metricRicci (I := I) (M := M) (S.base.metric clock.time) x) s Z Z
-      calc
-        metricRicci (I := I) (M := M) (S.base.metric clock.time) x
-            (vec2 (s • Z) (s • Z)) =
-            s ^ 2 * metricRicci (I := I) (M := M)
-              (S.base.metric clock.time) x (vec2 Z Z) := hscale
-        _ = 0 := by rw [hZ Z]; ring
-    rw [hinner, hric] at htrace
-    simpa [c, mul_assoc] using htrace
-  by_contra hp
-  have hp' : p ≠ 0 := by simpa [p] using hp
-  let s := -(c + 1) / (2 * p)
-  have hs := hbound s
-  have hsval : c + 2 * s * p = -1 := by
-    dsimp [s]
-    field_simp [hp']
-    ring
-  rw [hsval] at hs
-  linarith
+  obtain ⟨Y, hY⟩ := exists_ricci_preimage (I := I)
+    S hS hcomplete hcurv hR clock hclock x
+  have hZY : metricRicci (I := I) (M := M) (S.base.metric clock.time) x
+      (vec2 Z Y) = 0 := hZ Y
+  have hYZ := hY Z
+  have hsym : metricRicci (I := I) (M := M) (S.base.metric clock.time) x
+      (vec2 Y Z) =
+      metricRicci (I := I) (M := M) (S.base.metric clock.time) x
+        (vec2 Z Y) :=
+    metricRicciAt_symm (I := I) (S.base.metric clock.time) x Y Z
+  rw [hsym, hZY] at hYZ
+  exact hYZ.symm
 
 theorem hamilton_trace_harnack_optimized
     [I.Boundaryless] [NeZero (Module.finrank Real E)]
@@ -1132,7 +1233,8 @@ theorem hamilton_trace_harnack_optimized
     intro a b
     exact metricRicciAt_symm (I := I) g x (basis a) (basis b)
   obtain ⟨Yc, hYc, hchoice, hoptimized⟩ :=
-    hamilton_trace_semidefinite_optimized_of_symmetric c Ric dR hsym htraceCoordinates
+    DifferentialGeometry.Analysis.Convex.exists_bilinForm_eq_of_nonneg_quadratic
+      Ric hsym dR c htraceCoordinates
   let Y := basis.equivFun.symm Yc
   have hYrepr : ∀ a, basis.repr Y a = Yc a := by
     intro a
@@ -1181,18 +1283,23 @@ theorem hamilton_trace_harnack_optimized
           simpa only [g, gradR, RicT] using hZ (basis a)
         _ = dR a := rfl
     have hcoord := hchoice (fun a => basis.repr Z a) hZc
+    have hcoord' : ricciQuadratic Ric (fun a => basis.repr Z a) =
+        ricciQuadratic Ric Yc := by
+      simpa only [ricciQuadratic] using hcoord
     have hquadZ : ricciQuadratic Ric (fun a => basis.repr Z a) =
         RicT (vec2 Z Z) := by
       simpa using hquad (basis.equivFun Z)
     have hquadY : ricciQuadratic Ric Yc = RicT (vec2 Y Y) := by
       simpa only [Y] using hquad Yc
     have hvalue : RicT (vec2 Z Z) = RicT (vec2 Y Y) :=
-      hquadZ.symm.trans (hcoord.trans hquadY)
+      hquadZ.symm.trans (hcoord'.trans hquadY)
     simpa only [g, RicT] using hvalue
   · have hquadY : ricciQuadratic Ric Yc = RicT (vec2 Y Y) := by
       simpa only [Y] using hquad Yc
-    rw [hquadY] at hoptimized
-    simpa only [c, g, RicT] using hoptimized
+    have hoptimized' : 0 ≤ c - (1 / 2 : Real) * ricciQuadratic Ric Yc := by
+      simpa only [ricciQuadratic] using hoptimized
+    rw [hquadY] at hoptimized'
+    simpa only [c, g, RicT] using hoptimized'
 
 theorem hamilton_ancient_trace_harnack
     [I.Boundaryless] [NeZero (Module.finrank Real E)]

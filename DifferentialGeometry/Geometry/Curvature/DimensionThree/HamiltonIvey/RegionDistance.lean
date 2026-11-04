@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 open Bundle Filter Set
 open DifferentialGeometry.Analysis.Convex
 open DifferentialGeometry.Analysis.InnerProductSpace
-open scoped Topology RealInnerProductSpace BigOperators
+open scoped _root_.Topology RealInnerProductSpace BigOperators
 open scoped Matrix.Norms.Frobenius
 
 theorem hamiltonIveyRegion_seqClosedGraph

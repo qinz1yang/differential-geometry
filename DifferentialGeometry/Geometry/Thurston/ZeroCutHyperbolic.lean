@@ -16,17 +16,6 @@ namespace DifferentialGeometry.Topology.TorusDecomposition
 
 universe u
 
-def openTopDiffeomorph {E H X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace X] [ChartedSpace H X]
-    [IsManifold I ∞ X] (U : TopologicalSpace.Opens X) (h : ∀ x : X, x ∈ U) :
-    U ≃ₘ⟮I, I⟯ X where
-  toFun := Subtype.val
-  invFun x := ⟨x, h x⟩
-  left_inv := Function.leftInverse_iff_comp.mpr rfl
-  right_inv := Function.rightInverse_iff_comp.mpr rfl
-  contMDiff_toFun := contMDiff_subtype_val
-  contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff U _).mp contMDiff_id
-
 variable {M : ConnectedClosedOrientedManifold.{u} 3} (D : TorusDecomposition M)
 
 theorem boundary_eq_empty_of_count_eq_zero (h : D.boundary.count = 0) :
@@ -60,12 +49,12 @@ def interiorDiffeomorphOfCountEqZero (h : D.boundary.count = 0) :
   letI := D.reconstructionAtlas.charts
   letI := D.reconstructionAtlas.smooth
   exact (D.reconstructionAtlas.interiorDiffeomorph.trans
-    (openTopDiffeomorph D.reconstructionAtlas.interiorImage
+    (Diffeomorph.opensOfForallMem D.reconstructionAtlas.interiorImage
       (D.mem_interiorImage_of_count_eq_zero h))).trans D.reconstruction.val
 
 def carrierDiffeomorphOfCountEqZero (h : D.boundary.count = 0) :
     D.carrier.Carrier ≃ₘ⟮D.carrier.model, 𝓡 3⟯ M.Carrier :=
-  (openTopDiffeomorph D.carrier.interior (D.mem_interior_of_count_eq_zero h)).symm.trans
+  (Diffeomorph.opensOfForallMem D.carrier.interior (D.mem_interior_of_count_eq_zero h)).symm.trans
     (D.interiorDiffeomorphOfCountEqZero h)
 
 theorem connectedSpace_carrier_of_count_eq_zero (h : D.boundary.count = 0) :
@@ -117,7 +106,7 @@ def pieceInteriorDiffeomorphOfCountEqZero (h : D.boundary.count = 0)
     letI := Manifold.interiorIsManifold D.carrier.model ∞
       (M := D.carrier.pieceInterior (D.components.piece i))
     D.carrier.pieceInterior (D.components.piece i) ≃ₘ⟮𝓡 3, 𝓡 3⟯ M.Carrier := by
-  let e := (openTopDiffeomorph (D.carrier.pieceInterior (D.components.piece i))
+  let e := (Diffeomorph.opensOfForallMem (D.carrier.pieceInterior (D.components.piece i))
     (D.mem_pieceInterior_of_count_eq_zero h i)).trans (D.carrierDiffeomorphOfCountEqZero h)
   letI := Manifold.interiorChartedSpace D.carrier.model ∞
     (M := D.carrier.pieceInterior (D.components.piece i))

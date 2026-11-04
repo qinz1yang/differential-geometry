@@ -97,7 +97,7 @@ end DifferentialGeometry.Topology.Morse
 
 namespace DifferentialGeometry.Topology.Morse
 
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 noncomputable section
 

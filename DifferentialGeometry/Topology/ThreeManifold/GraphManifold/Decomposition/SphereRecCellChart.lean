@@ -44,6 +44,7 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.InteriorChart
 
 @[expose] public section
 
@@ -296,70 +297,10 @@ theorem exists_ballChart_of_closedCell_bijective (f : ClosedCell 3 → N)
     (hbij : ∀ x, Bijective (mfderiv (𝓡∂ 3) (𝓡 3) f x)) :
     ∃ φ : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) N ∞,
       Metric.closedBall 0 1 ⊆ φ.source ∧ ∀ x : ClosedCell 3, φ x.val = f x := by
-  let v : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 := ⟨EuclideanSpace.single 0 1, by simp⟩
-  obtain ⟨φ₀, h₀source, h₀eq⟩ := exists_partialDiffeomorph_of_closedCell_bijective f hf hinj hbij
-  obtain ⟨d, _hw, hd⟩ := exists_collar_of_closedCell_bijective f hf hinj hbij
-  let φ₁ := d.radialPartialDiffeomorph v
-  have h₁eq (x : ClosedCell 3) (hx : x.val ∈ φ₁.source) : φ₁ x.val = f x := by
-    obtain ⟨hne, ht⟩ := (d.mem_radialPartialDiffeomorph_source_iff v x.val).mp hx
-    let z := sphereDirection v x.val
-    have heq := d.radialPartialDiffeomorph_apply v z ‖x.val‖ (norm_pos_iff.mpr hne) ht
-    rw [norm_smul_sphereDirection v hne] at heq
-    change φ₁ x.val = d.toFun (z, ⟨1 - ‖x.val‖, ht⟩) at heq
-    refine heq.trans ((hd (z, ⟨1 - ‖x.val‖, ht⟩) (sub_nonneg.mpr x.property)).trans ?_)
-    apply congrArg f
-    apply Subtype.ext
-    dsimp only
-    rw [sub_sub_cancel, norm_smul_sphereDirection v hne]
-  let φ : Bool → PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) N ∞ :=
-    fun b => if b then φ₁ else φ₀
-  have heq (i : Bool) (x : ClosedCell 3) (hx : x.val ∈ (φ i).source) : φ i x.val = f x := by
-    cases i with
-    | false =>
-      have hnorm : ‖x.val‖ < 1 := mem_ball_zero_iff.mp (h₀source ▸ hx)
-      exact h₀eq x.val hnorm
-    | true => exact h₁eq x hx
-  have hcover : Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 ⊆ ⋃ i, (φ i).source := by
-    intro x hx
-    have hnorm := mem_closedBall_zero_iff.mp hx
-    by_cases hlt : ‖x‖ < 1
-    · exact mem_iUnion.mpr ⟨false, h₀source ▸ mem_ball_zero_iff.mpr hlt⟩
-    · have hsphere : x ∈ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 :=
-        mem_sphere_zero_iff_norm.mpr (le_antisymm hnorm (le_of_not_gt hlt))
-      exact mem_iUnion.mpr ⟨true, d.sphere_subset_radialPartialDiffeomorph_source v hsphere⟩
-  have hover (i j : Bool) : EqOn (φ i) (φ j) ((φ i).source ∩ (φ j).source) := by
-    intro x hx
-    by_cases hij : i = j
-    · rw [hij]
-    have hlt : ‖x‖ < 1 := by
-      cases i <;> cases j
-      · exact (hij rfl).elim
-      · exact mem_ball_zero_iff.mp (h₀source ▸ hx.1)
-      · exact mem_ball_zero_iff.mp (h₀source ▸ hx.2)
-      · exact (hij rfl).elim
-    exact (heq i ⟨x, hlt.le⟩ hx.1).trans (heq j ⟨x, hlt.le⟩ hx.2).symm
-  have himage (i j : Bool) :
-      φ i '' (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 ∩ (φ i).source) ∩
-        φ j '' (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 ∩ (φ j).source) ⊆
-        φ i '' (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 ∩ (φ i).source ∩
-          (φ j).source) := by
-    rintro y ⟨⟨x, hx, rfl⟩, ⟨z, hz, hzx⟩⟩
-    have hfx : f ⟨x, mem_closedBall_zero_iff.mp hx.1⟩ =
-        f ⟨z, mem_closedBall_zero_iff.mp hz.1⟩ :=
-      (heq i ⟨x, mem_closedBall_zero_iff.mp hx.1⟩ hx.2).symm.trans
-        (hzx.symm.trans (heq j ⟨z, mem_closedBall_zero_iff.mp hz.1⟩ hz.2))
-    have hxz : x = z := congrArg Subtype.val (hinj hfx)
-    exact ⟨x, ⟨hx, hxz ▸ hz.2⟩, rfl⟩
-  obtain ⟨ψ, hs, hψ⟩ := PartialDiffeomorph.exists_gluing_of_isCompact φ
-    (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1)
-    ⟨0, Metric.mem_closedBall_self zero_le_one⟩
-    (fun i => (φ i).open_source) (fun _ => subset_rfl) hcover hover himage
-  refine ⟨ψ, hs, ?_⟩
-  intro x
-  have hx : x.val ∈ Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 :=
-    mem_closedBall_zero_iff.mpr x.property
-  obtain ⟨i, hi⟩ := mem_iUnion.mp (hcover hx)
-  exact (hψ i ⟨hs hx, hi⟩).trans (heq i x hi)
+  obtain ⟨φ, hsrc, -, hφ⟩ :=
+    DifferentialGeometry.Topology.Manifold.exists_ballChart_of_closedCell_interior
+      (m := 2) f hf hinj hbij (fun x => BoundarylessManifold.isInteriorPoint)
+  exact ⟨φ, hsrc, hφ⟩
 
 end Boundaryless
 
@@ -371,7 +312,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ (EuclideanSp
 omit [IsManifold I ∞ M] in
 theorem boundarylessManifold_of_forall_isInteriorPoint (U : TopologicalSpace.Opens M)
     (hU : ∀ y ∈ U, I.IsInteriorPoint y) : BoundarylessManifold I U :=
-  ⟨fun x => I.isInteriorPoint_iff_isInteriorPoint_val.mpr (hU x.1 x.2)⟩
+  DifferentialGeometry.Topology.Manifold.boundarylessManifold_of_forall_isInteriorPoint U hU
 
 omit [IsManifold I ∞ M] in
 theorem cell_restrict_properties (U : TopologicalSpace.Opens M) (f : ClosedCell 3 → U)

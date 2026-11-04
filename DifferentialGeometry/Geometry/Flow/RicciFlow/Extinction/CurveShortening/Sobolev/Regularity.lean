@@ -1,27 +1,44 @@
 module
 
 import all Mathlib.Basic.Real.Basic
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleSecondDerivativeSource
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleDerivativeForcingLift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleDerivativeForcingLift
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientBounds
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 
 @[expose] public section
 
+attribute [local instance] AddCircle.AddCircleFirstJet.instNeZeroNatFinrankReal_differentialGeometry
+
+attribute [local instance] AddCircle.AddCircleSecondDerivativeSource.instNeZeroNatFinrankReal_differentialGeometry
+
 open DifferentialGeometry.Analysis.Parabolic (circleFirstJet circle_firstJetHs_normalized)
+
 
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients (diffusion diffusion_eval radius radius_pos range_mem reaction reaction_eval)
 
+
 open DifferentialGeometry.Analysis.Parabolic (coordinateMultiplication extendClosedBall extendClosedBall_apply circleHsPiCongr circleHsPiCongr_apply circleHsPiCongr_inclusion)
+
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening (geometric_coefficients_contDiffOn)
+
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambientCoordinateCc ambientSobolev ScalarVectorTimeCoefficients ambientCoefficients)
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (scalarVectorTimeCoefficients_diffusion_higher_order scalarVectorTimeCoefficients_reaction_higher_order ambientFirstJet_eq_initialJet ambientFirstJet_eq_higher_initialJet scalarVectorTimeCoefficients_continuousOn_h2)
+
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients (exists_timeL2_diffusion_hs)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients (exists_timeL2_reaction_coordinate_hs)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambientFirstJet_eq_circleFirstJet)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambientFirstJet_eq_firstJetHs)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients (exists_continuousOn_coefficients_h2)
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (parameterNormalizeZero parameterPrincipalLow ambientParameterDerivativeControl ambientDiffusionProjection ambientParameterDerivativeLiftAtRadius ambient_h2_coefficient_contraction ambientH2CoefficientsAtState ambient_parameterDerivative_forcing_lift_at_small_state ambientCappedSobolevSolutionSpec parameterDerivativeForcingFieldLift ambientSobolevSolutionFacts ambient_parameterDerivative_lift_of_solution_facts ambient_fourth_order_lift_of_parameterDerivative_lift scalarVectorClassicalTimeEquation ambient_firstJet_mem_of_sobolev_solution_facts ambient_classical_time_equation_of_parameterDerivative_lift ambient_chart_equation_of_parameterDerivative_lift ambient_original_forcing_higher_equation)
+
 
 noncomputable section
 open scoped Manifold ContDiff
@@ -32,7 +49,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem circle_firstJetHs_eq_of_projection
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.circle_firstJetHs_eq_of_inclusion
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
     (v : CircleHsPi g ι ((k : ℝ) + 3)) (w : CircleHsPi g ι 3)
@@ -108,7 +125,7 @@ open DifferentialGeometry.Geometry.Curvature
 variable {ι : Type*} [Fintype ι]
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private theorem ambient_spatial_jets_of_sobolev_representative
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_contDiff_and_continuousOn_iteratedDeriv_of_sobolev_lift
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {n : ℕ}
@@ -187,7 +204,7 @@ private theorem ambient_spatial_jets_of_sobolev_representative
     intro p _
     exact hder j p.1 p.2
 
-private theorem ambient_spatial_jets_of_sobolev_tower
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_contDiff_and_continuousOn_iteratedFDeriv_of_sobolev_lifts
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {n : ℕ}
@@ -222,7 +239,7 @@ private theorem ambient_spatial_jets_of_sobolev_tower
           (fun p : ℝ × ℝ => iteratedDeriv j (F p.1) p.2)
           (Icc 0 T ×ˢ univ) := by
     obtain ⟨W, hW, hWu⟩ := htower k
-    exact ambient_spatial_jets_of_sobolev_representative c₀ g he k u W hW hWu
+    exact _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_contDiff_and_continuousOn_iteratedDeriv_of_sobolev_lift c₀ g he k u W hW hWu
   constructor
   · intro t ht
     rw [contDiff_infty]
@@ -235,7 +252,7 @@ private theorem ambient_spatial_jets_of_sobolev_tower
     simp only [iteratedFDeriv_eq_equiv_comp, Function.comp_apply]
     convert! h using 1
 
-private theorem ambient_contDiffOn_of_sobolev_tower
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_contDiffOn_of_sobolev_lifts
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -272,7 +289,7 @@ private theorem ambient_contDiffOn_of_sobolev_tower
       (scalarH1PiToContinuous g₀ (P f₀ + S (u.toFun t)) (x : AddCircle (1 : ℝ)))
     ContDiffOn ℝ ∞ (Function.uncurry F) (Icc 0 T ×ˢ (univ : Set ℝ)) := by
   intro g₀ f₀ P S F
-  have hspatial := ambient_spatial_jets_of_sobolev_tower c₀ (g 0) he u.toFun htower
+  have hspatial := _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_contDiff_and_continuousOn_iteratedFDeriv_of_sobolev_lifts c₀ (g 0) he u.toFun htower
   have hchart := ambient_chart_equation_of_parameterDerivative_lift
     c₀ g ht he hr hEU hleft β hG hT hTρ hρC u gforce hfacts hlift
   have hjet := ambient_firstJet_mem_of_sobolev_solution_facts
@@ -300,7 +317,7 @@ open DifferentialGeometry.Geometry.Curvature
 variable {n : ℕ}
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem scalarVectorTimeCoefficients_continuousOn_higher_order
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_continuousOn_sobolev_coefficients
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
     (G : (Option (Fin n ⊕ Fin n) → ℝ) → (Fin n → ℝ))
@@ -415,7 +432,7 @@ private theorem scalarVectorTimeCoefficients_continuousOn_higher_order
       (fun v => G (scalarH1PiToContinuous g₀ v x) j) (hq t)).trans
         (congrArg (fun v => G v j) (hcoord t x).symm))
 
-private theorem scalarVectorTimeCoefficients_timeL2_higher_order
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_timeL2_sobolev_coefficients
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
     (G : (Option (Fin n ⊕ Fin n) → ℝ) → (Fin n → ℝ))
@@ -467,7 +484,7 @@ private theorem scalarVectorTimeCoefficients_timeL2_higher_order
         (ScalarVectorTimeCoefficients.diffusion C) t (J (W t))) := by
     filter_upwards [htime] with t htt
     exact hae t htt
-  obtain ⟨aHigh, haHigh⟩ := scalarVectorTimeCoefficients_diffusion_higher_order g₀ F G S u₀ C hF hS
+  obtain ⟨aHigh, haHigh⟩ := _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_timeL2_diffusion_hs g₀ F G S u₀ C hF hS
     k T hT f₀ Z W hW a (memLp_of_continuousOn ha).aestronglyMeasurable
       hu₀ hWZ hbound haactual
   have hbcoord (j : Fin n) : AEStronglyMeasurable (fun t => b t j) (timeMeasure T) :=
@@ -482,7 +499,7 @@ private theorem scalarVectorTimeCoefficients_timeL2_higher_order
     exact congrArg (fun z => z j) (hbe t htt)
   have hblift (j : Fin n) : ∃ z : timeL2 (TensorHs g₀ 0 0 ((k : ℝ) + 2)) T,
       (fun t => Q (z t)) =ᵐ[timeMeasure T] (fun t => b t j) :=
-    scalarVectorTimeCoefficients_reaction_higher_order g₀ F G S u₀ C j
+    _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_timeL2_reaction_coordinate_hs g₀ F G S u₀ C j
       (contDiffOn_pi.mp hG j) hS k T hT f₀ Z W hW
       (fun t => b t j) (hbcoord j) hu₀ hWZ hbound (hbactual j)
   choose B hB using hblift
@@ -498,7 +515,7 @@ private theorem scalarVectorTimeCoefficients_timeL2_higher_order
     exact hBₜ
   exact ⟨aHigh, bHigh, haHigh, hbHigh⟩
 
-private theorem scalarVectorTimeCoefficients_higher_order
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_sobolev_coefficients
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
     (G : (Option (Fin n ⊕ Fin n) → ℝ) → (Fin n → ℝ))
@@ -562,10 +579,10 @@ private theorem scalarVectorTimeCoefficients_higher_order
           (ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => Q) (bHigh t))) =ᵐ[timeMeasure T] b₂ := by
   classical
   intro K L J A P Q hu₀ T hT Z W hW hWZ hbound a₂ b₂ ha₂ hb₂
-  obtain ⟨a, b, ha, hb, hae, hbe⟩ := scalarVectorTimeCoefficients_continuousOn_higher_order
+  obtain ⟨a, b, ha, hb, hae, hbe⟩ := _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_continuousOn_sobolev_coefficients
     g₀ F G S u₀ C hF hG hS k hT f₀ W hW hu₀ hbound
   obtain ⟨aHigh, bHigh, haHigh, hbHigh⟩ :=
-    scalarVectorTimeCoefficients_timeL2_higher_order g₀ F G S u₀ C hF hG hS f₀
+    _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_timeL2_sobolev_coefficients g₀ F G S u₀ C hF hG hS f₀
       hu₀ T hT Z W hW hWZ hbound a b ha hb hae hbe
   have htime : ∀ᵐ t ∂timeMeasure T, t ∈ Icc 0 T := ae_restrict_mem measurableSet_Icc
   have hap (t : ℝ) (htt : t ∈ Icc 0 T) : P (a t) = a₂ t := by
@@ -597,7 +614,7 @@ private theorem scalarVectorTimeCoefficients_higher_order
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-private theorem ambient_coefficients_higher_order
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_sobolev_coefficients
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
     {e : M → EuclideanSpace ℝ (Fin n)} (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
@@ -662,8 +679,8 @@ private theorem ambient_coefficients_higher_order
   intro C g₀ K L J A P Q T hT Z W hW hWZ hbound a₂ b₂ ha₂ hb₂
   let f₀ := ambientSobolev c₀ (g 0) e he (((k + 2 : ℕ) : ℝ) + 1)
   obtain ⟨hS, hF, hReaction⟩ := geometric_coefficients_contDiffOn hG β
-  exact scalarVectorTimeCoefficients_higher_order g₀ _ _ _ _ C hF hReaction hS hk f₀
-    (ambientFirstJet_eq_higher_initialJet c₀ (g 0) he k)
+  exact _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_sobolev_coefficients g₀ _ _ _ _ C hF hReaction hS hk f₀
+    (_root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientFirstJet_eq_firstJetHs c₀ (g 0) he k)
     T hT Z W hW hWZ hbound a₂ b₂ ha₂ hb₂
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
@@ -711,6 +728,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation (TensorHs tensorHsInclusion)
+
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
@@ -764,24 +782,6 @@ open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Geometry.Curvature
 variable {n : ℕ}
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-
-private def mapTimeL2Real {X Y : Type*} [NormedAddCommGroup X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ X] [NormedSpace ℝ Y]
-    (T : ℝ) (L : X →L[ℝ] Y) (z : timeL2 X T) : timeL2 Y T :=
-  L.compLpL 2 (timeMeasure T) z
-
-private theorem mapTimeL2Real_ae {X Y : Type*} [NormedAddCommGroup X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ X] [NormedSpace ℝ Y]
-    (T : ℝ) (L : X →L[ℝ] Y) (z : timeL2 X T) :
-    mapTimeL2Real T L z =ᵐ[timeMeasure T] (fun t => L (z t)) :=
-  L.coeFn_compLpL z
-
-private theorem exists_four_elim
-    {A B C D : Sort*} {P : A → B → C → D → Prop} {Q : Prop}
-    (h : ∃ a b c d, P a b c d)
-    (hQ : ∀ a b c d, P a b c d → Q) : Q := by
-  obtain ⟨a, b, c, d, hp⟩ := h
-  exact hQ a b c d hp
 
 private theorem scalarVectorTimeCoefficients_reindex
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -849,8 +849,8 @@ private theorem scalarVectorTimeCoefficients_reindex
   let OHP := ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => OH)
   let a := fun t => O (ar t)
   let b := fun t => OP (br t)
-  let aHigh := mapTimeL2Real T OH aHr
-  let bHigh := mapTimeL2Real T OHP bHr
+  let aHigh := OH.compLpL 2 (timeMeasure T) aHr
+  let bHigh := OHP.compLpL 2 (timeMeasure T) bHr
   have ha : ContinuousOn a (Icc 0 T) := O.continuous.comp_continuousOn har
   have hb : ContinuousOn b (Icc 0 T) := OP.continuous.comp_continuousOn hbr
   have haeval (t : ℝ) (ht : t ∈ Icc 0 T) : A (a t) =
@@ -878,7 +878,7 @@ private theorem scalarVectorTimeCoefficients_reindex
     apply TensorHs.ext
     rfl
   have haHigh : (fun t => Q (aHigh t)) =ᵐ[timeMeasure T] a := by
-    filter_upwards [mapTimeL2Real_ae T OH aHr, haH] with t hot hht
+    filter_upwards [OH.coeFn_compLpL aHr, haH] with t hot hht
     change Q (aHigh t) = O (ar t)
     rw [hot, ← hht]
     apply TensorHs.ext
@@ -900,7 +900,7 @@ private theorem scalarVectorTimeCoefficients_reindex
   have hvectorAE := hvector hbH
   have hbHigh : (fun t => ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => Q)
       (bHigh t)) =ᵐ[timeMeasure T] b := by
-    dsimp only [bHigh, b, mapTimeL2Real, OP, OHP, O, OH, Q]
+    dsimp only [bHigh, b, OP, OHP, O, OH, Q]
     with_reducible exact hvectorAE
   refine ⟨a, b, aHigh, bHigh, ha, hb, haeval, hbeval, ha₂proj, hb₂proj,
     haHigh, hbHigh, ?_, ?_⟩
@@ -911,7 +911,7 @@ private theorem scalarVectorTimeCoefficients_reindex
     rw [hbt]
     exact hb₂proj t htt
 
-private theorem scalarVectorTimeCoefficients_successor_order
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_sobolev_coefficients_successor
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
     (G : (Option (Fin n ⊕ Fin n) → ℝ) → (Fin n → ℝ))
@@ -989,7 +989,7 @@ private theorem scalarVectorTimeCoefficients_successor_order
   have hnormalize := circleHsPi_successor_normalization g₀ k T Z W hW hWZ
   have hWraw : ContinuousOn Wraw (Icc 0 T) := hnormalize.1
   have hWZraw : Wraw =ᵐ[timeMeasure T] (fun t => Kraw (Zraw t)) := hnormalize.2
-  have hraw := scalarVectorTimeCoefficients_higher_order g₀ F G S u₀ C hF hG hS
+  have hraw := _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_sobolev_coefficients g₀ F G S u₀ C hF hG hS
     (k := k + 1) (by omega) f₀
   whnf at hraw
   have hs0 := hraw hu₀ T hT
@@ -1010,8 +1010,7 @@ private theorem scalarVectorTimeCoefficients_successor_order
     (firstJetHs_successor_normalization g₀ k (W t))
   have hs3 := hsA (fun t ht => by
     with_reducible exact ((hb₂ t ht).trans (hreactionJet t).symm))
-  refine exists_four_elim hs3 ?_
-  intro ar br aHr bHr hrawFacts
+  rcases hs3 with ⟨ar, br, aHr, bHr, hrawFacts⟩
   have har := hrawFacts.1
   have hbr := hrawFacts.2.1
   have hae := hrawFacts.2.2.1
@@ -1106,11 +1105,11 @@ private theorem ambient_coefficients_successor_order
         (fun t => ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => P)
           (ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => Q) (bHigh t))) =ᵐ[timeMeasure T] b₂ := by
   have hsmooth := geometric_coefficients_contDiffOn hG β
-  exact scalarVectorTimeCoefficients_successor_order (c₀.pullbackMetric (g 0)) _ _ _ _
+  exact _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_sobolev_coefficients_successor (c₀.pullbackMetric (g 0)) _ _ _ _
     (ambientCoefficients c₀ g ht he hr hEU hleft β hG)
     hsmooth.2.1 hsmooth.2.2 hsmooth.1 k
     (ambientSobolev c₀ (g 0) e he (((k + 1 + 2 : ℕ) : ℝ) + 1))
-    (ambientFirstJet_eq_higher_initialJet c₀ (g 0) he (k + 1))
+    (_root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientFirstJet_eq_firstJetHs c₀ (g 0) he (k + 1))
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
@@ -1166,7 +1165,7 @@ private theorem circle_firstJetHs_coefficients_of_projection
       reaction t (J (W t))) := by
   intro P J₃ A₂ E L J hWP hbound hdiffusion hreaction
   have hjet (t : ℝ) (htt : t ∈ Icc 0 T) : J (W t) = J₃ (W₃ t) :=
-    circle_firstJetHs_eq_of_projection g₀ k (W t) (W₃ t) (hWP t htt)
+    DifferentialGeometry.Analysis.Parabolic.circle_firstJetHs_eq_of_inclusion g₀ k (W t) (W₃ t) (hWP t htt)
   refine ⟨?_, ?_, ?_⟩
   · intro t htt
     exact (le_of_eq (congrArg norm (hjet t htt))).trans (hbound t htt)
@@ -1265,7 +1264,7 @@ private theorem circle_sobolev_boost_data_reindex
     rfl
   exact ⟨hWN, haHN, hbHN, hWNVN, hprincipal⟩
 
-private theorem circle_sobolev_successor_of_forcing_lift
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.circle_exists_sobolev_successor_of_forcing_lift
     {n : ℕ} (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (k : ℕ) {T : ℝ} (hT : 0 < T)
     (Fm : timeL2 (CircleHsPi g₀ (Fin n) ((k + 2 : ℕ) : ℝ)) T)
@@ -1418,7 +1417,7 @@ private theorem circle_sobolev_forcing_data_reindex
     rfl
   exact ⟨haN, hbN, hapN, hbpN, hVNQ⟩
 
-private theorem circle_sobolev_successor_of_principal_norm_lt_one
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.circle_exists_sobolev_successor_of_principal_norm_lt_one
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (k : ℕ) {T : ℝ} (hT : 0 < T)
@@ -1543,14 +1542,14 @@ private theorem circle_sobolev_successor_of_principal_norm_lt_one
     intro i
     apply TensorHs.ext
     rfl
-  exact circle_sobolev_successor_of_forcing_lift g₀ k hT Fm FH₁ W V hW hWV hVF hFH₁
+  exact DifferentialGeometry.Analysis.Parabolic.circle_exists_sobolev_successor_of_forcing_lift g₀ k hT Fm FH₁ W V hW hWV hVF hFH₁
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
 omit [FiniteDimensional ℝ E] [T2Space M] in
-private theorem ambient_original_forcing_successor_order
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_forcing_sobolev_successor
     (c₀ : SmoothImmersion (I := I) (M := M))
     {e : M → EuclideanSpace ℝ (Fin n)}
     (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
@@ -1791,7 +1790,7 @@ private theorem circle_sobolev_successor_of_baseline_projection
   intro R S Ih Ia A₂ E₁ N₂ N₂V N₄ VN aN bN Pb P₃ Q₂ hbaseline hWP hVQ
     hW hWV haHigh hbHigh haHigh₂ hVF hPDE hC2h hC2l hC2hlt hC2llt
   apply circle_sobolev_successor_projections g₀ k T W₃ W V U₂ hWP hVQ
-  exact circle_sobolev_successor_of_principal_norm_lt_one g₀ k hT Fm fHigh W V
+  exact DifferentialGeometry.Analysis.Parabolic.circle_exists_sobolev_successor_of_principal_norm_lt_one g₀ k hT Fm fHigh W V
     a b aHigh bHigh a₂ C2h C2l hW hWV haHigh hbHigh haHigh₂ hVF
     (circle_sobolev_pde_baseline_congr g₀ k T VN Fm aN bN fLow fHigh hbaseline hPDE)
     hC2h hC2l hC2hlt hC2llt
@@ -1997,8 +1996,7 @@ private theorem circle_sobolev_regularity_successor_of_coefficient_lifts
   have hcoeffBase := hcoeffBound a₂ b₂
   have hcoeffDiffusion := hcoeffBase hjetFacts.2.1
   have hcoeffAll := hcoeffDiffusion hjetFacts.2.2
-  refine exists_four_elim hcoeffAll ?_
-  intro a b aHigh bHigh hcoeffFacts
+  rcases hcoeffAll with ⟨a, b, aHigh, bHigh, hcoeffFacts⟩
   have ha := hcoeffFacts.1
   have hb := hcoeffFacts.2.1
   have hae := hcoeffFacts.2.2.1
@@ -2028,7 +2026,7 @@ private theorem circle_sobolev_regularity_successor_of_coefficient_lifts
     hPDE hC2h hC2l hC2hlt hC2llt
 
 
-private theorem ambient_sobolev_regularity_successor
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_sobolev_successor
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
     {e : M → EuclideanSpace ℝ (Fin n)} (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
@@ -2107,7 +2105,7 @@ private theorem ambient_sobolev_regularity_successor
     rw [tensorHsInclusion_ccTensorToHs]
     rfl
   · intro F₂ a₂ b₂ V a b ha hb
-    exact ambient_original_forcing_successor_order c₀ he (g 0) k hT
+    exact _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_forcing_sobolev_successor c₀ he (g 0) k hT
       F₂ a₂ b₂ V a b ha hb
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
@@ -2127,7 +2125,7 @@ open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Geometry.Curvature
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem scalarVectorTimeCoefficients_continuousOn_h2_weak_equation
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_continuousOn_h2_coefficients_of_weak_equation
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
@@ -2212,7 +2210,7 @@ private theorem scalarVectorTimeCoefficients_continuousOn_h2_weak_equation
                 (extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
                   (ScalarVectorTimeCoefficients.reaction C) t (J (K (W t))))) := by
     obtain ⟨a₂, b₂, ha₂, hb₂, haeq, hbeq, _⟩ :=
-      scalarVectorTimeCoefficients_continuousOn_h2 g₀ F G S u₀ C
+      _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_continuousOn_coefficients_h2 g₀ F G S u₀ C
         hF hG hS hTC f₀ W hW hu₀ hJW
     refine ⟨a₂, b₂, ha₂, hb₂, ?_, ?_⟩
     · intro t htt
@@ -2273,7 +2271,7 @@ private theorem scalarVectorTimeCoefficients_continuousOn_h2_weak_equation
   rw [hb]
   exact congrArg (fun z => z i) heqₜ
 
-private theorem scalarVectorTimeCoefficients_h2_weak_equation_of_classical_time_equation
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_h2_coefficients_of_classical_time_equation
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
@@ -2341,11 +2339,11 @@ private theorem scalarVectorTimeCoefficients_h2_weak_equation_of_classical_time_
   change ∀ t ∈ Icc 0 T,
     ‖J (K (W t))‖ ≤ ScalarVectorTimeCoefficients.radius C at hJW
   refine Exists.intro W ?_
-  exact scalarVectorTimeCoefficients_continuousOn_h2_weak_equation
+  exact _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_continuousOn_h2_coefficients_of_weak_equation
     g₀ F G S u₀ C hF hG hS hT f₀ gforce w W hW
     hTC hu₀ hwfield hWfield hJW heq
 
-private theorem circle_exists_forcing_h2_of_weak_equation
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.circle_exists_h2_forcing_of_weak_equation
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T)
@@ -2421,15 +2419,6 @@ variable (hEU : Set.range e ⊆ U) (hleft : ∀ p, r (e p) = p) (β : U)
 variable (hG : MetricFamilySmoothOn D (fun t => Geometry.Riemannian.retractionMetric (g t) he hr))
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-private theorem tensorHsInclusion_ambientSobolev
-    (gM : SmoothRiemannianMetric I M) {a b : ℝ} (hab : a ≤ b) (i : Fin n) :
-    tensorHsInclusion (g := c₀.pullbackMetric gM) (r := 0) (s := 0) hab
-      (ambientSobolev c₀ gM e he b i) = ambientSobolev c₀ gM e he a i := by
-  change tensorHsInclusion hab (ccTensorToHs (c₀.pullbackMetric gM) 0 b _) = _
-  rw [tensorHsInclusion_ccTensorToHs]
-  rfl
-
-omit [FiniteDimensional ℝ E] [T2Space M] in
 private theorem ambient_exists_forcing_h2_of_weak_equation
     (gM : SmoothRiemannianMetric I M)
     {T : ℝ} (hT : 0 < T)
@@ -2462,15 +2451,15 @@ private theorem ambient_exists_forcing_h2_of_weak_equation
             (AddCircle.parameterSecondDerivativeHs (c₀.pullbackMetric gM) 2
               (ambientSobolev c₀ gM e he (((2 : ℕ) : ℝ) + 2) i + UH t i)) + b₂ t i := by
   intro H₂ field hweak
-  exact circle_exists_forcing_h2_of_weak_equation
+  exact _root_.DifferentialGeometry.Analysis.Parabolic.circle_exists_h2_forcing_of_weak_equation
     (c₀.pullbackMetric gM) hT gforce hlift
     (ambientSobolev c₀ gM e he (((1 : ℕ) : ℝ) + 2))
     (ambientSobolev c₀ gM e he (((2 : ℕ) : ℝ) + 2))
-    (fun i => tensorHsInclusion_ambientSobolev
-      (c₀ := c₀) (he := he) (gM := gM) (by norm_num) i)
+    (fun i => tensorHsInclusion_ccTensorToHs
+      (c₀.pullbackMetric gM) 0 (by norm_num) (ambientCoordinateCc c₀ gM e he i))
     a₂ b₂ ha₂ hb₂ hweak
 
-private theorem ambient_original_coefficients_h2_weak_equation
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_h2_coefficients_of_sobolev_solution
     {ρ T : ℝ} (hT : 0 < T) (hTρ : T ≤ ρ)
     (hρC : ρ ≤ ScalarVectorTimeCoefficients.radius
       (ambientCoefficients c₀ g ht he hr hEU hleft β hG))
@@ -2517,9 +2506,9 @@ private theorem ambient_original_coefficients_h2_weak_equation
   obtain ⟨hS, hF, hReaction⟩ := geometric_coefficients_contDiffOn hG β
   whnf at hfacts
   rcases hfacts with ⟨_, _, _, _, _, _, _, w, _, _, hwfield, _, _, _, heq, _⟩
-  have hjet := ambientFirstJet_eq_initialJet c₀ (g 0) he
+  have hjet := _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientFirstJet_eq_circleFirstJet c₀ (g 0) he
   whnf at hjet
-  have hweak := scalarVectorTimeCoefficients_h2_weak_equation_of_classical_time_equation
+  have hweak := _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_h2_coefficients_of_classical_time_equation
     (c₀.pullbackMetric (g 0)) _ _ _ _
     (ambientCoefficients c₀ g ht he hr hEU hleft β hG) hF hReaction hS hT
     (ambientSobolev c₀ (g 0) e he (((1 : ℕ) : ℝ) + 2)) u gforce w
@@ -2527,7 +2516,7 @@ private theorem ambient_original_coefficients_h2_weak_equation
   whnf at hweak
   exact hweak
 
-private theorem ambient_original_forcing_h2_equation
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_h2_forcing_of_sobolev_solution
     {ρ T : ℝ} (hT : 0 < T) (hTρ : T ≤ ρ)
     (hρC : ρ ≤ ScalarVectorTimeCoefficients.radius
       (ambientCoefficients c₀ g ht he hr hEU hleft β hG))
@@ -2576,7 +2565,7 @@ private theorem ambient_original_forcing_h2_equation
               (AddCircle.parameterSecondDerivativeHs g₀ 2
                 (ambientSobolev c₀ (g 0) e he (((2 : ℕ) : ℝ) + 2) i + UH t i)) + b₂ t i := by
   whnf
-  have hsource := ambient_original_coefficients_h2_weak_equation
+  have hsource := _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_h2_coefficients_of_sobolev_solution
     c₀ g ht he hr hEU hleft β hG hT hTρ hρC u gforce hfacts hlift
   whnf at hsource
   refine Exists.imp (fun W => ?_) hsource
@@ -2605,6 +2594,7 @@ open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem circle_firstJet_h3_normalization
@@ -2696,9 +2686,10 @@ open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem parameterPrincipalLow_norm_eq
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.norm_parameterPrincipalLow
     {n : ℕ} (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (a : timeL2 (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) T) (t : ℝ) :
     ‖parameterPrincipalLow (n := n) g₀ a t‖ =
@@ -2762,7 +2753,7 @@ variable (hr : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ r U)
 variable (hEU : Set.range e ⊆ U) (hleft : ∀ p, r (e p) = p) (β : U)
 variable (hG : MetricFamilySmoothOn D (fun t => Geometry.Riemannian.retractionMetric (g t) he hr))
 
-private theorem ambient_parameter_principal_bounds_of_sobolev_solution
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_principal_norm_bounds_lt_one_of_sobolev_solution
     {ρ T : ℝ} (hT : 0 < T) (hTρ : T ≤ ρ)
     (hρδ : ρ ≤ (ambientParameterDerivativeControl c₀ g ht he hr hEU hleft β hG).val)
     (u : timeH1 (CircleHsPi (c₀.pullbackMetric (g 0)) (Fin n) ((1 : ℕ) : ℝ)) T)
@@ -2824,7 +2815,7 @@ private theorem ambient_parameter_principal_bounds_of_sobolev_solution
   have hlow : ∀ᵐ t ∂timeMeasure T,
       ‖AddCircle.parameterPrincipalOperatorH0Pi (ι := Fin n) g₀ (E₁ (H₂ (a₂ t)))‖ ≤ C2l := by
     filter_upwards [hC2l, hcoefficient] with t ht hct
-    rw [hct, ← parameterPrincipalLow_norm_eq (n := n) g₀ aControl t]
+    rw [hct, ← DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.norm_parameterPrincipalLow (n := n) g₀ aControl t]
     exact ht
   have hC2hlt : (C2h : ℝ) < 1 :=
     (le_mul_of_one_le_right C2h.coe_nonneg
@@ -3075,7 +3066,7 @@ private theorem circle_sobolev_h2_forcing_normalization
     hJW, ha₂, hb₂, haactual, hbactual, hPDE, hhigh, hlow, hC2hlt, hC2llt⟩
 
 
-private theorem ambient_sobolev_solution_h2_forcing
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_h2_forcing_and_principal_norm_bounds
     {ρ T : ℝ} (hT : 0 < T) (hTρ : T ≤ ρ)
     (hρC : ρ ≤ ScalarVectorTimeCoefficients.radius
       (ambientCoefficients c₀ g ht he hr hEU hleft β hG))
@@ -3131,9 +3122,9 @@ private theorem ambient_sobolev_solution_h2_forcing
   exact circle_sobolev_h2_forcing_normalization (c₀.pullbackMetric (g 0)) _ _ _ _
     (ambientCoefficients c₀ g ht he hr hEU hleft β hG) hT gforce
     (ambientSobolev c₀ (g 0) e he ((2 : ℝ) + 2))
-    (ambient_original_forcing_h2_equation
+    (_root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_h2_forcing_of_sobolev_solution
       c₀ g ht he hr hEU hleft β hG hT hTρ hρC u gforce hfacts hlift)
-    (ambient_parameter_principal_bounds_of_sobolev_solution
+    (_root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_principal_norm_bounds_lt_one_of_sobolev_solution
       c₀ g ht he hr hEU hleft β hG hT hTρ hρδ u gforce hfacts)
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
@@ -3180,7 +3171,7 @@ private theorem exists_solution_with_property
   exact ⟨a, hp₀, hp₁, hp₂, hp₃, b, d, hr, x, y, hf, hh,
     hproperty a b d hr hp₁ hp₃ x y hf hh⟩
 
-private theorem ambient_capped_sobolev_solution_exists_with_parameterDerivative_lift
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_sobolev_solution_with_parameterDerivative_lift_le
     {δ : ℝ} (hδ : 0 < δ)
     (hlift : ambientParameterDerivativeLiftAtRadius c₀ g ht he hr hEU hleft β hG δ) :
     let C := ambientCoefficients c₀ g ht he hr hEU hleft β hG
@@ -3198,7 +3189,7 @@ private theorem ambient_capped_sobolev_solution_exists_with_parameterDerivative_
     c₀ g ht he hr hEU hleft β hG hT hTρ hρδ u gforce hfacts hlift
   exact ⟨ρ, hρ, hρC, hρ1, hρδ, T, hT, hTρ, u, gforce, hfacts, hlift'⟩
 
-private theorem ambient_sobolev_solution_exists_with_h2_forcing :
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_sobolev_solution_with_h2_forcing :
     let C := ambientCoefficients c₀ g ht he hr hEU hleft β hG
     let g₀ := c₀.pullbackMetric (g 0)
     let J := (circleFirstJet (ι := Fin n) g₀).comp
@@ -3252,13 +3243,13 @@ private theorem ambient_sobolev_solution_exists_with_h2_forcing :
               (C2h : ℝ) < 1 ∧ (C2l : ℝ) < 1 := by
   intro C g₀ J K H₂ E₁
   let control := ambientParameterDerivativeControl c₀ g ht he hr hEU hleft β hG
-  have hsource := ambient_capped_sobolev_solution_exists_with_parameterDerivative_lift
+  have hsource := _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_sobolev_solution_with_parameterDerivative_lift_le
     c₀ g ht he hr hEU hleft β hG control.property.1
     (ambient_parameterDerivative_forcing_lift_at_small_state c₀ g ht he hr hEU hleft β hG)
   whnf at hsource
   refine exists_solution_with_property hsource ?_
   intro ρ T hT hTρ hρC hρδ u gforce hfacts hlift
-  with_reducible exact (ambient_sobolev_solution_h2_forcing
+  with_reducible exact (_root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_h2_forcing_and_principal_norm_bounds
     c₀ g ht he hr hEU hleft β hG hT hTρ hρC hρδ u gforce hfacts hlift)
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
@@ -3274,9 +3265,10 @@ open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem circle_sobolev_tower_of_successor
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.circle_exists_sobolev_lifts_of_successor
     {ι : Type*} [Fintype ι]
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (T : ℝ)
@@ -3421,6 +3413,7 @@ open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Geometry.Curvature
 open AddCircle (parameterPrincipalOperatorHsPi parameterPrincipalOperatorH0Pi)
+
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -3434,7 +3427,7 @@ variable (hr : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ r U)
 variable (hEU : Set.range e ⊆ U) (hleft : ∀ p, r (e p) = p) (β : U)
 variable (hG : MetricFamilySmoothOn D (fun t => Geometry.Riemannian.retractionMetric (g t) he hr))
 
-private theorem ambient_sobolev_regularity_all_orders
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_sobolev_lifts_all_orders
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
     {e : M → EuclideanSpace ℝ (Fin n)} (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
@@ -3480,9 +3473,9 @@ private theorem ambient_sobolev_regularity_all_orders
         (by have := Nat.cast_nonneg (α := ℝ) k; linarith : (3 : ℝ) ≤ (k : ℝ) + 3)
           (W t) = W₃ t := by
   intro C g₀ J₃ A₂ E₁ hTC F₂ W₃ a₂ b₂ U₂ hW₃ hJ₃ ha₂ hb₂ hPDE hC2h hC2l hsmallh hsmalll hW₃U₂
-  apply circle_sobolev_tower_of_successor g₀ T U₂ W₃ hW₃ hW₃U₂
+  apply DifferentialGeometry.Analysis.Parabolic.circle_exists_sobolev_lifts_of_successor g₀ T U₂ W₃ hW₃ hW₃U₂
   intro k W V hW hWW₃ hVU₂ hWV
-  have hstep := ambient_sobolev_regularity_successor
+  have hstep := _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_sobolev_successor
     c₀ g ht he hr hEU hleft β hG k hT C2h C2l
   whnf at hstep
   have hdata := hstep hTC F₂ W₃ a₂ b₂
@@ -3500,7 +3493,7 @@ private theorem ambient_sobolev_regularity_all_orders
     hsmall W V hW hWW₃ hVU₂ hWV
   exact ⟨Wnew, Vnew, hWnew, hWnewW₃, hVnewU₂, hWnewVnew⟩
 
-private theorem ambient_sobolev_solution_exists_with_sobolev_tower :
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_sobolev_solution_with_lifts_all_orders :
     let C := ambientCoefficients c₀ g ht he hr hEU hleft β hG
     let g₀ := c₀.pullbackMetric (g 0)
     ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ (ScalarVectorTimeCoefficients.radius C) ∧ ρ ≤ 1 ∧
@@ -3517,7 +3510,7 @@ private theorem ambient_sobolev_solution_exists_with_sobolev_tower :
                 norm_num only [Nat.cast_one];
                 linarith only [hk] : ((1 : ℕ) : ℝ) ≤ (k : ℝ) + 2) (W t) = u.toFun t := by
   intro C g₀
-  have hseed := ambient_sobolev_solution_exists_with_h2_forcing
+  have hseed := _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_sobolev_solution_with_h2_forcing
     c₀ g ht he hr hEU hleft β hG
   whnf at hseed
   obtain ⟨ρ, hρ, hρC, hρ1, _, T, hT, hTρ, u, gforce, hfacts, hlift,
@@ -3556,7 +3549,7 @@ private theorem ambient_sobolev_solution_exists_with_sobolev_tower :
     exact (hb₂ t htt).trans (congrArg
       (extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
         (ScalarVectorTimeCoefficients.reaction C) t) (hJ (W₃ t)))
-  have hallProvider := ambient_sobolev_regularity_all_orders
+  have hallProvider := _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_sobolev_lifts_all_orders
     c₀ g ht he hr hEU hleft β hG hT C2h C2l
   whnf at hallProvider
   have hallData := hallProvider (hTρ.trans hρC) F₂ W₃ a₂ b₂
@@ -3616,7 +3609,7 @@ private theorem ambient_sobolev_solution_exists_with_sobolev_tower :
   rw [hlink, hWW₃ t htt]
   exact hW₃u t htt
 
-private theorem ambient_sobolev_solution_exists_with_smooth_chart :
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_sobolev_solution_with_smooth_chart :
     let C := ambientCoefficients c₀ g ht he hr hEU hleft β hG
     let g₀ := c₀.pullbackMetric (g 0)
     ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ (ScalarVectorTimeCoefficients.radius C) ∧ ρ ≤ 1 ∧
@@ -3635,9 +3628,9 @@ private theorem ambient_sobolev_solution_exists_with_smooth_chart :
           ContDiffOn ℝ ∞ (Function.uncurry F) (Icc 0 T ×ˢ (univ : Set ℝ)) := by
   intro C g₀
   obtain ⟨ρ, hρ, hρC, hρ1, T, hT, hTρ, u, gforce, hfacts, hlift, htower⟩ :=
-    ambient_sobolev_solution_exists_with_sobolev_tower c₀ g ht he hr hEU hleft β hG
+    _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_sobolev_solution_with_lifts_all_orders c₀ g ht he hr hEU hleft β hG
   refine ⟨ρ, hρ, hρC, hρ1, T, hT, hTρ, u, gforce, hfacts, hlift, ?_⟩
-  exact ambient_contDiffOn_of_sobolev_tower c₀ g ht he hr hEU hleft β hG
+  exact _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_contDiffOn_of_sobolev_lifts c₀ g ht he hr hEU hleft β hG
     hT hTρ hρC u gforce hfacts hlift htower
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion

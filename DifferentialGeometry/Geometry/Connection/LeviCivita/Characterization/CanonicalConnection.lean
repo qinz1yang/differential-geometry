@@ -9,7 +9,7 @@ namespace Geometry
 namespace Connection
 
 open Bundle Manifold Set
-open scoped Manifold Topology ContDiff
+open scoped Manifold _root_.Topology ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]

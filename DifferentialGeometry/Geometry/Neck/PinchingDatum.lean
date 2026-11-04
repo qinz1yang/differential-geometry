@@ -40,7 +40,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open Bundle _root_.DifferentialGeometry.Tensor0SBundle
 open Filter Set
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 namespace Perelman
 

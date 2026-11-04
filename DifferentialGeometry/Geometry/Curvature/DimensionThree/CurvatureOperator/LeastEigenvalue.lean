@@ -5,6 +5,7 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciOperatorNorm
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RicciControlsRiemann
 public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
+public import DifferentialGeometry.Analysis.LinearAlgebra.Bivector
 
 @[expose] public section
 
@@ -27,6 +28,10 @@ variable [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] [SigmaCompac
 
 def bivectorIndex3 (i : Fin 3) : Fin 3 × Fin 3 :=
   if i = 0 then (0, 1) else if i = 1 then (0, 2) else (1, 2)
+
+private theorem bivectorIndex3_eq (i : Fin 3) :
+    bivectorIndex3 i =
+      DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i := rfl
 
 noncomputable def curvatureOperatorMatrixAt
     (x : M) (basis : Module.Basis (Fin 3) Real (TangentSpace I x))

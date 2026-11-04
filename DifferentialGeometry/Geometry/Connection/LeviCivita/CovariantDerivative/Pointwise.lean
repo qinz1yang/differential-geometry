@@ -37,7 +37,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Connection
 
 open Bundle Manifold Set
-open scoped Manifold Topology ContDiff
+open scoped Manifold _root_.Topology ContDiff
 open _root_.VectorField
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

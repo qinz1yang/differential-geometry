@@ -3,7 +3,7 @@ module
 public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Neck.SpatialChart
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SliceEmbedding
+public import DifferentialGeometry.Topology.Manifold.SliceEmbedding
 public import DifferentialGeometry.Topology.Manifold.SignedGraphCollar
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
 import all DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollar

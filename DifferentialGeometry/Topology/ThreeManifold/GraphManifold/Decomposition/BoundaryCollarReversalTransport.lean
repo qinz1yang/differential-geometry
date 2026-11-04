@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierSum
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.BoundaryOrientationNaturality
+public import DifferentialGeometry.Topology.Manifold.BoundaryOrientationNaturality
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

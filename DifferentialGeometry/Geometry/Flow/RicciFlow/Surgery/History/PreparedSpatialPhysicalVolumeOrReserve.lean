@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallTestRes
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalRequestsPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQueryReserve
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialPhysicalPolicyReserveQuality
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
 @[expose] public section
@@ -25,7 +25,6 @@ universe u
 local instance PreparedSpatialPhysicalVolumeOrReserve.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (cast_point cast_point_heq ball_mem_iff_of_metric_heq ball_volume_eq_of_metric_heq lift_restricted_time restrict_trace restrict_trace_controlled restricted_controlled_ball)
-open DifferentialGeometry.RicciFlow.Surgery (extended_restricted_controlled_ball)
 
 private theorem restricted_small_parabolic_curvature
     (H : ObservedHistory.{u}) (a : Icc (0 : ℝ) H.horizon)
@@ -282,7 +281,7 @@ private theorem final_volume
     simpa only [hκVol A hA, hVolumeX ρ] using hvolume
   · right
     refine ⟨ρ', ?_, hρ'r, hρρ',
-      extended_restricted_controlled_ball H u tR xR x hxR hball', ?_⟩
+      isParabolicallyRmControlledBall_of_restrict H u tR xR x hxR hball', ?_⟩
     · rw [hσj]
       exact hreserve'
     · simpa only [hVolumeX ρ, hVolumeX ρ'] using hratio

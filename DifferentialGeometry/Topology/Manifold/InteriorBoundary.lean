@@ -46,3 +46,37 @@ theorem dense_interior : Dense (I.interior M) := by
     (chart_mem_atlas H x) hys.2).mpr hp_inExtTarget
 
 end ModelWithCorners
+
+namespace DifferentialGeometry.Topology.Manifold
+
+theorem boundarylessManifold_of_forall_isInteriorPoint {E H M : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H}
+    [TopologicalSpace M] [ChartedSpace H M]
+    (U : TopologicalSpace.Opens M) (hU : ∀ y ∈ U, I.IsInteriorPoint y) :
+    BoundarylessManifold I U :=
+  ⟨fun x => I.isInteriorPoint_iff_isInteriorPoint_val.mpr (hU x.1 x.2)⟩
+
+end DifferentialGeometry.Topology.Manifold
+
+namespace ModelWithCorners
+
+theorem isBoundaryPoint_prod_iff
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {H G : Type*} [TopologicalSpace H] [TopologicalSpace G]
+    {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
+    {M N : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [TopologicalSpace N] [ChartedSpace G N] {p : M × N} :
+    (I.prod J).IsBoundaryPoint p ↔ I.IsBoundaryPoint p.1 ∨ J.IsBoundaryPoint p.2 := by
+  change p ∈ (I.prod J).boundary (M × N) ↔ _
+  rw [ModelWithCorners.boundary_prod]
+  constructor
+  · rintro (hp | hp)
+    · exact Or.inr hp.2
+    · exact Or.inl hp.1
+  · rintro (hp | hp)
+    · exact Or.inr ⟨hp, trivial⟩
+    · exact Or.inl ⟨trivial, hp⟩
+
+end ModelWithCorners

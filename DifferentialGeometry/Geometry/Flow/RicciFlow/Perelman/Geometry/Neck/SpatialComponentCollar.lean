@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
 public import DifferentialGeometry.Topology.Connected.ComponentCollar
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.ConnectedComponents
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SphereFrontierRegion
+public import DifferentialGeometry.Topology.Manifold.SphereFrontierRegion
 
 @[expose] public section
 

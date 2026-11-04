@@ -1892,7 +1892,7 @@ private theorem tensor0S_family_eventually_ne_zero
   have hzero : Continuous (fun p : Real × M ↦
       Bundle.zeroSection (Tensor0SModel s Real E)
         (fun y : M ↦ Tensor0SSpace s I y) p.2) :=
-    (continuous_zeroSection Real
+    (Bundle.Trivialization.continuous_zeroSection Real
       (F := Tensor0SModel s Real E)
       (E := fun y : M ↦ Tensor0SSpace s I y)).comp continuous_snd
   have hpoint :

@@ -81,7 +81,7 @@ private lemma shift_sq_sum_le (u : ℕ → ℝ) (hu : ∀ b, 0 ≤ u b) (j m : �
     rw [Finset.sum_image (fun a _ b _ hab => by omega)]
   rw [h1]
   refine le_trans (Finset.sum_le_sum_of_subset_of_nonneg ?_ (fun b _ _ => sq_nonneg _))
-    (DifferentialGeometry.Analysis.sum_sq_le_sq_sum_of_nonneg u hu)
+    (Finset.sum_sq_le_sq_sum_of_nonneg (fun b _ => hu b))
   intro b hb
   obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hb
   have := Finset.mem_range.mp hi

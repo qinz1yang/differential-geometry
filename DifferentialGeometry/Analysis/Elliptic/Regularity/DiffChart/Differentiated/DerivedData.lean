@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differ
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.EffectiveSource
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.VariationalIdentity
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.VariationalIdentity.LeibnizCommutator
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Commutation
 
 @[expose] public section
 
@@ -261,144 +262,19 @@ theorem chosenSecondPartialChartPushedU_swap_ae
         (volume : Measure EuclN).restrict
           (chartTargetEuclid (I := I) (M := M) α)]
       chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h l i := by
-  classical
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
-  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
-  set d : EuclN → ℝ := fun y =>
-    chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l y -
-    chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h l i y with hd_def
-  have h_first_li : LocallyIntegrableOn
-      (chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l) Ω
-      (volume : Measure EuclN) :=
-    chosenSecondPartialChartPushedU_locallyIntegrableOn (I := I) (M := M) g α hu_h i l
-  have h_second_li : LocallyIntegrableOn
-      (chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h l i) Ω
-      (volume : Measure EuclN) :=
-    chosenSecondPartialChartPushedU_locallyIntegrableOn (I := I) (M := M) g α hu_h l i
-  have h_d_li : LocallyIntegrableOn d Ω (volume : Measure EuclN) := by
-    intro x hx
-    obtain ⟨t₁, ht₁_nhd, ht₁_int⟩ := h_first_li x hx
-    obtain ⟨t₂, ht₂_nhd, ht₂_int⟩ := h_second_li x hx
-    refine ⟨t₁ ∩ t₂, Filter.inter_mem ht₁_nhd ht₂_nhd, ?_⟩
-    have h_sub₁ : t₁ ∩ t₂ ⊆ t₁ := Set.inter_subset_left
-    have h_sub₂ : t₁ ∩ t₂ ⊆ t₂ := Set.inter_subset_right
-    have h1 : IntegrableOn (chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l)
-        (t₁ ∩ t₂) (volume : Measure EuclN) :=
-      ht₁_int.mono_set h_sub₁
-    have h2 : IntegrableOn (chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h l i)
-        (t₁ ∩ t₂) (volume : Measure EuclN) :=
-      ht₂_int.mono_set h_sub₂
-    exact h1.sub h2
-  have h_zero : ∀ (ψ : EuclN → ℝ), ContDiff ℝ ∞ ψ → HasCompactSupport ψ →
-      tsupport ψ ⊆ Ω → ∫ y, ψ y • d y ∂(volume : Measure EuclN) = 0 := by
-    intro ψ hψ_smooth hψ_cs hψ_support
-    have h_vanish_off_Ω : ∀ y, y ∉ Ω → ψ y • d y = 0 := by
-      intro y hy
-      have : ψ y = 0 :=
-        image_eq_zero_of_notMem_tsupport (fun hy_t => hy (hψ_support hy_t))
-      simp [this]
-    rw [← setIntegral_eq_integral_of_forall_compl_eq_zero h_vanish_off_Ω]
-    have h_smul_eq : ∀ y : EuclN, ψ y • d y = d y * ψ y := by
-      intro y; simp [smul_eq_mul, mul_comm]
-    simp_rw [h_smul_eq]
-    have h_d_mul : ∀ y : EuclN, d y * ψ y =
-        chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i l y * ψ y -
-        chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h l i y * ψ y := by
-      intro y; simp [hd_def]; ring
-    simp_rw [h_d_mul]
-    have h_K : tsupport ψ ⊆ Ω := hψ_support
-    have hK_compact : IsCompact (tsupport ψ) := hψ_cs
-    have hK_meas : MeasurableSet (tsupport ψ) := (isClosed_tsupport ψ).measurableSet
-    have hK_finite : (volume : Measure EuclN) (tsupport ψ) < ⊤ := hK_compact.measure_lt_top
-    have hK_isFin : IsFiniteMeasure ((volume : Measure EuclN).restrict (tsupport ψ)) := by
-      refine ⟨?_⟩
-      rw [Measure.restrict_apply MeasurableSet.univ, Set.univ_inter]
-      exact hK_finite
-    have int_factor : ∀ (j : Fin (Module.finrank ℝ E)),
-        IntegrableOn (fun y =>
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y * ψ y)
-          Ω (volume : Measure EuclN) := by
-      intro j
-      have h_memLp_K : MemLp (chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j)
-          2 ((volume : Measure EuclN).restrict (tsupport ψ)) :=
-        chosenSecondPartialChartPushedU_locally_memLp (I := I) (M := M) g α hu_h i j
-          hK_compact h_K
-      have h_int_K : IntegrableOn (chosenSecondPartialChartPushedU
-          (I := I) (M := M) g α u_h i j) (tsupport ψ) (volume : Measure EuclN) :=
-        h_memLp_K.integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-      have h_mul_K : IntegrableOn (fun y =>
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y * ψ y)
-          (tsupport ψ) (volume : Measure EuclN) :=
-        h_int_K.mul_continuousOn hψ_smooth.continuous.continuousOn hK_compact
-      have h_vanish_off_K : ∀ y, y ∉ tsupport ψ →
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y * ψ y = 0 := by
-        intro y hy
-        have : ψ y = 0 := image_eq_zero_of_notMem_tsupport hy
-        simp [this]
-      have h_eq_ind : (fun y => chosenSecondPartialChartPushedU
-          (I := I) (M := M) g α u_h i j y * ψ y) =
-          (tsupport ψ).indicator (fun y => chosenSecondPartialChartPushedU
-            (I := I) (M := M) g α u_h i j y * ψ y) := by
-        funext y
-        by_cases hy : y ∈ tsupport ψ
-        · simp [Set.indicator_of_mem hy]
-        · simp [Set.indicator_of_notMem hy, h_vanish_off_K y hy]
-      have h_ind_int : Integrable ((tsupport ψ).indicator (fun y =>
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y * ψ y))
-          (volume : Measure EuclN) :=
-        (integrable_indicator_iff hK_meas).mpr h_mul_K
-      have h_full_int : Integrable (fun y => chosenSecondPartialChartPushedU
-          (I := I) (M := M) g α u_h i j y * ψ y) (volume : Measure EuclN) := by
-        rw [h_eq_ind]; exact h_ind_int
-      exact h_full_int.restrict
-    have int_factor' : ∀ (j : Fin (Module.finrank ℝ E)),
-        IntegrableOn (fun y =>
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h j i y * ψ y)
-          Ω (volume : Measure EuclN) := by
-      intro j
-      have h_memLp_K : MemLp (chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h j i)
-          2 ((volume : Measure EuclN).restrict (tsupport ψ)) :=
-        chosenSecondPartialChartPushedU_locally_memLp (I := I) (M := M) g α hu_h j i
-          hK_compact h_K
-      have h_int_K : IntegrableOn (chosenSecondPartialChartPushedU
-          (I := I) (M := M) g α u_h j i) (tsupport ψ) (volume : Measure EuclN) :=
-        h_memLp_K.integrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-      have h_mul_K : IntegrableOn (fun y =>
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h j i y * ψ y)
-          (tsupport ψ) (volume : Measure EuclN) :=
-        h_int_K.mul_continuousOn hψ_smooth.continuous.continuousOn hK_compact
-      have h_vanish_off_K : ∀ y, y ∉ tsupport ψ →
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h j i y * ψ y = 0 := by
-        intro y hy
-        have : ψ y = 0 := image_eq_zero_of_notMem_tsupport hy
-        simp [this]
-      have h_eq_ind : (fun y => chosenSecondPartialChartPushedU
-          (I := I) (M := M) g α u_h j i y * ψ y) =
-          (tsupport ψ).indicator (fun y => chosenSecondPartialChartPushedU
-            (I := I) (M := M) g α u_h j i y * ψ y) := by
-        funext y
-        by_cases hy : y ∈ tsupport ψ
-        · simp [Set.indicator_of_mem hy]
-        · simp [Set.indicator_of_notMem hy, h_vanish_off_K y hy]
-      have h_ind_int : Integrable ((tsupport ψ).indicator (fun y =>
-          chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h j i y * ψ y))
-          (volume : Measure EuclN) :=
-        (integrable_indicator_iff hK_meas).mpr h_mul_K
-      have h_full_int : Integrable (fun y => chosenSecondPartialChartPushedU
-          (I := I) (M := M) g α u_h j i y * ψ y) (volume : Measure EuclN) := by
-        rw [h_eq_ind]; exact h_ind_int
-      exact h_full_int.restrict
-    rw [integral_sub (int_factor l) (int_factor' l)]
-    rw [integral_chosenSecondPartial_mul_swap (I := I) (M := M) g α hu_h i l
-      hψ_smooth hψ_cs hψ_support]
-    ring
-  have h_ae_d_zero : ∀ᵐ x ∂(volume : Measure EuclN), x ∈ Ω → d x = 0 :=
-    hΩ_open.ae_eq_zero_of_integral_contDiff_smul_eq_zero h_d_li h_zero
-  rw [Filter.EventuallyEq, ae_restrict_iff' hΩ_open.measurableSet]
-  filter_upwards [h_ae_d_zero] with x hx hx_in
-  have : d x = 0 := hx hx_in
-  simp [hd_def] at this
-  linarith
+  have h_mem : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
+      (d := Module.finrank ℝ E) 2 2
+      (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
+        (I := I) (M := M) (chartAtlasPOU I M) α
+        ((H1ComplToLp (I := I) (M := M) g u_h :
+          Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ))
+      (chartTargetEuclid (I := I) (M := M) α) :=
+    laplacianDomainPow_two_chartPushed_memWkp_two_two
+      (I := I) (M := M) g α hu_h
+  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_comm
+    (d := Module.finrank ℝ E) (p := 2) (by norm_num)
+    (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
+      (I := I) (M := M) α) h_mem i l
 
 noncomputable def derived_u_chart
     (g : SmoothRiemannianMetric I M) (α : M)

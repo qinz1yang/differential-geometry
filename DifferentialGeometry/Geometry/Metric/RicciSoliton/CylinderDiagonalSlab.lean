@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagona
 local notation "S" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "CI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 
-private theorem exists_geometry_normalized_slab_collar
+theorem exists_normalized_slab_collar_with_frontier
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CI, 𝓡 3⟯ M)
     {L R : ℝ} (hL : 0 < L) (hLR : L < R) :
@@ -70,11 +70,9 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
 
-open KappaSolutions.CylinderDiagonalQuotient
-
-private theorem diagonalSlab_mem_interior_iff
+theorem mem_interior_image_slab_iff
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮((𝓡 2).prod 𝓘(ℝ, ℝ)), (𝓡 3)⟯ M)
     (L : ℝ) (p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ)) :
@@ -89,7 +87,7 @@ private theorem diagonalSlab_mem_interior_iff
   rw [preimage_interior_closedSlab]
   simp only [mem_prod, mem_univ, true_and, mem_Ioo, abs_lt]
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
 
 end
 
@@ -101,20 +99,20 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
 
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
 
-private theorem diagonalSlab_subset_interior
+theorem image_slab_subset_interior_of_lt
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮((𝓡 2).prod 𝓘(ℝ, ℝ)), (𝓡 3)⟯ M)
     {L R : ℝ} (hLR : L < R) :
     d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ⊆
       interior (d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-R) R))) := by
   rintro _ ⟨q, ⟨p, hp, rfl⟩, rfl⟩
-  apply (diagonalSlab_mem_interior_iff d R p).2
+  apply (mem_interior_image_slab_iff d R p).2
   have hab : |p.2| ≤ L := abs_le.mpr hp.2
   exact hab.trans_lt hLR
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient
 
 end
 

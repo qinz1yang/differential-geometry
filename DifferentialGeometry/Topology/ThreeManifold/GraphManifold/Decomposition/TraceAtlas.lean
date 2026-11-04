@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceRows
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Corner
+public import DifferentialGeometry.Topology.Manifold.Corner
 
 @[expose] public section
 

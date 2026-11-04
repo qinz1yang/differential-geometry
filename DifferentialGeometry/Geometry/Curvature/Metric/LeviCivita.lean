@@ -12,7 +12,7 @@ namespace DifferentialGeometry
 
 open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Tensor.Coordinates
-open scoped Manifold Topology ContDiff
+open scoped Manifold _root_.Topology ContDiff
 
 open DifferentialGeometry.Integral.Measure
 open CovariantDerivative

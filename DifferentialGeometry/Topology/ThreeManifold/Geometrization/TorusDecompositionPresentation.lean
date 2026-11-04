@@ -222,24 +222,6 @@ theorem exists_disjoint_shrinkSignedCollar {F : Type*} [NormedAddCommGroup F]
   exact ⟨δ' / 2, hδ, by linarith, fun i j hij =>
     (hpair hij).mono (htarget i) (htarget j)⟩
 
-def imageOpensDiffeomorph {M N : Type*} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M] [TopologicalSpace N]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
-    (e : M ≃ₘ⟮𝓡 3, 𝓡 3⟯ N) (U : TopologicalSpace.Opens M) :
-    U ≃ₘ⟮𝓡 3, 𝓡 3⟯
-      (⟨e '' U, e.toHomeomorph.isOpenMap _ U.isOpen⟩ : TopologicalSpace.Opens N) where
-  toFun x := ⟨e x, Set.mem_image_of_mem e x.property⟩
-  invFun y := ⟨e.symm y, by
-    obtain ⟨x, hx, he⟩ := y.property
-    rw [← he, e.symm_apply_apply]
-    exact hx⟩
-  left_inv x := Subtype.ext (e.symm_apply_apply x)
-  right_inv y := Subtype.ext (e.apply_symm_apply y)
-  contMDiff_toFun :=
-    (ContMDiff.subtypeVal_comp_iff _ _).mp (e.contMDiff.comp contMDiff_subtype_val)
-  contMDiff_invFun :=
-    (ContMDiff.subtypeVal_comp_iff _ _).mp (e.symm.contMDiff.comp contMDiff_subtype_val)
-
 variable {M : ConnectedClosedOrientedManifold.{u} 3} (D : TorusDecomposition M)
 
 def torusPairing : TorusPairing D.carrier where
@@ -282,7 +264,7 @@ def interiorDiffeomorph :
   let := D.reconstructionAtlas.charts
   let := D.reconstructionAtlas.smooth
   exact D.reconstructionAtlas.interiorDiffeomorph.trans
-    (imageOpensDiffeomorph D.reconstruction.val D.reconstructionAtlas.interiorImage)
+    (D.reconstruction.val.restrOpen D.reconstructionAtlas.interiorImage D.interiorImage rfl)
 
 theorem interiorDiffeomorph_apply (x : D.carrier.interior) :
     (D.interiorDiffeomorph x).val = D.reconstruction.val (D.boundary.quotientMap x.val) := by

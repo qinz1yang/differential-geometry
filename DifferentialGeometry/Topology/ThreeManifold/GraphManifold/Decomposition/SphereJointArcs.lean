@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointWide
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CircleBundle
 import all Mathlib.Geometry.Manifold.Immersion
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleBundle
 
 @[expose] public section
 
@@ -188,8 +189,9 @@ theorem range_sphereArcAnnulus (σ : Bool) : range (sphereArcAnnulus σ) = spher
       F ∘ fun q : Metric.sphere (0 : E2) 1 × Icc (0 : ℝ) 1 =>
         (sphereArcCircle q.1, q.2) := rfl
   rw [hcomp, Function.Surjective.range_comp hpair]
-  exact CircleBundle.range_annulusParam sphereCircleBundle sphereCircleTriv
-    (fun _ => rfl) (sphereArcBase σ)
+  dsimp only [F, sphereArcFace]
+  exact DifferentialGeometry.Topology.CircleBundle.range_annulusParam
+    sphereCircleBundle sphereCircleTriv (fun _ => rfl) (sphereArcBase σ)
 
 theorem sphereArcAnnulus_image_fibre (σ : Bool) (s : Icc (0 : ℝ) 1) :
     sphereArcAnnulus σ '' {q | q.2 = s} = sphereCircleBundle.fibre (sphereArcBase σ s) := by

@@ -242,4 +242,13 @@ noncomputable def radialDiffeomorph (a : Circle → ℝ) (ha : ∀ v, 0 < a v)
       (fun z : puncturedComplex => (circleOf z.1, radialHeight a z))
     exact contMDiff_circleOf.prodMk (contMDiff_radialHeight ha hsm)
 
+theorem exists_diffeomorph_circle_prod_real_puncturedComplex (a : Circle → ℝ)
+    (ha : ∀ v, 0 < a v) (hsm : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ a) :
+    ∃ e : (Circle × ℝ) ≃ₘ⟮(𝓡 1).prod 𝓘(ℝ, ℝ), 𝓘(ℝ, ℂ)⟯ puncturedComplex,
+      ∀ v y, (e (v, y) : ℂ) =
+        ((a v * y + Real.sqrt ((a v * y) ^ 2 + 4)) / 2 : ℝ) * (v : ℂ) := by
+  refine ⟨radialDiffeomorph a ha hsm, ?_⟩
+  intro v y
+  rfl
+
 end DifferentialGeometry.Analysis

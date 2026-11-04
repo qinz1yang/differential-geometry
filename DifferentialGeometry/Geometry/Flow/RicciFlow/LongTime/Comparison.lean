@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RiemannianEDistIsometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HyperbolicInverseComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Embedding
+public import DifferentialGeometry.Topology.Manifold.Embedding
 
 @[expose] public section
 

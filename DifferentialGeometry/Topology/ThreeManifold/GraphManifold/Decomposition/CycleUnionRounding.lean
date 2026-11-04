@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRounding
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionPieces
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.RegularValueSign
+public import DifferentialGeometry.Topology.Manifold.RegularValueSign
 
 @[expose] public section
 

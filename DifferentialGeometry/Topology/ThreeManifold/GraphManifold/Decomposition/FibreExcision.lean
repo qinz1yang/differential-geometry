@@ -121,7 +121,7 @@ public import Mathlib.Topology.Sheaves.EtaleSpace
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.UniformSpace.OfCompactT2
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.TubeExcision
+public import DifferentialGeometry.Topology.Manifold.TubeExcision
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -710,7 +710,6 @@ theorem exists_fibreExcisionCarrier_of_tube
   intro t s hs
   change ι (Γ (t, s)) = _
   exact hΓ (t, s) hs
-
 
 theorem exists_regularFibreExcision
     (C : ConnectedClosedOrientedManifold.{u} 3)

@@ -27,57 +27,35 @@ variable {Y : Type*} [TopologicalSpace Y] [ChartedSpace (EuclideanSpace ℝ (Fin
 
 theorem chart_mem_image_iff (hc : Metric.closedBall 0 2 ⊆ c.source)
     {v : EuclideanSpace ℝ (Fin 3)} (hv : ‖v‖ ≤ 2) {s : Set (EuclideanSpace ℝ (Fin 3))}
-    (hs : s ⊆ Metric.closedBall 0 2) : c v ∈ c '' s ↔ v ∈ s := by
-  constructor
-  · rintro ⟨w, hw, hwv⟩
-    rwa [← c.toOpenPartialHomeomorph.injOn (hc (hs hw)) (hc (mem_closedBall_zero_iff.mpr hv)) hwv]
-  · intro h
-    exact ⟨v, h, rfl⟩
+    (hs : s ⊆ Metric.closedBall 0 2) : c v ∈ c '' s ↔ v ∈ s :=
+  DifferentialGeometry.Topology.Manifold.partialDiffeomorph_mem_image_iff hc hv hs
 
 theorem chart_injOn (hc : Metric.closedBall 0 2 ⊆ c.source) {v w : EuclideanSpace ℝ (Fin 3)}
     (hv : ‖v‖ ≤ 2) (hw : ‖w‖ ≤ 2) (h : c v = c w) : v = w :=
-  c.toOpenPartialHomeomorph.injOn (hc (mem_closedBall_zero_iff.mpr hv))
-    (hc (mem_closedBall_zero_iff.mpr hw)) h
+  DifferentialGeometry.Topology.Manifold.partialDiffeomorph_injOn_closedBall hc hv hw h
 
 theorem chart_not_mem_ball (hc : Metric.closedBall 0 2 ⊆ c.source)
     {v : EuclideanSpace ℝ (Fin 3)} (hv1 : 1 ≤ ‖v‖) (hv2 : ‖v‖ ≤ 2) :
-    c v ∉ c '' Metric.ball 0 1 := by
-  rw [chart_mem_image_iff hc hv2 (Metric.ball_subset_closedBall.trans
-    (_root_.Metric.closedBall_subset_closedBall (by norm_num)))]
-  exact fun h => absurd (mem_ball_zero_iff.mp h) (not_lt.mpr hv1)
+    c v ∉ c '' Metric.ball 0 1 :=
+  DifferentialGeometry.Topology.Manifold.partialDiffeomorph_not_mem_image_ball hc hv1 hv2
 
 theorem chart_not_mem_closedBall (hc : Metric.closedBall 0 2 ⊆ c.source)
     {v : EuclideanSpace ℝ (Fin 3)} (hv1 : 1 < ‖v‖) (hv2 : ‖v‖ ≤ 2) :
-    c v ∉ c '' Metric.closedBall 0 1 := by
-  rw [chart_mem_image_iff hc hv2 (_root_.Metric.closedBall_subset_closedBall (by norm_num))]
-  exact fun h => absurd (mem_closedBall_zero_iff.mp h) (not_le.mpr hv1)
+    c v ∉ c '' Metric.closedBall 0 1 :=
+  DifferentialGeometry.Topology.Manifold.partialDiffeomorph_not_mem_image_closedBall hc hv1 hv2
 
 theorem one_le_chartRadius (hc : Metric.closedBall 0 2 ⊆ c.source) {y : Y}
-    (hy : y ∉ c '' Metric.ball 0 1) : 1 ≤ chartRadius c y := by
-  by_contra hlt
-  have hlt' : chartRadius c y < 1 := not_le.mp hlt
-  obtain ⟨v, hv, rfl, hr⟩ := exists_chart_of_chartRadius_lt hc
-    (show chartRadius c y < 3 / 2 by linarith only [hlt'])
-  exact hy ⟨v, mem_ball_zero_iff.mpr (by linarith only [hr, hlt']), rfl⟩
+    (hy : y ∉ c '' Metric.ball 0 1) : 1 ≤ chartRadius c y :=
+  DifferentialGeometry.Topology.Manifold.one_le_partialDiffeomorphChartRadius hc hy
 
 theorem not_mem_closedBall_of_one_lt_chartRadius (hc : Metric.closedBall 0 2 ⊆ c.source) {y : Y}
-    (hy : 1 < chartRadius c y) : y ∉ c '' Metric.closedBall 0 1 := by
-  rintro ⟨v, hv, rfl⟩
-  have hv1 := mem_closedBall_zero_iff.mp hv
-  rw [chartRadius_chart hc (by linarith only [hv1])] at hy
-  exact absurd (lt_of_lt_of_le hy (min_le_left _ _)) (not_lt.mpr hv1)
+    (hy : 1 < chartRadius c y) : y ∉ c '' Metric.closedBall 0 1 :=
+  DifferentialGeometry.Topology.Manifold.not_mem_closedBall_of_one_lt_partialDiffeomorphChartRadius
+    hc hy
 
 theorem chartRadius_lt_iff (hc : Metric.closedBall 0 2 ⊆ c.source) {y : Y} {r : ℝ}
-    (hr : r ≤ 3 / 2) : chartRadius c y < r ↔ y ∈ c '' Metric.ball 0 r := by
-  constructor
-  · intro h
-    obtain ⟨v, hv, rfl, hrv⟩ := exists_chart_of_chartRadius_lt hc
-      (show chartRadius c y < 3 / 2 by linarith only [h, hr])
-    exact ⟨v, mem_ball_zero_iff.mpr (by linarith only [h, hrv]), rfl⟩
-  · rintro ⟨v, hv, rfl⟩
-    have hv' := mem_ball_zero_iff.mp hv
-    rw [chartRadius_chart hc (by linarith only [hv', hr])]
-    exact lt_of_le_of_lt (min_le_left _ _) hv'
+    (hr : r ≤ 3 / 2) : chartRadius c y < r ↔ y ∈ c '' Metric.ball 0 r :=
+  DifferentialGeometry.Topology.Manifold.partialDiffeomorphChartRadius_lt_iff hc hr
 
 end ChartPoints
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.BallChartAffine
 public import DifferentialGeometry.Topology.Manifold.ClosedBallLinearIsometry
 public import DifferentialGeometry.Topology.Manifold.ClosedBallOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreOrientation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ClosedBallOrientationNormalForm
+public import DifferentialGeometry.Topology.Manifold.ClosedBallOrientationNormalForm
 import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreInclusionDifferential
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Action.Units

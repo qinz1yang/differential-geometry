@@ -15,7 +15,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -84,7 +84,6 @@ theorem weighted_heat_equation_mass_deriv
       _ = 0 := hgreen
   simpa only [volumeMeasureFamily, metricFamilyForMeasure, traceTimeDerivMetricAt] using
     hvar.congr_deriv hvalue
-
 
 end DifferentialGeometry.Analysis.Parabolic
 

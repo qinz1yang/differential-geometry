@@ -171,7 +171,6 @@ where
   mfderiv_ne_zero_of_comp_eq_of_surjective
       (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
       [ChartedSpace (EuclideanSpace ℝ (Fin 1)) C.edgeBaseOpens]
-      [IsManifold (𝓡 1) ∞ C.edgeBaseOpens]
       {F : X → ℝ} {base : C.edgeBaseOpens → ℝ}
       {p : C.edgeSource} {c : C.edgeBaseOpens}
       (hcomp : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) F p.1 =

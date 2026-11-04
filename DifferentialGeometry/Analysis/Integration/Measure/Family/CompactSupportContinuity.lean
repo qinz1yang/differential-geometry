@@ -11,7 +11,7 @@ noncomputable section
 namespace DifferentialGeometry.Integral.Measure
 
 open Bundle _root_.Manifold MeasureTheory Set DifferentialGeometry.Tensor.Coordinates
-open scoped _root_.Manifold Topology ContDiff
+open scoped _root_.Manifold _root_.Topology ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

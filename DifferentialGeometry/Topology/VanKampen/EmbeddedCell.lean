@@ -6,7 +6,7 @@ Authors: Bennett Chow, OpenAI
 module
 
 public import DifferentialGeometry.Topology.Manifold.SameDimensionImmersion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.EmbeddedCell
+public import DifferentialGeometry.Topology.Manifold.EmbeddedCell
 
 @[expose] public section
 

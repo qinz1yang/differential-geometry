@@ -16,6 +16,7 @@ import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Neighborhoods
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.InteriorChart
 
 @[expose] public section
 
@@ -148,34 +149,13 @@ theorem exists_ballChart_of_closedCell_interior (c : ClosedCell 3 → M)
     ∃ φ : PartialDiffeomorph (𝓡 3) I (EuclideanSpace ℝ (Fin 3)) M ∞,
       Metric.closedBall 0 1 ⊆ φ.source ∧ (∀ y ∈ φ.target, I.IsInteriorPoint y) ∧
       ∀ x : ClosedCell 3, φ x.val = c x := by
-  let U : TopologicalSpace.Opens M :=
-    DifferentialGeometry.Manifold.intrinsicInterior I ∞ (by simp)
-  have hUb : BoundarylessManifold I U :=
-    DifferentialGeometry.Manifold.boundarylessManifold_intrinsicInterior I ∞ (by simp)
-  let c' : ClosedCell 3 → U := fun x => ⟨c x, hcI x⟩
-  have hc' : IsSmoothEmbedding (𝓡∂ 3) I ∞ c' :=
-    DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_intoOpen (𝓡∂ 3) I U c' hc
-  let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  have := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
-  have hc'' : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ c' := isSmoothEmbedding_interiorAtlas hc'
-  obtain ⟨φ, hsrc, hφ⟩ :=
-    DifferentialGeometry.Topology.Manifold.exists_partialDiffeomorph_extension_closedCell
-      (m := 2) c' hc''
-  let D := DifferentialGeometry.Manifold.interiorAtlasDiffeomorph I ∞ (M := U)
-  have hne : Nonempty U := ⟨c' ⟨0, by simp⟩⟩
-  let Φ := (φ.trans D.symm.toPartialDiffeomorph).trans
-    (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph I U hne)
-  refine ⟨Φ, ?_, ?_, ?_⟩
-  · intro x hx
-    exact ⟨⟨hsrc hx, trivial⟩, trivial⟩
-  · intro y hy
-    have hy' : y ∈ (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph I U hne).target :=
-      hy.1
-    rw [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_target] at hy'
-    exact hy'
-  · intro x
-    change ((φ x.val : U) : M) = c x
-    rw [hφ x]
+  refine DifferentialGeometry.Topology.Manifold.exists_ballChart_of_closedCell_interior
+    (m := 2) c hc.contMDiff hc.isEmbedding.injective ?_ hcI
+  intro x
+  have hinj : Injective (mfderiv (𝓡∂ 3) I c x) :=
+    hc.isImmersion.mfderiv_injective (by simp) x
+  exact ⟨hinj, LinearMap.injective_iff_surjective.mp (show
+    Injective (mfderiv (𝓡∂ 3) I c x).toLinearMap from hinj)⟩
 
 end BallChart
 

@@ -277,8 +277,8 @@ theorem smul_jet_uniform (g : SmoothRiemannianMetric I M)
           (scalarSmul (I := I) (M := M) g 0 0 (zeta t) U)‖ ≤
             C j * ∑ l ∈ Finset.range (j + 1),
               ‖iteratedCovGrad (I := I) g 0 0 l U‖ := by
-  obtain ⟨C, hC, hbound⟩ := param_app_jet (I := I) (M := M) g 0 0
-    (fun t => scalarCc (I := I) (M := M) g (zeta t)) hK hKS
+  obtain ⟨C, hC, hbound⟩ := exists_forall_iteratedCovGrad_operatorFieldApply_le
+    (I := I) (M := M) g 0 0 (fun t => scalarCc (I := I) (M := M) g (zeta t)) hK hKS
     (scalarCc_joint (I := I) (M := M) g zeta hzeta)
   refine ⟨C, hC, ?_⟩
   intro t ht U j

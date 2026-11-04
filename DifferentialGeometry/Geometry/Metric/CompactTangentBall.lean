@@ -29,7 +29,7 @@ theorem isCompact_metric_tangent_closedBall (g : SmoothRiemannianMetric I M) (R 
     have hAc : IsCompact (A '' (Icc 0 R ×ˢ univ)) :=
       (isCompact_Icc.prod (metricUnit_compact g)).image hA
     have hZ : IsCompact (range (fun x : M => (TotalSpace.mk' E x 0 : TangentBundle I M))) :=
-      isCompact_range (continuous_zeroSection ℝ (F := E) (E := TangentSpace I))
+      isCompact_range (Bundle.Trivialization.continuous_zeroSection ℝ (F := E) (E := TangentSpace I))
     have heq : {p : TangentBundle I M | Real.sqrt (g.inner p.proj p.2 p.2) ≤ R} =
         range (fun x : M => (TotalSpace.mk' E x 0 : TangentBundle I M)) ∪
           A '' (Icc 0 R ×ˢ univ) := by

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.OpenEmbeddingCharts
+public import DifferentialGeometry.Topology.Manifold.OpenEmbeddingCharts
 
 @[expose] public section
 

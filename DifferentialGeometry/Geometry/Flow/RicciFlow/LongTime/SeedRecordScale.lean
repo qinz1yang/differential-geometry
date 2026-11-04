@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.MatchedRawScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.MatchedRawScale
 
 @[expose] public section
 
@@ -13,8 +12,6 @@ noncomputable section
 open Set Filter DifferentialGeometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Topology
-
-open DifferentialGeometry.RicciFlow.Surgery (eventually_matched_raw_scale_on_history_family)
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
@@ -37,7 +34,7 @@ theorem exists_late_seed_record_scale
         ∀ b, 4 * M < ((records n e).static b).neck.scale := by
   let C := max 1 L
   have hC : 1 ≤ C := le_max_left _ _
-  obtain ⟨T₀, hT₀, hscale⟩ := DifferentialGeometry.RicciFlow.Surgery.eventually_matched_raw_scale_on_history_family
+  obtain ⟨T₀, hT₀, hscale⟩ := DifferentialGeometry.RicciFlow.Surgery.eventually_mul_lt_raw_neck_scale_of_nominalRadius_le
     histories params records hdecay hrecent C hC
   refine ⟨T₀, hT₀, ?_⟩
   intro t ht n e he r M hr hnr hML b

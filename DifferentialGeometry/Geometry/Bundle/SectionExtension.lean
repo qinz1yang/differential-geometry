@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.LocalInverse
+public import DifferentialGeometry.Topology.Manifold.LocalInverse
 
 @[expose] public section
 
@@ -197,7 +197,6 @@ theorem exists_compactly_supported_section_extension [SigmaCompactSpace M] {K : 
     have hs1 : (∑ᶠ z : K, ρ z y) = 1 := ρ.sum_eq_one hy.2
     change (∑ᶠ z : K, (ρ z y : ℝ) • W z y) = W x y
     rw [finsum_congr hterm, ← finsum_smul' (hfinSuppρ y), hs1, one_smul]
-
 
 theorem exists_compactly_supported_section_extension_along_annulus [SigmaCompactSpace M] {A : ℝ → ℝ → M}
     (hA : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ (uncurry A)) (hper : ∀ θ s, A (θ + 1) s = A θ s)

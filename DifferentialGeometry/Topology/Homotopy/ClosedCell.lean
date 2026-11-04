@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.UnitInterval
 public import DifferentialGeometry.Topology.Attachment.Defs
 public import DifferentialGeometry.Topology.Homotopy.DeformationRetract
+public import DifferentialGeometry.Topology.Attachment.ClosedCellRetract
 
 @[expose] public section
 
@@ -31,25 +32,33 @@ def radialStep (n : ℕ) (t : I) (x : ClosedCell n) : ClosedCell n :=
     exact (mul_le_of_le_one_left (norm_nonneg _) (unitInterval.one_minus_le_one t)).trans x.2⟩
 
 @[simp]
-theorem radialStep_zero (n : ℕ) (x : ClosedCell n) : radialStep n 0 x = x := by
-  apply Subtype.ext
-  simp [radialStep]
+theorem radialStep_zero (n : ℕ) (x : ClosedCell n) : radialStep n 0 x = x :=
+  DifferentialGeometry.Topology.closedBallRadialStep_zero (EuclideanSpace ℝ (Fin n)) x
 
 @[simp]
 theorem radialStep_one (n : ℕ) (x : ClosedCell n) : radialStep n 1 x = closedCellCenter n := by
-  apply Subtype.ext
-  simp [radialStep, closedCellCenter]
+  change DifferentialGeometry.Topology.closedBallRadialStep (EuclideanSpace ℝ (Fin n)) 1 x =
+    DifferentialGeometry.Topology.closedBallCenter (EuclideanSpace ℝ (Fin n))
+  exact DifferentialGeometry.Topology.closedBallRadialStep_one
+    (EuclideanSpace ℝ (Fin n)) x
 
 @[simp]
 theorem radialStep_center (n : ℕ) (t : I) :
     radialStep n t (closedCellCenter n) = closedCellCenter n := by
-  apply Subtype.ext
-  simp [radialStep, closedCellCenter]
+  change DifferentialGeometry.Topology.closedBallRadialStep (EuclideanSpace ℝ (Fin n)) t
+      (DifferentialGeometry.Topology.closedBallCenter (EuclideanSpace ℝ (Fin n))) =
+    DifferentialGeometry.Topology.closedBallCenter (EuclideanSpace ℝ (Fin n))
+  exact DifferentialGeometry.Topology.closedBallRadialStep_center
+    (EuclideanSpace ℝ (Fin n)) t
 
 theorem radialStep_norm (n : ℕ) (t : I) (x : ClosedCell n) :
     ‖(radialStep n t x : EuclideanSpace ℝ (Fin n))‖ =
       (1 - (t : ℝ)) * ‖(x : EuclideanSpace ℝ (Fin n))‖ := by
-  simp [radialStep, norm_smul, Real.norm_eq_abs, unitInterval.one_minus_nonneg t]
+  change ‖(DifferentialGeometry.Topology.closedBallRadialStep
+    (EuclideanSpace ℝ (Fin n)) t x : EuclideanSpace ℝ (Fin n))‖ =
+      (1 - (t : ℝ)) * ‖(x : EuclideanSpace ℝ (Fin n))‖
+  exact DifferentialGeometry.Topology.closedBallRadialStep_norm
+    (EuclideanSpace ℝ (Fin n)) t x
 
 noncomputable def boundaryNormalize {n : ℕ} (x : EuclideanSpace ℝ (Fin n)) (hx : x ≠ 0) :
     CellBoundary n :=
@@ -72,19 +81,9 @@ theorem smul_boundaryNormalize {n : ℕ} (x : EuclideanSpace ℝ (Fin n)) (hx : 
   simp
 
 theorem continuous_radialStep (n : ℕ) :
-    Continuous (fun p : I × ClosedCell n => radialStep n p.1 p.2) := by
-  exact Continuous.subtype_mk
-    (((continuous_const.sub continuous_subtype_val).comp continuous_fst).smul
-      (continuous_subtype_val.comp continuous_snd))
-    (by
-      intro p
-      have ht₀ : 0 ≤ 1 - (p.1 : ℝ) := unitInterval.one_minus_nonneg p.1
-      have hnorm : ‖(1 - (p.1 : ℝ)) • (p.2 : EuclideanSpace ℝ (Fin n))‖ =
-          (1 - (p.1 : ℝ)) * ‖(p.2 : EuclideanSpace ℝ (Fin n))‖ := by
-        rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg ht₀]
-      simpa using hnorm.trans_le
-        ((mul_le_of_le_one_left (norm_nonneg _)
-          (unitInterval.one_minus_le_one p.1)).trans p.2.2))
+    Continuous (fun p : I × ClosedCell n => radialStep n p.1 p.2) :=
+  DifferentialGeometry.Topology.continuous_closedBallRadialStep
+    (EuclideanSpace ℝ (Fin n))
 
 theorem continuous_radialStep_left (n : ℕ) (t : I) : Continuous (radialStep n t) :=
   (continuous_radialStep n).comp (continuous_const.prodMk continuous_id)

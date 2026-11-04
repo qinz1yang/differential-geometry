@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeSimplexBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
 
 @[expose] public section
 

@@ -16,7 +16,7 @@ open Bundle Filter
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
-open scoped Manifold Topology ContDiff BigOperators
+open scoped Manifold _root_.Topology ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable [FiniteDimensional ℝ E]

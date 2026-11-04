@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Geom
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 
 open Set Filter DifferentialGeometry
@@ -14,7 +13,7 @@ open scoped Topology
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-private theorem eventually_matched_raw_scale_on_history_family
+theorem eventually_mul_lt_raw_neck_scale_of_nominalRadius_le
     (histories : ℕ → ObservedHistory.{u}) (q : CutoffParameters)
     (records : ∀ n, ∀ i : Fin (histories n).eventCount,
       GeometricCutoffRecord (histories n) i q)

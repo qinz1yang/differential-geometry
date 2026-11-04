@@ -11,7 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -55,7 +55,7 @@ end DifferentialGeometry.CheegerGromovCompactness
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 open Set Filter
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

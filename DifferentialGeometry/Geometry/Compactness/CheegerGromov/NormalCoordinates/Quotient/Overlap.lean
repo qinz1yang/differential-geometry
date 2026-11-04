@@ -139,40 +139,14 @@ theorem IntrinsicBallChart.eventually_eqOn_extend_of_transition_eqOn_compact
           (Function.extend (D.toGlueData.ι a.1) (fun z : U => f a k z) (fun _ => b k))
           (Function.extend (D.toGlueData.ι a'.1) (fun z : U => f a' k z) (fun _ => b k)) L := by
   intro D U W f b hcompat a a' L hL hLsub
-  by_cases hLn : L.Nonempty
-  · have hLa : L ⊆ D.toGlueData.ι a.1 '' (Subtype.val ⁻¹' W a) :=
-      hLsub.trans inter_subset_left
-    have hLa' : L ⊆ D.toGlueData.ι a'.1 '' (Subtype.val ⁻¹' W a') :=
-      hLsub.trans inter_subset_right
-    obtain ⟨hK, hKW, hnear, hKJ⟩ :=
-      IntrinsicBallChart.bufferedTransitionGlueData_compact_overlap
-        g hEnorm x hρ c near hclass J hcont hconv a'.1 a.1 hL hLn hLa' hLa
-    filter_upwards [hcompat a a' hnear _ hK hKW hKJ] with k hk p hp
-    obtain ⟨z, hz, hzp⟩ := hLa hp
-    obtain ⟨w, hw, hwp⟩ := hLa' hp
-    change U at z w
-    have hrep : D.toGlueData.ι a'.1 w = D.toGlueData.ι a.1 z := hwp.trans hzp.symm
-    obtain ⟨hnear', hJ⟩ :=
-      (IntrinsicBallChart.bufferedTransitionGlueData_ι_eq_iff_graph
-        g hEnorm x hρ c near hclass J hcont hconv a'.1 a.1 w z).mp hrep
-    have hcoord := hk (show (w : E) ∈ Subtype.val '' (D.toGlueData.ι a'.1 ⁻¹' L) from
-      ⟨w, by change D.toGlueData.ι a'.1 w ∈ L; rwa [hwp], rfl⟩)
-    change f a k (J ⟨(a'.1, a.1), hnear⟩ w) = f a' k w at hcoord
-    rw [hJ] at hcoord
-    calc
-      Function.extend (D.toGlueData.ι a.1) (fun z : U => f a k z) (fun _ => b k) p =
-          f a k z := by
-        rw [← hzp]
-        have hinj : Function.Injective (fun z : U => D.toGlueData.ι a.1 z) :=
-          (D.ι_isOpenEmbedding a.1).injective
-        exact hinj.extend_apply (fun z : U => f a k z) (fun _ => b k) z
-      _ = f a' k w := hcoord
-      _ = Function.extend (D.toGlueData.ι a'.1) (fun z : U => f a' k z) (fun _ => b k) p := by
-        rw [← hwp]
-        have hinj : Function.Injective (fun z : U => D.toGlueData.ι a'.1 z) :=
-          (D.ι_isOpenEmbedding a'.1).injective
-        exact (hinj.extend_apply (fun z : U => f a' k z) (fun _ => b k) w).symm
-  · exact Filter.Eventually.of_forall fun _ _ hp => (hLn ⟨_, hp⟩).elim
+  exact TopCat.GlueData.eventually_eqOn_extend_of_transition_eqOn_compact
+    D (fun _ z => ((show (U : Set E) from z) : E)) (fun _ => continuous_subtype_val)
+    Prod.fst near J
+    (by
+      intro i j z w
+      exact IntrinsicBallChart.bufferedTransitionGlueData_ι_eq_iff_graph
+        g hEnorm x hρ c near hclass J hcont hconv i j z w)
+    l W f b hcompat a a' L hL hLsub
 
 end DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 

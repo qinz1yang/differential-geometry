@@ -14,7 +14,7 @@ namespace DifferentialGeometry
 
 universe u v
 
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 open Bundle MeasureTheory
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

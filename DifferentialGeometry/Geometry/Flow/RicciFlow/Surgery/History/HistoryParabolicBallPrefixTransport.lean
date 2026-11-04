@@ -1,5 +1,6 @@
 module
 
+public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.ParabolicBallPresentation
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
@@ -7,7 +8,27 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
 
 @[expose] public section
 
-set_option autoImplicit false
+run_cmd
+  Lean.Elab.Command.elabOpenPrivateLike
+    #[Lean.mkIdent `lift_restricted_time] none
+    (some #[Lean.mkIdent `DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic])
+    fun original _ _ => do
+      let info ← Lean.getConstInfo original
+      let name := `DifferentialGeometry.RicciFlow.Surgery.Topology.liftRestrictedTime
+      Lean.Elab.Command.liftCoreM do
+        let declaration := Lean.Declaration.defnDecl {
+          name := name
+          levelParams := info.levelParams
+          type := info.type
+          value := Lean.mkConst original (info.levelParams.map Lean.mkLevelParam)
+          hints := Lean.ReducibilityHints.abbrev
+          safety := Lean.DefinitionSafety.safe }
+        Lean.addDecl declaration (forceExpose := true)
+        Lean.compileDecl declaration
+      pure name
+
+
+
 noncomputable section
 
 open Set
@@ -20,13 +41,14 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (cast_point cast_point_heq ball_mem_iff_of_metric_heq lift_restricted_time restricted_controlled_ball)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (cast_point cast_point_heq ball_mem_iff_of_metric_heq restricted_controlled_ball)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (curvature_normSq_eq_of_metric_heq)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (backwardPointTrace_point_heq_of_index_eq)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (regularCrossing_iff_of_samePresentation)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (terminal_curvature_normSq_eq_of_samePresentation)
 
-private theorem regularCrossing_iff_of_samePresentation_heq
+
+theorem regularCrossing_iff_of_samePresentation_heq
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     {E : Topology.MetricCutCapEvent P Q a s} {F : Topology.MetricCutCapEvent P' Q' a' s'}
     (R : E.SamePresentation F)
@@ -43,78 +65,58 @@ private theorem regularCrossing_iff_of_samePresentation_heq
   subst q'
   exact regularCrossing_iff_of_samePresentation R p q
 
-private theorem controlled_ball_of_samePresentation
-    {H K : ObservedHistory.{u}} (R : H.SamePresentation K)
-    (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
-    (q : (K.stageAt ⟨t.1, t.2.1, by rw [← R.horizon_eq]; exact t.2.2⟩).Carrier)
-    (hpq : HEq q p) (r : ℝ)
-    (hball : K.isParabolicallyRmControlledBall
-      ⟨t.1, t.2.1, by rw [← R.horizon_eq]; exact t.2.2⟩ q r) :
-    H.isParabolicallyRmControlledBall t p r :=
-  (isParabolicallyRmControlledBall_iff_of_samePresentation R t p q hpq r).mp hball
-
-private theorem controlled_ball_iff_of_samePresentation
-    {H K : ObservedHistory.{u}} (R : H.SamePresentation K)
-    (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
-    (q : (K.stageAt ⟨t.1, t.2.1, by rw [← R.horizon_eq]; exact t.2.2⟩).Carrier)
-    (hpq : HEq q p) (r : ℝ) :
-    K.isParabolicallyRmControlledBall
-      ⟨t.1, t.2.1, by rw [← R.horizon_eq]; exact t.2.2⟩ q r ↔
-      H.isParabolicallyRmControlledBall t p r :=
-  isParabolicallyRmControlledBall_iff_of_samePresentation R t p q hpq r
-
-private def restricted_stage_index (H : ObservedHistory.{u})
+private def restrictedStageIndex (H : ObservedHistory.{u})
     (a : Icc (0 : ℝ) H.horizon) (t : Icc (0 : ℝ) (H.restrict a).horizon)
-    (j : Fin (H.eventCount + 1)) (hj : j ≤ H.activeStage (lift_restricted_time H a t)) :
+    (j : Fin (H.eventCount + 1)) (hj : j ≤ H.activeStage (liftRestrictedTime H a t)) :
     Fin ((H.restrict a).eventCount + 1) :=
   ⟨j.val, Nat.lt_succ_of_le
-    (hj.trans (H.activeStage_mono (show lift_restricted_time H a t ≤ a from t.2.2)))⟩
+    (hj.trans (H.activeStage_mono (show liftRestrictedTime H a t ≤ a from t.2.2)))⟩
 
-private theorem restricted_stage_index_first (H : ObservedHistory.{u})
+private theorem restrictedStageIndex_first (H : ObservedHistory.{u})
     (a : Icc (0 : ℝ) H.horizon)
     (s t : Icc (0 : ℝ) (H.restrict a).horizon)
     (j : Fin (H.eventCount + 1))
-    (hf : H.activeStage (lift_restricted_time H a s) ≤ j)
-    (hl : j ≤ H.activeStage (lift_restricted_time H a t)) :
-    (H.restrict a).activeStage s ≤ restricted_stage_index H a t j hl := by
+    (hf : H.activeStage (liftRestrictedTime H a s) ≤ j)
+    (hl : j ≤ H.activeStage (liftRestrictedTime H a t)) :
+    (H.restrict a).activeStage s ≤ restrictedStageIndex H a t j hl := by
   change ((H.restrict a).activeStage s).val ≤ j.val
   exact (congrArg Fin.val (H.restrict_activeStage a s)).trans_le
     (Fin.le_def.mp hf)
 
-private theorem restricted_stage_index_last (H : ObservedHistory.{u})
+private theorem restrictedStageIndex_last (H : ObservedHistory.{u})
     (a : Icc (0 : ℝ) H.horizon) (t : Icc (0 : ℝ) (H.restrict a).horizon)
     (j : Fin (H.eventCount + 1))
-    (hl : j ≤ H.activeStage (lift_restricted_time H a t)) :
-    restricted_stage_index H a t j hl ≤ (H.restrict a).activeStage t := by
+    (hl : j ≤ H.activeStage (liftRestrictedTime H a t)) :
+    restrictedStageIndex H a t j hl ≤ (H.restrict a).activeStage t := by
   change j.val ≤ ((H.restrict a).activeStage t).val
   exact (Fin.le_def.mp hl).trans_eq
     (congrArg Fin.val (H.restrict_activeStage a t)).symm
 
-private def extend_restricted_trace (H : ObservedHistory.{u})
+private def Topology.ObservedHistory.extendRestrictedBackwardPointTrace (H : ObservedHistory.{u})
     (a : Icc (0 : ℝ) H.horizon)
     (s t : Icc (0 : ℝ) (H.restrict a).horizon) (hst : s ≤ t)
     {x : ((H.restrict a).stageAt t).Carrier}
-    {x' : (H.stageAt (lift_restricted_time H a t)).Carrier} (hx : HEq x x')
+    {x' : (H.stageAt (liftRestrictedTime H a t)).Carrier} (hx : HEq x x')
     (A : BackwardPointTrace (H.restrict a) ((H.restrict a).activeStage s)
       ((H.restrict a).activeStage t) ((H.restrict a).activeStage_mono hst) x) :
-    BackwardPointTrace H (H.activeStage (lift_restricted_time H a s))
-      (H.activeStage (lift_restricted_time H a t)) (H.activeStage_mono (by exact hst)) x' := by
+    BackwardPointTrace H (H.activeStage (liftRestrictedTime H a s))
+      (H.activeStage (liftRestrictedTime H a t)) (H.activeStage_mono (by exact hst)) x' := by
   refine {
-    point := fun j hf hl => A.point (restricted_stage_index H a t j hl)
-      (restricted_stage_index_first H a s t j hf hl)
-      (restricted_stage_index_last H a t j hl)
+    point := fun j hf hl => A.point (restrictedStageIndex H a t j hl)
+      (restrictedStageIndex_first H a s t j hf hl)
+      (restrictedStageIndex_last H a t j hl)
     endpoint_eq := ?_
     crossing := ?_ }
-  · have hi : restricted_stage_index H a t
-        (H.activeStage (lift_restricted_time H a t)) le_rfl =
+  · have hi : restrictedStageIndex H a t
+        (H.activeStage (liftRestrictedTime H a t)) le_rfl =
         (H.restrict a).activeStage t :=
       Fin.ext (congrArg Fin.val (H.restrict_activeStage a t)).symm
     exact eq_of_heq ((backwardPointTrace_point_heq_of_index_eq A hi _ _
       ((H.restrict a).activeStage_mono hst) le_rfl).trans
       ((heq_of_eq A.endpoint_eq).trans hx))
   · intro i hf hl
-    have ht : H.activeStage (lift_restricted_time H a t) ≤ H.activeStage a :=
-      H.activeStage_mono (show lift_restricted_time H a t ≤ a from t.2.2)
+    have ht : H.activeStage (liftRestrictedTime H a t) ≤ H.activeStage a :=
+      H.activeStage_mono (show liftRestrictedTime H a t ≤ a from t.2.2)
     let i' : Fin (H.restrict a).eventCount :=
       ⟨i.val, lt_of_lt_of_le i.castSucc_lt_succ (hl.trans ht)⟩
     have hf' : (H.restrict a).activeStage s ≤ i'.castSucc := by
@@ -127,18 +129,18 @@ private def extend_restricted_trace (H : ObservedHistory.{u})
         (congrArg Fin.val (H.restrict_activeStage a t)).symm
     exact A.crossing i' hf' hl'
 
-private theorem extend_restricted_trace_controlled (H : ObservedHistory.{u})
+private theorem Topology.ObservedHistory.isRmControlled_extendRestrictedBackwardPointTrace (H : ObservedHistory.{u})
     (a : Icc (0 : ℝ) H.horizon)
     (s t : Icc (0 : ℝ) (H.restrict a).horizon) (hst : s ≤ t)
     {x : ((H.restrict a).stageAt t).Carrier}
-    {x' : (H.stageAt (lift_restricted_time H a t)).Carrier} (hx : HEq x x')
+    {x' : (H.stageAt (liftRestrictedTime H a t)).Carrier} (hx : HEq x x')
     (A : BackwardPointTrace (H.restrict a) ((H.restrict a).activeStage s)
       ((H.restrict a).activeStage t) ((H.restrict a).activeStage_mono hst) x)
     {r : ℝ} (hA : A.isRmControlled (a := s) (t := t) (hat := hst) r) :
-    (extend_restricted_trace H a s t hst hx A).isRmControlled
-      (a := lift_restricted_time H a s) (t := lift_restricted_time H a t)
+    (Topology.ObservedHistory.extendRestrictedBackwardPointTrace H a s t hst hx A).isRmControlled
+      (a := liftRestrictedTime H a s) (t := liftRestrictedTime H a t)
       (hat := by exact hst) r := by
-  let B := extend_restricted_trace H a s t hst hx A
+  let B := Topology.ObservedHistory.extendRestrictedBackwardPointTrace H a s t hst hx A
   constructor
   · intro v hsv hvt
     let vR : Icc (0 : ℝ) (H.restrict a).horizon :=
@@ -160,8 +162,8 @@ private theorem extend_restricted_trace_controlled (H : ObservedHistory.{u})
     rw [← hm]
     exact hA.1 vR hsv hvt
   · intro i hf hl
-    have ht : H.activeStage (lift_restricted_time H a t) ≤ H.activeStage a :=
-      H.activeStage_mono (show lift_restricted_time H a t ≤ a from t.2.2)
+    have ht : H.activeStage (liftRestrictedTime H a t) ≤ H.activeStage a :=
+      H.activeStage_mono (show liftRestrictedTime H a t ≤ a from t.2.2)
     let i' : Fin (H.restrict a).eventCount :=
       ⟨i.val, lt_of_lt_of_le i.castSucc_lt_succ (hl.trans ht)⟩
     have hf' : (H.restrict a).activeStage s ≤ i'.castSucc := by
@@ -174,14 +176,14 @@ private theorem extend_restricted_trace_controlled (H : ObservedHistory.{u})
         (congrArg Fin.val (H.restrict_activeStage a t)).symm
     exact hA.2 i' hf' hl'
 
-private theorem extended_restricted_controlled_ball (H : ObservedHistory.{u})
+theorem isParabolicallyRmControlledBall_of_restrict (H : ObservedHistory.{u})
     (a : Icc (0 : ℝ) H.horizon) (t : Icc (0 : ℝ) (H.restrict a).horizon)
     (p : ((H.restrict a).stageAt t).Carrier)
-    (p' : (H.stageAt (lift_restricted_time H a t)).Carrier) (hp : HEq p p')
+    (p' : (H.stageAt (liftRestrictedTime H a t)).Carrier) (hp : HEq p p')
     {r : ℝ} (hball : (H.restrict a).isParabolicallyRmControlledBall t p r) :
-    H.isParabolicallyRmControlledBall (lift_restricted_time H a t) p' r := by
+    H.isParabolicallyRmControlledBall (liftRestrictedTime H a t) p' r := by
   obtain ⟨hr, s, hst, hleft, htraces⟩ := hball
-  refine ⟨hr, lift_restricted_time H a s, hst, hleft, ?_⟩
+  refine ⟨hr, liftRestrictedTime H a s, hst, hleft, ?_⟩
   intro x' hx'
   let x := cast_point (H.restrict_stageAt a t).symm x'
   have hxx' : HEq x x' := cast_point_heq (H.restrict_stageAt a t).symm x'
@@ -189,13 +191,13 @@ private theorem extended_restricted_controlled_ball (H : ObservedHistory.{u})
       ((H.restrict a).stageMetric ((H.restrict a).activeStage t) t) p r :=
     (ball_mem_iff_of_metric_heq (H.restrict_stageAt a t)
       ((H.restrict a).stageMetric ((H.restrict a).activeStage t) t)
-      (H.stageMetric (H.activeStage (lift_restricted_time H a t)) t)
+      (H.stageMetric (H.activeStage (liftRestrictedTime H a t)) t)
       (H.restrict_sliceMetric a t) hp hxx' r).mpr hx'
   obtain ⟨A, hA⟩ := htraces x hx
-  exact ⟨extend_restricted_trace H a s t hst hxx' A,
-    extend_restricted_trace_controlled H a s t hst hxx' A hA⟩
+  exact ⟨Topology.ObservedHistory.extendRestrictedBackwardPointTrace H a s t hst hxx' A,
+    Topology.ObservedHistory.isRmControlled_extendRestrictedBackwardPointTrace H a s t hst hxx' A hA⟩
 
-private theorem controlled_ball_iff_of_prefix
+theorem isParabolicallyRmControlledBall_iff_of_isPrefixOf
     {H J : ObservedHistory.{u}} (hp : H.IsPrefixOf J)
     (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier)
     (q : (J.stageAt ⟨t.1, t.2.1, t.2.2.trans hp.horizon_le⟩).Carrier)
@@ -207,11 +209,11 @@ private theorem controlled_ball_iff_of_prefix
   let pR := cast_point (hp.presentation.symm.stageAt_eq t) p
   have hpR : HEq pR p := cast_point_heq (hp.presentation.symm.stageAt_eq t) p
   have hRq : HEq pR q := hpR.trans hpq.symm
-  have hpres := controlled_ball_iff_of_samePresentation hp.presentation.symm t p pR hpR r
+  have hpres := isParabolicallyRmControlledBall_iff_of_samePresentation hp.presentation.symm t p pR hpR r
   constructor
   · intro hball
     exact hpres.mp (restricted_controlled_ball J a tR pR q hRq hball)
   · intro hball
-    exact extended_restricted_controlled_ball J a tR pR q hRq (hpres.mpr hball)
+    exact isParabolicallyRmControlledBall_of_restrict J a tR pR q hRq (hpres.mpr hball)
 
 end DifferentialGeometry.RicciFlow.Surgery

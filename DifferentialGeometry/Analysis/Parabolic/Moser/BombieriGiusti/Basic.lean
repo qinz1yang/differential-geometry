@@ -864,7 +864,7 @@ theorem integral_rpow_root_le_exp_bombieriGiustiThreshold_of_dominated
       hβ_bdd htail hreverse
 
 open Bundle Manifold
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Analysis.Parabolic.Energy

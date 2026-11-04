@@ -1,8 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Defs
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.CurveConnectivity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.CurveSplice
+public import DifferentialGeometry.Topology.Manifold.CurveConnectivity
+public import DifferentialGeometry.Topology.Manifold.CurveSplice
 
 @[expose] public section
 

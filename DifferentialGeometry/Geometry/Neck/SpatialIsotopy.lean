@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Homotopy.Basic
 public import DifferentialGeometry.Geometry.Neck.FiniteSelection
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.GraphIsotopy
+public import DifferentialGeometry.Topology.Manifold.GraphIsotopy
 
 @[expose] public section
 

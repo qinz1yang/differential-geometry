@@ -22,6 +22,7 @@ import all Mathlib.Tactic.NormNum.Ineq
 import all Mathlib.Tactic.NormNum.Inv
 import all Mathlib.Tactic.NormNum.Result
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Topology.Manifold.Collar
 
 @[expose] public section
 
@@ -55,6 +56,50 @@ private theorem surgeryClampedHalfPoint_zero :
   norm_num
   exact (halfSpaceOneLift_coord halfZero).trans rfl
 
+private theorem shrinkHalfCollar_target_eq_image
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {X : Type u} [TopologicalSpace X] [ChartedSpace H X]
+    {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
+    (c : PartialDiffeomorph halfCollarModel I
+      (Torus × EuclideanHalfSpace 1) X ∞)
+    (hs : c.source = halfCollarSource) :
+    (shrinkHalfCollar hδ c).target =
+      c '' {p : Torus × EuclideanHalfSpace 1 | p.2.1 0 < δ} := by
+  ext y
+  constructor
+  · intro hy
+    let p := (shrinkHalfCollar hδ c).symm y
+    have hp : p ∈ (shrinkHalfCollar hδ c).source :=
+      (shrinkHalfCollar hδ c).map_target' hy
+    have hp1 : p.2.1 0 < 1 := by
+      rwa [shrinkHalfCollar_source hδ hδ1 hs] at hp
+    refine ⟨(p.1, halfSpaceScale hδ p.2), halfSpaceScale_lt hδ hp1, ?_⟩
+    have hright : shrinkHalfCollar hδ c p = y :=
+      (shrinkHalfCollar hδ c).right_inv' hy
+    rw [← hright, shrinkHalfCollar_apply]
+  · rintro ⟨q, hq, rfl⟩
+    let p : Torus × EuclideanHalfSpace 1 := (q.1, (halfSpaceScale hδ).symm q.2)
+    have hcoord : δ * ((halfSpaceScale hδ).symm q.2).1 0 = q.2.1 0 := by
+      have h := halfSpaceScale_coord hδ ((halfSpaceScale hδ).symm q.2)
+      rw [(halfSpaceScale hδ).apply_symm_apply] at h
+      exact h.symm
+    have hs_eq : ((halfSpaceScale hδ).symm q.2).1 0 = q.2.1 0 / δ := by
+      rw [eq_div_iff hδ.ne']
+      simpa [mul_comm] using hcoord
+    have hp1 : ((halfSpaceScale hδ).symm q.2).1 0 < 1 := by
+      rw [hs_eq, div_lt_iff₀ hδ]
+      simpa using hq
+    have hsource : p ∈ (shrinkHalfCollar hδ c).source := by
+      rw [shrinkHalfCollar_source hδ hδ1 hs]
+      exact hp1
+    have hmap : shrinkHalfCollar hδ c p = c q := by
+      rw [shrinkHalfCollar_apply]
+      change c (q.1, halfSpaceScale hδ ((halfSpaceScale hδ).symm q.2)) = c q
+      rw [(halfSpaceScale hδ).apply_symm_apply]
+    rw [← hmap]
+    exact (shrinkHalfCollar hδ c).map_source' hsource
+
 theorem exists_disjoint_shrunk_halfCollars (C : CompactCarrier.{u})
     {ι : Type v} [Finite ι]
     (c : ι → PartialDiffeomorph halfCollarModel C.model
@@ -64,57 +109,13 @@ theorem exists_disjoint_shrunk_halfCollars (C : CompactCarrier.{u})
       (range fun t => c i (t, halfZero)) (range fun t => c j (t, halfZero))) :
     ∃ (δ : ℝ) (hδ : 0 < δ), δ ≤ 1 ∧ Pairwise fun i j =>
       Disjoint (shrinkHalfCollar hδ (c i)).target (shrinkHalfCollar hδ (c j)).target := by
-  let f : ι → ULift.{u} Torus × {r : ℝ // 0 ≤ r} → C.Carrier :=
-    fun i p => c i (p.1.down, surgeryClampedHalfPoint p.2)
-  have hf : ∀ i, Continuous (f i) := by
-    intro i
-    apply (c i).toOpenPartialHomeomorph.continuousOn.comp_continuous
-      ((continuous_uliftDown.comp continuous_fst).prodMk
-        (surgeryClampedHalfPoint_continuous.comp continuous_snd))
-    intro p
-    change (p.1.down, surgeryClampedHalfPoint p.2) ∈ (c i).source
-    rw [hs i]
-    change (surgeryClampedHalfPoint p.2).1 0 < 1
-    rw [surgeryClampedHalfPoint_coord]
-    exact (min_le_right p.2.val (1 / 2)).trans_lt (by norm_num)
-  have hzero : ∀ i (t : ULift.{u} Torus), f i (t, 0) = c i (t.down, halfZero) := by
-    intro i t
-    simp only [f, surgeryClampedHalfPoint_zero]
-  have hrange : ∀ i, (range fun t : ULift.{u} Torus => c i (t.down, halfZero)) =
-      range fun t : Torus => c i (t, halfZero) := by
-    intro i
-    ext x
-    exact ⟨fun ⟨t, ht⟩ => ⟨t.down, ht⟩, fun ⟨t, ht⟩ => ⟨ULift.up t, ht⟩⟩
-  have hd' : Pairwise fun i j => Disjoint
-      (range fun t : ULift.{u} Torus => c i (t.down, halfZero))
-      (range fun t : ULift.{u} Torus => c j (t.down, halfZero)) := by
-    intro i j hij
-    rw [hrange i, hrange j]
-    exact hd hij
-  obtain ⟨a, ha, hpair⟩ := Collar.disjointHalfCollarFamily hf hzero hd'
-  let δ : ℝ := min a (1 / 2)
-  have hδ : 0 < δ := lt_min ha (by norm_num)
-  have hδ1 : δ ≤ 1 := (min_le_right a (1 / 2)).trans (by norm_num)
-  have hsub : ∀ i, (shrinkHalfCollar hδ (c i)).target ⊆
-      f i '' {p : ULift.{u} Torus × {r : ℝ // 0 ≤ r} | (p.2 : ℝ) < a} := by
-    intro i y hy
-    let p := (shrinkHalfCollar hδ (c i)).symm y
-    have hp := (shrinkHalfCollar hδ (c i)).map_target' hy
-    have hp1 : p.2.1 0 < 1 := by
-      rwa [shrinkHalfCollar_source hδ hδ1 (hs i)] at hp
-    let s := halfSpaceScale hδ p.2
-    have hsa : s.1 0 < a := (halfSpaceScale_lt hδ hp1).trans_le (min_le_left a (1 / 2))
-    have hslo : s.1 0 < 1 / 2 :=
-      (halfSpaceScale_lt hδ hp1).trans_le (min_le_right a (1 / 2))
-    refine ⟨(ULift.up p.1, ⟨s.1 0, s.2⟩), hsa, ?_⟩
-    have he : surgeryClampedHalfPoint ⟨s.1 0, s.2⟩ = s := by
-      unfold surgeryClampedHalfPoint
-      rw [min_eq_left hslo.le]
-      exact halfSpaceOneLift_coord s
-    change c i (p.1, surgeryClampedHalfPoint ⟨s.1 0, s.2⟩) = y
-    rw [he]
-    exact (shrinkHalfCollar hδ (c i)).right_inv' hy
-  exact ⟨δ, hδ, hδ1, fun i j hij => (hpair hij).mono (hsub i) (hsub j)⟩
+  obtain ⟨δ, hδ, hδ1, hpair⟩ :=
+    DifferentialGeometry.Topology.Manifold.exists_disjoint_shrunk_halfCollars c hs hd
+  refine ⟨δ, hδ, hδ1, fun i j hij => ?_⟩
+  change Disjoint (shrinkHalfCollar hδ (c i)).target (shrinkHalfCollar hδ (c j)).target
+  rw [shrinkHalfCollar_target_eq_image hδ hδ1 (c i) (hs i),
+    shrinkHalfCollar_target_eq_image hδ hδ1 (c j) (hs j)]
+  exact hpair hij
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert
 

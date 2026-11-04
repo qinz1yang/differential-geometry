@@ -2,10 +2,10 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
 public import DifferentialGeometry.Analysis.Calculus.Manifold.CurveGluing
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Window
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 
 open Set MeasureTheory
@@ -16,31 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-private theorem sum_dite_eq_sum_subtype {ι A : Type*} [Fintype ι] [AddCommMonoid A]
-    (p : ι → Prop) [DecidablePred p] (f : ∀ j, p j → A) :
-    (∑ j, if hj : p j then f j hj else 0) = ∑ j : {j // p j}, f j.val j.property := by
-  classical
-  let g : ι → A := fun j => if hj : p j then f j hj else 0
-  change (∑ j, g j) = _
-  rw [← Fintype.sum_subtype_add_sum_subtype p g]
-  have hzero : (∑ j : {j // ¬p j}, g j.val) = 0 := by
-    apply Finset.sum_eq_zero
-    intro j _
-    simp only [g, dite_eq_right j.property]
-  rw [hzero, add_zero]
-  apply Finset.sum_congr rfl
-  intro j _
-  simp only [g, dite_eq_left j.property]
-
-private theorem stageEndTime_le_time_of_lt (H : ObservedHistory.{u})
-    {i j : Fin (H.eventCount + 1)} (hij : i < j) : H.stageEndTime i ≤ H.time j := by
-  cases i using Fin.lastCases with
-  | last => exact False.elim ((not_lt_of_ge (Fin.le_last _)) hij)
-  | cast i =>
-    rw [H.stageEndTime_castSucc]
-    exact H.time_strictMono.monotone (show i.succ ≤ j from hij)
-
-private theorem exists_closed_stage_action_splice_preserving_prefix
+theorem exists_regularizedExtendedAction_eq_add
     (H : ObservedHistory.{u})
     (first middle last : Fin (H.eventCount + 1))
     (hfm : first ≤ middle) (hml : middle ≤ last)
@@ -104,14 +80,14 @@ private theorem exists_closed_stage_action_splice_preserving_prefix
   have hStartBelow {j : Fin (H.eventCount + 1)} (hj : j < middle) :
       H.regularizedStageStart T u j = H.regularizedStageStart T w j := by
     have hjw : H.stageEndTime j ≤ T - w ^ 2 :=
-      (stageEndTime_le_time_of_lt H hj).trans hMiddleIcc.1
+      (H.stageEndTime_le_time_of_lt hj).trans hMiddleIcc.1
     have hju : H.stageEndTime j ≤ T - u ^ 2 :=
       hjw.trans (sub_le_sub_left (pow_le_pow_left₀ hu huw 2) T)
     simp only [regularizedStageStart, min_eq_right hju, min_eq_right hjw]
   have hEndAbove {j : Fin (H.eventCount + 1)} (hj : middle < j) :
       H.regularizedStageEnd T v j = H.regularizedStageEnd T w j := by
     have hwj : T - w ^ 2 ≤ H.time j :=
-      hMiddleIcc.2.trans (stageEndTime_le_time_of_lt H hj)
+      hMiddleIcc.2.trans (H.stageEndTime_le_time_of_lt hj)
     have hvj : T - v ^ 2 ≤ H.time j :=
       (sub_le_sub_left (pow_le_pow_left₀ hw hwv 2) T).trans hwj
     simp only [regularizedStageEnd, max_eq_right hvj, max_eq_right hwj]
@@ -278,8 +254,25 @@ private theorem exists_closed_stage_action_splice_preserving_prefix
     change (∑ j : H.StageInterval first last, if hj : middle ≤ j.val then
       H.stageRegularizedExtendedAction j.val T B (alpha ⟨j.val, hj, j.property.2⟩)
         (H.regularizedStageStart T u j.val) (H.regularizedStageEnd T w j.val) else 0) = _
-    rw [sum_dite_eq_sum_subtype]
-    exact Fintype.sum_equiv e _ _ (fun _ => rfl)
+    calc
+      _ = ∑ j : {j : H.StageInterval first last // middle ≤ j.val},
+          H.stageRegularizedExtendedAction j.val.val T B
+            (alpha ⟨j.val.val, j.property, j.val.property.2⟩)
+            (H.regularizedStageStart T u j.val.val)
+            (H.regularizedStageEnd T w j.val.val) := by
+        change (∑ j, newTerm j) = _
+        rw [← Fintype.sum_subtype_add_sum_subtype
+          (fun j : H.StageInterval first last => middle ≤ j.val)]
+        have hzero : (∑ j : {j : H.StageInterval first last // ¬ middle ≤ j.val},
+            newTerm j.val) = 0 := by
+          apply Finset.sum_eq_zero
+          intro j _
+          simp only [newTerm, dite_eq_right j.property]
+        rw [hzero, add_zero]
+        apply Finset.sum_congr rfl
+        intro j _
+        simp only [newTerm, dite_eq_left j.property]
+      _ = _ := Fintype.sum_equiv e _ _ (fun _ => rfl)
   have hOldSum : (∑ j, oldTerm j) = H.regularizedExtendedAction first middle T B w v beta := by
     let e : {j : H.StageInterval first last // j.val ≤ middle} ≃ H.StageInterval first middle :=
       { toFun := fun j => ⟨j.val.val, j.val.property.1, j.property⟩
@@ -289,8 +282,25 @@ private theorem exists_closed_stage_action_splice_preserving_prefix
     change (∑ j : H.StageInterval first last, if hj : j.val ≤ middle then
       H.stageRegularizedExtendedAction j.val T B (beta ⟨j.val, j.property.1, hj⟩)
         (H.regularizedStageStart T w j.val) (H.regularizedStageEnd T v j.val) else 0) = _
-    rw [sum_dite_eq_sum_subtype]
-    exact Fintype.sum_equiv e _ _ (fun _ => rfl)
+    calc
+      _ = ∑ j : {j : H.StageInterval first last // j.val ≤ middle},
+          H.stageRegularizedExtendedAction j.val.val T B
+            (beta ⟨j.val.val, j.val.property.1, j.property⟩)
+            (H.regularizedStageStart T w j.val.val)
+            (H.regularizedStageEnd T v j.val.val) := by
+        change (∑ j, oldTerm j) = _
+        rw [← Fintype.sum_subtype_add_sum_subtype
+          (fun j : H.StageInterval first last => j.val ≤ middle)]
+        have hzero : (∑ j : {j : H.StageInterval first last // ¬ j.val ≤ middle},
+            oldTerm j.val) = 0 := by
+          apply Finset.sum_eq_zero
+          intro j _
+          simp only [oldTerm, dite_eq_right j.property]
+        rw [hzero, add_zero]
+        apply Finset.sum_congr rfl
+        intro j _
+        simp only [oldTerm, dite_eq_left j.property]
+      _ = _ := Fintype.sum_equiv e _ _ (fun _ => rfl)
   refine ⟨gamma, hGammaAC, ?_, ?_, hNodes, ?_, hEqAlpha, hEqBeta⟩
   · apply hEqAlpha ⟨last, hml, le_rfl⟩
     have hs := H.regularizedStageStart_eq_of_mem_Icc hu hupper

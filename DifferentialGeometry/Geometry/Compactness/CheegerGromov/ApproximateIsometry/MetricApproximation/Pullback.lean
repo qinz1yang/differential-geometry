@@ -21,7 +21,7 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open Bundle Set Topology TopologicalSpace
+open Bundle Set _root_.Topology TopologicalSpace
 open scoped Manifold ContDiff
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]

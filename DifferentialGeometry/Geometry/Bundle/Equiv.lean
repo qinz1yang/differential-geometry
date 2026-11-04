@@ -10,7 +10,6 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Geometry.Manifold.VectorBundle.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.PointwiseSmoothness
-public import DifferentialGeometry.Topology.VectorBundle.Zero
 
 @[expose] public section
 
@@ -91,7 +90,7 @@ theorem baseMapContinuous
     ext x; simp [baseMap_eq, zeroSection]
   rw [h]
   exact (FiberBundle.continuous_proj F₂ E₂).comp
-    (f.continuous_toFun.comp (continuous_zeroSection 𝕜))
+    (f.continuous_toFun.comp (Bundle.Trivialization.continuous_zeroSection 𝕜))
 
 @[simp]
 theorem proj_eq (f : VectorBundleHom 𝕜 F₁ E₁ F₂ E₂) (p : TotalSpace F₁ E₁) :

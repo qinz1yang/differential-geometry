@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.Prepa
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 open Set Filter MeasureTheory Manifold DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -23,7 +22,7 @@ universe u
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-private theorem birth_first_stage_of_fixed_saved_data
+theorem PreparedSpatialChain.tracedPhysicalWeightedMinimum_bounds_antitoneOn_and_tendsto_at_birth
     (P : OrientedThreeStage.{u}) (g : P.Metric)
     (constants : ClosedBirthConstants) (pBase : CutoffParameters)
     (a₀ : ℝ) (ha₀ : 0 < a₀)

@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.TensorNabla.Curvature.Ten
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Bounds.Uniform.OperatorNorm
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.OrthonormalFrame.TensorRS
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
+public import DifferentialGeometry.Analysis.Multilinear.SlotDerivation
 
 @[expose] public section
 
@@ -241,18 +242,19 @@ theorem riemannOp_tensorCov_unitScalarRSLift_unitEval
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem riemannOp_tensor0SCov_coframeS_apply_eval
+theorem riemannOp_tensor0SCov_coframeS_eq_slotDerivation
     (g : SmoothRiemannianMetric I M) (t : ℕ) (x : M) (v w : TangentSpace I x)
-    {n : ℕ} (e : Fin n → TangentSpace I x) (J : Fin t → Fin n)
-    (u : Fin t → TangentSpace I x) :
-    Tensor0SSpace.eval
-        (riemannOp (tensor0SCovariantDerivative I M t (LeviCivita (I := I) g)) x v w
-          (coframeS (I := I) (M := M) g x t e J)) u =
-      - ∑ k : Fin t,
-          ∏ s : Fin t, g.inner x (e (J s))
-            (Function.update u k
-              (riemannOp (cov := LeviCivita (I := I) g) x v w (u k)) s) := by
+    {n : ℕ} (e : Fin n → TangentSpace I x) (J : Fin t → Fin n) :
+    riemannOp (tensor0SCovariantDerivative I M t (LeviCivita (I := I) g)) x v w
+        (coframeS (I := I) (M := M) g x t e J) =
+      ContinuousMultilinearMap.slotDerivation
+        (riemannOp (cov := LeviCivita (I := I) g) x v w)
+        ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) t x)
+          (coframeS (I := I) (M := M) g x t e J)) := by
   classical
+  apply ContinuousMultilinearMap.ext
+  intro u
+  rw [ContinuousMultilinearMap.slotDerivation_apply]
   set X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
     ContMDiffSection.mk (smoothExtensionTangent (I := I) x v)
       (smoothExtensionTangent_contMDiff (I := I) x v) with hX_def
@@ -273,6 +275,9 @@ theorem riemannOp_tensor0SCov_coframeS_apply_eval
       (smoothExtensionTangent_contMDiff (I := I) x v)
       (smoothExtensionTangent_contMDiff (I := I) x w) hA_smooth
   rw [hop]
+  change Tensor0SSpace.eval
+    (riemannSec (tensor0SCovariantDerivative I M t (LeviCivita (I := I) g))
+      (fun b => X b) (fun b => W b) A x) u = _
   rw [riemannSec_tensor0SCov_apply_eval (I := I) g t X W A hA_smooth x u]
   congr 1
   refine Finset.sum_congr rfl (fun k _ => ?_)
@@ -287,17 +292,33 @@ theorem riemannOp_tensor0SCov_coframeS_apply_eval
     rw [hXx, hWx, smoothExtensionTangent_eq (I := I) x (u k)]
   change Tensor0SSpace.toModel (A x)
       (Function.update u k (riemannSec (LeviCivita (I := I) g) (fun b => X b) (fun b => W b)
-        (fun b => smoothExtensionTangent (I := I) x (u k) b) x)) = _
+        (fun b => smoothExtensionTangent (I := I) x (u k) b) x)) =
+    Tensor0SSpace.eval (coframeS (I := I) (M := M) g x t e J)
+      (Function.update u k (riemannOp (cov := LeviCivita (I := I) g) x v w (u k)))
   rw [hAx]
-  rw [show Tensor0SSpace.toModel (coframeS (I := I) (M := M) g x t e J)
-        (Function.update u k (riemannSec (LeviCivita (I := I) g) (fun b => X b) (fun b => W b)
-          (fun b => smoothExtensionTangent (I := I) x (u k) b) x)) =
-      coframeS (I := I) (M := M) g x t e J
-        (Function.update u k (riemannSec (LeviCivita (I := I) g) (fun b => X b) (fun b => W b)
-          (fun b => smoothExtensionTangent (I := I) x (u k) b) x)) from rfl]
-  rw [coframeS_apply]
-  refine Finset.prod_congr rfl (fun s _ => ?_)
   rw [hbase]
+  rfl
+
+omit [CompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] in
+theorem riemannOp_tensor0SCov_coframeS_apply_eval
+    (g : SmoothRiemannianMetric I M) (t : ℕ) (x : M) (v w : TangentSpace I x)
+    {n : ℕ} (e : Fin n → TangentSpace I x) (J : Fin t → Fin n)
+    (u : Fin t → TangentSpace I x) :
+    Tensor0SSpace.eval
+        (riemannOp (tensor0SCovariantDerivative I M t (LeviCivita (I := I) g)) x v w
+          (coframeS (I := I) (M := M) g x t e J)) u =
+      - ∑ k : Fin t,
+          ∏ s : Fin t, g.inner x (e (J s))
+            (Function.update u k
+              (riemannOp (cov := LeviCivita (I := I) g) x v w (u k)) s) := by
+  rw [riemannOp_tensor0SCov_coframeS_eq_slotDerivation]
+  change (ContinuousMultilinearMap.slotDerivation
+      (riemannOp (cov := LeviCivita (I := I) g) x v w)
+      ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) t x)
+        (coframeS (I := I) (M := M) g x t e J))) u = _
+  rw [ContinuousMultilinearMap.slotDerivation_apply]
+  rfl
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

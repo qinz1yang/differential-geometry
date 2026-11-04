@@ -114,7 +114,6 @@ theorem exists_eventually_concaveOn_poleEndpoint_redLength_in_chart_sub_quadrati
           have hshift : v + (x + r) • w = (v + x • w) + r • w := by
             rw [add_smul, add_assoc]
           simpa only [f, hcoord, hshift] using hr
-
     exact exists_eventually_lipschitzOnWith_poleEndpoint_redLength_in_chart
       F hcar hreg b hbmem times q hsigma Phi R hR co kappa hF p a hJ hchart hδ.le hbase
   exact exists_eventually_poleEndpoint_redLength_affine_upper_support_on_compact

@@ -64,7 +64,7 @@ theorem locallyNilpotentSubmodule_eq_moduleEnd {M : ModuleCat R} (f : M ⟶ M) :
 theorem mem_locallyNilpotentSubmodule_iff {M : ModuleCat R} (f : M ⟶ M)
     (x : M) :
     x ∈ locallyNilpotentSubmodule f ↔ ∃ k : ℕ, (f^[k]) x = 0 :=
-  Iff.rfl
+  DifferentialGeometry.Module.End.mem_locallyNilpotentSubmodule_iff f.hom x
 
 theorem isLocallyNilpotent_of_span
     {M : ModuleCat R} (f : M ⟶ M) (S : Set M)

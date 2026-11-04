@@ -194,7 +194,6 @@ theorem integrableOn_poleEndpoint_redLength_limit_chart
     rho hrho ell hconv x hK hKt hKJ w hw).1
 
 theorem eventually_integrableOn_poleEndpoint_redLength_chart
-    [ConnectedSpace P.M]
     (Phi : PointedCGHMaps Y P phi)
     (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
     {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}

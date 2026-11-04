@@ -4,11 +4,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.Uniqueness
 public import DifferentialGeometry.Geometry.Metric.Family.TimeShift
 public import DifferentialGeometry.Topology.Manifold.Embedding.ProductRetraction
-import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.Regularity
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.Uniqueness
 
 @[expose] public section
 
@@ -17,7 +16,7 @@ open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.S
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambientSobolev ScalarVectorTimeCoefficients ambientCoefficients)
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (parameterDerivativeForcingFieldLift ambientSobolevSolutionFacts ambient_retraction_contMDiff_two_and_immersed_of_parameterDerivative_lift ambient_retraction_parametric_equation_of_parameterDerivative_lift ambient_retraction_smooth_of_contDiffOn ambient_retraction_exists_reparametrization_of_contDiffOn)
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambient_sobolev_solution_exists_with_smooth_chart)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambient_exists_sobolev_solution_with_smooth_chart)
 
 noncomputable section
 open MeasureTheory Filter Set
@@ -76,7 +75,7 @@ private theorem ambient_sobolev_solution_exists_with_reparametrization [I.Bounda
                   range (fun z => e (c (φ.map t z) t)) = range (fun z => d z t) := by
   intro C g₀ f₀ P S
   obtain ⟨ρ, hρ, hρC, hρ1, T, hT, hTρ, u, gforce, hfacts, hlift, hsmooth⟩ :=
-    ambient_sobolev_solution_exists_with_smooth_chart c₀ g ht he hr hEU hleft β hG
+    _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_sobolev_solution_with_smooth_chart c₀ g ht he hr hEU hleft β hG
   refine ⟨ρ, hρ, hρC, hρ1, T, hT, hTρ, u, gforce, hfacts, hlift, ?_⟩
   with_reducible
     exact ambient_retraction_exists_reparametrization_of_contDiffOn
@@ -219,7 +218,7 @@ private theorem exists_parametric_solution_of_smooth_retraction [I.Boundaryless]
       ∀ x t, t ∈ Icc 0 T → c.velocity (I := I) (Icc 0 T) x t =
         c.speed g x t ^ (-2 : ℤ) • c.Dx g c.X x t := by
   obtain ⟨ρ, hρ, hρC, hρ1, T, hT, hTρ, u, gforce, hfacts, hlift, hsmooth⟩ :=
-    ambient_sobolev_solution_exists_with_smooth_chart c₀ g ht he hr hEU hleft β hG
+    _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_sobolev_solution_with_smooth_chart c₀ g ht he hr hEU hleft β hG
   let g₀ := c₀.pullbackMetric (g 0)
   let f₀ := ambientSobolev c₀ (g 0) e he (((1 : ℕ) : ℝ) + 2)
   let P := circleHsPiInclusion g₀ (Fin n)

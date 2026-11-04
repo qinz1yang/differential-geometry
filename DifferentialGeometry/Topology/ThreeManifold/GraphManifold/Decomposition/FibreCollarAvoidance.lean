@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.CollarShrink
+public import DifferentialGeometry.Topology.Manifold.CollarShrink
 
 @[expose] public section
 

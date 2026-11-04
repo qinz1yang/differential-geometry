@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Comparison.Distance.DistanceSpeed
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteTriangleEquality
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricLocality
 public import DifferentialGeometry.Geometry.Metric.Distance.LocalCompletion
-public import DifferentialGeometry.Geometry.Geodesic.Minimizing.TriangleEquality
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -94,7 +93,7 @@ private theorem regularity_of_complete_metric_segment
   have hLe : L < expDiffeoRadius g hEnorm (f t) := (half_lt_self
     (lt_min hR (expDiffeoRadius_pos g hEnorm (f t)))).trans_le (min_le_right _ _)
   let segment (s : Icc (-L) L) : M := f (t + s)
-  obtain ⟨v, _hv, hsegment⟩ := exists_intrinsicGeodesic_eq_centered_metric_segment g hEnorm
+  obtain ⟨v, _hv, hsegment⟩ := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.exists_intrinsicGeodesic_eq_centered_metric_segment g hEnorm
     hL segment (by simpa only [segment, add_zero] using hLe) (by
       intro s v
       rw [← riemannianEDistOf_eq_riemannianEDist g hEnorm]

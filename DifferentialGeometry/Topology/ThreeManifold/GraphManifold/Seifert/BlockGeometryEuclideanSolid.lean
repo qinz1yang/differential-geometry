@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SaddleSlabUniqueness
 import all DifferentialGeometry.Geometry.Thurston.Models.ConeModel
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -1409,12 +1410,8 @@ def retainedOuterAngleInverse (t : Circle) : Circle :=
   unitOf ((3 : ℂ) * (t : ℂ) + (3 / 2 : ℂ))
 
 theorem retainedOuterAngleInverse_ne (t : Circle) :
-    (3 : ℂ) * (t : ℂ) + (3 / 2 : ℂ) ≠ 0 := by
-  intro he
-  have h : (3 : ℂ) * (t : ℂ) = -(3 / 2 : ℂ) := by linear_combination he
-  have hn := congrArg norm h
-  rw [norm_mul, Circle.norm_coe, norm_neg] at hn
-  norm_num at hn
+    (3 : ℂ) * (t : ℂ) + (3 / 2 : ℂ) ≠ 0 :=
+  DifferentialGeometry.Analysis.circle_mul_add_ne_zero (by norm_num) t
 
 theorem retainedOuterAngle_point (t : Circle) :
     (3 : ℂ) * (retainedOuterAngle t : ℂ) =
@@ -1580,11 +1577,9 @@ def retainedOuterFibrePhase (q : ℤ) (t : Circle) : Circle :=
 
 theorem retainedOuterFibrePhase_ne (t : Circle) :
     (3 : ℂ) * (t : ℂ) - (3 / 2 : ℂ) ≠ 0 := by
-  intro he
-  have h : (3 : ℂ) * (t : ℂ) = (3 / 2 : ℂ) := by linear_combination he
-  have hn := congrArg norm h
-  rw [norm_mul, Circle.norm_coe] at hn
-  norm_num at hn
+  simpa only [sub_eq_add_neg] using
+    DifferentialGeometry.Analysis.circle_mul_add_ne_zero (a := (3 : ℂ)) (b := -(3 / 2 : ℂ))
+      (by norm_num) t
 
 theorem retainedOuterFibrePhase_smooth (q : ℤ) :
     ContMDiff (𝓡 1) (𝓡 1) ∞ (retainedOuterFibrePhase q) := by

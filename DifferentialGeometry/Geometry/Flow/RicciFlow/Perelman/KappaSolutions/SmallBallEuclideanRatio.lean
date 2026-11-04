@@ -3,6 +3,7 @@ module
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SmoothSmallBallBounds
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.ContinuityAtPositiveRadius
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.BallContinuity
 
 @[expose] public section
 
@@ -132,8 +133,14 @@ private theorem riemannianBallOf_volume_continuity_data
   let : CompleteSpace M := hcomplete.complete
   have hEnorm : IsMetricNorm (I := I) g := fun x v =>
     tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := I) g x v
-  exact ⟨segmentBall_vol_cont_HGI (I := I) g hEnorm p hR,
-    (segmentBall_vol_fin (I := I) g hEnorm p (R := R)).ne⟩
+  have hcont : ContinuousAt (fun r : ℝ =>
+      riemannianVolumeMeasure (I := I) (M := M) g (riemannianBallOf g p r)) R := by
+    have h := DifferentialGeometry.Integral.Measure.continuousAt_riemannianBallOf_volume
+      (I := I) (M := M) g hcomplete p hR
+    have hpath : ContinuousAt (fun r : ℝ => (p, r)) R :=
+      (continuousAt_const (y := p) : ContinuousAt (fun _ : ℝ => p) R).prodMk continuousAt_id
+    exact h.comp hpath
+  exact ⟨hcont, (segmentBall_vol_fin (I := I) g hEnorm p (R := R)).ne⟩
 
 theorem continuousAt_riemannianBallOf_volume
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)

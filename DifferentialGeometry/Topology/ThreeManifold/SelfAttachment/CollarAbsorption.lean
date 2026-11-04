@@ -53,6 +53,7 @@ import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Order.Compact
 import all Mathlib.Topology.Order.IntermediateValue
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Topology.Attachment.CollarAbsorption
 
 @[expose] public section
 
@@ -299,126 +300,6 @@ end
 
 section
 
-namespace DifferentialGeometry.Topology.BallChart
-
-abbrev RadialEmbeddingModel := EuclideanSpace ℝ (Fin 3)
-abbrev RadialEmbeddingDomain := sphere (0 : RadialEmbeddingModel) 1 × Icc (1 : ℝ) 2
-
-variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  [TopologicalSpace M] [ChartedSpace H M]
-  (c d : BallChart 3 I M)
-  (hdisj : Disjoint (c.chart '' closedBall 0 2) (d.chart '' closedBall 0 2))
-
-def firstClosedRadial (p : RadialEmbeddingDomain) : c.DoublePunctured d :=
-  c.firstRadialMap d hdisj p.1 p.2 p.2.property
-
-def secondClosedRadial (p : RadialEmbeddingDomain) : c.DoublePunctured d :=
-  c.secondRadialMap d hdisj p.1 p.2 p.2.property
-
-theorem continuous_firstClosedRadial : Continuous (c.firstClosedRadial d hdisj) :=
-  c.continuous_firstRadialMap d hdisj Prod.fst _ continuous_fst
-    (continuous_subtype_val.comp continuous_snd) _
-
-theorem continuous_secondClosedRadial : Continuous (c.secondClosedRadial d hdisj) :=
-  c.continuous_secondRadialMap d hdisj Prod.fst _ continuous_fst
-    (continuous_subtype_val.comp continuous_snd) _
-
-theorem firstClosedRadial_injective : Injective (c.firstClosedRadial d hdisj) := by
-  intro p q h
-  obtain ⟨hz, hr⟩ := (c.firstRadialMap_eq_iff d hdisj p.1 q.1 p.2 q.2
-    p.2.property q.2.property).mp h
-  exact Prod.ext hz (Subtype.ext hr)
-
-theorem secondClosedRadial_injective : Injective (c.secondClosedRadial d hdisj) := by
-  intro p q h
-  have hv : d.firstClosedRadial c hdisj.symm p = d.firstClosedRadial c hdisj.symm q :=
-    Subtype.ext (congrArg (fun x : c.DoublePunctured d => x.val) h)
-  exact d.firstClosedRadial_injective c hdisj.symm hv
-
-theorem disjoint_range_closedRadial :
-    Disjoint (range (c.firstClosedRadial d hdisj)) (range (c.secondClosedRadial d hdisj)) := by
-  rw [disjoint_left]
-  rintro z ⟨p, hp⟩ ⟨q, hq⟩
-  have heq := congrArg Subtype.val (hp.trans hq.symm)
-  exact disjoint_left.mp hdisj
-    ⟨(p.2 : ℝ) • (p.1 : RadialEmbeddingModel), by
-      rw [mem_closedBall, dist_zero_right, norm_radial p.1 (by linarith [p.2.property.1])]
-      exact p.2.property.2, heq⟩
-    ⟨(q.2 : ℝ) • (q.1 : RadialEmbeddingModel), by
-      rw [mem_closedBall, dist_zero_right, norm_radial q.1 (by linarith [q.2.property.1])]
-      exact q.2.property.2, rfl⟩
-
-theorem firstClosedRadial_image_lt :
-    c.firstClosedRadial d hdisj '' {p : RadialEmbeddingDomain | (p.2 : ℝ) < 2} =
-      (Subtype.val : c.DoublePunctured d → M) ⁻¹' (c.chart '' ball (0 : RadialEmbeddingModel)
-          2) := by
-  ext y
-  constructor
-  · rintro ⟨p, hp, rfl⟩
-    refine ⟨(p.2 : ℝ) • (p.1 : RadialEmbeddingModel), ?_, rfl⟩
-    rw [mem_ball, dist_zero_right, norm_radial p.1 (by linarith [p.2.property.1])]
-    exact hp
-  · rintro ⟨x, hx, hxy⟩
-    have hr1 : 1 ≤ ‖x‖ := by
-      by_contra h
-      apply y.property
-      exact Or.inl ⟨x, by simpa only [mem_ball, dist_zero_right] using lt_of_not_ge h, hxy⟩
-    have hr2 : ‖x‖ < 2 := by simpa only [mem_ball, dist_zero_right] using hx
-    have hx0 : 0 < ‖x‖ := by linarith
-    let z : sphere (0 : RadialEmbeddingModel) 1 := ⟨‖x‖⁻¹ • x, by
-      rw [mem_sphere, dist_zero_right, norm_smul, Real.norm_eq_abs,
-        abs_of_pos (inv_pos.mpr hx0), inv_mul_cancel₀ hx0.ne']⟩
-    refine ⟨(z, ⟨‖x‖, hr1, hr2.le⟩), hr2, ?_⟩
-    apply Subtype.ext
-    change c.chart (‖x‖ • (‖x‖⁻¹ • x)) = y.val
-    rw [smul_smul, mul_inv_cancel₀ hx0.ne', one_smul]
-    exact hxy
-
-theorem secondClosedRadial_image_lt :
-    c.secondClosedRadial d hdisj '' {p : RadialEmbeddingDomain | (p.2 : ℝ) < 2} =
-      (Subtype.val : c.DoublePunctured d → M) ⁻¹' (d.chart '' ball (0 : RadialEmbeddingModel)
-          2) := by
-  ext y
-  let y' : d.DoublePunctured c := ⟨y.val, fun h => y.property h.symm⟩
-  have h := Set.ext_iff.mp (d.firstClosedRadial_image_lt c hdisj.symm) y'
-  constructor
-  · rintro ⟨p, hp, hpy⟩
-    exact h.mp ⟨p, hp, Subtype.ext (congrArg (fun x : c.DoublePunctured d => x.val) hpy)⟩
-  · intro hy
-    obtain ⟨p, hp, hpy⟩ := h.mpr hy
-    exact ⟨p, hp, Subtype.ext (congrArg (fun x : d.DoublePunctured c => x.val) hpy)⟩
-
-theorem isOpen_firstClosedRadial_image_lt :
-    IsOpen (c.firstClosedRadial d hdisj '' {p : RadialEmbeddingDomain | (p.2 : ℝ) < 2}) := by
-  rw [firstClosedRadial_image_lt]
-  exact (c.chart.toOpenPartialHomeomorph.isOpen_image_of_subset_source isOpen_ball
-    (fun x hx => c.closedBall_subset_source (ball_subset_closedBall hx))).preimage
-      continuous_subtype_val
-
-theorem isOpen_secondClosedRadial_image_lt :
-    IsOpen (c.secondClosedRadial d hdisj '' {p : RadialEmbeddingDomain | (p.2 : ℝ) < 2}) := by
-  rw [secondClosedRadial_image_lt]
-  exact (d.chart.toOpenPartialHomeomorph.isOpen_image_of_subset_source isOpen_ball
-    (fun x hx => d.closedBall_subset_source (ball_subset_closedBall hx))).preimage
-      continuous_subtype_val
-
-theorem isClosedEmbedding_firstClosedRadial [T2Space M] :
-    _root_.Topology.IsClosedEmbedding (c.firstClosedRadial d hdisj) :=
-  (c.continuous_firstClosedRadial d hdisj).isClosedEmbedding
-    (c.firstClosedRadial_injective d hdisj)
-
-theorem isClosedEmbedding_secondClosedRadial [T2Space M] :
-    _root_.Topology.IsClosedEmbedding (c.secondClosedRadial d hdisj) :=
-  (c.continuous_secondClosedRadial d hdisj).isClosedEmbedding
-    (c.secondClosedRadial_injective d hdisj)
-
-end DifferentialGeometry.Topology.BallChart
-
-end
-
-section
-
 namespace DifferentialGeometry.Topology.SelfAttachment
 
 abbrev CoreToBandDomain := Sphere (n := 3) × Icc (1 : ℝ) 2
@@ -520,11 +401,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hdisj : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
   (a : Sphere (n := 3) ≃ₜ Sphere (n := 3))
 
-def directRel (x y : c.DoublePunctured d) : Prop :=
-  ∃ z, (x = c.firstBoundaryMap d hdisj z ∧ y = c.secondBoundaryMap d hdisj (a z)) ∨
-    (y = c.firstBoundaryMap d hdisj z ∧ x = c.secondBoundaryMap d hdisj (a z))
+abbrev directRel (x y : c.DoublePunctured d) : Prop :=
+  DifferentialGeometry.Topology.Attachment.directRel c d hdisj a x y
 
-abbrev DirectQuotient := Quot (directRel c d hdisj a)
+abbrev DirectQuotient := DifferentialGeometry.Topology.Attachment.DirectQuotient c d hdisj a
 
 def directToBand : DirectQuotient c d hdisj a → SelfAttachment.Quotient c d hdisj a :=
   Quot.lift (coreToBand c d hdisj a) (by
@@ -953,10 +833,7 @@ theorem directToBand_surjective : Surjective (directToBand c d hdisj a) := by
 
 def directBandHomeomorph [T2Space M] [CompactSpace M] :
     DirectQuotient c d hdisj a ≃ₜ SelfAttachment.Quotient c d hdisj a :=
-  IsHomeomorph.homeomorph (directToBand c d hdisj a)
-    (isHomeomorph_iff_continuous_bijective.mpr
-      ⟨continuous_directToBand c d hdisj a, directToBand_injective c d hdisj a,
-        directToBand_surjective c d hdisj a⟩)
+  DifferentialGeometry.Topology.Attachment.directBandHomeomorph c d hdisj a
 
 @[simp] theorem directBandHomeomorph_mk [T2Space M] [CompactSpace M]
     (x : c.DoublePunctured d) :
@@ -1113,34 +990,8 @@ def directBandComplementHomeomorph
     (hUc : ∀ x ∈ U, x.val ∉ c.chart '' Metric.closedBall (0 : RestrictedModel) 2)
     (hUd : ∀ x ∈ U, x.val ∉ d.chart '' Metric.closedBall (0 : RestrictedModel) 2) :
     Quot (fun p q : ↥(Uᶜ) => directRel c d hdisj a p.val q.val) ≃ₜ
-      {q : SelfAttachment.Quotient c d hdisj a // q ∉ coreInclusion c d hdisj a '' U} := by
-  let X := ↥(Uᶜ)
-  let Y := {q : SelfAttachment.Quotient c d hdisj a // q ∉ coreInclusion c d hdisj a '' U}
-  let r := fun p q : X => directRel c d hdisj a p.val q.val
-  have hfmem (x : X) : coreToBand c d hdisj a x.val ∉ coreInclusion c d hdisj a '' U :=
-    fun h => x.property ((coreToBand_mem_core_image_iff c d hdisj a U hUc hUd x.val).mp h)
-  let F : X → Y := fun x => ⟨coreToBand c d hdisj a x.val, hfmem x⟩
-  have hf : Continuous F := ((continuous_coreToBand c d hdisj a).comp
-    continuous_subtype_val).subtype_mk hfmem
-  letI : CompactSpace X := isCompact_iff_compactSpace.mp hU.isClosed_compl.isCompact
-  have hsurj : Surjective F := by
-    intro y
-    obtain ⟨q, hq⟩ := directToBand_surjective c d hdisj a y.val
-    obtain ⟨x, rfl⟩ := Quot.exists_rep q
-    have hx : x ∉ U := by
-      intro hx
-      exact y.property (hq ▸ (coreToBand_mem_core_image_iff c d hdisj a U hUc hUd x).mpr hx)
-    exact ⟨⟨x, hx⟩, Subtype.ext hq⟩
-  have hquot : _root_.Topology.IsQuotientMap F := hf.isClosedMap.isQuotientMap hf hsurj
-  have hkernel (x y : X) (h : F x = F y) : Relation.EqvGen r x y := by
-    have h' : Quot.mk (directRel c d hdisj a) x.val = Quot.mk _ y.val :=
-      directToBand_injective c d hdisj a (congrArg Subtype.val h)
-    exact eqvGen_restrict_compl c d hdisj a U hUc hUd (Quot.eqvGen_exact h') x.property y.property
-  let H := quotientHomeomorphOfRelations F hquot r Eq
-    (fun x y h => Relation.EqvGen.rel _ _ (Subtype.ext
-      (congrArg (directToBand c d hdisj a) (Quot.sound h))))
-    (fun x y h => hkernel x y h) hkernel
-  exact H.trans Homeomorph.quotientBot
+      {q : SelfAttachment.Quotient c d hdisj a // q ∉ coreInclusion c d hdisj a '' U} :=
+  DifferentialGeometry.Topology.Attachment.directBandComplementHomeomorph c d hdisj a U hU hUc hUd
 
 @[simp] theorem directBandComplementHomeomorph_mk
     (U : Set (c.DoublePunctured d)) (hU : IsOpen U)

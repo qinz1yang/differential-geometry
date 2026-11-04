@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import Mathlib.Algebra.Order.Field.Pi
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LocalODE
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.UniformChartRadius
+public import DifferentialGeometry.Topology.Manifold.UniformChartRadius
 
 @[expose] public section
 
@@ -200,6 +200,5 @@ theorem inner_velocity_eq_zero_of_parallel_of_geodesic
   simp only at hft
   rw [hft]
   exact hPerp0
-
 
 end DifferentialGeometry.Geometry.Riemannian

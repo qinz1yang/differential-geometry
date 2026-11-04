@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.BallCapture
 public import DifferentialGeometry.Geometry.Metric.Comparison.PartialDiffeomorphDistance
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.PartialDiffeomorphExtension
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphExtension
 
 @[expose] public section
 

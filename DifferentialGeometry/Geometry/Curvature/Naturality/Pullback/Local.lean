@@ -13,7 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Curvature
 
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E] [NeZero (Module.finrank Real E)]

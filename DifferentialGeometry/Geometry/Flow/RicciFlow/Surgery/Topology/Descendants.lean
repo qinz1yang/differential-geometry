@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Connected.Clopen
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildParent
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.InteriorConnected
+public import DifferentialGeometry.Topology.Manifold.InteriorConnected
 
 @[expose] public section
 

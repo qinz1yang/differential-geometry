@@ -47,16 +47,10 @@ theorem StrongCertificate.raw_or_aux_nonneg (W : CompactCarrier.{u}) [ConnectedS
 theorem image_subset_interior_of_boundaryImage {v : Vertex W}
     (h : v.boundaryImage ⊆ (W.interior : Set W.Carrier)) :
     v.image ⊆ (W.interior : Set W.Carrier) := by
-  intro z hz
-  rw [Vertex.image_eq_range_piece] at hz
-  obtain ⟨m, rfl⟩ := hz
-  by_cases hm : (𝓡∂ 3).IsBoundaryPoint m
-  · exact h ⟨m, hm, rfl⟩
-  · have hm' : (𝓡∂ 3).IsInteriorPoint m := by
-      rw [(𝓡∂ 3).isInteriorPoint_iff_not_isBoundaryPoint]
-      exact hm
-    exact (v.piece.smooth.mdifferentiableAt (by simp)).isInteriorPoint_of_surjective_mfderiv
-      (v.piece.mfderiv_bijective m).2 hm'
+  rw [Vertex.image_eq_range_piece]
+  exact DifferentialGeometry.Topology.Manifold.range_subset_interior_of_boundary_subset_interior
+    (n := 3) (I := 𝓡∂ 3) (J := W.model) (M := v.piece.Piece) (N := W.Carrier)
+    v.piece.smooth v.piece.mfderiv_bijective h
 
 theorem StrongCertificate.hint {n : ℕ} {E : BoundaryTori W n} (D : StrongCertificate W E) :
     ∀ k, (D.1.vertex k).IsBall → (D.1.vertex k).image ⊆ (W.interior : Set W.Carrier) := by

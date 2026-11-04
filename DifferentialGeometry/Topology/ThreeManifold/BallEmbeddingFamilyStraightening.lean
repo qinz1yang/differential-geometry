@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import DifferentialGeometry.Topology.ThreeManifold.BallEmbeddingIsotopyObstruction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.AmbientIsotopy
+public import DifferentialGeometry.Topology.Manifold.AmbientIsotopy
 
 @[expose] public section
 

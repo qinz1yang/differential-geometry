@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTraceDistortionTerminal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceChainCapture
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTraceDistortionTerminal
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortion
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BackwardTraceDistortionTerminal
 
@@ -25,8 +24,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology (ObservedHistory.activeStag
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (time_lt_succ_of_activeStage_eq_castSucc)
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (initialMetric_inner_le_exp_of_normSq_le_of_eq_last)
-
-open DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory (normSq_stageMetric_le_of_backwardPointTrace_of_final_P6L)
 
 namespace RetainedCoreHistory
 
@@ -175,7 +172,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison_P6
               (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
               (H.toHistory.activeStage_mono hvt))) ≤
           (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) ^ 2 := fun q hq Aq v huv hvt =>
-    RetainedCoreHistory.normSq_stageMetric_le_of_backwardPointTrace_of_final_P6L H hphi hpinch
+    rm_norm_sq_le_of_backward_point_trace_of_scalar_derivative_bounds H hphi hpinch
       hu't hlast (Aq.restrictFirst (le_of_eq hau'.symm) (H.toHistory.activeStage_mono hu't))
       (fun i hf hl => hslabs i _ _ hf hl q (hSU q hq)
         (Aq.restrictFirst (le_of_eq hau'.symm) (H.toHistory.activeStage_mono hu't)))

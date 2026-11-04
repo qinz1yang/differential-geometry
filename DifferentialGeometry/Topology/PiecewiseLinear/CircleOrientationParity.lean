@@ -8,6 +8,7 @@ module
 public import Mathlib.Data.ZMod.Basic
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleDegreeOrientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.HoledSphereExtension
+public import Mathlib.Algebra.Field.ZMod
 
 @[expose] public section
 

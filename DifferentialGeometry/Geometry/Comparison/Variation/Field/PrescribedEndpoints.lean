@@ -3,8 +3,8 @@ module
 public import DifferentialGeometry.Topology.Manifold.CurveExtension
 public import DifferentialGeometry.Topology.Manifold.SmoothInterval
 public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.LocalModification
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.PrescribedVelocityHomotopy
+public import DifferentialGeometry.Topology.Manifold.LocalModification
+public import DifferentialGeometry.Topology.Manifold.PrescribedVelocityHomotopy
 public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
 
 @[expose] public section

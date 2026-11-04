@@ -39,7 +39,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem capCore_of_puncturedProjectiveDiffeomorph
+theorem exists_partial_diffeomorph_with_cap_core_of_punctured_projective_diffeomorph
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     (e : PuncturedRealProjectiveThreeSpace ≃ₘ⟮ThreeSpaceModel, ThreeSpaceModel⟯ M)
     (ball : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel ThreeSpace RealProjectiveThreeSpace ∞)
@@ -132,7 +132,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem capCore_diagonalSlab
+theorem nonempty_cap_core_diagonal_slab
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
     {L : ℝ} (hL : 0 < L) :
@@ -140,7 +140,7 @@ private theorem capCore_diagonalSlab
       (univ ×ˢ Icc (-L) L)))) := by
   let E := Geometry.cylinderDiagonalQuotientDiffeomorph
   let e := E.symm.trans d
-  obtain ⟨F,hFsource,hFe,hcore⟩ := capCore_of_puncturedProjectiveDiffeomorph e
+  obtain ⟨F,hFsource,hFe,hcore⟩ := exists_partial_diffeomorph_with_cap_core_of_punctured_projective_diffeomorph e
     (realProjectiveThreeAffineBall L hL.ne')
     (realProjectiveThreeAffineBall_contains_closedBall L hL.ne')
     (by rw [realProjectiveThreeAffineBall_apply, realProjectiveThreeAffineBallMap_zero])

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexMesh
+public import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
 
 @[expose] public section
 

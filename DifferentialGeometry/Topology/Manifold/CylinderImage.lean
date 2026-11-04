@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.Topology.UnitInterval
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.InvarianceOfDomain
+public import DifferentialGeometry.Topology.Manifold.InvarianceOfDomain
 
 @[expose] public section
 

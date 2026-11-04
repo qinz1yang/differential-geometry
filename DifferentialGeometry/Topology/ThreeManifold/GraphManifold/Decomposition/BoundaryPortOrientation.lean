@@ -329,6 +329,26 @@ private theorem exists_boundaryPortCollarMatching {S : CompactCarrier.{u}}
     change ReversesBoundaryOrientation S l r0
     exact boundaryPortOpposite_reversing l r0 hl hr0 OL OR hOL hOR hopp
 
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+
+namespace DifferentialGeometry.Topology.ThreeManifold
+
+open GraphManifold
+
+theorem exists_boundaryOrientationReversing_collarMatching {S : CompactCarrier.{u}}
+    (l r : PartialDiffeomorph halfCollarModel S.model
+      (Torus × EuclideanHalfSpace 1) S.Carrier ∞)
+    (hl : l.source = halfCollarSource) (hr : r.source = halfCollarSource)
+    (f0 ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
+    ∃ ε : Bool, ReversesBoundaryOrientation S l
+      (fun p => r ((f0.trans (if ε then boundaryPortMarkedReflection ψ
+        else Diffeomorph.refl torusModel Torus ∞)) p.1, p.2)) :=
+  exists_boundaryPortCollarMatching l r hl hr f0 ψ
+
+end DifferentialGeometry.Topology.ThreeManifold
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+
 theorem exists_boundaryPortReversingMatching
     (C D : CompactCarrier.{u}) (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary)
     [Nonempty C.Carrier] [Nonempty D.Carrier]
@@ -339,7 +359,7 @@ theorem exists_boundaryPortReversingMatching
       (fun p => boundaryPortRightCollar C D hC hD E2 0
         ((f0.trans (if ε then boundaryPortMarkedReflection ψ
           else Diffeomorph.refl torusModel Torus ∞)) p.1, p.2)) :=
-  exists_boundaryPortCollarMatching
+  DifferentialGeometry.Topology.ThreeManifold.exists_boundaryOrientationReversing_collarMatching
     (boundaryPortLeftCollar C D hC hD E1) (boundaryPortRightCollar C D hC hD E2 0)
     (boundaryPortLeftCollar_source C D hC hD E1)
     (boundaryPortRightCollar_source C D hC hD E2 0) f0 ψ

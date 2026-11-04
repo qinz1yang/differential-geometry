@@ -8,6 +8,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCellChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecSides
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbedding
 
 @[expose] public section
 
@@ -36,11 +37,13 @@ local instance sphereDimFourCapBall :
 theorem range_subset_interior_of_boundary_eq_zeroSphere {W : CompactCarrier.{u}}
     {S : SphereSeam W} (P : PieceEmbedding W)
     (hbd : P.map '' (𝓡∂ 3).boundary P.Piece = S.zeroSphere) : range P.map ⊆ W.interior := by
-  rintro _ ⟨q, rfl⟩
-  rcases (𝓡∂ 3).isInteriorPoint_or_isBoundaryPoint q with hq | hq
-  · exact P.isInteriorPoint_map hq
-  · have hx : P.map q ∈ S.zeroSphere := hbd ▸ ⟨q, hq, rfl⟩
+  have h : P.map '' (𝓡∂ 3).boundary P.Piece ⊆ W.interior := by
+    rw [hbd]
+    intro x hx
     exact S.target_interior (S.zeroSphere_subset_target hx)
+  exact DifferentialGeometry.Topology.Manifold.range_subset_interior_of_boundary_subset_interior
+    (n := 3) (I := 𝓡∂ 3) (J := W.model) (M := P.Piece) (N := W.Carrier)
+    P.smooth P.mfderiv_bijective h
 
 namespace SphereCutCapped
 

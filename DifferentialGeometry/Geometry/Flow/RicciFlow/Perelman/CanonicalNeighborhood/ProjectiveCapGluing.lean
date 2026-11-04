@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectiveCapCore
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallComplement
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectiveCapCore
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Pi
@@ -30,7 +29,6 @@ import all Mathlib.Topology.Metrizable.Basic
 @[expose] public section
 
 section
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (capCore_of_puncturedProjectiveDiffeomorph)
 
 set_option autoImplicit false
 
@@ -72,7 +70,7 @@ theorem exists_projectivePresentation_of_diagonal_slab_and_exterior_ball
     realProjectiveThreeAffineBall_contains_closedBall L hL.ne'
   have hb1 : Metric.closedBall (0 : ThreeSpace) 1 ⊆ b.source :=
     (_root_.Metric.closedBall_subset_closedBall (by norm_num)).trans hb2
-  obtain ⟨T, hTsource, hT, _hcore⟩ := capCore_of_puncturedProjectiveDiffeomorph ep b hb2
+  obtain ⟨T, hTsource, hT, _hcore⟩ := exists_partial_diffeomorph_with_cap_core_of_punctured_projective_diffeomorph ep b hb2
     (by rw [realProjectiveThreeAffineBall_apply, realProjectiveThreeAffineBallMap_zero])
   let K := (b '' Metric.ball (0 : ThreeSpace) 1)ᶜ
   have hKT : K ⊆ T.source := by

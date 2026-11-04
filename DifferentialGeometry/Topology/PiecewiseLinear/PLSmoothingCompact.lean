@@ -22,6 +22,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PieceParametrization
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeBoundaryGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.SmoothAnnulusTaming
 public import DifferentialGeometry.Topology.PiecewiseLinear.SmoothBoundaryDisksTaming
+public import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
 
 @[expose] public section
 

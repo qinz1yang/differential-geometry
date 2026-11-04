@@ -10,7 +10,7 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Topology.TietzeExtension
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.CoordSubmersion
 public import DifferentialGeometry.Topology.Morse.Handle.Middle.Geometry.MiddleWhitney.Def
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.EmbeddedSphereArc
+public import DifferentialGeometry.Topology.Manifold.EmbeddedSphereArc
 
 @[expose] public section
 

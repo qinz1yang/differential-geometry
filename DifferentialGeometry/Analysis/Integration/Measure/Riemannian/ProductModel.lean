@@ -1,6 +1,10 @@
 module
 
-public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Product
+public import Mathlib.Geometry.Manifold.Instances.Real
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
+public import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
 
 @[expose] public section
 
@@ -23,6 +27,24 @@ private local instance instMeasurableSpaceProductModelE : MeasurableSpace E := b
 private local instance instBorelSpaceProductModelE : BorelSpace E := ⟨rfl⟩
 local instance instF : MeasurableSpace F := borel F
 local instance instFB : BorelSpace F := ⟨rfl⟩
+
+theorem cast_smul_measure {X : Type*} {m₁ m₂ : MeasurableSpace X} (hm : m₁ = m₂)
+    (c : ℝ≥0∞) (μ : @Measure X m₁) :
+    cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm) (c • μ) =
+      c • cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm) μ := by
+  cases hm
+  rfl
+
+theorem cast_addHaar {ι X : Type*} [Fintype ι] [NormedAddCommGroup X]
+    [NormedSpace ℝ X] {m₁ m₂ : MeasurableSpace X} (hm : m₁ = m₂)
+    (b₁ : @BorelSpace X _ m₁) (b₂ : @BorelSpace X _ m₂) (b : Basis ι ℝ X) :
+    cast (congrArg (fun m : MeasurableSpace X => @Measure X m) hm)
+        (@Module.Basis.addHaar ι X _ _ _ m₁ b₁ b) =
+      @Module.Basis.addHaar ι X _ _ _ m₂ b₂ b := by
+  let _ := b₁
+  let _ := b₂
+  cases hm
+  rfl
 
 noncomputable def finrankProdEquiv :
     Fin (Module.finrank ℝ (E × F)) ≃ Fin (Module.finrank ℝ E) ⊕ Fin (Module.finrank ℝ F) :=

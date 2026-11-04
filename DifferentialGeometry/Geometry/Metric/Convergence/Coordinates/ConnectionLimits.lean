@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Geometry.Connection
 open Filter Set
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Tensor.Coordinates
-open scoped Topology Manifold ContDiff BigOperators
+open scoped _root_.Topology Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

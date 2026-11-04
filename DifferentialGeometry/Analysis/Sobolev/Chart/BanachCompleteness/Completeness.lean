@@ -27,69 +27,7 @@ section
 variable [NeZero (Module.finrank ℝ E)]
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem chartPushed_cauchy_of_wkpNormChart_cauchy
-    [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
-    {k : ℕ} {p : ℝ≥0∞} {hp : 1 ≤ p}
-    {f : ℕ → WkpChart (I := I) (M := M) k p hp}
-    (h_cauchy : ∀ ε > 0, ∃ N, ∀ m n, N ≤ m → N ≤ n →
-      wkpNormChart (I := I) (M := M) k p
-        (fun x => wkpChartFun (f m) x - wkpChartFun (f n) x) ≤
-        ENNReal.ofReal ε)
-    (α : M) :
-    ∀ ε > 0, ∃ N, ∀ m n, N ≤ m → N ≤ n →
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-        (d := Module.finrank ℝ E) k p
-        (fun y => chartPushed (I := I) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α
-          (wkpChartFun (f m)) y -
-          chartPushed (I := I) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α
-            (wkpChartFun (f n)) y)
-        (chartTargetEuclid (I := I) (M := M) α) ≤ ENNReal.ofReal ε := by
-  intro ε hε_pos
-  obtain ⟨N, hN⟩ := h_cauchy ε hε_pos
-  refine ⟨N, ?_⟩
-  intro m n hm hn
-  have h_le := hN m n hm hn
-  have h_chartPushed_eq : (fun y => chartPushed (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α
-        (wkpChartFun (f m)) y -
-        chartPushed (I := I) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α
-          (wkpChartFun (f n)) y) =
-      chartPushed (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α
-        (fun x => wkpChartFun (f m) x - wkpChartFun (f n) x) := by
-    funext y
-    unfold chartPushed
-    ring
-  rw [h_chartPushed_eq]
-  unfold wkpNormChart at h_le
-  have h_summand_le_tsum :
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-        (d := Module.finrank ℝ E) k p
-        (chartPushed (I := I) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α
-          (fun x => wkpChartFun (f m) x - wkpChartFun (f n) x))
-        (chartTargetEuclid (I := I) (M := M) α) ≤
-      ∑' α' : M,
-        DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-          (d := Module.finrank ℝ E) k p
-          (chartPushed (I := I) (M := M)
-            (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α'
-            (fun x => wkpChartFun (f m) x - wkpChartFun (f n) x))
-          (chartTargetEuclid (I := I) (M := M) α') :=
-    ENNReal.le_tsum (f := fun α' : M =>
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-        (d := Module.finrank ℝ E) k p
-        (chartPushed (I := I) (M := M)
-          (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α'
-          (fun x => wkpChartFun (f m) x - wkpChartFun (f n) x))
-        (chartTargetEuclid (I := I) (M := M) α')) α
-  exact le_trans h_summand_le_tsum h_le
-
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem chartPushed_tendstoInMeasure
+theorem chartPushed_tendstoInMeasure_of_tendsto_iteratedWeakSobolevNorm
     [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     {k : ℕ} {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ (∞ : ℝ≥0∞))
     {hp : 1 ≤ p}
@@ -140,7 +78,7 @@ private theorem chartPushed_tendstoInMeasure
   exact tendstoInMeasure_of_tendsto_eLpNorm_of_ne_top hp_zero hp_top h_eLp
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem exists_subseq_chartPushed_ae_tendsto
+theorem exists_subseq_chartPushed_ae_tendsto_of_tendsto_iteratedWeakSobolevNorm
     [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     {k : ℕ} {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ (∞ : ℝ≥0∞))
     {hp : 1 ≤ p}
@@ -163,7 +101,7 @@ private theorem exists_subseq_chartPushed_ae_tendsto
             (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α
             (wkpChartFun (f (ns i))) y)
           atTop (𝓝 (v_α y)) := by
-  have h_meas := chartPushed_tendstoInMeasure (I := I) (M := M)
+  have h_meas := chartPushed_tendstoInMeasure_of_tendsto_iteratedWeakSobolevNorm (I := I) (M := M)
     (hp := hp) hp_one hp_top α h_v
   exact h_meas.exists_seq_tendsto_ae
 

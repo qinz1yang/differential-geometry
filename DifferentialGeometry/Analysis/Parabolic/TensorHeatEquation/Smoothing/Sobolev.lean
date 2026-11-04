@@ -46,18 +46,6 @@ lemma tensorSmoothingConst_pos (μ : ℝ) : 0 < tensorSmoothingConst μ :=
 lemma tensorSmoothingConst_nonneg (μ : ℝ) : 0 ≤ tensorSmoothingConst μ :=
   (tensorSmoothingConst_pos μ).le
 
-private lemma mul_exp_neg_le_exp_neg_one (z : ℝ) :
-    z * Real.exp (-z) ≤ Real.exp (-1) := by
-  have h1 : z ≤ Real.exp (z - 1) := by
-    have h := Real.add_one_le_exp (z - 1)
-    linarith
-  have hexp_pos : 0 < Real.exp (-z) := Real.exp_pos _
-  have h_mul : z * Real.exp (-z) ≤ Real.exp (z - 1) * Real.exp (-z) :=
-    mul_le_mul_of_nonneg_right h1 hexp_pos.le
-  rw [← Real.exp_add] at h_mul
-  have h_sum : z - 1 + -z = -1 := by ring
-  rwa [h_sum] at h_mul
-
 private lemma rpow_mul_exp_neg_le (μ : ℝ) (hμ : 0 ≤ μ) {c y : ℝ}
     (hc : 0 < c) (hy : 0 < y) :
     y ^ μ * Real.exp (-(c * y)) ≤ (μ / c) ^ μ * Real.exp (-μ) := by
@@ -79,7 +67,7 @@ private lemma rpow_mul_exp_neg_le (μ : ℝ) (hμ : 0 ≤ μ) {c y : ℝ}
     have hcy_eq : c * y = μ * z := by
       rw [hz_def]; field_simp
     have hzz : z * Real.exp (-z) ≤ Real.exp (-1) :=
-      mul_exp_neg_le_exp_neg_one z
+      Real.mul_exp_neg_le_exp_neg_one z
     have hzz_nn : 0 ≤ z * Real.exp (-z) :=
       mul_nonneg hz_nn (Real.exp_pos _).le
     have h_pow : (z * Real.exp (-z)) ^ μ ≤ (Real.exp (-1)) ^ μ :=
@@ -221,7 +209,7 @@ theorem tensorSmoothingScalarBound_of_pos {μ : ℝ} (hμ : 0 ≤ μ) {t : ℝ}
           tensorSmoothingScalarBound hμ ht'_pos ht'_le_one hlam
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma tensorHeat_weight_term_le {g : SmoothRiemannianMetric I M}
+lemma tensorHeat_weight_term_le {g : SmoothRiemannianMetric I M}
     {r s : ℕ} (i : TensorEigenIdx (I := I) (M := M) g r s)
     (a b : ℝ) {t : ℝ} (ht : 0 < t) (c : ℝ) :
     tensorSobolevWeight (I := I) (M := M) i b *

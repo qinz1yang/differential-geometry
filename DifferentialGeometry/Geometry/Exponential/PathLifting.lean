@@ -48,7 +48,7 @@ theorem exists_isLiftOn_framedExpMap
       (show Function.LeftInverse (Bundle.TotalSpace.proj : TangentBundle I M → M)
         (zeroSection E (TangentSpace I)) from fun _ => rfl)
       (FiberBundle.continuous_proj E (TangentSpace I))
-      (continuous_zeroSection Real)).t2Space
+      (Bundle.Trivialization.continuous_zeroSection Real)).t2Space
   have hR : 0 < R := ENNReal.ofReal_pos.mp (zero_le.trans_lt hlen)
   let ell : Real := (Manifold.pathELength I γ a b).toReal
   have hfin : Manifold.pathELength I γ a b ≠ ⊤ := hlen.ne_top

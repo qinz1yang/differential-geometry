@@ -46,7 +46,7 @@ theorem isPreconnected_closedDiscBundle (T : ℝ) :
           _ ≤ T := by rwa [one_mul]
     · refine IsPreconnected.union (zeroSection F V y.proj) ⟨y.proj, mem_univ _, rfl⟩
         ⟨0, ⟨le_rfl, zero_le_one⟩, by simp [zeroSection]⟩
-        (isPreconnected_univ.image _ (continuous_zeroSection ℝ).continuousOn)
+        (isPreconnected_univ.image _ (Bundle.Trivialization.continuous_zeroSection ℝ).continuousOn)
         (isPreconnected_Icc.image _ hray.continuousOn)
 
 variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]

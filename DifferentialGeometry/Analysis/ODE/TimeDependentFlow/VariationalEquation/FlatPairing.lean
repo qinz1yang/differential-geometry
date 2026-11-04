@@ -13,7 +13,7 @@ namespace Analysis
 namespace ODE
 
 open Bundle Set
-open scoped Manifold Topology ContDiff
+open scoped Manifold _root_.Topology ContDiff
 open DifferentialGeometry.Integral.Measure
 
 open DifferentialGeometry.RicciFlow.DeTurck

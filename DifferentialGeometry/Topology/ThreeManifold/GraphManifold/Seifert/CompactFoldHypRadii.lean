@@ -4,6 +4,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import Mathlib.Analysis.Complex.Trigonometric
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCanon
+public import Batteries.Tactic.OpenPrivate
+import all DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 
 @[expose] public section
 
@@ -13,6 +15,8 @@ noncomputable section
 
 open Complex
 open scoped ComplexConjugate
+
+open DifferentialGeometry.Geometry.Hyperbolic (norm_mob_ofReal_lt_one norm_mob_ofReal_sq bracket_identity_real canon_add_aux bracketCof_pos)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
@@ -113,31 +117,21 @@ def bracketCof (t X Y r m : ℝ) : ℝ :=
     (1 - t ^ 2) * (1 - 2 * t * X + t ^ 2) /
       (((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) * (m * (1 - t * X) + t - X))
 
+theorem bracketCof_eq (t X Y r m : ℝ) :
+    bracketCof t X Y r m =
+      _root_.DifferentialGeometry.Geometry.Hyperbolic.bracketCof t X Y r m := rfl
+
 theorem bracket_identity_real {t X Y r m : ℝ} (hr : r ^ 2 = X ^ 2 + Y ^ 2)
     (hm : m ^ 2 * ((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) = (X - t) ^ 2 + Y ^ 2)
     (hN : 0 < (1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) (h1 : 0 < r + X)
     (h2 : 0 < m * (1 - t * X) + t - X) :
     r + m - t * (1 + r * m) = Y ^ 2 * bracketCof t X Y r m := by
-  have e1 : r - X = Y ^ 2 / (r + X) := by
-    rw [eq_div_iff h1.ne']
-    nlinarith
-  have e2 : m * (1 - t * X) - (t - X) = Y ^ 2 * ((1 - t ^ 2) * (1 - 2 * t * X + t ^ 2)) /
-      (((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) * (m * (1 - t * X) + t - X)) := by
-    rw [eq_div_iff (mul_pos hN h2).ne']
-    linear_combination (1 - t * X) ^ 2 * hm
-  have e : r + m - t * (1 + r * m) = (1 - t * m) * (r - X) + (m * (1 - t * X) - (t - X)) := by
-    ring
-  rw [e, e1, e2, bracketCof]
-  ring
+  exact DifferentialGeometry.Geometry.Hyperbolic.bracket_identity_real hr hm hN h1 h2
 
 theorem bracketCof_pos {t X Y r m : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (hX : X < 1)
     (hm1 : m < 1) (hN : 0 < (1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) (h1 : 0 < r + X)
     (h2 : 0 < m * (1 - t * X) + t - X) : 0 < bracketCof t X Y r m := by
-  unfold bracketCof
-  have a1 : 0 < 1 - t * m := by nlinarith
-  have a2 : 0 < 1 - t ^ 2 := by nlinarith
-  have a3 : 0 < 1 - 2 * t * X + t ^ 2 := by nlinarith
-  positivity
+  exact DifferentialGeometry.Geometry.Hyperbolic.bracketCof_pos ht0 ht1 hX hm1 hN h1 h2
 
 theorem bracket_sq_aux {t X Y m : ℝ}
     (hm : m ^ 2 * ((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) = (X - t) ^ 2 + Y ^ 2) :
@@ -220,31 +214,28 @@ theorem canon_add_aux {a b x y t : ℝ} (ht : oplus x y = t) (hxy : 0 < 1 + x * 
     (ha : 1 - a * x ≠ 0) (hb : 1 - b * y ≠ 0) :
     (a - x) / (1 - a * x) + (b - y) / (1 - b * y) =
       (1 + x * y) / ((1 - a * x) * (1 - b * y)) * (a + b - t * (1 + a * b)) := by
-  rw [← ht, oplus]
-  field_simp
-  ring
+  exact DifferentialGeometry.Geometry.Hyperbolic.canon_add_aux ht hxy ha hb
 
 theorem norm_mob_ofReal_sq {t : ℝ} {W : ℂ} (h : 1 - (t : ℂ) * W ≠ 0) :
     ‖mob (t : ℂ) W‖ ^ 2 * ((1 - t * W.re) ^ 2 + t ^ 2 * W.im ^ 2) =
       (W.re - t) ^ 2 + W.im ^ 2 := by
-  have hN : normSq (1 - (t : ℂ) * W) ≠ 0 := normSq_eq_zero.not.2 h
-  rw [Complex.sq_norm, normSq_mob_eq, Complex.conj_ofReal, ← Geometry.Hyperbolic.normSq_one_sub_ofReal_mul,
-    div_mul_cancel₀ _ hN, normSq_apply]
-  simp only [sub_re, sub_im, ofReal_re, ofReal_im, sub_zero]
-  ring
+  exact DifferentialGeometry.Geometry.Hyperbolic.norm_mob_ofReal_sq h
 
 def pairCof (t a b : ℝ) (W : ℂ) : ℝ :=
   (1 + a * b) / ((1 - ‖W‖ * a) * (1 - ‖mob (t : ℂ) W‖ * b)) *
     bracketCof t W.re W.im ‖W‖ ‖mob (t : ℂ) W‖
 
+theorem pairCof_eq (t a b : ℝ) (W : ℂ) :
+    pairCof t a b W = _root_.DifferentialGeometry.Geometry.Hyperbolic.pairCof t a b W := rfl
+
 def pairDom (t : ℝ) : Set ℂ :=
   {W | ‖W‖ < 1 ∧ 0 < ‖W‖ + W.re ∧ 0 < ‖mob (t : ℂ) W‖ * (1 - t * W.re) + t - W.re}
 
+theorem pairDom_eq (t : ℝ) : pairDom t = _root_.DifferentialGeometry.Geometry.Hyperbolic.pairDom t := rfl
+
 theorem norm_mob_ofReal_lt_one {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ} (hW : ‖W‖ < 1) :
     ‖mob (t : ℂ) W‖ < 1 := by
-  apply norm_mob_lt_one _ hW
-  rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht0]
-  exact ht1
+  exact DifferentialGeometry.Geometry.Hyperbolic.norm_mob_ofReal_lt_one ht0 ht1 hW
 
 theorem pair_bracket {t a b : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (ha0 : 0 < a) (ha1 : a < 1)
     (hb0 : 0 < b) (hb1 : b < 1) (hab : oplus a b = t) {W : ℂ} (hW : W ∈ pairDom t) :

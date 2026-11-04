@@ -74,10 +74,9 @@ include e₀ in
 theorem range_subset_interior_of_sphereIcc
     (hcut : (range fun z => P.map (e₀ (z, iccZero))) = S.zeroSphere)
     (hfar : ∀ z, P.map (e₀ (z, iccOne)) ∈ W.interior) : range P.map ⊆ W.interior := by
-  rintro _ ⟨q, rfl⟩
-  rcases (𝓡∂ 3).isInteriorPoint_or_isBoundaryPoint q with hq | hq
-  · exact P.isInteriorPoint_map hq
-  · obtain ⟨p, rfl⟩ := e₀.surjective q
+  have h : P.map '' (𝓡∂ 3).boundary P.Piece ⊆ W.interior := by
+    rintro _ ⟨q, hq, rfl⟩
+    obtain ⟨p, rfl⟩ := e₀.surjective q
     have hp : ((𝓡 2).prod (𝓡∂ 1)).IsBoundaryPoint p :=
       ((e₀.isLocalDiffeomorph p).isBoundaryPoint_iff (by simp)).mpr hq
     rcases snd_eq_of_isBoundaryPoint_sphereIcc hp with h | h
@@ -86,6 +85,9 @@ theorem range_subset_interior_of_sphereIcc
       exact S.target_interior (S.zeroSphere_subset_target hx)
     · rw [show p = (p.1, iccOne) from Prod.ext rfl h]
       exact hfar p.1
+  exact DifferentialGeometry.Topology.Manifold.range_subset_interior_of_boundary_subset_interior
+    (n := 3) (I := 𝓡∂ 3) (J := W.model) (M := P.Piece) (N := W.Carrier)
+    P.smooth P.mfderiv_bijective h
 
 theorem exists_capUnion_ballPiece
     (hcut : (range fun z => P.map (e₀ (z, iccZero))) = S.zeroSphere)

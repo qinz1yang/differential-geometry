@@ -124,8 +124,7 @@ private theorem mvfderiv_conjugation_one_apply
   have hAwder :
       mvfderiv O (fun g : W ≃ₗᵢ[ℝ] W => A (g.symm w)) 1 U =
         A (mvfderiv O (fun g : W ≃ₗᵢ[ℝ] W => g.symm w) 1 U) := by
-    have h := hlin.mvfderiv_comp_apply (f := fun g : W ≃ₗᵢ[ℝ] W => g.symm w)
-      (x := (1 : W ≃ₗᵢ[ℝ] W)) hw U
+    have h := _root_.mvfderiv_comp_apply (1 : W ≃ₗᵢ[ℝ] W) hlin hw U
     simp only [mvfderiv_eq_fderiv, ContinuousLinearMap.fderiv,
       ContinuousLinearMap.comp_apply] at h
     change mvfderiv O (fun g : W ≃ₗᵢ[ℝ] W => A (g.symm w)) 1 U =

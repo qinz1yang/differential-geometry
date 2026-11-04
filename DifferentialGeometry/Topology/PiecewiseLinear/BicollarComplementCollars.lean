@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.Bicollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ProductInterval
+public import DifferentialGeometry.Topology.Manifold.ProductInterval
 
 @[expose] public section
 

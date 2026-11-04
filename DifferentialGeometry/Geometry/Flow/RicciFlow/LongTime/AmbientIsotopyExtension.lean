@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryStaticIdentification
 public import DifferentialGeometry.Topology.Manifold.IsotopyExtension
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.SmoothIsotopyExtension
 
 @[expose] public section
 
@@ -69,36 +70,9 @@ theorem contMDiff_isotopyExtend [Nonempty D] (hι : Topology.IsOpenEmbedding ι)
       (fun q : (ℝ × ℝ) × D => Φ q.1.1 q.1.2 q.2))
     {C : Set D} (hC : IsCompact C) (hsupp : ∀ s t y, y ∉ C → Φ s t y = y) :
     ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod (𝓡 3)) (𝓡 3) ∞
-      (fun q : (ℝ × ℝ) × X => isotopyExtend ι Φ q.1.1 q.1.2 q.2) := by
-  obtain ⟨ψ, hψs, -, hψ⟩ := DifferentialGeometry.RicciFlow.LongTime.exists_partialDiffeomorph_of_open_embeddings
-    ι (id : D → D) hιld (Diffeomorph.refl (𝓡 3) D ∞).isLocalDiffeomorph hι.injective
-    Function.injective_id
-  refine contMDiff_of_locally_contMDiffOn fun q => ?_
-  by_cases hq : q.2 ∈ range ι
-  · refine ⟨univ ×ˢ range ι, isOpen_univ.prod hι.isOpen_range, ⟨mem_univ _, hq⟩, ?_⟩
-    have hg : ContMDiffOn ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod (𝓡 3)) (𝓡 3) ∞
-        (fun q : (ℝ × ℝ) × X => ι (Φ q.1.1 q.1.2 (ψ q.2))) (univ ×ˢ range ι) := by
-      refine hιld.contMDiff.comp_contMDiffOn ?_
-      refine hsm.comp_contMDiffOn (f := fun q : (ℝ × ℝ) × X => (q.1, ψ q.2)) ?_
-      have h1 : ContMDiffOn ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod (𝓡 3)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞
-          (fun q : (ℝ × ℝ) × X => q.1) (univ ×ˢ range ι) := contMDiff_fst.contMDiffOn
-      have h2 : ContMDiffOn ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod (𝓡 3)) (𝓡 3) ∞
-          (fun q : (ℝ × ℝ) × X => ψ q.2) (univ ×ˢ range ι) := by
-        refine ψ.contMDiffOn_toFun.comp contMDiff_snd.contMDiffOn ?_
-        rintro q ⟨-, hq2⟩
-        rw [hψs]
-        exact hq2
-      exact h1.prodMk h2
-    refine hg.congr ?_
-    rintro q ⟨-, w, hw⟩
-    rw [← hw, hψ w, isotopyExtend_apply hι.injective]
-    rfl
-  · have hcl : IsClosed (ι '' C) := (hC.image hιld.contMDiff.continuous).isClosed
-    refine ⟨univ ×ˢ (ι '' C)ᶜ, isOpen_univ.prod hcl.isOpen_compl,
-      ⟨mem_univ _, fun h => hq (image_subset_range _ _ h)⟩, ?_⟩
-    refine contMDiff_snd.contMDiffOn.congr ?_
-    rintro q ⟨-, hx⟩
-    exact isotopyExtend_of_not_mem_image hι.injective hsupp _ _ hx
+      (fun q : (ℝ × ℝ) × X => isotopyExtend ι Φ q.1.1 q.1.2 q.2) :=
+  DifferentialGeometry.Topology.Manifold.contMDiff_isotopyExtend
+    (I := 𝓡 3) hι hιld hsm hC hsupp
 
 def isotopyDiffeo (hι : Function.Injective ι) (hself : ∀ s y, Φ s s y = y)
     (hcoc : ∀ s t u y, Φ t u (Φ s t y) = Φ s u y)

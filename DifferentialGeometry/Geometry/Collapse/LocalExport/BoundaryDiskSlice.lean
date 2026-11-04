@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 public import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingSlice
 
 @[expose] public section
 
@@ -46,11 +47,12 @@ theorem isSmoothEmbedding_slice_halfSpace {N N₀ : Type*} [TopologicalSpace N]
     hopen.diffeomorph_comp_fromHalfSpace e
   have hslice : IsSmoothEmbedding (𝓡∂ 2) 𝓘(ℝ, ℝ³) ∞ ((e ∘ Φ₀) ∘ fun z : ClosedCell 2 =>
       ((0 : ℝ¹), z)) :=
-    hΦ.comp_of_smoothBoundary isSmoothEmbedding_diskSlice
+    DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_slice_of_isSmoothEmbedding_prod hΦ
   have hfinal : IsSmoothEmbedding (𝓡∂ 2) (𝓡∂ 3) ∞ (ι ∘ ((e ∘ Φ₀) ∘ fun z : ClosedCell 2 =>
       ((0 : ℝ¹), z))) :=
-    isSmoothEmbedding_localDiffeomorph_comp_toHalfSpace (halfSpaceBoundaryShift 0)
-      halfSpaceBoundaryShift_two.1 halfSpaceBoundaryShift_two.2 hslice hι hιe
+    DifferentialGeometry.Topology.Manifold.IsSmoothEmbedding.comp_local_diffeomorph_to_half_space
+      (halfSpaceBoundaryShift 0) halfSpaceBoundaryShift_two.1 halfSpaceBoundaryShift_two.2
+      hslice hι hιe
   convert hfinal using 1
   funext z
   exact (hιU (Φ₀ (0, z))).symm
@@ -75,10 +77,9 @@ theorem isSmoothEmbedding_slice_of_interior (W : CompactCarrier.{0})
   cases W with
   | mk k C o =>
     cases k
-    · exact hφ.comp_of_smoothBoundary isSmoothEmbedding_diskSlice
-    · exact isSmoothEmbedding_slice_halfSpace (interiorCharted _)
-        (interiorManifold _) _ D Subtype.val hloc IsEmbedding.subtypeVal
-        (fun x => congrArg Subtype.val (hD x)) φ hφ hr'
+    · exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_slice_of_isSmoothEmbedding_prod hφ
+    · exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_slice_of_isSmoothEmbedding_prod_halfSpace
+        hφ hr
 
 end Carrier
 

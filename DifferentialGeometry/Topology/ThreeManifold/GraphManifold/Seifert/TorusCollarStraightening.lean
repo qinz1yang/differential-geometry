@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.RelativeCollarIsotopy
 public import DifferentialGeometry.Topology.Manifold.RelativeCollarUniqueness
 public import DifferentialGeometry.Topology.Manifold.SmoothExtension
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+public import DifferentialGeometry.Topology.Compactness.SignPreservation
 
 @[expose] public section
 
@@ -185,42 +186,14 @@ section Signed
 private theorem snd_pos_of_fixes_zero {Φ : Torus × ℝ → Torus × ℝ} (hc : Continuous Φ)
     (hinj : Injective Φ) (hfix : ∀ q, Φ (q, 0) = (q, 0)) {L : Set (Torus × ℝ)}
     (hL : IsCompact L) (hid : ∀ x ∉ L, Φ x = x) {y : Torus × ℝ} (hy : 0 < y.2) :
-    0 < (Φ y).2 := by
-  obtain ⟨R, hR⟩ := (hL.image continuous_snd).bddAbove
-  set T := max R y.2 + 1 with hTdef
-  have hT : (y.1, T) ∉ L := fun h => by
-    have h1 : T ≤ R := hR ⟨_, h, rfl⟩
-    linarith [le_max_left R y.2]
-  have hTpos : 0 < T := by linarith [le_max_right R y.2]
-  have hne : ∀ t ∈ Ioi (0 : ℝ), (Φ (y.1, t)).2 ≠ 0 := by
-    intro t ht h0
-    have h1 : Φ (y.1, t) = Φ ((Φ (y.1, t)).1, 0) := by
-      rw [hfix]
-      exact Prod.ext rfl h0
-    have h2 := congrArg Prod.snd (hinj h1)
-    exact (ne_of_gt (show (0 : ℝ) < t from ht)) h2
-  have hcont : ContinuousOn (fun t : ℝ => (Φ (y.1, t)).2) (Ioi 0) :=
-    (continuous_snd.comp (hc.comp (continuous_const.prodMk continuous_id))).continuousOn
-  by_contra hneg'
-  have hneg : (Φ y).2 ≤ 0 := not_lt.mp hneg'
-  have hmem : (0 : ℝ) ∈ Icc ((fun t : ℝ => (Φ (y.1, t)).2) y.2)
-      ((fun t : ℝ => (Φ (y.1, t)).2) T) := by
-    refine ⟨hneg, ?_⟩
-    change (0 : ℝ) ≤ (Φ (y.1, T)).2
-    rw [hid _ hT]
-    exact hTpos.le
-  obtain ⟨t, ht, ht0⟩ := isPreconnected_Ioi.intermediate_value
-    (show y.2 ∈ Ioi (0 : ℝ) from hy) (show T ∈ Ioi (0 : ℝ) from hTpos) hcont hmem
-  exact hne t ht ht0
+    0 < (Φ y).2 :=
+  DifferentialGeometry.Topology.snd_pos_of_fixes_zero hc hinj hfix hL hid hy
 
 private theorem snd_nonneg_of_fixes_zero {Φ : Torus × ℝ → Torus × ℝ} (hc : Continuous Φ)
     (hinj : Injective Φ) (hfix : ∀ q, Φ (q, 0) = (q, 0)) {L : Set (Torus × ℝ)}
     (hL : IsCompact L) (hid : ∀ x ∉ L, Φ x = x) {y : Torus × ℝ} (hy : 0 ≤ y.2) :
-    0 ≤ (Φ y).2 := by
-  rcases hy.lt_or_eq with h | h
-  · exact (snd_pos_of_fixes_zero hc hinj hfix hL hid h).le
-  · have hy' : y = (y.1, 0) := Prod.ext rfl h.symm
-    rw [hy', hfix]
+    0 ≤ (Φ y).2 :=
+  DifferentialGeometry.Topology.snd_nonneg_of_fixes_zero hc hinj hfix hL hid hy
 
 private theorem signedChart_eq (p : Torus) :
     extChartAt signedCollarModel ((p, 0) : Torus × ℝ) =

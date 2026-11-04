@@ -16,7 +16,7 @@ namespace RicciFlow
 namespace Pullback
 
 open Bundle Manifold Set
-open scoped Manifold Topology ContDiff
+open scoped Manifold _root_.Topology ContDiff
 
 open DifferentialGeometry.Integral.Measure
 

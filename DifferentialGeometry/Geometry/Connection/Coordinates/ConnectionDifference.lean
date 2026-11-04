@@ -17,7 +17,7 @@ open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open scoped ContDiff Manifold Topology BigOperators
+open scoped ContDiff Manifold _root_.Topology BigOperators
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -121,7 +121,6 @@ private lemma invD_diffAt
     ((chartInvGramOnE_contDiffOn (I := I) g α a b).mono interior_subset) d
   exact (h.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem partialDeriv_chartRaisedConnectionDifference_eq
     (g g_bg : SmoothRiemannianMetric I M) (α : M)
@@ -187,7 +186,6 @@ theorem partialDeriv_chartRaisedConnectionDifference_eq
       (chartChristoffel (I := I) g_bg α a b k)
       (chartChristoffel_differentiableAt_int (I := I) g α a b k hy)
       (chartChristoffel_differentiableAt_int (I := I) g_bg α a b k hy)]
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem partialDeriv2_chartRaisedConnectionDifference_eq
@@ -283,7 +281,6 @@ theorem partialDeriv2_chartRaisedConnectionDifference_eq
       (christD_diffAt (I := I) g_bg α m a b k hy)]
   ring
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartRaisedConnectionDifference_partialDeriv2_abs_le
     (g g_bg : SmoothRiemannianMetric I M) (α : M) {y : E}
@@ -348,7 +345,6 @@ theorem chartRaisedConnectionDifference_partialDeriv2_abs_le
     _ = (Module.finrank ℝ E : ℝ) ^ 2 * (T * P + 2 * D * R + M_b * S) := by
       simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
       ring
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartRaisedConnectionDifference_partialDeriv2_sub_abs_le
@@ -553,6 +549,5 @@ theorem chartRaisedConnectionDifference_partialDeriv2_sub_abs_le
         add_le_add (add_le_add (add_le_add hA hB) hC) hL
       _ = K * J := by dsimp [K]; ring
   · ring
-
 
 end DifferentialGeometry.Geometry.Connection

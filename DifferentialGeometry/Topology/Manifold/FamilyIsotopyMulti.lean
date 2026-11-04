@@ -81,46 +81,9 @@ theorem exists_field_multi [T2Space M] [SigmaCompactSpace M]
         (fun q : ℝ × M => (⟨q.2, W q.1 q.2⟩ : TangentBundle I M)) ∧
       (∀ s y, y ∉ C → W s y = 0) ∧
       ∀ i, ∀ s ∈ Icc c d, ∀ x ∈ K i,
-        W s (F i (s, x)) = mfderiv (𝓘(ℝ, ℝ).prod I) I (F i) (s, x) ((1 : ℝ), (0 : E)) := by
-  classical
-  choose T X hT hST hXsm hXval using fun i =>
-    exists_localField hJ (hU i) (hK i) (hKU i) hJcd (hF i) (himm i) (hinj i)
-  let S' : ∀ i, Set (ℝ × M) := fun i => DifferentialGeometry.Topology.Manifold.Isotopy.graphMap (F i) '' (Icc c d ×ˢ K i)
-  have hS'c : ∀ i, IsCompact (S' i) := fun i => by
-    have hGcont : ContinuousOn (DifferentialGeometry.Topology.Manifold.Isotopy.graphMap (F i)) (J ×ˢ U i) :=
-      (contMDiffOn_fst.prodMk (hF i)).continuousOn
-    exact (isCompact_Icc.prod (hK i)).image_of_continuousOn
-      (hGcont.mono (prod_mono hJcd (hKU i)))
-  have hS'disj : ∀ i j, i ≠ j → ∀ q, q ∈ S' i → q ∉ S' j := by
-    rintro i j hij _ ⟨⟨t, x⟩, ⟨ht, hx⟩, rfl⟩ ⟨⟨t', x'⟩, ⟨ht', hx'⟩, h⟩
-    have h1 : t' = t := (Prod.ext_iff.mp h).1
-    subst h1
-    exact hdisj i j hij t' ht x hx x' hx' (Prod.ext_iff.mp h).2.symm
-  let A : ι → Set (ℝ × M) := fun i => ⋃ j : {j // j ≠ i}, S' j
-  have hAc : ∀ i, IsCompact (A i) := fun i => isCompact_iUnion fun j => hS'c j
-  let T' : ι → Set (ℝ × M) := fun i => T i ∩ (A i)ᶜ
-  have hT' : ∀ i, IsOpen (T' i) := fun i => (hT i).inter (hAc i).isClosed.isOpen_compl
-  have hS'T' : ∀ i, S' i ⊆ T' i := fun i q hq =>
-    ⟨hST i hq, fun hA => by
-      obtain ⟨⟨j, hj⟩, hqj⟩ := Set.mem_iUnion.mp hA
-      exact hS'disj i j (Ne.symm hj) q hq hqj⟩
-  choose Z L hLc hLT hZsm hZ0 hZX using fun i =>
-    exists_bumpSection (hT' i) (hS'c i) (hS'T' i) ((hXsm i).mono inter_subset_left)
-  refine ⟨fun s y => ∑ i, Z i s y, ⋃ i, Prod.snd '' L i,
-    isCompact_iUnion fun i => (hLc i).image continuous_snd,
-    contMDiff_finset_sum_section Z hZsm Finset.univ, ?_, ?_⟩
-  · intro s y hy
-    refine Finset.sum_eq_zero fun i _ => hZ0 i s y (fun h => hy (Set.mem_iUnion.mpr ⟨i, _, h, rfl⟩))
-  · intro i s hs x hx
-    have hq : (s, F i (s, x)) ∈ S' i := ⟨(s, x), ⟨hs, hx⟩, rfl⟩
-    change ∑ j, Z j s (F i (s, x)) = _
-    rw [Finset.sum_eq_single i]
-    · rw [hZX i s (F i (s, x)) hq]
-      exact hXval i s hs x hx
-    · intro j _ hji
-      refine hZ0 j s (F i (s, x)) fun hL => ?_
-      exact (hLT j hL).2 (Set.mem_iUnion.mpr ⟨⟨i, Ne.symm hji⟩, hq⟩)
-    · exact fun h => absurd (Finset.mem_univ i) h
+        W s (F i (s, x)) = mfderiv (𝓘(ℝ, ℝ).prod I) I (F i) (s, x) ((1 : ℝ), (0 : E)) :=
+  let _ : DecidableEq ι := ‹DecidableEq ι›
+  DifferentialGeometry.Topology.Manifold.Isotopy.exists_velocityField_multi hJ hU hK hKU hJcd hF himm hinj hdisj
 
 theorem exists_ambient_isotopy_of_smooth_families [T2Space M] [SigmaCompactSpace M]
     {F : ∀ i, ℝ × N i → M} {J : Set ℝ} {U : ∀ i, Set (N i)} (hJ : IsOpen J)
@@ -136,20 +99,11 @@ theorem exists_ambient_isotopy_of_smooth_families [T2Space M] [SigmaCompactSpace
         (fun q : (ℝ × ℝ) × M => Φ q.1.1 q.1.2 q.2) ∧
       (∀ s y, Φ s s y = y) ∧ (∀ s t u y, Φ t u (Φ s t y) = Φ s u y) ∧
       (∀ s t y, y ∉ C → Φ s t y = y) ∧
-      ∀ i, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ x ∈ K i, Φ s t (F i (s, x)) = F i (t, x) := by
-  obtain ⟨δ, hδ, hJ2⟩ := exists_thickening_Icc_subset hJ hab hJab
-  obtain ⟨W, C, hCc, hWsm, hWsupp, hWF⟩ := exists_field_multi hJ hU hK hKU
-    (c := a - 2 * δ) (d := b + 2 * δ) hJ2 hF himm hinj
-    (fun i j hij t ht => hdisj i j hij t (hJ2 ht))
-  obtain ⟨Φ, h1, h2, h3, h4, h5⟩ := exists_flow_of_reparamField W hCc hWsm hWsupp
-    (contDiff_timeReparam a b δ)
-  refine ⟨Φ, C, hCc, h1, h2, h3, h4, ?_⟩
-  intro i s hs t ht x hx
-  have := h5 (fun τ => F i (timeReparam a b δ τ, x))
-    (fun τ => hasMFDerivAt_reparamCurve hJ (hU i) hδ hab hJ2 (hF i) (hKU i hx) W
-      (fun s hs => hWF i s hs x hx) τ) s t
-  simpa [timeReparam_eq_self hδ hs, timeReparam_eq_self hδ ht] using this.symm
+      ∀ i, ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ x ∈ K i, Φ s t (F i (s, x)) = F i (t, x) :=
+  let _ : DecidableEq ι := ‹DecidableEq ι›
+  DifferentialGeometry.Topology.Manifold.Isotopy.exists_ambient_isotopy_of_smooth_families hJ hU hK hKU hab hJab hF himm hinj hdisj
 
+omit [DecidableEq ι] in
 theorem exists_ambient_homeo_of_smooth_families [T2Space M] [SigmaCompactSpace M]
     {F : ∀ i, ℝ × N i → M} {J : Set ℝ} {U : ∀ i, Set (N i)} (hJ : IsOpen J)
     (hU : ∀ i, IsOpen (U i))
@@ -167,7 +121,8 @@ theorem exists_ambient_homeo_of_smooth_families [T2Space M] [SigmaCompactSpace M
     (hft : ∀ i, ∀ x ∈ K i, ft i x = ιt (F i (t, x))) :
     ∃ Φ : Ys ≃ₜ Yt, ∀ i, ∀ x ∈ K i, Φ (fs i x) = ft i x := by
   obtain ⟨Ψ, C, hCc, hsm, hself, hcoc, hsupp, hmap⟩ :=
-    exists_ambient_isotopy_of_smooth_families hJ hU hK hKU hab hJab hF himm hinj hdisj
+    DifferentialGeometry.Topology.Manifold.Isotopy.exists_ambient_isotopy_of_smooth_families
+      hJ hU hK hKU hab hJab hF himm hinj hdisj
   let ψ : M ≃ₜ M := DifferentialGeometry.Topology.Manifold.Isotopy.isotopyHomeo Ψ hsm.continuous hself hcoc s t
   obtain ⟨ψ', hψ', -⟩ := Topology.Homeomorph.exists_extension_of_isOpenEmbedding hιs hCc ψ (fun x hx => hsupp s t x hx)
   refine ⟨ψ'.trans e, fun i x hx => ?_⟩

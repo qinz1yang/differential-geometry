@@ -1,9 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEventInduction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventWindowPreimagePair
 public import DifferentialGeometry.Analysis.Calculus.Real.Sqrt
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventWindowPreimagePair
 
 @[expose] public section
 
@@ -72,7 +70,7 @@ open DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_old_seed_and_endpoint_outside_retained_cap_windows)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_old_seed_and_endpoint_outside_retained_cap_windows_of_nonneg_clock)
 
 theorem eventLowSublevelContact_of_nodeData {P : OrientedThreeStage.{u}} {g : P.Metric}
     (Cderiv : ℝ≥0) (H : ObservedHistory.{u}) (identification : InitialIdentification P g H)
@@ -173,8 +171,8 @@ theorem eventLowSublevelContact_of_nodeData {P : OrientedThreeStage.{u}} {g : P.
       nodeA i := by
     rw [hSum]
     nlinarith only [hL, hfit, hr]
-  have hEP := exists_old_seed_and_endpoint_outside_retained_cap_windows H parameters records
-    t p x r k (nodeA i) (nodeR i) hr hk hk2 hseed hR hRle hball hSeedBudget aSeed hSeedTime
+  have hEP := DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.exists_old_seed_and_endpoint_outside_retained_cap_windows_of_nonneg_clock H parameters records
+    t p x r k (nodeA i) (nodeR i) hr hk.le hk2 hseed hR hRle hball hSeedBudget aSeed hSeedTime
     hSeedClock seedTrace htrace i hl hevent S hcan hEndpoint gamma hC1 hInt hPole hNodes
     hsmallGamma
   obtain ⟨hfSeed, O, z, hOin, hOout, hzout, hO, hz⟩ := hEP

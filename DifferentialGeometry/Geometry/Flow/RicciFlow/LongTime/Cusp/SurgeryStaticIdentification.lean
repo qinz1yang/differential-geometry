@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowBuild
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.PartialDiffeomorphOpenEmbeddings
+public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphOpenEmbeddings
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

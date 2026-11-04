@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.Basic
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
 
 @[expose] public section
 
@@ -136,7 +137,7 @@ theorem tensor0S_two_eval_coordFrame_sum
 omit [IsManifold I 2 M] in
 omit h_mfd in
 theorem tensor0S_two_symm_of_coordFrame
-    {Idx : Type*} [Finite Idx]
+    {Idx : Type*}
     {x₀ : M}
     (basis : Module.Basis Idx 𝕜 (TangentSpace I x₀))
     (A : Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) 2 x₀)
@@ -147,54 +148,41 @@ theorem tensor0S_two_symm_of_coordFrame
       A (fun q : Fin 2 => if q = 0 then Y else Z) =
         A (fun q : Fin 2 => if q = 0 then Z else Y) := by
   classical
-  let : Fintype Idx := Fintype.ofFinite Idx
-  let swapped :
-      Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) 2 x₀ :=
-    A.domDomCongr (Equiv.swap (0 : Fin 2) 1)
-  have htensor : A = swapped := by
-    apply ext0S_basis (I := I) basis
-    intro slots
-    have h := hcoord (slots 0) (slots 1)
-    have hslots :
-        (fun a => basis (slots a)) =
-          fun q : Fin 2 => if q = 0 then basis (slots 0) else basis (slots 1) := by
-      funext q
-      fin_cases q <;> simp
-    have hswap :
-        (fun a : Fin 2 =>
-            (fun q : Fin 2 => if q = 0 then basis (slots 0) else basis (slots 1))
-              ((Equiv.swap (0 : Fin 2) 1) a)) =
-          (fun q : Fin 2 => if q = 0 then basis (slots 1) else basis (slots 0)) := by
-      funext q
-      fin_cases q <;> simp
-    change
-      A (fun a => basis (slots a)) =
-        A (fun a : Fin 2 =>
-          (fun b => basis (slots b)) ((Equiv.swap (0 : Fin 2) 1) a))
-    rw [hslots, hswap]
-    exact h
-  intro Y Z
-  have h_eval := congrArg
-    (fun B :
-      Tensor0SSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) 2 x₀ =>
-        B (fun q : Fin 2 => if q = 0 then Y else Z)) htensor
-  have hswapYZ :
-      (fun i : Fin 2 =>
-          if (Equiv.swap (0 : Fin 2) 1 i) = 0 then Y else Z) =
-        fun q : Fin 2 => if q = 0 then Z else Y := by
+  have _complete : CompleteSpace 𝕜 := inferInstance
+  have _finite : FiniteDimensional 𝕜 E := inferInstance
+  have hupd0 : ∀ (Y Z W : TangentSpace I x₀),
+      Function.update (fun q : Fin 2 => if q = 0 then Y else Z) 0 W =
+        (fun q : Fin 2 => if q = 0 then W else Z) := by
+    intro Y Z W
     funext q
     fin_cases q <;> simp
-  have hswapped_eval :
-      swapped (fun q : Fin 2 => if q = 0 then Y else Z) =
-        A (fun i : Fin 2 =>
-          (fun q : Fin 2 => if q = 0 then Y else Z)
-            ((Equiv.swap (0 : Fin 2) 1) i)) := by
-    unfold swapped
-    exact Tensor0SSpace.domDomCongr_apply (I := I)
-      (Equiv.swap (0 : Fin 2) 1) A
-      (fun q : Fin 2 => if q = 0 then Y else Z)
-  rw [hswapped_eval, hswapYZ] at h_eval
-  exact h_eval
+  have hupd1 : ∀ (Y Z W : TangentSpace I x₀),
+      Function.update (fun q : Fin 2 => if q = 0 then Y else Z) 1 W =
+        (fun q : Fin 2 => if q = 0 then Y else W) := by
+    intro Y Z W
+    funext q
+    fin_cases q <;> simp
+  let B : LinearMap.BilinForm 𝕜 (TangentSpace I x₀) :=
+    LinearMap.mk₂ 𝕜
+      (fun Y Z => A (fun q : Fin 2 => if q = 0 then Y else Z))
+      (by
+        intro Y W Z
+        rw [← hupd0 Y Z (Y + W), Tensor0SSpace.map_update_add,
+          hupd0 Y Z Y, hupd0 Y Z W])
+      (by
+        intro c Y Z
+        rw [← hupd0 Y Z (c • Y), Tensor0SSpace.map_update_smul, hupd0 Y Z Y])
+      (by
+        intro Y Z W
+        rw [← hupd1 Y Z (Z + W), Tensor0SSpace.map_update_add,
+          hupd1 Y Z Z, hupd1 Y Z W])
+      (by
+        intro c Y Z
+        rw [← hupd1 Y Z (c • Z), Tensor0SSpace.map_update_smul, hupd1 Y Z Z])
+  have hBsymm : B.IsSymm :=
+    (LinearMap.BilinForm.isSymm_iff_basis (B := B) basis).mpr (fun i j => hcoord i j)
+  intro Y Z
+  exact hBsymm.eq Y Z
 
 section TopRegularity
 

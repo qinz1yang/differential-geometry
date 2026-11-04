@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
 
 namespace DifferentialGeometry.Topology.Morse
 
-open scoped Manifold
+open scoped _root_.Manifold
 
 noncomputable section
 

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.ClosedBallBoundaryOrientati
 public import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientation
 public import DifferentialGeometry.Topology.Manifold.RoundCylinderOrientation
 public import DifferentialGeometry.Topology.Manifold.SphereOutwardFrameDictionary
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.OrientationNormal
+public import DifferentialGeometry.Topology.Manifold.OrientationNormal
 
 @[expose] public section
 

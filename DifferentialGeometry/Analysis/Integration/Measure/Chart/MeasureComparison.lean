@@ -1779,20 +1779,16 @@ theorem chartPushed_aeEq_of_ae_eq_riemannianMeasure
   rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α v hy_in] at huv
   rw [huv]
 
-
-
-
 end Chart
 end Sobolev
 end Analysis
 end DifferentialGeometry
 
-
 namespace DifferentialGeometry
 namespace Integral
 namespace Measure
 
-open MeasureTheory Set Filter Topology Bundle Manifold Function
+open MeasureTheory Set Filter _root_.Topology Bundle Manifold Function
 open scoped Manifold ContDiff ENNReal NNReal
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
@@ -2043,7 +2039,6 @@ theorem eLpNorm_chartPushedRaw_le
     rw [ENNReal.ofReal_inv_of_pos hcE_pos]
     rw [hcE_def, ENNReal.ofReal_coe_nnreal]
   rw [h_ofReal]
-
 
 end Measure
 end Integral

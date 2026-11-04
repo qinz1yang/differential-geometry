@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.Fix
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Force
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.Force
+public import DifferentialGeometry.Analysis.Calculus.Variation.QuadraticLagrangian
+public import DifferentialGeometry.Analysis.Calculus.Variation.WeakEulerLagrange
 
 @[expose] public section
 
@@ -1031,6 +1033,152 @@ private theorem lWeak_pos_pair
       ContinuousLinearMap.inr_apply]
     ring
 
+omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
+private theorem lChartLagrangian_eq_quadraticLagrangian
+    (S : SolutionOn (I := I) (M := M) D) (T a : Real) (p : M)
+    {L : Real} (u : timeH1 E L) (r : Real) :
+    lChartLagrangian (I := I) S T a p u r =
+      DifferentialGeometry.Analysis.Calculus.Variation.quadraticLagrangian
+        (fun t x => chartGramOp (I := I) S.family p (T - (a + t) ^ 2, x))
+        (fun t x => lWeakScal (I := I) S T a p t x) u r := by
+  unfold lChartLagrangian
+  change inner Real
+      (((1 / 2 : Real) • chartGramOp (I := I) S.family p
+        (T - (a + r) ^ 2, u.toFun r)) (u.deriv r)) (u.deriv r) +
+      lWeakScal (I := I) S T a p r (u.toFun r) =
+    (1 / 2 : Real) * inner Real
+      (chartGramOp (I := I) S.family p
+        (T - (a + r) ^ 2, u.toFun r) (u.deriv r)) (u.deriv r) +
+      lWeakScal (I := I) S T a p r (u.toFun r)
+  rw [smul_apply, real_inner_smul_left]
+
+omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
+private theorem lChartAction_eq_quadraticAction
+    (S : SolutionOn (I := I) (M := M) D) (T a : Real) (p : M)
+    {L : Real} (u : timeH1 E L) :
+    lChartAction (I := I) S T a p u =
+      ∫ r in (0 : Real)..L,
+        DifferentialGeometry.Analysis.Calculus.Variation.quadraticLagrangian
+          (fun t x => chartGramOp (I := I) S.family p (T - (a + t) ^ 2, x))
+          (fun t x => lWeakScal (I := I) S T a p t x) u r := by
+  unfold lChartAction
+  apply intervalIntegral.integral_congr
+  intro r _hr
+  exact lChartLagrangian_eq_quadraticLagrangian (I := I) S T a p u r
+
+omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
+private theorem inner_quadraticVariationalForce_eq_lChartForce
+    (S : SolutionOn (I := I) (M := M) D)
+    (hS : IsSolutionOn (I := I) S) (T a : Real) (p : M)
+    {L : Real} (u : timeH1 E L) (r : Real) (w : E)
+    (_hr : r ∈ Icc (0 : Real) L)
+    (hreg : T - (a + r) ^ 2 ∈ D.regular)
+    (hx : u.toFun r ∈ interior (extChartAt I p).target) :
+    inner Real
+        (DifferentialGeometry.Analysis.Calculus.Variation.quadraticVariationalForce
+          (fun t x => chartGramOp (I := I) S.family p (T - (a + t) ^ 2, x))
+          (fun t x => lWeakScal (I := I) S T a p t x)
+          r (u.toFun r) (u.deriv r)) w =
+      inner Real (lChartForce (I := I) S T a p u r) w := by
+  have hpos := lWeak_pos_pair (I := I) S hS T a p u r w hreg hx
+  have hAder : fderiv Real
+      (fun x : E => chartGramOp (I := I) S.family p
+        (T - (a + r) ^ 2, x)) (u.toFun r) =
+      (fderiv Real (chartGramOp (I := I) S.family p)
+        (T - (a + r) ^ 2, u.toFun r)).comp
+        (ContinuousLinearMap.inr Real Real E) :=
+    chartGramOp_spatial_fderiv_eq S.family hS.smoothMetric p hreg hx
+  have hVder : fderiv Real
+      (fun x : E => lWeakScal (I := I) S T a p r x) (u.toFun r) =
+      lWeakScalCov (I := I) S T a p r (u.toFun r) :=
+    (lWeakScal_fderiv (I := I) S hS T a p r (u.toFun r) hreg hx).fderiv
+  rw [DifferentialGeometry.Analysis.Calculus.Variation.inner_quadraticVariationalForce]
+  rw [hAder, hVder]
+  have hcf : inner Real
+      (coeffForce (lWeakCoeffD (I := I) S T a p r (u.toFun r))
+        (u.deriv r)) w =
+      (1 / 2 : Real) * inner Real
+        ((((fderiv Real (chartGramOp (I := I) S.family p)
+          (T - (a + r) ^ 2, u.toFun r)).comp
+            (ContinuousLinearMap.inr Real Real E)) w) (u.deriv r))
+        (u.deriv r) := by
+    rw [coeffForce_apply]
+    simp only [lWeakCoeffD, smul_apply, real_inner_smul_left]
+  rw [← hcf]
+  exact hpos
+
+private def lChartVariationSet (D : RealTimeInterval) (T a : Real) (p : M) :
+    Set (Real × E) :=
+  {t : Real | T - (a + t) ^ 2 ∈ D.regular} ×ˢ
+    interior (extChartAt I p).target
+
+omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] in
+private theorem lChartVariationSet_isOpen (D : RealTimeInterval) (T a : Real) (p : M) :
+    IsOpen (lChartVariationSet (I := I) (M := M) D T a p) := by
+  have htime : IsOpen {t : Real | T - (a + t) ^ 2 ∈ D.regular} :=
+    D.regular_isOpen.preimage (by continuity)
+  exact htime.prod isOpen_interior
+
+omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
+private theorem lChartScalarBase_contDiffOn
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (p : M) :
+    ContDiffOn Real 1
+      (fun q : Real × E => S.scalar q.1 ((extChartAt I p).symm q.2))
+      (D.regular ×ˢ interior (extChartAt I p).target) :=
+  (chartScalFun_smooth (I := I) S hS p).of_le (by norm_num)
+
+omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
+private theorem lChartScalar_contDiffOn
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (T a : Real) (p : M) :
+    ContDiffOn Real 1
+      (fun q : Real × E =>
+        S.scalar (T - (a + q.1) ^ 2) ((extChartAt I p).symm q.2))
+      (lChartVariationSet (I := I) (M := M) D T a p) := by
+  have hbase := lChartScalarBase_contDiffOn (I := I) S hS p
+  have htau : ContDiffOn Real 1
+      (fun q : Real × E => (T - (a + q.1) ^ 2, q.2))
+      (lChartVariationSet (I := I) (M := M) D T a p) := by
+    exact (contDiffOn_const.sub
+      ((contDiffOn_const.add contDiffOn_fst).pow 2)).prodMk contDiffOn_snd
+  have hcomp := hbase.comp htau (fun q hq => hq)
+  exact hcomp
+
+omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
+private theorem lChartA_contDiffOn
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (T a : Real) (p : M) :
+    ContDiffOn Real 1
+      (fun q : Real × E => chartGramOp (I := I) S.family p
+        (T - (a + q.1) ^ 2, q.2))
+      (lChartVariationSet (I := I) (M := M) D T a p) := by
+  have hGram : ContDiffOn Real 1 (chartGramOp (I := I) S.family p)
+      (D.regular ×ˢ interior (extChartAt I p).target) :=
+    (chartGramOp_smooth (I := I) hS.smoothMetric p
+      (K := interior (extChartAt I p).target) Subset.rfl).of_le (by norm_num)
+  have htau : ContDiffOn Real 1
+      (fun q : Real × E => (T - (a + q.1) ^ 2, q.2))
+      (lChartVariationSet (I := I) (M := M) D T a p) := by
+    exact (contDiffOn_const.sub
+      ((contDiffOn_const.add contDiffOn_fst).pow 2)).prodMk contDiffOn_snd
+  exact hGram.comp htau (fun q hq => hq)
+
+omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
+private theorem lChartV_contDiffOn
+    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
+    (T a : Real) (p : M) :
+    ContDiffOn Real 1
+      (fun q : Real × E => 2 * (a + q.1) ^ 2 *
+        S.scalar (T - (a + q.1) ^ 2) ((extChartAt I p).symm q.2))
+      (lChartVariationSet (I := I) (M := M) D T a p) := by
+  have hScal := lChartScalar_contDiffOn (I := I) S hS T a p
+  have hcoef : ContDiffOn Real 1
+      (fun q : Real × E => 2 * (a + q.1) ^ 2)
+      (lChartVariationSet (I := I) (M := M) D T a p) := by
+    exact contDiffOn_const.mul ((contDiffOn_const.add contDiffOn_fst).pow 2)
+  exact hcoef.mul hScal
+
 omit [SigmaCompactSpace M] in
 theorem hasDerivAt_lChartAction_line
     (S : SolutionOn (I := I) (M := M) D)
@@ -1048,32 +1196,40 @@ theorem hasDerivAt_lChartAction_line
             (chartGramOp (I := I) S.family p
               (T - (a + r) ^ 2, u.toFun r) (u.deriv r))
             (v.deriv r)) 0 := by
-  have hkin := lWeakCoeff_line (I := I) S hS T a p hL u v hreg hbuf
-  have hpot := lWeakScal_line (I := I) S hS T a p hL u v hreg hbuf
-  have hsum := hkin.2.2.add hpot.2.2
-  have hsplit (c : Real) (hc : c ∈ Icc (-1 : Real) 1) :
-      lChartAction S T a p (u + c • v) =
-        timeCoeffAction (lWeakCoeff (I := I) S T a p) (u + c • v) +
-          ∫ r in (0 : Real)..L,
-            lWeakScal (I := I) S T a p r ((u + c • v).toFun r) := by
-    unfold lChartAction lChartLagrangian timeCoeffAction
-    change (∫ r in (0 : Real)..L,
-      inner Real
-          (lWeakCoeff (I := I) S T a p r ((u + c • v).toFun r)
-            ((u + c • v).deriv r)) ((u + c • v).deriv r) +
-        lWeakScal (I := I) S T a p r ((u + c • v).toFun r)) = _
-    rw [intervalIntegral.integral_add (hkin.1 c hc) (hpot.1 c hc)]
-  have heq : ∀ᶠ c in nhds (0 : Real),
-      lChartAction S T a p (u + c • v) =
-        timeCoeffAction (lWeakCoeff (I := I) S T a p) (u + c • v) +
-          ∫ r in (0 : Real)..L,
-            lWeakScal (I := I) S T a p r ((u + c • v).toFun r) := by
-    filter_upwards [Icc_mem_nhds (by norm_num : (-1 : Real) < 0)
-      (by norm_num : (0 : Real) < 1)] with c hc
-    exact hsplit c hc
-  have hder := hsum.congr_of_eventuallyEq heq
-  refine hder.congr_deriv ?_
-  rw [← intervalIntegral.integral_add hkin.2.1 hpot.2.1]
+  have _hfin : 0 < Module.finrank Real E :=
+    Nat.pos_of_ne_zero (NeZero.ne (Module.finrank Real E))
+  let A : Real → E → E →L[Real] E := fun t x =>
+    chartGramOp (I := I) S.family p (T - (a + t) ^ 2, x)
+  let V : Real → E → Real := fun t x => lWeakScal (I := I) S T a p t x
+  let W : Set (Real × E) := lChartVariationSet (I := I) (M := M) D T a p
+  have hW : IsOpen W := lChartVariationSet_isOpen (I := I) (M := M) D T a p
+  have hA : ContDiffOn Real 1 (Function.uncurry A) W := by
+    change ContDiffOn Real 1
+      (fun q : Real × E => chartGramOp (I := I) S.family p
+        (T - (a + q.1) ^ 2, q.2)) W
+    exact lChartA_contDiffOn (I := I) S hS T a p
+  have hV : ContDiffOn Real 1 (Function.uncurry V) W := by
+    change ContDiffOn Real 1
+      (fun q : Real × E => 2 * (a + q.1) ^ 2 *
+        S.scalar (T - (a + q.1) ^ 2) ((extChartAt I p).symm q.2)) W
+    exact lChartV_contDiffOn (I := I) S hS T a p
+  have hpath : ∀ t ∈ Icc (0 : Real) L,
+      ∀ c ∈ Icc (-1 : Real) 1, (t, u.toFun t + c • v.toFun t) ∈ W := by
+    intro t ht c hc
+    exact ⟨hreg t ht, hbuf (show (c, t) ∈
+      Icc (-1 : Real) 1 ×ˢ Icc (0 : Real) L from ⟨hc, ht⟩)⟩
+  have hself : ∀ t x, (t, x) ∈ W → IsSelfAdjoint (A t x) := by
+    intro t x hx
+    exact chartGramOp_self (I := I) S.family p (T - (a + t) ^ 2, x)
+  have hmain :=
+    DifferentialGeometry.Analysis.Calculus.Variation.hasDerivAt_integral_quadraticLagrangian_line
+      hL u v A V hW hA hV hpath hself
+  have heq : (fun c : Real => lChartAction S T a p (u + c • v)) =ᶠ[nhds (0 : Real)]
+      (fun c : Real => ∫ r in (0 : Real)..L,
+        DifferentialGeometry.Analysis.Calculus.Variation.quadraticLagrangian
+          A V (u + c • v) r) :=
+    Eventually.of_forall fun c => lChartAction_eq_quadraticAction (I := I) S T a p (u + c • v)
+  refine hmain.congr_of_eventuallyEq heq |>.congr_deriv ?_
   apply intervalIntegral.integral_congr
   intro r hr
   have hr' : r ∈ Icc (0 : Real) L := by
@@ -1082,11 +1238,15 @@ theorem hasDerivAt_lChartAction_line
     simpa only [zero_smul, add_zero] using
       hbuf (show ((0 : Real), r) ∈
         Icc (-1 : Real) 1 ×ˢ Icc (0 : Real) L from ⟨by norm_num, hr'⟩)
-  simp only [coeffLineDeriv, zero_smul, add_zero]
-  rw [← lWeak_pos_pair (I := I) S hS T a p u r (v.toFun r)
-    (hreg r hr') hx]
-  simp only [lWeakCoeff, smul_apply, real_inner_smul_left]
-  ring
+  change inner Real (DifferentialGeometry.Analysis.Calculus.Variation.quadraticVariationalForce
+      A V r (u.toFun r) (u.deriv r)) (v.toFun r) +
+      inner Real ((A r (u.toFun r)) (u.deriv r)) (v.deriv r) =
+    inner Real (lChartForce (I := I) S T a p u r) (v.toFun r) +
+      inner Real
+        (chartGramOp (I := I) S.family p
+          (T - (a + r) ^ 2, u.toFun r) (u.deriv r)) (v.deriv r)
+  rw [inner_quadraticVariationalForce_eq_lChartForce (I := I) S hS T a p u r
+    (v.toFun r) hr' (hreg r hr') hx]
 
 omit [SigmaCompactSpace M] in
 theorem lChartAction_weak_euler_lagrange_of_isLocalMinOn

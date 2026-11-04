@@ -11,7 +11,7 @@ public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.Tactic
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LocalODE
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.UniformChartRadius
+public import DifferentialGeometry.Topology.Manifold.UniformChartRadius
 
 @[expose] public section
 

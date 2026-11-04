@@ -16,8 +16,7 @@ open scoped Manifold ContDiff NNReal ENNReal
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 attribute [local instance] sphereDimension cylinderDimension sphereCompact sphereConnected
-open private edistOf_localPullMetric_le
-from DifferentialGeometry.Geometry.Metric.DistancePullback
+open private edistOf_localPullMetric_le from DifferentialGeometry.Geometry.Metric.DistancePullback
 universe u
 namespace DifferentialGeometry.Geometry.Collapse
 

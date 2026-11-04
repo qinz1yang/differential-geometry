@@ -22,6 +22,7 @@ import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Geometry.Metric.Pullback.ActionNaturality
 
 @[expose] public section
 
@@ -59,11 +60,8 @@ theorem unweighted_action_localPullback
         (metricScalarAt (g t) ((p ∘ alpha) t) +
           (g t).inner ((p ∘ alpha) t)
             (lVelocity (I := J) (p ∘ alpha) t) (lVelocity (I := J) (p ∘ alpha) t)) := by
-  apply lintegral_congr_ae
-  filter_upwards [ha] with t ht
-  have hv := lVelocity_comp_of_isLocalDiffeomorph hp ht
-  rw [metricScalarAt_localPull, localPullMetric_inner, hv]
-  rfl
+  exact DifferentialGeometry.Geometry.Metric.intervalIntegral_curveEnergy_localPullMetric_eq
+    g p hp alpha ha
 
 theorem unweighted_action_localPullback_of_contMDiffOn
     (g : ℝ → SmoothRiemannianMetric J N) (p : M → N)
@@ -103,9 +101,23 @@ theorem lDensity_localPullback
     (hp : IsLocalDiffeomorph I J ∞ p) (T : ℝ)
     {alpha : ℝ → M} {s : ℝ} (ha : MDifferentiableAt 𝓘(ℝ, ℝ) I alpha s) :
     lDensity (S.localPullback p hp) T alpha s = lDensity S T (p ∘ alpha) s := by
-  simp only [lDensity, lSpeedSq, SolutionOn.localPullback_scalar,
-    SolutionOn.localPullback_metric, localPullMetric_inner,
-    lVelocity_comp_of_isLocalDiffeomorph hp ha, Function.comp_apply]
+  have h := DifferentialGeometry.Geometry.Metric.curveEnergyDensity_localPullMetric_eq
+    (g := S.base.metric (T - s)) p hp alpha ha
+  calc
+    lDensity (S.localPullback p hp) T alpha s =
+        Real.sqrt s * (metricScalarAt (localPullMetric (S.base.metric (T - s)) p hp) (alpha s) +
+          (localPullMetric (S.base.metric (T - s)) p hp).inner (alpha s)
+            (lVelocity (I := I) alpha s) (lVelocity (I := I) alpha s)) := by
+      unfold lDensity lSpeedSq SolutionOn.scalar SolutionFamily.scalar
+      rw [SolutionOn.localPullback_metric]
+    _ = Real.sqrt s * (metricScalarAt (S.base.metric (T - s)) ((p ∘ alpha) s) +
+          (S.base.metric (T - s)).inner ((p ∘ alpha) s)
+            (lVelocity (I := J) (p ∘ alpha) s)
+            (lVelocity (I := J) (p ∘ alpha) s)) := by
+      exact congrArg (fun x : ℝ => Real.sqrt s * x) h
+    _ = lDensity S T (p ∘ alpha) s := by
+      unfold lDensity lSpeedSq SolutionOn.scalar SolutionFamily.scalar
+      rfl
 
 theorem lRegularizedLagrangian_localPullback
     (S : SolutionOn (I := J) (M := N) D) (p : M → N)
@@ -113,9 +125,11 @@ theorem lRegularizedLagrangian_localPullback
     {alpha : ℝ → M} {s : ℝ} (ha : MDifferentiableAt 𝓘(ℝ, ℝ) I alpha s) :
     lRegularizedLagrangian (S.localPullback p hp) T alpha s =
       lRegularizedLagrangian S T (p ∘ alpha) s := by
-  simp only [lRegularizedLagrangian, SolutionOn.localPullback_scalar,
-    SolutionOn.localPullback_metric, localPullMetric_inner,
-    lVelocity_comp_of_isLocalDiffeomorph hp ha, Function.comp_apply]
+  have h := DifferentialGeometry.Geometry.Metric.metricScalarAt_smul_add_inner_smul_localPullMetric_eq
+    (g := S.base.metric (T - s ^ 2)) p hp alpha ha (2 * s ^ 2) (1 / 2)
+  simpa only [lRegularizedLagrangian, SolutionOn.scalar, SolutionFamily.scalar,
+    SolutionOn.localPullback_metric, Function.comp_apply, add_comm, mul_comm,
+    mul_left_comm, mul_assoc] using h
 
 theorem lRegularizedAction_localPullback
     (S : SolutionOn (I := J) (M := N) D) (p : M → N)

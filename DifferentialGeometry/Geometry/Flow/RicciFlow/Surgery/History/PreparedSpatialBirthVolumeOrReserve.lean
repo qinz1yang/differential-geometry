@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialBirthPhysicalRequestsPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalVolumeOrReserve
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialPhysicalPolicyReserveQuality
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalVolumeOrReserve
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
@@ -27,9 +27,8 @@ universe u
 local instance PreparedSpatialBirthVolumeOrReserve.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (cast_point cast_point_heq ball_mem_iff_of_metric_heq ball_volume_eq_of_metric_heq restricted_controlled_ball)
-open DifferentialGeometry.RicciFlow.Surgery (extended_restricted_controlled_ball)
-open DifferentialGeometry.RicciFlow.Surgery (restricted_small_parabolic_curvature)
 
+open DifferentialGeometry.RicciFlow.Surgery (restricted_small_parabolic_curvature)
 
 set_option maxHeartbeats 600000 in
 private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
@@ -790,7 +789,7 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
     simpa only [κVol, dite_eq_left hA, hVolumeX ρ] using hvolume
   · right
     refine ⟨ρ', ?_, hρ'r, hρρ',
-      extended_restricted_controlled_ball H u tR xR x hxR hball', ?_⟩
+      isParabolicallyRmControlledBall_of_restrict H u tR xR x hxR hball', ?_⟩
     · rw [hσj]
       exact hreserve'
     · simpa only [hVolumeX ρ, hVolumeX ρ'] using hratio

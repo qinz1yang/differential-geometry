@@ -119,7 +119,6 @@ theorem crossover_of_centered_exponential_tails
     μplus μminus u hpos hp hpdecay hBplus hBminus hmeasPlus hmeasMinus
     htailPlus htailMinus
 
-
 theorem crossover_of_centered_level_set_decay
     (μplus μminus : Measure α)
     [IsFiniteMeasure μplus] [IsFiniteMeasure μminus]
@@ -183,7 +182,7 @@ theorem crossover_of_centered_level_set_decay
     hmeasPlus hmeasMinus htailPlus htailMinus
 
 open Bundle Manifold Set
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 
 open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.Integral.DivergenceTheorem
@@ -296,7 +295,6 @@ theorem localizedSpacetimeRpowNorm_inv_le_exponentialTimeRescale_inv
     rw [mul_comm]
   rw [hlhs, hnorm_rhs]
   exact hmain
-
 
 omit [I.Boundaryless] in
 theorem localizedSpacetimeRpowNorm_le_of_exponentialTimeRescale_bound_of_inv_bound

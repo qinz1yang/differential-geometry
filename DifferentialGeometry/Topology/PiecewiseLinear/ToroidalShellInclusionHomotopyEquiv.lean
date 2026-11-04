@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.Piecewise
 public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ToroidalShell
+public import DifferentialGeometry.Topology.Manifold.ToroidalShell
 
 @[expose] public section
 

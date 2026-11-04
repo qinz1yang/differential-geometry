@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SingletonLayers
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ModelBoundaryFace
 
 @[expose] public section
 
@@ -81,10 +82,9 @@ def zeroSlim : SlimPieces zeroW zeroDomains zeroCusps where
   endFn_eq e := e.1.1.1.elim0
 
 theorem noWholeFace (Q : ConnectedClosedOrientedManifold.{0} 3)
-    (F : ModelBoundaryFace (wholePiece Q)) : False := by
-  obtain ⟨x, hx, hcomponent⟩ := F.2
-  rw [wholePiece_boundary] at hx
-  exact hx.elim
+    (F : ModelBoundaryFace (wholePiece Q)) : False :=
+  (DifferentialGeometry.Topology.ThreeManifold.isEmpty_modelBoundaryFace_of_boundary_eq_empty
+    (wholePiece Q) (wholePiece_boundary Q)).false F
 
 def slimZero : ZeroDomains slimW where
   count := 0

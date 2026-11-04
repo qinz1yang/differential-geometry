@@ -327,7 +327,7 @@ private theorem mvfderiv_scalar_compOn
     contMDiff_pi_space.mpr (fun i => TensorRSField.scalar0_smooth (u i).toSection)
   have hFx : DifferentiableAt ℝ F (v x) :=
     (hF.contDiffAt (hU.mem_nhds (hu x))).differentiableAt (by simp)
-  have hchain := hFx.mdifferentiableAt.mvfderiv_comp_apply
+  have hchain := _root_.mvfderiv_comp_apply x hFx.mdifferentiableAt
     (hv.mdifferentiable (by simp) x) X
   change mvfderiv I (F ∘ v) x X = _
   rw [hchain, DifferentialGeometry.mvfderiv_model_apply_eq_fderiv]

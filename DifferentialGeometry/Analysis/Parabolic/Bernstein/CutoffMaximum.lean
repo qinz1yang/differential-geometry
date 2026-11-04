@@ -389,6 +389,10 @@ namespace DifferentialGeometry.RicciFlow
 def polynomialAbsorptionBound (a b c d : Real) : Real :=
   max 1 (max (4 * a / c) (max (4 * b / c) (4 * d / c))) ^ 2
 
+private theorem polynomialAbsorptionBound_eq (a b c d : Real) :
+    polynomialAbsorptionBound a b c d =
+      DifferentialGeometry.Analysis.polynomialAbsorptionBound a b c d := rfl
+
 theorem one_le_polynomialAbsorptionBound (a b c d : Real) :
     1 ≤ polynomialAbsorptionBound a b c d := by
   simpa only [polynomialAbsorptionBound,

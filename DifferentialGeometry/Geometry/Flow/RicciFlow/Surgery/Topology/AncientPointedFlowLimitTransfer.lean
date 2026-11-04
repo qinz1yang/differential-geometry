@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitBoundedCurvature
 public import DifferentialGeometry.Analysis.Calculus.DifferentialInequalityStability
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Metric.Isometry.PartialDiffeomorph
+public import DifferentialGeometry.Topology.Connected.MonotoneCover
 
 @[expose] public section
 
@@ -380,17 +382,8 @@ theorem isometryOn_symm_of_isometryOn {A B : Type*} [TopologicalSpace A]
     ∀ z ∈ e.symm.source, ∀ v w : TangentSpace ThreeSpaceModel z,
       gA.inner (e.symm z) (mfderiv ThreeSpaceModel ThreeSpaceModel e.symm z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e.symm z w) =
         gB.inner z v w := by
-  intro z hz v w
-  have hz' : z ∈ e.target := hz
-  have hsrc : e.symm z ∈ e.source := e.map_target hz'
-  have h := hiso (e.symm z) hsrc (mfderiv ThreeSpaceModel ThreeSpaceModel e.symm z v) (mfderiv ThreeSpaceModel ThreeSpaceModel e.symm z w)
-  rw [mfderiv_apply_mfderiv_symm_apply_of_mem_target e hz',
-    mfderiv_apply_mfderiv_symm_apply_of_mem_target e hz'] at h
-  have hez : e (e.symm z) = z := e.right_inv' hz'
-  rw [← h]
-  generalize e (e.symm z) = y at hez ⊢
-  subst hez
-  rfl
+  exact DifferentialGeometry.Geometry.Metric.isometryOn_symm_of_isometryOn
+    (I := ThreeSpaceModel) e hiso
 
 theorem exists_uniform_neck_transfer_tolerance {alpha r₀ r₁ : ℝ} (ha : 0 < alpha)
     (hsmall : 2 * alpha < 1 / 11) (hr₀ : 0 < r₀) :
@@ -636,28 +629,8 @@ theorem exists_mem_connectedComponent_of_monotone_cover {Y : Type*} [Topological
     (x y : Y) (k₀ : ℕ) :
     ∃ k, k₀ ≤ k ∧ ∃ (hx : x ∈ V k) (hy : y ∈ V k),
       (⟨y, hy⟩ : V k) ∈ connectedComponent (⟨x, hx⟩ : V k) := by
-  let γ := PathConnectedSpace.somePath x y
-  have hcpt : IsCompact (range γ) := isCompact_range γ.continuous
-  obtain ⟨k₁, hk₁⟩ := hcpt.elim_directed_cover (fun k => (V k : Set Y)) (fun k => (V k).isOpen)
-    (fun z _ => mem_iUnion.mpr (hcover z)) hmono.directed_le
-  set k := max k₀ k₁
-  have hsub : range γ ⊆ V k := hk₁.trans (hmono (le_max_right _ _))
-  have hx : x ∈ V k := hsub ⟨0, γ.source⟩
-  have hy : y ∈ V k := hsub ⟨1, γ.target⟩
-  refine ⟨k, le_max_left _ _, hx, hy, ?_⟩
-  let S : Set (V k) := Subtype.val ⁻¹' range γ
-  have hS : IsPreconnected S := by
-    apply (Topology.IsInducing.subtypeVal.isPreconnected_image).mp
-    have himg : Subtype.val '' S = range γ := by
-      ext z
-      constructor
-      · rintro ⟨w, hw, rfl⟩
-        exact hw
-      · intro hz
-        exact ⟨⟨z, hsub hz⟩, hz, rfl⟩
-    exact himg.symm ▸ isPreconnected_range γ.continuous
-  exact hS.subset_connectedComponent (show (⟨x, hx⟩ : V k) ∈ S from ⟨0, γ.source⟩)
-    (show (⟨y, hy⟩ : V k) ∈ S from ⟨1, γ.target⟩)
+  exact DifferentialGeometry.Topology.exists_mem_connectedComponent_of_monotone_cover
+    hmono hcover x y k₀
 
 theorem metricCInfConvergenceOnCompacts_localPull_of_local_flow_limit
     {X : PointedRiemannianSeq.{w, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{w, 0, 0} ThreeSpaceModel}

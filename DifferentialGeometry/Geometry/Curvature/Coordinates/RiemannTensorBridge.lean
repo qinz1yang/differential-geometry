@@ -11,7 +11,7 @@ open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry
 
 open Bundle Manifold Set
-open scoped Manifold Topology ContDiff
+open scoped Manifold _root_.Topology ContDiff
 
 open CovariantDerivative
 

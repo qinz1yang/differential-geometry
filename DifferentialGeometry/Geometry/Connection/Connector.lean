@@ -58,7 +58,7 @@ theorem connector_mfderiv_section (cov : CovariantDerivative I F V)
   let e := trivializationAt F V x
   have he : x ∈ e.baseSet := FiberBundle.mem_baseSet_trivializationAt F V x
   have hcoord := mdifferentiableAt_fiber_coord (I := I) e (z := ⟨x, σ x⟩) he
-  have hderiv := hcoord.mvfderiv_comp_apply (f := T% σ) hσ X
+  have hderiv := _root_.mvfderiv_comp_apply x hcoord hσ X
   have hproj : mfderiv (I.prod 𝓘(ℝ, F)) I TotalSpace.proj (⟨x, σ x⟩ : TotalSpace F V)
       (mfderiv I (I.prod 𝓘(ℝ, F)) (T% σ) x X) = X := by
     have h := congrArg (fun L => L X)
@@ -128,8 +128,8 @@ private theorem connector_coordChange (cov : CovariantDerivative I F V)
     rfl
   have hDR : mvfderiv (I.prod 𝓘(ℝ, F)) (fun y : TotalSpace F V => R y.proj) z U (w' z) =
       mvfderiv I (fun x => R x (w' z)) z.proj X := by
-    have hc := (hR.clm_apply (mdifferentiableAt_const (c := w' z))).mvfderiv_comp_apply
-      (f := TotalSpace.proj) hπ U
+    have hc := _root_.mvfderiv_comp_apply z
+      (hR.clm_apply (mdifferentiableAt_const (c := w' z))) hπ U
     have hd := congrArg (fun L => L U)
       (hRπ.mvfderiv_clm_apply (mdifferentiableAt_const (c := w' z)))
     simp only [mvfderiv_const, ContinuousLinearMap.comp_zero, zero_add,

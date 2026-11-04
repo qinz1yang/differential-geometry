@@ -91,32 +91,6 @@ theorem compContinuousAlternatingMap₂_lsmul_apply
     (ContinuousLinearMap.lsmul 𝕜 𝕜).compContinuousAlternatingMap₂ g h m m' = (g m) • (h m') :=
   rfl
 
-noncomputable def _root_.LinearIsometry.compLeft {𝕜 : Type*} {𝕜₂ : Type*}
-    {𝕜₃ : Type*} (E : Type*) {F : Type*} {G : Type*} [NormedAddCommGroup E]
-    [NormedAddCommGroup F] [NormedAddCommGroup G] [NontriviallyNormedField 𝕜]
-    [NontriviallyNormedField 𝕜₂] [NontriviallyNormedField 𝕜₃] [NormedSpace 𝕜 E]
-    [NormedSpace 𝕜₂ F] [NormedSpace 𝕜₃ G] (σ₁₂ : 𝕜 →+* 𝕜₂) {σ₂₃ : 𝕜₂ →+* 𝕜₃} {σ₁₃ : 𝕜 →+* 𝕜₃}
-    [RingHomCompTriple σ₁₂ σ₂₃ σ₁₃] [RingHomIsometric σ₁₂] [RingHomIsometric σ₂₃]
-    [RingHomIsometric σ₁₃] (f : F →ₛₗᵢ[σ₂₃] G) :
-    (E →SL[σ₁₂] F) →ₛₗᵢ[σ₂₃] (E →SL[σ₁₃] G) :=
-  { ContinuousLinearMap.compSL _ _ _ _ _ f.toContinuousLinearMap with
-    norm_map' := fun _ ↦ f.norm_toContinuousLinearMap_comp }
-
-omit [Fintype ι] in
-theorem compContinuousAlternatingMapCLM_cont [Finite ι] :
-    Continuous (ContinuousAlternatingMap.compContinuousLinearMapCLM :
-    (M →L[𝕜] M') → (M' [⋀^ι]→L[𝕜] N) →L[𝕜] (M [⋀^ι]→L[𝕜] N)) := by
-  let := Fintype.ofFinite ι
-  let φ : (M [⋀^ι]→L[𝕜] N) →ₗᵢ[𝕜] _ := ContinuousAlternatingMap.toContinuousMultilinearMapLI
-  let Φ : ((M' [⋀^ι]→L[𝕜] N) →L[𝕜] (M [⋀^ι]→L[𝕜] N)) →ₗᵢ[𝕜] _ := φ.compLeft _ (RingHom.id _)
-  rw [← Φ.comp_continuous_iff]
-  change Continuous (fun p : M →L[𝕜] M' ↦
-    (ContinuousMultilinearMap.compContinuousLinearMapL (fun _ ↦ p) :
-    ContinuousMultilinearMap 𝕜 (fun _ ↦ M') N →L[𝕜]
-    ContinuousMultilinearMap 𝕜 (fun _ ↦ M) N).comp
-    (ContinuousAlternatingMap.toContinuousMultilinearMapCLM 𝕜))
-  exact Continuous.clm_comp compContinuousMultilinearMapL_diag_continuous continuous_const
-
 end ContinuousLinearMap
 
 namespace ContinuousAlternatingMap
@@ -194,32 +168,6 @@ theorem compContinuousLinearMap_zero {E E' : Type*} [NormedAddCommGroup E] [Norm
 
 end ContinuousAlternatingMap
 
-section Continuous
-
-variable
-  (𝕜 : Type*) [NontriviallyNormedField 𝕜]
-  (ι : Type*) [Finite ι]
-  (F₁ F₂ : Type*) [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]
-  [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂] [ContinuousAdd F₁]
-
-theorem ContinuousAlternatingMap.compContinuousLinearMapL_continuous :
-    Continuous (fun p : F₁ →L[𝕜] F₁ ↦
-    (ContinuousAlternatingMap.compContinuousLinearMapCLM p :
-    (F₁ [⋀^ι]→L[𝕜] F₂) →L[𝕜] (F₁ [⋀^ι]→L[𝕜] F₂))) := by
-  let := Fintype.ofFinite ι
-  let φ : (F₁ [⋀^ι]→L[𝕜] F₂) →ₗᵢ[𝕜] _ := ContinuousAlternatingMap.toContinuousMultilinearMapLI
-  let Φ : ((F₁ [⋀^ι]→L[𝕜] F₂) →L[𝕜] (F₁ [⋀^ι]→L[𝕜] F₂)) →ₗᵢ[𝕜] _ := φ.compLeft _ (RingHom.id _)
-  rw [← Φ.comp_continuous_iff]
-  change Continuous (fun p : F₁ →L[𝕜] F₁ ↦
-    (ContinuousMultilinearMap.compContinuousLinearMapL (fun _ ↦ p) :
-    ContinuousMultilinearMap 𝕜 (fun _ ↦ F₁) F₂ →L[𝕜]
-    ContinuousMultilinearMap 𝕜 (fun _ ↦ F₁) F₂).comp
-    (toContinuousMultilinearMapCLM 𝕜))
-  exact (ContinuousMultilinearMap.compContinuousLinearMapL_diag_continuous 𝕜 ι F₁ F₂).clm_comp
-    continuous_const
-
-end Continuous
-
 section Smooth
 variable {𝕜 ι F₁ F₂} [NontriviallyNormedField 𝕜] [CharZero 𝕜] [Fintype ι] [DecidableEq ι]
   [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
@@ -227,7 +175,7 @@ variable {𝕜 ι F₁ F₂} [NontriviallyNormedField 𝕜] [CharZero 𝕜] [Fin
 open scoped Bundle Manifold
 
 omit [CharZero 𝕜] in
-private theorem norm_alternatization_le (f : ContinuousMultilinearMap 𝕜 (fun _ : ι => F₁) F₂) :
+theorem norm_alternatization_le (f : ContinuousMultilinearMap 𝕜 (fun _ : ι => F₁) F₂) :
     ‖ContinuousMultilinearMap.alternatization f‖ ≤
       (Fintype.card (Equiv.Perm ι) : ℝ) * ‖f‖ := by
   refine ContinuousAlternatingMap.opNorm_le_bound _ (by positivity) fun v => ?_

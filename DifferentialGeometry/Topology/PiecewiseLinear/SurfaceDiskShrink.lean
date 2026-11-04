@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.DiskIsotopy
+public import DifferentialGeometry.Topology.Manifold.DiskIsotopy
 
 @[expose] public section
 
@@ -40,7 +40,6 @@ theorem conjugateMap_localExtension_apply
     rw [κ.symm.conjugateMap_of_notMem _ (by rwa [κ.symm_source])]
     congr 1
     exact Subtype.ext hσv.symm
-
 
 theorem exists_isotopy_shrink_closedBall_embedding
     {S : Type*} [TopologicalSpace S] [T2Space S] [ChartedSpace Plane S]

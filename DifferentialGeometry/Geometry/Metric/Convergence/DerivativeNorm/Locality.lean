@@ -11,7 +11,7 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]

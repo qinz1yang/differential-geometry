@@ -11,7 +11,7 @@ universe u uE uH
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 open Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
 
 open DifferentialGeometry.RicciFlow

@@ -2,13 +2,16 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ScalarJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
-import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 
 @[expose] public section
 
+attribute [local instance] AddCircle.AddCircleFirstJet.instNeZeroNatFinrankReal_differentialGeometry
+
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolev)
+
 
 noncomputable section
 
@@ -22,9 +25,10 @@ namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmers
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
 
+
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private theorem reference_sobolev_spatial_jets
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.contDiff_and_continuousOn_iteratedDeriv_sobolev_curve
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M]
@@ -116,7 +120,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 omit [FiniteDimensional ℝ E] in
-private theorem reference_chart_spatial_jets
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.continuousOn_iteratedDeriv_extChartAt_sobolev_curve
     {P : Type*} [TopologicalSpace P] {S : Set P} {V : Set ℝ} {N : ℕ} {T : ℝ}
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -200,7 +204,9 @@ end
 
 noncomputable section
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolevExponent continuous_fixedAmbientSobolevExponent fixedAmbientSobolevExponent_inclusion fixedAmbientSobolevExponent_three)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolevExponent)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (tensorHsInclusion_fixedAmbientSobolevExponent)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolevExponent_eq_fixedAmbientSobolev)
 
 open Set Filter
 open scoped Manifold ContDiff _root_.Topology
@@ -214,7 +220,7 @@ open DifferentialGeometry.Analysis.Spectral
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private theorem reference_joint_total_sobolev_representatives
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_continuousOn_sobolev_curve_representatives
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M]
@@ -266,7 +272,10 @@ private theorem reference_joint_total_sobolev_representatives
   have hbase : ContinuousOn
       (fun q : P × ℝ => fixedAmbientSobolevExponent e g₀ ((k : ℝ) + 2) (initial q.1))
       (S ×ˢ Icc 0 T) :=
-    ((continuous_fixedAmbientSobolevExponent e g₀ ((k : ℝ) + 2)).comp_continuousOn
+    ((DifferentialGeometry.Analysis.Sobolev.continuous_sobolevClass_of_smoothImmersion
+      (D := SmoothImmersion (I := I) (M := M)) e g₀ ((k : ℝ) + 2)
+      (fun d => d.map) (fun i d => ambientCoordinate d e.map e.smooth i)
+      (fun d => d.smooth) (fun i d y => rfl)).comp_continuousOn
       hinitial).comp continuous_fst.continuousOn (fun _ hq => hq.1)
   refine ⟨Z, hbase.add (R.continuous.comp_continuousOn hWjoint), ?_⟩
   intro p hp t ht
@@ -277,11 +286,11 @@ private theorem reference_joint_total_sobolev_representatives
       B (fixedAmbientSobolev e g₀ (initial p)) := by
     change (ContinuousLinearMap.piLpMap 2 (fun _ : Fin N =>
       tensorHsInclusion (g := g₀) (r := 0) (s := 0) _)) _ = _
-    rw [fixedAmbientSobolevExponent_inclusion]
+    rw [_root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.tensorHsInclusion_fixedAmbientSobolevExponent]
     change fixedAmbientSobolevExponent e g₀ 1 (initial p) =
       (ContinuousLinearMap.piLpMap 2 (fun _ : Fin N =>
         tensorHsInclusion (g := g₀) (r := 0) (s := 0) _)) _
-    rw [← fixedAmbientSobolevExponent_three, fixedAmbientSobolevExponent_inclusion]
+    rw [← _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.fixedAmbientSobolevExponent_eq_fixedAmbientSobolev, _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.tensorHsInclusion_fixedAmbientSobolevExponent]
   have hcorrection : A (R (W k p t)) = L ((u p).toFun t) := by
     rw [← hWpin k p hp t ht]
     apply PiLp.ext

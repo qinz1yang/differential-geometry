@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.Histo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialOwnThresholdDerivatives
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialOwnThresholdDerivatives
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
 
 @[expose] public section
 
@@ -22,7 +21,7 @@ open DifferentialGeometry.RicciFlow.Surgery (castPoint castPoint_heq ball_mem_if
 open DifferentialGeometry.RicciFlow.Surgery (normSq_eq_of_metric_heq)
 open DifferentialGeometry.RicciFlow.Surgery (event_samePresentation_of_prefix)
 open DifferentialGeometry.RicciFlow.Surgery (own_threshold_native_tail_stageMetric)
-open DifferentialGeometry.RicciFlow.Surgery (regularCrossing_iff_of_samePresentation_heq controlled_ball_iff_of_prefix)
+open DifferentialGeometry.RicciFlow.Surgery (regularCrossing_iff_of_samePresentation_heq)
 
 structure ReserveShiftedTracePresentation
     (K J : ObservedHistory.{u}) (c : ℝ) (offset : ℕ) where

@@ -85,39 +85,23 @@ def productHemisphere (b : Bool) (z : UnitDisc.{0}) : ProductSphere :=
 
 theorem productHemisphere_plane (b : Bool) (z : UnitDisc.{0}) :
     productSpherePlane (productHemisphere b z) =
-      Real.sqrt (2 - ‖z.down.val‖ ^ 2) • (if b then z.down.val else star z.down.val) :=
-  (productSphereCoordinates.apply_symm_apply _ |> congrArg Prod.fst)
+      Real.sqrt (2 - ‖z.down.val‖ ^ 2) • (if b then z.down.val else star z.down.val) := by
+  simpa [productHemisphere, productSpherePlane, productSphereCoordinates,
+    DifferentialGeometry.Geometry.spherePlane] using
+    DifferentialGeometry.Geometry.discToClosedHemisphere_plane b z
 
 theorem productHemisphere_height (b : Bool) (z : UnitDisc.{0}) :
     productSphereHeight (productHemisphere b z) =
-      if b then ‖z.down.val‖ ^ 2 - 1 else 1 - ‖z.down.val‖ ^ 2 :=
-  (productSphereCoordinates.apply_symm_apply _ |> congrArg Prod.snd)
+      if b then ‖z.down.val‖ ^ 2 - 1 else 1 - ‖z.down.val‖ ^ 2 := by
+  simpa [productHemisphere, productSphereHeight, productSphereCoordinates,
+    DifferentialGeometry.Geometry.sphereHeight] using
+    DifferentialGeometry.Geometry.discToClosedHemisphere_height b z
 
 theorem productHemisphere_smooth (b : Bool) :
     ContMDiff (𝓡∂ 2) (𝓡 2) ∞ (productHemisphere b) := by
-  have hv := contMDiff_disc_val.{0}
-  have hn : ContMDiff (𝓡∂ 2) 𝓘(ℝ, ℝ) ∞ (fun z : UnitDisc.{0} => ‖z.down.val‖ ^ 2) :=
-    (contDiff_norm_sq ℝ).contMDiff.comp hv
-  have hs : ContMDiff (𝓡∂ 2) 𝓘(ℝ, ℝ) ∞
-      (fun z : UnitDisc.{0} => Real.sqrt (2 - ‖z.down.val‖ ^ 2)) := by
-    intro z
-    apply (Real.contDiffAt_sqrt ?_).contMDiffAt.comp z ((contMDiff_const.sub hn) z)
-    have hb : ‖z.down.val‖ ^ 2 ≤ 1 := z.down.property
-    linarith
-  have hw : ContMDiff (𝓡∂ 2) 𝓘(ℝ, ℂ) ∞
-      (fun z : UnitDisc.{0} => if b then z.down.val else star z.down.val) := by
-    cases b
-    · exact Complex.conjCLE.contDiff.contMDiff.comp hv
-    · exact hv
-  have hh : ContMDiff (𝓡∂ 2) 𝓘(ℝ, ℝ) ∞
-      (fun z : UnitDisc.{0} => if b then ‖z.down.val‖ ^ 2 - 1 else 1 - ‖z.down.val‖ ^ 2) := by
-    cases b
-    · exact contMDiff_const.sub hn
-    · exact hn.sub contMDiff_const
-  have hval : ContMDiff (𝓡∂ 2) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞
-      (fun z => (productHemisphere b z).val) :=
-    productSphereCoordinates.symm.contDiff.contMDiff.comp ((hs.smul hw).prodMk_space hh)
-  exact ContMDiff.codRestrict_sphere hval (fun z => (productHemisphere b z).property)
+  change ContMDiff (𝓡∂ 2) (𝓡 2) ∞
+    (DifferentialGeometry.Geometry.discToClosedHemisphere b)
+  exact DifferentialGeometry.Geometry.discToClosedHemisphere_smooth b
 
 def productHemisphereInverse (b : Bool) (x : ProductSphere) : ℂ :=
   let v := (Real.sqrt (if b then 1 - productSphereHeight x else
@@ -151,33 +135,9 @@ theorem productHemisphereInverse_smoothAt (b : Bool) (x : ProductSphere)
 
 theorem productHemisphere_mfderiv_bijective (b : Bool) (z : UnitDisc.{0}) :
     Function.Bijective (mfderiv (𝓡∂ 2) (𝓡 2) (productHemisphere b) z) := by
-  have hp : 0 < if b then 1 - productSphereHeight (productHemisphere b z)
-      else 1 + productSphereHeight (productHemisphere b z) := by
-    rw [productHemisphere_height]
-    have hz : ‖z.down.val‖ ^ 2 ≤ 1 := z.down.property
-    cases b <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> linarith
-  have hc := mfderiv_comp z
-    ((productHemisphereInverse_smoothAt b (productHemisphere b z) hp).mdifferentiableAt (by simp))
-    ((productHemisphere_smooth b).mdifferentiableAt (by simp))
-  have he : productHemisphereInverse b ∘ productHemisphere b =
-      fun w : UnitDisc.{0} => w.down.val := funext (productHemisphereInverse_apply b)
-  rw [he] at hc
-  have hv : Function.Bijective
-      (mfderiv (𝓡∂ 2) 𝓘(ℝ, ℂ) (fun w : UnitDisc.{0} => w.down.val) z) := by
-    rw [show (fun w : UnitDisc.{0} => w.down.val) =
-      Subtype.val ∘ (uliftDiffeomorph (𝓡∂ 2) unitDiscSet).symm by rfl,
-      mfderiv_comp z (unitDiscAtlas.contMDiff_subtype_val.mdifferentiableAt (by simp))
-        ((uliftDiffeomorph (𝓡∂ 2) unitDiscSet).symm.contMDiff.mdifferentiableAt (by simp))]
-    exact (unitDiscAtlas.mfderiv_subtypeVal_bijective z.down).comp
-      ((uliftDiffeomorph (𝓡∂ 2) unitDiscSet).symm.mfderivToContinuousLinearEquiv
-        (by simp) z).bijective
-  have hi : Function.Injective (mfderiv (𝓡∂ 2) (𝓡 2) (productHemisphere b) z) := by
-    intro v w hvw
-    apply hv.injective
-    rw [hc]
-    exact congrArg (mfderiv (𝓡 2) 𝓘(ℝ, ℂ) (productHemisphereInverse b)
-      (productHemisphere b z)) hvw
-  exact ⟨hi, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank rfl).mp hi⟩
+  change Function.Bijective (mfderiv (𝓡∂ 2) (𝓡 2)
+    (DifferentialGeometry.Geometry.discToClosedHemisphere b) z)
+  exact DifferentialGeometry.Geometry.discToClosedHemisphere_mfderiv_bijective b z
 
 def productHemisphereSide (b : Bool) (x : ProductSphere) : Prop :=
   if b then productSphereHeight x ≤ 0 else 0 ≤ productSphereHeight x
@@ -238,17 +198,13 @@ theorem productHemisphere_preimage (b : Bool) (x : ProductSphere)
     cases b <;> simp only [Bool.false_eq_true, ↓reduceIte] <;> ring
 
 theorem productHemisphere_injective (b : Bool) : Injective (productHemisphere b) := by
-  intro z w he
-  apply ULift.ext
-  apply Subtype.ext
-  exact (productHemisphereInverse_apply b z).symm.trans
-    ((congrArg (productHemisphereInverse b) he).trans (productHemisphereInverse_apply b w))
+  change Function.Injective (DifferentialGeometry.Geometry.discToClosedHemisphere b)
+  exact DifferentialGeometry.Geometry.discToClosedHemisphere_injective b
 
 theorem productHemisphere_covers (x : ProductSphere) :
     ∃ b z, productHemisphere b z = x := by
-  rcases le_total (productSphereHeight x) 0 with hx | hx
-  · exact ⟨true, productHemispherePreimage true x hx, productHemisphere_preimage true x hx⟩
-  · exact ⟨false, productHemispherePreimage false x hx, productHemisphere_preimage false x hx⟩
+  simpa [productHemisphere] using
+    DifferentialGeometry.Geometry.discToClosedHemisphere_covers x
 
 theorem productDiscCollar_norm_sq (t : Circle) (h : EuclideanHalfSpace 1)
     (hh : h.val 0 < 1) :
@@ -313,19 +269,26 @@ theorem productCarrierHemisphere_covers
 def productSphereEquator (t : Circle) : ProductSphere :=
   productSphereOfCoordinates t 0 (by rw [Circle.norm_coe]; norm_num)
 
+private theorem productSphereEquator_eq_sphereEquator (t : Circle) :
+    productSphereEquator t = DifferentialGeometry.Geometry.sphereEquator t := by
+  apply productSphere_ext
+  · rw [productSphereEquator, productSpherePlane_ofCoordinates]
+    change (t : ℂ) = DifferentialGeometry.Geometry.spherePlane
+      (DifferentialGeometry.Geometry.sphereEquator t)
+    rw [DifferentialGeometry.Geometry.sphereEquator_plane]
+  · rw [productSphereEquator, productSphereHeight_ofCoordinates]
+    change 0 = DifferentialGeometry.Geometry.sphereHeight
+      (DifferentialGeometry.Geometry.sphereEquator t)
+    rw [DifferentialGeometry.Geometry.sphereEquator_height]
+
 theorem productSphere_eq_equator_of_height_zero (x : ProductSphere)
     (hx : productSphereHeight x = 0) :
     x = productSphereEquator (unitOf (productSpherePlane x)) := by
-  have hn : ‖productSpherePlane x‖ = 1 := by
-    have hc := productSphere_coordinates x
-    rw [hx] at hc
-    nlinarith [norm_nonneg (productSpherePlane x)]
-  apply productSphere_ext
-  · rw [productSphereEquator, productSpherePlane_ofCoordinates]
-    have hu := norm_smul_unitOf (productSpherePlane x)
-    rw [hn, one_smul] at hu
-    exact hu.symm
-  · rw [productSphereEquator, productSphereHeight_ofCoordinates, hx]
+  rw [productSphereEquator_eq_sphereEquator]
+  exact DifferentialGeometry.Geometry.sphere_eq_sphereEquator_of_height_zero x
+    (by
+      simpa [productSphereHeight, productSphereCoordinates,
+        DifferentialGeometry.Geometry.sphereHeight] using hx)
 
 theorem productDiscCollar_scale (t : Circle) (h : EuclideanHalfSpace 1)
     (hh : h.val 0 < 1) :
@@ -403,16 +366,13 @@ def productEquatorRadius (s : ℝ) : ℝ := √(1 - seamClamp s ^ 2)
 
 theorem productEquatorRadius_sq (s : ℝ) :
     productEquatorRadius s ^ 2 = 1 - seamClamp s ^ 2 := by
-  apply Real.sq_sqrt
-  have hl := neg_one_le_seamClamp s
-  have hr := seamClamp_le_one s
-  nlinarith
+  simpa [productEquatorRadius, DifferentialGeometry.Geometry.sphereEquatorRadius] using
+    DifferentialGeometry.Geometry.sphereEquatorRadius_sq s
 
 theorem productEquatorRadius_pos {s : ℝ} (hs : s ∈ Ioo (-1) 1) :
     0 < productEquatorRadius s := by
-  rw [productEquatorRadius, seamClamp_of_mem hs.1.le hs.2.le]
-  apply Real.sqrt_pos.mpr
-  nlinarith [hs.1, hs.2]
+  simpa [productEquatorRadius, DifferentialGeometry.Geometry.sphereEquatorRadius] using
+    DifferentialGeometry.Geometry.sphereEquatorRadius_pos hs
 
 def productEquatorMap (y : Circle × ℝ) : ProductSphere :=
   productSphereOfCoordinates (productEquatorRadius y.2 • (y.1 : ℂ)) (seamClamp y.2) (by
@@ -424,39 +384,53 @@ def productEquatorMap (y : Circle × ℝ) : ProductSphere :=
 def productEquatorInv (x : ProductSphere) : Circle × ℝ :=
   (unitOf (productSpherePlane x), productSphereHeight x)
 
+private theorem productEquatorRadius_eq_sphereEquatorRadius (s : ℝ) :
+    productEquatorRadius s =
+      DifferentialGeometry.Geometry.sphereEquatorRadius s := rfl
+
+private theorem productEquatorMap_eq_sphereEquatorMap (y : Circle × ℝ) :
+    productEquatorMap y = DifferentialGeometry.Geometry.sphereEquatorMap y := by
+  apply Subtype.ext
+  rfl
+
 theorem productEquatorMap_plane (y : Circle × ℝ) :
-    productSpherePlane (productEquatorMap y) = productEquatorRadius y.2 • (y.1 : ℂ) :=
-  productSpherePlane_ofCoordinates _ _ _
+    productSpherePlane (productEquatorMap y) = productEquatorRadius y.2 • (y.1 : ℂ) := by
+  rw [productEquatorMap_eq_sphereEquatorMap]
+  change DifferentialGeometry.Geometry.spherePlane
+      (DifferentialGeometry.Geometry.sphereEquatorMap y) =
+    productEquatorRadius y.2 • (y.1 : ℂ)
+  rw [productEquatorRadius_eq_sphereEquatorRadius]
+  exact DifferentialGeometry.Geometry.sphereEquatorMap_plane y
 
 theorem productEquatorMap_height (y : Circle × ℝ) :
-    productSphereHeight (productEquatorMap y) = seamClamp y.2 :=
-  productSphereHeight_ofCoordinates _ _ _
+    productSphereHeight (productEquatorMap y) = seamClamp y.2 := by
+  rw [productEquatorMap_eq_sphereEquatorMap]
+  change DifferentialGeometry.Geometry.sphereHeight
+      (DifferentialGeometry.Geometry.sphereEquatorMap y) = seamClamp y.2
+  exact DifferentialGeometry.Geometry.sphereEquatorMap_height y
 
 theorem productEquator_height_mem {x : ProductSphere} (hx : productSpherePlane x ≠ 0) :
     productSphereHeight x ∈ Ioo (-1) 1 := by
-  have hp := norm_pos_iff.mpr hx
-  have he := productSphere_coordinates x
-  have hb := productSphereHeight_bounds x
-  constructor <;> nlinarith
+  simpa [productSpherePlane, productSphereHeight, productSphereCoordinates,
+    DifferentialGeometry.Geometry.spherePlane,
+    DifferentialGeometry.Geometry.sphereHeight] using
+    DifferentialGeometry.Geometry.sphereEquator_height_mem
+      (x := x) (by
+        simpa [productSpherePlane, productSphereCoordinates,
+          DifferentialGeometry.Geometry.spherePlane] using hx)
 
 theorem productEquatorRadius_height (x : ProductSphere) :
     productEquatorRadius (productSphereHeight x) = ‖productSpherePlane x‖ := by
-  have hb := productSphereHeight_bounds x
-  rw [productEquatorRadius, seamClamp_of_mem hb.1 hb.2]
-  have he : 1 - productSphereHeight x ^ 2 = ‖productSpherePlane x‖ ^ 2 := by
-    linarith [productSphere_coordinates x]
-  rw [he, Real.sqrt_sq (norm_nonneg _)]
+  simpa [productEquatorRadius, DifferentialGeometry.Geometry.sphereEquatorRadius,
+    productSpherePlane, productSphereHeight, productSphereCoordinates,
+    DifferentialGeometry.Geometry.spherePlane,
+    DifferentialGeometry.Geometry.sphereHeight] using
+    DifferentialGeometry.Geometry.sphereEquatorRadius_height x
 
 theorem productEquatorRadius_smooth :
     ContDiffOn ℝ ∞ productEquatorRadius (Ioo (-1) 1) := by
-  intro s hs
-  have hn : 1 - s ^ 2 ≠ 0 := by nlinarith [hs.1, hs.2]
-  have hd : ContDiffAt ℝ ∞ (fun t : ℝ => √(1 - t ^ 2)) s :=
-    (Real.contDiffAt_sqrt hn).comp s (contDiff_const.sub (contDiff_id.pow 2)).contDiffAt
-  apply hd.contDiffWithinAt.congr
-  · intro t ht
-    rw [productEquatorRadius, seamClamp_of_mem ht.1.le ht.2.le]
-  · rw [productEquatorRadius, seamClamp_of_mem hs.1.le hs.2.le]
+  change ContDiffOn ℝ ∞ DifferentialGeometry.Geometry.sphereEquatorRadius (Ioo (-1) 1)
+  exact DifferentialGeometry.Geometry.sphereEquatorRadius_smooth
 
 def productEquator :
     PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (𝓡 2) (Circle × ℝ) ProductSphere ∞ :=

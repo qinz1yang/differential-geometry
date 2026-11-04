@@ -25,6 +25,7 @@ import all Mathlib.Topology.Algebra.Group.Quotient
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.NhdsWithin
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Topology.Order.FiniteStage
 
 @[expose] public section
 
@@ -33,6 +34,7 @@ noncomputable section
 universe u v
 
 open Bundle Manifold Set Filter MeasureTheory CategoryTheory
+open DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.RicciFlow.Extinction.Width
@@ -166,6 +168,15 @@ def historyStageAt (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) :
     refine ⟨0, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩⟩
     simpa only [H.time_zero] using t.2.1)
 
+private theorem historyStageAt_eq_stageAt (H : ObservedHistory.{u})
+    (t : Icc (0 : ℝ) H.horizon) :
+    historyStageAt H t = StageIndex.stageAt H.time t.1 := by
+  have h0 : H.time 0 ≤ t.1 := by
+    rw [H.time_zero]
+    exact t.2.1
+  rw [StageIndex.stageAt_of_le h0]
+  rfl
+
 def historyStageTime (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1)) :
     Icc (0 : ℝ) H.horizon :=
   ⟨H.time j, by
@@ -176,12 +187,8 @@ def historyStageTime (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1)) :
 
 theorem historyStageAt_stageTime (H : ObservedHistory.{u})
     (j : Fin (H.eventCount + 1)) : historyStageAt H (historyStageTime H j) = j := by
-  apply le_antisymm
-  · apply Finset.max'_le
-    intro k hk
-    exact H.time_strictMono.le_iff_le.mp (Finset.mem_filter.mp hk).2
-  · apply Finset.le_max'
-    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, le_rfl⟩
+  rw [historyStageAt_eq_stageAt]
+  simpa only [historyStageTime] using StageIndex.stageAt_time H.time_strictMono j
 
 def historyStageMetric (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1)) :
     ℝ → (H.stage j).Metric :=
@@ -223,25 +230,14 @@ theorem historyStageAt_of_mem_incoming (H : ObservedHistory.{u})
     (i : Fin H.eventCount) (t : Icc (0 : ℝ) H.horizon)
     (ht : t.1 ∈ Ico (H.time i.castSucc) (H.time i.succ)) :
     historyStageAt H t = i.castSucc := by
-  apply le_antisymm
-  · apply Finset.max'_le
-    intro k hk
-    have hkt : H.time k < H.time i.succ := (Finset.mem_filter.mp hk).2.trans_lt ht.2
-    have hki : k < i.succ := H.time_strictMono.lt_iff_lt.mp hkt
-    have hcast : i.castSucc.val = i.val := rfl
-    have hsucc : i.succ.val = i.val + 1 := rfl
-    have hval : k.val < i.succ.val := hki
-    change k.val ≤ i.castSucc.val
-    omega
-  · apply Finset.le_max'
-    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, ht.1⟩
+  rw [historyStageAt_eq_stageAt]
+  exact StageIndex.stageAt_of_mem_Ico H.time_strictMono ht
 
 theorem historyStageAt_of_mem (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) (ht : H.time (Fin.last H.eventCount) ≤ t.1) :
     historyStageAt H t = Fin.last H.eventCount := by
-  apply le_antisymm (Fin.le_last _)
-  apply Finset.le_max'
-  exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, ht⟩
+  rw [historyStageAt_eq_stageAt]
+  exact StageIndex.stageAt_of_mem_Ici H.time_strictMono ht
 
 theorem historyStageMetric_initial (H : ObservedHistory.{u})
     (j : Fin (H.eventCount + 1)) :
@@ -296,80 +292,67 @@ def historyStageDomain (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1)) : 
   Fin.lastCases (Icc (H.time (Fin.last H.eventCount)) H.horizon)
     (fun i => Ico (H.time i.castSucc) (H.time i.succ)) j
 
-theorem historyStageAt_mem (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) :
-    t.1 ∈ historyStageDomain H (historyStageAt H t) := by
-  have hmem : historyStageAt H t ∈ Finset.univ.filter (fun k => H.time k ≤ t.1) := by
-    unfold historyStageAt
-    exact Finset.max'_mem _ _
-  have hstart : H.time (historyStageAt H t) ≤ t.1 := (Finset.mem_filter.mp hmem).2
-  generalize hj : historyStageAt H t = j at *
+private theorem historyStageDomain_eq_stageDomain (H : ObservedHistory.{u})
+    (j : Fin (H.eventCount + 1)) :
+    historyStageDomain H j =
+      StageIndex.stageDomain H.time j ∩ Icc (0 : ℝ) H.horizon := by
   cases j using Fin.lastCases with
   | last =>
-    simp only [historyStageDomain, Fin.lastCases_last, Set.mem_Icc]
-    exact ⟨hstart, t.2.2⟩
+    ext t
+    simp only [historyStageDomain, Fin.lastCases_last, StageIndex.stageDomain,
+      Fin.lastCases_last, mem_inter_iff, mem_Icc, mem_Ici]
+    constructor
+    · rintro ⟨h1, h2⟩
+      have h0 : (0 : ℝ) ≤ H.time (Fin.last H.eventCount) := by
+        rw [← H.time_zero]
+        exact H.time_strictMono.monotone (Fin.zero_le _)
+      exact ⟨h1, h0.trans h1, h2⟩
+    · rintro ⟨h1, -, h2⟩
+      exact ⟨h1, h2⟩
   | cast i =>
-    simp only [historyStageDomain, Fin.lastCases_castSucc, Set.mem_Ico]
-    refine ⟨hstart, ?_⟩
-    by_contra h
-    have hmem : i.succ ∈ Finset.univ.filter (fun k => H.time k ≤ t.1) :=
-      Finset.mem_filter.mpr ⟨Finset.mem_univ _, le_of_not_gt h⟩
-    have hle : i.succ ≤ historyStageAt H t := Finset.le_max' _ _ hmem
-    rw [hj] at hle
-    have hcast : i.castSucc.val = i.val := rfl
-    have hsucc : i.succ.val = i.val + 1 := rfl
-    have hval : i.succ.val ≤ i.castSucc.val := hle
-    omega
+    ext t
+    simp only [historyStageDomain, Fin.lastCases_castSucc, StageIndex.stageDomain,
+      Fin.lastCases_castSucc, mem_inter_iff, mem_Ico, mem_Icc]
+    constructor
+    · intro h
+      have h1 : H.time i.castSucc ≤ t := h.1
+      have h2 : t < H.time i.succ := h.2
+      have h0 : (0 : ℝ) ≤ H.time i.castSucc := by
+        rw [← H.time_zero]
+        exact H.time_strictMono.monotone (Fin.zero_le _)
+      have hh : H.time i.succ ≤ H.horizon :=
+        (H.time_strictMono.monotone (Fin.le_last i.succ)).trans H.time_le_horizon
+      exact ⟨⟨h1, h2⟩, h0.trans h1, h2.le.trans hh⟩
+    · intro h
+      exact ⟨h.1.1, h.1.2⟩
+
+theorem historyStageAt_mem (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) :
+    t.1 ∈ historyStageDomain H (historyStageAt H t) := by
+  rw [historyStageAt_eq_stageAt, historyStageDomain_eq_stageDomain]
+  have h0 : H.time 0 ≤ t.1 := by
+    rw [H.time_zero]
+    exact t.2.1
+  exact ⟨StageIndex.stageAt_mem h0, t.2⟩
 
 theorem historyStageAt_eventually_eq_of_not_event (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon)
     (ht : ∀ i : Fin H.eventCount, t.1 ≠ H.time i.succ) :
     ∀ᶠ s in 𝓝 t, historyStageAt H s = historyStageAt H t := by
-  have hall : ∀ᶠ s in 𝓝 t, ∀ k : Fin (H.eventCount + 1),
-      H.time k ≤ s.1 ↔ H.time k ≤ t.1 := by
-    apply eventually_all.mpr
-    intro k
-    by_cases hk : k = 0
-    · subst k
-      exact Eventually.of_forall fun s => by simp [H.time_zero, s.2.1, t.2.1]
-    have hne : H.time k ≠ t.1 := by
-      obtain ⟨i, rfl⟩ := Fin.exists_succ_eq_of_ne_zero hk
-      exact (ht i).symm
-    rcases lt_or_gt_of_ne hne with hlt | hgt
-    · filter_upwards [(continuous_subtype_val.tendsto t).eventually (eventually_gt_nhds hlt)]
-        with s hs
-      simp [hs.le, hlt.le]
-    · filter_upwards [(continuous_subtype_val.tendsto t).eventually (eventually_lt_nhds hgt)]
-        with s hs
-      simp [not_le.mpr hs, not_le.mpr hgt]
-  filter_upwards [hall] with s hs
-  have he : Finset.univ.filter (fun k => H.time k ≤ s.1) =
-      Finset.univ.filter (fun k => H.time k ≤ t.1) := by
-    ext k
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, hs k]
-  unfold historyStageAt
-  simp only [he]
+  have h := StageIndex.stageAt_eventually_eq_of_not_event H.time_strictMono ht
+  exact (continuous_subtype_val.continuousAt.tendsto.eventually h).mono fun s hs => by
+    rw [historyStageAt_eq_stageAt H s, historyStageAt_eq_stageAt H t]
+    exact hs
 
 theorem historyStageAt_eventually_eq_right (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) :
     ∀ᶠ s in 𝓝[Ici t] t, historyStageAt H s = historyStageAt H t := by
-  have hall : ∀ᶠ s in 𝓝[Ici t] t, ∀ k : Fin (H.eventCount + 1),
-      H.time k ≤ s.1 ↔ H.time k ≤ t.1 := by
-    apply eventually_all.mpr
-    intro k
-    by_cases hk : H.time k ≤ t.1
-    · filter_upwards [self_mem_nhdsWithin] with s hs
-      exact iff_of_true (hk.trans hs) hk
-    · have hlt : t.1 < H.time k := lt_of_not_ge hk
-      have he := (continuous_subtype_val.tendsto t).eventually (eventually_lt_nhds hlt)
-      filter_upwards [he.filter_mono inf_le_left] with s hs
-      exact iff_of_false (not_le.mpr hs) hk
-  filter_upwards [hall] with s hs
-  have he : Finset.univ.filter (fun k => H.time k ≤ s.1) =
-      Finset.univ.filter (fun k => H.time k ≤ t.1) := by
-    ext k
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, hs k]
-  unfold historyStageAt
-  simp only [he]
+  have hmap : Tendsto (fun s : Icc (0 : ℝ) H.horizon => s.1) (𝓝[Ici t] t)
+      (𝓝[Ici t.1] t.1) :=
+    continuous_subtype_val.continuousWithinAt.tendsto_nhdsWithin fun s hs => hs
+  have h := StageIndex.stageAt_eventually_eq_right H.time_strictMono t.1
+  exact (hmap.eventually h).mono fun s hs => by
+    rw [historyStageAt_eq_stageAt H s, historyStageAt_eq_stageAt H t]
+    exact hs
 
 theorem continuousOn_historyStageComponentWidth (H : ObservedHistory.{u})
     (j : Fin (H.eventCount + 1)) (c : ConnectedComponents (H.stage j).Carrier)

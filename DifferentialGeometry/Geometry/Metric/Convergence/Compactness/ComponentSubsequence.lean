@@ -13,10 +13,10 @@ noncomputable section
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open scoped Manifold ContDiff Topology BigOperators
+open scoped Manifold ContDiff _root_.Topology BigOperators
 
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
-open Filter Topology
+open Filter _root_.Topology
 open DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

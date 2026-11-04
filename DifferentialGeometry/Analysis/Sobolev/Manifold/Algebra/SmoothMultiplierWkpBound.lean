@@ -1,33 +1,26 @@
 module
 
-public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Iterated
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
 
 @[expose] public section
 
 noncomputable section
 
-open MeasureTheory Set Filter Topology Bundle Manifold Function
-open scoped Manifold ContDiff ENNReal NNReal
+open MeasureTheory Set Filter Topology Function
+open scoped ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry
 namespace Analysis
 namespace Sobolev
-namespace Chart
+namespace Euclidean
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
-variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [FiniteDimensional ℝ E] in
-private lemma wkpNorm_eta_target_le_split
+lemma iteratedWeakSobolevNorm_one_smooth_mul_le
     {p : ℝ≥0∞} (hp_one : 1 ≤ p) (_hp_top : p ≠ (⊤ : ℝ≥0∞))
     {Ω : Set EuclN} (hΩ_open : IsOpen Ω)
     {η : EuclN → ℝ} (hη_smooth : ContDiff ℝ (⊤ : ℕ∞) η)
@@ -55,7 +48,7 @@ private lemma wkpNorm_eta_target_le_split
               (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
                 (d := Module.finrank ℝ E) p i v Ω) p (volume.restrict Ω) := by
     intro v
-    have h := EuclideanIterated.wkpNorm_succ_eq (d := Module.finrank ℝ E) 0 p v Ω
+    have h := wkpNorm_succ_eq_eLpNorm_add_sum_partial (d := Module.finrank ℝ E) 0 p Ω v
     rw [show (0 : ℕ) + 1 = 1 from rfl] at h
     rw [h]
     simp only [DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_zero]
@@ -186,7 +179,7 @@ private lemma wkpNorm_eta_target_le_split
   refine add_le_add (le_refl _) ?_
   exact le_self_add
 
-end Chart
+end Euclidean
 end Sobolev
 end Analysis
 end DifferentialGeometry

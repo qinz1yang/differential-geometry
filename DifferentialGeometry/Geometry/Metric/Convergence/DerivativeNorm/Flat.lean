@@ -15,7 +15,7 @@ noncomputable section
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 open TopologicalSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

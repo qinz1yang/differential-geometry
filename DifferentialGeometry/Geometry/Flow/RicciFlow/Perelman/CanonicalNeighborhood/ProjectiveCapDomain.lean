@@ -2,14 +2,12 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectiveCapCore
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalSlab
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectiveCapCore
-import all DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderDiagonalSlab
 import all DifferentialGeometry.Topology.ProjectiveSpace.CylinderDiagonalSlab
 
 @[expose] public section
 
 section
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (capCore_diagonalSlab)
+
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient (closedSlab closedSlab_eq_image isCompact_closedSlab isConnected_closedSlab closure_interior_closedSlab)
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient (exists_boundary_chart_closedSlab_image)
 
@@ -25,7 +23,7 @@ open KappaSolutions.CylinderDiagonalQuotient
 
 universe u
 
-private theorem exists_projective_compactDomain_diagonalSlab
+theorem exists_compact_domain_diagonal_slab_with_cap_core
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
     {L : ℝ} (hL : 0 < L) :
@@ -48,7 +46,7 @@ private theorem exists_projective_compactDomain_diagonalSlab
   refine ⟨K, hr, ?_⟩
   change Nonempty (CapCore (d '' closedSlab L))
   rw [hr]
-  exact capCore_diagonalSlab d hL
+  exact nonempty_cap_core_diagonal_slab d hL
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -57,7 +55,6 @@ end
 end
 
 section
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (diagonalSlab_mem_interior_iff)
 
 noncomputable section
 
@@ -68,7 +65,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem exists_projective_compactDomain_around_diagonalPoint
+theorem exists_compact_domain_diagonal_slab_with_cap_core_around_point
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
     {L : ℝ} (hL : 0 < L) (p : Cylinder) (hp : |p.2| < L) :
@@ -76,10 +73,10 @@ private theorem exists_projective_compactDomain_around_diagonalPoint
       K.carrier = d '' (Geometry.cylinderDiagonalQuotientMap '' (univ ×ˢ Icc (-L) L)) ∧
       Nonempty (CapCore K.carrier) ∧
       d (Geometry.cylinderDiagonalQuotientMap p) ∈ interior K.carrier := by
-  obtain ⟨K,hK,hcore⟩ := exists_projective_compactDomain_diagonalSlab d hL
+  obtain ⟨K,hK,hcore⟩ := exists_compact_domain_diagonal_slab_with_cap_core d hL
   refine ⟨K,hK,hcore,?_⟩
   rw [hK]
-  exact (diagonalSlab_mem_interior_iff d L p).2 hp
+  exact (DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient.mem_interior_image_slab_iff d L p).2 hp
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -88,8 +85,8 @@ end
 end
 
 section
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (diagonalSlab_subset_interior)
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient (exists_geometry_normalized_slab_collar)
+
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient (exists_normalized_slab_collar_with_frontier)
 
 noncomputable section
 
@@ -101,7 +98,7 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open KappaSolutions.CylinderDiagonalQuotient
 
-private theorem exists_projective_diagonal_slab_with_collar
+theorem exists_compact_domain_diagonal_slab_with_cap_core_and_collar
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     (d : Geometry.CylinderDiagonalQuotient ≃ₘ⟮CylinderModel, ThreeSpaceModel⟯ M)
     (p : Cylinder) {L R : ℝ} (hp : |p.2| < L) (hLR : L < R) :
@@ -124,12 +121,12 @@ private theorem exists_projective_diagonal_slab_with_collar
       Disjoint (frontier K.carrier) (frontier U) := by
   intro U
   have hL : 0 < L := lt_of_le_of_lt (abs_nonneg p.2) hp
-  obtain ⟨K,hK,hcore,hpK⟩ := exists_projective_compactDomain_around_diagonalPoint d hL p hp
+  obtain ⟨K,hK,hcore,hpK⟩ := exists_compact_domain_diagonal_slab_with_cap_core_around_point d hL p hp
   obtain ⟨tube,htube,hdom,himage,hin,hout,hunion,hover,hfront,hdisj⟩ :=
-    exists_geometry_normalized_slab_collar d hL hLR
+    DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient.exists_normalized_slab_collar_with_frontier d hL hLR
   refine ⟨K,tube,hK,hcore,hpK,?_⟩
   rw [hK]
-  exact ⟨diagonalSlab_subset_interior d hLR, htube, hdom, himage, hin, hout,
+  exact ⟨DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.CylinderDiagonalQuotient.image_slab_subset_interior_of_lt d hLR, htube, hdom, himage, hin, hout,
     hunion, hover, hfront, hdisj⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

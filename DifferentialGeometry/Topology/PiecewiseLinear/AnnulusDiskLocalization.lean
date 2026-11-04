@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Frontier
+public import DifferentialGeometry.Topology.Manifold.Frontier
 
 @[expose] public section
 

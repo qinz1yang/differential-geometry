@@ -43,29 +43,19 @@ abbrev carrier : CompactCarrier.{u} where
     (EuclideanSpace ℝ (Fin 3)) P.Carrier
   orientation := P.orientation
 
-def openUnivDiffeomorph {M : Type*} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
-    (U : TopologicalSpace.Opens M) (h : ∀ x : M, x ∈ U) : U ≃ₘ⟮𝓡 3, 𝓡 3⟯ M where
-  toFun := Subtype.val
-  invFun x := ⟨x, h x⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  contMDiff_toFun := contMDiff_subtype_val
-  contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff U _).mp contMDiff_id
-
 def interiorDiffeomorph : (carrier P).interior ≃ₘ⟮𝓡 3, 𝓡 3⟯ P.Carrier :=
-  openUnivDiffeomorph _ (fun _ => BoundarylessManifold.isInteriorPoint)
+  Diffeomorph.opensOfForallMem _ (fun _ => BoundarylessManifold.isInteriorPoint)
 
 def pieceInteriorDiffeomorph :
     (carrier P).pieceInterior ⊤ ≃ₘ⟮𝓡 3, 𝓡 3⟯ P.Carrier :=
-  openUnivDiffeomorph _ (fun _ => ⟨trivial, BoundarylessManifold.isInteriorPoint⟩)
+  Diffeomorph.opensOfForallMem _ (fun _ => ⟨trivial, BoundarylessManifold.isInteriorPoint⟩)
 
 def components : (carrier P).Components where
   count := 1
   count_pos := by decide
   piece _ := ⊤
   closed _ := isClosed_univ
-  connected _ := (openUnivDiffeomorph (⊤ : TopologicalSpace.Opens P.Carrier)
+  connected _ := (Diffeomorph.opensOfForallMem (I := 𝓡 3) (⊤ : TopologicalSpace.Opens P.Carrier)
     (fun _ => trivial)).toHomeomorph.connectedSpace_iff.mpr inferInstance
   disjoint i j h := (h (Subsingleton.elim i j)).elim
   covers := by ext x; simp
@@ -125,7 +115,7 @@ def smoothGluing : Smooth (boundary P) := by
   let : IsManifold (𝓡 3) ∞ (boundary P).Assembled := Q.smooth
   let d := reconstruction P
   let U : TopologicalSpace.Opens Q.Carrier := ⊤
-  let e : U ≃ₘ⟮𝓡 3, 𝓡 3⟯ Q.Carrier := openUnivDiffeomorph U (fun _ => trivial)
+  let e : U ≃ₘ⟮𝓡 3, 𝓡 3⟯ Q.Carrier := Diffeomorph.opensOfForallMem U (fun _ => trivial)
   let di : (carrier P).interior ≃ₘ⟮𝓡 3, 𝓡 3⟯ U :=
     ((interiorDiffeomorph P).trans d.val.symm).trans e.symm
   refine {

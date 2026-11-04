@@ -9,6 +9,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.Topology.DiscreteSubset
 public import DifferentialGeometry.Topology.Morse.Defs
+public import DifferentialGeometry.Topology.Morse.CriticalPoints
 
 @[expose] public section
 
@@ -116,8 +117,8 @@ private theorem eventually_not_isCriticalPointAt [IsManifold I 1 M]
 theorem isClosed_setOf_isCriticalPointAt [IsManifold I 1 M]
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) 1 f) :
     IsClosed {p | IsCriticalPointAt I f p} := by
-  rw [← isOpen_compl_iff]
-  exact isOpen_iff_mem_nhds.mpr fun p hp => eventually_not_isCriticalPointAt I (hf p) hp
+  change IsClosed (DifferentialGeometry.Topology.Morse.criticalPoints I f)
+  exact DifferentialGeometry.Topology.Morse.isClosed_criticalPoints_of_contMDiff_one f hf
 
 theorem isOpen_setOf_regular_values [IsManifold I 1 M] {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) 1 f) (hclosed : IsClosedMap f) :

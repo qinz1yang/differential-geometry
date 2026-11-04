@@ -112,8 +112,7 @@ theorem mvfderiv_conj_one_apply [ContMDiffMul I 1 G] (ρ : ContRepresentation k 
   have hρ' : MDifferentiableAt I 𝓘(k, W) (fun h => ρ h w) (g * 1 * g⁻¹) := by
     simpa only [mul_one, mul_inv_cancel] using
       hρ.clm_apply (mdifferentiableAt_const (c := w))
-  have h := MDifferentiableAt.mvfderiv_comp_apply
-    (f := fun h => g * h * g⁻¹) (g := fun h => ρ h w) (x := (1 : G)) hρ' hg U
+  have h := _root_.mvfderiv_comp_apply (1 : G) hρ' hg U
   have he : mvfderiv I (fun h => ρ h w) (g * 1 * g⁻¹) =
       mvfderiv I (fun h => ρ h w) 1 := by
     unfold TangentSpace
@@ -196,8 +195,7 @@ theorem mvfderiv_equivariant_fundamental (ρ : ContRepresentation k G W)
   have hg : MDifferentiableAt I IP (fun g : G => g • p) 1 :=
     ((contMDiffAt_id.smul (contMDiffAt_const (c := p))) :
       ContMDiffAt I IP 1 (fun g : G => g • p) 1).mdifferentiableAt (by simp)
-  have h := MDifferentiableAt.mvfderiv_comp_apply
-    (f := fun g : G => g • p) (g := f) (x := (1 : G)) hf' hg U
+  have h := _root_.mvfderiv_comp_apply (1 : G) hf' hg U
   have hp : mvfderiv IP f ((1 : G) • p) = mvfderiv IP f p := by
     unfold TangentSpace
     rw [one_smul]

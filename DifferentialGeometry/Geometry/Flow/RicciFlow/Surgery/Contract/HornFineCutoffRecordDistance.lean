@@ -6,18 +6,16 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Horn
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetricEventDebitRecentering
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteOutputDistanceScalarPort
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffRecord
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffRecordWithRadialCoordinates
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutNecks
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornMetricEvent
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCap
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffRecordWithRadialCoordinates
 
 @[expose] public section
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (PreparedCutoffEventGeometry orientedRotatedNeck_eq_datum_chart cutoffParametersOfFiniteCap sqrt_inv_lt_of_inv_sq_lt exists_scalar_upper_bound_on_cores range_oldOutput_eq_of_buffered_trace_stage finite_presented_static_cap_inclusion_cap_stage presented_static_cap_scale_of_terminal_neck_heq hasCanonicalWindow_of_finite_metric_stage exists_preparedCutoffEventGeometry_of_static_family_stage original_neck_data_of_terminal_heq exists_append_metricCutCapEvent)
 open DifferentialGeometry.RicciFlow.Surgery.Topology.PreparedCutoffEventGeometry (neck static protected_interior retained_meets_protected)
-
-open DifferentialGeometry.RicciFlow.Surgery.Topology (finitePresentedStaticCapsOfStage_C11X exists_record_from_original_backward_with_static_and_radial_coordinates)
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_finite_first_hit_oriented_horn_neck_data_of_fineCutNecks)
 
@@ -703,7 +701,7 @@ private theorem exists_prepared_event_of_finite_data
       (∀ z : ℝ, z ≤ 0 → (∀ x, z ≤ metricScalarAt L.metric x) →
         ∀ x, z ≤ metricScalarAt E.outputMetric x)) ⟨hpin, hfloor⟩
   obtain ⟨eBoundary, S, hBoundaryLabel, hCaps⟩ :=
-    finitePresentedStaticCapsOfStage_C11X
+    finitePresentedStaticCapsOfStageWithRadialCoordinates
       (fixed := p.fixed) (D := p.modelRadius) (m := p.modelOrder) (ε := p.modelAccuracy) D.stage
       (fun j => (d j).precision_pos) (fun j => (d j).precision_lt_one)
       f hf hd hlocal R hnontrivial p.modelRadius_pos oQ oRet oDisc
@@ -812,7 +810,6 @@ private theorem exists_prepared_event_of_finite_data
         ⟨hu.1, heq_of_eq ((hSwindow b u).symm.trans hu.2)⟩
     · intro j
       exact eq_of_heq ((hgeometry j).trans (hNEhigh j).symm)
-
 
 end
 
@@ -1170,7 +1167,7 @@ theorem exists_horn_cutoff_history_extension_with_canonical_windows_of_fineCutNe
   have hk : max (p.modelOrder + 6) (2 * ⌊δ⁻¹⌋₊ + 4) ≤
       max (m + 6) (2 * ⌊δ⁻¹⌋₊ + 4) := by rw [hpM]
   obtain ⟨NOrigH, hmarkH, Nrecord, eOriginal, hNOrigH, hscaleH, hNrecord, hTube, hrecord⟩ :=
-    exists_record_from_original_backward_with_static_and_radial_coordinates
+    exists_geometricCutoffRecord_of_original_backward_necks_with_radial_coordinates
     E hsrc hout hsrcTime houtTime geometry hEvent hdelta hk hr
     δOrig kOrig NOrig hδOrig hδ1' rotation hmark side horder e hneck
   refine ⟨Qout, E, hOld, K, B, i, p, n, δOrig, kOrig, NOrigH,

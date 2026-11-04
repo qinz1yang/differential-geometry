@@ -5,6 +5,10 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import DifferentialGeometry.Analysis.Calculus.IntegralMeanValue
 public import DifferentialGeometry.Analysis.Calculus.NoCrossing
+public import DifferentialGeometry.Analysis.Calculus.SqrtComparison
+public import DifferentialGeometry.Geometry.Operator.GradientEstimate
+import all DifferentialGeometry.Analysis.Calculus.SqrtComparison
+import all DifferentialGeometry.Geometry.Operator.GradientEstimate
 
 @[expose] public section
 
@@ -13,6 +17,9 @@ noncomputable section
 open Set Bundle Filter MeasureTheory
 open DifferentialGeometry.Analysis.Calculus
 open scoped Manifold ContDiff Topology ENNReal
+
+open DifferentialGeometry.Analysis.Calculus (abs_deriv_inv_sqrt_le)
+open DifferentialGeometry.Geometry.Operator (hasDerivAt_inv_sqrt)
 
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -60,26 +67,20 @@ private theorem exists_path_lintegral_speed_lt_of_mem_closedBall
       (hd.trans hm).trans_lt hlen
     exact hfin
 
-private theorem hasDerivAt_inv_sqrt {f : ℝ → ℝ} {fp tau : ℝ}
+private nonrec theorem hasDerivAt_inv_sqrt {f : ℝ → ℝ} {fp tau : ℝ}
     (hf : HasDerivAt f fp tau) (hpos : 0 < f tau) :
     HasDerivAt (fun sigma : ℝ => (Real.sqrt (f sigma))⁻¹)
-      (-(1 / (2 * Real.sqrt (f tau)) * fp) / Real.sqrt (f tau) ^ 2) tau := by
-  have h1 : HasDerivAt (fun sigma : ℝ => Real.sqrt (f sigma))
-      (1 / (2 * Real.sqrt (f tau)) * fp) tau :=
-    (Real.hasDerivAt_sqrt (ne_of_gt hpos)).comp tau hf
-  exact h1.inv (ne_of_gt (Real.sqrt_pos.2 hpos))
+      (-(1 / (2 * Real.sqrt (f tau)) * fp) / Real.sqrt (f tau) ^ 2) tau :=
+  hasDerivAt_inv_sqrt hf hpos
 
-private theorem abs_deriv_inv_sqrt_le {R fp K : ℝ}
+private nonrec theorem abs_deriv_inv_sqrt_le {R fp K : ℝ}
     (hpos : 0 < R) (hb : |fp| ≤ 2 * K * (R * Real.sqrt R)) :
     |-(1 / (2 * Real.sqrt R) * fp) / Real.sqrt R ^ 2| ≤ K := by
-  have hs : 0 < Real.sqrt R := Real.sqrt_pos.2 hpos
-  have hsq : Real.sqrt R ^ 2 = R := Real.sq_sqrt hpos.le
-  rw [abs_div, abs_neg, abs_mul, hsq, abs_of_pos hpos, div_le_iff₀ hpos,
-    abs_of_pos (by positivity : (0 : ℝ) < 1 / (2 * Real.sqrt R)),
-    div_mul_eq_mul_div, one_mul, div_le_iff₀ (by positivity : (0 : ℝ) < 2 * Real.sqrt R)]
-  have heq : 2 * K * (R * Real.sqrt R) = K * R * (2 * Real.sqrt R) := by
-    ring
-  linarith [hb, heq]
+  have h := abs_deriv_inv_sqrt_le (R := R) (fp := fp) (C := 2 * K) hpos (by
+    calc |fp| ≤ 2 * K * (R * Real.sqrt R) := hb
+      _ = 2 * K * R * Real.sqrt R := by ring)
+  convert h using 1
+  ring
 
 theorem one_div_ten_lt_inv_sqrt_two_sub_inv_sqrt_three :
     (1 : ℝ) / 10 < (Real.sqrt 2)⁻¹ - (Real.sqrt 3)⁻¹ := by

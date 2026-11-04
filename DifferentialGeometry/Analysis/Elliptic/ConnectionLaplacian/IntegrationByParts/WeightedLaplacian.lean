@@ -17,7 +17,7 @@ open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Connec
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral DifferentialGeometry.RicciFlow
-open scoped Manifold Topology ContDiff
+open scoped Manifold _root_.Topology ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

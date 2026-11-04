@@ -12,7 +12,7 @@ open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 
 namespace DifferentialGeometry.Geometry.Metric
 
-open scoped ContDiff Manifold Topology BigOperators
+open scoped ContDiff Manifold _root_.Topology BigOperators
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

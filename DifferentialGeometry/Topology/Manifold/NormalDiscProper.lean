@@ -1,7 +1,5 @@
 module
 
-public import Mathlib.Topology.Maps.Proper.Basic
-public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import DifferentialGeometry.Topology.Manifold.ActualNormalDiscProper
 
 @[expose] public section

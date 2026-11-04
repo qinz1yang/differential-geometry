@@ -12,37 +12,31 @@ noncomputable section
 open Set Function Filter Manifold Bundle
 open scoped Topology Manifold ContDiff
 
-namespace DifferentialGeometry.Geometry.Riemannian.Variation
-
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 
-variable
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-      [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-      [IsManifold I ∞ M] [CompactSpace M] [BoundarylessManifold I M]
-      [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+open DifferentialGeometry.Geometry.Riemannian.Variation
 
-private noncomputable def flowTimeRetract (t δ w : ℝ) (s : ℝ) : ℝ :=
+namespace DifferentialGeometry.Analysis
+
+noncomputable def smoothTruncation (t δ w : ℝ) (s : ℝ) : ℝ :=
   t + (s - t) * (1 - Real.smoothTransition ((s - t - δ) / w))
     * (1 - Real.smoothTransition ((t - δ - s) / w))
 
-private lemma flowTimeRetract_contDiff (t δ w : ℝ) :
-    ContDiff ℝ ∞ (flowTimeRetract t δ w) := by
-  unfold flowTimeRetract
+lemma contDiff_smoothTruncation (t δ w : ℝ) :
+    ContDiff ℝ ∞ (smoothTruncation t δ w) := by
+  unfold smoothTruncation
   have h1 : ContDiff ℝ ∞ (fun s : ℝ => (1 : ℝ) - Real.smoothTransition ((s - t - δ) / w)) :=
     contDiff_const.sub (Real.smoothTransition.contDiff.comp (by fun_prop))
   have h2 : ContDiff ℝ ∞ (fun s : ℝ => (1 : ℝ) - Real.smoothTransition ((t - δ - s) / w)) :=
     contDiff_const.sub (Real.smoothTransition.contDiff.comp (by fun_prop))
   exact contDiff_const.add (((contDiff_id.sub contDiff_const).mul h1).mul h2)
 
-private lemma flowTimeRetract_eq_self (t δ w : ℝ) (hw : 0 < w) {s : ℝ}
+lemma smoothTruncation_eq_self (t δ w : ℝ) (hw : 0 < w) {s : ℝ}
     (hs : s ∈ Set.Icc (t - δ) (t + δ)) :
-    flowTimeRetract t δ w s = s := by
+    smoothTruncation t δ w s = s := by
   obtain ⟨hs1, hs2⟩ := hs
-  unfold flowTimeRetract
+  unfold smoothTruncation
   have hL : Real.smoothTransition ((s - t - δ) / w) = 0 := by
     apply Real.smoothTransition.zero_of_nonpos
     exact div_nonpos_of_nonpos_of_nonneg (by linarith) (le_of_lt hw)
@@ -51,9 +45,9 @@ private lemma flowTimeRetract_eq_self (t δ w : ℝ) (hw : 0 < w) {s : ℝ}
     exact div_nonpos_of_nonpos_of_nonneg (by linarith) (le_of_lt hw)
   rw [hL, hR]; ring
 
-private lemma flowTimeRetract_abs_le (t δ w : ℝ) (hδ : 0 ≤ δ) (hw : 0 < w) (s : ℝ) :
-    |flowTimeRetract t δ w s - t| ≤ δ + w := by
-  unfold flowTimeRetract
+lemma abs_smoothTruncation_sub_le (t δ w : ℝ) (hδ : 0 ≤ δ) (hw : 0 < w) (s : ℝ) :
+    |smoothTruncation t δ w s - t| ≤ δ + w := by
+  unfold smoothTruncation
   rw [add_sub_cancel_left]
   by_cases hin : s ∈ Set.Icc (t - δ - w) (t + δ + w)
   · obtain ⟨hin1, hin2⟩ := hin
@@ -91,20 +85,32 @@ private lemma flowTimeRetract_abs_le (t δ w : ℝ) (hδ : 0 ≤ δ) (hw : 0 < w
         rw [this]; ring
     rw [hzero, abs_zero]; linarith
 
-private lemma flowTimeRetract_mem_Ioo (t T δ w : ℝ) (hδ : 0 ≤ δ) (hw : 0 < w)
+lemma smoothTruncation_mem_Ioo (t T δ w : ℝ) (hδ : 0 ≤ δ) (hw : 0 < w)
     (hlo : 0 < t - (δ + w)) (hhi : t + (δ + w) < T) (s : ℝ) :
-    flowTimeRetract t δ w s ∈ Set.Ioo (0 : ℝ) T := by
-  have h := flowTimeRetract_abs_le t δ w hδ hw s
+    smoothTruncation t δ w s ∈ Set.Ioo (0 : ℝ) T := by
+  have h := abs_smoothTruncation_sub_le t δ w hδ hw s
   rw [abs_le] at h
   exact ⟨by linarith [h.1], by linarith [h.2]⟩
 
-private noncomputable def chartLineCurve (x : M) (v : TangentSpace I x) (δ : ℝ) : ℝ → M :=
+end DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Manifold
+
+variable
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+      [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+      [IsManifold I ∞ M] [CompactSpace M] [BoundarylessManifold I M]
+      [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+
+noncomputable def chartLineCurve (x : M) (v : TangentSpace I x) (δ : ℝ) : ℝ → M :=
   fun r => (extChartAt I x).symm
     (extChartAt I x x + (reparam δ r) • tangentSpaceModelContinuousLinearEquiv (I := I) x v)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma exists_chartLineCurve_global
+lemma exists_contMDiff_chartLineCurve_with_velocity
     (x : M) (v : TangentSpace I x) :
     ∃ δ : ℝ, 0 < δ ∧
       ContMDiff 𝓘(ℝ, ℝ) I ∞ (chartLineCurve (I := I) x v δ) ∧
@@ -204,6 +210,6 @@ private lemma exists_chartLineCurve_global
     rw [hcurve]
     simpa [hLine0, hvE] using hcomp
 
-end DifferentialGeometry.Geometry.Riemannian.Variation
+end DifferentialGeometry.Manifold
 
 end

@@ -9,7 +9,7 @@ noncomputable section
 namespace DifferentialGeometry.Analysis.ODE
 
 open Set Function Bundle Filter
-open scoped Manifold Topology ContDiff
+open scoped Manifold _root_.Topology ContDiff
 
 open DifferentialGeometry.Integral.Measure
 

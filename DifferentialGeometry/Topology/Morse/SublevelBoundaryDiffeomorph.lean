@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Morse.SublevelEuclidean
 namespace DifferentialGeometry.Topology.Morse
 
 open Integral.DivergenceTheorem.WithBoundary
-open scoped Manifold ContDiff
+open scoped _root_.Manifold ContDiff
 
 noncomputable section
 

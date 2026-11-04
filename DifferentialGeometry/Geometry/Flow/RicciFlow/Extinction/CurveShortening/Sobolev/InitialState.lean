@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.PullbackMetric
 public import DifferentialGeometry.Geometry.Metric.Retraction
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
 
@@ -81,7 +82,7 @@ private theorem contDiffOn_firstJetCoordinates_comp
     ContDiffOn ℝ ∞ (F ∘ firstJetCoordinates n) (firstJetCoordinates n ⁻¹' S) :=
   hF.comp (contDiff_firstJetCoordinates n).contDiffOn (fun _ h => h)
 
-private theorem geometric_coefficients_contDiffOn
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.geometric_coefficients_contDiffOn
     {n : ℕ} {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
     [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M]
@@ -185,7 +186,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {n : ℕ}
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+local instance instNeZeroRealFinrank : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 def ambientCoordinate (c₀ : SmoothImmersion (I := I) (M := M))
     (e : M → EuclideanSpace ℝ (Fin n)) (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
@@ -194,7 +195,7 @@ def ambientCoordinate (c₀ : SmoothImmersion (I := I) (M := M))
     exact ((PiLp.proj 2 (fun _ : Fin n => ℝ) i).contDiff.contMDiff).comp
       (he.comp c₀.contMDiff_map)⟩
 
-private def ambientCoordinateCc (c₀ : SmoothImmersion (I := I) (M := M))
+def _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientCoordinateCc (c₀ : SmoothImmersion (I := I) (M := M))
     (g : SmoothRiemannianMetric I M) (e : M → EuclideanSpace ℝ (Fin n))
     (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e) (i : Fin n) :
     SmoothCcTensor (c₀.pullbackMetric g) 0 0 :=
@@ -208,7 +209,7 @@ private theorem scalar0_ambientCoordinateCc (c₀ : SmoothImmersion (I := I) (M 
   rw [ambientCoordinateCc, scalar0_scalarCc]
   rfl
 
-private def ambientSobolev (c₀ : SmoothImmersion (I := I) (M := M))
+def _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientSobolev (c₀ : SmoothImmersion (I := I) (M := M))
     (g : SmoothRiemannianMetric I M) (e : M → EuclideanSpace ℝ (Fin n))
     (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e) (s : ℝ) :
     PiLp 2 (fun _ : Fin n => TensorHs (c₀.pullbackMetric g) 0 0 s) :=
@@ -309,7 +310,7 @@ private theorem tensorHsCongrL_ccTensorToHs
   cases h
   rfl
 
-private def ambientFirstJet (c₀ : SmoothImmersion (I := I) (M := M))
+def _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientFirstJet (c₀ : SmoothImmersion (I := I) (M := M))
     (g : SmoothRiemannianMetric I M) (e : M → EuclideanSpace ℝ (Fin n))
     (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e) :
     PiLp 2 (fun _ : Fin n ⊕ Fin n => TensorHs (c₀.pullbackMetric g) 0 0 1) :=
@@ -413,7 +414,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {n : ℕ}
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem ambientFirstJet_range
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientFirstJet_range
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
     {e : M → EuclideanSpace ℝ (Fin n)} (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
@@ -533,7 +534,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {n : ℕ}
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private def ambientCoefficientRadius
+def _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientCoefficientRadius
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
     {e : M → EuclideanSpace ℝ (Fin n)} (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
@@ -984,7 +985,7 @@ private def precomposedCircleSolution
   unfold PrecomposedCircleSolution
   exact Classical.indefiniteDescription _ (precomposed_circle_solution g₀ f₀ J hR a b Ca Cb ha hb ha0)
 
-private structure ScalarVectorTimeCoefficients
+structure _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
     (G : (Option (Fin n ⊕ Fin n) → ℝ) → (Fin n → ℝ))
@@ -1012,7 +1013,7 @@ private structure ScalarVectorTimeCoefficients
       | none => 0 + t
       | some i => scalarH1ToContinuous g₀ (u₀ i + u.1 i) x) j
 
-private def ambientCoefficients
+def _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientCoefficients
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
     {e : M → EuclideanSpace ℝ (Fin n)} (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)

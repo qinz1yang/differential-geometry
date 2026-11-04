@@ -88,7 +88,7 @@ theorem exists_diag_subseq
 
 section Realization
 
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 open Bundle DifferentialGeometry.Tensor0SBundle DifferentialGeometry.TensorLieDeriv
 
 open DifferentialGeometry.RicciFlow

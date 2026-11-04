@@ -2,10 +2,11 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientFamilies
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.ForcingFamilies
-import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientFamilies
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
 
 import all Mathlib.Analysis.Normed.Lp.PiLp
@@ -15,18 +16,31 @@ import all Mathlib.Order.Filter.Defs
 
 @[expose] public section
 
+attribute [local instance] AddCircle.AddCircleFirstJet.instNeZeroNatFinrankReal_differentialGeometry
+
+attribute [local instance] DifferentialGeometry.Analysis.Parabolic.instNeZeroForcingFamilies
+
 open DifferentialGeometry.Analysis.Parabolic (circleFirstJet)
 
+
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+
 open DifferentialGeometry.Analysis.Parabolic (circleHsPiCongr)
 
 
+
 open DifferentialGeometry.Analysis.Parabolic (referenceCircleSolutionFacts reference_solution_exists_continuousOn_representative)
+
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (reference_parameterDerivative_weakEquation_of_h2_coefficients)
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (referenceCircleSymmetricCoefficientFacts referenceCirclePrincipalNormBounds)
 
-open DifferentialGeometry.Analysis.Parabolic (reference_shifted_principalCoefficient_tendsto_top reference_selected_initial_coefficients_tendsto_timeShift reference_shifted_high_principal_exists_tendsto_top reference_exists_coefficient_representatives_timeShift)
+open DifferentialGeometry.Analysis.Parabolic (circleSymmetricCoefficientFacts)
+open DifferentialGeometry.Analysis.Parabolic (circlePrincipalNormBounds)
+
+open DifferentialGeometry.Analysis.Parabolic (tendsto_top_principalCoefficient)
+open DifferentialGeometry.Analysis.Parabolic (sobolev_initial_coefficients_tendsto_timeShift)
+open DifferentialGeometry.Analysis.Parabolic (exists_tendsto_sobolev_principal_coefficient_Lp_top)
+open DifferentialGeometry.Analysis.Parabolic (exists_sobolev_coefficient_representatives_timeShift)
 
 noncomputable section
 
@@ -37,16 +51,14 @@ attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolu
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts
-    reference_parameterDerivative_weakEquation_of_h2_coefficients)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (reference_parameterDerivative_weakEquation_of_h2_coefficients)
+open DifferentialGeometry.Analysis.Parabolic (circleSymmetricCoefficientFacts)
 
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem reference_forcing_tendsto_duhamel
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.tendsto_maximalRegularityDuhamelVectorField
     {X : Type*} {n : ℕ} {l : Filter X}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T) (x₀ : X)
@@ -98,7 +110,7 @@ private theorem reference_forcing_weakEquation_of_representative
       ((Filter.EventuallyEq.refl _ (fun t : ℝ => t)).comp₂
         (fun t z => Cpi (reaction t z)) hWV)
 
-private theorem reference_selected_parameterDerivative_forcing_tendsto_timeShift
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.reference_parameterDerivative_forcing_tendsto_timeShift
     {X : Type*} {n : ℕ} {l : Filter X}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T) (x₀ : X)
@@ -142,7 +154,7 @@ private theorem reference_selected_parameterDerivative_forcing_tendsto_timeShift
     let Z := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : ((0 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ))
     let V := fun x => maximalRegularityDuhamelVectorField hT 0 (gforce x)
-    referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
     (∀ x, K₄ (f₄ x) = (f x).val) →
     (∀ x, W x =ᵐ[timeMeasure T] fun t => K (V x t)) →
     (∀ x, referenceCircleSolutionFacts g₀ (f x).val
@@ -171,13 +183,13 @@ private theorem reference_selected_parameterDerivative_forcing_tendsto_timeShift
     change Tendsto (fun x => K₄ (f₄ x)) l (𝓝 (K₄ (f₄ x₀))) at h
     simpa only [hbase] using h
   have hV : Tendsto V l (𝓝 (V x₀)) :=
-    reference_forcing_tendsto_duhamel g₀ hT x₀ gforce hforce
-  have hpair := reference_selected_initial_coefficients_tendsto_timeShift
+    tendsto_maximalRegularityDuhamelVectorField g₀ hT x₀ gforce hforce
+  have hpair := _root_.DifferentialGeometry.Analysis.Parabolic.sobolev_initial_coefficients_tendsto_timeShift
     g₀ T x₀ σ hσ fref f hf F G hF hG hS alpha reaction V hV W hW₀ hW a₂ b₂
     hcoeff hWV hgood hσlo hσhi hbound₀ ha₂ hb₂
   have haT : Tendsto a₂ l (𝓝 (a₂ x₀)) := (continuous_fst.tendsto _).comp hpair
   have hbT : Tendsto b₂ l (𝓝 (b₂ x₀)) := (continuous_snd.tendsto _).comp hpair
-  have haTopT := reference_shifted_principalCoefficient_tendsto_top
+  have haTopT := _root_.DifferentialGeometry.Analysis.Parabolic.tendsto_top_principalCoefficient
     g₀ T P J σ (σ x₀) hσ fref f (f x₀) W (W x₀) hf hW₀ hW
     F G hF hS alpha reaction hcoeff hgood hσlo hσhi hbound₀ aTop (aTop x₀)
     haTop (haTop x₀)
@@ -208,17 +220,15 @@ attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolu
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts
-    reference_parameterDerivative_weakEquation_of_h2_coefficients
-    referenceCirclePrincipalNormBounds)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (reference_parameterDerivative_weakEquation_of_h2_coefficients)
+open DifferentialGeometry.Analysis.Parabolic (circleSymmetricCoefficientFacts)
+open DifferentialGeometry.Analysis.Parabolic (circlePrincipalNormBounds)
 
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem reference_exists_selected_parameterDerivative_forcing_tendsto_timeShift
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.reference_exists_parameterDerivative_forcing_tendsto_timeShift
     {X : Type*} {n : ℕ} {l : Filter X}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T) (x₀ : X)
@@ -261,8 +271,8 @@ private theorem reference_exists_selected_parameterDerivative_forcing_tendsto_ti
     let Z := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : ((0 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ))
     let V := fun x => maximalRegularityDuhamelVectorField hT 0 (gforce x)
-    referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
-    referenceCirclePrincipalNormBounds (n := n) g₀ ρ alpha →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCirclePrincipalNormBounds (n := n) g₀ ρ alpha →
     (∀ x, K₄ (f₄ x) = (f x).val) →
     (∀ x, W x =ᵐ[timeMeasure T] fun t => K (V x t)) →
     (∀ x, referenceCircleSolutionFacts g₀ (f x).val
@@ -318,7 +328,7 @@ private theorem reference_exists_selected_parameterDerivative_forcing_tendsto_ti
       hT (u x) (gforce x) (a₂ x) (b₂ x) (hfacts x) (hbase x) ha hb
   choose FH hFH using hex
   refine ⟨FH, hFH, ?_⟩
-  exact reference_selected_parameterDerivative_forcing_tendsto_timeShift g₀ hT x₀ σ hσ
+  exact _root_.DifferentialGeometry.Analysis.Parabolic.reference_parameterDerivative_forcing_tendsto_timeShift g₀ hT x₀ σ hσ
     fref f f₄ hf₄ F G hF hG hS alpha reaction u gforce hforce W hW₀ hW a₂ b₂ aTop
     FH (fun _ => 1 / 4) (fun _ => 1 / 4) hcoeff hbase hWV hfacts
     (Eventually.of_forall hgood) (hgood x₀).1 (hgood x₀).2.1 (hgood x₀).2.2
@@ -331,8 +341,9 @@ end
 
 noncomputable section
 
-open AddCircle (exists_tendsto_timeL2_parabolic_forcing_lift)
+
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (weakParameterEquation)
+
 
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
 
@@ -341,17 +352,15 @@ open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts
-    referenceCirclePrincipalNormBounds
-    reference_parameterDerivative_weakEquation_of_h2_coefficients)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (reference_parameterDerivative_weakEquation_of_h2_coefficients)
+open DifferentialGeometry.Analysis.Parabolic (circleSymmetricCoefficientFacts)
+open DifferentialGeometry.Analysis.Parabolic (circlePrincipalNormBounds)
 
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem reference_exists_initial_high_principal_tendsto_top
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.reference_exists_principal_coefficient_h2_tendsto
     {X : Type*} {n : ℕ} {l : Filter X}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (T : ℝ) (x₀ : X) (σ : X → ℝ) (hσ : Tendsto σ l (𝓝 (σ x₀)))
@@ -381,7 +390,7 @@ private theorem reference_exists_initial_high_principal_tendsto_top
     let AH := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
     let C := tensorHsCongrL g₀ 0 0 (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
-    referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
     (∀ x, ∀ t ∈ Icc 0 T, K (W₃ x t) = W x t) →
     (∀ x, -ρ ≤ σ x ∧ σ x + T ≤ ρ ∧ ∀ t ∈ Icc 0 T, ‖W x t‖ ≤ ρ) →
     (∀ x, (fun t => AH (a₂ x t)) =ᵐ[timeMeasure T]
@@ -435,7 +444,7 @@ private theorem reference_exists_initial_high_principal_tendsto_top
     E.uniformContinuous.comp_tendstoUniformlyOn hW₃lim
   have hWHighlow (x : X) (t : ℝ) (ht : t ∈ Icc 0 T) : Elow (WHigh x t) = W x t := by
     exact (hElow (W₃ x t)).trans (hW₃low x t ht)
-  obtain ⟨aTop₂, haTop₂, haTop₂lim⟩ := reference_shifted_high_principal_exists_tendsto_top
+  obtain ⟨aTop₂, haTop₂, haTop₂lim⟩ := _root_.DifferentialGeometry.Analysis.Parabolic.exists_tendsto_sobolev_principal_coefficient_Lp_top
     g₀ 0 T x₀ σ hσ fref f fHigh WHigh hWHigh hfHigh hWHighlim
     (by norm_num : ((0 + 1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 1)
     a₂ F G hF hS alpha reaction hcoeff
@@ -455,7 +464,7 @@ private theorem reference_exists_initial_high_principal_tendsto_top
     rfl
   exact ⟨aTop₂, haTop₂eq, haTop₂lim⟩
 
-private theorem reference_exists_initial_duhamel_representatives
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.exists_duhamel_h4_h3_representatives_of_parameterDerivative_forcing_lift
     {X : Type*} {n : ℕ} {l : Filter X}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T) (x₀ : X)
@@ -506,174 +515,7 @@ private theorem reference_exists_initial_duhamel_representatives
     rfl
   exact ⟨V₄, W₃, hV₄, hW₃, hW₃ae, hV₄lim, hstates.2⟩
 
-private theorem reference_h2_forcing_eq_of_projection
-    {n : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) {T : ℝ}
-    (F G : timeL2 (PiLp 2 (fun _ : Fin n => TensorHs g 0 0 ((2 : ℕ) : ℝ))) T) :
-    let J := ContinuousLinearMap.piLpMap 2 (fun _ : Fin n =>
-      tensorHsInclusion (g := g) (r := 0) (s := 0)
-        (by norm_num : ((1 : ℕ) : ℝ) ≤ ((2 : ℕ) : ℝ)))
-    J.compLpL 2 (timeMeasure T) F = J.compLpL 2 (timeMeasure T) G → F = G := by
-  intro J h
-  exact MeasureTheory.Lp.compLpL_injective (L := J) (fun x y hxy => by
-    apply PiLp.ext
-    intro i
-    apply tensorHsInclusion_injective (g := g) (r := 0) (s := 0)
-      (by norm_num : ((1 : ℕ) : ℝ) ≤ ((2 : ℕ) : ℝ))
-    simpa only [J, ContinuousLinearMap.piLpMap_apply] using congrArg (fun v => v i) hxy) h
-
-private theorem reference_exists_h2_forcing_representative
-    {X : Type*} {n : ℕ} {l : Filter X}
-    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    {T : ℝ} (hT : 0 < T) (x₀ : X)
-    (f₄ : X → CircleHsPi g₀ (Fin n) (((2 : ℕ) : ℝ) + 2))
-    (V₄ : X → timeL2 (CircleHsPi g₀ (Fin n) (((2 : ℕ) : ℝ) + 2)) T)
-    (gforce : X → timeL2 (CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ)) T)
-    (a₂ : X → timeL2 (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) T)
-    (b₂ : X → timeL2 (CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1)) T)
-    (aTop₂ : X → Lp (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) ∞ (timeMeasure T))
-    (hf₄ : Tendsto f₄ l (𝓝 (f₄ x₀)))
-    (hV₄lim : Tendsto V₄ l (𝓝 (V₄ x₀)))
-    (haTop₂lim : Tendsto aTop₂ l (𝓝 (aTop₂ x₀)))
-    (hb₂lim : Tendsto b₂ l (𝓝 (b₂ x₀)))
-    (haTop₂eq : ∀ x, aTop₂ x =ᵐ[timeMeasure T] a₂ x)
-    (hweak : ∀ x, weakParameterEquation g₀ hT (gforce x) (f₄ x) (a₂ x) (b₂ x)) :
-    let M₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
-      (by norm_num : ((2 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
-    let V := fun x => maximalRegularityDuhamelVectorField hT 0 (gforce x)
-    (∀ x, (circleHsPiInclusion g₀ (Fin n)
-      (by norm_num : ((1 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ) + 2)).compLpL
-        2 (timeMeasure T) (V₄ x) = V x) →
-    ∃ F₂ : X → timeL2 (CircleHsPi g₀ (Fin n) ((2 : ℕ) : ℝ)) T,
-      (∀ x, (circleHsPiInclusion g₀ (Fin n)
-        (by norm_num : ((1 : ℕ) : ℝ) ≤ ((2 : ℕ) : ℝ))).compLpL
-          2 (timeMeasure T) (F₂ x) = gforce x) ∧
-      (∀ x, V₄ x = maximalRegularityDuhamelVectorField hT 0 (F₂ x)) ∧
-      (∀ x, ∀ᵐ t ∂timeMeasure T, ∀ i,
-        tensorScaleLaplacian (g := g₀) (r := 0) (s := 0) ((2 : ℕ) : ℝ)
-          (V₄ x t i) + F₂ x t i =
-          scalarHsMul g₀ 2 (by norm_num) (M₂ (a₂ x t))
-            (AddCircle.parameterSecondDerivativeHs g₀ 2
-              (f₄ x i + V₄ x t i)) + M₂ (b₂ x t i)) ∧
-      Tendsto F₂ l (𝓝 (F₂ x₀)) := by
-  intro M₂ V hV₄
-  obtain ⟨F₂, hF₂, hVeq, -, -, hPDE, hFlim, -⟩ :=
-    exists_h2_forcing_of_weak_equation g₀ hT x₀ f₄ V₄ gforce a₂ b₂ aTop₂
-      hf₄ hV₄lim haTop₂lim hb₂lim haTop₂eq hweak hV₄
-  exact ⟨F₂, hF₂, hVeq, hPDE, hFlim⟩
-
-private theorem reference_exists_h2_forcing_solution
-    {X : Type*} {n : ℕ} {l : Filter X}
-    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    {T : ℝ} (hT : 0 < T) (x₀ : X)
-    (f₄ : X → CircleHsPi g₀ (Fin n) (((2 : ℕ) : ℝ) + 2))
-    (V₄ : X → timeL2 (CircleHsPi g₀ (Fin n) (((2 : ℕ) : ℝ) + 2)) T)
-    (gforce : X → timeL2 (CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ)) T)
-    (a₂ : X → timeL2 (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) T)
-    (b₂ : X → timeL2 (CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1)) T)
-    (aTop₂ : X → Lp (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) ∞ (timeMeasure T))
-    (hf₄ : Tendsto f₄ l (𝓝 (f₄ x₀)))
-    (hV₄lim : Tendsto V₄ l (𝓝 (V₄ x₀)))
-    (haTop₂lim : Tendsto aTop₂ l (𝓝 (aTop₂ x₀)))
-    (hb₂lim : Tendsto b₂ l (𝓝 (b₂ x₀)))
-    (haTop₂eq : ∀ x, aTop₂ x =ᵐ[timeMeasure T] a₂ x)
-    (hweak : ∀ x, weakParameterEquation g₀ hT (gforce x) (f₄ x) (a₂ x) (b₂ x)) :
-    let M₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
-      (by norm_num : ((2 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
-    let V := fun x => maximalRegularityDuhamelVectorField hT 0 (gforce x)
-    (∀ x, (circleHsPiInclusion g₀ (Fin n)
-      (by norm_num : ((1 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ) + 2)).compLpL
-        2 (timeMeasure T) (V₄ x) = V x) →
-    ∃ F₂ : X → timeL2 (CircleHsPi g₀ (Fin n) ((2 : ℕ) : ℝ)) T,
-      (∀ x, (circleHsPiInclusion g₀ (Fin n)
-        (by norm_num : ((1 : ℕ) : ℝ) ≤ ((2 : ℕ) : ℝ))).compLpL
-          2 (timeMeasure T) (F₂ x) = gforce x) ∧
-      (∀ x, (circleHsPiInclusion g₀ (Fin n)
-        (by norm_num : ((1 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ) + 2)).compLpL
-          2 (timeMeasure T) (maximalRegularityDuhamelVectorField hT 0 (F₂ x)) = V x) ∧
-      (∀ x, ∀ᵐ t ∂timeMeasure T, ∀ i,
-        tensorScaleLaplacian (g := g₀) (r := 0) (s := 0) ((2 : ℕ) : ℝ)
-          (maximalRegularityDuhamelVectorField hT 0 (F₂ x) t i) + F₂ x t i =
-          scalarHsMul g₀ 2 (by norm_num) (M₂ (a₂ x t))
-            (AddCircle.parameterSecondDerivativeHs g₀ 2
-              (f₄ x i + maximalRegularityDuhamelVectorField hT 0 (F₂ x) t i)) + M₂ (b₂ x t i)) ∧
-      Tendsto F₂ l (𝓝 (F₂ x₀)) := by
-  intro M₂ V hV₄
-  obtain ⟨F₂, hF₂, -, hVproj, hPDE, -, hFlim, -⟩ :=
-    exists_h2_forcing_of_weak_equation g₀ hT x₀ f₄ V₄ gforce a₂ b₂ aTop₂
-      hf₄ hV₄lim haTop₂lim hb₂lim haTop₂eq hweak hV₄
-  exact ⟨F₂, hF₂, hVproj, hPDE, hFlim⟩
-
-private theorem reference_exists_h2_forcing_of_weak_equation
-    {X : Type*} {n : ℕ} {l : Filter X}
-    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    {T : ℝ} (hT : 0 < T) (x₀ : X)
-    (f₄ : X → CircleHsPi g₀ (Fin n) (((2 : ℕ) : ℝ) + 2))
-    (V₄ : X → timeL2 (CircleHsPi g₀ (Fin n) (((2 : ℕ) : ℝ) + 2)) T)
-    (gforce : X → timeL2 (CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ)) T)
-    (a₂ : X → timeL2 (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) T)
-    (b₂ : X → timeL2 (CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1)) T)
-    (aTop₂ : X → Lp (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) ∞ (timeMeasure T))
-    (hf₄ : Tendsto f₄ l (𝓝 (f₄ x₀)))
-    (hV₄lim : Tendsto V₄ l (𝓝 (V₄ x₀)))
-    (haTop₂lim : Tendsto aTop₂ l (𝓝 (aTop₂ x₀)))
-    (hb₂lim : Tendsto b₂ l (𝓝 (b₂ x₀)))
-    (haTop₂eq : ∀ x, aTop₂ x =ᵐ[timeMeasure T] a₂ x)
-    (hweak : ∀ x, weakParameterEquation g₀ hT (gforce x) (f₄ x) (a₂ x) (b₂ x)) :
-    let M₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
-      (by norm_num : ((2 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
-    let V := fun x => maximalRegularityDuhamelVectorField hT 0 (gforce x)
-    (∀ x, (circleHsPiInclusion g₀ (Fin n)
-      (by norm_num : ((1 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ) + 2)).compLpL
-        2 (timeMeasure T) (V₄ x) = V x) →
-    ∃ F₂ : X → timeL2 (CircleHsPi g₀ (Fin n) ((2 : ℕ) : ℝ)) T,
-      (∀ x, (circleHsPiInclusion g₀ (Fin n)
-        (by norm_num : ((1 : ℕ) : ℝ) ≤ ((2 : ℕ) : ℝ))).compLpL
-          2 (timeMeasure T) (F₂ x) = gforce x) ∧
-      (∀ x, (circleHsPiInclusion g₀ (Fin n)
-        (by norm_num : ((1 : ℕ) : ℝ) + 2 ≤ ((2 : ℕ) : ℝ) + 2)).compLpL
-          2 (timeMeasure T) (maximalRegularityDuhamelVectorField hT 0 (F₂ x)) = V x) ∧
-      (∀ x, ∀ᵐ t ∂timeMeasure T, ∀ i,
-        tensorScaleLaplacian (g := g₀) (r := 0) (s := 0) ((2 : ℕ) : ℝ)
-          (maximalRegularityDuhamelVectorField hT 0 (F₂ x) t i) + F₂ x t i =
-          scalarHsMul g₀ 2 (by norm_num) (M₂ (a₂ x t))
-            (AddCircle.parameterSecondDerivativeHs g₀ 2
-              (f₄ x i + maximalRegularityDuhamelVectorField hT 0 (F₂ x) t i)) + M₂ (b₂ x t i)) ∧
-      Tendsto F₂ l (𝓝 (F₂ x₀)) ∧
-      ∀ F₂' : X → timeL2 (CircleHsPi g₀ (Fin n) ((2 : ℕ) : ℝ)) T,
-        (∀ x, (circleHsPiInclusion g₀ (Fin n)
-          (by norm_num : ((1 : ℕ) : ℝ) ≤ ((2 : ℕ) : ℝ))).compLpL
-            2 (timeMeasure T) (F₂' x) = gforce x) →
-        Tendsto F₂' l (𝓝 (F₂' x₀)) := by
-  intro M₂ V hV₄
-  obtain ⟨F₂, hF₂, -, hVproj, hPDE, -, hFlim, huniq⟩ :=
-    exists_h2_forcing_of_weak_equation g₀ hT x₀ f₄ V₄ gforce a₂ b₂ aTop₂
-      hf₄ hV₄lim haTop₂lim hb₂lim haTop₂eq hweak hV₄
-  exact ⟨F₂, hF₂, hVproj, hPDE, hFlim, huniq⟩
-
-private theorem reference_tendsto_of_linear_projection
-    {X A B : Type*} {l : Filter X}
-    [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B]
-    (K : A →L[ℝ] B) (x₀ : X) (f : X → A) (g : X → B)
-    (hf : Tendsto f l (𝓝 (f x₀))) (hproj : ∀ x, K (f x) = g x) :
-    Tendsto g l (𝓝 (g x₀)) := by
-  have h := (K.continuous.tendsto (f x₀)).comp hf
-  change Tendsto (fun x => K (f x)) l (𝓝 (K (f x₀))) at h
-  simpa only [hproj] using h
-
-private theorem reference_eqOn_of_ae_linear_projection
-    {A B : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B]
-    {T : ℝ} (hT : 0 < T) (K : A →L[ℝ] B) (V W₃ : ℝ → A) (W : ℝ → B)
-    (hW₃ : ContinuousOn W₃ (Icc 0 T)) (hW : ContinuousOn W (Icc 0 T))
-    (hW₃ae : W₃ =ᵐ[timeMeasure T] V)
-    (hWV : W =ᵐ[timeMeasure T] fun t => K (V t)) :
-    ∀ t ∈ Icc 0 T, K (W₃ t) = W t := by
-  apply Measure.eqOn_Icc_of_ae_eq (μ := (volume : Measure ℝ)) (ne_of_lt hT)
-    _ (K.continuous.comp_continuousOn hW₃) hW
-  exact (hW₃ae.fun_comp K).trans hWV.symm
-
-private theorem reference_exists_h2_forcing_tendsto_timeShift
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.reference_exists_h2_forcing_tendsto_timeShift
     {X : Type*} {n : ℕ} {l : Filter X}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T) (x₀ : X)
@@ -716,8 +558,8 @@ private theorem reference_exists_h2_forcing_tendsto_timeShift
     let M₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : ((2 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
     let V := fun x => maximalRegularityDuhamelVectorField hT 0 (gforce x)
-    referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
-    referenceCirclePrincipalNormBounds (n := n) g₀ ρ alpha →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCirclePrincipalNormBounds (n := n) g₀ ρ alpha →
     (∀ x, K₄ (f₄ x) = (f x).val) →
     (∀ x, W x =ᵐ[timeMeasure T] fun t => K (V x t)) →
     (∀ x, referenceCircleSolutionFacts g₀ (f x).val
@@ -751,22 +593,25 @@ private theorem reference_exists_h2_forcing_tendsto_timeShift
   classical
   intro K K₄ K₀ P J AH C Cpi M₂ V hcoeff hprincipal hbase hWV hfacts hgood ha₂ hb₂ haTop
   obtain ⟨FH, hFH, hFHlim⟩ :=
-    reference_exists_selected_parameterDerivative_forcing_tendsto_timeShift g₀ hT x₀ σ hσ
+    _root_.DifferentialGeometry.Analysis.Parabolic.reference_exists_parameterDerivative_forcing_tendsto_timeShift g₀ hT x₀ σ hσ
       fref f f₄ hf₄ F G hF hG hS alpha reaction u gforce hforce W (hWcont x₀) hW
       a₂ b₂ aTop hcoeff hprincipal hbase hWV hfacts hgood ha₂ hb₂ haTop
   obtain ⟨V₄, W₃, hV₄, hW₃, hW₃ae, hV₄lim, hW₃lim⟩ :=
-    reference_exists_initial_duhamel_representatives g₀ hT x₀ gforce FH hforce hFHlim hFH
+    exists_duhamel_h4_h3_representatives_of_parameterDerivative_forcing_lift g₀ hT x₀ gforce FH hforce hFHlim hFH
   have hW₃low (x : X) : ∀ t ∈ Icc 0 T, K (W₃ x t) = W x t :=
-    reference_eqOn_of_ae_linear_projection hT K (V x) (W₃ x) (W x)
-      (hW₃ x) (hWcont x) (hW₃ae x) (hWV x)
+    Measure.eqOn_Icc_of_ae_eq (μ := (volume : Measure ℝ)) (ne_of_lt hT)
+      (((hW₃ae x).fun_comp K).trans (hWV x).symm)
+      (K.continuous.comp_continuousOn (hW₃ x)) (hWcont x)
   have hf : Tendsto (fun x => (f x).val) l (𝓝 (f x₀).val) :=
-    reference_tendsto_of_linear_projection K₄ x₀ f₄ (fun x => (f x).val) hf₄ hbase
+    by
+      simpa only [Function.comp_def, hbase] using
+        (K₄.continuous.tendsto (f₄ x₀)).comp hf₄
   obtain ⟨aTop₂, haTop₂eq, haTop₂lim⟩ :=
-    reference_exists_initial_high_principal_tendsto_top g₀ T x₀ σ hσ fref f hf
+    _root_.DifferentialGeometry.Analysis.Parabolic.reference_exists_principal_coefficient_h2_tendsto g₀ T x₀ σ hσ fref f hf
       F G hF hS alpha reaction W₃ hW₃ hW₃lim W a₂ hcoeff hW₃low hgood ha₂
   have hVlim : Tendsto V l (𝓝 (V x₀)) :=
-    reference_forcing_tendsto_duhamel g₀ hT x₀ gforce hforce
-  have hpair := reference_selected_initial_coefficients_tendsto_timeShift
+    tendsto_maximalRegularityDuhamelVectorField g₀ hT x₀ gforce hforce
+  have hpair := _root_.DifferentialGeometry.Analysis.Parabolic.sobolev_initial_coefficients_tendsto_timeShift
     g₀ T x₀ σ hσ fref f hf F G hF hG hS alpha reaction V hVlim
     W (hWcont x₀) hW a₂ b₂ hcoeff hWV (Eventually.of_forall hgood)
     (hgood x₀).1 (hgood x₀).2.1 (hgood x₀).2.2 ha₂ hb₂
@@ -775,8 +620,10 @@ private theorem reference_exists_h2_forcing_tendsto_timeShift
     exact reference_forcing_weakEquation_of_representative g₀ hT (f x).val (f₄ x)
       (fun t z => alpha (f x) (σ x + t) z) (fun t z => reaction (f x) (σ x + t) z)
       (u x) (gforce x) (W x) (a₂ x) (b₂ x) (hfacts x) (hbase x) (hWV x) (ha₂ x) (hb₂ x)
-  exact reference_exists_h2_forcing_of_weak_equation g₀ hT x₀ f₄ V₄ gforce a₂ b₂
-    aTop₂ hf₄ hV₄lim haTop₂lim hb₂lim haTop₂eq hweak hV₄
+  refine Exists.imp ?_ (exists_h2_forcing_of_weak_equation g₀ hT x₀ f₄ V₄ gforce a₂ b₂
+    aTop₂ hf₄ hV₄lim haTop₂lim hb₂lim haTop₂eq hweak hV₄)
+  intro F₂ h
+  exact ⟨h.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.2⟩
 
 end DifferentialGeometry.Analysis.Parabolic
 
@@ -792,10 +639,9 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
 
-private theorem reference_exists_h2_forcing_family_timeShift
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.reference_exists_h2_forcing_family_timeShift
     {X : Type*} {n : ℕ} {l : Filter X}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T) (x₀ : X)
@@ -836,8 +682,8 @@ private theorem reference_exists_h2_forcing_family_timeShift
     let M₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : ((2 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
     let V := fun x => maximalRegularityDuhamelVectorField hT 0 (gforce x)
-    referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
-    referenceCirclePrincipalNormBounds (n := n) g₀ ρ alpha →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCirclePrincipalNormBounds (n := n) g₀ ρ alpha →
     (∀ x, K₄ (f₄ x) = (f x).val) →
     (∀ x, W x =ᵐ[timeMeasure T] fun t => K (V x t)) →
     (∀ x, referenceCircleSolutionFacts g₀ (f x).val
@@ -872,7 +718,7 @@ private theorem reference_exists_h2_forcing_family_timeShift
   classical
   intro K K₄ K₀ P J AH C Cpi M₂ V hcoeff hprincipal hbase hWV hfacts hgood
   choose a₂ b₂ aTop haRaw hbRaw haTop _ using fun x =>
-    reference_exists_coefficient_representatives_timeShift g₀ hT (σ x) fref (f x)
+    _root_.DifferentialGeometry.Analysis.Parabolic.exists_sobolev_coefficient_representatives_timeShift g₀ hT (σ x) fref (f x)
       (gforce x) (W x) (hWcont x) F G hF hG hS alpha reaction hcoeff (hWV x)
       (hgood x).1 (hgood x).2.1 (hgood x).2.2
   let AR := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
@@ -917,15 +763,14 @@ open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts referenceCirclePrincipalNormBounds)
+open DifferentialGeometry.Analysis.Parabolic (circleSymmetricCoefficientFacts)
+open DifferentialGeometry.Analysis.Parabolic (circlePrincipalNormBounds)
 
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem reference_exists_h2_forcing_family_of_solution_timeShift
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.reference_exists_h2_forcing_family_of_solution_timeShift
     {X : Type*} {n : ℕ} {l : Filter X}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T) (x₀ : X)
@@ -963,8 +808,8 @@ private theorem reference_exists_h2_forcing_family_of_solution_timeShift
     let M₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : ((2 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
     let V := fun x => maximalRegularityDuhamelVectorField hT 0 (gforce x)
-    referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
-    referenceCirclePrincipalNormBounds (n := n) g₀ ρ alpha →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCirclePrincipalNormBounds (n := n) g₀ ρ alpha →
     (∀ x, K₄ (f₄ x) = (f x).val) →
     (∀ x, referenceCircleSolutionFacts g₀ (f x).val
       (fun t z => alpha (f x) (σ x + t) z)
@@ -1041,15 +886,14 @@ open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts referenceCirclePrincipalNormBounds)
+open DifferentialGeometry.Analysis.Parabolic (circleSymmetricCoefficientFacts)
+open DifferentialGeometry.Analysis.Parabolic (circlePrincipalNormBounds)
 
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem reference_exists_continuousOn_h2_forcing_family_timeShift
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.reference_exists_continuousOn_h2_forcing_family_timeShift
     {X : Type*} [TopologicalSpace X] {n : ℕ} {U : Set X}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T)
@@ -1087,8 +931,8 @@ private theorem reference_exists_continuousOn_h2_forcing_family_timeShift
     let M₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : ((2 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
     let V := fun x => maximalRegularityDuhamelVectorField hT 0 (gforce x)
-    referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
-    referenceCirclePrincipalNormBounds (n := n) g₀ ρ alpha →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCirclePrincipalNormBounds (n := n) g₀ ρ alpha →
     (∀ x, K₄ (f₄ x) = (f x).val) →
     (∀ x, referenceCircleSolutionFacts g₀ (f x).val
       (fun t z => alpha (f x) (σ x + t) z)
@@ -1189,15 +1033,14 @@ open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts referenceCirclePrincipalNormBounds)
+open DifferentialGeometry.Analysis.Parabolic (circleSymmetricCoefficientFacts)
+open DifferentialGeometry.Analysis.Parabolic (circlePrincipalNormBounds)
 
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem reference_exists_continuousOn_h2_forcing_h3_state_timeShift
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.reference_exists_continuousOn_h2_forcing_h3_state_timeShift
     {X : Type*} [TopologicalSpace X] {n : ℕ} {U : Set X}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T)
@@ -1235,8 +1078,8 @@ private theorem reference_exists_continuousOn_h2_forcing_h3_state_timeShift
     let M₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : ((2 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
     let V := fun x => maximalRegularityDuhamelVectorField hT 0 (gforce x)
-    referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
-    referenceCirclePrincipalNormBounds (n := n) g₀ ρ alpha →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCirclePrincipalNormBounds (n := n) g₀ ρ alpha →
     (∀ x, K₄ (f₄ x) = (f x).val) →
     (∀ x, referenceCircleSolutionFacts g₀ (f x).val
       (fun t z => alpha (f x) (σ x + t) z)
@@ -1302,6 +1145,7 @@ end
 
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (parameterDerivativeForcingFieldLift parameterDerivative_field_lift_of_forcing_lift)
 
+
 noncomputable section
 
 open Filter MeasureTheory Set
@@ -1312,10 +1156,9 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
 
-private theorem reference_parameterDerivative_forcing_field_lift_timeShift
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.reference_parameterDerivative_forcing_field_lift_timeShift
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T) (σ : ℝ)
@@ -1341,7 +1184,7 @@ private theorem reference_parameterDerivative_forcing_field_lift_timeShift
     let Cpi := circleHsPiCongr g₀ (Fin n)
       (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
     let V := maximalRegularityDuhamelVectorField hT 0 gforce
-    referenceCirclePrincipalNormBounds (n := n) g₀ ρ alpha →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCirclePrincipalNormBounds (n := n) g₀ ρ alpha →
     K₄ f₄ = f.val →
     (W =ᵐ[timeMeasure T] fun t => K (V t)) →
     referenceCircleSolutionFacts g₀ f.val

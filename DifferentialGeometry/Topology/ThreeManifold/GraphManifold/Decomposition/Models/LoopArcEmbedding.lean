@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopArcSmooth
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Immersion
+public import DifferentialGeometry.Topology.Manifold.Immersion
 public import DifferentialGeometry.Topology.Manifold.Interval.Embedding
 
 @[expose] public section

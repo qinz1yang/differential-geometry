@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 public import DifferentialGeometry.Topology.FiberBundle.FiberBundleHausdorff
 public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
 public import DifferentialGeometry.Geometry.Geodesic.Equation.ProjectionDerivative
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.PrescribedVelocityHomotopy
+public import DifferentialGeometry.Topology.Manifold.PrescribedVelocityHomotopy
 
 @[expose] public section
 

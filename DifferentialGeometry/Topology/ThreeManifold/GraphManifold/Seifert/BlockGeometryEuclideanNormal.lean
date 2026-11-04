@@ -8,6 +8,9 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Analysis.Calculus.RadialScale
 public import DifferentialGeometry.Analysis.Complex.Mobius
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Topology.Torus.LinearAutomorphism
+public import DifferentialGeometry.Analysis.Calculus.MonotoneQuotient
+public import DifferentialGeometry.Analysis.Calculus.RadialSmooth
 
 @[expose] public section
 
@@ -567,23 +570,26 @@ theorem normalOuterRadialDenominator_collar {r : ℝ} (hr : 1 / 2 ≤ r) :
     normalOuterRadialDenominator r = r * (7 - r) / 2 := by
   simp [normalOuterRadialDenominator, seamCut_of_ge hr]
 
+private theorem normalOuterRadialDenominator_contDiff :
+    ContDiff ℝ ∞ normalOuterRadialDenominator := by
+  have h2 : ContDiff ℝ ∞ (fun r : ℝ => r * (7 - r) / 2) :=
+    (contDiff_id.mul ((contDiff_const : ContDiff ℝ ∞ fun _ : ℝ => (7 : ℝ)).sub
+      contDiff_id)).div_const 2
+  have h3 : ContDiff ℝ ∞ (fun r : ℝ => 1 - seamCut r) :=
+    (contDiff_const : ContDiff ℝ ∞ fun _ : ℝ => (1 : ℝ)).sub contDiff_seamCut
+  have h4 : ContDiff ℝ ∞ (fun _ : ℝ => (3 : ℝ)) := contDiff_const
+  have h := (contDiff_seamCut.mul h2).add (h3.mul h4)
+  change ContDiff ℝ ∞ (fun r : ℝ =>
+    seamCut r * (r * (7 - r) / 2) + (1 - seamCut r) * 3)
+  exact h
+
 theorem normalOuterRadialDenominator_smooth :
     ContDiff ℝ ∞ (fun z : ℂ => normalOuterRadialDenominator ‖z‖) := by
-  rw [contDiff_iff_contDiffAt]
-  intro z
-  by_cases hz : z = 0
-  · subst z
-    have he : (fun w : ℂ => normalOuterRadialDenominator ‖w‖) =ᶠ[𝓝 (0 : ℂ)]
-        fun w => (3 : ℝ) := by
-      filter_upwards [continuous_norm.continuousAt.eventually_lt_const
-        (by norm_num : ‖(0 : ℂ)‖ < 1 / 4)] with w hw
-      exact normalOuterRadialDenominator_core hw.le
-    have hc : ContDiffAt ℝ ∞ (fun w : ℂ => (3 : ℝ)) 0 := contDiffAt_const
-    exact hc.congr_of_eventuallyEq he
-  · have hn : ContDiffAt ℝ ∞ (norm : ℂ → ℝ) z := contDiffAt_norm ℝ hz
-    have hc := contDiff_seamCut.contDiffAt.comp z hn
-    exact (hc.mul ((hn.mul (contDiffAt_const.sub hn)).div_const 2)).add
-      ((contDiffAt_const.sub hc).mul contDiffAt_const)
+  exact contDiff_radial_of_eventually_const (f := normalOuterRadialDenominator)
+    (ε := 1 / 4) (by norm_num) normalOuterRadialDenominator_contDiff.contDiffOn (by
+      intro r hr
+      rw [normalOuterRadialDenominator_core hr.2.le]
+      exact (normalOuterRadialDenominator_core (r := 0) (by norm_num)).symm)
 
 theorem normalOuterRadialDenominator_gt {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 5 / 4) :
     (3 / 2) * r < normalOuterRadialDenominator r := by
@@ -682,75 +688,6 @@ theorem normalOuterShear_cancel (τ w v : Circle) (q a b : ℤ) (hb : b - a * q 
     _ = _ := by rw [← zpow_add, add_neg_cancel, zpow_zero, mul_one,
       ← zpow_add, he, zpow_one]
 
-theorem normalOuterTubeRatio_eq {r : ℝ} (hr : 0 < r) :
-    normalOuterRadialDenominator r / r =
-      seamCut r * ((7 - r) / 2) + (1 - seamCut r) * (3 / r) := by
-  dsimp [normalOuterRadialDenominator]
-  field_simp
-
-theorem normalOuterTubeRatio_gap {r : ℝ} (hr : 0 < r) (hrh : r < 1 / 2) :
-    (7 - r) / 2 < 3 / r := by
-  apply (lt_div_iff₀ hr).mpr
-  nlinarith only [hr, hrh]
-
-theorem normalOuterTubeRatio_strictAnti :
-    StrictAntiOn (fun r => normalOuterRadialDenominator r / r) (Set.Ioo (0 : ℝ) (5 / 4)) := by
-  intro x hx y hy hxy
-  change normalOuterRadialDenominator y / y < normalOuterRadialDenominator x / x
-  rw [normalOuterTubeRatio_eq hx.1, normalOuterTubeRatio_eq hy.1]
-  have hcx0 : 0 ≤ seamCut x := Real.smoothTransition.nonneg _
-  have hcx1 : seamCut x ≤ 1 := Real.smoothTransition.le_one _
-  have hcxy : seamCut x ≤ seamCut y :=
-    Real.smoothTransition.monotone (by linarith only [hxy])
-  have hb : (7 - y) / 2 < (7 - x) / 2 := by linarith only [hxy]
-  by_cases hyh : 1 / 2 ≤ y
-  · rw [seamCut_of_ge hyh]
-    simp only [one_mul, sub_self, zero_mul, add_zero]
-    by_cases hxh : 1 / 2 ≤ x
-    · rw [seamCut_of_ge hxh]
-      simp only [one_mul, sub_self, zero_mul, add_zero]
-      exact hb
-    · have hgap := (normalOuterTubeRatio_gap hx.1 (not_le.mp hxh)).le
-      have hmul := mul_nonneg (sub_nonneg.mpr hcx1) (sub_nonneg.mpr hgap)
-      nlinarith only [hb, hmul]
-  · have hgap := (normalOuterTubeRatio_gap hy.1 (not_le.mp hyh)).le
-    have ha : 3 / y < 3 / x := by
-      apply (div_lt_div_iff₀ hy.1 hx.1).mpr
-      linarith only [hxy]
-    have hfirst : 0 < seamCut x * ((7 - x) / 2 - (7 - y) / 2) +
-        (1 - seamCut x) * (3 / x - 3 / y) := by
-      by_cases hc : seamCut x = 0
-      · simp only [hc, zero_mul, sub_zero, one_mul, zero_add]
-        exact sub_pos.mpr ha
-      · exact add_pos_of_pos_of_nonneg
-          (mul_pos (lt_of_le_of_ne hcx0 (Ne.symm hc)) (sub_pos.mpr hb))
-          (mul_nonneg (sub_nonneg.mpr hcx1) (sub_nonneg.mpr ha.le))
-    have hthird := mul_nonneg (sub_nonneg.mpr hcxy) (sub_nonneg.mpr hgap)
-    nlinarith only [hfirst, hthird]
-
-def normalOuterTubeRadius (r : ℝ) : ℝ := r / normalOuterRadialDenominator r
-
-theorem normalOuterTubeRadius_strictMono :
-    StrictMonoOn normalOuterTubeRadius (Set.Ico (0 : ℝ) (5 / 4)) := by
-  intro x hx y hy hxy
-  have hyp : 0 < y := lt_of_le_of_lt hx.1 hxy
-  have hyH : 0 < normalOuterRadialDenominator y := lt_of_le_of_lt
-    (mul_nonneg (by norm_num) hy.1)
-    (normalOuterRadialDenominator_gt hy.1 hy.2)
-  by_cases hx0 : x = 0
-  · subst x
-    change 0 / normalOuterRadialDenominator 0 < y / normalOuterRadialDenominator y
-    rw [zero_div]
-    exact div_pos hyp hyH
-  · have hxp : 0 < x := lt_of_le_of_ne hx.1 (Ne.symm hx0)
-    have hxH : 0 < normalOuterRadialDenominator x := lt_of_le_of_lt
-      (mul_nonneg (by norm_num) hx.1)
-      (normalOuterRadialDenominator_gt hx.1 hx.2)
-    have hF := normalOuterTubeRatio_strictAnti ⟨hxp, hx.2⟩ ⟨hyp, hy.2⟩ hxy
-    have hcross := (div_lt_div_iff₀ hyp hxp).mp hF
-    change x / normalOuterRadialDenominator x < y / normalOuterRadialDenominator y
-    exact (div_lt_div_iff₀ hxH hyH).mpr (by nlinarith only [hcross])
-
 theorem normalOuterRadialDenominator_hasDerivAt (r : ℝ) :
     HasDerivAt normalOuterRadialDenominator
       (deriv seamCut r * (r * (7 - r) / 2 - 3) + seamCut r * (7 - 2 * r) / 2) r := by
@@ -764,7 +701,6 @@ theorem normalOuterRadialDenominator_hasDerivAt (r : ℝ) :
     ring
   · dsimp
     ring
-
 theorem normalOuterRadialDenominator_deriv_margin {r : ℝ} (hr : 0 ≤ r) :
     0 < normalOuterRadialDenominator r - r * deriv normalOuterRadialDenominator r := by
   have hc0 : 0 ≤ seamCut r := Real.smoothTransition.nonneg _
@@ -807,23 +743,66 @@ theorem normalOuterRadialDenominator_deriv_margin {r : ℝ} (hr : 0 ≤ r) :
     have hrp : 0 < r := by linarith only [hrg]
     simp only [zero_mul, neg_zero, one_mul, sub_self, mul_zero, zero_add, add_zero]
     exact div_pos (sq_pos_of_pos hrp) (by norm_num)
+theorem normalOuterTubeRatio_eq {r : ℝ} (hr : 0 < r) :
+    normalOuterRadialDenominator r / r =
+      seamCut r * ((7 - r) / 2) + (1 - seamCut r) * (3 / r) := by
+  dsimp [normalOuterRadialDenominator]
+  field_simp
+
+theorem normalOuterTubeRatio_gap {r : ℝ} (hr : 0 < r) (hrh : r < 1 / 2) :
+    (7 - r) / 2 < 3 / r := by
+  apply (lt_div_iff₀ hr).mpr
+  nlinarith only [hr, hrh]
+
+theorem normalOuterTubeRatio_strictAnti :
+    StrictAntiOn (fun r => normalOuterRadialDenominator r / r) (Set.Ioo (0 : ℝ) (5 / 4)) := by
+  have hmono : StrictMonoOn (fun r => r / normalOuterRadialDenominator r)
+      (Set.Ioo (0 : ℝ) (5 / 4)) := by
+    refine strictMonoOn_div_of_pos_sub_mul_deriv (H := normalOuterRadialDenominator)
+      (s := Set.Ioo (0 : ℝ) (5 / 4)) (convex_Ioo 0 (5 / 4)) ?_ ?_ ?_
+    · intro r hr
+      exact lt_of_le_of_lt (mul_nonneg (by norm_num) hr.1.le)
+        (normalOuterRadialDenominator_gt hr.1.le hr.2)
+    · intro r _
+      exact (normalOuterRadialDenominator_hasDerivAt r).differentiableAt.hasDerivAt
+    · intro r hr
+      exact normalOuterRadialDenominator_deriv_margin hr.1.le
+  intro x hx y hy hxy
+  have hxH : 0 < normalOuterRadialDenominator x := lt_of_le_of_lt
+    (mul_nonneg (by norm_num) hx.1.le) (normalOuterRadialDenominator_gt hx.1.le hx.2)
+  have hyH : 0 < normalOuterRadialDenominator y := lt_of_le_of_lt
+    (mul_nonneg (by norm_num) hy.1.le) (normalOuterRadialDenominator_gt hy.1.le hy.2)
+  have h := hmono hx hy hxy
+  change normalOuterRadialDenominator y / y < normalOuterRadialDenominator x / x
+  rw [div_lt_div_iff₀ hy.1 hx.1]
+  rw [div_lt_div_iff₀ hxH hyH] at h
+  nlinarith only [h]
+
+def normalOuterTubeRadius (r : ℝ) : ℝ := r / normalOuterRadialDenominator r
+
+theorem normalOuterTubeRadius_strictMono :
+    StrictMonoOn normalOuterTubeRadius (Set.Ico (0 : ℝ) (5 / 4)) := by
+  change StrictMonoOn (fun r => r / normalOuterRadialDenominator r)
+    (Set.Ico (0 : ℝ) (5 / 4))
+  refine strictMonoOn_div_of_pos_sub_mul_deriv (H := normalOuterRadialDenominator)
+    (s := Set.Ico (0 : ℝ) (5 / 4)) (convex_Ico 0 (5 / 4)) ?_ ?_ ?_
+  · intro r hr
+    exact lt_of_le_of_lt (mul_nonneg (by norm_num) hr.1)
+      (normalOuterRadialDenominator_gt hr.1 hr.2)
+  · intro r _
+    exact (normalOuterRadialDenominator_hasDerivAt r).differentiableAt.hasDerivAt
+  · intro r hr
+    exact normalOuterRadialDenominator_deriv_margin hr.1
 
 theorem normalOuterTubeRadius_deriv_pos {r : ℝ} (hr : 0 ≤ r) (hr2 : r < 5 / 4) :
     0 < deriv normalOuterTubeRadius r := by
   have hH : 0 < normalOuterRadialDenominator r := lt_of_le_of_lt
     (mul_nonneg (by norm_num) hr) (normalOuterRadialDenominator_gt hr hr2)
-  have hD := (hasDerivAt_id r).div (normalOuterRadialDenominator_hasDerivAt r) hH.ne'
-  have hder : deriv normalOuterTubeRadius r =
-      (normalOuterRadialDenominator r - r * deriv normalOuterRadialDenominator r) /
-        normalOuterRadialDenominator r ^ 2 := by
-    rw [(show HasDerivAt normalOuterTubeRadius
-      ((normalOuterRadialDenominator r - r * deriv normalOuterRadialDenominator r) /
-        normalOuterRadialDenominator r ^ 2) r from by
-      convert hD using 1
-      · rfl
-      · rw [(normalOuterRadialDenominator_hasDerivAt r).deriv]
-        simp only [id_eq, one_mul]).deriv]
-  rw [hder]
+  change 0 < deriv (fun t => t / normalOuterRadialDenominator t) r
+  have hd : HasDerivAt normalOuterRadialDenominator
+      (deriv normalOuterRadialDenominator r) r :=
+    (normalOuterRadialDenominator_hasDerivAt r).differentiableAt.hasDerivAt
+  rw [(hasDerivAt_div hd hH.ne').deriv]
   exact div_pos (normalOuterRadialDenominator_deriv_margin hr) (sq_pos_of_pos hH)
 
 def normalOuterRadialNormalize (z : ℂ) : ℂ :=
@@ -836,12 +815,30 @@ theorem normalOuterRadialNormalize_apply (z : ℂ) :
 
 theorem normalOuterRadialNormalize_smooth :
     ContDiffOn ℝ ∞ normalOuterRadialNormalize {z : ℂ | ‖z‖ < 5 / 4} := by
-  intro z hz
-  have hH : 0 < normalOuterRadialDenominator ‖z‖ := lt_of_le_of_lt
-    (mul_nonneg (by norm_num) (norm_nonneg z))
-    (normalOuterRadialDenominator_gt (norm_nonneg z) hz)
-  exact ((normalOuterRadialDenominator_smooth.contDiffAt.inv hH.ne').smul
-    contDiffAt_id).contDiffWithinAt
+  have hf : ContDiffOn ℝ ∞ (fun r => (normalOuterRadialDenominator r)⁻¹)
+      (Set.Ioo 0 (5 / 4)) := by
+    refine (normalOuterRadialDenominator_contDiff.contDiffOn.inv ?_)
+    intro r hr
+    exact ne_of_gt (lt_of_le_of_lt (mul_nonneg (by norm_num) hr.1.le)
+      (normalOuterRadialDenominator_gt hr.1.le hr.2))
+  have hconst : ∀ r ∈ Set.Ioo 0 (1 / 4),
+      (normalOuterRadialDenominator r)⁻¹ = (normalOuterRadialDenominator 0)⁻¹ := by
+    intro r hr
+    rw [normalOuterRadialDenominator_core hr.2.le]
+    have h0 : normalOuterRadialDenominator 0 = 3 :=
+      normalOuterRadialDenominator_core (r := 0) (by norm_num)
+    rw [h0]
+  have h := contDiffOn_radial_of_eventually_const
+    (f := fun r => (normalOuterRadialDenominator r)⁻¹) (ε := 1 / 4) (R := 5 / 4)
+    (by norm_num) hf hconst
+  have hc : ContDiffOn ℝ ∞
+      (fun z : ℂ => Complex.ofReal ((normalOuterRadialDenominator ‖z‖)⁻¹))
+      {z : ℂ | ‖z‖ < 5 / 4} :=
+    Complex.ofRealCLM.contDiff.comp_contDiffOn h
+  convert hc.mul contDiff_id.contDiffOn using 1
+  ext z
+  simp [normalOuterRadialNormalize, DifferentialGeometry.radialScale, Complex.ofReal_inv,
+    Complex.real_smul]
 
 theorem normalOuterRadialNormalize_hasFDerivAt {z : ℂ} (hz : z ≠ 0)
     (hH : normalOuterRadialDenominator ‖z‖ ≠ 0) :
@@ -1313,11 +1310,15 @@ theorem normalTubeTranslation_norm (v : Torus) (y : ℂ × Circle) :
   change ‖(v.1 : ℂ) * y.1‖ = _
   rw [norm_mul, Circle.norm_coe, one_mul]
 
+theorem linearTorusMap_eq_continuousMonoidHom (A : Matrix (Fin 2) (Fin 2) ℤ) :
+    linearTorusMap A =
+      (DifferentialGeometry.Topology.Torus.linearTorusContinuousMonoidHom A : Torus → Torus) :=
+  rfl
+
 theorem normalLinearTorusMap_mul_point (A : Matrix (Fin 2) (Fin 2) ℤ) (v w : Torus) :
     linearTorusMap A (v * w) = linearTorusMap A v * linearTorusMap A w := by
-  apply Prod.ext <;> simp only [linearTorusMap, Prod.fst_mul, Prod.snd_mul, mul_zpow]
-  · exact mul_mul_mul_comm _ _ _ _
-  · exact mul_mul_mul_comm _ _ _ _
+  rw [linearTorusMap_eq_continuousMonoidHom]
+  exact map_mul (DifferentialGeometry.Topology.Torus.linearTorusContinuousMonoidHom A) v w
 
 def normalPantsTubeNegation (A : GL (Fin 2) ℤ) : Torus :=
   (linearTorusDiffeomorph A).symm (circleI ^ 2, 1)
@@ -2729,7 +2730,7 @@ theorem normalOuterNormalizePDiff_exists :
 def normalOuterNormalizePDiff :
     PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞ := normalOuterNormalizePDiff_exists.choose
 
-private theorem normalOuterNormalizePDiff_source :
+theorem normalOuterNormalizePDiff_source :
     normalOuterNormalizePDiff.source = {z : ℂ | ‖z‖ < 5 / 4} :=
   normalOuterNormalizePDiff_exists.choose_spec.1
 
@@ -2737,11 +2738,11 @@ private theorem normalOuterNormalizePDiff_target :
     normalOuterNormalizePDiff.target = {w : ℂ | ‖w‖ < 8 / 23} :=
   normalOuterNormalizePDiff_exists.choose_spec.2.1
 
-private theorem normalOuterNormalizePDiff_apply (z : ℂ) :
+theorem normalOuterNormalizePDiff_apply (z : ℂ) :
     normalOuterNormalizePDiff z = normalOuterRadialNormalize z :=
   congrFun normalOuterNormalizePDiff_exists.choose_spec.2.2 z
 
-private theorem normalOuterDisc_val_norm (x : UnitDisc.{0}) : ‖x.down.val‖ ≤ 1 := by
+theorem normalOuterDisc_val_norm (x : UnitDisc.{0}) : ‖x.down.val‖ ≤ 1 := by
   have h := x.down.property
   change ‖x.down.val‖ ^ 2 ≤ 1 at h
   nlinarith only [h, norm_nonneg x.down.val]
@@ -2758,7 +2759,7 @@ def normalOuterDiscReparam (x : UnitDisc.{0}) : UnitDisc.{0} :=
     norm_num
     nlinarith only [hN, norm_nonneg (normalOuterRadialNormalize x.down.val)]⟩
 
-private theorem normalOuterDisc_scaled_target (x : UnitDisc.{0}) :
+theorem normalOuterDisc_scaled_target (x : UnitDisc.{0}) :
     (1 / 3 : ℝ) • x.down.val ∈ normalOuterNormalizePDiff.target := by
   rw [normalOuterNormalizePDiff_target]
   change ‖(1 / 3 : ℝ) • x.down.val‖ < 8 / 23
@@ -2766,7 +2767,7 @@ private theorem normalOuterDisc_scaled_target (x : UnitDisc.{0}) :
   norm_num
   linarith only [normalOuterDisc_val_norm x]
 
-private theorem normalOuterDisc_inverse_normalize (x : UnitDisc.{0}) :
+theorem normalOuterDisc_inverse_normalize (x : UnitDisc.{0}) :
     normalOuterRadialNormalize
       (normalOuterNormalizePDiff.symm ((1 / 3 : ℝ) • x.down.val)) =
         (1 / 3 : ℝ) • x.down.val := by

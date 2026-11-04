@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightApproximation
+public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
 
 @[expose] public section
 
@@ -47,13 +48,16 @@ theorem CuspEmbedding.abs_le_of_abs_mfderiv_le (e : CuspEmbedding W g K δ X) (h
         c * Real.sqrt (e.cusp.metric.inner p v v))
     (u : TangentSpace W.model (e.toFun p)) :
     |L u| ≤ c * (Real.sqrt (1 - δ))⁻¹ * Real.sqrt (g.inner (e.toFun p) u u) := by
-  obtain ⟨v, rfl⟩ := e.exists_mfderiv_eq hp u
-  calc _ ≤ c * Real.sqrt (e.cusp.metric.inner p v v) := hL v
-    _ ≤ c * ((Real.sqrt (1 - δ))⁻¹ * Real.sqrt (g.inner (e.toFun p)
-          (mfderiv halfCollarModel W.model e.toFun p v)
-          (mfderiv halfCollarModel W.model e.toFun p v))) :=
-        mul_le_mul_of_nonneg_left (e.sqrt_cusp_inner_le hδ hp v) hc
-    _ = _ := by ring
+  let T : TangentSpace halfCollarModel p →L[ℝ] TangentSpace W.model (e.toFun p) :=
+    mfderiv halfCollarModel W.model e.toFun p
+  have hT : Function.Surjective T := fun u => e.exists_mfderiv_eq hp u
+  have hC : ∀ v, Real.sqrt (e.cusp.metric.inner p v v) ≤
+      (Real.sqrt (1 - δ))⁻¹ * Real.sqrt (g.inner (e.toFun p) (T v) (T v)) :=
+    fun v => e.sqrt_cusp_inner_le hδ hp v
+  exact DifferentialGeometry.Analysis.abs_apply_le_of_surjective_comparison_of_weight
+    T hT (C := (Real.sqrt (1 - δ))⁻¹) (c := c)
+    (n := fun v => Real.sqrt (e.cusp.metric.inner p v v))
+    (m := fun u => Real.sqrt (g.inner (e.toFun p) u u)) hC hc L hL u
 
 theorem CuspEmbedding.abs_hessian_le_of_abs_mfderiv_le (e : CuspEmbedding W g K δ X)
     (hδ : δ < 1) {p : CuspHalfSpace} (hp : p ∈ cuspDomain) (f : W.Carrier → ℝ) {c : ℝ}
@@ -68,26 +72,25 @@ theorem CuspEmbedding.abs_hessian_le_of_abs_mfderiv_le (e : CuspEmbedding W g K 
         u w| ≤
       c * (1 - δ)⁻¹ * Real.sqrt (g.inner (e.toFun p) u u) *
         Real.sqrt (g.inner (e.toFun p) w w) := by
-  obtain ⟨v, rfl⟩ := e.exists_mfderiv_eq hp u
-  obtain ⟨v', rfl⟩ := e.exists_mfderiv_eq hp w
-  have hs : Real.sqrt (1 - δ) * Real.sqrt (1 - δ) = 1 - δ := Real.mul_self_sqrt (by linarith)
-  have hs0 : 0 < Real.sqrt (1 - δ) := Real.sqrt_pos.mpr (by linarith)
-  calc _ ≤ c * Real.sqrt (e.cusp.metric.inner p v v) *
-        Real.sqrt (e.cusp.metric.inner p v' v') := hf v v'
-    _ ≤ c * ((Real.sqrt (1 - δ))⁻¹ * Real.sqrt (g.inner (e.toFun p)
-          (mfderiv halfCollarModel W.model e.toFun p v)
-          (mfderiv halfCollarModel W.model e.toFun p v))) *
-        ((Real.sqrt (1 - δ))⁻¹ * Real.sqrt (g.inner (e.toFun p)
-          (mfderiv halfCollarModel W.model e.toFun p v')
-          (mfderiv halfCollarModel W.model e.toFun p v'))) := by
-        gcongr
-        · exact e.sqrt_cusp_inner_le hδ hp v
-        · exact e.sqrt_cusp_inner_le hδ hp v'
-    _ = _ := by
-        have hinv : (1 - δ)⁻¹ = (Real.sqrt (1 - δ))⁻¹ * (Real.sqrt (1 - δ))⁻¹ := by
-          rw [← mul_inv, hs]
-        rw [hinv]
-        ring
+  let T : TangentSpace halfCollarModel p →L[ℝ] TangentSpace W.model (e.toFun p) :=
+    mfderiv halfCollarModel W.model e.toFun p
+  have hT : Function.Surjective T := fun u => e.exists_mfderiv_eq hp u
+  have hC : ∀ v, Real.sqrt (e.cusp.metric.inner p v v) ≤
+      (Real.sqrt (1 - δ))⁻¹ * Real.sqrt (g.inner (e.toFun p) (T v) (T v)) :=
+    fun v => e.sqrt_cusp_inner_le hδ hp v
+  have hmain :=
+    DifferentialGeometry.Analysis.abs_bilinear_le_of_surjective_comparison_of_weight
+      T hT (C := (Real.sqrt (1 - δ))⁻¹) (c := c)
+      (n := fun v => Real.sqrt (e.cusp.metric.inner p v v))
+      (m := fun u => Real.sqrt (g.inner (e.toFun p) u u)) hC
+      (fun _ => Real.sqrt_nonneg _) hc
+      ((CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) f
+        (e.toFun p)) hf u w
+  have hs : Real.sqrt (1 - δ) * Real.sqrt (1 - δ) = 1 - δ :=
+    Real.mul_self_sqrt (by linarith)
+  have hinv : (Real.sqrt (1 - δ))⁻¹ * (Real.sqrt (1 - δ))⁻¹ = (1 - δ)⁻¹ := by
+    rw [← mul_inv, hs]
+  simpa [pow_two, hinv] using hmain
 
 theorem CuspEmbedding.mfderiv_comp_sub_height (e : CuspEmbedding W g K δ X) {η : W.Carrier → ℝ}
     {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
@@ -268,24 +271,8 @@ theorem CuspEmbedding.smooth_height_differential_bounds_of_contract (e : CuspEmb
     exact ⟨u₀, bcp01b_differential_witness_bound hδ hε hηu hgu⟩
 
 theorem mdiffAtCotangent_mvfderiv_of_contMDiffAt {f : W.Carrier → ℝ} {x : W.Carrier}
-    (hf : ContMDiffAt W.model 𝓘(ℝ, ℝ) 2 f x) : MDiffAtCotangent (mvfderiv W.model f) x := by
-  have hf_cmd1 : ContMDiffAt W.model 𝓘(ℝ, EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ) 1
-      (inTangentCoordinates W.model 𝓘(ℝ, ℝ) id f (mfderiv W.model 𝓘(ℝ, ℝ) f) x) x := by
-    have := hf.mfderiv_const (m := 1) (le_refl _)
-    simpa using this
-  change MDifferentiableAt W.model (W.model.prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ))
-    (fun b : W.Carrier => TotalSpace.mk' (EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ)
-      (E := fun x : W.Carrier => TangentSpace W.model x →L[ℝ] ℝ) b
-      (mvfderiv W.model f b)) x
-  rw [mdifferentiableAt_hom_bundle]
-  refine ⟨mdifferentiableAt_id, ?_⟩
-  refine (hf_cmd1.mdifferentiableAt (by norm_num)).congr_of_eventuallyEq ?_
-  filter_upwards with y
-  simp only [inTangentCoordinates, ContinuousLinearMap.inCoordinates,
-    Bundle.Trivial.fiberBundle_trivializationAt',
-    Bundle.Trivial.continuousLinearMapAt_trivialization,
-    TangentBundle.continuousLinearMapAt_model_space, mvfderiv, id_eq]
-  rfl
+    (hf : ContMDiffAt W.model 𝓘(ℝ, ℝ) 2 f x) : MDiffAtCotangent (mvfderiv W.model f) x :=
+  DifferentialGeometry.Geometry.Connection.mdiffAtCotangent_mvfderiv_of_contMDiffAt hf
 
 theorem hessian_add_apply_of_contMDiffAt {f₁ f₂ : W.Carrier → ℝ} {x : W.Carrier}
     (h₁ : ContMDiffAt W.model 𝓘(ℝ, ℝ) 2 f₁ x) (h₂ : ContMDiffAt W.model 𝓘(ℝ, ℝ) 2 f₂ x)
@@ -293,35 +280,8 @@ theorem hessian_add_apply_of_contMDiffAt {f₁ f₂ : W.Carrier → ℝ} {x : W.
     (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
         (fun y => f₁ y + f₂ y) x u w =
       (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) f₁ x u w +
-        (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) f₂ x u w := by
-  have h₁₂ : ContMDiffAt W.model 𝓘(ℝ, ℝ) 2 (fun y => f₁ y + f₂ y) x := h₁.add h₂
-  rw [CovariantDerivative.hessian_trivial_eq_cotangentCov _ h₁₂,
-    CovariantDerivative.hessian_trivial_eq_cotangentCov _ h₁,
-    CovariantDerivative.hessian_trivial_eq_cotangentCov _ h₂]
-  have hθ₁ := mdiffAtCotangent_mvfderiv_of_contMDiffAt h₁
-  have hθ₂ := mdiffAtCotangent_mvfderiv_of_contMDiffAt h₂
-  have hθ₁₂ := mdiffAtCotangent_mvfderiv_of_contMDiffAt h₁₂
-  have hev : ∀ᶠ y in 𝓝 x, mvfderiv W.model (fun y => f₁ y + f₂ y) y =
-      (mvfderiv W.model f₁ + mvfderiv W.model f₂) y := by
-    filter_upwards [(contMDiffAt_iff_contMDiffAt_nhds (by simp)).1 h₁,
-      (contMDiffAt_iff_contMDiffAt_nhds (by simp)).1 h₂] with y hy₁ hy₂
-    exact mvfderiv_fun_add (hy₁.mdifferentiableAt (by simp)) (hy₂.mdifferentiableAt (by simp))
-  have htot : (fun y => (⟨y, mvfderiv W.model (fun y => f₁ y + f₂ y) y⟩ :
-      TotalSpace (EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ)
-        (fun y => TangentSpace W.model y →L[ℝ] ℝ))) =ᶠ[𝓝 x]
-      (fun y => (⟨y, (mvfderiv W.model f₁ + mvfderiv W.model f₂) y⟩ :
-        TotalSpace (EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ)
-          (fun y => TangentSpace W.model y →L[ℝ] ℝ))) := by
-    filter_upwards [hev] with y hy
-    rw [hy]
-  have hθs : MDiffAtCotangent (mvfderiv W.model f₁ + mvfderiv W.model f₂) x :=
-    hθ₁₂.congr_of_eventuallyEq htot.symm
-  have hcongr := (cotangentCov (LeviCivita g)).isCovariantDerivativeOnUniv.congr_of_eventuallyEq
-    hθ₁₂ hθs Filter.univ_mem hev
-  have hadd := (cotangentCov (LeviCivita g)).isCovariantDerivativeOnUniv.add hθ₁ hθ₂
-  change (cotangentCov (LeviCivita g)).toFun (mvfderiv W.model (fun y => f₁ y + f₂ y)) x u w = _
-  rw [hcongr, hadd]
-  rfl
+        (CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g) f₂ x u w :=
+  DifferentialGeometry.Geometry.Connection.hessian_add_apply_of_contMDiffAt g h₁ h₂ u w
 
 theorem CuspEmbedding.hessian_eq_add_height (e : CuspEmbedding W g K δ X) (hK : 1 ≤ K)
     {η : W.Carrier → ℝ} (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η) {p : CuspHalfSpace}

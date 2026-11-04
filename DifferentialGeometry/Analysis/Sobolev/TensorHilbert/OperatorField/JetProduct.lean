@@ -15,6 +15,7 @@ namespace DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -26,6 +27,100 @@ variable
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
+theorem exists_covariantJetNormSq_operatorFieldComposition_tame_bound
+    (g : SmoothRiemannianMetric I M) (m : ℕ)
+    (_hm : Module.finrank ℝ E < 2 * m) (p r c : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r),
+        covariantJetNormSq (I := I) (M := M) g m
+            (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
+          C * (covariantJetNormSq (I := I) (M := M) g m Φ *
+              covariantJetNormSq (I := I) (M := M) g
+                (max (m - 1) (Module.finrank ℝ E / 2 + 1)) W +
+            covariantJetNormSq (I := I) (M := M) g
+                (max (m - 1) (Module.finrank ℝ E / 2 + 1)) Φ *
+              covariantJetNormSq (I := I) (M := M) g m W) := by
+  classical
+  let L : ℕ := max (m - 1) (Module.finrank ℝ E / 2 + 1)
+  have hL : Module.finrank ℝ E / 2 + 1 ≤ L := le_max_right _ _
+  obtain ⟨CΦ, hCΦ, hΦpt⟩ :=
+    exists_riemannianFiberNorm_le_iteratedCovGrad_l2_jetSum_supercritical
+      (I := I) (M := M) g r c
+  obtain ⟨CW, hCW, hWpt⟩ :=
+    exists_riemannianFiberNorm_le_iteratedCovGrad_l2_jetSum_supercritical
+      (I := I) (M := M) g p r
+  obtain ⟨K, hK, hKle⟩ :=
+    exists_sobolev_norm_comp_le_of_fiber_norm_le (I := I) (M := M) g p r c
+  refine ⟨K m * (CΦ ^ 2 + CW ^ 2), mul_nonneg (hK m) (by positivity), ?_⟩
+  intro Φ W
+  set SΦ : ℝ := covariantJetNormSq (I := I) (M := M) g m Φ with hSΦ_def
+  set SW : ℝ := covariantJetNormSq (I := I) (M := M) g m W with hSW_def
+  set LΦ : ℝ := covariantJetNormSq (I := I) (M := M) g L Φ with hLΦ_def
+  set LW : ℝ := covariantJetNormSq (I := I) (M := M) g L W with hLW_def
+  have hSΦ_nn : 0 ≤ SΦ := covariantJetNormSq_nonneg (I := I) (M := M) g Φ
+  have hSW_nn : 0 ≤ SW := covariantJetNormSq_nonneg (I := I) (M := M) g W
+  have hLΦ_nn : 0 ≤ LΦ := covariantJetNormSq_nonneg (I := I) (M := M) g Φ
+  have hLW_nn : 0 ≤ LW := covariantJetNormSq_nonneg (I := I) (M := M) g W
+  have hwin : Module.finrank ℝ E / 2 + 2 ≤ L + 1 := by omega
+  set A : ℝ := CΦ * Real.sqrt LΦ with hA_def
+  set B : ℝ := CW * Real.sqrt LW with hB_def
+  have hA_nn : 0 ≤ A := mul_nonneg hCΦ (Real.sqrt_nonneg _)
+  have hB_nn : 0 ≤ B := mul_nonneg hCW (Real.sqrt_nonneg _)
+  have hA2 : A ^ 2 = CΦ ^ 2 * LΦ := by
+    rw [hA_def, mul_pow, Real.sq_sqrt hLΦ_nn]
+  have hB2 : B ^ 2 = CW ^ 2 * LW := by
+    rw [hB_def, mul_pow, Real.sq_sqrt hLW_nn]
+  have hΦsup : ∀ x : M,
+      riemannianFiberNormSq (I := I) (M := M) g r c x (Φ.toSection x) ≤ A ^ 2 := by
+    intro x
+    refine (hΦpt Φ x).trans ?_
+    rw [hA2]
+    refine mul_le_mul_of_nonneg_left ?_ (sq_nonneg CΦ)
+    rw [hLΦ_def, covariantJetNormSq]
+    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono hwin)
+      (fun j _ _ => sq_nonneg _)
+  have hWsup : ∀ x : M,
+      riemannianFiberNormSq (I := I) (M := M) g p r x (W.toSection x) ≤ B ^ 2 := by
+    intro x
+    refine (hWpt W x).trans ?_
+    rw [hB2]
+    refine mul_le_mul_of_nonneg_left ?_ (sq_nonneg CW)
+    rw [hLW_def, covariantJetNormSq]
+    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono hwin)
+      (fun j _ _ => sq_nonneg _)
+  have hmain := hKle m Φ W A B hA_nn hB_nn hΦsup hWsup
+  have hmain' : covariantJetNormSq (I := I) (M := M) g m
+      (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
+        K m * (B ^ 2 * SΦ + A ^ 2 * SW) := by
+    simpa only [covariantJetNormSq, hSΦ_def, hSW_def] using hmain
+  have hcoef : CW ^ 2 * LW * SΦ + CΦ ^ 2 * LΦ * SW ≤
+      (CΦ ^ 2 + CW ^ 2) * (SΦ * LW + LΦ * SW) := by
+    nlinarith [mul_nonneg (sq_nonneg CΦ) (mul_nonneg hSΦ_nn hLW_nn),
+      mul_nonneg (sq_nonneg CW) (mul_nonneg hLΦ_nn hSW_nn)]
+  calc
+    covariantJetNormSq (I := I) (M := M) g m
+        (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
+      K m * (B ^ 2 * SΦ + A ^ 2 * SW) := hmain'
+    _ = K m * (CW ^ 2 * LW * SΦ + CΦ ^ 2 * LΦ * SW) := by
+      rw [hA2, hB2]
+    _ ≤ K m * ((CΦ ^ 2 + CW ^ 2) * (SΦ * LW + LΦ * SW)) :=
+      mul_le_mul_of_nonneg_left hcoef (hK m)
+    _ = (K m * (CΦ ^ 2 + CW ^ 2)) * (SΦ * LW + LΦ * SW) := by ring
+    _ = (K m * (CΦ ^ 2 + CW ^ 2)) *
+        (covariantJetNormSq (I := I) (M := M) g m Φ *
+            covariantJetNormSq (I := I) (M := M) g L W +
+          covariantJetNormSq (I := I) (M := M) g L Φ *
+            covariantJetNormSq (I := I) (M := M) g m W) := by
+      rw [hSΦ_def, hSW_def, hLΦ_def, hLW_def]
+    _ = (K m * (CΦ ^ 2 + CW ^ 2)) *
+        (covariantJetNormSq (I := I) (M := M) g m Φ *
+            covariantJetNormSq (I := I) (M := M) g
+              (max (m - 1) (Module.finrank ℝ E / 2 + 1)) W +
+          covariantJetNormSq (I := I) (M := M) g
+              (max (m - 1) (Module.finrank ℝ E / 2 + 1)) Φ *
+            covariantJetNormSq (I := I) (M := M) g m W) := by
+      dsimp only [L]
+
 theorem exists_covariantJetNormSq_two_operatorFieldComposition_le
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (p r c : ℕ) :
@@ -35,45 +130,28 @@ theorem exists_covariantJetNormSq_two_operatorFieldComposition_le
             (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
           C * covariantJetNormSq (I := I) (M := M) g 2 Φ *
             covariantJetNormSq (I := I) (M := M) g 2 W := by
-  obtain ⟨C₀, hC₀, happ⟩ :=
-    operator_field_composition_h2_h2_to_h2_bound (I := I) (M := M) hDim g p r c
-  refine ⟨C₀ ^ 2, sq_nonneg _, ?_⟩
+  have hm : Module.finrank ℝ E < 2 * 2 := by omega
+  obtain ⟨C, hC, hle⟩ :=
+    exists_covariantJetNormSq_operatorFieldComposition_tame_bound
+      (I := I) (M := M) g 2 hm p r c
+  refine ⟨2 * C, mul_nonneg (by norm_num) hC, ?_⟩
   intro Φ W
-  have hΦ0 : 0 ≤ covariantJetNormSq (I := I) (M := M) g 2 Φ :=
-    covariantJetNormSq_nonneg (I := I) (M := M) g Φ
-  have hW0 : 0 ≤ covariantJetNormSq (I := I) (M := M) g 2 W :=
-    covariantJetNormSq_nonneg (I := I) (M := M) g W
-  have hsΦ :
-      Real.sqrt (covariantJetNormSq (I := I) (M := M) g 2 Φ) ^ 2 =
-        covariantJetNormSq (I := I) (M := M) g 2 Φ :=
-    Real.sq_sqrt hΦ0
-  have hsW :
-      Real.sqrt (covariantJetNormSq (I := I) (M := M) g 2 W) ^ 2 =
-        covariantJetNormSq (I := I) (M := M) g 2 W :=
-    Real.sq_sqrt hW0
-  have h := happ Φ W
-    (Real.sqrt (covariantJetNormSq (I := I) (M := M) g 2 Φ))
-    (Real.sqrt (covariantJetNormSq (I := I) (M := M) g 2 W))
-    (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-    (by
-      unfold covariantJetNormSq
-      exact le_of_eq hsΦ.symm)
-    (by
-      unfold covariantJetNormSq
-      exact le_of_eq hsW.symm)
+  have hL : max (2 - 1) (Module.finrank ℝ E / 2 + 1) = 2 := by
+    rw [hDim]
+    norm_num
+  have h := hle Φ W
+  rw [hL] at h
   calc
     covariantJetNormSq (I := I) (M := M) g 2
         (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
-      (C₀ *
-        Real.sqrt (covariantJetNormSq (I := I) (M := M) g 2 Φ) *
-        Real.sqrt (covariantJetNormSq (I := I) (M := M) g 2 W)) ^ 2 := by
-      change (∑ j ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g p c j
-          (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤ _
-      exact h
-    _ = C₀ ^ 2 * covariantJetNormSq (I := I) (M := M) g 2 Φ *
-        covariantJetNormSq (I := I) (M := M) g 2 W := by
-      rw [mul_pow, mul_pow, hsΦ, hsW]
+      C * (covariantJetNormSq (I := I) (M := M) g 2 Φ *
+          covariantJetNormSq (I := I) (M := M) g 2 W +
+        covariantJetNormSq (I := I) (M := M) g 2 Φ *
+          covariantJetNormSq (I := I) (M := M) g 2 W) := h
+    _ = (2 * C) * (covariantJetNormSq (I := I) (M := M) g 2 Φ *
+        covariantJetNormSq (I := I) (M := M) g 2 W) := by ring
+    _ = (2 * C) * covariantJetNormSq (I := I) (M := M) g 2 Φ *
+        covariantJetNormSq (I := I) (M := M) g 2 W := by ring
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -154,111 +232,15 @@ theorem exists_covariantJetNormSq_three_operatorFieldComposition_tame_bound
               covariantJetNormSq (I := I) (M := M) g 2 W +
             covariantJetNormSq (I := I) (M := M) g 2 Φ *
               covariantJetNormSq (I := I) (M := M) g 3 W) := by
-  obtain ⟨C0, hC0, h0⟩ :=
-    exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g p r c
-  obtain ⟨C1, hC1, h1⟩ :=
-    exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g p r (c + 1)
-  obtain ⟨C2, hC2, h2⟩ :=
-    exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g p (r + 1) (c + 1)
-  let fr : ℝ := Module.finrank ℝ E
-  let C : ℝ := C0 + 2 * (C1 + C2 * fr)
-  have hfr : 0 ≤ fr := Nat.cast_nonneg _
-  have hC : 0 ≤ C := by
-    dsimp only [C]
-    exact add_nonneg hC0
-      (mul_nonneg (by norm_num) (add_nonneg hC1 (mul_nonneg hC2 hfr)))
+  have hm : Module.finrank ℝ E < 2 * 3 := by omega
+  obtain ⟨C, hC, hle⟩ :=
+    exists_covariantJetNormSq_operatorFieldComposition_tame_bound
+      (I := I) (M := M) g 3 hm p r c
   refine ⟨C, hC, ?_⟩
   intro Φ W
-  let Y : SmoothCcTensor g p c := ccOperatorFieldComp (I := I) (M := M) g p r c Φ W
-  let P : SmoothCcTensor g p (c + 1) :=
-    ccOperatorFieldComp (I := I) (M := M) g p r (c + 1)
-      (covGrad (I := I) (M := M) g r c Φ) W
-  let Q : SmoothCcTensor g p (c + 1) :=
-    ccOperatorFieldComp (I := I) (M := M) g p (r + 1) (c + 1)
-      (slotExtend (I := I) (M := M) g r c Φ)
-      (covGrad (I := I) (M := M) g p r W)
-  let X : ℝ := covariantJetNormSq (I := I) (M := M) g 3 Φ *
-    covariantJetNormSq (I := I) (M := M) g 2 W
-  let Z : ℝ := covariantJetNormSq (I := I) (M := M) g 2 Φ *
-    covariantJetNormSq (I := I) (M := M) g 3 W
-  have hΦ23 := covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) Φ
-  have hΦ2 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g Φ
-  have hW2 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g W
-  have hΦ3 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g Φ
-  have hW3 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g W
-  have hX : 0 ≤ X := mul_nonneg hΦ3 hW2
-  have hZ : 0 ≤ Z := mul_nonneg hΦ2 hW3
-  have hY2 : covariantJetNormSq (I := I) (M := M) g 2 Y ≤ C0 * X := by
-    calc
-      covariantJetNormSq (I := I) (M := M) g 2 Y ≤
-          C0 * covariantJetNormSq (I := I) (M := M) g 2 Φ *
-            covariantJetNormSq (I := I) (M := M) g 2 W := by
-        simpa only [Y] using h0 Φ W
-      _ ≤ C0 * covariantJetNormSq (I := I) (M := M) g 3 Φ *
-            covariantJetNormSq (I := I) (M := M) g 2 W := by
-        exact mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_left hΦ23 hC0) hW2
-      _ = C0 * X := by simp only [X]; ring
-  have hP2 : covariantJetNormSq (I := I) (M := M) g 2 P ≤ C1 * X := by
-    calc
-      covariantJetNormSq (I := I) (M := M) g 2 P ≤
-          C1 * covariantJetNormSq (I := I) (M := M) g 2
-              (covGrad (I := I) (M := M) g r c Φ) *
-            covariantJetNormSq (I := I) (M := M) g 2 W := by
-        simpa only [P] using h1 (covGrad (I := I) (M := M) g r c Φ) W
-      _ ≤ C1 * covariantJetNormSq (I := I) (M := M) g 3 Φ *
-            covariantJetNormSq (I := I) (M := M) g 2 W := by
-        exact mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_left
-            (covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g Φ) hC1) hW2
-      _ = C1 * X := by simp only [X]; ring
-  have hQ2 : covariantJetNormSq (I := I) (M := M) g 2 Q ≤ C2 * fr * Z := by
-    calc
-      covariantJetNormSq (I := I) (M := M) g 2 Q ≤
-          C2 * covariantJetNormSq (I := I) (M := M) g 2
-              (slotExtend (I := I) (M := M) g r c Φ) *
-            covariantJetNormSq (I := I) (M := M) g 2
-              (covGrad (I := I) (M := M) g p r W) := by
-        simpa only [Q] using
-          h2 (slotExtend (I := I) (M := M) g r c Φ)
-            (covGrad (I := I) (M := M) g p r W)
-      _ ≤ C2 * (fr * covariantJetNormSq (I := I) (M := M) g 2 Φ) *
-            covariantJetNormSq (I := I) (M := M) g 2
-              (covGrad (I := I) (M := M) g p r W) := by
-        exact mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_left
-            (by simpa only [fr] using
-              covariantJetNormSq_slotExtend_le (I := I) (M := M) g r c Φ) hC2)
-          (covariantJetNormSq_nonneg (I := I) (M := M) g
-            (covGrad (I := I) (M := M) g p r W))
-      _ ≤ C2 * (fr * covariantJetNormSq (I := I) (M := M) g 2 Φ) *
-            covariantJetNormSq (I := I) (M := M) g 3 W := by
-        exact mul_le_mul_of_nonneg_left
-          (covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g W)
-          (mul_nonneg hC2 (mul_nonneg hfr hΦ2))
-      _ = C2 * fr * Z := by simp only [Z]; ring
-  have hgrad : covariantJetNormSq (I := I) (M := M) g 2
-      (covGrad (I := I) (M := M) g p c Y) ≤
-        2 * (C1 * X + C2 * fr * Z) := by
-    rw [show covGrad (I := I) (M := M) g p c Y = P + Q by
-      simpa only [Y, P, Q] using covGrad_operatorFieldComposition_eq (I := I) (M := M) g p r c Φ W]
-    exact (covariantJetNormSq_add_le (I := I) (M := M) g 2 P Q).trans
-      (mul_le_mul_of_nonneg_left (add_le_add hP2 hQ2) (by norm_num))
-  calc
-    covariantJetNormSq (I := I) (M := M) g 3
-        (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) =
-      covariantJetNormSq (I := I) (M := M) g 3 Y := rfl
-    _ ≤ covariantJetNormSq (I := I) (M := M) g 2 Y +
-        covariantJetNormSq (I := I) (M := M) g 2
-          (covGrad (I := I) (M := M) g p c Y) :=
-      covariantJetNormSq_three_le_two_add_covGrad (I := I) (M := M) g Y
-    _ ≤ C0 * X + 2 * (C1 * X + C2 * fr * Z) := add_le_add hY2 hgrad
-    _ ≤ C * (X + Z) := by
-      simpa only [C] using operatorFieldComposition_tame_coefficient_bound hC0 hC1 hC2 hfr hX hZ
-    _ = C * (covariantJetNormSq (I := I) (M := M) g 3 Φ *
-            covariantJetNormSq (I := I) (M := M) g 2 W +
-          covariantJetNormSq (I := I) (M := M) g 2 Φ *
-            covariantJetNormSq (I := I) (M := M) g 3 W) := by
-      simp only [X, Z]
+  have hL : max (3 - 1) (Module.finrank ℝ E / 2 + 1) = 2 := by
+    rw [hDim]
+    norm_num
+  simpa only [hL] using hle Φ W
 
 end DifferentialGeometry.Analysis.Sobolev

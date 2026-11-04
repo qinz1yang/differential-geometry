@@ -10,6 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellLocallyFiniteC
 public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierSupportLocallyFinite
 public import DifferentialGeometry.Topology.PiecewiseLinear.Statements
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionSubordinateToCover
+public import DifferentialGeometry.Topology.MetricSpace.LocalDiameter
 
 @[expose] public section
 
@@ -60,34 +61,7 @@ theorem exists_section34ControlNeighborhood {M₁ M₂ : Type*} [TopologicalSpac
     (hηc : ContinuousOn η U) (hηpos : ∀ x ∈ U, 0 < η x) :
     ∃ N : M₂ → Set M₂, ∀ y ∈ h '' U, N y ∈ 𝓝 y ∧
       ∀ w ∈ N y, ∀ z ∈ N y, ∀ x ∈ U, h x ∈ N y → dist w z < η x := by
-  classical
-  have key : ∀ y : M₂, ∃ Ny : Set M₂, y ∈ h '' U → Ny ∈ 𝓝 y ∧
-      ∀ w ∈ Ny, ∀ z ∈ Ny, ∀ x ∈ U, h x ∈ Ny → dist w z < η x := by
-    intro y
-    by_cases hy : y ∈ h '' U
-    · obtain ⟨x₀, hx₀, rfl⟩ := hy
-      have hpos : 0 < η x₀ := hηpos x₀ hx₀
-      refine ⟨Metric.ball (h x₀) (η x₀ / 8) ∩ h '' (U ∩ η ⁻¹' Set.Ioi (η x₀ / 2)),
-        fun _ => ⟨?_, ?_⟩⟩
-      · exact (Metric.isOpen_ball.inter (himOpen _ inter_subset_left
-          (hηc.isOpen_inter_preimage hU isOpen_Ioi))).mem_nhds
-          ⟨Metric.mem_ball_self (by linarith),
-            ⟨x₀, ⟨hx₀, show η x₀ / 2 < η x₀ by linarith⟩, rfl⟩⟩
-      · intro w hw z hz x hx hhx
-        have hwd : dist w (h x₀) < η x₀ / 8 := Metric.mem_ball.mp hw.1
-        have hzd : dist (h x₀) z < η x₀ / 8 := by
-          rw [dist_comm]
-          exact Metric.mem_ball.mp hz.1
-        have htri := dist_triangle w (h x₀) z
-        obtain ⟨x', hx', hx'eq⟩ := hhx.2
-        have hxx : x' = x := hinj hx'.1 hx hx'eq
-        have hηx : η x₀ / 2 < η x := by
-          rw [← hxx]
-          exact hx'.2
-        linarith
-    · exact ⟨univ, fun hy' => absurd hy' hy⟩
-  choose N hN using key
-  exact ⟨N, fun y hy => hN y hy⟩
+  exact exists_control_neighborhood hU hinj himOpen hηc hηpos
 
 theorem exists_section34CarrierControl_of_cellCover {Ea : Type} [NormedAddCommGroup Ea]
     [NormedSpace ℝ Ea] {M₁ M₂ : Type u} [TopologicalSpace M₁]

@@ -42,54 +42,34 @@ theorem riemannianEDistOf_lt_sqrt_mul_sum_of_ball_chain (g : SmoothRiemannianMet
       riemannianEDistOf h y w <
         ENNReal.ofReal (Real.sqrt c * ∑ i ∈ Finset.range (k + 1), δ i) := by
   let gU := g.restrictOpen U
-  have hbase : p 0 ∈ U := by
-    have h0 : p 0 ∈ riemannianBallOf g (p 0) (δ 0) := by
-      change riemannianEDistOf g (p 0) (p 0) < ENNReal.ofReal (δ 0)
-      rw [riemannianEDistOf_self]
-      exact ENNReal.ofReal_pos.mpr (hδ 0 (Nat.zero_le N))
-    exact hU 0 (Nat.zero_le N) h0
-  let base : U := ⟨p 0, hbase⟩
+  have hmem (k : ℕ) (hk : k ≤ N) : p k ∈ U := by
+    refine hU k hk ?_
+    change riemannianEDistOf g (p k) (p k) < ENNReal.ofReal (δ k)
+    rw [riemannianEDistOf_self]
+    exact ENNReal.ofReal_pos.mpr (hδ k hk)
   let pU : ℕ → U := fun k =>
-    if hk : k ≤ N then
-      if h0 : k = 0 then base
-      else
-        ⟨p k, by
-          have hkpos : 0 < k := Nat.pos_of_ne_zero h0
-          have hkpred : k - 1 < N := by omega
-          have hpred : k - 1 + 1 = k := Nat.sub_add_cancel (Nat.succ_le_of_lt hkpos)
-          have hmem := hU (k - 1) hkpred.le (hchain (k - 1) hkpred)
-          rw [hpred] at hmem
-          exact hmem⟩
-    else base
+    if hk : k ≤ N then ⟨p k, hmem k hk⟩ else ⟨p 0, hmem 0 (Nat.zero_le N)⟩
   have hpU (k : ℕ) (hk : k ≤ N) : (pU k : M) = p k := by
-    by_cases h0 : k = 0
-    · subst k
-      simp only [pU, Nat.zero_le, dite_true, base]
-    · simp only [pU, hk, dite_true, h0, dite_false]
+    simp only [pU, hk, dite_true]
   have hchainU : ∀ k < N, pU (k + 1) ∈ riemannianBallOf gU (pU k) (δ k) := by
     intro k hk
     change riemannianEDistOf gU (pU k) (pU (k + 1)) < ENNReal.ofReal (δ k)
-    have hk0 : k ≤ N := hk.le
-    have hk1 : k + 1 ≤ N := hk
     have hamb : riemannianEDistOf g (pU k : M) (pU (k + 1) : M) <
         ENNReal.ofReal (δ k) := by
       change (pU (k + 1) : M) ∈ riemannianBallOf g (pU k) (δ k)
-      simpa only [hpU k hk0, hpU (k + 1) hk1] using hchain k hk
-    have hball : riemannianBallOf g (pU k : M) (δ k) ⊆ U := by
-      simpa only [hpU k hk0] using hU k hk0
+      simpa only [hpU k hk.le, hpU (k + 1) hk] using hchain k hk
     exact Geometry.Metric.riemannianEDistOf_restrictOpen_lt_of_riemannianBallOf_subset
-      g U (pU k) (pU (k + 1)) hball hamb
+      g U (pU k) (pU (k + 1)) (by simpa only [hpU k hk.le] using hU k hk.le) hamb
   have hdomU : ∀ q : U, (∃ k ≤ N, q ∈ riemannianBallOf gU (pU k) (δ k)) →
       ∀ v : TangentSpace ThreeModel q, h.inner q v v ≤ c * gU.inner q v v := by
     intro q hq v
     obtain ⟨k, hk, hqk⟩ := hq
-    have hqk' : riemannianEDistOf gU (pU k) q < ENNReal.ofReal (δ k) := hqk
-    have hamb : (q : M) ∈ riemannianBallOf g (p k) (δ k) := by
+    have hqM : (q : M) ∈ riemannianBallOf g (p k) (δ k) := by
       change riemannianEDistOf g (p k) (q : M) < ENNReal.ofReal (δ k)
       have hlt : riemannianEDistOf g (pU k : M) (q : M) < ENNReal.ofReal (δ k) :=
-        (riemannianEDistOf_le_restrictOpen g U (pU k) q).trans_lt hqk'
+        (riemannianEDistOf_le_restrictOpen g U (pU k) q).trans_lt hqk
       simpa only [hpU k hk] using hlt
-    simpa only [gU] using hdom q ⟨k, hk, hamb⟩ v
+    simpa only [gU] using hdom q ⟨k, hk, hqM⟩ v
   have hmain := Geometry.Metric.riemannianEDistOf_lt_sqrt_mul_sum_of_ball_chain
     gU h hc hδ hchainU hdomU
   have hpU0 : pU 0 = y := by
@@ -101,10 +81,8 @@ theorem riemannianEDistOf_lt_sqrt_mul_sum_of_ball_chain (g : SmoothRiemannianMet
     have hamb : riemannianEDistOf g (pU k : M) (w : M) < ENNReal.ofReal (δ k) := by
       change (w : M) ∈ riemannianBallOf g (pU k) (δ k)
       simpa only [hpU k hk] using hw
-    have hball : riemannianBallOf g (pU k : M) (δ k) ⊆ U := by
-      simpa only [hpU k hk] using hU k hk
     exact Geometry.Metric.riemannianEDistOf_restrictOpen_lt_of_riemannianBallOf_subset
-      g U (pU k) w hball hamb
+      g U (pU k) w (by simpa only [hpU k hk] using hU k hk) hamb
   simpa only [hpU0] using hmain k hk w hwU
 
 end Chain

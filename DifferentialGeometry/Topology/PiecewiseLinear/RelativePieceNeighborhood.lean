@@ -8,6 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExhaustionGeneral
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeDerivedNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeMesh
+public import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
 
 @[expose] public section
 

@@ -13,8 +13,8 @@ open Bundle Set IsManifold ContinuousLinearMap Filter
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
 namespace DifferentialGeometry
-namespace Analysis
-namespace Elliptic
+namespace Geometry
+namespace Connection
 
 open DifferentialGeometry.Tensor
 open DifferentialGeometry.Tensor0SBundle
@@ -27,7 +27,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [SigmaCompactSpace M] [T2Space M]
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private lemma tensorRSIntrinsicChartCLM_pointwise_opNorm_le_factors
+lemma tensorRSIntrinsicChartCLM_apply_norm_le
     (r s : ℕ) (α : M) (T : Π b' : M, TensorRSSpace r s I b') (b : M)
     {C_fib C_J : ℝ}
     (hC_fib : ∀ D : TensorRSModel r s ℝ E,
@@ -81,8 +81,8 @@ private lemma tensorRSIntrinsicChartCLM_pointwise_opNorm_le_factors
   rw [h_rearrange] at h_main_step
   exact h_main_step
 
-end Elliptic
-end Analysis
+end Connection
+end Geometry
 end DifferentialGeometry
 
 end

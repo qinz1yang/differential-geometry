@@ -15,6 +15,63 @@ namespace DifferentialGeometry.Geometry.Curvature
 open Bundle DifferentialGeometry.Tensor0SBundle
 open scoped Manifold ContDiff
 
+section
+
+variable {V W : Type*}
+  [NormedAddCommGroup V] [NormedSpace Real V]
+  [NormedAddCommGroup W] [NormedSpace Real W]
+
+noncomputable def algebraicCurvatureSubmodule (V : Type*)
+    [NormedAddCommGroup V] [NormedSpace Real V] :
+    Submodule Real (V [×4]→L[Real] Real) where
+  carrier := {A | IsAlgCurvForm (fun a b c d => A ![a, b, c, d])}
+  zero_mem' := by
+    simpa using IsAlgCurvForm.zero (V := V)
+  add_mem' := by
+    intro A B hA hB
+    simpa using hA.add hB
+  smul_mem' := by
+    intro c A hA
+    simpa [smul_eq_mul] using hA.smul c
+
+@[simp]
+theorem mem_algebraicCurvatureSubmodule {A : V [×4]→L[Real] Real} :
+    A ∈ algebraicCurvatureSubmodule V ↔
+      IsAlgCurvForm (fun a b c d => A ![a, b, c, d]) :=
+  Iff.rfl
+
+noncomputable def pullbackCurvatureForm (e : V ≃L[Real] W) :
+    (W [×4]→L[Real] Real) ≃L[Real] (V [×4]→L[Real] Real) :=
+  ContinuousLinearEquiv.continuousMultilinearMapCongrLeft Real (fun _ : Fin 4 => e)
+
+@[simp]
+theorem pullbackCurvatureForm_apply (e : V ≃L[Real] W)
+    (A : W [×4]→L[Real] Real) (v : Fin 4 → V) :
+    pullbackCurvatureForm e A v = A (fun i => e (v i)) :=
+  rfl
+
+theorem pullbackCurvatureForm_mem_algebraicCurvatureSubmodule_iff
+    (e : V ≃L[Real] W) (A : W [×4]→L[Real] Real) :
+    pullbackCurvatureForm e A ∈ algebraicCurvatureSubmodule V ↔
+      A ∈ algebraicCurvatureSubmodule W := by
+  rw [mem_algebraicCurvatureSubmodule, mem_algebraicCurvatureSubmodule]
+  constructor
+  · intro h
+    have h' := IsAlgCurvForm.compContinuousLinearMap h (e.symm : W →L[Real] V)
+    simpa [pullbackCurvatureForm] using h'
+  · intro h
+    exact IsAlgCurvForm.compContinuousLinearMap h (e : V →L[Real] W)
+
+theorem algebraicCurvatureSubmodule_map_pullback (e : V ≃L[Real] W) :
+    (algebraicCurvatureSubmodule W).map (pullbackCurvatureForm e).toLinearMap =
+      algebraicCurvatureSubmodule V := by
+  apply Submodule.ext
+  intro A
+  rw [Submodule.mem_map_equiv]
+  exact pullbackCurvatureForm_mem_algebraicCurvatureSubmodule_iff e.symm A
+
+end
+
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H]
@@ -78,6 +135,24 @@ theorem mem_algebraicCurvatureTensorSubmodule {x : M}
     A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x ↔
       IsAlgCurvForm (tensor04StandardAt (I := I) (M := M) A) :=
   Iff.rfl
+
+omit [FiniteDimensional Real E] in
+private theorem mem_algebraicCurvatureTensorSubmodule_iff_algebraicCurvatureSubmodule
+    {x : M} (A : Tensor04At (I := I) (M := M) x) :
+    A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x ↔
+      A ∈ algebraicCurvatureSubmodule (V := TangentSpace I x) := by
+  rw [mem_algebraicCurvatureTensorSubmodule]
+  change IsAlgCurvForm (fun a b c d =>
+      tensor04StandardAt (I := I) (M := M) A a b c d) ↔
+    IsAlgCurvForm (fun a b c d => A ![a, b, c, d])
+  have h : (fun a b c d => tensor04StandardAt (I := I) (M := M) A a b c d) =
+      (fun a b c d => A ![a, b, c, d]) := by
+    funext a b c d
+    rw [tensor04StandardAt_apply]
+    congr 1
+    funext i
+    fin_cases i <;> simp [vec4]
+  rw [h]
 
 omit [FiniteDimensional Real E] in
 theorem mem_algebraicCurvatureTensorSubmodule_iff_symmetries {x : M}
@@ -171,6 +246,15 @@ theorem tensor04StandardAt_pullback {x y : M}
   funext i
   fin_cases i <;> simp [vec4]
 
+theorem tensor0SPullbackCLE_eq_pullbackCurvatureForm {x y : M}
+    (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y)
+    (A : Tensor04At (I := I) (M := M) y) :
+    tensor0SPullbackCLE (I := I) (M := M) 4 e A =
+      pullbackCurvatureForm e.toContinuousLinearEquiv A := by
+  ext v
+  rw [tensor0SPullbackCLE_apply]
+  rfl
+
 theorem tensor0SPullbackCLE_mem_algebraicCurvatureTensorSubmodule_iff
     {x y : M}
     (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y)
@@ -178,61 +262,16 @@ theorem tensor0SPullbackCLE_mem_algebraicCurvatureTensorSubmodule_iff
     tensor0SPullbackCLE (I := I) (M := M) 4 e A ∈
         algebraicCurvatureTensorSubmodule (I := I) (M := M) x ↔
       A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) y := by
-  constructor
-  · intro hA
-    have hPull := mem_algebraicCurvatureTensorSubmodule.mp hA
-    apply mem_algebraicCurvatureTensorSubmodule.mpr
-    refine
-      { add_left := ?_
-        smul_left := ?_
-        anti_first := ?_
-        anti_last := ?_
-        bianchi := ?_ }
-    · intro x₁ x₂ z w q
-      exact tensor04StandardAt_add_left (I := I) (M := M) A x₁ x₂ z w q
-    · intro a x z w q
-      exact tensor04StandardAt_smul_left (I := I) (M := M) A a x z w q
-    · intro v₀ v₁ v₂ v₃
-      have h := hPull.anti_first
-        (e.symm v₀) (e.symm v₁) (e.symm v₂) (e.symm v₃)
-      rw [tensor04StandardAt_pullback, tensor04StandardAt_pullback] at h
-      simpa using h
-    · intro v₀ v₁ v₂ v₃
-      have h := hPull.anti_last
-        (e.symm v₀) (e.symm v₁) (e.symm v₂) (e.symm v₃)
-      rw [tensor04StandardAt_pullback, tensor04StandardAt_pullback] at h
-      simpa using h
-    · intro v₀ v₁ v₂ v₃
-      have h := hPull.bianchi
-        (e.symm v₀) (e.symm v₁) (e.symm v₂) (e.symm v₃)
-      rw [tensor04StandardAt_pullback, tensor04StandardAt_pullback,
-        tensor04StandardAt_pullback] at h
-      simpa using h
-  · intro hA
-    have hForm := mem_algebraicCurvatureTensorSubmodule.mp hA
-    apply mem_algebraicCurvatureTensorSubmodule.mpr
-    refine
-      { add_left := ?_
-        smul_left := ?_
-        anti_first := ?_
-        anti_last := ?_
-        bianchi := ?_ }
-    · intro x₁ x₂ z w q
-      exact tensor04StandardAt_add_left (I := I) (M := M)
-        (tensor0SPullbackCLE (I := I) (M := M) 4 e A) x₁ x₂ z w q
-    · intro a x z w q
-      exact tensor04StandardAt_smul_left (I := I) (M := M)
-        (tensor0SPullbackCLE (I := I) (M := M) 4 e A) a x z w q
-    · intro v₀ v₁ v₂ v₃
-      rw [tensor04StandardAt_pullback, tensor04StandardAt_pullback]
-      exact hForm.anti_first (e v₀) (e v₁) (e v₂) (e v₃)
-    · intro v₀ v₁ v₂ v₃
-      rw [tensor04StandardAt_pullback, tensor04StandardAt_pullback]
-      exact hForm.anti_last (e v₀) (e v₁) (e v₂) (e v₃)
-    · intro v₀ v₁ v₂ v₃
-      rw [tensor04StandardAt_pullback, tensor04StandardAt_pullback,
-        tensor04StandardAt_pullback]
-      exact hForm.bianchi (e v₀) (e v₁) (e v₂) (e v₃)
+  rw [mem_algebraicCurvatureTensorSubmodule_iff_algebraicCurvatureSubmodule (x := x),
+    mem_algebraicCurvatureTensorSubmodule_iff_algebraicCurvatureSubmodule (x := y)]
+  change (tensor0SPullbackCLE (I := I) (M := M) 4 e A :
+      TangentSpace I x [×4]→L[Real] Real) ∈
+        algebraicCurvatureSubmodule (V := TangentSpace I x) ↔
+    (A : TangentSpace I y [×4]→L[Real] Real) ∈
+      algebraicCurvatureSubmodule (V := TangentSpace I y)
+  rw [tensor0SPullbackCLE_eq_pullbackCurvatureForm e A]
+  exact pullbackCurvatureForm_mem_algebraicCurvatureSubmodule_iff
+    e.toContinuousLinearEquiv A
 
 theorem algebraicCurvatureTensorSubmodule_map_pullback {x y : M}
     (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y) :
@@ -242,8 +281,10 @@ theorem algebraicCurvatureTensorSubmodule_map_pullback {x y : M}
   apply Submodule.ext
   intro A
   rw [Submodule.mem_map_equiv]
-  simpa using tensor0SPullbackCLE_mem_algebraicCurvatureTensorSubmodule_iff
-    (I := I) (M := M) e.symm A
+  change tensor0SPullbackCLE (I := I) (M := M) 4 e.symm A ∈
+      algebraicCurvatureTensorSubmodule (I := I) (M := M) y ↔
+    A ∈ algebraicCurvatureTensorSubmodule (I := I) (M := M) x
+  exact tensor0SPullbackCLE_mem_algebraicCurvatureTensorSubmodule_iff e.symm A
 
 noncomputable def algebraicCurvatureTensorPullbackCLE {x y : M}
     (e : TangentSpace I x ≃ₗ[Real] TangentSpace I y) :

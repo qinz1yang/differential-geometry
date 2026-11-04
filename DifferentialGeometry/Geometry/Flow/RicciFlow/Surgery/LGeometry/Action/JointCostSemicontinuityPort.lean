@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClockTransferPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCostLowerSemicontinuity
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClockTransferPort
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCostLowerSemicontinuity
 
 @[expose] public section
@@ -16,7 +15,6 @@ open scoped Manifold ContDiff Topology BigOperators
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (eventually_regularizedC1ActionValues_transfer_clock_on_sublevel)
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_regularizedC1Action_lt_of_regularizedCost_le)
 
 universe u
@@ -62,7 +60,7 @@ theorem lowerSemicontinuousOn_regularizedCost
     have hfixed := H.lowerSemicontinuous_regularizedCost first last hle T B 0 z.1
       hupper0 (hscalarw z.1 hz.1) x z.2 ((bound + 3 * ε : ℝ) : WithTop ℝ) hgap
     have htransfer :=
-      ObservedHistory.eventually_regularizedC1ActionValues_transfer_clock_on_sublevel H
+      eventually_exists_regularizedC1ActionValues_le_add H
       first last hle T B a b ha hab hupper hclock hscalar x z.1 hz.1
       (bound + ε) ε hε
     have hfst : Tendsto (Prod.fst : ℝ × (H.stage first).Carrier → ℝ)

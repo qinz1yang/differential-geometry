@@ -29,7 +29,7 @@ theorem linearDimension_eq_dimH_of_local_comparison_and_dimH
     exact hasAnglesAt_of_local_fourPointComparison
       (by norm_num : (0 : ℝ) ≤ 1) hΩ hcomp hqΩ
   obtain ⟨m, _, hglobal, _, hT⟩ :=
-    exists_global_tangent_dimH_and_directions_of_local_comparison_and_dimH hcurves hdim hlocal
+    exists_global_exact_tangent_direction_dimH_of_local_comparison_and_dimH hcurves hdim hlocal
   apply le_antisymm
   · apply linearDimension_le_iff.mpr
     intro p k f hf

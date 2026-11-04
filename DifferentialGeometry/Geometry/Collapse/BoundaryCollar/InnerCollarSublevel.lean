@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeight
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarHeightTransversal
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarHeight
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.InnerCollarProduct
+public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
 
 @[expose] public section
 
@@ -304,8 +305,20 @@ theorem CuspEmbedding.height_bounds_of_inner_bounds (e : CuspEmbedding W g K δ 
           (mfderiv halfCollarModel W.model e.toFun p v))
       rw [hz, ← hchain]
     rw [key]
+    let T : TangentSpace W.model (e.toFun p) →L[ℝ] TangentSpace W.model (e.toFun p) :=
+      ContinuousLinearMap.id ℝ _
+    have hT : Function.Surjective T := fun u => ⟨u, by simp [T]⟩
+    have hC : ∀ u, Real.sqrt (g.inner (e.toFun p) u u) ≤
+        1 * Real.sqrt (g.inner (e.toFun p) (T u) (T u)) := by
+      intro u
+      simp [T]
+    have hgen := DifferentialGeometry.Analysis.abs_apply_le_of_surjective_comparison_of_weight
+      T hT (C := 1) (c := ε') (n := fun u => Real.sqrt (g.inner (e.toFun p) u u))
+      (m := fun u => Real.sqrt (g.inner (e.toFun p) u u)) hC hε'.le
+      (mvfderiv W.model (fun y => η y - ζ y) (e.toFun p)) h1
+      (mfderiv halfCollarModel W.model e.toFun p v)
     calc _ ≤ ε' * Real.sqrt (g.inner (e.toFun p) (mfderiv halfCollarModel W.model e.toFun p v)
-          (mfderiv halfCollarModel W.model e.toFun p v)) := h1 _
+          (mfderiv halfCollarModel W.model e.toFun p v)) := by simpa [T] using hgen
       _ ≤ ε' * (c * Real.sqrt (e.cusp.metric.inner p v v)) :=
           mul_le_mul_of_nonneg_left (hgH v) hε'.le
       _ ≤ ε' * (c * c) * Real.sqrt (e.cusp.metric.inner p v v) := by
@@ -313,10 +326,25 @@ theorem CuspEmbedding.height_bounds_of_inner_bounds (e : CuspEmbedding W g K δ 
           have hc0 : 0 ≤ c := by linarith
           nlinarith [mul_nonneg (mul_nonneg (mul_nonneg hε'.le hc0) hs) (sub_nonneg.mpr hc1)]
       _ = _ := by rw [hcc]
-  · calc _ ≤ ε' * Real.sqrt (g.inner (e.toFun p) (mfderiv halfCollarModel W.model e.toFun p v)
+  · let T : TangentSpace W.model (e.toFun p) →L[ℝ] TangentSpace W.model (e.toFun p) :=
+      ContinuousLinearMap.id ℝ _
+    have hT : Function.Surjective T := fun u => ⟨u, by simp [T]⟩
+    have hC : ∀ u, Real.sqrt (g.inner (e.toFun p) u u) ≤
+        1 * Real.sqrt (g.inner (e.toFun p) (T u) (T u)) := by
+      intro u
+      simp [T]
+    have hgen := DifferentialGeometry.Analysis.abs_bilinear_le_of_surjective_comparison_of_weight
+      T hT (C := 1) (c := ε') (n := fun u => Real.sqrt (g.inner (e.toFun p) u u))
+      (m := fun u => Real.sqrt (g.inner (e.toFun p) u u)) hC
+      (fun _ => Real.sqrt_nonneg _) hε'.le
+      ((CovariantDerivative.trivial W.model W.Carrier ℝ).hessian (LeviCivita g)
+        (fun y => η y - ζ y) (e.toFun p)) h2
+      (mfderiv halfCollarModel W.model e.toFun p v)
+      (mfderiv halfCollarModel W.model e.toFun p w)
+    calc _ ≤ ε' * Real.sqrt (g.inner (e.toFun p) (mfderiv halfCollarModel W.model e.toFun p v)
           (mfderiv halfCollarModel W.model e.toFun p v)) *
           Real.sqrt (g.inner (e.toFun p) (mfderiv halfCollarModel W.model e.toFun p w)
-            (mfderiv halfCollarModel W.model e.toFun p w)) := h2 _ _
+            (mfderiv halfCollarModel W.model e.toFun p w)) := by simpa [T] using hgen
       _ ≤ ε' * (c * Real.sqrt (e.cusp.metric.inner p v v)) *
           (c * Real.sqrt (e.cusp.metric.inner p w w)) := by
           gcongr

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.Prepa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialQualityTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryShiftTransport
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialOwnThresholdDerivatives
 
 @[expose] public section
@@ -23,7 +23,7 @@ open DifferentialGeometry.RicciFlow.Surgery (castPoint castPoint_heq ball_mem_if
 open DifferentialGeometry.RicciFlow.Surgery (normSq_eq_of_metric_heq)
 open DifferentialGeometry.RicciFlow.Surgery (event_samePresentation_of_prefix)
 open DifferentialGeometry.RicciFlow.Surgery (own_threshold_native_tail_stageMetric)
-open DifferentialGeometry.RicciFlow.Surgery (regularCrossing_iff_of_samePresentation_heq controlled_ball_iff_of_prefix)
+open DifferentialGeometry.RicciFlow.Surgery (regularCrossing_iff_of_samePresentation_heq)
 
 namespace ReserveShiftedTracePresentation
 variable {K J : ObservedHistory.{u}} {c : ℝ} {offset : ℕ}
@@ -492,8 +492,8 @@ theorem PreparedSpatialChain.native_query_transport_to_observation
   have hballR := hW.2.2 xR y hxR r hball
   let xD := castPoint hRD xR
   have hxD : HEq xD xR := castPoint_heq hRD xR
-  have hballD := (controlled_ball_iff_of_prefix hpR tR xR xD hxD r).mpr hballR
-  exact (controlled_ball_iff_of_prefix hpH T x xD
+  have hballD := (isParabolicallyRmControlledBall_iff_of_isPrefixOf hpR tR xR xD hxD r).mpr hballR
+  exact (isParabolicallyRmControlledBall_iff_of_isPrefixOf hpH T x xD
     (hxD.trans (hxR.trans hxy.symm)) r).mp hballD
 
 end DifferentialGeometry.RicciFlow.Surgery

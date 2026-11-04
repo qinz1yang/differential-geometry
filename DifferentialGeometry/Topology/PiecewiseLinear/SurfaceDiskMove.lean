@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.DiskIsotopy
+public import DifferentialGeometry.Topology.Manifold.DiskIsotopy
 
 @[expose] public section
 
@@ -53,7 +53,6 @@ theorem exists_openPartialHomeomorph_ball_of_closedBall_embedding
     exact isOpen_image_of_continuousOn_injOn (E := Plane) hV' (hFc.mono hVb) (hFinj.mono hVb)
   exact ⟨OpenPartialHomeomorph.ofContinuousOpenRestrict e₀ hFc hopen isOpen_ball, rfl,
     fun v _ => hFv v⟩
-
 
 theorem exists_isotopy_closedBall_embedding_onto
     {S : Type*} [TopologicalSpace S] [T2Space S] [ChartedSpace Plane S]

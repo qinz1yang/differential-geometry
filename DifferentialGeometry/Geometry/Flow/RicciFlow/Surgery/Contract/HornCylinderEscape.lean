@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Terminal
+public import DifferentialGeometry.Geometry.Metric.Distance.ProperEscape
+public import DifferentialGeometry.Topology.Compactness.CompactSections
 
 @[expose] public section
 
@@ -54,26 +56,20 @@ theorem tendsto_axial_of_tendsto_scalar_atTop {ε Λ : ℝ}
     (f : ℕ → NeckCylinder) (hf : ∀ n, 0 ≤ (f n).2)
     (hR : Tendsto (fun n => metricScalarAt D.terminal.metric (P.horn c e (f n))) atTop atTop) :
     Tendsto (fun n => (f n).2) atTop atTop := by
-  rw [tendsto_atTop_atTop] at hR ⊢
-  intro U
-  have hcont : ContinuousOn
-      (fun x : NeckCylinder => metricScalarAt D.terminal.metric (P.horn c e x))
-      {x : NeckCylinder | 0 ≤ x.2 ∧ x.2 ≤ U} :=
-    (P.continuousOn_horn_scalar c e).mono (fun x hx => hx.1)
-  have hbd : BddAbove ((fun x : NeckCylinder =>
-      metricScalarAt D.terminal.metric (P.horn c e x)) ''
-        {x : NeckCylinder | 0 ≤ x.2 ∧ x.2 ≤ U}) :=
-    (isCompact_neckCylinder_slab U).bddAbove_image hcont
-  obtain ⟨B, hB⟩ := hbd
-  obtain ⟨i, hi⟩ := hR (B + 1)
-  refine ⟨i, fun n hn => ?_⟩
-  have hbig : B + 1 ≤ metricScalarAt D.terminal.metric (P.horn c e (f n)) := hi n hn
-  by_contra hlt
-  have hmem : f n ∈ {x : NeckCylinder | 0 ≤ x.2 ∧ x.2 ≤ U} :=
-    ⟨hf n, le_of_lt (not_le.mp hlt)⟩
-  have hle : metricScalarAt D.terminal.metric (P.horn c e (f n)) ≤ B :=
-    hB (Set.mem_image_of_mem _ hmem)
-  linarith
+  let g : Sphere 2 × ℝ → ℝ := fun p =>
+    if hp : 0 ≤ p.2 then metricScalarAt D.terminal.metric (P.horn c e p) else 0
+  have hg : ContinuousOn g (Set.univ ×ˢ Set.Ici (0 : ℝ)) := by
+    rw [halfNeckCylinder_eq_prod]
+    refine (P.continuousOn_horn_scalar c e).congr ?_
+    intro p hp
+    simp only [g]
+    exact dite_eq_left hp
+  have hcomp : Tendsto (fun n => g ((f n).1, (f n).2)) atTop atTop := by
+    refine hR.congr' ?_
+    filter_upwards with n
+    simp [g, hf n]
+  exact DifferentialGeometry.Topology.tendsto_snd_atTop_of_tendsto_comp_atTop
+    (X := Sphere 2) (g := g) hg (x := fun n => (f n).1) (t := fun n => (f n).2) hf hcomp
 
 theorem TerminalCorePresentation.tendsto_axial_of_tendsto_scalar_atTop {ε Λ : ℝ}
     (P : TerminalCorePresentation D ε Λ)
@@ -100,16 +96,23 @@ theorem not_tendsto_scalar_atTop_of_axial_bounded {ε Λ : ℝ}
     (hf_le : ∀ n, (f n).2 ≤ U) :
     ¬ Tendsto (fun n => metricScalarAt D.terminal.metric (P.horn c e (f n))) atTop atTop := by
   intro hR
-  have hcont : ContinuousOn
-      (fun x : NeckCylinder => metricScalarAt D.terminal.metric (P.horn c e x))
-      {x : NeckCylinder | 0 ≤ x.2 ∧ x.2 ≤ U} :=
-    (P.continuousOn_horn_scalar c e).mono (fun x hx => hx.1)
-  obtain ⟨B, hB⟩ := (isCompact_neckCylinder_slab U).bddAbove_image hcont
-  obtain ⟨i, hi⟩ := tendsto_atTop_atTop.mp hR (B + 1)
-  have hmem : f i ∈ {x : NeckCylinder | 0 ≤ x.2 ∧ x.2 ≤ U} := ⟨hf_nonneg i, hf_le i⟩
-  have hle : metricScalarAt D.terminal.metric (P.horn c e (f i)) ≤ B :=
-    hB (Set.mem_image_of_mem _ hmem)
-  linarith [hi i le_rfl]
+  let g : Sphere 2 × ℝ → ℝ := fun p =>
+    if hp : 0 ≤ p.2 then metricScalarAt D.terminal.metric (P.horn c e p) else 0
+  have hg : ContinuousOn g (Set.univ ×ˢ Set.Ici (0 : ℝ)) := by
+    rw [halfNeckCylinder_eq_prod]
+    refine (P.continuousOn_horn_scalar c e).congr ?_
+    intro p hp
+    simp only [g]
+    exact dite_eq_left hp
+  have htrend : Tendsto (fun n => (f n).2) atTop atTop := by
+    refine DifferentialGeometry.Topology.tendsto_snd_atTop_of_tendsto_comp_atTop
+      (X := Sphere 2) (g := g) hg (x := fun n => (f n).1) (t := fun n => (f n).2)
+      hf_nonneg ?_
+    refine hR.congr' ?_
+    filter_upwards with n
+    simp [g, hf_nonneg n]
+  obtain ⟨n, hn⟩ := tendsto_atTop_atTop.mp htrend (U + 1)
+  linarith [hn n le_rfl, hf_le n]
 
 theorem TerminalCorePresentation.not_bddAbove_horn_scalar {ε Λ : ℝ}
     (P : TerminalCorePresentation D ε Λ)
@@ -179,12 +182,50 @@ theorem exists_horn_point_distance_gt_of_isCompact_closedBall
       ENNReal.ofReal R < riemannianEDistOf D.terminal.metric
         (P.horn c e (y, s)) (P.horn c e (y, t)) ∧
       riemannianEDistOf D.terminal.metric (P.horn c e (y, s)) (P.horn c e (y, t)) ≠ ⊤ := by
-  obtain ⟨t, ht, hT, hout⟩ := P.exists_horn_point_outside_compact c e _ hcompact y T
-  refine ⟨t, ht, hT, lt_of_not_ge hout, ?_⟩
-  let f : ℝ≥0 → D.slab.terminalRegularOpen := fun u => P.horn c e (y, u)
-  have hf : Continuous f :=
-    (P.horn_proper c e).continuous.comp
-      ((continuous_const.prodMk NNReal.continuous_coe).subtype_mk (fun u => u.property))
-  exact riemannianEDistOf_ne_top_of_continuous_nnreal D.terminal.metric f hf ⟨s, hs⟩ ⟨t, ht⟩
+  let : RiemannianBundle (fun x : D.slab.terminalRegularOpen => TangentSpace ThreeModel x) :=
+    ⟨D.terminal.metric.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle ThreeSpace
+      (fun x : D.slab.terminalRegularOpen => TangentSpace ThreeModel x) :=
+    ⟨D.terminal.metric.inner, D.terminal.metric.contMDiff.continuous, fun _ _ _ => rfl⟩
+  let : PseudoEMetricSpace D.slab.terminalRegularOpen :=
+    PseudoEMetricSpace.ofRiemannianMetric ThreeModel D.slab.terminalRegularOpen
+  let C : Set HalfNeckCylinder := {p | (p : NeckCylinder).1 = y}
+  have hC : IsClosed C := by
+    exact isClosed_eq (continuous_fst.comp continuous_subtype_val) continuous_const
+  let eC : ℝ≥0 ≃ₜ C :=
+  { toFun := fun u => ⟨⟨(y, (u : ℝ)), u.2⟩, rfl⟩
+    invFun := fun p => ⟨p.1.1.2, p.1.2⟩
+    left_inv := by
+      intro u
+      rfl
+    right_inv := by
+      intro p
+      apply Subtype.ext
+      apply Subtype.ext
+      apply Prod.ext
+      · exact p.2.symm
+      · rfl
+    continuous_toFun := by
+      exact Continuous.subtype_mk
+        (Continuous.subtype_mk (continuous_const.prodMk continuous_subtype_val) (fun u => u.2))
+        (fun _ => rfl)
+    continuous_invFun := by
+      exact Continuous.subtype_mk
+        (continuous_snd.comp (continuous_subtype_val.comp continuous_subtype_val))
+        (fun p => p.1.2)
+  }
+  have hproper : IsProperMap fun u : ℝ≥0 => P.horn c e (y, (u : ℝ)) := by
+    have hres : IsProperMap fun p : C => P.horn c e (p : HalfNeckCylinder).1 :=
+      (P.horn_proper c e).restrict hC
+    exact hres.comp eC.isProperMap
+  have hball : IsCompact (Metric.closedEBall (P.horn c e (y, s)) (ENNReal.ofReal R)) := by
+    convert hcompact using 1
+    ext z
+    rw [Metric.mem_closedEBall']
+    rfl
+  obtain ⟨t, htT, hgt, hfin⟩ :=
+    DifferentialGeometry.exists_edist_gt_of_isProperMap hproper ⟨s, hs⟩ hball (T + 1)
+  refine ⟨(t : ℝ), t.2, ?_, hgt, hfin⟩
+  linarith
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation

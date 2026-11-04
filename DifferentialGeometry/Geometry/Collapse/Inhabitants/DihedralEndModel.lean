@@ -75,8 +75,7 @@ theorem dihedralEndRawMetric_complete (ε : ℝ) (hε : 0 < ε) :
     cylinderDiagonalQuotientMap_isCoveringMap cylinderDiagonalQuotientMap_surjective
     (dihedralEndRawMetric_pullback ε hε) hraw
 
-open private localPullMetric_eq_pullbackMetricCross localPullMetric_symm_pullbackMetricCross
-from DifferentialGeometry.Geometry.Metric.DistancePullback
+open private localPullMetric_eq_pullbackMetricCross localPullMetric_symm_pullbackMetricCross from DifferentialGeometry.Geometry.Metric.DistancePullback
 abbrev dihedralEndCarrier :=
   CarrierRechart (Homeomorph.refl CylinderDiagonalQuotient) (productModelEquiv 2)
 local instance dihedralEndSigma : SigmaCompactSpace dihedralEndCarrier :=
@@ -138,8 +137,7 @@ theorem dihedralEndMetric_pullback (ε : ℝ) (hε : 0 < ε) :
       rfl
 
 open DifferentialGeometry.Geometry.Riemannian
-open private dihedralThinCylinderMetric_sectional_nonneg
-from DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
+open private dihedralThinCylinderMetric_sectional_nonneg from DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
 theorem dihedralEndRawMetric_sectional_nonneg (ε : ℝ) (hε : 0 < ε)
     (x : CylinderDiagonalQuotient) :
     SectionalBoundedBelowAt (dihedralEndRawMetric ε hε) x 0 := by
@@ -212,8 +210,7 @@ theorem exists_dihedralEndCone (ε : ℝ) (hε : 0 < ε) (p : dihedralEndCarrier
 open _root_.Bundle DifferentialGeometry.Topology.VectorBundle
 
 abbrev EndFiber := RealProjectiveTautologicalFiber (A := EuclideanSpace ℝ (Fin 3))
-open private tautologicalSectionTrivializationInv_apply
-from DifferentialGeometry.Topology.VectorBundle.ProjectiveSpace.Tautological
+open private tautologicalSectionTrivializationInv_apply from DifferentialGeometry.Topology.VectorBundle.ProjectiveSpace.Tautological
 local instance dihedralEndTautologicalContinuous : IsContinuousRiemannianBundle ℝ EndFiber := by
   refine ⟨fun p => innerSL ℝ, ?_, fun p v w => rfl⟩
   rw [continuous_iff_continuousAt]

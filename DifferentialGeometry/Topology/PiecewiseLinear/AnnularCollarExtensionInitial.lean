@@ -107,8 +107,12 @@ theorem exists_annular_collar_extension_of_surface_initial_cells
     rwa [← hLspace]
   obtain ⟨W, ρ, R, hW, hW₀W, hWK, hρ, hfix, hbottom, htrace, hpos,
     hRfin, hR, hRspace, hWR, hBR⟩ :=
-    exists_annular_collar_extension_of_initial_cells K H R₀ hH hHK d₀ hab hW₀K hρ₀'
-      hbottom₀' htrace₀' hR₀ hR₀space hW₀R₀ hBR₀ hattach'
+    (IsCombinatorialManifoldWithBoundary.exists_collar_extension K H R₀ hH hHK d₀ hab hW₀K
+      (by simpa only [section34AnnularCollarBase] using hρ₀')
+      (by simpa only [section34AnnularCollarBase] using hbottom₀')
+      (by simpa only [section34AnnularCollarBase] using htrace₀')
+      hR₀ hR₀space hW₀R₀ hBR₀
+      (by simpa only [section34AnnularCollarBase] using hattach'))
   exact ⟨W, ρ, R, hW, hW₀W, hWK, hρ, hLspace ▸ hfix, hbottom, htrace, hpos,
     hRfin, hR, hRspace, hWR, hBR⟩
 

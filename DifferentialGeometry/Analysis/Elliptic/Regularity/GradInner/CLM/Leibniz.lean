@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.VariationalData
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.H1Completion
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakProduct
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientUnique
 
 @[expose] public section
 
@@ -83,6 +85,59 @@ theorem gradInner_leibniz_smooth_Lp
           (gradRhoSqSmooth (I := I) (M := M) g ρα)
           (smoothToLp (I := I) (M := M) g v) := by
   classical
+  have : IsFiniteMeasureOnCompacts (riemannianVolumeMeasure (I := I) (M := M) g) :=
+    riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) g
+  let Sφ : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ := gradG (I := I) g ρα
+  let Sv : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
+    gradG (I := I) g ⟨v.toFun, v.smooth⟩
+  let S1 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
+    smoothSmul (I := I) (ρα : M → ℝ) ρα.contMDiff Sv +
+      smoothSmul (I := I) v.toFun v.smooth Sφ
+  have hφ : ContMDiff I 𝓘(ℝ, ℝ) ∞ (ρα : M → ℝ) := ρα.contMDiff
+  have hφv : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : M => (ρα : M → ℝ) x * v.toFun x) :=
+    hφ.mul v.smooth
+  let S2 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
+    gradG (I := I) g ⟨(fun x : M => (ρα : M → ℝ) x * v.toFun x), hφv⟩
+  have hmem : ∀ S : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯,
+      MemLp (fun x : M => Real.sqrt (g.inner x (S x) (S x))) 1
+        (riemannianVolumeMeasure (I := I) (M := M) g) := by
+    intro S
+    have hcont : Continuous (fun x : M => Real.sqrt (g.inner x (S x) (S x))) :=
+      Real.continuous_sqrt.comp
+        (TangentBundle.continuous_g_inner_of_smooth_sections (I := I) (M := M) g S S)
+    exact hcont.memLp_of_hasCompactSupport (p := 1)
+      (HasCompactSupport.of_compactSpace _)
+  have hv_int : Integrable v.toFun (riemannianVolumeMeasure (I := I) (M := M) g) := by
+    have hcont : Continuous v.toFun := v.smooth.continuous
+    exact memLp_one_iff_integrable.mp
+      (hcont.memLp_of_hasCompactSupport (p := 1)
+        (HasCompactSupport.of_compactSpace _))
+  have hgn_int : Integrable (fun x : M => Real.sqrt
+      (g.inner x (gradFun (I := I) g v.toFun x) (gradFun (I := I) g v.toFun x)))
+      (riemannianVolumeMeasure (I := I) (M := M) g) := by
+    have hcont : Continuous (fun x : M => Real.sqrt
+        (g.inner x (gradFun (I := I) g v.toFun x) (gradFun (I := I) g v.toFun x))) := by
+      have h := TangentBundle.continuous_g_inner_of_smooth_sections (I := I) (M := M) g Sv Sv
+      refine Real.continuous_sqrt.comp ?_
+      convert h using 1
+      ext x
+      rfl
+    exact memLp_one_iff_integrable.mp
+      (hcont.memLp_of_hasCompactSupport (p := 1)
+        (HasCompactSupport.of_compactSpace _))
+  have hG1 : DifferentialGeometry.Analysis.Sobolev.IntrinsicLp.HasWeakRiemannianGradLp
+      (I := I) (M := M) g (fun x : M => (ρα : M → ℝ) x * v.toFun x)
+      (fun x : M => S1 x) :=
+    (DifferentialGeometry.Analysis.Sobolev.Equivalence.hasWeakRiemannianGradLp_gradFun
+      (I := I) (M := M) g v.smooth).smooth_mul hv_int hgn_int hφ
+  have hG2 : DifferentialGeometry.Analysis.Sobolev.IntrinsicLp.HasWeakRiemannianGradLp
+      (I := I) (M := M) g (fun x : M => (ρα : M → ℝ) x * v.toFun x)
+      (fun x : M => S2 x) :=
+    DifferentialGeometry.Analysis.Sobolev.Equivalence.hasWeakRiemannianGradLp_gradFun
+      (I := I) (M := M) g hφv
+  have hae : (fun x : M => S1 x) =ᵐ[riemannianVolumeMeasure (I := I) (M := M) g]
+      (fun x : M => S2 x) :=
+    hG1.ae_eq hG2 (hmem S1) (hmem S2)
   apply MeasureTheory.Lp.ext
   have h_lhs_aeEq : (smoothMulLp (I := I) (M := M) g ρα
         (gradInnerSmooth (I := I) (M := M) g ρα v) :
@@ -132,10 +187,31 @@ theorem gradInner_leibniz_smooth_Lp
       (smoothToLp (I := I) (M := M) g v))
   refine h_lhs_aeEq.trans ?_
   refine EventuallyEq.symm ?_
-  filter_upwards [h_diff_coe, h_rhs1_aeEq, h_rhs2_aeEq]
-    with x hx_diff hx_rhs1 hx_rhs2
+  filter_upwards [h_diff_coe, h_rhs1_aeEq, h_rhs2_aeEq, hae]
+    with x hx_diff hx_rhs1 hx_rhs2 hxGrad
   rw [hx_diff, Pi.sub_apply, hx_rhs1, hx_rhs2]
-  exact (gradInner_leibniz_pointwise (I := I) (M := M) g ρα v x).symm
+  have hx' : g.inner x (Sφ x) (S1 x) = g.inner x (Sφ x) (S2 x) := by
+    rw [g.symm x (Sφ x) (S1 x), g.symm x (Sφ x) (S2 x)]
+    rw [hxGrad]
+  have hS1 : g.inner x (Sφ x) (S1 x) =
+      (ρα : M → ℝ) x * g.inner x (gradFun (I := I) g ρα x)
+        (gradFun (I := I) g v.toFun x) +
+      v.toFun x * g.inner x (gradFun (I := I) g ρα x)
+        (gradFun (I := I) g ρα x) := by
+    change g.inner x (gradFun (I := I) g ρα x)
+      ((ρα : M → ℝ) x • gradFun (I := I) g v.toFun x +
+        v.toFun x • gradFun (I := I) g ρα x) = _
+    rw [ContinuousLinearMap.map_add, ContinuousLinearMap.map_smul,
+      ContinuousLinearMap.map_smul]
+    simp only [smul_eq_mul]
+  rw [hS1] at hx'
+  change g.inner x (Sφ x) (S2 x) -
+      g.inner x (Sφ x) (Sφ x) * v.toFun x =
+    (ρα : M → ℝ) x * g.inner x (Sφ x) (gradFun (I := I) g v.toFun x)
+  have hx'' : (ρα : M → ℝ) x * g.inner x (Sφ x)
+        (gradFun (I := I) g v.toFun x) +
+      v.toFun x * g.inner x (Sφ x) (Sφ x) = g.inner x (Sφ x) (S2 x) := hx'
+  linarith
 
 noncomputable def leibnizLhsCLM
     (g : SmoothRiemannianMetric I M) (ρα : C^∞⟮I, M; ℝ⟯) :

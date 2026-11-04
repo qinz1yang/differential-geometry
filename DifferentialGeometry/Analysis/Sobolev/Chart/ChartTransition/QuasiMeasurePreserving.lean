@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartPullbackSmooth
+public import DifferentialGeometry.Analysis.Integration.Measure.HaarQuasiMeasurePreserving
 
 @[expose] public section
 
@@ -94,22 +95,60 @@ lemma chartTransitionEuclid_preimage_overlap_null
     {s : Set EuclN} (hs : (volume : Measure EuclN) s = 0) :
     (volume : Measure EuclN)
         (chartTransitionEuclid (I := I) (M := M) γ α ⁻¹' s ∩
-          chartOverlapEuclid (I := I) (M := M) γ α) = 0 := by
-  rw [chartTransitionEuclid_preimage_inter_overlap (I := I) (M := M) γ α s]
-  have h_diffOn : DifferentiableOn ℝ
-      (chartTransitionEuclid (I := I) (M := M) α γ)
+          chartOverlapEuclid (I := I) (M := M) γ α) = 0 :=
+  DifferentialGeometry.Analysis.Integration.Measure.volume_preimage_eq_zero_of_contDiffOn_left_inv
+    (U := chartOverlapEuclid (I := I) (M := M) γ α)
+    (V := chartOverlapEuclid (I := I) (M := M) α γ)
+    (phi := chartTransitionEuclid (I := I) (M := M) γ α)
+    (psi := chartTransitionEuclid (I := I) (M := M) α γ)
+    (fun y hy => chartTransitionEuclid_mapsTo_overlap (I := I) (M := M) γ α hy)
+    ((chartTransitionEuclid_contDiffOn_overlap (I := I) (M := M) α γ).of_le (by simp))
+    (fun y hy => chartTransitionEuclid_left_inv (I := I) (M := M) γ α hy)
+    hs
+
+private theorem chartTransitionEuclidRestr_quasiMeasurePreserving_restrict
+    [I.Boundaryless] (γ α : M) :
+    MeasureTheory.Measure.QuasiMeasurePreserving
+      (chartTransitionEuclidRestr (I := I) (M := M) γ α)
+      ((volume : Measure EuclN).restrict
+        (chartOverlapEuclid (I := I) (M := M) γ α))
+      ((volume : Measure EuclN).restrict
+        (chartOverlapEuclid (I := I) (M := M) α γ)) := by
+  have hmap : Set.MapsTo (chartTransitionEuclidRestr (I := I) (M := M) γ α)
+      (chartOverlapEuclid (I := I) (M := M) γ α)
+      (chartOverlapEuclid (I := I) (M := M) α γ) := by
+    intro y hy
+    rw [chartTransitionEuclidRestr_eqOn_overlap (I := I) (M := M) γ α hy]
+    exact chartTransitionEuclid_mapsTo_overlap (I := I) (M := M) γ α hy
+  have hphi : ContDiffOn ℝ 1 (chartTransitionEuclidRestr (I := I) (M := M) γ α)
+      (chartOverlapEuclid (I := I) (M := M) γ α) :=
+    ((chartTransitionEuclid_contDiffOn_overlap (I := I) (M := M) γ α).of_le (by simp)).congr
+      (fun y hy => chartTransitionEuclidRestr_eqOn_overlap (I := I) (M := M) γ α hy)
+  have hpsi : ContDiffOn ℝ 1 (chartTransitionEuclidRestr (I := I) (M := M) α γ)
       (chartOverlapEuclid (I := I) (M := M) α γ) :=
-    (chartTransitionEuclid_contDiffOn_overlap (I := I) (M := M) α γ).differentiableOn
-      (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)
-  have h_diffOn_sub : DifferentiableOn ℝ
-      (chartTransitionEuclid (I := I) (M := M) α γ)
-      (s ∩ chartOverlapEuclid (I := I) (M := M) α γ) :=
-    h_diffOn.mono Set.inter_subset_right
-  have h_sub_null : (volume : Measure EuclN)
-      (s ∩ chartOverlapEuclid (I := I) (M := M) α γ) = 0 :=
-    measure_mono_null Set.inter_subset_left hs
-  exact MeasureTheory.addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero
-    (volume) h_diffOn_sub h_sub_null
+    ((chartTransitionEuclid_contDiffOn_overlap (I := I) (M := M) α γ).of_le (by simp)).congr
+      (fun y hy => chartTransitionEuclidRestr_eqOn_overlap (I := I) (M := M) α γ hy)
+  have hleft : Set.LeftInvOn (chartTransitionEuclidRestr (I := I) (M := M) α γ)
+      (chartTransitionEuclidRestr (I := I) (M := M) γ α)
+      (chartOverlapEuclid (I := I) (M := M) γ α) := by
+    intro y hy
+    rw [chartTransitionEuclidRestr_eqOn_overlap (I := I) (M := M) γ α hy]
+    rw [chartTransitionEuclidRestr_eqOn_overlap (I := I) (M := M) α γ
+      (chartTransitionEuclid_mapsTo_overlap (I := I) (M := M) γ α hy)]
+    exact chartTransitionEuclid_left_inv (I := I) (M := M) γ α hy
+  have hright : Set.RightInvOn (chartTransitionEuclidRestr (I := I) (M := M) α γ)
+      (chartTransitionEuclidRestr (I := I) (M := M) γ α)
+      (chartOverlapEuclid (I := I) (M := M) α γ) := by
+    intro y hy
+    rw [chartTransitionEuclidRestr_eqOn_overlap (I := I) (M := M) α γ hy]
+    rw [chartTransitionEuclidRestr_eqOn_overlap (I := I) (M := M) γ α
+      (chartTransitionEuclid_mapsTo_overlap (I := I) (M := M) α γ hy)]
+    exact chartTransitionEuclid_left_inv (I := I) (M := M) α γ hy
+  exact DifferentialGeometry.Analysis.Integration.Measure.quasiMeasurePreserving_of_contDiffOn_bijection
+    (chartOverlapEuclid_isOpen (I := I) (M := M) γ α)
+    (chartOverlapEuclid_isOpen (I := I) (M := M) α γ)
+    (chartTransitionEuclidRestr_measurable (I := I) (M := M) γ α)
+    hphi hpsi hmap hleft hright
 
 theorem chartTransitionEuclid_quasiMeasurePreserving_restrict
     [I.Boundaryless] (γ α : M) :
@@ -117,29 +156,12 @@ theorem chartTransitionEuclid_quasiMeasurePreserving_restrict
       (chartTransitionEuclidRestr (I := I) (M := M) γ α)
       ((volume : Measure EuclN).restrict
         (chartOverlapEuclid (I := I) (M := M) γ α))
-      (volume : Measure EuclN) := by
-  refine ⟨chartTransitionEuclidRestr_measurable (I := I) (M := M) γ α, ?_⟩
-  refine MeasureTheory.Measure.AbsolutelyContinuous.mk ?_
-  intro s hs_meas hs_zero
-  have h_overlap_meas : MeasurableSet (chartOverlapEuclid (I := I) (M := M) γ α) :=
-    (chartOverlapEuclid_isOpen (I := I) (M := M) γ α).measurableSet
-  have h_pre_meas : MeasurableSet
-      (chartTransitionEuclidRestr (I := I) (M := M) γ α ⁻¹' s) :=
-    chartTransitionEuclidRestr_measurable (I := I) (M := M) γ α hs_meas
-  rw [MeasureTheory.Measure.map_apply
-        (chartTransitionEuclidRestr_measurable (I := I) (M := M) γ α) hs_meas,
-      MeasureTheory.Measure.restrict_apply h_pre_meas]
-  have h_inter_eq :
-      chartTransitionEuclidRestr (I := I) (M := M) γ α ⁻¹' s ∩
-          chartOverlapEuclid (I := I) (M := M) γ α =
-        chartTransitionEuclid (I := I) (M := M) γ α ⁻¹' s ∩
-          chartOverlapEuclid (I := I) (M := M) γ α := by
-    ext y
-    simp only [Set.mem_inter_iff, Set.mem_preimage, and_congr_left_iff]
-    intro hy
-    rw [chartTransitionEuclidRestr_eqOn_overlap (I := I) (M := M) γ α hy]
-  rw [h_inter_eq]
-  exact chartTransitionEuclid_preimage_overlap_null (I := I) (M := M) γ α hs_zero
+      (volume : Measure EuclN) :=
+  (chartTransitionEuclidRestr_quasiMeasurePreserving_restrict
+    (I := I) (M := M) γ α).mono_right
+    (MeasureTheory.Measure.restrict_le_self
+      (μ := (volume : Measure EuclN))
+      (s := chartOverlapEuclid (I := I) (M := M) α γ)).absolutelyContinuous
 
 theorem chartTransitionEuclidRestr_comp_ae_eq_restrict
     [I.Boundaryless] (γ α : M)
@@ -149,50 +171,9 @@ theorem chartTransitionEuclidRestr_comp_ae_eq_restrict
     (fun y => f (chartTransitionEuclidRestr (I := I) (M := M) γ α y)) =ᵐ[
         (volume : Measure EuclN).restrict
           (chartOverlapEuclid (I := I) (M := M) γ α)]
-      fun y => h (chartTransitionEuclidRestr (I := I) (M := M) γ α y) := by
-  have h_qmp_into :
-      MeasureTheory.Measure.QuasiMeasurePreserving
-        (chartTransitionEuclidRestr (I := I) (M := M) γ α)
-        ((volume : Measure EuclN).restrict
-          (chartOverlapEuclid (I := I) (M := M) γ α))
-        ((volume : Measure EuclN).restrict
-          (chartOverlapEuclid (I := I) (M := M) α γ)) := by
-    refine ⟨chartTransitionEuclidRestr_measurable (I := I) (M := M) γ α, ?_⟩
-    refine MeasureTheory.Measure.AbsolutelyContinuous.mk ?_
-    intro s hs_meas hs_zero
-    have h_overlap_α_meas :
-        MeasurableSet (chartOverlapEuclid (I := I) (M := M) α γ) :=
-      (chartOverlapEuclid_isOpen (I := I) (M := M) α γ).measurableSet
-    have h_pre_meas : MeasurableSet
-        (chartTransitionEuclidRestr (I := I) (M := M) γ α ⁻¹' s) :=
-      chartTransitionEuclidRestr_measurable (I := I) (M := M) γ α hs_meas
-    rw [MeasureTheory.Measure.restrict_apply hs_meas] at hs_zero
-    rw [MeasureTheory.Measure.map_apply
-          (chartTransitionEuclidRestr_measurable (I := I) (M := M) γ α) hs_meas,
-        MeasureTheory.Measure.restrict_apply h_pre_meas]
-    have h_inter_eq :
-        chartTransitionEuclidRestr (I := I) (M := M) γ α ⁻¹' s ∩
-            chartOverlapEuclid (I := I) (M := M) γ α =
-          chartTransitionEuclid (I := I) (M := M) γ α ⁻¹'
-              (s ∩ chartOverlapEuclid (I := I) (M := M) α γ) ∩
-            chartOverlapEuclid (I := I) (M := M) γ α := by
-      ext y
-      simp only [Set.mem_inter_iff, Set.mem_preimage]
-      constructor
-      · rintro ⟨hys, hyΩ⟩
-        have hy_eq : chartTransitionEuclidRestr (I := I) (M := M) γ α y =
-            chartTransitionEuclid (I := I) (M := M) γ α y :=
-          chartTransitionEuclidRestr_eqOn_overlap (I := I) (M := M) γ α hyΩ
-        refine ⟨⟨hy_eq ▸ hys, ?_⟩, hyΩ⟩
-        exact chartTransitionEuclid_mapsTo_overlap (I := I) (M := M) γ α hyΩ
-      · rintro ⟨⟨hys, _⟩, hyΩ⟩
-        have hy_eq : chartTransitionEuclidRestr (I := I) (M := M) γ α y =
-            chartTransitionEuclid (I := I) (M := M) γ α y :=
-          chartTransitionEuclidRestr_eqOn_overlap (I := I) (M := M) γ α hyΩ
-        exact ⟨hy_eq ▸ hys, hyΩ⟩
-    rw [h_inter_eq]
-    exact chartTransitionEuclid_preimage_overlap_null (I := I) (M := M) γ α hs_zero
-  exact h_qmp_into.ae_eq_comp hfh
+      fun y => h (chartTransitionEuclidRestr (I := I) (M := M) γ α y) :=
+  (chartTransitionEuclidRestr_quasiMeasurePreserving_restrict
+    (I := I) (M := M) γ α).ae_eq_comp hfh
 
 theorem chartTransitionEuclid_comp_ae_eq_restrict
     [I.Boundaryless] (γ α : M)

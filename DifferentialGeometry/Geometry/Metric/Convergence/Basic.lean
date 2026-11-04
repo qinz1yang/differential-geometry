@@ -13,7 +13,7 @@ open DifferentialGeometry.Geometry.Operator
 
 namespace DifferentialGeometry.RicciFlow
 
-open scoped ContDiff Manifold Topology BigOperators
+open scoped ContDiff Manifold _root_.Topology BigOperators
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.TensorInner.ClosedBallTensorNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessTransport
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
+public import DifferentialGeometry.Geometry.Metric.TensorInner.MetricDifference
 
 @[expose] public section
 
@@ -46,33 +47,13 @@ theorem MetricComparisonOn.metricDerivNorm_of_local_metric
         (mfderiv J ThreeSpaceModel F (z : N) w)) (a : ℕ) (y : U) :
     metricDerivNorm a G ((h s).restrictOpen U) ((h s).restrictOpen U) y =
       tensor02CovDerivNormWith a (P.jet 0 s) (h s) (h s) (y : N) := by
-  let hR := (h s).restrictOpen U
-  have hbase : ∀ (z : U) (slots : Fin 2 → TangentSpace J z),
-      (metricTensorField G - metricTensorField hR) z slots =
-        P.jet 0 s (z : N) slots := by
-    intro z slots
-    simp only [ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SSpace.sub_apply,
-      metricTensorField_apply]
-    erw [P.jet_zero, P.pullback_eq s (z : N) (hUK z.2)]
-    rw [hG, SmoothRiemannianMetric.restrictOpen_inner]
-  have htower := covDerivOfField_restrictOpen (I := J) (h s) U
-    (metricTensorField G - metricTensorField hR) (P.jet 0 s) hbase a y
-  have hT : metricDiffCovDerivAt (I := J) a G hR hR y =
-      covDerivOfField (I := J) (h s) (P.jet 0 s) a (y : N) := by
-    have hsub : metricDiffCovDerivAt (I := J) a G hR hR y =
-        covDerivOfField (I := J) hR
-          (metricTensorField G - metricTensorField hR) a y := by
-      rw [covDerivOfField_sub]
-      rfl
-    rw [hsub]
-    exact ContinuousMultilinearMap.ext htower
-  change Real.sqrt (normSq0S (I := J) hR y (a + 2)
-    (metricDiffCovDerivAt (I := J) a G hR hR y)) = _
-  rw [hT]
-  unfold tensor02CovDerivNormWith
-  rw [tensor02_cov_deriv_eq_cov_deriv_of_field]
-  congr 1
-  exact normSq0S_restrictOpen_apply (I := J) (h s) U (a + 2) y _
+  apply DifferentialGeometry.CheegerGromovCompactness.metricDerivNorm_eq_tensor02CovDerivNormWith_of_eqOn
+    U G (h s) (P.jet 0 s)
+  intro z slots
+  simp only [ContMDiffSection.coe_sub, Pi.sub_apply, Tensor0SSpace.sub_apply,
+    metricTensorField_apply]
+  erw [P.jet_zero, P.pullback_eq s (z : N) (hUK z.2)]
+  rw [hG, SmoothRiemannianMetric.restrictOpen_inner]
 
 end LocalComparison
 

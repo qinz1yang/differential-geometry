@@ -14,57 +14,17 @@ variable {k E E' F : Type*} [NontriviallyNormedField k]
   {I : ModelWithCorners k E H} {J : ModelWithCorners k E' H'}
   {M N : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [TopologicalSpace N] [ChartedSpace H' N]
-  {f : M → N} {g : N → F} {s : Set M} {t : Set N} {x : M}
+  {f : M → N} {g : N → F} {s : Set M} {x : M}
 
 namespace MDifferentiableAt
-
-theorem mvfderiv_comp (hg : MDifferentiableAt J 𝓘(k, F) g (f x))
-    (hf : MDifferentiableAt I J f x) :
-    mvfderiv I (g ∘ f) x = (mvfderiv J g (f x)).comp (mfderiv I J f x) := by
-  unfold _root_.mvfderiv
-  rw [mfderiv_comp x hg hf]
-  rfl
-
-theorem mvfderiv_comp_apply (hg : MDifferentiableAt J 𝓘(k, F) g (f x))
-    (hf : MDifferentiableAt I J f x) (X : TangentSpace I x) :
-    mvfderiv I (g ∘ f) x X = mvfderiv J g (f x) (mfderiv I J f x X) :=
-  congrArg (fun L => L X) (hg.mvfderiv_comp hf)
-
-theorem mvfderiv_comp_mfderivWithin (hg : MDifferentiableAt J 𝓘(k, F) g (f x))
-    (hf : MDifferentiableWithinAt I J f s x) (hs : UniqueMDiffWithinAt I s x) :
-    mvfderivWithin I (g ∘ f) s x =
-      (mvfderiv J g (f x)).comp (mfderivWithin I J f s x) := by
-  unfold _root_.mvfderivWithin _root_.mvfderiv
-  rw [mfderiv_comp_mfderivWithin x hg hf hs]
-  rfl
 
 theorem mvfderiv_comp_mfderivWithin_apply (hg : MDifferentiableAt J 𝓘(k, F) g (f x))
     (hf : MDifferentiableWithinAt I J f s x) (hs : UniqueMDiffWithinAt I s x)
     (X : TangentSpace I x) :
     mvfderivWithin I (g ∘ f) s x X = mvfderiv J g (f x) (mfderivWithin I J f s x X) :=
-  congrArg (fun L => L X) (hg.mvfderiv_comp_mfderivWithin hf hs)
+  congrArg (fun L => L X) (_root_.mvfderiv_comp_mfderivWithin x hg hf hs)
 
 end MDifferentiableAt
-
-namespace MDifferentiableWithinAt
-
-theorem mvfderivWithin_comp (hg : MDifferentiableWithinAt J 𝓘(k, F) g t (f x))
-    (hf : MDifferentiableWithinAt I J f s x) (hst : MapsTo f s t)
-    (hs : UniqueMDiffWithinAt I s x) :
-    mvfderivWithin I (g ∘ f) s x =
-      (mvfderivWithin J g t (f x)).comp (mfderivWithin I J f s x) := by
-  unfold _root_.mvfderivWithin
-  rw [mfderivWithin_comp x hg hf hst hs]
-  rfl
-
-theorem mvfderivWithin_comp_apply (hg : MDifferentiableWithinAt J 𝓘(k, F) g t (f x))
-    (hf : MDifferentiableWithinAt I J f s x) (hst : MapsTo f s t)
-    (hs : UniqueMDiffWithinAt I s x) (X : TangentSpace I x) :
-    mvfderivWithin I (g ∘ f) s x X =
-      mvfderivWithin J g t (f x) (mfderivWithin I J f s x X) :=
-  congrArg (fun L => L X) (hg.mvfderivWithin_comp hf hst hs)
-
-end MDifferentiableWithinAt
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace k G]
   {A : M → F →L[k] G} {v : M → F}

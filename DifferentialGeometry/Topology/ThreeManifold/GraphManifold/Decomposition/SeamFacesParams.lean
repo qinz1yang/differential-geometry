@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.BoundaryFaceEmbedding
+public import DifferentialGeometry.Topology.Manifold.BoundaryFaceEmbedding
 public import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
 
 @[expose] public section

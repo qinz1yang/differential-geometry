@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.SphereSeparation.HalfSpaceClosure
 public import DifferentialGeometry.Topology.SphereSeparation.SideClosureDisjoint
 public import DifferentialGeometry.Topology.VanKampen.SmoothSphereSeparation
 public import DifferentialGeometry.Topology.ThreeManifold.EventData
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalRegion
 
 @[expose] public section
 
@@ -15,21 +16,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-
-structure SmoothSphericalRegion (P : OrientedThreeStage.{u}) where
-  region : Set P.Carrier
-  compact : IsCompact region
-  connected : IsConnected region
-  [charts : ChartedSpace (EuclideanHalfSpace 3) region]
-  [smooth : IsManifold (𝓡∂ 3) ∞ region]
-  induced : IsSmoothEmbedding (𝓡∂ 3) ThreeModel ∞ (Subtype.val : region → P.Carrier)
-  interior_connected : IsConnected ((Subtype.val : region → P.Carrier) '' (𝓡∂ 3).interior region)
-  Boundary : Type
-  [finiteBoundary : Fintype Boundary]
-  sphere : Boundary → C(Sphere 2, region)
-  sphere_smooth : ∀ b, IsSmoothEmbedding (𝓡 2) ThreeModel ∞ (fun y : Sphere 2 => (sphere b y).1)
-  sphere_disjoint : Pairwise fun b c => Disjoint (Set.range (sphere b)) (Set.range (sphere c))
-  boundary_eq : (𝓡∂ 3).boundary region = ⋃ b, Set.range (sphere b)
 
 structure ExteriorRegions {P : OrientedThreeStage.{u}} (C : SmoothSphericalRegion P) where
   exterior : C.Boundary → SmoothSphericalRegion P

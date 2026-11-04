@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.Instances.Sphere
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.OpenGraphStraightening
+public import DifferentialGeometry.Topology.Manifold.OpenGraphStraightening
 
 @[expose] public section
 

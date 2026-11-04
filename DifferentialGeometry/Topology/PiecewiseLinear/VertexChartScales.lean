@@ -6,7 +6,7 @@ Authors: Bennett Chow
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ChartStability
+public import DifferentialGeometry.Topology.Manifold.ChartStability
 
 @[expose] public section
 

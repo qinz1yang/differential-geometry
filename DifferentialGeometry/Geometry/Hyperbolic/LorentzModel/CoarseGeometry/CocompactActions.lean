@@ -8,6 +8,7 @@ public import Mathlib.Algebra.Order.Ring.Star
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.DirichletDomain
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps.Existence
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Interpolation
+public import DifferentialGeometry.Topology.MetricSpace.CoarseGeometry.MilnorSvarc
 
 @[expose] public section
 
@@ -572,53 +573,32 @@ theorem bPhi_isPseudoIsometry (hn : 1 ≤ n) (Γ Λ : Subgroup (PO n 1))
   set E0 := dist (Ψ basepointH) basepointH with hE0def
   set E := C1Λ * RBΓ + C1Λ + E0 + DΓ with hEdef
   set K := max 1 (max C1Γ C1Λ) with hKdef
-  set C := K + 2 * E with hCdef
-  have hΦup := bPhi_upper hn Γ Λ f disc_Γ hcoΓ
-  have hΨup := bPhi_upper hn Λ Γ f.symm disc_Λ hcoΛ
-  have hdispl : ∀ x : HUpper n, dist (Ψ (Φ x)) x ≤ E :=
-    bPhi_comp_displacement hn Γ Λ disc_Γ disc_Λ hcoΓ hcoΛ f
-  have hK1 : (1:ℝ) ≤ K := le_max_left _ _
+  have hK1 : (1 : ℝ) ≤ K := le_max_left _ _
   have hC1ΓK : C1Γ ≤ K := (le_max_left _ _).trans (le_max_right _ _)
   have hC1ΛK : C1Λ ≤ K := (le_max_right _ _).trans (le_max_right _ _)
-  have hE0nn : (0:ℝ) ≤ E0 := dist_nonneg
-  have hC1Λnn : (0:ℝ) ≤ C1Λ := C1_nonneg hn Λ Γ f.symm disc_Λ hcoΛ
-  have hRBΓnn : (0:ℝ) ≤ RBΓ := stabImageRadiusBound_nonneg hn Γ Λ f disc_Γ hcoΓ
-  have hDΓnn : (0:ℝ) ≤ DΓ := covD_nonneg hn Γ hcoΓ
-  have hEnn : (0:ℝ) ≤ E := by positivity
-  have hKC : K ≤ C := by rw [hCdef]; linarith [hEnn]
-  have hCnn : (0:ℝ) ≤ C := (zero_le_one.trans hK1).trans hKC
-  constructor
-  · exact hK1
-  · exact hCnn
-  · intro x y
-    have h := hΦup x y
+  have hE0nn : (0 : ℝ) ≤ E0 := dist_nonneg
+  have hC1Λnn : (0 : ℝ) ≤ C1Λ := C1_nonneg hn Λ Γ f.symm disc_Λ hcoΛ
+  have hRBΓnn : (0 : ℝ) ≤ RBΓ := stabImageRadiusBound_nonneg hn Γ Λ f disc_Γ hcoΓ
+  have hDΓnn : (0 : ℝ) ≤ DΓ := covD_nonneg hn Γ hcoΓ
+  have hEnn : (0 : ℝ) ≤ E := by
+    rw [hEdef]
+    positivity
+  have hΦup : ∀ x y, dist (Φ x) (Φ y) ≤ K * dist x y + K := by
+    intro x y
+    have h := bPhi_upper hn Γ Λ f disc_Γ hcoΓ x y
     have hmul := mul_le_mul_of_nonneg_right hC1ΓK (dist_nonneg : 0 ≤ dist x y)
-    calc dist (Φ x) (Φ y) ≤ C1Γ * dist x y + C1Γ := h
-      _ ≤ K * dist x y + K := by linarith [hmul, hC1ΓK]
-      _ ≤ K * dist x y + C := by linarith [hKC]
-  · intro x y
-    have hKpos : (0:ℝ) < K := zero_lt_one.trans_le hK1
-    have hKinv : K⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hK1
-    have hKinv0 : (0:ℝ) ≤ K⁻¹ := inv_nonneg.mpr hKpos.le
-    have htri1 := dist_triangle x (Ψ (Φ x)) y
-    have htri2 := dist_triangle (Ψ (Φ x)) (Ψ (Φ y)) y
-    have hxE : dist x (Ψ (Φ x)) ≤ E := by rw [dist_comm]; exact hdispl x
-    have hyE : dist (Ψ (Φ y)) y ≤ E := hdispl y
-    have hmid : dist (Ψ (Φ x)) (Ψ (Φ y)) ≤ C1Λ * dist (Φ x) (Φ y) + C1Λ := hΨup _ _
-    have hmulΛ := mul_le_mul_of_nonneg_right hC1ΛK (dist_nonneg : 0 ≤ dist (Φ x) (Φ y))
-    have hkey : dist x y ≤ K * dist (Φ x) (Φ y) + C := by
-      linarith [htri1, htri2, hxE, hyE, hmid, hmulΛ, hC1ΛK, hKC, hEnn]
-    have h1 : dist x y - C ≤ K * dist (Φ x) (Φ y) := by linarith [hkey]
-    have h2 : K⁻¹ * (dist x y - C) ≤ dist (Φ x) (Φ y) := by
-      have h3 := mul_le_mul_of_nonneg_left h1 hKinv0
-      have h4 : K⁻¹ * (K * dist (Φ x) (Φ y)) = dist (Φ x) (Φ y) := by
-        rw [← mul_assoc, inv_mul_cancel₀ (ne_of_gt hKpos), one_mul]
-      linarith [h3, h4]
-    have h5 : K⁻¹ * C ≤ C := by
-      calc K⁻¹ * C ≤ 1 * C := mul_le_mul_of_nonneg_right hKinv hCnn
-        _ = C := one_mul _
-    have h6 : K⁻¹ * dist x y - C = K⁻¹ * (dist x y - C) + (K⁻¹ * C - C) := by ring
-    linarith [h2, h5, h6]
+    linarith [h, hmul, hC1ΓK]
+  have hΨup : ∀ x y, dist (Ψ x) (Ψ y) ≤ K * dist x y + K := by
+    intro x y
+    have h := bPhi_upper hn Λ Γ f.symm disc_Λ hcoΛ x y
+    have hmul := mul_le_mul_of_nonneg_right hC1ΛK (dist_nonneg : 0 ≤ dist x y)
+    linarith [h, hmul, hC1ΛK]
+  have hdispl : ∀ x : HUpper n, dist (Ψ (Φ x)) x ≤ E :=
+    bPhi_comp_displacement hn Γ Λ disc_Γ disc_Λ hcoΓ hcoΛ f
+  have hEmb : DifferentialGeometry.MetricSpace.IsQuasiIsometricEmbedding K (K + 2 * E) Φ :=
+    DifferentialGeometry.MetricSpace.IsQuasiIsometricEmbedding.of_upper_and_coarseInverse
+      hK1 (zero_le_one.trans hK1) hEnn hΦup hΨup hdispl
+  exact ⟨hEmb.hK, hEmb.hC, hEmb.upper, hEmb.lower⟩
 
 theorem exists_isPseudoIsometry_isFEquivariant_of_actsCocompactly
     (hn : 1 ≤ n) (Γ Λ : Subgroup (PO n 1))

@@ -1,14 +1,20 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.CurveShortening.Sobolev.CurveSobolevRepresentation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
 
 @[expose] public section
 
+attribute [local instance] AddCircle.AddCircleFirstJet.instNeZeroNatFinrankReal_differentialGeometry
+
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambientCoordinate ambientSobolev tensorHsCongrL_ccTensorToHs)
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolev continuous_fixedAmbientSobolev fixedAmbientSobolev_pullbackMetric_eq)
+
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolev fixedAmbientSobolev_pullbackMetric_eq)
+
 
 section
 noncomputable section
@@ -28,7 +34,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private theorem scalarH1PiToContinuous_fixedAmbientSobolev
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.scalarH1PiToContinuous_fixedAmbientSobolev
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (d : SmoothImmersion (I := I) (M := M)) (z : AddCircle (1 : ℝ)) :
@@ -46,7 +52,7 @@ private theorem scalarH1PiToContinuous_fixedAmbientSobolev
     scalarH1ToContinuous_apply_ccTensorToHs, scalar0_scalarCc]
   rfl
 
-private theorem exists_continuousOn_fixedAmbientSobolev_curve
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_continuousOn_fixedAmbientSobolev_curve
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {a b : ℝ} (hab : a < b) {c : CurveMap M}
@@ -76,7 +82,7 @@ private theorem exists_continuousOn_fixedAmbientSobolev_curve
 
 variable [IsManifold I ∞ M]
 
-private theorem exists_continuousOn_fixedAmbientSobolev_curve_with_initial
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_continuousOn_fixedAmbientSobolev_curve_with_initial
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
     (g : SmoothRiemannianMetric I M) (c₀ : SmoothImmersion (I := I) (M := M))
     {a b : ℝ} (hab : a < b) {c : CurveMap M}

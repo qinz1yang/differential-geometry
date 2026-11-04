@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Sphe
 public import DifferentialGeometry.Topology.Connected.CoverBySides
 public import DifferentialGeometry.Topology.Manifold.InteriorImage
 public import DifferentialGeometry.Topology.SphereSeparation.NormalChartHalves
+public import DifferentialGeometry.Topology.ThreeManifold.SphereSeparation
 
 @[expose] public section
 
@@ -239,61 +240,38 @@ theorem exists_sphericalSide (P : OrientedThreeStage.{u}) [ConnectedSpace P.Carr
     [SimplyConnectedSpace P.Carrier] (C : SmoothSphericalRegion P) (b : C.Boundary) :
     Nonempty (SphericalSide C b) := by
   classical
-  let : LocallyPathConnectedSpace P.Carrier :=
-    ChartedSpace.locallyPathConnectedSpace ThreeSpace P.Carrier
-  let : LocallyConnectedSpace P.Carrier :=
-    ChartedSpace.locallyConnectedSpace ThreeSpace P.Carrier
-  obtain ⟨h⟩ := DifferentialGeometry.Topology.exists_smoothTwoSidedCollar_of_smoothSphereEmbedding
-    (fun y : Sphere 2 => (C.sphere b y).1) (C.sphere_smooth b)
-  let n := h.toTwoSidedCollar
-  have hBopen : IsOpen n.negativeSide := n.isOpen_negativeSide
-  have hDopen : IsOpen n.positiveSide := n.isOpen_positiveSide
-  have hBconn : IsConnected n.negativeSide :=
-    isConnected_connectedComponent.image (Subtype.val : n.complement → P.Carrier)
-      continuous_subtype_val.continuousOn
-  have hDconn : IsConnected n.positiveSide :=
-    isConnected_connectedComponent.image (Subtype.val : n.complement → P.Carrier)
-      continuous_subtype_val.continuousOn
-  have hBsub : n.negativeSide ⊆
-      (Set.range (fun y : Sphere 2 => (C.sphere b y).1))ᶜ := n.negativeSide_subset_complement
-  have hDsub : n.positiveSide ⊆
-      (Set.range (fun y : Sphere 2 => (C.sphere b y).1))ᶜ := n.positiveSide_subset_complement
-  have hBdisj : Disjoint n.negativeSide n.positiveSide := n.disjoint_negativeSide_positiveSide
-  have hunionSplit : n.complement = n.negativeSide ∪ n.positiveSide :=
-    n.complement_eq_negativeSide_union_positiveSide
-  have hunion : n.negativeSide ∪ n.positiveSide =
-      (Set.range (fun y : Sphere 2 => (C.sphere b y).1))ᶜ := hunionSplit.symm
-  have hunionComm : n.positiveSide ∪ n.negativeSide =
-      (Set.range (fun y : Sphere 2 => (C.sphere b y).1))ᶜ := by
-    rw [Set.union_comm]; exact hunion
-  have hBcl : closure n.negativeSide =
-      n.negativeSide ∪ Set.range (fun y : Sphere 2 => (C.sphere b y).1) :=
-    n.closure_negativeSide
-  have hDcl : closure n.positiveSide =
-      n.positiveSide ∪ Set.range (fun y : Sphere 2 => (C.sphere b y).1) :=
-    n.closure_positiveSide
-  have hsplit : C.interiorImage ⊆ n.negativeSide ∨ C.interiorImage ⊆ n.positiveSide :=
-    interiorImage_subset_side_of_union P C b hBopen hDopen hBdisj hunionSplit
-  have hregion : ∀ S T : Set P.Carrier, Disjoint S T →
-      closure T = T ∪ Set.range (fun y : Sphere 2 => (C.sphere b y).1) →
-      S ⊆ (Set.range (fun y : Sphere 2 => (C.sphere b y).1))ᶜ →
-      C.interiorImage ⊆ T → Disjoint S C.region := by
-    intro S T hST hTcl hSsub hW
-    refine Set.disjoint_left.mpr fun z hzS hzR => ?_
-    have hcl : C.region ⊆ closure T := by
-      rw [← C.closure_interiorImage_eq_region]
-      exact closure_mono hW
-    rw [hTcl] at hcl
-    rcases hcl hzR with hzT | hzrange
-    · exact hST.le_bot ⟨hzS, hzT⟩
-    · exact hSsub hzS hzrange
+  obtain ⟨U, V, hUopen, hVopen, hUconn, hVconn, hUVdisj, hUVunion,
+    hUclosure, hVclosure⟩ :=
+    DifferentialGeometry.Topology.ThreeManifold.exists_twoSidedSeparation_of_smoothSphere
+      (fun y : Sphere 2 => (C.sphere b y).1) (C.sphere_smooth b)
+  have hWsub : C.interiorImage ⊆
+      (Set.range fun y : Sphere 2 => (C.sphere b y).1)ᶜ :=
+    interiorImage_subset_compl_sphere P C b
+  have hsplit : C.interiorImage ⊆ U ∨ C.interiorImage ⊆ V :=
+    C.interior_connected.isPreconnected.subset_or_subset hUopen hVopen hUVdisj
+      (hUVunion ▸ hWsub)
+  have hregion (S T : Set P.Carrier) (hST : Disjoint S T)
+      (hSsub : S ⊆ (Set.range fun y : Sphere 2 => (C.sphere b y).1)ᶜ)
+      (hTcl : closure T = T ∪ Set.range (fun y : Sphere 2 => (C.sphere b y).1))
+      (hW : C.interiorImage ⊆ T) : Disjoint S C.region := by
+    refine Set.disjoint_left.mpr fun x hxS hxR => ?_
+    have hxcl : x ∈ closure T := by
+      apply closure_mono hW
+      rw [C.closure_interiorImage_eq_region]
+      exact hxR
+    rw [hTcl] at hxcl
+    rcases hxcl with hxT | hxrange
+    · exact hST.le_bot ⟨hxS, hxT⟩
+    · exact hSsub hxS hxrange
   rcases hsplit with hW | hW
-  · refine ⟨SphericalSide.mk n.positiveSide n.negativeSide hDopen hBopen hDconn hBconn
-      hBdisj.symm (hregion n.positiveSide n.negativeSide hBdisj.symm hBcl hDsub hW) hunionComm
-      hDcl hBcl hW⟩
-  · refine ⟨SphericalSide.mk n.negativeSide n.positiveSide hBopen hDopen hBconn hDconn
-      hBdisj (hregion n.negativeSide n.positiveSide hBdisj hDcl hBsub hW) hunion
-      hBcl hDcl hW⟩
+  · refine ⟨SphericalSide.mk V U hVopen hUopen hVconn hUconn hUVdisj.symm
+      (hregion V U hUVdisj.symm (hUVunion ▸ Set.subset_union_right) hUclosure hW) ?_
+      hVclosure hUclosure hW⟩
+    rw [Set.union_comm]
+    exact hUVunion
+  · refine ⟨SphericalSide.mk U V hUopen hVopen hUconn hVconn hUVdisj
+      (hregion U V hUVdisj (hUVunion ▸ Set.subset_union_left) hVclosure hW) hUVunion
+      hUclosure hVclosure hW⟩
 
 noncomputable def sphericalSide (P : OrientedThreeStage.{u}) [ConnectedSpace P.Carrier]
     [SimplyConnectedSpace P.Carrier] (C : SmoothSphericalRegion P) (b : C.Boundary) :

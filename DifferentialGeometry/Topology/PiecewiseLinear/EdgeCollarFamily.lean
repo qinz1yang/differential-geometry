@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
+public import DifferentialGeometry.Topology.PiecewiseLinear.StandardSimplexCollar
 
 @[expose] public section
 
@@ -282,44 +283,9 @@ theorem disjoint_tetraRadialCollar {B' : Set (Fin 4 → ℝ)} {τ' : (Fin 4 → 
 theorem starConvex_sdiff_tetraRadialCollar (hB : B ⊆ stdSimplexBoundary 3)
     (hτ1 : ∀ b, τ b ≤ 1 / 2) :
     StarConvex ℝ (stdCenter 2) (Convexity.StdSimplex.coordinateSet ℝ (Fin 4) \ tetraRadialCollar B τ) := by
-  have hcΔ : stdCenter 2 ∈ Convexity.StdSimplex.coordinateSet ℝ (Fin 4) :=
-    openSimplex_stdVertices_subset_stdSimplex (stdCenter_mem_openSimplex 2)
-  intro y ⟨hyΔ, hyM⟩ a b ha hb hab
-  refine ⟨(Convexity.StdSimplex.convex_coordinateSet ℝ (Fin 4)) hcΔ hyΔ ha hb hab, fun hw => ?_⟩
-  have hwd := tetraDepth_le_of_mem_tetraRadialCollar hB hτ1 hw
-  have ha' : a = 1 - b := by linarith
-  subst ha'
-  by_cases hyc : tetraDepth y < 1 / 4
-  · have hs0 : 0 < 1 - 4 * tetraDepth y := by linarith
-    have hsne : 1 - 4 * tetraDepth y ≠ 0 := hs0.ne'
-    have hy0 : 0 ≤ tetraDepth y := le_tetraDepth hyΔ.1
-    have hπ := tetraRadialProjection_mem hyΔ hyc
-    have hweq : (1 - b) • stdCenter 2 + b • y =
-        tetraRadialPoint (tetraRadialProjection y) (b * (1 - 4 * tetraDepth y)) := by
-      funext i
-      rw [tetraRadialPoint_apply, tetraRadialProjection_apply]
-      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, stdCenter_two_apply]
-      field_simp
-      ring
-    obtain ⟨b₀, hb₀, t₀, ht₀1, ht₀2, hρ⟩ := hw
-    rw [hweq] at hρ
-    obtain ⟨hbb, htt⟩ := eq_of_tetraRadialPoint_eq (hB hb₀) hπ (by linarith [hτ1 b₀])
-      (mul_nonneg hb hs0.le) hρ
-    apply hyM
-    have hb1 : b ≤ 1 := by linarith
-    have hbs : b * (1 - 4 * tetraDepth y) ≤ 1 - 4 * tetraDepth y := by
-      nlinarith [mul_nonneg (sub_nonneg.mpr hb1) hs0.le]
-    refine ⟨tetraRadialProjection y, hbb ▸ hb₀, 1 - 4 * tetraDepth y, ?_, by linarith,
-      tetraRadialPoint_tetraRadialProjection hyc⟩
-    rw [← hbb]
-    linarith
-  · have hge : ∀ i, 1 / 4 ≤ y i := fun i => (not_lt.mp hyc).trans (tetraDepth_le y i)
-    have hw4 : 1 / 4 ≤ tetraDepth ((1 - b) • stdCenter 2 + b • y) := by
-      refine le_tetraDepth fun i => ?_
-      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, stdCenter_two_apply]
-      have := mul_le_mul_of_nonneg_left (hge i) hb
-      linarith
-    linarith
+  simpa only [tetraRadialCollar, radialCollar, tetraRadialPoint,
+    stdSimplexCenter_succ_eq_stdCenter 2] using
+    (starConvex_sdiff_radialCollar (n := 3) hB hτ1)
 
 theorem exists_ball_inter_subset_tetraRadialCollar {β : Fin 4 → ℝ}
     (hβ : β ∈ stdSimplexBoundary 3) (hτ : ContinuousAt τ β) (hτβ : 0 < τ β)

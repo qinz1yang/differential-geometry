@@ -10,6 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallIntersectionBoun
 public import DifferentialGeometry.Topology.PiecewiseLinear.IntervalCylinder
 public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCycle
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexMesh
+public import DifferentialGeometry.Topology.PiecewiseLinear.Exhaustion
 
 @[expose] public section
 

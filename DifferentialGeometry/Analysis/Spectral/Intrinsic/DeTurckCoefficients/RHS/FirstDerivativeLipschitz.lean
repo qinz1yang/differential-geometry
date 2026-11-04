@@ -10,7 +10,7 @@ open DifferentialGeometry.Geometry.Connection
 
 namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 
-open scoped ContDiff Manifold Topology BigOperators
+open scoped ContDiff Manifold _root_.Topology BigOperators
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization

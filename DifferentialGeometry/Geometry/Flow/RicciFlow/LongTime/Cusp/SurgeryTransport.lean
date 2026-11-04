@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
 public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyMulti
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryStaticIdentification
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.IsotopyTransport
+public import DifferentialGeometry.Topology.Manifold.IsotopyTransport
 
 @[expose] public section
 

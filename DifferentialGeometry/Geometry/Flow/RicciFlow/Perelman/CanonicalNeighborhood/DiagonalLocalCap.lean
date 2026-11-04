@@ -3,11 +3,8 @@ module
 public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.DiagonalModelChain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectiveCapDomain
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ProjectiveCapDomain
 
 @[expose] public section
-
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (exists_projective_diagonal_slab_with_collar)
 
 set_option autoImplicit false
 
@@ -53,7 +50,7 @@ theorem exists_localCap_diagonal_slab
     have hi : 1 < eps⁻¹ := (one_lt_inv₀ heps).mpr heps1
     simpa only [add_sub_cancel_left] using hi
   obtain ⟨K, tube, hK, ⟨core⟩, hpK, hKU, hmap, hdom, himage, hin, hout, hunion,
-      hoverlap, hfront, hdisjoint⟩ := exists_projective_diagonal_slab_with_collar d p hp
+      hoverlap, hfront, hdisjoint⟩ := exists_compact_domain_diagonal_slab_with_cap_core_and_collar d p hp
         (lt_add_one L)
   obtain ⟨nk, _hcenter, _hsource, hneckmap, chain, hcount, hchain⟩ :=
     exists_orderedNeckChain_diagonal_tube S d hmetric heps hsmall p.1 L (L + 1) hL

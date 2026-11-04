@@ -12,8 +12,6 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 open DifferentialGeometry.RicciFlow.Surgery.Topology (PreparedCutoffEventGeometry orientedRotatedNeck exists_original_backward_transfer exists_geometricCutoffRecord_of_preparedEventGeometry)
 open DifferentialGeometry.RicciFlow.Surgery.Topology.PreparedCutoffEventGeometry (toRetained neck static old_eq_retained tube_eq)
 
-set_option autoImplicit false
-
 noncomputable section
 
 open Set Function TopologicalSpace Manifold
@@ -29,7 +27,7 @@ section
 universe u
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
-private theorem PreparedCutoffEventGeometry.exists_of_retainedEvent_heq_C11X
+private theorem PreparedCutoffEventGeometry.exists_of_retainedCoreEvent_heq_with_radial_coordinates
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     {E : MetricCutCapEvent P Q a s} {p : CutoffParameters} {δ r : ℝ} {k : ℕ}
     (F : PreparedCutoffEventGeometry E p δ r k)
@@ -81,7 +79,7 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
-private def finitePresentedStaticCapsOfStage_C11X
+def finitePresentedStaticCapsOfStageWithRadialCoordinates
     (P : OrientedThreeStage.{u})
     {ι : Type} [Fintype ι] {precision : ι → ℝ}
     (hδ : ∀ j, 0 < precision j) (hδ1 : ∀ j, precision j < 1)
@@ -192,7 +190,7 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
     (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
-private theorem exists_record_from_original_backward_with_static_and_radial_coordinates
+private theorem exists_geometricCutoffRecord_of_original_backward_necks_with_radial_coordinates
     {P Q : OrientedThreeStage.{u}} {H : RetainedCoreHistory.{u}} {i : Fin H.eventCount}
     {a s : ℝ} (E : MetricCutCapEvent P Q a s)
     (hP : H.stage i.castSucc = P) (hQ : H.stage i.succ = Q)
@@ -249,7 +247,7 @@ private theorem exists_record_from_original_backward_with_static_and_radial_coor
     hNHhigh, hNHhighpoint, hback⟩ := exists_original_backward_transfer
     E hP hQ ha hs (PreparedCutoffEventGeometry.old_eq_retained F) hE N hδOrig hδ1 rotation hmark side horder
   obtain ⟨FH, er, hNr, eB, hlabel, hcapNeck, hcapScale, hwitness, hinclusion, hwindow, hcap, hcanonical, hcoordinates⟩ :=
-    PreparedCutoffEventGeometry.exists_of_retainedEvent_heq_C11X F (H.coreEvent i) hP hQ ha hs hE
+    PreparedCutoffEventGeometry.exists_of_retainedCoreEvent_heq_with_radial_coordinates F (H.coreEvent i) hP hQ ha hs hE
   let eOriginal := e.trans er.symm
   have hrecord (j) : (PreparedCutoffEventGeometry.neck FH) j = NHhigh (e.symm (er j)) := by
     let z := e.symm (er j)

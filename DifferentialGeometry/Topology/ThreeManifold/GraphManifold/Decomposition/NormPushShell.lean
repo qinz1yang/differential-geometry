@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-public import DifferentialGeometry.Topology.Manifold.ChartPush
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
 public import Mathlib.Geometry.Manifold.Instances.Icc
@@ -15,6 +14,9 @@ public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 public import DifferentialGeometry.Geometry.Thurston.FlatPrime
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Product
+public import DifferentialGeometry.Topology.Manifold.ChartPush
+public import DifferentialGeometry.Topology.Manifold.ChartRadius
 
 @[expose] public section
 
@@ -132,11 +134,11 @@ theorem chartPush_eq_self (η : ℝ) {y : Y} (hy : y ∉ c '' Metric.closedBall 
 
 theorem isOpen_chart_image_ball (hc : Metric.closedBall 0 2 ⊆ c.source) :
     IsOpen (c '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 2) :=
-  DifferentialGeometry.Topology.Manifold.isOpen_chart_image_ball (n := 2) hc
+  DifferentialGeometry.Topology.Manifold.isOpen_partialDiffeomorph_image_ball hc
 
 theorem isClosed_chart_image_closedBall [T2Space Y] (hc : Metric.closedBall 0 2 ⊆ c.source)
     {r : ℝ} (hr : r ≤ 2) : IsClosed (c '' Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) r) :=
-  DifferentialGeometry.Topology.Manifold.isClosed_chart_image_closedBall (n := 2) hc hr
+  DifferentialGeometry.Topology.Manifold.isClosed_partialDiffeomorph_image_closedBall hc hr
 
 theorem isLocalDiffeomorphAt_chartPush [T2Space Y]
     (hc : Metric.closedBall 0 2 ⊆ c.source) {B η : ℝ}
@@ -291,64 +293,20 @@ def chartRadius (y : Y) : ℝ :=
 variable {c}
 
 theorem chartRadius_chart (hc : Metric.closedBall 0 2 ⊆ c.source)
-    {v : EuclideanSpace ℝ (Fin 3)} (hv : ‖v‖ < 2) : chartRadius c (c v) = min ‖v‖ (3 / 2) := by
-  have hvs : v ∈ c.source := hc (mem_closedBall_zero_iff.mpr hv.le)
-  have hl : c.symm (c v) = v := c.toPartialEquiv.left_inv hvs
-  unfold chartRadius
-  rw [ite_eq_left ⟨v, mem_ball_zero_iff.mpr hv, rfl⟩, hl]
+    {v : EuclideanSpace ℝ (Fin 3)} (hv : ‖v‖ < 2) : chartRadius c (c v) = min ‖v‖ (3 / 2) :=
+  DifferentialGeometry.Topology.Manifold.partialDiffeomorphChartRadius_chart hc hv
 
-theorem chartRadius_le (y : Y) : chartRadius c y ≤ 3 / 2 := by
-  unfold chartRadius
-  split_ifs
-  · exact min_le_right _ _
-  · exact le_rfl
+theorem chartRadius_le (y : Y) : chartRadius c y ≤ 3 / 2 :=
+  DifferentialGeometry.Topology.Manifold.partialDiffeomorphChartRadius_le y
 
 theorem exists_chart_of_chartRadius_lt (hc : Metric.closedBall 0 2 ⊆ c.source) {y : Y}
     (hy : chartRadius c y < 3 / 2) :
-    ∃ v : EuclideanSpace ℝ (Fin 3), ‖v‖ < 3 / 2 ∧ c v = y ∧ chartRadius c y = ‖v‖ := by
-  by_cases hin : y ∈ c '' Metric.ball 0 2
-  · obtain ⟨v, hv, rfl⟩ := hin
-    have hv2 := mem_ball_zero_iff.mp hv
-    rw [chartRadius_chart hc hv2] at hy ⊢
-    have hv32 : ‖v‖ < 3 / 2 := by
-      by_contra h
-      rw [min_eq_right (not_lt.mp h)] at hy
-      exact lt_irrefl _ hy
-    exact ⟨v, hv32, rfl, min_eq_left hv32.le⟩
-  · unfold chartRadius at hy
-    rw [ite_eq_right hin] at hy
-    exact (lt_irrefl _ hy).elim
+    ∃ v : EuclideanSpace ℝ (Fin 3), ‖v‖ < 3 / 2 ∧ c v = y ∧ chartRadius c y = ‖v‖ :=
+  DifferentialGeometry.Topology.Manifold.exists_chart_of_partialDiffeomorphChartRadius_lt hc hy
 
 theorem continuous_chartRadius [T2Space Y] (hc : Metric.closedBall 0 2 ⊆ c.source) :
-    Continuous (chartRadius c) := by
-  refine continuous_iff_continuousAt.mpr fun y => ?_
-  by_cases hin : y ∈ c '' Metric.ball 0 2
-  · have hU := isOpen_chart_image_ball hc
-    have hev : chartRadius c =ᶠ[𝓝 y] fun y' => min ‖c.symm y'‖ (3 / 2) := by
-      filter_upwards [hU.mem_nhds hin] with y' hy'
-      unfold chartRadius
-      rw [ite_eq_left hy']
-    have hyt : y ∈ c.target := by
-      obtain ⟨v, hv, rfl⟩ := hin
-      exact c.map_source (hc (Metric.ball_subset_closedBall hv))
-    have hcs : ContinuousAt c.symm y :=
-      c.symm.contMDiffOn.continuousOn.continuousAt (c.open_target.mem_nhds hyt)
-    have hc' : ContinuousAt (fun y' => min ‖c.symm y'‖ (3 / 2 : ℝ)) y :=
-      hcs.norm.min continuousAt_const
-    exact hc'.congr_of_eventuallyEq hev
-  · have hy32 : y ∉ c '' Metric.closedBall 0 (3 / 2) := fun h =>
-      hin (image_mono (Metric.closedBall_subset_ball (by norm_num)) h)
-    have hev : chartRadius c =ᶠ[𝓝 y] fun _ => 3 / 2 := by
-      filter_upwards [(isClosed_chart_image_closedBall hc (by norm_num)).isOpen_compl.mem_nhds hy32]
-        with y' hy'
-      by_cases hin' : y' ∈ c '' Metric.ball 0 2
-      · obtain ⟨v, hv, rfl⟩ := hin'
-        rw [chartRadius_chart hc (mem_ball_zero_iff.mp hv)]
-        refine min_eq_right (not_lt.mp fun hlt => hy' ⟨v, ?_, rfl⟩)
-        exact mem_closedBall_zero_iff.mpr hlt.le
-      · unfold chartRadius
-        rw [ite_eq_right hin']
-    exact continuousAt_const.congr_of_eventuallyEq hev
+    Continuous (chartRadius c) :=
+  DifferentialGeometry.Topology.Manifold.continuous_partialDiffeomorphChartRadius hc
 
 end ChartRadius
 

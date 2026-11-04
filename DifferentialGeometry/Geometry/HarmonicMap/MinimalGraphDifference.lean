@@ -19,6 +19,9 @@ namespace DifferentialGeometry.Geometry
 
 private abbrev GraphJet := ℝ × (ℂ →L[ℝ] ℝ)
 
+private theorem graphJet_eq_general :
+    GraphJet = DifferentialGeometry.Analysis.GraphJet := rfl
+
 section MetricJets
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

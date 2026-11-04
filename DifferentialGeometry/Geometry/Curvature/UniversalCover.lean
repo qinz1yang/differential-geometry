@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.PositiveSectional
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
 public import DifferentialGeometry.Topology.Covering.Smooth.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.LocalCross
 
 @[expose] public section
 
@@ -34,8 +35,12 @@ theorem HasPositiveSectionalCurvature.universalCoverMetric
     {g : SmoothRiemannianMetric I M} (hg : HasPositiveSectionalCurvature g) :
     HasPositiveSectionalCurvature (UniversalCover.liftedMetric (I := I) g) := by
   intro x v w hvw
-  exact lt_of_lt_of_eq (hg (UniversalCover.proj x) v w hvw)
-    (UniversalCover.metricRm_lifted (I := I) g x v w w v).symm
+  have hrm : metricRm04StandardAt (UniversalCover.liftedMetric (I := I) g) x v w w v =
+      metricRm04StandardAt g (UniversalCover.proj x) v w w v := by
+    rw [universalCover_liftedMetric_eq_localPull, metricRm04StandardAt_localPullMetric,
+      (UniversalCover.proj_hasMFDerivAt_id (I := I) x).mfderiv]
+    rfl
+  exact lt_of_lt_of_eq (hg (UniversalCover.proj x) v w hvw) hrm.symm
 
 omit [SigmaCompactSpace M] [ConnectedSpace M] in
 theorem universalCover_orthonormal_sectional_bound (g : SmoothRiemannianMetric I M) {k : ℝ}
@@ -48,7 +53,11 @@ theorem universalCover_orthonormal_sectional_bound (g : SmoothRiemannianMetric I
       (UniversalCover.liftedMetric g).inner x v w = 0 →
         k ≤ metricRm04StandardAt (UniversalCover.liftedMetric g) x v w w v := by
   intro x v w hv hw hvw
-  exact le_trans (hsec (UniversalCover.proj x) v w hv hw hvw)
-    (UniversalCover.metricRm_lifted (I := I) g x v w w v).symm.le
+  have hrm : metricRm04StandardAt (UniversalCover.liftedMetric (I := I) g) x v w w v =
+      metricRm04StandardAt g (UniversalCover.proj x) v w w v := by
+    rw [universalCover_liftedMetric_eq_localPull, metricRm04StandardAt_localPullMetric,
+      (UniversalCover.proj_hasMFDerivAt_id (I := I) x).mfderiv]
+    rfl
+  exact le_trans (hsec (UniversalCover.proj x) v w hv hw hvw) hrm.symm.le
 
 end DifferentialGeometry.Geometry

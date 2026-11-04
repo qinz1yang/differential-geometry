@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.OpenGraphStraightening
+public import DifferentialGeometry.Topology.Manifold.OpenGraphStraightening
 
 @[expose] public section
 

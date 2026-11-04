@@ -142,6 +142,7 @@ theorem tensor0SModelInChart_differentiableWithinAt_center_of_contMDiffAt {r : �
   (tensor0SModelInChart_contDiffWithinAt_center_of_contMDiffAt
     (I := I) β x₀ hβ).differentiableWithinAt (by simp)
 
+omit [CompleteSpace 𝕜] in
 theorem tensorRS_eval_contMDiffAt {r s : ℕ}
     (T : (p : M) -> TensorRSSpace (𝕜 := 𝕜) (E := E) (H := H) (I := I)
       (M := M) r s p)
@@ -184,6 +185,7 @@ theorem tensorRS_eval_contMDiffAt {r s : ℕ}
     (v := V) hV
   exact hEval
 
+omit [CompleteSpace 𝕜] in
 theorem tensor0S_eval_tangentConstInChart_contMDiffAt
     {s : ℕ}
     (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)

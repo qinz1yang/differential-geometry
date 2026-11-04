@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.MemWkpThree
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.DerivedData
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
 
 @[expose] public section
 
@@ -89,51 +90,9 @@ lemma weakPartial_ae_zero_of_ae_eq_zero_on_open
     (hw_isWeak : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i w f Ω)
     (hw_li : LocallyIntegrableOn w U (volume : Measure EuclN))
     (hf_ae_zero : ∀ᵐ y ∂((volume : Measure EuclN).restrict U), f y = 0) :
-    ∀ᵐ y ∂((volume : Measure EuclN).restrict U), w y = 0 := by
-  classical
-  have hU_meas : MeasurableSet U := hU_open.measurableSet
-  have hf_ae_zero_vol : ∀ᵐ y ∂(volume : Measure EuclN), y ∈ U → f y = 0 := by
-    rw [← ae_restrict_iff' hU_meas]; exact hf_ae_zero
-  have h_target : ∀ᵐ y ∂(volume : Measure EuclN), y ∈ U → w y = 0 := by
-    apply hU_open.ae_eq_zero_of_integral_contDiff_smul_eq_zero hw_li
-    intro ψ hψ_smooth hψ_cs hψ_support
-    have hψ_support_Ω : tsupport ψ ⊆ Ω := hψ_support.trans hU_sub
-    have hΩ_meas : MeasurableSet Ω := hΩ_open.measurableSet
-    have h_weak := hw_isWeak ψ hψ_smooth hψ_cs hψ_support_Ω
-    have h_f_support_ae : ∀ᵐ y ∂((volume : Measure EuclN).restrict Ω),
-        f y * (fderiv ℝ ψ y) (EuclideanSpace.single i 1) = 0 := by
-      refine (ae_restrict_iff' hΩ_meas).mpr ?_
-      filter_upwards [hf_ae_zero_vol] with y hy _hyΩ
-      by_cases hy_U : y ∈ U
-      · rw [hy hy_U, zero_mul]
-      · have h_compl_open : IsOpen ((tsupport ψ)ᶜ) :=
-          (isClosed_tsupport _).isOpen_compl
-        have h_y_not_support : y ∉ tsupport ψ := fun h => hy_U (hψ_support h)
-        have h_zero_neighborhood : ∀ᶠ z in 𝓝 y, ψ z = 0 := by
-          filter_upwards [h_compl_open.mem_nhds h_y_not_support] with z hz
-          exact image_eq_zero_of_notMem_tsupport hz
-        have h_fderiv_zero : fderiv ℝ ψ y = 0 := by
-          have h_ev_const : ψ =ᶠ[𝓝 y] (fun _ : EuclN => (0 : ℝ)) := h_zero_neighborhood
-          rw [Filter.EventuallyEq.fderiv_eq h_ev_const]; simp
-        rw [h_fderiv_zero]; simp
-    have h_zero_lhs :
-        ∫ y in Ω, f y * (fderiv ℝ ψ y) (EuclideanSpace.single i 1)
-          ∂(volume : Measure EuclN) = 0 := by
-      rw [MeasureTheory.integral_congr_ae h_f_support_ae]; simp
-    rw [h_zero_lhs] at h_weak
-    have h_rhs_zero :
-        ∫ y in Ω, w y * ψ y ∂(volume : Measure EuclN) = 0 := neg_eq_zero.mp h_weak.symm
-    have h_vanish_off_Ω : ∀ x ∉ Ω, ψ x • w x = 0 := fun x hx => by
-      have hx_support : x ∉ tsupport ψ := fun h => hx (hψ_support_Ω h)
-      have hψ_x : ψ x = 0 := image_eq_zero_of_notMem_tsupport hx_support
-      rw [hψ_x]; simp
-    rw [← MeasureTheory.setIntegral_eq_integral_of_forall_compl_eq_zero
-      h_vanish_off_Ω]
-    refine (MeasureTheory.setIntegral_congr_fun hΩ_meas ?_).trans h_rhs_zero
-    intro x _hxΩ; simp [smul_eq_mul, mul_comm]
-  refine (ae_restrict_iff' hU_meas).mpr ?_
-  filter_upwards [h_target] with y hy hy_U
-  exact hy hy_U
+    ∀ᵐ y ∂((volume : Measure EuclN).restrict U), w y = 0 :=
+  DeGiorgi.HasWeakPartialDeriv.ae_eq_zero_on_open
+    (d := Module.finrank ℝ E) hΩ_open hU_open hU_sub (i := i) hw_isWeak hw_li hf_ae_zero
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma vol_restrict_complement_absCont_chartTarget (α : M) :
@@ -703,7 +662,7 @@ private lemma fChartEffectiveNumerator_ae_zero_off_K_α
     refine Finset.sum_eq_zero ?_; intro j _
     rw [hy_cspu i j, mul_zero]
   rw [hy_fcd, hy_uc, hy_fc, h_sum_wp_zero, h_sum_cspu_zero]
-  simp only [mul_zero, zero_sub, sub_zero, zero_add, add_zero]
+  simp only [mul_zero, sub_zero, add_zero]
 
 private lemma integral_fChartEffectiveNumerator_eq_integral_density_fChartEffective
     (g : SmoothRiemannianMetric I M) (α : M)

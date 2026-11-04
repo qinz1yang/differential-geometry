@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Normed.Operator.Extend
 public import Mathlib.Algebra.Order.Chebyshev
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.GradientPairing
 
 @[expose] public section
 
@@ -418,13 +419,50 @@ theorem norm_gradInnerSmooth_le
   exact abs_le_of_sq_le_sq' h_sq h_rhs_nn |>.2
 
 omit [NeZero (Module.finrank ℝ E)] in
+private lemma smoothToLp_grad_eq_gradInnerSmooth
+    (g : SmoothRiemannianMetric I M) (ρα : C^∞⟮I, M; ℝ⟯)
+    (v : SmoothScalar g)
+    (h : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : M =>
+      g.inner x (gradFun (I := I) g ρα x) (gradFun (I := I) g v.toFun x))) :
+    smoothToLp (I := I) (M := M) g
+      ⟨(fun x : M => g.inner x (gradFun (I := I) g ρα x)
+        (gradFun (I := I) g v.toFun x)), h⟩ =
+      gradInnerSmooth (I := I) (M := M) g ρα v := by
+  apply MeasureTheory.Lp.ext
+  rw [smoothToLp_apply]
+  filter_upwards [MemLp.coeFn_toLp
+      ((⟨(fun x : M => g.inner x (gradFun (I := I) g ρα x)
+        (gradFun (I := I) g v.toFun x)), h⟩ : SmoothScalar g).memLp_two),
+    gradInnerSmooth_coeFn (I := I) (M := M) g ρα v] with x hx hx'
+  rw [hx, hx']
+
+omit [NeZero (Module.finrank ℝ E)] in
 theorem gradInnerSmooth_norm_le
     (g : SmoothRiemannianMetric I M) (ρα : C^∞⟮I, M; ℝ⟯) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (v : SmoothScalar g),
-      ‖gradInnerSmooth (I := I) (M := M) g ρα v‖ ≤ C * ‖v‖ :=
-  ⟨gradSupBound (I := I) (M := M) g ρα,
-    gradSupBound_nonneg (I := I) (M := M) g ρα,
-    norm_gradInnerSmooth_le (I := I) (M := M) g ρα⟩
+      ‖gradInnerSmooth (I := I) (M := M) g ρα v‖ ≤ C * ‖v‖ := by
+  obtain ⟨T, hT, C, hC_nn, hC⟩ :=
+    DifferentialGeometry.Analysis.Sobolev.exists_gradInnerCLM
+      (I := I) (M := M) g (gradG (I := I) g ρα)
+  refine ⟨C, hC_nn, fun v => ?_⟩
+  have hsm : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : M =>
+      g.inner x (gradFun (I := I) g ρα x) (gradFun (I := I) g v.toFun x)) :=
+    DifferentialGeometry.Geometry.Operator.contMDiff_g_inner_of_smooth_sections
+      (I := I) (M := M) g (gradG (I := I) g ρα)
+      (gradG (I := I) g ⟨v.toFun, v.smooth⟩)
+  have hTv : T (smoothToH1Compl (I := I) (M := M) g v) =
+      gradInnerSmooth (I := I) (M := M) g ρα v := by
+    rw [hT v]
+    change smoothToLp (I := I) (M := M) g
+      ⟨(fun x : M => g.inner x (gradFun (I := I) g ρα x)
+        (gradFun (I := I) g v.toFun x)), hsm⟩ =
+      gradInnerSmooth (I := I) (M := M) g ρα v
+    exact smoothToLp_grad_eq_gradInnerSmooth (I := I) (M := M) g ρα v hsm
+  calc ‖gradInnerSmooth (I := I) (M := M) g ρα v‖ =
+        ‖T (smoothToH1Compl (I := I) (M := M) g v)‖ := by rw [hTv]
+    _ ≤ C * ‖smoothToH1Compl (I := I) (M := M) g v‖ := hC _
+    _ = C * ‖v‖ := by
+        rw [smoothToH1Compl_apply, UniformSpace.Completion.norm_coe]
 
 noncomputable def gradInnerCLMOnSmooth
     (g : SmoothRiemannianMetric I M) (ρα : C^∞⟮I, M; ℝ⟯) :

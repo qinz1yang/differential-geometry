@@ -4,6 +4,9 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 public import Mathlib.Algebra.Ring.IsFormallyReal
+public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
+import all DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 
 @[expose] public section
 
@@ -13,6 +16,8 @@ noncomputable section
 
 open Complex
 open scoped ComplexConjugate ContDiff
+
+open DifferentialGeometry.Geometry.Hyperbolic (one_sub_normSq_mob normSq_mob_lt_one norm_mob_lt_one normSq_mob_eq)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
@@ -54,24 +59,13 @@ theorem one_add_conj_mul_ne_zero {a w : ℂ} (ha : ‖a‖ < 1) (hw : ‖w‖ < 
 
 theorem one_sub_normSq_mob {a z : ℂ} (h : 1 - conj a * z ≠ 0) :
     1 - normSq (mob a z) = (1 - normSq a) * (1 - normSq z) / normSq (1 - conj a * z) := by
-  have hp : normSq (1 - conj a * z) ≠ 0 := normSq_eq_zero.not.2 h
-  rw [mob, map_div₀, eq_div_iff hp, sub_mul, div_mul_cancel₀ _ hp, one_mul,
-    ← Complex.normSq_diskMoebius_identity]
+  exact DifferentialGeometry.Geometry.Hyperbolic.one_sub_normSq_mob h
 
 theorem normSq_mob_lt_one {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ < 1) : normSq (mob a z) < 1 := by
-  have h := one_sub_normSq_mob (one_sub_conj_mul_ne_zero ha hz)
-  have h1 := normSq_lt_one_of_norm_lt ha
-  have h2 := normSq_lt_one_of_norm_lt hz
-  have hp : 0 < normSq (1 - conj a * z) := normSq_pos.2 (one_sub_conj_mul_ne_zero ha hz)
-  have : 0 < (1 - normSq a) * (1 - normSq z) / normSq (1 - conj a * z) := by
-    apply div_pos _ hp
-    nlinarith
-  linarith
+  exact DifferentialGeometry.Geometry.Hyperbolic.normSq_mob_lt_one ha hz
 
 theorem norm_mob_lt_one {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ < 1) : ‖mob a z‖ < 1 := by
-  have h := normSq_mob_lt_one ha hz
-  rw [← Complex.sq_norm] at h
-  nlinarith [norm_nonneg (mob a z)]
+  exact DifferentialGeometry.Geometry.Hyperbolic.norm_mob_lt_one ha hz
 
 theorem one_sub_conj_mul_self_ne_zero {a : ℂ} (ha : normSq a ≠ 1) : (1 : ℂ) - conj a * a ≠ 0 := by
   rw [mul_comm, Complex.mul_conj]
@@ -225,7 +219,7 @@ theorem det_fderiv_mob_pos {a z : ℂ} (ha : normSq a ≠ 1) (h : 1 - conj a * z
 
 theorem normSq_mob_eq (p W : ℂ) :
     normSq (mob p W) = normSq (W - p) / normSq (1 - conj p * W) := by
-  rw [mob, map_div₀]
+  exact DifferentialGeometry.Geometry.Hyperbolic.normSq_mob_eq p W
 
 theorem normSq_sub_circle (p W : ℂ) (t : ℝ) :
     normSq (W * exp ((t : ℂ) * I) - p) =

@@ -18,7 +18,7 @@ open DifferentialGeometry.TensorMetric
   (metricDiffAt metricDiffAt_apply metricDiffSq)
 
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
-open scoped Manifold Topology ContDiff BigOperators
+open scoped Manifold _root_.Topology ContDiff BigOperators
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature

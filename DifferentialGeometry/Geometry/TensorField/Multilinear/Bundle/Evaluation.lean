@@ -16,6 +16,134 @@ open Bundle Set IsManifold ContinuousLinearMap
 open DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology Bundle ContDiff BigOperators
 
+private theorem contDiff_multilinearMap_eval
+    {𝕜 F : Type*} [NontriviallyNormedField 𝕜]
+    [NormedAddCommGroup F] [NormedSpace 𝕜 F] (s : ℕ) :
+    ContDiff 𝕜 ⊤ (fun p : ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜 ×
+      (Fin s → F) => p.1 p.2) := by
+  induction s with
+  | zero =>
+      have h : (fun p : ContinuousMultilinearMap 𝕜 (fun _ : Fin 0 => F) 𝕜 ×
+          (Fin 0 → F) => p.1 p.2) =
+          (fun p => (continuousMultilinearCurryFin0 𝕜 F 𝕜) p.1) := by
+        funext p
+        rw [continuousMultilinearCurryFin0_apply]
+        congr 1
+        exact Subsingleton.elim _ _
+      rw [h]
+      exact (continuousMultilinearCurryFin0 𝕜 F 𝕜).toContinuousLinearEquiv.toContinuousLinearMap.contDiff.comp contDiff_fst
+  | succ s ih =>
+      let C : ContinuousMultilinearMap 𝕜 (fun _ : Fin (s + 1) => F) 𝕜 ≃L[𝕜]
+          (F →L[𝕜] ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜) :=
+        continuousMultilinearCurryLeftEquiv 𝕜 (fun _ : Fin (s + 1) => F) 𝕜
+      have hsplit : (fun p : ContinuousMultilinearMap 𝕜 (fun _ : Fin (s + 1) => F) 𝕜 ×
+          (Fin (s + 1) → F) => p.1 p.2) =
+          (fun q : ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜 × (Fin s → F) =>
+            q.1 q.2) ∘
+          (fun p : ContinuousMultilinearMap 𝕜 (fun _ : Fin (s + 1) => F) 𝕜 ×
+            (Fin (s + 1) → F) => ((C p.1) (p.2 0), fun i : Fin s => p.2 i.succ)) := by
+        funext p
+        change p.1 p.2 = continuousMultilinearCurryLeftEquiv 𝕜 (fun _ : Fin (s + 1) => F) 𝕜
+          p.1 (p.2 0) (fun i : Fin s => p.2 i.succ)
+        rw [continuousMultilinearCurryLeftEquiv_apply]
+        exact congrArg p.1 (Fin.cons_self_tail p.2).symm
+      rw [hsplit]
+      apply ih.comp
+      have hC : ContDiff 𝕜 ⊤
+          (fun p : ContinuousMultilinearMap 𝕜 (fun _ : Fin (s + 1) => F) 𝕜 ×
+            (Fin (s + 1) → F) => C p.1) :=
+        (C : ContinuousMultilinearMap 𝕜 (fun _ : Fin (s + 1) => F) 𝕜 →L[𝕜]
+          (F →L[𝕜] ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)).contDiff.comp
+          contDiff_fst
+      have hx : ContDiff 𝕜 ⊤
+          (fun p : ContinuousMultilinearMap 𝕜 (fun _ : Fin (s + 1) => F) 𝕜 ×
+            (Fin (s + 1) → F) => p.2 0) :=
+        (contDiff_apply 𝕜 F (0 : Fin (s + 1))).comp contDiff_snd
+      have hfirst : ContDiff 𝕜 ⊤
+          (fun p : ContinuousMultilinearMap 𝕜 (fun _ : Fin (s + 1) => F) 𝕜 ×
+            (Fin (s + 1) → F) => (C p.1) (p.2 0)) :=
+        (isBoundedBilinearMap_apply (𝕜 := 𝕜) (E := F)
+          (F := ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)).contDiff.comp
+          (hC.prodMk hx)
+      have htail : ContDiff 𝕜 ⊤
+          (fun p : ContinuousMultilinearMap 𝕜 (fun _ : Fin (s + 1) => F) 𝕜 ×
+            (Fin (s + 1) → F) => fun i : Fin s => p.2 i.succ) :=
+        contDiff_pi.2 fun i => (contDiff_apply 𝕜 F i.succ).comp contDiff_snd
+      exact hfirst.prodMk htail
+
+private theorem contMDiffAt_multilinearSection_apply
+    {𝕜 EB HB B F : Type*} [NontriviallyNormedField 𝕜]
+    [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] [TopologicalSpace HB]
+    {IB : ModelWithCorners 𝕜 EB HB} [TopologicalSpace B] [ChartedSpace HB B]
+    [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+    {E : B → Type*} [∀ x, AddCommGroup (E x)] [∀ x, Module 𝕜 (E x)]
+    [TopologicalSpace (TotalSpace F E)] [∀ x, TopologicalSpace (E x)]
+    [FiberBundle F E] [VectorBundle 𝕜 F E]
+    {n : WithTop ℕ∞} {s : ℕ} {x0 : B}
+    (T : ∀ x, Bundle.continuousMultilinearMap 𝕜 s F E x)
+    (hT : ContMDiffAt IB
+      (IB.prod 𝓘(𝕜, ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜)) n
+      (fun x => TotalSpace.mk' (ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜) x (T x)) x0)
+    (v : Fin s → ∀ x, E x)
+    (hv : ∀ i, ContMDiffAt IB (IB.prod 𝓘(𝕜, F)) n
+      (fun x => TotalSpace.mk' F x (v i x)) x0) :
+    ContMDiffAt IB 𝓘(𝕜, 𝕜) n (fun x => T x (fun i => v i x)) x0 := by
+  let P := ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜
+  let M := fun x : B => Bundle.continuousMultilinearMap 𝕜 s F E x
+  let e := trivializationAt F E x0
+  let eT := trivializationAt P M x0
+  have hT' : ContMDiffAt IB 𝓘(𝕜, P) n (fun x => (eT ⟨x, T x⟩).2) x0 :=
+    (Bundle.contMDiffAt_section (F := P) (E := M) (IB := IB) (n := n) x0).mp hT
+  have hv' : ∀ i, ContMDiffAt IB 𝓘(𝕜, F) n (fun x => (e ⟨x, v i x⟩).2) x0 :=
+    fun i => (Bundle.contMDiffAt_section (F := F) (E := E) (IB := IB) (n := n) x0).mp (hv i)
+  have hw : ContMDiffAt IB 𝓘(𝕜, Fin s → F) n
+      (fun x => fun i => (e ⟨x, v i x⟩).2) x0 :=
+    contMDiffAt_pi_space.mpr hv'
+  have hmodel : ContDiff 𝕜 n (fun p : P × (Fin s → F) => p.1 p.2) :=
+    (contDiff_multilinearMap_eval (𝕜 := 𝕜) (F := F) s).of_le le_top
+  have hjoint : ContMDiffAt IB 𝓘(𝕜, 𝕜) n
+      (fun x => (eT ⟨x, T x⟩).2 (fun i => (e ⟨x, v i x⟩).2)) x0 :=
+    (hmodel.contMDiff.contMDiffAt).comp x0 (hT'.prodMk_space hw)
+  refine hjoint.congr_of_eventuallyEq ?_
+  filter_upwards [e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt F E x0)] with x hx
+  have hxT : x ∈ eT.baseSet := by
+    change x ∈ (trivializationAt P M x0).baseSet
+    change x ∈ (trivializationAt F E x0).baseSet
+    exact hx
+  have hsymm : eT.symm x (eT ⟨x, T x⟩).2 =
+      (eT ⟨x, T x⟩).2.compContinuousLinearMap (fun _ : Fin s => e.continuousLinearMapAt 𝕜 x) := by
+    change (Pretrivialization.continuousMultilinearMap 𝕜 s e).symm x (eT ⟨x, T x⟩).2 = _
+    rw [Pretrivialization.continuousMultilinearMap_symm_apply_of_mem 𝕜 s _ hx]
+  calc
+    T x (fun i => v i x) = eT.symm x (eT ⟨x, T x⟩).2 (fun i => v i x) := by
+      rw [eT.symm_apply_apply_mk hxT]
+    _ = ((eT ⟨x, T x⟩).2.compContinuousLinearMap
+          (fun _ : Fin s => e.continuousLinearMapAt 𝕜 x)) (fun i => v i x) := by
+      rw [hsymm]
+    _ = (eT ⟨x, T x⟩).2 (fun i => (e ⟨x, v i x⟩).2) := by
+      rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
+      congr 1
+      funext i
+      rw [Trivialization.continuousLinearMapAt_apply_of_mem 𝕜 e hx]
+
+theorem ContMDiff.multilinearSection_apply
+    {𝕜 EB HB B F : Type*} [NontriviallyNormedField 𝕜]
+    [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] [TopologicalSpace HB]
+    {IB : ModelWithCorners 𝕜 EB HB} [TopologicalSpace B] [ChartedSpace HB B]
+    [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 F]
+    {E : B → Type*} [∀ x, AddCommGroup (E x)] [∀ x, Module 𝕜 (E x)]
+    [TopologicalSpace (TotalSpace F E)] [∀ x, TopologicalSpace (E x)]
+    [FiberBundle F E] [VectorBundle 𝕜 F E]
+    {n : WithTop ℕ∞} {s : ℕ}
+    (T : ContMDiffSection IB (ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜) n
+      (fun x => Bundle.continuousMultilinearMap 𝕜 s F E x))
+    (v : Fin s → ContMDiffSection IB F n E) :
+    ContMDiff IB (modelWithCornersSelf 𝕜 𝕜) n (fun x => T x (fun i => v i x)) := by
+  intro x0
+  exact contMDiffAt_multilinearSection_apply
+    (T := fun x => T x) (hT := T.contMDiff x0)
+    (v := fun i x => v i x) (hv := fun i => (v i).contMDiff x0)
+
 namespace DifferentialGeometry
 namespace TensorMultilinear
 
@@ -780,6 +908,7 @@ theorem contMDiffWithinAt_section_apply_base
       · intro k
         simp [Fin.cons_succ]
 
+omit [CompleteSpace 𝕜] in
 theorem contMDiff_section_apply
     {n : ℕ}
     (T : ∀ b : M, Tensor0SSpace n I b)
@@ -792,9 +921,25 @@ theorem contMDiff_section_apply
       (fun b : M =>
         TotalSpace.mk' E (E := fun x : M => TangentSpace I x) b (v i b))) :
     ContMDiff I 𝓘(𝕜, 𝕜) ∞
-      (fun b : M => Tensor0SSpace.eval (T b) (fun i : Fin n => v i b)) :=
-  contMDiff_section_apply_aux n T hT v hv
+      (fun b : M => Tensor0SSpace.eval (T b) (fun i : Fin n => v i b)) := by
+  let P := E [×n]→L[𝕜] 𝕜
+  let V := fun x : M => Bundle.continuousMultilinearMap 𝕜 n E (TangentSpace I) x
+  let : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance
+  let : TopologicalSpace (TotalSpace P V) :=
+    Bundle.continuousMultilinearMap.topologicalSpaceTotalSpace (𝕜 := 𝕜) (s := n) (F := E) (E := TangentSpace I)
+  let : FiberBundle P V :=
+    Bundle.continuousMultilinearMap.fiberBundle (𝕜 := 𝕜) (s := n) (F := E) (E := TangentSpace I)
+  let : VectorBundle 𝕜 P V :=
+    Bundle.continuousMultilinearMap.vectorBundle (𝕜 := 𝕜) (s := n) (F := E) (E := TangentSpace I)
+  let T' : ContMDiffSection I P ∞ V := ⟨T, hT⟩
+  let v' : Fin n → ContMDiffSection I E ∞ (TangentSpace I) := fun i => ⟨v i, hv i⟩
+  have h := ContMDiff.multilinearSection_apply
+    (𝕜 := 𝕜) (F := E) (E := TangentSpace I)
+    (n := (∞ : WithTop ℕ∞)) (s := n) (T := T') (v := v')
+  change ContMDiff I 𝓘(𝕜, 𝕜) ∞ (fun b => T b (fun i => v i b))
+  exact h
 
+omit [CompleteSpace 𝕜] in
 theorem contMDiff_tensor0SField_apply
     {n : ℕ}
     (T : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
@@ -921,6 +1066,7 @@ private theorem contMDiffAt_section_apply_aux : ∀ (n : ℕ) (x₀ : M)
     · simp [Fin.cons_zero]
     · intro k; simp [Fin.cons_succ]
 
+omit [CompleteSpace 𝕜] in
 theorem contMDiffAt_section_apply
     {n : ℕ} {x₀ : M}
     (T : ∀ b : M, Tensor0SSpace n I b)
@@ -933,8 +1079,12 @@ theorem contMDiffAt_section_apply
       (fun b : M =>
         TotalSpace.mk' E (E := fun x : M => TangentSpace I x) b (v i b)) x₀) :
     ContMDiffAt I 𝓘(𝕜, 𝕜) ∞
-      (fun b : M => Tensor0SSpace.eval (T b) (fun i : Fin n => v i b)) x₀ :=
-  contMDiffAt_section_apply_aux n x₀ T hT v hv
+      (fun b : M => Tensor0SSpace.eval (T b) (fun i : Fin n => v i b)) x₀ := by
+  change ContMDiffAt I 𝓘(𝕜, 𝕜) ∞ (fun b => T b (fun i => v i b)) x₀
+  exact contMDiffAt_multilinearSection_apply
+    (𝕜 := 𝕜) (F := E) (E := TangentSpace I)
+    (n := (∞ : WithTop ℕ∞)) (s := n) (x0 := x₀)
+    (T := T) (hT := hT) (v := v) (hv := hv)
 
 omit [CompleteSpace 𝕜] in
 theorem contMDiffAt_curriedSection_of_contMDiffAt_section_one {n : ℕ}

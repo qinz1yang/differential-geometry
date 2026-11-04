@@ -264,7 +264,7 @@ private theorem exists_bounded_dirichlet_heat_form
   have hzero : ContinuousOn
       (fun p : ℝ × M => (⟨p.2, (0 : TangentSpace I_hs p.2)⟩ : TangentBundle I_hs M))
       (Icc (0 : ℝ) T ×ˢ (Set.univ : Set M)) := by
-    exact ((continuous_zeroSection ℝ).comp continuous_snd).continuousOn
+    exact ((Bundle.Trivialization.continuous_zeroSection ℝ).comp continuous_snd).continuousOn
   have hF₀ : ∀ y z, AEStronglyMeasurable (fun t => F₀ t y z) (timeMeasure T) :=
     dirichletWeakFormComplOnIco_aestronglyMeasurable hG hreg (fun _ => 0) hzero
       (fun _ => 0) continuousOn_const 0 hX hCg hequiv Cv hCv0 hCvtop hvol

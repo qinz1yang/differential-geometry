@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.CollarAdvance
 public import DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
-import all DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
 
 @[expose] public section
 
@@ -11,8 +10,6 @@ set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
-
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (slab_boundary_chart)
 
 namespace DifferentialGeometry.Geometry.Neck
 
@@ -135,7 +132,7 @@ theorem CompactDomain.exists_union_cylinder_slab
       have heq' : (z, c) = (w, t) := A.injOn hsrc1 hsrc0 heq.symm
       have hc0 : c = 0 := (congrArg Prod.snd heq').trans ht0
       exact hc.ne' hc0
-    obtain ⟨G, hGs, hG0, hGside⟩ := slab_boundary_chart F hc hsrc z
+    obtain ⟨G, hGs, hG0, hGside⟩ := DifferentialGeometry.Topology.Manifold.exists_cylinder_slab_upper_boundary_chart F hc hsrc z
     let G' := DifferentialGeometry.Topology.PartialDiffeomorph.restrict G K.carrierᶜ
       K.compact.isClosed.isOpen_compl
     refine ⟨G', ⟨hGs, hnotK⟩, hG0, ?_⟩

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.ChartCoordinateExpansion.LocalizedFrame.Basic
-public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.FirstDerivative
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Smoothness
 
 @[expose] public section
 
@@ -33,32 +33,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-private lemma sq_add_three_le_three_mul_sum_sq (a b c : ℝ) :
-    (a + b + c) ^ 2 ≤ 3 * (a ^ 2 + b ^ 2 + c ^ 2) := by
-  nlinarith [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (a - c)]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private lemma contMDiffOn_linearMapAt_section
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    {W : M → Type*} [∀ x, AddCommMonoid (W x)] [∀ x, Module ℝ (W x)]
-    [∀ x, TopologicalSpace (W x)] [TopologicalSpace (TotalSpace V W)]
-    [FiberBundle V W] [VectorBundle ℝ V W] [ContMDiffVectorBundle ∞ V W I]
-    (e : Bundle.Trivialization V (π V W)) [MemTrivializationAtlas e]
-    (u : ∀ x, W x)
-    (hu : ContMDiff I (I.prod 𝓘(ℝ, V)) ∞
-      (fun x : M => TotalSpace.mk' V x (u x))) :
-    ContMDiffOn I (𝓘(ℝ, V)) ∞ (fun x => e.linearMapAt ℝ x (u x)) e.baseSet := by
-  have hcoord : ContMDiffOn I (𝓘(ℝ, V)) ∞
-      (fun x : M => (e (TotalSpace.mk' V x (u x))).2) e.baseSet :=
-    (Bundle.Trivialization.contMDiffOn_section_baseSet_iff (e := e)).mp hu.contMDiffOn
-  refine ContMDiffOn.congr hcoord ?_
-  intro x hx
-  rw [Bundle.Trivialization.linearMapAt_apply, ite_eq_left hx]
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma contDiffOn_comp_extChartAt_symm_goodSet
+    [SigmaCompactSpace M] [FiniteDimensional ℝ E] [I.Boundaryless] in
+lemma _root_.DifferentialGeometry.Geometry.Connection.contDiffOn_comp_extChartAt_symm_on_chartLeviCivitaGoodSet
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (α : M) (F : M → V)
     (hF : ContMDiffOn I (𝓘(ℝ, V)) ∞ F
@@ -86,46 +63,8 @@ private lemma contDiffOn_comp_extChartAt_symm_goodSet
     hF.comp (hsymm_on.mono hsub) hmaps
   exact contMDiffOn_iff_contDiffOn.mp hcomp
 
-omit [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma fderiv_reprT_differentiableAt_chart_point
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (T : SmoothCcTensor g r s) {b : M}
-    (hb_good : b ∈ chartLeviCivitaGoodSet (I := I) α) :
-    DifferentiableAt ℝ
-      (fderiv ℝ
-        (tensorRSChartESectionRepr (I := I) r s α
-          (fun y : M => T.toSection y) ∘ (extChartAt I α).symm))
-      (extChartAt I α b) := by
-  classical
-  have hU_open : IsOpen
-      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
-    chartLeviCivitaGoodSet_image_isOpen (I := I) α
-  have hx_mem : extChartAt I α b ∈
-      (extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α :=
-    ⟨b, hb_good, rfl⟩
-  have hcd : ContDiffOn ℝ ∞
-      (tensorRSChartESectionRepr (I := I) r s α
-        (fun y : M => T.toSection y) ∘ (extChartAt I α).symm)
-      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
-    R_contDiffOn_goodSet (I := I) (M := M) g r s α T
-  have h_le : (∞ : WithTop ℕ∞) + 1 ≤ ∞ := by rw [ENat.coe_top_add_one]
-  have hfd_cd : ContDiffOn ℝ ∞
-      (fderiv ℝ (tensorRSChartESectionRepr (I := I) r s α
-          (fun y : M => T.toSection y) ∘ (extChartAt I α).symm))
-      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
-    hcd.fderiv_of_isOpen hU_open h_le
-  have hne : (∞ : WithTop ℕ∞) ≠ 0 := by intro h; exact absurd h (by simp)
-  have hwithin : DifferentiableWithinAt ℝ
-      (fderiv ℝ (tensorRSChartESectionRepr (I := I) r s α
-          (fun y : M => T.toSection y) ∘ (extChartAt I α).symm))
-      ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α)
-      (extChartAt I α b) :=
-    (hfd_cd.differentiableOn hne) (extChartAt I α b) hx_mem
-  exact hwithin.differentiableAt (hU_open.mem_nhds hx_mem)
-
 omit [BoundarylessManifold I M] in
-private lemma chartFrameNormGlobalSmooth_fderiv_repr_bound
+lemma exists_bound_fderiv_chartESectionRepr_chartFrameNormGlobalSmooth
     (g : SmoothRiemannianMetric I M) (α : M)
     (i : Fin (Module.finrank ℝ E)) :
     ∃ C : ℝ, 0 ≤ C ∧

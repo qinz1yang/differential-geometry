@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Geometry.Comparison.Distance.SegmentSmoothness
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteTriangleEquality
 public import DifferentialGeometry.Geometry.Metric.Distance.LocalCompletion
-public import DifferentialGeometry.Geometry.Geodesic.Minimizing.TriangleEquality
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -114,7 +113,7 @@ theorem exists_contMDiffAt_dist_of_metric_segment
     ⟨s.property.1, s.property.2.trans hLR.le⟩
   have hfb (s : Icc (0 : ℝ) L) : f s ∈ B :=
     hball s (hparam s) (s.property.2.trans_lt hLr)
-  obtain ⟨v, hv, hsegment⟩ := exists_intrinsicGeodesic_eq_short_metric_segment g' hEnorm hL
+  obtain ⟨v, hv, hsegment⟩ := DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.exists_intrinsicGeodesic_eq_short_metric_segment g' hEnorm hL
     (fun s => f s) hLe (by
       intro s t
       rw [← IsRiemannianManifold.out (I := I), edist_dist, hd _ _ (hfb s) (hfb t)]

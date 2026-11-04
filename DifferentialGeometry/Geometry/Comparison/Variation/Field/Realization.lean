@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
 public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParallel
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.PrescribedVelocityHomotopy
+public import DifferentialGeometry.Topology.Manifold.PrescribedVelocityHomotopy
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
 @[expose] public section

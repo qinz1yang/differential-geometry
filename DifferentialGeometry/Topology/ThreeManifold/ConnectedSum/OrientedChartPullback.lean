@@ -53,11 +53,8 @@ private def toOldOrientedBallChart {M : ClosedOrientedManifold.{u} 3}
 
 theorem mem_source_pullback {x : csModel}
     (hx : x ∈ (BallChart.pullback c'.toBallChart Φ).chart.source) :
-    x ∈ c'.toBallChart.chart.source := by
-  have h := hx
-  rw [BallChart.pullback, PartialDiffeomorph.trans_toPartialEquiv,
-    OpenPartialHomeomorph.trans_source] at h
-  exact h.1
+    x ∈ c'.toBallChart.chart.source :=
+  Geometry.Manifold.BallChart.mem_source_pullback c'.toBallChart Φ hx
 
 namespace SeamOrientation
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionRelative
-public import DifferentialGeometry.Topology.Compactness.Tube
+public import DifferentialGeometry.Topology.Compact.Product
 
 @[expose] public section
 
@@ -37,7 +37,7 @@ theorem exists_relative_annular_collar_extension_with_support
   obtain ⟨L, W, ρ, _, hLfin, hL, hLP, hLnhds, _, hWK, hρ, hfix, hbottom, htrace,
     hpositive, -⟩ :=
     exists_relative_annular_collar_extension K H hK hH hHK hP hab hρ₀ hW₀K hbottom₀ htrace₀
-  obtain ⟨c, hac, hcb, hcO⟩ := IsCompact.exists_image_prod_Icc_subset
+  obtain ⟨c, hac, hcb, hcO⟩ := DifferentialGeometry.Topology.exists_short_prod_image_subset_of_compact
     (isPolyhedron_space H).isCompact hab hρ.isPiecewiseAffineOn.continuousOn
     (hρ.bijOn.mapsTo.mono_right hWK) (fun x hx => by rw [hbottom x hx]; exact hx) hO
   let W' := ρ '' (H.space ×ˢ Icc a c)

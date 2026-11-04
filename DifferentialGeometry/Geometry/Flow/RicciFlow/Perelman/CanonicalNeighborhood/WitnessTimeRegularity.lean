@@ -44,6 +44,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Order.OrderClosed
+public import DifferentialGeometry.Geometry.Metric.Comparison.JetRegularity
 
 @[expose] public section
 
@@ -169,12 +170,22 @@ theorem WindowedModelWitness.comparison_jet_contDiffWithinAt
       W.model.basepoint (modelRadius delta)) (v : Fin 2 → TangentSpace ThreeSpaceModel y) :
     ContDiffWithinAt ℝ ∞ (fun r => W.comparison.jet q r y v)
       (Icc (-modelDepth delta) 0) s := by
-  have hdepth : -modelDepth delta < 0 := neg_lt_zero.mpr (inv_pos.mpr W.eps_pos)
-  exact DifferentialGeometry.Analysis.contDiffWithinAt_derivWithin_tower
-    (f := fun b r => W.comparison.jet b r y v)
-    (uniqueDiffOn_Icc hdepth) ⟨hs.1.le, hs.2⟩
-    (W.comparison_jet_zero_contDiffWithinAt hS hreg hs y hy v)
-    (fun b r hr => W.comparison.jet_succ b r hr y hy v) q
+  have hset (r : ℝ) (hr : r ∈ Ioc (-modelDepth delta) 0) :
+      Ioc (-modelDepth delta) 0 =ᶠ[𝓝 r] Icc (-modelDepth delta) 0 := by
+    filter_upwards [Ioi_mem_nhds hr.1] with x hx
+    apply propext
+    exact ⟨fun h => ⟨h.1.le, h.2⟩, fun h => ⟨hx, h.2⟩⟩
+  have hzero : ContDiffOn ℝ ∞ (fun r => W.comparison.jet 0 r y v)
+      (Ioc (-modelDepth delta) 0) := by
+    intro r hr
+    exact (W.comparison_jet_zero_contDiffWithinAt hS hreg hr y hy v).congr_set
+      (hset r hr).symm
+  refine ((DifferentialGeometry.Analysis.contDiffOn_of_derivWithin_tower
+    (uniqueDiffOn_Ioc _ _) (fun b r => W.comparison.jet b r y v) hzero ?_ q) s hs).congr_set
+      (hset s hs)
+  intro b r hr
+  rw [W.comparison.jet_succ b r ⟨hr.1.le, hr.2⟩ y hy v]
+  exact derivWithin_congr_set (hset r hr).symm
 
 theorem WindowedModelWitness.hasDerivWithinAt_comparison_jet
     {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
@@ -313,11 +324,22 @@ theorem StrongNeck.comparison_jet_contDiffWithinAt
     (y : Cylinder) (hy : y ∈ univ ×ˢ Ioo (-eps⁻¹) eps⁻¹)
     (v : Fin 2 → TangentSpace CylinderModel y) :
     ContDiffWithinAt ℝ ∞ (fun r => nk.comparison.jet q r y v) (Icc (-1 : ℝ) 0) s := by
-  exact DifferentialGeometry.Analysis.contDiffWithinAt_derivWithin_tower
-    (f := fun b r => nk.comparison.jet b r y v)
-    (uniqueDiffOn_Icc (by norm_num : (-1 : ℝ) < 0)) ⟨hs.1.le, hs.2⟩
-    (nk.comparison_jet_zero_contDiffWithinAt hS hreg hs y hy v)
-    (fun b r hr => nk.comparison.jet_succ b r hr y hy v) q
+  have hset (r : ℝ) (hr : r ∈ Ioc (-1 : ℝ) 0) :
+      Ioc (-1 : ℝ) 0 =ᶠ[𝓝 r] Icc (-1 : ℝ) 0 := by
+    filter_upwards [Ioi_mem_nhds hr.1] with x hx
+    apply propext
+    exact ⟨fun h => ⟨h.1.le, h.2⟩, fun h => ⟨hx, h.2⟩⟩
+  have hzero : ContDiffOn ℝ ∞ (fun r => nk.comparison.jet 0 r y v)
+      (Ioc (-1 : ℝ) 0) := by
+    intro r hr
+    exact (nk.comparison_jet_zero_contDiffWithinAt hS hreg hr y hy v).congr_set
+      (hset r hr).symm
+  refine ((DifferentialGeometry.Analysis.contDiffOn_of_derivWithin_tower
+    (uniqueDiffOn_Ioc _ _) (fun b r => nk.comparison.jet b r y v) hzero ?_ q) s hs).congr_set
+      (hset s hs)
+  intro b r hr
+  rw [nk.comparison.jet_succ b r ⟨hr.1.le, hr.2⟩ y hy v]
+  exact derivWithin_congr_set (hset r hr).symm
 
 theorem StrongNeck.hasDerivWithinAt_comparison_jet
     {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D} (hS : IsSolutionOn S)
@@ -343,11 +365,9 @@ theorem StrongNeck.comparison_jet_contDiffOn_of_ancient
   have hzero := nk.comparison_jet_zero_contDiffOn hS
     (by norm_num : (-2 : ℝ) < -1) (by norm_num : (-1 : ℝ) < 0)
     (fun _ hr => hr.2.trans ht) (fun _ hr => hr.2.trans_le ht) y hy v
-  intro s hs
-  exact DifferentialGeometry.Analysis.contDiffWithinAt_derivWithin_tower
-    (f := fun b r => nk.comparison.jet b r y v)
-    (uniqueDiffOn_Icc (by norm_num : (-1 : ℝ) < 0)) hs
-    (hzero s hs)
+  exact DifferentialGeometry.Analysis.contDiffOn_of_derivWithin_tower
+    (uniqueDiffOn_Icc (by norm_num : (-1 : ℝ) < 0))
+    (fun b r => nk.comparison.jet b r y v) hzero
     (fun b r hr => nk.comparison.jet_succ b r hr y hy v) q
 
 theorem StrongNeck.hasDerivWithinAt_comparison_jet_of_ancient

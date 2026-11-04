@@ -13,7 +13,7 @@ public import DifferentialGeometry.Topology.FundamentalGroup.Nullhomotopy
 public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 public import DifferentialGeometry.Topology.Homotopy.ConvexProduct
 public import DifferentialGeometry.Topology.PiecewiseLinear.ToroidalShell
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ToroidalShell
+public import DifferentialGeometry.Topology.Manifold.ToroidalShell
 
 @[expose] public section
 

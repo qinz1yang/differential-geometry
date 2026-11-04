@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
 import all DifferentialGeometry.Topology.Morse.RegularLevel.LevelSet
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Affine
+public import DifferentialGeometry.Topology.Manifold.RatioCompatibleDefiner
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.SublevelPieces
 
 @[expose] public section
 
@@ -150,5 +153,212 @@ theorem mem_boundary_manifoldSublevel_iff
     rw [hc]
     exact iff_of_false
       (ne_of_gt (manifoldSublevelInteriorChart_extend_last_pos I f a hf x hxlt)) hx
+
+end DifferentialGeometry.Topology.Manifold
+
+namespace DifferentialGeometry.Topology.Manifold
+
+open Set Function _root_.Manifold
+open scoped ContDiff
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+section SublevelUnion
+
+variable {ι : Type*} [Finite ι]
+
+private theorem interior_iUnion_of_disjoint_closed {X : Type*} [TopologicalSpace X]
+    {P : ι → Set X} (hc : ∀ i, IsClosed (P i)) (hd : Pairwise (Disjoint on P)) :
+    interior (⋃ i, P i) = ⋃ i, interior (P i) := by
+  refine Subset.antisymm (fun x hx => ?_) (iUnion_subset fun i => interior_mono
+    (subset_iUnion P i))
+  obtain ⟨i, hi⟩ := mem_iUnion.mp (interior_subset hx)
+  have hopen : IsOpen (interior (⋃ j, P j) ∩ ⋂ j : {j // j ≠ i}, (P j)ᶜ) :=
+    isOpen_interior.inter (isOpen_iInter_of_finite fun j => (hc j).isOpen_compl)
+  have hxN : x ∈ interior (⋃ j, P j) ∩ ⋂ j : {j // j ≠ i}, (P j)ᶜ :=
+    ⟨hx, mem_iInter.mpr fun j hxj => Set.disjoint_left.mp (hd j.2.symm) hi hxj⟩
+  have hsub : interior (⋃ j, P j) ∩ ⋂ j : {j // j ≠ i}, (P j)ᶜ ⊆ P i := by
+    rintro y ⟨hy, hy'⟩
+    obtain ⟨j, hj⟩ := mem_iUnion.mp (interior_subset hy)
+    by_cases hji : j = i
+    · exact hji ▸ hj
+    · exact absurd hj (mem_iInter.mp hy' ⟨j, hji⟩)
+  exact mem_iUnion.mpr ⟨i, mem_interior.mpr ⟨_, hsub, hopen, hxN⟩⟩
+
+variable {W : DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.{0}}
+
+private theorem mfderiv_eq_zero_of_isLocalMin {f : W.Carrier → ℝ} {x : W.Carrier}
+    (hx : W.model.IsInteriorPoint x) (hf : IsLocalMin f x) :
+    mfderiv W.model 𝓘(ℝ, ℝ) f x = 0 := by
+  by_cases hd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) f x
+  · rw [hd.mfderiv]
+    have h0 : fderivWithin ℝ (writtenInExtChartAt W.model 𝓘(ℝ, ℝ) x f) (range W.model)
+        ((extChartAt W.model x) x) = 0 := by
+      rw [fderivWithin_of_mem_nhds (mem_interior_iff_mem_nhds.mp hx)]
+      apply IsLocalMin.fderiv_eq_zero
+      have hw : writtenInExtChartAt W.model 𝓘(ℝ, ℝ) x f = f ∘ (extChartAt W.model x).symm := by
+        ext y
+        simp [writtenInExtChartAt]
+      rw [hw]
+      apply IsLocalMin.comp_continuous
+      · rw [extChartAt_to_inv]
+        exact hf
+      · exact continuousAt_extChartAt_symm x
+    rw [h0]
+    ext v
+    simp
+  · exact mfderiv_zero_of_not_mdifferentiableAt hd
+
+private theorem mem_closure_lt_of_mfderiv_ne_zero {f : W.Carrier → ℝ} {x : W.Carrier}
+    (hx : W.model.IsInteriorPoint x) (hf : mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0) :
+    x ∈ closure {y | f y < f x} := by
+  rw [mem_closure_iff_nhds]
+  intro U hU
+  by_contra h
+  rw [not_nonempty_iff_eq_empty, eq_empty_iff_forall_notMem] at h
+  refine hf (mfderiv_eq_zero_of_isLocalMin hx (Filter.mem_of_superset hU fun y hy => ?_))
+  exact not_lt.mp fun hlt : f y < f x => h y ⟨hy, hlt⟩
+
+theorem interior_sublevel_eq {t : W.Carrier → ℝ}
+    (ht : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ t)
+    (hreg : ∀ x, t x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) t x ≠ 0)
+    (hint : ∀ x, t x = 0 → W.model.IsInteriorPoint x) :
+    interior {x | t x ≤ 0} = {x | t x < 0} := by
+  refine Subset.antisymm (fun x hx => ?_) (interior_maximal (fun y (hy : t y < 0) => hy.le)
+    (isOpen_lt ht.continuous continuous_const))
+  have hle' : x ∈ {x | t x ≤ 0} := interior_subset hx
+  have hle : t x ≤ 0 := hle'
+  rcases hle.lt_or_eq with hlt | h0
+  · exact hlt
+  · exfalso
+    have hd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) t x := (ht x).mdifferentiableAt (by simp)
+    have hne : mfderiv W.model 𝓘(ℝ, ℝ) (fun y => 0 - t y) x ≠ 0 := by
+      intro h0'
+      apply hreg x h0
+      have h := DifferentialGeometry.Manifold.mfderiv_const_sub_real hd 0
+      have h' : -(show E3 →L[ℝ] ℝ from mfderiv W.model 𝓘(ℝ, ℝ) t x) = 0 := h.symm.trans h0'
+      exact neg_eq_zero.mp h'
+    have hcl := mem_closure_lt_of_mfderiv_ne_zero (f := fun y => 0 - t y) (hint x h0) hne
+    rw [mem_closure_iff_nhds] at hcl
+    obtain ⟨y, hyU, hy⟩ := hcl _ (mem_interior_iff_mem_nhds.mp hx)
+    have h1 : t y ≤ 0 := hyU
+    have h2 : 0 - t y < 0 - t x := hy
+    rw [h0] at h2
+    linarith
+
+theorem compl_interior_iUnion_sublevel [Fintype ι] {t : ι → W.Carrier → ℝ}
+    (hsm : ∀ i, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (t i))
+    (hreg : ∀ i x, t i x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) (t i) x ≠ 0)
+    (hint : ∀ i x, t i x = 0 → W.model.IsInteriorPoint x)
+    (hdisj : Pairwise (Disjoint on fun i => {x | t i x ≤ 0})) :
+    (interior (⋃ i, {x | t i x ≤ 0}))ᶜ = {x | 0 ≤ ∏ i, t i x} := by
+  classical
+  have hI : ∀ i, interior {x | t i x ≤ 0} = {x | t i x < 0} := fun i =>
+    interior_sublevel_eq (hsm i) (hreg i) (hint i)
+  rw [interior_iUnion_of_disjoint_closed
+    (fun i => isClosed_le (hsm i).continuous continuous_const) hdisj]
+  simp_rw [hI]
+  ext x
+  simp only [mem_compl_iff, mem_iUnion, mem_ofPred_eq, not_exists, not_lt]
+  constructor
+  · intro h
+    exact Finset.prod_nonneg fun i _ => h i
+  · intro h i
+    by_contra hneg
+    rw [not_le] at hneg
+    have hpos : ∀ j ∈ Finset.univ.erase i, 0 < t j x := fun j hj => by
+      by_contra hle
+      rw [not_lt] at hle
+      exact Set.disjoint_left.mp (hdisj (Finset.ne_of_mem_erase hj))
+        (show x ∈ {x | t j x ≤ 0} from hle) (show x ∈ {x | t i x ≤ 0} from hneg.le)
+    have hprod : ∏ j, t j x = t i x * ∏ j ∈ Finset.univ.erase i, t j x :=
+      (Finset.mul_prod_erase Finset.univ (fun j => t j x) (Finset.mem_univ i)).symm
+    have : ∏ j, t j x < 0 := by
+      rw [hprod]
+      exact mul_neg_of_neg_of_pos hneg (Finset.prod_pos hpos)
+    linarith
+
+private theorem exists_isManifold_of_sublevel_set {S : Set W.Carrier} (f : W.Carrier → ℝ)
+    (hS : S = {x | f x ≤ 0}) (hf : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ f)
+    (hreg : ∀ x, f x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0)
+    (hint : ∀ x, f x = 0 → x ∈ W.interior) :
+    ∃ cs : ChartedSpace (EuclideanHalfSpace 3) ↥S,
+      letI := cs
+      IsManifold (𝓡∂ 3) ∞ ↥S ∧ ContMDiff (𝓡∂ 3) W.model ∞ (fun x : ↥S => x.1) ∧
+      (∀ x : ↥S, Function.Bijective
+        (mfderiv (𝓡∂ 3) W.model (fun y : ↥S => y.1) x)) ∧
+      (∀ x : ↥S, (𝓡∂ 3).IsBoundaryPoint x ↔ (W.model.IsBoundaryPoint x.1 ∨ f x.1 = 0)) := by
+  cases hS
+  exact ⟨regularSublevelChartedSpace W f 0 hf hreg hint,
+    regularSublevel_isManifold W f 0 hf hreg hint,
+    regularSublevel_contMDiff_val W f 0 hf hreg hint,
+    fun x => regularSublevel_mfderiv_val_bijective W f 0 hf hreg hint x,
+    fun x => regularSublevel_isBoundaryPoint_iff hf hreg hint (x := x)⟩
+
+theorem isManifold_compl_interior_iUnion_sublevel {t : ι → W.Carrier → ℝ}
+    (hsm : ∀ i, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (t i))
+    (hreg : ∀ i x, t i x = 0 → mfderiv W.model 𝓘(ℝ, ℝ) (t i) x ≠ 0)
+    (hint : ∀ i x, t i x = 0 → W.model.IsInteriorPoint x)
+    (hdisj : Pairwise (Disjoint on fun i => {x | t i x ≤ 0})) {S : Set W.Carrier}
+    (hS : S = (interior (⋃ i, {x | t i x ≤ 0}))ᶜ) :
+    ∃ cs : ChartedSpace (EuclideanHalfSpace 3) ↥S,
+      letI := cs
+      IsManifold (𝓡∂ 3) ∞ ↥S ∧ ContMDiff (𝓡∂ 3) W.model ∞ (fun x : ↥S => x.1) ∧
+      (∀ x : ↥S, Function.Bijective
+        (mfderiv (𝓡∂ 3) W.model (fun y : ↥S => y.1) x)) ∧
+      (∀ x : ↥S, (𝓡∂ 3).IsBoundaryPoint x ↔
+        (W.model.IsBoundaryPoint x.1 ∨ ∃ i, t i x.1 = 0)) := by
+  classical
+  let _ := Fintype.ofFinite ι
+  have hset : S = {x | 0 - ∏ i, t i x ≤ 0} := by
+    rw [hS, compl_interior_iUnion_sublevel hsm hreg hint hdisj]
+    ext x
+    simp only [mem_ofPred_eq]
+    constructor <;> intro h <;> linarith
+  have hf : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (fun x => 0 - ∏ i, t i x) :=
+    contMDiff_const.sub (contMDiff_finsetProd (fun i _ => hsm i))
+  have hzero : ∀ x, (0 - ∏ i, t i x) = 0 → ∃ j, t j x = 0 := fun x hx => by
+    have h : ∏ i, t i x = 0 := by linarith
+    obtain ⟨j, -, hj⟩ := Finset.prod_eq_zero_iff.mp h
+    exact ⟨j, hj⟩
+  have hreg' : ∀ x, (0 - ∏ i, t i x) = 0 →
+      mfderiv W.model 𝓘(ℝ, ℝ) (fun y => 0 - ∏ i, t i y) x ≠ 0 := by
+    intro x hx
+    obtain ⟨j, hj⟩ := hzero x hx
+    have hpos : ∀ i ∈ Finset.univ.erase j, 0 < t i x := fun i hi => by
+      by_contra hle
+      rw [not_lt] at hle
+      exact Set.disjoint_left.mp (hdisj (Finset.ne_of_mem_erase hi))
+        (show x ∈ {x | t i x ≤ 0} from hle) (show x ∈ {x | t j x ≤ 0} from hj.le)
+    have hR : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (fun y => ∏ i ∈ Finset.univ.erase j, t i y) :=
+      contMDiff_finsetProd (fun i _ => hsm i)
+    have hPeq : (fun y => ∏ i, t i y) =
+        fun y => t j y * ∏ i ∈ Finset.univ.erase j, t i y :=
+      funext fun y => (Finset.mul_prod_erase Finset.univ (fun i => t i y)
+        (Finset.mem_univ j)).symm
+    have hP : MDifferentiableAt W.model 𝓘(ℝ, ℝ) (fun y => ∏ i, t i y) x :=
+      ((contMDiff_finsetProd (fun i _ => hsm i)) x).mdifferentiableAt (by simp)
+    have hmul := mfderiv_mul_of_eq_zero ((hsm j x).mdifferentiableAt (by simp))
+      ((hR x).mdifferentiableAt (by simp)) hj
+    have hne : mfderiv W.model 𝓘(ℝ, ℝ) (fun y => ∏ i, t i y) x ≠ 0 := by
+      rw [hPeq, hmul]
+      exact smul_ne_zero (Finset.prod_pos hpos).ne' (hreg j x hj)
+    intro h0
+    apply hne
+    have h := DifferentialGeometry.Manifold.mfderiv_const_sub_real hP 0
+    have h' : -(show E3 →L[ℝ] ℝ from mfderiv W.model 𝓘(ℝ, ℝ) (fun y => ∏ i, t i y) x) = 0 :=
+      h.symm.trans h0
+    exact neg_eq_zero.mp h'
+  have hint' : ∀ x, (0 - ∏ i, t i x) = 0 → x ∈ W.interior := fun x hx => by
+    obtain ⟨j, hj⟩ := hzero x hx
+    exact hint j x hj
+  obtain ⟨cs, h1, h2, h3, h4⟩ := exists_isManifold_of_sublevel_set _ hset hf hreg' hint'
+  refine ⟨cs, ?_⟩
+  let _ := cs
+  refine ⟨h1, h2, h3, fun x => (h4 x).trans (or_congr_right ⟨hzero x.1, fun ⟨j, hj⟩ => ?_⟩)⟩
+  have : ∏ i, t i x.1 = 0 := Finset.prod_eq_zero (Finset.mem_univ j) hj
+  linarith
+
+end SublevelUnion
 
 end DifferentialGeometry.Topology.Manifold

@@ -299,4 +299,32 @@ theorem norm_sectorPower {z : ℂ} (hz : z ∈ sectorDomain) :
   rw [Real.rpow_def_of_pos (norm_pos_iff.mpr hz0)]
   ring_nf
 
+noncomputable def sectorPowerHomeomorph :
+    {z : ℂ // 0 ≤ z.re ∨ 0 ≤ z.im} ≃ₜ {w : ℂ // 0 ≤ w.re} where
+  toFun z := ⟨sectorPower z, sectorPower_re_nonneg z.property⟩
+  invFun w := ⟨sectorPowerInv w, sectorPowerInv_mem w.property⟩
+  left_inv z := by
+    apply Subtype.ext
+    exact sectorPowerInv_power z.property
+  right_inv w := by
+    apply Subtype.ext
+    exact sectorPower_inv w.property
+  continuous_toFun := continuousOn_sectorPower.mapsToRestrict
+    (fun z hz => sectorPower_re_nonneg hz)
+  continuous_invFun := continuousOn_sectorPowerInv.mapsToRestrict
+    (fun w hw => sectorPowerInv_mem hw)
+
+theorem sectorPowerHomeomorph_apply (z : {z : ℂ // 0 ≤ z.re ∨ 0 ≤ z.im}) :
+    (sectorPowerHomeomorph z : ℂ) =
+      (Complex.exp (-(Real.pi / 4 : ℂ) * Complex.I) * (z : ℂ)) ^ (2 / 3 : ℂ) := by
+  change sectorPower (z : ℂ) = _
+  unfold sectorPower sectorPowerRot
+  congr 1
+  push_cast
+  ring
+
+theorem sectorPowerHomeomorph_symm_apply (w : {w : ℂ // 0 ≤ w.re}) :
+    (sectorPowerHomeomorph.symm w : ℂ) = sectorPowerInv w := by
+  rfl
+
 end DifferentialGeometry.Analysis.Complex

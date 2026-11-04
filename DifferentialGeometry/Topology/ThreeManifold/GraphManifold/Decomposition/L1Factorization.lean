@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ImmersionDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.ImmersionDiffeomorph
 
 @[expose] public section
 

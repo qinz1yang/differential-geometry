@@ -39,54 +39,54 @@ private abbrev Retained (B : ℝ) := S2 × Ico (0 : ℝ) B
 abbrev RadialManifold.IR := (𝓡 2).prod (𝓡∂ 1)
 def RadialManifold.radialBall (L B : ℝ) : Opens RadialManifold.E3 :=
   ⟨{x | ‖x‖ < L + B}, isOpen_lt continuous_norm continuous_const⟩
-abbrev Attachment {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :=
+abbrev RadialManifold.CapAdjunction {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :=
   AdjunctionSpace (radialCapBoundary hL) (retainedBoundary hB)
 private local instance : Fact (Module.finrank ℝ RadialManifold.E3 = 2 + 1) := ⟨by simp⟩
 
 @[reducible] def radialCapAttachmentChartedSpace {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
-    ChartedSpace RadialManifold.E3 (Attachment hL hB) :=
-  chartedSpaceOfHomeomorph (M := RadialManifold.radialBall L B) (radialCapAttachmentHomeomorph hL hB : Attachment hL hB ≃ₜ RadialManifold.radialBall L B)
+    ChartedSpace RadialManifold.E3 (RadialManifold.CapAdjunction hL hB) :=
+  chartedSpaceOfHomeomorph (M := RadialManifold.radialBall L B) (radialCapAttachmentHomeomorph hL hB : RadialManifold.CapAdjunction hL hB ≃ₜ RadialManifold.radialBall L B)
 
 theorem radialCapAttachment_chartAt {L B : ℝ} (hL : 0 < L) (hB : 0 < B)
-    (x : Attachment hL hB) :
+    (x : RadialManifold.CapAdjunction hL hB) :
     letI := radialCapAttachmentChartedSpace hL hB
     chartAt RadialManifold.E3 x = (radialCapAttachmentHomeomorph hL hB).toOpenPartialHomeomorph.trans
       (chartAt (M := RadialManifold.radialBall L B) RadialManifold.E3 (radialCapAttachmentHomeomorph hL hB x)) := rfl
 
 theorem radialCapAttachment_t2Space {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
-    T2Space (Attachment hL hB) :=
+    T2Space (RadialManifold.CapAdjunction hL hB) :=
   (radialCapAttachmentHomeomorph hL hB).isEmbedding.t2Space
 
 theorem radialCapAttachment_secondCountableTopology {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
-    SecondCountableTopology (Attachment hL hB) :=
+    SecondCountableTopology (RadialManifold.CapAdjunction hL hB) :=
   (radialCapAttachmentHomeomorph hL hB).secondCountableTopology
 
 theorem radialCapAttachment_isManifold {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
     letI := radialCapAttachmentChartedSpace hL hB
-    IsManifold (𝓡 3) ∞ (Attachment hL hB) := by
+    IsManifold (𝓡 3) ∞ (RadialManifold.CapAdjunction hL hB) := by
   let := radialCapAttachmentChartedSpace hL hB
   exact @isManifoldOfHomeomorph ℝ _ RadialManifold.E3 RadialManifold.E3 _ _ _ (𝓡 3) (RadialManifold.radialBall L B) _
-    ((RadialManifold.radialBall L B).instChartedSpace) ∞ (Attachment hL hB) _
+    ((RadialManifold.radialBall L B).instChartedSpace) ∞ (RadialManifold.CapAdjunction hL hB) _
     (radialCapAttachmentHomeomorph hL hB) inferInstance
 
 theorem radialCapAttachment_boundary_eq_empty {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
     letI := radialCapAttachmentChartedSpace hL hB
-    (𝓡 3).boundary (Attachment hL hB) = ∅ := by
+    (𝓡 3).boundary (RadialManifold.CapAdjunction hL hB) = ∅ := by
   let := radialCapAttachmentChartedSpace hL hB
   exact ModelWithCorners.Boundaryless.boundary_eq_empty
 
 def radialCapAttachmentDiffeomorph {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
     letI := radialCapAttachmentChartedSpace hL hB
-    Attachment hL hB ≃ₘ⟮𝓡 3, 𝓡 3⟯ RadialManifold.radialBall L B := by
+    RadialManifold.CapAdjunction hL hB ≃ₘ⟮𝓡 3, 𝓡 3⟯ RadialManifold.radialBall L B := by
   let := radialCapAttachmentChartedSpace hL hB
-  let e : Attachment hL hB ≃ₜ RadialManifold.radialBall L B := radialCapAttachmentHomeomorph hL hB
+  let e : RadialManifold.CapAdjunction hL hB ≃ₜ RadialManifold.radialBall L B := radialCapAttachmentHomeomorph hL hB
   exact
     { toEquiv := e.toEquiv
       contMDiff_toFun := contMDiff_homeomorph_of_chartedSpaceOfHomeomorph e (𝓡 3) ∞
       contMDiff_invFun := contMDiff_homeomorph_symm_of_chartedSpaceOfHomeomorph e (𝓡 3) ∞ }
 
 @[simp] theorem radialCapAttachmentDiffeomorph_apply {L B : ℝ} (hL : 0 < L) (hB : 0 < B)
-    (x : Attachment hL hB) :
+    (x : RadialManifold.CapAdjunction hL hB) :
     letI := radialCapAttachmentChartedSpace hL hB
     radialCapAttachmentDiffeomorph hL hB x = radialCapAttachmentHomeomorph hL hB x := rfl
 
@@ -137,7 +137,7 @@ private theorem smoothEmbedding_into_open
 private theorem smoothEmbedding_into_attachment {L B : ℝ} (hL : 0 < L) (hB : 0 < B)
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-    (f : M → Attachment hL hB)
+    (f : M → RadialManifold.CapAdjunction hL hB)
     (hf : IsSmoothEmbedding I (𝓡 3) ∞
       (radialCapAttachmentHomeomorph hL hB ∘ f : M → RadialManifold.radialBall L B)) :
     letI := radialCapAttachmentChartedSpace hL hB
@@ -153,7 +153,7 @@ private theorem smoothEmbedding_into_attachment {L B : ℝ} (hL : 0 < L) (hB : 0
   intro x
   let h := hfimm x
   let c := d.toHomeomorph.toOpenPartialHomeomorph.trans h.codChart
-  have hc : c ∈ maximalAtlas (𝓡 3) ∞ (Attachment hL hB) := by
+  have hc : c ∈ maximalAtlas (𝓡 3) ∞ (RadialManifold.CapAdjunction hL hB) := by
     apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
     · exact (contMDiffOn_of_mem_maximalAtlas h.codChart_mem_maximalAtlas).comp
         d.contMDiff.contMDiffOn (fun _ hy => hy.2)

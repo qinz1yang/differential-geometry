@@ -14,7 +14,7 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem exists_isPLBall_neighborhood_of_isArc {A U : Set (EuclideanSpace ℝ (Fin 2))}
+private theorem exists_isPLBall_neighborhood_of_isArc_aux {A U : Set (EuclideanSpace ℝ (Fin 2))}
     (hA : Schoenflies.IsArc A) (hU : U ∈ 𝓝ˢ A) :
     ∃ D : Set (EuclideanSpace ℝ (Fin 2)), IsPLBall 2 D ∧ A ⊆ interior D ∧ D ⊆ U := by
   obtain ⟨J, hJ, hpoly, hAJ, hJU⟩ :=
@@ -39,11 +39,20 @@ theorem exists_pairwise_disjoint_isPLBall_neighborhoods_of_isArc
     exact separatedNhds_iff_disjoint.mp (SeparatedNhds.of_isCompact_isCompact_isClosed
       (hA i).isCompact (hA j).isCompact (hA j).isClosed (hdis hij))
   obtain ⟨V, hV, hVdis⟩ := hfilters.exists_mem_filter_of_disjoint
-  have hlocal (i : ι) := exists_isPLBall_neighborhood_of_isArc (hA i)
+  have hlocal (i : ι) := exists_isPLBall_neighborhood_of_isArc_aux (hA i)
     (Filter.inter_mem (hU i) (hV i))
   choose D hD hAD hDU using hlocal
   exact ⟨D, fun i => ⟨hD i, hAD i, (hDU i).trans inter_subset_left⟩,
     fun i j hij => (hVdis hij).mono ((hDU i).trans inter_subset_right)
       ((hDU j).trans inter_subset_right)⟩
+
+theorem exists_isPLBall_neighborhood_of_isArc {A U : Set (EuclideanSpace ℝ (Fin 2))}
+    (hA : Schoenflies.IsArc A) (hU : U ∈ 𝓝ˢ A) :
+    ∃ D : Set (EuclideanSpace ℝ (Fin 2)), IsPLBall 2 D ∧ A ⊆ interior D ∧ D ⊆ U := by
+  obtain ⟨D, hD, -⟩ :=
+    exists_pairwise_disjoint_isPLBall_neighborhoods_of_isArc (ι := Unit)
+      (fun _ => A) (fun _ => U) (fun _ => hA) (fun _ => hU)
+      (by intro i j hij; exact (hij (Subsingleton.elim i j)).elim)
+  exact ⟨D (), (hD ()).1, (hD ()).2.1, (hD ()).2.2⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

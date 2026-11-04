@@ -318,6 +318,7 @@ theorem tangentConst_covariantDeriv_apply_contMDiffAt
   exact ((hW_on x₀ hx₀).contMDiffAt (e.open_baseSet.mem_nhds hx₀)).of_le
     (by simp : (∞ : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
 
+omit [CompleteSpace 𝕜] in
 theorem tensor0S_eval_tangentConst_covariantDerivative_slot_contMDiffAt
     {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -661,7 +662,7 @@ theorem localCovariantDerivTensor0SAt_constInChart_contMDiffAt
         tensor0SSpaceFiberContinuousLinearEquiv_apply_apply]
       congr)
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [CompleteSpace 𝕜] in
 theorem tensor0SField_eval_smooth_slots_contMDiffAt {s : ℕ}
     (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)

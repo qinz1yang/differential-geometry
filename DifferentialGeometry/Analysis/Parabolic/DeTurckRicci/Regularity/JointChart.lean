@@ -17,7 +17,7 @@ open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.RicciFlow
 
 open Bundle
-open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators Pointwise
+open scoped Manifold ContDiff NNReal ENNReal _root_.Topology BigOperators Pointwise
 open DifferentialGeometry.RicciFlow.DeTurck
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 
@@ -85,7 +85,6 @@ private theorem param_spatial_jet_continuity_closed
     ContinuousOn (fun q : ℝ × E => iteratedFDeriv ℝ k (fun y => G (q.1, y)) q.2)
       (Set.Icc 0 T ×ˢ V) :=
   DifferentialGeometry.Analysis.IteratedDerivative.continuousOn_iteratedFDeriv_spatial_Icc hV hG k
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
@@ -185,7 +184,6 @@ private lemma jointGramDet_contDiffOn
   exact contDiffOn_chartGramDet_of_chartGram (g := g_DT) (S := Set.Icc 0 T) (α := α)
     (fun i j => jointGramEntry_euclidean_contDiffOn T g_DT hJ α i j)
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 private lemma jointGramAdjugate_contDiffOn
@@ -199,7 +197,6 @@ private lemma jointGramAdjugate_contDiffOn
       (Set.Icc 0 T ×ˢ interior (extChartAt I α).target) := by
   exact contDiffOn_chartGramAdjugate_of_chartGram (g := g_DT) (S := Set.Icc 0 T) (α := α)
     (fun i j => jointGramEntry_euclidean_contDiffOn T g_DT hJ α i j) a b
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
@@ -260,7 +257,6 @@ private lemma invGramOnE_joint_contDiffOn
   exact contDiffOn_chartInvGramOnE_of_chartGram (g := g_DT) (S := Set.Icc 0 T) (α := α)
     (fun i j => jointGramEntry_euclidean_contDiffOn T g_DT hJ α i j) a b
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 private lemma jointChristoffel_contDiffOn
@@ -272,7 +268,6 @@ private lemma jointChristoffel_contDiffOn
       (Set.Icc 0 T ×ˢ interior (extChartAt I α).target) := by
   exact contDiffOn_chartChristoffel_of_chartGram (g := g_DT) (S := Set.Icc 0 T) (α := α)
     (fun i j => jointGramEntry_euclidean_contDiffOn T g_DT hJ α i j) i j k
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
@@ -553,7 +548,6 @@ private lemma jointChartRiemann_contDiffOn
   exact contDiffOn_chartRiemannTensor_of_chartGram (g := g_DT) (S := Set.Icc 0 T) (α := α)
     (fun i j => jointGramEntry_euclidean_contDiffOn T g_DT hJ α i j) i j k l
 
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 private lemma jointChartRicci_contDiffOn
@@ -566,7 +560,6 @@ private lemma jointChartRicci_contDiffOn
       (Set.Icc 0 T ×ˢ interior (extChartAt I α).target) := by
   exact contDiffOn_chartRicciTensor_of_chartGram (g := g_DT) (S := Set.Icc 0 T) (α := α)
     (fun i j => jointGramEntry_euclidean_contDiffOn T g_DT hJ α i j) i k
-
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in

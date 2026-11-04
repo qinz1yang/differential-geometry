@@ -9,6 +9,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Defs
+public import DifferentialGeometry.Geometry.Connection.DualConnection
 
 @[expose] public section
 
@@ -345,6 +346,11 @@ omit [NeZero (Module.finrank ℝ E)] in
     (cotangentCov cov).toFun = cotangentCovFun cov := rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
+theorem cotangentCov_eq_dual [T2Space M]
+    (cov : CovariantDerivative I E (TangentSpace I : M → Type _)) :
+    cotangentCov cov = CovariantDerivative.dual cov := rfl
+
+omit [NeZero (Module.finrank ℝ E)] in
 theorem cotangentCov_dualPairing
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     {θ : Π x : M, TangentSpace I x →L[ℝ] ℝ} {x : M}
@@ -433,6 +439,29 @@ theorem cotangentCov_metricDuality
   rw [h_flat_apply] at heq
   rw [hYx] at heq
   exact add_right_cancel heq
+
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
+    [BoundarylessManifold I M] in
+theorem mdiffAtCotangent_mvfderiv_of_contMDiffAt
+    {f : M → ℝ} {x : M} (hf : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f x) :
+    MDiffAtCotangent (mvfderiv (I := I) f) x := by
+  have hf_cmd1 : ContMDiffAt I 𝓘(ℝ, E →L[ℝ] ℝ) 1
+      (inTangentCoordinates I 𝓘(ℝ, ℝ) id f (mfderiv I 𝓘(ℝ, ℝ) f) x) x := by
+    have := hf.mfderiv_const (m := 1) (le_refl _)
+    simpa using this
+  change MDifferentiableAt I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ))
+    (fun b : M => TotalSpace.mk' (E →L[ℝ] ℝ)
+      (E := fun x : M => TangentSpace I x →L[ℝ] ℝ) b
+      (mvfderiv (I := I) f b)) x
+  rw [mdifferentiableAt_hom_bundle]
+  refine ⟨mdifferentiableAt_id, ?_⟩
+  refine (hf_cmd1.mdifferentiableAt (by norm_num)).congr_of_eventuallyEq ?_
+  filter_upwards with y
+  simp only [inTangentCoordinates, ContinuousLinearMap.inCoordinates,
+    Bundle.Trivial.fiberBundle_trivializationAt',
+    Bundle.Trivial.continuousLinearMapAt_trivialization,
+    TangentBundle.continuousLinearMapAt_model_space, mvfderiv, id_eq]
+  rfl
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 theorem cotangentCov_mvfderiv_smooth

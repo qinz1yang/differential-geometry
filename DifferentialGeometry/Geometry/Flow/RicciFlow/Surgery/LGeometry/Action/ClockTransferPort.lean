@@ -1,15 +1,15 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.LocalClockTransferPort
+public import DifferentialGeometry.Analysis.Calculus.Variation.ClockReparametrization
+public import DifferentialGeometry.Geometry.Metric.Family.ExponentialComparison
+public import DifferentialGeometry.Geometry.Metric.Family.TimeComposition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Joining
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.StageSolution
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.LocalClockTransferPort
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Basic
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Joining
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 
 open Set Filter MeasureTheory
@@ -21,12 +21,11 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (regularizedStageEnd_eq_of_same_stage)
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (sum_stageInterval_self)
-open DifferentialGeometry.RicciFlow.Perelman (eventually_exists_contDiff_clock_warp_action_le)
 
 universe u
 variable (H : ObservedHistory.{u})
 
-private theorem exists_regularizedC1ActionValues_of_first_stage_replacement_two_sided
+theorem exists_regularizedC1ActionValues_le_of_first_stage_replacement
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     {T u w v Anew B : ℝ} (hu : 0 ≤ u) (huw : u ≤ w) (huv : u ≤ v)
     (hupper : T - u ^ 2 ∈ Icc (H.time last) (H.stageEndTime last))
@@ -120,7 +119,7 @@ private theorem exists_regularizedC1ActionValues_of_first_stage_replacement_two_
     rw [hBsum] at hh
     exact hh.trans_eq (congrArg (fun z => z + B) hsum)
 
-private theorem eventually_regularizedC1ActionValues_transfer_clock_on_sublevel
+theorem eventually_exists_regularizedC1ActionValues_le_add
     (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (T B a b : ℝ) (ha : 0 < a) (hab : a ≤ b)
     (hupper : T ∈ H.stageDomain last)
@@ -190,9 +189,61 @@ private theorem eventually_regularizedC1ActionValues_transfer_clock_on_sublevel
   have hact (α : ℝ → (H.stage first).Carrier) (l u : ℝ) :
       lRegularizedAction G.flow T α l u = H.stageRegularizedAction first T α l u := by
     simp only [lRegularizedAction, stageRegularizedAction, hlag]
+  let D₀ : RealTimeInterval :=
+    RealTimeInterval.closedOpen (H.time first) (H.stageEndTime first) G.lt
+  let D' : RealTimeInterval :=
+    { carrier := (fun s => T - s ^ 2) ⁻¹' D₀.carrier
+      regular := (fun s => T - s ^ 2) ⁻¹' D₀.regular
+      initial := c
+      initial_mem := D₀.regular_subset (hreg c ⟨le_rfl, hcv.le.trans hvd.le⟩)
+      regular_subset := fun s hs => D₀.regular_subset hs
+      regular_isOpen := D₀.regular_isOpen.preimage (by fun_prop)
+      regular_mem_nhds := by
+        intro s hs
+        exact (by fun_prop : Continuous (fun s : ℝ => T - s ^ 2)).continuousAt.preimage_mem_nhds
+          (D₀.regular_mem_nhds hs) }
+  let g : ℝ → SmoothRiemannianMetric ThreeModel (H.stage first).Carrier :=
+    fun s => G.flow.base.metric (T - s ^ 2)
+  let φ : ℝ → (H.stage first).Carrier → ℝ :=
+    fun s y => 2 * s ^ 2 * G.flow.scalar (T - s ^ 2) y
+  have hreg' : Icc c d ⊆ D'.regular := fun s hs => hreg s hs
+  have hg' : MetricFamilySmoothOn (I := ThreeModel) (M := (H.stage first).Carrier) D' g := by
+    change MetricFamilySmoothOn (I := ThreeModel) (M := (H.stage first).Carrier) D'
+      (G.flow.family.metric ∘ fun s => T - s ^ 2)
+    exact G.equation.smoothMetric.comp_time (D' := D') (f := fun s => T - s ^ 2)
+      (by fun_prop) (by fun_prop) (fun s hs => hs) (fun s hs => hs)
+  have hφ : ContinuousOn (fun p : ℝ × (H.stage first).Carrier => φ p.1 p.2)
+      (D'.regular ×ˢ univ) := by
+    have hscalar : ContinuousOn
+        (fun p : ℝ × (H.stage first).Carrier => G.flow.scalar (T - p.1 ^ 2) p.2)
+        (D'.regular ×ˢ univ) := by
+      apply G.equation.scalarCont.comp
+        (f := fun p : ℝ × (H.stage first).Carrier => (T - p.1 ^ 2, p.2))
+        ((by fun_prop : Continuous
+          (fun p : ℝ × (H.stage first).Carrier => (T - p.1 ^ 2, p.2))).continuousOn)
+      intro p hp
+      exact ⟨D₀.regular_subset hp.1, mem_univ _⟩
+    exact (by fun_prop : Continuous
+      (fun p : ℝ × (H.stage first).Carrier => 2 * p.1 ^ 2)).continuousOn.mul hscalar
+  obtain ⟨K, hK, hexp⟩ :=
+    DifferentialGeometry.Geometry.Metric.exists_exp_mul_inner_le_of_smoothMetricFamily
+      (I := ThreeModel) (M := (H.stage first).Carrier) hg' hreg'
+  have hanalytic_action (α : ℝ → (H.stage first).Carrier) (l u : ℝ) :
+      DifferentialGeometry.Analysis.Calculus.action g φ α l u =
+        H.stageRegularizedAction first T α l u := by
+    rw [← hact α l u]
+    unfold DifferentialGeometry.Analysis.Calculus.action
+      DifferentialGeometry.Analysis.Calculus.lagrangian
+      lRegularizedAction lRegularizedLagrangian lVelocity g φ
+      DifferentialGeometry.Geometry.Riemannian.Variation.curveVelocity
+    apply intervalIntegral.integral_congr
+    intro s hs
+    rfl
   have hwarp :=
-    DifferentialGeometry.RicciFlow.Perelman.eventually_exists_contDiff_clock_warp_action_le
-      G.flow G.equation hc0 hcv hvd hreg (E + (2 * B / 3) * c ^ 3) ε hε
+    DifferentialGeometry.Analysis.Calculus.eventually_exists_contDiff_clock_reparametrization_action_le
+      (I := ThreeModel) (M := (H.stage first).Carrier) (D := D') (g := g) (φ := φ)
+      (c := c) (d := d) (v := v) (E₀ := E + (2 * B / 3) * c ^ 3) (ε := ε)
+      hg' D'.regular_isOpen hreg' subset_rfl hφ hc0 hcv hvd ⟨K, hK, hexp⟩ hε
   filter_upwards [nhdsWithin_le_nhds hwarp, self_mem_nhdsWithin] with w hw hwab
   obtain ⟨hcw, hwd, θ, hθ, hθid, hθv, hθaction⟩ := hw
   intro q ell hmember hell
@@ -216,8 +267,8 @@ private theorem eventually_regularizedC1ActionValues_transfer_clock_on_sublevel
     dsimp only [k₀]
     norm_num only [zero_pow (by decide : 3 ≠ 0), sub_zero] at htail
     nlinarith
-  have hnewtail := hθaction (α k₀) (hα k₀) (by simpa only [hact] using htailE)
-  rw [hact, hact] at hnewtail
+  have hnewtail := hθaction (α k₀) (hα k₀) (by simpa only [hanalytic_action] using htailE)
+  rw [hanalytic_action, hanalytic_action] at hnewtail
   let γ : ℝ → (H.stage first).Carrier := α k₀ ∘ θ
   have hγ : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 γ :=
     (hα k₀).comp (hθ.of_le (by simp)).contMDiff
@@ -264,7 +315,7 @@ private theorem eventually_regularizedC1ActionValues_transfer_clock_on_sublevel
       ← intervalIntegral.integral_add_adjacent_intervals hintoldleft hintoldright,
       hleftEq]
     linarith
-  exact exists_regularizedC1ActionValues_of_first_stage_replacement_two_sided H first last hle
+  exact exists_regularizedC1ActionValues_le_of_first_stage_replacement H first last hle
     le_rfl hw0 hv0.le huppercc hwpast hvpast x q α hα hint hp hnodes hsum γ hγ
     (hintnewleft.trans hintnewright)
     (by change α k₀ (θ s₀) = α k₀ s₀; rw [hθid hs₀c.le]; rfl)

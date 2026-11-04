@@ -148,27 +148,6 @@ private theorem local_distance_scalar_bound_on_old_interior
         simp only [_root_.ENNReal.ofReal_one, one_mul] at hinv
         exact hinv)
 
-private theorem exists_scalar_on_finite_quotient
-    {ι M : Type*} {precision : ι → ℝ} {L : ℝ}
-    (hL : 0 < L) (hδ : ∀ i, 0 < precision i)
-    (f : ∀ i : ι, bufferedCylinder (precision i) → M)
-    (hf : ∀ i, Injective (f i))
-    (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
-    (v : cutCore f → ℝ) (w : IndexedCaps ι L → ℝ)
-    (hboundary : ∀ x : CuttingSpheres ι,
-      w (indexedCapBoundary hL x) = v (cuttingSphereAttachment hδ f hf hdisj x)) :
-    ∃ G : FiniteCapQuotient hL hδ f hf hdisj → ℝ,
-      (∀ x, G (finiteCoreInclusion hL hδ f hf hdisj x) = v x) ∧
-      ∀ x, G (finiteCapInclusion hL hδ f hf hdisj x) = w x := by
-  let raw : IndexedCaps ι L ⊕ cutCore f → ℝ := Sum.elim w v
-  have hrel : ∀ a b,
-      adjunctionRel (indexedCapBoundary hL) (cuttingSphereAttachment hδ f hf hdisj) a b →
-        raw a = raw b := by
-    rintro a b ⟨x, (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩)⟩
-    · exact hboundary x
-    · exact (hboundary x).symm
-  exact ⟨Quot.lift raw hrel, fun _ => rfl, fun _ => rfl⟩
-
 private theorem real_edistOf_euclidean (x y : ℝ) :
     riemannianEDistOf (I := 𝓘(ℝ, ℝ))
       (DifferentialGeometry.euclideanMetric (E := ℝ)) x y = edist x y :=
@@ -521,8 +500,8 @@ private theorem fods_boundary_scalar :
       exact h
     · have hmem := mt hmembership.mp hidx
       simp only [capValue, coreValue, indexedCapBoundary, dif_neg hidx, dif_neg hmem]
-  have hex := exists_scalar_on_finite_quotient
-    StandardCap.transitionEnd_pos hδ f (fun j => (hf j).injective) hdisj
+  have hex := exists_lift_finiteCapQuotient
+    StandardCap.transitionEnd_pos hδ f hf hdisj
     coreValue capValue hboundary
   obtain ⟨Gfull, hGcore, hGcap⟩ := hex
   let G : Ret → ℝ := fun y => Gfull y.val

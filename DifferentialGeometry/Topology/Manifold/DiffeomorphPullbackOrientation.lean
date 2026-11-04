@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullback
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.OrientationDiffeomorph
+public import DifferentialGeometry.Topology.Manifold.OrientationDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.Orientation
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Neck.Spatial
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SliceEmbedding
+public import DifferentialGeometry.Topology.Manifold.SliceEmbedding
 
 @[expose] public section
 

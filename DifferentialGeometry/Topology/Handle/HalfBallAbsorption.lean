@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Handle.HalfBallCylinderCollar
 public import DifferentialGeometry.Topology.Manifold.AmbientCornerRounding
 public import DifferentialGeometry.Topology.Manifold.PartialChartSupportedExtension
 public import DifferentialGeometry.Topology.MetricSpace.SphereNeighborhood
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ChartTube
+public import DifferentialGeometry.Topology.Manifold.ChartTube
 
 @[expose] public section
 

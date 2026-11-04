@@ -50,6 +50,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Geometry.Comparison.CheegerGromov.NormalCoordinates.FiniteNormalCharts
 
 @[expose] public section
 
@@ -74,33 +75,6 @@ section
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-private local instance normalChartFormNormedAdd : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance normalChartFormNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private def rotateForm (Q : E ≃ₗᵢ[ℝ] E) :
-    (E →L[ℝ] E →L[ℝ] ℝ) →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ :=
-  (ContinuousLinearMap.compL ℝ E (E →L[ℝ] ℝ) (E →L[ℝ] ℝ)
-    (ContinuousLinearMap.precomp ℝ Q.toContinuousLinearEquiv.toContinuousLinearMap)).comp
-      ((ContinuousLinearMap.compL ℝ E E (E →L[ℝ] ℝ)).flip
-        Q.toContinuousLinearEquiv.toContinuousLinearMap)
-
-private theorem rotateForm_apply (Q : E ≃ₗᵢ[ℝ] E)
-    (B : E →L[ℝ] E →L[ℝ] ℝ) (v w : E) :
-    rotateForm Q B v w = B (Q v) (Q w) := rfl
-
-private theorem rotateForm_norm_le (Q : E ≃ₗᵢ[ℝ] E) : ‖rotateForm Q‖ ≤ 1 := by
-  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-  intro B
-  rw [one_mul]
-  apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg B)
-  intro v
-  apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg (norm_nonneg B) (norm_nonneg v))
-  intro w
-  simpa only [rotateForm_apply, Q.norm_map] using B.le_opNorm₂ (Q v) (Q w)
-
 variable [CompleteSpace E]
 
 theorem inverse_gram_norm_le_of_coercive {B : E →L[ℝ] E →L[ℝ] ℝ}
@@ -118,34 +92,6 @@ theorem inverse_gram_norm_le_of_coercive {B : E →L[ℝ] E →L[ℝ] ℝ}
   simpa only [IsCoercive.gramCLM_apply, LinearIsometryEquiv.symm_apply_apply,
     LinearIsometryEquiv.norm_map, one_div, inv_inv, Nat.cast_ofNat] using h
 
-omit [CompleteSpace E] in
-private theorem rotated_metric_derivative_le
-    (Q : E ≃ₗᵢ[ℝ] E) (B : E → E →L[ℝ] E →L[ℝ] ℝ)
-    (hB : ContDiff ℝ ∞ B) (x : E) (k : ℕ) :
-    ‖iteratedFDeriv ℝ k (fun y => rotateForm Q (B (Q y))) x‖ ≤
-      ‖iteratedFDeriv ℝ k B (Q x)‖ := by
-  have h := (rotateForm Q).norm_iteratedFDeriv_comp_left (x := x)
-    (hB.comp Q.contDiff).contDiffAt (show (k : ℕ∞ω) ≤ ∞ from by simp)
-  refine h.trans ?_
-  calc
-    ‖rotateForm Q‖ * ‖iteratedFDeriv ℝ k (B ∘ Q) x‖ ≤
-        1 * ‖iteratedFDeriv ℝ k (B ∘ Q) x‖ :=
-      mul_le_mul_of_nonneg_right (rotateForm_norm_le Q) (norm_nonneg _)
-    _ = ‖iteratedFDeriv ℝ k B (Q x)‖ := by
-      rw [one_mul, Q.norm_iteratedFDeriv_comp_right]
-
-private theorem inverse_metric_derivative_le
-    (K : ℕ) (D : ℝ) (B : E → E →L[ℝ] E →L[ℝ] ℝ)
-    (hB : ContDiff ℝ ∞ B) (U : Set E) (hU : IsOpen U)
-    (hlower : ∀ x ∈ U, ∀ v : E, (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ B x v v)
-    (hderiv : ∀ k, k ≤ K → ∀ x ∈ U, ‖iteratedFDeriv ℝ k B x‖ ≤ D) :
-    ContDiffOn ℝ K (fun x => Ring.inverse (IsCoercive.gramCLM (B x))) U ∧
-      ∀ k, k ≤ K → ∀ x ∈ U,
-        ‖iteratedFDeriv ℝ k (fun y => Ring.inverse (IsCoercive.gramCLM (B y))) x‖ ≤
-          (K.factorial : ℝ) * ((K.factorial : ℝ) * 2 ^ (K + 1)) * max D 1 ^ K :=
-  contDiffOn_ringInverse_gramCLM K D hU
-    (hB.contDiffOn.of_le (show (K : ℕ∞ω) ≤ ∞ from by simp)) hlower hderiv
-
 end
 
 section
@@ -153,22 +99,6 @@ section
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-private theorem pullbackMetricCoefficients_rotate
-    (g : SmoothRiemannianMetric I M) (F : E → M)
-    (hF : ContMDiff 𝓘(ℝ, E) I ∞ F) (Q : E ≃ₗᵢ[ℝ] E) (x : E) :
-    pullbackMetricCoefficients g (F ∘ Q) x =
-      rotateForm Q (pullbackMetricCoefficients g F (Q x)) := by
-  have hQ : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) Q x :=
-    Q.toContinuousLinearEquiv.toContinuousLinearMap.mdifferentiableAt
-  have hd := mfderiv_comp x (hF.contMDiffAt.mdifferentiableAt (by simp)) hQ
-  have hdQ : fderiv ℝ (fun y => Q y) x = Q.toContinuousLinearEquiv.toContinuousLinearMap :=
-    Q.toContinuousLinearEquiv.hasFDerivAt.fderiv
-  rw [mfderiv_eq_fderiv, hdQ] at hd
-  ext v w
-  simp only [pullbackMetricCoefficients_apply, rotateForm_apply, hd,
-    Function.comp_apply]
-  rfl
 
 theorem pullbackMetricCoefficients_eqOn
     (g : SmoothRiemannianMetric I M) {F G : E → M} {U : Set E}

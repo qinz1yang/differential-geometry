@@ -2,7 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.UnitInterval
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-public import DifferentialGeometry.Analysis.Elliptic.QuasilinearLinearization
+public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.FiniteIntegral
 
 @[expose] public section
 
@@ -15,30 +15,30 @@ open scoped Topology ContDiff Interval
 
 namespace DifferentialGeometry.Analysis
 
-private abbrev GraphJet := ℝ × (ℂ →L[ℝ] ℝ)
+protected abbrev GraphJet := ℝ × (ℂ →L[ℝ] ℝ)
 
-private theorem graph_jet_partial_derivative
-    {D : Set (ℂ × GraphJet)} (hD : IsOpen D)
-    {R : ℂ × GraphJet → ℝ} (hR : ContDiffOn ℝ ∞ R D)
-    {y : ℂ} {q : GraphJet} (hq : (y, q) ∈ D) :
+theorem graph_jet_partial_derivative
+    {D : Set (ℂ × DifferentialGeometry.Analysis.GraphJet)} (hD : IsOpen D)
+    {R : ℂ × DifferentialGeometry.Analysis.GraphJet → ℝ} (hR : ContDiffOn ℝ ∞ R D)
+    {y : ℂ} {q : DifferentialGeometry.Analysis.GraphJet} (hq : (y, q) ∈ D) :
     fderiv ℝ (fun q' => R (y, q')) q =
-      (fderiv ℝ R (y, q)).comp (ContinuousLinearMap.inr ℝ ℂ GraphJet) := by
-  have hp : HasFDerivAt (fun q' : GraphJet => (y, q'))
-      (ContinuousLinearMap.inr ℝ ℂ GraphJet) q :=
+      (fderiv ℝ R (y, q)).comp (ContinuousLinearMap.inr ℝ ℂ DifferentialGeometry.Analysis.GraphJet) := by
+  have hp : HasFDerivAt (fun q' : DifferentialGeometry.Analysis.GraphJet => (y, q'))
+      (ContinuousLinearMap.inr ℝ ℂ DifferentialGeometry.Analysis.GraphJet) q :=
     (hasFDerivAt_const y q).prodMk (hasFDerivAt_id q)
   exact (((hR.contDiffAt (hD.mem_nhds hq)).differentiableAt
     (by simp)).hasFDerivAt.comp q hp).fderiv
 
-private theorem graph_jet_integral_smooth
-    {O : Set ℂ} (hO : IsOpen O) {D : Set (ℂ × GraphJet)} (hD : IsOpen D)
-    {R : ℂ × GraphJet → ℝ} (hR : ContDiffOn ℝ ∞ R D)
-    {J₁ J₂ : ℂ → GraphJet}
+theorem graph_jet_integral_smooth
+    {O : Set ℂ} (hO : IsOpen O) {D : Set (ℂ × DifferentialGeometry.Analysis.GraphJet)} (hD : IsOpen D)
+    {R : ℂ × DifferentialGeometry.Analysis.GraphJet → ℝ} (hR : ContDiffOn ℝ ∞ R D)
+    {J₁ J₂ : ℂ → DifferentialGeometry.Analysis.GraphJet}
     (hJ₁ : ContDiffOn ℝ ∞ J₁ O) (hJ₂ : ContDiffOn ℝ ∞ J₂ O)
     (hsegment : ∀ y ∈ O, ∀ t ∈ Icc (0 : ℝ) 1,
-      (y, (1 - t) • J₂ y + t • J₁ y) ∈ D) (v : GraphJet) :
+      (y, (1 - t) • J₂ y + t • J₁ y) ∈ D) (v : DifferentialGeometry.Analysis.GraphJet) :
     ContDiffOn ℝ ∞ (fun y => ∫ t in (0 : ℝ)..1,
       fderiv ℝ (fun q => R (y, q)) ((1 - t) • J₂ y + t • J₁ y) v) O := by
-  let K : ℂ × ℝ → ℂ × GraphJet :=
+  let K : ℂ × ℝ → ℂ × DifferentialGeometry.Analysis.GraphJet :=
     fun t => (t.1, (1 - t.2) • J₂ t.1 + t.2 • J₁ t.1)
   let Ω : Set (ℂ × ℝ) := (O ×ˢ univ) ∩ K ⁻¹' D
   have hK : ContDiffOn ℝ ∞ K (O ×ˢ univ) :=
@@ -50,8 +50,8 @@ private theorem graph_jet_integral_smooth
   have hsub : O ×ˢ Icc (0 : ℝ) 1 ⊆ Ω := by
     intro t ht
     exact ⟨⟨ht.1, mem_univ _⟩, hsegment t.1 ht.1 t.2 ht.2⟩
-  let DR : ℂ × GraphJet → GraphJet →L[ℝ] ℝ :=
-    fun t => (fderiv ℝ R t).comp (ContinuousLinearMap.inr ℝ ℂ GraphJet)
+  let DR : ℂ × DifferentialGeometry.Analysis.GraphJet → DifferentialGeometry.Analysis.GraphJet →L[ℝ] ℝ :=
+    fun t => (fderiv ℝ R t).comp (ContinuousLinearMap.inr ℝ ℂ DifferentialGeometry.Analysis.GraphJet)
   have hDR : ContDiffOn ℝ ∞ DR D :=
     (hR.fderiv_of_isOpen (m := ∞) hD (by simp)).clm_comp contDiffOn_const
   have hIntegrand : ContDiffOn ℝ ∞ (fun t => DR (K t) v) Ω :=
@@ -65,18 +65,18 @@ private theorem graph_jet_integral_smooth
   apply intervalIntegral.integral_congr
   intro t ht
   have ht' : t ∈ Icc (0 : ℝ) 1 := by simpa using ht
-  exact congrArg (fun T : GraphJet →L[ℝ] ℝ => T v)
+  exact congrArg (fun T : DifferentialGeometry.Analysis.GraphJet →L[ℝ] ℝ => T v)
     (graph_jet_partial_derivative hD hR (hsegment y hy t ht'))
 
 private theorem graph_jet_integral_difference
-    {D : Set (ℂ × GraphJet)} (hD : IsOpen D)
-    {R : ℂ × GraphJet → ℝ} (hR : ContDiffOn ℝ ∞ R D)
-    (y : ℂ) (q₁ q₂ : GraphJet)
+    {D : Set (ℂ × DifferentialGeometry.Analysis.GraphJet)} (hD : IsOpen D)
+    {R : ℂ × DifferentialGeometry.Analysis.GraphJet → ℝ} (hR : ContDiffOn ℝ ∞ R D)
+    (y : ℂ) (q₁ q₂ : DifferentialGeometry.Analysis.GraphJet)
     (hsegment : ∀ t ∈ Icc (0 : ℝ) 1, (y, (1 - t) • q₂ + t • q₁) ∈ D) :
     R (y, q₁) - R (y, q₂) =
       ∫ t in (0 : ℝ)..1,
         fderiv ℝ (fun q => R (y, q)) ((1 - t) • q₂ + t • q₁) (q₁ - q₂) := by
-  let J : ℝ → GraphJet := fun t => (1 - t) • q₂ + t • q₁
+  let J : ℝ → DifferentialGeometry.Analysis.GraphJet := fun t => (1 - t) • q₂ + t • q₁
   have hJ (t : ℝ) : HasDerivAt J (q₁ - q₂) t := by
     have hd : HasDerivAt (fun x : ℝ => (1 - x) • q₂ + x • q₁)
         ((0 - 1 : ℝ) • q₂ + (1 : ℝ) • q₁) t :=
@@ -106,15 +106,15 @@ private theorem graph_jet_integral_difference
   apply intervalIntegral.integral_congr
   intro t ht
   have ht' : t ∈ Icc (0 : ℝ) 1 := by simpa using ht
-  exact (congrArg (fun T : GraphJet →L[ℝ] ℝ => T (q₁ - q₂))
+  exact (congrArg (fun T : DifferentialGeometry.Analysis.GraphJet →L[ℝ] ℝ => T (q₁ - q₂))
     (graph_jet_partial_derivative hD hR (hsegment t ht'))).symm
 
-private theorem graph_jet_segment_integrable
-    {D : Set (ℂ × GraphJet)} (hD : IsOpen D)
-    {R : ℂ × GraphJet → ℝ} (hR : ContDiffOn ℝ ∞ R D)
-    (y : ℂ) (q₁ q₂ : GraphJet)
+theorem graph_jet_segment_integrable
+    {D : Set (ℂ × DifferentialGeometry.Analysis.GraphJet)} (hD : IsOpen D)
+    {R : ℂ × DifferentialGeometry.Analysis.GraphJet → ℝ} (hR : ContDiffOn ℝ ∞ R D)
+    (y : ℂ) (q₁ q₂ : DifferentialGeometry.Analysis.GraphJet)
     (hsegment : ∀ t ∈ Icc (0 : ℝ) 1, (y, (1 - t) • q₂ + t • q₁) ∈ D)
-    (v : GraphJet) :
+    (v : DifferentialGeometry.Analysis.GraphJet) :
     IntervalIntegrable (fun t =>
       fderiv ℝ (fun q => R (y, q)) ((1 - t) • q₂ + t • q₁) v) volume 0 1 := by
   have hc : ContinuousOn (fun t : ℝ =>
@@ -125,17 +125,29 @@ private theorem graph_jet_segment_integrable
       fderiv ℝ (fun q => R (y, q)) ((1 - t) • q₂ + t • q₁) v) (Icc (0 : ℝ) 1) := by
     apply hc.congr
     intro t ht
-    exact congrArg (fun T : GraphJet →L[ℝ] ℝ => T v)
+    exact congrArg (fun T : DifferentialGeometry.Analysis.GraphJet →L[ℝ] ℝ => T v)
       (graph_jet_partial_derivative hD hR (hsegment t ht))
   have hc'' : ContinuousOn (fun t =>
       fderiv ℝ (fun q => R (y, q)) ((1 - t) • q₂ + t • q₁) v) (uIcc (0 : ℝ) 1) := by
     simpa only [uIcc_of_le zero_le_one] using hc'
   exact hc''.intervalIntegrable
 
-private theorem graph_jet_difference_coefficients
-    {D : Set (ℂ × GraphJet)} (hD : IsOpen D)
-    {R : ℂ × GraphJet → ℝ} (hR : ContDiffOn ℝ ∞ R D)
-    (y : ℂ) (q₁ q₂ : GraphJet)
+theorem real_covector_eq_smul_re_add_smul_im (ell : ℂ →L[ℝ] ℝ) :
+    ell = ell 1 • Complex.reCLM + ell Complex.I • Complex.imCLM := by
+  ext z
+  have hz : z = z.re • (1 : ℂ) + z.im • Complex.I := by
+    apply Complex.ext <;> simp
+  calc
+    ell z = ell (z.re • (1 : ℂ) + z.im • Complex.I) := congrArg ell hz
+    _ = (ell 1 • Complex.reCLM + ell Complex.I • Complex.imCLM) z := by
+      simp only [map_add, map_smul, add_apply, smul_apply,
+        Complex.reCLM_apply, Complex.imCLM_apply, smul_eq_mul]
+      ring
+
+theorem graph_jet_difference_coefficients
+    {D : Set (ℂ × DifferentialGeometry.Analysis.GraphJet)} (hD : IsOpen D)
+    {R : ℂ × DifferentialGeometry.Analysis.GraphJet → ℝ} (hR : ContDiffOn ℝ ∞ R D)
+    (y : ℂ) (q₁ q₂ : DifferentialGeometry.Analysis.GraphJet)
     (hsegment : ∀ t ∈ Icc (0 : ℝ) 1, (y, (1 - t) • q₂ + t • q₁) ∈ D) :
     R (y, q₁) - R (y, q₂) =
       (∑ i : Fin 2,
@@ -156,14 +168,14 @@ private theorem graph_jet_difference_coefficients
         (q₁.1 - q₂.1) • (0 : ℂ →L[ℝ] ℝ)
       rw [smul_zero, add_zero]
       exact real_covector_eq_smul_re_add_smul_im ell
-  let T : ℝ → GraphJet →L[ℝ] ℝ := fun t =>
+  let T : ℝ → DifferentialGeometry.Analysis.GraphJet →L[ℝ] ℝ := fun t =>
     fderiv ℝ (fun q => R (y, q)) ((1 - t) • q₂ + t • q₁)
   have hpoint (t : ℝ) : T t (q₁ - q₂) =
       ell 1 * T t (0, Complex.reCLM) + ell Complex.I * T t (0, Complex.imCLM) +
         (q₁.1 - q₂.1) * T t (1, 0) := by
     rw [hdelta]
     simp only [map_add, map_smul, smul_eq_mul]
-  have hi (v : GraphJet) : IntervalIntegrable (fun t => T t v) volume 0 1 :=
+  have hi (v : DifferentialGeometry.Analysis.GraphJet) : IntervalIntegrable (fun t => T t v) volume 0 1 :=
     graph_jet_segment_integrable hD hR y q₁ q₂ hsegment v
   rw [graph_jet_integral_difference hD hR y q₁ q₂ hsegment]
   change (∫ t in (0 : ℝ)..1, T t (q₁ - q₂)) = _
@@ -211,10 +223,10 @@ theorem exists_linearized_quasilinear_equation
           A y (J₁ y) i j * fderiv ℝ (fderiv ℝ w) y (![1, Complex.I] i) (![1, Complex.I] j)) +
           (∑ i : Fin 2, beta y i * fderiv ℝ w y (![1, Complex.I] i)) + c y * w y = 0 := by
   let w : ℂ → ℝ := fun y => h₁ y - h₂ y
-  let J₁ : ℂ → GraphJet := fun y => (h₁ y, fderiv ℝ h₁ y)
-  let J₂ : ℂ → GraphJet := fun y => (h₂ y, fderiv ℝ h₂ y)
-  let J : ℂ → ℝ → GraphJet := fun y t => (1 - t) • J₂ y + t • J₁ y
-  let R : ℂ → GraphJet → ℝ := fun y q => P y q (fderiv ℝ (fderiv ℝ h₂) y)
+  let J₁ : ℂ → DifferentialGeometry.Analysis.GraphJet := fun y => (h₁ y, fderiv ℝ h₁ y)
+  let J₂ : ℂ → DifferentialGeometry.Analysis.GraphJet := fun y => (h₂ y, fderiv ℝ h₂ y)
+  let J : ℂ → ℝ → DifferentialGeometry.Analysis.GraphJet := fun y t => (1 - t) • J₂ y + t • J₁ y
+  let R : ℂ → DifferentialGeometry.Analysis.GraphJet → ℝ := fun y q => P y q (fderiv ℝ (fderiv ℝ h₂) y)
   let beta : ℂ → Fin 2 → ℝ := fun y i =>
     ∫ t in (0 : ℝ)..1, fderiv ℝ (R y) (J y t) (0, ![Complex.reCLM, Complex.imCLM] i)
   let c : ℂ → ℝ := fun y => ∫ t in (0 : ℝ)..1, fderiv ℝ (R y) (J y t) (1, 0)

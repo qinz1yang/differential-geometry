@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
 open DifferentialGeometry.Analysis.ODE
 open Filter Set
-open scoped Topology ContDiff NNReal Matrix.Norms.Elementwise
+open scoped _root_.Topology ContDiff NNReal Matrix.Norms.Elementwise
 
 theorem contDiff_curvatureOperatorReaction3 :
     ContDiff Real ∞ curvatureOperatorReaction3 := by

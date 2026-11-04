@@ -20,7 +20,7 @@ open MeasureTheory Filter
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Integration
 open DifferentialGeometry.Integral.L2
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 universe u uE uH
 

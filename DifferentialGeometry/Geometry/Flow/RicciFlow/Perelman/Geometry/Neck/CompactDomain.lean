@@ -2,11 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
 public import DifferentialGeometry.Geometry.Neck.Spatial
-import all DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
 
 @[expose] public section
-
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (slab_boundary_chart slab_lower_boundary_chart)
 
 set_option autoImplicit false
 noncomputable section
@@ -92,8 +89,8 @@ private theorem exists_compactDomain_of_cylinder_slab
   rw [hf] at hx
   obtain ⟨⟨p, z⟩, hz, rfl⟩ := hx
   rcases (show z = a ∨ z = b from hz.2) with rfl | rfl
-  · exact slab_lower_boundary_chart F hab hsrc p
-  · exact slab_boundary_chart F hab hsrc p
+  · exact DifferentialGeometry.Topology.Manifold.exists_cylinder_slab_lower_boundary_chart F hab hsrc p
+  · exact DifferentialGeometry.Topology.Manifold.exists_cylinder_slab_upper_boundary_chart F hab hsrc p
 
 universe u
 

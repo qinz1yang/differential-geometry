@@ -13,7 +13,7 @@ noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
-open scoped ContDiff Manifold Topology BigOperators RealInnerProductSpace
+open scoped ContDiff Manifold _root_.Topology BigOperators RealInnerProductSpace
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Parabolic.Euclidean

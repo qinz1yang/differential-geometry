@@ -2,7 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Integral.CircleIntegral
 public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskArea
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Boundary
+public import DifferentialGeometry.Topology.Manifold.Boundary
 
 @[expose] public section
 

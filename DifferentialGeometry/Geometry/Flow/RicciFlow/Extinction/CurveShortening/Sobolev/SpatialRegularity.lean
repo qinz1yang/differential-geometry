@@ -7,9 +7,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientBounds
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleContractionRadius
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleLinearizedLift
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.ShiftedCoefficients
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 
 @[expose] public section
@@ -22,7 +23,8 @@ open DifferentialGeometry.Analysis.Parabolic (coordinateMultiplication extendClo
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening (firstJetCoordinates)
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambientCoordinateCc ambientSobolev scalarH1ToContinuous_ambientSobolev scalarH1PiToContinuous_ambientSobolev ambientFirstJet PrecomposedCircleSolution precomposedCircleSolutionRadius precomposedCircleSolutionWithRadiusLe ScalarVectorTimeCoefficients ambientCoefficients initial_diffusion_coefficients precomposed_circle_solution_exists_with_radius_le ambientCoefficients_eval_of_eq_circleFirstJet)
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambient_coefficients_h2_norm_le_of_small_state ambient_diffusion_sub_baseline_norm_le)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambientCoefficients_exists_timeL2_h2_norm_le_of_small_state)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambientCoefficients_diffusion_sub_laplacianPrincipalCoefficient_norm_le)
 
 noncomputable section
 open scoped Manifold ContDiff NNReal ENNReal BigOperators Topology
@@ -42,9 +44,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+local instance instNeZeroNatFinrankReal : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private theorem ambient_coefficients_h2_norm_le_of_forcing_bound
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_coefficients_h2_norm_le_of_forcing_bound
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht : 0 ∈ D.regular)
     {e : M → EuclideanSpace ℝ (Fin n)} (he : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ e)
@@ -86,7 +88,7 @@ private theorem ambient_coefficients_h2_norm_le_of_forcing_bound
         ‖b₂‖ ≤ B * (Real.sqrt T + (1 + T) * ρ / 4) := by
   intro C g₀ J K H P
   obtain ⟨δ, hδ, hδC, hδ1, A, B, hA, hB, hab⟩ :=
-    ambient_coefficients_h2_norm_le_of_small_state c₀ g ht he hr hEU hleft β hG
+    _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientCoefficients_exists_timeL2_h2_norm_le_of_small_state c₀ g ht he hr hEU hleft β hG
   refine ⟨δ, hδ, hδC, hδ1, ⟨A, hA⟩, ⟨B, hB⟩, ?_⟩
   intro ρ T hT hTρ hρδ gforce field w hw hwu hbound hforce
   obtain ⟨a₂, b₂, ha₂, hb₂, hanorm, hbnorm⟩ :=
@@ -420,7 +422,7 @@ private theorem exists_pos_parameterDerivative_low_contraction_radius :
   obtain ⟨C₂l, hC₂l, hsmalll⟩ := hl hT hTρ hρδ a₂ hclose hnorm
   exact parameterDerivative_normalizedLowContraction_of_raw g₀ a₂ ⟨C₂l, hC₂l, hsmalll⟩
 
-private def parameterDerivativeContractionRadiusStatement : Prop :=
+def parameterDerivativeContractionRadiusBounds : Prop :=
     let H := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
     let q := ccTensorToHs g₀ 0 ((1 : ℕ) : ℝ)
@@ -439,9 +441,9 @@ private def parameterDerivativeContractionRadiusStatement : Prop :=
           (eLpNorm (parameterDriftLow (n := n) g₀ a₂) 2 (timeMeasure T)).toReal < 1
 
 include hR in
-private theorem exists_pos_parameterDerivative_contraction_radius :
-    parameterDerivativeContractionRadiusStatement (n := n) g₀ Cα A (R := R) := by
-  unfold parameterDerivativeContractionRadiusStatement
+theorem exists_pos_parameterDerivative_contraction_radius :
+    parameterDerivativeContractionRadiusBounds (n := n) g₀ Cα A (R := R) := by
+  unfold parameterDerivativeContractionRadiusBounds
   intro H q
   obtain ⟨δh, hδh, hδhR, hδh1, hh⟩ :=
     exists_pos_parameterDerivative_high_contraction_radius (n := n) g₀ Cα A hR
@@ -476,19 +478,19 @@ variable (hEU : Set.range e ⊆ U) (hleft : ∀ p, r (e p) = p) (β : U)
 
 variable (hG : MetricFamilySmoothOn D (fun t => Geometry.Riemannian.retractionMetric (g t) he hr))
 
-private def ambientH2Control :=
+def _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientH2Control :=
   Classical.indefiniteDescription _
     (ambient_coefficients_h2_norm_le_of_forcing_bound c₀ g ht he hr hEU hleft β hG)
 
-private def ambientH2ControlBounds :=
+def _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientH2ControlBounds :=
   Classical.indefiniteDescription _
     (ambientH2Control c₀ g ht he hr hEU hleft β hG).property.2.2.2
 
-private def ambientDiffusionClosenessControl :=
+def _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientDiffusionClosenessControl :=
   Classical.indefiniteDescription _
-    (ambient_diffusion_sub_baseline_norm_le c₀ g ht he hr hEU hleft β hG)
+    (_root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientCoefficients_diffusion_sub_laplacianPrincipalCoefficient_norm_le c₀ g ht he hr hEU hleft β hG)
 
-private def ambientParameterDerivativeControl :=
+def _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientParameterDerivativeControl :=
   Classical.indefiniteDescription _
     (exists_pos_parameterDerivative_contraction_radius (n := n) (c₀.pullbackMetric (g 0))
       (ambientDiffusionClosenessControl c₀ g ht he hr hEU hleft β hG).val
@@ -563,7 +565,7 @@ private abbrev ambientParameterDerivativeContractionAtState
   (ambientParameterDerivativeControl c₀ g ht he hr hEU hleft β hG).property.2.2.2
     hT hTρ hρδ a₂
 
-private def ambientParameterDerivativeLiftAtRadius (δ : ℝ) : Prop :=
+def _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientParameterDerivativeLiftAtRadius (δ : ℝ) : Prop :=
     let C := ambientCoefficients c₀ g ht he hr hEU hleft β hG
     let g₀ := c₀.pullbackMetric (g 0)
     let f₀ := ambientSobolev c₀ (g 0) e he (((1 : ℕ) : ℝ) + 2)
@@ -865,7 +867,7 @@ private theorem ambient_parameterDerivative_forcing_lift_of_small_state :
 
 end
 
-private abbrev parameterDerivativeHighField
+abbrev _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.parameterDerivativeHighField
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :=
 (ContinuousLinearMap.piLpMap 2 (fun _ : Fin n =>
       tensorHsInclusion (g := g₀) (r := 0) (s := 0)
@@ -1004,7 +1006,7 @@ private abbrev ambientCappedSobolevSolutionSpec {δ : ℝ} (hδ : 0 < δ) :=
   precomposed_circle_solution_exists_with_radius_le g₀ f₀ J (ScalarVectorTimeCoefficients.radius_pos C)
     (ScalarVectorTimeCoefficients.diffusion C) (ScalarVectorTimeCoefficients.reaction C) sol.val sol.property
 
-private def parameterDerivativeForcingFieldLift
+def _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.parameterDerivativeForcingFieldLift
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T) (gforce : timeL2 (CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ)) T) : Prop :=
   let field := maximalRegularityDuhamelVectorField (g := g₀) (r := 0) (s := 0)
@@ -1023,7 +1025,7 @@ private def parameterDerivativeForcingFieldLift
               (heatDuhamelVectorField (g := g₀) (r := 0) (s := 0)
                 (a := ((1 : ℕ) : ℝ)) hT 0 FH)
 
-private def ambientSobolevSolutionFacts (ρ : ℝ) {T : ℝ} (hT : 0 < T)
+def _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientSobolevSolutionFacts (ρ : ℝ) {T : ℝ} (hT : 0 < T)
     (u : timeH1 (CircleHsPi (c₀.pullbackMetric (g 0)) (Fin n) ((1 : ℕ) : ℝ)) T)
     (gforce : timeL2 (CircleHsPi (c₀.pullbackMetric (g 0)) (Fin n) ((1 : ℕ) : ℝ)) T) : Prop :=
     let C := ambientCoefficients c₀ g ht he hr hEU hleft β hG
@@ -1337,7 +1339,7 @@ private theorem scalarVectorTimeCoefficients_rhs_continuousOn
       (Q.continuous.comp_continuousOn (continuousOn_const.add hW))).add hreaction
   exact hRHS
 
-private def scalarVectorClassicalTimeEquation
+def _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.scalarVectorClassicalTimeEquation
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
     (G : (Option (Fin n ⊕ Fin n) → ℝ) → (Fin n → ℝ))
@@ -2675,7 +2677,7 @@ private theorem ambient_coefficients_h2_norm_le_of_translated_state
         ‖b₂‖ ≤ B * (Real.sqrt T + (1 + T) * ρ / 4) := by
   intro C g₀ f₀ J K H P
   obtain ⟨δ, hδ, hδC, hδ1, A, B, hA, hB, hab⟩ :=
-    ambient_coefficients_h2_norm_le_of_small_state c₀ g ht he hr hEU hleft β hG
+    _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientCoefficients_exists_timeL2_h2_norm_le_of_small_state c₀ g ht he hr hEU hleft β hG
   let D := 1 + δ / 2
   have hD : 0 ≤ D := by dsimp only [D]; positivity
   refine ⟨δ, hδ, hδC, hδ1, ⟨A * D, mul_nonneg hA hD⟩, ⟨B * D, mul_nonneg hB hD⟩, ?_⟩
@@ -2839,7 +2841,7 @@ private theorem ambient_translated_coefficients_h2_and_margin
   intro C g₀ f₀ J K H P
   obtain ⟨δ₀, hδ₀, hδ₀C, hδ₀1, A, B, hab⟩ :=
     ambient_coefficients_h2_norm_le_of_translated_state c₀ g ht he hr hEU hleft β hG
-  obtain ⟨Cα, hclose⟩ := ambient_diffusion_sub_baseline_norm_le c₀ g ht he hr hEU hleft β hG
+  obtain ⟨Cα, hclose⟩ := _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambientCoefficients_diffusion_sub_laplacianPrincipalCoefficient_norm_le c₀ g ht he hr hEU hleft β hG
   obtain ⟨δ, hδ, hδδ, hδ1, hδJ, hcontract⟩ :=
     exists_pos_parameterDerivative_translated_margin_radius (n := n) g₀ A Cα hδ₀
       (ScalarVectorTimeCoefficients.radius_pos C) ‖J‖ (norm_nonneg J)

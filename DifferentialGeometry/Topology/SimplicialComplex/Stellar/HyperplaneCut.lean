@@ -7,8 +7,6 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.StellarEdg
 
 namespace DifferentialGeometry.Topology.Engulfing
 
-set_option linter.unusedSectionVars false
-
 open Set _root_.Geometry
 
 variable {E : Type*} [DecidableEq E] [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -94,32 +92,6 @@ theorem EdgeSubdivisionPoint.crossingEdges_ssubset {K : SimplicialComplex ℝ E}
   · exact hb (Finset.mem_insert_of_mem (Finset.mem_singleton_self _))
 
 omit [DecidableEq E] in
-theorem exists_subdivision_respects_affineHyperplane (K : SimplicialComplex ℝ E)
-    (hK : K.faces.Finite) (f : E →ᵃ[ℝ] ℝ) {n : ℕ}
-    (hd : ∀ s ∈ K.faces, s.card ≤ n + 1) :
-    ∃ L : SimplicialComplex ℝ E, L.faces.Finite ∧ L.space = K.space ∧
-      simplicialRefines L K ∧ respectsAffineHyperplane L f ∧
-      ∀ s ∈ L.faces, s.card ≤ n + 1 := by
-  classical
-  generalize hcount : (crossingEdges K f).ncard = N
-  induction N using Nat.strong_induction_on generalizing K with
-  | h N ih =>
-    by_cases hempty : crossingEdges K f = ∅
-    · exact ⟨K, hK, rfl, simplicialRefines.refl K,
-        respectsAffineHyperplane_of_crossingEdges_empty K f hempty, hd⟩
-    · obtain ⟨s, hs⟩ := Set.nonempty_iff_ne_empty.mpr hempty
-      obtain ⟨d, hedge, hp⟩ := exists_edgeSubdivisionPoint_on_hyperplane f hs
-      have he : {d.a, d.b} ∈ crossingEdges K f := hedge ▸ hs
-      have hlt : (crossingEdges d.subdivision f).ncard < N := by
-        rw [← hcount]
-        exact Set.ncard_lt_ncard (d.crossingEdges_ssubset f hp he) (crossingEdges_finite K hK f)
-      obtain ⟨L, hL, hspace, href, hcut, hdim⟩ :=
-        ih _ hlt d.subdivision (d.subdivision_finite_faces hK)
-          (d.subdivision_face_card_le hd) rfl
-      exact ⟨L, hL, hspace.trans d.subdivision_space,
-        href.trans d.subdivision_refines, hcut, hdim⟩
-
-omit [DecidableEq E] in
 theorem exists_subdivision_respects_affineHyperplanes {ι : Type*}
     (K : SimplicialComplex ℝ E) (hK : K.faces.Finite) (I : Finset ι)
     (f : ι → E →ᵃ[ℝ] ℝ) {n : ℕ} (hd : ∀ s ∈ K.faces, s.card ≤ n + 1) :
@@ -130,13 +102,49 @@ theorem exists_subdivision_respects_affineHyperplanes {ι : Type*}
   induction I using Finset.induction_on with
   | empty => exact ⟨K, hK, rfl, simplicialRefines.refl K, by simp, hd⟩
   | @insert i I hi ih =>
+    have hsingle : ∀ (J : SimplicialComplex ℝ E), J.faces.Finite →
+        (∀ s ∈ J.faces, s.card ≤ n + 1) →
+        ∃ L : SimplicialComplex ℝ E, L.faces.Finite ∧ L.space = J.space ∧
+          simplicialRefines L J ∧ respectsAffineHyperplane L (f i) ∧
+          ∀ s ∈ L.faces, s.card ≤ n + 1 := by
+      intro J hJ hJdim
+      classical
+      generalize hcount : (crossingEdges J (f i)).ncard = N
+      induction N using Nat.strong_induction_on generalizing J with
+      | h N ih =>
+        by_cases hempty : crossingEdges J (f i) = ∅
+        · exact ⟨J, hJ, rfl, simplicialRefines.refl J,
+            respectsAffineHyperplane_of_crossingEdges_empty J (f i) hempty, hJdim⟩
+        · obtain ⟨s, hs⟩ := Set.nonempty_iff_ne_empty.mpr hempty
+          obtain ⟨d, hedge, hp⟩ := exists_edgeSubdivisionPoint_on_hyperplane (f i) hs
+          have he : {d.a, d.b} ∈ crossingEdges J (f i) := hedge ▸ hs
+          have hlt : (crossingEdges d.subdivision (f i)).ncard < N := by
+            rw [← hcount]
+            exact Set.ncard_lt_ncard (d.crossingEdges_ssubset (f i) hp he)
+              (crossingEdges_finite J hJ (f i))
+          obtain ⟨L, hL, hspace, href, hcut, hdim⟩ :=
+            ih _ hlt d.subdivision (d.subdivision_finite_faces hJ)
+              (d.subdivision_face_card_le hJdim) rfl
+          exact ⟨L, hL, hspace.trans d.subdivision_space,
+            href.trans d.subdivision_refines, hcut, hdim⟩
     obtain ⟨J, hJ, hJK, hJref, hJI, hJdim⟩ := ih
-    obtain ⟨L, hL, hLJ, hLref, hLi, hLdim⟩ :=
-      exists_subdivision_respects_affineHyperplane J hJ (f i) hJdim
+    obtain ⟨L, hL, hLJ, hLref, hLi, hLdim⟩ := hsingle J hJ hJdim
     refine ⟨L, hL, hLJ.trans hJK, hLref.trans hJref, ?_, hLdim⟩
     intro j hj
     rcases Finset.mem_insert.mp hj with rfl | hj
     · exact hLi
     · exact (hJI j hj).refines hLref
+
+omit [DecidableEq E] in
+theorem exists_subdivision_respects_affineHyperplane (K : SimplicialComplex ℝ E)
+    (hK : K.faces.Finite) (f : E →ᵃ[ℝ] ℝ) {n : ℕ}
+    (hd : ∀ s ∈ K.faces, s.card ≤ n + 1) :
+    ∃ L : SimplicialComplex ℝ E, L.faces.Finite ∧ L.space = K.space ∧
+      simplicialRefines L K ∧ respectsAffineHyperplane L f ∧
+      ∀ s ∈ L.faces, s.card ≤ n + 1 := by
+  obtain ⟨L, hL, hspace, href, hcut, hdim⟩ :=
+    exists_subdivision_respects_affineHyperplanes K hK (Finset.univ : Finset Unit)
+      (fun _ => f) hd
+  exact ⟨L, hL, hspace, href, hcut () (Finset.mem_univ _), hdim⟩
 
 end DifferentialGeometry.Topology.Engulfing

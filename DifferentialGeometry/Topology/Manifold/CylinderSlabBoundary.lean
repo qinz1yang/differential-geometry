@@ -24,13 +24,12 @@ import all Mathlib.Topology.Order.OrderClosed
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff Topology
-namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+namespace DifferentialGeometry.Topology.Manifold
 
-private theorem slab_boundary_chart
+theorem exists_cylinder_slab_upper_boundary_chart
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     (F : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) M ∞) {a b : ℝ} (hab : a < b)
     (hsrc : univ ×ˢ Icc a b ⊆ F.source) (p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :
@@ -65,7 +64,7 @@ private theorem slab_boundary_chart
     · intro hhigh
       exact ⟨F.symm y, ⟨mem_univ _, hlow.le, sub_nonpos.mp hhigh⟩, F.right_inv' hyt⟩
 
-private theorem slab_lower_boundary_chart
+theorem exists_cylinder_slab_lower_boundary_chart
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     (F : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) M ∞) {a b : ℝ} (hab : a < b)
     (hsrc : univ ×ˢ Icc a b ⊆ F.source) (p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :
@@ -100,6 +99,6 @@ private theorem slab_lower_boundary_chart
     · intro hhigh
       exact ⟨F.symm y, ⟨mem_univ _, by linarith, hupper.le⟩, F.right_inv' hyt⟩
 
-end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
+end DifferentialGeometry.Topology.Manifold
 
 end

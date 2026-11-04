@@ -61,7 +61,6 @@ private theorem exists_pos_log_inv_lt_reciprocal (C₀ C₁ c : ℝ) (hc : 0 < c
 
 universe u
 
-
 private noncomputable def hyperbolicTruncationEnds {H : FiniteVolumeHyperbolicModel.{u}}
     (Tr : HyperbolicTruncation H) (o : H.Carrier) :
     DifferentialGeometry.Geometry.Metric.HasFiniteExponentialCylindricalEnds.{0, 0, u, 0, 0, 0}
@@ -116,8 +115,10 @@ theorem exists_log_radius_volume_superlevel_subset_ball
         Integral.Measure.riemannianVolumeMeasure (𝓡 3) H.Carrier H.metric
           (riemannianBallOf H.metric y 2)} ⊆
         riemannianBallOf H.metric o (C + Real.log (1 / w)) := by
-  simpa only [show (2 : ℝ) ^ 3 = 8 by norm_num, mul_comm] using
-    Tr.exists_log_radius_volume_superlevel_subset_ball_of_radius_pos o
+  simpa only [finrank_euclideanSpace_fin, Real.rpow_natCast,
+    show (2 : ℝ) ^ 3 = 8 by norm_num, mul_comm] using
+    DifferentialGeometry.Geometry.Metric.exists_log_radius_volume_superlevel_subset_ball
+      H.metric H.complete H.finite_volume o (hyperbolicTruncationEnds Tr o)
       (by norm_num : (0 : ℝ) < 2)
 
 theorem exists_inv_radius_volume_superlevel_subset_ball_of_radius_pos

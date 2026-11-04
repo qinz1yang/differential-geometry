@@ -24,6 +24,7 @@ import all Mathlib.Geometry.Manifold.Immersion
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Neighborhoods
+public import DifferentialGeometry.Topology.Manifold.Embedding.CrossModel
 
 @[expose] public section
 
@@ -115,8 +116,8 @@ theorem isSmoothEmbedding_localDiffeomorph_comp_toHalfSpace
     (hg : IsLocalDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡∂ n) ∞ g)
     (hge : IsEmbedding g) :
     IsSmoothEmbedding I (𝓡∂ n) ∞ (g ∘ f) :=
-  ⟨isImmersion_localDiffeomorph_comp_toHalfSpace s₀ hs₀ hs₀I hf.isImmersion hg,
-    hge.comp hf.isEmbedding⟩
+  DifferentialGeometry.Topology.Manifold.IsSmoothEmbedding.comp_local_diffeomorph_to_half_space
+    s₀ hs₀ hs₀I hf hg hge
 
 end LocalDiffeomorph
 
@@ -152,8 +153,8 @@ theorem isSmoothEmbedding_comp_diskChart_of_localDiffeomorph {F' G₀ G₁ : Typ
     (hι : IsLocalDiffeomorph J₀ J₁ ∞ ι) (hιe : IsEmbedding ι) (Φ : ℝ¹ × ClosedCell 2 → N₀)
     (hΦ : IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) J₀ ∞ Φ) :
     IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) J₁ ∞ (ι ∘ Φ) :=
-  ⟨hΦ.isImmersion.isLocalDiffeomorphOn_comp_of_boundaryless (fun p => hι p.1),
-    hιe.comp hΦ.isEmbedding⟩
+  DifferentialGeometry.Topology.Manifold.IsSmoothEmbedding.comp_local_diffeomorph_to_boundaryless
+    hΦ hι hιe
 
 end DiskChart
 

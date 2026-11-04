@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TwoTensor
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
 public import DifferentialGeometry.Geometry.Operator.Hessian.Realization
+public import DifferentialGeometry.Geometry.Connection.Hessian
 
 @[expose] public section
 
@@ -165,7 +166,7 @@ theorem leviCivita_nablaDuSec_symm
           mvfderiv (I := I) (fun p : M => duSec p (fun _ : Fin 1 => X p)) x (Y x) =
         mvfderiv (I := I) u x bracket := by
     rw [hduY_fun, hduX_fun]
-    exact (mvfderiv_apply_mlieBracket
+    exact (DifferentialGeometry.mvfderiv_apply_mlieBracket
       (I := I) (fun p : M => X p) (fun p : M => Y p) u x hX2 hY2 hu2).symm
   have htf := leviCivitaConnectionOfMetric_isTorsionFree (I := I) g
   have htorsion :
@@ -216,22 +217,20 @@ theorem hessSymm
         (I := I) (M := M) g
     let Hess := hessianSec (I := I) cov hcov u hu
     Hess x (vec2 (I := I) U V) = Hess x (vec2 (I := I) V U) := by
-  classical
   let cov := leviCivitaConnectionOfMetric (I := I) g
   let hcov :=
     leviCivitaConnectionOfMetric_contMDiffCovariantDerivativeLocally
       (I := I) (M := M) g
-  let du := duSec (I := I) u hu
   let Hess := hessianSec (I := I) cov hcov u hu
-  have hnabla :
-      NablaOneFormRealizes (I := I) cov du Hess := by
-    simpa [cov, hcov, du, Hess] using
-      hessianSec_nabla (I := I) cov hcov u hu
-  have hdu : DuFieldRealizes (I := I) u du := by
-    simpa [du] using duSec_realizes (I := I) u hu
-  simpa [cov, hcov, du, Hess] using
-    leviCivita_nablaDuSec_symm
-      (I := I) g u hu du Hess hnabla hdu x U V
+  have htf : IsTorsionFree (I := I) cov :=
+    leviCivitaConnectionOfMetric_isTorsionFree (I := I) g
+  have h1 : IsManifold I 1 M := by assumption
+  have h2 : IsManifold I 2 M := by assumption
+  have h := hessian_symm_of_torsionFree (I := I) (h1 := h1) (h2 := h2) cov htf hu U V
+  have hsec := hessianSec_apply (I := I) cov hcov u hu x
+  dsimp only [Hess]
+  rw [hsec]
+  exact h
 
 theorem oneFormLastTwoSymmAt_of_leviCivita_du
     [T2Space M]
@@ -250,12 +249,33 @@ theorem oneFormLastTwoSymmAt_of_leviCivita_du
   have hnabla := nabla2OneFormRealizesAt_first
     (I := I) (leviCivitaConnectionOfMetric (I := I) g)
     duSec nablaDuSec x nabla2Du hnabla2
+  let cov := leviCivitaConnectionOfMetric (I := I) g
+  have htf : IsTorsionFree (I := I) cov :=
+    leviCivitaConnectionOfMetric_isTorsionFree (I := I) g
+  have hdu_eq : duSec = DifferentialGeometry.Geometry.Operator.duSec (I := I) u hu := by
+    ext y v
+    exact congrArg (fun L => L v) ((hdu y).trans
+      (DifferentialGeometry.Geometry.Operator.duSec_apply (I := I) u hu y).symm)
   have hsymm : ∀ y : M, ∀ U V : TangentSpace I y,
       nablaDuSec y (vec2 (I := I) U V) =
-        nablaDuSec y (vec2 (I := I) V U) :=
-    fun y U V =>
-      leviCivita_nablaDuSec_symm
-        (I := I) g u hu duSec nablaDuSec hnabla hdu y U V
+        nablaDuSec y (vec2 (I := I) V U) := by
+    intro y U V
+    obtain ⟨S, hS⟩ :=
+      ContMDiffSection.exists_eq_at
+        (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) y U
+    obtain ⟨T, hT⟩ :=
+      ContMDiffSection.exists_eq_at
+        (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) y V
+    have hcanon := hessian_symm_apply_of_torsionFree (I := I) cov htf hu (x := y) S T
+    rw [← hdu_eq] at hcanon
+    have hvecUV : vec2 (I := I) U V = vec2 (I := I) (S y) (T y) := by
+      funext i
+      fin_cases i <;> simp [vec2, hS, hT]
+    have hvecVU : vec2 (I := I) V U = vec2 (I := I) (T y) (S y) := by
+      funext i
+      fin_cases i <;> simp [vec2, hS, hT]
+    rw [hvecUV, hvecVU, hnabla y S (T y), hnabla y T (S y)]
+    exact hcanon
   intro X Y Z
   let cov := leviCivitaConnectionOfMetric (I := I) g
   obtain ⟨S, hSx⟩ :=

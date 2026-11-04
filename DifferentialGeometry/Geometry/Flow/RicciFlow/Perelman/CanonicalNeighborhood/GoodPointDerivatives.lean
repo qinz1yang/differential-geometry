@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LocalAl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessTransport
 public import DifferentialGeometry.Geometry.Neck.GoodPointDerivatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.UniformBounds
+public import DifferentialGeometry.Geometry.Comparison.MetricStability
 
 @[expose] public section
 
@@ -173,42 +174,52 @@ theorem rmNormSq_le_of_riemannOp_norm_le (g : SmoothRiemannianMetric I M) (z : M
     normSq0S (I := I) g z 4 (metricRm04At (I := I) g z) ≤
       (Module.finrank ℝ E : ℝ) ^ 4 * C ^ 2 := by
   classical
+  have hC' : 0 ≤ C := hC
   obtain ⟨basis, hON⟩ := exists_orthonormal_basis (I := I) g z
   have hinv : MetricInverseInBasis (I := I) g z basis
       (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I z)))) :=
     metricInverseInBasis_of_orthonormal (I := I) g basis hON
-  have hcomp : ∀ slots : Fin 4 → Fin (Module.finrank ℝ (TangentSpace I z)),
-      |component0S (I := I) basis (metricRm04At (I := I) g z) slots| ≤ C := by
-    intro slots
-    have hunit : ∀ i, Real.sqrt (g.inner z (basis i) (basis i)) = 1 := by
-      intro i
-      rw [hON i i]
-      simp
-    have heq : component0S (I := I) basis (metricRm04At (I := I) g z) slots =
-        g.inner z (basis (slots 3))
-          (riemannOp (cov := LeviCivita (I := I) g) z (basis (slots 0)) (basis (slots 1))
-            (basis (slots 2))) := by
-      rw [← metricRm04StandardAt_eq_inner_riemannOp (I := I) g z (basis (slots 0)) (basis (slots 1))
-        (basis (slots 2)) (basis (slots 3))]
-      change metricRm04At (I := I) g z (fun a => basis (slots a)) = _
+  have hbound : ∀ v : Fin 4 → TangentSpace I z,
+      |metricRm04At (I := I) g z v| ≤
+        C * ∏ k, Real.sqrt (g.inner z (v k) (v k)) := by
+    intro v
+    have heq : metricRm04At (I := I) g z v =
+        g.inner z (v 3)
+          (riemannOp (cov := LeviCivita (I := I) g) z (v 0) (v 1) (v 2)) := by
+      rw [← metricRm04StandardAt_eq_inner_riemannOp (I := I) g z
+        (v 0) (v 1) (v 2) (v 3)]
+      change metricRm04At (I := I) g z v =
+        metricRm04At (I := I) g z (vec4 (v 0) (v 1) (v 2) (v 3))
       congr 1
       funext a
       fin_cases a <;> rfl
-    rw [heq]
-    refine le_trans (abs_inner_le_sqrt_mul_sqrt (I := I) g z _ _) ?_
-    rw [hunit, one_mul]
-    have hb := h (basis (slots 0)) (basis (slots 1)) (basis (slots 2))
-    rw [hunit, hunit, hunit] at hb
-    simpa using hb
-  have hcard := normSq0S_le_card_of_component_bound (I := I) g z 4 basis hinv
-    (metricRm04At (I := I) g z) C hC hcomp
-  refine le_trans hcard (le_of_eq ?_)
+    calc
+      |metricRm04At (I := I) g z v|
+          = |g.inner z (v 3)
+              (riemannOp (cov := LeviCivita (I := I) g) z (v 0) (v 1) (v 2))| := by
+            rw [heq]
+      _ ≤ Real.sqrt (g.inner z (v 3) (v 3)) *
+            Real.sqrt (g.inner z
+              (riemannOp (cov := LeviCivita (I := I) g) z (v 0) (v 1) (v 2))
+              (riemannOp (cov := LeviCivita (I := I) g) z (v 0) (v 1) (v 2))) :=
+            abs_inner_le_sqrt_mul_sqrt (I := I) g z _ _
+      _ ≤ Real.sqrt (g.inner z (v 3) (v 3)) *
+            (C * Real.sqrt (g.inner z (v 0) (v 0)) *
+              Real.sqrt (g.inner z (v 1) (v 1)) *
+              Real.sqrt (g.inner z (v 2) (v 2))) :=
+            mul_le_mul_of_nonneg_left (h (v 0) (v 1) (v 2))
+              (Real.sqrt_nonneg _)
+      _ = C * ∏ k : Fin 4, Real.sqrt (g.inner z (v k) (v k)) := by
+            rw [Fin.prod_univ_four]
+            ring
+  have hsum := DifferentialGeometry.Tensor.sum_sq_basisEval_le_of_apply_le_of_orthonormal
+    (E := TangentSpace I z) (ι := Fin (Module.finrank ℝ (TangentSpace I z)))
+    basis (g.inner z) hON (metricRm04At (I := I) g z) hbound
+  rw [normSq0S_identity_eq_sum_sq (I := I) g z 4 basis hinv
+    (metricRm04At (I := I) g z)]
+  refine le_trans hsum ?_
   have hfr : Module.finrank ℝ (TangentSpace I z) = Module.finrank ℝ E := rfl
-  have hc : (Fintype.card (Fin 4 → Fin (Module.finrank ℝ (TangentSpace I z))) : ℝ) =
-      (Module.finrank ℝ E : ℝ) ^ 4 := by
-    rw [Fintype.card_fun]
-    simp [hfr]
-  rw [hc]
+  simp [hfr]
 
 end OperatorNorm
 
@@ -471,75 +482,76 @@ theorem witnessSourceCurvature {kappa K : ℝ} (hK0 : 0 ≤ K)
       (metricRm04At (I := I) (witnessModelMetric (I := I) F h s) y') ≤ K ^ 2 := by
     rw [witnessModelMetric, rmNormSq_restrictOpen (I := I) (h s) (sourceOpen (I := I) F) y']
     exact hmodel s hs y hyball
-  have hKb : ∀ a b c : TangentSpace I y',
-      (witnessModelMetric (I := I) F h s).inner y'
-          (riemannOp (cov := LeviCivita (I := I) (witnessModelMetric (I := I) F h s)) y' a b c)
-          (riemannOp (cov := LeviCivita (I := I) (witnessModelMetric (I := I) F h s))
-            y' a b c) ≤
-        K ^ 2 * (witnessModelMetric (I := I) F h s).inner y' a a *
-          (witnessModelMetric (I := I) F h s).inner y' b b *
-          (witnessModelMetric (I := I) F h s).inner y' c c := fun a b c =>
-    riemannOp_normSq_le_of_rmNormSq_le (I := I) (witnessModelMetric (I := I) F h s) y'
-      hmodelnorm a b c
-  set Cop := witnessLambda (1 / 4 : ℝ) ^ 2 * (witnessRiemannC (1 / 4 : ℝ) + Real.sqrt (K ^ 2))
-    with hCop
-  have hT2 : ∀ a b c : TangentSpace I y',
-      Real.sqrt ((witnessPullbackMetric (I := I) F ghat s).inner y'
-          (riemannOp (cov := LeviCivita (I := I) (witnessPullbackMetric (I := I) F ghat s))
-            y' a b c)
-          (riemannOp (cov := LeviCivita (I := I) (witnessPullbackMetric (I := I) F ghat s))
-            y' a b c)) ≤
-        Cop * Real.sqrt ((witnessPullbackMetric (I := I) F ghat s).inner y' a a) *
-          Real.sqrt ((witnessPullbackMetric (I := I) F ghat s).inner y' b b) *
-          Real.sqrt ((witnessPullbackMetric (I := I) F ghat s).inner y' c c) := fun a b c =>
-    modelComparison_riemannOp_norm_le (I := I) (by norm_num) (by norm_num) hC hs' hy'
-      (by positivity) hKb a b c
-  have hCop0 : 0 ≤ Cop := by
-    have h1 : (0 : ℝ) ≤ witnessRiemannC (1 / 4 : ℝ) :=
-      witnessRiemannC_nonneg (by norm_num) (by norm_num)
-    have h2 : (0 : ℝ) ≤ Real.sqrt (K ^ 2) := Real.sqrt_nonneg _
-    have h3 : (0 : ℝ) ≤ witnessLambda (1 / 4 : ℝ) ^ 2 := sq_nonneg _
-    rw [hCop]
-    positivity
-  have hCople : Cop ≤ 10 + 2 * K := by
-    have hL1 : (1 : ℝ) ≤ witnessLambda (1 / 4 : ℝ) :=
-      one_le_witnessLambda (by norm_num) (by norm_num)
-    have hL : witnessLambda (1 / 4 : ℝ) ≤ 4 / 3 := witnessLambda_le (by norm_num)
-    have hR : witnessRiemannC (1 / 4 : ℝ) ≤ 20 * (1 / 4 : ℝ) :=
-      witnessRiemannC_le (by norm_num) (by norm_num)
-    have hRt : Real.sqrt (K ^ 2) = K := by
-      rw [Real.sqrt_sq hK0]
-    have hC0 : (0 : ℝ) ≤ witnessRiemannC (1 / 4 : ℝ) :=
-      witnessRiemannC_nonneg (by norm_num) (by norm_num)
-    have hLsq : witnessLambda (1 / 4 : ℝ) ^ 2 ≤ 16 / 9 := by nlinarith [hL1, hL]
-    have hsum : witnessRiemannC (1 / 4 : ℝ) + K ≤ 5 + K := by linarith
-    have hsum0 : (0 : ℝ) ≤ witnessRiemannC (1 / 4 : ℝ) + K := by linarith
-    have hstep : witnessLambda (1 / 4 : ℝ) ^ 2 * (witnessRiemannC (1 / 4 : ℝ) + K) ≤
-        16 / 9 * (5 + K) :=
-      mul_le_mul hLsq hsum hsum0 (by norm_num)
-    rw [hCop, hRt]
-    linarith [hstep]
-  have hpull : normSq0S (I := I) (witnessPullbackMetric (I := I) F ghat s) y' 4
-      (metricRm04At (I := I) (witnessPullbackMetric (I := I) F ghat s) y') ≤
-      (Module.finrank ℝ E : ℝ) ^ 4 * Cop ^ 2 :=
-    rmNormSq_le_of_riemannOp_norm_le (I := I) (witnessPullbackMetric (I := I) F ghat s) y'
-      hCop0 hT2
-  have hnat : normSq0S (I := I) (witnessPullbackMetric (I := I) F ghat s) y' 4
-      (metricRm04At (I := I) (witnessPullbackMetric (I := I) F ghat s) y') =
+  have hEqWin := modelComparison_metricUniformEquivalentOn (I := I)
+    (by norm_num : (0 : ℝ) ≤ 1 / 4) (by norm_num : (1 / 4 : ℝ) < 1) hC hs'
+  have hEq : MetricUniformEquivalentOn (I := I) (M := ↥(sourceOpen (I := I) F))
+      ({y'} : Set ↥(sourceOpen (I := I) F))
+      ((h s).restrictOpen (I := I) (sourceOpen (I := I) F))
+      (PartialDiffeomorph.pullbackMetricOn F (sourceOpen (I := I) F)
+        (sourceOpen_subset (I := I) F) (ghat s)) (witnessLambda (1 / 4 : ℝ)) := by
+    refine ⟨hEqWin.1, ?_⟩
+    intro z hz v
+    rw [Set.mem_singleton_iff] at hz
+    have hz' : z ∈ witnessWindow (I := I) F (1 / 4) h W.model.basepoint := by
+      simpa [hz] using hy'
+    simpa [witnessModelMetric, witnessPullbackMetric, openPullbackMetric] using
+      hEqWin.2 z hz' v
+  have hJ1 : MetricCovDerivOrderBoundOn (I := I) (M := ↥(sourceOpen (I := I) F))
+      ({y'} : Set ↥(sourceOpen (I := I) F)) 1
+      (PartialDiffeomorph.pullbackMetricOn F (sourceOpen (I := I) F)
+        (sourceOpen_subset (I := I) F) (ghat s))
+      ((h s).restrictOpen (I := I) (sourceOpen (I := I) F)) (1 / 4 : ℝ) := by
+    intro z hz
+    rw [Set.mem_singleton_iff] at hz
+    have hz' : z ∈ witnessWindow (I := I) F (1 / 4) h W.model.basepoint := by
+      simpa [hz] using hy'
+    have h := modelComparison_metricCovDerivOrderBoundOn (I := I) hC hs'
+      (a := 1) le_rfl (by
+        have h3 : 3 ≤ modelOrder (1 / 4 : ℝ) :=
+          three_le_modelOrder (by norm_num) (by norm_num)
+        omega)
+    simpa [witnessModelMetric, witnessPullbackMetric, openPullbackMetric] using h z hz'
+  have hJ2 : MetricCovDerivOrderBoundOn (I := I) (M := ↥(sourceOpen (I := I) F))
+      ({y'} : Set ↥(sourceOpen (I := I) F)) 2
+      (PartialDiffeomorph.pullbackMetricOn F (sourceOpen (I := I) F)
+        (sourceOpen_subset (I := I) F) (ghat s))
+      ((h s).restrictOpen (I := I) (sourceOpen (I := I) F)) (1 / 4 : ℝ) := by
+    intro z hz
+    rw [Set.mem_singleton_iff] at hz
+    have hz' : z ∈ witnessWindow (I := I) F (1 / 4) h W.model.basepoint := by
+      simpa [hz] using hy'
+    have h := modelComparison_metricCovDerivOrderBoundOn (I := I) hC hs'
+      (a := 2) (by norm_num) (by
+        have h5 : 5 ≤ modelOrder (1 / 4 : ℝ) :=
+          five_le_modelOrder (by norm_num) (by norm_num)
+        omega)
+    simpa [witnessModelMetric, witnessPullbackMetric, openPullbackMetric] using h z hz'
+  have hL : witnessLambda (1 / 4 : ℝ) ≤ 4 / 3 := witnessLambda_le (by norm_num)
+  have hpull :=
+    DifferentialGeometry.Geometry.Comparison.rmNormSq_le_of_metricComparison_of_quarter_bounds
+      (I := I) (M := M) (N := W.model.M) (ghat s) (h s) F
+      (sourceOpen (I := I) F) (sourceOpen_subset (I := I) F) y'
+      (Λ := witnessLambda (1 / 4 : ℝ)) (Λ' := (1 / 4 : ℝ)) (Λ'' := (1 / 4 : ℝ)) (K := K)
+      hK0 hEq hJ1 hJ2 hmodelnorm hL (by norm_num) (by norm_num)
+  have hnat : normSq0S (I := I)
+      (PartialDiffeomorph.pullbackMetricOn F (sourceOpen (I := I) F)
+        (sourceOpen_subset (I := I) F) (ghat s)) y' 4
+      (metricRm04At (I := I)
+        (PartialDiffeomorph.pullbackMetricOn F (sourceOpen (I := I) F)
+          (sourceOpen_subset (I := I) F) (ghat s)) y') =
       normSq0S (I := I) (ghat s) z 4 (metricRm04At (I := I) (ghat s) z) := by
-    rw [witnessPullbackMetric,
-      rmNormSq_openPullbackMetric (I := I) F (sourceOpen (I := I) F)
-        (sourceOpen_subset (I := I) F) (ghat s) y']
+    change normSq0S (I := I)
+      (openPullbackMetric (I := I) F (sourceOpen (I := I) F)
+        (sourceOpen_subset (I := I) F) (ghat s)) y' 4
+      (metricRm04At (I := I)
+        (openPullbackMetric (I := I) F (sourceOpen (I := I) F)
+          (sourceOpen_subset (I := I) F) (ghat s)) y') =
+      normSq0S (I := I) (ghat s) z 4 (metricRm04At (I := I) (ghat s) z)
+    rw [rmNormSq_openPullbackMetric (I := I) F (sourceOpen (I := I) F)
+      (sourceOpen_subset (I := I) F) (ghat s) y']
     rw [hyz]
   rw [hnat] at hpull
-  refine le_trans hpull ?_
-  have hbase : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 2 * (10 + 2 * K) := by positivity
-  have hsq : Cop ^ 2 ≤ (10 + 2 * K) ^ 2 := by nlinarith [hCop0, hCople]
-  have hfin : (Module.finrank ℝ E : ℝ) ^ 4 * Cop ^ 2 ≤
-      ((Module.finrank ℝ E : ℝ) ^ 2 * (10 + 2 * K)) ^ 2 := by nlinarith [sq_nonneg ((Module.finrank ℝ E : ℝ) ^ 2)]
-  refine le_trans hfin ?_
-  unfold sourceCurvatureBound
-  nlinarith [hbase]
+  simpa [sourceCurvatureBound] using hpull
 
 end Transport
 

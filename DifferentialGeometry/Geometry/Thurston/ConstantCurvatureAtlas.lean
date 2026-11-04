@@ -8,6 +8,11 @@ public import DifferentialGeometry.Geometry.Curvature.WarpedProduct.Exponential
 public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
+public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
+public import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
+public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalRestriction
+public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ModelAtlas
+public import DifferentialGeometry.Geometry.Hyperbolic.ModelChart
 
 @[expose] public section
 
@@ -1193,6 +1198,131 @@ theorem coordinateModelMetric_hyperbolic_hasConstantSectionalCurvature :
 
 end HyperbolicModel
 
+section HyperbolicCurvatureNegOne
+
+local notation "E₃" => EuclideanSpace ℝ (Fin 3)
+
+variable {H : Type*} [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+private theorem riemannOp_eq_of_metric_eqOn_of_sectionalCurvature_eq
+    [T2Space M] [SigmaCompactSpace M]
+    (g g' : SmoothRiemannianMetric I M) {W : Set M} (hW : IsOpen W)
+    (heq : ∀ q ∈ W, g'.inner q = g.inner q) (κ : ℝ)
+    (hsec : ∀ q ∈ W, ∀ v w : TangentSpace I q,
+      LinearIndependent ℝ ![v, w] → Riemannian.sectionalCurvature g q v w = κ)
+    {q : M} (hq : q ∈ W) (X Y Z : TangentSpace I q) :
+    Curvature.riemannOp (Connection.LeviCivita g') q X Y Z =
+      κ • (g'.inner q Y Z • X - g'.inner q X Z • Y) := by
+  let _ : CompleteSpace E₃ := FiniteDimensional.complete ℝ E₃
+  let _ : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
+  let _ : IsManifold I 2 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
+  let _ : IsManifold I 3 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
+  apply Curvature.riemannOp_of_rm g' q κ _ X Y Z
+  apply Curvature.metricRm_of_sec g' q κ
+  intro v w
+  rw [DifferentialGeometry.metricRm04StandardAt_congr_metric g g' hW heq hq,
+    heq q hq]
+  exact Curvature.metricRm04StandardAt_eq_of_sectionalCurvature_eq g κ q (hsec q hq) v w
+
+private theorem modelAtlas_of_curvature_neg_one_sigmaCompact
+    [T2Space M] [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric I M)
+    (hsec : ∀ q (v w : TangentSpace I q), LinearIndependent ℝ ![v, w] →
+      Riemannian.sectionalCurvature g q v w = -1) :
+    ModelAtlas g (DifferentialGeometry.Hyperboloid.riemannianMetric (E := E₃)) := by
+  intro p
+  obtain ⟨g', W, hg', hW, hpW, heq, _⟩ :=
+    exists_riemannianMetricComplete_eqOn_of_isCompact g (isCompact_singleton (x := p))
+  have hR (q : M) (hq : q ∈ W) (X Y Z : TangentSpace I q) :
+      Curvature.riemannOp (Connection.LeviCivita g') q X Y Z =
+        (-1 : ℝ) • (g'.inner q Y Z • X - g'.inner q X Z • Y) :=
+    riemannOp_eq_of_metric_eqOn_of_sectionalCurvature_eq g g' hW heq (-1)
+      (fun z _ => hsec z) hq X Y Z
+  obtain ⟨Φ, hpΦ, hΦW, hΦ⟩ :=
+    DifferentialGeometry.Geometry.Hyperbolic.exists_local_isometry_to_hyperboloid_of_curvature_neg_one
+      g' hg' hW p (hpW (Set.mem_singleton p)) hR
+  refine ⟨Φ, hpΦ, ?_⟩
+  intro y hy v w
+  have h := hΦ y hy v w
+  rw [heq _ (hΦW y hy)] at h
+  exact h
+
+private theorem hasThurstonAtlas_hyperbolic_of_curvature_neg_one_sigmaCompact
+    [T2Space M] [SigmaCompactSpace M]
+    (g : SmoothRiemannianMetric I M)
+    (hsec : ∀ q (v w : TangentSpace I q), LinearIndependent ℝ ![v, w] →
+      Riemannian.sectionalCurvature g q v w = -1) :
+    HasThurstonAtlas g .hyperbolic := by
+  intro x
+  obtain ⟨φ, hx, hφ⟩ := modelAtlas_of_curvature_neg_one_sigmaCompact g hsec x
+  obtain ⟨e, he, hmetric⟩ := DifferentialGeometry.Hyperboloid.hasThurstonAtlas_riemannianMetric (φ.symm x)
+  refine ⟨e.trans φ, ⟨hx, he⟩, ?_⟩
+  intro p hp v w
+  have hed := e.mdifferentiableAt (by decide) hp.1
+  have hep : e p ∈ φ.source := hp.2
+  have hφd : MDifferentiableAt (𝓡 3) I φ (e p) := φ.mdifferentiableAt (by decide) hep
+  change g.inner (φ (e p))
+    (mfderiv (𝓡 3) I (φ ∘ e) p v) (mfderiv (𝓡 3) I (φ ∘ e) p w) =
+    coordinateInner .hyperbolic p
+      (NormedSpace.fromTangentSpace (𝕜 := ℝ) p v) (NormedSpace.fromTangentSpace (𝕜 := ℝ) p w)
+  rw [mfderiv_comp_apply p hφd hed, mfderiv_comp_apply p hφd hed,
+    hφ (e p) hep]
+  exact hmetric p hp.1 v w
+
+theorem hasThurstonAtlas_hyperbolic_of_curvature_neg_one
+    (g : SmoothRiemannianMetric I M)
+    (hcurvature : HasConstantSectionalCurvature g (-1)) :
+    HasThurstonAtlas g .hyperbolic := by
+  intro x
+  let hH : H ≃ₜ E₃ := I.toHomeomorph
+  let _ : T2Space H := hH.symm.t2Space
+  let _ : SecondCountableTopology H := hH.secondCountableTopology
+  let _ : LocallyCompactSpace H := hH.locallyCompactSpace_iff.mpr inferInstance
+  let _ : ChartedSpace H ModelCoordinates := hH.chartedSpace
+  let U : TopologicalSpace.Opens M := ⟨(chartAt H x).source, (chartAt H x).open_source⟩
+  let xU : U := ⟨x, mem_chart_source H x⟩
+  let A : U ≃ₜ (chartAt H x).target := (chartAt H x).toHomeomorphSourceTarget
+  let _ : T2Space U := A.symm.t2Space
+  let _ : SecondCountableTopology U := A.secondCountableTopology
+  let _ : LocallyCompactSpace U := ChartedSpace.locallyCompactSpace H U
+  let _ : SigmaCompactSpace U := inferInstance
+  let gU := g.restrictOpen U
+  have hsecU : ∀ q (v w : TangentSpace I q), LinearIndependent ℝ ![v, w] →
+      Riemannian.sectionalCurvature gU q v w = -1 := by
+    intro q v w hvw
+    change Riemannian.sectionalCurvature (g.restrictOpen U) q v w = -1
+    rw [Riemannian.sectionalCurvature_restrictOpen]
+    exact hcurvature (q : M) v w hvw
+  obtain ⟨e, hx, he⟩ := hasThurstonAtlas_hyperbolic_of_curvature_neg_one_sigmaCompact gU hsecU xU
+  let j := Topology.PartialDiffeomorph.subtypeVal (I := I) U ⟨xU⟩
+  have hj : j.source = Set.univ := U.openPartialHomeomorphSubtypeCoe_source _
+  have hsource : e.symm xU ∈ (e.trans j).source := by
+    refine ⟨e.map_target hx, ?_⟩
+    change e (e.symm xU) ∈ j.source
+    rw [hj]
+    exact Set.mem_univ _
+  have hbase : (e.trans j) (e.symm xU) = x := congrArg Subtype.val (e.right_inv hx)
+  refine ⟨e.trans j, ?_, ?_⟩
+  · rw [← hbase]
+    exact (e.trans j).map_source hsource
+  · intro p hp v w
+    have heD := e.mdifferentiableAt (by decide) hp.1
+    have hjD : MDifferentiableAt I I (Subtype.val : U → M) (e p) :=
+      (contMDiff_subtype_val (I := I) (U := U) (n := ∞)).mdifferentiableAt (by decide)
+    have hcomp : (e.trans j : ModelCoordinates → M) = Subtype.val ∘ e := by
+      funext z
+      rw [PartialDiffeomorph.trans_apply]
+      rfl
+    rw [hcomp]
+    dsimp only [Function.comp_apply]
+    rw [mfderiv_comp_apply p hjD heD, mfderiv_comp_apply p hjD heD,
+      mfderiv_subtype_val_apply, mfderiv_subtype_val_apply]
+    exact he p hp.1 v w
+
+end HyperbolicCurvatureNegOne
+
 section Thurston
 
 local instance factFinrankEuclideanFourConstantCurvature : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
@@ -1248,13 +1378,8 @@ theorem hasThurstonAtlas_euclidean_of_hasConstantSectionalCurvature [SigmaCompac
 theorem hasThurstonAtlas_hyperbolic_of_hasConstantSectionalCurvature [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g)
     (hg : HasConstantSectionalCurvature g (-1)) : HasThurstonAtlas g .hyperbolic := by
-  change CoordinateModelAtlas g .hyperbolic
-  rw [coordinateModelAtlas_iff_actualModelAtlas]
-  exact modelAtlas_of_riemannOp_eq_smul (-1) g (coordinateModelMetric .hyperbolic) hcomplete
-    (coordinateModelMetric_complete .hyperbolic)
-    (riemannOp_eq_smul_of_hasConstantSectionalCurvature hg)
-    (riemannOp_eq_smul_of_hasConstantSectionalCurvature
-      coordinateModelMetric_hyperbolic_hasConstantSectionalCurvature)
+  have _ : RiemannianMetricComplete g := hcomplete
+  exact hasThurstonAtlas_hyperbolic_of_curvature_neg_one g hg
 
 theorem hasThurstonAtlas_of_constantCurvature [SigmaCompactSpace M] {κ : ℝ}
     (hκ : κ = 1 ∨ κ = 0 ∨ κ = -1)

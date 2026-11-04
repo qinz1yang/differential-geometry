@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Cano
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 open Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
@@ -15,18 +14,7 @@ universe u
 namespace RetainedCoreHistory
 variable {P₀ : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u})
 
-private theorem rm_bound_of_stage_eq {K : ObservedHistory.{u}}
-    {first last : Fin (K.eventCount + 1)} {hle : first ≤ last} {x : (K.stage last).Carrier}
-    (B : BackwardPointTrace K first last hle x) {m m' : Fin (K.eventCount + 1)} (hm : m' = m)
-    (h1 : first ≤ m) (h2 : m ≤ last) (h1' : first ≤ m') (h2' : m' ≤ last) (v r : ℝ)
-    (h : r ^ 4 * normSq0S (K.stageMetric m' v) (B.point m' h1' h2') 4
-      (metricRm04At (K.stageMetric m' v) (B.point m' h1' h2')) ≤ 1) :
-    r ^ 4 * normSq0S (K.stageMetric m v) (B.point m h1 h2) 4
-      (metricRm04At (K.stageMetric m v) (B.point m h1 h2)) ≤ 1 := by
-  subst hm
-  exact h
-
-private theorem volume_lower_bound_of_stage_index {κ ρ t₀ : ℝ} (hH : H.NoncollapsedBefore κ ρ t₀)
+theorem volume_ball_ge_of_noncollapsedBefore {κ ρ t₀ : ℝ} (hH : H.NoncollapsedBefore κ ρ t₀)
     (τ : Icc (0 : ℝ) H.toHistory.horizon) (hτ : (τ : ℝ) ≤ t₀)
     (last : Fin (H.eventCount + 1)) (hlast : H.toHistory.activeStage τ = last)
     (p : (H.stage last).Carrier) {r : ℝ} (hr : 0 < r) (hrρ : r ≤ ρ)

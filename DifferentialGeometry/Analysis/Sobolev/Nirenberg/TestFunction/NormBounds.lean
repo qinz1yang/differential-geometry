@@ -44,54 +44,20 @@ private theorem eLpNorm_diffQuot_le_inv
 
 theorem memWkp_diffQuot_one_two
     {u : E → ℝ} (hu : MemWkp 1 2 u univ) (k : Fin d) (h : ℝ) :
-    MemWkp 1 2 (diffQuot k h u) univ := by
-  have huLp : MemLp u 2 volume := by simpa only [Measure.restrict_univ] using hu.memLp
-  apply MemWkp.one_iff_memW1p.mpr
-  refine ⟨?_, fun j => ?_⟩
-  · simpa only [Measure.restrict_univ] using memLp_diffQuot_two k h huLp
-  let g := chosenWeakPartialOrZero 2 j u univ
-  have hgLp : MemLp g 2 volume := by
-    simpa only [Measure.restrict_univ] using chosenWeakPartialOrZero_memLp_of_mem hu.memW1p j
-  refine ⟨diffQuot k h g, ?_, ?_⟩
-  · simpa only [Measure.restrict_univ] using memLp_diffQuot_two k h hgLp
-  · exact hasWeakPartialDeriv_diffQuot k j h
-      (hu.memLp.locallyIntegrable (by norm_num))
-      ((chosenWeakPartialOrZero_memLp_of_mem hu.memW1p j).locallyIntegrable (by norm_num))
-      (chosenWeakPartialOrZero_isWeakPartial_of_mem hu.memW1p j)
+    MemWkp 1 2 (diffQuot k h u) univ :=
+  (memWkp_diffQuot hu k h).1
 
 theorem chosenWeakPartialOrZero_diffQuot_ae
     {u : E → ℝ} (hu : MemWkp 1 2 u univ) (k j : Fin d) (h : ℝ) :
     chosenWeakPartialOrZero 2 j (diffQuot k h u) univ =ᵐ[volume]
-      diffQuot k h (chosenWeakPartialOrZero 2 j u univ) := by
-  have hq := memWkp_diffQuot_one_two hu k h
-  have hg := chosenWeakPartialOrZero_memLp_of_mem hu.memW1p j
-  have hgLp : MemLp (chosenWeakPartialOrZero 2 j u univ) 2 volume := by
-    simpa only [Measure.restrict_univ] using hg
-  have hqg : MemLp (diffQuot k h (chosenWeakPartialOrZero 2 j u univ)) 2
-      (volume.restrict univ) := by
-    simpa only [Measure.restrict_univ] using memLp_diffQuot_two k h hgLp
-  have heq := DeGiorgi.HasWeakPartialDeriv.ae_eq isOpen_univ
-    (chosenWeakPartialOrZero_isWeakPartial_of_mem hq.memW1p j)
-    (hasWeakPartialDeriv_diffQuot k j h
-      (hu.memLp.locallyIntegrable (by norm_num)) (hg.locallyIntegrable (by norm_num))
-      (chosenWeakPartialOrZero_isWeakPartial_of_mem hu.memW1p j))
-    ((chosenWeakPartialOrZero_memLp_of_mem hq.memW1p j).locallyIntegrable (by norm_num))
-    (hqg.locallyIntegrable (by norm_num))
-  simpa only [Measure.restrict_univ] using heq
+      diffQuot k h (chosenWeakPartialOrZero 2 j u univ) :=
+  (memWkp_diffQuot hu k h).2.2 j
 
 theorem wkpNorm_diffQuot_one_two_le
     {u : E → ℝ} (hu : MemWkp 1 2 u univ) (k : Fin d) (h : ℝ) :
     iteratedWeakSobolevNorm 1 2 (diffQuot k h u) univ ≤
       ENNReal.ofReal (2 * |h⁻¹|) * iteratedWeakSobolevNorm 1 2 u univ := by
-  classical
-  rw [wkpNorm_succ_eq_eLpNorm_add_sum_partial 0, wkpNorm_succ_eq_eLpNorm_add_sum_partial 0]
-  simp only [wkpNorm_zero, Measure.restrict_univ, mul_add, Finset.mul_sum]
-  apply add_le_add
-  · exact eLpNorm_diffQuot_le_inv k h
-  · apply Finset.sum_le_sum
-    intro j _
-    rw [eLpNorm_congr_ae (chosenWeakPartialOrZero_diffQuot_ae hu k j h)]
-    exact eLpNorm_diffQuot_le_inv k h
+  simpa only [abs_inv] using (memWkp_diffQuot hu k h).2.1
 
 theorem exists_wkpNorm_nirenbergTestFunction_le
     {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hηc : HasCompactSupport η)

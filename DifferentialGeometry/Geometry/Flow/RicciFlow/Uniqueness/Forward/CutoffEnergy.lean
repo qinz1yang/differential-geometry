@@ -12,7 +12,7 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow
 
 open Bundle Filter Manifold MeasureTheory Set
-open scoped Manifold Topology ContDiff
+open scoped Manifold _root_.Topology ContDiff
 
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Integral.Measure

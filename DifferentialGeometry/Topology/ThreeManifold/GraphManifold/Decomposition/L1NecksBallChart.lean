@@ -43,38 +43,8 @@ theorem exists_ballChart_of_closedCell_interior_bijective (c : ClosedCell 3 → 
     ∃ φ : PartialDiffeomorph (𝓡 3) I (EuclideanSpace ℝ (Fin 3)) M ∞,
       closedBall 0 1 ⊆ φ.source ∧ (∀ y ∈ φ.target, I.IsInteriorPoint y) ∧
         ∀ x : ClosedCell 3, φ x.val = c x := by
-  let U : TopologicalSpace.Opens M :=
-    DifferentialGeometry.Manifold.intrinsicInterior I ∞ (by simp)
-  let c' : ClosedCell 3 → U := fun x => ⟨c x, hcI x⟩
-  obtain ⟨hc', hcb'⟩ := cell_restrict_properties U c' hc hcb
-  let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  have := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
-  let D := DifferentialGeometry.Manifold.interiorAtlasDiffeomorph I ∞ (M := U)
-  have hDb : ∀ y : U, Bijective (mfderiv I (𝓡 3) D y) := fun y =>
-    (D.mfderivToContinuousLinearEquiv (by simp) y).bijective
-  have hA : ContMDiff (𝓡∂ 3) (𝓡 3) ∞ (D ∘ c') := D.contMDiff.comp hc'
-  have hAb : ∀ x, Bijective (mfderiv (𝓡∂ 3) (𝓡 3) (D ∘ c') x) := by
-    intro x
-    rw [mfderiv_comp x (D.contMDiff.mdifferentiableAt (by simp))
-      (hc'.mdifferentiableAt (by simp))]
-    exact (hDb (c' x)).comp (hcb' x)
-  have hAi : Injective (D ∘ c') := fun x y h => hinj (congrArg Subtype.val h)
-  obtain ⟨φ, hsrc, hφ⟩ := exists_ballChart_of_closedCell_bijective (D ∘ c') hA hAi hAb
-  have hne : Nonempty U := ⟨c' ⟨0, by simp⟩⟩
-  let Φ := (φ.trans D.symm.toPartialDiffeomorph).trans
-    (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph I U hne)
-  refine ⟨Φ, ?_, ?_, ?_⟩
-  · intro x hx
-    exact ⟨⟨hsrc hx, trivial⟩, trivial⟩
-  · intro y hy
-    have hy' : y ∈ (DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph I U hne).target :=
-      hy.1
-    rw [DifferentialGeometry.Manifold.openSubtypePartialDiffeomorph_target] at hy'
-    exact hy'
-  · intro x
-    change ((φ x.val : U) : M) = c x
-    rw [hφ x]
-    rfl
+  exact DifferentialGeometry.Topology.Manifold.exists_ballChart_of_closedCell_interior
+    (m := 2) c hc hinj hcb hcI
 
 end Interior
 

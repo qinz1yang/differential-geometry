@@ -39,24 +39,6 @@ def circleOrientation : ManifoldOrientation (𝓡 1) Circle 1 :=
 def productTorusOrientation : ManifoldOrientation torusModel Torus 2 :=
   productOrientation (𝓡 1) (𝓡 1) le_rfl le_rfl circleOrientation circleOrientation
 
-def imageOpensDiffeomorph {M N : Type*} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M] [TopologicalSpace N]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
-    (e : M ≃ₘ⟮𝓡 3, 𝓡 3⟯ N) (U : TopologicalSpace.Opens M) :
-    U ≃ₘ⟮𝓡 3, 𝓡 3⟯
-      (⟨e '' U, e.toHomeomorph.isOpenMap _ U.isOpen⟩ : TopologicalSpace.Opens N) where
-  toFun x := ⟨e x, Set.mem_image_of_mem e x.property⟩
-  invFun y := ⟨e.symm y, by
-    obtain ⟨x, hx, he⟩ := y.property
-    rw [← he, e.symm_apply_apply]
-    exact hx⟩
-  left_inv x := Subtype.ext (e.symm_apply_apply x)
-  right_inv y := Subtype.ext (e.apply_symm_apply y)
-  contMDiff_toFun :=
-    (ContMDiff.subtypeVal_comp_iff _ _).mp (e.contMDiff.comp contMDiff_subtype_val)
-  contMDiff_invFun :=
-    (ContMDiff.subtypeVal_comp_iff _ _).mp (e.symm.contMDiff.comp contMDiff_subtype_val)
-
 namespace TorusPresentation
 
 section Gluing
@@ -146,7 +128,7 @@ def smoothGluing : Smooth T.gluing := by
     quotient_oriented := ?_
     boundary_reversing := T.pairing.reversing
     interiorImage := ⟨e '' T.interiorImage, e.toHomeomorph.isOpenMap _ T.interiorImage.isOpen⟩
-    interiorDiffeomorph := T.interiorDiffeomorph.trans (imageOpensDiffeomorph e T.interiorImage)
+    interiorDiffeomorph := T.interiorDiffeomorph.trans (e.restrOpen T.interiorImage ⟨e '' T.interiorImage, e.toHomeomorph.isOpenMap _ T.interiorImage.isOpen⟩ rfl)
     interior_map := ?_
     seam := fun i => (T.seam i).trans ep
     seam_source := ?_

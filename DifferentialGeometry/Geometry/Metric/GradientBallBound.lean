@@ -4,6 +4,10 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 public import DifferentialGeometry.Analysis.Calculus.NoCrossing
 public import DifferentialGeometry.Analysis.Calculus.IntegralMeanValue
+public import DifferentialGeometry.Analysis.Calculus.SqrtComparison
+public import DifferentialGeometry.Geometry.Operator.GradientEstimate
+import all DifferentialGeometry.Analysis.Calculus.SqrtComparison
+import all DifferentialGeometry.Geometry.Operator.GradientEstimate
 
 @[expose] public section
 
@@ -17,6 +21,9 @@ open Bundle DifferentialGeometry MeasureTheory
 open DifferentialGeometry.Analysis.Calculus
 open scoped Manifold ContDiff ENNReal Topology
 
+open DifferentialGeometry.Analysis.Calculus (abs_deriv_inv_sqrt_le)
+open DifferentialGeometry.Geometry.Operator (hasDerivAt_inv_sqrt)
+
 universe u uE uH
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -26,26 +33,20 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
 theorem fromTangentSpace_apply {x : ℝ} (v : TangentSpace 𝓘(ℝ, ℝ) x) :
     NormedSpace.fromTangentSpace (𝕜 := ℝ) x v = (show ℝ from v) := rfl
 
-private theorem hasDerivAt_inv_sqrt {f : ℝ → ℝ} {fp tau : ℝ}
+private nonrec theorem hasDerivAt_inv_sqrt {f : ℝ → ℝ} {fp tau : ℝ}
     (hf : HasDerivAt f fp tau) (hpos : 0 < f tau) :
     HasDerivAt (fun sigma : ℝ => (Real.sqrt (f sigma))⁻¹)
-      (-(1 / (2 * Real.sqrt (f tau)) * fp) / Real.sqrt (f tau) ^ 2) tau := by
-  have h1 : HasDerivAt (fun sigma : ℝ => Real.sqrt (f sigma))
-      (1 / (2 * Real.sqrt (f tau)) * fp) tau :=
-    (Real.hasDerivAt_sqrt (ne_of_gt hpos)).comp tau hf
-  exact h1.inv (ne_of_gt (Real.sqrt_pos.2 hpos))
+      (-(1 / (2 * Real.sqrt (f tau)) * fp) / Real.sqrt (f tau) ^ 2) tau :=
+  hasDerivAt_inv_sqrt hf hpos
 
-private theorem abs_deriv_inv_sqrt_le {R fp K : ℝ}
+private nonrec theorem abs_deriv_inv_sqrt_le {R fp K : ℝ}
     (hpos : 0 < R) (hb : |fp| ≤ 2 * K * (R * Real.sqrt R)) :
     |-(1 / (2 * Real.sqrt R) * fp) / Real.sqrt R ^ 2| ≤ K := by
-  have hs : 0 < Real.sqrt R := Real.sqrt_pos.2 hpos
-  have hsq : Real.sqrt R ^ 2 = R := Real.sq_sqrt hpos.le
-  rw [abs_div, abs_neg, abs_mul, hsq, abs_of_pos hpos, div_le_iff₀ hpos,
-    abs_of_pos (by positivity : (0 : ℝ) < 1 / (2 * Real.sqrt R)),
-    div_mul_eq_mul_div, one_mul, div_le_iff₀ (by positivity : (0 : ℝ) < 2 * Real.sqrt R)]
-  have heq : 2 * K * (R * Real.sqrt R) = K * R * (2 * Real.sqrt R) := by
-    ring
-  linarith [hb, heq]
+  have h := abs_deriv_inv_sqrt_le (R := R) (fp := fp) (C := 2 * K) hpos (by
+    calc |fp| ≤ 2 * K * (R * Real.sqrt R) := hb
+      _ = 2 * K * R * Real.sqrt R := by ring)
+  convert h using 1
+  ring
 
 private theorem one_div_ten_lt_inv_sqrt_two_sub_inv_sqrt_three :
     (1 : ℝ) / 10 < (Real.sqrt 2)⁻¹ - (Real.sqrt 3)⁻¹ := by
@@ -71,19 +72,8 @@ private theorem exists_path_lintegral_speed_lt_of_mem_closedBall
         (g.inner (gamma tau) (mfderiv 𝓘(ℝ, ℝ) I gamma tau (realTangentOne tau))
           (mfderiv 𝓘(ℝ, ℝ) I gamma tau (realTangentOne tau))))) <
         ENNReal.ofReal (r + eta) := by
-  have hball : riemannianEDistOf (I := I) g z y ≤ ENNReal.ofReal r := hy
-  have hlt : riemannianEDistOf (I := I) g z y < ENNReal.ofReal (r + eta) :=
-    lt_of_le_of_lt hball ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hr).2 (by linarith))
-  let : Bundle.RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
-  have hlt' : Manifold.riemannianEDist I z y < ENNReal.ofReal (r + eta) := hlt
-  obtain ⟨gamma, h0, h1, hsm, hlen, -, -⟩ :=
-    Manifold.exists_lt_locally_constant_of_riemannianEDist_lt hlt' zero_lt_one
-  refine ⟨gamma, hsm, h0, h1, ?_⟩
-  rw [Manifold.pathELength_eq_lintegral_mfderiv_Icc] at hlen
-  refine lt_of_le_of_lt (le_of_eq ?_) hlen
-  refine lintegral_congr fun tau => ?_
-  rw [← ofReal_norm, norm_eq_sqrt_real_inner]
-  congr 2
+  exact DifferentialGeometry.Geometry.Operator.exists_path_lintegral_speed_lt_of_mem_closedBall
+    (I := I) g hr heta hy
 
 theorem le_three_mul_of_gradient_bound_on_ball
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)

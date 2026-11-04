@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
 public import DifferentialGeometry.Topology.Manifold.OrientationExhaustion
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+public import DifferentialGeometry.Topology.Manifold.OrientationLimit
 
 @[expose] public section
 
@@ -34,39 +35,8 @@ theorem exists_subsequence_preserves_tangentOrientation
         ∃ hf : Function.Bijective
             (mfderiv ThreeSpaceModel ThreeSpaceModel ((F.compSubseq σ hσ).partialDiffeomorph i) y),
           PreservesTangentOrientationAt O (o ((f ∘ σ) i))
-            ((F.compSubseq σ hσ).partialDiffeomorph i) y hf := by
-  let U : ℕ → TopologicalSpace.Opens P.M := fun i =>
-    ⟨(F.partialDiffeomorph i).source, (F.partialDiffeomorph i).open_source⟩
-  have hU : Monotone U := F.source_exhausts.monotone
-  have hcover : ∀ x : P.M, ∃ i, x ∈ U i := by
-    intro x
-    obtain ⟨i, hi⟩ := F.source_exhausts.subset {x} isCompact_singleton
-    exact ⟨i, hi i le_rfl (Set.mem_singleton x)⟩
-  have hmain (n : ℕ) (hn : Module.finrank ℝ ThreeSpace = n)
-      (oN : ∀ i, ManifoldOrientation ThreeSpaceModel (X.obj (f i)).M n) :
-      ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∃ O : ManifoldOrientation ThreeSpaceModel P.M n,
-        ∀ i y, y ∈ (F.partialDiffeomorph (σ i)).source →
-          ∃ hf : Function.Bijective (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph (σ i)) y),
-            Orientation.map (Fin n)
-              (LinearEquiv.ofBijective
-                (mfderiv ThreeSpaceModel ThreeSpaceModel (F.partialDiffeomorph (σ i)) y).toLinearMap hf)
-              (O.orientation y) = (oN (σ i)).orientation (F.partialDiffeomorph (σ i) y) := by
-    cases hn
-    let oS := fun i => smoothOrientationOfManifoldOrientation ThreeSpaceModel (oN i)
-    obtain ⟨σ, hσ, O, hO⟩ :=
-      exists_subsequence_preserves_smoothOrientation_on_monotone_open_cover ThreeSpaceModel
-        U hU hcover hconn P.basepoint F.base_mem F.partialDiffeomorph
-        (fun _ => Set.Subset.rfl) oS
-    obtain ⟨O', hO'⟩ := exists_manifoldOrientation_eq_of_smoothOrientation ThreeSpaceModel O
-    refine ⟨σ, hσ, O', fun i y hy => ?_⟩
-    rw [hO']
-    exact hO i y hy
-  let oN : ∀ i, ManifoldOrientation ThreeSpaceModel (X.obj (f i)).M 3 := fun i =>
-    { dimension_eq := by simp [ThreeSpace]
-      orientation := (o (f i)).orientation
-      locally_constant := (o (f i)).locally_constant }
-  obtain ⟨σ, hσ, O, hO⟩ := hmain 3 (by simp [ThreeSpace]) oN
-  exact ⟨σ, hσ, ⟨O.orientation, O.locally_constant⟩, hO⟩
+            ((F.compSubseq σ hσ).partialDiffeomorph i) y hf :=
+  DifferentialGeometry.Topology.Manifold.exists_subsequence_preserves_tangentOrientation F hconn o
 
 theorem exists_oriented_subsequence_with_canonical_domains
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel}

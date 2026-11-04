@@ -6,28 +6,39 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CurveRepresentation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.TimeTranslation
 public import DifferentialGeometry.Analysis.Calculus.InitialInterval
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import all DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientBounds
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CurveRepresentation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
 
 @[expose] public section
 
+attribute [local instance] AddCircle.AddCircleFirstJet.instNeZeroNatFinrankReal_differentialGeometry
+
 open DifferentialGeometry.Analysis.Parabolic (circleFirstJet)
 
 
+
 open DifferentialGeometry.Analysis.Parabolic (coordinateMultiplication shifted_circle_operator_identity shifted_tame_estimate extendClosedBall extendClosedBall_apply extendClosedBall_bounds exists_small_coefficient_radius circleHsPiCongr circleHsPiCongr_apply circleHsPiCongr_norm)
+
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion shiftedRemainder)
+
 
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambientSobolev scalarH1ToContinuous_ambientSobolev tensorHsCongrL_ccTensorToHs ScalarVectorTimeCoefficients ambientCoefficients initial_diffusion_coefficients ambientCoefficients_eval_of_eq_circleFirstJet)
 
+
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (scalarVectorTimeCoefficients_rhs_continuousOn)
+
 
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolev)
 
+
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (exists_continuousOn_fixedAmbientSobolev_curve_with_initial)
+
 
 section
 noncomputable section
@@ -44,9 +55,9 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Curvature
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+attribute [local instance] AddCircle.AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry
 
-private theorem scalarH1PiToContinuous_parameter_rhs
+theorem _root_.AddCircle.scalarH1PiToContinuous_mul_parameterSecondDerivative_add
     {n : ℕ} (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (W : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
     (a : TensorHs g₀ 0 0 ((1 : ℕ) : ℝ))
@@ -229,7 +240,8 @@ private theorem ambient_rhs_eval_of_h3_state :
       ContinuousLinearMap.piLpMap_apply, circleHsPiCongr_apply,
       tensorHsInclusion_coeff, tensorHsCongrL_apply, hcoeff, v]
   refine ⟨hgeom'.1, ?_⟩
-  have hrhs := scalarH1PiToContinuous_parameter_rhs g₀ W alpha reaction x
+  have hrhs :=
+    AddCircle.scalarH1PiToContinuous_mul_parameterSecondDerivative_add g₀ W alpha reaction x
   change WithLp.toLp 2 (scalarH1PiToContinuous g₀ (S (m alpha (Q W) + reaction))
     (x : AddCircle (1 : ℝ))) = _ at hrhs
   rw [ha, hb] at hrhs
@@ -305,7 +317,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Curvature
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+attribute [local instance] AddCircle.AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -319,7 +331,7 @@ variable (c₀ : SmoothImmersion (I := I) (M := M))
   (hEU : range e ⊆ U) (hleft : ∀ p, r (e p) = p) (β : U)
   (hG : MetricFamilySmoothOn D (fun t => Geometry.Riemannian.retractionMetric (g t) he hr))
 
-private theorem ambient_rhs_eval_of_curve_state_at :
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.scalarH1PiToContinuous_eq_curveShorteningParametricChartRhs :
     let C := ambientCoefficients c₀ g ht₀ he hr hEU hleft β hG
     let g₀ := c₀.pullbackMetric (g 0)
     let f₀ := ambientSobolev c₀ (g 0) e he (((1 : ℕ) : ℝ) + 2)
@@ -431,7 +443,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] {n : ℕ}
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+attribute [local instance] AddCircle.AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry
 
 omit [TopologicalSpace M] [T2Space M] in
 private theorem hasDerivWithinAt_displacement_of_chart_rhs
@@ -467,7 +479,7 @@ private theorem hasDerivWithinAt_displacement_of_chart_rhs
   rfl
 
 omit [TopologicalSpace M] [T2Space M] in
-private theorem exists_strongPair_of_observed_curve
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap.exists_timeH1_displacement_of_observed_curve
     (c : CurveMap M) (e : M → EuclideanSpace ℝ (Fin n))
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (P L : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2) →L[ℝ]
@@ -543,9 +555,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] {n : ℕ}
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+attribute [local instance] AddCircle.AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry
 
-private theorem exists_strongPair_of_parametric_curve
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_timeH1_displacement_of_parametric_equation
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval} (ht₀ : 0 ∈ D.regular)
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) n)
@@ -640,7 +652,7 @@ private theorem exists_strongPair_of_parametric_curve
         scalarH1PiToContinuous g₀ (V t) (x : AddCircle (1 : ℝ)) := by
     exact hRraw c t ⟨ht.1, ht.2.trans hTR⟩
       (W t) (hWeval t ht) (hJW t ht) x
-  exact exists_strongPair_of_observed_curve c e.map g₀ P L hT f₀ W V R
+  exact CurveMap.exists_timeH1_displacement_of_observed_curve c e.map g₀ P L hT f₀ W V R
     hWcont hV hWzero hWeval hgeom hR
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
@@ -663,13 +675,9 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+attribute [local instance] AddCircle.AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry
 
-private local instance {ι : Type*} [Fintype ι]
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :
-    NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g 0 0 a)) := inferInstance
-
-private theorem circle_shifted_strongPair_eq
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.circle_strongPair_eq_of_coefficient_bounds
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ)
     (m : TensorHs g 0 0 (n : ℝ) →L[ℝ] CircleHsPi g ι (n : ℝ) →L[ℝ] CircleHsPi g ι (n : ℝ))
@@ -800,22 +808,6 @@ end DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 end
 
 section
-open Set
-
-private theorem exists_common_initial_interval_norm_le
-    {E F : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
-    [SeminormedAddCommGroup F] [NormedSpace ℝ F]
-    {T r : ℝ} (hT : 0 < T) (hr : 0 < r) (L : E →L[ℝ] F)
-    {W₁ W₂ : ℝ → E} {f₀ : E}
-    (hW₁ : ContinuousOn W₁ (Icc 0 T)) (hW₂ : ContinuousOn W₂ (Icc 0 T))
-    (hW₁₀ : W₁ 0 = f₀) (hW₂₀ : W₂ 0 = f₀) :
-    ∃ δ : ℝ, 0 < δ ∧ δ ≤ T ∧ ∀ t ∈ Icc 0 δ,
-      ‖L (W₁ t - f₀)‖ ≤ r ∧ ‖L (W₂ t - f₀)‖ ≤ r := by
-  exact DifferentialGeometry.Analysis.exists_pos_forall_mem_Icc_norm_apply_sub_le
-    hT hr L hW₁ hW₂ hW₁₀ hW₂₀
-end
-
-section
 noncomputable section
 
 open MeasureTheory Set Filter
@@ -832,11 +824,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-
-private local instance {ι : Type*} [Fintype ι]
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :
-    NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g 0 0 a)) := inferInstance
+attribute [local instance] AddCircle.AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry
 
 private theorem circle_physical_rhs_sub_laplacian_eq_shifted
     {ι : Type*} [Fintype ι]
@@ -970,12 +958,12 @@ private theorem circle_physical_strongPair_eq
     hfield₁ hstate₁ hforce₁ (fun t hW => hresidual (W₁ t) t hW)
   have hf₂ := ae_residual_lift_of_ball_imp K hzero N field₂ force₂ W₂ f₀ F hRouter
     hfield₂ hstate₂ hforce₂ (fun t hW => hresidual (W₂ t) t hW)
-  exact (circle_shifted_strongPair_eq
+  exact (circle_strongPair_eq_of_coefficient_bounds
     g 1 m Q D (Q f₀) d q alpha reaction hR hT hTτ Ca Ca Cb
     halip haclose hreaction force₁ force₂ u₁ u₂ field₁ field₂
     htrace hlink₁.symm hlink₂.symm hpde₁ hpde₂ hstate₁ hstate₂ hf₁ hf₂ hcontract).2.2
 
-private theorem circle_continuous_state_eq_on_of_radius
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.circle_timeH1_eq_on_of_contraction_bound
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
     let K : (CircleHsPi g ι (((1 : ℕ) : ℝ) + 2)) →L[ℝ] (CircleHsPi g ι (((1 : ℕ) : ℝ) + 1)) :=
@@ -1088,7 +1076,7 @@ private theorem circle_continuous_state_eq_on_of_radius
     hlink₁s hlink₂s hpde₁s hpde₂s hstate₁s hstate₂s hcontract
   exact circle_initial_slice_eqOn_of_eq hδT u₁ u₂ huEq
 
-private theorem circle_continuous_state_local_uniqueness
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.circle_exists_initial_interval_eq_of_lipschitz_coefficients
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
     let X : Type _ := CircleHsPi g ι (((1 : ℕ) : ℝ) + 2)
@@ -1139,7 +1127,8 @@ private theorem circle_continuous_state_local_uniqueness
     appHs g 0 0 (1 : ℕ) (scalarCc g (AddCircle.laplacianDriftCoefficient g)))
   obtain ⟨r, hr, hrOuter, _, _, _, η, hη, hηT, hcontract⟩ :=
     exists_pos_shifted_tame_radius_window m Q D d f₀ Ca Ca Cb houter hT hT1 field₁ field₂
-  obtain ⟨ζ, hζ, _, hKsmall⟩ := exists_common_initial_interval_norm_le
+  obtain ⟨ζ, hζ, _, hKsmall⟩ :=
+    DifferentialGeometry.Analysis.exists_pos_forall_mem_Icc_norm_apply_sub_le
     hT hr K hW₁ hW₂ hW₁0 hW₂0
   let δ := min η (min ζ r)
   have hδ : 0 < δ := lt_min hη (lt_min hζ hr)
@@ -1161,7 +1150,7 @@ private theorem circle_continuous_state_local_uniqueness
       hcontract 0 δ le_rfl hδT (by simpa only [sub_zero] using hδ.le)
         (by simpa only [sub_zero] using hδη)
   refine ⟨δ, hδ, hδT, ?_⟩
-  exact circle_continuous_state_eq_on_of_radius (ι := ι) g
+  exact _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.circle_timeH1_eq_on_of_contraction_bound (ι := ι) g
     houter hr.le hrOuter hδ hδT hδr A B Ca Cb hA hB hA0 f₀ W₁ W₂
     u₁ u₂ field₁ field₂ force₁ force₂ htrace hfield₁ hfield₂ hforce₁ hforce₂
     hlink₁ hlink₂ hpde₁ hpde₂ hstates hcontract'
@@ -1176,6 +1165,7 @@ noncomputable section
 
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev (exists_timeH1_strongPair_comp)
 
+
 open MeasureTheory Set
 open scoped Manifold NNReal
 
@@ -1187,7 +1177,7 @@ open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+attribute [local instance] AddCircle.AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry
 
 private theorem circle_continuous_state_local_uniqueness_projected
     {ι : Type*} [Fintype ι]
@@ -1272,7 +1262,7 @@ private theorem circle_continuous_state_local_uniqueness_projected
     filter_upwards [R.coeFn_compLpL force₂, hforce₂] with t ht hf
     intro hz
     rw [ht, hf hz, map_sub, hRS, hRS]
-  obtain ⟨δ, hδ, hδT, heq⟩ := circle_continuous_state_local_uniqueness
+  obtain ⟨δ, hδ, hδT, heq⟩ := circle_exists_initial_interval_eq_of_lipschitz_coefficients
     g houter hT hT1 A B Ca Cb hA hB hA0 f₀ W₁ W₂ hW₁ hW₂ hW₁0 hW₂0
     v₁ v₂ field₁ field₂ (R.compLpL 2 (timeMeasure T) force₁)
       (R.compLpL 2 (timeMeasure T) force₂) (hvzero₁.trans hvzero₂.symm)
@@ -1305,9 +1295,9 @@ open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Sobolev
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+attribute [local instance] AddCircle.AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry
 
-private theorem continuous_state_local_uniqueness_of_coefficients
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_initial_interval_eq
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ}
@@ -1495,7 +1485,7 @@ open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+attribute [local instance] AddCircle.AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry
 
 private theorem curve_eq_on_of_displacement_eq
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1544,7 +1534,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem parametric_equation_mono
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.CurveMap.parametric_equation_mono
     (g : ℝ → SmoothRiemannianMetric I M) {T S : ℝ}
     {c : CurveMap M} (hc : c.SmoothOn (I := I) (Icc 0 T))
     (heq : ∀ x t, t ∈ Icc 0 T →
@@ -1596,9 +1586,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] {n : ℕ}
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+attribute [local instance] AddCircle.AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry
 
-private theorem local_uniqueness_of_parametric_curve_and_observed_pair
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_initial_interval_eq_of_parametric_curve_and_sobolev_solution
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval}
     (ht₀ : 0 ∈ D.regular)
@@ -1663,14 +1653,14 @@ private theorem local_uniqueness_of_parametric_curve_and_observed_pair
     W₁ hW₁ hW₁0 hW₁eval alpha reaction V u₁ field₁ force₁
     htrace₁ hrep₁ hfield₁ hforce₁ hlink₁ hpde₁
   dsimp only [C, g₀, f₀, J, K, P, S, Q, m, L, alpha, reaction, V] at *
-  have hprod := exists_strongPair_of_parametric_curve c₀ g ht₀ e hret hEU hleft β hG (T := T)
+  have hprod := exists_timeH1_displacement_of_parametric_equation c₀ g ht₀ e hret hEU hleft β hG (T := T)
   rw [hC] at hprod
   dsimp only at hprod
   obtain ⟨W₂, hW₂, hW₂0, _, hW₂eval, _, u₂, field₂, force₂,
       htrace₂, hrep₂, hfield₂, hforce₂, hlink₂, hpde₂⟩ :=
     hprod hT hTC c₂ hc₂ hi₂ hinit₂ heq₂ hsmall₂
   have hinitial := initial_diffusion_coefficients c₀ g e.smooth hret hEU hleft β C
-  have huniq := continuous_state_local_uniqueness_of_coefficients g₀ C hinitial (S := T)
+  have huniq := _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_initial_interval_eq g₀ C hinitial (S := T)
   dsimp only [C, g₀, f₀, J, K, P, S, Q, m, L] at huniq
   specialize huniq hT hT1 f₀ W₁ W₂ hW₁ hW₂ hW₁0 hW₂0
   specialize huniq u₁ u₂ field₁ field₂ force₁ force₂
@@ -1710,91 +1700,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] {n : ℕ}
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+attribute [local instance] AddCircle.AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry
 
-private theorem local_uniqueness_of_small_parametric_curves
-    (c₀ : SmoothImmersion (I := I) (M := M))
-    (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval}
-    (ht₀ : 0 ∈ D.regular)
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) n)
-    {ret : EuclideanSpace ℝ (Fin n) → M}
-    {U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin n))}
-    (hret : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ ret U)
-    (hEU : range e.map ⊆ U) (hleft : ∀ p, ret (e.map p) = p) (β : U)
-    (hG : MetricFamilySmoothOn D
-      (fun t => Geometry.Riemannian.retractionMetric (g t) e.smooth hret)) :
-  let C := ambientCoefficients c₀ g ht₀ e.smooth hret hEU hleft β hG
-  let g₀ := c₀.pullbackMetric (g 0)
-  let f₀ := ambientSobolev c₀ (g 0) e.map e.smooth (((1 : ℕ) : ℝ) + 2)
-  let J := (circleFirstJet (ι := Fin n) g₀).comp
-    (circleHsPiCongr g₀ (Fin n)
-      (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-  let K := circleHsPiInclusion g₀ (Fin n)
-    (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2)
-    ∀ {T : ℝ} (hT : 0 < T), T ≤ ScalarVectorTimeCoefficients.radius C → T ≤ 1 →
-    ∀ {c₁ c₂ : CurveMap M}
-      (hc₁ : c₁.SmoothOn (I := I) (Icc 0 T))
-      (hc₂ : c₂.SmoothOn (I := I) (Icc 0 T))
-      (hi₁ : c₁.ImmersedOn (I := I) (Icc 0 T))
-      (hi₂ : c₂.ImmersedOn (I := I) (Icc 0 T)),
-      (∀ z, c₁ z 0 = c₀.map z) → (∀ z, c₂ z 0 = c₀.map z) →
-      (∀ x t, t ∈ Icc 0 T → c₁.velocity (I := I) (Icc 0 T) x t =
-        c₁.speed g x t ^ (-2 : ℤ) • c₁.Dx g c₁.X x t) →
-      (∀ x t, t ∈ Icc 0 T → c₂.velocity (I := I) (Icc 0 T) x t =
-        c₂.speed g x t ^ (-2 : ℤ) • c₂.Dx g c₂.X x t) →
-      (∀ t (ht : t ∈ Icc 0 T),
-        ‖J (K (fixedAmbientSobolev e g₀ (slice c₁ hc₁ hi₁ t ht) - f₀))‖ ≤
-          ScalarVectorTimeCoefficients.radius C) →
-      (∀ t (ht : t ∈ Icc 0 T),
-        ‖J (K (fixedAmbientSobolev e g₀ (slice c₂ hc₂ hi₂ t ht) - f₀))‖ ≤
-          ScalarVectorTimeCoefficients.radius C) →
-      ∃ δ > 0, δ ≤ T ∧ ∀ z t, t ∈ Icc 0 δ → c₁ z t = c₂ z t := by
-  generalize hC : ambientCoefficients c₀ g ht₀ e.smooth hret hEU hleft β hG = C₁
-  intro C g₀ f₀ J K T hT hTC hT1 c₁ c₂ hc₁ hc₂ hi₁ hi₂ hinit₁ hinit₂
-    heq₁ heq₂ hsmall₁ hsmall₂
-  dsimp only [C, g₀, f₀, J, K] at *
-  have hprod := exists_strongPair_of_parametric_curve c₀ g ht₀ e hret hEU hleft β hG (T := T)
-  rw [hC] at hprod
-  dsimp only at hprod
-  obtain ⟨W₁, hW₁, hW₁0, _, hW₁eval, _, u₁, field₁, force₁,
-      htrace₁, hrep₁, hfield₁, hforce₁, hlink₁, hpde₁⟩ :=
-    hprod hT hTC c₁ hc₁ hi₁ hinit₁ heq₁ hsmall₁
-  have hnext := local_uniqueness_of_parametric_curve_and_observed_pair
-    c₀ g ht₀ e hret hEU hleft β hG (T := T)
-  rw [hC] at hnext
-  dsimp only [C, g₀, f₀, J, K] at hnext
-  exact hnext hT hTC hT1 hc₂ hi₂ hinit₂ heq₂ hsmall₂ W₁ hW₁ hW₁0 hW₁eval
-    u₁ field₁ force₁ htrace₁ hrep₁ hfield₁ hforce₁ hlink₁ hpde₁
-
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-end
-end
-
-section
-noncomputable section
-
-open MeasureTheory Filter Set
-open scoped Manifold ContDiff NNReal ENNReal
-
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic
-open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Analysis.Sobolev
-open DifferentialGeometry.Geometry.Curvature
-
-variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-  [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [T2Space M] {n : ℕ}
-
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-
-private theorem exists_initial_interval_eq_of_parametric_curves_of_retraction
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_initial_interval_eq_of_parametric_curves_of_retraction
     (c₀ : SmoothImmersion (I := I) (M := M))
     (g : ℝ → SmoothRiemannianMetric I M) {D : RealTimeInterval}
     (ht₀ : 0 ∈ D.regular)
@@ -1829,7 +1737,8 @@ private theorem exists_initial_interval_eq_of_parametric_curves_of_retraction
     exists_continuousOn_fixedAmbientSobolev_curve_with_initial e (g 0) c₀ hT hc₁ hi₁ hinit₁
   obtain ⟨Wb, hWb, hWb0, hWbslice, _⟩ :=
     exists_continuousOn_fixedAmbientSobolev_curve_with_initial e (g 0) c₀ hT hc₂ hi₂ hinit₂
-  obtain ⟨s, hs, hsT, hstate⟩ := exists_common_initial_interval_norm_le
+  obtain ⟨s, hs, hsT, hstate⟩ :=
+    DifferentialGeometry.Analysis.exists_pos_forall_mem_Icc_norm_apply_sub_le
     hT (ScalarVectorTimeCoefficients.radius_pos C) (J.comp K) hWa hWb hWa0 hWb0
   let S := min s (min (ScalarVectorTimeCoefficients.radius C) 1)
   have hS : 0 < S := lt_min hs (lt_min (ScalarVectorTimeCoefficients.radius_pos C) zero_lt_one)
@@ -1857,13 +1766,21 @@ private theorem exists_initial_interval_eq_of_parametric_curves_of_retraction
     have h := (hstate t ⟨ht.1, ht.2.trans hSs⟩).2
     rw [hWbslice t (hsub ht)] at h
     exact h
-  have hlocal := local_uniqueness_of_small_parametric_curves
-    c₀ g ht₀ e hret hEU hleft β hG (T := S)
   dsimp only [C, g₀, f₀, J, K] at hSC hsmall₁ hsmall₂
-  dsimp only at hlocal
-  obtain ⟨δ, hδ, hδS, heqδ⟩ := hlocal hS hSC hS1 hc₁S hc₂S hi₁S hi₂S
-    hinit₁ hinit₂ (CurveMap.parametric_equation_mono g hc₁ heq₁ hS hST)
-    (CurveMap.parametric_equation_mono g hc₂ heq₂ hS hST) hsmall₁ hsmall₂
+  have heq₁S := CurveMap.parametric_equation_mono g hc₁ heq₁ hS hST
+  have heq₂S := CurveMap.parametric_equation_mono g hc₂ heq₂ hS hST
+  have hprod := exists_timeH1_displacement_of_parametric_equation
+    c₀ g ht₀ e hret hEU hleft β hG (T := S)
+  dsimp only at hprod
+  obtain ⟨W₁, hW₁, hW₁0, _, hW₁eval, _, u₁, field₁, force₁,
+      htrace₁, hrep₁, hfield₁, hforce₁, hlink₁, hpde₁⟩ :=
+    hprod hS hSC c₁ hc₁S hi₁S hinit₁ heq₁S hsmall₁
+  have hnext := exists_initial_interval_eq_of_parametric_curve_and_sobolev_solution
+    c₀ g ht₀ e hret hEU hleft β hG (T := S)
+  dsimp only at hnext
+  obtain ⟨δ, hδ, hδS, heqδ⟩ := hnext hS hSC hS1 hc₂S hi₂S hinit₂ heq₂S hsmall₂
+    W₁ hW₁ hW₁0 hW₁eval u₁ field₁ force₁
+    htrace₁ hrep₁ hfield₁ hforce₁ hlink₁ hpde₁
   exact ⟨δ, hδ, hδS.trans hST, heqδ⟩
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion

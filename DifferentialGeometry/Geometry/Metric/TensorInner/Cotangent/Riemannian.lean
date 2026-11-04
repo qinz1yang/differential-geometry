@@ -5,6 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 public import Mathlib.Geometry.Manifold.Algebra.Structures
 public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
+public import DifferentialGeometry.Analysis.InnerProductSpace.DualMetric
 
 @[expose] public section
 
@@ -400,37 +401,34 @@ theorem cotangentInner_eq_coord
       ∑ i : Idx, ∑ j : Idx,
         gInv i j * cotangentToDual (I := I) α (basis i) *
           cotangentToDual (I := I) β (basis j) := by
-  calc
-    cotangentInner (I := I) g x α β
-        = g.inner x (cotangentSharp (I := I) g x α)
-            (cotangentSharp (I := I) g x β) := rfl
-    _ = cotangentToDual (I := I) α (cotangentSharp (I := I) g x β) := by
-          rw [cotangentSharp_inner]
-    _ = cotangentToDual (I := I) α
-          (∑ i : Idx,
-            (∑ j : Idx, gInv i j * cotangentToDual (I := I) β (basis j)) •
-              basis i) := by
-          rw [cotangentSharp_eq_sum_inv (I := I) g x basis gInv hinv β]
-    _ = ∑ i : Idx, ∑ j : Idx,
-          gInv i j * cotangentToDual (I := I) α (basis i) *
-            cotangentToDual (I := I) β (basis j) := by
-          rw [map_sum]
-          apply Finset.sum_congr rfl
-          intro i _
-          rw [map_smul]
-          change (∑ j : Idx, gInv i j * cotangentToDual (I := I) β (basis j)) *
-              cotangentToDual (I := I) α (basis i) =
-            ∑ j : Idx,
-              gInv i j * cotangentToDual (I := I) α (basis i) *
-                cotangentToDual (I := I) β (basis j)
-          rw [Finset.sum_mul]
-          apply Finset.sum_congr rfl
-          intro j _
-          change (gInv i j * cotangentToDual (I := I) β (basis j)) *
-              cotangentToDual (I := I) α (basis i) =
-            gInv i j * cotangentToDual (I := I) α (basis i) *
-              cotangentToDual (I := I) β (basis j)
-          ring
+  classical
+  let D := tangentMetricData (I := I) g x
+  let B := D.metric.flat
+  let αd : Module.Dual Real (TangentSpace I x) := cotangentToDualLinear (I := I) α
+  let βd : Module.Dual Real (TangentSpace I x) := cotangentToDualLinear (I := I) β
+  have hmain :=
+    DifferentialGeometry.Analysis.InnerProductSpace.flat_symm_inner_eq_sum_inv_gram
+      (V := TangentSpace I x) (ι := Idx) B D.metric.symm basis αd βd
+  have hGinv : (Matrix.of (fun i j => g.inner x (basis i) (basis j)))⁻¹ = Matrix.of gInv := by
+    apply Matrix.inv_eq_right_inv
+    ext i j
+    change (∑ k : Idx, g.inner x (basis i) (basis k) * gInv k j) =
+      (1 : Matrix Idx Idx Real) i j
+    rw [Matrix.one_apply]
+    exact (hinv i j).2
+  have hGmat : (Matrix.of (fun i j => B (basis i) (basis j))) =
+      Matrix.of (fun i j => g.inner x (basis i) (basis j)) := by
+    ext i j
+    exact D.realizes_inner (basis i) (basis j)
+  have hmain' : (B (B.symm αd)) (B.symm βd) =
+      ∑ i : Idx, ∑ j : Idx,
+        (Matrix.of (fun i j => g.inner x (basis i) (basis j)))⁻¹ i j *
+          αd (basis i) * βd (basis j) := by
+    rw [hGmat] at hmain
+    exact hmain
+  rw [hGinv] at hmain'
+  change (B (B.symm αd)) (B.symm βd) = _
+  exact hmain'
 
 theorem cotangentMetricData_inner_eq_coord
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]

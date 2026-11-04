@@ -10,7 +10,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Connection
 
 open Bundle Filter
-open scoped Topology Manifold ContDiff BigOperators
+open scoped _root_.Topology Manifold ContDiff BigOperators
 open DifferentialGeometry.Geometry.Operator
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

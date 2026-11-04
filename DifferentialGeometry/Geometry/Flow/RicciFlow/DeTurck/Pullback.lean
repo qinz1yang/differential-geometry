@@ -17,7 +17,7 @@ namespace DifferentialGeometry
 namespace RicciFlow
 
 open Bundle Set
-open scoped Manifold Topology ContDiff
+open scoped Manifold _root_.Topology ContDiff
 
 open DifferentialGeometry.RicciFlow.DeTurck
 open DifferentialGeometry.RicciFlow.Pullback

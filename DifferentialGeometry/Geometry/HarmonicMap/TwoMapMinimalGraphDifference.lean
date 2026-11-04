@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphReparametrization
 public import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphDifference
+public import DifferentialGeometry.Analysis.Elliptic.QuasilinearLinearization
 
 @[expose] public section
 
@@ -18,6 +19,9 @@ open scoped Topology ContDiff Manifold Interval
 namespace DifferentialGeometry.Geometry
 
 private abbrev GraphJet := ℝ × (ℂ →L[ℝ] ℝ)
+
+private theorem graphJet_eq_general :
+    GraphJet = DifferentialGeometry.Analysis.GraphJet := rfl
 
 section MetricJets
 

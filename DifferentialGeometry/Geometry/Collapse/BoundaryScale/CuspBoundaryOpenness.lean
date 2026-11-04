@@ -179,13 +179,33 @@ theorem CuspEmbedding.isOpen_image {W : CompactCarrier.{u}}
   rintro y ⟨p, hp, rfl⟩
   rcases (p.2.property : 0 ≤ p.2.val 0).eq_or_lt with h0 | hpos
   · exact e.image_mem_nhds_of_height_zero hS hSd hp h0.symm
-  · obtain ⟨Φ, hpΦ, -, heq, -, -⟩ := e.exists_finiteInteriorPatch (hSd hp) hpos
-    have hopen : IsOpen (Φ '' (Φ.source ∩ S)) :=
-      Φ.toOpenPartialHomeomorph.isOpen_image_source_inter hS
-    have hmem : e.toFun p ∈ Φ '' (Φ.source ∩ S) := ⟨p, ⟨hpΦ, hp⟩, (heq hpΦ).symm⟩
-    apply Filter.mem_of_superset (hopen.mem_nhds hmem)
-    rintro z ⟨q, ⟨hqΦ, hqS⟩, rfl⟩
-    exact ⟨q, hqS, heq hqΦ⟩
+  · let U : Set CuspHalfSpace := S ∩ {q | 0 < q.2.val 0}
+    have hU : IsOpen U := hS.inter (isOpen_lt continuous_const (by fun_prop))
+    have hUint : U ⊆ halfCollarModel.interior CuspHalfSpace := by
+      intro q hq
+      exact cusp_isInteriorPoint_of_height_pos hq.2
+    have hf : ContMDiffOn halfCollarModel W.model 1 e.toFun U := by
+      refine (e.contMDiffOn.of_le ?_).mono ?_
+      · exact_mod_cast Nat.le_add_left 1 K
+      · intro q hq
+        exact hSd hq.1
+    have hinj : InjOn e.toFun U := by
+      intro q hq q' hq' hqq'
+      have hsub : (⟨q, hSd hq.1⟩ : cuspDomain) = ⟨q', hSd hq'.1⟩ :=
+        e.isEmbedding.injective (a₁ := ⟨q, hSd hq.1⟩) (a₂ := ⟨q', hSd hq'.1⟩) hqq'
+      exact congrArg Subtype.val hsub
+    have himm : ∀ q ∈ U, Function.Injective (mfderiv halfCollarModel W.model e.toFun q) :=
+      fun q hq => e.immersion q (hSd hq.1)
+    have hdim : Module.finrank ℝ
+        ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1)) =
+        Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) := by
+      simp [Module.finrank_prod]
+    have hopen : IsOpen (e.toFun '' U) :=
+      DifferentialGeometry.Topology.Manifold.IsOpenMapOn.image_of_injective_immersion
+        hU hUint hf hinj himm hdim
+    exact Filter.mem_of_superset (hopen.mem_nhds ⟨p, ⟨hp, hpos⟩, rfl⟩) (by
+      rintro _ ⟨q, hq, rfl⟩
+      exact ⟨q, hq.1, rfl⟩)
 
 theorem CuspEmbedding.isOpen_image_cuspDomain {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {δ : ℝ} {X : Set W.Carrier}

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesParams
 public import DifferentialGeometry.Analysis.Calculus.Manifold.RegularLevel
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Boundary
+public import DifferentialGeometry.Topology.Manifold.Boundary
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 
 @[expose] public section

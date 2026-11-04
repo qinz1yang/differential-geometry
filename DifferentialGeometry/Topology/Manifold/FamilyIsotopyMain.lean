@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.FamilyIsotopyFlow
 public import DifferentialGeometry.Topology.Manifold.Isotopy.Homeomorph
+public import DifferentialGeometry.Topology.Manifold.Isotopy.Extension
 
 @[expose] public section
 
@@ -40,13 +41,8 @@ theorem exists_ambient_isotopy_of_smooth_family [T2Space M] [SigmaCompactSpace M
         (fun q : (ℝ × ℝ) × M => Φ q.1.1 q.1.2 q.2) ∧
       (∀ s y, Φ s s y = y) ∧ (∀ s t u y, Φ t u (Φ s t y) = Φ s u y) ∧
       (∀ s t y, y ∉ C → Φ s t y = y) ∧
-      ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ x ∈ K, Φ s t (F (s, x)) = F (t, x) := by
-  obtain ⟨δ, hδ, hJ2⟩ := exists_thickening_Icc_subset hJ hab hJab
-  obtain ⟨W, C, hCc, hWsm, hWsupp, hWF⟩ := exists_field hJ hU hK hKU
-    (c := a - 2 * δ) (d := b + 2 * δ) hJ2 hF himm hinj
-  obtain ⟨Φ, h1, h2, h3, h4, h5⟩ := exists_ambient_isotopy_of_field hJ hU hKU hδ hab hJ2 hF
-    W hCc hWsm hWsupp hWF
-  exact ⟨Φ, C, hCc, h1, h2, h3, h4, h5⟩
+      ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ x ∈ K, Φ s t (F (s, x)) = F (t, x) :=
+  DifferentialGeometry.Topology.Manifold.Isotopy.exists_ambient_isotopy_of_smooth_family hJ hU hK hKU hab hJab hF himm hinj
 
 @[simp] theorem isotopyHomeo_apply {M : Type*} [TopologicalSpace M] (Φ : ℝ → ℝ → M → M)
     (hc : Continuous fun q : (ℝ × ℝ) × M => Φ q.1.1 q.1.2 q.2)

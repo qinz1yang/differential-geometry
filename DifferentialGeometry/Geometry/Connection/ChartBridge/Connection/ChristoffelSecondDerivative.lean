@@ -16,7 +16,7 @@ open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
 namespace DifferentialGeometry.Geometry.Connection
 
-open scoped ContDiff Manifold Topology BigOperators
+open scoped ContDiff Manifold _root_.Topology BigOperators
 
 variable
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -81,7 +81,6 @@ theorem chartChristoffelBracketSecondDeriv_sub_abs_le
           DifferentialGeometry.Tensor.Coordinates.chartGramPartial3DiffSum (I := I) (M := M) g₁ g₂ α y :=
       add_le_add (add_le_add h₁ h₂) h₃
     _ = 3 * DifferentialGeometry.Tensor.Coordinates.chartGramPartial3DiffSum (I := I) (M := M) g₁ g₂ α y := by ring
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma invD_diffAt
@@ -245,7 +244,6 @@ theorem partialDeriv2_chartChristoffel_eq
     partial_chartChristoffelBracketDeriv (I := I) g α d m i j l hy]
   ring
 
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartChristoffel_second_derivative_abs_le
     (g : SmoothRiemannianMetric I M) (α : M) {y : E}
@@ -312,7 +310,6 @@ theorem chartChristoffel_second_derivative_abs_le
           (T * P + 2 * D * R + M_b * U) := by
       simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
       ring
-
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartChristoffel_second_derivative_sub_abs_le
@@ -523,6 +520,5 @@ theorem chartChristoffel_second_derivative_sub_abs_le
     _ = (Module.finrank ℝ E : ℝ) * (K * J₃) := by
       simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
     _ = (Module.finrank ℝ E : ℝ) * K * J₃ := by ring
-
 
 end DifferentialGeometry.Geometry.Connection

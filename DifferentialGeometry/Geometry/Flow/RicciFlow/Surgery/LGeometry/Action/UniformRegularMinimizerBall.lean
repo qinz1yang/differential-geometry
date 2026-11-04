@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSee
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalPolicy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedIntervalStageActionSplice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicSeedRicciPort
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedIntervalStageActionSplice
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -22,7 +21,7 @@ open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal Topology BigOperators NNReal
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (abs_ricciTensor_le_finrank_mul_sqrt_normSq0S_mul_inner)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_closed_stage_action_splice_preserving_prefix)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_regularizedExtendedAction_eq_add)
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
@@ -552,7 +551,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
   obtain ⟨_, _, _, _, beta, hBeta, hBetaTail1⟩ := hACValue
   obtain ⟨hBetab, hBetav, hBetaNodes, hBetaAction⟩ := hBetaTail1
   obtain ⟨gamma, hGamma, hGamma0, hGammaTail1⟩ :=
-    exists_closed_stage_action_splice_preserving_prefix H first middle last hfm hml
+    DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.exists_regularizedExtendedAction_eq_add H first middle last hfm hml
       t.val (3 / a₀) 0 b v actionHalf (lRegularizedAction S t.val betaV b v)
       (le_refl 0) hb.le hbv.le hupperIcc hmiddle hlower hscalarClock
       alpha beta hAlpha hBeta (hAlphab.trans hBetab.symm)

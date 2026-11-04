@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSurfaceSubmersion
 public import DifferentialGeometry.Topology.Ehresmann.SmoothEmbeddedBaseArcEnd
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.InteriorEmbedding
+public import DifferentialGeometry.Topology.Manifold.InteriorEmbedding
 
 @[expose] public section
 

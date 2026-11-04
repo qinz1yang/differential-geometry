@@ -3,160 +3,27 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.Uniqueness
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.ParametricSmoothing
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.PointwiseEquation
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientBounds
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.CoefficientBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.Uniqueness
 
 @[expose] public section
 
+attribute [local instance] AddCircle.AddCircleFirstJet.instNeZeroNatFinrankReal_differentialGeometry
+
+attribute [local instance] DifferentialGeometry.Analysis.Parabolic.QuasiLinear.PointwiseEquation.instNeZeroNatFinrankReal_differentialGeometry
+
 open DifferentialGeometry.Analysis.Parabolic (circleFirstJet reference_shifted_coefficients_continuousOn)
 
-noncomputable section
-
-open Set
-open scoped ContDiff Manifold _root_.Topology
-open DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
-open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-open DifferentialGeometry.Geometry.Curvature
-
-namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-
-open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolev)
-
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
-
-private theorem ambient_mixed_full_jets_of_chart_equation
-    {P : Type*} [TopologicalSpace P] {S : Set P} {N : ℕ} {T : ℝ}
-    (hT : 0 < T) {D : RealTimeInterval}
-    {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin N)) X]
-    [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ X] [T2Space X]
-    (gambient : ℝ → SmoothRiemannianMetric 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) X)
-    (hgambient : MetricFamilySmoothOn D gambient) (β : X)
-    (σ : P → ℝ) (hσ : ContinuousOn σ S)
-    (G : P → ℝ → ℝ → EuclideanSpace ℝ (Fin N))
-    (hspace : ∀ p ∈ S, ∀ t ∈ Icc 0 T, ContDiff ℝ ∞ (G p t))
-    (hjets : ∀ j : ℕ, ContinuousOn
-      (fun q : P × ℝ × ℝ => iteratedDeriv j (G q.1 q.2.1) q.2.2)
-      (S ×ˢ Icc 0 T ×ˢ univ))
-    (hjet : ∀ p ∈ S, ∀ t ∈ Icc 0 T, ∀ x : ℝ,
-      (σ p + t, G p t x, deriv (G p t) x) ∈
-        curveShorteningChartFirstJetDomain D gambient β)
-    (hpde : ∀ p ∈ S, ∀ t ∈ Ioo 0 T, ∀ x : ℝ,
-      HasDerivAt (fun s => G p s x)
-        (curveShorteningParametricChartRhs gambient β
-          (σ p + t, G p t x, deriv (G p t) x, deriv (deriv (G p t)) x)) t) :
-    (∀ p ∈ S, ContDiffOn ℝ ∞ (Function.uncurry (G p)) (Icc 0 T ×ˢ univ)) ∧
-      (∀ k j : ℕ, ContinuousOn
-        (fun q : P × ℝ × ℝ => iteratedDerivWithin k
-          (fun t => iteratedDeriv j (G q.1 t) q.2.2) (Icc 0 T) q.2.1)
-        (S ×ˢ Icc 0 T ×ˢ univ)) ∧
-      ∀ n : ℕ, ContinuousOn
-        (fun q : P × ℝ × ℝ => iteratedFDerivWithin ℝ n
-          (Function.uncurry (G q.1)) (Icc 0 T ×ˢ univ) q.2)
-        (S ×ˢ Icc 0 T ×ˢ univ) := by
-  let first : (ℝ × ℝ × (Fin 3 → EuclideanSpace ℝ (Fin N))) →
-      ℝ × EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) :=
-    fun q => (q.1, q.2.2 0, q.2.2 1)
-  let second : (ℝ × ℝ × (Fin 3 → EuclideanSpace ℝ (Fin N))) →
-      EuclideanSpace ℝ (Fin N) := fun q => q.2.2 2
-  let Ω := first ⁻¹' curveShorteningChartFirstJetDomain D gambient β
-  let Φ : (ℝ × ℝ × (Fin 3 → EuclideanSpace ℝ (Fin N))) →
-      EuclideanSpace ℝ (Fin N) := fun q =>
-    curveShorteningParametricChartRhs gambient β (q.1, q.2.2 0, q.2.2 1, q.2.2 2)
-  have hprojection : ContDiff ℝ ∞
-      (fun q : ℝ × ℝ × (Fin 3 → EuclideanSpace ℝ (Fin N)) => q.2.2) :=
-    contDiff_snd.comp contDiff_snd
-  have hfirst : ContDiff ℝ ∞ first :=
-    contDiff_fst.prodMk (((contDiff_apply ℝ _ 0).comp hprojection).prodMk
-      ((contDiff_apply ℝ _ 1).comp hprojection))
-  have hsecond : ContDiff ℝ ∞ second :=
-    (contDiff_apply ℝ _ 2).comp hprojection
-  have hΩ : IsOpen Ω :=
-    (isOpen_curveShorteningChartFirstJetDomain hgambient β).preimage hfirst.continuous
-  have hΦ : ContDiffOn ℝ ∞ Φ Ω :=
-    (((contDiffOn_curveShorteningChartDiffusionCoefficient hgambient β).comp
-      hfirst.contDiffOn (fun _ h => h)).smul hsecond.contDiffOn).add
-        ((contDiffOn_curveShorteningParametricChartReaction hgambient β).comp
-          hfirst.contDiffOn (fun _ h => h))
-  have hmap (p : P) (hp : p ∈ S) (t : ℝ) (ht : t ∈ Icc 0 T)
-      (x : ℝ) :
-      (σ p + t, x, fun i : Fin 3 => iteratedDeriv i.val (G p t) x) ∈ Ω := by
-    change (σ p + t, iteratedDeriv 0 (G p t) x, iteratedDeriv 1 (G p t) x) ∈
-      curveShorteningChartFirstJetDomain D gambient β
-    simpa only [iteratedDeriv_zero, iteratedDeriv_one] using hjet p hp t ht x
-  have hpde' (p : P) (hp : p ∈ S) (t : ℝ) (ht : t ∈ Ioo 0 T)
-      (x : ℝ) :
-      HasDerivAt (fun s => G p s x)
-        (Φ (σ p + t, x, fun i : Fin 3 => iteratedDeriv i.val (G p t) x)) t := by
-    change HasDerivAt (fun s => G p s x)
-      (curveShorteningParametricChartRhs gambient β
-        (σ p + t, iteratedDeriv 0 (G p t) x, iteratedDeriv 1 (G p t) x,
-          iteratedDeriv 2 (G p t) x)) t
-    simpa only [iteratedDeriv_succ, iteratedDeriv_zero] using hpde p hp t ht x
-  exact DifferentialGeometry.Analysis.contDiffOn_uncurry_of_parabolic_jet_equation
-    hT hσ hΩ hΦ hspace hjets
-      (fun p hp t ht x => hmap p hp t ht x)
-      (fun p hp t ht x => hpde' p hp t ht x)
-
-private theorem reference_ambient_mixed_full_jets
-    {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-    {P : Type*} [TopologicalSpace P] {S : Set P} {N : ℕ} {T : ℝ}
-    (hT : 0 < T) {D : RealTimeInterval} (g : ℝ → SmoothRiemannianMetric I M)
-    (hg : MetricFamilySmoothOn D g) (σ : P → ℝ) (hσ : ContinuousOn σ S)
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
-    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (initial : P → SmoothImmersion (I := I) (M := M))
-    (u : P → timeH1 (CircleHsPi g₀ (Fin N) ((1 : ℕ) : ℝ)) T)
-    {r : EuclideanSpace ℝ (Fin N) → M}
-    {U : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin N))}
-    (hr : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) I ∞ r U) (β : U) :
-    let f := fun p => fixedAmbientSobolev e g₀ (initial p)
-    let B := circleHsPiInclusion g₀ (Fin N)
-      (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ) + 2)
-    let L := circleHsPiInclusion g₀ (Fin N)
-      (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ))
-    let d : P → CurveMap (EuclideanSpace ℝ (Fin N)) := fun p z t => WithLp.toLp 2
-      (scalarH1PiToContinuous g₀ (B (f p) + L ((u p).toFun t)) z)
-    let G : P → ℝ → ℝ → EuclideanSpace ℝ (Fin N) := fun p t x => (d p).lift x t
-    let gambient := fun t => Geometry.Riemannian.retractionMetric (g t) e.smooth hr
-    (∀ p ∈ S, ∀ t ∈ Icc 0 T, ContDiff ℝ ∞ (G p t)) →
-    (∀ j : ℕ, ContinuousOn
-      (fun q : P × ℝ × ℝ => iteratedDeriv j (G q.1 q.2.1) q.2.2)
-      (S ×ˢ Icc 0 T ×ˢ univ)) →
-    (∀ p ∈ S, ∀ t ∈ Icc 0 T, ∀ x : ℝ,
-      (σ p + t, G p t x, deriv (G p t) x) ∈
-        curveShorteningChartFirstJetDomain D gambient β) →
-    (∀ p ∈ S, ∀ t ∈ Ioo 0 T, ∀ x : ℝ,
-      HasDerivAt (fun s => G p s x)
-        (curveShorteningParametricChartRhs gambient β
-          (σ p + t, G p t x, deriv (G p t) x, deriv (deriv (G p t)) x)) t) →
-    (∀ p ∈ S, ContDiffOn ℝ ∞ (Function.uncurry (G p)) (Icc 0 T ×ˢ univ)) ∧
-      (∀ k j : ℕ, ContinuousOn
-        (fun q : P × ℝ × ℝ => iteratedDerivWithin k
-          (fun t => iteratedDeriv j (G q.1 t) q.2.2) (Icc 0 T) q.2.1)
-        (S ×ˢ Icc 0 T ×ˢ univ)) ∧
-      ∀ n : ℕ, ContinuousOn
-        (fun q : P × ℝ × ℝ => iteratedFDerivWithin ℝ n
-          (Function.uncurry (G q.1)) (Icc 0 T ×ˢ univ) q.2)
-        (S ×ˢ Icc 0 T ×ˢ univ) := by
-  intro f B L d G gambient hspace hjets hjet hpde
-  exact ambient_mixed_full_jets_of_chart_equation hT gambient
-    (metricFamilySmoothOn_retractionMetric g hg e.smooth hr) β σ hσ G
-    hspace hjets hjet hpde
-
-end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-
-end
 
 noncomputable section
 
@@ -166,12 +33,17 @@ open scoped Manifold ContDiff _root_.Topology
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Parabolic (coordinateMultiplication circleHsPiCongr circleHsPiCongr_apply)
+
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening (firstJetCoordinates geometric_coefficients_contDiffOn)
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (parameterDerivativeForcingFieldLift circleHsPi_eq_of_inclusion_eq)
+
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (circleHsPi_eq_of_inclusion_eq)
+
 open DifferentialGeometry.Analysis.Parabolic (referenceCircleSolutionFacts reference_solution_exists_continuousOn_representative)
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (scalarH1PiToContinuous_parameter_rhs)
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (firstJetCoordinates_circleFirstJet_deriv referenceCircleSymmetricCoefficientFacts)
+
+open AddCircle (scalarH1PiToContinuous_mul_parameterSecondDerivative_add)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening (firstJetCoordinates_circleFirstJet_deriv)
 
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic
@@ -181,9 +53,11 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Geometry.Curvature
 
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem reference_hasDerivWithinAt_of_parameterDerivative_lift
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (parameterDerivativeForcingFieldLift)
+
+
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_continuousOn_sobolev_representative_hasDerivWithinAt_of_forcing_lift
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T) (σ : ℝ)
@@ -201,7 +75,7 @@ private theorem reference_hasDerivWithinAt_of_parameterDerivative_lift
       CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g₀ 0 0 1)
     (reaction : Metric.closedBall fref δ → ℝ →
       CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g₀ (Fin n) 1)
-    (hcoeff : referenceCircleSymmetricCoefficientFacts g₀ fref P J F G Ω δ ρ alpha reaction)
+    (hcoeff : DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ fref P J F G Ω δ ρ alpha reaction)
     (hσlo : -ρ ≤ σ) (hσhi : σ + T ≤ ρ)
     (u : timeH1 (CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ)) T)
     (gforce : timeL2 (CircleHsPi g₀ (Fin n) ((1 : ℕ) : ℝ)) T)
@@ -273,7 +147,7 @@ private theorem reference_hasDerivWithinAt_of_parameterDerivative_lift
   intro t ht
   exact u.hasDerivWithinAt_toFun_of_continuousOn hRHS hrep ht
 
-private theorem reference_shifted_coefficients_eval_of_sobolev_representative
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.sobolev_curve_first_jet_mem_and_coefficients_eq
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (fref : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
@@ -292,7 +166,7 @@ private theorem reference_shifted_coefficients_eval_of_sobolev_representative
     let J := (circleFirstJet (ι := Fin n) g₀).comp
       (circleHsPiCongr g₀ (Fin n)
         (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    referenceCircleSymmetricCoefficientFacts g₀ fref P J
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ fref P J
       (A ∘ firstJetCoordinates n) (fun z i => R (firstJetCoordinates n z) i)
       (firstJetCoordinates n ⁻¹' Ω) δ ρ alpha reaction →
     ∀ (f : Metric.closedBall fref δ)
@@ -396,7 +270,7 @@ private theorem reference_shifted_coefficients_eval_of_sobolev_representative
     rw [hcoeff.2.2 f (σ + t) htime (w t) (hbound t ht)]
     exact congrArg (fun z => R z i) hrawcoordinates
 
-private theorem reference_ambient_equation_of_parameterDerivative_lift
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.sobolev_curve_hasDerivWithinAt_of_forcing_lift
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T) (σ : ℝ)
@@ -423,7 +297,7 @@ private theorem reference_ambient_equation_of_parameterDerivative_lift
     let J := (circleFirstJet (ι := Fin n) g₀).comp
       (circleHsPiCongr g₀ (Fin n)
         (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    referenceCircleSymmetricCoefficientFacts g₀ fref P J
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ fref P J
       (A ∘ firstJetCoordinates n) (fun z i => R (firstJetCoordinates n z) i)
       (firstJetCoordinates n ⁻¹' Ω) δ ρ alpha reaction →
     referenceCircleSolutionFacts g₀ f.val
@@ -451,7 +325,7 @@ private theorem reference_ambient_equation_of_parameterDerivative_lift
   let Q := AddCircle.parameterSecondDerivativeHsPi (ι := Fin n) g₀ (1 : ℕ)
   let m := coordinateMultiplication (ι := Fin n) (scalarHsMul g₀ (1 : ℕ) (by norm_num))
   obtain ⟨W, _, hWlow, _, hbound, htime⟩ :=
-    reference_hasDerivWithinAt_of_parameterDerivative_lift g₀ hT σ fref f P J
+    exists_continuousOn_sobolev_representative_hasDerivWithinAt_of_forcing_lift g₀ hT σ fref f P J
       (A ∘ firstJetCoordinates n) (fun z i => R (firstJetCoordinates n z) i)
       hA hR hΩ alpha reaction hcoeff hσlo hσhi u gforce hfacts hlift
   have hwlow (t : ℝ) (ht : t ∈ Icc 0 T) :
@@ -462,7 +336,7 @@ private theorem reference_ambient_equation_of_parameterDerivative_lift
     apply PiLp.ext
     intro i
     exact (tensorHsInclusion_trans_apply (by norm_num) (by norm_num) (W t i)).symm
-  have heval := reference_shifted_coefficients_eval_of_sobolev_representative
+  have heval := sobolev_curve_first_jet_mem_and_coefficients_eq
     g₀ fref A R Ω hσlo hσhi alpha reaction hcoeff f u (fun t => K (W t)) hwlow hbound
   have hcast {a b : ℝ} (hab : a = b) (z : TensorHs g₀ 0 0 a) :
       (tensorHsCongrL g₀ 0 0 hab z).coeff = z.coeff := by
@@ -484,7 +358,7 @@ private theorem reference_ambient_equation_of_parameterDerivative_lift
       (WithLp.toLp 2 (scalarH1PiToContinuous g₀
         (S (m a (Q (f.val + W t)) + b)) (x : AddCircle (1 : ℝ)))) (Icc 0 T) t := by
     exact hd
-  have hrhs := scalarH1PiToContinuous_parameter_rhs g₀ (f.val + W t) a b x
+  have hrhs := _root_.AddCircle.scalarH1PiToContinuous_mul_parameterSecondDerivative_add g₀ (f.val + W t) a b x
   change WithLp.toLp 2 (scalarH1PiToContinuous g₀
       (S (m a (Q (f.val + W t)) + b)) (x : AddCircle (1 : ℝ))) =
       scalarH1ToContinuous g₀
@@ -512,7 +386,7 @@ private theorem reference_ambient_equation_of_parameterDerivative_lift
   rw [he.2.1, he.2.2] at hd'
   exact hd'
 
-private theorem reference_chart_equation_of_parameterDerivative_lift
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.sobolev_curve_hasDerivWithinAt_curveShorteningParametricChartRhs
     {n : ℕ} {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
     [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M]
@@ -536,7 +410,7 @@ private theorem reference_chart_equation_of_parameterDerivative_lift
     let J := (circleFirstJet (ι := Fin n) g₀).comp
       (circleHsPiCongr g₀ (Fin n)
         (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    referenceCircleSymmetricCoefficientFacts g₀ fref P J
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ fref P J
       (curveShorteningChartDiffusionCoefficient g β ∘ firstJetCoordinates n)
       (fun z i => curveShorteningParametricChartReaction g β (firstJetCoordinates n z) i)
       (firstJetCoordinates n ⁻¹' curveShorteningChartFirstJetDomain D g β)
@@ -564,7 +438,7 @@ private theorem reference_chart_equation_of_parameterDerivative_lift
             deriv (deriv (fun y => d.lift y t)) x)) t := by
   intro K₂ P J hcoeff hfacts hlift B S d
   obtain ⟨hΩ, hA, hR⟩ := geometric_coefficients_contDiffOn hg β
-  have heq := reference_ambient_equation_of_parameterDerivative_lift
+  have heq := sobolev_curve_hasDerivWithinAt_of_forcing_lift
     g₀ hT σ fref f (curveShorteningChartDiffusionCoefficient g β)
       (curveShorteningParametricChartReaction g β) hA hR hΩ alpha reaction
       hσlo hσhi u gforce hcoeff hfacts hlift
@@ -589,17 +463,20 @@ open DifferentialGeometry.Geometry.Curvature
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+
 open DifferentialGeometry.Analysis.Parabolic (circleHsPiCongr)
+
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening (firstJetCoordinates)
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (parameterDerivativeForcingFieldLift)
+
 open DifferentialGeometry.Analysis.Parabolic (referenceCircleSolutionFacts)
+
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolev)
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (referenceCircleSymmetricCoefficientFacts)
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (reference_sobolev_spatial_jets reference_joint_total_sobolev_representatives)
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (contDiff_and_continuousOn_iteratedDeriv_sobolev_curve)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (exists_continuousOn_sobolev_curve_representatives)
 
-private theorem reference_selected_ambient_jets
+
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.sobolev_curve_contDiffOn_and_continuousOn_jets
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -635,7 +512,7 @@ private theorem reference_selected_ambient_jets
       (circleHsPiCongr g₀ (Fin N)
         (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
     let gambient := fun t => Geometry.Riemannian.retractionMetric (g t) e.smooth hr
-    referenceCircleSymmetricCoefficientFacts g₀ fref Q J
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ fref Q J
       (curveShorteningChartDiffusionCoefficient gambient β ∘ firstJetCoordinates N)
       (fun z i => curveShorteningParametricChartReaction gambient β (firstJetCoordinates N z) i)
       (firstJetCoordinates N ⁻¹' curveShorteningChartFirstJetDomain D gambient β)
@@ -666,9 +543,9 @@ private theorem reference_selected_ambient_jets
           (Function.uncurry (G q.1)) (Icc 0 T ×ˢ univ) q.2)
         (S ×ˢ Icc 0 T ×ˢ univ) := by
   intro K₂ Q J gambient hcoeff hfacts hlift B L d G hWpin
-  have htower := reference_joint_total_sobolev_representatives
+  have htower := _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_continuousOn_sobolev_curve_representatives
     e g₀ initial hinitial u W hW hWlim hWpin
-  obtain ⟨hspace, hjets⟩ := reference_sobolev_spatial_jets e g₀ initial u htower
+  obtain ⟨hspace, hjets⟩ := _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.contDiff_and_continuousOn_iteratedDeriv_sobolev_curve e g₀ initial u htower
   have hgambient : MetricFamilySmoothOn D gambient :=
     metricFamilySmoothOn_retractionMetric g hg e.smooth hr
   have heq (p : P) (hp : p ∈ S) :
@@ -683,13 +560,62 @@ private theorem reference_selected_ambient_jets
         HasDerivAt (fun τ => G p τ x)
           (curveShorteningParametricChartRhs gambient β
             (σ p + t, G p t x, deriv (G p t) x, deriv (deriv (G p t)) x)) t := by
-    have hh := reference_chart_equation_of_parameterDerivative_lift
+    have hh := sobolev_curve_hasDerivWithinAt_curveShorteningParametricChartRhs
       gambient hgambient β g₀ hT (σ p) fref (f p) alpha reaction
       (hσlo p hp) (hσhi p hp) (u p) (gforce p) hcoeff (hfacts p hp) (hlift p hp)
     simpa only [hf p hp, G, d] using hh
-  exact reference_ambient_mixed_full_jets hT g hg σ hσ e g₀ initial u hr β
-    hspace hjets (fun p hp t ht x => ((heq p hp).1 t ht x).1)
-    (fun p hp t ht x => (heq p hp).2 t ht x)
+  have hjet (p : P) (hp : p ∈ S) (t : ℝ) (ht : t ∈ Icc 0 T) (x : ℝ) :
+      (σ p + t, G p t x, deriv (G p t) x) ∈
+        curveShorteningChartFirstJetDomain D gambient β :=
+    ((heq p hp).1 t ht x).1
+  have hpde (p : P) (hp : p ∈ S) (t : ℝ) (ht : t ∈ Ioo 0 T) (x : ℝ) :
+      HasDerivAt (fun s => G p s x)
+        (curveShorteningParametricChartRhs gambient β
+          (σ p + t, G p t x, deriv (G p t) x, deriv (deriv (G p t)) x)) t :=
+    (heq p hp).2 t ht x
+  let first : (ℝ × ℝ × (Fin 3 → EuclideanSpace ℝ (Fin N))) →
+      ℝ × EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) :=
+    fun q => (q.1, q.2.2 0, q.2.2 1)
+  let second : (ℝ × ℝ × (Fin 3 → EuclideanSpace ℝ (Fin N))) →
+      EuclideanSpace ℝ (Fin N) := fun q => q.2.2 2
+  let Ω := first ⁻¹' curveShorteningChartFirstJetDomain D gambient β
+  let Φ : (ℝ × ℝ × (Fin 3 → EuclideanSpace ℝ (Fin N))) →
+      EuclideanSpace ℝ (Fin N) := fun q =>
+    curveShorteningParametricChartRhs gambient β (q.1, q.2.2 0, q.2.2 1, q.2.2 2)
+  have hprojection : ContDiff ℝ ∞
+      (fun q : ℝ × ℝ × (Fin 3 → EuclideanSpace ℝ (Fin N)) => q.2.2) :=
+    contDiff_snd.comp contDiff_snd
+  have hfirst : ContDiff ℝ ∞ first :=
+    contDiff_fst.prodMk (((contDiff_apply ℝ _ 0).comp hprojection).prodMk
+      ((contDiff_apply ℝ _ 1).comp hprojection))
+  have hsecond : ContDiff ℝ ∞ second :=
+    (contDiff_apply ℝ _ 2).comp hprojection
+  have hΩ : IsOpen Ω :=
+    (isOpen_curveShorteningChartFirstJetDomain hgambient β).preimage hfirst.continuous
+  have hΦ : ContDiffOn ℝ ∞ Φ Ω :=
+    (((contDiffOn_curveShorteningChartDiffusionCoefficient hgambient β).comp
+      hfirst.contDiffOn (fun _ h => h)).smul hsecond.contDiffOn).add
+        ((contDiffOn_curveShorteningParametricChartReaction hgambient β).comp
+          hfirst.contDiffOn (fun _ h => h))
+  have hmap (p : P) (hp : p ∈ S) (t : ℝ) (ht : t ∈ Icc 0 T)
+      (x : ℝ) :
+      (σ p + t, x, fun i : Fin 3 => iteratedDeriv i.val (G p t) x) ∈ Ω := by
+    change (σ p + t, iteratedDeriv 0 (G p t) x, iteratedDeriv 1 (G p t) x) ∈
+      curveShorteningChartFirstJetDomain D gambient β
+    simpa only [iteratedDeriv_zero, iteratedDeriv_one] using hjet p hp t ht x
+  have hpde' (p : P) (hp : p ∈ S) (t : ℝ) (ht : t ∈ Ioo 0 T)
+      (x : ℝ) :
+      HasDerivAt (fun s => G p s x)
+        (Φ (σ p + t, x, fun i : Fin 3 => iteratedDeriv i.val (G p t) x)) t := by
+    change HasDerivAt (fun s => G p s x)
+      (curveShorteningParametricChartRhs gambient β
+        (σ p + t, iteratedDeriv 0 (G p t) x, iteratedDeriv 1 (G p t) x,
+          iteratedDeriv 2 (G p t) x)) t
+    simpa only [iteratedDeriv_succ, iteratedDeriv_zero] using hpde p hp t ht x
+  exact DifferentialGeometry.Analysis.contDiffOn_uncurry_of_parabolic_jet_equation
+    hT hσ hΩ hΦ hspace hjets
+      (fun p hp t ht x => hmap p hp t ht x)
+      (fun p hp t ht x => hpde' p hp t ht x)
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
@@ -708,16 +634,19 @@ open DifferentialGeometry.Geometry.Curvature
 namespace DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+
 open DifferentialGeometry.Analysis.Parabolic (circleHsPiCongr)
+
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening (firstJetCoordinates)
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (parameterDerivativeForcingFieldLift)
+
 open DifferentialGeometry.Analysis.Parabolic (referenceCircleSolutionFacts)
+
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolev)
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (reference_curve_initial_eq referenceCircleSymmetricCoefficientFacts)
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (sobolev_curve_initial_eq_of_trace_zero)
 
-private theorem retraction_of_shifted_classical_equation
+
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.retraction_smoothOn_immersedOn_velocity_eq_of_chart_equation
     {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [FiniteDimensional ℝ F] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -813,7 +742,7 @@ private theorem retraction_of_shifted_classical_equation
   · intro x t ht
     exact CurveMap.velocity_eq_parametric_acceleration_of_eqOn hcb ht (hbPDE x t ht)
 
-private theorem reference_selected_retraction
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.sobolev_retraction_smoothOn_immersedOn_velocity_eq
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -850,7 +779,7 @@ private theorem reference_selected_retraction
       (circleHsPiCongr g₀ (Fin N)
         (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
     let gambient := fun t => Geometry.Riemannian.retractionMetric (g t) e.smooth hr
-    referenceCircleSymmetricCoefficientFacts g₀ fref Q J
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ fref Q J
       (curveShorteningChartDiffusionCoefficient gambient β ∘ firstJetCoordinates N)
       (fun z i => curveShorteningParametricChartReaction gambient β (firstJetCoordinates N z) i)
       (firstJetCoordinates N ⁻¹' curveShorteningChartFirstJetDomain D gambient β)
@@ -880,17 +809,17 @@ private theorem reference_selected_retraction
         (c p).speed (fun s => g (σ p + s)) x t ^ (-2 : ℤ) •
           (c p).Dx (fun s => g (σ p + s)) (c p).X x t := by
   intro K₂ Q J gambient hcoeff hfacts hlift B L d hWpin c p hp
-  have hambient := reference_selected_ambient_jets
+  have hambient := sobolev_curve_contDiffOn_and_continuousOn_jets
     hT g hg σ hσ e g₀ initial hinitial fref f hf alpha reaction hσlo hσhi
     u gforce W hW hWlim hr β hcoeff hfacts hlift hWpin
   have hgambient : MetricFamilySmoothOn D gambient :=
     metricFamilySmoothOn_retractionMetric g hg e.smooth hr
-  have heq := reference_chart_equation_of_parameterDerivative_lift
+  have heq := sobolev_curve_hasDerivWithinAt_curveShorteningParametricChartRhs
     gambient hgambient β g₀ hT (σ p) fref (f p) alpha reaction
     (hσlo p hp) (hσhi p hp) (u p) (gforce p) hcoeff (hfacts p hp) (hlift p hp)
-  have hinit := reference_curve_initial_eq e g₀ (initial p) (u p)
+  have hinit := _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.sobolev_curve_initial_eq_of_trace_zero e g₀ (initial p) (u p)
     (hfacts p hp).2.2.2.1
-  apply retraction_of_shifted_classical_equation hT g hg (σ p) e.smooth hr
+  apply retraction_smoothOn_immersedOn_velocity_eq_of_chart_equation hT g hg (σ p) e.smooth hr
     hEU hleft β (d p) (initial p).map (hambient.1 p hp) hinit
   · intro t ht x
     simpa only [hf p hp, d] using ((heq.1 t ht x).1)

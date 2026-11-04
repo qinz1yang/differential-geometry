@@ -7,6 +7,8 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CirclePrismComparison
 public import DifferentialGeometry.Topology.PiecewiseLinear.HoledSphereExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalConfiguration
+public import DifferentialGeometry.Topology.PiecewiseLinear.PseudoCell
 
 @[expose] public section
 

@@ -136,87 +136,7 @@ private theorem model_chart_of_complete_curvature_neg_one_on
       ∀ y ∈ Φ.source, ∀ v w : TangentSpace I₃ y,
         g.inner (Φ y) (mfderiv I₃ I₃ Φ y v) (mfderiv I₃ I₃ Φ y w) =
           Hyperboloid.riemannianMetric.inner y v w := by
-  let _ : IsManifold I₃ 1 M := IsManifold.of_le (I := I₃) (M := M) (n := ∞) (by decide)
-  let _ : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I₃ M
-  let _ : T3Space M := inferInstance
-  let _ : Bundle.RiemannianBundle (TangentSpace I₃ : M → Type _) := ⟨g.toRiemannianMetric⟩
-  let _ : IsContinuousRiemannianBundle E₃ (TangentSpace I₃ : M → Type _) :=
-    ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  let _ : EMetricSpace M := EMetricSpace.ofRiemannianMetric I₃ M
-  let _ : PseudoEMetricSpace M := (EMetricSpace.ofRiemannianMetric I₃ M).toPseudoEMetricSpace
-  let _ : CompleteSpace M := hg.complete
-  let _ : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
-  let hEnorm : Riemannian.IsMetricNorm g :=
-    fun x v => Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm g x v
-  have hdim : Module.finrank ℝ (TangentSpace I₃ p) = 3 := by
-    change Module.finrank ℝ E₃ = 3
-    simp
-  let b : OrthonormalBasis (Fin 3) ℝ (TangentSpace I₃ p) :=
-    (stdOrthonormalBasis ℝ (TangentSpace I₃ p)).reindex (finCongr hdim)
-  let i := b.repr.symm
-  let F := Riemannian.Exponential.hyperbolicComparison g hg p i
-  let L := Hyperboloid.expMapIntrinsicOriginDiffeomorph (E := E₃)
-  obtain ⟨ε, hε, hball⟩ := EMetric.mem_nhds_iff.mp (hW.mem_nhds hp)
-  let U : Set (Hyperboloid E₃) := L.symm ⁻¹' Metric.eball (0 : E₃) ε
-  have hU : IsOpen U := Metric.isOpen_eball.preimage L.symm.continuous
-  have hU0 : Hyperboloid.origin ∈ U := by
-    change L.symm Hyperboloid.origin ∈ Metric.eball (0 : E₃) ε
-    rw [Riemannian.Exponential.hyperboloid_expMapIntrinsicOriginDiffeomorph_symm_origin]
-    simpa only [Metric.mem_eball, edist_self] using hε
-  have hstay (y : Hyperboloid E₃) (hy : y ∈ U) (t : ℝ) (ht : t ∈ Set.Icc 0 1) :
-      Riemannian.Exponential.intrinsicGeodesic g hEnorm p (i (L.symm y)) t ∈ W := by
-    let u : E₃ := L.symm y
-    have hu : ENNReal.ofReal ‖u‖ < ε := by
-      simpa only [U, Set.mem_preimage, Metric.mem_eball, edist_zero_right,
-        ← ofReal_norm] using hy
-    have hspeed : Real.sqrt (g.inner p (i u) (i u)) = ‖u‖ := by
-      rw [← hEnorm.inner_eq, i.inner_map_map, real_inner_self_eq_norm_sq,
-        Real.sqrt_sq (norm_nonneg u)]
-    have hd := Riemannian.Exponential.intrinsicGeodesic_riemannianEDist_le
-      g hEnorm p (i u) (s := 0) (t := t) ht.1
-    rw [Riemannian.Exponential.intrinsicGeodesic_zero, hspeed, sub_zero] at hd
-    have hmul : ‖u‖ * t ≤ ‖u‖ := by
-      simpa only [mul_one] using mul_le_mul_of_nonneg_left ht.2 (norm_nonneg u)
-    apply hball
-    apply Metric.mem_eball'.mpr
-    rw [IsRiemannianManifold.out (I := I₃)]
-    exact hd.trans_lt ((ENNReal.ofReal_le_ofReal hmul).trans_lt hu)
-  have hmetric (y : Hyperboloid E₃) (hy : y ∈ U) (v w : TangentSpace I₃ y) :
-      g.inner (F y) (mfderiv I₃ I₃ F y v) (mfderiv I₃ I₃ F y w) =
-        Hyperboloid.riemannianMetric.inner y v w := by
-    exact Riemannian.Exponential.hyperbolicComparison_inner_of_radial_curvature
-      g hg p i y (fun t ht => hR _ (hstay y hy t ht)) v w
-  have hloc : IsLocalDiffeomorphOn I₃ I₃ ∞ F U := by
-    have hs := Riemannian.Exponential.contMDiff_hyperbolicComparison g hg p i
-    apply hs.contMDiffOn.isLocalDiffeomorphOn_of_isInvertible_mfderiv hU (by decide)
-    intro y hy
-    exact model_chart_isInvertible_of_inner_preservation (mfderiv I₃ I₃ F y)
-      (Hyperboloid.riemannianMetric.inner y) (g.inner (F y))
-      (Hyperboloid.riemannianMetric.pos y) (fun v => hmetric y hy v v)
-  obtain ⟨Φ, h₀, hΦ⟩ := hloc ⟨Hyperboloid.origin, hU0⟩
-  let Ψ := Topology.PartialDiffeomorph.restrict Φ U hU
-  have hΨ0 : Hyperboloid.origin ∈ Ψ.source := ⟨h₀, hU0⟩
-  have hbase : Ψ Hyperboloid.origin = p :=
-    (hΦ h₀).symm.trans (Riemannian.Exponential.hyperbolicComparison_origin g hg p i)
-  refine ⟨Ψ, ?_, ?_, ?_⟩
-  · rw [← hbase]
-    exact Ψ.map_source hΨ0
-  · intro y hy
-    have hfy : F y = Ψ y := hΦ hy.1
-    rw [← hfy]
-    change Riemannian.Exponential.hyperbolicComparison g hg p i y ∈ W
-    rw [Riemannian.Exponential.hyperbolicComparison_apply]
-    exact hstay y hy.2 1 (by norm_num)
-  · intro y hy v w
-    have he : F =ᶠ[nhds y] Ψ := by
-      filter_upwards [Ψ.open_source.mem_nhds hy] with z hz
-      exact hΦ hz.1
-    have hd : (mfderiv I₃ I₃ F y : E₃ →L[ℝ] E₃) = mfderiv I₃ I₃ Ψ y :=
-      he.mfderiv_eq
-    have hm := hmetric y hy.2 v w
-    rw [hd] at hm
-    exact (congrArg (fun q : M => g.inner q (mfderiv I₃ I₃ Ψ y v)
-      (mfderiv I₃ I₃ Ψ y w)) (hΦ hy.1)).symm.trans hm
+  exact exists_local_isometry_to_hyperboloid_of_curvature_neg_one g hg hW p hp hR
 
 end DifferentialGeometry.Geometry.Hyperbolic
 end
@@ -293,45 +213,8 @@ theorem has_hyperbolic_atlas_of_curvature_neg_one
     (g : SmoothRiemannianMetric I₃ M)
     (hcurvature : hasConstantSectionalCurvature g (-1)) :
     DifferentialGeometry.Geometry.HasThurstonAtlas g .hyperbolic := by
-  intro x
-  let U : TopologicalSpace.Opens M := ⟨(chartAt E₃ x).source, (chartAt E₃ x).open_source⟩
-  let xU : U := ⟨x, mem_chart_source E₃ x⟩
-  let A : U ≃ₜ (chartAt E₃ x).target := (chartAt E₃ x).toHomeomorphSourceTarget
-  let _ : T2Space U := A.symm.t2Space
-  let _ : SecondCountableTopology U := A.secondCountableTopology
-  let _ : LocallyCompactSpace U := ChartedSpace.locallyCompactSpace E₃ U
-  let _ : SigmaCompactSpace U := inferInstance
-  let gU := g.restrictOpen U
-  have hsecU : ∀ q (v w : TangentSpace I₃ q), LinearIndependent ℝ ![v, w] →
-      Riemannian.sectionalCurvature gU q v w = -1 := by
-    intro q v w hvw
-    change Riemannian.sectionalCurvature (g.restrictOpen U) q v w = -1
-    rw [Riemannian.sectionalCurvature_restrictOpen]
-    exact hcurvature (q : M) v w hvw
-  obtain ⟨e, hx, he⟩ := has_hyperbolic_atlas_of_curvature_neg_one_sigmaCompact gU hsecU xU
-  let j := Topology.PartialDiffeomorph.subtypeVal (I := I₃) U ⟨xU⟩
-  have hj : j.source = Set.univ := U.openPartialHomeomorphSubtypeCoe_source _
-  have hsource : e.symm xU ∈ (e.trans j).source := by
-    refine ⟨e.map_target hx, ?_⟩
-    change e (e.symm xU) ∈ j.source
-    rw [hj]
-    exact Set.mem_univ _
-  have hbase : (e.trans j) (e.symm xU) = x := congrArg Subtype.val (e.right_inv hx)
-  refine ⟨e.trans j, ?_, ?_⟩
-  · rw [← hbase]
-    exact (e.trans j).map_source hsource
-  · intro p hp v w
-    have heD := e.mdifferentiableAt (by decide) hp.1
-    have hjD : MDifferentiableAt I₃ I₃ (Subtype.val : U → M) (e p) :=
-      (contMDiff_subtype_val (I := I₃) (U := U) (n := ∞)).mdifferentiableAt (by decide)
-    change g.inner (e p : M)
-      (mfderiv I₃ I₃ ((Subtype.val : U → M) ∘ e) p v)
-      (mfderiv I₃ I₃ ((Subtype.val : U → M) ∘ e) p w) =
-      DifferentialGeometry.Geometry.coordinateInner .hyperbolic p
-        (NormedSpace.fromTangentSpace (𝕜 := ℝ) p v) (NormedSpace.fromTangentSpace (𝕜 := ℝ) p w)
-    rw [mfderiv_comp_apply p hjD heD, mfderiv_comp_apply p hjD heD,
-      mfderiv_subtype_val_apply, mfderiv_subtype_val_apply]
-    exact he p hp.1 v w
+  exact DifferentialGeometry.Geometry.hasThurstonAtlas_hyperbolic_of_curvature_neg_one g
+    (fun p v w hvw => hcurvature p v w hvw)
 
 end DifferentialGeometry.Geometry.Hyperbolic
 end

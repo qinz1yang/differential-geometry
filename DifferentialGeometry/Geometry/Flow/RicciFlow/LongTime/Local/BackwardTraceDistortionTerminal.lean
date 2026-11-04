@@ -5,8 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Cros
 
 @[expose] public section
 
-set_option autoImplicit false
-
 noncomputable section
 
 open Set TopologicalSpace Manifold
@@ -22,7 +20,7 @@ namespace RetainedCoreHistory
 
 variable (H : RetainedCoreHistory.{u})
 
-private theorem normSq_stageMetric_le_of_backwardPointTrace_of_final_P6L
+theorem rm_norm_sq_le_of_backward_point_trace_of_scalar_derivative_bounds
     {Ctime : ℝ≥0} {qcan M : ℝ} {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi) (hpinch : H.EventSlabsPinched phi)
     {u t : Icc (0 : ℝ) H.toHistory.horizon} (hut : u ≤ t)

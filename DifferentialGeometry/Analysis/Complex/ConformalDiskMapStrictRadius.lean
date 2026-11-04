@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 public import DifferentialGeometry.Geometry.Metric.Path.Composition
 public import DifferentialGeometry.Topology.Order.LiminfSum
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Analysis.Complex.ConformalStrictRadius
 
 @[expose] public section
 
@@ -26,10 +27,7 @@ theorem conformal_disk_map_strict_radius {f : ℂ → ℂ} {D Ω : Set ℂ} {x :
     (hDense : D ⊆ closure Ω) (hf : ContDiffOn ℝ 2 f D)
     (hconf : ∀ z ∈ Ω, ConformalAt f z) (hx : x ∈ Ω)
     (hbound : ∀ z ∈ D, ‖f z‖ ≤ r) : ∀ z ∈ D, ‖f z‖ < r :=
-  norm_lt_of_analyticOnNhd_or_conj_of_conformalAt_of_norm_le hD hconn
-    (analyticOnNhd_or_conj_of_harmonicOnNhd_of_eventually_conformalAt hD hconn
-      (harmonicOnNhd_of_contDiffOn_of_dense_conformalAt hD hΩ hΩD hDense hf hconf) (hΩD hx)
-      (Filter.mem_of_superset (hΩ.mem_nhds hx) hconf))
-    (hΩD hx) (hconf x hx) hbound
+  DifferentialGeometry.Analysis.norm_lt_of_contDiffOn_of_dense_conformalAt hD hconn hΩ hΩD
+    hDense hf hconf hx hbound
 
 end DifferentialGeometry.RicciFlow.LongTime

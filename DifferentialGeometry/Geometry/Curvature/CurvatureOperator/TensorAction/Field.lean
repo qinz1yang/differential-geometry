@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.HomTensor.SectionCalculus
 public import DifferentialGeometry.Geometry.TensorField.SlotSubstitution
+public import DifferentialGeometry.Analysis.Multilinear.SlotDerivation
 
 @[expose] public section
 
@@ -184,18 +185,44 @@ def curvatureTensorActionFib (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
       (riemannOp (LeviCivita (I := I) g) x u w))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
+theorem curvatureTensorActionFib_eq_slotDerivation
+    (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
+    (u w : TangentSpace I x) (A : Tensor0SSpace s I x) :
+    curvatureTensorActionFib (I := I) (M := M) g s x u w A =
+      (tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x).symm
+        (ContinuousMultilinearMap.slotDerivation
+          (riemannOp (LeviCivita (I := I) g) x u w)
+          (tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x A)) := by
+  apply tensor0SSpace_ext s x
+  intro m
+  change Tensor0SSpace.eval
+      (curvatureTensorActionFib (I := I) (M := M) g s x u w A) m =
+    Tensor0SSpace.eval
+      ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x).symm
+        (ContinuousMultilinearMap.slotDerivation
+          (riemannOp (LeviCivita (I := I) g) x u w)
+          (tensor0SSpaceFiberContinuousLinearEquiv (I := I) s x A))) m
+  rw [curvatureTensorActionFib, neg_apply, sum_apply,
+    Tensor0SSpace.eval_neg, Tensor0SSpace.eval_sum,
+    Tensor0SSpace.eval_fiber_equiv_symm,
+    ContinuousMultilinearMap.slotDerivation_apply]
+  congr 1
+  exact Finset.sum_congr rfl fun k _ =>
+    slotInsertEndoFib_apply_natural (I := I) (M := M) s k x
+      (riemannOp (LeviCivita (I := I) g) x u w) A m
+
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma slotCurvSumFib_apply_eval (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
     (u w : TangentSpace I x) (A : Tensor0SSpace s I x)
     (m : Fin s → TangentSpace I x) :
     Tensor0SSpace.eval (curvatureTensorActionFib (I := I) (M := M) g s x u w A) m =
       - ∑ k : Fin s, Tensor0SSpace.eval A
           (Function.update m k (riemannOp (LeviCivita (I := I) g) x u w (m k))) := by
-  rw [curvatureTensorActionFib, neg_apply, sum_apply,
-    Tensor0SSpace.eval_neg, Tensor0SSpace.eval_sum]
+  rw [curvatureTensorActionFib_eq_slotDerivation (I := I) (M := M) (g := g)
+    (s := s) (x := x) (u := u) (w := w)]
+  rw [Tensor0SSpace.eval_fiber_equiv_symm,
+    ContinuousMultilinearMap.slotDerivation_apply]
   congr 1
-  exact Finset.sum_congr rfl fun k _ =>
-    slotInsertEndoFib_apply_natural (I := I) (M := M) s k x
-      (riemannOp (LeviCivita (I := I) g) x u w) A m
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma slotCurvSumFib_add_left (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M)

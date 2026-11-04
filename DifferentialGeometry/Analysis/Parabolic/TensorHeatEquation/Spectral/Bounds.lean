@@ -1,59 +1,22 @@
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Exp
-public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
-public import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.LowerAllUpperIndices
-public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
-public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
-public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
+public import DifferentialGeometry.Analysis.Heat.Semigroup.SpectralBounds
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
+namespace DifferentialGeometry.Analysis.HeatEquation
 
-noncomputable section
-
-open Bundle Manifold MeasureTheory Set Filter
-open scoped Manifold Topology ContDiff ENNReal BigOperators
-  RealInnerProductSpace InnerProductSpace
-
-namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorHeatEquation
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
-
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
-
-private noncomputable def tensorHeatPowerCoeffBound (k : ℕ) (t : ℝ) : ℝ :=
-  (k / t : ℝ) ^ k * Real.exp (-(k : ℝ))
-
-private lemma tensorHeatPowerCoeffBound_nonneg (k : ℕ) {t : ℝ} (ht : 0 < t) :
-    0 ≤ tensorHeatPowerCoeffBound k t := by
-  unfold tensorHeatPowerCoeffBound
+lemma heatPowerCoeffBound_nonneg (k : ℕ) {t : ℝ} (ht : 0 < t) :
+    0 ≤ heatPowerCoeffBound k t := by
+  unfold heatPowerCoeffBound
   apply mul_nonneg
   · exact pow_nonneg (div_nonneg (Nat.cast_nonneg _) ht.le) k
   · exact (Real.exp_pos _).le
 
-private lemma tensor_lambda_pow_mul_exp_le
+lemma pow_mul_exp_neg_le_heatPowerCoeffBound
     (k : ℕ) {t : ℝ} (ht : 0 < t) {lam : ℝ} (hlam : 0 ≤ lam) :
-    lam ^ k * Real.exp (-(lam * t)) ≤ tensorHeatPowerCoeffBound k t := by
-  unfold tensorHeatPowerCoeffBound
+    lam ^ k * Real.exp (-(lam * t)) ≤ heatPowerCoeffBound k t := by
+  unfold heatPowerCoeffBound
   rcases Nat.eq_zero_or_pos k with hk0 | hk_pos
   · subst hk0
     simp only [pow_zero, one_mul, Nat.cast_zero, neg_zero, Real.exp_zero,
@@ -99,20 +62,15 @@ private lemma tensor_lambda_pow_mul_exp_le
     ring_nf
   rwa [h_lhs_eq, h_rhs_eq] at h_pow_le
 
-private lemma tensor_lambda_pow_mul_exp_sq_le
+lemma pow_mul_exp_neg_sq_le_heatPowerCoeffBound_sq
     (k : ℕ) {t : ℝ} (ht : 0 < t) {lam : ℝ} (hlam : 0 ≤ lam) :
     (lam ^ k * Real.exp (-(lam * t))) ^ 2 ≤
-      (tensorHeatPowerCoeffBound k t) ^ 2 := by
+      (heatPowerCoeffBound k t) ^ 2 := by
   have h_lhs_nn : 0 ≤ lam ^ k * Real.exp (-(lam * t)) :=
     mul_nonneg (pow_nonneg hlam k) (Real.exp_pos _).le
   have h_le : lam ^ k * Real.exp (-(lam * t)) ≤
-      tensorHeatPowerCoeffBound k t :=
-    tensor_lambda_pow_mul_exp_le k ht hlam
+      heatPowerCoeffBound k t :=
+    pow_mul_exp_neg_le_heatPowerCoeffBound k ht hlam
   exact pow_le_pow_left₀ h_lhs_nn h_le 2
 
-end TensorHeatEquation
-end Parabolic
-end Analysis
-end DifferentialGeometry
-
-end
+end DifferentialGeometry.Analysis.HeatEquation

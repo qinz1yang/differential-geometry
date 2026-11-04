@@ -5,6 +5,8 @@ public import Mathlib.Analysis.Analytic.IteratedFDeriv
 public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Analysis.InnerProductSpace.Perturbation
+public import DifferentialGeometry.Geometry.TensorField.Defs
 
 @[expose] public section
 
@@ -32,15 +34,9 @@ theorem metricCauchySchwarzBound_mono
     (h : ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
     {δ δ' : ℝ} (hle : δ ≤ δ') (hb : metricCauchySchwarzBound g h δ) :
     metricCauchySchwarzBound g h δ' := by
-  intro x v w
-  refine (hb x v w).trans ?_
-  have hnonneg : 0 ≤ Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) :=
-    mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-  calc δ * Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w)
-      = δ * (Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w)) := by ring
-    _ ≤ δ' * (Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w)) :=
-      mul_le_mul_of_nonneg_right hle hnonneg
-    _ = δ' * Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by ring
+  intro x
+  exact DifferentialGeometry.Analysis.InnerProductSpace.metricCauchySchwarzBound_mono
+    (g.inner x) (h x) hle (hb x)
 omit [Module.Finite ℝ E] in
 theorem metricCauchySchwarzBound_min
     (g : SmoothRiemannianMetric I M)
@@ -48,9 +44,9 @@ theorem metricCauchySchwarzBound_min
     {δ δ' : ℝ} (hδ : metricCauchySchwarzBound g h δ)
     (hδ' : metricCauchySchwarzBound g h δ') :
     metricCauchySchwarzBound g h (min δ δ') := by
-  rcases le_total δ δ' with hle | hle
-  · simpa [min_eq_left hle] using hδ
-  · simpa [min_eq_right hle] using hδ'
+  intro x
+  exact DifferentialGeometry.Analysis.InnerProductSpace.metricCauchySchwarzBound_min
+    (g.inner x) (h x) (hδ x) (hδ' x)
 abbrev gFibreOpBound
     (g : SmoothRiemannianMetric I M)
     (h : ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
@@ -99,11 +95,12 @@ theorem perturbedInner_self_lower_bound
     {δ : ℝ} (hδ : metricCauchySchwarzBound g h δ)
     (x : M) (v : TangentSpace I x) :
     (1 - δ) * g.inner x v v ≤ perturbedInner g h x v v := by
-  have hdiag := abs_h_diag_le (I := I) (M := M) g h hδ x v
-  have hge : -(δ * g.inner x v v) ≤ h x v v :=
-    neg_le_of_abs_le hdiag
-  rw [perturbedInner_apply]
-  nlinarith [hge]
+  have hgen :=
+    DifferentialGeometry.Analysis.InnerProductSpace.perturbedInner_self_lower_bound
+      (g.inner x) (h x) (fun u => metric_inner_self_nonneg (I := I) (M := M) g x u)
+      (fun u w => hδ x u w) v
+  simpa [perturbedInner, DifferentialGeometry.Analysis.InnerProductSpace.perturbedInner,
+    add_apply] using hgen
 omit [Module.Finite ℝ E] in
 theorem perturbedInner_pos_of_metricCauchySchwarzBound
     (g : SmoothRiemannianMetric I M)
@@ -111,11 +108,11 @@ theorem perturbedInner_pos_of_metricCauchySchwarzBound
     {δ : ℝ} (hδ_lt : δ < 1) (hδ : metricCauchySchwarzBound g h δ)
     (x : M) (v : TangentSpace I x) (hv : v ≠ 0) :
     0 < perturbedInner g h x v v := by
-  have hg_pos : 0 < g.inner x v v := g.pos x v hv
-  have hcoeff : 0 < 1 - δ := by linarith
-  have hlb := perturbedInner_self_lower_bound (I := I) (M := M) g h hδ x v
-  have : 0 < (1 - δ) * g.inner x v v := mul_pos hcoeff hg_pos
-  linarith
+  have hgen :=
+    DifferentialGeometry.Analysis.InnerProductSpace.perturbedInner_pos_of_metricCauchySchwarzBound
+      (g.inner x) (h x) (fun u hu => g.pos x u hu) hδ_lt (fun u w => hδ x u w) v hv
+  simpa [perturbedInner, DifferentialGeometry.Analysis.InnerProductSpace.perturbedInner,
+    add_apply] using hgen.1
 omit [Module.Finite ℝ E] in
 theorem perturbedInner_pos_of_gOpBound
     (g : SmoothRiemannianMetric I M)
@@ -129,50 +126,8 @@ private lemma gSublevel_isVonNBounded
     (g : SmoothRiemannianMetric I M) (x : M) {r : ℝ} (hr : 0 < r) :
     Bornology.IsVonNBounded ℝ
       {v : TangentSpace I x | g.inner x v v < r} := by
-  set sr := Real.sqrt r with hsr_def
-  have hsr_pos : 0 < sr := Real.sqrt_pos.mpr hr
-  have hsr_sq : sr * sr = r := by
-    rw [hsr_def, ← Real.sqrt_mul hr.le, Real.sqrt_mul_self hr.le]
-  set L : TangentSpace I x →L[ℝ] TangentSpace I x :=
-    sr • ContinuousLinearMap.id ℝ (TangentSpace I x) with hL_def
-  have hL_apply : ∀ w : TangentSpace I x, L w = sr • w := by
-    intro w; rw [hL_def]; simp
-  have hg_unit : Bornology.IsVonNBounded ℝ
-      {v : TangentSpace I x | g.inner x v v < 1} := g.isVonNBounded x
-  have himg := hg_unit.image L
-  have hset_eq :
-      {v : TangentSpace I x | g.inner x v v < r}
-        = (L : TangentSpace I x → TangentSpace I x) ''
-            {w : TangentSpace I x | g.inner x w w < 1} := by
-    ext v
-    simp only [Set.mem_ofPred_eq, Set.mem_image]
-    constructor
-    · intro hv
-      refine ⟨sr⁻¹ • v, ?_, ?_⟩
-      · have hscale : g.inner x (sr⁻¹ • v) (sr⁻¹ • v)
-            = sr⁻¹ * (sr⁻¹ * g.inner x v v) := by
-          simp only [map_smul, smul_apply, smul_eq_mul]
-        rw [hscale]
-        have hsr_ne : sr ≠ 0 := ne_of_gt hsr_pos
-        have : sr⁻¹ * (sr⁻¹ * g.inner x v v) = g.inner x v v / r := by
-          field_simp
-          rw [← hsr_sq]; ring
-        rw [this, div_lt_one hr]; exact hv
-      · rw [hL_apply]
-        rw [smul_smul, mul_inv_cancel₀ (ne_of_gt hsr_pos), one_smul]
-    · rintro ⟨w, hw, rfl⟩
-      rw [hL_apply]
-      have hscale : g.inner x (sr • w) (sr • w) = sr * (sr * g.inner x w w) := by
-        simp only [map_smul, smul_apply, smul_eq_mul]
-      rw [hscale]
-      have hrw : sr * (sr * g.inner x w w) = r * g.inner x w w := by
-        rw [← mul_assoc, hsr_sq]
-      rw [hrw]
-      calc r * g.inner x w w < r * 1 := by
-              apply mul_lt_mul_of_pos_left hw hr
-        _ = r := mul_one r
-  rw [hset_eq]
-  exact himg
+  exact DifferentialGeometry.Analysis.InnerProductSpace.isVonNBounded_sublevel_smul
+    (g.inner x) hr (g.isVonNBounded x)
 omit [Module.Finite ℝ E] in
 theorem perturbedInner_isVonNBounded
     (g : SmoothRiemannianMetric I M)
@@ -181,20 +136,13 @@ theorem perturbedInner_isVonNBounded
     (x : M) :
     Bornology.IsVonNBounded ℝ
       {v : TangentSpace I x | perturbedInner g h x v v < 1} := by
-  have hcoeff : 0 < 1 - δ := by linarith
-  set r := (1 - δ)⁻¹ with hr_def
-  have hr_pos : 0 < r := by rw [hr_def]; exact inv_pos.mpr hcoeff
-  have hsub : {v : TangentSpace I x | perturbedInner g h x v v < 1}
-      ⊆ {v : TangentSpace I x | g.inner x v v < r} := by
-    intro v hv
-    rw [Set.mem_ofPred_eq] at hv ⊢
-    have hlb := perturbedInner_self_lower_bound (I := I) (M := M) g h hδ x v
-    have h1 : (1 - δ) * g.inner x v v < 1 := lt_of_le_of_lt hlb hv
-    rw [hr_def, ← one_div]
-    rw [lt_div_iff₀ hcoeff, mul_comm]
-    exact h1
-  exact (gSublevel_isVonNBounded (I := I) (M := M) g x hr_pos).subset hsub
-
+  have hgen :=
+    DifferentialGeometry.Analysis.InnerProductSpace.perturbedInner_isVonNBounded
+      (g.inner x) (h x)
+      (fun u => metric_inner_self_nonneg (I := I) (M := M) g x u)
+      hδ_lt (fun u w => hδ x u w) (g.isVonNBounded x)
+  simpa [perturbedInner, DifferentialGeometry.Analysis.InnerProductSpace.perturbedInner,
+    add_apply] using hgen
 end DifferentialGeometry.Analysis.Spectral.MetricRealization
 
 end

@@ -2,10 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialPhysicalRequestsPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ClosedEventWeightedMinimumPort
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventWindowPreimagePair
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.IncomingStageWeightedRestart
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.NonnegativeClockRetainedCapWindowExterior
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialPhysicalPolicyReserveQuality
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EventWindowPreimagePair
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.IncomingStageWeightedRestart
 
 @[expose] public section
@@ -21,7 +20,7 @@ open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_old_seed_and_endpoint_outside_retained_cap_windows)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_old_seed_and_endpoint_outside_retained_cap_windows_of_nonneg_clock)
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (traced_weighted_minimum_restarts_on_fixed_incoming_stage)
 
@@ -674,9 +673,9 @@ private theorem closed_event_weighted_restart_of_query_support
     exact hLbound.trans
       ((mul_le_mul_of_nonneg_right (sub_le_self Dweight (by norm_num)) hr.le).trans hFitNode)
   obtain ⟨hfSeed, O, z, hOin, hOout, hzout, hOoutside, hzoutside⟩ :=
-    DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.exists_old_seed_and_endpoint_outside_retained_cap_windows
+    DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.exists_old_seed_and_endpoint_outside_retained_cap_windows_of_nonneg_clock
       H q (records n)
-      t p x r k (nodeA i) (nodeR i) hr hk hkhalf.le hseed hR hSeedTest hPoleBall
+      t p x r k (nodeA i) (nodeR i) hr hk.le hkhalf.le hseed hR hSeedTest hPoleBall
       hSeedBudget aSeed hSeedTime hSeedClock seedTrace htrace i hl hevent caps hCanonical
       hEndpoint gamma hC1 hInt hPole hNodes hsmallGamma
   have hzEnd : (H.event i).oldOutput z = qEnd := hzout.trans hEnd

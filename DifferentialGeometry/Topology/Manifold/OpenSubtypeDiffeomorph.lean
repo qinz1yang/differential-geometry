@@ -113,6 +113,14 @@ def restrOpen (e : Diffeomorph I J M N n) (U : TopologicalSpace.Opens M)
       obtain ⟨y, hy, hyx⟩ := hx'
       rwa [e.injective hyx] at hy)
 
+def opensOfForallMem (U : TopologicalSpace.Opens M) (h : ∀ x : M, x ∈ U) : Diffeomorph I I U M ∞ where
+  toFun := Subtype.val
+  invFun x := ⟨x, h x⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  contMDiff_toFun := contMDiff_subtype_val
+  contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff U _).mp contMDiff_id
+
 end Diffeomorph
 
 namespace DifferentialGeometry

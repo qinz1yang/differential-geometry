@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Integral.Measure
 noncomputable section
 
 open MeasureTheory
-open scoped Manifold Topology ContDiff
+open scoped Manifold _root_.Topology ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.HorosphericalCoordinates
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.EquivariantMaps.Existence
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrientationGlue
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.QuotientOrientation
+public import DifferentialGeometry.Topology.Manifold.QuotientOrientation
 
 @[expose] public section
 

@@ -16,7 +16,7 @@ noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness.MetricDerivativeNorm
 
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 section RestrictionGeneralHGI
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -59,7 +59,7 @@ theorem metricDerivNorm_restrictOpen
 end RestrictionGeneralHGI
 
 section FlatGeneralHGI
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 open TopologicalSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -210,7 +210,7 @@ end FlatGeneralHGI
 
 section PartialDiffeomorphGeneralHGI
 
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
 universe u uE uH
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

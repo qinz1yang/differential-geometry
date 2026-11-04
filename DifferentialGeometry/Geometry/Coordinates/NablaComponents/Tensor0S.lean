@@ -486,7 +486,7 @@ private theorem tangentFieldModelInChart_coord_mdiffAt_center_of_contMDiffAt
     rw [hcoe]
   exact (hscalar.congr_of_eventuallyEq heq).mdifferentiableAt (by simp)
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [CompleteSpace 𝕜] in
 theorem tensor0S_eval_coordinateFrame_contMDiffAt
     {s : ℕ}
     (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
@@ -518,7 +518,7 @@ theorem tensor0S_eval_coordinateFrame_contMDiffAt
         (fun a : Fin s => coordinateFrameAt (I := I) x₀ (slots a) y)) x₀ := hEval
   exact h
 
-omit [IsManifold I 2 M] in
+omit [IsManifold I 2 M] [CompleteSpace 𝕜] in
 theorem tensor0S_eval_coordinateFrame_covariantDerivative_slot_contMDiffAt
     {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))

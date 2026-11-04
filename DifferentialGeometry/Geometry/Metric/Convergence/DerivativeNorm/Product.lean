@@ -19,7 +19,7 @@ noncomputable section
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-open scoped Manifold ContDiff Topology BigOperators
+open scoped Manifold ContDiff _root_.Topology BigOperators
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow (iterCov_realizes)
 

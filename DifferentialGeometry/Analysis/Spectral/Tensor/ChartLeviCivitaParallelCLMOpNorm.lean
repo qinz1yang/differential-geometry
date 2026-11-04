@@ -2,8 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.ChartTensorNabla.Tensor0S.ChartTensor0SCovariantDerivative
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
-public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 
 @[expose] public section
 
@@ -16,9 +14,8 @@ open scoped Manifold Topology ContDiff ENNReal BigOperators
   RealInnerProductSpace InnerProductSpace
 
 namespace DifferentialGeometry
-namespace Analysis
-namespace Parabolic
-namespace TensorSpectral
+namespace Geometry
+namespace Connection
 
 open DifferentialGeometry.Integral.Measure
 
@@ -31,11 +28,9 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma chartLeviCivitaParallelCLM_opNorm_le_factors
+lemma chartLeviCivitaParallelCLM_norm_le
     (g : SmoothRiemannianMetric I M) (α b : M)
     (X : Π b' : M, TangentSpace I b')
     (C_J C_Jinv C_χ : ℝ)
@@ -89,9 +84,8 @@ private lemma chartLeviCivitaParallelCLM_opNorm_le_factors
       C_Jinv * (C_χ * (C_J * ‖X b‖)) = C_Jinv * C_χ * C_J * ‖X b‖ := by ring
   linarith
 
-end TensorSpectral
-end Parabolic
-end Analysis
+end Connection
+end Geometry
 end DifferentialGeometry
 
 end

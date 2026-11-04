@@ -28,17 +28,6 @@ namespace DifferentialGeometry.Topology.TorusDecomposition
 
 universe u
 
-def opensDiffeomorphOfForall {E H X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace X] [ChartedSpace H X]
-    [IsManifold I ∞ X] (U : TopologicalSpace.Opens X) (h : ∀ x : X, x ∈ U) :
-    U ≃ₘ⟮I, I⟯ X where
-  toFun := Subtype.val
-  invFun x := ⟨x, h x⟩
-  left_inv := Function.leftInverse_iff_comp.mpr rfl
-  right_inv := Function.rightInverse_iff_comp.mpr rfl
-  contMDiff_toFun := contMDiff_subtype_val
-  contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff U _).mp contMDiff_id
-
 variable {M : ConnectedClosedOrientedManifold.{u} 3} (D : TorusDecomposition M)
 
 theorem mem_piece_of_count_eq_zero (h : D.boundary.count = 0) (i : Fin D.components.count)
@@ -87,7 +76,7 @@ theorem carrierDiffeomorphOfCountEqZero_preservesOrientation (h : D.boundary.cou
 
 def componentDiffeomorphOfCountEqZero (h : D.boundary.count = 0) (i : Fin D.components.count) :
     D.components.piece i ≃ₘ⟮D.carrier.model, 𝓡 3⟯ M.Carrier :=
-  (opensDiffeomorphOfForall (D.components.piece i) (D.mem_piece_of_count_eq_zero h i)).trans
+  (Diffeomorph.opensOfForallMem (D.components.piece i) (D.mem_piece_of_count_eq_zero h i)).trans
     (D.carrierDiffeomorphOfCountEqZero h)
 
 theorem componentDiffeomorphOfCountEqZero_apply (h : D.boundary.count = 0)

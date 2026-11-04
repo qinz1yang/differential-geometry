@@ -5,8 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.AmbientPointMove
-public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarSchoenflies
+public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskFamilyMove
 
 @[expose] public section
 
@@ -74,25 +73,12 @@ theorem exists_isPLHomeomorphOn_map_disk_eqOn_compl
     (hU : IsOpen U) (hc : IsPreconnected U) (hAU : A ⊆ U) (hBU : B ⊆ U) :
     ∃ h : EuclideanSpace ℝ (Fin 2) ≃ₜ EuclideanSpace ℝ (Fin 2),
       IsPLHomeomorphOn h univ univ ∧ EqOn h id Uᶜ ∧ h '' A = B := by
-  obtain ⟨p, hp⟩ := hA.interior_nonempty
-  obtain ⟨q, hq⟩ := hB.interior_nonempty
-  obtain ⟨f, hf, hffix, hfp⟩ := exists_isPLHomeomorphOn_map_point_eqOn_compl hU hc
-    (hAU (interior_subset hp)) (hBU (interior_subset hq))
-  have hA' : IsPLBall 2 (f '' A) :=
-    hA.of_isPLHomeomorphOn (hf.restrict hA.isPolyhedron (subset_univ A))
-  have hfU : f '' U = U := by
-    have hcompl : f '' Uᶜ = Uᶜ := hffix.image_eq.trans (image_id _)
-    have h := f.image_compl Uᶜ
-    simpa only [compl_compl, hcompl] using h
-  have hAU' : f '' A ⊆ U := (image_mono hAU).trans hfU.subset
-  have hqA : q ∈ interior (f '' A) := by
-    rw [← f.image_interior]
-    exact ⟨p, hp, hfp⟩
-  obtain ⟨g, hg, hgfix, hgA⟩ := exists_isPLHomeomorphOn_map_disk_of_interior_inter hA' hB
-    hU hAU' hBU ⟨q, hqA, hq⟩
-  refine ⟨f.trans g, hf.trans hg, ?_, ?_⟩
-  · intro z hz
-    exact (congrArg g (hffix hz)).trans (hgfix hz)
-  · exact (image_comp g f A).trans hgA
+  obtain ⟨h, hh, hfix, hmatch⟩ :=
+    exists_isPLHomeomorphOn_map_disk_family_eqOn_compl (ι := Unit)
+      (A := fun _ => A) (B := fun _ => B) (fun _ => hA) (fun _ => hB) hU hc
+      (fun _ => hAU) (fun _ => hBU)
+      (by intro i j hij; exact (hij (Subsingleton.elim i j)).elim)
+      (by intro i j hij; exact (hij (Subsingleton.elim i j)).elim)
+  exact ⟨h, hh, hfix, hmatch ()⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear

@@ -10,7 +10,7 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.ChartDisk
+public import DifferentialGeometry.Topology.Manifold.ChartDisk
 
 @[expose] public section
 

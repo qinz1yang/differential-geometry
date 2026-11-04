@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.BallEmbeddingIsotopy
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.SupportedIsotopy
+public import DifferentialGeometry.Topology.Manifold.SupportedIsotopy
 
 @[expose] public section
 

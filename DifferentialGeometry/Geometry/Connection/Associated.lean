@@ -267,7 +267,7 @@ theorem associatedCovariantDerivativeOfLocalSections_eval_principalSection [Cont
   have hs : MDifferentiableAt I IP s x :=
     ((e'.contMDiffOn_principalSection (hP e' (he₀ x)).2).contMDiffAt
       (e'.open_baseSet.mem_nhds (hx₀ x))).mdifferentiableAt (by simp)
-  have hcomp := hf.mvfderiv_comp_apply hs X
+  have hcomp := _root_.mvfderiv_comp_apply x hf hs X
   have hc := ρ.covariantDifferential_principalSection I IG IP
     (hρ.contMDiffAt.mdifferentiableAt (by simp)) form hform e' e
     (hP e' (he₀ x)).1 (hP e' (he₀ x)).2 (hP e he).2 (hx₀ x) hx heq hf (hnorm (s x)) X
@@ -320,7 +320,7 @@ theorem associatedCovariantDerivativeOfLocalSections_eq [ContMDiffMul IG 1 G]
   have hs : MDifferentiableAt I IP s x :=
     ((e.contMDiffOn_principalSection (hP e (he₁ x)).2).contMDiffAt
       (e.open_baseSet.mem_nhds (hx₁ x))).mdifferentiableAt (by simp)
-  have hcomp := hf.mvfderiv_comp_apply hs X
+  have hcomp := _root_.mvfderiv_comp_apply x hf hs X
   apply (ρ.toRepresentation.evalContinuousLinearEquiv (fun g => (ρ g).continuous)
     (e.principalSection x)).injective
   change
@@ -553,6 +553,6 @@ theorem associatedCovariantDerivativeOfLocalSections_eval_eq [ContMDiffMul IG 1 
   rw [ρ.associatedCovariantDerivativeOfLocalSections_eval_principalSection
     I IG IP hρ A hA e₀ he₀ hx₀ hP form hform hnorm σ e he hx X hσ,
     ρ.covariantDifferential_apply]
-  exact congrArg (fun z => z - _) (hf.mvfderiv_comp_apply hs X).symm
+  exact congrArg (fun z => z - _) (_root_.mvfderiv_comp_apply x hf hs X).symm
 
 end ContRepresentation

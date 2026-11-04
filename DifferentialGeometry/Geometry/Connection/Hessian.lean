@@ -3,6 +3,11 @@ module
 public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.TimeDerivative
 public import DifferentialGeometry.Geometry.Connection.AlongCurveHom
 public import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
+public import DifferentialGeometry.Geometry.Connection.Trivial
+public import DifferentialGeometry.Geometry.Connection.TensorNabla.Differentiability.Cotangent
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.OneForm.Smoothness
+public import DifferentialGeometry.Geometry.Coordinates.NablaComponents.TensorRS.Basic
+public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.Realization
 
 @[expose] public section
 
@@ -175,3 +180,258 @@ theorem homBundleCovariantDerivativeGen_hessian_isSymmetric_of_eventually
   exact ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mp h
 
 end DifferentialGeometry.HomConnectionGen
+
+namespace DifferentialGeometry.Geometry.Connection
+
+open DifferentialGeometry.Tensor.RicciIdentity
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Tensor.Coordinates
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+
+theorem hessian_add_apply_of_contMDiffAt
+    (g : SmoothRiemannianMetric I M) {f₁ f₂ : M → ℝ} {x : M}
+    (h₁ : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f₁ x)
+    (h₂ : ContMDiffAt I 𝓘(ℝ, ℝ) 2 f₂ x) (u w : TangentSpace I x) :
+    (CovariantDerivative.trivial I M ℝ).hessian (LeviCivita g)
+        (fun y => f₁ y + f₂ y) x u w =
+      (CovariantDerivative.trivial I M ℝ).hessian (LeviCivita g) f₁ x u w +
+        (CovariantDerivative.trivial I M ℝ).hessian (LeviCivita g) f₂ x u w := by
+  let W : (y : M) → TangentSpace I y := FiberBundle.extend E w
+  have hW : MDiffAt (T% W) x := FiberBundle.mdifferentiableAt_extend ..
+  have hWx : W x = w := FiberBundle.extend_apply_self E w
+  have h₁₂ : ContMDiffAt I 𝓘(ℝ, ℝ) 2 (fun y => f₁ y + f₂ y) x := h₁.add h₂
+  have hD₁ := mdiffAtCotangent_mvfderiv_of_contMDiffAt h₁
+  have hD₂ := mdiffAtCotangent_mvfderiv_of_contMDiffAt h₂
+  have hD₁₂ := mdiffAtCotangent_mvfderiv_of_contMDiffAt h₁₂
+  have hpair₁ : MDifferentiableAt I 𝓘(ℝ, ℝ)
+      (fun y => mvfderiv (I := I) f₁ y (W y)) x :=
+    mdifferentiableAt_pairing hD₁ hW
+  have hpair₂ : MDifferentiableAt I 𝓘(ℝ, ℝ)
+      (fun y => mvfderiv (I := I) f₂ y (W y)) x :=
+    mdifferentiableAt_pairing hD₂ hW
+  have hpair₁₂ : MDifferentiableAt I 𝓘(ℝ, ℝ)
+      (fun y => mvfderiv (I := I) (fun z => f₁ z + f₂ z) y (W y)) x :=
+    mdifferentiableAt_pairing hD₁₂ hW
+  have houter :
+      (fun y => mvfderiv (I := I) (fun z => f₁ z + f₂ z) y (W y)) =ᶠ[𝓝 x]
+        (fun y => mvfderiv (I := I) f₁ y (W y) + mvfderiv (I := I) f₂ y (W y)) := by
+    filter_upwards [(contMDiffAt_iff_contMDiffAt_nhds (by simp)).1 h₁,
+      (contMDiffAt_iff_contMDiffAt_nhds (by simp)).1 h₂] with y hy₁ hy₂
+    exact congrArg (fun L : TangentSpace I y →L[ℝ] ℝ => L (W y))
+      (mvfderiv_fun_add (hy₁.mdifferentiableAt (by simp))
+        (hy₂.mdifferentiableAt (by simp)))
+  rw [← hWx]
+  rw [CovariantDerivative.hessian_apply (cov := CovariantDerivative.trivial I M ℝ)
+        (base := LeviCivita g) (σ := fun y => f₁ y + f₂ y) hD₁₂ hW u,
+    CovariantDerivative.hessian_apply (cov := CovariantDerivative.trivial I M ℝ)
+        (base := LeviCivita g) (σ := f₁) hD₁ hW u,
+    CovariantDerivative.hessian_apply (cov := CovariantDerivative.trivial I M ℝ)
+        (base := LeviCivita g) (σ := f₂) hD₂ hW u]
+  simp only [CovariantDerivative.trivial_apply]
+  rw [DifferentialGeometry.Tensor.Coordinates.oneForm_mvfderiv_congr_eventually u houter]
+  change (mvfderiv (I := I)
+      ((fun y => mvfderiv (I := I) f₁ y (W y)) +
+        (fun y => mvfderiv (I := I) f₂ y (W y))) x) u -
+      mvfderiv (I := I) (fun y => f₁ y + f₂ y) x ((LeviCivita g) W x u) =
+    ((mvfderiv (I := I) (fun y => mvfderiv (I := I) f₁ y (W y)) x) u -
+      mvfderiv (I := I) f₁ x ((LeviCivita g) W x u)) +
+    ((mvfderiv (I := I) (fun y => mvfderiv (I := I) f₂ y (W y)) x) u -
+      mvfderiv (I := I) f₂ x ((LeviCivita g) W x u))
+  rw [mvfderiv_add hpair₁ hpair₂,
+    show (fun y => f₁ y + f₂ y) = f₁ + f₂ from rfl,
+    mvfderiv_add (h₁.mdifferentiableAt (by simp)) (h₂.mdifferentiableAt (by simp))]
+  simp only [add_apply]
+  ring
+
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
+private lemma fin_cons_vec2 {x : M} (U V : TangentSpace I x) :
+    Fin.cons U (fun _ : Fin 1 => V) = vec2 (I := I) U V := by
+  funext i
+  fin_cases i
+  · rfl
+  · change V = V
+    rfl
+
+theorem hessian_symm_of_torsionFree
+    [h1 : IsManifold I 1 M] [h2 : IsManifold I 2 M]
+    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hTF : IsTorsionFree (I := I) cov) {u : M → ℝ}
+    (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) {x : M} (U V : TangentSpace I x) :
+    totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+        1 cov (DifferentialGeometry.Geometry.Operator.duSec (I := I) u hu) x
+        (vec2 (I := I) U V) =
+      totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+        1 cov (DifferentialGeometry.Geometry.Operator.duSec (I := I) u hu) x
+        (vec2 (I := I) V U) := by
+  classical
+  let du := DifferentialGeometry.Geometry.Operator.duSec (I := I) (M := M) u hu
+  obtain ⟨X, hXx⟩ :=
+    ContMDiffSection.exists_eq_at
+      (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x U
+  obtain ⟨Y, hYx⟩ :=
+    ContMDiffSection.exists_eq_at
+      (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x V
+  have hXmd : MDiffAt (T% (fun p : M => X p)) x :=
+    X.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
+  have hYmd : MDiffAt (T% (fun p : M => Y p)) x :=
+    Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
+  have hX2 :
+      ContMDiffAt I (I.prod 𝓘(ℝ, E)) (minSmoothness ℝ 2)
+        (T% (fun p : M => X p)) x := by
+    exact X.contMDiff.contMDiffAt.of_le (by
+      rw [minSmoothness_of_isRCLikeNormedField]
+      exact WithTop.coe_le_coe.2 (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))
+  have hY2 :
+      ContMDiffAt I (I.prod 𝓘(ℝ, E)) (minSmoothness ℝ 2)
+        (T% (fun p : M => Y p)) x := by
+    exact Y.contMDiff.contMDiffAt.of_le (by
+      rw [minSmoothness_of_isRCLikeNormedField]
+      exact WithTop.coe_le_coe.2 (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))
+  have hu2 : ContMDiffAt I 𝓘(ℝ, ℝ) (minSmoothness ℝ 2) u x := by
+    exact hu.contMDiffAt.of_le (by
+      rw [minSmoothness_of_isRCLikeNormedField]
+      exact WithTop.coe_le_coe.2 (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))
+  let covYX : TangentSpace I x := (cov (fun p : M => Y p) x) (X x)
+  let covXY : TangentSpace I x := (cov (fun p : M => X p) x) (Y x)
+  let bracket : TangentSpace I x :=
+    VectorField.mlieBracket I (fun p : M => X p) (fun p : M => Y p) x
+  have hvecUV : Fin.cons U (fun _ : Fin 1 => V) = vec2 (I := I) U V :=
+    fin_cons_vec2 U V
+  have hvecVU : Fin.cons V (fun _ : Fin 1 => U) = vec2 (I := I) V U :=
+    fin_cons_vec2 V U
+  have hleft :
+      totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+          1 cov du x (vec2 (I := I) U V) =
+        nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+          1 cov X du x (fun _ : Fin 1 => Y x) := by
+    simpa [du, hXx, hYx, hvecUV] using
+      (totalNabla0SFun_apply_section (𝕜 := ℝ) (E := E) (H := H)
+        (I := I) (M := M) 1 cov X du x (fun _ : Fin 1 => Y x))
+  have hright :
+      totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+          1 cov du x (vec2 (I := I) V U) =
+        nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+          1 cov Y du x (fun _ : Fin 1 => X x) := by
+    simpa [du, hXx, hYx, hvecVU] using
+      (totalNabla0SFun_apply_section (𝕜 := ℝ) (E := E) (H := H)
+        (I := I) (M := M) 1 cov Y du x (fun _ : Fin 1 => X x))
+  have hleft_eval :
+      nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+        1 cov X du x (fun _ : Fin 1 => Y x) =
+        mvfderiv (I := I) (fun p : M => du p (fun _ : Fin 1 => Y p)) x (X x) -
+          du x (fun _ : Fin 1 => covYX) := by
+    simpa [covYX] using
+      DifferentialGeometry.Tensor.Coordinates.nabla0SFun_one_eval_smooth_slots
+        (I := I) cov X Y du x
+  have hright_eval :
+      nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+        1 cov Y du x (fun _ : Fin 1 => X x) =
+        mvfderiv (I := I) (fun p : M => du p (fun _ : Fin 1 => X p)) x (Y x) -
+          du x (fun _ : Fin 1 => covXY) := by
+    simpa [covXY] using
+      DifferentialGeometry.Tensor.Coordinates.nabla0SFun_one_eval_smooth_slots
+        (I := I) cov Y X du x
+  have hdu : DuFieldRealizes (I := I) u du := by
+    simpa [du] using
+      DifferentialGeometry.Geometry.Operator.duSec_realizes (I := I) (M := M) u hu
+  have hduY_fun :
+      (fun p : M => du p (fun _ : Fin 1 => Y p)) =
+        fun p : M => mvfderiv (I := I) u p (Y p) := by
+    funext p
+    rw [hdu p]
+    simp [duField, differential1FormFun_apply_eq_mvfderiv]
+  have hduX_fun :
+      (fun p : M => du p (fun _ : Fin 1 => X p)) =
+        fun p : M => mvfderiv (I := I) u p (X p) := by
+    funext p
+    rw [hdu p]
+    simp [duField, differential1FormFun_apply_eq_mvfderiv]
+  have hscalar :
+      mvfderiv (I := I) (fun p : M => du p (fun _ : Fin 1 => Y p)) x (X x) -
+          mvfderiv (I := I) (fun p : M => du p (fun _ : Fin 1 => X p)) x (Y x) =
+        mvfderiv (I := I) u x bracket := by
+    rw [hduY_fun, hduX_fun]
+    exact (DifferentialGeometry.mvfderiv_apply_mlieBracket
+      (I := I) (fun p : M => X p) (fun p : M => Y p) u x hX2 hY2 hu2).symm
+  have htorsion : covYX - covXY = bracket := by
+    simpa [covYX, covXY, bracket] using
+      torsion_free_apply (I := I) hTF (x := x)
+        (X := fun p : M => X p) (Y := fun p : M => Y p) hXmd hYmd
+  have hcorr :
+      du x (fun _ : Fin 1 => covYX) -
+          du x (fun _ : Fin 1 => covXY) =
+        mvfderiv (I := I) u x bracket := by
+    rw [hdu x]
+    simp only [duField, differential1FormFun_apply_eq_mvfderiv]
+    unfold mvfderiv
+    rw [← map_sub, htorsion]
+  rw [hleft, hright, hleft_eval, hright_eval]
+  linarith
+
+theorem hessian_symm_apply_of_torsionFree
+    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hTF : IsTorsionFree (I := I) cov) {u : M → ℝ}
+    (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) {x : M}
+    (X Y : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _)) :
+    nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+        1 cov X (DifferentialGeometry.Geometry.Operator.duSec (I := I) u hu) x
+        (fun _ : Fin 1 => Y x) =
+      nabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+        1 cov Y (DifferentialGeometry.Geometry.Operator.duSec (I := I) u hu) x
+        (fun _ : Fin 1 => X x) := by
+  let du := DifferentialGeometry.Geometry.Operator.duSec (I := I) (M := M) u hu
+  have h := hessian_symm_of_torsionFree cov hTF hu (X x) (Y x)
+  rw [← fin_cons_vec2 (I := I) (X x) (Y x),
+      ← fin_cons_vec2 (I := I) (Y x) (X x)] at h
+  rw [totalNabla0SFun_apply_section (𝕜 := ℝ) (E := E) (H := H)
+        (I := I) (M := M) 1 cov X du x (fun _ : Fin 1 => Y x),
+      totalNabla0SFun_apply_section (𝕜 := ℝ) (E := E) (H := H)
+        (I := I) (M := M) 1 cov Y du x (fun _ : Fin 1 => X x)] at h
+  exact h
+
+theorem hessian_symm_of_torsionFree_at
+    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hTF : IsTorsionFree (I := I) cov) {u : M → ℝ} {x : M}
+    (hu : ContMDiffAt I 𝓘(ℝ, ℝ) 2 u x)
+    (hx_int : extChartAt I x x ∈ interior ((extChartAt I x).target : Set E))
+    (U V : TangentSpace I x) :
+    ((cotangentCov cov).toFun (mvfderiv (I := I) u) x U) V =
+      ((cotangentCov cov).toFun (mvfderiv (I := I) u) x V) U := by
+  classical
+  obtain ⟨X, hX⟩ :=
+    ContMDiffSection.exists_eq_at
+      (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x U
+  obtain ⟨Y, hY⟩ :=
+    ContMDiffSection.exists_eq_at
+      (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x V
+  have hθ : MDiffAtCotangent (mvfderiv (I := I) u) x :=
+    mdiffAtCotangent_mvfderiv_of_contMDiffAt hu
+  have hXmd : MDiffAt (T% (fun y : M => X y)) x :=
+    X.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
+  have hYmd : MDiffAt (T% (fun y : M => Y y)) x :=
+    Y.contMDiff.contMDiffAt.mdifferentiableAt (by simp)
+  have hpX := cotangentCov_dualPairing (cov := cov) hθ hYmd (X x)
+  have hpY := cotangentCov_dualPairing (cov := cov) hθ hXmd (Y x)
+  have hfound := DifferentialGeometry.Geometry.Connection.mvfderiv_apply_mlieBracket
+    (I := I) (x := x) (X := fun y : M => X y) (Y := fun y : M => Y y)
+    hXmd hYmd hu hx_int
+  have hbr : cov (fun y : M => Y y) x (X x) - cov (fun y : M => X y) x (Y x) =
+      VectorField.mlieBracket I (fun y : M => X y) (fun y : M => Y y) x :=
+    torsion_free_apply (I := I) hTF (x := x)
+      (X := fun y : M => X y) (Y := fun y : M => Y y) hXmd hYmd
+  have hcovdiff :
+      mvfderiv (I := I) u x (cov (fun y : M => Y y) x (X x)) -
+        mvfderiv (I := I) u x (cov (fun y : M => X y) x (Y x)) =
+      mvfderiv (I := I) u x
+        (VectorField.mlieBracket I (fun y : M => X y) (fun y : M => Y y) x) := by
+    rw [← map_sub, hbr]
+  rw [← hX, ← hY]
+  linarith [hpX, hpY, hfound, hcovdiff]
+
+end DifferentialGeometry.Geometry.Connection

@@ -6,13 +6,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SphericalBarrier
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCapCompactDomains
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.SphericalBarrier
-import all DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
+public import DifferentialGeometry.Topology.Manifold.CylinderSlabBoundary
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (exists_compactDomain_of_cylinder_slab)
-open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (slab_boundary_chart)
 
 set_option autoImplicit false
 noncomputable section
@@ -208,7 +207,7 @@ theorem LocalCap.exists_truncated_compactDomain
       exact closure_mono (interior_mono hsub) (T.regular_closed.symm ▸ (hT.symm ▸ hy))
   · intro y hy
     obtain ⟨q,rfl⟩ := hfront ▸ hy
-    obtain ⟨F,hF,hzero,hside⟩ := slab_boundary_chart cap.tubeMap hc.1 hsrc q
+    obtain ⟨F,hF,hzero,hside⟩ := DifferentialGeometry.Topology.Manifold.exists_cylinder_slab_upper_boundary_chart cap.tubeMap hc.1 hsrc q
     have hnot : cap.tubeMap (q,c) ∉ cap.core.carrier := by
       rw [cap.tube_map_mem_core_iff ⟨hc.1.le,hc.2.le⟩]
       exact hc.1.ne'

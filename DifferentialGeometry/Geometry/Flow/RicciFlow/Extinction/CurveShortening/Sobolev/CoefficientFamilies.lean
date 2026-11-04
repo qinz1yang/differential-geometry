@@ -2,90 +2,38 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.Regularity
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.CoefficientFamilies
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ParameterSolutions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.ReferenceSolutions
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.Regularity
 
 @[expose] public section
 
-open DifferentialGeometry.Analysis.Parabolic (reference_exists_h2_coefficients_timeShift reference_h2_coefficients_eval_timeShift_ae reference_selected_h2_coefficients_tendsto_timeShift reference_seed_state_projection reference_high_coefficients_eval_timeShift_ae reference_h2_time_first_jet_ae reference_shifted_successor_timeFirstJet reference_exists_successor_coefficients_timeShift reference_scalarHsTimeFirstJet_projection reference_exists_h2_coefficients_of_timeFirstJet reference_selected_coefficients_tendsto_timeShift reference_shifted_timeFirstJet_h2 reference_exists_successor_coefficients_of_timeFirstJet reference_shifted_coefficients_continuousOn circleFirstJet circle_firstJetHs_normalized)
+attribute [local instance] AddCircle.AddCircleFirstJet.instNeZeroNatFinrankReal_differentialGeometry
+
+open DifferentialGeometry.Analysis.Parabolic (reference_exists_h2_coefficients_timeShift reference_selected_h2_coefficients_tendsto_timeShift reference_seed_state_projection reference_exists_successor_coefficients_timeShift reference_scalarHsTimeFirstJet_projection reference_selected_coefficients_tendsto_timeShift reference_shifted_coefficients_continuousOn circleFirstJet circle_firstJetHs_normalized)
+
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
+
 open DifferentialGeometry.Analysis.Parabolic (extendClosedBall circleHsPiCongr circleHsPiCongr_apply)
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ScalarVectorTimeCoefficients)
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients (radius radius_pos diffusion reaction)
-open DifferentialGeometry.Analysis.Parabolic (referenceCircleCoefficientFacts reference_jet_add_correction_eq)
+
+open DifferentialGeometry.Analysis.Parabolic (reference_jet_add_correction_eq)
+
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (reference_coefficients_eq_at_translated_state fixedAmbientSobolev continuous_fixedAmbientSobolev)
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (circle_firstJetHs_eq_of_projection scalarVectorTimeCoefficients_successor_order)
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (referenceCircleSymmetricCoefficientFacts)
 
-noncomputable section
+open DifferentialGeometry.Analysis.Parabolic (circle_firstJetHs_eq_of_inclusion)
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients (exists_sobolev_coefficients_successor)
+open DifferentialGeometry.Analysis.Parabolic (circleSymmetricCoefficientFacts)
 
-open Set Filter
-open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ScalarVectorTimeCoefficients)
 
-open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation QuasiLinear
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients (radius radius_pos diffusion reaction)
 
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-
-private theorem reference_firstJet_exists_compact_range
-    {X : Type*} {n : ℕ} {l : Filter X}
-    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (T : ℝ)
-    (fcenter : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
-    (P : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2) →L[ℝ]
-      CircleHsPi g₀ (Fin n ⊕ Fin n) 1)
-    (J : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) →L[ℝ]
-      CircleHsPi g₀ (Fin n ⊕ Fin n) 1)
-    (F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
-    (G : (Option (Fin n ⊕ Fin n) → ℝ) → Fin n → ℝ)
-    {S : Set (Option (Fin n ⊕ Fin n) → ℝ)} (hS : IsOpen S)
-    {δ ρ : ℝ} (hTρ : T ≤ ρ)
-    (alpha : Metric.closedBall fcenter δ → ℝ →
-      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g₀ 0 0 1)
-    (reaction : Metric.closedBall fcenter δ → ℝ →
-      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g₀ (Fin n) 1)
-    (hcoeff : referenceCircleCoefficientFacts g₀ fcenter P J F G S δ ρ alpha reaction)
-    (f : X → Metric.closedBall fcenter δ) (f₀ : Metric.closedBall fcenter δ)
-    (w : X → ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1))
-    (w₀ : ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1))
-    (hf : Tendsto (fun x => (f x).val) l (𝓝 f₀.val))
-    (hw₀ : ContinuousOn w₀ (Icc 0 T))
-    (hw : TendstoUniformlyOn w w₀ l (Icc 0 T))
-    (hbound : ∀ t ∈ Icc 0 T, ‖w₀ t‖ ≤ ρ) :
-    let q := fun x t => scalarH1PiToContinuous g₀
-      (scalarH1TimeCoordinate g₀ (t, P (f x).val + J (w x t)))
-    let q₀ := fun t => scalarH1PiToContinuous g₀
-      (scalarH1TimeCoordinate g₀ (t, P f₀.val + J (w₀ t)))
-    ∃ K : Set (Option (Fin n ⊕ Fin n) → ℝ), IsCompact K ∧ K ⊆ S ∧
-      (∀ t ∈ Icc 0 T, range (q₀ t) ⊆ K) ∧
-      ∀ᶠ x in l, ∀ t ∈ Icc 0 T, range (q x t) ⊆ K := by
-  intro q q₀
-  obtain ⟨hq₀, hq⟩ := reference_firstJet_tendstoUniformlyOn g₀ T P J
-    (fun x => (f x).val) f₀.val w w₀ hf hw₀ hw
-  have hmap : ∀ t ∈ Icc 0 T, ∀ z, q₀ t z ∈ S := by
-    intro t ht z
-    exact hcoeff.1 f₀ t ⟨ht.1, ht.2.trans hTρ⟩ (w₀ t) (hbound t ht)
-      (mem_range_self z)
-  obtain ⟨K, hK, hKS, hlim, hevent⟩ :=
-    hq.exists_isCompact_eventually_forall_eval_mem isCompact_Icc hq₀ hS hmap
-  refine ⟨K, hK, hKS, ?_, ?_⟩
-  · intro t ht z hz
-    obtain ⟨a, rfl⟩ := hz
-    exact interior_subset (hlim t ht a)
-  · filter_upwards [hevent] with x hx
-    intro t ht z hz
-    obtain ⟨a, rfl⟩ := hz
-    exact hx t ht a
-
-end DifferentialGeometry.Analysis.Parabolic
-
-end
 
 noncomputable section
 
@@ -99,7 +47,7 @@ open TensorHeatEquation TimeSobolev QuasiLinear
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem coefficientFamily_shifted_state_ae (T : ℝ) {A B : Type} [NormedAddCommGroup A] [NormedSpace ℝ A]
+private theorem shifted_state_ae (T : ℝ) {A B : Type} [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B]
     (L : A →L[ℝ] B) (v : A) (z : timeL2 A T) (w : ℝ → B)
     (hw : w =ᵐ[timeMeasure T] fun t => L (z t)) :
@@ -113,7 +61,7 @@ private theorem coefficientFamily_shifted_state_ae (T : ℝ) {A B : Type} [Norme
     ((Lp.constL 2 (timeMeasure T) ℝ) v) t + z t at ht
   rw [ht, hc, map_add, hw]
 
-private theorem coefficientFamily_compLpL_projection_ae (T : ℝ) {A B C : Type} [NormedAddCommGroup A] [NormedSpace ℝ A]
+private theorem compLpL_projection_ae (T : ℝ) {A B C : Type} [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B]
     [NormedAddCommGroup C] [NormedSpace ℝ C]
     (N : A →L[ℝ] B) (P : B →L[ℝ] C) (Q : A →L[ℝ] C)
@@ -124,7 +72,7 @@ private theorem coefficientFamily_compLpL_projection_ae (T : ℝ) {A B C : Type}
   exact (congrArg P ht).trans ((h _).trans ha)
 
 open scoped _root_.Topology in
-private theorem coefficientFamily_tendsto_compLpL {X : Type*} {l : Filter X} (T : ℝ) (x₀ : X) {A B : Type} [NormedAddCommGroup A] [NormedSpace ℝ A]
+private theorem tendsto_compLpL {X : Type*} {l : Filter X} (T : ℝ) (x₀ : X) {A B : Type} [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B]
     (N : A →L[ℝ] B) (a : X → timeL2 A T) (b : X → timeL2 B T)
     (hab : ∀ x, N.compLpL 2 (timeMeasure T) (a x) = b x)
@@ -134,7 +82,7 @@ private theorem coefficientFamily_tendsto_compLpL {X : Type*} {l : Filter X} (T 
     (𝓝 (N.compLpL 2 (timeMeasure T) (a x₀))) at h
   simpa only [hab] using h
 
-private theorem coefficientFamily_compLpL_leftInverse (T : ℝ) {A B : Type} [NormedAddCommGroup A] [NormedSpace ℝ A]
+private theorem compLpL_left_inverse (T : ℝ) {A B : Type} [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B]
     (L : A →L[ℝ] B) (R : B →L[ℝ] A) (h : ∀ v, R (L v) = v)
     (u : timeL2 A T) :
@@ -144,7 +92,7 @@ private theorem coefficientFamily_compLpL_leftInverse (T : ℝ) {A B : Type} [No
     L.coeFn_compLpL u] with t hr hl
   exact hr.trans ((congrArg R hl).trans (h _))
 
-private theorem reference_timeFirstJet_projection_ae
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.scalarHsTimeFirstJet_projection_ae
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
     (fHigh : CircleHsPi g₀ (Fin n) (((k + 1 + 2 : ℕ) : ℝ) + 1))
@@ -211,7 +159,7 @@ private theorem reference_timeFirstJet_projection_ae
   rw [map_add, hbase, map_add]
   rfl
 
-private theorem reference_high_coefficients_eval_ae
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.circle_sobolev_coefficients_eval_ae
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
     (f₀ : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
@@ -250,7 +198,7 @@ private theorem reference_high_coefficients_eval_ae
       (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
         (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 2)
     let QH := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) => AH)
-    referenceCircleCoefficientFacts g₀ f₀ P J F G S δ ρ alpha reaction →
+    circleCoefficientFacts g₀ f₀ P J F G S δ ρ alpha reaction →
     R fHigh = f.val →
     w =ᵐ[timeMeasure T] (fun t => KHigh (V t)) →
     (∀ᵐ t ∂timeMeasure T, t ∈ Icc 0 ρ ∧ ‖w t‖ ≤ ρ) →
@@ -264,7 +212,7 @@ private theorem reference_high_coefficients_eval_ae
       scalarH1ToContinuous g₀ (AH (b t j)) z =
         G (scalarH1PiToContinuous g₀ (QH (Hjet (t, fHigh + V t))) z) j) := by
   intro R KHigh J₀ K₀ P J PH Hjet AH QH hcoeff hf hw hbound ha hb
-  have hjet := reference_timeFirstJet_projection_ae g₀ k T fHigh f.val V w hf hw
+  have hjet := scalarHsTimeFirstJet_projection_ae g₀ k T fHigh f.val V w hf hw
   have hcoord (t : ℝ) (z : AddCircle (1 : ℝ)) :
       scalarH1PiToContinuous g₀ (scalarH1TimeCoordinate g₀ (t, P f.val + J (w t))) z =
         (fun i => match i with
@@ -302,7 +250,7 @@ open TensorHeatEquation TimeSobolev QuasiLinear
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem reference_timeFirstJet_exists_compact_range
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.scalarHsTimeFirstJet_exists_compact_range
     {X : Type*} {n : ℕ} {l : Filter X}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
     (fcenter : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
@@ -346,7 +294,7 @@ private theorem reference_timeFirstJet_exists_compact_range
       (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
         (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 2)
     let QH := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) => AH)
-    referenceCircleCoefficientFacts g₀ fcenter P J F G S δ ρ alpha reaction →
+    circleCoefficientFacts g₀ fcenter P J F G S δ ρ alpha reaction →
     (∀ x, R (fHigh x) = (f x).val) →
     R fHigh₀ = f₀.val →
     (∀ x, w x =ᵐ[timeMeasure T] fun t => KHigh (V x t)) →
@@ -359,20 +307,26 @@ private theorem reference_timeFirstJet_exists_compact_range
         range (scalarH1PiToContinuous g₀ (QH (Hjet (t, fHigh₀ + V₀ t)))) ⊆ K := by
   intro R KHigh J₀ K₀ P J PH Hjet AH QH hcoeff hfHigh hfHigh₀ hwV hwV₀ hbound
   obtain ⟨K, hK, hKS, hlim, hevent⟩ :=
-    reference_firstJet_exists_compact_range g₀ T fcenter P J F G hS hTρ
-      alpha reaction hcoeff f f₀ w w₀ hf hw₀ hw hbound
+    reference_shifted_firstJet_exists_compact_range g₀ T P J (fun _ : X => 0) 0
+      tendsto_const_nhds (fun x => (f x).val) f₀.val w w₀ hf hw₀ hw S hS
+      (by
+        intro t ht z
+        simpa only [zero_add] using
+          hcoeff.1 f₀ t ⟨ht.1, ht.2.trans hTρ⟩ (w₀ t) (hbound t ht) (mem_range_self z))
   refine ⟨K, hK, hKS, ?_, ?_⟩
   · filter_upwards [hevent] with x hx
-    have hjet := reference_timeFirstJet_projection_ae g₀ k T
+    have hjet := scalarHsTimeFirstJet_projection_ae g₀ k T
       (fHigh x) (f x).val (V x) (w x) (hfHigh x) (hwV x)
     filter_upwards [hjet, ae_restrict_mem measurableSet_Icc] with t hjt htt
     rw [hjt]
-    exact hx t htt
-  · have hjet := reference_timeFirstJet_projection_ae g₀ k T
+    rintro z ⟨a, rfl⟩
+    simpa only [zero_add] using hx t htt a
+  · have hjet := scalarHsTimeFirstJet_projection_ae g₀ k T
       fHigh₀ f₀.val V₀ w₀ hfHigh₀ hwV₀
     filter_upwards [hjet, ae_restrict_mem measurableSet_Icc] with t hjt htt
     rw [hjt]
-    exact hlim t htt
+    rintro z ⟨a, rfl⟩
+    exact interior_subset (by simpa only [zero_add] using hlim t htt a)
 
 end DifferentialGeometry.Analysis.Parabolic
 
@@ -390,7 +344,7 @@ open TensorHeatEquation TimeSobolev QuasiLinear
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem reference_translated_high_state
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.circle_sobolev_translated_state
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
     (fcenter f : CircleHsPi g₀ (Fin n) ((k : ℝ) + 4))
@@ -447,7 +401,7 @@ open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem reference_successor_coefficient_projection_ae
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.scalar_vector_time_coefficients_projection_ae
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
     (f₀ : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
@@ -468,7 +422,7 @@ private theorem reference_successor_coefficient_projection_ae
       CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g₀ 0 0 1)
     (reaction : Metric.closedBall f₀ δ → ℝ →
       CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g₀ (Fin n) 1)
-    (hcoeff : referenceCircleCoefficientFacts g₀ f₀ P J F G S δ ρ alpha reaction)
+    (hcoeff : circleCoefficientFacts g₀ f₀ P J F G S δ ρ alpha reaction)
     (w : ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1))
     (a₂ : ℝ → TensorHs g₀ 0 0 2)
     (b₂ : ℝ → CircleHsPi g₀ (Fin n) 2)
@@ -547,7 +501,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-private theorem reference_firstJet_tendstoUniformlyOn_of_tendsto_immersion
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.first_jet_tendstoUniformlyOn
     {X : Type*} {N : ℕ} {l : Filter X}
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (T : ℝ)
@@ -605,7 +559,7 @@ open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem coefficientFamily_successor_order
+private theorem sobolev_coefficients_successor_order
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
@@ -661,13 +615,13 @@ private theorem coefficientFamily_successor_order
           (ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => Q) (bHigh t)))
             =ᵐ[timeMeasure T] b₂ := by
   intro K E L J P Q Kraw hu₀ T hT Z W hW hWZ hbound a₂ b₂ ha₂ hb₂
-  refine exists_four_elim
-    (scalarVectorTimeCoefficients_successor_order (n := n) g₀ F G S u₀ C hF hG hS k f₀
+  refine Exists.elim
+    (_root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_sobolev_coefficients_successor (n := n) g₀ F G S u₀ C hF hG hS k f₀
       hu₀ T hT Z W hW hWZ hbound a₂ b₂ ha₂ hb₂) ?_
-  intro a b aHigh bHigh hresult
+  rintro a ⟨b, aHigh, bHigh, hresult⟩
   exact ⟨aHigh, bHigh, hresult.2.2.2.2.2.2.2.2.1, hresult.2.2.2.2.2.2.2.2.2⟩
 
-private theorem reference_exists_successor_coefficients_of_normalized_jet
+private theorem exists_successor_coefficients_of_jet_eq
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
     (f₀ : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
@@ -722,7 +676,7 @@ private theorem reference_exists_successor_coefficients_of_normalized_jet
     let Kraw := circleHsPiInclusion g₀ (Fin n)
       (by push_cast; linarith only : ((k + 1 + 1 : ℕ) : ℝ) + 1 ≤ ((k + 1 + 2 : ℕ) : ℝ) + 1)
     u₀ = P f₀ → R₄ fcenter = f₀ → R₄ fHigh = f.val →
-    referenceCircleCoefficientFacts g₀ f₀ P J F G S δ ρ alpha reaction →
+    circleCoefficientFacts g₀ f₀ P J F G S δ ρ alpha reaction →
     ContinuousOn W (Icc 0 T) → W =ᵐ[timeMeasure T] (fun t => B (V t)) →
     T ≤ ρ → T ≤ ScalarVectorTimeCoefficients.radius C →
     (∀ t ∈ Icc 0 T, ‖w t‖ ≤ ρ) →
@@ -751,7 +705,7 @@ private theorem reference_exists_successor_coefficients_of_normalized_jet
   let Y := fun t => B (fHigh - fcenter) + W t
   have hY : ContinuousOn Y (Icc 0 T) := continuousOn_const.add hW
   have hYZ : Y =ᵐ[timeMeasure T] fun t => B (Z t) :=
-    coefficientFamily_shifted_state_ae T B (fHigh - fcenter) V W hWV
+    shifted_state_ae T B (fHigh - fcenter) V W hWV
   have heq (t : ℝ) (htt : t ∈ Icc 0 T) :=
     reference_coefficients_eq_at_translated_state g₀ f₀ P J K F G S u₀ C hbase hJK
       alpha reaction hcoeff f (w t) t ⟨htt.1, htt.2.trans hTρ⟩
@@ -766,7 +720,7 @@ private theorem reference_exists_successor_coefficients_of_normalized_jet
           (ScalarVectorTimeCoefficients.reaction C) t (J (K (f.val - f₀) + w t)) :=
     (hb₂ t htt).trans (heq t htt).2
   obtain ⟨aHigh, bHigh, haHigh, hbHigh⟩ :=
-    coefficientFamily_successor_order g₀ F G S u₀ C hF hG hS k fcRaw
+    sobolev_coefficients_successor_order g₀ F G S u₀ C hF hG hS k fcRaw
       hcenterRaw T hTC Z Y hY hYZ
       (fun t htt => (congrArg norm (hjet t)).le.trans (hJ t htt)) a₂ b₂
       (fun t htt => (haC t htt).trans
@@ -776,11 +730,11 @@ private theorem reference_exists_successor_coefficients_of_normalized_jet
         (congrArg (extendClosedBall (ScalarVectorTimeCoefficients.radius_pos C).le
           (ScalarVectorTimeCoefficients.reaction C) t) (hjet t)).symm)
   refine ⟨aHigh, bHigh, haHigh, hbHigh, ?_⟩
-  exact reference_successor_coefficient_projection_ae (n := n)
+  exact scalar_vector_time_coefficients_projection_ae (n := n)
     g₀ k T f₀ P J K F G S u₀ C hbase hJK f alpha reaction hcoeff w a₂ b₂
       aHigh bHigh haHigh hbHigh haC hbC hTρ hTC hw hJ
 
-private theorem reference_exists_successor_coefficients
+theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_successor_sobolev_coefficients
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
     (f₀ : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
@@ -825,7 +779,7 @@ private theorem reference_exists_successor_coefficients
     let P₂ := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; linarith : (2 : ℝ) ≤ (k : ℝ) + 2)
     u₀ = P f₀ → R₄ fcenter = f₀ → R₄ fHigh = f.val →
-    referenceCircleCoefficientFacts g₀ f₀ P J F G S δ ρ alpha reaction →
+    circleCoefficientFacts g₀ f₀ P J F G S δ ρ alpha reaction →
     ContinuousOn W (Icc 0 T) → W =ᵐ[timeMeasure T] (fun t => B (V t)) →
     T ≤ ρ → T ≤ ScalarVectorTimeCoefficients.radius C →
     (∀ t ∈ Icc 0 T, ‖w t‖ ≤ ρ) →
@@ -863,7 +817,7 @@ private theorem reference_exists_successor_coefficients
   have hJHigh (v : CircleHsPi g₀ (Fin n) ((k : ℝ) + 3)) : JHigh v = P (R₃ v) := by
     let Rnat := circleHsPiInclusion g₀ (Fin n)
       (by have hk := Nat.cast_nonneg (α := ℝ) k; linarith only [hk] : (3 : ℝ) ≤ (k : ℝ) + 3)
-    have hnat := circle_firstJetHs_eq_of_projection (ι := Fin n) g₀ k v (Rnat v) rfl
+    have hnat := _root_.DifferentialGeometry.Analysis.Parabolic.circle_firstJetHs_eq_of_inclusion (ι := Fin n) g₀ k v (Rnat v) rfl
     change JHigh v = circleFirstJet g₀
       (circleHsPiInclusion g₀ (Fin n) (by norm_num : (1 : ℝ) + 1 ≤ 3) (Rnat v)) at hnat
     refine hnat.trans ?_
@@ -903,7 +857,7 @@ private theorem reference_exists_successor_coefficients
     change u₀ = JHigh (B fcenter)
     rw [hJHigh, hRB, hcenter]
     exact hbase
-  exact reference_exists_successor_coefficients_of_normalized_jet
+  exact exists_successor_coefficients_of_jet_eq
     (n := n) g₀ k T f₀ fcenter fHigh V W F G S hF hG hS u₀ C f alpha reaction a₂ b₂
     hbase hcenter hf hcoeff hW hWV hTρ hTC hw hJ ha₂ hb₂ hJK hjet hcenterRaw
 
@@ -913,40 +867,6 @@ end
 
 noncomputable section
 
-open scoped Manifold ContDiff
-
-namespace DifferentialGeometry.Analysis.Parabolic
-
-open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation QuasiLinear
-
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-
-end DifferentialGeometry.Analysis.Parabolic
-
-end
-
-noncomputable section
-
-open MeasureTheory Set
-open scoped Manifold ContDiff _root_.Topology
-
-namespace DifferentialGeometry.Analysis.Parabolic
-
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts)
-
-open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TimeSobolev QuasiLinear
-
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-
-end DifferentialGeometry.Analysis.Parabolic
-
-end
-
-noncomputable section
-
 open MeasureTheory Set Filter
 open scoped Manifold ContDiff _root_.Topology BigOperators
 
@@ -957,133 +877,7 @@ open TensorHeatEquation TimeSobolev QuasiLinear
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-end DifferentialGeometry.Analysis.Parabolic
-
-end
-
-noncomputable section
-
-open MeasureTheory Set Filter
-open scoped Manifold ContDiff _root_.Topology BigOperators
-
-namespace DifferentialGeometry.Analysis.Parabolic
-
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts)
-
-open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TimeSobolev QuasiLinear
-
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-
-end DifferentialGeometry.Analysis.Parabolic
-
-end
-
-noncomputable section
-
-open MeasureTheory Set Filter
-open scoped Manifold ContDiff _root_.Topology BigOperators
-
-namespace DifferentialGeometry.Analysis.Parabolic
-
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts)
-
-open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TimeSobolev QuasiLinear
-
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-
-end DifferentialGeometry.Analysis.Parabolic
-
-end
-
-noncomputable section
-
-open MeasureTheory Set Filter
-open scoped Manifold ContDiff _root_.Topology BigOperators
-
-namespace DifferentialGeometry.Analysis.Parabolic
-
-open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TimeSobolev QuasiLinear
-
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-
-end DifferentialGeometry.Analysis.Parabolic
-
-end
-
-noncomputable section
-
-open MeasureTheory Set Filter
-open scoped Manifold ContDiff _root_.Topology BigOperators
-
-namespace DifferentialGeometry.Analysis.Parabolic
-
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts)
-
-open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TimeSobolev QuasiLinear
-
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-
-end DifferentialGeometry.Analysis.Parabolic
-
-end
-
-noncomputable section
-
-open MeasureTheory Set Filter
-open scoped Manifold ContDiff _root_.Topology BigOperators
-
-namespace DifferentialGeometry.Analysis.Parabolic
-
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts)
-
-open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TimeSobolev QuasiLinear
-
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-
-end DifferentialGeometry.Analysis.Parabolic
-
-end
-
-noncomputable section
-
-open MeasureTheory Set Filter
-open scoped Manifold ContDiff
-
-namespace DifferentialGeometry.Analysis.Parabolic
-
-open TensorHeatEquation TimeSobolev QuasiLinear
-
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-
-end DifferentialGeometry.Analysis.Parabolic
-
-end
-
-noncomputable section
-
-open MeasureTheory Set Filter
-open scoped Manifold ContDiff _root_.Topology BigOperators
-
-namespace DifferentialGeometry.Analysis.Parabolic
-
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts)
-
-open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TimeSobolev QuasiLinear
-
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-
-private theorem reference_exists_high_coefficients_timeShift
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.exists_sobolev_coefficients_timeShift
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T σ : ℝ)
     (fref : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
@@ -1117,7 +911,7 @@ private theorem reference_exists_high_coefficients_timeShift
     let AH := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
         (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 2)
-    referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
     R fHigh = f.val → W =ᵐ[timeMeasure T] (fun t => B (V t)) →
     -ρ ≤ σ → σ + T ≤ ρ → (∀ t ∈ Icc 0 T, ‖L (W t)‖ ≤ ρ) →
     ∃ (aHigh : timeL2 (TensorHs g₀ 0 0 (((k + 1 : ℕ) : ℝ) + 2)) T)
@@ -1156,174 +950,7 @@ open TensorHeatEquation TimeSobolev QuasiLinear
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-end DifferentialGeometry.Analysis.Parabolic
-
-end
-
-noncomputable section
-
-open MeasureTheory Set Filter
-open scoped Manifold ContDiff _root_.Topology
-
-namespace DifferentialGeometry.Analysis.Parabolic
-
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts)
-
-open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TimeSobolev QuasiLinear
-
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-
-end DifferentialGeometry.Analysis.Parabolic
-
-end
-
-noncomputable section
-
-open MeasureTheory Set Filter
-open scoped Manifold ContDiff _root_.Topology
-
-namespace DifferentialGeometry.Analysis.Parabolic
-
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts)
-
-open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TimeSobolev QuasiLinear
-
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-
-end DifferentialGeometry.Analysis.Parabolic
-
-end
-
-noncomputable section
-
-open MeasureTheory Set Filter
-open scoped Manifold ContDiff _root_.Topology
-
-namespace DifferentialGeometry.Analysis.Parabolic
-
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts)
-
-open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TimeSobolev QuasiLinear
-
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-
-private theorem reference_shifted_principalCoefficient_tendstoUniformlyOn
-    {X : Type*} {n : ℕ} {l : Filter X}
-    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (T : ℝ)
-    (P : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2) →L[ℝ]
-      CircleHsPi g₀ (Fin n ⊕ Fin n) 1)
-    (J : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) →L[ℝ]
-      CircleHsPi g₀ (Fin n ⊕ Fin n) 1)
-    (σ : X → ℝ) (σ₀ : ℝ) (hσ : Tendsto σ l (𝓝 σ₀))
-    (fref : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
-    {δ ρ : ℝ} (f : X → Metric.closedBall fref δ) (f₀ : Metric.closedBall fref δ)
-    (w : X → ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1))
-    (w₀ : ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1))
-    (hf : Tendsto (fun x => (f x).val) l (𝓝 f₀.val))
-    (hw₀ : ContinuousOn w₀ (Icc 0 T))
-    (hw : TendstoUniformlyOn w w₀ l (Icc 0 T))
-    (F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
-    (G : (Option (Fin n ⊕ Fin n) → ℝ) → Fin n → ℝ)
-    {S : Set (Option (Fin n ⊕ Fin n) → ℝ)}
-    (hF : ContDiffOn ℝ ∞ F S) (hS : IsOpen S)
-    (alpha : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g₀ 0 0 1)
-    (reaction : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g₀ (Fin n) 1)
-    (hcoeff : referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction)
-    (hgood : ∀ᶠ x in l, -ρ ≤ σ x ∧ σ x + T ≤ ρ ∧
-      ∀ t ∈ Icc 0 T, ‖w x t‖ ≤ ρ)
-    (hσlo : -ρ ≤ σ₀) (hσhi : σ₀ + T ≤ ρ)
-    (hbound₀ : ∀ t ∈ Icc 0 T, ‖w₀ t‖ ≤ ρ) :
-    TendstoUniformlyOn (fun x t => alpha (f x) (σ x + t) (w x t))
-      (fun t => alpha f₀ (σ₀ + t) (w₀ t)) l (Icc 0 T) := by
-  exact DifferentialGeometry.Analysis.Parabolic.tendstoUniformlyOn_principalCoefficient
-    g₀ T P J σ σ₀ hσ fref f f₀ w w₀ hf hw₀ hw F G hF hS alpha reaction
-    ⟨hcoeff.1, hcoeff.2.1, hcoeff.2.2⟩ hgood hσlo hσhi hbound₀
-
-end DifferentialGeometry.Analysis.Parabolic
-
-end
-
-noncomputable section
-
-open MeasureTheory Set Filter
-open scoped Manifold ContDiff _root_.Topology ENNReal
-
-namespace DifferentialGeometry.Analysis.Parabolic
-
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts)
-
-open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TimeSobolev QuasiLinear
-
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-
-private theorem reference_shifted_principalCoefficient_tendsto_top
-    {X : Type*} {n : ℕ} {l : Filter X}
-    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (T : ℝ)
-    (P : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2) →L[ℝ]
-      CircleHsPi g₀ (Fin n ⊕ Fin n) 1)
-    (J : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) →L[ℝ]
-      CircleHsPi g₀ (Fin n ⊕ Fin n) 1)
-    (σ : X → ℝ) (σ₀ : ℝ) (hσ : Tendsto σ l (𝓝 σ₀))
-    (fref : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
-    {δ ρ : ℝ} (f : X → Metric.closedBall fref δ) (f₀ : Metric.closedBall fref δ)
-    (w : X → ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1))
-    (w₀ : ℝ → CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1))
-    (hf : Tendsto (fun x => (f x).val) l (𝓝 f₀.val))
-    (hw₀ : ContinuousOn w₀ (Icc 0 T))
-    (hw : TendstoUniformlyOn w w₀ l (Icc 0 T))
-    (F : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
-    (G : (Option (Fin n ⊕ Fin n) → ℝ) → Fin n → ℝ)
-    {S : Set (Option (Fin n ⊕ Fin n) → ℝ)}
-    (hF : ContDiffOn ℝ ∞ F S) (hS : IsOpen S)
-    (alpha : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g₀ 0 0 1)
-    (reaction : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g₀ (Fin n) 1)
-    (hcoeff : referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction)
-    (hgood : ∀ᶠ x in l, -ρ ≤ σ x ∧ σ x + T ≤ ρ ∧
-      ∀ t ∈ Icc 0 T, ‖w x t‖ ≤ ρ)
-    (hσlo : -ρ ≤ σ₀) (hσhi : σ₀ + T ≤ ρ)
-    (hbound₀ : ∀ t ∈ Icc 0 T, ‖w₀ t‖ ≤ ρ)
-    (aTop : X → Lp (TensorHs g₀ 0 0 1) ∞ (timeMeasure T))
-    (aTop₀ : Lp (TensorHs g₀ 0 0 1) ∞ (timeMeasure T))
-    (haTop : ∀ x, aTop x =ᵐ[timeMeasure T]
-      (fun t => alpha (f x) (σ x + t) (w x t)))
-    (haTop₀ : aTop₀ =ᵐ[timeMeasure T] (fun t => alpha f₀ (σ₀ + t) (w₀ t))) :
-    Tendsto aTop l (𝓝 aTop₀) := by
-  exact DifferentialGeometry.Analysis.Parabolic.tendsto_top_principalCoefficient
-    g₀ T P J σ σ₀ hσ fref f f₀ w w₀ hf hw₀ hw F G hF hS alpha reaction
-    ⟨hcoeff.1, hcoeff.2.1, hcoeff.2.2⟩ hgood hσlo hσhi hbound₀ aTop aTop₀ haTop haTop₀
-
-end DifferentialGeometry.Analysis.Parabolic
-
-end
-
-noncomputable section
-
-open MeasureTheory Set Filter
-open scoped Manifold ContDiff _root_.Topology
-
-namespace DifferentialGeometry.Analysis.Parabolic
-
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts)
-
-open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TimeSobolev QuasiLinear
-
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-
-private theorem reference_selected_driftCoefficient_tendsto_timeShift
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.sobolev_drift_coefficients_tendsto_timeShift
     {X : Type*} {n : ℕ} {l : Filter X}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ)
     (σ : X → ℝ) (σ₀ : ℝ) (hσ : Tendsto σ l (𝓝 σ₀))
@@ -1371,7 +998,7 @@ private theorem reference_selected_driftCoefficient_tendsto_timeShift
     let AH := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
         (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 2)
-    referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
     (∀ x, R (fcenter + Δ x) = (f x).val) → R (fcenter + Δ₀) = f₀.val →
     (∀ x, W x =ᵐ[timeMeasure T] fun t => B (V x t)) →
     W₀ =ᵐ[timeMeasure T] (fun t => B (V₀ t)) →
@@ -1419,9 +1046,6 @@ open scoped Manifold ContDiff _root_.Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts)
-
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
 
@@ -1460,7 +1084,7 @@ private theorem reference_selected_initial_coefficients_tendsto_timeShift_of_phy
       (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
     let A1 := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
       (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
-    referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
     (∀ x, W x =ᵐ[timeMeasure T] fun t => K (V x t)) →
     (∀ᶠ x in l, -ρ ≤ σ x ∧ σ x + T ≤ ρ ∧ ∀ t ∈ Icc 0 T, ‖W x t‖ ≤ ρ) →
     -ρ ≤ σ x₀ → σ x₀ + T ≤ ρ → (∀ t ∈ Icc 0 T, ‖W x₀ t‖ ≤ ρ) →
@@ -1522,16 +1146,16 @@ private theorem reference_selected_initial_coefficients_tendsto_timeShift_of_phy
     apply TensorHs.ext
     rfl
   have hWN (x : X) : W x =ᵐ[timeMeasure T] fun t => B₃ (VN x t) :=
-    (coefficientFamily_compLpL_projection_ae T N₃ B₃ K hBN (V x) (W x) (hWV x).symm).symm
+    (compLpL_projection_ae T N₃ B₃ K hBN (V x) (W x) (hWV x).symm).symm
   have haN (x : X) : (fun t => A₀ (aN x t)) =ᵐ[timeMeasure T]
       fun t => alpha (f x) (σ x + t) (L (W x t)) := by
     simpa only [hL] using
-      coefficientFamily_compLpL_projection_ae T N₂ A₀ A1 hA₀N (a₂ x)
+      compLpL_projection_ae T N₂ A₀ A1 hA₀N (a₂ x)
         (fun t => alpha (f x) (σ x + t) (W x t)) (ha₂real x)
   have hbN (x : X) : (fun t => AP₀ (bN x t)) =ᵐ[timeMeasure T]
       fun t => reaction (f x) (σ x + t) (L (W x t)) := by
     simpa only [hL] using
-      coefficientFamily_compLpL_projection_ae T NP₂ AP₀ AP₁ hAP₀N (b₂ x)
+      compLpL_projection_ae T NP₂ AP₀ AP₁ hAP₀N (b₂ x)
         (fun t => reaction (f x) (σ x + t) (W x t)) (hb₂real x)
   have hpairN := reference_selected_h2_coefficients_tendsto_timeShift
     g₀ T σ (σ x₀) hσ 0 (fun x => N₃ (f x).val) (N₃ (f x₀).val) hfN fref f (f x₀)
@@ -1553,19 +1177,19 @@ private theorem reference_selected_initial_coefficients_tendsto_timeShift_of_phy
   let QP₂ := circleHsPiInclusion g₀ (Fin n)
     (by norm_num : ((1 : ℕ) : ℝ) + 1 ≤ ((0 : ℕ) : ℝ) + 2)
   have haReturn (x : X) : Q₂.compLpL 2 (timeMeasure T) (aN x) = a₂ x :=
-    coefficientFamily_compLpL_leftInverse T N₂ Q₂ (fun v => by apply TensorHs.ext; rfl) (a₂ x)
-  have ha₂lim : Tendsto a₂ l (𝓝 (a₂ x₀)) := coefficientFamily_tendsto_compLpL T x₀ Q₂ aN a₂ haReturn haNlim
+    compLpL_left_inverse T N₂ Q₂ (fun v => by apply TensorHs.ext; rfl) (a₂ x)
+  have ha₂lim : Tendsto a₂ l (𝓝 (a₂ x₀)) := tendsto_compLpL T x₀ Q₂ aN a₂ haReturn haNlim
   have hbReturn (x : X) : QP₂.compLpL 2 (timeMeasure T) (bN x) = b₂ x :=
-    coefficientFamily_compLpL_leftInverse T NP₂ QP₂ (fun v => by
+    compLpL_left_inverse T NP₂ QP₂ (fun v => by
       apply PiLp.ext
       intro i
       apply TensorHs.ext
       rfl) (b₂ x)
-  have hb₂lim : Tendsto b₂ l (𝓝 (b₂ x₀)) := coefficientFamily_tendsto_compLpL T x₀ QP₂ bN b₂ hbReturn hbNlim
+  have hb₂lim : Tendsto b₂ l (𝓝 (b₂ x₀)) := tendsto_compLpL T x₀ QP₂ bN b₂ hbReturn hbNlim
   exact ha₂lim.prodMk_nhds hb₂lim
 
 
-private theorem reference_selected_initial_coefficients_tendsto_timeShift
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.sobolev_initial_coefficients_tendsto_timeShift
     {X : Type*} {n : ℕ} {l : Filter X}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (T : ℝ) (x₀ : X)
@@ -1599,7 +1223,7 @@ private theorem reference_selected_initial_coefficients_tendsto_timeShift
       (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
     let C := tensorHsCongrL g₀ 0 0 (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
     let Cpi := circleHsPiCongr g₀ (Fin n) (Nat.cast_one.symm : (1 : ℝ) = ((1 : ℕ) : ℝ))
-    referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
     (∀ x, W x =ᵐ[timeMeasure T] fun t => K (V x t)) →
     (∀ᶠ x in l, -ρ ≤ σ x ∧ σ x + T ≤ ρ ∧ ∀ t ∈ Icc 0 T, ‖W x t‖ ≤ ρ) →
     -ρ ≤ σ x₀ → σ x₀ + T ≤ ρ → (∀ t ∈ Icc 0 T, ‖W x₀ t‖ ≤ ρ) →
@@ -1654,13 +1278,11 @@ open MeasureTheory Set Filter
 open scoped Manifold ContDiff _root_.Topology ENNReal
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts)
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem reference_high_principal_continuous_representative
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.exists_continuousOn_sobolev_principal_coefficient
     {n : ℕ}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T σ : ℝ)
     (fref : CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 2))
@@ -1696,7 +1318,7 @@ private theorem reference_high_principal_continuous_representative
       (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
         (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 1)
     let Q := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) => A)
-    referenceCircleSymmetricCoefficientFacts g fref P J F G S δ ρ alpha reaction →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g fref P J F G S δ ρ alpha reaction →
     R fHigh = f.val → -ρ ≤ σ → σ + T ≤ ρ →
     (∀ t ∈ Icc 0 T, ‖L (W t)‖ ≤ ρ) →
     ContinuousOn q (Icc 0 T) ∧
@@ -1754,13 +1376,11 @@ open MeasureTheory Set Filter
 open scoped Manifold ContDiff _root_.Topology ENNReal
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts)
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem reference_shifted_high_principal_exists_tendsto_top
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.exists_tendsto_sobolev_principal_coefficient_Lp_top
     {X : Type*} {n : ℕ} {l : Filter X}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ) (x₀ : X)
     (σ : X → ℝ) (hσ : Tendsto σ l (𝓝 (σ x₀)))
@@ -1796,7 +1416,7 @@ private theorem reference_shifted_high_principal_exists_tendsto_top
       (by have := Nat.cast_nonneg (α := ℝ) (k + 1); linarith : (1 : ℝ) ≤ sA)
     let C := tensorHsInclusion (g := g) (r := 0) (s := 0)
       hA
-    referenceCircleSymmetricCoefficientFacts g fref P J F G S δ ρ alpha reaction →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g fref P J F G S δ ρ alpha reaction →
     (∀ x, R (fHigh x) = (f x).val) →
     (∀ x, -ρ ≤ σ x ∧ σ x + T ≤ ρ ∧ ∀ t ∈ Icc 0 T, ‖L (W x t)‖ ≤ ρ) →
     (∀ x, (fun t => AH (aHigh x t)) =ᵐ[timeMeasure T]
@@ -1815,7 +1435,7 @@ private theorem reference_shifted_high_principal_exists_tendsto_top
     (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
       (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) + 1)
   let Q := ContinuousLinearMap.piLpMap 2 (fun _ : Option (Fin n ⊕ Fin n) => A)
-  have hrep (x : X) := reference_high_principal_continuous_representative
+  have hrep (x : X) := exists_continuousOn_sobolev_principal_coefficient
     g k T (σ x) fref (f x) (fHigh x) (W x) (hW x) F G hF hS
     alpha reaction hcoeff (hf x) (hgood x).1 (hgood x).2.1 (hgood x).2.2
   have hq (x : X) : ContinuousOn (q x) (Icc 0 T) := (hrep x).1
@@ -1879,9 +1499,6 @@ open scoped Manifold ContDiff _root_.Topology ENNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts)
-
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
 
@@ -1921,7 +1538,7 @@ private theorem reference_successor_principal_exists_tendsto_top
     let A := tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
         (1 : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
-    referenceCircleSymmetricCoefficientFacts g fref P J F G S δ ρ alpha reaction →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g fref P J F G S δ ρ alpha reaction →
     (∀ x, R (fHigh x) = (f x).val) →
     (∀ x, -ρ ≤ σ x ∧ σ x + T ≤ ρ ∧ ∀ t ∈ Icc 0 T, ‖L (W x t)‖ ≤ ρ) →
     (∀ x, (fun t => A (aHigh x t)) =ᵐ[timeMeasure T]
@@ -1960,7 +1577,7 @@ private theorem reference_successor_principal_exists_tendsto_top
       (fun t => E (W x₀ t)) l (Icc 0 T) :=
     E.uniformContinuous.comp_tendstoUniformlyOn hWlim
   obtain ⟨aRaw, haRaw, hRawlim⟩ :=
-    reference_shifted_high_principal_exists_tendsto_top
+    exists_tendsto_sobolev_principal_coefficient_Lp_top
       g (k + 1) T x₀ σ hσ fref f (fun x => B (fHigh x)) (fun x t => E (W x t))
       (fun x => E.continuous.comp_continuousOn (hW x)) hfg hWg
       (by push_cast; linarith : ((k + 1 + 1 : ℕ) : ℝ) + 1 ≤ ((k + 3 : ℕ) : ℝ))
@@ -1998,15 +1615,12 @@ open scoped Manifold ContDiff _root_.Topology ENNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts)
-
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem reference_successor_principal_from_projection
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.exists_tendsto_sobolev_principal_coefficient_Lp_top_of_projection
     {X : Type*} {n : ℕ} {l : Filter X}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ) (T : ℝ) (x₀ : X)
     (σ : X → ℝ) (hσ : Tendsto σ l (𝓝 (σ x₀)))
@@ -2043,7 +1657,7 @@ private theorem reference_successor_principal_from_projection
     let Aphys := tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by have hk := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith [hk] :
         (1 : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
-    referenceCircleSymmetricCoefficientFacts g fref P₀ J₀ F G S δ ρ alpha reaction →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g fref P₀ J₀ F G S δ ρ alpha reaction →
     (∀ x, R (fHigh x) = (f x).val) →
     (∀ x, -ρ ≤ σ x ∧ σ x + T ≤ ρ ∧ ∀ t ∈ Icc 0 T, ‖L (W x t)‖ ≤ ρ) →
     (∀ x, (fun t => Aphys (aHigh x t)) =ᵐ[timeMeasure T]
@@ -2090,15 +1704,12 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
-  (referenceCircleSymmetricCoefficientFacts)
-
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev QuasiLinear
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
-private theorem reference_exists_coefficient_representatives_timeShift
+theorem _root_.DifferentialGeometry.Analysis.Parabolic.exists_sobolev_coefficient_representatives_timeShift
     {n : ℕ}
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T) (σ : ℝ)
@@ -2126,7 +1737,7 @@ private theorem reference_exists_coefficient_representatives_timeShift
       (by norm_num : (1 : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
     let field := maximalRegularityDuhamelVectorField
       (g := g₀) (r := 0) (s := 0) (a := ((1 : ℕ) : ℝ)) hT 0 gforce
-    referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
+    DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.referenceCircleSymmetricCoefficientFacts g₀ fref P J F G S δ ρ alpha reaction →
     W =ᵐ[timeMeasure T] (fun t => B (field t)) →
     -ρ ≤ σ → σ + T ≤ ρ → (∀ t ∈ Icc 0 T, ‖W t‖ ≤ ρ) →
     ∃ (a₂ : timeL2 (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) T)
@@ -2181,253 +1792,14 @@ end DifferentialGeometry.Analysis.Parabolic
 
 end
 
-open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (referenceCirclePrincipalNormBounds)
-
-noncomputable section
-
-open MeasureTheory Set Filter
-open scoped Manifold ContDiff _root_.Topology
-
-namespace DifferentialGeometry.Analysis.Parabolic
-
-open DifferentialGeometry.Analysis.Spectral
-open TensorHeatEquation TensorSpectral TimeSobolev QuasiLinear MaximalRegularity
-
-private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-
-private theorem reference_exists_selected_coefficient_family
-    {X : Type*} {n : ℕ}
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
-    {T : ℝ} (hT : 0 < T) (σ : X → ℝ)
-    (fref : CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 2))
-    {δ ρ : ℝ} (f : X → Metric.closedBall fref δ)
-    (fHigh : X → CircleHsPi g (Fin n) (((k + 3 : ℕ) : ℝ) + 2))
-    (force : X → timeL2 (CircleHsPi g (Fin n) ((k + 2 : ℕ) : ℝ)) T)
-    (W : X → ℝ → CircleHsPi g (Fin n) ((k + 3 : ℕ) : ℝ))
-    (hW : ∀ x, ContinuousOn (W x) (Icc 0 T))
-    (diffusion : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
-    (drift : (Option (Fin n ⊕ Fin n) → ℝ) → Fin n → ℝ)
-    {S : Set (Option (Fin n ⊕ Fin n) → ℝ)}
-    (hdiffusion : ContDiffOn ℝ ∞ diffusion S)
-    (hdrift : ContDiffOn ℝ ∞ drift S) (hS : IsOpen S)
-    (alpha : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g 0 0 1)
-    (reaction : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g (Fin n) 1)
-    (a₂ : X → ℝ → TensorHs g 0 0 2)
-    (b₂ : X → ℝ → CircleHsPi g (Fin n) 2)
-    (ha₂ : ∀ x, AEStronglyMeasurable (a₂ x) (timeMeasure T))
-    (hb₂ : ∀ x, AEStronglyMeasurable (b₂ x) (timeMeasure T)) :
-    let R := circleHsPiInclusion g (Fin n)
-      (by have hk := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith [hk] :
-        ((1 : ℕ) : ℝ) + 2 ≤ ((k + 3 : ℕ) : ℝ) + 2)
-    let L := circleHsPiInclusion g (Fin n)
-      (by have hk := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith [hk] :
-        ((1 : ℕ) : ℝ) + 1 ≤ ((k + 3 : ℕ) : ℝ))
-    let K := circleHsPiInclusion g (Fin n)
-      (by push_cast; linarith : ((k + 3 : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ) + 2)
-    let K₀ := circleHsPiInclusion g (Fin n)
-      (by norm_num : (1 : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2)
-    let P₀ := (circleFirstJet (ι := Fin n) g).comp K₀
-    let J₀ := (circleFirstJet (ι := Fin n) g).comp (circleHsPiCongr g (Fin n)
-      (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    let A₂ := tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (by norm_num : (1 : ℝ) ≤ 2)
-    let P₂ := tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (by have hk := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith [hk] :
-        (2 : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
-    let A := tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (by have hk := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith [hk] :
-        (1 : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
-    let U := fun x => maximalRegularityDuhamelVectorField hT 0 (force x)
-    referenceCircleSymmetricCoefficientFacts g fref P₀ J₀ diffusion drift S δ ρ alpha reaction →
-    (∀ x, R (fHigh x) = (f x).val) →
-    (∀ x, W x =ᵐ[timeMeasure T] fun t => K (U x t)) →
-    (∀ x, -ρ ≤ σ x ∧ σ x + T ≤ ρ ∧ ∀ t ∈ Icc 0 T, ‖L (W x t)‖ ≤ ρ) →
-    (∀ x, (fun t => A₂ (a₂ x t)) =ᵐ[timeMeasure T]
-      (fun t => alpha (f x) (σ x + t) (L (W x t)))) →
-    (∀ x, (fun t => ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => A₂) (b₂ x t))
-      =ᵐ[timeMeasure T] (fun t => reaction (f x) (σ x + t) (L (W x t)))) →
-    ∃ (a : X → timeL2 (TensorHs g 0 0 ((k + 3 : ℕ) : ℝ)) T)
-      (b : X → timeL2 (CircleHsPi g (Fin n) ((k + 3 : ℕ) : ℝ)) T),
-      (∀ x, (fun t => P₂ (a x t)) =ᵐ[timeMeasure T] a₂ x) ∧
-      (∀ x, (fun t => ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => P₂) (b x t))
-        =ᵐ[timeMeasure T] b₂ x) ∧
-      (∀ x, (fun t => A (a x t)) =ᵐ[timeMeasure T]
-        (fun t => alpha (f x) (σ x + t) (L (W x t)))) ∧
-      (∀ x, (fun t => ContinuousLinearMap.piLpMap 2 (fun _ : Fin n => A) (b x t))
-        =ᵐ[timeMeasure T] (fun t => reaction (f x) (σ x + t) (L (W x t)))) ∧
-      ∀ (l : Filter X) (x₀ : X), Tendsto σ l (𝓝 (σ x₀)) →
-        Tendsto fHigh l (𝓝 (fHigh x₀)) → Tendsto force l (𝓝 (force x₀)) →
-        TendstoUniformlyOn W (W x₀) l (Icc 0 T) →
-        Tendsto (fun x => (a x, b x)) l (𝓝 (a x₀, b x₀)) := by
-  intro R L K K₀ P₀ J₀ A₂ P₂ A U hcoeff hf hWU hgood ha₂physical hb₂physical
-  exact DifferentialGeometry.Analysis.Parabolic.exists_continuousOn_selected_coefficient_family
-    (X := X) (n := n) g k hT σ fref f fHigh force W hW diffusion drift hdiffusion hdrift hS
-    alpha reaction a₂ b₂ ha₂ hb₂ ⟨hcoeff.1, hcoeff.2.1, hcoeff.2.2⟩ hf hWU hgood
-    ha₂physical hb₂physical
-
-private theorem reference_exists_selected_coefficient_family_nat
-    {X : Type*} {n : ℕ}
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
-    {T : ℝ} (hT : 0 < T) (σ : X → ℝ)
-    (fref : CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 2))
-    {δ ρ : ℝ} (f : X → Metric.closedBall fref δ)
-    (fHigh : X → CircleHsPi g (Fin n) (((k + 3 : ℕ) : ℝ) + 2))
-    (force : X → timeL2 (CircleHsPi g (Fin n) ((k + 2 : ℕ) : ℝ)) T)
-    (W : X → ℝ → CircleHsPi g (Fin n) ((k + 3 : ℕ) : ℝ))
-    (hW : ∀ x, ContinuousOn (W x) (Icc 0 T))
-    (diffusion : (Option (Fin n ⊕ Fin n) → ℝ) → ℝ)
-    (drift : (Option (Fin n ⊕ Fin n) → ℝ) → Fin n → ℝ)
-    {S : Set (Option (Fin n ⊕ Fin n) → ℝ)}
-    (hdiffusion : ContDiffOn ℝ ∞ diffusion S)
-    (hdrift : ContDiffOn ℝ ∞ drift S) (hS : IsOpen S)
-    (alpha : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → TensorHs g 0 0 1)
-    (reaction : Metric.closedBall fref δ → ℝ →
-      CircleHsPi g (Fin n) (((1 : ℕ) : ℝ) + 1) → CircleHsPi g (Fin n) 1)
-    (a₂ : X → ℝ → TensorHs g 0 0 ((2 : ℕ) : ℝ))
-    (b₂ : X → ℝ → CircleHsPi g (Fin n) ((2 : ℕ) : ℝ))
-    (ha₂ : ∀ x, AEStronglyMeasurable (a₂ x) (timeMeasure T))
-    (hb₂ : ∀ x, AEStronglyMeasurable (b₂ x) (timeMeasure T)) :
-    let R := circleHsPiInclusion g (Fin n)
-      (by have hk := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith [hk] :
-        ((1 : ℕ) : ℝ) + 2 ≤ ((k + 3 : ℕ) : ℝ) + 2)
-    let L := circleHsPiInclusion g (Fin n)
-      (by have hk := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith [hk] :
-        ((1 : ℕ) : ℝ) + 1 ≤ ((k + 3 : ℕ) : ℝ))
-    let K := circleHsPiInclusion g (Fin n)
-      (by push_cast; linarith : ((k + 3 : ℕ) : ℝ) ≤ ((k + 2 : ℕ) : ℝ) + 2)
-    let K₀ := circleHsPiInclusion g (Fin n)
-      (by norm_num : (1 : ℝ) + 1 ≤ ((1 : ℕ) : ℝ) + 2)
-    let P₀ := (circleFirstJet (ι := Fin n) g).comp K₀
-    let J₀ := (circleFirstJet (ι := Fin n) g).comp (circleHsPiCongr g (Fin n)
-      (by norm_num : ((1 : ℕ) : ℝ) + 1 = (1 : ℝ) + 1)).toLinearIsometry.toContinuousLinearMap
-    let A₂ := tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (by norm_num : (1 : ℝ) ≤ ((2 : ℕ) : ℝ))
-    let P₂ := tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (by have hk := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith [hk] :
-        ((2 : ℕ) : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
-    let A := tensorHsInclusion (g := g) (r := 0) (s := 0)
-      (by have hk := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith [hk] :
-        (1 : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
-    let U := fun x => maximalRegularityDuhamelVectorField hT 0 (force x)
-    referenceCircleSymmetricCoefficientFacts g fref P₀ J₀ diffusion drift S δ ρ alpha reaction →
-    (∀ x, R (fHigh x) = (f x).val) →
-    (∀ x, W x =ᵐ[timeMeasure T] fun t => K (U x t)) →
-    (∀ x, -ρ ≤ σ x ∧ σ x + T ≤ ρ ∧ ∀ t ∈ Icc 0 T, ‖L (W x t)‖ ≤ ρ) →
-    (∀ x, (fun t => A₂ (a₂ x t)) =ᵐ[timeMeasure T]
-      (fun t => alpha (f x) (σ x + t) (L (W x t)))) →
-    (∀ x, (fun t => ContinuousLinearMap.piLpMap (𝕜 := ℝ)
-        (E := fun _ : Fin n => TensorHs g 0 0 ((2 : ℕ) : ℝ))
-        (F := fun _ : Fin n => TensorHs g 0 0 (1 : ℝ)) 2 (fun _ : Fin n => A₂) (b₂ x t))
-      =ᵐ[timeMeasure T] (fun t => reaction (f x) (σ x + t) (L (W x t)))) →
-    ∃ (a : X → timeL2 (TensorHs g 0 0 ((k + 3 : ℕ) : ℝ)) T)
-      (b : X → timeL2 (CircleHsPi g (Fin n) ((k + 3 : ℕ) : ℝ)) T),
-      (∀ x, (fun t => P₂ (a x t)) =ᵐ[timeMeasure T] a₂ x) ∧
-      (∀ x, (fun t => ContinuousLinearMap.piLpMap (𝕜 := ℝ)
-        (E := fun _ : Fin n => TensorHs g 0 0 ((k + 3 : ℕ) : ℝ))
-        (F := fun _ : Fin n => TensorHs g 0 0 ((2 : ℕ) : ℝ)) 2 (fun _ : Fin n => P₂) (b x t))
-        =ᵐ[timeMeasure T] b₂ x) ∧
-      (∀ x, (fun t => A (a x t)) =ᵐ[timeMeasure T]
-        (fun t => alpha (f x) (σ x + t) (L (W x t)))) ∧
-      (∀ x, (fun t => ContinuousLinearMap.piLpMap (𝕜 := ℝ)
-        (E := fun _ : Fin n => TensorHs g 0 0 ((k + 3 : ℕ) : ℝ))
-        (F := fun _ : Fin n => TensorHs g 0 0 (1 : ℝ)) 2 (fun _ : Fin n => A) (b x t))
-        =ᵐ[timeMeasure T] (fun t => reaction (f x) (σ x + t) (L (W x t)))) ∧
-      ∀ (l : Filter X) (x₀ : X), Tendsto σ l (𝓝 (σ x₀)) →
-        Tendsto fHigh l (𝓝 (fHigh x₀)) → Tendsto force l (𝓝 (force x₀)) →
-        TendstoUniformlyOn W (W x₀) l (Icc 0 T) →
-        Tendsto (fun x => (a x, b x)) l (𝓝 (a x₀, b x₀)) := by
-  intro R L K K₀ P₀ J₀ A₂ P₂ A U hcoeff hf hWU hgood ha₂physical hb₂physical
-  let Q₂ := tensorHsInclusion (g := g) (r := 0) (s := 0)
-    (by norm_num : (2 : ℝ) ≤ ((2 : ℕ) : ℝ))
-  let QP₂ := ContinuousLinearMap.piLpMap (𝕜 := ℝ)
-    (E := fun _ : Fin n => TensorHs g 0 0 ((2 : ℕ) : ℝ))
-    (F := fun _ : Fin n => TensorHs g 0 0 (2 : ℝ)) 2 (fun _ : Fin n => Q₂)
-  let Q₂back := tensorHsInclusion (g := g) (r := 0) (s := 0)
-    (by norm_num : ((2 : ℕ) : ℝ) ≤ (2 : ℝ))
-  let QP₂back := ContinuousLinearMap.piLpMap (𝕜 := ℝ)
-    (E := fun _ : Fin n => TensorHs g 0 0 (2 : ℝ))
-    (F := fun _ : Fin n => TensorHs g 0 0 ((2 : ℕ) : ℝ)) 2 (fun _ : Fin n => Q₂back)
-  let A₂real := tensorHsInclusion (g := g) (r := 0) (s := 0)
-    (by norm_num : (1 : ℝ) ≤ (2 : ℝ))
-  let P₂real := tensorHsInclusion (g := g) (r := 0) (s := 0)
-    (by have := Nat.cast_nonneg (α := ℝ) k; push_cast; linarith :
-      (2 : ℝ) ≤ ((k + 3 : ℕ) : ℝ))
-  let P₂realPi := ContinuousLinearMap.piLpMap (𝕜 := ℝ)
-    (E := fun _ : Fin n => TensorHs g 0 0 ((k + 3 : ℕ) : ℝ))
-    (F := fun _ : Fin n => TensorHs g 0 0 (2 : ℝ)) 2 (fun _ : Fin n => P₂real)
-  let P₂Pi := ContinuousLinearMap.piLpMap (𝕜 := ℝ)
-    (E := fun _ : Fin n => TensorHs g 0 0 ((k + 3 : ℕ) : ℝ))
-    (F := fun _ : Fin n => TensorHs g 0 0 ((2 : ℕ) : ℝ)) 2 (fun _ : Fin n => P₂)
-  have hA₂Q (v : TensorHs g 0 0 ((2 : ℕ) : ℝ)) : A₂real (Q₂ v) = A₂ v := by
-    apply TensorHs.ext
-    rfl
-  have hQ₂backQ (v : TensorHs g 0 0 ((2 : ℕ) : ℝ)) : Q₂back (Q₂ v) = v := by
-    apply TensorHs.ext
-    rfl
-  have hQ₂backP (v : TensorHs g 0 0 ((k + 3 : ℕ) : ℝ)) :
-      Q₂back (P₂real v) = P₂ v := by
-    apply TensorHs.ext
-    rfl
-  have hQP₂backQ (v : CircleHsPi g (Fin n) ((2 : ℕ) : ℝ)) : QP₂back (QP₂ v) = v := by
-    apply PiLp.ext
-    intro i
-    exact hQ₂backQ (v i)
-  have hQP₂backP (v : CircleHsPi g (Fin n) ((k + 3 : ℕ) : ℝ)) :
-      QP₂back (P₂realPi v) = P₂Pi v := by
-    apply PiLp.ext
-    intro i
-    exact hQ₂backP (v i)
-  have habaseReal (x : X) : (fun t => A₂real (Q₂ (a₂ x t))) =ᵐ[timeMeasure T]
-      (fun t => alpha (f x) (σ x + t) (L (W x t))) := by
-    filter_upwards [ha₂physical x] with t ht
-    rw [hA₂Q]
-    exact ht
-  have hbbaseReal (x : X) :
-      (fun t => ContinuousLinearMap.piLpMap (𝕜 := ℝ)
-        (E := fun _ : Fin n => TensorHs g 0 0 (2 : ℝ))
-        (F := fun _ : Fin n => TensorHs g 0 0 (1 : ℝ))
-        2 (fun _ : Fin n => A₂real) (QP₂ (b₂ x t)))
-        =ᵐ[timeMeasure T] (fun t => reaction (f x) (σ x + t) (L (W x t))) := by
-    filter_upwards [hb₂physical x] with t ht
-    refine Eq.trans ?_ ht
-    apply PiLp.ext
-    intro i
-    change A₂real (Q₂ (b₂ x t i)) = A₂ (b₂ x t i)
-    exact hA₂Q (b₂ x t i)
-  obtain ⟨a, b, ha₂projReal, hb₂projReal, haPhysical, hbPhysical, hablim⟩ :=
-    reference_exists_selected_coefficient_family
-      (X := X) (n := n) (T := T) g k hT σ fref f fHigh force W hW
-      diffusion drift hdiffusion hdrift hS alpha reaction
-      (fun x t => Q₂ (a₂ x t)) (fun x t => QP₂ (b₂ x t))
-      (fun x => Q₂.continuous.comp_aestronglyMeasurable (ha₂ x))
-      (fun x => QP₂.continuous.comp_aestronglyMeasurable (hb₂ x))
-      hcoeff hf hWU hgood habaseReal hbbaseReal
-  refine ⟨a, b, ?_, ?_, haPhysical, hbPhysical, hablim⟩
-  · intro x
-    filter_upwards [ha₂projReal x] with t ht
-    change P₂real (a x t) = Q₂ (a₂ x t) at ht
-    have h := congrArg Q₂back ht
-    simpa only [hQ₂backP, hQ₂backQ] using h
-  · intro x
-    filter_upwards [hb₂projReal x] with t ht
-    change P₂realPi (b x t) = QP₂ (b₂ x t) at ht
-    change P₂Pi (b x t) = b₂ x t
-    have h := congrArg QP₂back ht
-    simpa only [hQP₂backP, hQP₂backQ] using h
-
-end DifferentialGeometry.Analysis.Parabolic
-
-end
-
 noncomputable section
 
 open Filter MeasureTheory Set
 open scoped Manifold ContDiff _root_.Topology ENNReal
 
 namespace DifferentialGeometry.Analysis.Parabolic
+
+open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (referenceCircleSymmetricCoefficientFacts referenceCirclePrincipalNormBounds)
 
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear

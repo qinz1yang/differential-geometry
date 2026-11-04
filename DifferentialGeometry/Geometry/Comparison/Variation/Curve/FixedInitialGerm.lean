@@ -10,7 +10,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Riemannian.Variation
 
 open Set Filter Function
-open scoped Topology Manifold ContDiff
+open scoped _root_.Topology Manifold ContDiff
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

@@ -3,6 +3,10 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PinchingDatum
 public import DifferentialGeometry.Geometry.Metric.GradientBallBound
+public import DifferentialGeometry.Geometry.Comparison.ScalarGradientBallBound
+import all DifferentialGeometry.Analysis.Calculus.SqrtComparison
+import all DifferentialGeometry.Geometry.Comparison.ScalarGradientBallBound
+import all DifferentialGeometry.Geometry.Operator.GradientEstimate
 
 @[expose] public section
 
@@ -11,6 +15,10 @@ set_option autoImplicit false
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 noncomputable section
+
+open DifferentialGeometry.Analysis.Calculus (abs_deriv_inv_sqrt_le)
+open DifferentialGeometry.Geometry.Operator (hasDerivAt_inv_sqrt)
+open DifferentialGeometry.Geometry.Comparison (mul_localPropagationRadius_lt)
 
 universe u uE uH
 
@@ -28,26 +36,31 @@ end Crossing
 
 section InverseDerivatives
 
+private theorem hasDerivAt_inv_sqrt_shift {f : Real → Real} {fp tau : Real}
+    (hf : HasDerivAt f fp tau) (hpos : 0 < f tau) :
+    HasDerivAt (fun sigma : Real => (Real.sqrt (f sigma))⁻¹)
+      (-(1 / (2 * Real.sqrt (f tau)) * fp) / Real.sqrt (f tau) ^ 2) tau :=
+  hasDerivAt_inv_sqrt hf hpos
+
 theorem hasDerivAt_inv_sqrt {f : Real → Real} {fp tau : Real}
     (hf : HasDerivAt f fp tau) (hpos : 0 < f tau) :
     HasDerivAt (fun sigma : Real => (Real.sqrt (f sigma))⁻¹)
       (-(1 / (2 * Real.sqrt (f tau)) * fp) / Real.sqrt (f tau) ^ 2) tau := by
-  have h1 : HasDerivAt (fun sigma : Real => Real.sqrt (f sigma))
-      (1 / (2 * Real.sqrt (f tau)) * fp) tau :=
-    (Real.hasDerivAt_sqrt (ne_of_gt hpos)).comp tau hf
-  exact h1.inv (ne_of_gt (Real.sqrt_pos.2 hpos))
+  exact hasDerivAt_inv_sqrt_shift hf hpos
+
+private theorem abs_deriv_inv_sqrt_le_two_mul {R fp K : Real}
+    (hpos : 0 < R) (hb : |fp| ≤ 2 * K * (R * Real.sqrt R)) :
+    |-(1 / (2 * Real.sqrt R) * fp) / Real.sqrt R ^ 2| ≤ K := by
+  have h := abs_deriv_inv_sqrt_le (R := R) (fp := fp) (C := 2 * K) hpos (by
+    calc |fp| ≤ 2 * K * (R * Real.sqrt R) := hb
+      _ = 2 * K * R * Real.sqrt R := by ring)
+  convert h using 1
+  ring
 
 theorem abs_deriv_inv_sqrt_le {R fp K : Real}
     (hpos : 0 < R) (hb : |fp| ≤ 2 * K * (R * Real.sqrt R)) :
     |-(1 / (2 * Real.sqrt R) * fp) / Real.sqrt R ^ 2| ≤ K := by
-  have hs : 0 < Real.sqrt R := Real.sqrt_pos.2 hpos
-  have hsq : Real.sqrt R ^ 2 = R := Real.sq_sqrt hpos.le
-  rw [abs_div, abs_neg, abs_mul, hsq, abs_of_pos hpos, div_le_iff₀ hpos,
-    abs_of_pos (by positivity : (0 : Real) < 1 / (2 * Real.sqrt R)),
-    div_mul_eq_mul_div, one_mul, div_le_iff₀ (by positivity : (0 : Real) < 2 * Real.sqrt R)]
-  have heq : 2 * K * (R * Real.sqrt R) = K * R * (2 * Real.sqrt R) := by
-    ring
-  linarith [hb, heq]
+  exact abs_deriv_inv_sqrt_le_two_mul hpos hb
 
 theorem hasDerivAt_inv_of {f : Real → Real} {fp tau : Real}
     (hf : HasDerivAt f fp tau) (hpos : 0 < f tau) :
@@ -83,19 +96,8 @@ theorem exists_path_lintegral_speed_lt_of_mem_closedBall
         (g.inner (gamma tau) (mfderiv 𝓘(Real, Real) I gamma tau (realTangentOne tau))
           (mfderiv 𝓘(Real, Real) I gamma tau (realTangentOne tau))))) <
         ENNReal.ofReal (r + eta) := by
-  have hball : riemannianEDistOf (I := I) g z y ≤ ENNReal.ofReal r := hy
-  have hlt : riemannianEDistOf (I := I) g z y < ENNReal.ofReal (r + eta) :=
-    lt_of_le_of_lt hball ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg hr).2 (by linarith))
-  let : Bundle.RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
-  have hlt' : Manifold.riemannianEDist I z y < ENNReal.ofReal (r + eta) := hlt
-  obtain ⟨gamma, h0, h1, hsm, hlen, -, -⟩ :=
-    Manifold.exists_lt_locally_constant_of_riemannianEDist_lt hlt' zero_lt_one
-  refine ⟨gamma, hsm, h0, h1, ?_⟩
-  rw [Manifold.pathELength_eq_lintegral_mfderiv_Icc] at hlen
-  refine lt_of_le_of_lt (le_of_eq ?_) hlen
-  refine lintegral_congr fun tau => ?_
-  rw [← ofReal_norm, norm_eq_sqrt_real_inner]
-  congr 2
+  exact DifferentialGeometry.Geometry.Operator.exists_path_lintegral_speed_lt_of_mem_closedBall
+    (I := I) g hr heta hy
 
 end
 
@@ -136,6 +138,10 @@ theorem goodPointBoundsOn_of_goodPointDerivativeBounds
 
 def localPropagationRadius (CStar : Real) : Real := 1 / (20 * (CStar + 1))
 
+private theorem localPropagationRadius_eq (CStar : Real) :
+    localPropagationRadius CStar =
+      DifferentialGeometry.Geometry.Comparison.localPropagationRadius CStar := rfl
+
 theorem localPropagationRadius_pos {CStar : Real} (h : 0 ≤ CStar) :
     0 < localPropagationRadius CStar := by
   unfold localPropagationRadius
@@ -147,11 +153,15 @@ theorem localPropagationRadius_le {CStar : Real} (h : 0 ≤ CStar) :
   rw [div_le_div_iff₀ (by linarith) (by norm_num)]
   linarith
 
+private theorem mul_localPropagationRadius_lt_eq {CStar : Real} (h : 0 ≤ CStar) :
+    CStar * localPropagationRadius CStar < 1 / 20 := by
+  simpa only [localPropagationRadius,
+    DifferentialGeometry.Geometry.Comparison.localPropagationRadius] using
+    mul_localPropagationRadius_lt h
+
 theorem mul_localPropagationRadius_lt {CStar : Real} (h : 0 ≤ CStar) :
     CStar * localPropagationRadius CStar < 1 / 20 := by
-  unfold localPropagationRadius
-  rw [mul_one_div, div_lt_div_iff₀ (by linarith) (by norm_num)]
-  linarith
+  exact mul_localPropagationRadius_lt_eq h
 
 end Interfaces
 
@@ -205,14 +215,14 @@ theorem scalar_le_on_ball_of_gradient_bound
     (hy : y ∈ riemannianClosedBallOf (S.base.metric s) z
       (localPropagationRadius CStar / Real.sqrt Q)) :
     S.scalar s y ≤ 3 * Q := by
-  exact DifferentialGeometry.Geometry.Metric.le_three_mul_of_gradient_bound_on_ball
+  refine DifferentialGeometry.Geometry.Comparison.scalar_le_on_ball_of_gradient_bound
     (g := S.base.metric s) (f := fun x => S.scalar s x)
-    (hf := scalarSmoothOfSolution (I := I) S s) hCStar hQ
-    (by
-      intro w hw v
-      simpa only [DifferentialGeometry.Geometry.Metric.fromTangentSpace_apply,
-        scalarDifferential] using hgrad w hw v)
-    hz y (by simpa only [localPropagationRadius] using hy)
+    (hf := (scalarSmoothOfSolution (I := I) S s).of_le (by norm_num)) hCStar hQ
+    Set.univ (by simp) ?_ hz ?_
+  · intro w _ hw v
+    simpa only [scalarDifferential] using hgrad w hw v
+  · simpa only [localPropagationRadius,
+      DifferentialGeometry.Geometry.Comparison.localPropagationRadius] using hy
 
 omit [SigmaCompactSpace M] in
 theorem scalar_le_of_good_locus

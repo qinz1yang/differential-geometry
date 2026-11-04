@@ -113,6 +113,28 @@ theorem finiteCapInclusion_not_mem_core_of_norm_lt (hL : 0 < L) (hδ : ∀ i, 0 
 
 variable [TopologicalSpace M]
 
+theorem exists_lift_finiteCapQuotient {ι M α : Type*} [TopologicalSpace M]
+    {precision : ι → ℝ} {L : ℝ} (hL : 0 < L) (hδ : ∀ i, 0 < precision i)
+    (f : ∀ i : ι, bufferedCylinder (precision i) → M)
+    (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
+    (hdisj : Pairwise fun i j => Disjoint (range (f i)) (range (f j)))
+    (v : cutCore f → α) (w : IndexedCaps ι L → α)
+    (hboundary : ∀ x : CuttingSpheres ι,
+      w (indexedCapBoundary hL x) =
+        v (cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj x)) :
+    ∃ G : FiniteCapQuotient hL hδ f (fun i => (hf i).injective) hdisj → α,
+      (∀ x, G (finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj x) = v x) ∧
+      ∀ x, G (finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj x) = w x := by
+  let raw : IndexedCaps ι L ⊕ cutCore f → α := Sum.elim w v
+  have hrel : ∀ a b,
+      adjunctionRel (indexedCapBoundary hL)
+        (cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj) a b →
+        raw a = raw b := by
+    rintro a b ⟨x, (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩)⟩
+    · exact hboundary x
+    · exact (hboundary x).symm
+  exact ⟨Quot.lift raw hrel, fun _ => rfl, fun _ => rfl⟩
+
 theorem finiteCapQuotient_compactSpace [CompactSpace M] [Finite ι]
     (hL : 0 < L) (hδ : ∀ i, 0 < precision i)
     (f : ∀ i : ι, bufferedCylinder (precision i) → M)
