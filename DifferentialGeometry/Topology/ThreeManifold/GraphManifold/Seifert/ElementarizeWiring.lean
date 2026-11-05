@@ -220,7 +220,7 @@ theorem contMDiff_collarPieceMap {K : Torus × Set.Icc (0 : ℝ) L → X}
       (collarPieceMap L K) :=
   hK.comp (annulusProduct L).contMDiff
 
-theorem bijective_mfderiv_collarPieceMap [IsManifold I ∞ X]
+theorem bijective_mfderiv_collarPieceMap
     {K : Torus × Set.Icc (0 : ℝ) L → X}
     (hK : ContMDiff (torusModel.prod (𝓡∂ 1)) I ∞ K)
     (hKb : ∀ q, Function.Bijective (mfderiv (torusModel.prod (𝓡∂ 1)) I K q))

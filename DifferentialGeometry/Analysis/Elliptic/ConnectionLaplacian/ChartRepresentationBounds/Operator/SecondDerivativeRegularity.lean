@@ -36,7 +36,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 lemma contDiffOn_tensorRSChartESectionRepr_rawTensorConnLapSmooth
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T : SmoothCcTensor g r s) :
@@ -54,7 +54,7 @@ lemma contDiffOn_tensorRSChartESectionRepr_rawTensorConnLapSmooth
   exact tensorRSChartESectionRepr_contDiffOn (I := I)
     (rawTensorConnLapSmooth (I := I) g r s T).toSection α
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
+omit [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem rawTensorRepr_chart_pulled_contDiffAt_goodSet
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T : SmoothCcTensor g r s) (N : ℕ) {b : M}

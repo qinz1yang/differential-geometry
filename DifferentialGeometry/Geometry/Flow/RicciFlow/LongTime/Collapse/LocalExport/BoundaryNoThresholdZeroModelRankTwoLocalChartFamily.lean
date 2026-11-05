@@ -211,9 +211,9 @@ private theorem boundaryCounterexampleSequence_consumer_IDX2
         (g : SmoothRiemannianMetric W.model W.Carrier) (B : NearlyCuspidalBoundary W g K w₀),
         boundaryVolumeCollapsed W g w₀ → curvatureDerivativesControlled g K A w₀ →
         Good W g w₀ B)
-    {Q : ∀ (W : ℕ → CompactCarrier.{0}) (hW : ∀ n, ConnectedSpace (W n).Carrier)
+    {Q : ∀ (W : ℕ → CompactCarrier.{0}) (_ : ∀ n, ConnectedSpace (W n).Carrier)
       (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
-      (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ (n + 1))),
+      (_ : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ (n + 1))),
       Prop}
     (hQ : ∀ (W : ℕ → CompactCarrier.{0}) (hW : ∀ n, ConnectedSpace (W n).Carrier)
       (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)

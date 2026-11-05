@@ -68,7 +68,7 @@ theorem reducedSingularPointDifference_injective (hxy : ¬ Joined x y) :
   classical
   have hcomponents : ZerothHomotopy.mk x ≠ ZerothHomotopy.mk y :=
     fun h => hxy (Quotient.exact h)
-  letI : DecidableEq (ZerothHomotopy X) := Classical.decEq _
+  let : DecidableEq (ZerothHomotopy X) := Classical.decEq _
   let c : (∐ fun _ : ZerothHomotopy X => R) ⟶ R :=
     Sigma.desc (fun z => if z = ZerothHomotopy.mk x then 𝟙 R else 0)
   let g : reducedSingularHomology R X 0 ⟶ R :=

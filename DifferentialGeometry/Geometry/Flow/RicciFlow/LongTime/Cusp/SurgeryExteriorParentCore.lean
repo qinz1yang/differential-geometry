@@ -51,10 +51,10 @@ theorem boundary_not_mem {O : Set M} (hO : IsOpen O) (hOc : O ⊆ T.core) (a : T
   have hs1 : -1 < s ∧ s < 1 := by
     rcases hc with rfl | rfl <;> simp only [hs] <;> constructor <;> linarith
   have hgs : (g s).2.1 = s := by
-    show max (-2 : ℝ) (min 2 s) = s
+    change max (-2 : ℝ) (min 2 s) = s
     rw [min_eq_right (by linarith [hs1.2]), max_eq_right (by linarith [hs1.1])]
   have hband : T.tube a (g s) ∈ T.removedBand a :=
-    ⟨g s, by show -1 < (g s).2.1 ∧ (g s).2.1 < 1; rw [hgs]; exact hs1, rfl⟩
+    ⟨g s, by change -1 < (g s).2.1 ∧ (g s).2.1 < 1; rw [hgs]; exact hs1, rfl⟩
   exact hOc hsO (mem_iUnion.mpr ⟨a, hband⟩)
 
 theorem coreFun_one_not_mem {O : Set M} (hO : IsOpen O) (hOc : O ⊆ T.core) {y : M}

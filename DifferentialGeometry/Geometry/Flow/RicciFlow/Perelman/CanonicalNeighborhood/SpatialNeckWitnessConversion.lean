@@ -553,12 +553,12 @@ theorem _root_.DifferentialGeometry.RicciFlow.Perelman.KappaSolutions.SpatialNec
         ∀ hz : cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z ∈ spatialNeckBuffer eta,
           nk.map z = W.embedding ⟨cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity) z, hz⟩ := by
   classical
-  letI : IsManifold CylinderModel ∞ Cylinder := inferInstance
-  letI : T2Space Cylinder := inferInstance
+  let : IsManifold CylinderModel ∞ Cylinder := inferInstance
+  let : T2Space Cylinder := inferInstance
   let D := cylinderAxialScale (Real.sqrt 2)⁻¹ (by positivity)
   let U := spatialNeckBuffer eta
-  letI : IsManifold CylinderModel ∞ U := inferInstance
-  letI : T2Space U := inferInstance
+  let : IsManifold CylinderModel ∞ U := inferInstance
+  let : T2Space U := inferInstance
   let K : Set Cylinder := univ ×ˢ Icc (-eta⁻¹) eta⁻¹
   let V : Set Cylinder := univ ×ˢ Ioo (-eta⁻¹) eta⁻¹
   let A : Set Cylinder := univ ×ˢ Ioo (-eps⁻¹) eps⁻¹

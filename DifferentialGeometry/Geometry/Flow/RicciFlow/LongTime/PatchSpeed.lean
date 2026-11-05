@@ -100,7 +100,7 @@ theorem patch_inj (p : PersistentModelPatch F Hold start α (sourceSlice Ω) mol
     exact map_zero _
   have htr := inner_mfderiv_track_eq_inner_mfderiv_mold p τ hτ hT hx u
   rw [h0] at htr
-  simp only [map_zero, ContinuousLinearMap.zero_apply] at htr
+  simp only [map_zero] at htr
   have hl := hlow u
   by_contra hne
   have hpos := Hold.metric.pos x u hne

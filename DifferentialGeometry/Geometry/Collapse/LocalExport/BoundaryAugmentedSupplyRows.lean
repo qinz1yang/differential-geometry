@@ -193,9 +193,9 @@ theorem slimRow_value_and_deriv_bounds {j : W.pieceInterior ⊤} (hj : j ∈ S.s
     BoundaryCollar.mem_boundarySupportList_iff_edist.mp hi
   have hrow : S.slimRow j i =
       Classical.choose (S.ba_spec.2.2 j hj' i hmeet) • ContinuousLinearMap.id ℝ ℝ :=
-    dif_pos ⟨hj', hmeet⟩
+    dite_eq_left ⟨hj', hmeet⟩
   have heta : S.slimEta j = (S.family.forgetZeroSublevelTypes.slim.centre j hj').coord :=
-    dif_pos (show j ∈ S.family.slim.centres from hj)
+    dite_eq_left (show j ∈ S.family.slim.centres from hj)
   have hspec := Classical.choose_spec (S.ba_spec.2.2 j hj' i hmeet)
   exact hrow.symm ▸ heta.symm ▸ hspec.2
 

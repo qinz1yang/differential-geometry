@@ -48,7 +48,7 @@ theorem SmoothDatumC.slice_smooth {N : ℕ} {J : Set ℝ} {U : Set H.Carrier}
     {F L : Fin ((T.history N).eventCount + 1)} {hFL : F ≤ L}
     (D : SmoothDatumC T T₀ m N J U F L hFL) {τ : ℝ} (hτ : τ ∈ J) :
     ContMDiffOn (𝓡 3) (𝓡 3) ∞ (fun y => D.z (τ, y)) U :=
-  D.smooth.comp (contMDiff_const.prodMk contMDiff_id).contMDiffOn (fun y hy => ⟨hτ, hy⟩)
+  D.smooth.comp (contMDiff_const.prodMk contMDiff_id).contMDiffOn (fun _ hy => ⟨hτ, hy⟩)
 
 def SmoothDatumC.glue {κ : Type*} [Nonempty κ] {N : ℕ} {J : Set ℝ} (U : κ → Set H.Carrier)
     (hU : ∀ k, IsOpen (U k))

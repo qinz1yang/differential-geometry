@@ -14,7 +14,7 @@ open DifferentialGeometry.Analysis.Elliptic
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-open scoped ContDiff Manifold Topology ENNReal
+open scoped ContDiff _root_.Manifold _root_.Topology ENNReal
 open MeasureTheory
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
@@ -286,7 +286,7 @@ open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
   riemannianFiberNormSq_nonneg)
 open DifferentialGeometry.Analysis.Elliptic
 
-open scoped ContDiff Manifold Topology ENNReal
+open scoped ContDiff _root_.Manifold _root_.Topology ENNReal
 open MeasureTheory
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure

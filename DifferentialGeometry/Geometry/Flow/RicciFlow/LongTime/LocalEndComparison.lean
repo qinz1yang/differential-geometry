@@ -95,13 +95,13 @@ theorem exists_local_flow_endComparison_of_unit_windows
   let B : ∀ n, SolutionOn (I := ThreeModel) (M := U n)
       (RealTimeInterval.closed (-θ) 0 (neg_nonpos.mpr hθ.le)) :=
     fun n => Classical.choose ((Classical.choose_spec (hdata n)).2)
-  letI manifoldU : ∀ n : ℕ, IsManifold ThreeModel ∞ ↥(U n) :=
+  let manifoldU : ∀ n : ℕ, IsManifold ThreeModel ∞ ↥(U n) :=
     fun n => inferInstance
-  letI manifoldU1 : ∀ n : ℕ, IsManifold ThreeModel 1 ↥(U n) :=
+  let manifoldU1 : ∀ n : ℕ, IsManifold ThreeModel 1 ↥(U n) :=
     fun n => IsManifold.of_le (m := 1) (n := ∞) (by norm_num)
-  letI manifoldU2 : ∀ n : ℕ, IsManifold ThreeModel 2 ↥(U n) :=
+  let manifoldU2 : ∀ n : ℕ, IsManifold ThreeModel 2 ↥(U n) :=
     fun n => IsManifold.of_le (m := 2) (n := ∞) (by norm_num)
-  letI manifoldU3 : ∀ n : ℕ, IsManifold ThreeModel 3 ↥(U n) :=
+  let manifoldU3 : ∀ n : ℕ, IsManifold ThreeModel 3 ↥(U n) :=
     fun n => IsManifold.of_le (m := 3) (n := ∞) (by norm_num)
   have hUnorm (n : ℕ) : (U n : Set (X.obj n).M) =
       riemannianBallOf (X.obj n).metric (X.obj n).basepoint 1 :=
@@ -126,12 +126,12 @@ theorem exists_local_flow_endComparison_of_unit_windows
   obtain ⟨V, hp, hpath, hcompact, hnear⟩ :=
     maps.exists_precompact_neighborhood_with_image_in_ball M href
       (r := 1 / 16) (by norm_num)
-  letI manifoldV : IsManifold ThreeModel ∞ V := inferInstance
-  letI manifoldV1 : IsManifold ThreeModel 1 V :=
+  let manifoldV : IsManifold ThreeModel ∞ V := inferInstance
+  let manifoldV1 : IsManifold ThreeModel 1 V :=
     IsManifold.of_le (m := 1) (n := ∞) (by norm_num)
-  letI manifoldV2 : IsManifold ThreeModel 2 V :=
+  let manifoldV2 : IsManifold ThreeModel 2 V :=
     IsManifold.of_le (m := 2) (n := ∞) (by norm_num)
-  letI manifoldV3 : IsManifold ThreeModel 3 V :=
+  let manifoldV3 : IsManifold ThreeModel 3 V :=
     IsManifold.of_le (m := 3) (n := ∞) (by norm_num)
   obtain ⟨N, hN⟩ := eventually_atTop.mp hnear
   have hN' (n : ℕ) := hN (n + N) (Nat.le_add_left N n)

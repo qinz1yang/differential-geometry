@@ -330,7 +330,6 @@ theorem thinOverlapExtension_cap (hU : IsOpen U) (hV : IsOpen V)
     ((thinOverlapFunctorData U V x₀ q).extension_comp_right hU hV hcover) p)
 
 omit [SimplyConnectedSpace V] in
-
 theorem thinOverlapWordMap_core (hU : IsOpen U) (hV : IsOpen V)
     (hcover : U ∪ V = univ) (p : FundamentalGroup U (coreBase U V x₀)) :
     thinOverlapWordMap U V x₀ q hU hV hcover

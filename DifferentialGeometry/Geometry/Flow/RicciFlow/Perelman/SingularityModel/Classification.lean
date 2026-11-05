@@ -131,8 +131,9 @@ theorem normalizedGradientRicciSoliton_isometry_classification_of_closed_blowup_
       (fun i => mfderiv J I Phi x (v i)) (fun i => mfderiv J I Phi x (w i))
   exact normalizedGradientRicciSoliton_isometry_classification_of_nonnegative hsol hdim hpull
 
+omit [J.Boundaryless] [SigmaCompactSpace N] [ConnectedSpace N] in
 private theorem curvatureOperatorNonnegative_of_pullbackCross
-    [I.Boundaryless] [SigmaCompactSpace M] [CompleteSpace E]
+    [CompleteSpace E]
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (Phi : N ≃ₘ⟮J, I⟯ M)
     (hPhi : Diffeomorph.pullbackMetricCross g Phi = h)

@@ -56,8 +56,8 @@ theorem exists_subsequence_minimizingArmDirections_tendsto
           (g.expMap (⟨o, s • u⟩ : TangentBundle I M))).toReal • vSeq k⟩ :
             TangentBundle I M) = g.expMap (⟨o, s • u⟩ : TangentBundle I M)) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ Tendsto (fun k => vSeq (ψ k)) atTop (𝓝 u) := by
-  have hr1 : 1 ≤ r := (by first | decide | norm_num : (1 : ℕ∞) ≤ 3).trans hr
-  have hr2 : 2 ≤ r := (by first | decide | norm_num : (2 : ℕ∞) ≤ 3).trans hr
+  have hr1 : 1 ≤ r := (by first | decide : (1 : ℕ∞) ≤ 3).trans hr
+  have hr2 : 2 ≤ r := (by first | decide : (2 : ℕ∞) ≤ 3).trans hr
   have hbound (k : ℕ) : g.inner o (vSeq k) (vSeq k) ≤ 4 := by
     have he := one_div_nat_add_two_mem (σ k)
     have hl := (hbil (σ k) o (vSeq k)).1
@@ -69,10 +69,8 @@ theorem exists_subsequence_minimizingArmDirections_tendsto
       | have hquarter : (1 / 4 : ℝ) * g.inner o (vSeq k) (vSeq k) ≤ 1 :=
           (mul_le_mul_of_nonneg_right hsquare hn).trans hl
         linarith only [hquarter]
-      | nlinarith [mul_le_mul_of_nonneg_right hsquare hn]
     · first
       | linarith only [hn]
-      | linarith
   obtain ⟨v, ψ, hψ, htangent⟩ :=
     exists_subseq_tendsto_tangentBundle_of_inner_le (N := M)
       hr1 g tendsto_const_nhds vSeq hbound
@@ -123,10 +121,10 @@ theorem exists_subsequence_minimizingArmDirections_tendsto
     let gs := gSeq (σ (ψ k))
     have he := one_div_nat_add_two_mem (σ (ψ k))
     have hfin := riemannianEDistOf_ne_top_of_le (M := M) g hnorm gs
-      (by first | linarith only [he.1] | linarith [he.1] : 0 < 1 + 1 / ((σ (ψ k) : ℝ) + 2))
+      (by first | linarith only [he.1] : 0 < 1 + 1 / ((σ (ψ k) : ℝ) + 2))
       (fun x w => (hbil (σ (ψ k)) x w).2)
     have hcomplete := completeSpace_inducedEMetricSpace_of_le (M := M) g hnorm gs
-      (by first | linarith only [he.2] | linarith [he.2] : 0 < 1 - 1 / ((σ (ψ k) : ℝ) + 2))
+      (by first | linarith only [he.2] : 0 < 1 - 1 / ((σ (ψ k) : ℝ) + 2))
       (fun x w => (hbil (σ (ψ k)) x w).1)
     let approxMetric : MetricSpace M := @EMetricSpace.toMetricSpace M (inducedEMetricSpace gs)
       hfin
@@ -137,9 +135,9 @@ theorem exists_subsequence_minimizingArmDirections_tendsto
     g.geodesicFlowDomain_eq_univ (M := M) hr2 hnorm
   have hflow :=
     finite_geodesicFlow_tendsto_at_moving_time (M := M)
-      hr1 h g (fun x L hL hLt => ((hconv x L hL hLt).mono_order (by first | decide | norm_num)).comp_subseq
+      hr1 h g (fun x L hL hLt => ((hconv x L hL hLt).mono_order (by first | decide)).comp_subseq
         hindex) (fun k => (⟨o, vSeq (ψ k)⟩ : TangentBundle I M)) ⟨o, v⟩
-      (show s ∈ Ioo 0 (s + 1) from ⟨hs, by first | linarith only [hs] | linarith⟩)
+      (show s ∈ Ioo 0 (s + 1) from ⟨hs, by first | linarith only [hs]⟩)
       (fun k t ht => by rw [hdomain k]; exact mem_univ _)
       (fun t ht => by rw [hdomainInf]; exact mem_univ _)
       (by simpa only [ContMDiffRiemannianMetric.geodesicFlow_zero _ hr1] using htangent)

@@ -22,7 +22,7 @@ namespace DifferentialGeometry.Topology.Manifold
 
 theorem false_of_single_label_at_corner
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M]
-    [IsManifold (𝓡 2) ∞ M] {C : Set M} {x : M} {U : TopologicalSpace.Opens M} {φ : M → ℝ}
+    {C : Set M} {x : M} {U : TopologicalSpace.Opens M} {φ : M → ℝ}
     (hxU : x ∈ U) (hφ : ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ φ U)
     (hφ0 : φ x = 0) (hdφ : mfderiv (𝓡 2) 𝓘(ℝ, ℝ) φ x ≠ 0)
     (hC : ∀ y ∈ U, y ∈ C ↔ φ y ≤ 0)

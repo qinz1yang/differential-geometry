@@ -444,7 +444,7 @@ theorem cuspPiece_type [T2Space N] (k : κ) (hclosed : IsClosed (φ k '' collarH
   rw [mul_smul, ← hπ, inv_smul_smul]
 
 include hp hsurj in
-theorem exists_compact_lift [T2Space N] {K : Set N} (hK : IsCompact K) :
+theorem exists_compact_lift {K : Set N} (hK : IsCompact K) :
     ∃ F : Set E3, IsCompact F ∧ F.Nonempty ∧ K ⊆ p '' F :=
   DifferentialGeometry.Topology.IsCoveringMap.exists_compact_lift_of_locallyCompact hp hsurj hK
 

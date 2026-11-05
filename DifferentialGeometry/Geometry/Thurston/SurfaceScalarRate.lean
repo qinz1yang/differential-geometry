@@ -44,7 +44,7 @@ theorem tracelessHessField_apply [NeZero (Module.finrank ℝ E)] (g : SmoothRiem
   rfl
 
 omit [I.Boundaryless] in
-theorem kInf_bounds_of_rate [CompactSpace M] (g0 kInf : SmoothRiemannianMetric I M)
+theorem kInf_bounds_of_rate (g0 kInf : SmoothRiemannianMetric I M)
     (k : ℝ → SmoothRiemannianMetric I M) {t₀ Tst lam B β : ℝ} (ht₀ : t₀ < Tst) (hlam : 0 < lam)
     (hβ : 0 < β)
     (hlow : ∀ t ∈ Ico t₀ Tst, ∀ x (v : TangentSpace I x), lam * g0.inner x v v ≤ (k t).inner x v v)

@@ -17,7 +17,6 @@ namespace Connection
 
 theorem abs_sum_inner_le_sqrt_finrank_mul
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    [FiniteDimensional ℝ V]
     (D : Fin (Module.finrank ℝ V) → V) (s : V) :
     |∑ i, inner ℝ (D i) s| ≤
       Real.sqrt (Module.finrank ℝ V) * Real.sqrt (∑ i, ‖D i‖ ^ 2) * ‖s‖ := by

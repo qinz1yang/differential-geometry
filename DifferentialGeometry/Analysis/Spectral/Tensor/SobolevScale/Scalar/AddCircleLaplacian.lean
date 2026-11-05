@@ -246,7 +246,7 @@ private theorem tensorScaleLaplacian_eq_of_scalar_core
       (@instR1Space _ _
         (@UniformSpace.to_regularSpace _ codomainMetric.toPseudoMetricSpace.toUniformSpace))
       (@MetricSpace.instT0Space _ codomainMetric)
-  letI : T2Space (TensorHs g 0 0 (n : ℝ)) := codomainT2
+  let : T2Space (TensorHs g 0 0 (n : ℝ)) := codomainT2
   refine ContinuousLinearMap.coeFn_injective
     ((ccToHsLin_dense g 0 (by positivity : (0 : ℝ) ≤ (n : ℝ) + 2)).equalizer
       (γ := TensorHs g 0 0 (n : ℝ))

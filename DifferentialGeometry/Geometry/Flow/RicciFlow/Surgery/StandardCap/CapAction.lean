@@ -132,8 +132,7 @@ theorem finiteFullPreparedMetric_curve_mem_window_of_action_lt
   let := instCS
   let := instM
   let := instT2
-  intro gRet F Φ Q gQ K
-  intro Δ S hS poleClock γ v μ B hμ hB hγ htime hmetric hscalar hstart hact u hu
+  intro gRet F Φ Q gQ K Δ S hS poleClock γ v μ B hμ hB hγ htime hmetric hscalar hstart hact u hu
   by_contra hnot
   have hu0 : 0 < u := by
     by_contra hn

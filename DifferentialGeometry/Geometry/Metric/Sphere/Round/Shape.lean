@@ -275,7 +275,7 @@ theorem inner_ambDeriv_nested
         * (innerCoordFun (E := E) (n := n) (dIncl (n := n) x W)) p) x :=
     hφ.mul ((innerCoordFun (E := E) (n := n)
       (dIncl (n := n) x W)).contMDiff.contMDiffAt.mdifferentiableAt (by simp))
-  rw [hscal, mvfderiv_add hMh1 hMh2, ContinuousLinearMap.add_apply,
+  rw [hscal, mvfderiv_add hMh1 hMh2, add_apply,
     mvfderiv_inner_left (dIncl (n := n) x W) hD v,
     mfderiv_mul_innerCoordFun_of_inner_eq_zero (n := n) (dIncl (n := n) x W) hφ hψ0 v]
   rfl

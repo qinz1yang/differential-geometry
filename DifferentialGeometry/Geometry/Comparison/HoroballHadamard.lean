@@ -102,7 +102,7 @@ theorem geodesic_loop_const_of_nullhomotopic [ConnectedSpace M]
     have h0 := intrinsicGeodesic_smul (I := I) g hEnorm q v 0
     rw [hv, smul_zero] at h0
     have : Γ₂ t = Γ₂ 0 := by
-      show intrinsicGeodesic (I := I) g hEnorm q v t = intrinsicGeodesic (I := I) g hEnorm q v 0
+      change intrinsicGeodesic (I := I) g hEnorm q v t = intrinsicGeodesic (I := I) g hEnorm q v 0
       rw [hv, ← h, ← h0]
     rw [this]; simp [hΓ₂]
   rw [hconst]

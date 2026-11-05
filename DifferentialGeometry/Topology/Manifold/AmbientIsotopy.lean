@@ -147,7 +147,7 @@ private lemma ballChart_isCompact_closedBall_image {n : ℕ} (c : BallChart n I 
   exact le_trans (Metric.mem_closedBall.mp hx) (by norm_num)
 
 private theorem exists_ambientIsotopy_matching_finset
-    {n : ℕ} {ι : Type*} [IsManifold I ∞ M]
+    {n : ℕ} {ι : Type*}
     (hstraight : ∀ (b b' : BallChart n I M) (C : Set M), IsCompact C →
       Disjoint (b.chart '' Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1) C →
       Disjoint (b'.chart '' Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1) C →
@@ -256,7 +256,7 @@ private theorem exists_ambientIsotopy_matching_finset
         exact hKfix' 1 (fun hmem => Set.disjoint_left.mp hKC hmem (hCmem' i hi hx))
 
 theorem exists_ambientIsotopy_matching_finite_family
-    {n : ℕ} {ι : Type*} [Finite ι] [IsManifold I ∞ M]
+    {n : ℕ} {ι : Type*} [Finite ι]
     (E E' : ι → BallChart n I M)
     (hdisj : ∀ i j, i ≠ j →
       Disjoint ((E i).chart '' Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1)

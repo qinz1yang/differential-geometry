@@ -171,7 +171,7 @@ def emptyEdgeRestriction :
     simp only [inter_empty, empty_inter]
   base_eq := by
     change C.stageMap 1 '' (_ ∩ (∅ : Set W.Carrier)) = {y | y ∈ (∅ : Set _) ∧ _}
-    simp only [inter_empty, image_empty, mem_empty_iff_false, false_and, setOf_false]
+    simp only [inter_empty, image_empty, mem_empty_iff_false, false_and, Set.ofPred_false]
   face_continuousOn := fun _ => by
     change ContinuousOn _ (∅ : Set W.Carrier)
     exact continuousOn_empty _

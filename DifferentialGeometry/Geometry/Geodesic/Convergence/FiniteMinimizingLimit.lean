@@ -302,6 +302,7 @@ theorem dist_expMap_smul_eq_of_endpoint [CompleteSpace N] {r : ℕ∞} (hr : 1 �
   · rw [key s t hs ht hst, abs_of_nonpos (sub_nonpos.mpr hst)]; ring
   · rw [dist_comm, key t s ht hs hst, abs_of_nonneg (sub_nonneg.mpr hst)]
 
+omit [FiniteDimensional ℝ E] [ProperSpace N] [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N] in
 private theorem minimizingLimit_continuousAt_of_chart
     (c : ℝ → TangentBundle I N) (t : ℝ)
     (hproj : ContinuousAt (fun s => (c s).proj) t)

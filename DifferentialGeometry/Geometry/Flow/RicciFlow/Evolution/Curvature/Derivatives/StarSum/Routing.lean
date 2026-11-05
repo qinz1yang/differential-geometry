@@ -669,8 +669,13 @@ private theorem slotdiffStarB_right_route {Idx : Type*} {x : M}
       have h2 : 5 + p.val ≠ 2 := by omega
       have h3 : 5 + p.val ≠ 3 := by omega
       rw [hs]
-      simp [wRoute_val, hpq, h0, h1, h2, h3] <;>
-        (congr 2; apply Fin.ext; simp only [Fin.val_succ]; omega)
+      simp only [Nat.add_zero, Nat.reduceMul, Nat.add_eq, wRoute_val, Nat.add_eq_zero_iff,
+        OfNat.ofNat_ne_zero, Fin.val_eq_zero_iff, false_and, ↓reduceIte, h1, h2, h3,
+        Fin.cons_succ, ne_eq, hpq, not_false_eq_true, Function.update_of_ne]
+      congr 2
+      apply Fin.ext
+      simp only [Fin.val_succ]
+      omega
 
 omit [Module.Finite ℝ E] in
 omit [I.Boundaryless] in

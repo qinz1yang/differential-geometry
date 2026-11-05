@@ -621,7 +621,7 @@ theorem mfderiv_bijective_of_isSmoothEmbedding
     (hf.isImmersion.isImmersionAt q) (by simp)
 
 
-theorem closure_image_ball_of_partialDiffeomorph_of_finrank {n : ℕ} [NeZero n]
+theorem closure_image_ball_of_partialDiffeomorph_of_finrank {n : ℕ}
     {Z : Type*} [TopologicalSpace Z]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) Z] [T2Space Z]
     (b : PartialDiffeomorph (𝓡 n) (𝓡 n) (EuclideanSpace ℝ (Fin n)) Z ∞)
@@ -636,7 +636,7 @@ theorem closure_image_ball_of_partialDiffeomorph_of_finrank {n : ℕ} [NeZero n]
       simpa only [closure_ball _ one_ne_zero] using hcont
     simpa only [closure_ball _ one_ne_zero] using hcont'.image_closure
 
-omit [IsManifold (𝓡 n) ∞ Y] [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace n) M] [IsManifold (𝓡∂ n) ∞ M] [CompactSpace M] in
+omit [NeZero n] [IsManifold (𝓡 n) ∞ Y] [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace n) M] [IsManifold (𝓡∂ n) ∞ M] [CompactSpace M] in
 theorem interior_range_eq_compl_image_closedBall
     (hc : Metric.closedBall 0 1 ⊆ c.source)
     (hrange : range f = {x | x ∉ c '' Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1}) :
@@ -1480,7 +1480,7 @@ private def punctureEmbeddingShiftDiffeomorph (v : PunctureE2) (hv : v 0 = 0) :
 
 private theorem punctureLiftImmersion
     {M N P : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 2) M]
-    [IsManifold (𝓡∂ 2) ∞ M] [TopologicalSpace N]
+    [TopologicalSpace N]
     [ChartedSpace (EuclideanHalfSpace 2) N] [IsManifold (𝓡∂ 2) ∞ N]
     {H : Type} [TopologicalSpace H] (J : ModelWithCorners ℝ PunctureE2 H)
     [TopologicalSpace P] [ChartedSpace H P]
@@ -1847,7 +1847,7 @@ private theorem closedCarrierBoundaryless (hc : C.kind = .closed) :
 
 private theorem firstInterior {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [TopologicalSpace M]
-    [ChartedSpace H M] [IsManifold I ∞ M] (p : M × Circle)
+    [ChartedSpace H M] (p : M × Circle)
     (hp : (I.prod (𝓡 1)).IsInteriorPoint p) : I.IsInteriorPoint p.1 := by
   have h : p ∈ (I.prod (𝓡 1)).interior (M × Circle) := hp
   rw [ModelWithCorners.interior_prod] at h
@@ -2331,7 +2331,7 @@ private theorem baseSwap_zero (v : BaseE2) : baseSwap v 0 = v 1 := by
   simp [baseSwap, LinearIsometryEquiv.piLpCongrLeft_apply, Equiv.piCongrLeft']
 
 private theorem punctureEmbedding_half
-    {M N : Type u} [TopologicalSpace M] [ChartedSpace BaseE2 M] [IsManifold (𝓡 2) ∞ M]
+    {M N : Type u} [TopologicalSpace M] [ChartedSpace BaseE2 M]
     [TopologicalSpace N] [ChartedSpace (EuclideanHalfSpace 2) N]
     [IsManifold (𝓡∂ 2) ∞ N] {K : Set M}
     (A : SmoothBoundaryAtlas (𝓡 2) 2 K) (D : M ≃ₘ⟮𝓡 2, 𝓡∂ 2⟯ N) :

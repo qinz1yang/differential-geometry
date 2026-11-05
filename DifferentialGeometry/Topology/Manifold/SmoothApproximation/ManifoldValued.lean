@@ -23,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [J.Boundaryless]
   {B : Type*} [TopologicalSpace B] [ChartedSpace H' B] [IsManifold J ∞ B]
 
-theorem exists_smooth_seq_chart_tendsto [T2Space B] [CompactSpace B]
+theorem exists_smooth_seq_chart_tendsto [T2Space B]
     (k : ℕ) {h : A → B} (hh : ContMDiff I J k h) :
     ∃ hs : ℕ → A → B, (∀ j, ContMDiff I J ∞ (hs j)) ∧
       ∀ (p : A) (q : B) (K : Set E), IsCompact K → K ⊆ (extChartAt I p).target →

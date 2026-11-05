@@ -8,7 +8,7 @@ public import Mathlib.Logic.Pairwise
 
 namespace DifferentialGeometry.Topology.Combinatorics
 
-theorem bijective_sigma_get_of_nodup_of_pairwise_disjoint {α β : Type*} [Finite α]
+theorem bijective_sigma_get_of_nodup_of_pairwise_disjoint {α β : Type*}
     (assign : β → α) (factors : α → List β)
     (hnodup : ∀ a, (factors a).Nodup)
     (hmem : ∀ b, b ∈ factors (assign b))

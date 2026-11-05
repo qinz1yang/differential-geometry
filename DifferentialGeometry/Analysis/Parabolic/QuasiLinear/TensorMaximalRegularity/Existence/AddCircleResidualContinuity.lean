@@ -153,7 +153,7 @@ private theorem principal_ae_sub_norm_le
 private theorem lp_norm_sub_le_of_lipschitzWith
     {Ω E F : Type*} [MeasurableSpace Ω]
     [NormedAddCommGroup E] [NormedAddCommGroup F]
-    {μ : Measure Ω} {p : ℝ≥0∞} [Fact (1 ≤ p)]
+    {μ : Measure Ω} {p : ℝ≥0∞}
     {c : ℝ≥0} {f : E → F} (hf : LipschitzWith c f)
     (u u0 : Lp E p μ) (v v0 : Lp F p μ)
     (hv : v =ᵐ[μ] fun t => f (u t)) (hv0 : v0 =ᵐ[μ] fun t => f (u0 t)) :

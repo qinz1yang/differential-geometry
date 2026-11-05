@@ -210,6 +210,7 @@ theorem exists_local_timeH1_with_sobolev_continuity_of_metric_divergence_equatio
   · exact TimeSobolev.tendsto_wkpNorm_sub_toFun_of_weak_partial_tree
       (sub_pos.mpr hcd) hΩ₀ W hWweak N
 
+omit [NeZero n] in
 private theorem exists_contDiffOn_timeH1_of_second_spacetime_weak_deriv_of_measure_eq
     {c d : ℝ} (hcd : c < d) {Ω₀ : Set EuStd} (hΩ₀ : IsOpen Ω₀)
     {μ₀ : Measure ℝ} (hμ₀ : μ₀ = volume.restrict (Icc c d))
@@ -234,6 +235,7 @@ private theorem exists_contDiffOn_timeH1_of_second_spacetime_weak_deriv_of_measu
   filter_upwards [hw] with t ht
   exact ht.1
 
+omit [NeZero n] in
 private theorem exists_contDiffOn_timeH1_of_second_spacetime_weak_deriv_of_memLp
     {c d : ℝ} (hcd : c < d) {Ω₀ : Set EuStd} (hΩ₀ : IsOpen Ω₀)
     {μ₀ : Measure ℝ} (hμ₀ : μ₀ = volume.restrict (Icc c d))

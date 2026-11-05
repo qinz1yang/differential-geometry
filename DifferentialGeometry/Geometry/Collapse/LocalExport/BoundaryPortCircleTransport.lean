@@ -107,11 +107,11 @@ theorem circleValue_of_cgp {x : W.pieceInterior ⊤} {eg : ℝ}
             x)‖ < eg) :
     ‖(S.rho a.1)⁻¹ • S.interiorMapOn x -
       S.circleModelOf a Ac cc A1 c1 Bτ cτ (S.circleEta a.1 x)‖ < eg := by
-  letI := inducedMetricSpace S.completion.metric
-  letI := S.completion.complete
-  letI := S.family.instMetricN
-  letI := S.family.instChartedN
-  letI := S.family.instMetricC
+  let := inducedMetricSpace S.completion.metric
+  let := S.completion.complete
+  let := S.family.instMetricN
+  let := S.family.instChartedN
+  let := S.family.instMetricC
   have h : ‖(S.rho a.1)⁻¹ • S.interiorMapOn x -
       S.circleModelOf a Ac cc A1 c1 Bτ cτ (S.circleEta a.1 x)‖ < eg := by
     convert h using 1

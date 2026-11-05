@@ -22,7 +22,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem riemannianEDistOf_le_of_speed_le_mul_deriv
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     (g : SmoothRiemannianMetric I M) {c : ℝ → M} {φ : ℝ → ℝ} {a b K : ℝ}
     (hK : 0 ≤ K) (hab : a ≤ b)

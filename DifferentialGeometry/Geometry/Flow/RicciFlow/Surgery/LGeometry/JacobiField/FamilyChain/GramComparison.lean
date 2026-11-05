@@ -282,8 +282,7 @@ private theorem half_trace_le_algebra (v L A R N : ℝ) (hv : 0 < v)
   have e : (1 / (2 * v)) *
       (2 * ((v * L / 4 - v ^ 3 * R - A / 4) / v ^ 2 + 3 * v / (2 * v ^ 2))) =
       L / (4 * v ^ 2) - A / (4 * v ^ 3) + 3 / (2 * v ^ 2) - R := by
-    field_simp [hv.ne']
-    <;> ring
+    field_simp [hv.ne']; ring
   rw [e] at key
   nlinarith only [key]
 

@@ -22,8 +22,8 @@ namespace DifferentialGeometry.Topology.Manifold
 
 theorem exists_partialDiffeomorph_of_open_embeddings
     {E H X M N : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace X] [ChartedSpace H X] [Nonempty X]
     [TopologicalSpace M] [ChartedSpace H M]
     [TopologicalSpace N] [ChartedSpace H N]

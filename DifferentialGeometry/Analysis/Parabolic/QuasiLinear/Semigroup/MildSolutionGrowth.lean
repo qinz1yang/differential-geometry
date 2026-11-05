@@ -20,7 +20,7 @@ namespace QuasiLinear
 open DifferentialGeometry.Analysis.ODE
 
 theorem mild_solution_norm_le {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [CompleteSpace X] (S : BoundedC0Semigroup X) (u₀ : X)
+    (S : BoundedC0Semigroup X) (u₀ : X)
     {N : X → X} {L : ℝ≥0} (hN : LipschitzWith L N)
     {T : ℝ} (hT : 0 ≤ T) {u : ℝ → X}
     (hu_cont : ContinuousOn u (Set.Icc 0 T))

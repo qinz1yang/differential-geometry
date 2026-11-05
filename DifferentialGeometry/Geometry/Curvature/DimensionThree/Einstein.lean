@@ -21,7 +21,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem eq_scalar_div_six_formula_of_einstein_finrank_eq_three {V : Type*}
-    [NormedAddCommGroup V] [InnerProductSpace Real V] [FiniteDimensional Real V]
+    [NormedAddCommGroup V] [InnerProductSpace Real V]
     (h : Module.finrank Real V = 3) (R : V -> V -> V -> V -> Real)
     (hR : IsAlgCurvForm R) (Ric : V -> V -> Real) (S : Real)
     (b : OrthonormalBasis (Fin 3) Real V)

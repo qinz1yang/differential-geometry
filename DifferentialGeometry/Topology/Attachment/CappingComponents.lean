@@ -318,7 +318,6 @@ private theorem rfs_cap_component_bijection [CompactSpace T.core] [LocallyConnec
       simpa only [componentMap, Continuous.connectedComponentsMap_mk] using hsame.symm⟩
 
 private theorem cap_mem_connectedComponent_boundary
-    [CompactSpace T.core] [LocallyConnectedSpace T.core] [T2Space N]
     (b : T.Boundary) (z : ClosedCell 3) (q : CappingSphere) :
     K.cap b z ∈ connectedComponent
       (K.coreInclusion (T.coreBoundarySphere b (K.attaching b q))) := by

@@ -409,7 +409,7 @@ theorem parameterized_two_level_local_canonical_cutoff_supply_with_spatial_witne
   have hT₀' : ∀ n, Classical.choose hpack n ≤ T₀ n := fun n => by
     have h := hT₀ n
     unfold fineLateThreshold at h
-    rw [dif_pos hpos] at h
+    rw [dite_eq_left hpos] at h
     exact h
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom

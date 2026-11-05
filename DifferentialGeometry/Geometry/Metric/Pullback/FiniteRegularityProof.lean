@@ -256,7 +256,7 @@ theorem finitePullbackMetric_eq_pullbackMetricCross [T2Space M]
 
 end Smooth
 
-set_option linter.unusedSectionVars false in
+omit [FiniteDimensional ℝ F] in
 @[nolint unusedArguments]
 theorem exists_pullbackMetric_of_contMDiffDiffeomorph
     (K s r : ℕ) (hrK : r ≤ K) (hrs : r + 1 ≤ s)

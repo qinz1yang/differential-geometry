@@ -13,10 +13,10 @@ namespace DifferentialGeometry.Geometry.Metric
 
 theorem ball_subset_of_forall_not_mem_window_image_of_weight
     {E H K W U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace H]
+    [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H}
     [PseudoMetricSpace W]
-    [TopologicalSpace U] [ChartedSpace H U] [IsManifold I ∞ U] [T2Space U]
+    [TopologicalSpace U] [ChartedSpace H U] [IsManifold I ∞ U]
     (g : SmoothRiemannianMetric I U) (Φ : K → W → U) (Q : K → ℝ)
     (hQ : ∀ b, 0 < Q b) (V : Set U) (weight : W → ℝ)
     (hweight : ∀ x p : W, weight x ≤ dist x p + weight p) (T δ : ℝ)
@@ -55,10 +55,10 @@ theorem ball_subset_of_forall_not_mem_window_image_of_weight
 
 theorem ball_subset_of_forall_not_mem_window_image
     {E H K W U : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace H]
+    [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H}
-    [NormedAddCommGroup W] [NormedSpace ℝ W]
-    [TopologicalSpace U] [ChartedSpace H U] [IsManifold I ∞ U] [T2Space U]
+    [NormedAddCommGroup W]
+    [TopologicalSpace U] [ChartedSpace H U] [IsManifold I ∞ U]
     (g : SmoothRiemannianMetric I U) (Φ : K → W → U) (Q : K → ℝ)
     (hQ : ∀ b, 0 < Q b) (V : Set U) (T δ : ℝ)
     (hpreimage : ∀ y : U, y ∉ V → ∃ b : K, ∃ p : W, ‖p‖ ≤ T ∧ Φ b p = y)

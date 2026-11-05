@@ -341,7 +341,7 @@ noncomputable def capCollarPlaneKleinerLottNative (p x : E3)
       x (WithLp.toLp 2 ((0 : ℝ), (0 : ℝ))) (1 / 100) := by
   have hm : capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num) =
       capExampleMetricSpace := by
-    simpa using MetricSpace.rescale_one capExampleMetricSpace
+    simp
   rw [hm]
   exact capCollarPlaneKleinerLott p x hxball hx
 
@@ -357,7 +357,7 @@ theorem exists_capCollarPlaneKleinerLott_native (p x : E3)
       DifferentialGeometry.MetricGeometry.planeComparisonMap physicalPlane p x capExampleDelta 1 y := by
   have hm : capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num) =
       capExampleMetricSpace := by
-    simpa using MetricSpace.rescale_one capExampleMetricSpace
+    simp
   rw [hm]
   exact ⟨capCollarPlaneKleinerLott p x hxball hx, fun _ => rfl⟩
 

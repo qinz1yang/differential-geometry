@@ -348,7 +348,8 @@ section DirectionalDeriv
 
 variable {Idx : Type*} [Fintype Idx]
 
-open DifferentialGeometry.Geometry.Operator (mvfderiv_mul) open DifferentialGeometry.Tensor.Coordinates (mvfderiv_finset_sum_real)
+open DifferentialGeometry.Geometry.Operator (mvfderiv_mul)
+open DifferentialGeometry.Tensor.Coordinates (mvfderiv_finset_sum_real)
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem mvfderiv_finset_prod_real

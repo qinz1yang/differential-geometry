@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Topology
 namespace IsCoveringMap
 
 theorem exists_compact_lift_of_locallyCompact {E X : Type*} [TopologicalSpace E]
-    [TopologicalSpace X] [LocallyCompactSpace E] [T2Space E] [T2Space X]
+    [TopologicalSpace X] [LocallyCompactSpace E]
     [Nonempty E] {p : E → X} (hp : IsCoveringMap p) (hsurj : Function.Surjective p)
     {K : Set X} (hK : IsCompact K) :
     ∃ F : Set E, IsCompact F ∧ F.Nonempty ∧ K ⊆ p '' F := by

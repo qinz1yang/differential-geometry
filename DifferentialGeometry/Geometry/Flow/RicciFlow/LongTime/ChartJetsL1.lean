@@ -89,12 +89,12 @@ theorem chartGram_facts (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier) :
         pullbackMetricCoefficients H.metric (interiorChart (𝓡 3) ∞ c).symm z w v) ∧
     (∀ z ∈ (extChartAt (𝓡 3) c).target, ∀ v : E3, v ≠ 0 →
       0 < pullbackMetricCoefficients H.metric (interiorChart (𝓡 3) ∞ c).symm z v v) := by
-  letI : TopologicalSpace H.Carrier := H.topology
-  letI : ChartedSpace E3 H.Carrier := H.charts
-  haveI : IsManifold (𝓡 3) ∞ H.Carrier := H.smooth
-  haveI : T2Space H.Carrier := H.hausdorff
-  haveI : IsManifold (𝓡 3) 1 H.Carrier := IsManifold.of_le (n := ∞) (by decide)
-  letI : FiniteDimensional ℝ E3 := inferInstance
+  let : TopologicalSpace H.Carrier := H.topology
+  let : ChartedSpace E3 H.Carrier := H.charts
+  have : IsManifold (𝓡 3) ∞ H.Carrier := H.smooth
+  have : T2Space H.Carrier := H.hausdorff
+  have : IsManifold (𝓡 3) 1 H.Carrier := IsManifold.of_le (n := ∞) (by decide)
+  let : FiniteDimensional ℝ E3 := inferInstance
   have hdt : (interiorChart (𝓡 3) ∞ c).target = (extChartAt (𝓡 3) c).target := by
     rw [interiorChart_target, (isOpen_extChartAt_target c).interior_eq]
   refine ⟨?_, fun z _ v w => ?_, fun z hz v hv => ?_⟩
@@ -131,11 +131,11 @@ theorem model_eq_pullbackForm (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carri
           (y + chartDisplacement (I := 𝓡 3) c Ψ y),
           fderiv ℝ (fun z => z + chartDisplacement (I := 𝓡 3) c Ψ z) y) -
         pullbackMetricCoefficients H.metric (interiorChart (𝓡 3) ∞ c).symm y) := by
-  letI : TopologicalSpace H.Carrier := H.topology
-  letI : ChartedSpace E3 H.Carrier := H.charts
-  haveI : IsManifold (𝓡 3) ∞ H.Carrier := H.smooth
-  haveI : T2Space H.Carrier := H.hausdorff
-  haveI : IsManifold (𝓡 3) 1 H.Carrier := IsManifold.of_le (n := ∞) (by decide)
+  let : TopologicalSpace H.Carrier := H.topology
+  let : ChartedSpace E3 H.Carrier := H.charts
+  have : IsManifold (𝓡 3) ∞ H.Carrier := H.smooth
+  have : T2Space H.Carrier := H.hausdorff
+  have : IsManifold (𝓡 3) 1 H.Carrier := IsManifold.of_le (n := ∞) (by decide)
   have hF' : MDifferentiableAt (𝓡 3) (𝓡 3) Ψ ((extChartAt (𝓡 3) c).symm y) :=
     (hΨ.contMDiffAt (hW.mem_nhds hyW)).mdifferentiableAt (by simp)
   rw [errModel_eq H c hy hF' hs]
@@ -166,12 +166,12 @@ theorem chart_bounded_jets (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
   have hden : 0 < (‖γ‖ + 1) * (C₁ + 1) * ((n : ℝ) + 2) := by positivity
   refine ⟨η / ((‖γ‖ + 1) * (C₁ + 1) * ((n : ℝ) + 2)), div_pos hη hden, C + (1 + |R₀|), ?_⟩
   intro Ψ hΨ herr V hV hVK hVs i hi y hy
-  letI : TopologicalSpace H.Carrier := H.topology
-  letI : ChartedSpace E3 H.Carrier := H.charts
-  haveI : IsManifold (𝓡 3) ∞ H.Carrier := H.smooth
-  haveI : T2Space H.Carrier := H.hausdorff
-  haveI : IsManifold (𝓡 3) 1 H.Carrier := IsManifold.of_le (n := ∞) (by decide)
-  letI : FiniteDimensional ℝ E3 := inferInstance
+  let : TopologicalSpace H.Carrier := H.topology
+  let : ChartedSpace E3 H.Carrier := H.charts
+  have : IsManifold (𝓡 3) ∞ H.Carrier := H.smooth
+  have : T2Space H.Carrier := H.hausdorff
+  have : IsManifold (𝓡 3) 1 H.Carrier := IsManifold.of_le (n := ∞) (by decide)
+  let : FiniteDimensional ℝ E3 := inferInstance
   set δ := η / ((‖γ‖ + 1) * (C₁ + 1) * ((n : ℝ) + 2)) with hδ
   set u := chartDisplacement (I := 𝓡 3) c Ψ with hu_def
   let F : (q : H.Carrier) → ContinuousMultilinearMap ℝ

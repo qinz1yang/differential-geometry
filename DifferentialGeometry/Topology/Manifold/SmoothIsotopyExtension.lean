@@ -29,6 +29,7 @@ theorem isotopyExtend_of_not_mem_image (hι : Injective ι) {C : Set D}
     rw [isotopyExtend_apply hι, hsupp s t w (fun hw => hx ⟨w, hw, rfl⟩)]
   · exact isotopyExtend_of_not_range s t hr
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] in
 theorem contMDiff_isotopyExtend [Nonempty D]
     (hι : Topology.IsOpenEmbedding ι)
     (hιld : IsLocalDiffeomorph I I ∞ ι)

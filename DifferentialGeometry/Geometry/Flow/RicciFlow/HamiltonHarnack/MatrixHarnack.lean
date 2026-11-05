@@ -1374,8 +1374,8 @@ private theorem hamiltonK_fixedHeat_component
             (identityInvMetric (Idx := Fin n))
             (nablaKRm04Field (I := I) S (t : Real) 2 x))
           (fun i => basis i) rmSlots := by
-    haveI : IsManifold I 1 M := IsManifold.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞)
-    haveI : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
+    have : IsManifold I 1 M := IsManifold.of_le (by norm_num : (1 : WithTop ℕ∞) ≤ ∞)
+    have : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
       simpa using (inferInstance : IsManifold I ∞ M)
     have hinv := metricInverseInBasis_of_orthonormal
       (I := I) (S.base.metric (t : Real)) basis horth

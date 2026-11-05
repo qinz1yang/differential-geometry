@@ -1163,7 +1163,7 @@ private lemma residualCoefficient_sum_scale {ι : Type*} [Fintype ι]
       Finset.sum_congr rfl (fun j (_ : j ∈ (Finset.univ : Finset ι)) => h i j))
   simpa only [← Finset.mul_sum] using hsum
 
-omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private lemma residualCoefficient_combination_apply (g₀ : SmoothRiemannianMetric I M)
     (A B C D : SmoothCcTensor g₀ 2 2) (W : SmoothCcTensor g₀ 0 2)
     (x : M) (v : Fin 2 → E) :

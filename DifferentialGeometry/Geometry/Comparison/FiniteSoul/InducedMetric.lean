@@ -98,6 +98,7 @@ theorem soulCarrier_orders_of_four_le {k : ℕ∞} (hk : 4 ≤ k) :
   refine ⟨WithTop.coe_le_coe.mpr a1, WithTop.coe_le_coe.mpr a2, by exact_mod_cast a3,
     by exact_mod_cast a4, by exact_mod_cast a5, WithTop.coe_le_coe.mpr a6⟩
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [FiniteDimensional ℝ EB] [IsManifold 𝓘(ℝ, EB) ∞ B] in
 private theorem soulCarrier_chart_fderiv {φ : EB → B} {b : B → M} {c : M → E} {y : EB}
     (hφ : MDifferentiableAt 𝓘(ℝ, EB) 𝓘(ℝ, EB) φ y)
     (hb : MDifferentiableAt 𝓘(ℝ, EB) I b (φ y))
@@ -114,6 +115,7 @@ private theorem soulCarrier_chart_fderiv {φ : EB → B} {b : B → M} {c : M �
   exact (congrArg (fun L : EB →L[ℝ] E => L X)
     (mfderiv_eq_fderiv (f := c ∘ (b ∘ φ)) (x := y))).symm.trans (e1.trans e2)
 
+omit [FiniteDimensional ℝ E] in
 private theorem soulCarrier_affineSliceCoeff_isCoercive
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     {C : E → E →L[ℝ] E →L[ℝ] ℝ} {a : E} {J : P →L[ℝ] E} {z : P}

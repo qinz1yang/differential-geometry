@@ -234,6 +234,7 @@ private lemma chain_Lop_four_le_Lmax :
         EuclN ≃L[ℝ] E).toContinuousLinearMap‖ ^ 4 ≤ chainLmax (E := E) := by
   unfold chainLmax; exact le_max_right _ _
 
+omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma chartPushedRaw_sq_derivatives_le_chainLmax
     (α : M) (u : M → ℝ) (y : EuclN)
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :

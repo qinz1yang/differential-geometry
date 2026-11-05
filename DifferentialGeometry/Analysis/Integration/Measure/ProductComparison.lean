@@ -40,7 +40,7 @@ theorem lintegral_prod_le_mul_lintegral_prod {α : Type*} [MeasurableSpace α]
       rw [lintegral_prod f hf.aemeasurable]
 
 theorem integral_le_mul_integral_of_measure_le {α : Type*} [MeasurableSpace α]
-    {μ ν : Measure α} [IsFiniteMeasure μ] [IsFiniteMeasure ν] {C : ℝ≥0∞}
+    {μ ν : Measure α} {C : ℝ≥0∞}
     (hν : ν ≤ C • μ) {f : α → ℝ} (hf : Integrable f (C • μ))
     (hf_nonneg : 0 ≤ᵐ[C • μ] f) :
     ∫ x, f x ∂ν ≤ C.toReal * ∫ x, f x ∂μ := by

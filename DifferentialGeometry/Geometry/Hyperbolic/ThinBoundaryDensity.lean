@@ -31,7 +31,7 @@ theorem halfPt_self (q : EuclideanHalfSpace 1) : halfPt (q.val 0) = q := by
   apply Subtype.ext
   ext i
   fin_cases i
-  show max 0 (q.val 0) = q.val 0
+  change max 0 (q.val 0) = q.val 0
   exact max_eq_right q.property
 
 theorem dense_interior_cuspDomain (x : cuspDomainOpens) :
@@ -46,7 +46,7 @@ theorem dense_interior_cuspDomain (x : cuspDomainOpens) :
   have hc0 : c 0 = (x : CuspHalfSpace) := by
     refine Prod.ext rfl ?_
     have : s + 0 * (100 - s) / 2 = (x : CuspHalfSpace).2.val 0 := by simp [s]
-    show halfPt (s + 0 * (100 - s) / 2) = _
+    change halfPt (s + 0 * (100 - s) / 2) = _
     rw [this, halfPt_self]
   have ht : Tendsto c (𝓝[>] (0 : ℝ)) (𝓝 (x : CuspHalfSpace)) := by
     rw [← hc0]
@@ -56,10 +56,10 @@ theorem dense_interior_cuspDomain (x : cuspDomainOpens) :
   have h1 : 0 < s + r * (100 - s) / 2 := by nlinarith [hr.1]
   have h2 : s + r * (100 - s) / 2 < 100 := by nlinarith [hr.2]
   have hz : (c r).2.val 0 = s + r * (100 - s) / 2 := by
-    show max 0 (s + r * (100 - s) / 2) = _
+    change max 0 (s + r * (100 - s) / 2) = _
     exact max_eq_right h1.le
   refine ⟨⟨c r, by change (c r).2.val 0 < 100; rw [hz]; exact h2⟩, ?_, rfl⟩
-  show 0 < (c r).2.val 0
+  change 0 < (c r).2.val 0
   rw [hz]; exact h1
 
 end DifferentialGeometry.RicciFlow.LongTime

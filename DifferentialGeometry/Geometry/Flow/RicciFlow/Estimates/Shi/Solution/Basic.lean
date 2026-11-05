@@ -99,7 +99,6 @@ theorem bernsteinShi_solution_estimate
     (fun k => iteratedRmTower_heatBound tower k) hLap hw_cont hw_space hw_grad
     m c hc_nonneg hlevelC htmem htpos x
 
-@[nolint unusedArguments]
 theorem bernsteinShi_solution_estimate._proof_1_2
     (m k j : ℕ) (hj : j < k + 1) : ¬ (j ≤ k) → False := by
   have hm : m = m := rfl
@@ -109,12 +108,10 @@ theorem bernsteinShi_solution_estimate._proof_1_3
     (k : ℕ) : k + 1 ≤ k → False := by
   omega
 
-@[nolint unusedArguments]
 theorem bernsteinShi_solution_estimate._proof_1_4
     (m k : ℕ) (hgt : m < k) : k ≤ m → False := by
   omega
 
-@[nolint unusedArguments]
 theorem bernsteinShi_solution_estimate._proof_1_5
     (m k : ℕ) (hgt : m < k) : k + 1 ≤ m → False := by
   omega

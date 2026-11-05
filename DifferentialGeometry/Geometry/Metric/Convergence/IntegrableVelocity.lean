@@ -454,7 +454,7 @@ private theorem exists_covDerivNorm_bound_of_velocity [CompactSpace M]
     exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
 
 omit [SigmaCompactSpace M] in
-private theorem exists_derivNorm_diff_bound_of_velocity [CompactSpace M]
+private theorem exists_derivNorm_diff_bound_of_velocity
     (h : SmoothRiemannianMetric I M) (k : ℝ → SmoothRiemannianMetric I M)
     (V : ℝ → Tensor0SBundle.Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) 2)

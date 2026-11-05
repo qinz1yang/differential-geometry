@@ -65,7 +65,7 @@ private theorem isGeodesic_scale
 private theorem projected_affine_geodesic_properties
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
+    [T2Space M]
     (g : SmoothRiemannianMetric I M) (F : C(H₃, M))
     (hF : IsLocalDiffeomorph I₃ I ∞ F)
     (hpres : ∀ (p : H₃) (v w : TangentSpace I₃ p),

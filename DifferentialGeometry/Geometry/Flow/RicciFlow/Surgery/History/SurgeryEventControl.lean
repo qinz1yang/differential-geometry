@@ -17,7 +17,7 @@ def SurgeryEventControl {P Q : OrientedThreeStage.{u}} {a s : ℝ}
   E.incoming.SingularEndpoint ∧ E.transition.boundaryFrameReversing ∧
     E.toMetricCutCapEvent.poincareStandardDiscarded
 
-def HistoryEventControl  (H : RetainedCoreHistory.{u}) : Prop :=
+def HistoryEventControl (H : RetainedCoreHistory.{u}) : Prop :=
   ∀ i, SurgeryEventControl (H.coreEvent i)
 
 theorem event_control_transport

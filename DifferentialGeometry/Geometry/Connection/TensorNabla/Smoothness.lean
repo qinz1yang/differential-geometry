@@ -377,6 +377,7 @@ theorem tensor03_pairing_contMDiff
   intro x
   exact (contMDiffAt_section (F := ℝ) (E := fun _ : M => ℝ) x).mp (h3 x)
 
+omit [T2Space M] in
 private theorem tensor03Cov_quad_apply_smooth
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     [CovariantDerivative.ContMDiffCovariantDerivative cov ∞]

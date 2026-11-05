@@ -19,9 +19,9 @@ theorem exists_universalCover_diffeomorph_lift {E₀ H₀ X E H M : Type*}
     [TopologicalSpace H₀] [TopologicalSpace X] [ChartedSpace H₀ X]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-    {I₀ : ModelWithCorners ℝ E₀ H₀} [I₀.Boundaryless] [IsManifold I₀ ∞ X]
+    {I₀ : ModelWithCorners ℝ E₀ H₀}
     {I : ModelWithCorners ℝ E H} [I.Boundaryless] [IsManifold I ∞ M]
-    [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
+    [ConnectedSpace M]
     [LocallyPathConnectedSpace M]
     [DifferentialGeometry.Geometry.Riemannian.Topology.SemilocallySimplyConnectedSpace M]
     [Inhabited M] (cover : X → M) (hcov : IsCoveringMap cover)

@@ -210,7 +210,7 @@ theorem map_eq {y y' : X} (h : FoldRel g N F y y') : F y' = F y := by
 end FoldRel
 
 theorem metricFiberCompatible_of_foldRel [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [T2Space M] (g : SmoothRiemannianMetric I X)
+    (g : SmoothRiemannianMetric I X)
     (N : TopologicalSpace.Opens X) (F : X → M)
     (hF : IsLocalDiffeomorph I I ∞ (fun p : N => F p))
     (hrel : ∀ y y' : X, y ∈ N → y' ∈ N → F y = F y' → FoldRel g N F y y') :

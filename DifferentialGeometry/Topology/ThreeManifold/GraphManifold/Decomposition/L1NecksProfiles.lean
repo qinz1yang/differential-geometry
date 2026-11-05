@@ -450,7 +450,8 @@ theorem exists_handleRadialProfile {a : ℝ} (ha : 3 / 4 < a) {ρ : ℝ → ℝ}
       · have hblend : 0 < (1 - β s) * lam + β s * (ρ (8 * (√s - 1)) / √s) :=
           add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr h1) hlam.le)
             (mul_pos (lt_of_le_of_ne h0 (Ne.symm hb)) hq)
-        convert hblend using 1 <;> ring
+        convert hblend using 1
+        ring
   · intro r hr0 hr1
     by_cases hrt : r ^ 2 < t₀
     · have hev : (fun r : ℝ => r * handleRadialProfile ρ (r ^ 2)) =ᶠ[𝓝 r] fun r => lam * r := by
@@ -514,7 +515,8 @@ theorem exists_handleRadialProfile {a : ℝ} (ha : 3 / 4 < a) {ρ : ℝ → ℝ}
               β (r ^ 2) * (deriv ρ (8 * (r - 1)) * 8) :=
             add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.mpr h1) hlam.le)
               (mul_pos (lt_of_le_of_ne h0 (Ne.symm hb)) (mul_pos hρ' (by norm_num)))
-          convert hblend using 1 <;> ring
+          convert hblend using 1
+          ring
       linarith only [hmain, hterm]
   · intro r hr hr1
     have hrpos : 0 < r := by linarith

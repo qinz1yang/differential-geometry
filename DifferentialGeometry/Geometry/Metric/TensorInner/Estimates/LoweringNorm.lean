@@ -61,7 +61,7 @@ theorem lowerAllSpace_eval
           (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v (Fin.castAdd s i))))
         (fun j => tangentSpaceModelContinuousLinearEquiv (I := I) x (v (Fin.natAdd r j))) := by
   have hMfd : IsManifold I 1 M := inferInstance
-  letI := hMfd
+  let := hMfd
   rw [Tensor0SSpace.eval_eq]
   calc
     lowerAllSpace g r s x A v =
@@ -86,7 +86,7 @@ theorem normSqRS_eq_normSq0S_lowerAllSpace
       normSq0S (I := I) g x (r + s) (lowerAllSpace g r s x A) := by
   classical
   have hMfd : IsManifold I 1 M := inferInstance
-  letI := hMfd
+  let := hMfd
   rw [normSqRS_identity_eq_componentL2SqRS (I := I) g x r s basis hinv A,
     normSq0S_identity_eq_sum_sq (I := I) g x (r + s) basis hinv (lowerAllSpace g r s x A)]
   unfold componentL2SqRS

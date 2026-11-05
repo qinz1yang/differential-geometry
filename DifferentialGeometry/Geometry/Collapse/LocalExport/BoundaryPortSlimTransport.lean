@@ -202,11 +202,11 @@ theorem slim_row_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
   intro K A β βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W _ g δn n B oM S
     hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ hζθ hζL hεr i
   have hi := (Set.Finite.mem_toFinset _).mp i.2
-  letI := inducedMetricSpace S.completion.metric
-  letI := S.completion.complete
-  letI := S.family.instMetricN
-  letI := S.family.instChartedN
-  letI := S.family.instMetricC
+  let := inducedMetricSpace S.completion.metric
+  let := S.completion.complete
+  let := S.family.instMetricN
+  let := S.family.instChartedN
+  let := S.family.instMetricC
   let P := S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn
   have h := @hrow (W.pieceInterior ⊤) (inducedMetricSpace S.completion.metric) _ _
     S.completion.complete _ S.completion.metric (inducedMetricSpace_hmetric S.completion.metric)

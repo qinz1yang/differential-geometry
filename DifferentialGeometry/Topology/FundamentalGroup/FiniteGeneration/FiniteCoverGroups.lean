@@ -43,7 +43,7 @@ theorem switch_mem_closure (i j : ι) (x : ↥(V i ∩ V j)) :
   classical
   have h : (V i ∩ V j).Nonempty := ⟨x.val, x.property⟩
   have he : C.generator i j = C.switch i j x := by
-    simp only [generator, dif_pos h]
+    simp only [generator, dite_eq_left h]
     exact C.overlap i j _ x
   rw [← he]
   exact Subgroup.subset_closure (mem_range_self (i,j))

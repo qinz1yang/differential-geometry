@@ -93,7 +93,7 @@ theorem isClosed_setOf_finrank_le_of_eventually_ge
 theorem isClosed_setOf_finrank_range_le
     {X E F : Type*} [TopologicalSpace X]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
     {A : X → E →L[ℝ] F} (hA : Continuous A) (k : ℕ) :
     IsClosed {x | Module.finrank ℝ (LinearMap.range (A x : E →ₗ[ℝ] F)) ≤ k} := by
   exact isClosed_setOf_finrank_le_of_eventually_ge

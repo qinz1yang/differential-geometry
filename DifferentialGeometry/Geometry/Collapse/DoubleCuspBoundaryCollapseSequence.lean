@@ -416,7 +416,7 @@ theorem exists_doubleCusp_boundary_collapse_sequence_with_local_models
     fun T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S => ?_⟩
   refine extendStandingSequenceConclusion_INST2 (hseq δ₀ hδ₀) ?_
   intro W hW g B hvol hder
-  letI := hW
+  let := hW
   exact t15.2.2.2.2.2 T hT hTΛ e he he1 δ₀ hδ₀ hδ₀S W g B hvol hder
 
 end DifferentialGeometry.Geometry.Collapse

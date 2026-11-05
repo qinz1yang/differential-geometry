@@ -58,7 +58,7 @@ theorem roundCylinder_vertical (x : NeckCylinder) (V : TangentSpace NeckCylinder
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 theorem collar_length_le {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    [IsManifold ThreeModel ∞ M]
     {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ} (N : NormalizedNeck h δ k)
     (y : Sphere 2) {z : ℝ} (hz0 : 0 ≤ z) (hzδ : z < δ⁻¹) :
     riemannianCurveLength h
@@ -67,12 +67,12 @@ theorem collar_length_le {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpa
   classical
   set γ := collarCurve δ N.delta_pos y z hzδ
   have hq := N.scale_pos
-  letI : IsManifold NeckCylinderModel ∞ NeckCylinder := inferInstance
-  letI : IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
-  letI : T2Space (neckBuffer δ) := inferInstance
-  letI : VectorBundle ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)
+  let : IsManifold NeckCylinderModel ∞ NeckCylinder := inferInstance
+  let : IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
+  let : T2Space (neckBuffer δ) := inferInstance
+  let : VectorBundle ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)
       (TangentSpace NeckCylinderModel : NeckCylinder → Type _) := inferInstance
-  letI : TopologicalSpace (TotalSpace ThreeSpace (TangentSpace ThreeModel : M → Type _)) :=
+  let : TopologicalSpace (TotalSpace ThreeSpace (TangentSpace ThreeModel : M → Type _)) :=
     inferInstance
   have hσ : ContMDiff 𝓘(ℝ, ℝ) NeckCylinderModel ∞ (fun t : ℝ => ((y, t) : NeckCylinder)) :=
     contMDiff_const.prodMk contMDiff_id

@@ -701,8 +701,8 @@ theorem exists_uniform_component_spherical_region_of_spatiallyCanonical :
     exists_uniform_disjoint_spherical_region_with_exterior_alternatives_of_spatiallyCanonical.{u}
   refine ⟨η, hη, ?_⟩
   intro δ hδη C1 C2 q hq P a s G L hcanonical A B y hqB hAB hyB hnoncompact U
-  letI : IsManifold ThreeSpaceModel ∞ G.terminalRegularOpen := inferInstance
-  letI : IsManifold ThreeSpaceModel ∞ U := inferInstance
+  let : IsManifold ThreeSpaceModel ∞ G.terminalRegularOpen := inferInstance
+  let : IsManifold ThreeSpaceModel ∞ U := inferInstance
   obtain ⟨ι, v, neck, level, b, W₀, hb, hW₀, hreg₀, hlow₀, hcomponent,
     hscalar₀, hdisjoint₀, hfront₀, hfrontscalar₀, hgeometry, hmodels⟩ :=
     hmain δ hδη C1 C2 q hq P a s G L hcanonical A B y hqB hAB hyB hnoncompact

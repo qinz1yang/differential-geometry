@@ -197,7 +197,7 @@ private lemma curveGram_radialJacobiField_eq_smul
     {K : Type*} [TopologicalSpace K] {J : ModelWithCorners ℝ V K}
     {N : Type*} [TopologicalSpace N] [ChartedSpace K N] [IsManifold J ∞ N]
     [J.Boundaryless] [T2Space (TangentBundle J N)]
-    {κ : Type*} [Fintype κ] [DecidableEq κ]
+    {κ : Type*}
     (g : SmoothRiemannianMetric J N) (p : N) (u : V) (v : κ → V)
     (C : Matrix (Fin (Module.finrank ℝ V)) κ ℝ)
     (hv : ∀ i, v i = ∑ k, C k i • (chartModelBasis V) k)

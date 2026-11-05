@@ -129,10 +129,11 @@ theorem capProduct_axis_infDist (ε : ℝ) (hε : 0 < ε) (p : ℝ × E2) :
     exact (ENNReal.ofReal_le_ofReal_iff dist_nonneg).mp h
 
 private theorem capHeight_axis_error_scalar (ε r n : ℝ) (hε : 0 ≤ ε)
-    (hr : 0 ≤ r) (hn : 0 ≤ n) (hsq : r ^ 2 = 1 + n ^ 2)
+    (hn : 0 ≤ n) (hsq : r ^ 2 = 1 + n ^ 2)
     (hlo : ε * n ≤ ε * r) : |ε * r - ε * n| ≤ ε := by
   have hs : r ≤ n + 1 := by
-    nlinarith only [hsq, hr, hn]
+    have hle : r ^ 2 ≤ (n + 1) ^ 2 := by nlinarith only [hsq, hn]
+    exact (le_abs_self r).trans (abs_le_of_sq_le_sq hle (by linarith only [hn]))
   have hu := mul_le_mul_of_nonneg_left hs hε
   rw [abs_of_nonneg (sub_nonneg.mpr hlo)]
   calc
@@ -148,7 +149,7 @@ theorem capHeight_axis_error (ε : ℝ) (hε : 0 < ε) (p : ℝ × E2) :
   exact (congrArg (fun d : ℝ => |capHeight ε p.2 - d| ≤ ε)
     (capProduct_axis_infDist ε hε p)).mpr
       (capHeight_axis_error_scalar ε (smoothRadius p.2) ‖p.2‖ hε.le
-        (Real.sqrt_nonneg _) (norm_nonneg p.2) (Real.sq_sqrt (by positivity))
+        (norm_nonneg p.2) (Real.sq_sqrt (by positivity))
         (capHeight_norm_le ε hε p.2))
 
 def capProduct_toThree_Isometry (ε : ℝ) (hε : 0 < ε) :

@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Geometry.Manifold
 
 theorem mfderiv_eq_zero_of_isLocalMax {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {f : M → ℝ} {x : M}
+    [TopologicalSpace M] [ChartedSpace H M] {f : M → ℝ} {x : M}
     (hx : I.IsInteriorPoint x) (hf : IsLocalMax f x) :
     mfderiv I 𝓘(ℝ, ℝ) f x = 0 := by
   by_cases hd : MDifferentiableAt I 𝓘(ℝ, ℝ) f x
@@ -40,7 +40,7 @@ theorem mfderiv_eq_zero_of_isLocalMax {E H M : Type*} [NormedAddCommGroup E]
 
 theorem exists_gt_of_mfderiv_ne_zero {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {f : M → ℝ} {x : M}
+    [TopologicalSpace M] [ChartedSpace H M] {f : M → ℝ} {x : M}
     (hx : I.IsInteriorPoint x) (hf : mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) {U : Set M}
     (hU : U ∈ 𝓝 x) : ∃ y ∈ U, f x < f y := by
   by_contra h

@@ -44,7 +44,7 @@ local notation "MM3" => DifferentialGeometry.Topology.Morse.MorseModel 3
 theorem metricFiberCompatible_proj_of_deck_invariant {E H : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [I.Boundaryless] {M : Type*} [TopologicalSpace M]
-    [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
+    [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
     [LocallyPathConnectedSpace M] [Riemannian.Topology.SemilocallySimplyConnectedSpace M]
     [Inhabited M] (g : SmoothRiemannianMetric I (UniversalCover M))
     (hinv : ∀ a : FundamentalGroup M (default : M),

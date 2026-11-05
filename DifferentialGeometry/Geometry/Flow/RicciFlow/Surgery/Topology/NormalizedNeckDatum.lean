@@ -178,10 +178,10 @@ theorem rotatedDatum_normalizedMetric (N : NormalizedNeck g δ k)
     (side : Bool) :
     let H : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ)) (bufferedCylinder δ) := N.normalizedMetric
     (N.rotatedDatum e he side).normalizedMetric = Diffeomorph.pullbackMetric H (bufferedCylinderRotation δ e) := by
-  haveI : IsManifold ((𝓡 2).prod 𝓘(ℝ)) ∞ (bufferedCylinder δ) := inferInstance
-  haveI : T2Space (bufferedCylinder δ) := inferInstance
-  haveI : IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
-  haveI : T2Space (neckBuffer δ) := inferInstance
+  have : IsManifold ((𝓡 2).prod 𝓘(ℝ)) ∞ (bufferedCylinder δ) := inferInstance
+  have : T2Space (bufferedCylinder δ) := inferInstance
+  have : IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
+  have : T2Space (neckBuffer δ) := inferInstance
   let H : SmoothRiemannianMetric ((𝓡 2).prod 𝓘(ℝ)) (bufferedCylinder δ) := N.normalizedMetric
   have hH (q : bufferedCylinder δ) (v w : TangentSpace ((𝓡 2).prod 𝓘(ℝ)) q) :
       H.inner q v w = N.scale * g.inner (N.chart q)

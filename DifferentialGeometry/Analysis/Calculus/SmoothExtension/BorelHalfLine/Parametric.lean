@@ -967,13 +967,13 @@ private theorem interval_ftaylorSeries_contDiffOn
     (T : ℝ) (hT : 0 < T) {V : Set E} (hVopen : IsOpen V)
     (gext Lext Mext Rext : ℝ × E → F)
     (pL pM pR : ℝ × E → FormalMultilinearSeries ℝ (ℝ × E) F)
-    (hTL : HasFTaylorSeriesUpToOn ∞ Lext pL (Set.Iic (0:ℝ) ×ˢ V))
-    (hTM : HasFTaylorSeriesUpToOn ∞ Mext pM (Set.Icc (0:ℝ) T ×ˢ V))
+    (hTL : HasFTaylorSeriesUpToOn ∞ Lext pL (Set.Iic (0 : ℝ) ×ˢ V))
+    (hTM : HasFTaylorSeriesUpToOn ∞ Mext pM (Set.Icc (0 : ℝ) T ×ˢ V))
     (hTR : HasFTaylorSeriesUpToOn ∞ Rext pR (Set.Ici T ×ˢ V))
     (hLM : ∀ (n : ℕ) (z : E), z ∈ V → pL (0, z) n = pM (0, z) n)
     (hMR : ∀ (n : ℕ) (z : E), z ∈ V → pM (T, z) n = pR (T, z) n)
-    (hEqL : Set.EqOn gext Lext (Set.Iic (0:ℝ) ×ˢ V))
-    (hEqM : Set.EqOn gext Mext (Set.Icc (0:ℝ) T ×ˢ V))
+    (hEqL : Set.EqOn gext Lext (Set.Iic (0 : ℝ) ×ˢ V))
+    (hEqM : Set.EqOn gext Mext (Set.Icc (0 : ℝ) T ×ˢ V))
     (hEqR : Set.EqOn gext Rext (Set.Ici T ×ˢ V)) :
     ContDiffOn ℝ ∞ gext (Set.univ ×ˢ V) := by
   classical

@@ -792,7 +792,7 @@ theorem palatiniWEndoInsert_sub_eq_cometricRaise
   intro w
   rw [cotangentToDualLinear_apply, cotangentToDualLinear_apply]
   rw [palatiniCotangentToDual_cometricRaise_bdAlpha (I := I) (M := M) g₀ g₁ g_bg x om w]
-  rw [ContinuousLinearMap.sub_apply]
+  rw [sub_apply]
   rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
         (deTurckVectorFieldCovariantDerivativeEndomorphismInsert (I := I) (M := M) g₀ g₁ g_bg).toSection x) om =
       slotInsertEndoFib (I := I) (M := M) 1 0 x

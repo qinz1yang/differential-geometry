@@ -95,7 +95,7 @@ theorem embedding_of_le_conjugate_factor {ι : Type v}
   let f : H →* G i := e.symm.toMonoidHom.comp cr
   have hmap (x : H) : factorInclusion G i (f x) = g⁻¹ * x.val * g := by
     have he := congrArg Subtype.val (e.apply_symm_apply (cr x))
-    simpa [f, e, cr, c, MulAut.conj_apply] using he
+    simp [f, e, cr, c]
   refine ⟨f, ?_, hmap⟩
   intro x y hxy
   apply Subtype.ext

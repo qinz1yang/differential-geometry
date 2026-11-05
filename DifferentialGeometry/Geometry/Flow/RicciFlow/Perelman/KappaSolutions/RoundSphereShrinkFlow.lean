@@ -239,8 +239,8 @@ theorem roundSphereShrinkFlow_curvature_bound :
       ∃ C : ℝ, ∀ t ∈ Set.Icc a b, ∀ x : RoundSphereShrinkSpace,
         Tensor0SBundle.normSq0S (I := 𝓡 3) (roundSphereShrinkFlow.S.base.metric t) x 4
           (roundSphereShrinkFlow.S.base.rm04 t x) ≤ C := by
-  haveI : IsManifold (𝓡 3) (∞ : WithTop ℕ∞) RoundSphereShrinkSpace := inferInstance
-  haveI : T2Space RoundSphereShrinkSpace := inferInstance
+  have : IsManifold (𝓡 3) (∞ : WithTop ℕ∞) RoundSphereShrinkSpace := inferInstance
+  have : T2Space RoundSphereShrinkSpace := inferInstance
   intro a b hab
   by_cases hle : a ≤ b
   · have hble : b ≤ 0 := by

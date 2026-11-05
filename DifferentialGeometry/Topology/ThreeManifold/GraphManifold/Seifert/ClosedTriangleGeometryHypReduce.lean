@@ -253,9 +253,9 @@ theorem iterate_screwOne {x : ModelCoordinates} (hd : hb x ∈ discOne K.D) (k :
       hb (K.screwOne^[k] x) ∈ discOne K.D ∧
       K.σ.rotOne (hb (K.screwOne^[k] x)) =
         (Circle.exp (-2 * Real.pi / K.σ.p₁) : ℂ) ^ k * K.σ.rotOne (hb x) := by
-  haveI : T2Space ModelCoordinates := inferInstance
-  haveI : FiniteDimensional ℝ ModelCoordinates := inferInstance
-  haveI : IsManifold (𝓡 3) ∞ ModelCoordinates := inferInstance
+  have : T2Space ModelCoordinates := inferInstance
+  have : FiniteDimensional ℝ ModelCoordinates := inferInstance
+  have : IsManifold (𝓡 3) ∞ ModelCoordinates := inferInstance
   induction k with
   | zero => exact ⟨FoldRel.refl (hypDomain K).isOpen (discOne_subset_domain K hd), hd,
       by simp⟩
@@ -271,9 +271,9 @@ theorem iterate_screwTwo {x : ModelCoordinates} (hd : hb x ∈ discTwo K.D) (k :
       hb (K.screwTwo^[k] x) ∈ discTwo K.D ∧
       K.σ.rotTwo (hb (K.screwTwo^[k] x)) =
         (Circle.exp (-2 * Real.pi / K.σ.p₂) : ℂ) ^ k * K.σ.rotTwo (hb x) := by
-  haveI : T2Space ModelCoordinates := inferInstance
-  haveI : FiniteDimensional ℝ ModelCoordinates := inferInstance
-  haveI : IsManifold (𝓡 3) ∞ ModelCoordinates := inferInstance
+  have : T2Space ModelCoordinates := inferInstance
+  have : FiniteDimensional ℝ ModelCoordinates := inferInstance
+  have : IsManifold (𝓡 3) ∞ ModelCoordinates := inferInstance
   induction k with
   | zero => exact ⟨FoldRel.refl (hypDomain K).isOpen (discTwo_subset_domain K hd), hd,
       by simp⟩
@@ -288,9 +288,9 @@ theorem iterate_screwThree {x : ModelCoordinates} (hd : hb x ∈ discThree K.D) 
     FoldRel K.m.coneProfile.metric (hypDomain K) (hypMap C hc h3 K) x (K.screwThree^[k] x) ∧
       hb (K.screwThree^[k] x) ∈ discThree K.D ∧
       hb (K.screwThree^[k] x) = (Circle.exp (-2 * Real.pi / K.σ.p₃) : ℂ) ^ k * hb x := by
-  haveI : T2Space ModelCoordinates := inferInstance
-  haveI : FiniteDimensional ℝ ModelCoordinates := inferInstance
-  haveI : IsManifold (𝓡 3) ∞ ModelCoordinates := inferInstance
+  have : T2Space ModelCoordinates := inferInstance
+  have : FiniteDimensional ℝ ModelCoordinates := inferInstance
+  have : IsManifold (𝓡 3) ∞ ModelCoordinates := inferInstance
   induction k with
   | zero => exact ⟨FoldRel.refl (hypDomain K).isOpen (discThree_subset_domain K hd), hd,
       by simp⟩
@@ -304,9 +304,9 @@ theorem iterate_screwThree {x : ModelCoordinates} (hd : hb x ∈ discThree K.D) 
 theorem exists_reduced_discOne {x : ModelCoordinates} (hd : hb x ∈ discOne K.D) :
     ∃ y, FoldRel K.m.coneProfile.metric (hypDomain K) (hypMap C hc h3 K) x y ∧
       y ∈ reducedSet K := by
-  haveI : T2Space ModelCoordinates := inferInstance
-  haveI : FiniteDimensional ℝ ModelCoordinates := inferInstance
-  haveI : IsManifold (𝓡 3) ∞ ModelCoordinates := inferInstance
+  have : T2Space ModelCoordinates := inferInstance
+  have : FiniteDimensional ℝ ModelCoordinates := inferInstance
+  have : IsManifold (𝓡 3) ∞ ModelCoordinates := inferInstance
   by_cases h : K.σ.rotOne (hb x) = 0
   · refine ⟨x, FoldRel.refl (hypDomain K).isOpen (discOne_subset_domain K hd), Or.inl ?_⟩
     by_contra hne
@@ -338,9 +338,9 @@ theorem exists_reduced_discOne {x : ModelCoordinates} (hd : hb x ∈ discOne K.D
 theorem exists_reduced_discTwo {x : ModelCoordinates} (hd : hb x ∈ discTwo K.D) :
     ∃ y, FoldRel K.m.coneProfile.metric (hypDomain K) (hypMap C hc h3 K) x y ∧
       y ∈ reducedSet K := by
-  haveI : T2Space ModelCoordinates := inferInstance
-  haveI : FiniteDimensional ℝ ModelCoordinates := inferInstance
-  haveI : IsManifold (𝓡 3) ∞ ModelCoordinates := inferInstance
+  have : T2Space ModelCoordinates := inferInstance
+  have : FiniteDimensional ℝ ModelCoordinates := inferInstance
+  have : IsManifold (𝓡 3) ∞ ModelCoordinates := inferInstance
   by_cases h : K.σ.rotTwo (hb x) = 0
   · refine ⟨x, FoldRel.refl (hypDomain K).isOpen (discTwo_subset_domain K hd),
       Or.inr (Or.inl ?_)⟩
@@ -373,9 +373,9 @@ theorem exists_reduced_discTwo {x : ModelCoordinates} (hd : hb x ∈ discTwo K.D
 theorem exists_reduced_discThree {x : ModelCoordinates} (hd : hb x ∈ discThree K.D) :
     ∃ y, FoldRel K.m.coneProfile.metric (hypDomain K) (hypMap C hc h3 K) x y ∧
       y ∈ reducedSet K := by
-  haveI : T2Space ModelCoordinates := inferInstance
-  haveI : FiniteDimensional ℝ ModelCoordinates := inferInstance
-  haveI : IsManifold (𝓡 3) ∞ ModelCoordinates := inferInstance
+  have : T2Space ModelCoordinates := inferInstance
+  have : FiniteDimensional ℝ ModelCoordinates := inferInstance
+  have : IsManifold (𝓡 3) ∞ ModelCoordinates := inferInstance
   by_cases h : hb x = 0
   · exact ⟨x, FoldRel.refl (hypDomain K).isOpen (discThree_subset_domain K hd),
       Or.inr (Or.inr (Or.inl h))⟩
@@ -423,9 +423,9 @@ theorem hb_screwTwo_eq (K : HypDatum) (x : ModelCoordinates) :
 theorem exists_foldRel_reduced {y : ModelCoordinates} (hy : y ∈ hypDomain (𝒦)) :
     ∃ y₀, FoldRel (𝒦).m.coneProfile.metric (hypDomain (𝒦)) (hypMap C hc h3 (𝒦)) y y₀ ∧
       y₀ ∈ reducedSet (𝒦) := by
-  haveI : T2Space ModelCoordinates := inferInstance
-  haveI : FiniteDimensional ℝ ModelCoordinates := inferInstance
-  haveI : IsManifold (𝓡 3) ∞ ModelCoordinates := inferInstance
+  have : T2Space ModelCoordinates := inferInstance
+  have : FiniteDimensional ℝ ModelCoordinates := inferInstance
+  have : IsManifold (𝓡 3) ∞ ModelCoordinates := inferInstance
   have hσ := (𝒦).hσ
   have hrefl : FoldRel (𝒦).m.coneProfile.metric (hypDomain (𝒦)) (hypMap C hc h3 (𝒦)) y y :=
     FoldRel.refl (hypDomain (𝒦)).isOpen hy

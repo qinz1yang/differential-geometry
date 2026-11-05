@@ -137,6 +137,7 @@ private theorem coefficient_pullback_continuous_compact_posSemidef
 omit [FiniteDimensional ℝ E] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_weighted_chart_energy_le_liminf_of_cutoffs
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin m))
@@ -267,6 +268,7 @@ theorem exists_weighted_chart_energy_le_liminf_of_cutoffs
   simpa only [hweighted] using hbound
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_weighted_chart_energy_le_liminf
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (center : M)
     (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin m))

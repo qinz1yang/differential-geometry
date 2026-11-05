@@ -115,7 +115,7 @@ private theorem abs_metricScalar_sub_le_of_small_metric_derivatives
     {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
-    [T2Space N] [SigmaCompactSpace N] [BoundarylessManifold I N]
+    [T2Space N] [BoundarylessManifold I N]
     (G gRef : SmoothRiemannianMetric I N) (y : N) {eps : ℝ}
     (heps0 : 0 < eps) (heps1 : eps < 1 / 11)
     (hdim : Module.finrank ℝ E = 3)

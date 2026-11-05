@@ -33,7 +33,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 theorem ckErr_localPull (H : FiniteVolumeHyperbolicModel.{u}) {N M' : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     [T2Space N] [TopologicalSpace M'] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M']
-    [IsManifold (𝓡 3) ∞ M'] [T2Space M']
+    [IsManifold (𝓡 3) ∞ M']
     (m : SmoothRiemannianMetric (𝓡 3) M') (ψ : N → M') (hψ : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ ψ)
     (hψs : ContMDiff (𝓡 3) (𝓡 3) ∞ ψ) (φ : H.Carrier → N) (W : Opens H.Carrier)
     (hφ : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ W) (c : ℝ) (j : ℕ) (p : H.Carrier) (hp : p ∈ W) :

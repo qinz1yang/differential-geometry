@@ -141,7 +141,7 @@ theorem exists_boundary_param {x : N} (hx : x ∈ cutSet F) (hx' : x ∉ cutInt 
   exact ⟨lt_of_le_of_ne h1 (Ne.symm hne.2), lt_of_le_of_ne h2 hne.1⟩
 
 theorem collar_mem_cutSet (i : Fin F.count) {p : Torus × ℝ} (hp : p ∈ signedCollarSource)
-    (h : 1/2 ≤ |p.2|) : F.collar i p ∈ cutSet F := by
+    (h : 1 / 2 ≤ |p.2|) : F.collar i p ∈ cutSet F := by
   simp only [cutSet, mem_compl_iff, mem_iUnion, not_exists]
   intro j
   by_cases hj : j = i
@@ -154,14 +154,14 @@ theorem collar_mem_cutSet (i : Fin F.count) {p : Torus × ℝ} (hp : p ∈ signe
       ((F.collar i).map_source (by rw [F.source_eq]; exact hp))
 
 theorem collar_pm_not_mem_cutInt (i : Fin F.count) (t : Torus) {s : ℝ}
-    (hs : s = 1/2 ∨ s = -1/2) : F.collar i (t, s) ∉ cutInt F := by
+    (hs : s = 1 / 2 ∨ s = -1 / 2) : F.collar i (t, s) ∉ cutInt F := by
   intro h
   apply h
   refine mem_iUnion.mpr ⟨i, (t, s), ⟨trivial, ?_⟩, rfl⟩
   rcases hs with rfl | rfl <;> constructor <;> norm_num
 
 theorem collar_pm_mem_cutSet (i : Fin F.count) (t : Torus) {s : ℝ}
-    (hs : s = 1/2 ∨ s = -1/2) : F.collar i (t, s) ∈ cutSet F := by
+    (hs : s = 1 / 2 ∨ s = -1 / 2) : F.collar i (t, s) ∈ cutSet F := by
   have hp : (t, s) ∈ signedCollarSource := by
     rcases hs with rfl | rfl <;> exact ⟨by norm_num, by norm_num⟩
   refine collar_mem_cutSet i hp ?_

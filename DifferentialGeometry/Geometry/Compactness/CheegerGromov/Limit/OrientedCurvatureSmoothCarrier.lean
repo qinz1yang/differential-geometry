@@ -309,7 +309,7 @@ theorem exists_pointed_smooth_carrier_limit_with_oriented_curvature_atlas
   intro X hXData
   refine Exists.imp ?_ hXData
   intro m hmData
-  letI : MetricSpace X := m
+  let : MetricSpace X := m
   refine ⟨hmData.1, hmData.2.1, hmData.2.2.1, hmData.2.2.2.1,
     hmData.2.2.2.2.1, ?_⟩
   refine Exists.imp ?_ hmData.2.2.2.2.2
@@ -338,7 +338,7 @@ theorem exists_pointed_smooth_carrier_limit_with_oriented_curvature_atlas
   intro ψ hCoverData
   refine Exists.imp ?_ hCoverData
   intro hcover hbData
-  letI := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover
+  let := DifferentialGeometry.Topology.Manifold.chartedSpaceOfOpenCover
     (fun j => (ψ j).symm) hcover
   refine Exists.imp ?_ hbData
   intro b hSignData
@@ -355,8 +355,8 @@ theorem exists_pointed_smooth_carrier_limit_with_oriented_curvature_atlas
     hTransitionData.2.2.1, ?_⟩
   refine Exists.imp ?_ hTransitionData.2.2.2
   intro hM hUniqueMetricData
-  letI := hM
-  letI : IsManifold 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 1 X :=
+  let := hM
+  let : IsManifold 𝓘(ℝ, (EuclideanSpace ℝ (Fin n))) 1 X :=
     IsManifold.of_le (n := (K : ℕ∞ω)) (by exact_mod_cast hK1)
   refine Exists.imp ?_ hUniqueMetricData
   intro G hGData

@@ -22,10 +22,10 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem isPreconnected_upper_of_diffeo {E H : Type} {N : Type uN} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace N]
-    [ChartedSpace H N] [T2Space N] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    [ChartedSpace H N] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     [IsManifold I ∞ N] {E' H' : Type} {N' : Type uN'} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [FiniteDimensional ℝ E'] [TopologicalSpace H'] [TopologicalSpace N'] [ChartedSpace H' N']
-    [T2Space N'] {I' : ModelWithCorners ℝ E' H'} [I'.Boundaryless] [IsManifold I' ∞ N']
+    {I' : ModelWithCorners ℝ E' H'} [I'.Boundaryless] [IsManifold I' ∞ N']
     (hdim : Module.finrank ℝ E = 2) (hdim' : Module.finrank ℝ E' = 2) {f : N → ℝ}
     {f' : N' → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hf' : ContMDiff I' 𝓘(ℝ, ℝ) ∞ f')
     {a b a' b' : ℝ} (hab : a < b) (hab' : a' < b')

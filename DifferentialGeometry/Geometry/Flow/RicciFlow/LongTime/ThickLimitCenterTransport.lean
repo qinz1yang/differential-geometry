@@ -67,6 +67,7 @@ section Limit
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
+omit [SigmaCompactSpace M] in
 theorem eventually_defect_lt_of_einstein_limit
     (g : SmoothRiemannianMetric ThreeModel M)
     (L : ℕ → SmoothRiemannianMetric ThreeModel M) (q : M)

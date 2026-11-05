@@ -127,11 +127,11 @@ where
       HasDerivWithinAt (fun s => R s x)
         (rawBundleEndomorphismConnLap (S.family.metric t) (cov.exteriorPower 2) (R t) x +
           (curvatureOperatorReactionEndomorphism3 (R t x).toLinearMap).toContinuousLinearMap) J t := by
-    letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
-    letI := Bundle.ExteriorPower.totalSpaceTopology F V 2
-    letI := Bundle.ExteriorPower.fiberBundle F V 2
-    letI := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
-    letI := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
+    let : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
+    let := Bundle.ExteriorPower.totalSpaceTopology F V 2
+    let := Bundle.ExteriorPower.fiberBundle F V 2
+    let := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
+    let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
     intro hι₁ cov R
     exact traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_of_ricci_ode
       (F := F) (V := V) S hS t ι hι hmetric x hdim hode

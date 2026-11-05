@@ -17,7 +17,6 @@ namespace DifferentialGeometry.Manifold
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-@[nolint unusedArguments]
 def LinearModelChange (X : Type*) (_L : E ≃L[ℝ] F) : Type _ := X
 
 namespace LinearModelChange

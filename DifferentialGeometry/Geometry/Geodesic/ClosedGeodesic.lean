@@ -1043,15 +1043,15 @@ private theorem terminal_velocity_eq_neg_of_minimal_bigon
               (1 : Real)) := by
   intro riemannianBundle tangentNormedGroup tangentNormedSpace tangentENorm
     continuousBundle emetricSpace riemannianManifold uniformSpace completeSpace hExt
-  letI := riemannianBundle
-  letI := tangentNormedGroup
-  letI := tangentNormedSpace
-  letI := tangentENorm
-  letI := continuousBundle
-  letI := emetricSpace
-  letI := riemannianManifold
-  letI := uniformSpace
-  letI := completeSpace
+  let := riemannianBundle
+  let := tangentNormedGroup
+  let := tangentNormedSpace
+  let := tangentENorm
+  let := continuousBundle
+  let := emetricSpace
+  let := riemannianManifold
+  let := uniformSpace
+  let := completeSpace
   dsimp only
   let F : E × E → E := fun z =>
     expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2
@@ -1267,15 +1267,15 @@ private theorem exists_period_of_minimal_bigon
           ‖intrinsicGeodesic gExt hExt z₁.1 z₁.2.1 t‖ ≤ a := by
   intro riemannianBundle tangentNormedGroup tangentNormedSpace tangentENorm
     continuousBundle emetricSpace riemannianManifold uniformSpace completeSpace hExt
-  letI := riemannianBundle
-  letI := tangentNormedGroup
-  letI := tangentNormedSpace
-  letI := tangentENorm
-  letI := continuousBundle
-  letI := emetricSpace
-  letI := riemannianManifold
-  letI := uniformSpace
-  letI := completeSpace
+  let := riemannianBundle
+  let := tangentNormedGroup
+  let := tangentNormedSpace
+  let := tangentENorm
+  let := continuousBundle
+  let := emetricSpace
+  let := riemannianManifold
+  let := uniformSpace
+  let := completeSpace
   dsimp only
   intro hcore hnot
   let F : E × E → E := fun z =>
@@ -1667,15 +1667,15 @@ private theorem short_geodesic_bigons_compact
     IsCompact (shortBigons F ell a L) ∧ Continuous ell := by
   intro riemannianBundle tangentNormedGroup tangentNormedSpace tangentENorm
     continuousBundle emetricSpace riemannianManifold uniformSpace completeSpace hExt
-  letI := riemannianBundle
-  letI := tangentNormedGroup
-  letI := tangentNormedSpace
-  letI := tangentENorm
-  letI := continuousBundle
-  letI := emetricSpace
-  letI := riemannianManifold
-  letI := uniformSpace
-  letI := completeSpace
+  let := riemannianBundle
+  let := tangentNormedGroup
+  let := tangentNormedSpace
+  let := tangentENorm
+  let := continuousBundle
+  let := emetricSpace
+  let := riemannianManifold
+  let := uniformSpace
+  let := completeSpace
   dsimp only
   intro hshortNotConj hLpos
   let F : E × E → E := fun z =>
@@ -1863,15 +1863,15 @@ private theorem exists_nonzero_minimal_bigon
         (ell (z₁.1, z₁.2.1) < L ∨ ell (z₁.1, z₁.2.2) < L) := by
   intro riemannianBundle tangentNormedGroup tangentNormedSpace tangentENorm
     continuousBundle emetricSpace riemannianManifold uniformSpace completeSpace hExt
-  letI := riemannianBundle
-  letI := tangentNormedGroup
-  letI := tangentNormedSpace
-  letI := tangentENorm
-  letI := continuousBundle
-  letI := emetricSpace
-  letI := riemannianManifold
-  letI := uniformSpace
-  letI := completeSpace
+  let := riemannianBundle
+  let := tangentNormedGroup
+  let := tangentNormedSpace
+  let := tangentENorm
+  let := continuousBundle
+  let := emetricSpace
+  let := riemannianManifold
+  let := uniformSpace
+  let := completeSpace
   dsimp only
   intro hcore
   let F : E × E → E := fun z =>
@@ -2017,15 +2017,15 @@ theorem exists_periodic_geodesic_of_two_short_geodesics
             ‖intrinsicGeodesic gExt hExt x₁ u₁ t‖ ≤ a := by
   intro riemannianBundle tangentNormedGroup tangentNormedSpace tangentENorm
     continuousBundle emetricSpace riemannianManifold uniformSpace completeSpace hExt
-  letI := riemannianBundle
-  letI := tangentNormedGroup
-  letI := tangentNormedSpace
-  letI := tangentENorm
-  letI := continuousBundle
-  letI := emetricSpace
-  letI := riemannianManifold
-  letI := uniformSpace
-  letI := completeSpace
+  let := riemannianBundle
+  let := tangentNormedGroup
+  let := tangentNormedSpace
+  let := tangentENorm
+  let := continuousBundle
+  let := emetricSpace
+  let := riemannianManifold
+  let := uniformSpace
+  let := completeSpace
   intro hcore hshortNotConj x y u v hx hy huL hvL huEnd hvEnd huv
   let F : E × E → E := fun z =>
     expMapIntrinsic (I := 𝓘(Real, E)) gExt hExt z.1 z.2

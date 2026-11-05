@@ -1314,6 +1314,7 @@ theorem exists_normalized_backwardSurvivorIncoming_chart_solution_curvature_boun
     exact hcp.trans (le_max_left _ _)
   · exact (hlate t ⟨(lt_of_not_ge hbefore).le,ht.2⟩ x).trans (le_max_right _ _)
 
+omit [T2Space X] in
 private theorem normSq0S_rm04_le_of_metric_eq
     (g₁ g₂ : SmoothRiemannianMetric ThreeModel X) (x : X) {B : ℝ}
     (heq : g₁ = g₂)

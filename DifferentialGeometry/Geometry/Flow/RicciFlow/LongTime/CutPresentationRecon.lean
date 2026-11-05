@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 section RhoHat
 
-theorem rhoHat_inj {s s' : ℝ} (hs : 1/2 ≤ |s|) (hs' : 1/2 ≤ |s'|)
+theorem rhoHat_inj {s s' : ℝ} (hs : 1 / 2 ≤ |s|) (hs' : 1 / 2 ≤ |s'|)
     (h : rhoHat s = rhoHat s') : s = s' ∨ (s = 1/2 ∧ s' = -1/2) ∨ (s = -1/2 ∧ s' = 1/2) := by
   have hinj : ∀ a b : ℝ, collarStretchSymm a = collarStretchSymm b → a = b := fun a b hab =>
     strictMono_rho.injective hab
@@ -45,7 +45,7 @@ theorem rhoHat_inj {s s' : ℝ} (hs : 1/2 ≤ |s|) (hs' : 1/2 ≤ |s'|)
     have := hinj _ _ (neg_injective h)
     exact Or.inl (by linarith)
 
-theorem rhoHat_mem_Ioo {s : ℝ} (hs : 1/2 ≤ |s|) (hs1 : |s| < 1) :
+theorem rhoHat_mem_Ioo {s : ℝ} (hs : 1 / 2 ≤ |s|) (hs1 : |s| < 1) :
     -1 < rhoHat s ∧ rhoHat s < 1 := by
   rcases le_or_gt 0 s with h1 | h1
   · rw [rhoHat_of_nonneg h1]

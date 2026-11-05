@@ -500,7 +500,7 @@ theorem injective_seamTorus [ConnectedSpace W.Carrier] (h : G.IsSeparating j) (t
     (G.isOpen_rightRegion j) (G.leftRegion_union_rightRegion j) (G.seamTorusIn j _ hinter.ge) t₀
     (G.bijective_seamTorusIn j _ hinter t₀).2 hl hr
 
-private theorem injective_inter_maps [ConnectedSpace W.Carrier] (h : G.IsSeparating j)
+private theorem injective_inter_maps (h : G.IsSeparating j)
     (t₀ : Torus) (hl : Function.Injective (FundamentalGroup.map (G.seamTorusToLeft j) t₀))
     (hr : Function.Injective (FundamentalGroup.map (G.seamTorusToRight j) t₀)) :
     Function.Injective (FundamentalGroup.map (interToLeft (G.leftRegion j) (G.rightRegion j))

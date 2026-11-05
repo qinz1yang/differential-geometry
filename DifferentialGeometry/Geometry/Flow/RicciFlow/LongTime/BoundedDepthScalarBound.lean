@@ -187,7 +187,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_of_fixed_depth_chains
     (fun i => hW (ind i)) hrho f hf r (fun n => (hr n).1) hrlim Pl F M hcan hradial hcompact
     hcapture (fun ε hε => (hmetric ε hε).mono fun n hn y hy v => (hn y hy v).1)
     (fun n => z (f n)) hfinite hdist hescape (Rad := rho + 1) (lt_add_one rho) (fun i y hy => by
-      letI : IsManifold ThreeModel 1
+      let : IsManifold ThreeModel 1
           ((H (ind i)).stage (Fin.last (H (ind i)).eventCount)).Carrier := inferInstance
       have hQi : 0 < (A (ind i)).flow.scalar (time (ind i)) (x (ind i)).val :=
         zero_lt_one.trans_le (hQ (ind i))
@@ -240,7 +240,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_of_fixed_depth_chains
     @PseudoEMetricSpace.toWeakPseudoEMetricSpace W eW
   obtain ⟨qW, delta, hdelta, _, _, hK, hcover, xW, times, hux, _, hxW, _, hQW, hlowerW, hupperW,
     hcone, Kr, hKr1, hKr⟩ := hrest
-  letI : IsManifold ThreeModel 1 Pl.M := inferInstance
+  let : IsManifold ThreeModel 1 Pl.M := inferInstance
   have hQW' : Tendsto (fun n => metricScalarAt Pl.metric (xW n : Pl.M)) atTop atTop := by
     simpa only [metricScalarAt_restrictOpen] using hQW
   obtain ⟨m₀, hm₀⟩ := eventually_atTop.mp (hKr.and (hQW'.eventually_ge_atTop 3))

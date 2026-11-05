@@ -15,7 +15,7 @@ namespace Analysis
 namespace Spectral
 
 theorem tsum_abs_inner_mul_le_sqrt_mul_norm
-    {ι H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    {ι H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     (b : HilbertBasis ι ℝ H) {w : ι → ℝ} (hw : ∀ i, 0 ≤ w i)
     (hsum : Summable (fun i => (w i) ^ 2)) (x : H) :
     (∑' i, (|(⟪b i, x⟫_ℝ)| * w i)) ≤ Real.sqrt (∑' i, (w i) ^ 2) * ‖x‖ := by

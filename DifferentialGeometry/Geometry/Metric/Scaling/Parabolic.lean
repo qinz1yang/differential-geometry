@@ -22,7 +22,7 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 private theorem lVelocity_comp_affine_time
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
-    {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
     {gamma : ℝ → N} {q birth t : ℝ} (hq : q ≠ 0)
     (hgamma : MDifferentiableAt 𝓘(ℝ, ℝ) J gamma
       (q * (birth + t / q - birth))) :

@@ -287,14 +287,14 @@ theorem exists_minimizing_direction (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
       have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
       intrinsicGeodesic gR hnR x v (dist x y) = y) := by
   let hMc : CompleteSpace X := complete_of_compact
-  letI : MetricSpace X := mX.rescale R⁻¹ (inv_pos.mpr hR)
-  letI : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
+  let : MetricSpace X := mX.rescale R⁻¹ (inv_pos.mpr hR)
+  let : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
     radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
-  letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
+  let : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
     Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
-  letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
+  let : IsRiemannianManifold 𝓘(ℝ, E3) X :=
     radialScaledManifold (m := mX) g hmetric R⁻¹ (inv_pos.mpr hR)
-  letI : CompleteSpace X := (mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
+  let : CompleteSpace X := (mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
   let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
     scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
   have hmetricR : ∀ a b : X, riemannianEDistOf gR a b = ENNReal.ofReal (dist a b) := by

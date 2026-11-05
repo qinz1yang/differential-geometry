@@ -210,7 +210,7 @@ theorem lipschitzWith_comp_ballRetraction {Y : Type*} [NormedAddCommGroup Y]
   rw [mul_one] at hcomp
   exact lipschitzOnWith_univ.mp hcomp
 
-theorem comp_ballRetraction_eqOn_closedBall {Y : Type*} [NormedAddCommGroup Y]
+theorem comp_ballRetraction_eqOn_closedBall {Y : Type*}
     {N : X → Y} {c : X} {R : ℝ} :
     Set.EqOn (fun x : X ↦ N (c + ballRetraction R (x - c))) N
       (Metric.closedBall c R) := by

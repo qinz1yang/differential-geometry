@@ -62,6 +62,7 @@ local notation "H" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_smooth_canonical_chart_of_minimizing_disk_limit
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : freeLoop M) (u : ℕ → C(closedDisk, M))
@@ -182,6 +183,7 @@ theorem exists_smooth_canonical_chart_of_minimizing_disk_limit
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem contMDiffOn_and_diskMapTension_eq_zero_of_minimizing_disk_limit
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : freeLoop M) (u : ℕ → C(closedDisk, M))

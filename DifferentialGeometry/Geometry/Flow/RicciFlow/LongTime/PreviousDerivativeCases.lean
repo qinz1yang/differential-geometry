@@ -162,7 +162,7 @@ theorem prevDeriv_threeCase {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C
     |derivWithin (fun w => (H.event i').incoming.flow.scalar w (B.point i'.castSucc hf hij.le))
         (Iic v') v'| ≤
       Ctime * (H.event i').incoming.flow.scalar v' (B.point i'.castSucc hf hij.le) ^ 2 := by
-  letI stageRegularity (k : Fin (H.eventCount + 1)) :
+  let stageRegularity (k : Fin (H.eventCount + 1)) :
       IsManifold ThreeModel 1 (H.stage k).Carrier := inferInstance
   have hR0 : 0 < R := by linarith only [hR1]
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR0

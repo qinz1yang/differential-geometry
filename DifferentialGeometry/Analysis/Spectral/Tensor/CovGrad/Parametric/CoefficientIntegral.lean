@@ -69,18 +69,18 @@ private theorem fderiv_fst_contDiffOn {F : Type u} [NormedAddCommGroup F] [Norme
   · exact le_refl _
 
 private theorem contDiffAt_param_aux :
-    ∀ (n : ℕ) {F : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+    ∀ (n : ℕ) {F : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F]
       (G : H × ℝ → F) (U : Set H) (_hU : IsOpen U) (a b : ℝ) (S : Set ℝ) (_hS : IsOpen S)
       (_hSI : Set.uIcc a b ⊆ S) (y₀ : H) (_hy₀ : y₀ ∈ U)
       (_hG : ContDiffOn ℝ ∞ G (U ×ˢ S)),
     ContDiffAt ℝ (n : WithTop ℕ∞) (fun y => ∫ t in a..b, G (y, t)) y₀ := by
-  intro n F _ _ _ G U hU a b S hS hSI y₀ hy₀ hG
+  intro n F _ _ G U hU a b S hS hSI y₀ hy₀ hG
   have _hproper : ProperSpace H := FiniteDimensional.proper ℝ H
   exact (DifferentialGeometry.Analysis.contDiffOn_intervalIntegral hU hS hSI hG).contDiffAt
     (hU.mem_nhds hy₀) |>.of_le (by simp)
 
 private theorem contDiffAt_param {F : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [CompleteSpace F] (G : H × ℝ → F) (U : Set H) (hU : IsOpen U)
+    (G : H × ℝ → F) (U : Set H) (hU : IsOpen U)
     (a b : ℝ) (S : Set ℝ) (hS : IsOpen S) (hSI : Set.uIcc a b ⊆ S) (y₀ : H) (hy₀ : y₀ ∈ U)
     (hG : ContDiffOn ℝ ∞ G (U ×ˢ S)) :
     ContDiffAt ℝ ∞ (fun y => ∫ t in a..b, G (y, t)) y₀ := by
@@ -101,7 +101,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
 private theorem contMDiffAt_manifold_param {F : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [CompleteSpace F] (g : M × ℝ → F) (a b : ℝ) (S : Set ℝ) (hS : IsOpen S)
+    (g : M × ℝ → F) (a b : ℝ) (S : Set ℝ) (hS : IsOpen S)
     (hSI : Set.uIcc a b ⊆ S) (V : Set M) (hV : IsOpen V) (x₀ : M) (hx₀ : x₀ ∈ V)
     (hg : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, F) ∞ g (V ×ˢ S)) :
     ContMDiffAt I 𝓘(ℝ, F) ∞ (fun x => ∫ t in a..b, g (x, t)) x₀ := by

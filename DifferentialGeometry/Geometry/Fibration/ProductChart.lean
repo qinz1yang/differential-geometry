@@ -23,7 +23,7 @@ theorem isSmoothEmbedding_slice_of_productChart
     [NormedAddCommGroup EM] [NormedSpace ℝ EM] [CompleteSpace EM] [TopologicalSpace HM]
     {IM : ModelWithCorners ℝ EM HM} [IM.Boundaryless]
     [TopologicalSpace F] [ChartedSpace HF F] [IsManifold IF ∞ F]
-    [TopologicalSpace M] [ChartedSpace HM M] [IsManifold IM ∞ M]
+    [TopologicalSpace M] [ChartedSpace HM M]
     {φ : EuclideanSpace ℝ (Fin 1) × F → M} (hφ : IsSmoothEmbedding ((𝓡 1).prod IF) IM ∞ φ) :
     IsSmoothEmbedding IF IM ∞ (fun z => φ (0, z)) := by
   have hslice : IsSmoothEmbedding IF ((𝓡 1).prod IF) ∞

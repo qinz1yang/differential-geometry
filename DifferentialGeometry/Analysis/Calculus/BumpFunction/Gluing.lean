@@ -43,7 +43,7 @@ theorem contDiff_smul_add_const_of_contDiffOn_of_tsupport_subset
       simp
 
 theorem smul_add_const_eq_const_of_notMem_tsupport
-    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {E F : Type*} [NormedAddCommGroup E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     {T : E → F} {η : E → ℝ} {c : F} {y : E}
     (hy : y ∉ tsupport η) :

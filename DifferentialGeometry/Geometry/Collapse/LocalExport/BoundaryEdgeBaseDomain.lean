@@ -183,12 +183,12 @@ theorem BoundaryStageGeometryOfBufferedDecomposition.mfderiv_faceFun_ne_zero
     unfold mvfderiv
     rw [h0]
     ext v
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.zero_apply, map_zero]
+    simp only [ContinuousLinearMap.comp_apply, zero_apply, map_zero]
   have h1 : mvfderiv W.model ((fun c' : P.cut.edgeBaseOpen =>
       dec.edge.faceFun ℓ (P.ιedge c'.1)) ∘ Pj) x₀ = 0 := by
     rw [hchain, h00]
     ext v
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.zero_apply, map_zero]
+    simp only [ContinuousLinearMap.comp_apply, zero_apply]
   exact hreg (hlhs.symm.trans h1)
 
 theorem BoundaryStageGeometryOfBufferedDecomposition.edge_cbase_domain

@@ -769,9 +769,6 @@ private theorem false_of_counterexample_scalar_bound_O3L {n : ℕ} {B K Q R Z : 
 
 private theorem terminal_volume_lower_bound_of_local_bound_O3L
     (P : OrientedThreeStage.{u}) {a t : ℝ} (S : P.ClosedSlab a t)
-    (hP : IsManifold ThreeModel ∞ P.Carrier)
-    (hU : IsManifold ThreeModel ∞
-      (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen)
     (x : (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen)
     (y : P.Carrier) {κ ρ r : ℝ} (hr : 0 ≤ r)
     (hxy : riemannianEDistOf (S.flow.base.metric t) y x.val < ENNReal.ofReal r)
@@ -790,8 +787,6 @@ private theorem terminal_volume_lower_bound_of_local_bound_O3L
             (S.restrictIncoming le_rfl S.lt le_rfl).terminalRegularOpen
             (S.endpointTerminalLimitMetric P).metric
             (riemannianBallOf (S.endpointTerminalLimitMetric P).metric z b) := by
-  letI := hP
-  letI := hU
   let _ : PseudoEMetricSpace P.Carrier :=
     PseudoEMetricSpace.ofEDist (riemannianEDistOf (S.flow.base.metric t))
       (riemannianEDistOf_self (S.flow.base.metric t))
@@ -958,7 +953,7 @@ private theorem false_of_terminal_counterexamples_late_O3L {ε : ℝ}
     rw [hxQ n]
     exact rebased_radius_lower_bound_O3L hK1 (hRpos n) (hQy n) hAn (hρ n)
   have hloc (n : ℕ) := terminal_volume_lower_bound_of_local_bound_O3L
-    ((H n).stage (Fin.last (H n).eventCount)) (Asl n) inferInstance inferInstance (x n) (y n)
+    ((H n).stage (Fin.last (H n).eventCount)) (Asl n) (x n) (y n)
     (div_nonneg hA.le (Real.sqrt_nonneg _)) (hxy n) (hnc n)
   obtain ⟨B, hB⟩ := exists_normalized_scalar_bound_of_chain_traces_local
     H t Asl (fun n => hG n) (fun n => (hend n) ▸ ht n) Ctime Cgrad q hq
@@ -1026,9 +1021,9 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_late
     ∃ Q Λ Dcap Rrad ζ₀ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧ Dcap ≤ Rrad ∧
     0 < ζ₀ ∧
     ∀ (H : RetainedCoreHistory.{u})
-      (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
+      (_ : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
       (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-      (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      (_ : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
         H.initialMetric (Fin.last H.eventCount))
       (T₀ : ℝ) {p : CutoffParameters}
       (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ → GeometricCutoffRecord H.toHistory i p),
@@ -1544,9 +1539,9 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_closed_late
     ∃ Q Λ Dcap Rrad ζ₀ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧ Dcap ≤ Rrad ∧
     0 < ζ₀ ∧
     ∀ (H : RetainedCoreHistory.{u})
-      (hend : H.time (Fin.last H.eventCount) = H.horizon) {t : ℝ}
+      (_ : H.time (Fin.last H.eventCount) = H.horizon) {t : ℝ}
       (S : (H.stage (Fin.last H.eventCount)).ClosedSlab (H.time (Fin.last H.eventCount)) t)
-      (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      (_ : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
         H.initialMetric (Fin.last H.eventCount))
       (T₀ : ℝ) {p : CutoffParameters}
       (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ → GeometricCutoffRecord H.toHistory i p),

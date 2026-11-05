@@ -68,8 +68,8 @@ namespace DifferentialGeometry.Topology
 universe u
 
 theorem relativeHomologyMap_eq_linear_of_hasFDerivAt
-    {E F : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {E F : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
     (f : E → F) (hfc : Continuous f) (A : E ≃L[ℝ] F)
     (hf : HasFDerivAt f (A : E →L[ℝ] F) 0) (h0 : f 0 = 0)
     (hpair : MapsTo f ({0}ᶜ : Set E) ({0}ᶜ : Set F)) :

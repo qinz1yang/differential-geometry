@@ -8,7 +8,6 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Coordi
 
 namespace DifferentialGeometry.Topology.Engulfing
 
-set_option linter.unusedSectionVars false
 
 open Set
 open scoped BigOperators

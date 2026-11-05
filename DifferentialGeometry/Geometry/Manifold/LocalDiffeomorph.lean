@@ -21,8 +21,8 @@ theorem contMDiffOn_of_contMDiffOn_comp_isLocalDiffeomorph
     [TopologicalSpace HX] [TopologicalSpace HZ] [TopologicalSpace HY]
     {IX : ModelWithCorners ℝ EX HX} {IZ : ModelWithCorners ℝ EZ HZ}
     {IY : ModelWithCorners ℝ EY HY}
-    [TopologicalSpace X] [ChartedSpace HX X] [IsManifold IX ∞ X]
-    [TopologicalSpace Z] [ChartedSpace HZ Z] [IsManifold IZ ∞ Z]
+    [TopologicalSpace X] [ChartedSpace HX X]
+    [TopologicalSpace Z] [ChartedSpace HZ Z]
     [TopologicalSpace Y] [ChartedSpace HY Y]
     {p : Z → Y} (hp : IsLocalDiffeomorph IZ IY ∞ p)
     {s : X → Z} {U : Set X} (hs : ContinuousOn s U)

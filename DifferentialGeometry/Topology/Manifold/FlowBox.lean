@@ -37,7 +37,7 @@ theorem exists_diffeomorph_prod_of_globalFlow
         (∀ x, (e x).2 = f x) ∧
         ∀ t x, e (Phi t x) = ((e x).1, (e x).2 + t) := by
   classical
-  letI : ChartedSpace (FiberModel E) ({x : M // f x = 0}) :=
+  let : ChartedSpace (FiberModel E) ({x : M // f x = 0}) :=
     DifferentialGeometry.Topology.Manifold.submersionFiberChartedSpace f 0
       (fun x _ => DifferentialGeometry.Topology.Manifold.isSubmersionAtOfComplement_of_surjective_mfderiv
         f hf x (hsub x))

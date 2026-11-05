@@ -142,8 +142,11 @@ theorem PreparedSpatialChain.exists_small_test_reserve_in_same_native_class
     exact hfit j
   have hc : 0 < c := mul_pos hb hsqrt
   have hc_le : c ≤ cMax := by
-    dsimp only [c, b]
-    nlinarith [hcMax]
+    have hdiv : c / cMax ≤ 1 := by
+      dsimp only [c, b]
+      rw [div_le_one hcMax]
+      nlinarith [hfitj]
+    exact (div_le_one hcMax).mp hdiv
   have hreserve : b ≤ cMax / Real.sqrt M :=
     (le_div_iff₀ hsqrt).mpr hc_le
   have hceq : b = c / Real.sqrt M := by

@@ -23,9 +23,9 @@ theorem exists_partialDiffeomorph_lift_of_injective
     [TopologicalSpace HP] [TopologicalSpace HW] [TopologicalSpace HX]
     {IP : ModelWithCorners ℝ EP HP} {IW : ModelWithCorners ℝ EW HW}
     {IX : ModelWithCorners ℝ EX HX}
-    [TopologicalSpace P] [ChartedSpace HP P] [IsManifold IP ∞ P]
-    [TopologicalSpace W] [ChartedSpace HW W] [IsManifold IW ∞ W]
-    [TopologicalSpace X] [ChartedSpace HX X] [IsManifold IX ∞ X]
+    [TopologicalSpace P] [ChartedSpace HP P]
+    [TopologicalSpace W] [ChartedSpace HW W]
+    [TopologicalSpace X] [ChartedSpace HX X]
     (f : P → W) (c : PartialDiffeomorph IX IW X W ∞) (g : W → P)
     (hf : Continuous f)
     (hfs : ContMDiffOn IP IW ∞ f (f ⁻¹' c.target))

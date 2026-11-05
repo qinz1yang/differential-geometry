@@ -12,9 +12,9 @@ namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 theorem continuous_quasilinearSecondOrderMap
     {X T H0 H1 H2 : Type*}
     [TopologicalSpace X] [TopologicalSpace T]
-    [NormedAddCommGroup H0] [NormedSpace ℝ H0]
-    [NormedAddCommGroup H1] [NormedSpace ℝ H1]
-    [NormedAddCommGroup H2] [NormedSpace ℝ H2]
+    [NormedAddCommGroup H0]
+    [NormedAddCommGroup H1]
+    [NormedAddCommGroup H2]
     (c : H1 → C(T, ℝ)) (hc : Continuous c)
     (R : ℝ → H2 → H1 → H0)
     (hR : Continuous fun p : ℝ × H2 × H1 => R p.1 p.2.1 p.2.2)

@@ -379,7 +379,6 @@ theorem ContMDiffSection.exists_eq_at
 
 omit [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V] in
 theorem exists_global_smooth_section_of_local_unique
-    [IsManifold I ∞ M] [T2Space M]
     {P : ∀ x, V x → Prop}
     (hlocal : ∀ x, ∃ U : Set M, IsOpen U ∧ x ∈ U ∧
       ∃ s : ∀ y, V y,

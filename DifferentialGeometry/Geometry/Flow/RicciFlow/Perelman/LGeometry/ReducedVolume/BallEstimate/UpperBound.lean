@@ -122,7 +122,7 @@ theorem lRedDen_scale
     ((Module.finrank Real F : Real) ^ 2 * eps)
     (hlen eps heps heps₀ B hBrho hB Z hZ hZinj)
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M] in
+omit [I.Boundaryless] [T2Space M] [CompactSpace M] [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ E] in
 private theorem source_norm_sublevel_measurable
     (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M) (R : Real) :
     MeasurableSet
@@ -132,7 +132,7 @@ private theorem source_norm_sublevel_measurable
       (((S.base.metric T).inner x).continuous.clm_apply continuous_id)).measurable
     measurable_const
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M] in
+omit [I.Boundaryless] [T2Space M] [CompactSpace M] [NeZero (Module.finrank ℝ E)] [FiniteDimensional ℝ E] in
 private theorem source_norm_superlevel_measurable
     (S : SolutionOn (I := I) (M := M) D) (T : Real) (x : M) (R : Real) :
     MeasurableSet

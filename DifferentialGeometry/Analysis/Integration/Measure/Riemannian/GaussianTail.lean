@@ -35,7 +35,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem volume_edistOf_ball_le [ConnectedSpace M]
+private theorem volume_edistOf_ball_le
     (g : SmoothRiemannianMetric I M)
     (hcomplete : RiemannianMetricComplete (I := I) g)
     (hRic : RicciBoundedBelow (I := I) g 0) (p : M) :

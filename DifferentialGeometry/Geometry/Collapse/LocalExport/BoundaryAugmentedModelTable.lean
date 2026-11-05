@@ -420,17 +420,14 @@ theorem norm_augDeriv_inr_le {P : ℝ} (hP : ∀ t, ‖fderiv ℝ boundaryBlock 
       norm_zero]
     positivity
 
-omit [Fintype ι] [NormedAddCommGroup E] [NormedSpace ℝ E] in
+omit [Fintype ι] [Fintype κ] [DecidableEq κ] [NormedAddCommGroup E] [NormedSpace ℝ E] in
 theorem augmentedModel_empty (Φint : E → BlockSpace (fun _ : ι => ℝ²))
     (Φb : κ → E → ℝ × ℝ) :
     augmentedModel Φint ∅ Φb = augIntInclCLM ∘ Φint :=
-  funext fun z => by
-    rw [augmentedModel_eq_sum,
-      Finset.sum_eq_zero fun b _ => by
-        rw [augmentedBlocks_of_notMem Φb (Set.notMem_empty b)]
-        exact map_zero _,
-      add_zero]
-    rfl
+  funext fun z =>
+    (boundaryAugmentedMap_eq_interior_of_block_eq_zero Φint (augmentedBlocks ∅ Φb)
+      (fun b => congrFun (augmentedBlocks_of_notMem Φb (Set.notMem_empty b)) z)).trans
+      (augIntInclCLM_eq (Φint z)).symm
 
 theorem range_augDeriv_empty (Tint : E →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
     (Db : κ → E →L[ℝ] ℝ × ℝ) :
@@ -452,6 +449,7 @@ theorem differentiableAt_bmBlocks (c : κ → ℝ) {R : ℝ} (hR : R ≠ 0) (A :
     (z₀ z : E) (b : κ) : DifferentiableAt ℝ (bmBlocks c R A z₀ b) z :=
   (hasFDerivAt_boundaryModel (c b) hR (A b) z₀ z).differentiableAt
 
+omit [DecidableEq κ] in
 theorem bm_augmented_plane {P : ℝ} (hP : ∀ t, ‖fderiv ℝ boundaryBlock t‖ ≤ P)
     (Kint : BlockSpace (fun _ : ι => ℝ²) →L[ℝ] BlockSpace (fun _ : ι => ℝ²))
     {Φint : E → BlockSpace (fun _ : ι => ℝ²)} (J : Set κ) (c : κ → ℝ) {R : ℝ} (hR : 0 < R)
@@ -465,6 +463,7 @@ theorem bm_augmented_plane {P : ℝ} (hP : ∀ t, ‖fderiv ℝ boundaryBlock t�
           (bmBlocks c R A z₀)) z w (Sum.inr b)‖ ≤ 2 * P * ‖w‖ ∧
         (b ∉ J → fderiv ℝ (augmentedPrune Kint ∘ augmentedModel Φint J
           (bmBlocks c R A z₀)) z w (Sum.inr b) = 0) := by
+  classical
   rw [fderiv_augmented_pruned Kint hint fun b _ =>
     differentiableAt_bmBlocks c hR.ne' A z₀ z b]
   refine ⟨augIntProj_comp_augDeriv _ _, fun b w => ⟨norm_augDeriv_inr_le hP _ J c

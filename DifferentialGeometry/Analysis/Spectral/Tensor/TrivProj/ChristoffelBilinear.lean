@@ -59,7 +59,7 @@ lemma chartChristoffelBilin_apply
               (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k := by
   classical
   simp only [chartChristoffelBilin, sum_apply, ContinuousLinearMap.smulRight_apply,
-    smul_apply, smul_smul, mul_assoc] <;> rfl
+    smul_apply, smul_smul, mul_assoc]; rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in

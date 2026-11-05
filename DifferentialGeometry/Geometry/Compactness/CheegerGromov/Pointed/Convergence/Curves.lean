@@ -347,7 +347,6 @@ theorem PointedRiemannianConvergenceMaps.exists_isometric_segment_subseq_limit_w
     fun x => hg.not_tendsto_right_endpoint_of_edist_lt hrho x (hbound x)⟩
 
 theorem PointedRiemannianConvergenceMaps.tendsto_scalar_of_endpoint_blowup
-    [I.Boundaryless]
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {f : ℕ → ℕ}
     {rho : ℝ} {ell : ℕ → ℝ} (hell : Tendsto ell atTop (𝓝 rho))
@@ -376,7 +375,6 @@ theorem PointedRiemannianConvergenceMaps.tendsto_scalar_of_endpoint_blowup
     (fun t => metricScalarAt L.metric (ray t)) hdist hf htip hgrad
 
 theorem PointedRiemannianConvergenceMaps.exists_isometric_ray_with_missing_endpoint_of_scalar_blowup
-    [I.Boundaryless]
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {L : PointedRiemannianManifold.{u, uE, uH} (I := I)} {f : ℕ → ℕ}
     (Φ : PointedRiemannianConvergenceMaps X L f)

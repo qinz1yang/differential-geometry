@@ -16,6 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 variable {V : Type*} [TopologicalSpace V] [ChartedSpace ThreeSpace V]
   [IsManifold ThreeModel ∞ V] [T2Space V] [SigmaCompactSpace V]
 
+omit [SigmaCompactSpace V] in
 theorem defect_le_of_close_einstein (h ref : SmoothRiemannianMetric ThreeModel V) (q : V)
     (hE : ∀ v w : TangentSpace ThreeModel q, ricciTensor ref q v w = -(1 / 2) * ref.inner q v w)
     {ε : ℝ} (hε0 : 0 ≤ ε) (hε : ε ≤ 1 / 2)

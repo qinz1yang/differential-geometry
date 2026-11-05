@@ -21,7 +21,7 @@ theorem componentSlot_bijective : Function.Bijective (componentSlot R) := by
   change Function.Bijective
     (fun x : (Σ w : R.Group, Fin (R.factors w).length) => (R.factors x.1).get x.2)
   exact @DifferentialGeometry.Topology.Combinatorics.bijective_sigma_get_of_nodup_of_pairwise_disjoint
-    R.Group (ConnectedComponents E.capped.Carrier) R.finite_group R.assign R.factors
+    R.Group (ConnectedComponents E.capped.Carrier) R.assign R.factors
     R.nodup_factors (fun K => (R.mem_factors (R.assign K) K).mpr rfl)
     (fun v w h => R.disjoint_factor_lists h)
 

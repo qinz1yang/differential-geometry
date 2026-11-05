@@ -452,6 +452,7 @@ noncomputable def weightedL2IsometryEquiv :
     rw [_root_.DifferentialGeometry.Analysis.WeightedL2.inner_def, inner_def]
     rfl)
 
+omit [NeZero (Module.finrank ℝ E)] in
 @[simp] lemma weightedL2IsometryEquiv_apply
     (T : TensorHs (I := I) (M := M) g r s σ) :
     weightedL2IsometryEquiv (I := I) (M := M) (g := g) (r := r) (s := s)
@@ -674,6 +675,7 @@ omit [NeZero (Module.finrank ℝ E)] in
       (fun i => Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) *
         T.coeff i) := rfl
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem rescaleEquivL2_eq_equivLp :
     rescaleEquivL2 (I := I) (M := M) (g := g) (r := r) (s := s) (σ := σ) =
       (weightedL2IsometryEquiv (I := I) (M := M) (g := g) (r := r) (s := s)

@@ -659,7 +659,7 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
       ((contDiffAt_mobInv hp hZ).differentiableAt (by simp))
   have hE'c : ContDiffOn ℝ ∞ E' {Z | t - m < ‖Z - 0‖ ∧ ‖Z - 0‖ < t + m} := by
     intro Z hZ
-    have hZ' : t - m < ‖Z‖ ∧ ‖Z‖ < t + m := by simpa only [mem_setOf_eq, sub_zero] using hZ
+    have hZ' : t - m < ‖Z‖ ∧ ‖Z‖ < t + m := by simpa only [mem_ofPred_eq, sub_zero] using hZ
     obtain ⟨hZ1, -, -, -, -, -, hG, -⟩ := hann Z hZ'.1 hZ'.2
     exact ((hEs _ hG).comp Z (contDiffAt_mobInv hp hZ1)).contDiffWithinAt
   have hE'det : ∀ Z, t - m < ‖Z - 0‖ → ‖Z - 0‖ < t + m → (fderiv ℝ E' Z).det ≠ 0 := by
@@ -670,8 +670,8 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
     exact (mul_pos (hEd _ hG a1 a2) (det_fderiv_mobInv_pos hp hZ1)).ne'
   have hE'inj : InjOn E' {Z | t - m < ‖Z - 0‖ ∧ ‖Z - 0‖ < t + m} := by
     intro Z hZ W hW hEq
-    have hZ' : t - m < ‖Z‖ ∧ ‖Z‖ < t + m := by simpa only [mem_setOf_eq, sub_zero] using hZ
-    have hW' : t - m < ‖W‖ ∧ ‖W‖ < t + m := by simpa only [mem_setOf_eq, sub_zero] using hW
+    have hZ' : t - m < ‖Z‖ ∧ ‖Z‖ < t + m := by simpa only [mem_ofPred_eq, sub_zero] using hZ
+    have hW' : t - m < ‖W‖ ∧ ‖W‖ < t + m := by simpa only [mem_ofPred_eq, sub_zero] using hW
     obtain ⟨-, hT, -, h0, -, -, -, hm1⟩ := hann Z hZ'.1 hZ'.2
     obtain ⟨-, hT', -, h0', -, -, -, hm2⟩ := hann W hW'.1 hW'.2
     have e := hinj ⟨hT, h0⟩ ⟨hT', h0'⟩ hEq

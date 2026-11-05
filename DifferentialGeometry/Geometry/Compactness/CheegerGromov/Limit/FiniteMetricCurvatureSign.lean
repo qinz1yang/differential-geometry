@@ -296,7 +296,7 @@ theorem exists_pointed_finite_metric_subsequence_of_almost_nonnegative_sectional
   refine Exists.elim hl0 (fun φ hl1 => ?_)
   refine Exists.elim hl1 (fun X hl2 => ?_)
   refine Exists.elim hl2 (fun m hlimit => ?_)
-  letI : MetricSpace X := m
+  let : MetricSpace X := m
   have hφ := hlimit.1
   have hXp := hlimit.2.1
   have hXc := hlimit.2.2.1

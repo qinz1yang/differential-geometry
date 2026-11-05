@@ -38,7 +38,7 @@ theorem abs_pullback_sub_le (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
 
 theorem ricci_pullbackRestrict (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
-    [T2Space N] [SigmaCompactSpace N]
+    [T2Space N]
     (m : SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N) (U : Opens H.Carrier)
     (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y)) (x : U)

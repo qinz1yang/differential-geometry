@@ -2272,6 +2272,7 @@ private theorem palatiniQuadLow_movingTerm_gridWindow (g₀ g_bg : SmoothRiemann
     (operatorFieldApplicationGdiag_nonneg (E := E) l)) ?_
   rw [← Finset.sum_mul, ← mul_assoc]
 
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private lemma palatiniCovDerivTerm_neg_one_normSq
     (g : SmoothRiemannianMetric I M) (r s j : ℕ)
     (A : SmoothCcTensor g r s) (x : M) :
@@ -2547,6 +2548,7 @@ private theorem palatiniXd_gridWindow (g₀ g_bg : SmoothRiemannianMetric I M)
   rw [hswap]
   exact palatiniCovDerivTerm_fourfold_scalar hhalf
 
+omit [SigmaCompactSpace M] in
 private lemma palatiniCovDerivTerm_slotTower_le
     (g : SmoothRiemannianMetric I M) (X : SmoothCcTensor g 0 4) (l : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 2 (6 + l) x

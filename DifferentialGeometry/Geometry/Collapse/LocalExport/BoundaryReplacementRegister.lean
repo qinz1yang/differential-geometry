@@ -49,7 +49,7 @@ theorem register_thresholds {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     exact h
   · have h := mul_lt_mul_of_pos_left hΛ (by positivity : (0 : ℝ) < 1000000 * Δ)
     have he : 1000000 * Δ * (1 / (100000000000 * Δ)) = 1 / 100000 := by
-      field_simp [hΔ0.ne'] <;> norm_num
+      field_simp [hΔ0.ne']; norm_num
     change 1000000 * Δ * Λ < 1000000 * Δ * (1 / (100000000000 * Δ)) at h
     rw [he] at h
     exact h

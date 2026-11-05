@@ -40,7 +40,7 @@ theorem pullback_inner_ge_of_ckErr (H : FiniteVolumeHyperbolicModel.{u}) {N : Ty
 
 theorem exists_partialDiffeomorph_of_lower (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
-    [T2Space N] (G : SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N)
+    (G : SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N)
     (U : TopologicalSpace.Opens H.Carrier)
     (hf : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f (U : Set H.Carrier))
     (hinj : Set.InjOn f (U : Set H.Carrier)) {δ : ℝ} (hδ : δ < 1)

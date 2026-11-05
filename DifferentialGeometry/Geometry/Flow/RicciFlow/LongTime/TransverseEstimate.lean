@@ -896,8 +896,7 @@ theorem hrestP_of_jointPrefix_bad_coarse_noHtransE :
   refine And.imp_right ?_
   refine And.imp_right ?_
   refine And.imp_right ?_
-  intro hB
-  intro ε hε hsmall hεW hεA hεX hεN hεcone
+  intro hB ε hε hsmall hεW hεA hεX hεN hεcone
   have hB₁ := hB ε hε hsmall hεW hεA hεX hεN hεcone
   refine ⟨hB₁.1, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
   intro P g F q C1f C2f m kk Ctime₀ T₀ Qt ηf Cf cb hcb hL1 hL2 hanti hT₀m hQm hgapJ8 hgapJF hgapJF8

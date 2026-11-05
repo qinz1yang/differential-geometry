@@ -25,7 +25,7 @@ theorem mk_componentRep {X : Type*} [TopologicalSpace X]
   exact Quot.out_eq (show Quotient (connectedComponentSetoid X) from κ)
 
 private theorem isSmoothEmbedding_comp_circle_diffeomorph {X : Type*}
-    [TopologicalSpace X] [T2Space X] [ChartedSpace (EuclideanHalfSpace 1) X]
+    [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 1) X]
     [IsManifold (𝓡∂ 1) ∞ X] {U : TopologicalSpace.Opens X}
     (hU : Manifold.IsSmoothEmbedding (𝓡∂ 1) (𝓡∂ 1) ∞ (Subtype.val : U → X))
     (ψ : Circle ≃ₘ⟮𝓡 1, 𝓡∂ 1⟯ U)

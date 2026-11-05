@@ -10,7 +10,7 @@ namespace DifferentialGeometry.Analysis
 open scoped RealInnerProductSpace
 
 theorem norm_sq_finite_eigenCombination {ι H : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] [CompleteSpace H] (b : HilbertBasis ι ℝ H)
+    [InnerProductSpace ℝ H] (b : HilbertBasis ι ℝ H)
     (s : Finset ι) (c : ι → ℝ) :
     ‖∑ i ∈ s, c i • b i‖ ^ 2 = ∑ i ∈ s, (c i) ^ 2 := by
   rw [← real_inner_self_eq_norm_sq]
@@ -19,7 +19,7 @@ theorem norm_sq_finite_eigenCombination {ι H : Type*} [NormedAddCommGroup H]
   simp [sq]
 
 theorem HilbertBasis.inner_finite_sum {ι H : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] [CompleteSpace H] [DecidableEq ι] (b : HilbertBasis ι ℝ H)
+    [InnerProductSpace ℝ H] [DecidableEq ι] (b : HilbertBasis ι ℝ H)
     (s : Finset ι) (c : ι → ℝ) (j : ι) :
     inner ℝ (b j) (∑ i ∈ s, c i • b i) = if j ∈ s then c j else 0 := by
   classical
@@ -35,7 +35,7 @@ theorem HilbertBasis.inner_finite_sum {ι H : Type*} [NormedAddCommGroup H]
     · exact fun h => hj (h ▸ hi)
 
 theorem HilbertBasis.tsum_sq_inner_eq_norm_sq {ι H : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] [CompleteSpace H] (b : HilbertBasis ι ℝ H) (u : H) :
+    [InnerProductSpace ℝ H] (b : HilbertBasis ι ℝ H) (u : H) :
     ∑' i, (inner ℝ (b i) u) ^ 2 = ‖u‖ ^ 2 := by
   rw [← real_inner_self_eq_norm_sq, ← b.tsum_inner_mul_inner u u]
   refine tsum_congr (fun i => ?_)
@@ -43,7 +43,7 @@ theorem HilbertBasis.tsum_sq_inner_eq_norm_sq {ι H : Type*} [NormedAddCommGroup
   ring
 
 theorem norm_sq_finite_weighted_eigenCombination {ι H : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] [CompleteSpace H] (b : HilbertBasis ι ℝ H)
+    [InnerProductSpace ℝ H] (b : HilbertBasis ι ℝ H)
     (s : Finset ι) (w c : ι → ℝ) (hw : ∀ i, 0 ≤ w i) :
     ‖∑ i ∈ s, (Real.sqrt (w i) * c i) • b i‖ ^ 2 =
       ∑ i ∈ s, w i * (c i) ^ 2 := by

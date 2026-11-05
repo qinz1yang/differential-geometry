@@ -196,11 +196,8 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {DP : BoundaryAugmentedPlaneModel S Φ Γ Sg eg} {Kj : ℕ}
 
 private theorem stage_value_V3_BAUGD_inactive {st : Fin 3} {Ξs cws : ℝ}
-    (hΞ : 0 < Ξs) (hsg : 0 < Sg st) (hψ : ∀ z, Φ.cutoff st z ∈ Icc (0 : ℝ) 1)
+    (hΞ : 0 < Ξs) (hsg : 0 < Sg st)
     (p : W.Carrier) (z : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
-    (hloc : z ∈ tsupport (Φ.cutoff st) → ∃ q : W.pieceInterior ⊤, q.val = p ∧
-      Φ.stageProj st (S.boundaryOriginalMap p) ∈ Φ.stageCloud st)
-    (hz : ‖z - S.boundaryOriginalMap p‖ < 3 / 5 * (Sg st * S.rho p))
     (hcore : Φ.stageCore st = ∅) (henl : Φ.stageEnlargement st = ∅) :
     ‖Φ.adjust st (BoundaryStageSlot.map (.inactive hcore henl :
       BoundaryStageSlot DP.toBoundaryAugmentedData st Kj Ξs (Sg st) cws)) z - z‖ ≤
@@ -301,7 +298,7 @@ theorem stage_value {st : Fin 3} {Ξs cws : ℝ}
     ‖Φ.adjust st sl.map z - z‖ ≤
         ‖z - S.boundaryOriginalMap p‖ + Ξs * (5 / 3 * (Sg st * S.rho p)) := by
   cases sl with
-  | inactive hcore henl => exact stage_value_V3_BAUGD_inactive hΞ hsg hψ p z hloc hz hcore henl
+  | inactive hcore henl => exact stage_value_V3_BAUGD_inactive hΞ hsg p z hcore henl
   | active O =>
     rw [stage_value_V3_BAUGD_active_eq O]
     exact stage_value_V3_BAUGD_active hΞ hsg hψ p z hloc hz O

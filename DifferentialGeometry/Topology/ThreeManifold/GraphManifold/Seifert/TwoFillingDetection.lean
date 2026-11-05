@@ -1020,7 +1020,7 @@ theorem pieceImage_subset_leftRegion_of_inter [ConnectedSpace W.Carrier]
 
 end Owned
 
-theorem seamCollar_subset_rightRegion [ConnectedSpace W.Carrier] {j' : Fin G.pairing.count}
+theorem seamCollar_subset_rightRegion {j' : Fin G.pairing.count}
     (hj : j ≠ j') {i : Fin G.components.count} (hi : G.seamSurface j' ⊆ G.pieceImage i)
     (hiR : G.pieceImage i ⊆ G.rightRegion j) : G.seamCollar j' ⊆ G.rightRegion j := by
   have hdisj := G.seam_disjoint hj

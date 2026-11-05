@@ -74,7 +74,7 @@ theorem exists_regionHomeo_of_boundaryWindow {L : LateCutFamily F K slices}
         rw [div_le_iff₀ hd]
         nlinarith [hτ.1, hτ.2]
       linarith
-    show φ τ < c
+    change φ τ < c
     exact lt_of_le_of_lt (h1.trans hτ.2) htJ.2
   let jj : ∀ u, u ∈ Ico cores.start c → Fin ((T.history N).eventCount + 1) := fun u hu =>
     (T.history N).activeStage ⟨u, (hJh u hu).1, (hJh u hu).2⟩
@@ -131,7 +131,7 @@ theorem exists_regionHomeo_of_boundaryWindow {L : LateCutFamily F K slices}
     simp only [ιt]
     have := hcast' i t htJ _ (hSU i ⟨c', rfl⟩) (jj s hsJ) hseq.symm (hjj s hsJ).1 (hjj s hsJ).2
     change (T.history N).backwardSurvivorMap Fs Ls hFL (jj s hsJ) _ _ _ = _ at this
-    show _ = (carrierHomeo ht_eq).symm ((T.history N).backwardSurvivorMap Fs Ls hFL
+    change _ = (carrierHomeo ht_eq).symm ((T.history N).backwardSurvivorMap Fs Ls hFL
       (jj s hsJ) (hjj s hsJ).1 (hjj s hsJ).2 _)
     rw [this]
     simp

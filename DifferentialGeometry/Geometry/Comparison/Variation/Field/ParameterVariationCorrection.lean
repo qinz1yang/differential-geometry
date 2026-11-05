@@ -66,7 +66,7 @@ private theorem raw_mfderiv_parameter_apply_eq_symmL_fderiv
   exact hround.symm.trans (congrArg
     ((trivializationAt E (TangentSpace I) p).symmL ℝ (gamma z)) hcoord)
 
-theorem exists_variation_eq_field_at_parameter_of_deriv_eq [FiniteDimensional ℝ P]
+theorem exists_variation_eq_field_at_parameter_of_deriv_eq
     (f : P × ℝ → M) {U : Set P} (hU : IsOpen U) (h0 : (0 : P) ∈ U)
     (hf : ContMDiffOn 𝓘(ℝ, P × ℝ) I (8 : ℕ) f (U ×ˢ univ))
     (beta : P → M) (hb : ContMDiffOn 𝓘(ℝ, P) I (8 : ℕ) beta U)

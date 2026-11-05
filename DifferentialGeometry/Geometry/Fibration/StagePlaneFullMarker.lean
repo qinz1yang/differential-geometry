@@ -89,7 +89,7 @@ theorem lift_block_close {κ : Type*} [Fintype κ] {y m : BlockSpace (fun _ : κ
   have h3 : (WithLp.toLp 2 ((R * 1) • planeAxis η, R * 1) : WithLp 2 (ℝ² × ℝ)) =
       blockLift (WithLp.toLp 2 ((R * 1) • η, R * 1)) := by
     rw [blockLift_apply]
-    show _ = WithLp.toLp 2 (planeAxis ((R * 1) • η), R * 1)
+    change _ = WithLp.toLp 2 (planeAxis ((R * 1) • η), R * 1)
     rw [map_smul]
   rw [h2, hy, hm, h3, ← map_smul, ← map_sub, norm_blockLift_apply, smul_fullBlock] at h1
   exact lt_of_le_of_lt h1 h
@@ -102,7 +102,7 @@ theorem embed_block_close {κ : Type*} [Fintype κ] {y m : BlockSpace (fun _ : �
   have h2 : (r⁻¹ • y - m) t = r⁻¹ • y t - m t := rfl
   have h3 : (WithLp.toLp 2 ((R * 1) • planeAxis η, R * 1) : WithLp 2 (ℝ² × ℝ)) =
       sgpBlockEmbed (WithLp.toLp 2 ((R * 1) • η, R * 1)) := by
-    show _ = WithLp.toLp 2 (planeAxis ((R * 1) • η), R * 1)
+    change _ = WithLp.toLp 2 (planeAxis ((R * 1) • η), R * 1)
     rw [map_smul]
   rw [h2, hy, hm, h3, ← map_smul, ← map_sub, LinearIsometry.norm_map, smul_fullBlock] at h1
   exact lt_of_le_of_lt h1 h

@@ -150,7 +150,7 @@ theorem hasPLPresentation_of_openPartialHomeomorph_family {ι : Type} [Finite ι
     ∃ (N : ℕ) (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N)))
       (_ : Finite K.faces) (h : K.space ≃ₜ X), IsCombinatorialManifold 3 K ∧ IsOrientable 3 K ∧
         IsPolyhedron (((↑) : K.space → EuclideanSpace ℝ (Fin N)) '' (h ⁻¹' range τ)) := by
-  haveI : Nonempty X := ⟨τ (Classical.arbitrary _)⟩
+  have : Nonempty X := ⟨τ (Classical.arbitrary _)⟩
   exact plPresentation_of_plPieceAtlas_set
     (hasPLPieceAtlas_of_openPartialHomeomorph_family σ hσ τ hτ) hO
 

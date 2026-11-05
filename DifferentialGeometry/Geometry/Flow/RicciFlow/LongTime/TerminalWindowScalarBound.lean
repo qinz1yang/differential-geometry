@@ -494,7 +494,7 @@ theorem false_of_terminal_counterexamples_window_local {ε : ℝ}
       linarith only [h1, hbad n, hqK n]
     · have h2 : (G n).flow.scalar (t n) (y n) ≤
           ((n : ℝ) + K + 1) * (G n).flow.scalar (t n) (y n) :=
-        le_mul_of_one_le_left (hRpos n).le (by first | linarith only [hn0 n, hK1] | linarith [hn0 n])
+        le_mul_of_one_le_left (hRpos n).le (by first | linarith only [hn0 n, hK1])
       linarith only [h2, hbad n]
   have hlpr := localPropagationRadius_pos Cgrad.coe_nonneg
   have hlpr' := localPropagationRadius_le Cgrad.coe_nonneg
@@ -632,14 +632,14 @@ theorem false_of_terminal_counterexamples_window_local {ε : ℝ}
             _ ≤ 4 * (M * τ) := by linarith only [h6]
             _ = 4 * M * τ := by ring
         rw [mul_comm]
-        first | linarith only [h24, h4, hBwθ n, mul_nonneg (hRpos n).le hτ0] | linarith [hBwθ n]
+        first | linarith only [h24, h4, hBwθ n, mul_nonneg (hRpos n).le hτ0]
       have haτ : a n ≤ t n - τ := by
         have : τ ≤ Bw n / (G n).flow.scalar (t n) (y n) := (le_div_iff₀ (hRpos n)).mpr hτB
         change t n - Bw n / (G n).flow.scalar (t n) (y n) ≤ t n - τ
         linarith only [this]
       exact htr n N pp δ M τ (h0.trans (hpcN n).symm) hδ hUm hch hb hKc' (by
           have := le_max_left (q n) ((G n).flow.scalar (t n) (y n))
-          first | linarith only [hKc', this, h1] | linarith) h1 hτ0 hτt haτ hC h4 hDD)
+          first | linarith only [hKc', this, h1]) h1 hτ0 hτt haτ hC h4 hDD)
     (2 * A * Real.sqrt K + 1)
     (by
       have h2AK : (0 : ℝ) ≤ 2 * A * Real.sqrt K :=

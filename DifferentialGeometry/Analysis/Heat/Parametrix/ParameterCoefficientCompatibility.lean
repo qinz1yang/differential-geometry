@@ -32,6 +32,7 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
 private theorem heatParametrixCoefficientInCoordinates_eventuallyEq_of_inverse_eventuallyEq
     {g : SmoothRiemannianMetric I M} {p : M}
     {Φ : E → M} {Ψ ψ : M → E} {J : E → ℝ}

@@ -553,7 +553,7 @@ theorem exists_cutoff_records_and_scalar_control_with_radius_bound_of_slab_estim
       (fun _ => 0) hP5L hδq hanti
   have hT₀' : ∀ n, Classical.choose hpack n ≤ T₀ n := fun n => by
     have h := hT₀ n
-    rw [fineLateThreshold, dif_pos hpos] at h
+    rw [fineLateThreshold, dite_eq_left hpos] at h
     exact h
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom

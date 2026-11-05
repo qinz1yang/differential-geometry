@@ -837,8 +837,7 @@ theorem isCombinatorialManifold_two_of_homeomorph_closed_surface
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     {S : Type} [TopologicalSpace S]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S]
-    [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 2))) 0 S]
-    [CompactSpace S] [ConnectedSpace S] (h : K.space ≃ₜ S) :
+    (h : K.space ≃ₜ S) :
     IsCombinatorialManifold 2 K := by
   intro v hv
   have hvK : v ∈ K.space :=

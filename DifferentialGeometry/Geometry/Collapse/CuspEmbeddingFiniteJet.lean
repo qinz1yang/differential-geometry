@@ -41,7 +41,7 @@ theorem CuspEmbedding.exists_partialDiffeomorph_eq_finiteJet
     refine ⟨BoundarylessManifold.isInteriorPoint, ?_⟩
     change (𝓡∂ 1).IsInteriorPoint p.2
     simpa only [ModelWithCorners.IsInteriorPoint, extChartAt_self_apply,
-      interior_range_modelWithCornersEuclideanHalfSpace, mem_setOf_eq,
+      interior_range_modelWithCornersEuclideanHalfSpace, mem_ofPred_eq,
       modelWithCornersEuclideanHalfSpace_apply] using hpos
   have hfpint : W.model.IsInteriorPoint (e.toFun p) := by
     rw [W.model.isInteriorPoint_iff_not_isBoundaryPoint]
@@ -50,7 +50,7 @@ theorem CuspEmbedding.exists_partialDiffeomorph_eq_finiteJet
   have hdomain : IsOpen cuspDomain :=
     isOpen_lt (by fun_prop) continuous_const
   exact DifferentialGeometry.Manifold.exists_partialDiffeomorph_eq_finiteJet
-    (e.contMDiffOn.contMDiffAt (hdomain.mem_nhds hp)) (by show 1 ≤ K + 1; omega)
+    (e.contMDiffOn.contMDiffAt (hdomain.mem_nhds hp)) (by change 1 ≤ K + 1; omega)
     (e.isInvertible_mfderiv_at p hp) hpint hfpint hdomain hp
     e.isOpen_image_openness ⟨p, hp, rfl⟩
 

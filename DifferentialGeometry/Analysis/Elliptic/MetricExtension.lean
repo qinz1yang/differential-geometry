@@ -123,7 +123,7 @@ private lemma matrix_smul_add_quad_decomp {d : ℕ}
       exact absurd (Finset.mem_univ i) h_not_mem
 
 theorem exists_smooth_coercive_matrix_extension
-    {d : ℕ} [NeZero d]
+    {d : ℕ}
     {U : Set (EuclideanSpace ℝ (Fin d))} (hU : IsOpen U)
     {K : Set (EuclideanSpace ℝ (Fin d))} (hK : IsCompact K) (hKU : K ⊆ U)
     (A : EuclideanSpace ℝ (Fin d) → Matrix (Fin d) (Fin d) ℝ)

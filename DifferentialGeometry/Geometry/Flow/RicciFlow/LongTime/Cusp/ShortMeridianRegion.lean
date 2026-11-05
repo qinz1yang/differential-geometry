@@ -40,7 +40,7 @@ theorem continuousOn_map (i : Fin cores.count) (t : ℝ) (hc : cores.start ≤ t
 theorem region_eq (E : PersistentCuspExterior cores) {t : ℝ} (ht : E.start ≤ t) :
     E.region t = (⋃ i, cores.map i t (E.after_cores.trans ht) '' intImg (E.truncation i))ᶜ := by
   unfold PersistentCuspExterior.region
-  rw [dif_pos ht]
+  rw [dite_eq_left ht]
   rfl
 
 theorem range_inclusion_subset_domain (E : PersistentCuspExterior cores) {t : ℝ}

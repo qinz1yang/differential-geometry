@@ -139,6 +139,7 @@ private lemma add_le_product_growth
       exact mul_le_mul_of_nonneg_left (by nlinarith) (le_trans zero_le_one hc)
     _ = c * (n + 1) * (q + 1) := by ring
 
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma euclidPartial_sum_sq_le_iteratedFDeriv_two_sq
     {f : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
     {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}

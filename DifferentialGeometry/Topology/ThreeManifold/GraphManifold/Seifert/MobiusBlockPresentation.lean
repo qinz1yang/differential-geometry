@@ -2072,7 +2072,7 @@ theorem contMDiff_mobiusInteriorBackward_val :
       (contMDiff_solidInto 0).contMDiffAt.comp y ((contMDiffAt_solidOf h1).comp y hval)
     exact hs.congr_of_eventuallyEq
       (Filter.Eventually.mono ((isOpen_lt c1 continuous_const).mem_nhds h1) fun z hz => by
-        simp only [mobiusInteriorBackward_val_eq, if_pos hz])
+        simp only [mobiusInteriorBackward_val_eq, ite_eq_left hz])
   · by_cases h2 : ‖mobiusBundleBase y.val + 3 / 2‖ < 1 / 2
     · have hs : ContMDiffAt (𝓡∂ 3) (𝓡∂ 3) ∞
           (fun z : mobiusInteriorImage.{u} => solidInto 1 (solidNegOf z.val)) y :=
@@ -2082,7 +2082,7 @@ theorem contMDiff_mobiusInteriorBackward_val :
           have hz1 : ¬ ‖mobiusBundleBase z.val - 3 / 2‖ < 1 / 2 :=
             not_lt.mpr (le_trans (by norm_num : (1 / 2 : ℝ) ≤ 5 / 2)
               (far_of_near_minus hz).2.le)
-          simp only [mobiusInteriorBackward_val_eq, if_neg hz1, if_pos hz])
+          simp only [mobiusInteriorBackward_val_eq, ite_eq_right hz1, ite_eq_left hz])
     · obtain ⟨g1, g2⟩ := far_of_interiorImage y h1 h2
       have hU : IsOpen {z : mobiusBundleSet.{u} | 1 / 2 < ‖mobiusBundleBase z - 3 / 2‖ ∧
           1 / 2 < ‖mobiusBundleBase z + 3 / 2‖} :=
@@ -2096,7 +2096,7 @@ theorem contMDiff_mobiusInteriorBackward_val :
         (Filter.Eventually.mono ((hU.preimage continuous_subtype_val).mem_nhds ⟨g1, g2⟩) fun z hz => by
           have hz1 : ¬ ‖mobiusBundleBase z.val - 3 / 2‖ < 1 / 2 := not_lt.mpr hz.1.le
           have hz2 : ¬ ‖mobiusBundleBase z.val + 3 / 2‖ < 1 / 2 := not_lt.mpr hz.2.le
-          simp only [mobiusInteriorBackward_val_eq, if_neg hz1, if_neg hz2])
+          simp only [mobiusInteriorBackward_val_eq, ite_eq_right hz1, ite_eq_right hz2])
 
 def mobiusInteriorForward (x : mobiusCutCarrier.{u}.interior) : mobiusInteriorImage.{u} :=
   ⟨mobiusFold x.val, mobiusFold_mem_interiorImage x⟩

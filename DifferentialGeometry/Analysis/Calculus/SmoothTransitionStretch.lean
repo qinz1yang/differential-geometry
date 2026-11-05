@@ -20,11 +20,11 @@ theorem contDiff_stretchH : ContDiff ℝ ∞ stretchH := by
   exact contDiff_id.add (((Real.smoothTransition.contDiff (n := ⊤)).comp
     (contDiff_const.mul (contDiff_id.sub contDiff_const))).div_const 2)
 
-theorem stretchH_of_le {s : ℝ} (hs : s ≤ 1/8) : stretchH s = s := by
+theorem stretchH_of_le {s : ℝ} (hs : s ≤ 1 / 8) : stretchH s = s := by
   unfold stretchH stretchCorrection
   rw [Real.smoothTransition.zero_of_nonpos (by linarith)]; ring
 
-theorem stretchH_of_ge {s : ℝ} (hs : 3/8 ≤ s) : stretchH s = s + 1/2 := by
+theorem stretchH_of_ge {s : ℝ} (hs : 3 / 8 ≤ s) : stretchH s = s + 1/2 := by
   unfold stretchH stretchCorrection
   rw [Real.smoothTransition.one_of_one_le (by linarith)]
 
@@ -114,10 +114,10 @@ theorem psi_zero : collarStretch 0 = 1/2 := by
 theorem rho_half : collarStretchSymm (1/2) = 0 := by
   unfold collarStretchSymm; rw [show (1:ℝ) - 1/2 = 1/2 by norm_num, stretchH_half]; norm_num
 
-theorem rho_of_ge {v : ℝ} (hv : 7/8 ≤ v) : collarStretchSymm v = v := by
+theorem rho_of_ge {v : ℝ} (hv : 7 / 8 ≤ v) : collarStretchSymm v = v := by
   unfold collarStretchSymm; rw [stretchH_of_le (by linarith)]; ring
 
-theorem psi_of_ge {u : ℝ} (hu : 7/8 ≤ u) : collarStretch u = u := by
+theorem psi_of_ge {u : ℝ} (hu : 7 / 8 ≤ u) : collarStretch u = u := by
   have := rho_of_ge hu
   calc collarStretch u = collarStretch (collarStretchSymm u) := by rw [this]
     _ = u := psi_rho u
@@ -131,7 +131,7 @@ theorem psi_lt_one {u : ℝ} (hu : u < 1) : collarStretch u < 1 := by
   have h := strictMono_psi hu
   rwa [psi_of_ge (show (7:ℝ)/8 ≤ 1 by norm_num)] at h
 
-theorem rho_nonneg {v : ℝ} (hv : 1/2 ≤ v) : 0 ≤ collarStretchSymm v := by
+theorem rho_nonneg {v : ℝ} (hv : 1 / 2 ≤ v) : 0 ≤ collarStretchSymm v := by
   rw [← rho_half]; exact strictMono_rho.monotone hv
 
 theorem rho_lt_one {v : ℝ} (hv : v < 1) : collarStretchSymm v < 1 := by

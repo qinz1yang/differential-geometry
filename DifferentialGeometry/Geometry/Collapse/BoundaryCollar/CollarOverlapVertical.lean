@@ -98,10 +98,10 @@ theorem sqrt_one_sub_add_bounds {δ : ℝ} (hδ : δ ≤ 1 / 1000) :
 
 theorem NearlyCuspidalBoundary.vertical_drop (B : NearlyCuspidalBoundary W g K δ)
     {i j : Fin B.count} (hij : i ≠ j) (hδ : δ ≤ 1 / 1000) {η : W.Carrier → ℝ}
-    (hη : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η) {ε : ℝ} (hε1 : ε ≤ 1 / 1000)
+    (_ : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ η) {ε : ℝ} (hε1 : ε ≤ 1 / 1000)
     (hηz : ∀ p ∈ cuspDomain, 2 ≤ p.2.val 0 → p.2.val 0 ≤ 98 →
       |η ((B.collar j).toFun p) - p.2.val 0| < ε)
-    (hηv : ∀ p ∈ cuspDomain, 2 ≤ p.2.val 0 → p.2.val 0 ≤ 98 →
+    (_ : ∀ p ∈ cuspDomain, 2 ≤ p.2.val 0 → p.2.val 0 ≤ 98 →
       99 / 100 < (show ℝ from
         mfderiv halfCollarModel 𝓘(ℝ, ℝ) (η ∘ (B.collar j).toFun) p cuspUnitVertical))
     {t t' : Topology.Torus} {h z' : ℝ} (hh3 : 3 ≤ h) (hh : h ≤ 975 / 10) (hz'0 : 0 ≤ z')
@@ -112,7 +112,6 @@ theorem NearlyCuspidalBoundary.vertical_drop (B : NearlyCuspidalBoundary W g K �
       η ((B.collar i).toFun (t, halfSpaceOneLift h)) ≤ -1 / 12 := by
   have hδ0 : 0 ≤ δ := (B.collar i).delta_nonneg
   obtain ⟨hs1, hs2⟩ := sqrt_one_sub_add_bounds hδ
-  clear hη hηv
   set ei := B.collar i with hei
   set ej := B.collar j with hej
   clear hei hej

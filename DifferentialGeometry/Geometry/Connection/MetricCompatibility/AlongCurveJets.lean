@@ -24,10 +24,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ F V]
 
-omit [FiniteDimensional ℝ E] [T2Space M] [FiniteDimensional ℝ F]
-    [ContMDiffVectorBundle ∞ F V I] [IsContMDiffRiemannianBundle I ∞ F V] in
+omit [FiniteDimensional ℝ E] [T2Space M] [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I] [IsContMDiffRiemannianBundle I ∞ F V] [IsManifold I ∞ M] in
 private theorem contMDiffAt_inner_along
-    {cov : CovariantDerivative I F V} [cov.ContMDiffCovariantDerivative ∞]
     {γ : ℝ → M} {Z W : ∀ t : ℝ, V (γ t)} {t : ℝ} {n : ℕ∞ω}
     [IsContMDiffRiemannianBundle I n F V]
     (hZ : ContMDiffAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F)) n
@@ -39,7 +37,7 @@ private theorem contMDiffAt_inner_along
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
 private theorem eventually_deriv_inner
-    {cov : CovariantDerivative I F V} [cov.ContMDiffCovariantDerivative ∞]
+    {cov : CovariantDerivative I F V}
     (hcov : cov.IsMetricCompatible)
     {γ : ℝ → M} {Z W : ∀ t : ℝ, V (γ t)} {t : ℝ}
     (hZ : ContMDiffAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F)) 1
@@ -81,8 +79,8 @@ theorem iteratedDeriv_inner
       (by simp) hW (by simp)
     have hZn := hZ.of_le hn
     have hWn := hW.of_le hn
-    have hpair₁ := contMDiffAt_inner_along (cov := cov) hZn hDW
-    have hpair₂ := contMDiffAt_inner_along (cov := cov) hDZ hWn
+    have hpair₁ := contMDiffAt_inner_along hZn hDW
+    have hpair₂ := contMDiffAt_inner_along hDZ hWn
     rw [iteratedDeriv_succ',
       (eventually_deriv_inner hcov (hZ.of_le hone) (hW.of_le hone)).iteratedDeriv_eq n,
       iteratedDeriv_fun_add hpair₁ hpair₂, ih hZn hDW, ih hDZ hWn]

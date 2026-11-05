@@ -185,7 +185,7 @@ theorem exists_homeomorph_add_of_norm_fderiv_le {E : Type*} [NormedAddCommGroup 
   · exact ⟨image_lipschitzPerturbationHomeomorph η hd hc hbound hW,
       fun _ hx => symm_apply_lipschitzPerturbationHomeomorph_of_notMem η hd hc hbound hW hx⟩
 
-theorem homeomorph_id_add_of_lipschitzWith {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem homeomorph_id_add_of_lipschitzWith {E : Type*} [NormedAddCommGroup E]
     [CompleteSpace E] {f : E → E} {k : NNReal} (hf : LipschitzWith k f) (hk : k < 1) :
     ∃ e : E ≃ₜ E, (⇑e = fun x => x + f x) ∧
       LipschitzWith ⟨1 / (1 - (k : ℝ)),

@@ -27,12 +27,12 @@ private theorem restricted_height_gradient_unit
         (fun y : U => (y : RoundCylinderLowCluster.Cyl (E := E)).2) x)
       (gradFun ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
         (fun y : U => (y : RoundCylinderLowCluster.Cyl (E := E)).2) x) = 1 := by
-  letI : TopologicalSpace (RoundCylinderLowCluster.Cyl (E := E)) := inferInstance
-  letI : IsManifold RoundCylinderLowCluster.IC ∞ (RoundCylinderLowCluster.Cyl (E := E)) := inferInstance
-  letI : T2Space (RoundCylinderLowCluster.Cyl (E := E)) := inferInstance
-  letI : TopologicalSpace U := inferInstance
-  letI : IsManifold RoundCylinderLowCluster.IC ∞ U := inferInstance
-  letI : T2Space U := inferInstance
+  let : TopologicalSpace (RoundCylinderLowCluster.Cyl (E := E)) := inferInstance
+  let : IsManifold RoundCylinderLowCluster.IC ∞ (RoundCylinderLowCluster.Cyl (E := E)) := inferInstance
+  let : T2Space (RoundCylinderLowCluster.Cyl (E := E)) := inferInstance
+  let : TopologicalSpace U := inferInstance
+  let : IsManifold RoundCylinderLowCluster.IC ∞ U := inferInstance
+  let : T2Space U := inferInstance
   let gS := scaleMetric 2 (by norm_num) (roundMetric (E := E) (n := 2))
   have h := gradFun_restrictOpen (roundCylinderMetric (E := E) (n := 2))
     U Prod.snd x mdifferentiableAt_snd
@@ -84,12 +84,12 @@ theorem exists_unit_rankOne_approx_of_roundCylinder_metric_jets
       ∀ c : EuclideanSpace ℝ (Fin 3),
         ‖(traceNormalizedCurvatureOperatorAt h x B - InnerProductSpace.rankOne ℝ v v) c‖ ≤
           7207 * ε * ‖c‖ := by
-  letI : TopologicalSpace (RoundCylinderLowCluster.Cyl (E := E)) := inferInstance
-  letI : IsManifold RoundCylinderLowCluster.IC ∞ (RoundCylinderLowCluster.Cyl (E := E)) := inferInstance
-  letI : T2Space (RoundCylinderLowCluster.Cyl (E := E)) := inferInstance
-  letI : TopologicalSpace U := inferInstance
-  letI : IsManifold RoundCylinderLowCluster.IC ∞ U := inferInstance
-  letI : T2Space U := inferInstance
+  let : TopologicalSpace (RoundCylinderLowCluster.Cyl (E := E)) := inferInstance
+  let : IsManifold RoundCylinderLowCluster.IC ∞ (RoundCylinderLowCluster.Cyl (E := E)) := inferInstance
+  let : T2Space (RoundCylinderLowCluster.Cyl (E := E)) := inferInstance
+  let : TopologicalSpace U := inferInstance
+  let : IsManifold RoundCylinderLowCluster.IC ∞ U := inferInstance
+  let : T2Space U := inferInstance
   let g := (roundCylinderMetric (E := E) (n := 2)).restrictOpen U
   let F := fun y : U => (y : RoundCylinderLowCluster.Cyl (E := E)).2
   have hs0 := hsmall 0 (by norm_num)

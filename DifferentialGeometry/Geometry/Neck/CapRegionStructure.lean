@@ -212,7 +212,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [PreconnectedSpace M]
-  {D : RealTimeInterval} 
+  {D : RealTimeInterval}
   {eps t : ℝ} {p : M} {U : Set M}
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

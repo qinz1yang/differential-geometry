@@ -39,7 +39,7 @@ theorem surfaceFlow_scalar_curvature_rate {E : Type*} [NormedAddCommGroup E] [In
 
 theorem exists_isometryInvariant_roundMetric {N : Type*} [TopologicalSpace N]
     [ChartedSpace MM2 N] [IsManifold 𝓘(ℝ, MM2) ∞ N] [T2Space N] [CompactSpace N]
-    [ConnectedSpace N] [SimplyConnectedSpace N]
+    [ConnectedSpace N]
     (h : SmoothRiemannianMetric 𝓘(ℝ, MM2) N) (hscal : ∀ y, 0 < metricScalarAt h y) :
     ∃ h₁ : SmoothRiemannianMetric 𝓘(ℝ, MM2) N,
       (∀ (y : N) (X Y : TangentSpace 𝓘(ℝ, MM2) y),

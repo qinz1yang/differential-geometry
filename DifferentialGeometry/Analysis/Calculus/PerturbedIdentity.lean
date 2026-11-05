@@ -73,9 +73,9 @@ theorem calc_C1_small {N : Set (E × E)} {T' : Set E} (hN : IsOpen N) (hT : IsOp
     have hw0 : w = 0 := hw
     subst hw0
     refine ⟨⟨hBN x (hBT hx), ?_⟩, ?_⟩
-    · show ‖D1 (x, 0) - ContinuousLinearMap.id ℝ E‖ < 1 / 4
+    · change ‖D1 (x, 0) - ContinuousLinearMap.id ℝ E‖ < 1 / 4
       rw [hD1 x (hBT hx)]; simp
-    · show ‖D2 (x, 0)‖ < C + 1
+    · change ‖D2 (x, 0)‖ < C + 1
       linarith [hCle x hx]
   obtain ⟨u, v, hu, hv, hBu, h0v, huv⟩ :=
     generalized_tube_lemma hBc isCompact_singleton hGd hBG
@@ -117,7 +117,7 @@ theorem calc_C1_small {N : Set (E × E)} {T' : Set E} (hN : IsOpen N) (hT : IsOp
     have e1 : ((fderiv ℝ ψ (x, μ • c x)).comp ((ContinuousLinearMap.id ℝ E).prod (μ • fderiv ℝ c x))
         - ContinuousLinearMap.id ℝ E) v =
         (D1 (x, μ • c x) - ContinuousLinearMap.id ℝ E) v + D2 (x, μ • c x) (μ • fderiv ℝ c x v) := by
-      rw [ContinuousLinearMap.sub_apply, hsplit, ContinuousLinearMap.sub_apply]; abel
+      rw [sub_apply, hsplit, sub_apply]; abel
     rw [e1]
     have b1 : ‖(D1 (x, μ • c x) - ContinuousLinearMap.id ℝ E) v‖ ≤ 1 / 4 * ‖v‖ :=
       ((ContinuousLinearMap.le_opNorm _ _).trans (mul_le_mul_of_nonneg_right h1.le (norm_nonneg _)))

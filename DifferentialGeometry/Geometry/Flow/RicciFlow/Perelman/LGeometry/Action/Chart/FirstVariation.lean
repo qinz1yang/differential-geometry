@@ -460,7 +460,7 @@ theorem eventually_aestronglyMeasurable_coeffLineLag
 
 omit [NeZero (Module.finrank Real E)] in
 private theorem coeff_int_deriv_bound
-    [Nontrivial E] (B : E →L[Real] E)
+    (B : E →L[Real] E)
     (DB : E →L[Real] (E →L[Real] E))
     (du dv val : E) (c CB CD V : Real)
     (hCB0 : 0 ≤ CB) (hCD0 : 0 ≤ CD) (hV0 : 0 ≤ V)
@@ -560,7 +560,7 @@ private theorem coeff_int_deriv_bound
 
 omit [NeZero (Module.finrank Real E)] in
 private theorem coeff_int_deriv_meas
-    [Nontrivial E] {L : Real} (hL : 0 ≤ L)
+    {L : Real} (hL : 0 ≤ L)
     (B : Real → E → E →L[Real] E)
     (DB : Real → E → E →L[Real] (E →L[Real] E))
     (u v : timeH1 E L)

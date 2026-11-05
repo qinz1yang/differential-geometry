@@ -46,7 +46,7 @@ theorem isClosed_sdiff_connectedComponentIn_of_finite_closed_cover
   exact (ht.subset fun _ hi => hi.1).isClosed_biUnion fun i hi => hclosed i hi.1
 
 theorem IsPreconnected.subset_of_finite_disjoint_closed_cover
-    {C : Set X} {F : ι → Set X} [Finite ι] [Nonempty ι]
+    {C : Set X} {F : ι → Set X} [Finite ι]
     (hclosed : ∀ i, IsClosed (F i))
     (hdisj : Pairwise fun i j => Disjoint (F i) (F j))
     (hcover : (⋃ i, F i) = Cᶜ) {S : Set X} (hS : IsPreconnected S)

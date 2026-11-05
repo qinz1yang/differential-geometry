@@ -425,7 +425,6 @@ private lemma spectralMassCurve_energy
 
 omit [Countable ι] in
 private lemma norm_sq_spectralMassCurve_le
-    [Countable ι]
     {S : L →L[ℝ] H} {T : H →L[ℝ] L}
     (hST : ∀ (x : L) (y : H), inner ℝ (S x) y = inner ℝ (T y) x)
     (e : HilbertBasis ι ℝ H) (f : HilbertBasis ι ℝ L)
@@ -566,7 +565,6 @@ private lemma norm_sq_spectralMassCurve_le_tails
 
 omit [CompleteSpace H] in
 private theorem intervalIntegrable_inner_timeL2
-    [CompleteSpace H]
     {t : ℝ} (f g : timeL2 H t) {a b : ℝ}
     (ha : a ∈ Icc (0 : ℝ) t) (hb : b ∈ Icc (0 : ℝ) t) :
     IntervalIntegrable (fun r => inner ℝ (f r) (g r)) volume a b := by
@@ -591,7 +589,7 @@ private theorem intervalIntegrable_inner_timeL2
     (volume.restrict (uIoc a b))
   simpa only [ν] using hinner
 
-omit [Countable ι] in
+omit [CompleteSpace H] [Countable ι] in
 private lemma tendsto_intervalIntegral_inner
     {t : ℝ} {w : timeH1 H t} {v : Finset ι → timeL2 H t} {vlim : timeL2 H t}
     (hv : Tendsto v atTop (𝓝 vlim)) {a b : ℝ}
@@ -624,7 +622,6 @@ private lemma tendsto_intervalIntegral_inner
 
 omit [CompleteSpace H] [Countable ι] in
 private lemma tendsto_spectralProjection
-    [CompleteSpace H]
     (e : HilbertBasis ι ℝ H) (y : H) :
     Tendsto (fun s : Finset ι => spectralProjection e s y) atTop (𝓝 y) := by
   have h := e.hasSum_repr y
@@ -657,7 +654,6 @@ private lemma inner_spectralProjection_eq_norm_sq
 
 omit [CompleteSpace H] [Countable ι] in
 private lemma inner_spectralProjection_compLpL_eq_norm_sq
-    [CompleteSpace H]
     {t : ℝ} (e : HilbertBasis ι ℝ H) (s : Finset ι) (u : timeL2 H t) :
     inner ℝ ((spectralProjection e s).compLpL 2 (timeMeasure t) u) u =
       ‖(spectralProjection e s).compLpL 2 (timeMeasure t) u‖ ^ 2 := by
@@ -670,7 +666,7 @@ private lemma inner_spectralProjection_compLpL_eq_norm_sq
 
 omit [CompleteSpace H] [Countable ι] in
 private lemma norm_sq_spectralProjection_compLpL_sub
-    [CompleteSpace H] [Countable ι]
+    [CompleteSpace H]
     {t : ℝ} (e : HilbertBasis ι ℝ H) (s : Finset ι) (u : timeL2 H t) :
     ‖(spectralProjection e s).compLpL 2 (timeMeasure t) u - u‖ ^ 2 =
       ‖u‖ ^ 2 -

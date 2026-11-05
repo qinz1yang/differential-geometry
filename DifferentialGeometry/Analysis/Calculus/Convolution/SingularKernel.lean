@@ -48,7 +48,7 @@ theorem norm_integral_sub_le_holder_of_integral_eq_zero {V F : Type*}
       integral_const_mul _ _
 
 theorem integral_smul_eq_integral_smul_sub_of_integral_eq_zero {V F : Type*}
-    [NormedAddCommGroup V] [NormedSpace ℝ V] [MeasureSpace V]
+    [NormedAddCommGroup V] [MeasureSpace V]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
     (K : V → ℝ) (hK : Integrable K) (hK0 : ∫ y, K y = 0)
     (f : V → F) (x : V) (hcancel : Integrable fun y => K y • (f (x - y) - f x)) :

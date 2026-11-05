@@ -176,6 +176,7 @@ private def tensorHsInclusionPi
   ContinuousLinearMap.piLpMap 2 (fun _ : ι =>
     tensorHsInclusion (g := g) (r := 0) (s := 0) h)
 
+omit [Fintype ι] in
 private theorem tensorHsInclusionPi_apply
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {a b : ℝ} (h : a ≤ b)
@@ -183,6 +184,7 @@ private theorem tensorHsInclusionPi_apply
     tensorHsInclusionPi g h x i = tensorHsInclusion h (x i) := by
   simp only [tensorHsInclusionPi, ContinuousLinearMap.piLpMap_apply]
 
+omit [Fintype ι] in
 private theorem continuousOn_tensorHsInclusionPi
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {a b : ℝ} (h : a ≤ b) {X : Type*} [TopologicalSpace X] {s : Set X}

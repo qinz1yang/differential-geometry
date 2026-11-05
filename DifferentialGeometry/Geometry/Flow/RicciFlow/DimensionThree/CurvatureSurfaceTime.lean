@@ -107,9 +107,9 @@ theorem exists_positive_surface_local_product_on_ordConnected
     (Geometry.isSigmaCompact_of_isOpen IP K.isOpen)
   let _ : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen 𝓘(ℝ, ℝ) O.isOpen)
-  letI : IsManifold IP ∞ P := inferInstance
-  letI : IsManifold IP ∞ K := inferInstance
-  letI : IsManifold 𝓘(ℝ, ℝ) ∞ O := inferInstance
+  let : IsManifold IP ∞ P := inferInstance
+  let : IsManifold IP ∞ K := inferInstance
+  let : IsManifold 𝓘(ℝ, ℝ) ∞ O := inferInstance
   have hdimP : Module.finrank ℝ P = 2 := by
     rw [finrank_perpSpace _ _ _ (by
       intro hz
@@ -318,9 +318,9 @@ theorem exists_positive_surface_local_product_on_interval_of_nonnegative_curvatu
     (Geometry.isSigmaCompact_of_isOpen IP K.isOpen)
   let _ : SigmaCompactSpace O := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen 𝓘(ℝ, ℝ) O.isOpen)
-  letI : IsManifold IP ∞ P := inferInstance
-  letI : IsManifold IP ∞ K := inferInstance
-  letI : IsManifold 𝓘(ℝ, ℝ) ∞ O := inferInstance
+  let : IsManifold IP ∞ P := inferInstance
+  let : IsManifold IP ∞ K := inferInstance
+  let : IsManifold 𝓘(ℝ, ℝ) ∞ O := inferInstance
   have hdimP : Module.finrank ℝ P = 2 := by
     rw [finrank_perpSpace _ _ _ (by
       intro hz

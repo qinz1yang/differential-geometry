@@ -63,6 +63,6 @@ theorem slim_raw_center (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U�
 theorem slim_raw_self (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) (i x : X) :
     ρ i / ρ i * slimRaw S i x - 1 * slimRaw S i x - ρ i / ρ i * slimRaw S i i = 0 := by
   rw [div_self (hρ i).ne', slim_raw_center]
-  simp only [one_mul, mul_zero, sub_self, sub_zero]
+  simp only [one_mul, mul_zero, sub_self]
 
 end DifferentialGeometry.Geometry.Collapse

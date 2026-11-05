@@ -321,7 +321,7 @@ theorem exists_oriented_smoothCarrier_splittingFactor [SecondCountableTopology M
   let _ := splittingFactorChartedSpace g hk hnorm e
   let _ := splittingFactor_isManifold_one g hk hnorm e
   let Z := {x : M // (e x).fst = 0}
-  have hk2 : 2 ≤ k := ENat.coe_le_coe.mp hk
+  have hk2 : 2 ≤ k := ENat.natCast_le_natCast.mp hk
   let _ : IsManifold IZ ((k + 2 : ℕ) : ℕ∞ω) Z :=
     Collapse.withTop_natCast_add_two k ▸ splittingFactor_isManifold g hk hnorm e
   let ZV := LinearModelChange Z L

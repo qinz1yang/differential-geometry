@@ -149,7 +149,7 @@ variable {M : Type*} [TopologicalSpace M]
 
 theorem connectedComponentIn_spherical_boundary
     {K : Set M} (hK : IsCompact K) (hreg : closure (interior K) = K)
-    {ι : Type*} [Finite ι]
+    {ι : Type*}
     (s : ι → Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 → M)
     (hs : ∀ i, IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ (s i))
     (hfront : frontier K = ⋃ i, range (s i))

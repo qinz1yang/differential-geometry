@@ -24,7 +24,7 @@ universe u
 theorem isSmoothEmbedding_invFunOn_comp {M M' N : Type u}
     [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
     [TopologicalSpace M'] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M'] [IsManifold (𝓡 3) ∞ M']
-    [Nonempty M'] [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
+    [Nonempty M'] [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
     (f : M → N) (φ : M' → N) (U V : Opens M) (U' : Opens M') (hVU : V ≤ U)
     (hfemb : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x))
     (hφemb : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U' => φ x))

@@ -171,7 +171,7 @@ theorem scCurve_geodesic {Hm : FiniteVolumeHyperbolicModel.{u}} (C : HyperbolicC
   have hJ : ∀ τ ∈ Ioo (-a) a, incl (x0 + (1 / 2 : ℝ) • (x1 - x0)) +
       scF R τ • incl (‖x1 - x0‖⁻¹ • (x1 - x0)) + scH R τ • kvec ∈ {x : E3 | 0 < x 2} := by
     intro τ hτ
-    show 0 < scCurve x0 x1 R τ 2
+    change 0 < scCurve x0 x1 R τ 2
     rw [scCurve_two]
     exact scH_pos_of_ge (hHge τ (Ioo_subset_Icc_self hτ))
   have hmet : ∀ x ∈ {x : E3 | 0 < x 2}, ∀ v w : E3,

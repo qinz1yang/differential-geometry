@@ -24,7 +24,7 @@ theorem image_region_eq_of_ambient {L : LateCutFamily F K slices}
         L.cores.map i t (E.after_cores.trans ht) ((E.truncation i).inclusion c)) :
     Φ '' (E.region s) = E.region t := by
   unfold PersistentCuspExterior.region
-  rw [dif_pos hs, dif_pos ht, Φ.image_compl, image_iUnion]
+  rw [dite_eq_left hs, dite_eq_left ht, Φ.image_compl, image_iUnion]
   congr 2
   funext i
   simp only [image_image, hΦ]

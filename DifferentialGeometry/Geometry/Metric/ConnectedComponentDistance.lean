@@ -45,7 +45,7 @@ variable {E H M : Type*}
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem riemannianEDistOf_ne_top_of_mem_connectedComponent [T2Space M]
+theorem riemannianEDistOf_ne_top_of_mem_connectedComponent
     (g : SmoothRiemannianMetric I M) (x y : M)
     (hy : y ∈ connectedComponent x) :
     riemannianEDistOf g x y ≠ ⊤ := by

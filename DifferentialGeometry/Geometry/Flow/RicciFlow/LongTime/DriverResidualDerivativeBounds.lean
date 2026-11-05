@@ -204,7 +204,7 @@ theorem driverResidualWithSlabDerivativeBounds_of_subsequentialDepthExtensionRes
 
 private theorem finalSlab_pinched_of_uniform_HF (Phi : ℝ → ℝ)
     (hP : ∀ (K : ℕ → RetainedCoreHistory.{u}) (q : ℕ → CutoffParameters)
-      (rec : ∀ n (i : Fin (K n).eventCount), GeometricCutoffRecord (K n).toHistory i (q n))
+      (_ : ∀ n (i : Fin (K n).eventCount), GeometricCutoffRecord (K n).toHistory i (q n))
       (a t : ℕ → ℝ), (∀ n, 0 < a n) → (∀ n, 1 ≤ a n + t n) →
       (∀ n x, InFixedHamiltonIveyRegion ((K n).initialMetric 0) (a n) x ∧
         -3 / a n ≤ metricScalarAt ((K n).initialMetric 0) x) →

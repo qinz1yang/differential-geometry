@@ -23,7 +23,7 @@ theorem exists_initial_layer_all_ball_volume_lower_bound
     {ρmax : ℝ} (hρmax : 0 < ρmax) :
     ∃ κ η : ℝ, 0 < κ ∧ 0 < η ∧
       ∀ (H : RetainedCoreHistory.{u})
-        (A : InitialIdentification P₀ g₀ H.toHistory),
+        (_ : InitialIdentification P₀ g₀ H.toHistory),
         (∀ i : Fin H.eventCount, (H.toHistory.event i).incoming.SingularEndpoint) →
       ∀ (t : Icc (0 : ℝ) H.toHistory.horizon),
         0 < (t : ℝ) → (t : ℝ) ≤ η →

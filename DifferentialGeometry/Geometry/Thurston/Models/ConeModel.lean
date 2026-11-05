@@ -320,7 +320,7 @@ instance [Fact (ℓ ≠ 0)] : IsCancelSMul (ScrewGroup θ ℓ) ModelCoordinates 
 
 end ScrewGroup
 
-theorem RadialProfile.metric_invariant (P : RadialProfile) {θ ℓ : ℝ} [Fact (ℓ ≠ 0)]
+theorem RadialProfile.metric_invariant (P : RadialProfile) {θ ℓ : ℝ}
     (γ : ScrewGroup θ ℓ) :
     Diffeomorph.pullbackMetric P.metric (MulAction.smulDiffeomorph (n := ∞) (𝓡 3) γ) =
       P.metric := by

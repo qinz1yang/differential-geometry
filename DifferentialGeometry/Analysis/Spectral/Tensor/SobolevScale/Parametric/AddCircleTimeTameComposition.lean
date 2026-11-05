@@ -304,6 +304,7 @@ theorem scalarHsTimeCoordinate_firstJetHs_inclusion_ae_eq
     rw [map_add, ← ht] at hh
     exact hh.symm
 
+omit [Fintype ι] in
 private theorem piLpMap_tensorHsInclusion_comp_apply
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {a b c : ℝ} (hab : a ≤ b) (hbc : b ≤ c)

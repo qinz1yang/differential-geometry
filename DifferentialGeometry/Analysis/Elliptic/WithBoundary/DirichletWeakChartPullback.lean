@@ -120,6 +120,7 @@ private theorem tendsto_smoothToLpDirichlet_of_eLpNorm_sub_toReal_le
     exact herr j
   exact hdist.trans_lt (hN j hj)
 
+omit [NeZero n] in
 private theorem wkpNorm_toReal_le_add_of_approx
     {Ω : Set EuStd} (hΩ : IsOpen Ω) {f g : EuStd → ℝ}
     (hf : MemWkp 1 2 f Ω) (hg : MemWkp 1 2 g Ω) {ε : ℝ} (hε : 0 ≤ ε)

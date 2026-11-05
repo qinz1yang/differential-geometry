@@ -11,7 +11,7 @@ open scoped BigOperators
 
 namespace DifferentialGeometry.Analysis.Integration
 
-theorem abs_mul_weight_sq_le {alpha : Type*} [MeasurableSpace alpha]
+theorem abs_mul_weight_sq_le {alpha : Type*}
     {A w P Q : alpha → ℝ} {Lambda epsilon : ℝ} (hLambda : 0 ≤ Lambda)
     (hepsilon : 0 < epsilon) (hw : ∀ x, 0 ≤ w x) (hA : ∀ x, |A x| ≤ Lambda) (x : alpha) :
     |2 * A x * w x * P x * Q x| ≤

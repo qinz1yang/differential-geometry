@@ -159,7 +159,7 @@ theorem contDiffOn_integral_of_isCompact
       Measure.comap_apply _ Subtype.coe_injective (fun s hs => hval.measurableSet_image.2 hs) (μ.restrict K) hs,
       Measure.restrict_apply' hK.measurableSet,
       Set.inter_eq_left.mpr (by rintro _ ⟨a, _, rfl⟩; exact a.property)]
-  haveI : IsFiniteMeasure μK := by
+  have : IsFiniteMeasure μK := by
     rw [hμK]
     infer_instance
   let L : ULift.{u} F ≃L[ℝ] F := ContinuousLinearEquiv.ulift

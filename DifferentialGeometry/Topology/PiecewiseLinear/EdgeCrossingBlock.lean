@@ -332,7 +332,7 @@ theorem exists_wallProductBlock_of_edge_crossing {BdM C : Set M} {ι : Type}
         hAform A₂ x₂ (x₂ + (-θ) • ζ), hy'₂, add_sub_cancel_left, map_smul, hζ, ← map_smul]
       congr 2
       rw [hxθ]
-      simp only [sub_smul, one_smul, neg_smul, smul_sub]
+      simp only [neg_smul, smul_sub]
       abel
     have hnotB : ¬ (insert a σ₂ ⊆ Bv) :=
       fun h => not_subset_boundaryVertices_of_card_eq_three hsub hRS hLspace hBvL hpzero hσ₂ h3₂

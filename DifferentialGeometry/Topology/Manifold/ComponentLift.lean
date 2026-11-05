@@ -17,8 +17,8 @@ theorem exists_contMDiffOn_componentLift {E H E' H' X M : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
     {I : ModelWithCorners ℝ E H} {I' : ModelWithCorners ℝ E' H'}
-    [TopologicalSpace X] [ChartedSpace H' X] [IsManifold I' ∞ X]
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [TopologicalSpace X] [ChartedSpace H' X]
+    [TopologicalSpace M] [ChartedSpace H M]
     {C : TopologicalSpace.Opens M} {s : Set X} {f : X → M}
     (hs : IsPreconnected s) (hf : ContMDiffOn I' I ∞ f s)
     {x₀ : X} (hx₀ : x₀ ∈ s) (hC : (C : Set M) = connectedComponent (f x₀)) :

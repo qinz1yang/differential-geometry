@@ -37,7 +37,7 @@ theorem exists_essential_embedded_null_of_not_injective
     (y : Torus) (hn : ¬ Function.Injective (FundamentalGroup.map φ y)) :
     ∃ γ : freeLoop Torus, Topology.IsEmbedding γ ∧ ¬ γ.Nullhomotopic ∧
       loopDegreeClass γ 1 ∈ (FundamentalGroup.map φ (γ 0)).ker := by
-  haveI : Nonempty (TorusIdx E.truncation) := ⟨⟨i, q⟩⟩
+  have : Nonempty (TorusIdx E.truncation) := ⟨⟨i, q⟩⟩
   obtain ⟨σ, hσ, hzero, hside, hWc, hfront⟩ := exists_bicollar_of_exterior E t ht
   exact exists_essential_embedded_null_of_bicollared_boundary
     (M := (postStage F.observation t).Carrier) (postStage F.observation t).orientation σ hσ

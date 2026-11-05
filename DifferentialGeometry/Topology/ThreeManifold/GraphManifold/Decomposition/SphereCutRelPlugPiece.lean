@@ -473,7 +473,6 @@ theorem injective_placedPlugMap (hsμ : ∀ t, s₀ t + μ t < 1) (ha : 0 < a) (
     (hmono : StrictMono h)
     (h₀ : ∀ σ, a ≤ σ → h σ = s₀ 0 + μ 0 / 2 * σ) (h₁ : ∀ σ, σ ≤ -a → h σ = -s₀ 1 + μ 1 / 2 * σ) :
     Injective (Y.placedPlugMap F Ψ φ Θ h) := by
-  have hη := Y.germ_pos
   have hη1 := Y.germ_le
   have hoff : ∀ {y : P.Carrier}, y ∉ Y.neckSet →
       y ∈ Y.cut.capComplementFold.target ∧
@@ -482,7 +481,7 @@ theorem injective_placedPlugMap (hsμ : ∀ t, s₀ t + μ t < 1) (ha : 0 < a) (
       Y.placedPlugMap F Ψ φ Θ h y ∉
         neckW S (-(s₀ 1 + μ 1 * Y.germ)) (s₀ 0 + μ 0 * Y.germ) := by
     intro y hy
-    have hyo := (Y.mem_neckSet_or_offSet (a := a) (by linarith only [haη, hη]) y).resolve_left hy
+    have hyo := (Y.mem_neckSet_or_offSet (a := a) (by linarith only [haη, ha]) y).resolve_left hy
     have heq := Y.placedPlugMap_of_not_mem F Ψ φ Θ h hy
     refine ⟨hyo.1, heq, ?_⟩
     rw [heq]

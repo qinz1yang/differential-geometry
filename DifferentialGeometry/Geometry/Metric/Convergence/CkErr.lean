@@ -18,7 +18,7 @@ theorem abs_pullback_inner_sub_le_tensor0SFiberNorm_mul
     {E H M E' H' N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
+    [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N]
     [ChartedSpace H' N] [IsManifold I' ∞ N]
     (h : SmoothRiemannianMetric I M) (g' : SmoothRiemannianMetric I' N) (c : ℝ) (f : M → N)

@@ -9,7 +9,7 @@ open Set Topology
 namespace DifferentialGeometry.Topology
 
 theorem side_of_frontier_of_isHomeomorphOn {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] {X U : Set E} {x : E} {φ : E → ℝ × ℝ × ℝ} {ρ : ℝ}
+    {X U : Set E} {x : E} {φ : E → ℝ × ℝ × ℝ} {ρ : ℝ}
     (hU : IsOpen U) (hxU : x ∈ U) (hbij : BijOn φ U (Metric.ball 0 ρ))
     (hinv : ContinuousOn (Function.invFunOn φ U) (Metric.ball 0 ρ))
     (hφx : φ x = 0) (hBU : ∀ y ∈ U, y ∈ frontier X ↔ (φ y).2.1 = 0)

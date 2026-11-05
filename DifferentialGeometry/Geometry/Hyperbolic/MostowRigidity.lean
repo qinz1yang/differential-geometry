@@ -331,11 +331,11 @@ private theorem existsUnique_isometry_of_normalized_cover_data
     have hgball (x : M) (r : ℝ) : riemannianBallOf gN x r = Metric.ball x r := by
       ext y
       change riemannianEDistOf gN x y < ENNReal.ofReal r ↔ dist y x < r
-      simpa only [← SmoothRiemannianMetric.toPseudoMetricSpace_edist gN, edist_lt_ofReal, dist_comm]
+      simp only [← SmoothRiemannianMetric.toPseudoMetricSpace_edist gN, edist_lt_ofReal, dist_comm]
     have hhball (x : N) (r : ℝ) : riemannianBallOf hN x r = Metric.ball x r := by
       ext y
       change riemannianEDistOf hN x y < ENNReal.ofReal r ↔ dist y x < r
-      simpa only [← SmoothRiemannianMetric.toPseudoMetricSpace_edist hN, edist_lt_ofReal, dist_comm]
+      simp only [← SmoothRiemannianMetric.toPseudoMetricSpace_edist hN, edist_lt_ofReal, dist_comm]
     obtain ⟨a, _, ha⟩ := Hyperboloid.exists_isometryEquiv_homotopic_of_equivariant_isometry
       φR φR.surjective e heR p q
       (fun x r _ => by simpa only [hp, hgball] using hpball x r)
@@ -378,11 +378,11 @@ private theorem existsUnique_isometry_of_normalized_cover_data
     have hgball (x : M) (r : ℝ) : riemannianBallOf gN x r = Metric.eball x (ENNReal.ofReal r) := by
       ext y
       change riemannianEDistOf gN x y < ENNReal.ofReal r ↔ edist y x < ENNReal.ofReal r
-      simpa only [← SmoothRiemannianMetric.toPseudoMetricSpace_edist gN, edist_comm]
+      simp only [← SmoothRiemannianMetric.toPseudoMetricSpace_edist gN, edist_comm]
     have hhball (x : N) (r : ℝ) : riemannianBallOf hN x r = Metric.eball x (ENNReal.ofReal r) := by
       ext y
       change riemannianEDistOf hN x y < ENNReal.ofReal r ↔ edist y x < ENNReal.ofReal r
-      simpa only [← SmoothRiemannianMetric.toPseudoMetricSpace_edist hN, edist_comm]
+      simp only [← SmoothRiemannianMetric.toPseudoMetricSpace_edist hN, edist_comm]
     have hba : bNorm = aNorm :=
       Geometry.Riemannian.Topology.UniversalCover.isometry_eq_of_homotopic_of_compact_thick_part
         u x₀ eM eN

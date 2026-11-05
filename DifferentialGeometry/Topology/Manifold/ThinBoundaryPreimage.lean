@@ -69,7 +69,7 @@ theorem interior_of_pos {W : CompactCarrier.{u}} {toFun : CuspHalfSpace → W.Ca
     rw [extChartAt_target] at this
     exact this.2
   have hFp : F0 (ψ p) = φ (toFun p) := by
-    show φ (toFun (ψ.symm (ψ p))) = _
+    change φ (toFun (ψ.symm (ψ p))) = _
     rw [ψ.left_inv hψsrc]
   have hint : φ (toFun p) ∈ interior (Set.range W.model) :=
     (hopen.subset_interior_iff.mpr hsub) ⟨ψ p, hmem, hFp⟩

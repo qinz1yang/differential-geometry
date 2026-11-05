@@ -94,6 +94,7 @@ private theorem ricci_quadratic_basis
   rw [hsymm]
   ring
 
+omit [FiniteDimensional ℝ V] in
 private theorem ricci_norm_identity
     (h : Module.finrank ℝ V = 3) (R : V → V → V → V → ℝ)
     (hR : IsAlgCurvForm R) (Ric : V → V → ℝ) (S : ℝ)
@@ -130,6 +131,7 @@ private theorem ricci_norm_identity
   rw [hsymm 1 0, hsymm 2 0, hsymm 2 1]
   ring
 
+omit [FiniteDimensional ℝ V] in
 theorem riemannNormSq_le_three_mul_scalar_sq_of_ricci_nonneg
     (h : Module.finrank ℝ V = 3) (R : V → V → V → V → ℝ)
     (hR : IsAlgCurvForm R) (Ric : V → V → ℝ) (S : ℝ)

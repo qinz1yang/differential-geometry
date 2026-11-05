@@ -155,10 +155,10 @@ def translate_cutoff_parameters (p : CutoffParameters) (c : ℝ) : CutoffParamet
   delta t := p.delta (max (t - c) 0)
   neckRadius t := p.neckRadius (max (t - c) 0)
   protectedRadius t := p.protectedRadius (max (t - c) 0)
-  delta_pos t _ := p.delta_pos _ (le_max_right _ _)
-  delta_lt_one t _ := p.delta_lt_one _ (le_max_right _ _)
-  neckRadius_pos t _ := p.neckRadius_pos _ (le_max_right _ _)
-  protectedRadius_pos t _ := p.protectedRadius_pos _ (le_max_right _ _)
+  delta_pos _ _ := p.delta_pos _ (le_max_right _ _)
+  delta_lt_one _ _ := p.delta_lt_one _ (le_max_right _ _)
+  neckRadius_pos _ _ := p.neckRadius_pos _ (le_max_right _ _)
+  protectedRadius_pos _ _ := p.protectedRadius_pos _ (le_max_right _ _)
   fixed := p.fixed
   modelRadius := p.modelRadius
   modelRadius_pos := p.modelRadius_pos
@@ -1195,7 +1195,7 @@ def AffineEventPrefix.translateRecord
   let R' := translate_cutoff_fields (K.coreEvent i) c hc
     (ObservedHistory.time_nonneg K.toHistory i.succ)
     (F' := A.tailBackwardFamily i)
-    (fun hN B N' hN' => A.translateBackwardNeck hc (hN'.trans hN) B)
+    (fun hN B _ hN' => A.translateBackwardNeck hc (hN'.trans hN) B)
     (CutoffFields.ofRecord R)
   CutoffFields.toRecord (CutoffFields.transport
     (F := A.tailBackwardFamily i)
@@ -1358,7 +1358,7 @@ theorem finite_history_concatenation_with_cutoff_records_and_raw_prefix
     let q := pH.spliceAfter (translate_cutoff_parameters pK c) H.horizon
     ∃ (J : RetainedCoreHistory.{u})
       (A : AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount))
-      (I0 : RawInitialPrefix H J)
+      (_ : RawInitialPrefix H J)
       (hn : H.eventCount ≤ J.eventCount)
       (records : ∀ j : Fin J.eventCount, GeometricCutoffRecord J.toHistory j q),
       H.toHistory.IsPrefixOf J.toHistory ∧ J.horizon = K.horizon + c ∧ HistoryEventControl J ∧

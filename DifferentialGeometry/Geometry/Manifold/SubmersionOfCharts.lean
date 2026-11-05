@@ -21,10 +21,10 @@ namespace DifferentialGeometry.Geometry.Manifold
 universe u
 
 theorem exists_smooth_submersion_of_charts
-    {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H' : Type u} [NormedAddCommGroup H'] [NormedSpace ℝ H'] [FiniteDimensional ℝ H']
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
-    [ChartedSpace H M] [IsManifold I ∞ M]
+    [ChartedSpace H M]
     (f : M → H') {k : ℕ} (X : Opens M)
     (hf : ∀ p ∈ X, ContMDiffAt I 𝓘(ℝ, H') ∞ f p) (B : Set H')
     (hmaps : ∀ p ∈ X, f p ∈ B)

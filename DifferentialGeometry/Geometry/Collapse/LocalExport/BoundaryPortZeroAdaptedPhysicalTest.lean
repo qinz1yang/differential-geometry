@@ -129,14 +129,14 @@ private theorem zero_adapted_phys_rescale_cancel_KA5_BAUGP
 private theorem zero_adapted_phys_unit_scalar_KA5_BAUGP
     (R lam : ℝ) (hR : R ≠ 0) (hlam : lam ≠ 0) :
     lam ^ 2 * (R⁻¹ ^ 2 * (lam⁻¹ ^ 2 * (R ^ 2 * 1))) = 1 := by
-  field_simp [hR, hlam] <;> ring
+  field_simp [hR, hlam]
 
 private theorem zero_adapted_phys_secant_cancel_KA5_BAUGP
     (R lam a b d : ℝ) (hR : R ≠ 0) (hlam : lam ≠ 0) (hd : d ≠ 0) :
     (lam * (R⁻¹ * a - R⁻¹ * b) - lam * (R⁻¹ * b - R⁻¹ * b)) /
       (lam * (R⁻¹ * d)) = (a - b) / d := by
   rw [sub_self, mul_zero, sub_zero]
-  field_simp [hR, hlam, hd] <;> ring
+  field_simp [hR, hlam, hd]
 
 theorem zero_adapted_physical
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs

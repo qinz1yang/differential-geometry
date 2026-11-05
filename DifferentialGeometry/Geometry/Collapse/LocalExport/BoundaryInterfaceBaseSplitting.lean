@@ -301,7 +301,7 @@ variable {D : BoundaryAugmentedData S S.emptySlots}
   (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
 
 theorem stage_eq_of_emptySlots (k : Fin 4) : C.stage k = S.boundaryOriginalMap := by
-  simp only [BoundaryStageChain.stage, Matrix.cons_val_zero, Matrix.cons_val_succ,
+  simp only [BoundaryStageChain.stage,
     BoundaryStageChain.g₁, BoundaryStageChain.g₂, BoundaryStageChain.E,
     BoundaryStageChain.Ψ, BoundarySupply.emptySlots_adjust, id_comp]
   fin_cases k <;> rfl

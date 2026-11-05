@@ -82,7 +82,7 @@ private theorem contDiffOn_comp_prodMk_const
     {f : ℝ × EuclideanSpace ℝ (Fin d) → ℝ} {t : ℝ}
     (hf : ContDiffOn ℝ (⊤ : ℕ∞) f (J ×ˢ Ω)) (ht : t ∈ J) :
     ContDiffOn ℝ (⊤ : ℕ∞) (fun x => f (t, x)) Ω :=
-  hf.comp (contDiffOn_const.prodMk contDiffOn_id) fun y hy => ⟨ht, hy⟩
+  hf.comp (contDiffOn_const.prodMk contDiffOn_id) fun _ hy => ⟨ht, hy⟩
 
 private theorem memLp_restrict_time_product_of_continuousOn
     {d : ℕ} {T t₀ t₁ : ℝ} {Ω : Set (EuclideanSpace ℝ (Fin d))} {a : ℝ → ℝ}

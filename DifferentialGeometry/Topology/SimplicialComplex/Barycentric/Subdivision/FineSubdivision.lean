@@ -8,7 +8,6 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdiv
 
 namespace DifferentialGeometry.Topology.Engulfing
 
-set_option linter.unusedSectionVars false
 
 open Set Metric _root_.Topology
 

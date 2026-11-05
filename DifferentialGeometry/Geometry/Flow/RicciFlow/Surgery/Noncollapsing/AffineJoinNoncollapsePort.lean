@@ -31,9 +31,9 @@ theorem exists_noncollapsed_affine_join
     (hκH : 0 < κH) (hκT : 0 < κT) :
     ∃ κ : ℝ, 0 < κ ∧
       ∀ (H K J : RetainedCoreHistory.{u})
-        (I : InitialIdentification P₀ g₀ K.toHistory)
+        (_ : InitialIdentification P₀ g₀ K.toHistory)
         (c : ℝ) (offset : ℕ)
-        (A : AffineEventPrefix K J c offset (Fin.last K.eventCount)),
+        (_ : AffineEventPrefix K J c offset (Fin.last K.eventCount)),
         (∀ i : Fin K.eventCount, (K.toHistory.event i).incoming.SingularEndpoint) →
         H.toHistory.IsPrefixOf J.toHistory → c ≤ H.horizon →
         J.horizon = K.horizon + c →

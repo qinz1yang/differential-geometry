@@ -428,7 +428,6 @@ theorem globalIntegralCurve_inner_eq_of_parallel_section
     simpa only [ContinuousLinearMap.id_apply] using hconst.symm
 
 private theorem mfderiv_globalIntegralCurve_joint_apply
-    [CompleteSpace E]
     (X : Cₛ^∞⟮I; E, TangentSpace I⟯)
     (hcomplete : ∀ x : M, ∃ gamma : ℝ → M,
       And (gamma 0 = x) (IsMIntegralCurve gamma X))
@@ -459,7 +458,6 @@ private theorem mfderiv_globalIntegralCurve_joint_apply
   rw [mfderiv_prod_eq_add_apply hPhiMD, htime]
 
 private theorem mfderiv_globalIntegralCurve_product_apply
-    [CompleteSpace E]
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     {H' : Type*} [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'}

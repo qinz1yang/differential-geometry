@@ -37,7 +37,7 @@ theorem cornered_disk_straightening_smooth {Ω : Set ℂ} {c : ℝ → ℂ}
   obtain ⟨hcpt, ⟨Ψ, hΨ⟩, hfr, hcont, hper, hinj, -, hreg, -⟩ := hΩ
   have hreg' : ∀ t, ContDiffAt ℝ ∞ c t ∧ deriv c t ≠ 0 := fun t => hreg t (by simp)
   have hc : ContDiff ℝ ∞ c := contDiff_iff_contDiffAt.mpr fun t => (hreg' t).1
-  haveI : ContinuousSMul ℝ Schoenflies.Plane := PolynormableSpace.continuousSMul ℝ Schoenflies.Plane
+  have : ContinuousSMul ℝ Schoenflies.Plane := PolynormableSpace.continuousSMul ℝ Schoenflies.Plane
   let γ : ℝ → Schoenflies.Plane := fun t => e (c t)
   have hγ : ContDiff ℝ ∞ γ := e.contDiff.comp hc
   have hγp : Function.Periodic γ 1 := fun t => by
@@ -111,7 +111,7 @@ theorem cornered_disk_straightening_smooth {Ω : Set ℂ} {c : ℝ → ℂ}
   · rw [← hFD]; exact hFinj.injOn.bijOn_image
   · rw [← hFS]; exact hFinj.injOn.bijOn_image
   · intro z v w hvw
-    haveI : ContinuousSMul ℝ ℂ := PolynormableSpace.continuousSMul ℝ ℂ
+    have : ContinuousSMul ℝ ℂ := PolynormableSpace.continuousSMul ℝ ℂ
     have hcomp : (fderiv ℝ Gs (Fs z)).comp (fderiv ℝ Fs z) = ContinuousLinearMap.id ℝ ℂ := by
       rw [← fderiv_comp z ((hGs.differentiable (by simp)) (Fs z))
         ((hFs.differentiable (by simp)) z)]
@@ -132,7 +132,7 @@ theorem cornered_disk_straightening_noCorner {Ω : Set ℂ} {c : ℝ → ℂ}
   have hct : c t₀ ∈ frontier Ω := by rw [hΩ.2.2.1]; exact mem_range_self t₀
   obtain ⟨ξ₀, hξ₀, hFξ⟩ := hs.surjOn hct
   refine ⟨Fs, hB, hbij, hs, ξ₀, hξ₀, hFξ, (1 : ℝ), one_pos, hsm.contDiffOn, fun z hz => ?_⟩
-  haveI : ContinuousSMul ℝ ℂ := PolynormableSpace.continuousSMul ℝ ℂ
+  have : ContinuousSMul ℝ ℂ := PolynormableSpace.continuousSMul ℝ ℂ
   rw [(hsm.differentiable (by simp) z).fderivWithin
     (uniqueDiffOn_convex (convex_closedBall (0 : ℂ) 1)
       ⟨0, by rw [interior_closedBall _ one_ne_zero]; simp⟩ z hz.2)]

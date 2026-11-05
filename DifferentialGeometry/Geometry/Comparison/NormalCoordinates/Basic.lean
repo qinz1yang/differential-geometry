@@ -288,7 +288,7 @@ variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
+omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [I.Boundaryless] [CompleteSpace E] [T2Space (TangentBundle I M)] [IsManifold I ∞ N] [T2Space (TangentBundle I N)] in
 private lemma mfderiv_eq_fderiv_of_identity_coordinate_maps
     (c : M → E) (d : E → N) (f : E → E) (F : M → N) (p : M)
     (hc0 : c p = 0) (hf0 : f 0 = 0)

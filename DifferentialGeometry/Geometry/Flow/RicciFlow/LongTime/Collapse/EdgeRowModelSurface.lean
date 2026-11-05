@@ -169,7 +169,7 @@ theorem edgeRowModelSurface {N W S : Type} [MetricSpace N] [ChartedSpace E3 N]
               εm / 25 * Real.sqrt (G.inner x X X)) ∧
       ∀ x : N, |Δ * FS (Θ.symm x).2 - dist (e x).snd w₀| < μ * Δ := by
   have hΔi : 0 < Δ⁻¹ := inv_pos.mpr hΔ
-  have hk' : (3 : ℕ∞) ≤ (k : ℕ∞) := ENat.coe_le_coe.mpr hk
+  have hk' : (3 : ℕ∞) ≤ (k : ℕ∞) := ENat.natCast_le_natCast.mpr hk
   have hk2 : (2 : ℕ∞) ≤ (k : ℕ∞) := le_trans (by norm_num) hk'
   have hm0 : m ≠ 0 := ne_of_gt (lt_of_lt_of_le (by norm_num) hm)
   obtain ⟨κΔ, hκΔ, hsecΔ, htrans, -, hpkg⟩ := exists_rescaled_carrier_metric κ hκnorm hκsec hΔ

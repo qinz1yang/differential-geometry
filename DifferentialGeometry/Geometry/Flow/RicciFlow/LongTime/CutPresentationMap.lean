@@ -83,7 +83,7 @@ theorem rhoHat_of_nonneg {s : ℝ} (hs : 0 ≤ s) : rhoHat s = collarStretchSymm
 theorem rhoHat_of_neg {s : ℝ} (hs : s < 0) : rhoHat s = -collarStretchSymm (-s) := by
   unfold rhoHat; simp only [not_le.mpr hs, ↓reduceIte]
 
-theorem rhoHat_of_abs_ge {s : ℝ} (hs : 7/8 ≤ |s|) : rhoHat s = s := by
+theorem rhoHat_of_abs_ge {s : ℝ} (hs : 7 / 8 ≤ |s|) : rhoHat s = s := by
   rcases le_or_gt 0 s with h | h
   · rw [rhoHat_of_nonneg h, rho_of_ge (by rwa [abs_of_nonneg h] at hs)]
   · rw [rhoHat_of_neg h, rho_of_ge (by rw [abs_of_neg h] at hs; exact hs)]; ring
@@ -119,7 +119,7 @@ theorem rmap_collar {x : ↥(cutSet F)} (i : Fin F.count) {q : Torus × ℝ}
   rw [rmap_of_mem i ht, hx, collar_symm_apply i hq]
 
 theorem rmap_eq_val {x : ↥(cutSet F)}
-    (hx : ∀ i, x.1 ∉ F.collar i '' (univ ×ˢ Icc (-7/8 : ℝ) (7/8))) : rmap x = x.1 := by
+    (hx : ∀ i, x.1 ∉ F.collar i '' (univ ×ˢ Icc (-7 / 8 : ℝ) (7 / 8))) : rmap x = x.1 := by
   by_cases h : ∃ i, x.1 ∈ (F.collar i).target
   · obtain ⟨i, hi⟩ := h
     have hq : (F.collar i).symm x.1 ∈ signedCollarSource := by

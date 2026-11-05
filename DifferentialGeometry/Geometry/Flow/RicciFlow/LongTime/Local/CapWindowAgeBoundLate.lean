@@ -71,7 +71,7 @@ theorem exists_scalar_lower_bound_of_cap_window_trace_late :
   refine ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, ?_⟩
   intro H p T₀ records hcan hRp hmp hζp pF recordsF δbound hdelta hδb qcan a₀ θcap hqcan hθ hHI
     hlow k s Gk hGk hderiv t hkt hts hcur j hj hl y A b x hanchor hage hxD hbirth haq
-  haveI : IsManifold ThreeModel 1 (H.stage k).Carrier :=
+  have : IsManifold ThreeModel 1 (H.stage k).Carrier :=
     IsManifold.of_le (I := ThreeModel) (M := (H.stage k).Carrier) (n := ∞) (by decide)
   obtain ⟨G, L, hGL⟩ := hwindow H records hcan hRp hmp hζp recordsF δbound hdelta hδb qcan a₀ θcap
     hqcan hθ hHI hlow k s Gk hGk hderiv t hkt hts hcur j hj hl y A b x hanchor hage hxD hbirth haq
@@ -210,7 +210,7 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late :
     rw [hk, hτeq]
   let v : Icc (0 : ℝ) H.toHistory.horizon :=
     ⟨t', (H.toHistory.time_nonneg _).trans hTjt'.le, ht't.le.trans t.2.2⟩
-  haveI : IsManifold ThreeModel 1 (H.toHistory.stage (H.toHistory.activeStage v)).Carrier :=
+  have : IsManifold ThreeModel 1 (H.toHistory.stage (H.toHistory.activeStage v)).Carrier :=
     IsManifold.of_le (I := ThreeModel)
       (M := (H.toHistory.stage (H.toHistory.activeStage v)).Carrier) (n := ∞) (by decide)
   have hjv : j.succ ≤ H.toHistory.activeStage v := H.toHistory.le_activeStage v j.succ hTjt'.le
@@ -259,7 +259,7 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late :
           C qcan t' :=
         ((H.finalSlab hlt).restrictIncoming le_rfl hlt le_rfl).derivativeBoundBefore_mono
           ht't.le (hfinal hlt htl)
-      haveI : IsManifold ThreeModel 1 (H.stage (Fin.last H.eventCount)).Carrier :=
+      have : IsManifold ThreeModel 1 (H.stage (Fin.last H.eventCount)).Carrier :=
         IsManifold.of_le (I := ThreeModel) (M := (H.stage (Fin.last H.eventCount)).Carrier)
           (n := ∞) (by decide)
       apply hslab (Fin.last H.eventCount) hk.symm H.horizon
@@ -279,7 +279,7 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace_late :
         · exact (H.toHistory.event i).incoming.derivativeBoundBefore_mono ht't.le
             (hcurrent i heq)
         · exact (H.toHistory.event i).incoming.derivativeBoundBefore_mono hti.le (hslabs i hlt)
-      haveI : IsManifold ThreeModel 1 (H.stage i.castSucc).Carrier :=
+      have : IsManifold ThreeModel 1 (H.stage i.castSucc).Carrier :=
         IsManifold.of_le (I := ThreeModel) (M := (H.stage i.castSucc).Carrier) (n := ∞)
           (by decide)
       apply hslab i.castSucc hi (H.time i.succ) (H.toHistory.event i).incoming

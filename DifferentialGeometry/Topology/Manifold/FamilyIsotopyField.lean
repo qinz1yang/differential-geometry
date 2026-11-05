@@ -27,7 +27,7 @@ theorem contMDiff_timeSection :
     (Bundle.contMDiff_zeroSection ℝ (TangentSpace I (M := N))).comp contMDiff_snd
   exact contMDiff_autonomizedFlowVF_section (fun (_ : ℝ) (_ : N) => (0 : E)) h0
 
-omit [I.Boundaryless] in
+omit [FiniteDimensional ℝ E] [I.Boundaryless] in
 theorem contMDiffOn_timeDerivative {F : ℝ × N → M} {s : Set (ℝ × N)} (hs : IsOpen s)
     (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ F s) :
     ContMDiffOn (𝓘(ℝ, ℝ).prod I) I.tangent ∞
@@ -137,6 +137,7 @@ theorem exists_localField [T2Space M]
       ((1 : ℝ), (0 : E)) : E) = _
     rw [h2]
 
+omit [I.Boundaryless] in
 theorem exists_bumpSection [T2Space M] [SigmaCompactSpace M]
     {T : Set (ℝ × M)} (hT : IsOpen T) {S' : Set (ℝ × M)} (hS'c : IsCompact S') (hS'T : S' ⊆ T)
     {X : ℝ → ∀ y : M, TangentSpace I y}

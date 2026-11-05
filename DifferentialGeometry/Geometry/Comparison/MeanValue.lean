@@ -108,7 +108,7 @@ theorem ofReal_abs_sub_le_mul_pathELength
     _ ≤ _ := hbdd
 
 theorem abs_sub_le_of_mvfderiv_le_ball
-    {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     (g : SmoothRiemannianMetric I M)

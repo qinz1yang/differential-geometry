@@ -183,7 +183,7 @@ theorem exists_regular_observation_noncollapsed
         p₀.modelAccuracy ≤ εcap → Dcap ≤ p₀.modelRadius → mcap ≤ p₀.modelOrder →
         δbound ≤ δmax → ρbound ≤ ρmax → p₀.recenterConstant ≤ Λ →
       ∀ (H : RetainedCoreHistory.{u})
-        (A : InitialIdentification P₀ g₀ H.toHistory)
+        (_ : InitialIdentification P₀ g₀ H.toHistory)
         (p : CutoffParameters)
         (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p),
         H.horizon < B → H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →

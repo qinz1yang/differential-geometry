@@ -130,7 +130,7 @@ theorem exists_uniform_l2_bound_of_raw_component_bound {ι : Type*}
   refine Finset.sum_le_sum fun Idx _ => ?_
   exact Finset.sum_le_sum fun Jdx _ => hcomponent α hα k Idx Jdx
 
-omit [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem l2_le_of_raw_sum
     (g : SmoothRiemannianMetric I M) (c N : ℕ) (v : ℕ → ℕ)
     (B : ℝ) (hB : 0 ≤ B) :

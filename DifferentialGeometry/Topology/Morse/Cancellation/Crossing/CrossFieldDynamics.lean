@@ -370,6 +370,7 @@ theorem isLyapunovOn.union {D : GradientLikeStrip I f a b crit} {Γ K₁ K₂ : 
     exacts [hnc₁ μ hμ (hμle.trans (min_le_left _ _)) x hx,
       hnc₂ μ hμ (hμle.trans (min_le_right _ _)) x hx]
 
+omit [I.Boundaryless] in
 theorem isLyapunovNbhd_of_isLyapunovOn [SigmaCompactSpace M] {D : GradientLikeStrip I f a b crit}
     {Γ K : Set M} {L₀ A : M → ℝ} (h : isLyapunovOn D Γ K L₀ A) (hΓ : Γ ⊆ interior K) :
     isLyapunovNbhd D Γ K := by

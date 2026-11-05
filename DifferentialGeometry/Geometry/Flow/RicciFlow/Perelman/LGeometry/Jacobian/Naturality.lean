@@ -298,9 +298,10 @@ private theorem nablaRicci_of_localPullMetric
   rw [← hg, vec3_map] at key
   exact key.symm
 
+omit [I.Boundaryless] [J.Boundaryless] in
 private theorem iterCov_two_of_localPullMetric
     [CompleteSpace E] [CompleteSpace F]
-    [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold J 1 N] [IsManifold J 2 N]
+    [IsManifold I 1 M] [IsManifold J 1 N]
     (g : SmoothRiemannianMetric I M) (g' : SmoothRiemannianMetric J N)
     {f : M → N} {hf : IsLocalDiffeomorph I J ∞ f}
     (hg : g = localPullMetric g' f hf)

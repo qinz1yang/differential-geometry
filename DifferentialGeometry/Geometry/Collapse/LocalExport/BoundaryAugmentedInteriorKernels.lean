@@ -136,7 +136,7 @@ theorem contMDiff_extend_zero_of_tsupport_subset_transportBall
     tsupport f ⊆ Metric.ball j r →
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, V) ∞ f →
     ContMDiff W.model 𝓘(ℝ, V) ∞ (Subtype.val.extend f 0) := by
-  letI : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
+  let : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   intro hball hdist hsupp hf
   have hKc : IsClosed (riemannianClosedBallOf g j.val r) :=
     Geometry.Metric.isClosed_riemannianClosedBallOf g j.val r

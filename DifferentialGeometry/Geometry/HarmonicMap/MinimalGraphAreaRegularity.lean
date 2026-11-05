@@ -126,9 +126,9 @@ theorem chartGraphArea_determinant_pos
   let oldModule : Module ℝ E := inferInstance
   let normed : NormedAddCommGroup E :=
     @InnerProductSpace.Core.toNormedAddCommGroup ℝ E _ oldAdd oldModule core
-  letI : NormedAddCommGroup E := normed
-  letI : Module ℝ E := oldModule
-  letI : InnerProductSpace ℝ E :=
+  let : NormedAddCommGroup E := normed
+  let : Module ℝ E := oldModule
+  let : InnerProductSpace ℝ E :=
     @InnerProductSpace.ofCore ℝ E _ oldAdd oldModule core.toCore
   have hcore : ∀ u v : E, inner ℝ u v = B u v := fun u v => rfl
   have hDinj : Function.Injective D := by

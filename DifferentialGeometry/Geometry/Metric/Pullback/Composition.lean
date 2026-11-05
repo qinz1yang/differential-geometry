@@ -38,7 +38,7 @@ theorem pullbackMetricCross_symm_comp_inner (g : SmoothRiemannianMetric I Q)
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] in
 theorem localPullInner_comp [IsManifold J ∞ P]
-    {ER HR : Type*} [NormedAddCommGroup ER] [NormedSpace ℝ ER] [FiniteDimensional ℝ ER]
+    {ER HR : Type*} [NormedAddCommGroup ER] [NormedSpace ℝ ER]
     [TopologicalSpace HR] {IR : ModelWithCorners ℝ ER HR}
     {R : Type*} [TopologicalSpace R] [ChartedSpace HR R] [IsManifold IR ∞ R]
     (g : SmoothRiemannianMetric IR R) (c : P → R) (hc : ContMDiff J IR ∞ c)

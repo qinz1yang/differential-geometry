@@ -134,7 +134,7 @@ def smulVec (A : Matrix (Fin 2) (Fin 2) ℤ) (v : ℤ × ℤ) : ℤ × ℤ :=
 
 theorem smulVec_eq_mulVec (A : Matrix (Fin 2) (Fin 2) ℤ) (v : ℤ × ℤ) :
     smulVec A v = LinearEquiv.finTwoArrow ℤ ℤ (A.mulVec ![v.1, v.2]) := by
-  simp [smulVec, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  simp [smulVec]
 
 theorem slopeDet_smulVec (A : Matrix (Fin 2) (Fin 2) ℤ) (v w : ℤ × ℤ) :
     slopeDet (smulVec A v) (smulVec A w) = A.det * slopeDet v w := by

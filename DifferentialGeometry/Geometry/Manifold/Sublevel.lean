@@ -19,7 +19,7 @@ variable {E H W T : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace W] [ChartedSpace H W]
   [TopologicalSpace T] [ConnectedSpace T]
 
-theorem isPreconnected_sublevel_interior_of_product [IsManifold I ∞ W]
+theorem isPreconnected_sublevel_interior_of_product
     {f : W → ℝ} {X : Set W} {a r c : ℝ}
     (D : T × Icc a r → {x : W // f x ≤ r}) (hDc : Continuous D) (hDs : Surjective D)
     (hDF : ∀ p, f (D p) = p.2)

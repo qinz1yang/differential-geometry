@@ -23,7 +23,7 @@ theorem not_mem_region_iff {L : LateCutFamily F K slices} (E : PersistentCuspExt
       c ∈ ((E.truncation i).core.interior : Set (E.truncation i).core.Carrier) ∧
         L.cores.map i t (E.after_cores.trans ht) ((E.truncation i).inclusion c) = o := by
   unfold PersistentCuspExterior.region
-  rw [dif_pos ht, mem_compl_iff, not_not]
+  rw [dite_eq_left ht, mem_compl_iff, not_not]
   simp only [mem_iUnion, mem_image]
   constructor
   · rintro ⟨i, y, ⟨c, hc, rfl⟩, rfl⟩

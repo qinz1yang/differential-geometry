@@ -71,10 +71,10 @@ theorem exists_least_ricci_direction_on_roundCylinder
       0 < mvfderiv ((𝓡 2).prod 𝓘(ℝ)) Prod.snd x w ∧
       Real.sqrt ((roundCylinderMetric (E := E) (n := 2)).inner x
         (w - cylinderAxis x) (w - cylinderAxis x)) ≤ 92354 * ε := by
-  letI : TopologicalSpace (Metric.sphere (0 : E) 1 × ℝ) := inferInstance
-  letI : IsManifold ((𝓡 2).prod 𝓘(ℝ)) ∞ (Metric.sphere (0 : E) 1 × ℝ) := inferInstance
-  letI : T2Space (Metric.sphere (0 : E) 1 × ℝ) := inferInstance
-  letI : BoundarylessManifold ((𝓡 2).prod 𝓘(ℝ)) (Metric.sphere (0 : E) 1 × ℝ) := inferInstance
+  let : TopologicalSpace (Metric.sphere (0 : E) 1 × ℝ) := inferInstance
+  let : IsManifold ((𝓡 2).prod 𝓘(ℝ)) ∞ (Metric.sphere (0 : E) 1 × ℝ) := inferInstance
+  let : T2Space (Metric.sphere (0 : E) 1 × ℝ) := inferInstance
+  let : BoundarylessManifold ((𝓡 2).prod 𝓘(ℝ)) (Metric.sphere (0 : E) 1 × ℝ) := inferInstance
   let IC := (𝓡 2).prod 𝓘(ℝ)
   let gS := scaleMetric 2 (by norm_num) (roundMetric (E := E) (n := 2))
   let gRef := roundCylinderMetric (E := E) (n := 2)

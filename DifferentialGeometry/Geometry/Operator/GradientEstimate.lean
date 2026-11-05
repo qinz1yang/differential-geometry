@@ -127,7 +127,7 @@ theorem exists_path_lintegral_speed_lt_of_mem_closedBall
 
 theorem le_four_mul_max_of_gradient_bound
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]
+    {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M]
     (g : SmoothRiemannianMetric I M) (u : M → ℝ)

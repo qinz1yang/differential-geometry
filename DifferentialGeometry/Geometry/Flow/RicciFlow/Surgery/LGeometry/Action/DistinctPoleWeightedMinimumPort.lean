@@ -162,7 +162,7 @@ theorem exists_physicalWeightedCost_minimum_of_plateau_competitor
     DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g O
   have hKclosed : IsClosed K := isClosed_le hdist continuous_const
   have hKcompact : IsCompact K := hKclosed.isCompact
-  have hOK : O ∈ K := by simp only [K, dist, mem_setOf_eq, riemannianEDistOf_self, zero_le]
+  have hOK : O ∈ K := by simp only [K, dist, mem_ofPred_eq, riemannianEDistOf_self, zero_le]
   have hfinite (y : (H.stage first).Carrier) (hy : y ∈ K) : dist y ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top hy
   have hargK (y : (H.stage first).Carrier) (hy : y ∈ K) : arg y ≤ 1 / 12 := by
@@ -206,7 +206,7 @@ theorem exists_physicalWeightedCost_minimum_of_plateau_competitor
     convert hh using 1
     funext y
     dsimp only [W, physicalWeightedCost, C, weight, arg, dist, shift, g]
-    rw [if_pos (hinsideK y y.property)]
+    rw [ite_eq_left (hinsideK y y.property)]
   have hWon : LowerSemicontinuousOn W K :=
     lowerSemicontinuous_restrict_iff.mp hsubLsc
   obtain ⟨q, hqK, hminK⟩ := LowerSemicontinuousOn.exists_isMinOn ⟨O, hOK⟩ hKcompact hWon
@@ -308,7 +308,7 @@ theorem exists_physicalWeightedCost_minimum_of_plateau_competitor
       exact WithTop.coe_le_coe.mpr (hmseed.trans hlarge.le)
     · have hWz : W z = ⊤ := by
         dsimp only [W, physicalWeightedCost]
-        exact if_neg hzinside
+        exact ite_eq_right hzinside
       rw [hWz]
       exact le_top
   have hBdd : BddBelow (Set.range W) := ⟨W q, by
@@ -555,7 +555,7 @@ theorem exists_distinct_pole_initial_weighted_minimum_and_limit
         r A v x O y hr hv hshift hroom hLsc hLower action hAC hactionSmall hplateau'
     have hM : M v = (m : WithTop ℝ) := by
       dsimp only [M, tracedPhysicalWeightedMinimum]
-      rw [dif_pos hasTime]
+      rw [dite_eq_left hasTime]
       exact hInf
     have hhi' : m / v ≤ 2 * r + 12 * v ^ 3 / rho ^ 2 := by
       have h12 : 12 * v ^ 3 / rho ^ 2 = 2 * (6 * v ^ 3 / rho ^ 2) := by ring

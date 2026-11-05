@@ -490,7 +490,7 @@ theorem zeroDomain_eq_sublevel_and_face
       (Zk.radius)⁻¹ *
         dist z Zk.center < 35 / 100 := fun z => by
     rw [mem_ball, inv_mul_lt_iff₀ hR]
-    simpa only [mul_comm]
+    simp only [mul_comm]
   have hdom : ∀ z, zspPsi (Zk.radial z) +
       zspChi (Zk.radial z) *
         (zeroAdjustedFunctional L Z k (f z) + 2 / 5 -

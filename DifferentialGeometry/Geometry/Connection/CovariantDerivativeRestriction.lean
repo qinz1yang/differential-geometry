@@ -33,7 +33,7 @@ local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 variable {U : TopologicalSpace.Opens M}
 
-private theorem totalCovDerivTensor0S_connEnd [T2Space M]
+private theorem totalCovDerivTensor0S_connEnd
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (covU : CovariantDerivative I E (TangentSpace I : U → Type _))
     (hU : ∀ (x : U) (v w : E),
@@ -99,7 +99,7 @@ private theorem totalCovDerivTensor0S_model_center {r : ℕ} (x : M)
   exact (tangentBundleCore I M).coordChange_self (achart H x) x
     (by simp) (c a)
 
-theorem totalCovDerivTensor0S_restrictOpen_of_tangentConst [T2Space M] [T2Space U]
+theorem totalCovDerivTensor0S_restrictOpen_of_tangentConst
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (covU : CovariantDerivative I E (TangentSpace I : U → Type _))
     (hU : ∀ (x : U) (v w : E),

@@ -9,7 +9,6 @@ public import DifferentialGeometry.Analysis.Calculus.ZeroSet
 @[expose] public section
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 open Set Filter
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
@@ -489,10 +488,10 @@ theorem disjoint_spheres_of_noCommon (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   have hw'n : morseNorm n w' ^ 2 = 2 * ε := dy.morseNorm_sq_of_mem_rightModelSphere hw'
   have hwrm : morseNorm n w < D.rm x hx := by
     have h0 := ModelField.morseNorm_nonneg w
-    first | nlinarith only [h0, hwn, hεx.2, hrmx] | nlinarith
+    nlinarith only [h0, hwn, hεx.2, hrmx]
   have hw'rm : morseNorm n w' < D.rm y hy := by
     have h0 := ModelField.morseNorm_nonneg w'
-    first | nlinarith only [h0, hw'n, hεy.2, hrmy] | nlinarith
+    nlinarith only [h0, hw'n, hεy.2, hrmy]
   have hwR : morseNorm n w ≤ dx.R := hwrm.le.trans (D.hrm x hx).2
   have hcap : dy.χ w' ∈ D.captured y hy :=
     D.mem_captured_of_mem_stable ⟨w', ⟨hw'rm, hw'.1⟩, rfl⟩
@@ -1011,6 +1010,7 @@ private theorem exists_level_arc_cos_lt : ∀ c w θ, 0 ≤ w → w ≤ 1 / 2 �
       (exists_level_arc_angle_mem _ (abs_nonneg _) (hk.le.trans hw1))).2
       (mul_lt_mul_of_pos_left hk (by positivity))
 
+omit [IsManifold I ∞ M] [T2Space M] [I.Boundaryless] in
 private theorem exists_level_arc_mfderiv_affine : ∀ (σ : ℝ → M) (α β t : ℝ), MDifferentiableAt 𝓘(ℝ, ℝ) I σ (α * t + β) →
     mfderiv 𝓘(ℝ, ℝ) I (fun t => σ (α * t + β)) t 1 =
       α • mfderiv 𝓘(ℝ, ℝ) I σ (α * t + β) 1 := by
@@ -1029,6 +1029,7 @@ private theorem exists_level_arc_mfderiv_affine : ∀ (σ : ℝ → M) (α β t 
   rw [h1] at h
   exact h.trans (ContinuousLinearMap.map_smul _ _ _)
 
+omit [IsManifold I ∞ M] [T2Space M] [I.Boundaryless] in
 private theorem exists_level_arc_smooth_affine : ∀ (σ : ℝ → M) (ρ α β θ : ℝ), ContMDiffOn 𝓘(ℝ, ℝ) I ∞ σ (Ioo (-ρ) ρ) →
     α * θ + β ∈ Ioo (-ρ) ρ → ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (fun t => σ (α * t + β)) θ := by
   intro σ ρ α β θ hσ hθ
@@ -1036,6 +1037,7 @@ private theorem exists_level_arc_smooth_affine : ∀ (σ : ℝ → M) (ρ α β 
     (contDiff_const.mul contDiff_id).add contDiff_const
   exact (hσ.contMDiffAt (isOpen_Ioo.mem_nhds hθ)).comp θ hcd.contMDiff.contMDiffAt
 
+omit [IsManifold I ∞ M] [T2Space M] [I.Boundaryless] in
 private theorem exists_level_arc_transverse_affine : ∀ (m : ℕ) (G : M → EuclideanSpace ℝ (Fin m)) (σ γ : ℝ → M) (ρ c : ℝ) (p : M),
     0 < ρ → ContMDiffOn 𝓘(ℝ, ℝ) I ∞ σ (Ioo (-ρ) ρ) →
     γ =ᶠ[𝓝 c] (fun t => σ (ρ * t + -(ρ * c))) → γ c = p →
@@ -3805,14 +3807,14 @@ theorem slideAnnulus_mapsTo {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradi
       intro hv0
       rw [hv0, norm_zero] at hsq
       have hy0 : y = 0 := (ModelField.morseNorm_eq_zero_iff y).1
-        (by first | nlinarith only [hsq, ModelField.morseNorm_nonneg y] | nlinarith)
+        (by nlinarith only [hsq, ModelField.morseNorm_nonneg y])
       have hwq : w = q₂ := by
         have h1 : D.flow T w = q₂ := by rw [← hyT, hy0, (D.chart q₂ hq₂).hχ0]
         rw [← D.flow_neg_flow w T, h1, D.flow_crit hq₂]
       rw [hwq] at hw
       linarith
     have hball : 2 * ε + 2 * ‖negPart (D.chart q₂ hq₂).hk y‖ ^ 2 < D.rm q₂ hq₂ ^ 2 := by
-      rw [hyu, norm_zero]; first | nlinarith only [h8, hε] | nlinarith
+      rw [hyu, norm_zero]; nlinarith only [h8, hε]
     have hlevel : morseNormalForm (D.chart q₂ hq₂).hk (g q₂) y ≤ g q₂ + ε := by
       rw [DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm_split, hyu, norm_zero]
       nlinarith
@@ -3831,7 +3833,7 @@ theorem slideAnnulus_mapsTo {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradi
     have hzu : negPart (D.chart q₂ hq₂).hk z = 0 := by
       have h0 : ‖negPart (D.chart q₂ hq₂).hk z‖ ^ 2 = 0 := by
         have := sq_nonneg ‖negPart (D.chart q₂ hq₂).hk z‖
-        first | nlinarith only [hprod, hε, this] | nlinarith
+        nlinarith only [hprod, hε, this]
       exact norm_eq_zero.1 ((pow_eq_zero_iff two_ne_zero).1 h0)
     have hfz : g ((D.chart q₂ hq₂).χ z) = g q₂ + ε := by rw [hze]; exact hft
     have hnz := (D.chart q₂ hq₂).hnorm z hzR
@@ -3999,7 +4001,7 @@ theorem slideAnnulus_mapsTo {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradi
     obtain ⟨hdesc, hh0, hbefore⟩ := descend_spec hf D (t := c) (x := x) (by rw [hx]; linarith)
       ⟨s₀, hs₀, hlt.le⟩
     have hsh0 : 0 ≤ s * D.hitTime c x := mul_nonneg hs.1 hh0
-    have hle : s * D.hitTime c x ≤ D.hitTime c x := by first | nlinarith only [hs.1, hs.2, hh0] | nlinarith
+    have hle : s * D.hitTime c x ≤ D.hitTime c x := by nlinarith only [hs.1, hs.2, hh0]
     refine ⟨⟨?_, ?_⟩, fun h1 => ?_⟩
     · rcases hle.lt_or_eq with hlt' | heq'
       · exact (hbefore _ hsh0 hlt').le
@@ -4213,7 +4215,7 @@ theorem slideAnnulus_crossing {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gra
           have h4 : ‖negPart d.hk w‖ ^ 2 = 0 := by
             have h00 : (0 : ℝ) ^ 2 = 0 := by norm_num
             rw [h00, zero_mul] at hprod
-            first | nlinarith only [hprod, hε, sq_nonneg ‖negPart d.hk w‖] | nlinarith
+            nlinarith only [hprod, hε, sq_nonneg ‖negPart d.hk w‖]
           exact norm_eq_zero.1 (pow_eq_zero_iff (n := 2) (by norm_num) |>.1 h4)
         exact ⟨w, hRMS w hwR hw0 (by rw [hwx]; exact hx'g), hwx⟩
   have hRcap : ∀ x ∈ D.rightSphere q₂ hq₂ ε c₂, x ∈ D.captured q₂ hq₂ := by
@@ -6409,7 +6411,7 @@ theorem exists_slideSetup {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradien
     have hw0 : 0 ≤ morseNorm n w := ModelField.morseNorm_nonneg w
     have hsq : morseNorm n w ^ 2 < D.rm x hx ^ 2 := by
       have := D.rm_pos x hx
-      first | nlinarith only [hw', hw0, this] | nlinarith
+      nlinarith only [hw', hw0, this]
     have hgx := hrmgap x hx
     rw [abs_le] at habs
     obtain ⟨hz1, hz2⟩ := hzI

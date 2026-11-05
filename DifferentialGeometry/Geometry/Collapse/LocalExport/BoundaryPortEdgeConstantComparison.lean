@@ -63,7 +63,7 @@ theorem exists_unit_speed_minimizing_segment_rescaled (g : SmoothRiemannianMetri
     have hzy0 : z = y := by
       have h : dist z y = 0 := by rw [hzy, sub_self]
       exact dist_eq_zero.mp h
-    rwa [← hzdef, hzy0]
+    rw [← hzdef, hzy0]
   have hunit : Real.sqrt (g.inner x w₀ w₀) = 1 := by rw [hw₀, Real.sqrt_one]
   have hle : ∀ a c : ℝ, a ≤ c → dist (intrinsicGeodesic g hEnorm x w₀ a)
       (intrinsicGeodesic g hEnorm x w₀ c) ≤ c - a := fun a c hac => by

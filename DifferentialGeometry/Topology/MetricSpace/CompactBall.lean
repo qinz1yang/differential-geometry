@@ -84,7 +84,7 @@ theorem Isometry.eventually_isCompact_scaled_closedBall
 namespace DifferentialGeometry
 
 theorem IsCompact.exists_closedBall_subset_ball {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] {K : Set E} (hK : IsCompact K) {r : ℝ} (hr : 0 < r)
+    {K : Set E} (hK : IsCompact K) {r : ℝ} (hr : 0 < r)
     (hKr : K ⊆ Metric.ball 0 r) : ∃ R < r, K ⊆ Metric.closedBall 0 R := by
   rcases K.eq_empty_or_nonempty with he | hne
   · exact ⟨r / 2, by linarith, by rw [he]; exact empty_subset _⟩

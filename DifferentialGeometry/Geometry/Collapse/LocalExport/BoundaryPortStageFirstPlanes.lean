@@ -148,28 +148,21 @@ theorem pruned_graph_properties
 private theorem tcp06_explicit_point_aux_finrank_BAUGP
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
-    (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4) (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
+    (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4)
     (Γ sg eg : ℝ) (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
-    (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg) (heg1 : eg < 1 / 100)
+    (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg)
     (hegΓ : eg < Γ * sg / 100) (j : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset)
     (Φ : ℝ² → BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
     (hsm : ContDiff ℝ ∞ Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1))
     (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
     (hTG : stageGraphComparison P eg Φ
       (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1)
-    (hprune : ∀ a : MarkerIndex P.toLocalChartFamilyWithEdgeFamilyOn,
-      ρ (markerCentre P.toLocalChartFamilyWithEdgeFamilyOn a) ≤ ρ j.1 / 2 → ∀ u v,
-      blockMarkerCLM (markerTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero a) (fderiv ℝ Φ u v) = 0)
-    (hscale : ∀ u v,
-      blockMarkerCLM (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) (fderiv ℝ Φ u v) = 0)
     (p : X) (hp : p ∈ ball j.1 (200 * ρ j.1))
     (hηp : ‖circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
-      7) (x : BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
-    (hpx : globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero p = x) :
+      7) :
     Module.finrank ℝ (LinearMap.range (fderiv ℝ Φ (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1
         ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
             BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))) = 2  := by
-  subst hpx
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hC : 0 < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
   have hsm2 : ContDiff ℝ 2 Φ := hsm.of_le (by simp)
@@ -180,20 +173,15 @@ private theorem tcp06_explicit_point_aux_finrank_BAUGP
 private theorem tcp06_explicit_point_aux_hausdorff_BAUGP
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
-    (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4) (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
+    (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4)
     (Γ sg eg : ℝ) (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
-    (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg) (heg1 : eg < 1 / 100)
+    (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg)
     (hegΓ : eg < Γ * sg / 100) (j : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset)
     (Φ : ℝ² → BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
     (hsm : ContDiff ℝ ∞ Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1))
     (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
     (hTG : stageGraphComparison P eg Φ
       (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1)
-    (hprune : ∀ a : MarkerIndex P.toLocalChartFamilyWithEdgeFamilyOn,
-      ρ (markerCentre P.toLocalChartFamilyWithEdgeFamilyOn a) ≤ ρ j.1 / 2 → ∀ u v,
-      blockMarkerCLM (markerTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero a) (fderiv ℝ Φ u v) = 0)
-    (hscale : ∀ u v,
-      blockMarkerCLM (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) (fderiv ℝ Φ u v) = 0)
     (p : X) (hp : p ∈ ball j.1 (200 * ρ j.1))
     (hηp : ‖circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
       7) (x : BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
@@ -219,20 +207,14 @@ private theorem tcp06_explicit_point_aux_hausdorff_BAUGP
 private theorem tcp06_explicit_point_aux_normal_BAUGP
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
-    (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4) (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
-    (Γ sg eg : ℝ) (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
-    (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg) (heg1 : eg < 1 / 100)
-    (hegΓ : eg < Γ * sg / 100) (j : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset)
+    (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
+    (eg : ℝ) (heg1 : eg < 1 / 100)
+    (j : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset)
     (Φ : ℝ² → BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
     (hsm : ContDiff ℝ ∞ Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1))
     (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
     (hTG : stageGraphComparison P eg Φ
       (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1)
-    (hprune : ∀ a : MarkerIndex P.toLocalChartFamilyWithEdgeFamilyOn,
-      ρ (markerCentre P.toLocalChartFamilyWithEdgeFamilyOn a) ≤ ρ j.1 / 2 → ∀ u v,
-      blockMarkerCLM (markerTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero a) (fderiv ℝ Φ u v) = 0)
-    (hscale : ∀ u v,
-      blockMarkerCLM (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) (fderiv ℝ Φ u v) = 0)
     (p : X) (hp : p ∈ ball j.1 (200 * ρ j.1))
     (hηp : ‖circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
       7) :
@@ -274,24 +256,11 @@ private theorem tcp06_explicit_point_aux_normal_BAUGP
 private theorem tcp06_explicit_point_aux_scale_BAUGP
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
-    (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4) (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
-    (Γ sg eg : ℝ) (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
-    (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg) (heg1 : eg < 1 / 100)
-    (hegΓ : eg < Γ * sg / 100) (j : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset)
+    (j : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset)
     (Φ : ℝ² → BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
-    (hsm : ContDiff ℝ ∞ Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1))
-    (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
-    (hTG : stageGraphComparison P eg Φ
-      (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1)
-    (hprune : ∀ a : MarkerIndex P.toLocalChartFamilyWithEdgeFamilyOn,
-      ρ (markerCentre P.toLocalChartFamilyWithEdgeFamilyOn a) ≤ ρ j.1 / 2 → ∀ u v,
-      blockMarkerCLM (markerTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero a) (fderiv ℝ Φ u v) = 0)
+    (p : X)
     (hscale : ∀ u v,
-      blockMarkerCLM (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) (fderiv ℝ Φ u v) = 0)
-    (p : X) (hp : p ∈ ball j.1 (200 * ρ j.1))
-    (hηp : ‖circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
-      7) (x : BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
-    (hpx : globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero p = x) :
+      blockMarkerCLM (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) (fderiv ℝ Φ u v) = 0) :
       LinearMap.range (fderiv ℝ Φ (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1
           ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
               BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²)) ≤
@@ -307,20 +276,12 @@ private theorem tcp06_explicit_point_aux_scale_BAUGP
 private theorem tcp06_explicit_point_aux_marker_BAUGP
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
-    (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4) (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
-    (Γ sg eg : ℝ) (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
-    (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg) (heg1 : eg < 1 / 100)
-    (hegΓ : eg < Γ * sg / 100) (j : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset)
+    (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4)
+    (j : P.toLocalChartFamilyWithEdgeFamilyOn.circle.finite_centres.toFinset)
     (Φ : ℝ² → BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
-    (hsm : ContDiff ℝ ∞ Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1))
-    (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
-    (hTG : stageGraphComparison P eg Φ
-      (circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1)
     (hprune : ∀ a : MarkerIndex P.toLocalChartFamilyWithEdgeFamilyOn,
       ρ (markerCentre P.toLocalChartFamilyWithEdgeFamilyOn a) ≤ ρ j.1 / 2 → ∀ u v,
       blockMarkerCLM (markerTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero a) (fderiv ℝ Φ u v) = 0)
-    (hscale : ∀ u v,
-      blockMarkerCLM (scaleBlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero) (fderiv ℝ Φ u v) = 0)
     (p : X) (hp : p ∈ ball j.1 (200 * ρ j.1))
     (hηp : ‖circleCoord P.toLocalChartFamilyWithEdgeFamilyOn j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
       7) (x : BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²))
@@ -407,11 +368,11 @@ theorem first_stage_plane_of_explicit_graph
               (markerTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero a) :
                   BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →L[ℝ] ℝ) :
               BlockSpace (fun _ : BlockTag P.toLocalChartFamilyWithEdgeFamilyOn P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
-  refine ⟨tcp06_explicit_point_aux_finrank_BAUGP P hΛ hΛ200 hβ hγβ Γ sg eg hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ j Φ hsm hown hb hTG hprune hscale p hp hηp x hpx,
-    tcp06_explicit_point_aux_hausdorff_BAUGP P hΛ hΛ200 hβ hγβ Γ sg eg hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ j Φ hsm hown hb hTG hprune hscale p hp hηp x hpx,
-    (fun q hq => tcp06_explicit_point_aux_normal_BAUGP P hΛ hΛ200 hβ hγβ Γ sg eg hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ j Φ hsm hown hb hTG hprune hscale p hp hηp q (hq.trans hpx.symm)),
-    tcp06_explicit_point_aux_scale_BAUGP P hΛ hΛ200 hβ hγβ Γ sg eg hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ j Φ hsm hown hb hTG hprune hscale p hp hηp x hpx,
-    tcp06_explicit_point_aux_marker_BAUGP P hΛ hΛ200 hβ hγβ Γ sg eg hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ j Φ hsm hown hb hTG hprune hscale p hp hηp x hpx⟩
+  refine ⟨tcp06_explicit_point_aux_finrank_BAUGP P hΛ hΛ200 Γ sg eg hΓ hΓ1 hsg hsgΓ hsgC heg hegΓ j Φ hsm hown hb hTG p hp hηp,
+    tcp06_explicit_point_aux_hausdorff_BAUGP P hΛ hΛ200 Γ sg eg hΓ hΓ1 hsg hsgΓ hsgC heg hegΓ j Φ hsm hown hb hTG p hp hηp x hpx,
+    (fun q hq => tcp06_explicit_point_aux_normal_BAUGP P hβ hγβ eg heg1 j Φ hsm hown hb hTG p hp hηp q (hq.trans hpx.symm)),
+    tcp06_explicit_point_aux_scale_BAUGP P j Φ p hscale,
+    tcp06_explicit_point_aux_marker_BAUGP P hΛ hΛ200 j Φ hprune p hp hηp x hpx⟩
 
 open Classical in
 theorem first_stage_planes_of_table

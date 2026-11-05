@@ -77,7 +77,7 @@ theorem isConnected_open_partition_of_card_connectedComponents_le_two
       exact ⟨x', by rw [← heq]; exact mem_connectedComponent, rfl⟩
   exact ⟨hAeq.symm ▸ himg a', hBeq.symm ▸ himg b'⟩
 
-theorem exists_unique_component_of_continuous {ι X M : Type*} [Finite ι]
+theorem exists_unique_component_of_continuous {ι X M : Type*}
     [TopologicalSpace X] [TopologicalSpace M] [ConnectedSpace M] (U : ι → Set X) (hopen : ∀ i, IsOpen (U i))
     (hdisj : Pairwise fun i j => Disjoint (U i) (U j)) (hcov : ⋃ i, U i = univ) (f : M → X)
     (hf : Continuous f) : ∃! i, range f ⊆ U i := by

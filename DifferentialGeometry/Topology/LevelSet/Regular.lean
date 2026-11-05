@@ -186,7 +186,7 @@ theorem mem_closure_strict_levels_of_fderiv_ne_zero
   simpa only [hep] using And.intro hpos hneg
 
 theorem mem_closure_Ioo_of_mfderiv_ne_zero {E H M : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M]
+    [NormedSpace ℝ E] [TopologicalSpace H] [TopologicalSpace M]
     [ChartedSpace H M] {I : ModelWithCorners ℝ E H} [I.Boundaryless] {f : M → ℝ} {x : M}
     (hf : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ f x) (hd : mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) (c : ℝ) :
     (f x < c → x ∈ closure {y | f x < f y ∧ f y < c}) ∧
@@ -287,7 +287,7 @@ theorem mem_closure_Ioo_of_mfderiv_ne_zero {E H M : Type*} [NormedAddCommGroup E
   exact ⟨above, below⟩
 
 theorem interior_setOf_le_eq_setOf_lt {E H M : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] [TopologicalSpace M]
+    [NormedSpace ℝ E] [TopologicalSpace H] [TopologicalSpace M]
     [ChartedSpace H M] {I : ModelWithCorners ℝ E H} [I.Boundaryless] {f : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x, f x = 0 → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) :

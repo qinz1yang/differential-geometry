@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Topology.Manifold
 theorem exists_supported_vertical_compression
     {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {J : ModelWithCorners ℝ E H}
-    [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N] [CompactSpace N]
+    [TopologicalSpace N] [ChartedSpace H N] [CompactSpace N]
     {r R ε : ℝ} (hr : 0 < r) (hrR : r < R) (hε : 0 < ε) :
     ∃ C : Diffeomorph (J.prod 𝓘(ℝ)) (J.prod 𝓘(ℝ)) (N × ℝ) (N × ℝ) ∞,
       (∀ q : N × ℝ, |q.2| ≤ r → |(C q).2| < ε) ∧

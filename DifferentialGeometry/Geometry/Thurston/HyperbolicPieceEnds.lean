@@ -47,7 +47,7 @@ variable {Γ : Type*} [Group Γ] [MulAction Γ E] [ContinuousConstSMul Γ E]
   [ProperlyDiscontinuousSMul Γ E]
 
 omit [NormedSpace ℝ E] [ContinuousConstSMul Γ E] in
-theorem finite_setOf_smul_inter_nonempty [ProperSpace E] {F L : Set E} (hF : IsCompact F)
+theorem finite_setOf_smul_inter_nonempty {F L : Set E} (hF : IsCompact F)
     (hL : IsCompact L) : {γ : Γ | (γ • F ∩ L).Nonempty}.Finite :=
   ProperlyDiscontinuousSMul.finite_disjoint_inter_image hF hL
 

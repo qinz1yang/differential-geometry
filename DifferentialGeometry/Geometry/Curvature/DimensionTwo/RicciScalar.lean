@@ -205,7 +205,6 @@ private theorem curvature_diag_eq_wedge
 
 theorem eq_scalar_div_two_formula_of_finrank_eq_two
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace Real V]
-    [FiniteDimensional Real V]
     (h : Module.finrank Real V = 2) (R : V → V → V → V → Real)
     (hR : IsAlgCurvForm R) (S : Real) (b : OrthonormalBasis (Fin 2) Real V)
     (hS : S = ∑ i, ∑ j, R (b i) (b j) (b j) (b i)) :

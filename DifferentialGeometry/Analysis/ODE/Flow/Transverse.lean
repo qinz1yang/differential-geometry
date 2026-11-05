@@ -18,6 +18,7 @@ variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpac
   [ChartedSpace H M]
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Space M] [I.Boundaryless]
 
+omit [I.Boundaryless] in
 theorem exists_isInjImmersionOn_flow_of_transverse (Φ : Flow ℝ M)
     (hΦ : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun p : ℝ × M => Φ p.1 p.2))
     {X : (x : M) → TangentSpace I x}

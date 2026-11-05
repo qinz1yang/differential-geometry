@@ -23,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 private theorem kl82_datum_margin_R_O78 (N r0 Q ds Aa T : ℝ)
-    (hr0 : 0 < r0) (hQ : 0 < Q) (hAa : 0 < Aa) (hT : 0 < T)
+    (hr0 : 0 < r0) (hQ : 0 < Q)
     (hds7 : ds < 7 * r0 / 16) (hNA : 8192 * (Aa + 16 * T + 1) ^ 2 < N)
     (hs2 : N * (r0 ^ 2)⁻¹ * (r0 / 16) ^ 2 / 2 < Q * (7 * r0 / 16 - ds) ^ 2) :
     ds + (Aa + 16 * T + 1) / Real.sqrt Q < ds + (7 * r0 / 16 - ds) / 4 := by
@@ -237,7 +237,7 @@ theorem blowup_datum_R (N : ℝ) (hN : 1 ≤ N) :
       change (x.1 : ℝ) - T / Q ≤ x.1; linarith only [div_pos hT hQ]
     have hℓ : 0 < 7 * r0 / 16 - ds := sub_pos.mpr hds7
     have hmarg : ds + (Aa + 16 * T + 1) / Real.sqrt Q < ds + (7 * r0 / 16 - ds) / 4 :=
-      kl82_datum_margin_R_O78 N r0 Q ds Aa T hr0 hQ hAa hT hds7 hNA hs2
+      kl82_datum_margin_R_O78 N r0 Q ds Aa T hr0 hQ hds7 hNA hs2
     have hR0 : ds + (7 * r0 / 16 - ds) / 4 ≤ r0 / 2 := by linarith only [hds7, hds0, hr0]
     have hwin : ((x.1 : Icc (0 : ℝ) H.horizon) : ℝ) - (as : ℝ) = T / Q := by
       change (x.1 : ℝ) - ((x.1 : ℝ) - T / Q) = T / Q

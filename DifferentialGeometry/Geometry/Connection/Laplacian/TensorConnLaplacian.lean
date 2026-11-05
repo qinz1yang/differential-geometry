@@ -1050,7 +1050,7 @@ private lemma bilinear_trace_eq_of_expansion
     intro i
     rw [hB i]
     simp only [map_sum, ContinuousLinearMap.map_smul, sum_apply,
-      smul_apply, Finset.smul_sum, smul_smul]
+      smul_apply, smul_smul]
     exact Finset.sum_comm
   rw [Finset.sum_congr rfl (fun i _ => h_expand i)]
   rw [Finset.sum_comm (f := fun i j =>
@@ -1060,9 +1060,9 @@ private lemma bilinear_trace_eq_of_expansion
   rw [Finset.sum_comm]
   simp_rw [← Finset.sum_smul, ha]
   rw [Finset.sum_eq_single j]
-  · rw [if_pos rfl, one_smul]
+  · rw [ite_eq_left rfl, one_smul]
   · intro k _ hk
-    rw [if_neg (Ne.symm hk), zero_smul]
+    rw [ite_eq_right (Ne.symm hk), zero_smul]
   · intro hj
     exact (hj (Finset.mem_univ j)).elim
 

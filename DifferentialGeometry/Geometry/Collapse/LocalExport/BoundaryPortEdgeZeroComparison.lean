@@ -207,15 +207,15 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 private theorem rescale_unit_factor (r d : ℝ) (hr : r ≠ 0) (hd : d ≠ 0) :
     r⁻¹ ^ 2 * ((r / d) ^ 2 * d ^ 2) = 1 := by
-  field_simp [hr, hd] <;> ring
+  field_simp [hr, hd]
 
 private theorem rescale_length_inverse (r d : ℝ) (hr : r ≠ 0) (hd : d ≠ 0) :
     r / d = (r⁻¹ * d)⁻¹ := by
-  field_simp [hr, hd] <;> ring
+  field_simp [hr, hd]
 
 private theorem rescale_radius_factor (R r d z : ℝ) (hr : r ≠ 0) (hd : d ≠ 0) :
     R / r * (r / d * z) = R / d * z := by
-  field_simp [hr, hd] <;> ring
+  field_simp [hr, hd]
 
 private theorem radial_alignment_increment (c a dx dy di ux uy : ℝ) :
     c * (dy - dx) - a * (uy - ux) =
@@ -224,20 +224,20 @@ private theorem radial_alignment_increment (c a dx dy di ux uy : ℝ) :
 
 private theorem rescale_unit_product (r d : ℝ) (hr : r ≠ 0) (hd : d ≠ 0) :
     r / d * (r⁻¹ * d) = 1 := by
-  field_simp [hr, hd] <;> ring
+  field_simp [hr, hd]
 
 private theorem rescale_radius_cancel (R r c z : ℝ) (hR : R ≠ 0) (hr : r ≠ 0) :
     R / r * (c * R⁻¹ * z) = c * (r⁻¹ * z) := by
-  field_simp [hR, hr] <;> ring
+  field_simp [hR, hr]
 
 private theorem rescale_radial_increment (R r dy dx uy ux : ℝ) (hR : R ≠ 0) (hr : r ≠ 0) :
     R / r * (dy - dx) - r⁻¹ * (uy - ux) =
       R / r * ((dy - R⁻¹ * uy) - (dx - R⁻¹ * ux)) := by
-  field_simp [hR, hr] <;> ring
+  field_simp [hR, hr]; ring
 
 private theorem rescale_error_factor (R r c z : ℝ) (hR : R ≠ 0) (hr : r ≠ 0) :
     c * (r⁻¹ * z) = R / r * (c * (R⁻¹ * z)) := by
-  field_simp [hR, hr] <;> ring
+  field_simp [hR, hr]
 
 theorem EdgeFamilyOn.test_phys (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂)
     {j : X} (hj : j ∈ F.centres) {x y : X} (hx : x ∈ ball j (100 * Δ * ρ j))

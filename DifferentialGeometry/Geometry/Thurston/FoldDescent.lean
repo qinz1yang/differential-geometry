@@ -160,7 +160,7 @@ theorem HasThurstonAtlas.foldRestrictOpen {g : SmoothRiemannianMetric I X}
   hg.restrictOpen N
 
 omit hM hT2M in
-theorem metricFiberCompatible_of_foldPairs [IsManifold I ∞ M] [T2Space M]
+theorem metricFiberCompatible_of_foldPairs
     (g : SmoothRiemannianMetric I X)
     (N : TopologicalSpace.Opens X) (F : N → M) (hF : IsLocalDiffeomorph I I ∞ F)
     (hpair : ∀ y y' : N, F y = F y' → ∃ γ : X ≃ₘ⟮I, I⟯ X,

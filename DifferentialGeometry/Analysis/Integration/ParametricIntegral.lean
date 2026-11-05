@@ -32,7 +32,7 @@ theorem contDiffOn_integral_of_contDiffOn {rho : ℝ → ℂ → ℝ} {V : Set �
   simpa only [Function.uncurry_apply_pair, integral_subtype hK.measurableSet] using h' 
 
 theorem contDiffOn_intervalIntegral {H F : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
     {U : Set H} (hU : IsOpen U) {S : Set ℝ} (hS : IsOpen S) {a b : ℝ}
     (hab : Set.uIcc a b ⊆ S) {G : H × ℝ → F}
     (hG : ContDiffOn ℝ ∞ G (U ×ˢ S)) :

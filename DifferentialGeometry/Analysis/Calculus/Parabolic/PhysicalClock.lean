@@ -21,7 +21,6 @@ theorem physical_clock_heat_operator
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [I.Boundaryless]
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     [IsManifold I ∞ M]
     (g : SmoothRiemannianMetric I M)

@@ -93,7 +93,7 @@ theorem chain_stage_step {bc L₀ gc L c₀ c₁ Ξ S e Γ : ℝ} (hbc : 0 ≤ b
 
 theorem chain_stage_zero {bc L₀ gc L c Ξ S e Γ : ℝ} (hbc : 0 ≤ bc) (hL₀ : 0 ≤ L₀)
     (hgc : 0 ≤ gc) (hgcb : gc ≤ bc) (hL : 0 ≤ L) (hLL : L ≤ L₀) (hΞ : 0 ≤ Ξ)
-    (hΞc : Ξ < c / (16 * (1 + bc) * (1 + L₀))) (hS : 0 ≤ S) (hS1 : S ≤ 1 / 2) (hΓ : 0 ≤ Γ)
+    (hΞc : Ξ < c / (16 * (1 + bc) * (1 + L₀))) (hS : 0 ≤ S) (hS1 : S ≤ 1 / 2)
     (hΓc : Γ ≤ c / 16) (he : e < Γ * S / 100) :
     5 / 3 * Ξ * S < c ∧ (5 / 3 * Ξ * S * gc * L + Ξ * L + e) < c := by
   set A : ℝ := 16 * (1 + bc) * (1 + L₀) with hA
@@ -202,7 +202,7 @@ theorem chain_numbers :
   have hbc : 0 ≤ (earlyDataShared K).bcut := hgc.trans hb
   have hL₀ : 0 ≤ (earlyDataShared K).L₀ := hLg.trans hL
   obtain ⟨hc01, hc0S, hc0κ, hc0, hc12, hc1S, hc1κ, hc1, hc2⟩ := st.target_bounds
-  obtain ⟨hΞ0p, hΞ01, hΞ0c, hS0p, hS01, -, -, -, -, -, he0, -, hΓ0p, hΓ0c, -⟩ :=
+  obtain ⟨hΞ0p, hΞ01, hΞ0c, hS0p, hS01, -, -, -, -, -, he0, -, -, hΓ0c, -⟩ :=
     st.stage_bounds 0
   obtain ⟨hΞ1p, hΞ11, hΞ1c, hS1p, hS11, -, -, -, -, -, he1, -, hΓ1p, hΓ1c, -⟩ :=
     st.stage_bounds 1
@@ -210,7 +210,7 @@ theorem chain_numbers :
     st.stage_bounds 2
   have hc0p := st.c_pos 0
   have hc1p := st.c_pos 1
-  have k0 := chain_stage_zero hbc hL₀ hgc hb hLg hL hΞ0p.le hΞ0c hS0p.le hS01.le hΓ0p.le
+  have k0 := chain_stage_zero hbc hL₀ hgc hb hLg hL hΞ0p.le hΞ0c hS0p.le hS01.le
     hΓ0c he0
   have k1 := chain_stage_step hbc hL₀ hgc hb hLg hL hc0p.le (by linarith only [hc0]) hc01 hΞ1p.le hΞ1c
     hΞ11.le hS1p.le hS11.le hΓ1c he1

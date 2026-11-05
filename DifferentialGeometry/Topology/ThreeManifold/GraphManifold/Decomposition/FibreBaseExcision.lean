@@ -190,7 +190,7 @@ private theorem closedCarrierBoundaryless (hc : C.kind = .closed) :
 
 private theorem firstInterior {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [TopologicalSpace M]
-    [ChartedSpace H M] [IsManifold I ∞ M] (p : M × Circle)
+    [ChartedSpace H M] (p : M × Circle)
     (hp : (I.prod (𝓡 1)).IsInteriorPoint p) : I.IsInteriorPoint p.1 := by
   have h : p ∈ (I.prod (𝓡 1)).interior (M × Circle) := hp
   rw [ModelWithCorners.interior_prod] at h

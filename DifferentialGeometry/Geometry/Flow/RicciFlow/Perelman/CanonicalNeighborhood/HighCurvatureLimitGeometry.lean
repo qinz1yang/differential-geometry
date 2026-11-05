@@ -204,9 +204,8 @@ theorem highCurvatureFlowSequence_ancient_limit_nonnegative_complete
   intro s hs
   refine ⟨hsec s hs, ?_⟩
   apply ancient_metric_complete_of_sectional_nonnegative P.limit G hGsol _ hsec s hs
-  · change RiemannianMetricComplete (G 0)
-    rw [hG0]
-    exact ⟨P.limit_complete.complete⟩
+  rw [hG0]
+  exact ⟨P.limit_complete.complete⟩
 
 theorem highCurvatureFlowSequence_ancient_limit_geometry
     {T theta : ℝ} (hT : 0 < T)

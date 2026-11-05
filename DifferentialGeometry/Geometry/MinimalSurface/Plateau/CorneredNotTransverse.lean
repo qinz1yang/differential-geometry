@@ -80,11 +80,13 @@ private theorem fderivWithin_of_mem_nhds_cornered_R13
     fderivWithin ℝ G S z = fderiv ℝ G z :=
   fderivWithin_of_mem_nhds hS
 
+omit [FiniteDimensional ℝ E] in
 private theorem injective_of_eq_comp_cornered_R13
     {D A : ℂ →L[ℝ] E} {P : ℂ →L[ℝ] ℂ} (hD : D = A.comp P)
     (hA : Function.Injective A) (hP : Function.Injective P) : Function.Injective D :=
   hD.symm ▸ hA.comp hP
 
+omit [FiniteDimensional ℝ E] in
 private theorem not_surjective_coprod_neg_of_range_comp_eq_cornered_R13
     (A C : ℂ →L[ℝ] E) (P Q : ℂ →L[ℝ] ℂ)
     (hP : Function.Surjective P)

@@ -164,7 +164,7 @@ open _root_.Manifold MeasureTheory in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [InnerProductSpace ℝ E] [I.Boundaryless] [PseudoEMetricSpace M] in
+omit [InnerProductSpace ℝ E] [I.Boundaryless] [PseudoEMetricSpace M] [SecondCountableTopology M] in
 theorem tail_in_single_sheet
     [RegularSpace (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)]
     (g : SmoothRiemannianMetric I M)
@@ -432,7 +432,7 @@ theorem sheet_homeomorph (y : M) :
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [InnerProductSpace ℝ E] [I.Boundaryless] [PseudoEMetricSpace M] in
+omit [InnerProductSpace ℝ E] [I.Boundaryless] [PseudoEMetricSpace M] [SecondCountableTopology M] in
 theorem lift_the_limit
     [RegularSpace (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)]
     (g : SmoothRiemannianMetric I M)
@@ -482,7 +482,7 @@ theorem lift_the_limit
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [InnerProductSpace ℝ E] [I.Boundaryless] in
+omit [InnerProductSpace ℝ E] [I.Boundaryless] [SecondCountableTopology M] in
 theorem completeSpace_of_complete [CompleteSpace M]
     [RegularSpace (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)]
     (g : SmoothRiemannianMetric I M)

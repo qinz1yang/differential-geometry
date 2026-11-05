@@ -17,7 +17,6 @@ public import DifferentialGeometry.Geometry.Bundle.TangentMap
 @[expose] public section
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 open Set Filter
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
@@ -159,6 +158,7 @@ private theorem sign_blockMat_mul_kernel_complement {ℓ k : ℕ} (hℓn : ℓ �
   rw [sign_mul, sign_mul, sign_pos hGm, mul_one] at hsign
   exact hsign
 
+omit [IsManifold I ∞ M] [T2Space M] [I.Boundaryless] in
 private theorem mfderiv_comp_eq_zero_of_constant_path (ψ : (Fin 2 → ℝ) → M) : ∀ {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] (G : M → F) (C : F)
     (y : Fin 2 → ℝ) (γ : ℝ → Fin 2 → ℝ) (u : Fin 2 → ℝ),
     MDifferentiableAt I 𝓘(ℝ, F) G (ψ y) → MDifferentiableAt 𝓘(ℝ, Fin 2 → ℝ) I ψ y →
@@ -181,6 +181,7 @@ private theorem mfderiv_comp_eq_zero_of_constant_path (ψ : (Fin 2 → ℝ) → 
         (((1 : ℝ →L[ℝ] ℝ).smulRight u) 1)) := by rw [h6]
     _ = 0 := h5
 
+omit [T2Space M] [I.Boundaryless] in
 private theorem continuousOn_mfderiv_apply_tangent_family : ∀ {r : ℕ} (G : M → EuclideanSpace ℝ (Fin r)) (O : Set M), IsOpen O →
     ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin r)) ∞ G O → ∀ {d : ℕ} (S : Set (Fin d → ℝ))
     (φ : (Fin d → ℝ) → M) (v : (Fin d → ℝ) → Fin n → ℝ), MapsTo φ S O →

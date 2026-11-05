@@ -38,7 +38,7 @@ theorem mfderiv_val_lift (K : ObservedHistory.{u}) (j0 last : Fin (K.eventCount 
 theorem metric_compare_sharp (H : FiniteVolumeHyperbolicModel.{u}) (K : ObservedHistory.{u})
     (j0 : Fin (K.eventCount + 1)) (J : H.Carrier → (K.stage j0).Carrier) {t s η δ ε : ℝ}
     (ht0 : 0 < t) (hts : t ≤ s) (hs2 : s ≤ 2 * t) (hs : s ≤ K.horizon) (hη0 : 0 ≤ η)
-    (hδ0 : 0 ≤ δ) (hε : 0 < ε) (hε1 : ε ≤ 1) (hη : 10 * η ≤ ε) (hδ : 10 * δ ≤ ε)
+    (_ : 0 ≤ δ) (hε : 0 < ε) (hε1 : ε ≤ 1) (hη : 10 * η ≤ ε) (hδ : 10 * δ ≤ ε)
     (hj0 : actS K t = j0) {last : Fin (K.eventCount + 1)} (hlast : actS K s = last)
     (hle : j0 ≤ last) {B : Set H.Carrier} (hB : IsOpen B)
     (hW : ∀ r ∈ Icc t s, DefectAllAt K j0 J B η r)

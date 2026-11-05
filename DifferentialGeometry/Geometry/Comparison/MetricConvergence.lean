@@ -23,7 +23,6 @@ theorem eventually_mapMetricApproximationOn_of_tendsto_metricDerivNorm
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [CompleteSpace E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-    [SigmaCompactSpace M]
     {g : α → SmoothRiemannianMetric I M} {ginf : SmoothRiemannianMetric I M}
     {k : ℕ} {δ : ℝ} (hδ : 0 < δ)
     (h : ∀ j ≤ k, TendstoUniformly

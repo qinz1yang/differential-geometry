@@ -88,7 +88,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] in
-
 theorem coordinateModelAtlas_iff_actualModelAtlas
     (g : DifferentialGeometry.SmoothRiemannianMetric I M) (k : CoordinateModel) :
     CoordinateModelAtlas g k ↔ ModelAtlas g (coordinateModelMetric k) :=

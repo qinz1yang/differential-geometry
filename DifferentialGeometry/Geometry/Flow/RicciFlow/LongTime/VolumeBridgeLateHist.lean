@@ -84,7 +84,7 @@ theorem history_late_chain (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
             simp only [Fin.val_succ, Fin.val_castSucc] at h1 ⊢
             omega
           have h := hstep0 i hk
-          simp only [u, h1, h2, if_true, if_false]
+          simp only [u, h1, h2, ite_true, ite_false]
           subst hk
           exact h
         · have h3 : T0 < H.time i.castSucc := by
@@ -93,10 +93,10 @@ theorem history_late_chain (H : ObservedHistory.{u}) {c : ℝ} (hc : 0 < c)
           have hnx : T0 < H.time i.succ := h3.trans (H.time_strictMono (Fin.castSucc_lt_succ))
           have h := event_step (H.event i) hc (H.time_nonneg _) (hRev i) (hB i hnx)
           rw [H.event_output i, H.event_initial i] at h
-          simp only [u, h1, h2, if_false]
+          simp only [u, h1, h2, ite_false]
           exact h
     have h0 : u (Fin.last H.eventCount) ≤ u 0 := hu (Fin.zero_le _)
-    have hz : u 0 = Vb := by simp [u, Fin.zero_le]
+    have hz : u 0 = Vb := by simp [u]
     have hfin := closed_slab_step (H.finalSlab hlt) hc (H.time_nonneg _) hRfin
     rw [H.final_initial hlt] at hfin
     have hlast : ¬ Fin.last H.eventCount ≤ k0 := fun h => hl (le_antisymm (Fin.le_last _) h)

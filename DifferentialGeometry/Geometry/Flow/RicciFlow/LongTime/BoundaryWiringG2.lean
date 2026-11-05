@@ -38,25 +38,25 @@ theorem not_sectionalBoundedBelowAt_collar {W : CompactCarrier.{u}}
     ⟨1, by rw [hdim]; norm_num⟩
   let u := basis i₀
   let v := basis i₁
-  have hu : e.cusp.metric.inner z u u = 1 := (hON i₀ i₀).trans (if_pos rfl)
-  have hv : e.cusp.metric.inner z v v = 1 := (hON i₁ i₁).trans (if_pos rfl)
+  have hu : e.cusp.metric.inner z u u = 1 := (hON i₀ i₀).trans (ite_eq_left rfl)
+  have hv : e.cusp.metric.inner z v v = 1 := (hON i₁ i₁).trans (ite_eq_left rfl)
   have huv : e.cusp.metric.inner z u v = 0 := by
     have hne : i₀ ≠ i₁ := by
       intro h
       have hv := congrArg Fin.val h
       norm_num [i₀, i₁] at hv
-    exact (hON i₀ i₁).trans (if_neg hne)
+    exact (hON i₀ i₁).trans (ite_eq_right hne)
   have hu0 : u ≠ 0 := by
     intro h
     rw [h] at hu
-    simpa using hu
+    simp at hu
   have hvsmul (c : ℝ) : v ≠ c • u := by
     intro h
     have hc : c = 0 := by
       simpa only [h, map_smul, smul_eq_mul, hu, mul_one] using huv
     rw [hc, zero_smul] at h
     rw [h] at hv
-    simpa using hv
+    simp at hv
   let a := mfderiv halfCollarModel W.model e.toFun z u
   let b' := mfderiv halfCollarModel W.model e.toFun z v
   have ha0 : a ≠ 0 := by
@@ -79,8 +79,8 @@ theorem not_sectionalBoundedBelowAt_collar {W : CompactCarrier.{u}}
       g.inner (e.toFun z) a a * g.inner (e.toFun z) b' b' -
         g.inner (e.toFun z) a b' ^ 2 := by
     dsimp only [c]
-    simp only [map_sub, map_smul, ContinuousLinearMap.sub_apply,
-      ContinuousLinearMap.smul_apply, smul_eq_mul]
+    simp only [map_sub, map_smul, sub_apply,
+      smul_apply, smul_eq_mul]
     rw [g.symm (e.toFun z) b' a]
     field_simp [ne_of_gt haa]
     ring

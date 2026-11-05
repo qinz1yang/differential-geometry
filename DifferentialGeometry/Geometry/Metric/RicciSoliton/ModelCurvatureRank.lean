@@ -164,10 +164,6 @@ private theorem roundThreeCylinder_product_basis_orthonormal
             (euclideanMetric (E := Real)).inner x.2 v v' := by
     intro u u' v v'
     rw [roundThreeCylinderShrinkerMetric, SmoothRiemannianMetric.prod_inner]
-    try
-      change roundTwoSphereShrinkerMetric.inner x.1 u u' +
-          (euclideanMetric (E := Real)).inner x.2 v v' = _
-      rfl
   have hinnerMRight
       (u : TangentSpace (modelWithCornersSelf Real
           (EuclideanSpace Real (Fin 2))) x.1) :

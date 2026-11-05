@@ -99,18 +99,18 @@ theorem test0_of_planes {X : Type} [MetricSpace X] [ChartedSpace E3 X]
           BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)) :=
   by
     constructor
-    · first | (with_reducible exact A.dimension) | (exact A.dimension)
+    · first | (with_reducible exact A.dimension)
     constructor
-    · first | (with_reducible exact A.cloudy) | (exact A.cloudy)
+    · first | (with_reducible exact A.cloudy)
     constructor
     · intro x hx
       refine ⟨A.ref ⟨x, hx⟩, ?_⟩
       intro q hq
       rw [← tcpNormalSpec]
-      first | (with_reducible exact A.normal x hx q hq) | (exact A.normal x hx q hq)
+      first | (with_reducible exact A.normal x hx q hq)
     constructor
-    · first | (with_reducible exact A.scale_zero) | (exact A.scale_zero)
-    · first | (with_reducible exact A.small_pp) | (exact A.small_pp)
+    · first | (with_reducible exact A.scale_zero)
+    · first | (with_reducible exact A.small_pp)
 
 theorem test1_of_planes {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -166,17 +166,17 @@ theorem test1_of_planes {X : Type} [MetricSpace X] [ChartedSpace E3 X]
           BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)) :=
   by
     constructor
-    · first | (with_reducible exact A.dimension) | (exact A.dimension)
+    · first | (with_reducible exact A.dimension)
     constructor
-    · first | (with_reducible exact A.cloudy) | (exact A.cloudy)
+    · first | (with_reducible exact A.cloudy)
     constructor
     · intro x hx
       let i := A.ref ⟨x, hx⟩
       refine ⟨i.1, (Set.Finite.mem_toFinset P.toLocalChartFamily.edge.finite_centres).mp i.2, ?_⟩
       intro q hq
       rw [← egpNormalSpec]
-      first | (with_reducible exact A.normal x hx q hq) | (exact A.normal x hx q hq)
-    · first | (with_reducible exact A.small_pp) | (exact A.small_pp)
+      first | (with_reducible exact A.normal x hx q hq)
+    · first | (with_reducible exact A.small_pp)
 
 theorem test2_of_planes {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -224,16 +224,16 @@ theorem test2_of_planes {X : Type} [MetricSpace X] [ChartedSpace E3 X]
           BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ)) :=
   by
     constructor
-    · first | (with_reducible exact A.dimension) | (exact A.dimension)
+    · first | (with_reducible exact A.dimension)
     constructor
-    · first | (with_reducible exact A.cloudy) | (exact A.cloudy)
+    · first | (with_reducible exact A.cloudy)
     constructor
     · intro x hx
       refine ⟨A.ref ⟨x, hx⟩, ?_⟩
       intro q hq
       rw [← sgpNormalSpec]
-      first | (with_reducible exact A.normal x hx q hq) | (exact A.normal x hx q hq)
-    · first | (with_reducible exact A.small_pp) | (exact A.small_pp)
+      first | (with_reducible exact A.normal x hx q hq)
+    · first | (with_reducible exact A.small_pp)
 
 section Object
 

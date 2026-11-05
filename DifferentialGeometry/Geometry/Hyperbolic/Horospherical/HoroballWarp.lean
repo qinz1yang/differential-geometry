@@ -155,12 +155,12 @@ def scH'' (R τ : ℝ) : ℝ := -(1 / 2) / Real.cosh (τ / 2) ^ 2
 theorem hasDerivAt_sinh_half (τ : ℝ) :
     HasDerivAt (fun r : ℝ => Real.sinh (r / 2)) (Real.cosh (τ / 2) / 2) τ := by
   refine (((hasDerivAt_id τ).div_const 2).sinh : HasDerivAt (fun r : ℝ => Real.sinh (r / 2)) _ τ).congr_deriv ?_
-  simp <;> ring
+  simp; ring
 
 theorem hasDerivAt_cosh_half (τ : ℝ) :
     HasDerivAt (fun r : ℝ => Real.cosh (r / 2)) (Real.sinh (τ / 2) / 2) τ := by
   refine (((hasDerivAt_id τ).div_const 2).cosh : HasDerivAt (fun r : ℝ => Real.cosh (r / 2)) _ τ).congr_deriv ?_
-  simp <;> ring
+  simp; ring
 
 theorem hasDerivAt_scF (R τ : ℝ) : HasDerivAt (scF R) (scF' R τ) τ := by
   have hc := Real.cosh_pos (τ / 2)
@@ -217,7 +217,7 @@ theorem scH''_eq {R : ℝ} (hR : 0 < R) (τ : ℝ) :
   rw [this]
   field_simp
 
-theorem exists_semicircle {s ℓ : ℝ} (hs : 0 < s) (hℓ : 0 < ℓ) :
+theorem exists_semicircle {s ℓ : ℝ} (_ : 0 < s) (hℓ : 0 < ℓ) :
     ∃ a R : ℝ, 0 < a ∧ 0 < R ∧ scF R a = ℓ / 2 ∧ scH R a = s ∧ scH R (-a) = s ∧
       (∀ τ ∈ Set.Icc (-a) a, s ≤ scH R τ) ∧ s < scH R 0 := by
   set z0 : ℝ := Real.exp (s / 2) with hz0

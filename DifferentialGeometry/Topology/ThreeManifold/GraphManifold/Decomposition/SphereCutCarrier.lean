@@ -2368,8 +2368,16 @@ theorem sphereCutRetainedTori_exhaust (c : SphereCutSignedCollars W)
       have hp : (t, halfZero) ∈ halfCollarSource := by
         change (0 : ℝ) < 1
         exact zero_lt_one
-      have hoff : E.collar i (t, halfZero) ∉ sphereCutAmbientZero c :=
-        sphereCutOldPoint_offZero c hs E havoid i ((E.source_eq i).symm.subset hp)
+      have hoff : E.collar i (t, halfZero) ∉ sphereCutAmbientZero c := by
+        intro hz
+        obtain ⟨j, z, he⟩ := mem_iUnion.mp hz
+        have hzS : (z, (0 : ℝ)) ∈ (c j).source := by
+          rw [hs j]
+          exact ⟨mem_univ _, by norm_num, by norm_num⟩
+        have hmem : E.collar i (t, halfZero) ∈ (c j).target :=
+          he ▸ (c j).map_source hzS
+        exact ((W.model.isInteriorPoint_iff_not_isBoundaryPoint _).mp (hI j hmem))
+          (E.boundary_zero i t)
       let y : SphereCutSpace c := sphereCutRetainedCollar c hs hd E i (t, halfZero)
       have hy : sphereCutFold c y = E.collar i (t, halfZero) :=
         sphereCutRetainedCollar_fold c hs hd E havoid i (t, halfZero) hp

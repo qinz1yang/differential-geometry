@@ -94,7 +94,7 @@ theorem injective_mfderiv_localRetraction [I.Boundaryless]
   simp only [ContinuousLinearMap.id_apply] at hv hw
   exact hv.symm.trans ((congrArg _ hvw).trans hw)
 
-theorem finrank_range_mfderiv_localRetraction [I.Boundaryless] [FiniteDimensional ℝ E]
+theorem finrank_range_mfderiv_localRetraction [I.Boundaryless]
     (h : IsImmersionAtOfComplement F I J ∞ f x) :
     Module.finrank ℝ (LinearMap.range (mfderiv I J f x).toLinearMap) =
       Module.finrank ℝ E := by
@@ -132,7 +132,7 @@ theorem finrank_range_mvfderiv_localRetraction
 end IsImmersionAtOfComplement
 
 theorem IsImmersionAtOfComplement.exists_localRetraction_and_finrank_mfderiv
-    [I.Boundaryless] [FiniteDimensional ℝ E]
+    [I.Boundaryless]
     (h : IsImmersionAtOfComplement F I J ∞ f x) :
     (∃ r : N → M, ContMDiffAt J I ∞ r (f x) ∧ r ∘ f =ᶠ[𝓝 x] id) ∧
     Function.Injective (mfderiv I J f x) ∧
@@ -145,7 +145,7 @@ theorem IsSmoothEmbedding.exists_localRetraction_and_finrank_mfderiv
     {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-    {I : ModelWithCorners ℝ E H} [I.Boundaryless] [IsManifold I ∞ M]
+    {I : ModelWithCorners ℝ E H} [I.Boundaryless]
     {e : M → F} (he : IsSmoothEmbedding I (modelWithCornersSelf ℝ F) ∞ e) (x : M) :
     (∃ r : F → M, ContMDiffAt (modelWithCornersSelf ℝ F) I ∞ r (e x) ∧
       r ∘ e =ᶠ[𝓝 x] id) ∧

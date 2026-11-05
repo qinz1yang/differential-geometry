@@ -376,6 +376,7 @@ theorem complexDivergence_chartGraphAreaFlux_of_harmonic_reparametrization
   rw [(hnear Prod.fst).fderiv_eq, (hnear Prod.snd).fderiv_eq]
   exact hdiv.trans (hid z z.property).2
 
+omit [FiniteDimensional ℝ E] in
 private theorem chartGraph_reparametrization_regular
     (O : TopologicalSpace.Opens ℂ) (p : M) (proj : E →L[ℝ] ℂ)
     (X : ℂ → E) (ψ : ℂ → ℂ) (F : ℂ → M)

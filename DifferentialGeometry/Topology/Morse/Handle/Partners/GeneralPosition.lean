@@ -40,7 +40,7 @@ theorem exists_small_cells {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
   IsCompact.exists_finite_cover_compact_closure_subset hK hF G hG hW hKW hδ
 
 theorem exists_smooth_rel_euclid {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     {g : E → F} (hg : Continuous g) {U : Set E} (hU : IsOpen U) (hgU : ContDiffOn ℝ ∞ g U)
     {P C N : Set E} (hP : IsClosed P) (hPU : P ⊆ U) (hC : IsCompact C) (hN : IsOpen N)
     (hCN : C ⊆ N) {η : ℝ} (hη : 0 < η) :

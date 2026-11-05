@@ -215,8 +215,7 @@ theorem norm_zero_radial_deriv_sub_circleCoord_deriv_le
       have : (ρ i)⁻¹ ^ 2 * (ρ i ^ 2 * 1) = 1 := by
         rw [mul_one, ← mul_pow, inv_mul_cancel₀ (ne_of_gt hri), one_pow]
       rw [this, Real.sqrt_one]
-    · change 1 - ε' ≤ (f (ρ i • w₀)) 0
-      rw [hfv, map_smul, smul_eq_mul]
+    · rw [hfv, map_smul, smul_eq_mul]
       have he : (EuclideanSpace.single (0 : Fin 1)
           (s₀ * (ρ i * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w₀)) : ℝ¹) 0 =
           (P.zero.zero k hk).radius * mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w₀ := by

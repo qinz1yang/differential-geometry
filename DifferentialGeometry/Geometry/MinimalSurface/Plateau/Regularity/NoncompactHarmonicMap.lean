@@ -26,6 +26,7 @@ local notation "H" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem contMDiffOn_of_continuous_component_minimizing_limit
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : freeLoop M) (u : ℕ → C(closedDisk, M))
@@ -42,6 +43,7 @@ theorem contMDiffOn_of_continuous_component_minimizing_limit
     g γ u hu hmin V hV hae).1
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem diskMapTension_eq_zero_of_continuous_component_minimizing_limit
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (γ : freeLoop M) (u : ℕ → C(closedDisk, M))

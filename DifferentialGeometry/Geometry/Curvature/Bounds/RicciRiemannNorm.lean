@@ -16,7 +16,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Tensor0SBundle
-open scoped Manifold ContDiff BigOperators
+open scoped _root_.DifferentialGeometry.Manifold ContDiff BigOperators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E]
@@ -105,8 +105,7 @@ theorem abs_ricciTensor_le_of_riemann_tensor_norm_le
   exact hbase.trans (mul_le_mul_of_nonneg_right hcoef hnn)
 
 theorem ricEndoRaisedFib_gQuadratic_le_of_riemannOp_bound
-    [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M]
+    [BoundarylessManifold I M] [T2Space M]
     (g : SmoothRiemannianMetric I M) {C : ℝ} (hC : 0 ≤ C)
     (hR : ∀ (x : M) (v w u : TangentSpace I x),
       g.inner x (riemannOp (LeviCivita (I := I) g) x v w u)

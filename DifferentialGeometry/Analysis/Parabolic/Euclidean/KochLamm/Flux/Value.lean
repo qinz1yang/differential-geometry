@@ -33,9 +33,9 @@ theorem kochLammEarly1_int {T t : ℝ} {A₂ Aₚ : ℝ≥0}
       (fun z : ℝ × V ↦ heatD1 (t - z.1) w (x - z.2) • f z)
       (Ioc 0 (t / 2) ×ˢ (Set.univ : Set V))
       (spaceTimeVolume : Measure (ℝ × V)) := by
-  haveI : SecondCountableTopology V := inferInstance
-  haveI : MeasurableSub V := inferInstance
-  haveI : ContinuousSMul ℝ F := inferInstance
+  have : SecondCountableTopology V := inferInstance
+  have : MeasurableSub V := inferInstance
+  have : ContinuousSMul ℝ F := inferInstance
   let n : ℕ := Module.finrank ℝ V
   let q : ℝ × V → ℝ≥0∞ := fun z ↦
     ‖heatD1 (t - z.1) w (x - z.2) • f z‖ₑ
@@ -123,7 +123,7 @@ theorem kochLammHeat1_eq_heatPot {T t : ℝ} {A₂ Aₚ : ℝ≥0}
     (ht : 0 < t) (htT : t ≤ T) (w : V) (f : ℝ × V → F) (x : V)
     (h : KochLammSourceOne T A₂ Aₚ f) :
     kochLammHeat1 t w f x = heatPot1 t w f x := by
-  haveI : SFinite (volume : Measure V) := inferInstance
+  have : SFinite (volume : Measure V) := inferInstance
   let g : ℝ × V → F := fun z ↦
     heatD1 (t - z.1) w (x - z.2) • f z
   let E : Set (ℝ × V) := Ioc 0 (t / 2) ×ˢ (Set.univ : Set V)

@@ -41,7 +41,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-
 theorem homogeneousMetric_complete (g : SmoothRiemannianMetric I M)
     (hg : HomogeneousMetric g) : RiemannianMetricComplete g := by
   let : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M)

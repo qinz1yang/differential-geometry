@@ -46,7 +46,7 @@ theorem exists_normalized_terminal_pointed_convergence_of_local_volume_test
     (L : ∀ n, (G n).TerminalLimitMetric)
     (hinit : ∀ n, (G n).flow.base.metric ((H n).time (Fin.last (H n).eventCount)) =
       (H n).initialMetric (Fin.last (H n).eventCount))
-    (hs : ∀ n, (H n).horizon < s n)
+    (_ : ∀ n, (H n).horizon < s n)
     (x : ∀ n, (G n).terminalRegularOpen) (q Q : ℕ → ℝ)
     (hscale : ∀ n, Q n = metricScalarAt (L n).metric (x n))
     (hq : ∀ n, 0 < q n) (hqQ : ∀ n, q n ≤ Q n) (hQ : ∀ n, 1 ≤ Q n)

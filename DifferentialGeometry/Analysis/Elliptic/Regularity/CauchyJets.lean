@@ -157,7 +157,6 @@ private theorem symmetric_form_eq_zero_of_posDef_contraction
 
 theorem fderiv_fderiv_eq_zero_on_regular_frontier_of_elliptic
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 2)]
     (e : OrthonormalBasis (Fin 2) ℝ E)
     {U s : Set E} (hU : IsOpen U) (hsU : s ⊆ U)
     {A : E → Matrix (Fin 2) (Fin 2) ℝ} {beta : E → Fin 2 → ℝ} {c w : E → ℝ}

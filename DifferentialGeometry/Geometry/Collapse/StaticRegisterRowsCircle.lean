@@ -310,8 +310,7 @@ private theorem circle_row04_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
     (R : ClosedStaticRegister D T) {K : ℕ} {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
-    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {δ εr Λz : ℝ} (hεr : εr < R.later.err.co.ε₀)
-    (hΛz : 20 * Λz ≤ R.later.split.T₀)
+    {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {δ εr Λz : ℝ}
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ R.later.scale.Λ R.β R.later.excl.Δ
       R.later.err.co.qs K R.later.err.co.qe R.later.err.bd.μ R.later.split.b R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.co.ε R.later.circle.γc R.later.circle.βc
@@ -632,7 +631,7 @@ theorem circleRowOuts_of_below {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst 
     circleGraphApproximation P (R.stage.e 0) ∧
     circlePlaneApproximation P (R.stage.Γ 0) (R.stage.Sig 0) (R.stage.e 0) := by
   exact ⟨circle_row03_of_below_VAL6 hC hTU R hεr hΛz P,
-    circle_row04_of_below_VAL6 hC hTU R hεr hΛz P,
+    circle_row04_of_below_VAL6 hC hTU R P,
     circle_row05_of_below_VAL6 hC hTU R hεr hΛz P,
     circle_row06_of_below_VAL6 hC hTU R hεr hΛz P⟩
 

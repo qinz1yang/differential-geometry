@@ -69,7 +69,7 @@ theorem not_exists_continuous_metric_extension_shrinkingCylinder :
 private theorem metric_inner_continuousOn_of_gram
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     (g : ℝ → SmoothRiemannianMetric I M) (A : Set ℝ)
     (hgram : ∀ (q : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞

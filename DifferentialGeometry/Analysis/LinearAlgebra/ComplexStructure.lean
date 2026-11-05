@@ -10,7 +10,7 @@ public import Mathlib.Tactic.Linarith
 set_option autoImplicit false
 
 theorem not_exists_comp_self_eq_neg_id_of_odd_finrank {V : Type*} [AddCommGroup V]
-    [Module ℝ V] [FiniteDimensional ℝ V] (hodd : Odd (Module.finrank ℝ V)) :
+    [Module ℝ V] (hodd : Odd (Module.finrank ℝ V)) :
     ¬ ∃ A : V →ₗ[ℝ] V, A.comp A = -1 := by
   rintro ⟨A, hA⟩
   have hdet := congrArg LinearMap.det hA

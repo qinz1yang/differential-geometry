@@ -177,7 +177,7 @@ theorem depthExtendable_add_of_windowAnchorBound_late
   filter_upwards [hev1, hev2, hσ.tendsto_atTop.eventually hev3,
     hσ.tendsto_atTop.eventually (hRt.eventually_gt_atTop Tg)] with i h1 h2 h3 h4
   generalize σ i = n at h1 h2 h3 h4 ⊢
-  haveI : IsManifold ThreeModel 1 ((H n).stage (Fin.last (H n).eventCount)).Carrier := by
+  have : IsManifold ThreeModel 1 ((H n).stage (Fin.last (H n).eventCount)).Carrier := by
     infer_instance
   have hR := (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
   obtain ⟨hprop0, hqprop, hanchorprop, hstepprop, hcurvprop⟩ :=

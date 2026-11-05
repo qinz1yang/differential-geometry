@@ -20,7 +20,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 theorem exists_continuous_solution_family_of_compact_of_localExistence_unique
     {P X Y : Type*} [TopologicalSpace P] [CompactSpace P] [Nonempty P]
-    [TopologicalSpace X]
     (Top : Real → TopologicalSpace Y)
     (Solves : X → Real → Y → Prop)
     (AgreesOn : Real → Y → Y → Prop)

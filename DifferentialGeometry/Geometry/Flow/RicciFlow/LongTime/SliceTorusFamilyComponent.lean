@@ -24,6 +24,7 @@ def restrictCollar (U : Opens N) (hU : Nonempty U)
     PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) U ∞ :=
   σ.trans (PartialDiffeomorph.subtypeVal (I := 𝓡 3) U hU).symm
 
+omit [IsManifold (𝓡 3) ∞ N] in
 theorem restrictCollar_source (U : Opens N) (hU : Nonempty U)
     (σ : PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) N ∞)
     (h : σ.target ⊆ (U : Set N)) : (restrictCollar U hU σ).source = σ.source := by
@@ -32,6 +33,7 @@ theorem restrictCollar_source (U : Opens N) (hU : Nonempty U)
   have : σ p ∈ U := h (σ.map_source hp)
   simpa [PartialDiffeomorph.subtypeVal] using this
 
+omit [IsManifold (𝓡 3) ∞ N] in
 theorem restrictCollar_apply (U : Opens N) (hU : Nonempty U)
     (σ : PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) N ∞)
     (h : σ.target ⊆ (U : Set N)) (p : Torus × ℝ) (hp : p ∈ σ.source) :
@@ -45,6 +47,7 @@ theorem restrictCollar_apply (U : Opens N) (hU : Nonempty U)
   change (((PartialDiffeomorph.subtypeVal (I := 𝓡 3) U hU).symm (σ p) : U) : N) = _
   rw [e]
 
+omit [IsManifold (𝓡 3) ∞ N] in
 theorem restrictCollar_target (U : Opens N) (hU : Nonempty U)
     (σ : PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) N ∞) :
     ∀ z ∈ (restrictCollar U hU σ).target, (z : N) ∈ σ.target := by

@@ -81,8 +81,8 @@ theorem secComp_coord
     secChartComp (I := I) (M := M) r s S α P.1 P.2
         (toEuclidean (E := E) (extChartAt I α x)) =
       secCompPou (I := I) (M := M) r s S α P.1 P.2 x := by
-  haveI : ContinuousSMul ℝ E := inferInstance
-  haveI : T2Space E := inferInstance
+  have : ContinuousSMul ℝ E := inferInstance
+  have : T2Space E := inferInstance
   rw [secComp_apply_mem (I := I) (M := M) r s S α P.1 P.2
       (toEuclidean_extChartAt_mem_chartTargetEuclid
         (I := I) (M := M) α hx),
@@ -136,8 +136,8 @@ theorem repCoeffEq
         (transportCoeffManifold (I := I) (M := M) r s β α P Q x *
           v (toEuclidean (E := E) (extChartAt I β x))) := by
   classical
-  haveI : ContinuousSMul ℝ E := inferInstance
-  haveI : T2Space E := inferInstance
+  have : ContinuousSMul ℝ E := inferInstance
+  have : T2Space E := inferInstance
   by_cases hρα : ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 0
   · rw [hρα, zero_mul, zero_mul]
   set p : EuclN := toEuclidean (E := E) (extChartAt I β x) with hp_def
@@ -192,8 +192,8 @@ theorem secPullLimitEq
           (secCompRep (I := I) (M := M) r s k hp u
             h_cauchy β Q.1 Q.2) y) := by
   classical
-  haveI : ContinuousSMul ℝ E := inferInstance
-  haveI : T2Space E := inferInstance
+  have : ContinuousSMul ℝ E := inferInstance
+  have : T2Space E := inferInstance
   have hmem : ∀ᵐ y ∂((volume : Measure EuclN).restrict
       (chartTargetEuclid (I := I) (M := M) α)),
       y ∈ chartTargetEuclid (I := I) (M := M) α :=
@@ -228,9 +228,9 @@ theorem secPullLimitEq
               (secModelLimit (I := I) (M := M) r s k hp u h_cauchy β))
             α x = 0 := by
       unfold secTriv
-      letI : NormedAddCommGroup (TensorRSModel r s ℝ E) :=
+      let : NormedAddCommGroup (TensorRSModel r s ℝ E) :=
         tensorRSModelNormedAddCommGroup r s
-      letI : NormedSpace ℝ (TensorRSModel r s ℝ E) :=
+      let : NormedSpace ℝ (TensorRSModel r s ℝ E) :=
         tensorRSModelNormedSpace r s
       let L : TensorRSSpace r s I x →L[ℝ] TensorRSModel r s ℝ E :=
         (trivializationAt (TensorRSModel r s ℝ E)
@@ -263,8 +263,8 @@ theorem secCompDecomp
           secTransTerm (I := I) (M := M) r s β α P Q
             (secChartComp (I := I) (M := M) r s S β Q.1 Q.2) y) := by
   classical
-  haveI : ContinuousSMul ℝ E := inferInstance
-  haveI : T2Space E := inferInstance
+  have : ContinuousSMul ℝ E := inferInstance
+  have : T2Space E := inferInstance
   have hmem : ∀ᵐ y ∂((volume : Measure EuclN).restrict
       (chartTargetEuclid (I := I) (M := M) α)),
       y ∈ chartTargetEuclid (I := I) (M := M) α :=

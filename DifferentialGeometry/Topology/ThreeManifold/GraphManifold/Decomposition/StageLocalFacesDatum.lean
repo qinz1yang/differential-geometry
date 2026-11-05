@@ -117,13 +117,13 @@ theorem localFaces_two {c : R.circle.Base} (N : TopologicalSpace.Opens R.circle.
     rcases Finset.mem_insert.mp l.2 with h | h
     · have hl : l = ⟨l₁, by simp⟩ := Subtype.ext h
       subst hl
-      show mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ l₁) c w = _
+      change mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ l₁) c w = _
       rw [hφ₁]
       exact congrArg Prod.fst hw
     · have h2 : l.1 = l₂ := Finset.mem_singleton.mp h
       have hl : l = ⟨l₂, by simp⟩ := Subtype.ext h2
       subst hl
-      show mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ l₂) c w = _
+      change mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (φ l₂) c w = _
       rw [hφ₂]
       exact congrArg Prod.snd hw
   · ext c'

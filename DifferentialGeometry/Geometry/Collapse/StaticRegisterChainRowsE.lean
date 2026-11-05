@@ -141,7 +141,6 @@ theorem height_fun (S : ClosedChainERowsSource K R M δ εr Λz) :
     unfold ClosedChainRowsSource.height ClosedChainERowsSource.toRowsSource
       StageChain.rowsHeight StageChain.rowsAxis
     simp only [gafHeightVector, blockVectorCLM_apply, cgpEdgeTag]
-    all_goals rfl
 
 theorem edge_height
     (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))

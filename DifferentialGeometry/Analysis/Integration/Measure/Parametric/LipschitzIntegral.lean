@@ -13,8 +13,8 @@ open scoped NNReal
 namespace DifferentialGeometry.Integral.Measure
 
 theorem lipschitzOn_integral_of_forall_lipschitzOn
-    {V W X : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    [NormedAddCommGroup W] [NormedSpace ℝ W] [MeasurableSpace W]
+    {V W X : Type*} [NormedAddCommGroup V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
     [MeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ]
     {F : V → X → W} {s : Set V} {L : ℝ≥0}
     (hF : ∀ x, LipschitzOnWith L (fun v ↦ F v x) s)

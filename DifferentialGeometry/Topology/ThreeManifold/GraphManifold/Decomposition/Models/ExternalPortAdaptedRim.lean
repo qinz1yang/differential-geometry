@@ -172,7 +172,7 @@ theorem extportCirc_cornerBase :
 
 theorem extportCirc_rounding :
     {b | (extportCirc GF).rounding b ≤ 0} = (extportCirc GF).cornerBase := by
-  haveI : IsEmpty (Fin (extportCirc GF).cornerCount) := ⟨fun k => k.elim0⟩
+  have : IsEmpty (Fin (extportCirc GF).cornerCount) := ⟨fun k => k.elim0⟩
   simpa only [Set.iUnion_of_empty, Set.sdiff_empty] using (extportCirc GF).rounding_agree
 
 def extportCircLink : CircleRestrictionLink extportRowsW.circle (extportCirc GF) where

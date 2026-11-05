@@ -13,7 +13,7 @@ open Set Filter
 
 namespace DifferentialGeometry.Analysis
 
-theorem hitTime_spec_of_continuous {X : Type*} [TopologicalSpace X] {Φ : ℝ → X → X}
+theorem hitTime_spec_of_continuous {X : Type*} {Φ : ℝ → X → X}
     {g : X → ℝ} {x : X} {t : ℝ} (hcont : Continuous fun s : ℝ => g (Φ s x))
     (hx : t ≤ g x) (h0 : Φ 0 x = x) (hreach : ∃ s, 0 ≤ s ∧ g (Φ s x) ≤ t) :
     let T := sInf {s | 0 ≤ s ∧ g (Φ s x) ≤ t}

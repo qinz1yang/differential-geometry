@@ -2508,7 +2508,6 @@ private lemma segmentBall_directional_density_cross
     [ConnectedSpace M] [PseudoEMetricSpace M]
     [IsRiemannianManifold I M] [CompleteSpace M]
     [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
-    [Nontrivial E]
     (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (x : M) {q : ℝ} (hq : 0 ≤ q)

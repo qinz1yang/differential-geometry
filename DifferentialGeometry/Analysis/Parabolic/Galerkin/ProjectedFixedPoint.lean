@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Calculus
 
 theorem tendsto_of_projected_fixed_points
-    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {F : E → E} (P : ℕ → E →L[ℝ] E)
     (hP : ∀ x, Tendsto (fun N => P N x) atTop (𝓝 x))
     (hPnorm : ∀ N, ‖P N‖ ≤ 1)

@@ -201,7 +201,7 @@ private theorem scalar_distance_lower_bound_of_mem_neck_ball
     (hball : y ∈ riemannianClosedBallOf g x
       ((3 * eps⁻¹ / 100) / Real.sqrt (metricScalarAt g x))) :
     eps⁻¹ ^ 2 / 8 ≤ metricScalarAt g y * dist q (y : UniformSpace.Completion M) ^ 2 := by
-  haveI : IsManifold ThreeSpaceModel 1 M := inferInstance
+  have : IsManifold ThreeSpaceModel 1 M := inferInstance
   have hip : 0 ≤ eps⁻¹ := (inv_pos.mpr nk.eps_pos).le
   change riemannianEDistOf g x y ≤ ENNReal.ofReal
     ((3 * eps⁻¹ / 100) / Real.sqrt (metricScalarAt g x)) at hball
@@ -359,8 +359,8 @@ private theorem exists_restricted_completion_endpoint
             let _ := K.metricSpace
             TotallyBounded (univ : Set (Quotient K.setoid)) ∧
               CompactSpace (UniformSpace.Completion (Quotient K.setoid)) := by
-  haveI : IsManifold ThreeSpaceModel 1 M := inferInstance
-  haveI : IsManifold ThreeSpaceModel 1 W := inferInstance
+  have : IsManifold ThreeSpaceModel 1 M := inferInstance
+  have : IsManifold ThreeSpaceModel 1 W := inferInstance
   let hW := pathConnectedSpace_of_cylinder_homeomorph W D
   let _ : PathConnectedSpace W := hW
   refine ⟨hW, ?_⟩
@@ -813,7 +813,7 @@ theorem exists_spatialNeck_sequence_with_punctured_completion
                                     let _ := K.metricSpace
                                     TotallyBounded (univ : Set (Quotient K.setoid)) ∧
                                       CompactSpace (UniformSpace.Completion (Quotient K.setoid)) := by
-  haveI : IsManifold ThreeSpaceModel 1 M := inferInstance
+  have : IsManifold ThreeSpaceModel 1 M := inferInstance
   have hmap : NeBot (map (Subtype.val : Ico 0 b → ℝ)
       (comap (Subtype.val : Ico 0 b → ℝ) (𝓝 b))) := by
     rw [map_comap_setCoe_val]
@@ -1131,7 +1131,7 @@ theorem exists_punctured_cone_end_of_spatial_necks
             metricScalarAt (metric.restrictOpen W) (x n) *
               dist (x n : UniformSpace.Completion W) qW ^ 2 ≤ B) ∧
           Nonempty (DifferentialGeometry.Toponogov.PuncturedConeApproximation qW delta) := by
-  haveI : IsManifold ThreeSpaceModel 1 M := inferInstance
+  have : IsManifold ThreeSpaceModel 1 M := inferInstance
   obtain ⟨t, nk, hsequence⟩ :=
     exists_spatialNeck_sequence_with_punctured_completion metric hmetric hb ha hsmall
       hsec g hg hblow q hq hnecks

@@ -97,6 +97,7 @@ variable {Base : Type*} [TopologicalSpace Base] [T2Space Base]
   [ChartedSpace (EuclideanSpace ℝ (Fin 1)) Base] [IsManifold (𝓡 1) ∞ Base] {C : Set Base}
   [ChartedSpace (EuclideanHalfSpace 1) C] [IsManifold (𝓡∂ 1) ∞ C] [CompactSpace C]
 
+omit [IsManifold (𝓡 1) ∞ Base] in
 theorem exists_components_generic
     (hι : Manifold.IsImmersion (𝓡∂ 1) (𝓡 1) ∞ (Subtype.val : C → Base))
     (hbd : ∀ y : C, (𝓡∂ 1).IsBoundaryPoint y ↔ (y : Base) ∈ frontier C) :

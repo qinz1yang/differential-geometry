@@ -100,10 +100,10 @@ private theorem false_of_terminal_counterexamples_local_O3 {ε : ℝ}
     (hbad : ∀ n : ℕ, ((n : ℝ) + K + 1) * (G n).flow.scalar (t n) (y n) <
       (G n).flow.scalar (t n) (z n)) : False := by
   have hK1 : 1 ≤ K := hK ▸ le_max_right _ _
-  haveI hinstStageInf : ∀ n : ℕ,
+  have hinstStageInf : ∀ n : ℕ,
       IsManifold ThreeModel ∞ ((H n).stage (Fin.last (H n).eventCount)).Carrier :=
     fun n => inferInstance
-  haveI hinstStageOne : ∀ n : ℕ,
+  have hinstStageOne : ∀ n : ℕ,
       IsManifold ThreeModel 1 ((H n).stage (Fin.last (H n).eventCount)).Carrier :=
     fun n => inferInstance
   have hn0 (n : ℕ) : (0 : ℝ) ≤ n := n.cast_nonneg
@@ -348,9 +348,9 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_local
     ∃ Q Λ Dcap Rrad ζ₀ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧ Dcap ≤ Rrad ∧
     0 < ζ₀ ∧
     ∀ (H : RetainedCoreHistory.{u})
-      (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
+      (_ : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
       (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-      (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
+      (_ : G.flow.base.metric (H.time (Fin.last H.eventCount)) =
         H.initialMetric (Fin.last H.eventCount))
       (p₀ : CutoffParameters) (δbound ρbound : ℝ) {p : CutoffParameters}
       (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p),
@@ -397,10 +397,10 @@ theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_local
     hcon ((n : ℝ) + max Cq 1 + 1) ((n : ℝ) + max Cq 1 + 1) (StandardCap.transitionEnd + 1 + n)
       (StandardCap.transitionEnd + 1 + n) (min (1 / 2) (ε₀ n)) (by linarith only [hn0 n, hK1])
       (by linarith only [hn0 n, hK1]) (hDn n) le_rfl (lt_min (by norm_num) (hε₀ n))
-  haveI hinstStageInf : ∀ n : ℕ,
+  have hinstStageInf : ∀ n : ℕ,
       IsManifold ThreeModel ∞ ((H n).stage (Fin.last (H n).eventCount)).Carrier :=
     fun n => inferInstance
-  haveI hinstStageOne : ∀ n : ℕ,
+  have hinstStageOne : ∀ n : ℕ,
       IsManifold ThreeModel 1 ((H n).stage (Fin.last (H n).eventCount)).Carrier :=
     fun n => inferInstance
   have hcan (n : ℕ) := (hrec n).2.2.2.2.2.1

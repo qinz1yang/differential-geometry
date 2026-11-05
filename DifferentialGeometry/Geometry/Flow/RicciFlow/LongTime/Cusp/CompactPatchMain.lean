@@ -31,7 +31,7 @@ theorem exists_event_window [CompactSpace X] (ι : C(X, Hm.Carrier)) (x : X) {τ
       ι y ∈ p.neighborhood) :
     ∃ (W : Set ℝ) (J : Set ℝ) (N : ℕ) (F' L' : Fin ((F.observation.history N).eventCount + 1))
       (hFL : F' ≤ L')
-      (D : LocalDatum F.observation T₀ (fun t hT y => f t hT (ι y)) N J univ F' L' hFL),
+      (_ : LocalDatum F.observation T₀ (fun t hT y => f t hT (ι y)) N J univ F' L' hFL),
       IsOpen W ∧ τ₀ ∈ W ∧ τ₀ ∈ J ∧ J.OrdConnected ∧ W ∩ Ici T₀ ⊆ J := by
   choose x₀ p hp using hpt
   have hV : ∀ y, ι ⁻¹' (p y).neighborhood ∈ nhds y := fun y =>
@@ -93,7 +93,7 @@ theorem kernel_const_Ici_pointwise [CompactSpace X] [PreconnectedSpace X]
     (ι : C(X, Hm.Carrier))
     (hpt : ∀ τ : ℝ, T₀ ≤ τ → ∀ y : X, ∃ (x₀ : Hm.Carrier)
       (p : PersistentModelPatch F Hm T₀ α domain f τ x₀), ι y ∈ p.neighborhood)
-    (mc : ∀ t (ht : T₀ ≤ t), C(X, (postStage F.observation t).Carrier))
+    (mc : ∀ t (_ : T₀ ≤ t), C(X, (postStage F.observation t).Carrier))
     (hm : ∀ t ht y, mc t ht y = f t ht (ι y)) (x : X) {s t : ℝ} (hs : T₀ ≤ s) (ht : T₀ ≤ t) :
     (FundamentalGroup.map (mc s hs) x).ker = (FundamentalGroup.map (mc t ht) x).ker := by
   let K : Ici T₀ → Subgroup (FundamentalGroup X x) :=
@@ -118,8 +118,8 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
 theorem kernel_const_Ici_compact (cores : PersistentHyperbolicCores F K)
     (i : Fin cores.count) [CompactSpace X] [PreconnectedSpace X]
     (ι : C(X, (cores.model i).Carrier))
-    (hdom : ∀ t (ht : cores.start ≤ t) (y : X), ι y ∈ cores.domain i t)
-    (mc : ∀ t (ht : cores.start ≤ t), C(X, (postStage F.observation t).Carrier))
+    (hdom : ∀ t (_ : cores.start ≤ t) (y : X), ι y ∈ cores.domain i t)
+    (mc : ∀ t (_ : cores.start ≤ t), C(X, (postStage F.observation t).Carrier))
     (hm : ∀ t ht y, mc t ht y = cores.map i t ht (ι y)) (x : X) {s t : ℝ}
     (hs : cores.start ≤ s) (ht : cores.start ≤ t) :
     (FundamentalGroup.map (mc s hs) x).ker = (FundamentalGroup.map (mc t ht) x).ker :=

@@ -45,7 +45,7 @@ theorem EdgeComponentModels.exists_edgeSlabFlow {P : EdgeBundle W}
     M.exists_intervalBase_twoSidedCoordinate i
   refine ⟨V, hcoord.1, φ, ε, hcoord.2.1, hcoord.2.2.1, hcoord.2.2.2.2.1, ?_⟩
   intro _
-  haveI : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ (W.pieceInterior (edgeSlab P V hcoord.1)) :=
+  have : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ (W.pieceInterior (edgeSlab P V hcoord.1)) :=
     DifferentialGeometry.Manifold.interiorIsManifold W.model ∞
   have hbody := edgeSlab_transportHypotheses P hcoord.1 hcoord.2.2.2.1
     hcoord.2.2.2.2.2.2.1 hcoord.2.2.2.2.2.2.2.2

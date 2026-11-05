@@ -21,7 +21,7 @@ theorem contDiffOn_planeIntegral_of_compact_support {n : ℕ∞}
     (hzero : ∀ p, ∀ w, p ∈ S → w ∉ K → f p w = 0)
     (hf : ContDiffOn ℝ n (fun q : P × ℂ => f q.1 q.2) (S ×ˢ univ)) :
     ContDiffOn ℝ n (fun p => ∫ w : ℂ, f p w) S := by
-  haveI : IsFiniteMeasure (volume.restrict K) :=
+  have : IsFiniteMeasure (volume.restrict K) :=
     isFiniteMeasure_restrict.mpr hK.measure_ne_top
   have h := DifferentialGeometry.Analysis.contDiffOn_integral_of_isCompact
     (V := P) (X := ℂ) (F := ℝ) (K := K) (Ω := S ×ˢ univ)

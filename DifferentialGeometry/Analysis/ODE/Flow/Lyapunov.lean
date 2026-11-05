@@ -325,7 +325,6 @@ theorem exists_backward_clusterPt_of_lyapunov
 private theorem dfV_add
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [I.Boundaryless]
     {W : Set M} (hW : IsOpen W) {L₀ A : M → ℝ}
     (hL₀ : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ L₀ W)
     (hA : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ A W) {μ : ℝ} {x : M} (hxW : x ∈ W)
@@ -343,7 +342,7 @@ private theorem dfV_add
 
 theorem exists_lyapunov_separation
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
-    {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
+    {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
     [FiniteDimensional ℝ E]
     {D : (x : M) → TangentSpace I x}

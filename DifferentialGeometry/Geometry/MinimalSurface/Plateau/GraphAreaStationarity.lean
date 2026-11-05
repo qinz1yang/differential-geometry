@@ -149,8 +149,7 @@ theorem IsMorreyDisk.closed_factor_graph_weak_stationarity
           (P ∘ Complex.orthonormalBasisOneI.repr.symm)
           (Complex.orthonormalBasisOneI.repr '' ball (F a) (δ / 2)) := by
   classical
-  intro U p Q proj X F lift
-  intro r δ hr hδ hsub hchart hcard N hunit hprojN hsplit V hV H hH hHoff hHone hgerms
+  intro U p Q proj X F lift r δ hr hδ hsub hchart hcard N hunit hprojN hsplit V hV H hH hHoff hHone hgerms
   let Ω := ball (F a) (δ / 2)
   let s := ball a r \ {a}
   have hs : IsOpen s := isOpen_ball.sdiff isClosed_singleton

@@ -138,7 +138,7 @@ theorem exists_uniform_curvature_bound_on_history_slices
     (K : ℝ) (hK : 4 ≤ K) :
     ∃ C : ℝ, 1 ≤ C ∧
       ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters)
-        (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
+        (_ : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
         (a₀ : ℝ), 0 < a₀ →
         (∀ x, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ x) →
         (∀ x, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) x) →

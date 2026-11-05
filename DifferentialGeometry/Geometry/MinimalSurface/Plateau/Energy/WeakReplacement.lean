@@ -67,7 +67,7 @@ private theorem integrableOn_norm_fderiv_sq_of_lipschitz_complex
   exact hm.integrable_sq
 
 private theorem integral_quadratic_column_complex_plane_eq
-    {ι : Type*} [Fintype ι] {ρ b : ℝ} (hρb : ρ ≤ b)
+    {ι : Type*} {ρ b : ℝ} (hρb : ρ ≤ b)
     (A : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι →L[ℝ]
       EuclideanSpace ℝ ι →L[ℝ] ℝ)
     (f G : V → EuclideanSpace ℝ ι) (H : ℂ → EuclideanSpace ℝ ι)

@@ -84,13 +84,13 @@ theorem circle_block_derivative_bound
   have ha : ρ j * ‖mvfderiv 𝓘(ℝ, E3) η x v‖ ≤ 2 * Real.sqrt (g.inner x v v) := by
     calc ρ j * ‖mvfderiv 𝓘(ℝ, E3) η x v‖ ≤ ρ j * (2 / ρ j * Real.sqrt (g.inner x v v)) :=
           mul_le_mul_of_nonneg_left hη hrj.le
-      _ = 2 * Real.sqrt (g.inner x v v) := by field_simp [hrj.ne'] <;> ring
+      _ = 2 * Real.sqrt (g.inner x v v) := by field_simp [hrj.ne']
   have hb : ρ j * |mvfderiv 𝓘(ℝ, E3) (L.circle.cutoff j) x v| ≤
       2 * cgpProfileBound * Real.sqrt (g.inner x v v) := by
     calc ρ j * |mvfderiv 𝓘(ℝ, E3) (L.circle.cutoff j) x v| ≤
           ρ j * (cgpProfileBound * (2 / ρ j * Real.sqrt (g.inner x v v))) :=
           mul_le_mul_of_nonneg_left hζ hrj.le
-      _ = 2 * cgpProfileBound * Real.sqrt (g.inner x v v) := by field_simp [hrj.ne'] <;> ring
+      _ = 2 * cgpProfileBound * Real.sqrt (g.inner x v v) := by field_simp [hrj.ne']
   have hl : |mvfderiv 𝓘(ℝ, E3) (fun _ : X => ρ j) x v| ≤ 0 * Real.sqrt (g.inner x v v) := by
     rw [mvfderiv_const]
     simp
@@ -151,13 +151,13 @@ theorem slim_block_derivative_bound
     rw [hη]
     calc ρ j * |mvfderiv 𝓘(ℝ, E3) u x v| ≤ ρ j * ((1 + σs) / ρ j * ν) :=
           mul_le_mul_of_nonneg_left hu hrj.le
-      _ = (1 + σs) * ν := by field_simp [hrj.ne'] <;> ring
+      _ = (1 + σs) * ν := by field_simp [hrj.ne']
   have hb : ρ j * |mvfderiv 𝓘(ℝ, E3) (L.slim.cutoff j) x v| ≤
       cgpProfileBound * (1 + σs) / (10 ^ 5 * Δ) * ν := by
     calc ρ j * |mvfderiv 𝓘(ℝ, E3) (L.slim.cutoff j) x v| ≤
           ρ j * (cgpProfileBound * (1 / (10 ^ 5 * Δ)) * ((1 + σs) / ρ j * ν)) :=
           mul_le_mul_of_nonneg_left hζ hrj.le
-      _ = cgpProfileBound * (1 + σs) / (10 ^ 5 * Δ) * ν := by field_simp [hrj.ne', hc0.ne'] <;> ring
+      _ = cgpProfileBound * (1 + σs) / (10 ^ 5 * Δ) * ν := by field_simp [hrj.ne', hc0.ne']
   have hl : |mvfderiv 𝓘(ℝ, E3) (fun _ : X => ρ j) x v| ≤ 0 * ν := by
     rw [mvfderiv_const]
     simp
@@ -218,7 +218,7 @@ theorem zero_block_derivative_bound {N' C' : X → Type} [∀ a, MetricSpace (N'
     rw [hη]
     calc Zb.radius * |mvfderiv 𝓘(ℝ, E3) u x v| ≤ Zb.radius * ((1 + εr) / Zb.radius * ν) :=
           mul_le_mul_of_nonneg_left hu hr.le
-      _ = (1 + εr) * ν := by field_simp [hr.ne'] <;> ring
+      _ = (1 + εr) * ν := by field_simp [hr.ne']
   have hb : Zb.radius *
       |mvfderiv 𝓘(ℝ, E3) (fun y => Calculus.annularCutoff Calculus.cutoffProfile (u y)) x v| ≤
       cgpProfileBound * (1 + εr) * ν := by
@@ -226,7 +226,7 @@ theorem zero_block_derivative_bound {N' C' : X → Type} [∀ a, MetricSpace (N'
           |mvfderiv 𝓘(ℝ, E3) (fun y => Calculus.annularCutoff Calculus.cutoffProfile (u y)) x v|
         ≤ Zb.radius * (cgpProfileBound * ((1 + εr) / Zb.radius * ν)) :=
           mul_le_mul_of_nonneg_left hζ hr.le
-      _ = cgpProfileBound * (1 + εr) * ν := by field_simp [hr.ne'] <;> ring
+      _ = cgpProfileBound * (1 + εr) * ν := by field_simp [hr.ne']
   have hl : |mvfderiv 𝓘(ℝ, E3) (fun _ : X => Zb.radius) x v| ≤ 0 * ν := by
     rw [mvfderiv_const]
     simp
@@ -317,7 +317,7 @@ theorem EdgeFamilyOn.cutoff_deriv_budget {β : ℕ → ℝ}
         ≤ ρ j * (cgpProfileBound / Δ * ((1 + σc) / ρ j * ν)) :=
           mul_le_mul_of_nonneg_left (hA.trans (mul_le_mul_of_nonneg_left hu (by positivity)))
             hrj.le
-      _ = cgpProfileBound * (1 + σc) / Δ * ν := by field_simp [hrj.ne', hΔ.ne'] <;> ring
+      _ = cgpProfileBound * (1 + σc) / Δ * ν := by field_simp [hrj.ne', hΔ.ne']
       _ ≤ cgpProfileBound * ((1 + σc) + 100 / 99 * (1 + γc)) / Δ * ν := by
           have h0 : 0 ≤ cgpProfileBound * (100 / 99 * (1 + γc)) / Δ * ν := by positivity
           have he : cgpProfileBound * ((1 + σc) + 100 / 99 * (1 + γc)) / Δ * ν =
@@ -325,7 +325,7 @@ theorem EdgeFamilyOn.cutoff_deriv_budget {β : ℕ → ℝ}
                 cgpProfileBound * (100 / 99 * (1 + γc)) / Δ * ν := by ring
           linarith
   rw [not_lt] at h8
-  have htx : t x = Δ * (t x / Δ) := by field_simp [hΔ.ne'] <;> ring
+  have htx : t x = Δ * (t x / Δ) := by field_simp [hΔ.ne']
   have hc1 : Δ / 10 ≤ F.smoothing x / ρ x := by
     change Δ / 10 ≤ t x
     rw [htx]
@@ -386,7 +386,7 @@ theorem EdgeFamilyOn.cutoff_deriv_budget {β : ℕ → ℝ}
       ≤ ρ j * (cgpProfileBound / Δ * ((1 + γc) / ρ x * ν) +
           cgpProfileBound / Δ * ((1 + σc) / ρ j * ν)) := mul_le_mul_of_nonneg_left hsum hrj.le
     _ = cgpProfileBound / Δ * ν * (ρ j * ((1 + γc) / ρ x)) +
-          cgpProfileBound * (1 + σc) / Δ * ν := by field_simp [hrj.ne', hrx.ne', hΔ.ne'] <;> ring
+          cgpProfileBound * (1 + σc) / Δ * ν := by field_simp [hrj.ne', hrx.ne', hΔ.ne']
     _ ≤ cgpProfileBound / Δ * ν * (100 / 99 * (1 + γc)) +
           cgpProfileBound * (1 + σc) / Δ * ν := by gcongr
     _ = cgpProfileBound * ((1 + σc) + 100 / 99 * (1 + γc)) / Δ * ν := by ring
@@ -419,7 +419,7 @@ theorem edgeFamilyOn_block_budget {β : ℕ → ℝ}
     rw [DifferentialGeometry.Analysis.mvfderiv_clm_comp planeAxis hud v, norm_planeAxis]
     calc ρ j * |mvfderiv 𝓘(ℝ, E3) (F.coord j) x v| ≤ ρ j * ((1 + σc) / ρ j * ν) :=
           mul_le_mul_of_nonneg_left hu hrj.le
-      _ = (1 + σc) * ν := by field_simp [hrj.ne'] <;> ring
+      _ = (1 + σc) * ν := by field_simp [hrj.ne']
   have hb := F.cutoff_deriv_budget hΔ hσc hγc hρc hj hxb v
   have hC : ‖planeAxis (F.coord j x)‖ ≤ 9 * Δ := by
     rw [norm_planeAxis]

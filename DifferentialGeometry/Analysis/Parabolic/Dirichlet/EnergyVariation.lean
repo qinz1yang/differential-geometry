@@ -51,6 +51,7 @@ def dirichletEnergyVariation
         (gradientFun (I := EnergyVariation.I_half n) (g t) v.toFun x)
     ∂(riemannianVolumeMeasure (I := EnergyVariation.I_half n) (M := M) (g t))
 
+omit [T2Space M] [CompactSpace M] in
 private theorem deriv_gradient_inner_self
     {q : SmoothRiemannianMetric (EnergyVariation.I_half n) M}
     {D : RealTimeInterval}

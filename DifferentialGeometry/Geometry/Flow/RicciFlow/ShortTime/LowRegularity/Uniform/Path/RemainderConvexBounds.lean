@@ -78,9 +78,9 @@ theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_bound_of_uniform_component_
     hpath2 hpath3
 
 private theorem remainderZeroOrder_norm_le_of_sq_le
-    (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a ^ 2 ≤ b ^ 2) :
+    (a b : ℝ) (hb : 0 ≤ b) (hab : a ^ 2 ≤ b ^ 2) :
     a ≤ b := by
-  nlinarith only [ha, hb, hab]
+  nlinarith only [hb, hab]
 
 private theorem remainderZeroOrder_sqrt_bound
     (r d t : ℝ) (hr : 0 ≤ r) (hd : 0 ≤ d) (ht : 0 ≤ t) :
@@ -179,8 +179,7 @@ theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_uniform_bound
   have htopSq : ‖iteratedCovGrad (I := I) g 0 2 3 P‖ ^ 2 ≤
       (C.thirdOrder * A) ^ 2 := hsingle.trans hP3
   have htop : ‖iteratedCovGrad (I := I) g 0 2 3 P‖ ≤ C.thirdOrder * A :=
-    remainderZeroOrder_norm_le_of_sq_le _ _
-      (norm_nonneg (iteratedCovGrad (I := I) g 0 2 3 P)) hhigh htopSq
+    remainderZeroOrder_norm_le_of_sq_le _ _ hhigh htopSq
   have hPbound : gFibreOpBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) δ₀ := by
     have h := convexPerturbation_gFibreOpBound

@@ -139,7 +139,7 @@ private theorem contDiffOn_integral_subtype_of_isCompact_nat
   let μX : Measure X := Measure.map (Subtype.val : K → X) μ
   have hval : MeasurableEmbedding (Subtype.val : K → X) :=
     MeasurableEmbedding.subtype_coe hK.measurableSet
-  haveI : IsFiniteMeasure (μX.restrict K) := inferInstance
+  have : IsFiniteMeasure (μX.restrict K) := inferInstance
   have h := DifferentialGeometry.Analysis.contDiffOn_integral_of_isCompact n hK μX hU hΩ hsub hf
   refine h.congr ?_
   intro v _
@@ -186,7 +186,7 @@ open Filter MeasureTheory Set
 open scoped Topology ContDiff
 
 private theorem hasDerivAt_integral_compactOn_scalar
-    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    {X : Type*} [NormedAddCommGroup X]
     [MeasurableSpace X] [BorelSpace X]
     [CompactSpace X] [T2Space X] [SecondCountableTopology X]
     (μ : Measure X) [IsFiniteMeasure μ] {T : Set ℝ} (hT : IsOpen T)
@@ -359,7 +359,7 @@ theorem hasDerivAt_deriv_setIntegral_of_contDiffOn
         (μ.restrict K) hs,
       Measure.restrict_apply' hK.measurableSet,
       Set.inter_eq_left.mpr (by rintro _ ⟨a, _, rfl⟩; exact a.property)]
-  haveI : IsFiniteMeasure μK := by
+  have : IsFiniteMeasure μK := by
     rw [hμK]
     infer_instance
   obtain ⟨hi1, hi2, hfirst, hsecond⟩ :=

@@ -14,7 +14,7 @@ namespace DifferentialGeometry
 
 theorem exists_eventually_pos_lower_bound_of_compact_uniform_limit
     {X : Type*} [TopologicalSpace X] [CompactSpace X]
-    {Xn : ℕ → Type*} [∀ n, TopologicalSpace (Xn n)]
+    {Xn : ℕ → Type*}
     {f : X → ℝ} {fn : ∀ n, Xn n → ℝ} {e : ∀ n, X → Xn n}
     (hf : Continuous f) (hpos : ∀ x, 0 < f x)
     (he : ∀ᶠ n in atTop, Function.Surjective (e n))

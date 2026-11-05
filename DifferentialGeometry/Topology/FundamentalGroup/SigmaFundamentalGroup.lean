@@ -24,7 +24,7 @@ theorem surjective_fundamentalGroup_sigmaMk {ι : Type u} (X : ι → Type v)
         · subst j
           simp only
           exact continuous_id
-        · simp only [dif_neg h]
+        · simp only [dite_eq_right h]
           exact continuous_const }
   intro p
   induction p using Path.Homotopic.Quotient.ind with

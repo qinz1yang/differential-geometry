@@ -13,9 +13,9 @@ open Filter
 namespace DifferentialGeometry.Topology
 
 theorem tendsto_conj_of_tendsto
-    {X Y : Type*} [TopologicalSpace X] [CompactSpace X] [T2Space X]
+    {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {p : X} (e : {x : X // x ≠ p} ≃ₜ Y)
-    {ι : Type*} {l : Filter ι} [l.NeBot]
+    {ι : Type*} {l : Filter ι}
     (Qn : ι → X ≃ₜ X) (Q : X ≃ₜ X)
     (hn : ∀ n, Qn n p = p) (hQ : Q p = p)
     (hlim : Tendsto (fun n => (Qn n : C(X, X))) l (𝓝 (Q : C(X, X)))) :

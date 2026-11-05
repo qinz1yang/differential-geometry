@@ -29,10 +29,10 @@ private theorem ne_zero_of_surjective_real
 theorem mfderiv_ne_zero_of_surjective_comp
     {EU HU U : Type*} [NormedAddCommGroup EU] [NormedSpace ℝ EU]
     [TopologicalSpace HU] {J : ModelWithCorners ℝ EU HU}
-    [TopologicalSpace U] [ChartedSpace HU U] [IsManifold J ∞ U]
+    [TopologicalSpace U] [ChartedSpace HU U]
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [TopologicalSpace M] [ChartedSpace H M]
     {e : U → M} {u : U} (he : ContMDiffAt J I ∞ e u)
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hs : Surjective (mfderiv J 𝓘(ℝ, ℝ) (fun v : U => f (e v)) u)) :
@@ -49,7 +49,7 @@ theorem mfderiv_ne_zero_of_surjective_comp
 theorem mfderiv_ne_zero_of_surjective_restrict_open
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [TopologicalSpace M] [ChartedSpace H M]
     {U : TopologicalSpace.Opens M} (f : M → ℝ) (u : U)
     (hs : Surjective (mfderiv I 𝓘(ℝ, ℝ) (fun v : U => f v) u)) :
     mfderiv I 𝓘(ℝ, ℝ) f u.1 ≠ 0 := by

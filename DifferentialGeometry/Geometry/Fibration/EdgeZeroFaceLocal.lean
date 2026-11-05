@@ -41,7 +41,7 @@ theorem gafStageTags_two_subset_one :
   intro t ht
   have h3 : t ∈ cgpSlimProjectionTags L Z := ht
   have h3' : cgpInSlimProjectionTags L Z t = true := (Finset.mem_filter.mp h3).2
-  show t ∈ cgpEdgeProjectionTags L Z
+  change t ∈ cgpEdgeProjectionTags L Z
   refine Finset.mem_filter.mpr ⟨Finset.mem_univ t, ?_⟩
   rcases t with _ | _ | _ | _ | _ <;> simp_all [cgpInEdgeProjectionTags, cgpInSlimProjectionTags]
 

@@ -18,7 +18,6 @@ namespace DifferentialGeometry.Geometry.Curvature
 
 private theorem contMDiffOn_metric_pairing
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [FiniteDimensional ℝ F]
     {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ F H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]

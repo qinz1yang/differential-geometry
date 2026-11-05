@@ -57,7 +57,9 @@ private noncomputable def normAnnulusClosedAnnulus (n : ℕ) :
     (by norm_num)).trans (normAnnulusClosedAnnulus n)
 
 @[simp] private theorem annulusHomeomorph_apply_val {n : ℕ} (q : Annulus n) :
-    (annulusHomeomorph q).val = annulusPoint q := by
+    ((normAnnulusClosedAnnulus n)
+      ((sphereProdIccHomeomorphAnnulus (E := EuclideanSpace ℝ (Fin n)) (1 / 4) 1
+        (by norm_num)) q)).val = annulusPoint q := by
   apply Subtype.ext
   rfl
 

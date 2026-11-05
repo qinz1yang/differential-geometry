@@ -205,7 +205,7 @@ theorem sliceBound_U (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurge
     intro hw'
     refine h4 i ⟨mn i, ?_⟩
     dsimp only [kcapPt]
-    rw [dif_pos hA]
+    rw [dite_eq_left hA]
     exact ⟨(s i).time, hT'le, le_rfl, p, records,
       ⟨hpd, hpn, hpf, hpc, hRp, fun j hj b => hlink _ _ b⟩, hw'⟩
   · rw [zero_add]
@@ -379,7 +379,7 @@ theorem false_of_scalarRatio_tendsto_atTop (Hp : DifferentialGeometry.RicciFlow.
   let U : TopologicalSpace.Opens (s (i + N)).stage.Carrier :=
     ((sliceSlab F (s (i + N))).restrictIncoming le_rfl
       (sliceSlab F (s (i + N))).lt le_rfl).terminalRegularOpen
-  haveI : IsManifold ThreeModel 1 U := IsManifold.of_le (I := ThreeModel) (n := ∞) (by decide)
+  have : IsManifold ThreeModel 1 U := IsManifold.of_le (I := ThreeModel) (n := ∞) (by decide)
   have hsc := metricScalarAt_restrictOpen (I := ThreeModel) (s (i + N)).metric U
     ⟨z (i + N), mem_slice_terminalRegularOpen F (s (i + N)) (z (i + N))⟩
   have hz : metricScalarAt (s (i + N)).metric (z (i + N)) /

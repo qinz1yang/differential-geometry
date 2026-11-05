@@ -66,7 +66,7 @@ private lemma exists_chartAt_level_set_cover
 omit [TopologicalSpace M] in
 private lemma measurableSet_preimage_of_countable_cover
     [MeasurableSpace M]
-    {F : Type*} [TopologicalSpace F]
+    {F : Type*}
     {f : M → F} {s : ℕ → Set M} (hsmeas : ∀ n, MeasurableSet (s n))
     (hcov : (⋃ n, s n) = univ)
     {V : ℕ → Set M} (hVsub : ∀ n, s n ⊆ V n)

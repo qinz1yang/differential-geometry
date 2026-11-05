@@ -65,7 +65,7 @@ theorem downward_bootstrap {v0 v1 : ℝ} (hv01 : v0 ≤ v1) (Q : ℝ → Prop)
   exact hv0G.2.2 v hv
 
 theorem edist_ne_top_component {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
+    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (x y : M) (hy : y ∈ connectedComponent x) :
     riemannianEDistOf g x y ≠ ⊤ :=
   DifferentialGeometry.riemannianEDistOf_ne_top_of_mem_connectedComponent g x y hy

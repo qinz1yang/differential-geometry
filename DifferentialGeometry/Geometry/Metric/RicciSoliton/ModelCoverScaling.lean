@@ -125,7 +125,7 @@ omit [FiniteDimensional ℝ E] [I.Boundaryless] [SigmaCompactSpace M] [T2Space M
 private theorem localPullMetric_comp_diffeomorph
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
     {H' : Type*} [TopologicalSpace H']
-    {J : ModelWithCorners ℝ E' H'} [J.Boundaryless]
+    {J : ModelWithCorners ℝ E' H'}
     {N : Type*} [TopologicalSpace N] [T2Space N] [ChartedSpace H' N] [IsManifold J ∞ N]
     (g : SmoothRiemannianMetric I M) (cover : N → M)
     (hc : IsLocalDiffeomorph J I ∞ cover) (d : N ≃ₘ⟮J, J⟯ N) :

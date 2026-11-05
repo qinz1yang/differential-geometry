@@ -98,9 +98,9 @@ theorem blowup_core_local
       exact ⟨Wk, g, fun _ => hg⟩
     · exact ⟨⊤, fun _ => (X.obj n).metric.restrictOpen ⊤, fun hh => absurd hh htr⟩
   choose W h hWh using hex
-  haveI hinstW : ∀ (k n : ℕ), IsManifold ThreeModel 1 (W k n) := fun k n => inferInstance
-  haveI hinstX : ∀ n : ℕ, IsManifold ThreeModel 1 (X.obj n).M := fun n => inferInstance
-  haveI hinstStage : ∀ n : ℕ, IsManifold ThreeModel 1 ((H n).stageAt (t n)).Carrier :=
+  have hinstW : ∀ (k n : ℕ), IsManifold ThreeModel 1 (W k n) := fun k n => inferInstance
+  have hinstX : ∀ n : ℕ, IsManifold ThreeModel 1 (X.obj n).M := fun n => inferInstance
+  have hinstStage : ∀ n : ℕ, IsManifold ThreeModel 1 ((H n).stageAt (t n)).Carrier :=
     fun n => inferInstance
   have hsurv (k : ℕ) : ∀ᶠ n in atTop,
       ObservedHistory.isScaledSurvivor (H n) (t n) (y n) (R n) (((k + 3 : ℕ) : ℝ) / Real.sqrt (R n))
@@ -228,7 +228,7 @@ theorem blowup_core_local
       hconv⟩ :=
     exists_ancient_pointed_flow_limit_of_local_solutions X hcompact hvolX W h hball hsol hzero
       hjets hcompat
-  haveI hinstP : IsManifold ThreeModel 1 P.M := inferInstance
+  have hinstP : IsManifold ThreeModel 1 P.M := inferInstance
   have hPhi1 : Perelman.AdmissiblePinchingFunction (fun _ : ℝ => (1 : ℝ)) :=
     Perelman.admissiblePinchingFunction_const one_pos
   have hQ' : Tendsto (fun n => (ε n)⁻¹) atTop atTop :=

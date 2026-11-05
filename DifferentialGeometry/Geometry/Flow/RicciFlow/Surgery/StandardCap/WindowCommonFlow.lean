@@ -349,8 +349,7 @@ theorem exists_uniform_prepared_cap_common_flow_until_normalized_time
     · left
       have he : s = H.time first + Θ / q := min_eq_right ht
       rw [he]
-      field_simp [ne_of_gt hq]
-      <;> ring
+      field_simp [ne_of_gt hq]; ring
   obtain ⟨y, hy⟩ := hmarker
   obtain ⟨last, hle, hla, G, ⟨L⟩, hsend, hG, hregular⟩ :=
     H.exists_incoming_prefix first stop hs

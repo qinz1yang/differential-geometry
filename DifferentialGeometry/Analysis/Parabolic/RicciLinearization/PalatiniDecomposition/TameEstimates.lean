@@ -124,6 +124,7 @@ private lemma palatini_jet_le {z c u x q y d h t f C Q D S F W : ℝ}
     z ≤ (2 * C + 8 * (2 * Q + 2 * (2 * (2 * D + 2 * S) + 2 * F))) * W := by
   linarith only [h1, h2, h3, h4, h5, ht_nn, hq, hd, ht, hf, hc]
 
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma palatini_fiber_combination_le (g₀ : SmoothRiemannianMetric I M) (x : M)
     (c q b b0 t f : Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace 2 I x)
     {C Q B B0 S F : ℝ}
@@ -161,6 +162,7 @@ private lemma palatini_fiber_combination_le (g₀ : SmoothRiemannianMetric I M) 
     norm_num
   exact palatini_fiber_outer_le houter htwo hc hinner
 
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma palatini_jet_combination_le {r s : ℕ} (g₀ : SmoothRiemannianMetric I M)
     (c q d t f : SmoothCcTensor g₀ r s) {C Q D S F W : ℝ}
     (hq : ‖q‖ ^ 2 ≤ Q * W) (hd : ‖d‖ ^ 2 ≤ D * W)
@@ -198,6 +200,7 @@ private lemma palatini_identity_of_half_sub {V : Type*} [AddCommGroup V] [Module
     _ = v + (2 : ℝ) • w + (2 * s : ℝ) • z := by
       rw [h, smul_add, smul_smul, add_assoc]
 
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma palatini_family_jointSmoothness (g₀ : SmoothRiemannianMetric I M)
     {δ : ℝ} (c b0 : SmoothCcTensor g₀ 2 2)
     (q b t f : ℝ → SmoothCcTensor g₀ 2 2)
@@ -224,6 +227,7 @@ private lemma palatini_jet_constant_nonneg {c q b s f : ℝ}
     0 ≤ 2 * c + 8 * (2 * q + 2 * (2 * (2 * b + 2 * s) + 2 * f)) := by
   linarith only [hc, hq, hb, hs, hf]
 
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma palatini_field_fiber_combination_le (g₀ : SmoothRiemannianMetric I M) (x : M)
     (c q b b0 t f : SmoothCcTensor g₀ 2 2) {C Q B B0 S F : ℝ}
     (hc : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x (c.toSection x) ≤ C)
@@ -240,6 +244,7 @@ private lemma palatini_field_fiber_combination_le (g₀ : SmoothRiemannianMetric
     ContMDiffSection.coe_smul, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
   exact palatini_fiber_combination_le g₀ x _ _ _ _ _ _ hc hq hb hb0 ht hf
 
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
 private lemma palatini_iterated_jet_combination_le (g₀ : SmoothRiemannianMetric I M) (i : ℕ)
     (c q d t f : SmoothCcTensor g₀ 2 2) {C Q D S F W : ℝ}
     (hq : ‖iteratedCovGrad (I := I) g₀ 2 2 i q‖ ^ 2 ≤ Q * W)
@@ -254,6 +259,7 @@ private lemma palatini_iterated_jet_combination_le (g₀ : SmoothRiemannianMetri
     iteratedCovGrad_sub, iteratedCovGrad_add, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real]
   exact palatini_jet_combination_le g₀ _ _ _ _ _ hq hd ht hf hc
 
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private lemma palatini_operator_identity_of_half_sub (g₀ : SmoothRiemannianMetric I M)
     (a c d : SmoothCcTensor g₀ 2 2) (k : SmoothCcTensor g₀ 4 2)
     (t : SmoothCcTensor g₀ 0 2) (j : SmoothCcTensor g₀ 0 4) (s : ℝ)
@@ -1277,7 +1283,6 @@ theorem exists_deTurckLieEndoTerm_backgroundDifference_order0_bounds
     linarith [h1, h2]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
 theorem covDerivConnectionDifference_metricPerturbationPath_zero_endpoint_eq_smul_covDerivSharp
     (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)

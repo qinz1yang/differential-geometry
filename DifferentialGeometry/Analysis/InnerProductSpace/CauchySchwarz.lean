@@ -9,7 +9,7 @@ namespace Analysis
 namespace InnerProductSpace
 
 theorem norm_sq_le_norm_mul_norm_of_inner_eq_neg
-    {H₁ : Type*} [SeminormedAddCommGroup H₁] [InnerProductSpace ℝ H₁]
+    {H₁ : Type*} [SeminormedAddCommGroup H₁]
     {H₂ : Type*} [SeminormedAddCommGroup H₂] [InnerProductSpace ℝ H₂]
     {u : H₁} {v w : H₂} (h : ‖u‖ ^ 2 = -inner ℝ w v) :
     ‖u‖ ^ 2 ≤ ‖w‖ * ‖v‖ := by

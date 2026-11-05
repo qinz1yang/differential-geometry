@@ -107,7 +107,7 @@ theorem hcap_of_Kcap (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurge
   have hT' := (hspec.2.2 (Dcap A) (hD A)).choose_spec
   refine ⟨(hKcap A hA).choose, 1, (hspec.2.2 (Dcap A) (hD A)).choose, hspec.1, le_rfl, ?_⟩
   intro s hs y _ _ hc z hz
-  rw [kcapPt, dif_pos hA] at hc
+  rw [kcapPt, dite_eq_left hA] at hc
   obtain ⟨T₀, hT₀, hT₀s, p, records, hrec, hcp⟩ := hc
   exact hT' s (hT₀.trans hT₀s) T₀ hT₀ hT₀s p records hrec y hcp z hz
 

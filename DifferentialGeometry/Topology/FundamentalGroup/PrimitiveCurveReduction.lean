@@ -77,7 +77,7 @@ def coprimeNormalizer (p q a b : ℤ) (hab : a * p + b * q = 1) :
         linear_combination w * hab
     map_mul' := by
       rintro ⟨x, y⟩ ⟨x', y'⟩
-      simp only [Prod.mk_mul_mk, toAdd_mul, toAdd_ofAdd, Prod.mk.injEq]
+      simp only [Prod.mk_mul_mk, toAdd_mul, Prod.mk.injEq]
       constructor <;> (apply congrArg Multiplicative.ofAdd; simp only [toAdd_ofAdd]; ring) }
 
 theorem coprimeNormalizer_apply (p q a b : ℤ) (hab : a * p + b * q = 1) :

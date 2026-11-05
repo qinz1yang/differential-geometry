@@ -298,8 +298,7 @@ theorem false_of_joint_prefix_and_local_kernel_event_with_spatial_ceilings :
   refine Exists.imp ?_
   intro m₀
   refine And.imp_right (And.imp_right (And.imp_right (And.imp_right (And.imp_right ?_))))
-  intro hB
-  intro ε hε hsmall hεW hεX hεN hεcone C1 C2 Ctime hC2' P g F q
+  intro hB ε hε hsmall hεW hεX hεN hεcone C1 C2 Ctime hC2' P g F q
   have hη : 0 < LongTime.p6FineEta ε ∧ LongTime.p6FineEta ε < 1 / 11 :=
     ⟨LongTime.p6FineEta_pos hε, (LongTime.p6FineEta_le ε).trans_lt ((half_lt_self hε).trans hsmall)⟩
   exact hB (η₁ := LongTime.p6FineEta ε) hη hε hεW hεX hεN hεcone

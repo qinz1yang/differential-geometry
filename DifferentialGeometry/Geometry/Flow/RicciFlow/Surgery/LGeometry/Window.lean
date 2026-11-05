@@ -1346,7 +1346,7 @@ theorem exists_seam (i : Fin H.eventCount) {e : ℝ}
       rw [ite_eq_left hts.le, (H.event i).terminal.extendedMetric_before hts]
       apply SmoothRiemannianMetric.ext_inner
       intro z v w
-      simp only [localPullMetric_inner, hf₀ h1 h2, hdo z, ContinuousLinearMap.id_apply,
+      simp only [localPullMetric_inner, hf₀ h1 h2, hdo z,
         stageMetric, Fin.lastCases_castSucc]
       rfl
     · change _ ∧ t < H.regularizedStageEnd T b i.succ at ht

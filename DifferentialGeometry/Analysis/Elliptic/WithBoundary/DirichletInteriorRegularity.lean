@@ -19,7 +19,7 @@ open DifferentialGeometry.Analysis.Parabolic.Dirichlet
 open DifferentialGeometry.Analysis.Sobolev.Euclidean
 open DifferentialGeometry.Integral.Measure
 
-private theorem coordinateFlux_component_eq {d : ℕ} [NeZero d]
+private theorem coordinateFlux_component_eq {d : ℕ}
     (a : Matrix (Fin d) (Fin d) ℝ) (v : EuclideanSpace ℝ (Fin d))
     (b : Fin d → Fin d → ℝ) (w : Fin d → ℝ)
     (ha : ∀ j i, a j i = b i j) (hw : ∀ i, w i = v i) (j : Fin d) :

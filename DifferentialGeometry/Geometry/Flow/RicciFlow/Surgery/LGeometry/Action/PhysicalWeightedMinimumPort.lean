@@ -79,7 +79,7 @@ theorem physicalWeightedCost_eq_singularBarrier_mul_of_lt_and_regularizedCost_eq
       ((DifferentialGeometry.Analysis.SingularBarrier.value
         ((riemannianEDistOf (H.stageMetric first (T - v ^ 2)) O q).toReal / r -
           A * (1 - 2 * v ^ 2 / r ^ 2)) * (2 * v * L + 2 * r * v) : ℝ) : WithTop ℝ) := by
-  simp only [physicalWeightedCost, if_pos hinside, hcost, WithTop.map_coe]
+  simp only [physicalWeightedCost, ite_eq_left hinside, hcost, WithTop.map_coe]
 
 theorem physicalWeightedCost_eq_top_of_regularizedCost_eq_top
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
@@ -203,7 +203,7 @@ theorem exists_seeded_physicalWeightedCost_minimum_of_cutoff_records
     DifferentialGeometry.Geometry.Riemannian.continuous_riemannianEDist g O
   have hKclosed : IsClosed K := isClosed_le hdist continuous_const
   have hKcompact : IsCompact K := hKclosed.isCompact
-  have hOK : O ∈ K := by simp only [K, dist, mem_setOf_eq, riemannianEDistOf_self, zero_le]
+  have hOK : O ∈ K := by simp only [K, dist, mem_ofPred_eq, riemannianEDistOf_self, zero_le]
   have hfinite (y : (H.stage first).Carrier) (hy : y ∈ K) : dist y ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top hy
   have hargK (y : (H.stage first).Carrier) (hy : y ∈ K) : arg y ≤ 1 / 12 := by
@@ -252,7 +252,7 @@ theorem exists_seeded_physicalWeightedCost_minimum_of_cutoff_records
     convert hh using 1
     funext y
     dsimp only [W, physicalWeightedCost, C, weight, arg, dist, shift, g]
-    rw [if_pos (hinsideK y y.property)]
+    rw [ite_eq_left (hinsideK y y.property)]
   have hWon : LowerSemicontinuousOn W K :=
     lowerSemicontinuous_restrict_iff.mp hsubLsc
   obtain ⟨q, hqK, hminK⟩ := LowerSemicontinuousOn.exists_isMinOn ⟨O, hOK⟩ hKcompact hWon
@@ -349,7 +349,7 @@ theorem exists_seeded_physicalWeightedCost_minimum_of_cutoff_records
       exact WithTop.coe_le_coe.mpr (hmseed.trans hlarge.le)
     · have hWy : W y = ⊤ := by
         dsimp only [W, physicalWeightedCost]
-        exact if_neg hyinside
+        exact ite_eq_right hyinside
       rw [hWy]
       exact le_top
   refine ⟨trace, htrace, ?_⟩
@@ -406,7 +406,7 @@ theorem isLocalMin_physical_weighted_of_extended_minimum_and_same_support
             2 * r * v) : ℝ) : WithTop ℝ) := by
     obtain ⟨L, hL⟩ := WithTop.ne_top_iff_exists.mp hyfinite
     dsimp only [physicalWeightedCost]
-    rw [if_pos hyinside, ← hL, WithTop.map_coe, WithTop.untopD_coe]
+    rw [ite_eq_left hyinside, ← hL, WithTop.map_coe, WithTop.untopD_coe]
   refine ⟨hfinite, ?_⟩
   dsimp only
   have hclock : T - (T - v ^ 2) = v ^ 2 := by ring

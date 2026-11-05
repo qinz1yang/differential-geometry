@@ -14,7 +14,6 @@ public import DifferentialGeometry.Topology.Morse.Handle.Partners.GeneralPositio
 @[expose] public section
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 open Set Filter
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart
@@ -321,8 +320,9 @@ theorem dimH_whitney_bad_params_lt (h6 : 6 ≤ n) (i₀ : Fin n) {Y A : Set (Fin
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Space M] [I.Boundaryless]
   {f : M → ℝ}
 
+omit [T2Space M] [I.Boundaryless] in
 theorem eventually_locallyInjective_of_immersion {m : ℕ} {P : Type*} [NormedAddCommGroup P]
-    [NormedSpace ℝ P] [FiniteDimensional ℝ P] {W : Set (Fin m → ℝ)} (hW : IsOpen W)
+    [NormedSpace ℝ P] {W : Set (Fin m → ℝ)} (hW : IsOpen W)
     {Hf : (Fin m → ℝ) → P → M}
     (hH : ContMDiffOn 𝓘(ℝ, (Fin m → ℝ) × P) I ∞ (fun q : (Fin m → ℝ) × P => Hf q.1 q.2)
       (W ×ˢ univ))
@@ -453,8 +453,9 @@ theorem eventually_locallyInjective_of_immersion {m : ℕ} {P : Type*} [NormedAd
       exact hmv
     exact (sub_eq_zero.mp this).symm
 
+omit [I.Boundaryless] in
 theorem eventually_isInjImmersionOn {m : ℕ} {P : Type*} [NormedAddCommGroup P]
-    [NormedSpace ℝ P] [FiniteDimensional ℝ P] {W : Set (Fin m → ℝ)} (hW : IsOpen W)
+    [NormedSpace ℝ P] {W : Set (Fin m → ℝ)} (hW : IsOpen W)
     {Hf : (Fin m → ℝ) → P → M}
     (hH : ContMDiffOn 𝓘(ℝ, (Fin m → ℝ) × P) I ∞ (fun q : (Fin m → ℝ) × P => Hf q.1 q.2)
       (W ×ˢ univ))
@@ -509,6 +510,7 @@ theorem eventually_isInjImmersionOn {m : ℕ} {P : Type*} [NormedAddCommGroup P]
   intro y hy y' hy' heq
   exact (hw (y, y') ⟨hy, hy'⟩).2 heq
 
+omit [IsManifold I ∞ M] [T2Space M] [I.Boundaryless] in
 theorem exists_whitney_perturbation_family (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {c : ℝ}
     {W : Set (Fin 2 → ℝ)} (hW : IsOpen W) {h : (Fin 2 → ℝ) → M}
     (hsm : ContMDiffOn 𝓘(ℝ, Fin 2 → ℝ) I ∞ h W) (hlev : ∀ y ∈ W, f (h y) = c)
@@ -697,6 +699,7 @@ theorem exists_whitney_perturbation_family (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ 
     · simp only [Hf, hyN, ↓reduceIte]
       exact ⟨hyt, by rw [hβN y hyN, zero_smul, add_zero]⟩
 
+omit [I.Boundaryless] in
 theorem exists_whitney_cell_step (h6 : 6 ≤ n) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {c : ℝ}
     {W : Set (Fin 2 → ℝ)} (hW : IsOpen W) {h : (Fin 2 → ℝ) → M}
     (hsm : ContMDiffOn 𝓘(ℝ, Fin 2 → ℝ) I ∞ h W) (hlev : ∀ y ∈ W, f (h y) = c)
@@ -821,6 +824,7 @@ theorem exists_whitney_cell_step (h6 : 6 ≤ n) (hf : ContMDiff I 𝓘(ℝ, ℝ)
     apply hwB3 y hyA i u ⟨hu, show g i u ∈ ψ.target from hgu ▸ hmem⟩
     rw [← hφ, hgu]
 
+omit [I.Boundaryless] in
 theorem exists_whitney_cells (h6 : 6 ≤ n) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {c : ℝ}
     {T : Set M} (hTc : IsClosed T) {d : ℕ} (hT : IndexOnePartner.isThin I d T) (hd : d + 3 < n)
     {W : Set (Fin 2 → ℝ)} (hW : IsOpen W) {m : ℕ} (C N : Fin m → Set (Fin 2 → ℝ))

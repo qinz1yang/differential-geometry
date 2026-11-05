@@ -35,23 +35,19 @@ noncomputable def gramLinear :
     (by
       intro A₁ A₂ B
       ext u v
-      simp only [ContinuousLinearMap.bilinearComp_apply, realInnerCLM,
-        ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, map_add, map_smul])
+      simp only [ContinuousLinearMap.bilinearComp_apply, realInnerCLM, add_apply, map_add])
     (by
       intro c A B
       ext u v
-      simp only [ContinuousLinearMap.bilinearComp_apply, realInnerCLM,
-        ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, map_add, map_smul])
+      simp only [ContinuousLinearMap.bilinearComp_apply, realInnerCLM, smul_apply, map_smul])
     (by
       intro A B₁ B₂
       ext u v
-      simp only [ContinuousLinearMap.bilinearComp_apply, realInnerCLM,
-        ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, map_add, map_smul])
+      simp only [ContinuousLinearMap.bilinearComp_apply, realInnerCLM, add_apply, map_add])
     (by
       intro c A B
       ext u v
-      simp only [ContinuousLinearMap.bilinearComp_apply, realInnerCLM,
-        ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, map_add, map_smul])
+      simp only [ContinuousLinearMap.bilinearComp_apply, realInnerCLM, smul_apply, map_smul])
 
 private theorem gramLinear_bound (A B : E →L[ℝ] F) :
     ‖gramLinear A B‖ ≤ ‖A‖ * ‖B‖ := by

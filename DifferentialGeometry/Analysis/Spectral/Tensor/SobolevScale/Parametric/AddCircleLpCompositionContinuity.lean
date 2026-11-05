@@ -81,7 +81,7 @@ theorem tendstoInMeasure_scalarHs_composition
 private theorem lp_norm_majorant_ae
     {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E]
     (μ : Measure Ω) [IsFiniteMeasure μ]
-    {p : ℝ≥0∞} [Fact (1 ≤ p)] (C c : ℝ) (w : Lp E p μ) :
+    {p : ℝ≥0∞} (C c : ℝ) (w : Lp E p μ) :
     let one : Lp ℝ p μ := (memLp_const (1 : ℝ)).toLp (fun _ : Ω => 1)
     let q : Lp E p μ → Lp ℝ p μ :=
       lipschitzWith_one_norm.compLp (norm_zero : ‖(0 : E)‖ = 0)

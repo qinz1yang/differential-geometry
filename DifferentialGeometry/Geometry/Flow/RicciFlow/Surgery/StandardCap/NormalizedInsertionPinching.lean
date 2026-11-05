@@ -136,19 +136,19 @@ theorem exists_normalizedDatum_insertedMetric_pinching :
   obtain ⟨hAB, hc⟩ := hcore δ hδ hδτ
   refine ⟨hAB, ?_⟩
   intro k hk E H M _ _ _ _ _ I _ _ _ _ _ g x₀ d
-  letI : IsManifold IC ∞ (S2 × ℝ) := inferInstance
-  letI : IsManifold IC ∞ (openCylinder δ⁻¹) := inferInstance
-  letI : IsManifold IC 1 (openCylinder δ⁻¹) := inferInstance
-  letI : IsManifold IC 2 (openCylinder δ⁻¹) := inferInstance
-  letI : IsManifold IC 3 (openCylinder δ⁻¹) := inferInstance
-  letI : T2Space (openCylinder δ⁻¹) := inferInstance
-  letI : IsManifold (𝓡 3) ∞ (insertionBall δ⁻¹) := inferInstance
-  letI : IsManifold (𝓡 3) 1 (insertionBall δ⁻¹) := inferInstance
-  letI : IsManifold (𝓡 3) 2 (insertionBall δ⁻¹) := inferInstance
-  letI : IsManifold (𝓡 3) 3 (insertionBall δ⁻¹) := inferInstance
-  letI : T2Space (insertionBall δ⁻¹) := inferInstance
-  letI : IsManifold I 1 M := inferInstance
-  letI : IsManifold I 2 M := inferInstance
+  let : IsManifold IC ∞ (S2 × ℝ) := inferInstance
+  let : IsManifold IC ∞ (openCylinder δ⁻¹) := inferInstance
+  let : IsManifold IC 1 (openCylinder δ⁻¹) := inferInstance
+  let : IsManifold IC 2 (openCylinder δ⁻¹) := inferInstance
+  let : IsManifold IC 3 (openCylinder δ⁻¹) := inferInstance
+  let : T2Space (openCylinder δ⁻¹) := inferInstance
+  let : IsManifold (𝓡 3) ∞ (insertionBall δ⁻¹) := inferInstance
+  let : IsManifold (𝓡 3) 1 (insertionBall δ⁻¹) := inferInstance
+  let : IsManifold (𝓡 3) 2 (insertionBall δ⁻¹) := inferInstance
+  let : IsManifold (𝓡 3) 3 (insertionBall δ⁻¹) := inferInstance
+  let : T2Space (insertionBall δ⁻¹) := inferInstance
+  let : IsManifold I 1 M := inferInstance
+  let : IsManifold I 2 M := inferInstance
   let normOut := insertedMetric hA hAB d.controlledMetric_cylinder_lower.1 d.controlledMetric
   have hclose : metricDerivENormSupOn univ 2 d.controlledMetric
       (NormalizedInsertionPinching.cyl.restrictOpen (openCylinder δ⁻¹)) (NormalizedInsertionPinching.cyl.restrictOpen (openCylinder δ⁻¹)) <

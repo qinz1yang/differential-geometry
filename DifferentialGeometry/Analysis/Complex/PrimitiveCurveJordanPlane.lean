@@ -94,7 +94,7 @@ theorem closure_inside_sphere {r : ℝ} (hr : 0 < r) :
   rw [inside_sphere hr, closure_ball (0 : Plane) hr.ne']
 
 theorem unit_mem {z : ℂ} (hz : z ≠ 0) : z / (‖z‖ : ℂ) ∈ Submonoid.unitSphere ℂ := by
-  show z / (‖z‖ : ℂ) ∈ sphere (0 : ℂ) 1
+  change z / (‖z‖ : ℂ) ∈ sphere (0 : ℂ) 1
   rw [mem_sphere_zero_iff_norm, norm_div, Complex.norm_real, norm_norm]
   exact div_self (norm_ne_zero_iff.mpr hz)
 

@@ -180,11 +180,11 @@ theorem exists_uniform_zeroModelFamily_with_radialCutoffs
   obtain ⟨hs, hhsSpec⟩ := Classical.axiomOfChoice hhsIRest
   obtain ⟨N, hNSpec⟩ := Classical.axiomOfChoice hhsSpec
   obtain ⟨mN, hmNSpec⟩ := Classical.axiomOfChoice hNSpec
-  letI := mN
+  let := mN
   obtain ⟨cN, hcNSpec⟩ := Classical.axiomOfChoice hmNSpec
-  letI := cN
+  let := cN
   obtain ⟨hMN, hhMNSpec⟩ := Classical.axiomOfChoice hcNSpec
-  letI := hMN
+  let := hMN
   obtain ⟨G, hGSpec⟩ := Classical.axiomOfChoice hhMNSpec
   obtain ⟨q, hqSpec⟩ := Classical.axiomOfChoice hGSpec
   have hprop := fun p => (hqSpec p).1
@@ -201,7 +201,7 @@ theorem exists_uniform_zeroModelFamily_with_radialCutoffs
   have hhsegRest := fun p => (hhfourRest p).2
   obtain ⟨C, hCSpec⟩ := Classical.axiomOfChoice hhsegRest
   obtain ⟨mC, hmCSpec⟩ := Classical.axiomOfChoice hCSpec
-  letI := mC
+  let := mC
   obtain ⟨o, hoSpec⟩ := Classical.axiomOfChoice hmCSpec
   have hRCD := fun p => (hoSpec p).1
   have hhRCDRest := fun p => (hoSpec p).2
@@ -211,11 +211,11 @@ theorem exists_uniform_zeroModelFamily_with_radialCutoffs
   have hhconeRest := fun p => (hhCpRest p).2
   obtain ⟨Ns, hNsSpec⟩ := Classical.axiomOfChoice hhconeRest
   obtain ⟨tNs, htNsSpec⟩ := Classical.axiomOfChoice hNsSpec
-  letI := tNs
+  let := tNs
   obtain ⟨cNs, hcNsSpec⟩ := Classical.axiomOfChoice htNsSpec
-  letI := cNs
+  let := cNs
   obtain ⟨hNs, hhNsSpec⟩ := Classical.axiomOfChoice hcNsSpec
-  letI := hNs
+  let := hNs
   obtain ⟨hhom, hhhomSpec⟩ := Classical.axiomOfChoice hhNsSpec
   have hbuf := fun p => (hhhomSpec p).1
   have hhbufRest := fun p => (hhhomSpec p).2

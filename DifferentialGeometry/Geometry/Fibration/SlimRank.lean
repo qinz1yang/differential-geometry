@@ -38,7 +38,7 @@ theorem rank_form {V H : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpac
       (∀ v, (∀ k, P k = 0 → B v k = 0) → 1 / 2 * Real.sqrt (B v v) ≤ ‖P v‖) ∧
       ∀ v, ‖P v‖ ≤ 3 * C * Real.sqrt (B v v) := by
   intro P
-  haveI : T.range.HasOrthogonalProjection := inferInstance
+  have : T.range.HasOrthogonalProjection := inferInstance
   obtain ⟨w, hw1, hw⟩ := hlow
   have hνw : Real.sqrt (B w w) = 1 := by rw [hw1, Real.sqrt_one]
   have hPv : ∀ v, (P v : H) = T.range.starProjection (D v) := fun v => rfl

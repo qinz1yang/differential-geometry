@@ -1077,7 +1077,7 @@ theorem isSimplyConnected_preimage_of_contractible {ε : B → ℂ}
   have h3 : ContractibleSpace ↥(ε '' (ε ⁻¹' T)) := by
     rw [h1]
     exact hT h2
-  haveI : ContractibleSpace ↥(ε ⁻¹' T) := (hε.homeomorphImage (ε ⁻¹' T)).contractibleSpace
+  have : ContractibleSpace ↥(ε ⁻¹' T) := (hε.homeomorphImage (ε ⁻¹' T)).contractibleSpace
   exact SimplyConnectedSpace.ofContractible ↥(ε ⁻¹' T)
 
 theorem exists_lebesgue_good [CompactSpace B] {ε : B → ℂ} (hε : _root_.Topology.IsEmbedding ε)

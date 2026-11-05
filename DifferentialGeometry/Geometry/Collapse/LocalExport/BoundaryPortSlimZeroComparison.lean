@@ -394,7 +394,6 @@ private theorem sgp03_zero_saturation_bound_BAUGP
     change q⁻¹ ^ 2 * G ((q / d) • v) ((q / d) • v) = 1
     simp only [map_smul, smul_apply, smul_eq_mul, hvv]
     field_simp [hq.ne', hd.ne']
-    <;> ring
   have hfw : 1 - ε ≤ f ((q / d) • v) := by
     rw [hfapp, map_smul, smul_eq_mul]
     have he : R / q * (q / d * F v) = R / d * F v := by

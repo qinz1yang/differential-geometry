@@ -55,7 +55,7 @@ theorem rawTensorConnLapSmooth_scalarCc_const (g : SmoothRiemannianMetric I M) (
   apply SmoothCcTensor.ext
   rw [← TensorRSField.lift_scalar0 (rawTensorConnLapSmooth g 0 0 S).toSection,
     ← TensorRSField.lift_scalar0 (0 : SmoothCcTensor g 0 0).toSection]
-  simpa only [h]
+  simp only [h]
 
 theorem tensorScaleLaplacian_ccTensorToHs_scalarCc_const
     (g : SmoothRiemannianMetric I M) (m c : ℝ) :

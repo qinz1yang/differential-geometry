@@ -43,8 +43,8 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
         ∀ hmodel : W.model = P,
           ∃ nk' : StrongNeck S (2 * alpha) (W.embedding (hmodel.symm ▸ y)) t,
             nk'.map = (hmodel.symm ▸ nk.map).trans W.embedding := by
-  haveI : IsManifold ThreeSpaceModel 1 P.M := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold ThreeSpaceModel 2 P.M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold ThreeSpaceModel 1 P.M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold ThreeSpaceModel 2 P.M := IsManifold.of_le (n := ∞) (by decide)
   obtain ⟨eta, beta, heta, hbeta, htransport⟩ :=
     nk.exists_rescaled_transport_tolerances_of_ancient P.isSolution ha hsmall U hUc hK hKU houter
   let n := ⌈(2 * alpha)⁻¹⌉₊
@@ -71,10 +71,10 @@ theorem StrongNeck.exists_windowed_transport_tolerance_on_compact
   refine ⟨delta₀, hd0, ?_⟩
   intro M _ _ _ _ _ D S delta kappa x t W hd hS hreg hmodel
   subst P
-  haveI : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold ThreeSpaceModel 2 M := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold ThreeSpaceModel 1 W.model.M := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold ThreeSpaceModel 2 W.model.M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold ThreeSpaceModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold ThreeSpaceModel 2 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold ThreeSpaceModel 1 W.model.M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold ThreeSpaceModel 2 W.model.M := IsManifold.of_le (n := ∞) (by decide)
   have hd4 : delta ≤ 1 / 4 := hd.trans (min_le_left _ _)
   have hdrest := hd.trans (min_le_right _ _)
   have hdalpha : delta ≤ 2 * alpha := hdrest.trans (min_le_left _ _)

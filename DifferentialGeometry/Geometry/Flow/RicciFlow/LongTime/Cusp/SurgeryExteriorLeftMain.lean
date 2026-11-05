@@ -104,13 +104,13 @@ theorem hresLeft {L : LateCutFamily F K slices}
     let OP : Set (H.stage j.castSucc).Carrier := cs '' (E.region s.1)ᶜ
     have hOPo : IsOpen OP := cs.isOpenMap _ hAc.isOpen_compl
     have hOPc : OPᶜ = cs '' E.region s.1 := by
-      show (cs '' (E.region s.1)ᶜ)ᶜ = _
+      change (cs '' (E.region s.1)ᶜ)ᶜ = _
       rw [cs.image_compl, compl_compl]
     have hLPC : LocallyPathConnectedSpace ↥(E.region s.1) :=
       locallyPathConnectedSpace_region E i q s.1 s.2
     let hA : ↥(E.region s.1) ≃ₜ ↥OPᶜ :=
       (cs.image (E.region s.1)).trans (Homeomorph.setCongr hOPc.symm)
-    haveI : LocallyPathConnectedSpace ↥OPᶜ := hA.locallyPathConnectedSpace
+    have : LocallyPathConnectedSpace ↥OPᶜ := hA.locallyPathConnectedSpace
     let cz : C(Torus, (L.cores.model i).Carrier) :=
       ⟨fun z => (E.truncation i).cuspMap q (z, halfZero), continuous_cuspZero E i q⟩
     have hczr : ∀ z, ∃ c : (E.truncation i).core.Carrier, cz z = (E.truncation i).inclusion c :=
@@ -169,7 +169,7 @@ theorem hresLeft {L : LateCutFamily F K slices}
           L.cores.map i' τ.1 hτ' ((E.truncation i').inclusion c) := by
       intro i' c
       have h2 := hcastQ i' _ (hSU i' ⟨c, rfl⟩)
-      show cτ.symm (Θ _) = _
+      change cτ.symm (Θ _) = _
       rw [hΘ i' c]
       exact (congrArg cτ.symm h2).trans (cτ.symm_apply_apply _)
     have hOQeq : ∀ q' : (H.stage j.succ).Carrier, q' ∈ OQ ↔
@@ -209,10 +209,10 @@ theorem hresLeft {L : LateCutFamily F K slices}
         (portLoopRegionMap E i q τ.1 τ.2) (fun z => ?_) x
       obtain ⟨c, hc⟩ := hczr z
       have := hg3 i c
-      show L.cores.map i τ.1 (E.after_cores.trans τ.2) ((E.truncation i).cuspMap q (z, halfZero)) =
+      change L.cores.map i τ.1 (E.after_cores.trans τ.2) ((E.truncation i).cuspMap q (z, halfZero)) =
         gh (Φq (wz z))
       have h5 : wz z = (D i).z (s.1, (E.truncation i).inclusion c) := by
-        show (D i).z (s.1, cz z) = _
+        change (D i).z (s.1, cz z) = _
         rw [hc]
       rw [h5, hg3 i c, ← hc]
       rfl

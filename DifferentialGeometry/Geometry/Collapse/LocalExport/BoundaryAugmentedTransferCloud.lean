@@ -453,7 +453,7 @@ theorem transfer_numbers {Γ sg eg Cj θ : ℝ} (hΓ : 0 < Γ) (hCj : 0 < Cj)
           Γ ^ 3 / (100 * (Cj + 2 * bmConst)) := by
         have hden : Cj + 2 * bmConst ≠ 0 :=
           ne_of_gt (by linarith only [hCj, hP])
-        field_simp [hden] <;> ring
+        field_simp [hden]; ring
       _ ≤ Γ ^ 3 / (100 * Cj) :=
         div_le_div_of_nonneg_left (by positivity) (by positivity)
           (by linarith only [hP])

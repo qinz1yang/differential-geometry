@@ -12,7 +12,7 @@ open scoped Topology
 namespace DifferentialGeometry.Analysis
 
 theorem ae_eq_piecewise_Iic_of_germ_local
-    {M : Type*} [TopologicalSpace M] {ρ : (ℝ → M) → ℝ → ℝ}
+    {M : Type*} {ρ : (ℝ → M) → ℝ → ℝ}
     (hρ : ∀ (gamma delta : ℝ → M) (s : ℝ),
       gamma =ᶠ[𝓝 s] delta → ρ gamma s = ρ delta s)
     {a c b : ℝ} (hac : a ≤ c) (hcb : c ≤ b) (gamma0 gamma1 : ℝ → M) :
@@ -45,7 +45,7 @@ theorem ae_eq_piecewise_Iic_of_germ_local
   exact ⟨hleft, hright⟩
 
 theorem intervalIntegral_curveDensity_piecewise_Iic
-    {M : Type*} [TopologicalSpace M] {ρ : (ℝ → M) → ℝ → ℝ}
+    {M : Type*} {ρ : (ℝ → M) → ℝ → ℝ}
     (hρ : ∀ (gamma delta : ℝ → M) (s : ℝ),
       gamma =ᶠ[𝓝 s] delta → ρ gamma s = ρ delta s)
     {a c b : ℝ} (hac : a ≤ c) (hcb : c ≤ b) (gamma0 gamma1 : ℝ → M)

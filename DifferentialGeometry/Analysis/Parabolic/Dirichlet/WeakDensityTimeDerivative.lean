@@ -93,6 +93,7 @@ private theorem integral_cutoff_tensor_of_memLp
   exact integral_fixed_density_tensor_test (fun j => EuclideanSpace.single j 1)
     hΩ hη hηc hηs hψ hgood hfixed hτ hτc hτs hmain herr hsource
 
+omit [T2Space M] [CompactSpace M] in
 private theorem integral_chart_cutoff_tensor_of_memLp
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω : Set EuStd}
     (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))

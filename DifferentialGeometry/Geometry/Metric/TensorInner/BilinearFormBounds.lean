@@ -23,7 +23,7 @@ theorem sum_sq_le_card_mul_sq {ι : Type*} [Fintype ι] {f : ι → ℝ} {δ : �
       rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
 
 theorem sum_sq_bilinForm_orthonormalBasis_le {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {n : ℕ}
+    [InnerProductSpace ℝ E] {n : ℕ}
     (b : OrthonormalBasis (Fin n) ℝ E) (B : E →L[ℝ] E →L[ℝ] ℝ) {δ : ℝ} (hδ0 : 0 ≤ δ)
     (hB : ∀ v w, |B v w| ≤ δ * ‖v‖ * ‖w‖) :
     (∑ i, ∑ j, (B (b i) (b j)) ^ 2) ≤ (n : ℝ) ^ 2 * δ ^ 2 := by

@@ -609,6 +609,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
+omit [SigmaCompactSpace M] in
 private theorem exists_lMinimizingVector_of_minimal_endpoints
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
     {b : ℝ} (hb : 0 < b) (hclock : ∀ r ∈ Icc (0 : ℝ) b, T - r ^ 2 ∈ D.regular)
@@ -622,6 +623,7 @@ private theorem exists_lMinimizingVector_of_minimal_endpoints
   obtain ⟨Z, hZ, hZend, _, _⟩ := exists_lMinimizingVector_of_minimal S hS T hb hclock η hη hm
   exact ⟨Z, hZ, hZend.trans hηb⟩
 
+omit [SigmaCompactSpace M] in
 private theorem exists_lMinimizingVector_of_confined_seed
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S) (T : ℝ)
     {b : ℝ} (hb : 0 < b) (hclock : ∀ r ∈ Icc (0 : ℝ) b, T - r ^ 2 ∈ D.regular)
@@ -638,6 +640,7 @@ private theorem exists_lMinimizingVector_of_confined_seed
   exact exists_lMinimizingVector_of_minimal_endpoints S hS T hb hclock η hη x y hη0 hηb
     (fun δ hδ hδ0 hδb => hmin δ hδ (hδ0.trans hη0) (hδb.trans hηb))
 
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem lRegularizedAction_lt_of_minimizing_seed
     (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M)
     {τ A : ℝ} (hτ : 0 < τ) (Z : E) (hZ : (Z, τ) ∈ lMinDomain S T x)

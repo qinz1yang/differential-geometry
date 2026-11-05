@@ -254,8 +254,9 @@ theorem splittingProductMap_dist_sq (e : M ≃ᵢ WithLp 2 (F × Y))
     zero_pow (by decide : 2 ≠ 0), zero_add]
   exact add_comm _ _
 
+omit [CompleteSpace M] [FiniteDimensional ℝ F] [NeZero (Module.finrank ℝ E)] in
 private theorem inner_mfderiv_eq_of_l2_dist_sq_manifold
-    {A B X : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
+    {A B X : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
     [TopologicalSpace B] {K : ModelWithCorners ℝ A B} [K.Boundaryless]
     [TopologicalSpace X] [ChartedSpace B X]
     [IsManifold K (r : ℕ∞ω) X] [IsManifold K 1 X]

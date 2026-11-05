@@ -201,7 +201,7 @@ theorem integral_pullback_metric_energy_variation_eq_zero_of_disk_energy_minimiz
           (fderiv ℝ φ x (EuclideanSpace.single j 1)))) = 0 := by
     have hxφ : x ∉ tsupport φ := fun hx' => hx (hφa hx')
     rw [image_eq_zero_of_notMem_tsupport hxφ, fderiv_of_notMem_tsupport ℝ hxφ]
-    simp only [ContinuousLinearMap.map_zero, ContinuousLinearMap.zero_apply,
+    simp only [ContinuousLinearMap.map_zero, zero_apply,
       mul_zero, add_zero, Finset.sum_const_zero]
   change (∫ x in Metric.ball (0 : V) 1, ∑ j : Fin 2,
     ((fderiv ℝ A (w x) (φ x)) (DeGiorgi.weakGradientColumn hw x j)

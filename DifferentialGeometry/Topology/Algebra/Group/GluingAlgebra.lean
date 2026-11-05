@@ -117,7 +117,7 @@ theorem tree_model (hpar : ∀ k, par k < k.succ)
       have := congrArg (fun φ => φ a) hc
       simpa using this
 
-theorem nontree_model {N : Type*} [DecidableEq N]
+theorem nontree_model {N : Type*}
     (E : N → Type u) [∀ e, Group (E e)] (src tgt : N → Fin (n + 1))
     (ea : ∀ e, E e →* Gv (src e)) (eb : ∀ e, E e →* Gv (tgt e))
     (hea : ∀ e, Function.Injective (ea e)) (heb : ∀ e, Function.Injective (eb e))
@@ -128,6 +128,7 @@ theorem nontree_model {N : Type*} [DecidableEq N]
       (∀ (k : Fin n) a, ι (par k) (ta k a) = ι k.succ (tb k a) →
         ι' (par k) (ta k a) = ι' k.succ (tb k a)) ∧
       (∀ e ∈ S, ∀ a, x e * ι' (src e) (ea e a) = ι' (tgt e) (eb e a) * x e) := by
+  classical
   induction S using Finset.induction_on with
   | empty =>
     exact ⟨P, inferInstance, ι, fun _ => 1, hinj, fun _ _ h => h, fun e he => absurd he (by simp)⟩

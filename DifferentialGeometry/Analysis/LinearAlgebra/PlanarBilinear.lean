@@ -19,7 +19,7 @@ theorem complex_eq_real_smul_add (z : ℂ) :
   apply Complex.ext <;> simp [Complex.real_smul]
 
 theorem norm_sq_apply_le_norm_sq_mul_sum_norm_sq
-    {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] (L : V →L[ℝ] F)
     (b : OrthonormalBasis (Fin 2) ℝ V) (v : V) :
     ‖L v‖ ^ 2 ≤ ‖v‖ ^ 2 * ∑ i, ‖L (b i)‖ ^ 2 := by

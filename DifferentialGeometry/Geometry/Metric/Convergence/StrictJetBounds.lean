@@ -15,7 +15,7 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.Geometry.Metric
 
 open Bundle Manifold Filter Set
-open scoped Manifold ContDiff Topology ENNReal
+open scoped Manifold ContDiff _root_.DifferentialGeometry.Topology ENNReal
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator

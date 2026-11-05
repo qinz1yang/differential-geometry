@@ -14,8 +14,8 @@ open scoped RealInnerProductSpace
 namespace DifferentialGeometry
 
 theorem sign_det_comp_eq_sign_det_frame
-    {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
-    [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W] {n : ℕ}
+    {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [AddCommGroup W] [Module ℝ W] {n : ℕ}
     (bV : OrthonormalBasis (Option (Fin n)) ℝ V) (bW : Basis (Fin n) ℝ W)
     (w : V) (L : V →ₗ[ℝ] W) (Φ : W →ₗ[ℝ] V) (hw : w ≠ 0)
     (hLw : L w = 0) (horth : ∀ z, inner ℝ w (Φ z) = 0)

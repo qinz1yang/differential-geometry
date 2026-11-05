@@ -97,8 +97,7 @@ theorem not_mem_axial_core_of_metric_approximation_in_cusp
         Φ o ∉ (normalizedUniversalCoverProjection gTarget hgTarget (-1 / 4) neg_one_div_four_lt_zero
           xTarget hsecTarget iTarget) ''
             (AxisGeometry.axis ξ η ∩ OrbifoldThinRegions.thinRegion (by decide) ΓTarget r {ξ, η}) := by
-  intro gN ĝ hĝ gTargetN ĝTarget hĝTarget
-  intro i iTarget ρ σ ρTarget ΓTarget rSource D ξSource ξ η hne r hmargin hcollar hmem
+  intro gN ĝ hĝ gTargetN ĝTarget hĝTarget i iTarget ρ σ ρTarget ΓTarget rSource D ξSource ξ η hne r hmargin hcollar hmem
   obtain ⟨y, ⟨hy, hthin⟩, hcenter⟩ := hmem
   obtain ⟨a, τ, γ, ha, ha2, hshort, hτeq, hτ, hT, hTbound, hshift, hγeq, hγ0,
       hpγ, hsγ, hgγ, huγ, hcapγ⟩ := exists_periodic_geodesic_of_mem_axial_thinRegion

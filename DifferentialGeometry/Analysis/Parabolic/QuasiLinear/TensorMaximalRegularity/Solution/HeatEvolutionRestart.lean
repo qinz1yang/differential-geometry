@@ -217,10 +217,10 @@ variable {b : ℝ}
 
 private theorem timeH1_toFun_comp_of_field
     {X Y U V : Type*}
-    [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
-    [NormedAddCommGroup U] [NormedSpace ℝ U] [CompleteSpace U]
-    [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
     {T : ℝ} (hT : 0 < T)
     (J : X →L[ℝ] Y) (K : U →L[ℝ] X) (L : V →L[ℝ] Y) (Q : U →L[ℝ] V)
     (u : timeH1 X T) (v : timeH1 Y T) (f : timeL2 U T) (g : timeL2 V T)

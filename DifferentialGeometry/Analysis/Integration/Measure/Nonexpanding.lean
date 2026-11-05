@@ -79,8 +79,7 @@ theorem riemannianVolumeMeasure_image_le_of_local_edist_le
   have hBdisj : Pairwise (Function.onFun Disjoint B) := disjoint_disjointed S
   have hAB : A = ⋃ n, B n := by rw [iUnion_disjointed, ← hAS]
   have hlip : ∀ n, LipschitzOnWith 1 f (B n) := by
-    intro n
-    intro y hy z hz
+    intro n y hy z hz
     rw [ENNReal.coe_one, one_mul]
     have hyU : y ∈ U (c n) := interior_subset (disjointed_subset S n hy).2
     have hzU : z ∈ U (c n) := interior_subset (disjointed_subset S n hz).2

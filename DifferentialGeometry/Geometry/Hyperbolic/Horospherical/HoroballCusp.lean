@@ -32,7 +32,7 @@ theorem contMDiffOn_depthPt :
     ContMDiffOn 𝓘(ℝ, E3) (𝓡∂ 1) ∞ depthPt {y : E3 | 0 < y 2} :=
   DifferentialGeometry.Topology.ThreeManifold.GraphManifold.contMDiffOn_halfPoint_max (u := fun y : E3 => y 2)
     ((EuclideanSpace.proj (2 : Fin 3) : E3 →L[ℝ] ℝ).contDiff.contMDiff.contMDiffOn)
-    (fun y hy => hy.le)
+    (fun _ hy => hy.le)
 
 theorem hasMFDerivAt_depthPt {x : E3} (hx : 0 < x 2) :
     HasMFDerivAt 𝓘(ℝ, E3) (𝓡∂ 1) depthPt x depthDeriv := by

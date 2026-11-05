@@ -14,7 +14,7 @@ open scoped Topology
 namespace DifferentialGeometry.Analysis
 
 theorem hasDerivAt_piecewise_of_tendsto_deriv
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f g : ℝ → F} {α ω : ℝ} (h : α < ω) {e : F}
     (hf : ∀ t ∈ Set.Ioo α ω, HasDerivAt f (deriv f t) t)
     (hf_lim : Tendsto f (𝓝[<] ω) (𝓝 (g 0)))

@@ -1195,8 +1195,7 @@ private theorem meetsRightOnce_of_shrunk_partner
   rw [hLL]; exact hM
 
 theorem exists_small_eps_partner (hf : MorseStrip I f a b) (D : GradientLikeStrip I f a b crit)
-    {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) (hkp : (D.chart p hp).k = 1)
-    (hkq : (D.chart q hq).k = 2) {a' b' : ℝ}
+    {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) (hkq : (D.chart q hq).k = 2) {a' b' : ℝ}
     (hother : ∀ x (hx : x ∈ crit), x ≠ p → x ≠ q → ∀ y ∈ D.smallBall x hx, f y ∉ Icc a' b')
     {ε c : ℝ} (hε : 0 < ε)
     (hcst : (D.chart p hp).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm p hp ^ 2 ∧
@@ -1267,7 +1266,7 @@ theorem exists_small_eps_partner (hf : MorseStrip I f a b) (D : GradientLikeStri
     exact (half_le_self hρ'pos.le).trans hρ'ρ
   · exact hM
 
-theorem isCancellingPair_of_ambient [SigmaCompactSpace M] [DecidableEq M]
+theorem isCancellingPair_of_ambient [DecidableEq M]
     (hf : MorseStrip I f a b) (D : GradientLikeStrip I f a b crit)
     (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x)
     {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) (hkp : (D.chart p hp).k = 1)
@@ -1318,7 +1317,7 @@ theorem isCancellingPair_of_ambient [SigmaCompactSpace M] [DecidableEq M]
   set β := Rpq ^ 2 / 8 with hβdef
   have hβ : 0 < β := by positivity
   obtain ⟨D₁, hkq₁, ε₁, hε₁, hε₁ε, hε₁β, hch, hrm₁, hr₀p, hr₀q, h₁⟩ :=
-    exists_small_eps_partner hf D hp hq hkp hkq hother hε hcst hpI.1 hc hcq hqI.2 h hρ hβ
+    exists_small_eps_partner hf D hp hq hkq hother hε hcst hpI.1 hc hcq hqI.2 h hρ hβ
   have hr₀₁ : ∀ x (hx : x ∈ crit), (D₁.chart x hx).r₀ < (D.chart x hx).r₀ := by
     intro x hx
     have h1 := (hch x hx).2.2.2.2.2

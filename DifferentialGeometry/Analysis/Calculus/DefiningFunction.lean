@@ -15,7 +15,7 @@ namespace DifferentialGeometry
 theorem mul_pos_preserves_zero_sublevel_regular {E H M : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] {f g : M → ℝ}
+    {f g : M → ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g)
     (hpos : ∀ x, 0 < g x) :
     ({x | g x * f x ≤ 0} = {x | f x ≤ 0}) ∧

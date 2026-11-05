@@ -478,7 +478,7 @@ theorem isCombinatorialManifoldWithBoundary_of_space_eq_prod_Icc_zero {E : Type*
 open Classical in
 private theorem boundaryComplex_space_prism_zero {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] (K : Geometry.SimplicialComplex ℝ E)
-    [Finite K.faces] (hK : IsPLBall 0 K.space) {a b : ℝ} (hab : a < b)
+    (hK : IsPLBall 0 K.space) {a b : ℝ} (hab : a < b)
     (A : Geometry.SimplicialComplex ℝ (E × ℝ)) [Finite A.faces]
     (hA : A.space = K.space ×ˢ Icc a b) :
     bc 1 A = K.space ×ˢ {a, b} := by

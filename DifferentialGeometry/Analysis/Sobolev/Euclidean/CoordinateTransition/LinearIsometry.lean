@@ -70,7 +70,7 @@ theorem exists_lp_columns_comp_linearIsometry
 
 theorem tendsto_lp_of_tendsto_eLpNorm
     {P F : Type*} [MeasurableSpace P] {μ : Measure P}
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup F]
     {D : ℕ → P → F} {G : P → F}
     {A : ℕ → Lp F 2 μ} {A₀ : Lp F 2 μ}
     (hA : ∀ n, (A n : P → F) =ᵐ[μ] D n)

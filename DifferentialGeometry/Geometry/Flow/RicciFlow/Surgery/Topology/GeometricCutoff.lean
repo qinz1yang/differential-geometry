@@ -122,7 +122,7 @@ structure IncomingBackwardNeck {δ : ℝ} {k : ℕ}
 
 theorem IncomingBackwardNeck.metric_smooth_up_to {δ : ℝ} {k : ℕ}
     {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r : ℝ}
-    (N : IncomingBackwardNeck H i neck r) (hscale : neck.scale = (r ^ 2)⁻¹) :
+    (N : IncomingBackwardNeck H i neck r) :
     ∀ p : neckBuffer δ, ∀ t ∈ Icc (-1 : ℝ) 0,
       ∃ U : Set (neckBuffer δ), IsOpen U ∧ p ∈ U ∧
         U ⊆ (trivializationAt (EuclideanSpace ℝ (Fin 2) × ℝ)

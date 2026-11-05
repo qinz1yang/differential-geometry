@@ -82,7 +82,7 @@ private theorem roundTwoSphereShrinkerMetric_eq_scaleMetric :
 
 section Glue
 
-omit [CompleteSpace E] [NoncompactSpace M] in
+omit [CompleteSpace E] [NoncompactSpace M] [ConnectedSpace M] in
 private theorem solitonModelCovering_lift_pullback
     {sigma : ℝ} (hsigma : 0 < sigma)
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}
@@ -114,7 +114,7 @@ private theorem solitonModelCovering_lift_pullback
   rw [hm, one_div, inv_mul_cancel_left₀ (ne_of_gt hsigma)]
   rfl
 
-omit [CompleteSpace E] [NoncompactSpace M] in
+omit [CompleteSpace E] [NoncompactSpace M] [ConnectedSpace M] in
 private theorem solitonModelCovering_lift_lineScale_metric
     {sigma : ℝ} (hsigma : 0 < sigma)
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}
@@ -178,7 +178,7 @@ private theorem solitonModelCovering_lift_lineScale_metric
     ring
   exact hmetric
 
-omit [CompleteSpace E] [NoncompactSpace M] in
+omit [CompleteSpace E] [NoncompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 private theorem exists_universalCover_diffeomorph_lift
     (cover : Cylinder → M) (hcovercov : IsCoveringMap cover)
     (hcoverloc : IsLocalDiffeomorph CylinderI I ∞ cover)

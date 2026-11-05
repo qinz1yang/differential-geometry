@@ -24,9 +24,7 @@ private theorem root_lower_spin_bound (K : Matrix (Fin 2) (Fin 2) ℝ) :
   have heq : Analysis.planarMatrixSpin K = D 1 + Complex.I * D Complex.I := by
     apply Complex.ext <;>
       first
-        | (simp only [Analysis.planarMatrixSpin, D, complexPlaneMatrixOperator, Complex.real_smul, ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply, ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.id_apply, Complex.reCLM_apply, Complex.imCLM_apply, Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im, Complex.mul_re, Complex.mul_im, Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_one, Complex.I_re, Complex.I_im, Complex.one_re, Complex.one_im, Complex.zero_re, Complex.zero_im, Complex.natCast_re, Complex.natCast_im, Complex.real_smul, map_one, map_ofNat, mul_one, one_mul, zero_mul, mul_zero, add_zero, sub_zero, sub_self] <;> ring; done)
-        | simp [Analysis.planarMatrixSpin, D, complexPlaneMatrixOperator, Complex.real_smul]
-    all_goals ring
+        | (simp only [Analysis.planarMatrixSpin, D, complexPlaneMatrixOperator, Complex.real_smul, add_apply, sub_apply, smul_apply, ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.id_apply, Complex.reCLM_apply, Complex.imCLM_apply, Complex.add_re, Complex.add_im, Complex.sub_re, Complex.sub_im, Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_one, Complex.I_re, Complex.I_im, Complex.one_re, Complex.one_im, Complex.real_smul, mul_one, one_mul, zero_mul, mul_zero, add_zero, sub_zero, sub_self]; ring)
   have h1 : ‖D 1‖ ≤ ‖D‖ := by simpa using D.le_opNorm (1 : ℂ)
   have hI : ‖Complex.I * D Complex.I‖ ≤ ‖D‖ := by
     simpa only [norm_mul, Complex.norm_I, one_mul, mul_one] using D.le_opNorm Complex.I
@@ -117,14 +115,6 @@ theorem DifferentialGeometry.Geometry.chartLeadingPlaneProjection_root_lower_ter
           ‖D (1, 0)‖ ≤ B * (‖T‖ + 1) ∧
           ‖D.comp (ContinuousLinearMap.inr ℝ ℝ (ℂ →L[ℝ] ℝ))‖ ≤
             B * (‖q - q0‖ * ‖T‖ + 1) at hΦ
-    | change ∀ q ∈ ball q0 rΦ, Y q ∈ (extChartAt 𝓘(ℝ, E) p).target ∧
-        0 < G q 0 0 * G q 1 1 - G q 0 1 ^ 2 ∧
-        ∀ T : ℂ →L[ℝ] ℂ →L[ℝ] ℝ, ContDiffAt ℝ 1 (Phi T) q ∧
-          ‖fderiv ℝ (fun j : Jet => Phi T ((q.1.1, j.1), j.2)) (q.1.2, q.2) (1, 0)‖ ≤
-            B * (‖T‖ + 1) ∧
-          ‖(fderiv ℝ (fun j : Jet => Phi T ((q.1.1, j.1), j.2)) (q.1.2, q.2)).comp
-            (ContinuousLinearMap.inr ℝ ℝ (ℂ →L[ℝ] ℝ))‖ ≤
-            B * (‖q - q0‖ * ‖T‖ + 1) at hΦ
   obtain ⟨hPζ, CJ, hCJ, hJnear⟩ :=
     chartLeadingPlaneProjection_interpolated_root_slope_bound
       g hsrc hb hnull hN hunit L hL c hm hH hH0 hDH hHess
@@ -146,8 +136,7 @@ theorem DifferentialGeometry.Geometry.chartLeadingPlaneProjection_root_lower_ter
         · rfl
       · rfl
     first
-      | (rw [heq] at hh; exact hh; done)
-      | simpa only [heq] using hh
+      | (rw [heq] at hh; exact hh)
   obtain ⟨_hR0, rR, hrR, KR, hKR, _hRsize, hDR, _hRLip⟩ :=
     Analysis.exists_normalized_gradient_bounds_of_hessian_order hm hH hDH hHess
   change ∀ v ∈ ball (0 : ℂ) rR, v ≠ 0 →
@@ -163,7 +152,6 @@ theorem DifferentialGeometry.Geometry.chartLeadingPlaneProjection_root_lower_ter
     have hc : ContinuousAt (fun w : ℂ => CJ * ‖w‖) 0 := by
       first
         | exact continuousAt_const.mul continuous_norm.continuousAt
-        | fun_prop
     exact hc.eventually (gt_mem_nhds (by simpa using hrΦ))
   have hnear : ∀ᶠ w in 𝓝 (0 : ℂ),
       w ∈ ball (0 : ℂ) rR ∧ CJ * ‖w‖ < rΦ ∧
@@ -202,12 +190,10 @@ theorem DifferentialGeometry.Geometry.chartLeadingPlaneProjection_root_lower_ter
   intro ζ hζ
   have hbzero : bTilde ζ 0 = 0 := by
     first
-      | (simp only [bTilde, zero_pow hm0, star_zero, zero_mul, div_zero, sub_zero]; done)
-      | simp [bTilde, zero_pow hm0]
+      | (simp only [bTilde, zero_pow hm0, star_zero, zero_mul, div_zero, sub_zero])
   have hczero : cTilde ζ 0 = 0 := by
     first
-      | (simp only [cTilde, zero_pow hm0, norm_zero, pow_two, zero_mul]; done)
-      | simp [cTilde, zero_pow hm0]
+      | (simp only [cTilde, zero_pow hm0, norm_zero, pow_two, zero_mul])
   refine ⟨hbzero, hczero, ?_⟩
   intro w hw
   by_cases hw0 : w = 0
@@ -217,8 +203,7 @@ theorem DifferentialGeometry.Geometry.chartLeadingPlaneProjection_root_lower_ter
   have hr : 0 < ‖w‖ := norm_pos_iff.mpr hw0
   have hr1 : ‖w‖ ≤ 1 := (show ‖w‖ < ε from by
       first
-        | simpa only [mem_ball, dist_zero_right] using hw
-        | simpa using hw).le.trans
+        | simpa only [mem_ball, dist_zero_right] using hw).le.trans
     (min_le_right ε0 1)
   have hwm := hεnear (ball_subset_ball (min_le_left ε0 1) hw)
   have hζnorm : ‖ζ‖ = 1 := Complex.norm_eq_one_of_pow_eq_one hζ (by omega)
@@ -264,17 +249,14 @@ theorem DifferentialGeometry.Geometry.chartLeadingPlaneProjection_root_lower_ter
         (ContDiffAt.comp (f := fun j : Jet => ((P w, j.1), j.2))
           (g := F) (J ζ w t) hh.1 (by
             first
-              | exact (contDiffAt_const.prodMk contDiffAt_fst).prodMk contDiffAt_snd
-              | exact (contDiffAt_const.prod contDiffAt_fst).prod contDiffAt_snd
-              | fun_prop))
+              | exact (contDiffAt_const.prodMk contDiffAt_fst).prodMk contDiffAt_snd))
     · have hnorm := mul_le_mul_of_nonneg_right
         (hwm.2.2.2 ζ hζ t ht) (norm_nonneg (T2 ζ w))
       exact hh.2.2.trans (mul_le_mul_of_nonneg_left
         (add_le_add hnorm (le_refl (1 : ℝ))) hB.le)
   have hJcont : Continuous (J ζ w) := by
     first
-      | (dsimp only [J]; exact ((continuous_const.sub continuous_id).smul continuous_const).add (continuous_id.smul continuous_const); done)
-      | (dsimp [J]; fun_prop)
+      | (dsimp only [J]; exact ((continuous_const.sub continuous_id).smul continuous_const).add (continuous_id.smul continuous_const))
   have hDcont (v : Jet) : ContinuousOn
       (fun t => fderiv ℝ (PhiRoot ζ w) (J ζ w t) v) (Icc (0 : ℝ) 1) := by
     intro t ht
@@ -362,8 +344,7 @@ theorem DifferentialGeometry.Geometry.chartLeadingPlaneProjection_root_lower_ter
         mul_le_mul_of_nonneg_left hspin (by positivity)
       _ = (2 * (m : ℝ) * CK) * ‖w‖ := by
         first
-          | (rw [div_mul_eq_mul_div, pow_two, div_eq_iff (ne_of_gt hr)]; ring; done)
-          | field_simp [ne_of_gt hr]
+          | (rw [div_mul_eq_mul_div, pow_two, div_eq_iff (ne_of_gt hr)]; ring)
   refine ⟨fun _ => ⟨hbetaInt, hcInt, fun i => (hbweighted i).trans
       (mul_le_mul_of_nonneg_right hUC hr.le), hcweighted.trans
         (mul_le_mul_of_nonneg_right hUC (pow_nonneg hr.le m))⟩, ?_, ?_⟩

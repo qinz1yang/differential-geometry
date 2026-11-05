@@ -444,7 +444,7 @@ theorem local_canonical_cutoff_supply_of_cutoff_records {P : OrientedThreeStage.
       T₀ n := fun n => by
     have h := hT₀ n
     unfold lateCanonicalCutoffThreshold at h
-    rw [dif_pos ha₀] at h
+    rw [dite_eq_left ha₀] at h
     exact h
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii
@@ -949,7 +949,7 @@ theorem two_level_local_canonical_cutoff_supply_of_cutoff_records {P : OrientedT
       T₀ n := fun n => by
     have h := hT₀ n
     unfold lateCanonicalCutoffThreshold at h
-    rw [dif_pos ha₀] at h
+    rw [dite_eq_left ha₀] at h
     exact h
   intro A hA ind Ho Tno pTo r hr hlate htime hsmallo hvolo c hc K Kh Tn pT aSeed haT hclock h1
     hsm hT₀l seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hroomT hradii

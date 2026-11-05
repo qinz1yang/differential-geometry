@@ -49,6 +49,7 @@ theorem mfderiv_comp_const_add_apply {f : ℝ → M} {s₀ : ℝ}
 variable [T2Space M] {r : ℕ∞}
   (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
 
+omit [FiniteDimensional ℝ E] [T2Space M] in
 private theorem gauss_pairing_eq_chart (hr1 : 1 ≤ r)
     {Φ : ℝ × ℝ → TangentBundle I M} {q₀ : TangentBundle I M} {t : ℝ}
     (hΦc : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I.tangent r Φ ((0 : ℝ), t))

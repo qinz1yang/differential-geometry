@@ -61,7 +61,7 @@ theorem isSmoothEmbedding_comp_invFunOn
     [TopologicalSpace H] {I J K : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [TopologicalSpace M'] [ChartedSpace H M'] [IsManifold J ∞ M'] [Nonempty M']
-    [TopologicalSpace N] [ChartedSpace H N] [IsManifold K ∞ N]
+    [TopologicalSpace N] [ChartedSpace H N]
     [I.Boundaryless] [J.Boundaryless] [K.Boundaryless]
     (f : M → N) (phi : M' → N) (U V : Opens M) (U' : Opens M') (hVU : V ≤ U)
     (hf : IsSmoothEmbedding I K ∞ (fun x : U => f x))

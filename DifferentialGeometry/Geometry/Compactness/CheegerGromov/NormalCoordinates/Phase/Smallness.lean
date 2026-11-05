@@ -441,8 +441,7 @@ omit [FiniteDimensional Real E] [CompleteSpace E]
   [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 theorem exists_chart_q_lt
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
-    [T2Space (TangentBundle I M)]
+    [IsManifold I ∞ M]
     (g : SmoothRiemannianMetric I M) {p : M}
     {c : NormalBallChart (I := I) p} (b : c.MetricBounds g)
     {r : Real} (hr : 0 < r) {eps : NNReal} (heps : 0 < eps) :
@@ -464,8 +463,7 @@ omit [FiniteDimensional Real E] [CompleteSpace E]
   [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 theorem exists_chart_biq_lt
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
-    [T2Space (TangentBundle I M)]
+    [IsManifold I ∞ M]
     (g : SmoothRiemannianMetric I M) {p : M}
     {c : NormalBallChart (I := I) p} (b : c.MetricBounds g)
     {r : Real} (hr : 0 < r) {eps : NNReal} (heps : 0 < eps) :
@@ -482,8 +480,7 @@ theorem exists_chart_biq_lt
 omit [FiniteDimensional Real E] [CompleteSpace E] [I.Boundaryless] in
 theorem exists_chart_biq
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
-    [T2Space (TangentBundle I M)]
+    [IsManifold I ∞ M]
     (g : SmoothRiemannianMetric I M) {p : M}
     {c : NormalBallChart (I := I) p} (b : c.MetricBounds g)
     {r : Real} (hr : 0 < r) :
@@ -502,8 +499,7 @@ theorem exists_chart_biq
 omit [FiniteDimensional Real E] [CompleteSpace E] [I.Boundaryless] in
 theorem exists_chart_biq_inv
     {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
-    [T2Space (TangentBundle I M)]
+    [IsManifold I ∞ M]
     (g : SmoothRiemannianMetric I M) {p : M}
     {c : NormalBallChart (I := I) p} (b : c.MetricBounds g)
     {r : Real} (hr : 0 < r) :

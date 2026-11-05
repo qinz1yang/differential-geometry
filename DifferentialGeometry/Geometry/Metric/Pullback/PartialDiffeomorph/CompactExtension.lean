@@ -29,7 +29,6 @@ variable {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ 
 
 omit [CompleteSpace E] in
 theorem exists_smooth_riemannian_metric_eq_pullback_on_compact
-    [IsManifold I 1 M]
     (Φ : PartialDiffeomorph I I M N (∞ : WithTop ℕ∞)) {K : Set M}
     (hK : IsCompact K) (hKs : K ⊆ Φ.source)
     (h : SmoothRiemannianMetric I N) (gM : SmoothRiemannianMetric I M) :

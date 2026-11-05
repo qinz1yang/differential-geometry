@@ -145,8 +145,8 @@ theorem homFieldAction_iteratedCovGrad_expansion (g : SmoothRiemannianMetric I M
                   (iteratedCovGrad g r m (i + 1) W)).toSection x
               rw [homTensorRSFieldApply_add_left]
               by_cases h : i + 1 < k + 1
-              · simp only [ite_eq_left h] <;> rfl
-              · simp only [ite_eq_right h, homTensorRSFieldApply_zero_left] <;> rfl
+              · (simp only [ite_eq_left h]; rfl)
+              · (simp only [ite_eq_right h, homTensorRSFieldApply_zero_left]; rfl)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem exists_homTensorRSFieldApply_iteratedCovGrad_window_bound (g : SmoothRiemannianMetric I M)

@@ -142,6 +142,7 @@ theorem coframeConnectionForm_comp_apply (cov : CovariantDerivative I F V)
   exact congrArg (fun L => L U) (mfderiv_comp x
     ((hq w).mdifferentiableAt (by simp)) (hf.mdifferentiableAt (by simp)))
 
+omit [ContMDiffVectorBundle 1 F V I] in
 private theorem mdifferentiableAt_inverse_coframe_apply
     (q : ∀ y, V y ≃ₗᵢ[ℝ] F) {x : M}
     (e : Trivialization F (π F V)) [MemTrivializationAtlas e]

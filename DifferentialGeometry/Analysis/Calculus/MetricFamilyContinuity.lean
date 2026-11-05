@@ -73,7 +73,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 
 theorem exists_metricDerivNorm_le_of_metricSmoothUpTo {E H M : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
     [CompactSpace M] (G : ℝ → SmoothRiemannianMetric I M) {a ε0 : ℝ}
     (ha : 0 < a) (hε0 : 0 < ε0)

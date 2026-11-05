@@ -215,7 +215,7 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
     connected := fun n => (X n).connected (i n)
     orientation := fun n => (X n).orientation (i n)
     complete := fun n t ht => by
-      letI := smoothOne n
+      let := smoothOne n
       have htpar : DifferentialGeometry.RicciFlow.parabolicTime (s n) B t ∈
           ((X n).interval (i n)).carrier := hcarSub n ht
       have hcomp := MetricComplete.complete_of_lower
@@ -226,7 +226,7 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
         B hBpos (fun x v => le_of_eq (by simp))
       exact hcomp
     source_bound := fun n => by
-      letI := smoothOne n
+      let := smoothOne n
       obtain ⟨C, hC⟩ := (X n).source_bound (i n)
       refine ⟨(B⁻¹) ^ 2 * C, fun t ht x => ?_⟩
       have hpr := DifferentialGeometry.RicciFlow.parabolicRmNormSq ((X n).term (i n)).S
@@ -235,14 +235,14 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
       have hnn : (0 : ℝ) ≤ (B⁻¹) ^ 2 := by positivity
       exact le_trans (le_of_eq hpr) (mul_le_mul_of_nonneg_left hb hnn)
     base_one := fun n => by
-      letI := smoothOne n
+      let := smoothOne n
       change (DifferentialGeometry.RicciFlow.parabolicSolution ((X n).term (i n)).S (s n) B
         hBpos (hmem n)).scalar 0 (w n) = 1
       rw [DifferentialGeometry.RicciFlow.parabolicSolution_scalar]
       simp only [DifferentialGeometry.RicciFlow.parabolicTime_zero, hw n]
       exact inv_mul_cancel₀ hBpos.ne'
     noncollapse := fun n => by
-      letI := smoothOne n
+      let := smoothOne n
       have hpara := parabolicallyKappaNoncollapsedBelowScale_parabolicSolution
         (((X n).term (i n)).S) (s n) B hBpos (hmem n) _
         (Real.sqrt ((X n).scale (i n)) * sigma) ((X n).noncollapse (i n))
@@ -251,13 +251,13 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
       rw [← sqrt_mul_renormalizedScale hBpos.le] at hres
       exact hres
     pinching := fun n u hu x => by
-      letI := smoothOne n
+      let := smoothOne n
       have hpara := DifferentialGeometry.RicciFlow.Perelman.phiAlmostNonnegative_paraSolution
         (((X n).term (i n)).S) hBpos (hmem n) ((X n).pinching (i n))
       have hres := hpara u (hcarSub n hu) x
       rwa [rescalePinchingFunction_rescale] at hres
     higher_good := fun n u hu x hx => by
-      letI := smoothOne n
+      let := smoothOne n
       have hx' : 2 ≤ (DifferentialGeometry.RicciFlow.parabolicSolution ((X n).term (i n)).S
           (s n) B hBpos (hmem n)).scalar u x := hx
       have hyQ : 2 * B ≤ ((X n).term (i n)).S.scalar
@@ -318,7 +318,7 @@ theorem recenteredAnchorEscape {kappa sigma : ℝ} {Phi : ℝ → ℝ} :
   intro hbd
   obtain ⟨C, hC⟩ := hbd (Real.sqrt B * D + 1) (by positivity)
   obtain ⟨n, hn⟩ := exists_nat_gt (B * (C + 1) + 1)
-  letI := smoothOne n
+  let := smoothOne n
   have hdist : metricDistance ((termFn n).S.base.metric 0) (termFn n).basepoint (y n) ≤
       Real.sqrt B * D + 1 := by
     change metricDistance ((DifferentialGeometry.RicciFlow.parabolicSolution

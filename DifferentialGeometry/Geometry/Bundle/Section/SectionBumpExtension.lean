@@ -76,7 +76,7 @@ omit [∀ x, Module ℝ (V x)] [VectorBundle ℝ F V] in
 theorem contMDiffOn_pullback_section_iff
     {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
     {HB : Type*} [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB}
-    {B : Type*} [TopologicalSpace B] [ChartedSpace HB B] [IsManifold IB ∞ B]
+    {B : Type*} [TopologicalSpace B] [ChartedSpace HB B]
     (f : C^n⟮IB, B; I, M⟯) (s : (b : B) → V (f b)) (u : Set B) :
     ContMDiffOn IB (IB.prod 𝓘(ℝ, F)) n
       (fun b : B => (⟨b, s b⟩ : TotalSpace F (f *ᵖ V))) u ↔

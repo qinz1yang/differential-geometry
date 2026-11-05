@@ -29,7 +29,7 @@ namespace DifferentialGeometry.Analysis
 
 private theorem exists_partialDiffeomorph_of_contDiffOn
     {A B : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] [CompleteSpace B]
+    [NormedAddCommGroup B] [NormedSpace ℝ B]
     {g : A → B} {a : A} {S : Set A} {n : ℕ∞ω} (hn : n ≠ 0) (hS : IsOpen S)
     (hg : ContDiffOn ℝ n g S) (ha : a ∈ S) {L : A ≃L[ℝ] B}
     (hd : HasFDerivAt g L.toContinuousLinearMap a) :

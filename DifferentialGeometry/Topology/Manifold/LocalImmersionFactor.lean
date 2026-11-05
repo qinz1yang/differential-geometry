@@ -19,12 +19,12 @@ open scoped Topology ContDiff Manifold
 namespace DifferentialGeometry.Topology.Manifold
 
 theorem exists_local_factor_of_isImmersionAt
-    {E F H G N M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {E F H G N M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
     [TopologicalSpace H] [TopologicalSpace G]
     {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F G}
-    [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
-    [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M]
+    [TopologicalSpace N] [ChartedSpace H N]
+    [TopologicalSpace M] [ChartedSpace G M]
     {U V : N → M} {z W : N} (hU : ContMDiffAt I J ∞ U z)
     (hV : Manifold.IsImmersionAt I J ∞ V W) (hval : U z = V W)
     (hgerm : Filter.map U (𝓝 z) ≤ Filter.map V (𝓝 W)) :

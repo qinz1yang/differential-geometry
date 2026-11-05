@@ -124,7 +124,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 private theorem lip_of_grad_norm_le_ne
     [I.Boundaryless] [T2Space M] [T2Space (TangentBundle I M)]
     [SigmaCompactSpace M] [ConnectedSpace M]
-    [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
     (hg : RiemannianMetricComplete (I := I) g)
     {u : M → ℝ} {L : ℝ≥0}

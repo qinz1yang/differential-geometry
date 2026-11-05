@@ -51,7 +51,7 @@ theorem LocalDatum.family_continuousOn {N : ℕ} {J : Set ℝ}
 theorem LocalDatum.map_eq {N : ℕ} {J : Set ℝ}
     {F L : Fin ((T.history N).eventCount + 1)} {hFL : F ≤ L}
     (D : LocalDatum T T₀ m N J univ F L hFL) {t₁ : ℝ} (ht₁ : t₁ ∈ J)
-    (mc : ∀ t (ht : T₀ ≤ t), C(X, (postStage T t).Carrier))
+    (mc : ∀ t (_ : T₀ ≤ t), C(X, (postStage T t).Carrier))
     (hm : ∀ t ht y, mc t ht y = m t ht y) {t : ℝ} (ht : t ∈ J) :
     mc t (D.hJ t ht).1 =
       ((carrierHomeo (postStage_eq_stage_active T N
@@ -72,7 +72,7 @@ theorem LocalDatum.map_eq {N : ℕ} {J : Set ℝ}
 theorem LocalDatum.kernel_const {N : ℕ} {J : Set ℝ}
     {F L : Fin ((T.history N).eventCount + 1)} {hFL : F ≤ L}
     (D : LocalDatum T T₀ m N J univ F L hFL) (hJ : J.OrdConnected) [PreconnectedSpace X]
-    (mc : ∀ t (ht : T₀ ≤ t), C(X, (postStage T t).Carrier))
+    (mc : ∀ t (_ : T₀ ≤ t), C(X, (postStage T t).Carrier))
     (hm : ∀ t ht y, mc t ht y = m t ht y) (x : X) {s t : ℝ} (hs : s ∈ J) (ht : t ∈ J) :
     (FundamentalGroup.map (mc s (D.hJ s hs).1) x).ker =
       (FundamentalGroup.map (mc t (D.hJ t ht).1) x).ker := by

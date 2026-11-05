@@ -35,7 +35,7 @@ theorem event_step_gen {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c : ℝ} (hc
   let S := E.incoming.flow
   have hanti := flowVolume_normalized_antitone S E.incoming.equation (c := c)
     (by exact convex_Ico a s) (by
-      show interior (Ico a s) ⊆ Ioo a s
+      change interior (Ico a s) ⊆ Ioo a s
       rw [interior_Ico])
     (fun t ht => by have := ht.1; linarith)
     (fun t ht x => by rw [solution_scalar_eq]; exact hR t ht x)
@@ -93,7 +93,7 @@ theorem closed_slab_step_gen {a b : ℝ} (G : P.ClosedSlab a b) {c : ℝ} (hc : 
         (a' + c) ^ (3 / 2 : ℝ) := by
   have hanti := flowVolume_normalized_antitone G.flow G.equation (c := c)
     (by exact convex_Icc a b) (by
-      show interior (Icc a b) ⊆ Ioo a b
+      change interior (Icc a b) ⊆ Ioo a b
       rw [interior_Icc])
     (fun t ht => by have := ht.1; linarith)
     (fun t ht x => by rw [solution_scalar_eq]; exact hR t ht x)

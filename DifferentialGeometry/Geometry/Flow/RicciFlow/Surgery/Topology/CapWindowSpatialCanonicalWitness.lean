@@ -71,9 +71,9 @@ theorem exists_capWindowPoint_spatialCanonicalWitness (P₀ : OrientedThreeStage
   have hΛL : 0 ≤ Λ * (L + 1) := by positivity
   obtain ⟨D, N, e, hrD, he, hwin⟩ := hM4 Θ (Dw + 1 + Λ * (L + 1)) hΘ1
   have hD : 0 < D := by linarith only [hDw, hrD, hΛL]
-  letI : T2Space (standardCapWindow D) := instT2SpaceSubtype
-  letI : IsManifold ThreeSpaceModel ∞ (standardCapWindow D) := inferInstance
-  letI : ChartedSpace ThreeSpace (standardCapWindow D) := (standardCapWindow D).instChartedSpace
+  let : T2Space (standardCapWindow D) := instT2SpaceSubtype
+  let : IsManifold ThreeSpaceModel ∞ (standardCapWindow D) := inferInstance
+  let : ChartedSpace ThreeSpace (standardCapWindow D) := (standardCapWindow D).instChartedSpace
   obtain ⟨Pb, Creset, Cb, -, -, hCb, hbridge⟩ :=
     exists_standard_comparison_of_cap_window_trace.{u} Θ Ctime hΘ0 hΘ1
   obtain ⟨R, hR, m, -, ζ, δ₀, hζ, -, hδ₀, hbr⟩ := hbridge D e eta hD he heta N

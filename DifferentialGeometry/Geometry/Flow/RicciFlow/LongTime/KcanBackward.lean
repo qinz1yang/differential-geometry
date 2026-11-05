@@ -142,11 +142,11 @@ theorem exists_local_backward_limit_at_slab_end_of_trace_chains_kcan
               |(riemannianEDistOf (scaleMetric (A₂ n) (hA₂ n) (Pl.metric.restrictOpen W))
                 (C n a) (C n b)).toReal - (riemannianEDistOf (g 0) a b).toReal| < eta := by
   let G := fun i => (A i).restrictIncoming le_rfl (A i).lt le_rfl
-  letI (i : ℕ) : IsManifold ThreeModel 1
+  let (i : ℕ) : IsManifold ThreeModel 1
       ((H i).stage (Fin.last (H i).eventCount)).Carrier := inferInstance
-  letI (i : ℕ) : IsManifold ThreeModel 1 (G i).terminalRegularOpen := inferInstance
-  letI : IsManifold ThreeModel 1 Pl.M := inferInstance
-  letI : IsManifold ThreeModel 1 W := inferInstance
+  let (i : ℕ) : IsManifold ThreeModel 1 (G i).terminalRegularOpen := inferInstance
+  let : IsManifold ThreeModel 1 Pl.M := inferInstance
+  let : IsManifold ThreeModel 1 W := inferInstance
   let L := fun i => (A i).endpointTerminalLimitMetric ((H i).stage (Fin.last (H i).eventCount))
   let Q := fun i => (A i).flow.scalar (time i) (x i).val
   have hQpos : ∀ i, 0 < Q i := fun i => zero_lt_one.trans_le (hQ i)

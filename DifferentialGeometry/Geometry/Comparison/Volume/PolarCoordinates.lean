@@ -829,6 +829,7 @@ theorem measurableSet_normalPolarRayDomain
   exact (normalFrame (I := I) (E := E) g x).continuous.measurable.comp
     (measurable_smul_const (u : E))
 
+omit [NeZero (Module.finrank ℝ E)] in
 private theorem lintegral_volumeIoiPow_indicator_ray
     (U : Set E) (hU : MeasurableSet U)
     (W : E → ℝ≥0∞) (hW : Measurable W)
@@ -839,7 +840,6 @@ private theorem lintegral_volumeIoiPow_indicator_ray
       ∫⁻ t in {t : ℝ | 0 < t ∧ t • u ∈ U},
         W (t • u) * ENNReal.ofReal (t ^ n * D (t • u))
         ∂(volume : Measure ℝ) := by
-  run_tac do Lean.logInfo m!"PTR_PROFILE_HELPER_START {(← IO.monoMsNow)}"
   have hprofile :
     (∫⁻ r : Ioi (0 : ℝ),
         U.indicator (fun w => W w * ENNReal.ofReal (D w)) (r.1 • u)
@@ -880,7 +880,6 @@ private theorem lintegral_volumeIoiPow_indicator_ray
     · exact ENNReal.measurable_ofReal.comp (measurable_subtype_coe.pow_const n)
     · exact ((hW.mul (ENNReal.measurable_ofReal.comp hD)).indicator hU).comp
         (measurable_subtype_coe.smul measurable_const)
-  run_tac do Lean.logInfo m!"PTR_PROFILE_HELPER_END {(← IO.monoMsNow)}"
   exact hprofile
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -900,7 +899,6 @@ theorem lintegral_polarJacobian_minimizingInterior
             ENNReal.ofReal (normalPolarJacobian (I := I) g hEnorm x t u)
           ∂(volume : Measure ℝ)
         ∂(volume : Measure E).toSphere := by
-  run_tac do Lean.logInfo m!"PTR_PROFILE_HEADLINE_START {(← IO.monoMsNow)}"
   have hprofile :
     ∫⁻ y, f y ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
       ∫⁻ u : Metric.sphere (0 : E) 1,
@@ -926,7 +924,6 @@ theorem lintegral_polarJacobian_minimizingInterior
       (normalExpJacobian_continuous (I := I) g hEnorm x).measurable
     exact lintegral_volumeIoiPow_indicator_ray U hU W hW D hD
       (Module.finrank ℝ E - 1) (u : E)
-  run_tac do Lean.logInfo m!"PTR_PROFILE_HEADLINE_END {(← IO.monoMsNow)}"
   exact hprofile
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Topology.Manifold
 theorem exists_supported_vertical_extension_of_germ
     {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {J : ModelWithCorners ℝ E H}
-    [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N] [CompactSpace N] [T2Space N]
+    [TopologicalSpace N] [ChartedSpace H N] [CompactSpace N] [T2Space N]
     (A : PartialDiffeomorph (J.prod 𝓘(ℝ, ℝ)) (J.prod 𝓘(ℝ, ℝ)) (N × ℝ) (N × ℝ) ∞)
     {r R ε : ℝ} (hr : 0 < r) (hrR : r < R) (hε : 0 < ε)
     (hsource : univ ×ˢ Icc (-R) R ⊆ A.source)

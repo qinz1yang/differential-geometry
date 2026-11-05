@@ -94,7 +94,7 @@ theorem injective_coreComponent_exterior {P Q D N : OrientedThreeStage.{u}}
     have : (cc a).toFun (w.1, 0) = T.tube a (w.1, ⟨0, by norm_num⟩) :=
       T.middleSphereCollar_zero a (hopen a) w.1
     have hw2 : w = (w.1, ⟨0, by norm_num⟩) := Prod.ext rfl (Subtype.ext hw)
-    show (cc a).toFun (w.1, 0) = _
+    change (cc a).toFun (w.1, 0) = _
     rw [this, ← hwy, ← hw2]
   have hcoreFun : Continuous fun y : K => T.coreFun ((1 : I), y.1.1) :=
     (T.continuous_coreFun hsm).comp

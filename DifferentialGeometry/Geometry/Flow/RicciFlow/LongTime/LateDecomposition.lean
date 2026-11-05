@@ -90,28 +90,28 @@ def hasLateSequenceTests {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 def ExteriorAreaObstructionStatement : Prop :=
   ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (hadm : hasAnalyticAdmissibility F δ)
-    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (K : ℕ) (_ : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (_ : hasAnalyticAdmissibility F δ)
+    (_ : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
-    (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier),
+    (j : ℕ) (_ : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier),
     hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C)
 
 def LateSequenceTestsFromEnhancedStatement : Prop :=
   ∀ {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
-    (henh : LongTime.hasEnhancedAdmissibilityFull F δ)
-    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε),
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (_ : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
+    (_ : LongTime.hasEnhancedAdmissibilityFull F δ)
+    (_ : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε),
     hasLateSequenceTests F K
 
 def AdmissibleLateSequenceExistenceStatement : Prop :=
-  ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (K : ℕ) (hK : lateDerivativeOrder ≤ K),
+  ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (K : ℕ) (_ : lateDerivativeOrder ≤ K),
     ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       AntitoneOn δ (Ici 0) ∧
       (∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) ∧
       hasAnalyticAdmissibility F δ ∧ hasLateSequenceTests F K
 
 def SurgeryLateSequenceExistenceStatement : Prop :=
-  ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (K : ℕ) (hK : lateDerivativeOrder ≤ K),
+  ∀ (P : OrientedThreeStage.{u}) (g : P.Metric) (K : ℕ) (_ : lateDerivativeOrder ≤ K),
     ∃ (δ : ℝ → ℝ) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
       (∀ t : ℝ, 0 ≤ t → 0 < δ t ∧ δ t < 1) ∧
       AntitoneOn δ (Ici 0) ∧
@@ -120,7 +120,7 @@ def SurgeryLateSequenceExistenceStatement : Prop :=
 
 def GeometrizationFromMetricStatement : Prop :=
   ∀ (M : ConnectedClosedOrientedManifold.{u} 3)
-    (g : (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric),
+    (_ : (OrientedThreeStage.ofClosedOrientedManifold M.toClosedOrientedManifold).Metric),
     Geometrizes M
 
 theorem components_geometrize_of_late_sequence_tests

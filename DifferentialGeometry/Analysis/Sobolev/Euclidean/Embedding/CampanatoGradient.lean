@@ -107,7 +107,7 @@ theorem exists_contDiffOn_one_representative_of_campanato_gradient
   exact hvh.hasFDerivAt_of_continuousOn_weakGrad Metric.isOpen_ball hvcont hGcont hGh hx
 
 theorem exists_uniform_holder_bound_of_mean_square_excess
-    {d m : ℕ} [NeZero d] {a : EuclideanSpace ℝ (Fin d)} {R K : ℝ}
+    {d m : ℕ} {a : EuclideanSpace ℝ (Fin d)} {R K : ℝ}
     (hR : 0 < R) (hK : 0 ≤ K) {α : ℝ} (hα : 0 < α) (hα1 : α ≤ 1) :
     ∃ C, 0 ≤ C ∧
       ∀ (ι : Type*) (F G : ι → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin m)),

@@ -579,7 +579,6 @@ def leftRetractionCode (i : B → K) (j : B → L) :
     (fun _ _ hab => leftRetractionCodeRaw_eq_of_rel i j hab)
 
 omit [TopologicalSpace B] [TopologicalSpace K] [TopologicalSpace L] in
-@[simp]
 theorem leftRetractionCode_quotientMap (i : B → K) (j : B → L) (b0 : B)
     (z : LeftPrequotient i j) :
     leftRetractionCode i j (leftQuotientMap i j z) =
@@ -805,7 +804,6 @@ def leftPushCode (i : B → K) (j : B → L) (s : I) :
     (fun _ _ hab => leftPushCodeRaw_eq_of_rel i j s hab)
 
 omit [TopologicalSpace B] [TopologicalSpace K] [TopologicalSpace L] in
-@[simp]
 theorem leftPushCode_quotientMap (i : B → K) (j : B → L) (b0 : B) (s : I)
     (z : LeftPrequotient i j) :
     leftPushCode i j s (leftQuotientMap i j z) =

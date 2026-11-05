@@ -634,9 +634,9 @@ theorem exists_nonnegative_local_flow_with_comparison_kcan
     (fun i => (mem_connectedComponent : x i ∈ connectedComponentOpen (I := ThreeModel) (x i))) F₂
   let V : TopologicalSpace.Opens P₂.M := ⟨riemannianBallOf P₂.metric P₂.basepoint (1 / 2),
     isOpen_lt (Geometry.Riemannian.continuous_riemannianEDist _ _) continuous_const⟩
-  haveI : IsManifold ThreeModel 1 N := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold ThreeModel 1 P₂.M := inferInstance
-  haveI : IsManifold ThreeModel 1 ↥V := inferInstance
+  have : IsManifold ThreeModel 1 N := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold ThreeModel 1 P₂.M := inferInstance
+  have : IsManifold ThreeModel 1 ↥V := inferInstance
   have hp : P₂.basepoint ∈ V := by
     change riemannianEDistOf P₂.metric P₂.basepoint P₂.basepoint < ENNReal.ofReal (1 / 2)
     rw [riemannianEDistOf_self]

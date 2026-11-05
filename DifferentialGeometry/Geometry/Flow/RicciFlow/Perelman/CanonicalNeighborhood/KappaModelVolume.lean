@@ -23,7 +23,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.t2TangentBundle
 
 theorem canonicalModelDomainVolume
-    (F : PointedFlowData.{u,0,0} ThreeSpaceModel ancientTimeInterval) {κ ε C1 C2 : ℝ}
+    (F : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval) {κ ε C1 C2 : ℝ}
     (hF : IsAncientKappaSolution κ F)
     (hbase : F.S.scalar 0 F.basepoint = 1)
     (K : CanonicalWitness F.S ε C1 C2 F.basepoint 0) :

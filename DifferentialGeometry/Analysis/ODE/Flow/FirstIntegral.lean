@@ -18,7 +18,7 @@ theorem comp_flow_eq_of_mfderiv_eq_zero
     {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [TopologicalSpace M] [ChartedSpace H M]
     {G : M → F} {R : Set M}
     (hG : ∀ x ∈ R, MDifferentiableAt I 𝓘(ℝ, F) G x)
     {r : ℕ} (Z : Fin r → (x : M) → TangentSpace I x)
@@ -115,7 +115,7 @@ theorem comp_curveAt_eq_of_mfderiv_eq_zero
     {E H M F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    [TopologicalSpace M] [ChartedSpace H M]
     {G : M → F} {R : Set M}
     (hG : ∀ x ∈ R, MDifferentiableAt I 𝓘(ℝ, F) G x)
     {r : ℕ} (Z : Fin r → (x : M) → TangentSpace I x)

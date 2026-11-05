@@ -271,7 +271,7 @@ private theorem tower_first_region [Nonempty M]
     exact hB₀ y
 
 omit [T2Space M] in
-private theorem tower_second_region [Nonempty M]
+private theorem tower_second_region
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) {Tst c : ℝ}
     (hTT : T ≤ Tst) (hc : 0 ≤ c) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo 0 T) (u : ℕ → ℝ → M → ℝ)
     (hu : ∀ q, ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × M => u q p.1 p.2)

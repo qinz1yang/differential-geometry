@@ -390,7 +390,7 @@ theorem height_derivative_comparison
       change 1 - ε' ≤ A (gg (ρ i • w₀)) 0
       rw [hge, hgdef]
       exact hr
-  haveI : CompleteSpace (TangentSpace 𝓘(ℝ, E3) x) := FiniteDimensional.complete ℝ _
+  have : CompleteSpace (TangentSpace 𝓘(ℝ, E3) x) := FiniteDimensional.complete ℝ _
   have hR := DifferentialGeometry.Geometry.Fibration.norm_difference_of_common_directions f gg A hA
     hε0 hrows hgb htests
   have hw := (f - A.comp gg).le_opNorm w

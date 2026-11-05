@@ -72,7 +72,7 @@ theorem exists_partialDiffeomorph_of_compact_injective_immersion
     {E H P E' H' M E'' H'' N : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H}
-    [TopologicalSpace P] [ChartedSpace H P] [IsManifold I ∞ P]
+    [TopologicalSpace P] [ChartedSpace H P]
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
     [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [I'.Boundaryless]
     [TopologicalSpace M] [ChartedSpace H' M] [IsManifold I' ∞ M] [Nonempty M]

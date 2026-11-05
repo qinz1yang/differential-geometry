@@ -9,7 +9,7 @@ public import Mathlib.Topology.Order.Real
 namespace DifferentialGeometry.Analysis
 
 theorem exists_levelPath_of_flow
-    {U B Θ : Type*} [TopologicalSpace U] [TopologicalSpace B]
+    {U B Θ : Type*} [TopologicalSpace U]
     {π : U → B} {β : ℝ → B → B} {Φ : ℝ → U → U}
     (hΦ : Continuous fun p : ℝ × U => Φ p.1 p.2)
     (hΦ0 : ∀ y, Φ 0 y = y)
@@ -27,7 +27,7 @@ theorem exists_levelPath_of_flow
     rw [hπΦ, hy0, hβ r hr, hf r hr]
 
 theorem f_projection_flow_of_baseFlow
-    {U B Θ : Type*} [TopologicalSpace U] [TopologicalSpace B]
+    {U B Θ : Type*}
     {π : U → B} {β : ℝ → B → B} {Φ : ℝ → U → U}
     (hπΦ : ∀ r y, π (Φ r y) = β r (π y))
     {f : B → ℝ} {c : Θ × ℝ → B} {θ : Θ} {x : U} {s r κ : ℝ}

@@ -63,7 +63,6 @@ theorem HomogeneousMetric.locallyHomogeneous {g : SmoothRiemannianMetric I M}
   exact ⟨e.toPartialDiffeomorph, Set.mem_univ x, he, fun p _ v w => hg p v w⟩
 
 omit [FiniteDimensional ℝ E] in
-
 theorem coordinateModelAtlas_iff_modelAtlas (g : SmoothRiemannianMetric I M)
     (k : CoordinateModel) (h : SmoothRiemannianMetric (𝓡 3) ModelCoordinates)
     (hh : ∀ p v w, h.inner p v w = coordinateInner k p v w) :

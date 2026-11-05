@@ -24,6 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 def tanLen (g : SmoothRiemannianMetric I M) (u : TangentBundle I M) : ℝ :=
   Real.sqrt (g.inner u.proj u.snd u.snd)
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] in
 theorem continuous_tanLen (g : SmoothRiemannianMetric I M) :
     Continuous (tanLen g) := by
   have h := Continuous.clm_bundle_apply₂ (𝕜 := ℝ) (E₃ := fun _ : M => ℝ) (F₁ := E) (F₂ := E)
@@ -33,17 +34,20 @@ theorem continuous_tanLen (g : SmoothRiemannianMetric I M) :
   have h2 := (continuous_snd.comp (Bundle.Trivial.homeomorphProd M ℝ).continuous).comp h
   exact Real.continuous_sqrt.comp h2
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] in
 theorem tanLen_smul (g : SmoothRiemannianMetric I M) (y : M) (c : ℝ) (v : TangentSpace I y) :
     tanLen g (⟨y, c • v⟩ : TangentBundle I M) = |c| * tanLen g (⟨y, v⟩ : TangentBundle I M) := by
   unfold tanLen
-  simp only [map_smul, ContinuousLinearMap.smul_apply, smul_eq_mul]
+  simp only [map_smul, smul_apply, smul_eq_mul]
   rw [show c * (c * g.inner y v v) = c ^ 2 * g.inner y v v by ring, Real.sqrt_mul (sq_nonneg c),
     Real.sqrt_sq_eq_abs]
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] in
 theorem tanLen_pos (g : SmoothRiemannianMetric I M) (y : M) (v : TangentSpace I y)
     (hv : v ≠ 0) : 0 < tanLen g (⟨y, v⟩ : TangentBundle I M) :=
   Real.sqrt_pos.mpr (g.pos y v hv)
 
+omit [I.Boundaryless] in
 theorem exists_short_vectors_subset [LocallyCompactSpace M] (g : SmoothRiemannianMetric I M)
     {S : Set (TangentBundle I M)} (hS : IsOpen S) {p₀ : M}
     (h0 : (⟨p₀, (0 : TangentSpace I p₀)⟩ : TangentBundle I M) ∈ S) :
@@ -114,7 +118,7 @@ theorem exists_short_vectors_subset [LocallyCompactSpace M] (g : SmoothRiemannia
       rw [h3]; nlinarith
     have hlen' : tanLen g (⟨y, v⟩ : TangentBundle I M) < m := hlen
     linarith
-  · push_neg at hbig
+  · push Not at hbig
     apply hnot
     have hwV : w ∈ V1 := hball (by rw [Metric.mem_ball, dist_zero_right]; linarith)
     have := (hsub (show (y, w) ∈ W1 ×ˢ V1 from ⟨hKW hu, hwV⟩)).2
@@ -177,7 +181,7 @@ theorem exists_transfer_section (g : SmoothRiemannianMetric I M) (hEnorm : IsMet
   let c : M → M := fun p => if h : p ∈ O then Classical.choose (hex p h) else p
   have hc : ∀ p ∈ O, c p ∈ t ∧ p ∈ interior (W (c p)) := by
     intro p hp
-    simp only [c, dif_pos hp]
+    simp only [c, dite_eq_left hp]
     exact Classical.choose_spec (hex p hp)
   let v : M → TangentBundle I M := fun p => (B (c p)).inv (p, Φ p)
   have hagree : ∀ x ∈ t, ∀ p ∈ interior (W x), p ∈ O → v p = (B x).inv (p, Φ p) := by

@@ -138,7 +138,7 @@ private theorem false_of_terminal_counterexamples_window_P6WB {ε : ℝ}
       (A / Real.sqrt ((G n).flow.scalar (t n) (y n))))
     (hbad : ∀ n : ℕ, ((n : ℝ) + K + 1) * (G n).flow.scalar (t n) (y n) <
       (G n).flow.scalar (t n) (z n)) : False := by
-  letI (n : ℕ) : IsManifold ThreeModel 1
+  let (n : ℕ) : IsManifold ThreeModel 1
       ((H n).stage (Fin.last (H n).eventCount)).Carrier := inferInstance
   have hK1 : 1 ≤ K := hK ▸ le_max_right _ _
   have hn0 (n : ℕ) : (0 : ℝ) ≤ n := n.cast_nonneg
@@ -151,7 +151,7 @@ private theorem false_of_terminal_counterexamples_window_P6WB {ε : ℝ}
   let Asl : ∀ n, ((H n).stage (Fin.last (H n).eventCount)).ClosedSlab
       ((H n).time (Fin.last (H n).eventCount)) (t n) := fun n =>
     (G n).closedPrefix (t n) (ht n) (hts n)
-  letI (n : ℕ) : IsManifold ThreeModel 1
+  let (n : ℕ) : IsManifold ThreeModel 1
       ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen := inferInstance
   have hzmax (n : ℕ) : max (q n) ((G n).flow.scalar (t n) (y n)) ≤
       (G n).flow.scalar (t n) (z n) := by

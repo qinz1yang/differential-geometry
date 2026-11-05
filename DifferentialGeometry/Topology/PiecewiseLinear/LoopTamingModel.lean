@@ -228,7 +228,7 @@ theorem exists_polyhedral_bicollar_model_family :
       intro q hq; rw [hΦ1]; exact hVS hq
     exact (Homeomorph.addLeft (o j)).isOpenMap _
       (Φ1.isOpen_image_of_subset_source (hV.preimage hemb) hsub)
-  haveI : Nonempty ((ι × Torus) × ℝ) := ⟨((Classical.arbitrary ι, (1, 1)), 0)⟩
+  have : Nonempty ((ι × Torus) × ℝ) := ⟨((Classical.arbitrary ι, (1, 1)), 0)⟩
   let Φ : OpenPartialHomeomorph ((ι × Torus) × ℝ) ℝ³ :=
     OpenPartialHomeomorph.ofContinuousOpenRestrict (hFi.toPartialEquiv F S) hFc
       (by

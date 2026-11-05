@@ -227,7 +227,7 @@ theorem area_variation_nonneg_of_family (g : SmoothRiemannianMetric 𝓘(ℝ, E)
     change C + ∫ z in K, f (0, z) ≤ C + ∫ z in K, f (t, z)
     rw [← harea0]
     exact hle
-  haveI : IsFiniteMeasure (volume.restrict K) :=
+  have : IsFiniteMeasure (volume.restrict K) :=
     isFiniteMeasure_restrict.mpr hK.measure_ne_top
   obtain ⟨h1, h2, h3, h4⟩ :=
     DifferentialGeometry.Analysis.integral_deriv_eq_zero_and_second_deriv_nonneg_of_isLocalMin

@@ -900,8 +900,8 @@ theorem isImmersionAt_pieceToCore_of_lt (hab : a < b)
     rw [h] at h1
     exact zero_ne_one h1
   obtain ⟨w, hw, hw0⟩ := exists_interior_halfSpace_ne_zero
-  haveI : SeparatingDual ℝ E2 := inferInstance
-  haveI : ContinuousSMul ℝ E2 := inferInstance
+  have : SeparatingDual ℝ E2 := inferInstance
+  have : ContinuousSMul ℝ E2 := inferInstance
   obtain ⟨L, hL⟩ := SeparatingDual.exists_continuousLinearEquiv_apply_eq (R := ℝ) hAx hw0
   let y₀ := pieceToCore D hab hreg x₀ ha x
   let bb := ((coreChartE D N' x.val y₀ A).trans L.toDiffeomorph.toPartialDiffeomorph).trans
@@ -3349,10 +3349,10 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
       by_cases hb : (pSp D sp (eP j)).lev l = false ∧ (eP j).1.val = 0
       · have hU : U j l = Classical.choose (D.exists_levelBicollar 0 (hbl j l hb)) := by
           dsimp only [U]
-          rw [dif_neg hl, dif_pos hb]
+          rw [dite_eq_right hl, dite_eq_left hb]
         have hI : I j l = 0 := by
           dsimp only [I]
-          rw [dif_neg hl, if_pos hb]
+          rw [dite_eq_right hl, ite_eq_left hb]
         rw [hU, hI]
         obtain ⟨h1, h2, h3, h4⟩ := Classical.choose_spec (D.exists_levelBicollar 0 (hbl j l hb))
         refine ⟨h1, ?_, h3, h4, ?_⟩
@@ -3366,10 +3366,10 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
           exact Fin.ext (by simp [hb.2])
       · have hU : U j l = bc (eP j) l := by
           dsimp only [U]
-          rw [dif_neg hl, dif_neg hb]
+          rw [dite_eq_right hl, dite_eq_right hb]
         have hI : I j l = pLvl D sp (eP j) l := by
           dsimp only [I]
-          rw [dif_neg hl, if_neg hb]
+          rw [dite_eq_right hl, ite_eq_right hb]
         rw [hU, hI]
         refine ⟨hbcs _ _, ?_, hbcf _ _, hbcc _ _, ?_⟩
         · rw [hbcr, ← range_pGam]
@@ -3597,7 +3597,7 @@ theorem exists_planarDecomposition_of_pieces (hgap : D.κ < D.level 1 - D.level 
               (eP (eC k).1.1).1.val = 0) := fun h => (eC k).2.2 h.2
           have hU : U (eC k).1.1 (eC k).1.2 = bc (eP (eC k).1.1) (eC k).1.2 := by
             dsimp only [U]
-            rw [dif_neg hl', dif_neg hb]
+            rw [dite_eq_right hl', dite_eq_right hb]
           have hlam : lam' (eC k).1.1 (eC k).1.2 = lam := by simp only [lam', hb, ↓reduceIte]
           have h := hσ t s hs hs1
           rw [hU, hlam] at h

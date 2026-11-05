@@ -280,7 +280,7 @@ theorem history_chain_deficit (H : ObservedHistory.{u}) {c d : ℝ} (hc : 0 < c)
             simp only [Fin.val_succ, Fin.val_castSucc] at h1 ⊢
             omega
           have h := hstep0 i hk
-          simp only [w, h1, h2, if_true, if_false]
+          simp only [w, h1, h2, ite_true, ite_false]
           subst hk
           exact h
         · have h3 : T0 < H.time i.castSucc := by
@@ -291,10 +291,10 @@ theorem history_chain_deficit (H : ObservedHistory.{u}) {c d : ℝ} (hc : 0 < c)
             le_rfl (H.time_strictMono (Fin.castSucc_lt_succ))
             (fun t ht => hdefEv i t ht (h3.trans ht.1)) (hB i hnx)
           rw [H.event_output i, H.event_initial i] at h
-          simp only [w, h1, h2, if_false]
+          simp only [w, h1, h2, ite_false]
           exact h
     have h0 : w (Fin.last H.eventCount) ≤ w 0 := hw (Fin.zero_le _)
-    have hz : w 0 = Vb := by simp [w, Fin.zero_le]
+    have hz : w 0 = Vb := by simp [w]
     have hlast : ¬ Fin.last H.eventCount ≤ k0 := fun h => hl (le_antisymm (Fin.le_last _) h)
     have hT0l : T0 < H.time (Fin.last H.eventCount) := by
       by_contra hn

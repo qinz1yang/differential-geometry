@@ -174,7 +174,7 @@ theorem exists_bound_curvatureDerivativeNorm_of_cuspEmbedding (K : ℕ) :
     refine ⟨BoundarylessManifold.isInteriorPoint, ?_⟩
     change (𝓡∂ 1).IsInteriorPoint p.2
     simpa only [ModelWithCorners.IsInteriorPoint, extChartAt_self_apply,
-      interior_range_modelWithCornersEuclideanHalfSpace, mem_setOf_eq,
+      interior_range_modelWithCornersEuclideanHalfSpace, mem_ofPred_eq,
       modelWithCornersEuclideanHalfSpace_apply] using hpos
   have hepint : W.model.IsInteriorPoint (e.toFun p) := by
     rw [W.model.isInteriorPoint_iff_not_isBoundaryPoint]

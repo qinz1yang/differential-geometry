@@ -156,13 +156,13 @@ theorem interior_rawNorm_eq (g : SmoothRiemannianMetric W.model W.Carrier)
   have hH := rawNorm_eq_metricDerivNorm g H.metric f V hfV himmV k (D x)
   have hpt : T.cuspMap i x = ((D x : V) : H.Carrier) := rfl
   rw [hpt, hH]
-  haveI : IsManifold halfCollarModel 1 cuspInterior := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold halfCollarModel 2 cuspInterior := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold halfCollarModel ((∞ : WithTop ℕ∞) + 1) cuspInterior := by
+  have : IsManifold halfCollarModel 1 cuspInterior := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold halfCollarModel 2 cuspInterior := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold halfCollarModel ((∞ : WithTop ℕ∞) + 1) cuspInterior := by
     simpa using (inferInstance : IsManifold halfCollarModel ∞ cuspInterior)
-  haveI : IsManifold (𝓡 3) 1 V := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold (𝓡 3) 2 V := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold (𝓡 3) ((∞ : WithTop ℕ∞) + 1) V := by
+  have : IsManifold (𝓡 3) 1 V := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold (𝓡 3) 2 V := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold (𝓡 3) ((∞ : WithTop ℕ∞) + 1) V := by
     simpa using (inferInstance : IsManifold (𝓡 3) ∞ V)
   have main : ∀ (qe : SmoothRiemannianMetric halfCollarModel cuspInterior)
       (qv : SmoothRiemannianMetric (𝓡 3) V)

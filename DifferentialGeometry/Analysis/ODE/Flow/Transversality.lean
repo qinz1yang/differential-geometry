@@ -236,10 +236,9 @@ theorem exists_flow_box_of_transverse_curve
 
 
 theorem linearIndependent_deriv_vectorField_of_transverse_coordinate
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [I.Boundaryless]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {G : M → F} {γ : ℝ → M} {t : ℝ} (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ)
     (hG : ContMDiffAt I 𝓘(ℝ, F) ∞ G (γ t))

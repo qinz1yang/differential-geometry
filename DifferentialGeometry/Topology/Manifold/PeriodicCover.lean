@@ -26,7 +26,7 @@ private theorem addCircle_coe_eq_coe_iff {a b : ℝ} :
     exact ⟨m, by rw [zsmul_eq_mul, mul_one]; linarith⟩
 
 theorem exists_diffeomorph_finAddCircle_of_lattice_cover
-    {E M H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {E M H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
     {I : ModelWithCorners ℝ E H} {n : ℕ} (b : Module.Basis (Fin n) ℝ E)
     {c : E → M} (hc : IsLocalDiffeomorph 𝓘(ℝ, E) I ∞ c) (hsurj : Surjective c)

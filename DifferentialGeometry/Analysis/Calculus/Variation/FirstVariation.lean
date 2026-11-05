@@ -147,7 +147,7 @@ private theorem continuous_fderiv_slice {g : ℝ × ℝ → ℝ} (hg : ContDiff 
   exact (hdiff.hasFDerivAt.comp 0 (hasFDerivAt_prodMk_left (0 : ℝ) t)).fderiv.symm
 
 theorem hasDerivAt_integral_lagrangian {E : Type uE} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E] {L : ℝ → E × E → ℝ}
+    [NormedSpace ℝ E] {L : ℝ → E × E → ℝ}
     (hL : ContDiff ℝ 2 (fun q : ℝ × E × E => L q.1 (q.2.1, q.2.2)))
     {f : ℝ → ℝ → E} (hf : ContDiff ℝ 2 (fun p : ℝ × ℝ => f p.1 p.2)) (a b : ℝ) :
     HasDerivAt (fun u : ℝ => ∫ s in a..b, L s (f u s, deriv (f u) s))

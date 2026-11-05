@@ -40,10 +40,10 @@ private def positiveHeightDiffeomorph :
   source := {p | 0 < p.2.val 0}
   target := {q | 0 < q.1}
   map_source' := fun _ hp => hp
-  map_target' := fun q hq => halfSpaceOneInteriorDiffeomorph.map_source hq
-  left_inv' := fun p hp =>
+  map_target' := fun _ hq => halfSpaceOneInteriorDiffeomorph.map_source hq
+  left_inv' := fun _ hp =>
     Prod.ext rfl (halfSpaceOneInteriorDiffeomorph.right_inv hp)
-  right_inv' := fun q hq =>
+  right_inv' := fun _ hq =>
     Prod.ext (halfSpaceOneInteriorDiffeomorph.left_inv hq) rfl
   open_source := isOpen_lt continuous_const
     ((EuclideanSpace.proj 0).continuous.comp (continuous_subtype_val.comp continuous_snd))
@@ -142,7 +142,7 @@ theorem HyperbolicCusp.metricRm04StandardAt_eq_neg_quarter_gram (H : HyperbolicC
     have ht : (𝓡∂ 1).IsInteriorPoint q.2 := hq.2
     have hpos : 0 < q.2.val 0 := by
       simpa only [ModelWithCorners.IsInteriorPoint, extChartAt_self_apply,
-        interior_range_modelWithCornersEuclideanHalfSpace, mem_setOf_eq,
+        interior_range_modelWithCornersEuclideanHalfSpace, Set.mem_ofPred_eq,
         modelWithCornersEuclideanHalfSpace_apply] using ht
     exact cusp_curvature_positiveHeight H q hpos (V q) (W q)
   have hlimit := hinterior.closure hR (continuous_const.mul hGram)

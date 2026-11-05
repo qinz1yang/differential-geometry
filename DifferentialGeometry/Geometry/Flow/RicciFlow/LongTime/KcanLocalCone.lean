@@ -124,9 +124,8 @@ theorem ricci_lower_of_buffer
       div_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 9) hAp.le)
         (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (sq_nonneg α))
     rw [hq₀def, Real.sq_sqrt h9]
-    first
-      | (rw [← mul_div_assoc, mul_div_mul_left (9 * A) (α ^ 2) (by norm_num : (2 : ℝ) ≠ 0)]; rfl)
-      | field_simp
+    rw [← mul_div_assoc, mul_div_mul_left (9 * A) (α ^ 2) (by norm_num : (2 : ℝ) ≠ 0)]
+    ring
   refine ⟨q₀, Real.sqrt_nonneg _, ?_⟩
   filter_upwards [hbuf] with n hn
   obtain ⟨first, htrace, hstart⟩ := hn.2.2

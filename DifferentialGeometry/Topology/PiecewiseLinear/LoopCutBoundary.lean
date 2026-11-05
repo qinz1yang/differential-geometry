@@ -32,7 +32,7 @@ theorem isClosed_component_and_rest (L : Geometry.SimplicialComplex ℝ E) [Fini
         rw [← connectedComponentIn_eq (this (subset_closure (mem_connectedComponentIn hx)))] at this
         exact this |>.trans (by rw [connectedComponentIn_eq (mem_connectedComponentIn hx)]))
     · rw [connectedComponentIn_eq_empty hx]; exact isClosed_empty
-  · letI := locallyConnectedSpace_space L
+  · let := locallyConnectedSpace_space L
     have hopen := isOpen_preimage_connectedComponentIn_sdiff (N := L.space) (S := ∅)
       isClosed_empty x
     simp only [sdiff_empty] at hopen
@@ -41,7 +41,7 @@ theorem isClosed_component_and_rest (L : Geometry.SimplicialComplex ℝ E) [Fini
       hLc.isClosedEmbedding_subtypeVal.isClosedMap _ hopen.isClosed_compl
     convert hcl using 1
     ext y
-    simp only [mem_diff, mem_image, mem_compl_iff, mem_preimage, Subtype.exists, exists_and_right,
+    simp only [mem_sdiff, mem_image, mem_compl_iff, mem_preimage, Subtype.exists, exists_and_right,
       exists_eq_right]
     constructor
     · rintro ⟨hy, hyc⟩; exact ⟨hy, hyc⟩

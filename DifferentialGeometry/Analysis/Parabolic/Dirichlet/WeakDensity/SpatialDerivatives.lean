@@ -110,6 +110,7 @@ private theorem integral_mul_mul_congr_ae
   integral_congr_ae (huv.mono fun x hx =>
     congrArg (fun z : ℝ => f x * z * g x) hx)
 
+omit [NeZero n] in
 private theorem ae_weak_partial_congr_of_ae_prod_eq
     {μ : Measure ℝ} [SFinite μ] {Ω : Set EuStd}
     {u v f g : ℝ × EuStd → ℝ} {i : Fin (Module.finrank ℝ EuN)}
@@ -260,7 +261,7 @@ theorem exists_local_lp_spatial_weak_partial_tree_of_weighted_weak_equation
           as_aux_lemma =>
             exact hRformula.trans (by
               filter_upwards [hVzero, ae_all_iff.mpr hVone, hF₁root] with q hu hk hf
-              simp only [hHmatch, ← hu, ← hk, ← hf] <;> rfl)
+              simp only [hHmatch, ← hu, ← hk, ← hf]; rfl)
         obtain ⟨RTree, hRroot, hRweak⟩ :=
           Sobolev.Euclidean.exists_lp_weak_partial_tree_of_weighted_divergence_source
             (by norm_num) D.regular_isOpen isCompact_Icc (hI₁.trans hreg) hO hΩ₁ hΩ₁c hΩ₁s m
@@ -280,7 +281,7 @@ theorem exists_local_lp_spatial_weak_partial_tree_of_weighted_weak_equation
             exact (hSformula k).trans (by
               filter_upwards [hVzero, ae_all_iff.mpr hVone, hF₁eq 1 (Fin.cons k e)]
                 with q hu hk hf
-              simp only [hHmatch, ← hu, ← hk, hRroot', DF, ← hf] <;> rfl)
+              simp only [hHmatch, ← hu, ← hk, hRroot', DF, ← hf]; rfl)
         obtain ⟨STree, hSroot, hSweak⟩ :=
           Sobolev.Euclidean.exists_lp_weak_partial_tree_of_weighted_gradient_source
             (by norm_num) D.regular_isOpen isCompact_Icc (hI₁.trans hreg) hO hΩ₁ hΩ₁c hΩ₁s m

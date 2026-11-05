@@ -177,19 +177,17 @@ theorem exists_good_gradientLike [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     exact hηfine x hx
   · intro x hx
     rw [(hD'1 x hx).2.2.1, hE2, hD'2]
-    refine ⟨by first | linarith only [hρsq] | nlinarith, ?_⟩
+    refine ⟨by linarith only [hρsq], ?_⟩
     have h1 := hmle x hx
     have h2 : m ^ 2 ≤ rmn x hx ^ 2 := pow_le_pow_left₀ hm.le h1 2
-    first
-      | nlinarith only [hε'm, h1, h2, hm]
-      | nlinarith
+    nlinarith only [hε'm, h1, h2, hm]
   · intro x hx hk
     rintro _ ⟨y, hy, rfl⟩
     rw [GradientLikeStrip.leftModelSphere_eq (hD'1 x hx).2.1] at hy
     rw [(hD'1 x hx).1]
     exact hbotED _ (hEarms x hx (by rw [← (hD'1 x hx).2.1]; exact hk) y hy)
 
-theorem exists_ascending_rightPt [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
+theorem exists_ascending_rightPt (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
     (D : GradientLikeStrip I f a b crit)
     (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {p : M} (hp : p ∈ crit)
     (hkp : (D.chart p hp).k = 1) {ε c₂ : ℝ} (hε : 0 < ε)
@@ -278,9 +276,7 @@ theorem exists_ascending_rightPt [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mors
     simpa [DifferentialGeometry.Topology.Morse.CellAttachment.negPart, DifferentialGeometry.Topology.Morse.CellAttachment.negIdx] using hy
   have hopen : IsOpen {w : Fin m → ℝ | ∑ j, w j ^ 2 < 2 * ε} :=
     isOpen_lt (by
-      first
-      | exact continuous_finset_sum _ fun j _ => (continuous_apply j).pow 2
-      | fun_prop) continuous_const
+      exact continuous_finsetSum _ fun j _ => (continuous_apply j).pow 2) continuous_const
   have hin : {w : Fin m → ℝ | ∑ j, w j ^ 2 < 2 * ε} ⊆ π '' (D.chart p hp).rightModelSphere ε := by
     intro w hw
     have hw' : (0 : ℝ) ≤ 2 * ε - ∑ j, w j ^ 2 := by
@@ -410,21 +406,18 @@ theorem exists_arc_of_rightPt (hf : MorseStrip I f a b) (D : GradientLikeStrip I
       4 * (2 * ε * Real.sinh x ^ 2 * (2 * ε * Real.cosh x ^ 2)) < ρ ^ 4 := by
     refine (continuousAt_const.eventually_lt hcontA ?_).and
       ((ContinuousAt.eventually_lt (by
-          first
-          | exact (((continuous_const.mul continuous_const).mul (Real.continuous_sinh.pow 2)).add
-              ((continuous_const.mul continuous_const).mul (Real.continuous_cosh.pow 2))).continuousAt
-          | fun_prop) continuousAt_const ?_).and
+          exact (((continuous_const.mul continuous_const).mul (Real.continuous_sinh.pow 2)).add
+              ((continuous_const.mul continuous_const).mul (Real.continuous_cosh.pow 2))).continuousAt)
+            continuousAt_const ?_).and
         ((ContinuousAt.eventually_lt (by
-            first
-            | exact (continuous_const.add (continuous_const.mul
-                ((continuous_const.mul continuous_const).mul (Real.continuous_cosh.pow 2)))).continuousAt
-            | fun_prop) continuousAt_const ?_).and
+            exact (continuous_const.add (continuous_const.mul
+                ((continuous_const.mul continuous_const).mul (Real.continuous_cosh.pow 2)))).continuousAt)
+              continuousAt_const ?_).and
           (ContinuousAt.eventually_lt (by
-            first
-            | exact (continuous_const.mul
+            exact (continuous_const.mul
                 (((continuous_const.mul continuous_const).mul (Real.continuous_sinh.pow 2)).mul
-                  ((continuous_const.mul continuous_const).mul (Real.continuous_cosh.pow 2)))).continuousAt
-            | fun_prop) continuousAt_const ?_)))
+                  ((continuous_const.mul continuous_const).mul (Real.continuous_cosh.pow 2)))).continuousAt)
+              continuousAt_const ?_)))
     · simpa [hY0] using hc₂t
     · simp only [Real.sinh_zero, Real.cosh_zero]
       linarith [hεp.2]
@@ -444,9 +437,7 @@ theorem exists_arc_of_rightPt (hf : MorseStrip I f a b) (D : GradientLikeStrip I
     rw [Real.dist_eq, sub_zero, abs_mul, abs_of_pos hs₀0]
     have : |s| ≤ 1 := abs_le.2 ⟨hs.1, hs.2⟩
     have : |s| * s₀ ≤ s₀ := by
-      first
-      | nlinarith only [this, hs₀0.le]
-      | nlinarith
+      nlinarith only [this, hs₀0.le]
     linarith
   have hm : ∀ s : ℝ, HasDerivAt (fun s : ℝ => s * s₀) s₀ s := fun s => by
     simpa using (hasDerivAt_id s).mul_const s₀
@@ -518,7 +509,7 @@ theorem exists_arc_of_rightPt (hf : MorseStrip I f a b) (D : GradientLikeStrip I
     rw [GradientLikeStrip.leftThick_self_level]
     exact hmem
 
-theorem exists_arc [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
+theorem exists_arc (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
     (D : GradientLikeStrip I f a b crit)
     (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {p : M} (hp : p ∈ crit)
     (hkp : (D.chart p hp).k = 1) {ε c₂ : ℝ} (hε : 0 < ε)
@@ -538,7 +529,7 @@ theorem exists_arc [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : MorseStrip I f a b
     exists_ascending_rightPt h5 hf D hcrit hp hkp hε hεp hpc hc₂ hcU hdn
   exact exists_arc_of_rightPt hf D hcrit hp hkp hε hεp hpc hc₂ harms hy₀ hasc
 
-theorem exists_loop_through_arc [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
+theorem exists_loop_through_arc (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
     (D : GradientLikeStrip I f a b crit)
     (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {c₂ : ℝ} (hc : c₂ ∈ Ioo a b)
     (hcU : ∀ x hx, ∀ y ∈ D.closedSmallBall x hx, f y ≠ c₂)
@@ -601,18 +592,14 @@ theorem meetsRightOnce_of_arc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     unfold ModelField.scaledNegativePart at hJ0
     rcases smul_eq_zero.1 hJ0 with h | h
     · rw [h] at hnf
-      first
-      | nlinarith only [hnf, hε, sq_nonneg ‖negPart (D.chart p hp).hk z‖]
-      | nlinarith [sq_nonneg ‖negPart (D.chart p hp).hk z‖]
+      nlinarith only [hnf, hε, sq_nonneg ‖negPart (D.chart p hp).hk z‖]
     · have hsq :=
         DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_sq_eq_negPart_add_posPart
           (D.chart p hp).hk z
       rw [h, norm_zero] at hnf hsq
       have hzrm : morseNorm n z < D.rm p hp :=
         lt_of_pow_lt_pow_left₀ 2 (D.rm_pos p hp).le (by
-          first
-          | nlinarith only [hεp.2, hsq, hnf, hε]
-          | nlinarith [hεp.2])
+          nlinarith only [hεp.2, hsq, hnf, hε])
       have hcap : γ t ∈ D.captured p hp :=
         (GradientLikeStrip.flow_mem_captured_iff (c - (f p + ε))).1
           (GradientLikeStrip.mem_captured_of_mem_stable ⟨z, ⟨hzrm, h⟩, hzx⟩)
@@ -660,7 +647,7 @@ theorem meetsRightOnce_of_arc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     rw [harc t (Ioo_subset_Icc_self ht), hinv _ ((hy _ hs).le.trans hrmR)]
     rfl
 
-theorem exists_level_arc_loop [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
+theorem exists_level_arc_loop (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
     (D : GradientLikeStrip I f a b crit)
     (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {p : M} (hp : p ∈ crit)
     (hkp : (D.chart p hp).k = 1) {ε c₂ : ℝ} (hε : 0 < ε)
@@ -785,7 +772,7 @@ theorem exists_level_arc_loop [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : MorseSt
     rw [hbot_iff, hχ]
     exact hybot s hs hs0
 
-theorem exists_loop_of_level_arc [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
+theorem exists_loop_of_level_arc (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
     (D : GradientLikeStrip I f a b crit)
     (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {p : M} (hp : p ∈ crit)
     {ε c₂ : ℝ} (hε : 0 < ε)
@@ -1167,7 +1154,7 @@ theorem exists_loop_of_level_arc [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : Mors
   refine ⟨D₂, fun x hx => ⟨(hch₂ x hx).1, (hch₂ x hx).2.1, (hch₂ x hx).2.2.1,
     (hch₂ x hx).2.2.2.1, (hch₂ x hx).2.2.2.2.1⟩, hrm₂, fun θ => h' θ 0, hloop, hfree, hmeet⟩
 
-theorem exists_level_loop [SigmaCompactSpace M] (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
+theorem exists_level_loop (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
     (D : GradientLikeStrip I f a b crit)
     (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {p : M} (hp : p ∈ crit)
     (hkp : (D.chart p hp).k = 1) {ε c₂ : ℝ} (hε : 0 < ε)

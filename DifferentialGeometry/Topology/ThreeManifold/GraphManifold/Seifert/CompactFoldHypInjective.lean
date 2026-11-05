@@ -327,12 +327,12 @@ theorem hypArcOne_valid {a b β β' : ℝ} (hβ : β < β') {ϖ φ : ℝ} (hϖ0 
     have e := rotOne_im_mul_normSq h hy1
     have hN := normSq_pos.2 (one_sub_conj_mul_ne_zero (norm_vertexOne_lt_one h) hy1)
     have : 0 < (1 - sideOneThree σ ^ 2) * σ.wallSide 1 y := by rw [← e]; positivity
-    exact pos_of_mul_pos_right this (by first | nlinarith only [this, t13, t13'] | nlinarith)
+    exact pos_of_mul_pos_right this (by nlinarith only [this, t13, t13'])
   have hs3 : 0 < (σ.rotTwo y).im := by
     have e := rotOne_rot_im_mul_normSq h hy1
     have hN := normSq_pos.2 (one_sub_sideOneTwo_mul_rotTwo_ne_zero h hy1)
-    have : 0 < (1 - sideOneTwo σ ^ 2) * (σ.rotTwo y).im := by first | nlinarith only [e, hN, hs2] | nlinarith
-    exact pos_of_mul_pos_right this (by first | nlinarith only [this, t12, t12'] | nlinarith)
+    have : 0 < (1 - sideOneTwo σ ^ 2) * (σ.rotTwo y).im := by nlinarith only [e, hN, hs2]
+    exact pos_of_mul_pos_right this (by nlinarith only [this, t12, t12'])
   have hne : (exp (-((σ.θ₃ : ℂ) * I)) * y).im ≠ 0 := by
     have := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im (σ := σ) y
     intro h'
@@ -370,8 +370,8 @@ theorem hypArcTwo_valid {a b β β' : ℝ} (hβ : β < β') {ϖ φ : ℝ} (hϖ0 
   have hw0 : 0 < σ.wallSide 0 y := by
     have e := rotTwo_rot_im_mul_normSq h y
     have hN := normSq_pos.2 (one_sub_vertexTwo_mul_ne_zero h hy1)
-    have : 0 < (1 - sideTwoThree σ ^ 2) * σ.wallSide 0 y := by first | nlinarith only [e, hN, hs2] | nlinarith
-    exact pos_of_mul_pos_right this (by first | nlinarith only [this, t23, t23'] | nlinarith)
+    have : 0 < (1 - sideTwoThree σ ^ 2) * σ.wallSide 0 y := by nlinarith only [e, hN, hs2]
+    exact pos_of_mul_pos_right this (by nlinarith only [this, t23, t23'])
   have hw0' : 0 < y.im := hw0
   have d12 : y ∈ domOneTwo σ := ⟨hy1, mem_pairDom t12 t12' (norm_rotTwo_lt_one h hy1)
     (Or.inl hs1.ne') (Or.inl hs1.ne')⟩
@@ -1040,42 +1040,42 @@ theorem injOn_hypPreFold_of
   · exact injOn_hypRegionOne h hp a b hE
   · have := image_hypRegionOne h hp a
     rw [hE] at this
-    first | linarith only [this, image_hypRegionTwo h hp b, t, hκ] | linarith [image_hypRegionTwo h hp b]
+    linarith only [this, image_hypRegionTwo h hp b, t, hκ]
   · have := image_hypRegionOne h hp a
     rw [hE] at this
-    first | linarith only [this, (image_hypRegionLens h hp hlens b).1] | linarith [(image_hypRegionLens h hp hlens b).1]
+    linarith only [this, (image_hypRegionLens h hp hlens b).1]
   · have := image_hypRegionOne h hp a
     rw [hE] at this
-    first | linarith only [this, (image_hypRegionThree h hp b).2.1] | linarith [(image_hypRegionThree h hp b).2.1]
+    linarith only [this, (image_hypRegionThree h hp b).2.1]
   · have := image_hypRegionTwo h hp a
     rw [hE] at this
-    first | linarith only [this, image_hypRegionOne h hp b, t, hκ] | linarith [image_hypRegionOne h hp b]
+    linarith only [this, image_hypRegionOne h hp b, t, hκ]
   · exact injOn_hypRegionTwo h hp a b hE
   · have := image_hypRegionTwo h hp a
     rw [hE] at this
-    first | linarith only [this, (image_hypRegionLens h hp hlens b).2.1] | linarith [(image_hypRegionLens h hp hlens b).2.1]
+    linarith only [this, (image_hypRegionLens h hp hlens b).2.1]
   · have := image_hypRegionTwo h hp a
     rw [hE] at this
-    first | linarith only [this, (image_hypRegionThree h hp b).2.2] | linarith [(image_hypRegionThree h hp b).2.2]
+    linarith only [this, (image_hypRegionThree h hp b).2.2]
   · have := (image_hypRegionLens h hp hlens a).1
     rw [hE] at this
-    first | linarith only [this, image_hypRegionOne h hp b] | linarith [image_hypRegionOne h hp b]
+    linarith only [this, image_hypRegionOne h hp b]
   · have := (image_hypRegionLens h hp hlens a).2.1
     rw [hE] at this
-    first | linarith only [this, image_hypRegionTwo h hp b] | linarith [image_hypRegionTwo h hp b]
+    linarith only [this, image_hypRegionTwo h hp b]
   · exact injOn_hypRegionLens h hp hlens a b hE
   · have := (image_hypRegionLens h hp hlens a).2.2
     rw [hE] at this
-    first | linarith only [this, (image_hypRegionThree h hp b).1] | linarith [(image_hypRegionThree h hp b).1]
+    linarith only [this, (image_hypRegionThree h hp b).1]
   · have := (image_hypRegionThree h hp a).2.1
     rw [hE] at this
-    first | linarith only [this, image_hypRegionOne h hp b] | linarith [image_hypRegionOne h hp b]
+    linarith only [this, image_hypRegionOne h hp b]
   · have := (image_hypRegionThree h hp a).2.2
     rw [hE] at this
-    first | linarith only [this, image_hypRegionTwo h hp b] | linarith [image_hypRegionTwo h hp b]
+    linarith only [this, image_hypRegionTwo h hp b]
   · have := (image_hypRegionThree h hp a).1
     rw [hE] at this
-    first | linarith only [this, (image_hypRegionLens h hp hlens b).2.2] | linarith [(image_hypRegionLens h hp hlens b).2.2]
+    linarith only [this, (image_hypRegionLens h hp hlens b).2.2]
   · exact injOn_hypRegionThree h hp a b hE
 
 end Layout

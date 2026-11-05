@@ -162,7 +162,7 @@ theorem IsSigmaCompact.measure_setOf_forall_smul_notMem {S : Set E} (hS : IsSigm
       change (1 / z.1) • (z.1 • z.2) ∈ S
       simpa only [smul_smul, div_mul_cancel₀ 1 hz0, one_smul] using hzS
 
-private theorem measure_sdiff_iUnion_compact_smul_eq_zero [Nontrivial E]
+private theorem measure_sdiff_iUnion_compact_smul_eq_zero
     (K : Set E) (hK : IsCompact K) :
     μ
         (K \ ⋃ n : ℕ, K ∩

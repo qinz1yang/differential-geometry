@@ -120,7 +120,7 @@ theorem bufferedMap_metric_abs_le (hst : 0 < st) (hD : ((∀ t (ht : st ≤ t), 
     dsimp only [E]
     rw [← hE]
     refine (ContinuousLinearMap.uncurryLeft_apply _ _).trans ?_
-    simp [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply, smul_eq_mul,
+    simp [smul_eq_mul,
       continuousMultilinearCurryFin1_symm_apply, Fin.tail]
   have hprod : (∏ _a : Fin 2, Real.sqrt ((Hm).metric.inner p v v)) =
       (Hm).metric.inner p v v := by

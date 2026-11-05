@@ -103,7 +103,7 @@ theorem norm_two_smul (x : E3) : ‖(2 : ℝ) • x‖ = 2 * ‖x‖ := by
 theorem isLocalDiffeomorphAt_fakeMap {q : ℂ × Circle} (h4 : ‖q.1‖ < 4)
     (h5 : ‖(2 : ℝ) • S.G.symm (torusPD q)‖ < 5 / 2) :
     IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3) ∞ S.fakeMap q := by
-  haveI : ContinuousSMul ℝ E3 := IsBoundedSMul.continuousSMul
+  have : ContinuousSMul ℝ E3 := IsBoundedSMul.continuousSMul
   let L : E3 ≃L[ℝ] E3 :=
     (LinearEquiv.smulOfUnit (Units.mk0 (2 : ℝ) (by norm_num))).toContinuousLinearEquiv
   have a1 : IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3) ∞ torusPD q :=

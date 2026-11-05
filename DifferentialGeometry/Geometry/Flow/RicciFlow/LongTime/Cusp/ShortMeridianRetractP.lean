@@ -69,7 +69,7 @@ theorem retr_apply (E : PersistentCuspExterior cores) (b : ℝ) {t : ℝ}
   have h : ∃ (i' : Fin cores.count) (x' : (cores.model i').Carrier),
       x' ∈ (cores.domain i' t : Set (cores.model i').Carrier) ∧
         cores.map i' t hc x' = cores.map i t hc x := ⟨i, x, hx, rfl⟩
-  rw [retr, dif_pos h]
+  rw [retr, dite_eq_left h]
   have key : ∀ (j : Fin cores.count) (y : (cores.model j).Carrier),
       y ∈ (cores.domain j t : Set (cores.model j).Carrier) →
       cores.map j t hc y = cores.map i t hc x →
@@ -92,7 +92,7 @@ theorem retr_apply_out (E : PersistentCuspExterior cores) (b : ℝ) {t : ℝ}
       x ∈ (cores.domain i t : Set (cores.model i).Carrier) → cores.map i t hc x ≠ p) :
     retr E b t hc p = p := by
   classical
-  rw [retr, dif_neg]
+  rw [retr, dite_eq_right]
   rintro ⟨i, x, hx, hxp⟩
   exact hout i x hx hxp
 
@@ -129,7 +129,7 @@ theorem isCompact_collarSet (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2
 theorem rho_of_not_mem_ext {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
     (b : ℝ) {x : H.Carrier} (hx : x ∉ extSet T) : rho T b x = x := by
   classical
-  rw [rho, dif_neg]
+  rw [rho, dite_eq_right]
   rintro ⟨q, c, h⟩
   exact hx (mem_iUnion.mpr ⟨q, c, h⟩)
 

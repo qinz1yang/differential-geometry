@@ -60,6 +60,7 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {HB : Type*} [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB}
   [ChartedSpace HB B]
 
+omit [FiniteDimensional ℝ F] in
 private theorem mdifferentiableAt_pi_coord (k : ℕ) (f : B → Fin k → F) {x : B}
     (hf : ∀ i, MDifferentiableAt IB 𝓘(ℝ, F) (fun y => f y i) x) :
     MDifferentiableAt IB 𝓘(ℝ, Fin k → F) f x := by

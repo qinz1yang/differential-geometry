@@ -443,9 +443,9 @@ theorem markers_stage_three (DP : BoundaryAugmentedPlaneModel S (actualSlots S) 
   let H := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)
   have hall : ∀ st : Fin 3, ((actualSlots S).stageQ st).HasOrthogonalProjection :=
     fun st => inferInstance
-  haveI hQ₀ : ((actualSlots S).stageQ 0).HasOrthogonalProjection := hall 0
-  haveI hQ₁ : ((actualSlots S).stageQ 1).HasOrthogonalProjection := hall 1
-  haveI hQ₂ : ((actualSlots S).stageQ 2).HasOrthogonalProjection := hall 2
+  have hQ₀ : ((actualSlots S).stageQ 0).HasOrthogonalProjection := hall 0
+  have hQ₁ : ((actualSlots S).stageQ 1).HasOrthogonalProjection := hall 1
+  have hQ₂ : ((actualSlots S).stageQ 2).HasOrthogonalProjection := hall 2
   have hadj₀ : ∀ y : H, (actualSlots S).adjust 0 σ₀.map y =
       adjustmentMap ((actualSlots S).stageQ 0)
         (fun z => ((actualSlots S).stageQ 0).starProjection (σ₀.map z))

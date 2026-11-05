@@ -469,7 +469,6 @@ private theorem headDifferenceDrop_bracket (g : SmoothRiemannianMetric I M) (r s
             (homTensorRSCovGradSec (I := I) g r (s + 2) (s + 2)
               (swapTwoSec (I := I) (M := M) (E := E) r s)) (iteratedCovGrad g r s 2 S) := by
       rw [hcg1, ← bracket_add_sub_cancel]
-      all_goals with_reducible rfl
     rw [hσ₂₃T3]
     rw [show covGrad (I := I) (M := M) g r (s + 2) (iteratedCovGrad g r s 2 S) -
           (covGrad (I := I) (M := M) g r (s + 2)

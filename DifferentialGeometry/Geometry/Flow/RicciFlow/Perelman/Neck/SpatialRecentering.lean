@@ -69,10 +69,10 @@ private theorem cylinder_reference_pullback_translation
     (C : CylinderReference) (a : ℝ) :
     Diffeomorph.pullbackMetricCross (C.metric 0)
       (cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num)) = C.metric 0 := by
-  letI : T2Space (Sphere 2) := inferInstance
-  letI : T2Space Cylinder := inferInstance
-  letI : IsManifold SphereModel ∞ (Sphere 2) := inferInstance
-  letI : IsManifold CylinderModel ∞ Cylinder := inferInstance
+  let : T2Space (Sphere 2) := inferInstance
+  let : T2Space Cylinder := inferInstance
+  let : IsManifold SphereModel ∞ (Sphere 2) := inferInstance
+  let : IsManifold CylinderModel ∞ Cylinder := inferInstance
   apply SmoothRiemannianMetric.ext_inner
   intro x v w
   rw [Diffeomorph.pullbackMetricCross_inner,
@@ -151,10 +151,10 @@ theorem SpatialNeck.exists_at_coordinate_of_scalar_close
       out.map = partialDiffeomorphTransMixed
         (cylinderAxialDiffeomorph (I := SphereModel) (M := Sphere 2) a 1 (by norm_num)).toPartialDiffeomorph
         nk.map := by
-  letI : T2Space (Sphere 2) := inferInstance
-  letI : T2Space Cylinder := inferInstance
-  letI : IsManifold SphereModel ∞ (Sphere 2) := inferInstance
-  letI : IsManifold CylinderModel ∞ Cylinder := inferInstance
+  let : T2Space (Sphere 2) := inferInstance
+  let : T2Space Cylinder := inferInstance
+  let : IsManifold SphereModel ∞ (Sphere 2) := inferInstance
+  let : IsManifold CylinderModel ∞ Cylinder := inferInstance
   let q := nk.map (u, a)
   let ratio := metricScalarAt g q / metricScalarAt g p
   have heta_nonneg : 0 ≤ eta := (abs_nonneg _).trans hratio

@@ -88,7 +88,7 @@ private theorem range_subset_of_frontier_saturation_OCL {X Y : Type*}
     by_contra hn
     obtain ⟨a, ha⟩ := hx'
     obtain ⟨b, hb⟩ := hx
-    letI : Nonempty X := ⟨a⟩
+    let : Nonempty X := ⟨a⟩
     have hne : (frontier (f ⁻¹' s)).Nonempty := by
       refine nonempty_frontier_iff.mpr ⟨⟨a, ?_⟩, fun h => hn ?_⟩
       · rw [mem_preimage, ha]
@@ -175,7 +175,7 @@ theorem goodCut_edge_saturated (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
   have hsat := S.chain.edgeDisk_face_saturated hεr R.two_le_Δ
     (S.chain.slimK₃ hεr) (S.chain.slimD₃ hεr) hD hKs hKF
     (S.goodCut_D₃_reg B hT hεr) (S.goodCut_D₃_bdry B hT hεr) cc
-  letI : PreconnectedSpace (ClosedCell 2) := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.closedCell_two_preconnectedSpace
+  let : PreconnectedSpace (ClosedCell 2) := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.closedCell_two_preconnectedSpace
   exact range_subset_of_frontier_saturation_OCL hφ.isEmbedding.continuous
     hsub hsat hx's hx'.1 hxs
 

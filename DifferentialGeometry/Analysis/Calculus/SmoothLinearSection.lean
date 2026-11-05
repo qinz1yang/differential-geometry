@@ -29,10 +29,10 @@ private lemma exists_basis_apply_ne_zero {E : Type*} [NormedAddCommGroup E] [Nor
   simp [h]
 
 theorem exists_contMDiff_section_of_tsupport_subset {E H X F : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace X] [ChartedSpace H X]
-    [IsManifold I ∞ X] {L : X → F →L[ℝ] ℝ}
+    {L : X → F →L[ℝ] ℝ}
     (hLsm : ContMDiff I 𝓘(ℝ, F →L[ℝ] ℝ) ∞ L) {g : X → ℝ}
     (hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g) (hsupp : tsupport g ⊆ {x | L x ≠ 0}) :
     ∃ V : X → F, ContMDiff I 𝓘(ℝ, F) ∞ V ∧ (∀ x, L x (V x) = g x) ∧
@@ -81,10 +81,10 @@ theorem exists_contMDiff_section_of_tsupport_subset {E H X F : Type*}
     simp only [W, s, hx, zero_div, zero_smul]
 
 theorem exists_contMDiff_section_of_forall_ne_zero {E H X F : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace X] [ChartedSpace H X]
-    [IsManifold I ∞ X] {L : X → F →L[ℝ] ℝ}
+    {L : X → F →L[ℝ] ℝ}
     (hLsm : ContMDiff I 𝓘(ℝ, F →L[ℝ] ℝ) ∞ L) (hL : ∀ x, L x ≠ 0) {g : X → ℝ}
     (hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g) :
     ∃ V : X → F, ContMDiff I 𝓘(ℝ, F) ∞ V ∧ ∀ x, L x (V x) = g x := by

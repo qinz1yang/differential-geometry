@@ -118,9 +118,9 @@ theorem infDist_weakEdge_completion_eq
               (inv_pos.mpr (hρ y))) y Δ β σ}) := by
   let mN : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
   intro x hx
-  letI : PseudoMetricSpace (W.pieceInterior ⊤) := (inducedMetricSpace ĝ).toPseudoMetricSpace
-  letI : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
-  letI : MetricSpace W.Carrier := inducedMetricSpace g
+  let : PseudoMetricSpace (W.pieceInterior ⊤) := (inducedMetricSpace ĝ).toPseudoMetricSpace
+  let : MetricSpace (W.pieceInterior ⊤) := inducedMetricSpace ĝ
+  let : MetricSpace W.Carrier := inducedMetricSpace g
   have hρj := hρ j
   have hβi : 0 < β⁻¹ := inv_pos.mpr hβ
   set Rb : ℝ := (600 * Δ + 2 * β⁻¹) * ρ j with hRb

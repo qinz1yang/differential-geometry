@@ -77,6 +77,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
+omit [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] in
 private theorem zspRatio_shift_regular_ZSP35 (H : X → ℝ) (a : ℝ)
     (hH : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ H)
     (hreg : ∀ x, H x = a → Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) H x)) :

@@ -425,7 +425,7 @@ theorem false_of_finalSlab_without_canonicalTimeControl {η₁ : ℝ}
     lastSlabRingsCoarseBody.{u} (η₁ := η₁) (ε := ε) (C1₁ := C1₁) (C2₁ := C2₁) (Ctime₁ := Ctime₁)
       (C1' := C1') (C2' := C2') (Ctime' := Ctime') := by
   intro Ctime phi hphi K t htl htK G hG
-  intro Q T₀ tK p pF recordsK recordsF yG a₀ hHI hcanK hδF hacc hrad
+    Q T₀ tK p pF recordsK recordsF yG a₀ hHI hcanK hδF hacc hrad
     hord hscaleK hbirthA hpinchK0 hpinchF hslabK hderF hqR hnotK Kh hKh
   subst hKh
   intro σ y R hσ hyG hRn hRpos

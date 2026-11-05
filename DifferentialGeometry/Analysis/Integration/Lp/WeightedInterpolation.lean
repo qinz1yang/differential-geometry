@@ -13,7 +13,7 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Integration
 
-theorem tsum_weight_mul_sq_interpolation {iota : Type*} [Countable iota]
+theorem tsum_weight_mul_sq_interpolation {iota : Type*}
     {w0 w1 : iota → ℝ} (hw0 : ∀ i, 0 ≤ w0 i) (hw1 : ∀ i, 0 ≤ w1 i)
     {c : iota → ℝ} {theta : ℝ} (htheta0 : 0 ≤ theta) (htheta1 : theta ≤ 1)
     (h0 : Summable (fun i => w0 i * (c i) ^ 2))

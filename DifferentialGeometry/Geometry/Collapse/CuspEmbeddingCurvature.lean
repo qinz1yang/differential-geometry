@@ -153,7 +153,7 @@ theorem CuspEmbedding.metricRm04_lt_neg_one_eighth_of_positive_height
     refine ⟨BoundarylessManifold.isInteriorPoint, ?_⟩
     change (𝓡∂ 1).IsInteriorPoint p.2
     simpa only [ModelWithCorners.IsInteriorPoint, extChartAt_self_apply,
-      interior_range_modelWithCornersEuclideanHalfSpace, mem_setOf_eq,
+      interior_range_modelWithCornersEuclideanHalfSpace, mem_ofPred_eq,
       modelWithCornersEuclideanHalfSpace_apply] using hpos
   have hepint : W.model.IsInteriorPoint (e.toFun p) := by
     rw [W.model.isInteriorPoint_iff_not_isBoundaryPoint]

@@ -199,7 +199,7 @@ theorem coreChartFold_pair (y y' : (⊤ : TopologicalSpace.Opens ModelCoordinate
 
 theorem localPullMetric_congr_fun {E E' H H' M M' : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    [FiniteDimensional ℝ E'] [TopologicalSpace H] [TopologicalSpace H']
+    [TopologicalSpace H] [TopologicalSpace H']
     {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [TopologicalSpace M']
     [ChartedSpace H' M'] [IsManifold J ∞ M'] (g : SmoothRiemannianMetric J M') {f f' : M → M'}

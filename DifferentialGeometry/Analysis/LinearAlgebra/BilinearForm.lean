@@ -136,7 +136,6 @@ theorem abs_apply_le_of_quadratic_bound
 
 theorem sum_sq_le_card_sq_of_quadratic_bound
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E]
     (B : LinearMap.BilinForm ℝ E) (hB : B.IsSymm)
     {c : ℝ} (hc : 0 ≤ c) (hq : ∀ v, |B v v| ≤ c * inner ℝ v v)
     (b : OrthonormalBasis (Fin (Module.finrank ℝ E)) ℝ E) :
@@ -170,7 +169,7 @@ theorem sum_sq_le_card_sq_of_quadratic_bound
 
 
 theorem abs_apply_le_of_quadratic_bound_of_add
-    {V : Type*} [AddCommGroup V] [Module ℝ V] (B h : V → V → ℝ)
+    {V : Type*} [AddCommGroup V] (B h : V → V → ℝ)
     (hBs : ∀ v w, B v w = B w v) (hhs : ∀ v w, h v w = h w v)
     (hBa : ∀ u v w, B (u + v) w = B u w + B v w)
     (hBa' : ∀ u v w, B u (v + w) = B u v + B u w)

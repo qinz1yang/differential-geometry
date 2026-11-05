@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Analysis
 open DeGiorgi Laplacian.MetricExtension Parabolic.Euclidean
 
 theorem exists_uniform_scaled_spd_bounds
-    {d : ℕ} [NeZero d]
+    {d : ℕ}
     {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω)
     (h0 : (0 : EuclideanSpace ℝ (Fin d)) ∈ Ω)
     (K : EuclideanSpace ℝ (Fin d) → Matrix (Fin d) (Fin d) ℝ)

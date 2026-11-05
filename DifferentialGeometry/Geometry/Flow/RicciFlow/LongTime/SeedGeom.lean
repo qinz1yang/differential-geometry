@@ -23,7 +23,7 @@ universe u
 
 theorem edist_le_two (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
-    [T2Space N] (gb : SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N)
+    (gb : SmoothRiemannianMetric (𝓡 3) N) (f : H.Carrier → N)
     (U : TopologicalSpace.Opens H.Carrier)
     (hf : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f (U : Set H.Carrier))
     (hinj : Set.InjOn f (U : Set H.Carrier))

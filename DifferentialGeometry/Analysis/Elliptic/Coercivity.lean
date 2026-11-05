@@ -156,7 +156,7 @@ private theorem inner_matMulE_toLp_eq_sum {d : ℕ}
   intro j _
   ring
 
-theorem integral_sq_mul_le_integral_matrix_quadratic_of_coercive [NeZero d]
+theorem integral_sq_mul_le_integral_matrix_quadratic_of_coercive
     {Ω : Set (EuclideanSpace ℝ (Fin d))}
     {A : EuclideanSpace ℝ (Fin d) → Matrix (Fin d) (Fin d) ℝ} {lam : ℝ}
     (hlam : 0 < lam)

@@ -574,8 +574,10 @@ theorem center_of_mass_equation_extension_contDiffOn
   exact ((hfcd.congr_of_eventuallyEq hid).of_le
     (by exact_mod_cast le_max_right 1 n)).contDiffWithinAt
 
+omit [T2Space (TangentBundle I M)] [ConnectedSpace M] [T3Space M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
+omit [T2Space (TangentBundle I M)] [ConnectedSpace M] [T3Space M] in
 private theorem weighted_branchInverseCoordinates_eq_zero
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M)

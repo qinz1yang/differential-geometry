@@ -3209,6 +3209,7 @@ private lemma ricciRad_scaled_sq_bound {J K N : ℝ}
       exact hmul
     _ = (4 * K * N) ^ 2 := by ring
 
+omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem ricciRad_topOrder_smul
     (g gm : SmoothRiemannianMetric I M) (s : ℝ)
     (T : SmoothCcTensor g 0 2) :

@@ -108,7 +108,7 @@ theorem recast_isBoundaryPoint_iff (C : CompactCarrier.{u}) (k : CarrierModel)
   exact Iff.rfl
 
 theorem recast_isLocalDiffeomorphAt_iff (C : CompactCarrier.{u}) (k : CarrierModel)
-    (h : C.kind = k) [IsManifold J ∞ X] (f : (recastCarrier C k h).Carrier → X)
+    (h : C.kind = k) (f : (recastCarrier C k h).Carrier → X)
     (x : (recastCarrier C k h).Carrier) :
     IsLocalDiffeomorphAt (recastCarrier C k h).model J ∞ f x ↔
       IsLocalDiffeomorphAt C.model J ∞ (fun y : C.Carrier => f y) x := by

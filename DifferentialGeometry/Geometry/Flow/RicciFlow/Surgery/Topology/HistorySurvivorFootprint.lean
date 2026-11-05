@@ -138,9 +138,9 @@ private local instance (K : Set (H.event i).incoming.terminalRegularOpen) :
 
 private theorem footprint_restrictOpen_jointContMDiffOn
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+    [IsManifold ThreeModel ∞ M] [T2Space M]
     (F : ℝ → SmoothRiemannianMetric ThreeModel M) (V : Opens M)
-    [SigmaCompactSpace V] (J : Set ℝ)
+    (J : Set ℝ)
     (hsm : ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel)
       (ThreeModel.prod 𝓘(ℝ, ThreeSpace →L[ℝ] ThreeSpace →L[ℝ] ℝ)) ∞
       (fun q : ℝ × M =>

@@ -19,7 +19,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 local instance Closure.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem metricRm04StdAt_eq_of_eqOn_closure
-    (g h : SmoothRiemannianMetric I M) (U : Opens M) [SigmaCompactSpace U]
+    (g h : SmoothRiemannianMetric I M) (U : Opens M)
     (heq : ∀ y : M, y ∈ U → ∀ v w : TangentSpace I y, g.inner y v w = h.inner y v w)
     (x : M) (hx : x ∈ closure (U : Set M)) (u v w z : TangentSpace I x) :
     metricRm04StandardAt g x u v w z = metricRm04StandardAt h x u v w z := by

@@ -18,6 +18,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M]
 
+omit [IsManifold I 1 M] in
 theorem exists_near_id_quadratic (h : SmoothRiemannianMetric I M) (f : ℝ × M → M)
     (hf : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ f) (σ₀ : ℝ) (hid : ∀ x, f (σ₀, x) = x)
     {K : Set M} (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :

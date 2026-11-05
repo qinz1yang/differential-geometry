@@ -160,7 +160,7 @@ end Transfer
 private theorem localPullMetric_inner_eq_partialDiffeomorph
     {L M : Type u} [TopologicalSpace L] [ChartedSpace ThreeSpace L] [IsManifold ThreeSpaceModel ∞ L]
     [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
-    [T2Space L] [T2Space M]
+    [T2Space L]
     (g : SmoothRiemannianMetric ThreeSpaceModel M) (V : Opens L)
     (E : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel L M ∞) (φ : V → M)
     (hφ : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ φ) (hsrc : (V : Set L) ⊆ E.source)

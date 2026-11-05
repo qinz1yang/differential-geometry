@@ -32,10 +32,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M] [SigmaCompactSpace M]
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [ConnectedSpace M] [SigmaCompactSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] [CompleteSpace M]
   [T2Space (TangentBundle I M)] [IsRiemannianManifold I M]
   [RiemannianBundle (fun x : M => TangentSpace I x)] in
+omit [FiniteDimensional ℝ E] in
 theorem exists_unit_of_inner_neg (g : SmoothRiemannianMetric I M) (q : M)
     (W u₀ : TangentSpace I q) (hW : g.inner q W u₀ < 0) :
     ∃ c : ℝ, 0 < c ∧ g.inner q (c • W) (c • W) = 1 := by

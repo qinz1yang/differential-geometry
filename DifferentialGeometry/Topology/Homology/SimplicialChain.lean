@@ -197,8 +197,7 @@ theorem simplexBoundaryCoefficient_pair_cancel
 
 
 private theorem sum_simplexBoundaryCoefficient_mul_comp_eq_zero
-    {V : Type*} [LinearOrder V]
-    (r : LinearOrder V) (K : PreAbstractSimplicialComplex V) [Finite K.faces]
+    {V : Type*} (r : LinearOrder V) (K : PreAbstractSimplicialComplex V) [Finite K.faces]
     {n : ℕ} {s u : Finset V} (hs : s ∈ K.faces) (hscard : s.card = n + 2) :
     ∑ t ∈ SimplicialComplex.facesOfCard K (n + 1),
         simplexBoundaryCoefficient r s t * simplexBoundaryCoefficient r t u = 0 := by

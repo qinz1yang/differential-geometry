@@ -175,7 +175,7 @@ theorem slab_punctured_cone_end_exclusion_of_trace_chains_kcan
   let _ : PseudoMetricSpace W := instPseudo
   let _ : MetricSpace W := instMetric
   intro qW delta hdelta hK hcover hcone xW hx hQW θ₂ hθ₂ htrace c hc hlower hupper
-  haveI : IsManifold ThreeModel 1 Pl.M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold ThreeModel 1 Pl.M := IsManifold.of_le (n := ∞) (by decide)
   let scalarP : Pl.M → ℝ := metricScalarAt Pl.metric
   obtain ⟨B, hB⟩ := hupper
   have hd0 : Tendsto (fun n => dist (xW n : UniformSpace.Completion W) qW) atTop (𝓝 0) :=
@@ -226,8 +226,8 @@ theorem slab_punctured_cone_end_exclusion_of_trace_chains_kcan
       (fun n => (hN' n).1) hQW' hcompactW
       hθ₂ (fun m => htrace (m + N)) (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hrhoP)
       (fun m => eventually_atTop.mpr ⟨φ m, fun n hn => hφnear m n hn⟩)
-  haveI : IsManifold ThreeModel 1 P₂.M := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold ThreeModel 1 ↥V := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold ThreeModel 1 P₂.M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold ThreeModel 1 ↥V := IsManifold.of_le (n := ∞) (by decide)
   let _ : PseudoMetricSpace V := (P₂.metric.restrictOpen V).toPseudoMetricSpace
   let _ : MetricSpace V := MetricSpace.ofT0PseudoMetricSpace V
   let _ : SigmaCompactSpace V := isSigmaCompact_iff_sigmaCompactSpace.mp

@@ -81,6 +81,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.B
     Curvature.metricRm04StandardAt g x X Y Y X =
       κ * (g.inner x X X * g.inner x Y Y - g.inner x X Y * g.inner x X Y))
 
+omit [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M] in
 private theorem thin_chart_transHomeomorph
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace E₃ Q]
     {S : Type*} [TopologicalSpace S] [ChartedSpace (Fin 2 → ℝ) S]
@@ -149,8 +150,7 @@ theorem exists_normalizedUniversalCoverThinRegionCharts :
         ∃ Φ : PartialDiffeomorph J₂ I (S × ℝ) M ∞,
           Φ.toOpenPartialHomeomorph =
             (OrbifoldThinRegions.axialGraphChart 2 σ.range ξ η hne (by decide) r).transHomeomorph e) := by
-  intro gN ĝ hĝ
-  intro i ρ σ
+  intro gN ĝ hĝ i ρ σ
   let : DiscreteTopology ρ.range :=
     discreteTopology_range_normalizedUniversalCoverDeckRepresentation g hg κ hκ x₀ hsec i
   have hΓ : IsDiscrete (SetLike.coe σ.range) := by

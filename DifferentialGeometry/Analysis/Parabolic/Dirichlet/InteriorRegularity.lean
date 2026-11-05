@@ -131,7 +131,7 @@ theorem exists_uniform_integral_cutoff_diffQuot_weakPartial_le
         (∫ t, ζ t * (∑ i, ∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
           (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t)) z)^2) ∂timeMeasure T) ≤
           C * ((K : ℝ) + 1) * ∫ t, ‖u t‖ ^ 2 ∂timeMeasure T := by
-  letI : Norm (H1ComplDirichlet q) := inferInstance
+  let : Norm (H1ComplDirichlet q) := inferInstance
   have hNirenbergTest :=
     exists_uniform_integral_cutoff_volumeDensity_nirenbergTest_le
       (hG := hG) (hT := hT) (hreg := hreg)
@@ -307,7 +307,7 @@ theorem IsWeakEvolutionSolution.exists_integral_cutoff_diffQuot_weakPartial_le
         (∫ t, ζ t * (∑ i, ∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
           (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t)) z)^2) ∂timeMeasure T) ≤
           C * ((K : ℝ) + 1) * ∫ t, ‖u t‖ ^ 2 ∂timeMeasure T := by
-  letI : Norm (H1ComplDirichlet q) := inferInstance
+  let : Norm (H1ComplDirichlet q) := inferInstance
   have hBound := exists_uniform_integral_cutoff_diffQuot_weakPartial_le
     (hG := hG) (hT := hT) (hreg := hreg) (hX := hX) (htrace := htrace)
     hXcont hacont α hΩ hΩc hΩs hΩ' hΩ'' hΩ'c hΩ'Ω hΩ''c
@@ -373,7 +373,7 @@ theorem exists_uniform_integral_Icc_diffQuot_weakPartial_le
         (∫ t in Icc t₀ t₁, (∑ i, ∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
           (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t)) z)^2) ∂timeMeasure T) ≤
           C * ∫ t, ‖u t‖ ^ 2 ∂timeMeasure T := by
-  letI : Norm (H1ComplDirichlet q) := inferInstance
+  let : Norm (H1ComplDirichlet q) := inferInstance
   have hBound :=
     exists_uniform_integral_cutoff_diffQuot_weakPartial_le
       (hG := hG) (hT := hT) (hreg := hreg) (hX := hX) (htrace := htrace) hXcont hacont α hΩ hΩc hΩs
@@ -483,7 +483,7 @@ theorem IsWeakEvolutionSolution.exists_integral_Icc_diffQuot_weakPartial_le
         (∫ t in Icc t₀ t₁, (∑ i, ∫ z, (η z * DifferentialGeometry.Analysis.Sobolev.diffQuot k h
           (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t)) z)^2) ∂timeMeasure T) ≤
           C * ∫ t, ‖u t‖ ^ 2 ∂timeMeasure T := by
-  letI : Norm (H1ComplDirichlet q) := inferInstance
+  let : Norm (H1ComplDirichlet q) := inferInstance
   have hBound := exists_uniform_integral_Icc_diffQuot_weakPartial_le
     (hG := hG) (hT := hT) (hreg := hreg) (hX := hX) (htrace := htrace)
     hXcont hacont α hΩ hΩc hΩs hΩ' hΩ'' hΩ'c hΩ'Ω hΩ''c
@@ -550,7 +550,7 @@ theorem IsWeakEvolutionSolution.exists_ae_hasWeakPartialDeriv_localWeakPartial
       ∃ v : Lp ℝ 2 (((timeMeasure T).restrict (Icc t₀ t₁)).prod (volume.restrict Ω₀)),
         ∀ᵐ t ∂(timeMeasure T).restrict (Icc t₀ t₁), DeGiorgi.HasWeakPartialDeriv k
           (fun z => v (t, z)) (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t)) Ω₀ := by
-  letI : Norm (H1ComplDirichlet q) := inferInstance
+  let : Norm (H1ComplDirichlet q) := inferInstance
   have hBound :=
     hu.exists_integral_Icc_diffQuot_weakPartial_le hXcont hacont α hΩ hΩc hΩs
       hΩ' hΩ'' hΩ'c hΩ'Ω hΩ''c hη hηc hηs hr hroom φ hφ hXsmooth hηb hlam hcoer ht₀ ht₁
@@ -676,7 +676,7 @@ theorem IsWeakEvolutionSolution.exists_ae_hasWeakPartialDeriv_localWeakPartial_o
       ∃ v : Lp ℝ 2 (((timeMeasure T).restrict (Icc t₀ t₁)).prod (volume.restrict Ω₀)),
         ∀ᵐ t ∂(timeMeasure T).restrict (Icc t₀ t₁), DeGiorgi.HasWeakPartialDeriv k
           (fun z => v (t, z)) (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t)) Ω₀ := by
-  letI : Norm (H1ComplDirichlet q) := inferInstance
+  let : Norm (H1ComplDirichlet q) := inferInstance
   have hΩ₀c : IsCompact (closure Ω₀) :=
     hΩc.of_isClosed_subset isClosed_closure (hΩ₀Ω.trans subset_closure)
   have hBetween := exists_open_between_and_isCompact_closure hΩ₀c hΩ hΩ₀Ω
@@ -885,7 +885,7 @@ theorem IsWeakEvolutionSolution.exists_lp_symmetric_weak_second_deriv
         (fun z => v i k (t, z)) (dirichletLocalWeakPartialLp q α hΩ hΩc hΩs i (u t)) Ω₀) ∧
       ∀ i k, v i k = v k i := by
   classical
-  letI : SFinite (volume.restrict Ω₀) := inferInstance
+  let : SFinite (volume.restrict Ω₀) := inferInstance
   choose v hv using hu.exists_ae_hasWeakPartialDeriv_localWeakPartial_on hXcont hacont
     α hΩ hΩc hΩs hXsmooth ht₀ ht₁ hΩ₀ hΩ₀Ω
   refine ⟨v, hv, ?_⟩

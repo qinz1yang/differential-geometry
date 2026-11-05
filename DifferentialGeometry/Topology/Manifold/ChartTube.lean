@@ -12,7 +12,7 @@ namespace OpenPartialHomeomorph
 
 theorem exists_pos_closedBall_subset_of_compact_chart
     {X P F : Type*} [TopologicalSpace X] [TopologicalSpace P] [CompactSpace P]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup F]
     (e : OpenPartialHomeomorph X (P × F))
     (hzero : (univ : Set P) ×ˢ ({0} : Set F) ⊆ e.target)
     {W : Set X} (hW : IsOpen W)

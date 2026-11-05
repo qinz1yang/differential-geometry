@@ -8,8 +8,6 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Realization.Standa
 
 namespace DifferentialGeometry.Topology.Engulfing
 
-set_option linter.unusedSectionVars false
-
 open Set _root_.Geometry _root_.Topology
 open scoped BigOperators
 

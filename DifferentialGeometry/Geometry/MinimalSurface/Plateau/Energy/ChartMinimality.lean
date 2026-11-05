@@ -27,6 +27,7 @@ variable {E M X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem local_chart_energy_le_of_memW01p_sub
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (ι : X → M) (hιcont : Continuous ι)
@@ -265,6 +266,7 @@ variable {E M X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_local_chart_minimality_in_centered_chart
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (ι : X → M) (hιcont : Continuous ι)
@@ -392,6 +394,7 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
+omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_local_chart_minimality_in_centered_chart_of_component_limit
     {m : ℕ} (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     (L : E ≃L[ℝ] EuclideanSpace ℝ (Fin m))

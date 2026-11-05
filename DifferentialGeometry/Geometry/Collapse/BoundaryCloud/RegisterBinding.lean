@@ -39,7 +39,7 @@ theorem block_error_lt (R : BoundaryRegister D T) {K : Type*} [NormedAddCommGrou
   have h := norm_sub_lt_of_isolation (R.stage.c_pos 2) R.physicalScale_pos hzero herr
   have h2 := R.twenty_c₃_mul_lt
   norm_num at h2 ⊢
-  first | exact h.trans h2 | linarith
+  first | exact h.trans h2
 
 theorem abs_height_sub_forty_lt_thousandth (R : BoundaryRegister D T) {u v η ζ : ℝ}
     (hu : |u - η * ζ| < 20 * R.stage.c 2 * R.physicalScale)
@@ -47,6 +47,6 @@ theorem abs_height_sub_forty_lt_thousandth (R : BoundaryRegister D T) {u v η ζ
     |η - 40| < 1 / 1000 := by
   have h := R.twenty_c₃_mul_lt
   exact BoundaryCloud.abs_height_sub_forty_lt_thousandth hu hv hv9
-    (by norm_num at h ⊢; first | exact h | linarith) heq
+    (by norm_num at h ⊢; first | exact h) heq
 
 end DifferentialGeometry.Geometry.Collapse.BoundaryRegister

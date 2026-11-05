@@ -39,12 +39,12 @@ theorem orientation_map_trans {A B C : Type*} [AddCommGroup A] [Module ℝ A]
 
 theorem quotientDiffeomorph_preservesOrientation_opposite
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    {n : ℕ} [Fact (finrank ℝ E = n + 1)] [NeZero n]
+    {n : ℕ} [Fact (finrank ℝ E = n + 1)]
     {Q Q' : Type*}
     [TopologicalSpace Q] [ChartedSpace (EuclideanSpace ℝ (Fin n)) Q]
-    [IsManifold (𝓡 n) ∞ Q] [T2Space Q]
+    [IsManifold (𝓡 n) ∞ Q]
     [TopologicalSpace Q'] [ChartedSpace (EuclideanSpace ℝ (Fin n)) Q']
-    [IsManifold (𝓡 n) ∞ Q'] [T2Space Q']
+    [IsManifold (𝓡 n) ∞ Q']
     {proj : sphere (0 : E) 1 → Q} {proj' : sphere (0 : E) 1 → Q'}
     (hloc : IsLocalDiffeomorph (𝓡 n) (𝓡 n) ∞ proj)
     (hloc' : IsLocalDiffeomorph (𝓡 n) (𝓡 n) ∞ proj')

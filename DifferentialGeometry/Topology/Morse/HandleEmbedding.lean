@@ -111,7 +111,7 @@ private theorem contDiff_cocoreCoordinates {n k : ℕ} (hk : k ≤ n)
     ((contDiff_const (c := r⁻¹)).smul hpos)
 
 private theorem contDiffOn_stereographicValue {E : Type} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (d : ℕ)
+    [InnerProductSpace ℝ E] (d : ℕ)
     [Fact (Module.finrank ℝ E = d + 1)] (u : Metric.sphere (0 : E) 1) :
     ContDiffOn ℝ ∞
       ((OrthonormalBasis.fromOrthogonalSpanSingleton (𝕜 := ℝ) d
@@ -122,7 +122,7 @@ private theorem contDiffOn_stereographicValue {E : Type} [NormedAddCommGroup E]
     contDiffOn_stereoToFun
 
 private theorem mem_sphereChart_source {E : Type} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (d : ℕ)
+    [InnerProductSpace ℝ E] (d : ℕ)
     [Fact (Module.finrank ℝ E = d + 1)]
     {X : Type} [TopologicalSpace X]
     (h : X ≃ₜ Metric.sphere (0 : E) 1) (u v : X) :

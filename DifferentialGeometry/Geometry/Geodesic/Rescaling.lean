@@ -43,10 +43,10 @@ theorem exists_unit_speed_geodesic (g : SmoothRiemannianMetric I M)
     ∃ w : TangentSpace I x, g.inner x w w = 1 ∧
       intrinsicGeodesicWithMetric g hmetric x w (@dist M m.toDist x y) = y := by
   classical
-  letI : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
-  letI : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
+  let : RiemannianBundle (fun x : M => TangentSpace I x) := ⟨g.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x) :=
     ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
-  letI : IsRiemannianManifold I M :=
+  let : IsRiemannianManifold I M :=
     ⟨fun a b => by
       change edist a b = riemannianEDistOf g a b
       rw [edist_dist, hmetric]⟩

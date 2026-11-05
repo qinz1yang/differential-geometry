@@ -45,14 +45,14 @@ theorem exists_bound_curvatureDerivativeNorm_of_cuspEmbedding_allPoints (K : ℕ
   have hqhalf : (𝓡∂ 1).IsInteriorPoint q.2 := hqint.2
   have hqpos : 0 < q.2.val 0 := by
     simpa only [ModelWithCorners.IsInteriorPoint, extChartAt_self_apply,
-      interior_range_modelWithCornersEuclideanHalfSpace, mem_setOf_eq,
+      interior_range_modelWithCornersEuclideanHalfSpace, mem_ofPred_eq,
       modelWithCornersEuclideanHalfSpace_apply] using hqhalf
   exact (not_lt_of_ge (hbound W g e hL hδ k hk q hqU.1 hqpos)) hqU.2
 
 theorem exists_bound_curvatureDerivativeNorm_near_cuspidalBoundary (K : ℕ) :
     ∃ A > 0, ∀ (W : CompactCarrier.{u})
       (g : SmoothRiemannianMetric W.model W.Carrier) {δ : ℝ}
-      (B : NearlyCuspidalBoundary W g (K + 4) δ),
+      (_ : NearlyCuspidalBoundary W g (K + 4) δ),
       δ ≤ 1 / 10000 →
       ∀ p : W.Carrier, distanceToBoundary W g p ≤ ENNReal.ofReal 10 →
       ∀ r : ℝ, 0 < r → ENNReal.ofReal r < curvatureRadius g p →

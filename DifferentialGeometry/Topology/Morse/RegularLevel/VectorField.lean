@@ -72,7 +72,6 @@ omit [FiniteDimensional ℝ E] in
 private theorem mfderiv_mpullback_id
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {G : Type*} [TopologicalSpace G] [ChartedSpace G M] {J : ModelWithCorners ℝ F G}
-    [IsManifold I ∞ M] [IsManifold J ∞ M]
     (χ : PartialDiffeomorph I J M M ∞) (hχid : (χ : M → M) = id)
     (hχsrc : χ.source = Set.univ)
     {f : M → ℝ} {V : (x : M) → TangentSpace J x} {x : M}

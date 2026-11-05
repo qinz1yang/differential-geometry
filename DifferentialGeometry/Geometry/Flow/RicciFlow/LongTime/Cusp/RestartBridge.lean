@@ -30,7 +30,7 @@ theorem PersistentCuspExterior.region_restart
     (E.restart T₀ h₀).region t = E.region t := by
   unfold PersistentCuspExterior.region
   have ht' : (E.restart T₀ h₀).start ≤ t := ht
-  rw [dif_pos ht', dif_pos (h₀.trans ht)]
+  rw [dite_eq_left ht', dite_eq_left (h₀.trans ht)]
   rfl
 
 def PrescribedCuspMeridianTop.restartStrong (M₀ : PrescribedCuspMeridianTop cores)

@@ -247,7 +247,7 @@ theorem exists_pointed_finite_metric_subsequence_with_oriented_atlas_of_almost_n
   intro X hXData
   refine Exists.imp ?_ hXData
   intro m hmData
-  letI : MetricSpace X := m
+  let : MetricSpace X := m
   refine ⟨hmData.1, hmData.2.1, hmData.2.2.1, hmData.2.2.2.1, hmData.2.2.2.2.1, ?_⟩
   refine Exists.imp ?_ hmData.2.2.2.2.2
   intro p hGHData

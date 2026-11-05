@@ -32,7 +32,7 @@ structure SpectralFrame (ι : Type uι) (X : Type uX)
   coeff_summable : ∀ f, Summable (fun i => weight i * ‖coeff f i‖ ^ 2)
 
 theorem norm_le_of_weighted_coeff {ι : Type uι} {X : Type uX}
-    [NormedAddCommGroup X] [NormedSpace Real X] [CompleteSpace X] {T : Real}
+    [NormedAddCommGroup X] {T : Real}
     {weight : ι → Real} (hweight : ∀ i, 0 < weight i)
     {coeff : timeL2 X T → ι → timeL2 Real T}
     (hnorm : ∀ f, ‖f‖ ^ 2 = ∑' i, weight i * ‖coeff f i‖ ^ 2)

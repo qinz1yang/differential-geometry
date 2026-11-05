@@ -681,7 +681,7 @@ theorem contMDiff_curveAt [FiniteDimensional ℝ E] [I.Boundaryless]
     (contMDiffAt_curveAt_slice v hv hcomplete t₀ x₀)
 
 theorem contMDiffAt_globalFlow_joint_of_complete [FiniteDimensional ℝ E]
-    [CompleteSpace E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
+    [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
     (v : (x : M) → TangentSpace I x)
     (hv : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => (⟨x, v x⟩ : TangentBundle I M)))
@@ -692,7 +692,7 @@ theorem contMDiffAt_globalFlow_joint_of_complete [FiniteDimensional ℝ E]
   contMDiff_curveAt v hv hcomplete (t₀, x₀)
 
 theorem contMDiff_globalFlow_joint_of_complete [FiniteDimensional ℝ E]
-    [CompleteSpace E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
+    [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
     (v : (x : M) → TangentSpace I x)
     (hv : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
       (fun x : M => (⟨x, v x⟩ : TangentBundle I M)))

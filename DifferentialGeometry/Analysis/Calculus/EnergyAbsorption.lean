@@ -23,7 +23,7 @@ private lemma two_mul_le_sixteenth_sq_add_sixteen_sq
 theorem exists_absorptive_energy_estimate_of_green_identity
     {V Y : Type*}
     [SeminormedAddCommGroup V] [InnerProductSpace ℝ V]
-    [SeminormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    [SeminormedAddCommGroup Y]
     {c0 c1 c2 : ℝ} (hc0 : 0 ≤ c0) (hc1 : 0 ≤ c1) (hc2 : 0 ≤ c2) :
     ∃ δ0 : ℝ,
       0 < δ0 ∧ δ0 < 1 / 2 ∧

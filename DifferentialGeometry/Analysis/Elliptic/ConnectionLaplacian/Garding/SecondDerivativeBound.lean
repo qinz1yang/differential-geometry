@@ -71,7 +71,6 @@ theorem secondCovGrad_l2NormSq_le_rawConnLap_three_mul_covGrad
     @DifferentialGeometry.Analysis.InnerProductSpace.norm_sq_le_norm_mul_norm_of_inner_eq_neg
       (SmoothCcTensor g 0 (3 + 1))
       (DifferentialGeometry.Integral.L2.instSeminormedAddCommGroup)
-      (DifferentialGeometry.Integral.L2.instInnerProductSpace)
       (SmoothCcTensor g 0 3)
       (DifferentialGeometry.Integral.L2.instSeminormedAddCommGroup)
       (DifferentialGeometry.Integral.L2.instInnerProductSpace)

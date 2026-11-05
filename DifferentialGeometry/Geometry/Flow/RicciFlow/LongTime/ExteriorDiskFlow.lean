@@ -75,7 +75,7 @@ theorem exteriorDiskArea_eq (O : ObservationTower P g)
     (t : ℝ) (ht : T ≤ t) :
     exteriorDiskArea O W T γ t =
       leastExteriorDiskArea (postMetric O t) (W t) (γ t ht) := by
-  simp only [exteriorDiskArea, exteriorDiskAreaOn, dif_pos ht]
+  simp only [exteriorDiskArea, exteriorDiskAreaOn, dite_eq_left ht]
 
 def hasExteriorDiskMinimizersAfter (O : ObservationTower P g)
     (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)

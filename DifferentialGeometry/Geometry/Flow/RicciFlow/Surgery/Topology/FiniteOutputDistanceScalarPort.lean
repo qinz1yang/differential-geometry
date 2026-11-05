@@ -41,8 +41,8 @@ private theorem local_distance_scalar_bound_on_old_interior
     ∃ U : TopologicalSpace.Opens Q.Carrier, q ∈ U ∧
       ∀ y ∈ U, ∀ z ∈ U,
         edist (G y) (G z) ≤ riemannianEDistOf E.outputMetric y z := by
-  letI : ChartedSpace (EuclideanHalfSpace 3) E.old := E.oldCharts
-  letI : IsManifold (𝓡∂ 3) ∞ E.old := E.oldSmooth
+  let : ChartedSpace (EuclideanHalfSpace 3) E.old := E.oldCharts
+  let : IsManifold (𝓡∂ 3) ∞ E.old := E.oldSmooth
   obtain ⟨_, z, hzint, _, hzq⟩ :=
     E.exists_terminal_regularCrossing_of_mem_interior_oldOutput q hq
   have hnhds : Subtype.val '' E.old ∈ 𝓝 z.val.val := by
@@ -87,12 +87,12 @@ private theorem local_distance_scalar_bound_on_old_interior
   have hclosed : riemannianClosedBallOf E.outputMetric q (ρ / 2) ⊆ F.target := by
     intro y hy
     exact hball (hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hρ).mpr (by linarith)))
-  letI : RiemannianBundle (TangentSpace ThreeModel : Q.Carrier → Type _) :=
+  let : RiemannianBundle (TangentSpace ThreeModel : Q.Carrier → Type _) :=
     ⟨E.outputMetric.toRiemannianMetric⟩
-  letI : IsContinuousRiemannianBundle ThreeSpace
+  let : IsContinuousRiemannianBundle ThreeSpace
       (TangentSpace ThreeModel : Q.Carrier → Type _) :=
     ⟨E.outputMetric.inner, E.outputMetric.contMDiff.continuous, fun _ _ _ => rfl⟩
-  letI : PseudoEMetricSpace Q.Carrier := .ofRiemannianMetric ThreeModel Q.Carrier
+  let : PseudoEMetricSpace Q.Carrier := .ofRiemannianMetric ThreeModel Q.Carrier
   let U : Opens Q.Carrier :=
     ⟨riemannianBallOf E.outputMetric q (ρ / 8),
       isOpen_lt (continuous_const.edist continuous_id) continuous_const⟩
@@ -124,13 +124,13 @@ private theorem local_distance_scalar_bound_on_old_interior
     exact ENNReal.ofReal_pos.mpr (by linarith)
   · intro y hy z hz
     rw [hvalues y hy, hvalues z hz]
-    letI : RiemannianBundle
+    let : RiemannianBundle
         (TangentSpace ThreeModel : E.incoming.terminalRegularOpen → Type _) :=
       ⟨E.terminal.metric.toRiemannianMetric⟩
-    letI : IsContinuousRiemannianBundle ThreeSpace
+    let : IsContinuousRiemannianBundle ThreeSpace
         (TangentSpace ThreeModel : E.incoming.terminalRegularOpen → Type _) :=
       ⟨E.terminal.metric.inner, E.terminal.metric.contMDiff.continuous, fun _ _ _ => rfl⟩
-    letI : PseudoEMetricSpace E.incoming.terminalRegularOpen :=
+    let : PseudoEMetricSpace E.incoming.terminalRegularOpen :=
       .ofRiemannianMetric ThreeModel E.incoming.terminalRegularOpen
     have htrunc := EMetric.lipschitzWith_truncated_edist_level p N (F.symm y) (F.symm z)
     have hinv := Perelman.KappaSolutions.edistOf_map_le_of_metric_upper_on_buffered_ball
@@ -496,10 +496,10 @@ private theorem fods_boundary_scalar :
             (holdScalar _).symm
           _ = _ := congrArg oldScalar hret.1.symm
       have h := hvalue.trans (congrArg oldScalar hsame.symm)
-      simp only [capValue, coreValue, indexedCapBoundary, dif_pos hidx, dif_pos hmem]
+      simp only [capValue, coreValue, indexedCapBoundary, dite_eq_left hidx, dite_eq_left hmem]
       exact h
     · have hmem := mt hmembership.mp hidx
-      simp only [capValue, coreValue, indexedCapBoundary, dif_neg hidx, dif_neg hmem]
+      simp only [capValue, coreValue, indexedCapBoundary, dite_eq_right hidx, dite_eq_right hmem]
   have hex := exists_lift_finiteCapQuotient
     StandardCap.transitionEnd_pos hδ f hf hdisj
     coreValue capValue hboundary
@@ -518,7 +518,7 @@ private theorem fods_boundary_scalar :
           StandardCap.transitionEnd_pos hδ f hf hdisj R x) := congrArg G hx.symm
       _ = coreValue x.val := hGcore x.val
       _ = oldScalar (finiteRetainedCoreInclusion
-          StandardCap.transitionEnd_pos hδ f hf hdisj R x) := dif_pos hmem
+          StandardCap.transitionEnd_pos hδ f hf hdisj R x) := dite_eq_left hmem
       _ = oldScalar (E.oldOutput z) := congrArg oldScalar hx
       _ = _ := holdScalar z
   have hGcapPoint (b : Bidx) (x : {v : ThreeSpace // ‖v‖ ≤ standardCapL}) :
@@ -526,7 +526,7 @@ private theorem fods_boundary_scalar :
     change Gfull (finiteCapInclusion StandardCap.transitionEnd_pos hδ f
       (fun j => (hf j).injective) hdisj ⟨b.val, x⟩) = _
     rw [hGcap]
-    exact dif_pos b.property
+    exact dite_eq_left b.property
   exact ⟨Gfull, fun z => hGold z, fun b x => hGcapPoint b x⟩
 
 theorem exists_uniform_finite_output_distance_scalar :
@@ -575,19 +575,19 @@ theorem exists_uniform_finite_output_distance_scalar :
   obtain ⟨C, hC, hphysical⟩ := hglue
   refine ⟨C, hC, ?_⟩
   intro P ι _ precision hδ f hf hdisj hs R c hc
-  letI : LocallyPathConnectedSpace P.Carrier :=
+  let : LocallyPathConnectedSpace P.Carrier :=
     originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
   let Qcap := FiniteCapQuotient StandardCap.transitionEnd_pos hδ f
     (fun j => (hf j).injective) hdisj
   let Ret := finiteCapRetained StandardCap.transitionEnd_pos hδ f hf hdisj R
   let Bidx := {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}
-  letI : ChartedSpace ThreeSpace Qcap := finiteCapChartedSpace ThreeModel
+  let : ChartedSpace ThreeSpace Qcap := finiteCapChartedSpace ThreeModel
     finrank_threeSpace_eq_three StandardCap.transitionEnd_pos hδ f hf hdisj
-  letI : IsManifold ThreeModel ∞ Qcap := finiteCapQuotient_isManifold
+  let : IsManifold ThreeModel ∞ Qcap := finiteCapQuotient_isManifold
     finrank_threeSpace_eq_three StandardCap.transitionEnd_pos hδ f hf hdisj hs
-  letI : T2Space Qcap := finiteCapQuotient_t2Space
+  let : T2Space Qcap := finiteCapQuotient_t2Space
     StandardCap.transitionEnd_pos hδ f hf hdisj
-  letI : CompactSpace Ret := (finiteCapRetained_discarded_compactSpace
+  let : CompactSpace Ret := (finiteCapRetained_discarded_compactSpace
     StandardCap.transitionEnd_pos hδ f hf hdisj R).1
   dsimp only
   intro oRet a s E fixed D η m S hOld hcoordinates hcanonical hη hD xB kB d w eB

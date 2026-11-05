@@ -54,6 +54,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
+omit [FiniteDimensional ℝ E] in
 private theorem gramSchmidt_normal_orthonormal
     (B : E →L[ℝ] E →L[ℝ] ℝ) (U W : E) (a d : ℝ)
     (hUU : B U U = 1) (hWU : B W U = a) (hUW : B U W = a)

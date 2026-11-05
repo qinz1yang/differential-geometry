@@ -17,6 +17,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
+omit [FiniteDimensional ℝ F] in
 theorem exists_pullback_metric_of_finite_diffeomorph
     (K s r : ℕ) (hrK : r ≤ K) (hrs : r + 1 ≤ s)
     (g : ContMDiffRiemannianMetric J (K : WithTop ℕ∞) F (TangentSpace J : N → Type _))
@@ -27,6 +28,7 @@ theorem exists_pullback_metric_of_finite_diffeomorph
         h.inner x v w = g.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w) := by
   exact exists_pullbackMetric_of_contMDiffDiffeomorph K s r hrK hrs g f
 
+omit [FiniteDimensional ℝ F] in
 theorem exists_pullback_metric_of_diffeomorph_one_order_higher
     (K : ℕ)
     (g : ContMDiffRiemannianMetric J (K : WithTop ℕ∞) F (TangentSpace J : N → Type _))
@@ -36,6 +38,7 @@ theorem exists_pullback_metric_of_diffeomorph_one_order_higher
         h.inner x v w = g.inner (f x) (mfderiv I J f x v) (mfderiv I J f x w) := by
   exact exists_pullback_metric_of_finite_diffeomorph K (K + 1) K le_rfl le_rfl g f
 
+omit [FiniteDimensional ℝ F] in
 theorem exists_pullback_metric_of_diffeomorph_three_orders_lower
     (m : ℕ) (hm : 4 ≤ m)
     (g : ContMDiffRiemannianMetric J (m : WithTop ℕ∞)

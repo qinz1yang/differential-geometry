@@ -127,8 +127,8 @@ theorem exists_topFace_superset_carrierFaces
     (hf : f ∈ (barycentricSubdivision K).faces) :
     ∃ S ∈ K.faces, S.card = n + 1 ∧ ∀ x ∈ f, carrierFace K x ⊆ S :=
   (exists_face_superset_carrierFaces_of_mem_barycentricSubdivision (K := K) hf).elim
-    fun s hs => (hK.exists_face_superset_card_eq hs.1).imp
-      fun S hS => ⟨hS.1, hS.2.2, fun x hx v hv => hS.2.1 (hs.2 x hx hv)⟩
+    fun _ hs => (hK.exists_face_superset_card_eq hs.1).imp
+      fun _ hS => ⟨hS.1, hS.2.2, fun x hx _ hv => hS.2.1 (hs.2 x hx hv)⟩
 
 open Classical in
 noncomputable def orientationCocycle

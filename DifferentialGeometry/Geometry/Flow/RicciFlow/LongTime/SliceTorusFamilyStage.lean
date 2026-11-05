@@ -64,7 +64,7 @@ theorem stageCollar_source (x : SliceIdx D) :
   change (D.collar x.1 x.2).source ∩ (D.collar x.1 x.2) ⁻¹' (mapChart D ht x.1 x.2).source = _
   rw [h1, collar_source]
   refine inter_eq_left.mpr fun p hp => ?_
-  apply D.collar_target_subset_domain
+  apply D.collar_target_subset_domain x.1 x.2
   rw [← collar_source D x.1 x.2] at hp
   exact (D.collar x.1 x.2).map_source hp
 
@@ -72,7 +72,7 @@ theorem stageCollar_apply (x : SliceIdx D) (p : Torus × ℝ) (hp : p ∈ signed
     stageCollar D ht x p = cores.map x.1 t ht (D.collar x.1 x.2 p) := by
   change mapChart D ht x.1 x.2 (D.collar x.1 x.2 p) = _
   apply (mapChart_spec D ht x.1 x.2).2.1
-  apply D.collar_target_subset_domain
+  apply D.collar_target_subset_domain x.1 x.2
   rw [← collar_source D x.1 x.2] at hp
   exact (D.collar x.1 x.2).map_source hp
 
@@ -113,8 +113,8 @@ theorem stageCollar_disjoint {x y : SliceIdx D} (hxy : x ≠ y) :
 def stageFamily : CollaredTorusFamily (postStage F.observation t).Carrier where
   count := Fintype.card (SliceIdx D)
   collar := fun k => stageCollar D ht ((Fintype.equivFin (SliceIdx D)).symm k)
-  source_eq := fun k => stageCollar_source D ht _
-  disjoint := fun k l hkl => stageCollar_disjoint D ht
+  source_eq := fun _ => stageCollar_source D ht _
+  disjoint := fun _ _ hkl => stageCollar_disjoint D ht
     (fun h => hkl ((Equiv.injective _) h))
 
 theorem stageCollar_zero (x : SliceIdx D) (p : Torus) :
@@ -127,7 +127,7 @@ theorem stageCollar_pos (x : SliceIdx D) (p : Torus) (s : ℝ) (hs0 : 0 ≤ s) (
     stageCollar D ht x (p, s) =
       cores.map x.1 t ht ((D.truncation x.1).cuspMap x.2 (p, halfSpacePoint s hs0)) := by
   have hsrc : (p, s) ∈ signedCollarSource := by
-    simp only [signedCollarSource, mem_setOf_eq]; exact ⟨by linarith, hs1⟩
+    simp only [signedCollarSource, mem_ofPred_eq]; exact ⟨by linarith, hs1⟩
   rw [stageCollar_apply D ht x _ hsrc]
   exact congrArg _ (levelSignedCollar_pos (D.base x.1) D.two_le x.2 p s hs0)
 
@@ -136,7 +136,7 @@ theorem stageCollar_neg_mem_core (x : SliceIdx D) (p : Torus) (s : ℝ) (hs0 : s
     stageCollar D ht x (p, s) ∈
       cores.map x.1 t ht '' range (D.truncation x.1).inclusion := by
   have hsrc : (p, s) ∈ signedCollarSource := by
-    simp only [signedCollarSource, mem_setOf_eq]; exact ⟨hs1, by linarith⟩
+    simp only [signedCollarSource, mem_ofPred_eq]; exact ⟨hs1, by linarith⟩
   rw [stageCollar_apply D ht x _ hsrc]
   refine ⟨_, ?_, rfl⟩
   rw [TruncatedCutData.truncation, truncationAtLevel_core_image]

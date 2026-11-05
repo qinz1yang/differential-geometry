@@ -250,6 +250,7 @@ theorem exists_smooth_parallel_kernel_on_open_interval
   intro x
   rw [hK x, ← (hApos t ht x).isSymmetric.orthogonal_range, Submodule.orthogonal_orthogonal]
 
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [FiniteDimensional ℝ F] [IsContMDiffRiemannianBundle I ∞ F V] in
 private theorem contDiffOn_time_of_contMDiffOn_spacetimeEndomorphism
     {J : Set ℝ} (hJopen : IsOpen J)
     (A : ℝ → Cₛ^∞⟮I; F →L[ℝ] F, (fun x : M ↦ V x →L[ℝ] V x)⟯)

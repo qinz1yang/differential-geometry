@@ -47,8 +47,8 @@ private theorem eq_collar_velocity_of_inverse_velocity
     {x v : E} (hx : x ∈ c.target)
     (hv : mfderiv 𝓘(ℝ, E) (J.prod 𝓘(ℝ)) c.symm x v = (0, 1)) :
     v = deriv (fun t => c ((c.symm x).1, t)) (c.symm x).2 := by
-  haveI : ContinuousSMul ℝ E := inferInstance
-  haveI : IsScalarTower ℝ ℝ E := inferInstance
+  have : ContinuousSMul ℝ E := inferInstance
+  have : IsScalarTower ℝ ℝ E := inferInstance
   have hq := c.toPartialEquiv.map_target hx
   have hc := c.mdifferentiableAt (by simp) hq
   have hi := c.symm.mdifferentiableAt (by simp) hx

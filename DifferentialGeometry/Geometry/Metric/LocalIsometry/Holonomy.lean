@@ -48,8 +48,8 @@ theorem localIsometry_loopTransport_dist_le
 
 theorem lift_end_eq_zero_of_fixed
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    [TopologicalSpace M] [ChartedSpace H M]
     {F : E → M} {U : Set E} (hU : IsOpen U)
     (hloc : IsLocalDiffeomorphOn 𝓘(ℝ, E) I ∞ F U)
     {p : M} {c : Path p p} {z : E} {r : Path p (F z)}

@@ -91,7 +91,7 @@ section Isolation
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Space M] [I.Boundaryless]
   {f : M → ℝ} {a b : ℝ} {crit : Finset M}
 
-theorem exists_nocommon_radius [SigmaCompactSpace M] (hf : MorseStrip I f a b)
+theorem exists_nocommon_radius (hf : MorseStrip I f a b)
     (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x)
     (D : GradientLikeStrip I f a b crit) {q : M} (hq : q ∈ crit) {ε c : ℝ} (hε : 0 < ε)
     (hcst : (D.chart q hq).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm q hq ^ 2)
@@ -404,7 +404,7 @@ theorem exists_partner_below {p q : M} (h : isPartnerConfig I f a b p q) {ρ : �
     by linarith only [(hrad q hq).2.2.2, hεq], by rw [hE3]; exact hq2, hpq, hsep,
     fun x hx hxp y hy => hballs x hx hxp y (hball_sub x hx hy), hdesc', c, hc1, hc2, hmeet'⟩
 
-theorem exists_small_partner [SigmaCompactSpace M] {p q : M}
+theorem exists_small_partner {p q : M}
     (h : isPartnerConfig I f a b p q) : isSmallPartnerConfig I f a b p q := by
   obtain ⟨hf, C, hC, hp, hq, D, hkq, hkp, εp, εq, hεp, hεq, hr₀p, hrmp, hr₀q, hrmq, hpq, hsep,
     hballs, hdesc, c, hc1, hc2, hmeet⟩ := h
@@ -652,7 +652,7 @@ theorem exists_small_partner [SigmaCompactSpace M] {p q : M}
       rw [hεdef]
       linarith only [hsq0]
 
-theorem exists_fine_partner [SigmaCompactSpace M] {p q : M}
+theorem exists_fine_partner {p q : M}
     (h : isSmallPartnerConfig I f a b p q) : isFinePartnerConfig I f a b p q := by
   obtain ⟨hf, crit, hcrit, hp, hq, D, hkq, hkp, ε, δ, hε, hεδ, hD, hR, hgap1, hgap2, hgap3,
     hsep, hdesc, c, hc1, hc2, hmeet⟩ := h
@@ -892,7 +892,6 @@ theorem exists_raise_between [SigmaCompactSpace M] (hf : MorseStrip I f a b)
     rcases hcase with hc | ⟨τ, hτ, hτq⟩
     · exact Or.inl hc
     · exact Or.inr ⟨τ, hτ, q, hq, fun h => lt_irrefl _ h.2, ⟨by linarith only [hgpq, hδ], by linarith only [hδ]⟩, hτq⟩
-
 where
   exists_raise_between_reg : ∀ x, f x = f p + 4 * δ ∨ f x = f q + 4 * δ → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x := by
     have hδ : 0 < δ := hε.trans hεδ
@@ -976,6 +975,7 @@ where
       by_contra hcon; exact hrP ⟨by linarith only [hrb1, hδ], lt_of_not_ge hcon⟩
     rw [abs_of_nonneg (by linarith only [hge])] at h8q; linarith only [h8q, hrb2, hδ]
 
+omit [T2Space M] [I.Boundaryless] in
 private theorem isolate_small_ball_bound {g : M → ℝ}
     (D' : GradientLikeStrip I g a b crit) {δ : ℝ}
     (hRδ : ∀ x hx, (D'.chart x hx).R ^ 2 < 2 * δ) :
@@ -1102,7 +1102,8 @@ private theorem isolate_flow_agreement
     exact ⟨hs'.1, hs'.2.trans hs.2⟩
   exact ⟨hA, hB, hC⟩
 
-private theorem isolate_critical_levels [DecidableEq M] {g : M → ℝ} {p q : M}
+omit [TopologicalSpace M] [T2Space M] in
+private theorem isolate_critical_levels {g : M → ℝ} {p q : M}
     {fp fq δ : ℝ} (Critical : M → Prop) (hδ : 0 < δ)
     (hgap1 : a < fp - 8 * δ) (hgap2 : fp + 8 * δ < fq) (hgap3 : fq + 8 * δ < b)
     (hgp : g p = fp) (hgq : g q = fq)
@@ -1112,6 +1113,7 @@ private theorem isolate_critical_levels [DecidableEq M] {g : M → ℝ} {p q : M
       fp ∈ Ioo (fp - 2 * δ) (fq + δ) ∧ fq ∈ Ioo (fp - 2 * δ) (fq + δ) ∧ fp < fq ∧
       (∀ x, g x = fp - 2 * δ ∨ g x = fq + δ → ¬ Critical x) ∧
       (∀ x, g x ∈ Ioo (fp - 2 * δ) (fq + δ) → Critical x → x = p ∨ x = q) := by
+  classical
   have ha' : a < fp - 2 * δ := by linarith only [hgap1, hδ]
   have hb' : fq + δ < b := by linarith only [hgap3, hδ]
   have hpq : fp < fq := by linarith only [hgap2, hδ]

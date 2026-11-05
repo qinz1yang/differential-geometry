@@ -14,7 +14,7 @@ open Set Filter Topology
 namespace DifferentialGeometry.Analysis
 
 theorem det_pos_of_continuous_of_eq_refl
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {L : ℝ → E ≃L[ℝ] E} (hL : Continuous fun t => (L t : E →L[ℝ] E))
     (h0 : L 0 = ContinuousLinearEquiv.refl ℝ E) :
     ∀ t : ℝ, 0 < (L t : E →L[ℝ] E).det := by

@@ -59,7 +59,7 @@ private lemma exists_smooth_tensorRS_section_eq (r s : ℕ) (x : M) (T₀ : Tens
       ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
         (fun b => TotalSpace.mk' (TensorRSModel r s ℝ E)
           (E := fun z : M => TensorRSSpace r s I z) b (A b)) := by
-  haveI : IsManifold I 1 M := inferInstance
+  have : IsManifold I 1 M := inferInstance
   let : TopologicalSpace (TotalSpace (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y)) := tensorRSBundleTopology r s
   let : FiberBundle (TensorRSModel r s ℝ E) (fun y : M => TensorRSSpace r s I y) :=
@@ -78,7 +78,7 @@ private lemma exists_smooth_tensor0S_section_eq2 (r : ℕ) (x : M) (Y₀ : Tenso
       ContMDiff I (I.prod 𝓘(ℝ, Tensor0SModel r ℝ E)) ∞
         (fun b => TotalSpace.mk' (Tensor0SModel r ℝ E)
           (E := fun z : M => Tensor0SSpace r I z) b (A b)) := by
-  haveI : IsManifold I 1 M := inferInstance
+  have : IsManifold I 1 M := inferInstance
   let : TopologicalSpace (TotalSpace (Tensor0SModel r ℝ E) (fun y : M => Tensor0SSpace r I y)) :=
     tensor0SBundleTopology r
   let : FiberBundle (Tensor0SModel r ℝ E) (fun y : M => Tensor0SSpace r I y) :=
@@ -110,7 +110,7 @@ theorem riemannOp_tensorCovRS_apply_eval
             (riemannOp (tensor0SCovariantDerivative I M r (LeviCivita (I := I) g)) x v w Y₀))
               u := by
   classical
-  haveI : IsManifold I 1 M := inferInstance
+  have : IsManifold I 1 M := inferInstance
   let : TopologicalSpace (TotalSpace (Tensor0SModel r ℝ E)
       (fun y : M => Tensor0SSpace r I y)) := tensor0SBundleTopology r
   let : FiberBundle (Tensor0SModel r ℝ E) (fun y : M => Tensor0SSpace r I y) :=

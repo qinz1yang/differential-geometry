@@ -96,7 +96,7 @@ theorem exists_highCurvatureFlowSequence_noncollapsed_metric_limit
             0 ≤ metricRm04StandardAt P.limit.metric y v w w v) ∧
           MetricNoncollapsed P.limit kappa univ := by
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
-  haveI : IsManifold ThreeSpaceModel 1 M :=
+  have : IsManifold ThreeSpaceModel 1 M :=
     IsManifold.of_le (I := ThreeSpaceModel) (M := M) (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   obtain ⟨kappa, hkappa, hbelow⟩ :=
     spatial_no_local_collapsing (I := ThreeSpaceModel) hT S hS hdim (rho := 1) one_pos
@@ -108,8 +108,8 @@ theorem exists_highCurvatureFlowSequence_noncollapsed_metric_limit
     exists_highCurvatureFlowSequence_metric_compact_limit
       hT S hS x t htmem htpos hpos hmax htheta htlower hscalar
   let X := highCurvatureFlowSequence hT S hS x t htmem htpos hpos
-  haveI : FiniteDimensional ℝ ThreeSpace := inferInstance
-  haveI : IsManifold ThreeSpaceModel 1 P.limit.M :=
+  have : FiniteDimensional ℝ ThreeSpace := inferInstance
+  have : IsManifold ThreeSpaceModel 1 P.limit.M :=
     IsManifold.of_le (I := ThreeSpaceModel) (M := P.limit.M) (n := ∞) (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   have hconv : ∀ K : Set P.limit.M, IsCompact K → metricSourceConvergesOn
       P.maps (CanonicalMetricCompactness.canonicalSourceData P.maps) K 2 := by

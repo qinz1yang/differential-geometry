@@ -278,7 +278,7 @@ theorem exists_cutoffRecords_and_forall_subseq_depthExtendable_of_driverResidual
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt
-  haveI hManifoldAll_DHT : ∀ (Q : OrientedThreeStage.{u}) (n : ℕ∞ω) [ENat.LEInfty n],
+  have hManifoldAll_DHT : ∀ (Q : OrientedThreeStage.{u}) (n : ℕ∞ω) [ENat.LEInfty n],
       IsManifold ThreeModel n Q.Carrier :=
     fun Q n hn => Q.smooth.of_le hn.out
   have hresOut_DHT :=

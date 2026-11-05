@@ -188,8 +188,8 @@ private theorem exists_same_chart_historical_rows_from_survivor_footprints :
       (∀ n, ∀ᶠ i in atTop, Perelman.PhiAlmostNonnegative (S n i)
         (Icc (-2 : ℝ) 0) (Perelman.rescalePinchingFunction (N (i + offset n)).scale phi)) := by
   classical
-  haveI : ∀ (n : ℕ), IsManifold NeckCylinderModel ∞ (neckBuffer (δ n)) := fun n => inferInstance
-  haveI : ∀ (n : ℕ), T2Space (neckBuffer (δ n)) := fun n => inferInstance
+  have : ∀ (n : ℕ), IsManifold NeckCylinderModel ∞ (neckBuffer (δ n)) := fun n => inferInstance
+  have : ∀ (n : ℕ), T2Space (neckBuffer (δ n)) := fun n => inferInstance
   obtain ⟨tail, rfl⟩ : ∃ tail : ℕ → ℕ, offset = fun n => Nat.casesOn n 0 tail := by
     refine ⟨fun n => offset (n + 1), funext ?_⟩
     intro n

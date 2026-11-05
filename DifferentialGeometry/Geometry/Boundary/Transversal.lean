@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Geometry.Boundary
 
 theorem mfderiv_pos_of_boundary_min_of_range {m : ℕ} {H : Type*} [TopologicalSpace H]
     {I : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin (m + 1))) H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     {z : M → ℝ} {y : M} (hy : I.IsBoundaryPoint y)
     (hrange : range I = {v : EuclideanSpace ℝ (Fin (m + 1)) | 0 ≤ v 0})
     (hz : ContMDiffAt I 𝓘(ℝ, ℝ) 1 z y)
@@ -57,7 +57,7 @@ theorem mfderiv_pos_of_boundary_min_of_range {m : ℕ} {H : Type*} [TopologicalS
 
 theorem mfderiv_pos_of_boundary_min {m : ℕ} {M : Type*}
     [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace (m + 1)) M]
-    [IsManifold (𝓡∂ (m + 1)) ∞ M] {z : M → ℝ} {y : M}
+    {z : M → ℝ} {y : M}
     (hy : (𝓡∂ (m + 1)).IsBoundaryPoint y)
     (hz : ContMDiffAt (𝓡∂ (m + 1)) 𝓘(ℝ, ℝ) 1 z y)
     (hmin : ∀ x, 0 ≤ z x) (hzero : z y = 0)

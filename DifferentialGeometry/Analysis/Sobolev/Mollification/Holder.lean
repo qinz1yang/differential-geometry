@@ -14,7 +14,7 @@ open scoped Convolution NNReal ENNReal
 namespace DifferentialGeometry.Analysis.Sobolev
 
 theorem holderWith_convolution_le_of_integral_eq_one
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {E : Type*} [NormedAddCommGroup E]
     [MeasurableSpace E] [BorelSpace E]
     (μ : Measure E) [μ.IsAddHaarMeasure]
     {η : E → ℝ} (hη_cont : Continuous η) (hη_cs : HasCompactSupport η)
@@ -68,7 +68,7 @@ theorem holderWith_convolution_le_of_integral_eq_one
         ENNReal.ofReal_rpow_of_nonneg dist_nonneg α.coe_nonneg]
 
 theorem norm_convolution_sub_le_of_holderWith
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {E : Type*} [NormedAddCommGroup E]
     [MeasurableSpace E] [BorelSpace E]
     (μ : Measure E) [μ.IsAddHaarMeasure]
     {η : E → ℝ} (hη_cont : Continuous η) (hη_cs : HasCompactSupport η)

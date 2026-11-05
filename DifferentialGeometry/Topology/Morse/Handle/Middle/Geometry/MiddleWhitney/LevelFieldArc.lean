@@ -14,7 +14,6 @@ public import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
 @[expose] public section
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 open Set Filter
 open DifferentialGeometry.Topology.Morse.CellAttachment (morseNorm morseNormalForm negPart posPart

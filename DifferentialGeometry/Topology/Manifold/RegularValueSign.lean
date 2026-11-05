@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Topology.Manifold
 theorem exists_pos_and_neg_of_isRegularZero_of_isInteriorPoint {E H M : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] {u : M → ℝ} {x : M} (hu : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ u x)
+    {u : M → ℝ} {x : M} (hu : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ u x)
     (hx : I.IsInteriorPoint x) (hzero : u x = 0)
     (hreg : mfderiv I 𝓘(ℝ, ℝ) u x ≠ 0) {N : Set M} (hN : N ∈ 𝓝 x) :
     (∃ y ∈ N, 0 < u y) ∧ ∃ z ∈ N, u z < 0 := by

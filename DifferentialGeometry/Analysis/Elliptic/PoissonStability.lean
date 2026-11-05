@@ -91,7 +91,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem poisson_energy_estimate [ConnectedSpace M]
+private theorem poisson_energy_estimate
     (g : SmoothRiemannianMetric I M) (P : ℝ) (hP : 0 < P)
     (hPo : ∀ u : C^∞⟮I, M; ℝ⟯,
       (∫ x, u x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) = 0 →

@@ -18,7 +18,7 @@ noncomputable section
 variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {a b : ℝ}
 
-theorem exists_gradientLikeStrip_of_charts [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
+theorem exists_gradientLikeStrip_of_charts [IsManifold I ∞ M] [T2Space M]
     (hf : MorseStrip I f a b) (crit : Finset M)
     (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ Morse.IsCriticalPointAt I f x)
     (chart : ∀ p ∈ crit, MorseNormalChart I f p)

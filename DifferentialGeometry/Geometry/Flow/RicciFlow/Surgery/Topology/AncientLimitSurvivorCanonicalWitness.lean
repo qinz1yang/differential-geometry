@@ -41,7 +41,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 private theorem localPullMetric_inner_of_eq_partialDiffeomorph
     {A B : Type u} [TopologicalSpace A] [ChartedSpace ThreeSpace A] [IsManifold ThreeSpaceModel ∞ A]
     [T2Space A] [TopologicalSpace B] [ChartedSpace ThreeSpace B] [IsManifold ThreeSpaceModel ∞ B]
-    [T2Space B] (U : Opens A) (g : SmoothRiemannianMetric ThreeSpaceModel B)
+    (U : Opens A) (g : SmoothRiemannianMetric ThreeSpaceModel B)
     (e : PartialDiffeomorph ThreeSpaceModel ThreeSpaceModel A B ∞) (φ : U → B)
     (hφ : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ φ) (hsrc : (U : Set A) ⊆ e.source)
     (heq : ∀ x : U, e x = φ x) :

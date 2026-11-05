@@ -39,8 +39,8 @@ theorem metricCoeff_euclideanMetric_refl (ξ η y : E) :
 theorem isAnalyticMetricOn_euclideanMetric [FiniteDimensional ℝ E] {P : Set E}
     (hP : IsOpen P) :
     IsAnalyticMetricOn (IsManifold.maximalAtlas 𝓘(ℝ, E) ω E) P (euclideanMetric (E := E)) := by
-  haveI : IsManifold 𝓘(ℝ, E) ω E := inferInstance
-  haveI : IsManifold 𝓘(ℝ, E) ∞ E := inferInstance
+  have : IsManifold 𝓘(ℝ, E) ω E := inferInstance
+  have : IsManifold 𝓘(ℝ, E) ∞ E := inferInstance
   refine (isAnalyticMetricOn_iff_forall_exists
     (isAnalyticCompatibleAtlas_maximalAtlas_omega E P) hP).mpr fun x _ => ?_
   refine ⟨chartAt E x, IsManifold.chart_mem_maximalAtlas x, mem_chart_source E x, fun ξ η => ?_⟩

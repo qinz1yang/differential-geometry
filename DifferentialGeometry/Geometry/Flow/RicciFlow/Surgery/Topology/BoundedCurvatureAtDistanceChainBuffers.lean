@@ -438,7 +438,6 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain
         _ = 8 * (K₃ * L) * Q := by ring
     have hexp : Real.exp (9 * (F * M) * (θ₂ / Rn)) ≤ E := by
       apply Real.exp_le_exp.mpr
-      change 9 * (F * M) * (θ₂ / Rn) ≤ 9 * F * (3 / 2 * K₃ * θ₂)
       rw [show 9 * (F * M) * (θ₂ / Rn) = 9 * F * (M * (θ₂ / Rn)) by ring]
       exact mul_le_mul_of_nonneg_left hτ (mul_nonneg (by norm_num) hKφ)
     have hinvRn : (Real.sqrt Rn)⁻¹ ≤ 1 / Real.sqrt Q := by

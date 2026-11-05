@@ -566,12 +566,12 @@ theorem exists_uniform_window_isometric_ball_capture (R₀ : ℝ) :
   refine ⟨1 / Λ, div_pos zero_lt_one hΛpos, ?_⟩
   intro E H M _ _ _ _ _ I _ _ _ _ _ g x₀ η k d A hA D m ε w heps hRD
     N _ _ _ _ gN F hF hiF hisom p hp
-  letI : IsManifold I 1 M := inferInstance
-  letI : TopologicalSpace (TotalSpace ThreeSpace
+  let : IsManifold I 1 M := inferInstance
+  let : TopologicalSpace (TotalSpace ThreeSpace
       (fun x : standardCapWindow D => TangentSpace ThreeModel x)) := inferInstance
-  letI : TopologicalSpace (TotalSpace ThreeSpace
+  let : TopologicalSpace (TotalSpace ThreeSpace
       (fun x : N => TangentSpace ThreeModel x)) := inferInstance
-  letI : TopologicalSpace (TotalSpace ThreeSpace
+  let : TopologicalSpace (TotalSpace ThreeSpace
       (fun x : ThreeSpace => TangentSpace ThreeModel x)) := inferInstance
   let Φ := F ∘ w.window
   let gQ := scaleMetric (metricScalarAt g x₀) d.scalar_pos gN

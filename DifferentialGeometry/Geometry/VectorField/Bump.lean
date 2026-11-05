@@ -26,7 +26,7 @@ def dfV {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
 theorem continuousOn_dfV
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [I.Boundaryless]
+    [IsManifold I ∞ M]
     {V : (x : M) → TangentSpace I x}
     (hV : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (fun x => (⟨x, V x⟩ : TangentBundle I M)))
     {L : M → ℝ} {W : Set M} (hW : IsOpen W) (hL : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ L W) :
@@ -48,7 +48,7 @@ theorem continuousOn_dfV
 
 theorem exists_vector_field_dfV_pos_of_compact
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
-    {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M]
+    {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
     [FiniteDimensional ℝ E]
     {L : M → ℝ} (hL : ContMDiff I 𝓘(ℝ, ℝ) ∞ L)

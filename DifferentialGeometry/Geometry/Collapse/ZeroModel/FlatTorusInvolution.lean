@@ -210,6 +210,7 @@ theorem exists_isometric_periodic_cover_of_flat (o : SmoothOrientation (𝓡 2) 
   change inner ℝ (eI.symm v) (eI.symm w) = _
   rw [← eI.inner_map_map, eI.apply_symm_apply, eI.apply_symm_apply]
 
+omit [T2Space S] [CompactSpace S] [ConnectedSpace S] in
 private theorem fderiv_norm_eq_of_isometric_lift_LFR54Q0
     (g : SmoothRiemannianMetric (𝓡 2) S) {c : E2 → S}
     (hcloc : IsLocalDiffeomorph (𝓡 2) (𝓡 2) ∞ c)

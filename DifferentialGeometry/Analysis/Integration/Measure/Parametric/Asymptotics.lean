@@ -58,7 +58,7 @@ private theorem volume_unitBall_ne_top
   exact ENNReal.ofReal_ne_top
 
 private theorem eventually_ball_abs_sub_lt
-    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {E : Type*} [NormedAddCommGroup E]
     {f : E → ℝ} (hf : ContinuousAt f 0) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ r in 𝓝[>] (0 : ℝ), ∀ x ∈ Metric.ball 0 r, |f x - f 0| < ε := by
   obtain ⟨δ, hδ, hδP⟩ := Metric.continuousAt_iff.mp hf ε hε

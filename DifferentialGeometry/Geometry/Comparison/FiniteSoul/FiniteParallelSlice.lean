@@ -543,6 +543,7 @@ local instance bilinNormedGroupPTsf : NormedAddCommGroup (E →L[ℝ] E →L[ℝ
 local instance bilinNormedSpacePTsf : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
+omit [FiniteDimensional ℝ E] in
 private theorem projection_neg_eq_of_sub_mem_kernel (Q L : E →L[ℝ] E) (v : E)
     (h : Q (L (v - Q v)) = 0) : Q (-(L v)) = -(Q.comp L) (Q v) := by
   rw [map_sub, map_sub, sub_eq_zero] at h

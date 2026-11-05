@@ -295,8 +295,8 @@ theorem canonicalLateTimeCore_of_outer_two_level_time :
   obtain ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, -, hB⟩ :=
     canonicalLateTimeCore_of_gapMap.{u}
   refine ⟨c₀, hc₀, Cb, Rn, ζ, δ₀, m₀, hCb, hζ, hδ₀, hRn, hm₀, ?_⟩
-  intro ε P g pB Γ Γf Cdist cMax Dstar εReserve Tw hS hfine hΓ
-  intro hs hW F q hF hq C1 C2 Ctime hC1e hC2e hCt hCco Ctime₀ T₀ Qt hT₀m hQm hCtt hgap hrest
+  intro ε P g pB Γ Γf Cdist cMax Dstar εReserve Tw hS hfine hΓ hs hW F q hF hq C1 C2 Ctime hC1e hC2e hCt hCco
+    Ctime₀ T₀ Qt hT₀m hQm hCtt hgap hrest
   obtain ⟨-, hε1, hεW, hw, hn, hc⟩ := DifferentialGeometry.RicciFlow.LongTime.joint_gates_of_closedBirth.{u} hs hW
   obtain ⟨-, hB'⟩ := hB ε (hΓ ▸ Γ.epsilon_pos) (hΓ ▸ hε1) (hΓ ▸ hεW) (hΓ ▸ hw) (hΓ ▸ hn) (hΓ ▸ hc)
   obtain ⟨hanti, hcan, -, hder⟩ := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel hS hfine F q hF hq

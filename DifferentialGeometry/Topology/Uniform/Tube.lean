@@ -10,8 +10,8 @@ set_option autoImplicit false
 open Metric Set
 
 theorem IsCompact.exists_slab_subset {E F : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup E]
+    [NormedAddCommGroup F]
     {K : Set E} (hK : IsCompact K) {V : Set (E × F)} (hV : IsOpen V)
     (hKV : ∀ z ∈ K, (z, 0) ∈ V) :
     ∃ η > 0, ∀ z ∈ K, ∀ s : F, ‖s‖ < η → (z, s) ∈ V := by

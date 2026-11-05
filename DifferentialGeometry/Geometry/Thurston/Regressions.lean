@@ -257,9 +257,11 @@ theorem HasThurstonAtlas.restrictOpen {g : SmoothRiemannianMetric I M} {k : Thur
     | exact (coordinateModelAtlas_iff_actualModelAtlas _ _).mpr
         (ModelAtlas.restrictOpen ((coordinateModelAtlas_iff_actualModelAtlas _ _).mp hg) U)
 
+omit [FiniteDimensional ℝ E] [T2Space M] in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem exp_ray_edist_le [IsManifold I 1 M] [T3Space M]
+omit [FiniteDimensional ℝ E] [T2Space M] in
+private theorem exp_ray_edist_le
     (g : SmoothRiemannianMetric I M) (c : ℝ → M) (hc : ContMDiff 𝓘(ℝ, ℝ) I 1 c)
     (hspeed : ∀ t, g.inner (c t) (mfderiv 𝓘(ℝ, ℝ) I c t 1)
       (mfderiv 𝓘(ℝ, ℝ) I c t 1) ≤ Real.exp t ^ 2) (n : ℕ) :
@@ -306,7 +308,7 @@ private theorem ray_limit_mem_of_complete {X Y : Type*} [EMetricSpace X]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem not_complete_restrictOpen_of_ray [SigmaCompactSpace M] (g : SmoothRiemannianMetric I M)
+theorem not_complete_restrictOpen_of_ray (g : SmoothRiemannianMetric I M)
     (U : TopologicalSpace.Opens M) [SigmaCompactSpace U] (c : ℝ → U)
     (hc : ContMDiff 𝓘(ℝ, ℝ) I 1 c) {p : M} (hp : p ∉ U)
     (hlim : Filter.Tendsto (fun t => (c t : M)) Filter.atBot (𝓝 p))

@@ -12,7 +12,7 @@ namespace Metric
 
 theorem eVariationOn_le_liminf_of_pointwise
     {α X ι : Type*} [LinearOrder α] [PseudoEMetricSpace X]
-    {l : Filter ι} [l.NeBot] {f : ι → α → X} {g : α → X} {s : Set α}
+    {l : Filter ι} {f : ι → α → X} {g : α → X} {s : Set α}
     (h : ∀ x ∈ s, Tendsto (fun i => f i x) l (𝓝 (g x))) :
     eVariationOn g s ≤ liminf (fun i => eVariationOn (f i) s) l := by
   exact (le_liminf_iff (by isBoundedDefault) (by isBoundedDefault)).mpr (fun _ hv => eVariationOn.lowerSemicontinuous_aux h hv)

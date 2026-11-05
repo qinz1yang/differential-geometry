@@ -25,7 +25,7 @@ theorem NormalizedSequence.exists_terminal_curvDerivNorm_bound
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
     (i m : ℕ) : ∃ C : ℝ, ∀ y : (X.term i).M,
       curvDerivNorm (I := ThreeSpaceModel) m ((X.term i).S.base.metric 0) y ≤ C := by
-  haveI : IsManifold ThreeSpaceModel 1 (X.term i).M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold ThreeSpaceModel 1 (X.term i).M := IsManifold.of_le (n := ∞) (by decide)
   obtain ⟨K0, hK0⟩ := X.source_bound i
   let T := X.depth i
   let K := max K0 1

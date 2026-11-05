@@ -571,7 +571,7 @@ private theorem forall_ite_four
 private theorem tendsto_of_eventually_four
     {X S V W A : Type*} [TopologicalSpace S] [TopologicalSpace V]
     [TopologicalSpace W] [TopologicalSpace A] {l : Filter X}
-    (good : X → Prop) [DecidablePred good] (hg : ∀ᶠ x in l, good x)
+    (good : X → Prop) (hg : ∀ᶠ x in l, good x)
     (s : X → S) (s₀ : S) (v : X → V) (v₀ : V)
     (w : X → W) (w₀ : W) (a : X → A) (a₀ : A)
     (hs : Tendsto s l (𝓝 s₀)) (hv : Tendsto v l (𝓝 v₀))
@@ -582,6 +582,7 @@ private theorem tendsto_of_eventually_four
       Tendsto sc l (𝓝 s₀) → Tendsto vc l (𝓝 v₀) → Tendsto wc l (𝓝 w₀) →
       (∀ x, P (sc x) (vc x) (wc x) (bc x)) → Tendsto bc l (𝓝 a₀)) :
     Tendsto a l (𝓝 a₀) := by
+  classical
   let sc := fun x => if good x then s x else s₀
   let vc := fun x => if good x then v x else v₀
   let wc := fun x => if good x then w x else w₀

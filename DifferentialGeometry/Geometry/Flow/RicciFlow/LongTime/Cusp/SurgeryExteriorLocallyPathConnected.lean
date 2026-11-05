@@ -63,7 +63,7 @@ theorem locallyPathConnectedSpace_region (E : PersistentCuspExterior cores)
       ⟨(p.1, p.2.1), hsm _ (by linarith [p.2.2.1]) p.2.2.2⟩
     have hψ : Topology.IsEmbedding ψ :=
       (Topology.IsEmbedding.id.prodMap Topology.IsEmbedding.subtypeVal).codRestrict _ _
-    have h2 : Topology.IsEmbedding (fun p : Y₂ => σ.source.restrict σ (ψ p)) :=
+    have h2 : Topology.IsEmbedding (fun p : Y₂ => σ.source.domRestrict σ (ψ p)) :=
       σ.isEmbedding_restrict.comp hψ
     exact Topology.IsEmbedding.of_comp (continuous_induced_rng.2 h2.continuous) continuous_subtype_val h2
   have hV₂o : IsOpen (range e') := by
@@ -81,7 +81,7 @@ theorem locallyPathConnectedSpace_region (E : PersistentCuspExterior cores)
         have h1 : (σ.symm w.1).2 < 1 := by
           have := hs; rw [hsrc] at this; exact this.2
         refine ⟨(( σ.symm w.1).1, ⟨(σ.symm w.1).2, h0, h1⟩), Subtype.ext ?_⟩
-        show σ ((σ.symm w.1).1, (σ.symm w.1).2) = w.1
+        change σ ((σ.symm w.1).1, (σ.symm w.1).2) = w.1
         exact hww
     rw [this]
     exact σ.open_target.preimage continuous_subtype_val

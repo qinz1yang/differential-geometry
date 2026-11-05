@@ -2409,7 +2409,7 @@ private theorem regularity_of_survivor_action_minimal
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel W.isOpen)
   let : TopologicalSpace.MetrizableSpace W := Manifold.metrizableSpace ThreeModel W
   let : PseudoMetricSpace W := TopologicalSpace.pseudoMetrizableSpacePseudoMetric W
-  letI : IsManifold ThreeModel 1 W := inferInstance
+  let : IsManifold ThreeModel 1 W := inferInstance
   have hminC1 (delta : ℝ → W) (hdelta : ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 delta)
       (hdc : delta c = eta c) (hdd : delta d = eta d) :
       lRegularizedAction S T eta c d ≤ lRegularizedAction S T delta c d :=

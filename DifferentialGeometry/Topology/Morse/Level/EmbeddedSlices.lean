@@ -27,7 +27,7 @@ variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Sp
 
 private theorem dimH_affine_zeros_lt {E P F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] {S : Submodule ℝ F}
+    [NormedAddCommGroup F] [NormedSpace ℝ F] {S : Submodule ℝ F}
     (hdim : Module.finrank ℝ E < Module.finrank ℝ S)
     (hSP : Module.finrank ℝ S ≤ Module.finrank ℝ P) {Z : Set E} (hZ : IsOpen Z)
     {Φ₀ : E → F} (hΦ₀ : ContDiffOn ℝ 1 Φ₀ Z) {L : E → P →L[ℝ] F} (hL : ContDiffOn ℝ 1 L Z)
@@ -498,7 +498,7 @@ private theorem exists_periodic_closed_nhds {P U : Set (ℝ × ℝ)} (hP : IsClo
     exact ⟨ha, hb⟩
 
 private theorem eventually_locallyInjective {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    [FiniteDimensional ℝ P] {Hf : ℝ × ℝ → P → M}
+    {Hf : ℝ × ℝ → P → M}
     (hH : ContMDiff 𝓘(ℝ, (ℝ × ℝ) × P) I ∞ (fun q : (ℝ × ℝ) × P => Hf q.1 q.2))
     (hper : ∀ θ s w, Hf (θ + 1, s) w = Hf (θ, s) w) {Q : Set (ℝ × ℝ)}
     (hQper : ∀ θ s, (θ, s) ∈ Q ↔ (θ + 1, s) ∈ Q)
@@ -682,7 +682,7 @@ private theorem eventually_locallyInjective {P : Type*} [NormedAddCommGroup P] [
     linarith
 
 private theorem eventually_isEmbeddedOn {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
-    [FiniteDimensional ℝ P] {Hf : ℝ × ℝ → P → M}
+    {Hf : ℝ × ℝ → P → M}
     (hH : ContMDiff 𝓘(ℝ, (ℝ × ℝ) × P) I ∞ (fun q : (ℝ × ℝ) × P => Hf q.1 q.2))
     (hper : ∀ θ s w, Hf (θ + 1, s) w = Hf (θ, s) w) {Q : Set (ℝ × ℝ)} (hQ : IsClosed Q)
     (hQper : ∀ θ s, (θ, s) ∈ Q ↔ (θ + 1, s) ∈ Q)

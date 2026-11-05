@@ -89,6 +89,7 @@ theorem exists_flow_of_reparamField [T2Space M]
   · exact contMDiff_finiteOrderFlow (n := ⊤) (by simp) V hVsm hCc hVsupp
   · exact finiteOrderFlow_eq_self_of_forall_eq_zero V hW1 (fun t => hVsupp t y hy) s t
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] [IsManifold I ∞ M] in
 theorem hasMFDerivAt_reparamCurve
     {F : ℝ × N → M} {J : Set ℝ} {U : Set N} (hJ : IsOpen J) (hU : IsOpen U)
     {a b δ : ℝ} (hδ : 0 < δ) (hab : a ≤ b) (hJ2 : Icc (a - 2 * δ) (b + 2 * δ) ⊆ J)
@@ -122,9 +123,10 @@ theorem hasMFDerivAt_reparamCurve
   rw [e1]
   refine (map_smul (mfderiv (𝓘(ℝ, ℝ).prod I) I F (θ τ, x)) (deriv θ τ)
     (((1 : ℝ), (0 : E)) : TangentSpace (𝓘(ℝ, ℝ).prod I) (θ τ, x))).trans ?_
-  simp only [ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.one_apply, one_smul, h1]
+  simp only [ContinuousLinearMap.smulRight_apply, one_apply_eq_self, one_smul, h1]
   rfl
 
+omit [IsManifold I ∞ N] in
 theorem exists_ambient_isotopy_of_field [T2Space M]
     {F : ℝ × N → M} {J : Set ℝ} {U : Set N} (hJ : IsOpen J) (hU : IsOpen U)
     {K : Set N} (hKU : K ⊆ U) {a b δ : ℝ} (hδ : 0 < δ) (hab : a ≤ b)

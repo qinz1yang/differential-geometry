@@ -20,7 +20,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 theorem mem_range_of_riemannianEDistOf_lt_of_height_bound
     {M X : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M]
+    [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M)
     {Z : M → ℝ} {c : X → M}
     (hopen : IsOpen (Set.range c))

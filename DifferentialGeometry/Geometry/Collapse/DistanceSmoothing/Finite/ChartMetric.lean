@@ -250,6 +250,7 @@ theorem eventually_finite_chart_metric_comparison {n : ℕ∞ω}
 variable [I.Boundaryless]
   [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
 
+omit [FiniteDimensional ℝ E] [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M] in
 private theorem finite_chart_inverse_line_mfderiv (b : M) (y v : E) (t : ℝ)
     (hy : y + t • v ∈ (extChartAt I b).target)
     (hsrc : (extChartAt I b).symm (y + t • v) ∈ (chartAt H b).source) :

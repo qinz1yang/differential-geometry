@@ -107,34 +107,34 @@ theorem edgeSourceSlab_core_section_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ�
   obtain ⟨M, hn0⟩ := exists_counterexample_family hneg
   clear hneg
   obtain ⟨iMet, hn1⟩ := exists_counterexample_family hn0
-  letI := iMet
+  let := iMet
   clear hn0
   obtain ⟨iCh, hn2⟩ := exists_counterexample_family hn1
-  letI := iCh
+  let := iCh
   clear hn1
   obtain ⟨iMan, hn3⟩ := exists_counterexample_family hn2
-  letI := iMan
+  let := iMan
   clear hn2
   obtain ⟨iSig, hn4⟩ := exists_counterexample_family hn3
-  letI := iSig
+  let := iSig
   clear hn3
   obtain ⟨iT2, hn5⟩ := exists_counterexample_family hn4
-  letI := iT2
+  let := iT2
   clear hn4
   obtain ⟨iCo, hn6⟩ := exists_counterexample_family hn5
-  letI := iCo
+  let := iCo
   clear hn5
   obtain ⟨iCon, hn7⟩ := exists_counterexample_family hn6
-  letI := iCon
+  let := iCon
   clear hn6
   obtain ⟨iRB, hn8⟩ := exists_counterexample_family hn7
-  letI := iRB
+  let := iRB
   clear hn7
   obtain ⟨iRM, hn9⟩ := exists_counterexample_family hn8
-  letI := iRM
+  let := iRM
   clear hn8
   obtain ⟨iCRB, hn10⟩ := exists_counterexample_family hn9
-  letI := iCRB
+  let := iCRB
   clear hn9
   obtain ⟨g, hn11⟩ := exists_counterexample_family hn10
   clear hn10
@@ -153,7 +153,7 @@ theorem edgeSourceSlab_core_section_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ�
   obtain ⟨Y, hn18⟩ := exists_counterexample_family hn17
   clear hn17
   obtain ⟨iY, hn19⟩ := exists_counterexample_family hn18
-  letI := iY
+  let := iY
   clear hn18
   obtain ⟨y₀, hn20⟩ := exists_counterexample_family hn19
   clear hn19

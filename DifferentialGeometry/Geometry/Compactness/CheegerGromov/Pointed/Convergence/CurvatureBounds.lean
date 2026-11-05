@@ -109,7 +109,7 @@ variable {Phi}
 
 omit [I.Boundaryless] in
 theorem curvDerivNorm_zero_eq_sqrt {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
+    [IsManifold I ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric I M) (x : M) :
     curvDerivNorm 0 g x = Real.sqrt (Tensor0SBundle.normSq0S g x 4 (metricRm04At g x)) := by
   change Real.sqrt (Tensor0SBundle.normSq0S g x 4 (metricRm04 g x)) = _

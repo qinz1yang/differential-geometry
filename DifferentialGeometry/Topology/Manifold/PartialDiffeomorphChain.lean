@@ -139,7 +139,6 @@ theorem exists_partialDiffeomorph_of_chain {n : ℕ} {E : Type u} {H : Type v}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} {M : Fin (n + 1) → Type u}
     [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace H (M i)]
-    [∀ i, IsManifold I ∞ (M i)]
     (F : ∀ i : Fin n,
       PartialDiffeomorph I I (M i.succ) (M i.castSucc) ∞)
     (x : ∀ i, M i)

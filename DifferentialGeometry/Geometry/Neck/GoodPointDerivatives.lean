@@ -67,7 +67,7 @@ section WitnessData
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}  {x : M}
+variable {D : RealTimeInterval} {x : M}
 variable {t eps kappa : ℝ}
 
 end WitnessData
@@ -123,7 +123,7 @@ section Transport
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M]
-variable {D : RealTimeInterval}  {x : M} {t : ℝ}
+variable {D : RealTimeInterval} {x : M} {t : ℝ}
 
 end Transport
 

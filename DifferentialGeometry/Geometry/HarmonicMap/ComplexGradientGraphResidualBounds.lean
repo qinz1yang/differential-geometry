@@ -145,7 +145,6 @@ private theorem residualPrincipal_slice_jet_bounds
         add_le_add ((ContinuousLinearMap.opNorm_comp_le _ _).trans
           (mul_le_mul hnT hAlbound (norm_nonneg _) (by positivity))) hcurveBound
       _ ≤ C * (‖q - q0‖ * ‖T‖ + 1) := by
-        change (2 * ‖T‖) * (CA * ‖q - q0‖) + M ≤ C * (‖q - q0‖ * ‖T‖ + 1)
         calc
           _ = (2 * CA) * (‖q - q0‖ * ‖T‖) + M := by ring
           _ ≤ C * (‖q - q0‖ * ‖T‖) + C :=

@@ -72,7 +72,7 @@ theorem gMinus_target (i : Fin F.count) :
     have := (gMinus F i).map_source hy
     rwa [gMinus_apply i hp, show ((q.1, -collarStretch (-q.2)).2 : ℝ) = -collarStretch (-q.2) from rfl, hr] at this
 
-theorem gPlus_eventuallyEq_id (i : Fin F.count) {q : Torus × ℝ} (h1 : 7/8 < q.2) (h2 : q.2 < 1) :
+theorem gPlus_eventuallyEq_id (i : Fin F.count) {q : Torus × ℝ} (h1 : 7 / 8 < q.2) (h2 : q.2 < 1) :
     gPlus F i =ᶠ[nhds (F.collar i q)] id := by
   have hq : q ∈ signedCollarSource := ⟨by linarith, h2⟩
   have hopen := isOpen_collarImage i (a := 7/8) (b := 1) (by norm_num) le_rfl
@@ -82,7 +82,7 @@ theorem gPlus_eventuallyEq_id (i : Fin F.count) {q : Torus × ℝ} (h1 : 7/8 < q
   rw [gPlus_apply i hq', rho_of_ge h1'.le]
   rfl
 
-theorem gMinus_eventuallyEq_id (i : Fin F.count) {q : Torus × ℝ} (h1 : -1 < q.2) (h2 : q.2 < -7/8) :
+theorem gMinus_eventuallyEq_id (i : Fin F.count) {q : Torus × ℝ} (h1 : -1 < q.2) (h2 : q.2 < -7 / 8) :
     gMinus F i =ᶠ[nhds (F.collar i q)] id := by
   have hq : q ∈ signedCollarSource := ⟨h1, by linarith⟩
   have hopen := isOpen_collarImage i (a := -1) (b := -7/8) le_rfl (by norm_num)

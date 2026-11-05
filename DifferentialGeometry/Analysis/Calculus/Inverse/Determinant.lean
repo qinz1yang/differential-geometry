@@ -16,7 +16,7 @@ open scoped Topology
 namespace DifferentialGeometry.Analysis
 
 theorem det_fderiv_ne_zero_of_eventually_leftInverse {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E] {f g : E → E} {x : E}
+    [NormedSpace ℝ E] {f g : E → E} {x : E}
     (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g (f x))
     (h : ∀ᶠ y in 𝓝 x, g (f y) = y) :
     LinearMap.det (fderiv ℝ f x : E →ₗ[ℝ] E) ≠ 0 := by

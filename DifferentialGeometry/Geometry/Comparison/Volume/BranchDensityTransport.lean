@@ -209,6 +209,5 @@ theorem hasDerivAt_paramDensity_ratio_inv_sqrt_radial_one
   first
     | exact paramDensityInvSqrt_algebra_left hs hr'
     | exact paramDensityInvSqrt_algebra_right hs hr'
-    | (field_simp [hxne, ne_of_gt hdenpos]; ring)
 
 end DifferentialGeometry.Geometry.Riemannian.VolumeComparison

@@ -31,7 +31,7 @@ theorem exists_forall_norm_le_of_isCompact
 namespace Calculus
 
 theorem exists_nonneg_abs_bound_of_finite_continuousOn {X : Type*} [TopologicalSpace X]
-    {K : Set X} (hK : IsCompact K) {ι : Type*} [Finite ι] [Nonempty ι] {f : ι → X → ℝ}
+    {K : Set X} (hK : IsCompact K) {ι : Type*} [Finite ι] {f : ι → X → ℝ}
     (hf : ∀ i, ContinuousOn (f i) K) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ K, ∀ i, |f i x| ≤ C := by
   classical

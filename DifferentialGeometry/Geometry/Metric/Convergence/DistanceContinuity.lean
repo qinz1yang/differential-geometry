@@ -14,7 +14,7 @@ namespace DifferentialGeometry
 theorem tendsto_metricDistance_map_of_local_comparison
     {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    [FiniteDimensional ℝ E'] {H H' : Type*} [TopologicalSpace H] [TopologicalSpace H']
+    {H H' : Type*} [TopologicalSpace H] [TopologicalSpace H']
     {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
     {N : ℕ → Type*} [(i : ℕ) → TopologicalSpace (N i)]

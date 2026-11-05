@@ -22,7 +22,7 @@ theorem exists_integral_sq_threshold_of_holder {X Y : Type*}
     [MeasureSpace X] [BorelSpace X]
     [MeasureTheory.IsFiniteMeasureOnCompacts (volume : Measure X)]
     [Measure.IsOpenPosMeasure (volume : Measure X)]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup Y]
     {R alpha H : ℝ} (hR : 0 < R) (halpha : 0 < alpha) (_hH : 0 ≤ H)
     {e : Y} (he : ‖e‖ = 1) :
     ∃ epsilon > 0, ∀ G : X → Y,

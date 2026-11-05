@@ -14,7 +14,7 @@ open scoped Topology ContDiff
 namespace DifferentialGeometry.Analysis
 
 theorem range_fderiv_le_of_image_germ_eq {X Y E : Type*}
-    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {f : X → E} {g : Y → E} {s : Set X} {t : Set Y}

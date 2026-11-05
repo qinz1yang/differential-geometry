@@ -96,10 +96,35 @@ theorem normal_scalar_secondFundamentalForm_disk_trace_eq_sum_orthonormal
     mul_inv_cancel₀ (ne_of_gt hdet)
   have hq : MetricInverseInBasis gN z c q := by
     intro i j
-    fin_cases i <;> fin_cases j <;> constructor <;>
-      simp [Fin.sum_univ_two, hq00, hq01, hq10, hq11,
-        hc0, hc1, h00, h01, h10, h11] <;>
-      solve | ring | linear_combination hcancel
+    fin_cases i <;> fin_cases j
+    · constructor
+      · simp only [Fin.zero_eta, Fin.isValue, hc0, Fin.sum_univ_two, hq00, h00,
+          hq01, hc1, h10, ↓reduceIte]
+        linear_combination hcancel
+      · simp only [Fin.zero_eta, Fin.isValue, hc0, Fin.sum_univ_two, h00, hq00,
+          hc1, h01, hq10, ↓reduceIte]
+        linear_combination hcancel
+    · constructor
+      · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, hc1, Fin.sum_univ_two,
+          hq00, hc0, h01, hq01, h11, zero_ne_one, ↓reduceIte]
+        ring
+      · simp only [Fin.zero_eta, Fin.isValue, hc0, Fin.mk_one, Fin.sum_univ_two,
+          h00, hq01, hc1, h01, hq11, zero_ne_one, ↓reduceIte]
+        ring
+    · constructor
+      · simp only [Fin.mk_one, Fin.isValue, Fin.zero_eta, hc0, Fin.sum_univ_two,
+          hq10, h00, hq11, hc1, h10, one_ne_zero, ↓reduceIte]
+        ring
+      · simp only [Fin.mk_one, Fin.isValue, hc1, Fin.zero_eta, Fin.sum_univ_two,
+          hc0, h10, hq00, h11, hq10, one_ne_zero, ↓reduceIte]
+        ring
+    · constructor
+      · simp only [Fin.mk_one, Fin.isValue, hc1, Fin.sum_univ_two, hq10, hc0,
+          h01, hq11, h11, ↓reduceIte]
+        linear_combination hcancel
+      · simp only [Fin.mk_one, Fin.isValue, hc1, Fin.sum_univ_two, hc0, h10,
+          hq01, h11, hq11, ↓reduceIte]
+        linear_combination hcancel
   let Hν : TangentSpace 𝓘(ℝ, ℂ) z →L[ℝ]
       TangentSpace 𝓘(ℝ, ℂ) z →L[ℝ] ℝ :=
     (ContinuousLinearMap.compL ℝ (TangentSpace 𝓘(ℝ, ℂ) z)

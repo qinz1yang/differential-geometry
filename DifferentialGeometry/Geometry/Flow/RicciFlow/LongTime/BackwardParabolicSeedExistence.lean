@@ -294,7 +294,7 @@ theorem exists_backward_parabolic_seed_ball_of_pinching {P : OrientedThreeStage.
       refine (ENNReal.ofReal_le_ofReal ?_).trans
         (hyvol y hyB (σ * κ * θ * r) (by positivity) ?_)
       · have h3 : 0 ≤ (σ * κ * θ * r) ^ 3 := by positivity
-        convert mul_le_mul_of_nonneg_right hc₁ϖ h3 using 1 <;> ring
+        convert mul_le_mul_of_nonneg_right hc₁ϖ h3 using 1
       · have hbound : σ * κ * θ * r ≤ (θ * r) / 16 := by
           convert mul_le_mul_of_nonneg_right hσκ hr0.le using 1 <;> ring
         exact hbound.trans ((div_le_self hr0.le (by norm_num)).trans hθr)
@@ -317,7 +317,7 @@ theorem exists_backward_parabolic_seed_ball_of_pinching {P : OrientedThreeStage.
         exact hκ2K
       have hr1le : κ * (θ * r) ≤ 1 / 8 * (θ * r) := mul_le_mul_of_nonneg_right hκ8 hr0.le
       have hr1ρ : κ * (θ * r) ≤ θ * r / 8 := by
-        convert hr1le using 1 <;> ring
+        convert hr1le using 1; ring
       have hwin : ((sliceTop s : Icc (0 : ℝ) s.history.horizon) : ℝ) - τ₂ * (θ * r) ^ 2 ≤ v := by
         change s.time - τ₂ * (θ * r) ^ 2 ≤ v
         calc s.time - τ₂ * (θ * r) ^ 2 ≤ s.time - (κ ^ 2 * m) * (θ * r) ^ 2 :=
@@ -332,7 +332,7 @@ theorem exists_backward_parabolic_seed_ball_of_pinching {P : OrientedThreeStage.
           (hyvol y hyB (κ * (θ * r)) hr1
             (((mul_le_mul_of_nonneg_right hκ1 hr0.le).trans_eq (one_mul _)).trans hθr))
         have h3 : 0 ≤ (κ * (θ * r)) ^ 3 := by positivity
-        convert mul_le_mul_of_nonneg_right hhalf h3 using 1 <;> ring
+        convert mul_le_mul_of_nonneg_right hhalf h3 using 1
       obtain ⟨_, hvolv⟩ := hkl s.history (sliceTop s) y (κ * (θ * r))
         ((s.time - v) / (κ * (θ * r)) ^ 2) (K * ((θ * r) ^ 2)⁻¹) v hvt
         (X.restrictFirst (s.history.activeStage_mono hav) (s.history.activeStage_mono hvt))
@@ -365,6 +365,6 @@ theorem exists_backward_parabolic_seed_ball_of_pinching {P : OrientedThreeStage.
           exact hvolv)
       refine (ENNReal.ofReal_le_ofReal ?_).trans hvol'
       have h3 : 0 ≤ (σ * κ * θ * r) ^ 3 := by positivity
-      convert mul_le_mul_of_nonneg_right hc₁sd h3 using 1 <;> ring
+      convert mul_le_mul_of_nonneg_right hc₁sd h3 using 1
 
 end DifferentialGeometry.RicciFlow.LongTime

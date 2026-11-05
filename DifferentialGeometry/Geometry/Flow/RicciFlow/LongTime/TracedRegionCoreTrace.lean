@@ -64,7 +64,7 @@ private theorem tube_depth_bound_S147 {τ θ a ρ R : ℝ}
 private theorem tube_curvature_scale_S147 (K r : ℝ) (hr : 0 < r) :
     K / (r / 40) ^ 2 = 1600 * K * (r ^ 2)⁻¹ := by
   field_simp [hr.ne']
-  <;> ring
+  ring
 
 theorem hFEcore_of_trace_T
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)

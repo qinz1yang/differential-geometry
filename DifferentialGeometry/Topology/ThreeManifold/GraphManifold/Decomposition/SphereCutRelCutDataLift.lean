@@ -37,7 +37,7 @@ theorem isClosedEmbedding_map (hinj : Injective P.map) :
 
 theorem exists_lift_of_injective (hinj : Injective P.map)
     {EX HX X : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [TopologicalSpace HX]
-    {K : ModelWithCorners ℝ EX HX} [TopologicalSpace X] [ChartedSpace HX X] [IsManifold K ∞ X]
+    {K : ModelWithCorners ℝ EX HX} [TopologicalSpace X] [ChartedSpace HX X]
     (c : PartialDiffeomorph K W.model X W.Carrier ∞) (hc : c.target ⊆ range P.map) :
     ∃ c' : PartialDiffeomorph K (𝓡∂ 3) X P.Piece ∞,
       c'.source = c.source ∧ c'.target = P.map ⁻¹' c.target ∧

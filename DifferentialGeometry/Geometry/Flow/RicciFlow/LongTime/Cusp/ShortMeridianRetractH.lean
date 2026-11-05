@@ -58,7 +58,7 @@ theorem rho_cuspMap (b : ℝ) (q : Fin T.count) (c : CuspHalfSpace) :
   classical
   have h : ∃ (q' : Fin T.count) (c' : CuspHalfSpace), T.cuspMap q' c' = T.cuspMap q c :=
     ⟨q, c, rfl⟩
-  rw [rho, dif_pos h]
+  rw [rho, dite_eq_left h]
   have key : ∀ (a : Fin T.count) (d : CuspHalfSpace), T.cuspMap a d = T.cuspMap q c →
       T.cuspMap a (cutoff b d) = T.cuspMap q (cutoff b c) := by
     intro a d hd

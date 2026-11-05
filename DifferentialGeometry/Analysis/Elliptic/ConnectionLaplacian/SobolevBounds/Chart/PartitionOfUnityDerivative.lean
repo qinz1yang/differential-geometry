@@ -68,6 +68,7 @@ private lemma chartPouEucl_apply_of_notMem (α : M) {y : EuclN}
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 open Classical in
+omit [T2Space M] [SigmaCompactSpace M] in
 private lemma contDiff_chartPullback_zeroExtension (α : M) (f : M → ℝ)
     (hf_smooth : ContMDiff I (𝓘(ℝ, ℝ)) ∞ f)
     (hf_support : tsupport f ⊆ (chartAt H α).source) :
@@ -144,7 +145,7 @@ private lemma contDiff_chartPullback_zeroExtension (α : M) (f : M → ℝ)
         z ∈ chartTargetEuclid (I := I) (M := M) α
     · rw [ite_eq_left hz_target]
       obtain ⟨w, hw_target, hwz⟩ := hz_target
-      show f ((extChartAt I α).symm (unchart z)) = 0
+      change f ((extChartAt I α).symm (unchart z)) = 0
       have h_eq : unchart z = w := by
         rw [← hwz]; exact hcancel w
       by_contra hne_f

@@ -807,7 +807,7 @@ private theorem flow_chartGramMatrix_alpha_continuousWithinAt
     simpa only [Function.comp_def] using hcompS'
   exact hcompS''.mono_of_mem_nhdsWithin hS'_mem
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem pullback_chartGram_eq_chart_sum
     (g_DT : ℝ → SmoothRiemannianMetric I M)
     (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M)) (t : ℝ)

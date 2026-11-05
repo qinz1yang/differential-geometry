@@ -21,7 +21,7 @@ universe uM uE uH uP
 theorem lVelocity_parameter_ray_eq_mfderiv
     {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type uM} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+    {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
     {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P]
     (f : P → M) (hf : MDifferentiableAt 𝓘(ℝ, P) I f 0) (ξ : P) :
     (lVelocity (I := I) (fun u : ℝ => f (u • ξ)) 0 : E) =

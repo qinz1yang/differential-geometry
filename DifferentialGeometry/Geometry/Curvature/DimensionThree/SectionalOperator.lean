@@ -69,7 +69,7 @@ private def pairEquiv : Fin 3 ≃ Set.powersetCard (Fin 3) 2 :=
 
 
 private theorem exteriorPower_basis_repr_pair
-    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (B : OrthonormalBasis (Fin 3) ℝ V) (i : Fin 3) (u v : V) :
     (B.toBasis.exteriorPower 2).repr (exteriorPower.ιMulti ℝ 2 ![u, v]) (pairSet i) =
       B.repr u (DifferentialGeometry.Tensor.LinearAlgebra.bivectorIndex3 i).1 *

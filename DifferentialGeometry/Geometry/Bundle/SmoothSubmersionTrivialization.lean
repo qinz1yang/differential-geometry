@@ -24,7 +24,7 @@ theorem exists_smoothTrivialization_of_prodChart
     [NormedAddCommGroup EF] [NormedSpace ℝ EF] [TopologicalSpace HF]
     [FiniteDimensional ℝ EF]
     {IF : ModelWithCorners ℝ EF HF}
-    [TopologicalSpace F] [ChartedSpace HF F] [IsManifold IF ∞ F] [Nonempty F]
+    [TopologicalSpace F] [ChartedSpace HF F] [Nonempty F]
     [NormedAddCommGroup EB] [NormedSpace ℝ EB] [TopologicalSpace HB]
     [FiniteDimensional ℝ EB]
     {IB : ModelWithCorners ℝ EB HB}

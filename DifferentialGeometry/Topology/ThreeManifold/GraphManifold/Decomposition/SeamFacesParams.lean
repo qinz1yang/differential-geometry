@@ -44,7 +44,7 @@ theorem isSmoothEmbedding_of_interior (W : CompactCarrier.{u}) {ES HS : Type*}
 theorem isSmoothEmbedding_piece_comp {W : CompactCarrier.{u}} (P : PieceEmbedding W)
     {ES HS : Type*} [NormedAddCommGroup ES] [NormedSpace ℝ ES] [FiniteDimensional ℝ ES]
     [Nontrivial ES] [TopologicalSpace HS] {IS : ModelWithCorners ℝ ES HS} [IS.Boundaryless]
-    {S : Type*} [TopologicalSpace S] [ChartedSpace HS S] [IsManifold IS ∞ S] [CompactSpace S]
+    {S : Type*} [TopologicalSpace S] [ChartedSpace HS S] [IsManifold IS ∞ S]
     {ζ : S → P.Piece} (hζ : IsSmoothEmbedding IS (𝓡∂ 3) ∞ ζ)
     (hint : ∀ z, P.map (ζ z) ∈ W.interior) :
     IsSmoothEmbedding IS W.model ∞ (P.map ∘ ζ) :=

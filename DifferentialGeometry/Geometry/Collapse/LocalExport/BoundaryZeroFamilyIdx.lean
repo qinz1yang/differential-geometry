@@ -373,7 +373,7 @@ theorem uniform_joint_zero_witnesses_boundary_succ :
   obtain ⟨Ns, tNs, cNs, hNs, hhom, hloc⟩ := hC.2.2.2
   obtain ⟨Hc⟩ := hC.1
   obtain ⟨φ⟩ := hloc.1
-  letI : ProperSpace C := hC.2.1
+  let : ProperSpace C := hC.2.1
   exact ⟨C, mC, o, hC.1, hC.2.1, hC.2.2.1, Ns, tNs, cNs, hNs, hhom, hbuf', hloc.1,
     exists_buffered_radial_cutoff_at_scale (ĝ n) (inducedMetricSpace_hmetric (ĝ n))
       (mul_pos hs hr) φ Hc hbuf' hε hε1 hδr he he1, hloc.2⟩

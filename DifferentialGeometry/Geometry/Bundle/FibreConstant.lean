@@ -21,8 +21,8 @@ theorem exists_contMDiffOn_descend_of_fibreConst
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     [TopologicalSpace X] [TopologicalSpace B]
     {IE : ModelWithCorners ℝ E HE} {IB : ModelWithCorners ℝ F HB}
-    [ChartedSpace HE X] [IsManifold IE ∞ X]
-    [ChartedSpace HB B] [IsManifold IB ∞ B]
+    [ChartedSpace HE X]
+    [ChartedSpace HB B]
     (π : X → B) (V : TopologicalSpace.Opens B) (hπ : ContMDiff IE IB ∞ π)
     (hsec : ∀ b ∈ V, ∃ (U : TopologicalSpace.Opens B) (s : U → X),
       b ∈ U ∧ ContMDiff IB IE ∞ s ∧ ∀ c : U, π (s c) = c)

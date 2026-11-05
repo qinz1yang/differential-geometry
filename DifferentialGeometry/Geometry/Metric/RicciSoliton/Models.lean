@@ -169,9 +169,6 @@ theorem gaussianPotential_normGradSqFun (x : E) :
     normGradSqFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
         (gaussianPotential (E := E)) x = gaussianPotential x := by
   rw [normGradSqFun_def, inner_gradFun, gaussianPotential_mfderiv]
-  change (1 / 2 : Real) * @inner Real E _ x
-      (gradFun (I := 𝓘(Real, E)) (euclideanMetric (E := E))
-        (gaussianPotential (E := E)) x) = gaussianPotential x
   rw [gaussianPotential_gradFun, real_inner_smul_right,
     gaussianPotential_apply, real_inner_self_eq_norm_sq]
   ring

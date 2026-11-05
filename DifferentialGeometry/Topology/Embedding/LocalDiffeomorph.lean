@@ -217,7 +217,7 @@ theorem IsImmersionAt.of_comp_isLocalDiffeomorphAt
     [I.Boundaryless] [J.Boundaryless] [K.Boundaryless]
     {N P M : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
     [TopologicalSpace P] [ChartedSpace H' P] [IsManifold J ∞ P]
-    [TopologicalSpace M] [ChartedSpace H'' M] [IsManifold K ∞ M]
+    [TopologicalSpace M] [ChartedSpace H'' M]
     {f : N → P} {g : P → M} {x : N}
     (hf : IsLocalDiffeomorphAt I J ∞ f x)
     (hgf : IsImmersionAt I K ∞ (g ∘ f) x) :
@@ -232,19 +232,19 @@ theorem IsImmersionAt.of_comp_isLocalDiffeomorphAt
     hgf.isImmersionAtOfComplement_complement
   have hlocC : IsImmersionAtOfComplement C' J I ∞ hf.localInverse (f x) :=
     hlocImm.isImmersionAtOfComplement_complement
-  haveI : FiniteDimensional ℝ C :=
+  have : FiniteDimensional ℝ C :=
     FiniteDimensional.of_injective
       ((hgfC.equiv : (E × C) ≃L[ℝ] G).toLinearEquiv.toLinearMap.comp (LinearMap.inr ℝ E C))
       (hgfC.equiv.injective.comp LinearMap.inr_injective)
-  haveI : FiniteDimensional ℝ C' :=
+  have : FiniteDimensional ℝ C' :=
     FiniteDimensional.of_injective
       ((hlocC.equiv : (F × C') ≃L[ℝ] E).toLinearEquiv.toLinearMap.comp (LinearMap.inr ℝ F C'))
       (hlocC.equiv.injective.comp LinearMap.inr_injective)
-  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
-  haveI : CompleteSpace F := FiniteDimensional.complete ℝ F
-  haveI : CompleteSpace G := FiniteDimensional.complete ℝ G
-  haveI : CompleteSpace C := FiniteDimensional.complete ℝ C
-  haveI : CompleteSpace C' := FiniteDimensional.complete ℝ C'
+  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace F := FiniteDimensional.complete ℝ F
+  have : CompleteSpace G := FiniteDimensional.complete ℝ G
+  have : CompleteSpace C := FiniteDimensional.complete ℝ C
+  have : CompleteSpace C' := FiniteDimensional.complete ℝ C'
   have hxinv : hf.localInverse (f x) = x :=
     hf.localInverse_left_inv hf.localInverse_mem_target
   have hgfC' : IsImmersionAtOfComplement C I K ∞ (g ∘ f) (hf.localInverse (f x)) := by
@@ -260,7 +260,7 @@ theorem IsImmersionAt.of_comp_isLocalDiffeomorphAt
 
 
 theorem exists_isOpen_slice_preimage_range
-    {M : Type*} [NormedAddCommGroup M] [NormedSpace ℝ M] [FiniteDimensional ℝ M]
+    {M : Type*} [NormedAddCommGroup M] [NormedSpace ℝ M]
     {γ : AddCircle (1 : ℝ) → M}
     (hγ : IsSmoothEmbedding 𝓘(ℝ, ℝ) 𝓘(ℝ, M) ∞ γ)
     {B : (ℝ × ℝ) ≃ₘ[ℝ] M} {U : Set ℝ} (hU : IsOpen U) (a : ℝ)

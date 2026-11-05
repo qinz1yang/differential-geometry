@@ -220,14 +220,14 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
         (∀ p q : Cylinder,
           UniversalCover.proj (Psi p) = UniversalCover.proj (Psi q) ↔
             q = p ∨ q = (-p.1, -p.2))) := by
-  haveI : IsManifold (𝓡 2) ∞ SphereTwo := inferInstance
-  haveI : IsManifold CylinderI ∞ Cylinder := inferInstance
-  haveI : IsManifold (𝓡 2) 1 SphereTwo :=
+  have : IsManifold (𝓡 2) ∞ SphereTwo := inferInstance
+  have : IsManifold CylinderI ∞ Cylinder := inferInstance
+  have : IsManifold (𝓡 2) 1 SphereTwo :=
     IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold CylinderI 1 Cylinder :=
+  have : IsManifold CylinderI 1 Cylinder :=
     IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold I ∞ (UniversalCover M) := inferInstance
-  haveI : IsManifold I 1 (UniversalCover M) :=
+  have : IsManifold I ∞ (UniversalCover M) := inferInstance
+  have : IsManifold I 1 (UniversalCover M) :=
     IsManifold.of_le (n := ∞) (by decide)
   obtain ⟨C, Psi, hmetric, hpotential⟩ := hclass
   have hspos : 0 < Real.sqrt sigma := Real.sqrt_pos.mpr hsigma
@@ -321,9 +321,9 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
         (hpotential := hcover_potential)
     · intro x v w
       rw [← hcover_pull, localPullMetric_inner]
-  haveI : SimplyConnectedSpace Cylinder :=
+  have : SimplyConnectedSpace Cylinder :=
     DifferentialGeometry.Topology.simplyConnectedSpace_sphereTwo_prod_real
-  haveI : LocallyPathConnectedSpace Cylinder :=
+  have : LocallyPathConnectedSpace Cylinder :=
     DifferentialGeometry.Topology.Manifold.locallyPathConnectedSpace_of_modelWithCorners CylinderI
   have hdown_up : ∀ y : Cylinder, down (up y) = y := by
     intro y

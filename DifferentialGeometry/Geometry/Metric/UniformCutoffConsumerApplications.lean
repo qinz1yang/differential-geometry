@@ -36,7 +36,7 @@ theorem scalar_zero_marker (e₀ : H) (Q : ℕ → Submodule ℝ H)
         (ℝ ∙ e₀) ≤ (Q k)ᗮ)
     {r : ℝ} (hr : 0 ≤ r) (p : X) (h0 : ⟪e₀, g 0 p⟫_ℝ = 0) :
     ∀ k, ⟪e₀, g k p⟫_ℝ = 0 ∧ |⟪e₀, g k p⟫_ℝ| ≤ r / 32 := by
-  haveI : (ℝ ∙ e₀).HasOrthogonalProjection := inferInstance
+  have : (ℝ ∙ e₀).HasOrthogonalProjection := inferInstance
   have hJ : ∀ z, innerSL ℝ e₀ z = innerSL ℝ e₀ ((ℝ ∙ e₀).starProjection z) := fun z => by
     rw [innerSL_apply_apply, innerSL_apply_apply,
       ← Submodule.inner_starProjection_left_eq_right,

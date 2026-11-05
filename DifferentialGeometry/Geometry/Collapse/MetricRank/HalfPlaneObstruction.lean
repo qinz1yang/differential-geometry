@@ -93,9 +93,9 @@ theorem halfdisc_third_point_close (c : EuclideanSpace ℝ (Fin 2)) (hc : 0 ≤ 
   · intro i
     fin_cases i
     · simpa using hcR
-    · show ‖(!₂[-11 / 2, 0] : EuclideanSpace ℝ (Fin 2))‖ ≤ 551 / 100
+    · change ‖(!₂[-11 / 2, 0] : EuclideanSpace ℝ (Fin 2))‖ ≤ 551 / 100
       rw [hA]; norm_num
-    · show ‖(!₂[11 / 2, 0] : EuclideanSpace ℝ (Fin 2))‖ ≤ 551 / 100
+    · change ‖(!₂[11 / 2, 0] : EuclideanSpace ℝ (Fin 2))‖ ≤ 551 / 100
       rw [hB]; norm_num
   · intro i j hij
     fin_cases i <;> fin_cases j
@@ -104,12 +104,12 @@ theorem halfdisc_third_point_close (c : EuclideanSpace ℝ (Fin 2)) (hc : 0 ≤ 
     · simpa using hcon.2
     · rw [norm_sub_rev]; simpa using hcon.1
     · exact absurd rfl hij
-    · show 5 * Real.sqrt 3 - 19 / 25 <
+    · change 5 * Real.sqrt 3 - 19 / 25 <
         ‖(!₂[-11 / 2, 0] : EuclideanSpace ℝ (Fin 2)) - !₂[11 / 2, 0]‖
       rw [hAB]
       linarith
     · rw [norm_sub_rev]; simpa using hcon.2
-    · show 5 * Real.sqrt 3 - 19 / 25 <
+    · change 5 * Real.sqrt 3 - 19 / 25 <
         ‖(!₂[11 / 2, 0] : EuclideanSpace ℝ (Fin 2)) - !₂[-11 / 2, 0]‖
       rw [norm_sub_rev, hAB]
       linarith

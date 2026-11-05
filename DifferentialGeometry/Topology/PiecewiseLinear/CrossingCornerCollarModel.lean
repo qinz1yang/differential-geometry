@@ -84,7 +84,7 @@ theorem section34_corner_push_isPLHomeomorphOn (a b : Bool) :
         intro c z
         cases a <;> cases b <;> apply Prod.ext <;>
           dsimp [section34CornerPush] <;>
-          simp only [smul_eq_mul, div_eq_mul_inv, mul_add, mul_assoc, mul_neg, neg_mul] }
+          simp only [div_eq_mul_inv, mul_add, mul_assoc, mul_neg, neg_mul] }
   have hP : IsPolyhedron (section34CornerBase a b ×ˢ Icc (0 : ℝ) 1) :=
     (section34_corner_base_isPolyhedron a b).prod isHPolytope_Icc.isPolyhedron
   exact isPLHomeomorphOn_of_isPiecewiseAffineOn_of_bijOn hP

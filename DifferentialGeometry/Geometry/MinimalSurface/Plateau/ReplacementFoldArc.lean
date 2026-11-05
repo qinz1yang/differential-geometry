@@ -280,6 +280,7 @@ private theorem arc_bijective_comp {ψ : ℂ → ℂ}
   exact (hbij _ (hmaps hz)).comp
     ((arcSourceDiffeomorph x).mfderivToContinuousLinearEquiv (by simp) z).bijective
 
+omit [T3Space M] in
 private theorem arc_chart_boundary_eq (d u : C(closedDisk, M))
     (e : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ 1)
     (hsrc : Metric.closedBall (0 : ℂ) 1 ⊆ e.source)

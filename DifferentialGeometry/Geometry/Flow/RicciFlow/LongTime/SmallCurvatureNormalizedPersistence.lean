@@ -232,8 +232,7 @@ theorem canonicalLateCore_of_normalizedS_hclos :
   have hBC := hB ε hε hsmall' hεW hεX hεN hεcone
   choose C hC hB' using hBC
   refine ⟨C, hC, ?_⟩
-  intro C1 C2 Ctime hC1 hC2 hCt
-  intro P g F q hanti hcan hder hgap hrest
+  intro C1 C2 Ctime hC1 hC2 hCt P g F q hanti hcan hder hgap hrest
   have evb : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),
           let K : ℕ → RetainedCoreHistory.{u} := fun k =>
             (F.tower.history (ind k)).rescale (c k) (hc k)
@@ -580,8 +579,7 @@ theorem s15_of_normalizedS_hclos :
   intro ε hε hsmall' hεW hεX hεN hεcone
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall' hεW hεX hεN hεcone
   refine ⟨C, hC, ?_⟩
-  intro C1 C2 Ctime hC1 hC2 hCt
-  intro P g F q hanti hcan hder hgap hrest
+  intro C1 C2 Ctime hC1 hC2 hCt P g F q hanti hcan hder hgap hrest
   exact DifferentialGeometry.RicciFlow.LongTime.largerBallCanonicalLateSupply_of_core
     (hB' hC1 hC2 hCt hanti hcan hder hgap hrest)
 

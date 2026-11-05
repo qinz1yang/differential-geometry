@@ -121,7 +121,7 @@ theorem hKcap (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfi
   obtain ⟨T₂, hT₂⟩ := hdec δ₂ hδ₂
   refine ⟨max (max T₁ T₂) Tcap + θ + 1, ?_⟩
   intro s hTs T₀ hT₀ hT₀s p records hrec_ y hcap z' hz'
-  letI : IsManifold ThreeModel 1 s.stage.Carrier :=
+  let : IsManifold ThreeModel 1 s.stage.Carrier :=
     IsManifold.of_le (I := ThreeModel) (n := ∞) (by decide)
   obtain ⟨hpd, hpn, hpf, hpc, hrad, hlink⟩ := hrec_
   obtain ⟨j, hj, hl, B, b, x, hxB, hxr, hage⟩ := hcap
@@ -185,7 +185,7 @@ theorem hKcap (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfi
   let G := (sliceSlab F s).restrictIncoming le_rfl (sliceSlab F s).lt le_rfl
   let L := (sliceSlab F s).endpointTerminalLimitMetric
     ((sliceHistory F s).stage (Fin.last (sliceHistory F s).eventCount))
-  letI : IsManifold ThreeModel 1 G.terminalRegularOpen :=
+  let : IsManifold ThreeModel 1 G.terminalRegularOpen :=
     IsManifold.of_le (I := ThreeModel) (n := ∞) (by decide)
   have hall : ∀ y' : s.stage.Carrier, y' ∈ G.terminalRegularRegion := by
     intro y'

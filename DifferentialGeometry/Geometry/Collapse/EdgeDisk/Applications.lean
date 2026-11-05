@@ -29,7 +29,7 @@ theorem edgeHeight_value_of_adjustedScale {ρ s A P R c₃ κ Δ : ℝ} (hR : 0 
     |A / s - P / ρ| < 2 * c₃ + 10 * (κ * Δ) := by
   have hρ : 0 < ρ := by
     have h := (lt_div_iff₀ hR).mp hρR
-    first | linarith only [h, hR] | linarith
+    first | linarith only [h, hR]
   have hS : |s / R - ρ / R| ≤ κ * (ρ / R) := by
     rw [← sub_div, abs_div, abs_of_pos hR, mul_div_assoc']
     exact div_le_div_of_nonneg_right hs hR.le
@@ -51,15 +51,15 @@ theorem adjustedScale_slow_const {ε : ℝ} (hε : |ε| ≤ 1) (x : ℝ) :
       ‖fderiv ℝ (fun _ : ℝ => (1 - 1 / 2) * (1 : ℝ) + 1 / 2 * (1 + ε)) x‖ ≤ (1 + 0 + 1 * 0) * 1 := by
   have h := adjustedScale_slow (ρ := fun _ : ℝ => (1 : ℝ)) (z := fun _ => 1 + ε)
     (χ := fun _ => 1 / 2) (Λ := 1) (K₁ := 1) (K₂ := 0) (K₃ := 0)
-    (by first | exact zero_le_one | norm_num)
-    (by first | (rw [mul_zero, add_zero]; exact le_refl 0) | norm_num)
+    (by first | exact zero_le_one)
+    (by first | (rw [mul_zero, add_zero]))
     (fun _ => differentiableAt_const _) (fun _ => one_pos)
-    (fun _ => by first | (rw [fderiv_const_apply, norm_zero]; exact zero_le_one) | simp)
+    (fun _ => by first | (rw [fderiv_const_apply, norm_zero]; exact zero_le_one))
     (fun _ => by norm_num)
     (fun _ _ => ⟨differentiableAt_const _, differentiableAt_const _,
-      by first | (rw [add_sub_cancel_left, mul_one, mul_one]; exact hε) | simpa using hε,
-      by first | (rw [fderiv_const_apply, norm_zero, zero_mul]; exact le_refl 0) | simp,
-      by first | (rw [fderiv_const_apply, norm_zero, zero_div]; exact le_refl 0) | simp⟩) x
+      by first | (rw [add_sub_cancel_left, mul_one, mul_one]; exact hε),
+      by first | (rw [fderiv_const_apply, norm_zero, zero_mul]),
+      by first | (rw [fderiv_const_apply, norm_zero, zero_div])⟩) x
   exact ⟨h.2.1, h.2.2⟩
 
 theorem circleHeight_upper_isProperMap :
@@ -75,7 +75,7 @@ theorem circle_surjective_of_injective {c : Circle → Circle} (hc : Continuous 
     (hinj : Function.Injective c) : Function.Surjective c := by
   have hrange := range_eq_of_range_subset_of_isEmbedding (F := EuclideanSpace ℝ (Fin 1))
     (d := (id : Circle → Circle)) hc hinj Topology.IsEmbedding.id
-    (by first | (intro x _; exact ⟨x, rfl⟩) | simp)
+    (by first | (intro x _; exact ⟨x, rfl⟩))
   rw [range_id] at hrange
   exact range_eq_univ.mp hrange
 
@@ -91,7 +91,7 @@ theorem circle_axis_points_isCompact :
     refine ⟨h1, ?_⟩
     have hz := Complex.abs_im_le_norm (z : ℂ)
     rw [Circle.norm_coe] at hz
-    first | linarith only [hz] | linarith
+    first | linarith only [hz]
 
 theorem corner_pair_plane_bijective :
     Function.Bijective fun w : ℝ × ℝ => ((2 : ℝ) * w.1, w.2) :=

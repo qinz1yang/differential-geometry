@@ -46,8 +46,7 @@ theorem hasDerivWithinAt_multilinear_affine_slots
     rw [hupd, ContinuousMultilinearMap.map_update_add,
       ContinuousMultilinearMap.map_update_smul]
     congr 2
-    · congr 1
-      funext i
+    · funext i
       fin_cases i <;> simp [affinePair, Function.update]
     · congr 1
       funext i
@@ -62,8 +61,7 @@ theorem hasDerivWithinAt_multilinear_affine_slots
     rw [hupd, ContinuousMultilinearMap.map_update_add,
       ContinuousMultilinearMap.map_update_smul]
     congr 2
-    · congr 1
-      funext i
+    · funext i
       fin_cases i <;> simp [affinePair, Function.update]
     · congr 1
       funext i
@@ -147,8 +145,7 @@ theorem hasDerivWithinAt_multilinear_affine_slots_four
     rw [hupd, ContinuousMultilinearMap.map_update_add,
       ContinuousMultilinearMap.map_update_smul]
     congr 2
-    · congr 1
-      funext i
+    · funext i
       fin_cases i <;> simp [affineQuad, Function.update]
     · congr 1
       funext i
@@ -163,8 +160,7 @@ theorem hasDerivWithinAt_multilinear_affine_slots_four
     rw [hupd, ContinuousMultilinearMap.map_update_add,
       ContinuousMultilinearMap.map_update_smul]
     congr 2
-    · congr 1
-      funext i
+    · funext i
       fin_cases i <;> simp [affineQuad, Function.update]
     · congr 1
       funext i
@@ -179,8 +175,7 @@ theorem hasDerivWithinAt_multilinear_affine_slots_four
     rw [hupd, ContinuousMultilinearMap.map_update_add,
       ContinuousMultilinearMap.map_update_smul]
     congr 2
-    · congr 1
-      funext i
+    · funext i
       fin_cases i <;> simp [affineQuad, Function.update]
     · congr 1
       funext i
@@ -195,8 +190,7 @@ theorem hasDerivWithinAt_multilinear_affine_slots_four
     rw [hupd, ContinuousMultilinearMap.map_update_add,
       ContinuousMultilinearMap.map_update_smul]
     congr 2
-    · congr 1
-      funext i
+    · funext i
       fin_cases i <;> simp [affineQuad, Function.update]
     · congr 1
       funext i
@@ -441,8 +435,7 @@ theorem hasDerivWithinAt_of_affine_slots
       rw [hslot, ContinuousMultilinearMap.map_update_add,
         ContinuousMultilinearMap.map_update_smul]
       congr 2
-      · congr 1
-        funext q
+      · funext q
         fin_cases q <;> simp [affinePair, Function.update]
       · congr 1
         funext q
@@ -459,8 +452,7 @@ theorem hasDerivWithinAt_of_affine_slots
       rw [hslot, ContinuousMultilinearMap.map_update_add,
         ContinuousMultilinearMap.map_update_smul]
       congr 2
-      · congr 1
-        funext q
+      · funext q
         fin_cases q <;> simp [affinePair, Function.update]
       · congr 1
         funext q

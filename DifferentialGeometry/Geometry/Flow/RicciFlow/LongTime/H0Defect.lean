@@ -37,7 +37,7 @@ theorem ricci_hyperbolic (H : FiniteVolumeHyperbolicModel.{u}) (x : H.Carrier)
 
 theorem defect_of_ckErr (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
-    [T2Space N] [SigmaCompactSpace N]
+    [T2Space N]
     (g' : SmoothRiemannianMetric (𝓡 3) N) {t : ℝ} (ht : 0 < t) (f : H.Carrier → N)
     (U : Opens H.Carrier) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hinj : ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y))

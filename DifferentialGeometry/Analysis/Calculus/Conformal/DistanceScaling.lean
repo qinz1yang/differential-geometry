@@ -14,7 +14,7 @@ open scoped Topology
 namespace DifferentialGeometry.Analysis
 
 theorem norm_fderiv_sq_mul_of_dist_sq_mul_eq {E : Type*}
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {F : E → E} {D : E → ℝ} {x : E}
     (hD : ContinuousAt D x) (hdiff : DifferentiableAt ℝ F x)
     (h : ∀ᶠ y in 𝓝 x, dist (F y) (F x) ^ 2 * D y * D x = dist y x ^ 2)
@@ -55,7 +55,7 @@ theorem norm_fderiv_sq_mul_of_dist_sq_mul_eq {E : Type*}
   simpa only [pow_two] using this
 
 theorem norm_fderiv_of_dist_sq_mul_eq {E : Type*}
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {F : E → E} {D : E → ℝ} {x : E}
     (hD : ContinuousAt D x) (hDx : D x ≠ 0) (hdiff : DifferentiableAt ℝ F x)
     (h : ∀ᶠ y in 𝓝 x, dist (F y) (F x) ^ 2 * D y * D x = dist y x ^ 2)
@@ -73,7 +73,7 @@ theorem norm_fderiv_of_dist_sq_mul_eq {E : Type*}
     _ = _ := by rw [hn]
 
 theorem isConformalMap_fderiv_of_dist_sq_mul_eq {E : Type*}
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {F : E → E} {D : E → ℝ} {x : E}
     (hD : ContinuousAt D x) (hDx : D x ≠ 0) (hdiff : DifferentiableAt ℝ F x)
     (h : ∀ᶠ y in 𝓝 x, dist (F y) (F x) ^ 2 * D y * D x = dist y x ^ 2) :

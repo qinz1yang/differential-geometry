@@ -93,8 +93,7 @@ theorem s3Act_apply (x : S3Lift) (u : EuclideanSpace ℝ (Fin 4)) :
       (x.1 : Quaternion ℝ) * s3Quat u * s3FibreUnit (Multiplicative.toAdd x.2) := by
   first
     | (rw [s3Act, LinearIsometryEquiv.trans_apply, LinearIsometryEquiv.trans_apply,
-        LinearIsometryEquiv.apply_symm_apply, s3QuatAct_apply]; rfl)
-    | simp [s3Act, s3QuatAct, quatLR, s3FibreUnitary]
+        LinearIsometryEquiv.apply_symm_apply, s3QuatAct_apply])
 
 def s3Diffeo (x : S3Lift) : RoundThree ≃ₘ⟮𝓡 3, 𝓡 3⟯ RoundThree :=
   sphereDiffeo (n := 3) (s3Act x)

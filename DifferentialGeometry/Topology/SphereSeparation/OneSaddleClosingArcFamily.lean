@@ -188,7 +188,7 @@ theorem exists_closing_arc_family_and_height_cap_inter_rectangle_of_one_saddle
     rw [mem_closedBall_zero_iff, norm_prod_le_iff]
     have hx : |z.1| ≤ k / 2 := abs_le.mpr hz.1
     have hy : |z.2| ≤ R / 2 := abs_le.mpr hz.2
-    simpa only [Real.norm_eq_abs] using And.intro (hx.trans (by first | linarith only [hk, hkR] | linarith)) (hy.trans (by first | linarith only [hR] | linarith))
+    simpa only [Real.norm_eq_abs] using And.intro (hx.trans (by first | linarith only [hk, hkR])) (hy.trans (by first | linarith only [hR]))
   have hzeroeq : L (e (β (0, 0))) = (B (0, 0), c + s) := by
     simpa using hgraph (0, 0) hzero
   have hcritical : ∀ x, (L (e x)).2 = c + s →
@@ -211,9 +211,9 @@ theorem exists_closing_arc_family_and_height_cap_inter_rectangle_of_one_saddle
   have hδcapbound : δ ≤ δcap / 2 := (min_le_right _ _).trans (min_le_left _ _)
   have hδparambound : δ ≤ δparam / 2 := (min_le_right _ _).trans (min_le_right _ _)
   let τ := δ / 2
-  have hτ : τ ∈ Ioo (0 : ℝ) δcap := ⟨half_pos hδ, by dsimp [τ]; first | linarith only [hδcapbound, hδ] | linarith⟩
-  have hτflow : τ ∈ Ioo (0 : ℝ) δflow := ⟨half_pos hδ, by dsimp [τ]; first | linarith only [hδflowbound, hδ] | linarith⟩
-  have hτparam : τ ∈ Icc (0 : ℝ) δparam := ⟨hτ.1.le, by dsimp [τ]; first | linarith only [hδparambound, hδ] | linarith⟩
+  have hτ : τ ∈ Ioo (0 : ℝ) δcap := ⟨half_pos hδ, by dsimp [τ]; first | linarith only [hδcapbound, hδ]⟩
+  have hτflow : τ ∈ Ioo (0 : ℝ) δflow := ⟨half_pos hδ, by dsimp [τ]; first | linarith only [hδflowbound, hδ]⟩
+  have hτparam : τ ∈ Icc (0 : ℝ) δparam := ⟨hτ.1.le, by dsimp [τ]; first | linarith only [hδparambound, hδ]⟩
   obtain ⟨_, _, _, _, _, _, hap, hregular,
       r, hr, hab, Acap, hAcap, hnormal, hcap, Ψ, hΨ, hΨi, hΨa, hlevels,
       hcontact, _, _, hcapgerm, hselected, _, _, _,
@@ -235,7 +235,7 @@ theorem exists_closing_arc_family_and_height_cap_inter_rectangle_of_one_saddle
     exact ⟨x, Prod.ext hxy hx⟩
   have hselectedh : B '' (saddleBandLevelCurve s τ σ '' Icc (-h) h) ⊆ G '' sphere 0 r := by
     exact (image_mono (image_mono (Icc_subset_Icc
-      (show -k ≤ -h by first | linarith only [hhv, hvk, hk] | linarith) (show h ≤ k by first | linarith only [hhv, hvk, hk] | linarith)))).trans hselected
+      (show -k ≤ -h by first | linarith only [hhv, hvk, hk]) (show h ≤ k by first | linarith only [hhv, hvk, hk])))).trans hselected
   obtain ⟨γ, η, hγ, hη, hηemb, hηeq, hγ0, hγ1, hunion, hinter⟩ :=
     exists_saddleBandLevelCurve_complementary_arc_lift heL B G hs.le hτ.1 hh
       (hhv.trans hvone) hr hselectedh hcircle
@@ -262,27 +262,27 @@ theorem exists_closing_arc_family_and_height_cap_inter_rectangle_of_one_saddle
     change ((L ∘ e) (η u)).1 ∈ O
     rw [hηeq]
     exact (hOlevel.symm.subset ((hunion ▸ subset_union_right) (mem_range_self u))).1
-  have hwindow : δ + |τ| < δflow := by rw [abs_of_pos hτ.1]; dsimp [τ]; first | linarith only [hδflowbound, hδ] | linarith
+  have hwindow : δ + |τ| < δflow := by rw [abs_of_pos hτ.1]; dsimp [τ]; first | linarith only [hδflowbound, hδ]
   have hfamily := contMDiff_and_isSmoothEmbedding_level_arc_transport heL hγ hη Φ hΦ hΦi hΦ0
     hN' hηN' hwindow (fun t ht x hx => hheight x hx.1 t ht) hηeq Aflow
     (fun t ht x => (hAflowe t ht x).1)
   have hκsmall (u : ℝ) (hu : u ∈ Icc (-h) h) :
       saddleBandLevelCurve s τ σ u ∈ Ioo (-(k / 2)) (k / 2) ×ˢ Ioo (-(R / 4)) (R / 4) :=
-    hparams τ hτparam σ hσmem ⟨u, ⟨by first | linarith only [hu.1, hhv] | linarith, by first | linarith only [hu.2, hhv] | linarith⟩, rfl⟩
+    hparams τ hτparam σ hσmem ⟨u, ⟨by first | linarith only [hu.1, hhv], by first | linarith only [hu.2, hhv]⟩, rfl⟩
   have hκbox (u : ℝ) (hu : u ∈ Icc (-h) h) :
       saddleBandLevelCurve s τ σ u ∈ Icc (-(k / 2)) (k / 2) ×ˢ Icc (-(R / 2)) (R / 2) := by
     have ht := hκsmall u hu
-    exact ⟨⟨ht.1.1.le, ht.1.2.le⟩, ⟨by first | linarith only [ht.2.1, hR] | linarith, by first | linarith only [ht.2.2, hR] | linarith⟩⟩
+    exact ⟨⟨ht.1.1.le, ht.1.2.le⟩, ⟨by first | linarith only [ht.2.1, hR], by first | linarith only [ht.2.2, hR]⟩⟩
   have huone (u : ℝ) (hu : u ∈ Icc (-h) h) : u ∈ Ioo (-1 : ℝ) 1 := by
-    constructor <;> first | linarith only [hu.1, hu.2, hhv, hvone] | linarith
+    constructor <;> first | linarith only [hu.1, hu.2, hhv, hvone]
   have hκheight (u : ℝ) (hu : u ∈ Icc (-h) h) :=
     saddleBandLevelCurve_height hs.le hτ.1 hσ (huone u hu) c
   have hendP (u : ℝ) (hu : u = -h ∨ u = h) : β (saddleBandLevelCurve s τ σ u) ∈ P := by
-    have hucc : u ∈ Icc (-h) h := by rcases hu with rfl | rfl <;> constructor <;> first | linarith only [hh] | linarith
+    have hucc : u ∈ Icc (-h) h := by rcases hu with rfl | rfl <;> constructor <;> first | linarith only [hh]
     apply hCP
     refine ⟨saddleBandLevelCurve s τ σ u, ⟨hκbox u hucc, ?_, ?_⟩, rfl⟩
     · change h ^ 2 ≤ u ^ 2
-      rcases hu with rfl | rfl <;> first | nlinarith only [hh] | nlinarith
+      rcases hu with rfl | rfl <;> first | nlinarith only [hh]
     · rw [hκheight u hucc]
       have heq : c + s + τ - (c + s) = τ := by ring
       rw [heq, abs_of_pos hτ.1]
@@ -294,10 +294,10 @@ theorem exists_closing_arc_family_and_height_cap_inter_rectangle_of_one_saddle
     change (B (saddleBandLevelCurve s τ σ u), c + s + τ) = L (e (β (saddleBandLevelCurve s τ σ u)))
     rw [hgraph _ (hbox (hκbox u hu)), hκheight u hu]
   have hη0P : η 0 ∈ P := by
-    rw [hηend 0 (-h) ⟨le_rfl, by first | linarith only [hh] | linarith⟩ hγ0]
+    rw [hηend 0 (-h) ⟨le_rfl, by first | linarith only [hh]⟩ hγ0]
     exact hendP (-h) (Or.inl rfl)
   have hη1P : η 1 ∈ P := by
-    rw [hηend 1 h ⟨by first | linarith only [hh] | linarith, le_rfl⟩ hγ1]
+    rw [hηend 1 h ⟨by first | linarith only [hh], le_rfl⟩ hγ1]
     exact hendP h (Or.inr rfl)
   have hγsub : range γ ⊆ (G '' sphere 0 r) \ B '' (saddleBandLevelCurve s τ σ '' Ioo (-h) h) := by
     intro y hy
@@ -311,18 +311,18 @@ theorem exists_closing_arc_family_and_height_cap_inter_rectangle_of_one_saddle
   have hendbig (u : ℝ) (hu : u ∈ Icc (-h) h) :
       saddleBandLevelCurve s τ σ u ∈ Ioo (-k) k ×ˢ Ioo (-R) R := by
     have ht := hκsmall u hu
-    constructor <;> constructor <;> first | linarith only [ht.1.1, ht.1.2, ht.2.1, ht.2.2, hk, hR] | linarith
+    constructor <;> constructor <;> first | linarith only [ht.1.1, ht.1.2, ht.2.1, ht.2.2, hk, hR]
   obtain ⟨W, hW, hW0, hW1, _, hWcurve⟩ :=
     exists_open_endpoint_saddleBandLevelCurve_transport hη.continuous hγ.contMDiff.continuous
       B.toHomeomorph G.toHomeomorph hs.le hσ hh.le hkone hr hδflow
-      (show δflow < τ + s * h ^ 2 by first | linarith only [hτ.1, hδflowd, hdsh] | linarith) hηeq hγ0 hγ1
-      (hendbig (-h) ⟨le_rfl, by first | linarith only [hh] | linarith⟩) (hendbig h ⟨by first | linarith only [hh] | linarith, le_rfl⟩)
+      (show δflow < τ + s * h ^ 2 by first | linarith only [hτ.1, hδflowd, hdsh]) hηeq hγ0 hγ1
+      (hendbig (-h) ⟨le_rfl, by first | linarith only [hh]⟩) (hendbig h ⟨by first | linarith only [hh], le_rfl⟩)
       hside hγsub hP hη0P hη1P (fun t x => Φ t x)
       (fun x => by rw [hΦ0]; rfl) hcurve hregflow
   have htime (t : ℝ) (ht : t ∈ Icc (-δ) δ) : t - τ ∈ Icc (-δflow) δflow := by
     have hτpos := hτ.1
     dsimp [τ] at *
-    constructor <;> first | linarith only [ht.1, ht.2, hδflowbound, hδ, hτ.1] | linarith
+    constructor <;> first | linarith only [ht.1, ht.2, hδflowbound, hδ, hτ.1]
   have hendpoint (u : unitInterval) (hu : u ∈ W) (t : ℝ) (ht : t ∈ Icc (-δ) δ) :
       (L (e (Φ (t - τ) (η u)))).1 = B (saddleBandLevelCurve s t σ (B.symm (γ u)).1) := by
     have hh := (hWcurve u hu).2.2.2 (t - τ) (htime t ht)
@@ -337,7 +337,7 @@ theorem exists_closing_arc_family_and_height_cap_inter_rectangle_of_one_saddle
   have hexclude (t : ℝ) (ht : t ∈ Ioc (0 : ℝ) δ) :
       B (saddleBandLevelCurve s t σ 0) ∉ range (fun u => (L (e (Φ (t - τ) (η u)))).1) := by
     have havt := havside.2.2.2 (t - τ)
-      (htime t ⟨by first | linarith only [ht.1, hδ] | linarith, ht.2⟩) (by first | linarith only [ht.1, hτ.1] | linarith)
+      (htime t ⟨by first | linarith only [ht.1, hδ], ht.2⟩) (by first | linarith only [ht.1, hτ.1])
     have heq : τ + (t - τ) = t := by ring
     rw [heq] at havt
     rintro ⟨u, hu⟩
@@ -378,7 +378,7 @@ theorem exists_closing_arc_family_and_height_cap_inter_rectangle_of_one_saddle
   have hrectangle : Icc (-h) h ×ˢ Icc (-(R / 4)) (R / 4) ⊆ U := by
     intro z hz
     apply hbox
-    constructor <;> constructor <;> first | linarith only [hz.1.1, hz.1.2, hz.2.1, hz.2.2, hhb, hR] | linarith
+    constructor <;> constructor <;> first | linarith only [hz.1.1, hz.1.2, hz.2.1, hz.2.2, hhb, hR]
   have hrectangleLevel (z : ℝ × ℝ)
       (hz : z ∈ Icc (-(2 * h)) (2 * h) ×ˢ Icc (-(2 * (R / 4))) (2 * (R / 4)))
       (t : ℝ) (ht : t ∈ Icc (-(2 * δ)) (2 * δ)) :
@@ -387,14 +387,14 @@ theorem exists_closing_arc_family_and_height_cap_inter_rectangle_of_one_saddle
     have hzball : z ∈ closedBall (0 : ℝ × ℝ) R := by
       rw [mem_closedBall_zero_iff, norm_prod_le_iff]
       simpa only [Real.norm_eq_abs] using And.intro
-        ((abs_le.mpr hz.1).trans (by first | linarith only [hhb, hkR] | linarith))
-        ((abs_le.mpr hz.2).trans (by first | linarith only [hR] | linarith))
+        ((abs_le.mpr hz.1).trans (by first | linarith only [hhb, hkR]))
+        ((abs_le.mpr hz.2).trans (by first | linarith only [hR]))
     have htball : c + s + t ∈ closedBall (c + s) δcap := by
       rw [mem_closedBall, Real.dist_eq, add_sub_cancel_left]
-      exact (abs_le.mpr ht).trans (by first | linarith only [hδcapbound, hδ] | linarith)
+      exact (abs_le.mpr ht).trans (by first | linarith only [hδcapbound, hδ])
     change (B z, c + s + t) ∈ range (EuclideanSpace.equivProdLast 2 ∘ e) ↔ _
     rw [hboxlevel z hzball (c + s + t) htball]
-    constructor <;> intro heq <;> first | linarith only [heq] | linarith
+    constructor <;> intro heq <;> first | linarith only [heq]
   clear hboxlevel
   have hmodelRect (t : ℝ) (ht : t ∈ Icc (-δ) δ) (σ' : ℝ) (hσ' : σ' ^ 2 = 1)
       (u : ℝ) (hu : u ∈ Icc (-h) h) :
@@ -405,8 +405,8 @@ theorem exists_closing_arc_family_and_height_cap_inter_rectangle_of_one_saddle
         exact Or.inr hpos
       · simp only [mem_insert_iff, mem_singleton_iff]
         exact Or.inl hneg
-    have hupper := hparams δ ⟨hδ.le, by first | linarith only [hδparambound, hδ] | linarith⟩ σ' hσ'mem
-      ⟨u, ⟨by first | linarith only [hu.1, hhv] | linarith, by first | linarith only [hu.2, hhv] | linarith⟩, rfl⟩
+    have hupper := hparams δ ⟨hδ.le, by first | linarith only [hδparambound, hδ]⟩ σ' hσ'mem
+      ⟨u, ⟨by first | linarith only [hu.1, hhv], by first | linarith only [hu.2, hhv]⟩, rfl⟩
     apply saddleBandLevelCurve_mem_rectangle_of_le ht.2 (huone u hu)
     exact ⟨hu, hupper.2.1.le, hupper.2.2.le⟩
   clear hparams
@@ -415,8 +415,8 @@ theorem exists_closing_arc_family_and_height_cap_inter_rectangle_of_one_saddle
         (B (saddleBandLevelCurve s t σ h))
         (B '' (saddleBandLevelCurve s t σ '' Icc (-h) h))
         (range (fun u => (L (e (Φ (t - τ) (η u)))).1)) := by
-    have htt : t ∈ Icc (-δ) δ := ⟨by first | linarith only [ht.1, hδ] | linarith, ht.2⟩
-    have htcap : t ∈ Ioo (0 : ℝ) δcap := ⟨ht.1, by first | linarith only [ht.2, hδcapbound, hδ] | linarith⟩
+    have htt : t ∈ Icc (-δ) δ := ⟨by first | linarith only [ht.1, hδ], ht.2⟩
+    have htcap : t ∈ Ioo (0 : ℝ) δcap := ⟨ht.1, by first | linarith only [ht.2, hδcapbound, hδ]⟩
     obtain ⟨_, _, _, _, _, _, _, htregular,
         rt, hrt, hatbt, At, hAt, _, hcapt, Ψt, hΨt, _, hΨta, hlevelst,
         _, _, _, _, hselectedt, _⟩ := hcapdata t htcap
@@ -431,15 +431,15 @@ theorem exists_closing_arc_family_and_height_cap_inter_rectangle_of_one_saddle
     have hsubt : B '' (saddleBandLevelCurve s t σ '' Icc (-h) h) ⊆
         (fun y => Ψt (c + s + t) ((Ψt (e p 2 - rt ^ 2 / 2)).symm
           (At (y, e p 2 - rt ^ 2 / 2)).1)) '' sphere 0 rt :=
-      (image_mono (image_mono (Icc_subset_Icc (show -k ≤ -h by first | linarith only [hhv, hvk, hk] | linarith)
-        (show h ≤ k by first | linarith only [hhv, hvk, hk] | linarith)))).trans hselectedt
+      (image_mono (image_mono (Icc_subset_Icc (show -k ≤ -h by first | linarith only [hhv, hvk, hk])
+        (show h ≤ k by first | linarith only [hhv, hvk, hk])))).trans hselectedt
     have hc := isCutPair_of_height_cap_level_arc he hrt hatbt.le htregular At hAt hcapt Ψt
       hΨt.continuous hΨta hlevelst ⟨le_rfl, hatbt.le⟩
       ((Φ (t - τ)).continuous.comp hη.continuous)
       ((Φ (t - τ)).injective.comp hηemb.injective)
       (hfamily.2.2.1 t htt).2 hArc hsubt
       ⟨B (saddleBandLevelCurve s t σ 0),
-        ⟨saddleBandLevelCurve s t σ 0, ⟨0, ⟨by first | linarith only [hh] | linarith, hh.le⟩, rfl⟩, rfl⟩,
+        ⟨saddleBandLevelCurve s t σ 0, ⟨0, ⟨by first | linarith only [hh], hh.le⟩, rfl⟩, rfl⟩,
         hexclude t ht⟩
     change IsCutPair _ (L (e (Φ (t - τ) (η 0)))).1
       (L (e (Φ (t - τ) (η 1)))).1 _ _ at hc
@@ -460,7 +460,7 @@ theorem exists_closing_arc_family_and_height_cap_inter_rectangle_of_one_saddle
     rcases hu with hu | hu
     · exact Or.inl (hu.trans_le (min_le_left _ _))
     · right
-      first | linarith only [hu, min_le_left ε₀ (1 / 4)] | linarith
+      first | linarith only [hu, min_le_left ε₀ (1 / 4)]
   obtain ⟨hsourcefamily, hplanefamily, hslices, _, hcompact, V, hV, hVe, htraceV⟩ := hfamily
   let Gbase := (Ap.restrictFiber hAcap (e p 2 - r ^ 2 / 2)).trans (Ψ (e p 2 - r ^ 2 / 2)).symm
   let Gcap : ℝ → Plane ≃ₘ[ℝ] Plane := fun t => Gbase.trans (Ψ t)
@@ -482,10 +482,10 @@ theorem exists_closing_arc_family_and_height_cap_inter_rectangle_of_one_saddle
     obtain ⟨Gt, hGt, hCt⟩ := exists_diffeomorph_height_cap_component_level he hr hab.le
       hregular Acap hAcap hcap Ψ hΨ.continuous hΨa hlevels
       (show c + s + t ∈ Icc (c + s + τ) (e p 2 - r ^ 2 / 2) by
-        constructor <;> first | linarith only [ht.1, ht.2] | linarith)
+        constructor <;> first | linarith only [ht.1, ht.2])
     rw [hGt] at hCt
     exact hCt
-  · first | linarith only [hδflowbound, hδ] | linarith
+  · first | linarith only [hδflowbound, hδ]
   · intro t ht x hx
     exact hheight x hx.1 t ht
   · intro t ht
@@ -498,11 +498,11 @@ theorem exists_closing_arc_family_and_height_cap_inter_rectangle_of_one_saddle
     change (B.symm (γ u)).1 ∈ Ioo (-k) k at hrect
     have hsq := hWcu.2.1
     change h ^ 2 ≤ (B.symm (γ u)).1 ^ 2 at hsq
-    refine ⟨⟨by first | linarith only [hrect.1, hkone] | linarith, by first | linarith only [hrect.2, hkone] | linarith⟩, hsq, ?_⟩
+    refine ⟨⟨by first | linarith only [hrect.1, hkone], by first | linarith only [hrect.2, hkone]⟩, hsq, ?_⟩
     intro t ht
     refine ⟨?_, hendpoint u huW t ht⟩
     have hmul := mul_le_mul_of_nonneg_left hsq hs.le
-    first | linarith only [ht.1, hδ, hδflowbound, hδflowd, hdsh, hmul] | linarith
+    first | linarith only [ht.1, hδ, hδflowbound, hδflowd, hdsh, hmul]
 
 theorem exists_closing_arc_family_and_height_cap_of_one_saddle
     {e : SphereTwo → EuclideanThree} (he : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e)

@@ -459,7 +459,7 @@ private theorem redMinAct_eq_sInf_action [ConnectedSpace M]
 
 omit [NeZero (Module.finrank Real E)] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M] in
-private theorem redMinAct_le_lCost [ConnectedSpace M]
+private theorem redMinAct_le_lCost
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (K T sigma : Real)
     (hsigma : 0 < sigma)

@@ -82,7 +82,7 @@ theorem zero_chain (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc �
   have h2 := mem_ball.mp hz2
   have hσ : 0 < σ := by
     by_contra h
-    push_neg at h
+    push Not at h
     have h3 : σ * ρ (sel x) ≤ 0 := mul_nonpos_of_nonpos_of_nonneg h hrx.le
     have h4 : 8 * εc⁻¹ * (σ * ρ (sel x)) ≤ 0 := by nlinarith
     linarith [dist_nonneg (x := z) (y := x)]

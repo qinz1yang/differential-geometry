@@ -246,7 +246,7 @@ private theorem scalarTrace_ricciQuadraticTerm_sum_eq
               r j k) := by
           refine Finset.sum_congr rfl fun i _ => ?_
           refine Finset.sum_congr rfl fun a _ => ?_
-          simp [Finset.mul_sum, mul_assoc, mul_left_comm, mul_comm]
+          simp [Finset.mul_sum, mul_left_comm, mul_comm]
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem scalarTrace_ricciQuadraticTerm_eq_ricciNormSq_of_symm

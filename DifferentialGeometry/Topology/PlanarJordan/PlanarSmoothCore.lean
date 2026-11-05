@@ -512,7 +512,6 @@ private theorem polyArc_velocity_combinations_ne_zero {m : ℕ} (B : Schoenflies
     exact sum_range_telescope Vel K
   rw [htel]
   have hsplit : Vel K + μ • (Vel (K + 1) - Vel K) = (1 - μ) • Vel K + μ • Vel (K + 1) := by
-    change Vel K + μ • (Vel (K + 1) - Vel K) = _
     rw [smul_sub, sub_smul, one_smul]
     abel
   rw [hsplit]

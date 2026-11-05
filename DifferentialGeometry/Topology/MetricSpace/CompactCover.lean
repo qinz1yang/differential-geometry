@@ -11,7 +11,7 @@ set_option autoImplicit false
 open Set Filter
 
 theorem IsCompact.exists_finite_cover_compact_closure_subset {E X : Type*}
-    [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E] [TopologicalSpace X] {K W : Set E}
+    [NormedAddCommGroup E] [ProperSpace E] [TopologicalSpace X] {K W : Set E}
     (hK : IsCompact K) {F : E → X} (hF : Continuous F) (G : X → Set X)
     (hG : ∀ x, IsOpen (G x) ∧ x ∈ G x) (hW : IsOpen W) (hKW : K ⊆ W)
     {δ : ℝ} (hδ : 0 < δ) :

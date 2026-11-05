@@ -117,7 +117,7 @@ theorem ClosedCutChoice.edgeSet_W {K : ℕ} {T : ClosedStaticThresholds (earlyDa
             S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero (S.chain.toChain.E p)) /
           S.chain.toChain.scale p) (M.ψ.symm x) ≤ R.edgeLevel} := by
     ext x
-    simp only [Set.mem_setOf_eq, S.edgeHeightW_eq x]
+    simp only [Set.mem_ofPred_eq, S.edgeHeightW_eq x]
   rw [hset]
   exact (preimage_symm M.ψ (fun p =>
     EuclideanSpace.proj (0 : Fin 2)

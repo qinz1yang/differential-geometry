@@ -14,7 +14,7 @@ namespace DifferentialGeometry
 
 theorem inv_sqrt_sub_inv_sqrt_le_of_gradient_bound
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     (g : SmoothRiemannianMetric I M) {f : M → ℝ} {C q m r : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) 1 f) (hC : 0 ≤ C) (hqm : q < m)

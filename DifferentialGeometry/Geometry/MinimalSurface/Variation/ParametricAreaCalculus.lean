@@ -30,7 +30,7 @@ theorem hasDerivAt_deriv_setIntegral_of_smooth
       (∫ z in K, deriv (fun s => f (s, z)) t) t) ∧
       HasDerivAt (deriv (fun t => ∫ z in K, f (t, z)))
         (∫ z in K, deriv (deriv (fun t => f (t, z))) t₀) t₀ := by
-  haveI : IsFiniteMeasure (volume.restrict K) :=
+  have : IsFiniteMeasure (volume.restrict K) :=
     isFiniteMeasure_restrict.mpr hK.measure_ne_top
   obtain ⟨h1, h2, h3, h4⟩ :=
     DifferentialGeometry.Analysis.Integration.Measure.hasDerivAt_deriv_setIntegral_of_contDiffOn
@@ -66,7 +66,7 @@ theorem integral_second_nonneg_of_isLocalMin
     IntegrableOn (fun z => deriv (fun t => f (t, z)) 0) K ∧
     (∫ z in K, deriv (fun t => f (t, z)) 0 = 0) ∧
       0 ≤ ∫ z in K, deriv (deriv (fun t => f (t, z))) 0 := by
-  haveI : IsFiniteMeasure (volume.restrict K) :=
+  have : IsFiniteMeasure (volume.restrict K) :=
     isFiniteMeasure_restrict.mpr hK.measure_ne_top
   obtain ⟨h1, h2, h3, h4⟩ :=
     DifferentialGeometry.Analysis.integral_deriv_eq_zero_and_second_deriv_nonneg_of_isLocalMin

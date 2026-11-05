@@ -902,10 +902,10 @@ theorem ObservedHistory.hasSpatialCanonicalTimeControl_of_separatedRadius {eps C
       (ge_mem_nhds (lt_min hε₀ (by norm_num : (0 : ℝ) < 1 / 2))))]
     with n hcl hLn hwn hκn hdσ hLX2 hT₀n hTEn h9 hr6 hacn
   intro j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hwseed hwnear hRw
-  letI : IsManifold ThreeModel ∞ ((Kh n).stage j'.castSucc).Carrier := inferInstance
-  letI : IsManifold ThreeModel ∞ ((Kh n).stageAt (σ n)).Carrier := inferInstance
-  letI : IsManifold ThreeModel ∞ ((Kh n).stageAt (Tn n)).Carrier := inferInstance
-  letI : IsManifold ThreeModel ∞ ((Kh n).stageAt (aSeed n)).Carrier := inferInstance
+  let : IsManifold ThreeModel ∞ ((Kh n).stage j'.castSucc).Carrier := inferInstance
+  let : IsManifold ThreeModel ∞ ((Kh n).stageAt (σ n)).Carrier := inferInstance
+  let : IsManifold ThreeModel ∞ ((Kh n).stageAt (Tn n)).Carrier := inferInstance
+  let : IsManifold ThreeModel ∞ ((Kh n).stageAt (aSeed n)).Carrier := inferInstance
   have hcl' := hcl j' v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hwseed hwnear hRw
   have hRn := hR n
   have hLX : max B 0 - σ₁ + 1 ≤ L n := (le_max_right _ _).trans hLn
@@ -947,7 +947,7 @@ theorem ObservedHistory.hasSpatialCanonicalTimeControl_of_separatedRadius {eps C
   · intro i first hf hij z hz Btr v' hv' hBv' hg hRx
     clear hκR hκn hclosC hcl hcl' hdistσ hdσ hwin hroom htr
     clear hwnear tr hjσ hx₁ x₁
-    letI : IsManifold ThreeModel ∞ ((Kh n).stage i.castSucc).Carrier := inferInstance
+    let : IsManifold ThreeModel ∞ ((Kh n).stage i.castSucc).Carrier := inferInstance
     obtain ⟨ha, hLτ⟩ := hwinB v' hBv'
     obtain ⟨e1, -⟩ := window hRn hRw hvσ1 hBv' le_rfl hX1 hLX
     have hT₀v' : T₀ n ≤ v' := hT₀n.trans e1
@@ -1010,7 +1010,7 @@ theorem ObservedHistory.hasSpatialCanonicalTimeControl_of_separatedRadius {eps C
     let vJ : Icc (0 : ℝ) (K n).toHistory.horizon := ⟨v, h0v, hvσ.trans (σ n).2.2⟩
     let vI : Icc (0 : ℝ) (K n).toHistory.horizon :=
       ⟨v', h0, (hv'v.le.trans hvσ).trans (σ n).2.2⟩
-    letI : IsManifold ThreeModel ∞ ((K n).toHistory.stageAt vJ).Carrier := inferInstance
+    let : IsManifold ThreeModel ∞ ((K n).toHistory.stageAt vJ).Carrier := inferInstance
     have hvJσ : vJ ≤ σ n := hvσ
     have hvJT : vJ ≤ Tn n := hvJσ.trans (hsT n)
     have hvJa : aSeed n ≤ vJ := hwin0.1

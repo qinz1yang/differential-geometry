@@ -64,8 +64,8 @@ theorem two_center_cloud_has_nearest_stationarity :
   obtain ⟨hdist, hoverlap, C, hC, δ, hδ, I, hI, hIS, hdisj,
     hW, cs, hcs, hemb, q, hq, hnearest, hbounds, hjets, hnormal⟩ :=
     two_center_cloud_has_uniform_nearest_normal_projectors
-  letI := cs
-  letI := hcs
+  let := cs
+  let := hcs
   refine ⟨hdist, hoverlap, C, hC, δ, hδ, I, hI, hIS, hdisj,
     hW, cs, hcs, hemb, q, hq, hnearest, hbounds, hjets, hnormal, ?_⟩
   exact nearestMap_residual_mem_normal _ q hemb (fun z => (hnearest z).1)

@@ -367,7 +367,6 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
           S.point j ∉ sliceCast (S.slices j) ''
             (map i _ hj '' riemannianBallOf (model i).metric (model i).basepoint R))
  := by
-  run_tac do Lean.logInfo m!"PTR_BODY_ENTER_MS {← IO.monoMsNow}"
   classical
   obtain ⟨v, V, hv0, hV0, hvol⟩ := hvolw
   let Y := Σ H : FiniteVolumeHyperbolicModel.{u}, Σ s : ℝ, (ℝ → ℝ) × TopologicalSpace.Opens (ℝ × H.Carrier) ×
@@ -480,7 +479,6 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
       _ ≤ t := ht
   have hstep' : ∀ n (fam : Fin n → Y), good n fam →
       Done n fam ∨ ∃ y : Y, good (n + 1) (Fin.snoc (α := fun _ => Y) fam y) := by
-    run_tac do Lean.logInfo m!"PTR_STEP_ENTER_MS {← IO.monoMsNow}"
     intro n fam hg
     have hb := single_base n fam hg.1
     by_cases hD : Done n fam
@@ -536,7 +534,6 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
     intro i
     exact ⟨⟨Td, fun t h h' hT => hTd t i h h' hT⟩,
       ⟨Td, fun t h h' hT => (hTd t i h' h hT).symm⟩⟩
-  run_tac do Lean.logInfo m!"PTR_STEP_EXIT_MS {← IO.monoMsNow}"
   obtain ⟨n, fam, hg, hDn, -⟩ := greedy_select_card_le good Done hv0 hV0
     (fun n fam hg => hvol n (fun i => (fam i).1) (fun i => (fam i).2.1) (fun i => (fam i).2.2.1)
       (fun i => (fam i).2.2.2.1) (fun i => (fam i).2.2.2.2) (single_base n fam hg.1) (disj n fam hg))
@@ -546,6 +543,5 @@ theorem exists_disjoint_family_of_steps_with_stableThickness {P : OrientedThreeS
     fun i => (hg.1 i).2.2.2.1, fun i => (hg.1 i).2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.1,
     fun i => (hg.1 i).2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.1, fun i => (hg.1 i).2.2.2.2.2.2.2.2.1,
     disj n fam hg, hDn⟩
-  run_tac do Lean.logInfo m!"PTR_BODY_EXIT_MS {← IO.monoMsNow}"
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -98,7 +98,7 @@ theorem hcap_U (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProf
   intro s _ y _ _ hc z hz
   obtain ⟨m, hc⟩ := hc
   have hT' := (hspec.2.2 (StandardCap.transitionEnd + 1 + m) (dcapU_pos m A)).choose_spec
-  rw [kcapPt, dif_pos hA] at hc
+  rw [kcapPt, dite_eq_left hA] at hc
   obtain ⟨T₀, hT₀, hT₀s, p, records, hrec, hcp⟩ := hc
   exact hT' s (hT₀.trans hT₀s) T₀ hT₀ hT₀s p records hrec y hcp z hz
 
@@ -310,7 +310,7 @@ theorem htrace_U (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryPr
   rw [hDeq]
   intro hw
   refine h4 n ⟨mn n, ?_⟩
-  rw [kcapPt, dif_pos hA]
+  rw [kcapPt, dite_eq_left hA]
   exact ⟨(s n).time, hT'le, le_rfl, p, records,
     ⟨hpd, hpn, hpf, hpc, hRp, fun i hi b => hlink _ _ b⟩, hw⟩
 

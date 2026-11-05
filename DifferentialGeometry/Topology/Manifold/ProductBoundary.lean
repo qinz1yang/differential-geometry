@@ -218,8 +218,8 @@ theorem surjective_mfderiv_prod_snd {E F H K M N : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     [TopologicalSpace H] [TopologicalSpace K]
     {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F K}
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [TopologicalSpace N] [ChartedSpace K N] [IsManifold J ∞ N]
+    [TopologicalSpace M] [ChartedSpace H M]
+    [TopologicalSpace N] [ChartedSpace K N]
     (p : M × N) :
     Function.Surjective (mfderiv (I.prod J) J (Prod.snd : M × N → N) p) := by
   rw [mfderiv_snd]

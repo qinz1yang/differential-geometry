@@ -677,7 +677,7 @@ theorem contMDiff_portField (hsrc : e.source = halfCollarSource) {a M : ℝ} (ha
     (hV : ContMDiff C.model C.model.tangent ∞ (fun x => (⟨x, V x⟩ : TangentBundle C.model U))) :
     ContMDiff C.model C.model.tangent ∞
       (fun x => (⟨x, portField e F D a M z V x⟩ : TangentBundle C.model U)) := by
-  haveI : IsManifold C.model 1 U := inferInstance
+  have : IsManifold C.model 1 U := inferInstance
   have hb := contMDiff_portBump e hsrc ha hMa
   have h2 : ContMDiff C.model C.model.tangent ∞ (fun x => (⟨x, (1 - portBump e a M x) •
       (z (portHeight F D x) • V x)⟩ : TangentBundle C.model U)) :=
@@ -1051,7 +1051,7 @@ def liftGenerator (x : U) : TangentSpace C.model x :=
 theorem contMDiff_liftGenerator :
     ContMDiff C.model C.model.tangent ∞
       (fun x => (⟨x, liftGenerator L x⟩ : TangentBundle C.model U)) := by
-  haveI : IsManifold C.model 1 U := inferInstance
+  have : IsManifold C.model 1 U := inferInstance
   have hT := L.smooth.contMDiff_tangentMap (m := ∞) (by simp)
   have h1 : ContMDiff C.model 𝓘(ℝ, ℝ).tangent ∞
       (fun x : U => (⟨(0 : ℝ), (1 : ℝ)⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ)) := contMDiff_const
@@ -1623,7 +1623,7 @@ include hsrc hY hΦs hΦ0 hΦadd hΦY hb1 hYray hint ha hab in
 theorem injective_mfderiv_portFlowMap (q : Torus × ℝ) :
     Function.Injective (mfderiv (torusModel.prod 𝓘(ℝ, ℝ)) C.model
       (fun q : Torus × ℝ => Φ q.2 (e (q.1, Manifold.halfSpaceOneLift (2 * a)))) q) := by
-  haveI : IsManifold C.model 1 U := inferInstance
+  have : IsManifold C.model 1 U := inferInstance
   set G := fun q : Torus × ℝ => Φ q.2 (e (q.1, Manifold.halfSpaceOneLift (2 * a))) with hG
   have hGs : ContMDiff (torusModel.prod 𝓘(ℝ, ℝ)) C.model ∞ G :=
     contMDiff_portFlowMap e hsrc hΦs (by linarith)
@@ -1711,7 +1711,7 @@ include hsrc hY hΦ0 hΦY hb1 hYray hint ha hab hmono ha₁ ha₁b hμ₁ hμ₂
 theorem portFlowMap_return (p p' : Torus) {τ : ℝ} (hτ : 0 ≤ τ)
     (h : Φ τ (e (p, Manifold.halfSpaceOneLift (2 * a))) =
       e (p', Manifold.halfSpaceOneLift (2 * a))) : τ = 0 ∧ p = p' := by
-  haveI : IsManifold C.model 1 U := inferInstance
+  have : IsManifold C.model 1 U := inferInstance
   rcases lt_or_ge τ (a₁ - 2 * a) with hτ1 | hτ1
   · rw [portFlow_ray e hsrc hY hΦ0 hΦY hb1 hYray hint ha hab p (t := τ)
       ⟨by linarith, by linarith⟩] at h
@@ -1734,7 +1734,7 @@ include hsrc hY hΦ0 hΦadd hΦY hb1 hYray hint ha hab hmono ha₁ ha₁b hμ₁
 theorem injective_portFlowMap :
     Function.Injective
       (fun q : Torus × ℝ => Φ q.2 (e (q.1, Manifold.halfSpaceOneLift (2 * a)))) := by
-  haveI : IsManifold C.model 1 U := inferInstance
+  have : IsManifold C.model 1 U := inferInstance
   have key : ∀ {p p' : Torus} {t t' : ℝ}, t' ≤ t →
       Φ t (e (p, Manifold.halfSpaceOneLift (2 * a))) =
         Φ t' (e (p', Manifold.halfSpaceOneLift (2 * a))) → t = t' ∧ p = p' := by
@@ -2632,7 +2632,7 @@ theorem exists_portPiece
           (e (1, halfZero)).val ∧
       (∀ p s, s.1 < δ → K (p, s) = e (p, Manifold.halfSpaceOneLift s.1)) ∧
       ∀ p s, D.level 0 - δ < s.1 → K (p, s) = L.flow (s.1 - D.level 0) (K (p, topPoint D)) := by
-  haveI : IsManifold C.model 1 U := inferInstance
+  have : IsManifold C.model 1 U := inferInstance
   have hℓ := D.two_κ_lt_level
   have hκ := D.κ_pos
   have hℓpos : 0 < D.level 0 := by linarith
@@ -2839,7 +2839,7 @@ theorem exists_oldPortCollarPiece (F : CircleFibration C U) (D : BaseMorseData F
       range (fun q => (K q).val) = collarRegion F D c₀ ∧
       (∀ p s, s.1 < δ → (K (p, s)).val = c₀ (p, halfSpacePoint s.1 s.2.1)) ∧
       ∀ p s, D.level 0 - δ < s.1 → K (p, s) = L.flow (s.1 - D.level 0) (K (p, topPoint D)) := by
-  haveI : IsManifold C.model 1 U := inferInstance
+  have : IsManifold C.model 1 U := inferInstance
   set e := portCollar c₀ hsrc hown with he
   have hesrc : e.source = halfCollarSource := (portCollar_source c₀ hsrc hown).trans hsrc
   have heval : ∀ q, q ∈ c₀.source → (e q).val = c₀ q := fun q hq =>

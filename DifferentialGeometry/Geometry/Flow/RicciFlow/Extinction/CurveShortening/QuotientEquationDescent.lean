@@ -28,10 +28,10 @@ private theorem continuousOn_metricScalarAt_of_surjective_localPullMetric
     (hpull : ∀ s ∈ D.carrier, localPullMetric (g s) f hf = S.family.metric s) :
     ContinuousOn (fun q : ℝ × N => metricScalarAt (I := J) (g q.1) q.2)
       (D.carrier ×ˢ (univ : Set N)) := by
-  haveI : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
-  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
-  haveI : CompleteSpace F := FiniteDimensional.complete ℝ F
+  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
+  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace F := FiniteDimensional.complete ℝ F
   intro q hq
   obtain ⟨x, hx⟩ := hsurj q.2
   let Y := (hf x).localInverse
@@ -74,10 +74,10 @@ private theorem differentiableWithinAt_metricScalarAt_of_surjective_localPullMet
     (hpull : ∀ s ∈ D.carrier, localPullMetric (g s) f hf = S.family.metric s)
     {K : Set ℝ} {t : ℝ} (ht : t ∈ K) (hK : K ⊆ D.carrier) (y : N) :
     DifferentiableWithinAt ℝ (fun s : ℝ => metricScalarAt (I := J) (g s) y) K t := by
-  haveI : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
-  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
-  haveI : CompleteSpace F := FiniteDimensional.complete ℝ F
+  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
+  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace F := FiniteDimensional.complete ℝ F
   obtain ⟨x, rfl⟩ := hsurj y
   have hkey : ∀ s ∈ K, metricScalarAt (I := J) (g s) (f x) = S.scalar s x := by
     intro s hs
@@ -92,10 +92,10 @@ private theorem tensor0SFamilyContinuousOnSet_ricciAt_of_surjective_localPullMet
     (hpull : ∀ s ∈ D.carrier, localPullMetric (g s) f hf = S.family.metric s) :
     tensor0SFamilyContinuousOnSet (I := J) (M := N) 2 D.carrier
       (fun t y => metricRicciAt (I := J) (g t) y) := by
-  haveI : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
-  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
-  haveI : CompleteSpace F := FiniteDimensional.complete ℝ F
+  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
+  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace F := FiniteDimensional.complete ℝ F
   refine tensor0SFamilyContinuousOnSet.of_surjective_localPullMetric (I := I) (J := J)
     (s := 2) (K := D.carrier) (k := fun t x => metricRicciAt (I := I) (S.family.metric t) x)
     f hf hsurj ?_ ?_
@@ -114,10 +114,10 @@ private theorem tensor0SFamilyContinuousOnSet_rm04At_of_surjective_localPullMetr
     (hpull : ∀ s ∈ D.carrier, localPullMetric (g s) f hf = S.family.metric s) :
     tensor0SFamilyContinuousOnSet (I := J) (M := N) 4 D.carrier
       (fun t y => metricRm04At (I := J) (g t) y) := by
-  haveI : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
-  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
-  haveI : CompleteSpace F := FiniteDimensional.complete ℝ F
+  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
+  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace F := FiniteDimensional.complete ℝ F
   refine tensor0SFamilyContinuousOnSet.of_surjective_localPullMetric (I := I) (J := J)
     (s := 4) (K := D.carrier) (k := fun t x => metricRm04At (I := I) (S.family.metric t) x)
     f hf hsurj ?_ ?_
@@ -134,10 +134,10 @@ theorem IsSolutionOn.of_surjective_localPullMetric_of_metricFamilySmoothOn
     (hsmooth : MetricFamilySmoothOn (I := J) (M := N) D g)
     (hpull : ∀ s ∈ D.carrier, localPullMetric (g s) f hf = S.family.metric s) :
     IsSolutionOn (I := J) ({ base := { metric := g } } : SolutionOn (I := J) (M := N) D) := by
-  haveI : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
-  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
-  haveI : CompleteSpace F := FiniteDimensional.complete ℝ F
+  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
+  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace F := FiniteDimensional.complete ℝ F
   refine isSolutionOn_of_reg (I := J) g hsmooth ?_ ?_ ?_ ?_ ?_
   · intro t ht y v w
     exact (metric_hasDerivWithinAt_of_surjective_localPullMetric S hS f hf hsurj g
@@ -157,10 +157,10 @@ theorem IsSolutionOn.of_surjective_localPullMetric
     (g : ℝ → SmoothRiemannianMetric J N)
     (hpull : ∀ t, localPullMetric (g t) f hf = S.family.metric t) :
     IsSolutionOn (I := J) ({ base := { metric := g } } : SolutionOn (I := J) (M := N) D) := by
-  haveI : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
-  haveI : CompleteSpace E := FiniteDimensional.complete ℝ E
-  haveI : CompleteSpace F := FiniteDimensional.complete ℝ F
+  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
+  have : CompleteSpace E := FiniteDimensional.complete ℝ E
+  have : CompleteSpace F := FiniteDimensional.complete ℝ F
   exact IsSolutionOn.of_surjective_localPullMetric_of_metricFamilySmoothOn hS f hf hsurj g
     (MetricFamilySmoothOn.of_surjective_localPullMetric f hf hsurj hS.smoothMetric hpull)
     (fun s _ => hpull s)
@@ -186,13 +186,13 @@ theorem isSolutionOn_quotientProductFamily (A : QuotientProductAtlas I M) [I.Bou
         ⟨quotientProductFamily A B.family lambda hlambda⟩) := by
   let := A.charts
   let := A.smoothManifold
-  haveI : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-  haveI : FiniteDimensional ℝ (E × ℝ) := inferInstance
-  haveI : T2Space (M × ℝ) := inferInstance
-  haveI : IsManifold (I.prod 𝓘(ℝ, ℝ)) ∞ (M × ℝ) := inferInstance
-  haveI : IsManifold (I.prod 𝓘(ℝ, ℝ)) 1 (M × ℝ) := IsManifold.of_le (n := ∞) (by decide)
-  haveI : IsManifold (I.prod 𝓘(ℝ, ℝ)) ∞ (M × Surgery.Topology.Circle) := inferInstance
-  haveI : IsManifold (I.prod 𝓘(ℝ, ℝ)) 1 (M × Surgery.Topology.Circle) := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have : FiniteDimensional ℝ (E × ℝ) := inferInstance
+  have : T2Space (M × ℝ) := inferInstance
+  have : IsManifold (I.prod 𝓘(ℝ, ℝ)) ∞ (M × ℝ) := inferInstance
+  have : IsManifold (I.prod 𝓘(ℝ, ℝ)) 1 (M × ℝ) := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold (I.prod 𝓘(ℝ, ℝ)) ∞ (M × Surgery.Topology.Circle) := inferInstance
+  have : IsManifold (I.prod 𝓘(ℝ, ℝ)) 1 (M × Surgery.Topology.Circle) := IsManifold.of_le (n := ∞) (by decide)
   have hcover : IsSolutionOn (I := I.prod 𝓘(ℝ, ℝ)) (M := M × ℝ)
       ((show SolutionOn (I := I) (M := M) D from ⟨B.family⟩).prod
         (SolutionOn.const (DifferentialGeometry.scaleMetric (I := 𝓘(ℝ, ℝ)) (lambda ^ 2)

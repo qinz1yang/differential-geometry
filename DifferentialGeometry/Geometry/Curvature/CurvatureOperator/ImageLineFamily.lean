@@ -41,7 +41,7 @@ theorem exists_common_parallel_unit_section_of_curvatureOperatorImageAnnihilator
       (∀ a y, y ∈ U → ∀ v : TangentSpace I y, (LeviCivita (g a)) s y v = 0) ∧
       ∀ a y, y ∈ U → ∀ v : TangentSpace I y,
         (g a).inner y (s y) v = (g a₀).inner y (s y) v := by
-  haveI : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   have hex a := exists_smooth_parallel_curvatureOperatorImageLine (I := I) (M := M) hdim (g a)
     (metricRm04 (I := I) (M := M) (g a))
     (fun y : M => metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (M := M) (g a) y)

@@ -20,6 +20,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
+omit [FiniteDimensional ℝ E] in
 theorem exists_diffeomorph_addCircle_prod_apply_of_periodic_cover (hdim : Module.finrank ℝ E = 2)
     {c : E → M} (hc : IsLocalDiffeomorph 𝓘(ℝ, E) I ∞ c) (hsurj : Surjective c)
     {u v : E} (hli : LinearIndependent ℝ ![u, v])

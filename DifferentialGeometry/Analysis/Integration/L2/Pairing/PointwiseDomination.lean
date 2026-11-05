@@ -11,7 +11,7 @@ open DifferentialGeometry.Analysis.Spectral
 
 namespace DifferentialGeometry.Analysis.Integral.L2
 
-open scoped Manifold Topology ContDiff ENNReal
+open scoped _root_.Manifold _root_.Topology ContDiff ENNReal
 open MeasureTheory
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
