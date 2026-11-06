@@ -21,7 +21,7 @@ universe u
 
 theorem hasAttainedExteriorAreaObstructionAfter_of_scalar_radius_bound
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
+    (K : ℕ) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
@@ -59,12 +59,12 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_scalar_radius_bound
               C(U, (postStage F.observation s).Carrier)).comp q) w)) →
             r ≤ 2 * Real.pi * Real.sqrt (2 / (3 * σ))) :
     hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C) :=
-  hasAttainedExteriorAreaObstructionAfter_of_conformal_barrier_and_compact_confinement K hK δ H hdec L j hj C
+  hasAttainedExteriorAreaObstructionAfter_of_conformal_barrier_and_compact_confinement K δ H L j hj C
     (fun M => M.hbarW) (fun M => hpkt_of_leaves H hdec M (h6E M))
 
 theorem hasExteriorAreaObstructionAfter_of_scalar_radius_bound
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
+    (K : ℕ) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
@@ -102,7 +102,7 @@ theorem hasExteriorAreaObstructionAfter_of_scalar_radius_bound
               C(U, (postStage F.observation s).Carrier)).comp q) w)) →
             r ≤ 2 * Real.pi * Real.sqrt (2 / (3 * σ))) :
     hasExteriorAreaObstructionAfter F (L.decomposition j C) :=
-  (hasAttainedExteriorAreaObstructionAfter_of_scalar_radius_bound K hK δ H hdec L j hj C
+  (hasAttainedExteriorAreaObstructionAfter_of_scalar_radius_bound K δ H hdec L j hj C
     h6E).toObstruction
 
 end DifferentialGeometry.RicciFlow.LongTime

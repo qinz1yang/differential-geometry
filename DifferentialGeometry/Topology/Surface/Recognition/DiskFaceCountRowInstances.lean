@@ -110,12 +110,12 @@ theorem capParam_boundary :
     rcases hb with h | h
     · refine ⟨0, q, ?_, rfl⟩
       have h0 : (q.2 : ℝ) = 0 := congrArg Subtype.val h
-      show (q.2 : ℝ) = capEndT 0
+      change (q.2 : ℝ) = capEndT 0
       rw [h0]
       norm_num [capEndT, capSign]
     · refine ⟨1, q, ?_, rfl⟩
       have h1 : (q.2 : ℝ) = 1 := congrArg Subtype.val (mem_singleton_iff.mp h)
-      show (q.2 : ℝ) = capEndT 1
+      change (q.2 : ℝ) = capEndT 1
       rw [h1]
       norm_num [capEndT, capSign]
 

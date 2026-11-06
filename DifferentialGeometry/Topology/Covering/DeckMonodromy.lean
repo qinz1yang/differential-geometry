@@ -122,7 +122,7 @@ theorem collarDeckHom_inv_smul (hp : IsCoveringMap p) (hsurj : Function.Surjecti
       hp.monodromy (FundamentalGroup.map (collarMap hφ s₀) y₀ a) e :=
   fundamentalGroupEquivDeck_inv_smul hp hsurj e _
 
-theorem collarDeckHom_mem_stabilizer [PathConnectedSpace Y] (hp : IsCoveringMap p)
+theorem collarDeckHom_mem_stabilizer (hp : IsCoveringMap p)
     (hsurj : Function.Surjective p) {φ : Y × Ioo (0 : ℝ) 1 → X} (hφ : IsOpenEmbedding φ)
     (s₀ : Ioo (0 : ℝ) 1) (y₀ : Y) (e : p ⁻¹' {φ (y₀, s₀)})
     (a : FundamentalGroup Y y₀) :
@@ -142,7 +142,7 @@ theorem collarDeckHom_mem_stabilizer [PathConnectedSpace Y] (hp : IsCoveringMap 
       e : E) ∈ _
     exact liftPath_mem_connectedComponentIn hp _ (W := range φ) (fun t => ⟨(α t, s₀), rfl⟩) _ _ 1
 
-theorem mem_range_collarDeckHom [PathConnectedSpace Y] (hp : IsCoveringMap p)
+theorem mem_range_collarDeckHom (hp : IsCoveringMap p)
     (hsurj : Function.Surjective p) {φ : Y × Ioo (0 : ℝ) 1 → X} (hφ : IsOpenEmbedding φ)
     (s₀ : Ioo (0 : ℝ) 1) (y₀ : Y) (e : p ⁻¹' {φ (y₀, s₀)})
     (g : coveringDeckGroup p)
@@ -218,7 +218,7 @@ theorem mem_range_collarDeckHom [PathConnectedSpace Y] (hp : IsCoveringMap p)
   rw [mul_inv_eq_one] at h1
   exact h1.symm
 
-theorem range_collarDeckHom [PathConnectedSpace Y] (hp : IsCoveringMap p)
+theorem range_collarDeckHom (hp : IsCoveringMap p)
     (hsurj : Function.Surjective p) {φ : Y × Ioo (0 : ℝ) 1 → X} (hφ : IsOpenEmbedding φ)
     (s₀ : Ioo (0 : ℝ) 1) (y₀ : Y) (e : p ⁻¹' {φ (y₀, s₀)}) :
     (collarDeckHom hp hsurj hφ s₀ y₀ e).range =

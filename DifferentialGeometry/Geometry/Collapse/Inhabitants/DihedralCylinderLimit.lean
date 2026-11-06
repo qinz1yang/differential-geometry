@@ -248,7 +248,7 @@ theorem dihedralCylinder_ball_image (ε L s r : ℝ) (hε : 0 < ε) (hL : 0 < L)
 theorem exists_dihedralCylinderPointedApprox (ε L s R δ : ℝ) (hε : 0 < ε) (hL : 0 < L)
     (hδ : 0 < δ) (hδR : δ < R) (hRs : 9 * R ≤ s) (hRLs : 9 * R ≤ L - s)
     (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) :
-    let _modelMetric : MetricSpace sphereCylinderRechart :=
+    let : MetricSpace sphereCylinderRechart :=
       inducedMetricSpace (dihedralRechartedMetric ε (1 / 2) hε (by norm_num))
     let _targetMetric : MetricSpace
         (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier :=
@@ -259,7 +259,7 @@ theorem exists_dihedralCylinderPointedApprox (ε L s R δ : ℝ) (hε : 0 < ε) 
       (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)) R δ) := by
   let gM := dihedralRechartedMetric ε (1 / 2) hε (by norm_num)
   let gQ := dihedralMetric.{u} ε L hε hL
-  let _modelMetric : MetricSpace sphereCylinderRechart := inducedMetricSpace gM
+  let : MetricSpace sphereCylinderRechart := inducedMetricSpace gM
   let _targetMetric : MetricSpace
       (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier :=
     inducedMetricSpace gQ
@@ -309,7 +309,7 @@ theorem dihedralCylinder_pointedGH (ε : ℝ) (hε : 0 < ε) (L s : ℕ → ℝ)
     (hL : ∀ i, 0 < L i) (hs : Filter.Tendsto s Filter.atTop Filter.atTop)
     (hLs : Filter.Tendsto (fun i => L i - s i) Filter.atTop Filter.atTop)
     (A : ℕ → EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) :
-    let _modelMetric : MetricSpace sphereCylinderRechart :=
+    let modelMetric : MetricSpace sphereCylinderRechart :=
       inducedMetricSpace (dihedralRechartedMetric ε (1 / 2) hε (by norm_num))
     let targetMetrics : ∀ _i : ℕ, MetricSpace
         (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier :=
@@ -317,16 +317,16 @@ theorem dihedralCylinder_pointedGH (ε : ℝ) (hε : 0 < ε) (L s : ℕ → ℝ)
     @DifferentialGeometry.MetricGeometry.PointedGHConverges
       (fun _ : ℕ =>
         (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier)
-      targetMetrics sphereCylinderRechart _modelMetric
+      targetMetrics sphereCylinderRechart modelMetric
       (fun i => dihedralCylinderMap (L i) (hL i) (s i) (A i)
         (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)))
       (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)) := by
-  let _modelMetric : MetricSpace sphereCylinderRechart :=
+  let : MetricSpace sphereCylinderRechart :=
     inducedMetricSpace (dihedralRechartedMetric ε (1 / 2) hε (by norm_num))
   let targetMetrics : ∀ _i : ℕ, MetricSpace
       (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier :=
     fun i => inducedMetricSpace (dihedralMetric ε (L i) hε (hL i))
-  let _modelSigma : SigmaCompactSpace sphereCylinderRechart :=
+  let : SigmaCompactSpace sphereCylinderRechart :=
     sphereCylinderRechartDiffeomorph.symm.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
   refine ⟨riemannianMetricComplete_iff_inducedMetricSpace.mp
     (dihedralRechartedMetric_complete ε (1 / 2) hε (by norm_num)), ?_⟩

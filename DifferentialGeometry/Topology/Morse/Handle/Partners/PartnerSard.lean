@@ -32,12 +32,11 @@ theorem sardMap_circ (D : GradientLikeStrip I f a b crit) {p q : M} (hp : p ∈ 
     D.sardMap p hq ε c ε hp (fun i => circ2 t (Fin.cast hk i)) =
       rightFun D p hp ε c (leftLoop D q hq hk ε c t) := rfl
 
+omit [T2Space M] [I.Boundaryless] in
 theorem exists_angle_of_mem_leftModelSphere (D : GradientLikeStrip I f a b crit) {q : M}
     (hq : q ∈ crit) (hk : (D.chart q hq).k = 2) {ε : ℝ} (hε : 0 < ε) {y : Fin n → ℝ}
     (hy : y ∈ (D.chart q hq).leftModelSphere ε) :
     ∃ t : ℝ, y = (D.chart q hq).sphereParam ε (fun i => circ2 t (Fin.cast hk i)) := by
-  have _hT2 : T2Space M := inferInstance
-  have _hBl : I.Boundaryless := inferInstance
   set e := D.chart q hq with he
   obtain ⟨hw0, hwy⟩ := e.sphereParam_of_mem hε hy
   set w : Fin e.k → ℝ := (EuclideanSpace.equiv (Fin e.k) ℝ) (negPart e.hk y) with hw

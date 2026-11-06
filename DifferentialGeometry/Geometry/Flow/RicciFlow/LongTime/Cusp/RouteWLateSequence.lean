@@ -31,15 +31,15 @@ theorem hasLateSequenceTests_of_thick_thin_and_obstruction_routeW
   obtain ⟨L⟩ := LongTime.exists_late_cut_family_of_enhanced F K hK δ henh hdec slices htimes
     hnonempty
   obtain ⟨A, hA, htests⟩ := L.exists_late_tests_of_derivative_bounds
-    (LongTime.late_derivative_tests_of_flow_of_enhanced F K hK δ henh hdec slices htimes
-      hnonempty L)
+    (LongTime.late_derivative_tests_of_flow_of_enhanced F K δ henh hdec slices htimes
+      L)
   refine ⟨A, hA, ?_⟩
   intro w hw hc
   obtain ⟨N, hn⟩ := htests w hw hc
   refine ⟨max N L.first, ?_⟩
   intro j hj C
   exact ⟨L.decomposition j C, hn j ((le_max_left _ _).trans hj) C,
-    hasAttainedExteriorAreaObstructionAfter_of_analyticAdmissibility K hK δ hadm hdec L j
+    hasAttainedExteriorAreaObstructionAfter_of_analyticAdmissibility K δ hadm hdec L j
       ((le_max_right _ _).trans hj) C⟩
 
 theorem exists_admissible_surgery_with_late_sequence_tests_routeW

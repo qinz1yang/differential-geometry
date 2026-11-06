@@ -125,7 +125,7 @@ noncomputable def split : SimplexSplit V where
     exact ⟨⟨i, h.subset hi⟩, by simpa using hi⟩
 
 omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] in
-@[simp] theorem mem_split_right (i : V) : i ∈ h.split.right ↔ i.val ∈ B := by
+theorem mem_split_right (i : V) : i ∈ h.split.right ↔ i.val ∈ B := by
   simp [split, SimplexSplit.right]
 
 theorem simplexFacet_subtype (i : V) :

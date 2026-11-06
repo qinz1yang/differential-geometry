@@ -33,9 +33,9 @@ theorem boundaryInterior_birth_ratio_antitone
     (hL : 0 < L) (hηL : η < L) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
       (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-    let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞
+    let _ := DifferentialGeometry.Manifold.interiorChartedSpace I ∞
       (M := U)
-    let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞
+    let _ := DifferentialGeometry.Manifold.interiorIsManifold I ∞
       (M := U)
     let k := boundaryInteriorAtlasMetric g
     ∀ (_hRic : ∀ (x : U) (z : TangentSpace I x),
@@ -67,9 +67,9 @@ theorem boundaryInterior_birth_ratio_antitone
         (Ioo (0 : ℝ) η) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
     (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-  let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞
+  let _ := DifferentialGeometry.Manifold.interiorChartedSpace I ∞
     (M := U)
-  let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞
+  let _ := DifferentialGeometry.Manifold.interiorIsManifold I ∞
     (M := U)
   let k := boundaryInteriorAtlasMetric g
   dsimp only

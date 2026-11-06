@@ -321,7 +321,7 @@ attribute [local instance] DifferentialGeometry.seminormedAddCommGroupTangentSpa
 attribute [local instance] DifferentialGeometry.normedAddCommGroupTangentSpace
 attribute [local instance] DifferentialGeometry.normedSpaceTangentSpace
 
-theorem chartVertical_parallel_along [NeZero (Module.finrank ℝ E)]
+theorem chartVertical_parallel_along
     {e : PartialDiffeomorph CI I SpatialNeckCylinder N ∞}
     (he : ∀ y ∈ e.source, ∀ v w : TangentSpace CI y,
       g.inner (e y) (mfderiv CI I e y v) (mfderiv CI I e y w) =
@@ -366,7 +366,7 @@ theorem chartVertical_parallel_along [NeZero (Module.finrank ℝ E)]
     exact hcongr.symm
 
 include hA in
-theorem isParallelSubmoduleFamily_ricciLine [NeZero (Module.finrank ℝ E)] :
+theorem isParallelSubmoduleFamily_ricciLine :
     IsParallelSubmoduleFamily g (ricciLine g hA).fiber := by
   let S := ricciLine g hA
   have hSfib : ∀ x : N, S.fiber x = (ricciSharp g x).ker := fun x => rfl

@@ -206,8 +206,8 @@ theorem sectionalBoundedBelow_of_isInducedCutMetric_of_closed
   exact DifferentialGeometry.Geometry.Riemannian.sectionalBoundedBelow_pullbackMetricCross h e.symm hsec
 
 theorem sectionalBoundedBelow_zero_of_nonnegative_cut_piece
-    (g : SmoothRiemannianMetric (𝓡 3) M.Carrier) (D : TorusDecomposition M) (K : ℕ)
-    (A : ℝ → ℝ) (w₀ : ℝ) (i : Fin D.components.count)
+    (g : SmoothRiemannianMetric (𝓡 3) M.Carrier) (D : TorusDecomposition M)
+    (i : Fin D.components.count)
     (metric : SmoothRiemannianMetric (D.component i).model (D.component i).Carrier)
     (induced : isInducedCutMetric g D i metric)
     (closed : (D.component i).model.boundary (D.component i).Carrier = ∅)
@@ -215,8 +215,6 @@ theorem sectionalBoundedBelow_zero_of_nonnegative_cut_piece
     Riemannian.SectionalBoundedBelow g 0 ∧
       ∃ e : Diffeomorph (D.component i).model (𝓡 3) (D.component i).Carrier M.Carrier ∞,
         ∀ x, e x = cutPieceMap D i x := by
-  have _piece : HyperbolicOrCollapsed g D K A w₀ i :=
-    HyperbolicOrCollapsed.nonnegative metric induced closed curvature
   exact ⟨sectionalBoundedBelow_of_isInducedCutMetric_of_closed g D i closed metric induced
     curvature, exists_diffeomorph_of_closed_cut_component M D i closed⟩
 

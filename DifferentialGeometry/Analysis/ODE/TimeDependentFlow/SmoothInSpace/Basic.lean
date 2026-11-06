@@ -22,7 +22,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 omit [FiniteDimensional ℝ E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 theorem time_dependent_vf_flow_smooth_in_space
-    (T : ℝ) (hT : 0 < T) (Φ : ℝ → M → M)
+    (T : ℝ) (Φ : ℝ → M → M)
     (hLocal : ∀ x : M, ∃ (ρ : ℝ) (_ : 0 < ρ) (flow : E → ℝ → E),
       ContDiffOn ℝ ∞ (Function.uncurry flow)
         (Metric.ball (I ((chartAt H x) x)) ρ ×ˢ Set.Ioo 0 T) ∧
@@ -38,8 +38,8 @@ theorem time_dependent_vf_flow_smooth_in_space
   obtain ⟨ρ, hρ_pos, flow, hflow_smooth, hΦ_eq, hflow_target⟩ := hLocal x
   have ht_mem : t ∈ Set.Ioo (0 : ℝ) T := ⟨ht_pos, ht_lt⟩
   exact manifold_contMDiffAt_of_chart_smooth_flow
-    (α := x) (T := T) (hT := hT) (r' := ρ) (hr' := hρ_pos)
-    (flow := flow) (ρ := ρ) (hρ := hρ_pos) (hρ_le := le_refl ρ)
+    (α := x) (T := T)
+    (flow := flow) (ρ := ρ)
     (hflow_smooth := hflow_smooth) (Φ := Φ) (hΦ_eq := hΦ_eq)
     (ht := ht_mem)
     (hx_source := mem_chart_source H x)

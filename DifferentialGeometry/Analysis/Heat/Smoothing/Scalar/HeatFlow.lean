@@ -8055,7 +8055,6 @@ theorem scalarHeatFlowTensor_smoothInitial_strict_pos_of_nonzero
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 private theorem scalarHeatFlowTensor_smoothInitial_one_point_harnack_of_nonnegative_ricci
     [CompactSpace M]
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M) (u₀ : SmoothScalar g)
     (htail : EigenvalueTailSummable g 0 0)
@@ -8534,7 +8533,6 @@ private lemma scalarHeatFlow_smoothInitial_harnack_of_nonnegative_ricci_of_enorm
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem scalarHeatFlow_smoothInitial_one_point_harnack_of_nonnegative_ricci
     [CompactSpace M]
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M) (u₀ : SmoothScalar g)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)

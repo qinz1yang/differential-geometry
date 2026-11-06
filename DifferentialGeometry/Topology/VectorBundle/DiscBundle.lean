@@ -16,11 +16,11 @@ namespace DifferentialGeometry.VectorBundle
 
 theorem interior_closedDisc_eq_openDisc
     {B F : Type*} [TopologicalSpace B]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup F]
     {V : B → Type*} [TopologicalSpace (Bundle.TotalSpace F V)]
     [(b : B) → NormedAddCommGroup (V b)]
     [(b : B) → InnerProductSpace ℝ (V b)]
-    [FiberBundle F V] [VectorBundle ℝ F V]
+    [FiberBundle F V]
     (hc : Continuous (fun z : Bundle.TotalSpace F V => ‖z.2‖))
     {T : ℝ} (hT : 0 < T) :
     interior {z : Bundle.TotalSpace F V | ‖z.2‖ ≤ T} =

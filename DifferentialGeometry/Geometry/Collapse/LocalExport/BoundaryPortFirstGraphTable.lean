@@ -278,7 +278,7 @@ theorem exists_blockModelGraph_approximation_at_centre
       (fun j hjS hxt => hjS ((mem_listedBlockTags (i := i)).mpr ⟨x, hxt, hx⟩))
       (fun k hkS hxt => hkS ((mem_listedBlockTags (i := i)).mpr ⟨x, hxt, hx⟩))
     · have hcardA := modelActiveTags_card_le P.toLocalChartFamilyWithEdgeFamilyOn P.zero S Se hcount
-      have hlt := budget_lt heg hθ0' hθ hΔ hΛ hΔΛ (Nat.cast_nonneg _) hcardA
+      have hlt := budget_lt heg hθ0' hθ hΔ hΛ hΔΛ hcardA
       refine ⟨hpt.1.trans_lt hlt, fun w => (hpt.2 w).trans ?_⟩
       rw [← mul_assoc]
       exact mul_le_mul_of_nonneg_right hlt.le (Real.sqrt_nonneg _)

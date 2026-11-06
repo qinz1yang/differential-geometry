@@ -154,7 +154,7 @@ private theorem exists_innermost_lift {ι : Type*} [Nonempty ι]
     exact havoid
 
 theorem sphereBoundsBall_of_isCoveringMap {M : Type*} [TopologicalSpace M]
-    [ChartedSpace E3 M] [IsManifold (𝓡 3) ∞ M] [T2Space M]
+    [ChartedSpace E3 M] [T2Space M]
     {p : E3 → M} (hp : IsCoveringMap p) (hsurj : Function.Surjective p)
     (hlocal : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p)
     (e : sphere (0 : E3) 1 → M) (he : Manifold.IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e) :
@@ -217,7 +217,7 @@ theorem isIrreducible_of_isCoveringMap (P : ConnectedClosedOrientedManifold.{u} 
   fun e he => sphereBoundsBall_of_isCoveringMap hp hsurj hlocal e he
 
 theorem isIrreducible_of_isCoveringMap_of_diffeomorph (P : ConnectedClosedOrientedManifold.{u} 3)
-    {N : Type*} [TopologicalSpace N] [ChartedSpace E3 N] [IsManifold (𝓡 3) ∞ N]
+    {N : Type*} [TopologicalSpace N] [ChartedSpace E3 N]
     (ψ : N ≃ₘ⟮𝓡 3, 𝓡 3⟯ E3) {p : N → P.Carrier} (hp : IsCoveringMap p)
     (hsurj : Function.Surjective p) (hlocal : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p) :
     ThreeManifold.IsIrreducible P := by

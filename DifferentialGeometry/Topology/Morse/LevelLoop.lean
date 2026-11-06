@@ -44,7 +44,6 @@ theorem exists_level_loop_through_arc (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
   obtain ⟨⟨U, hUo, hUeq⟩, r, hrc, hrprop, -⟩ := exists_level_retraction hf D hc hcU
   set R : Set M := {x | f x ∈ Icc a b ∧ ∃ t, f (D.flow t x) = c₂} with hR
   set Z : Set M := f ⁻¹' {a} \ U with hZ
-  have hZc : IsClosed Z := (isClosed_singleton.preimage hfc).inter hUo.isClosed_compl
   have hZsub : Z ⊆ {x | f x ∈ Icc a c₂ ∧ ∀ t, f (D.flow t x) ≠ c₂} := by
     rintro x ⟨hxa, hxU⟩
     rw [mem_preimage, mem_singleton_iff] at hxa
@@ -57,7 +56,7 @@ theorem exists_level_loop_through_arc (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
     exact ⟨ι, hι, U', g, h1, h2, hZsub.trans h3⟩
   have hpc : IsPathConnected (f ⁻¹' {a} \ Z) :=
     isPathConnected_level_diff_thin hfs (fun x hx => hf.regular x (Or.inl hx))
-      (isConnected_iff_connectedSpace.2 hV₀) hZc hthin (by omega)
+      (isConnected_iff_connectedSpace.2 hV₀) hthin (by omega)
   have hcU' : ∀ y, f y = c₂ → dfV I f D.V y = -1 := fun y hy =>
     D.dfV_eq_neg_one_of_level ⟨hc.1.le, hc.2.le⟩
       (fun p hp z hz => hcU p hp z (D.smallBall_subset_closedSmallBall p hp hz)) hy

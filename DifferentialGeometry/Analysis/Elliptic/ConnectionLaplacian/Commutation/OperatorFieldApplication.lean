@@ -323,7 +323,6 @@ theorem commutator_roughLaplacian_operatorFieldApply_norm_le
   let a : ℕ := 4 * Module.finrank ℝ E + 10
   have ha : 4 * Module.finrank ℝ E + 10 ≤ a := le_rfl
   let R0 : ℝ := ‖smoothCcToTensorHs (I := I) (M := M) g (((a : ℕ) : ℝ) + 2) T0‖
-  have hR0 : 0 ≤ R0 := norm_nonneg _
   have hball : ‖smoothCcToTensorHs (I := I) (M := M) g (((a : ℕ) : ℝ) + 2) T0‖ ≤ R0 :=
     le_rfl
   have hT0_norm_nn : ∀ σ : ℝ, 0 ≤ ‖smoothCcToTensorHs (I := I) (M := M) g σ T0‖ :=
@@ -548,19 +547,19 @@ theorem commutator_roughLaplacian_operatorFieldApply_norm_le
             ((i + 2 : ℕ) : ℝ) T0‖) := by
         simpa only [mul_one] using mul_le_mul_of_nonneg_left hle1 (hKcDT_nn i)
   obtain ⟨CE2, hCE2_nn, hCE2⟩ :=
-    coeffContract_Hs_bound (I := I) (M := M) g a ha (R₀ := R0) hR0 4 2 2
+    coeffContract_Hs_bound (I := I) (M := M) g a ha (R₀ := R0) 4 2 2
       (by norm_num) (by norm_num) KcC hKcC_nn Kw2 hKw2_nn
   obtain ⟨CE3, hCE3_nn, hCE3⟩ :=
-    coeffContract_Hs_bound (I := I) (M := M) g a ha (R₀ := R0) hR0 4 2 2
+    coeffContract_Hs_bound (I := I) (M := M) g a ha (R₀ := R0) 4 2 2
       (by norm_num) (by norm_num) KcC hKcC_nn Kw3 hKw3_nn
   obtain ⟨Cm4, hCm4_nn, hCm4⟩ :=
-    coeffContract_iteratedCovGrad_jet_bound (I := I) (M := M) g a ha hR0 4 4 2 2
+    coeffContract_iteratedCovGrad_jet_bound (I := I) (M := M) g a ha (R₀ := R0) 4 4 2 2
       (by norm_num) (by norm_num) KcC4 hKcC4_nn Kwdata hKwdata_nn
   obtain ⟨Cm5, hCm5_nn, hCm5⟩ :=
-    coeffContract_iteratedCovGrad_jet_bound (I := I) (M := M) g a ha hR0 5 4 2 3
+    coeffContract_iteratedCovGrad_jet_bound (I := I) (M := M) g a ha (R₀ := R0) 5 4 2 3
       (by norm_num) (by norm_num) KcC5 hKcC5_nn Kwdata3 hKwdata3_nn
   obtain ⟨Cm6, hCm6_nn, hCm6⟩ :=
-    coeffContract_iteratedCovGrad_jet_bound (I := I) (M := M) g a ha hR0 5 4 2 3
+    coeffContract_iteratedCovGrad_jet_bound (I := I) (M := M) g a ha (R₀ := R0) 5 4 2 3
       (by norm_num) (by norm_num) KcC5 hKcC5_nn Kwdata3 hKwdata3_nn
   let inner4 : SmoothCcTensor g 0 4 :=
     operatorFieldApply (I := I) (M := M) g 4 4 C4 Wdata
@@ -604,7 +603,7 @@ theorem commutator_roughLaplacian_operatorFieldApply_norm_le
     rw [hK]
     exact hsum
   obtain ⟨CEouter, hCEouter_nn, hCEouter⟩ :=
-    coeffContract_Hs_bound (I := I) (M := M) g a ha (R₀ := R0) hR0 4 2 3
+    coeffContract_Hs_bound (I := I) (M := M) g a ha (R₀ := R0) 4 2 3
       (by norm_num) (by norm_num) KcDT hKcDT_nn Kwinner hKwinner_nn
   have houter : ∀ j, ‖smoothCcToTensorHs (I := I) (M := M) g ((j : ℕ) : ℝ)
       (operatorFieldApply (I := I) (M := M) g 4 2 DT2 inner)‖ ≤

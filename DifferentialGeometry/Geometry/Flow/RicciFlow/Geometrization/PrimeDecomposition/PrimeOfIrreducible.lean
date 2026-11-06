@@ -141,7 +141,7 @@ private theorem simplyConnectedSpace_of_punctured (A : ConnectedClosedOrientedMa
   exact simplyConnectedSpace_of_subsingleton_fundamentalGroup (x : A.Carrier)
 
 private theorem simplyConnectedSpace_of_range_eq_image_closedBall {P Y : Type*}
-    [TopologicalSpace P] [CompactSpace P] [TopologicalSpace Y] [T2Space Y] [ChartedSpace E³ Y]
+    [TopologicalSpace P] [CompactSpace P] [TopologicalSpace Y] [ChartedSpace E³ Y]
     (ι : P → Y) (hι : Continuous ι) (hinj : Injective ι)
     (G : PartialDiffeomorph (𝓡 3) (𝓡 3) E³ Y ∞) (hG : closedBall (0 : E³) 1 ⊆ G.source)
     (heq : range ι = G '' closedBall (0 : E³) 1) : SimplyConnectedSpace P := by

@@ -80,13 +80,11 @@ end Algebra
 
 section Sectional
 
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] [IsManifold I 2 M] [IsManifold I 3 M] in
 theorem sectionalBoundedBelowAt_neg_sqrt_of_normSq0S_le
     (g : SmoothRiemannianMetric I M) (y : M) {C : Real}
     (hC : normSq0S (I := I) g y 4 (metricRm04At (I := I) (M := M) g y) ≤ C) :
     SectionalBoundedBelowAt (I := I) g y (-Real.sqrt C) := by
-  let _h2 : IsManifold I 2 M := inferInstance
-  let _h3 : IsManifold I 3 M := inferInstance
   let N : Real :=
     Real.sqrt (normSq0S (I := I) g y 4 (metricRm04At (I := I) (M := M) g y))
   have hN : SectionalBoundedBelowAt (I := I) g y (-N) :=

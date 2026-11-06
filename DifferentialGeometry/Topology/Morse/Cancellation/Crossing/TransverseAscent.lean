@@ -83,6 +83,7 @@ theorem exists_uniform_taylor {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 
   calc ‖φ z - φ y - fderiv ℝ φ y (z - y)‖ ≤ max M 0 * ρ * ‖z - y‖ := key
     _ = max M 0 * ‖z - y‖ ^ 2 := by rw [hρ]; ring
 
+omit [FiniteDimensional ℝ Ea] [FiniteDimensional ℝ Eb] in
 theorem exists_transverse_bound {N : E → ℝ} {a : E → Ea} {b : E → Eb} {σ : ℝ → E} {s₁ s₂ : ℝ}
     {W : Set E} (hW : IsOpen W) (hσc : ContinuousOn σ (Icc s₁ s₂))
     (hσW : ∀ s ∈ Icc s₁ s₂, σ s ∈ W) (hN : ContDiffOn ℝ 2 N W) (ha : ContDiffOn ℝ 2 a W)
@@ -92,10 +93,9 @@ theorem exists_transverse_bound {N : E → ℝ} {a : E → Ea} {b : E → Eb} {�
       fderiv ℝ b (σ s) w = 0 → w = 0) :
     ∃ r C : ℝ, 0 < r ∧ 0 ≤ C ∧ ∀ y : E, N y ∈ Icc s₁ s₂ → ‖y - σ (N y)‖ ≤ r →
       y ∈ W ∧ ‖y - σ (N y)‖ ≤ C * (‖a y‖ + ‖b y‖) := by
-  have _hEa : FiniteDimensional ℝ Ea := inferInstance
-  have _hEb : FiniteDimensional ℝ Eb := inferInstance
   exact DifferentialGeometry.Analysis.exists_dist_le_mul_norm_of_transverse hW hσc hσW hN ha hb hσ hΦ
 
+omit [FiniteDimensional ℝ F] [FiniteDimensional ℝ G] in
 theorem exists_reflection_ascent {N : E → ℝ} {a : E → Ea} {b : E → Eb} {g : E → F} {h : E → G}
     {A₁ A₂ : E → ℝ} {σ : ℝ → E} {s₁ s₂ : ℝ} {W : Set E} (hW : IsOpen W)
     (hσc : ContinuousOn σ (Icc s₁ s₂)) (hσW : ∀ s ∈ Icc s₁ s₂, σ s ∈ W)
@@ -118,8 +118,6 @@ theorem exists_reflection_ascent {N : E → ℝ} {a : E → Ea} {b : E → Eb} {
           0 < fderiv ℝ (fun z => ‖a z‖ ^ 2 - η * ‖g z‖ ^ 2 + μ * A₁ z) y w ∧
           0 < fderiv ℝ (fun z => η * ‖h z‖ ^ 2 - ‖b z‖ ^ 2 + μ * A₂ z) y w := by
   classical
-  have _hF : FiniteDimensional ℝ F := inferInstance
-  have _hG : FiniteDimensional ℝ G := inferInstance
   have key : ∀ η Q κ D Ee G H m ε μ₀ A B δ tα tβ err dv X μ : ℝ, 0 < η → 2 * η * Q ^ 2 ≤ 1 →
       0 < κ → 0 ≤ D → 0 ≤ G → 0 ≤ H →
       H = Q ^ 2 * (6 * D + 9 * D ^ 2) + 2 * κ * (κ + 2) * D + Ee → 0 < m → m ≤ 1 →

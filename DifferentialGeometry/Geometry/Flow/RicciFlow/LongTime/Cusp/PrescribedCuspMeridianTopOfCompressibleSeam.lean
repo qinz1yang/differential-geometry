@@ -23,8 +23,7 @@ universe u
 
 theorem exists_prescribedCuspMeridianTop_of_loop_and_short_geodesic
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (hadm : hasAnalyticAdmissibility F δ)
-    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (K : ℕ)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
     (s : Fin (L.decomposition j C).boundary.count) (x : Torus)
@@ -114,8 +113,7 @@ theorem exists_prescribedCuspMeridianTop_of_loop_and_short_geodesic
 
 theorem exists_primitive_meridian_of_compressible_seam_of_loop_short_geodesic_and_spanning_disk
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (hadm : hasAnalyticAdmissibility F δ)
-    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (K : ℕ)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
     (s : Fin (L.decomposition j C).boundary.count) (x : Torus)
@@ -176,7 +174,7 @@ theorem exists_primitive_meridian_of_compressible_seam_of_loop_short_geodesic_an
       ∃ u : C(closedDisk, (postStage F.observation t).Carrier),
         isExteriorSpanningDisk (M.exterior.region t) (M.transported t ht) u) :
     Nonempty (PrescribedCuspMeridian L.cores) := by
-  obtain ⟨M⟩ := exists_prescribedCuspMeridianTop_of_loop_and_short_geodesic K hK δ hadm hdec L j hj C s x hcomp hloop
+  obtain ⟨M⟩ := exists_prescribedCuspMeridianTop_of_loop_and_short_geodesic K L j hj C s x hcomp hloop
     hshort hpersist
   exact ⟨M.toPrescribedCuspMeridian (hP2 M)⟩
 

@@ -99,11 +99,11 @@ theorem edgeSourceSlab_disk_bundle_threshold_smallSources {Δ σ ε μ τ : ℝ}
           intrinsicGeodesic g hEnorm x w (dist x x') = x' →
           |mvfderiv 𝓘(ℝ, E3) f x w - ((α.toFun x').fst - (α.toFun x).fst) / dist x x'| < σ) →
         ∃ S : SmallManifoldModel (I := I3) M,
-        letI _smallMetric := S.metricSpace
-        letI _smallBundle := smallModel_edgeBundle S g
+        letI := S.metricSpace
+        letI := smallModel_edgeBundle S g
         letI _smallContinuous : IsContinuousRiemannianBundle E3 (fun x : S.Carrier => TangentSpace I3 x) :=
           Bundle.instIsContinuousRiemannianBundle ((S.metric g).toContinuousRiemannianMetric)
-        letI _smallRiemannian := smallModel_edgeManifold S g
+        letI := smallModel_edgeManifold S g
           (fun a b => DifferentialGeometry.Geometry.Collapse.simultaneousMetricAlignment g hEnorm a b)
         let pS := S.diffeo.symm p
         let FS := F ∘ S.diffeo
@@ -118,8 +118,8 @@ theorem edgeSourceSlab_disk_bundle_threshold_smallSources {Δ σ ε μ τ : ℝ}
         (O : Set S.Carrier) ⊆ ball pS (20 * Δ) ∧
         (∀ y ∈ ball pS (100 * Δ), |fS y| ≤ 4 * Δ → edgeRowHeight Δ FS ρS y ≤ 4 * Δ → y ∈ O) ∧
         ∀ (a₀ b₀ : ℝ), -(4 * Δ) < a₀ → ∀ (h0 : (0 : ℝ) ∈ Ioo a₀ b₀), b₀ < 4 * Δ →
-        letI _productCharts := chartedSpaceTransHomeomorph (M := O) euclideanThreeProdHomeomorph
-        letI _productSmooth : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := edgeSource_isManifold
+        letI := chartedSpaceTransHomeomorph (M := O) euclideanThreeProdHomeomorph
+        letI : IsManifold (𝓘(ℝ, ℝ).prod (𝓡 2)) ∞ O := edgeSource_isManifold
         ∃ (hΨ : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞ (fun y : O => fS y))
           (hB : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ) ∞
             (fun y : O => 4 * Δ - edgeRowHeight Δ FS ρS y))
@@ -128,7 +128,7 @@ theorem edgeSourceSlab_disk_bundle_threshold_smallSources {Δ σ ε μ τ : ℝ}
           (hregb : ∀ y : O, fS y = 0 → 4 * Δ - edgeRowHeight Δ FS ρS y = 0 →
             Surjective (mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) 𝓘(ℝ, ℝ × ℝ)
               (fun y : O => ((fS y, 4 * Δ - edgeRowHeight Δ FS ρS y) : ℝ × ℝ)) y)),
-          letI _sublevelCharts := regularSublevelChartedSpace
+          letI := regularSublevelChartedSpace
             finrank_real_prod_euclideanTwo hΨ hB hreg hregb
           let Q₀ : TopologicalSpace.Opens ℝ := ⟨Ioo a₀ b₀, isOpen_Ioo⟩
           Nonempty (ClosedCell 2 ≃ₘ⟮𝓡∂ (1 + 1), 𝓡∂ (1 + 1)⟯

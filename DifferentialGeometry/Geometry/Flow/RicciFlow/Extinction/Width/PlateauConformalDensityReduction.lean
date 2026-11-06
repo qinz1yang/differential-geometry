@@ -45,9 +45,9 @@ theorem exists_conformal_harmonic_minimizing_disk_of_hasConformalMinimizingSmoot
         ∀ v : SmoothDisk (I := I) (Q := Q),
           (∀ θ, v.map (diskBoundary θ) = γ.toContinuousLoop θ) →
             diskArea g u.map ≤ diskArea g v.map := by
-  obtain ⟨u, hconf, hharm, htrace, hfinite, hmin⟩ := h
+  obtain ⟨u, hconf, hharm, htrace, _, hmin⟩ := h
   obtain ⟨w, hwmap, hwconf, hwharm⟩ :=
-    classical_plateau_boundary_regularity g hdim γ hγ hemb himm u hconf hharm htrace hfinite hmin
+    classical_plateau_boundary_regularity g hdim γ hγ hemb himm u hconf hharm htrace
   have htracew : IsSignedWeaklyMonotoneTrace w.map γ.toContinuousLoop := by
     rw [hwmap]
     exact htrace
@@ -98,9 +98,9 @@ theorem nonempty_plateauSpanningFrontier_of_smoothInteriorDisk_and_plateauDiskDe
     (hdensity : PlateauDiskDensity (I := I) (Q := Q) g γ.toContinuousLoop)
     (h : HasConformalMinimizingSmoothInteriorDisk (I := I) (Q := Q) g γ) :
     Nonempty (PlateauSpanningFrontier (I := I) (Q := Q) g γ.toContinuousLoop) := by
-  obtain ⟨u, hconf, hharm, htrace, hfinite, hmin⟩ := h
+  obtain ⟨u, hconf, hharm, htrace, _, hmin⟩ := h
   obtain ⟨w, hwmap, hwconf, hwharm⟩ :=
-    classical_plateau_boundary_regularity g hdim γ hγ hemb himm u hconf hharm htrace hfinite hmin
+    classical_plateau_boundary_regularity g hdim γ hγ hemb himm u hconf hharm htrace
   have htracew : IsSignedWeaklyMonotoneTrace w.map γ.toContinuousLoop := by
     rw [hwmap]
     exact htrace

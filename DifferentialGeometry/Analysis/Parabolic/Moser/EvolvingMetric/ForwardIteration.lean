@@ -507,7 +507,7 @@ theorem localizedSpacetimeRpowMoment_gain_le_of_evolving_supersolution
           funext y
           rfl
         have hgradient := spatialCutoffBetween_gradient_le
-          (I := I) (g t) rhoAt hlevel₀₁ hlevel₁₂ hG (hrho t ht) x
+          (I := I) (g t) rhoAt hlevel₀₁ hlevel₁₂ (hrho t ht) x
         rw [hmiddle, houter] at hgradient
         simpa only [middle, outer, K,
           DifferentialGeometry.Geometry.Connection.gradient_eq_gradFun] using hgradient)

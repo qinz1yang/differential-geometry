@@ -158,12 +158,10 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma spatialJet_set
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {G : ℝ → E → F} {J : Set ℝ} {V : Set E}
-    (hJ : UniqueDiffOn ℝ J) (hV : IsOpen V)
-    (hG : ContDiffOn ℝ ∞ (Function.uncurry G) (J ×ˢ V)) (k : ℕ) (hk : k ≤ 2) :
+    (hV : IsOpen V)
+    (hG : ContDiffOn ℝ ∞ (Function.uncurry G) (J ×ˢ V)) (k : ℕ) :
     ContDiffOn ℝ ∞
       (Function.uncurry (fun t y => iteratedFDeriv ℝ k (G t) y)) (J ×ˢ V) := by
-  have _hJ : UniqueDiffOn ℝ J := hJ
-  have _hk : k ≤ 2 := hk
   exact DifferentialGeometry.Analysis.spatial_iteratedFDeriv_contDiffOn hV hG k
 
 private lemma matrixDet_contDiffOn {n : ℕ} {s : Set ℝ}
@@ -430,7 +428,7 @@ omit [CompactSpace M]
   [T2Space M]
   [SigmaCompactSpace M] in
 theorem chartGram_jet_set
-    (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (hJ : UniqueDiffOn ℝ J) (α : M)
+    (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (α : M)
     (hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
@@ -438,7 +436,7 @@ theorem chartGram_jet_set
         (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
     {Sp : Set (ℝ × M)}
     (hSp : Sp ⊆ J ×ˢ chartLeviCivitaGoodSet (I := I) α)
-    (k : ℕ) (hk : k ≤ 2) (i j : Fin (Module.finrank ℝ E)) :
+    (k : ℕ) (i j : Fin (Module.finrank ℝ E)) :
     ContinuousOn
       (fun q : ℝ × M =>
         iteratedFDeriv ℝ k
@@ -447,7 +445,7 @@ theorem chartGram_jet_set
   have hF := chartGramOnE_set (I := I) g J α hsmooth i j
   have hcore := (spatialJet_set
     (G := fun t y => DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g t) α i j y)
-    hJ isOpen_interior hF k hk).continuousOn
+    isOpen_interior hF k).continuousOn
   have hΨcont : ContinuousOn (fun q : ℝ × M => (q.1, extChartAt I α q.2)) Sp :=
     continuous_fst.continuousOn.prodMk
       ((continuousOn_extChartAt (I := I) α).comp continuous_snd.continuousOn
@@ -649,7 +647,7 @@ omit [I.Boundaryless]
   [NeZero (Module.finrank ℝ E)]
   [SigmaCompactSpace M] in
 theorem ricciCont_of_joint [I.Boundaryless]
-    (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (hJ : UniqueDiffOn ℝ J)
+    (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ)
     (hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
@@ -665,11 +663,11 @@ theorem ricciCont_of_joint [I.Boundaryless]
   have hframe := ricciChartFrameComp_jointContinuousOn (I := I) g x₀
     (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) (fun q hq => hq.2)
     (fun a' b' => chartGram_jet_set
-      (I := I) g J hJ x₀ hsmooth subset_rfl 0 (by omega) a' b')
+      (I := I) g J x₀ hsmooth subset_rfl 0 a' b')
     (fun a' b' => chartGram_jet_set
-      (I := I) g J hJ x₀ hsmooth subset_rfl 1 (by omega) a' b')
+      (I := I) g J x₀ hsmooth subset_rfl 1 a' b')
     (fun a' b' => chartGram_jet_set
-      (I := I) g J hJ x₀ hsmooth subset_rfl 2 (by omega) a' b')
+      (I := I) g J x₀ hsmooth subset_rfl 2 a' b')
     (idx 0) (idx 1)
   have hincl : ContinuousOn
       (fun q : {t : ℝ // t ∈ J} × M => ((q.1 : ℝ), q.2))
@@ -706,14 +704,14 @@ theorem ricciCont_interior_of_chartGram [I.Boundaryless]
         (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
       (Set.Ioo a b) (fun t x => metricRicciAt (I := I) (g t) x) :=
-  ricciCont_of_joint (I := I) g (Set.Ioo a b) isOpen_Ioo.uniqueDiffOn hsmooth
+  ricciCont_of_joint (I := I) g (Set.Ioo a b) hsmooth
 
 omit [CompactSpace M] in
 omit [I.Boundaryless]
   [NeZero (Module.finrank ℝ E)]
   [SigmaCompactSpace M] in
 theorem rm04Cont_of_joint [I.Boundaryless]
-    (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (hJ : UniqueDiffOn ℝ J)
+    (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ)
     (hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
@@ -737,11 +735,11 @@ theorem rm04Cont_of_joint [I.Boundaryless]
     refine (JointRicciContinuity.chartRiemannTensor_joint_continuousOn (I := I) g x₀
         (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) (fun q hq => hq.2)
         (fun a' b' => chartGram_jet_set
-          (I := I) g J hJ x₀ hsmooth subset_rfl 0 (by omega) a' b')
+          (I := I) g J x₀ hsmooth subset_rfl 0 a' b')
         (fun a' b' => chartGram_jet_set
-          (I := I) g J hJ x₀ hsmooth subset_rfl 1 (by omega) a' b')
+          (I := I) g J x₀ hsmooth subset_rfl 1 a' b')
         (fun a' b' => chartGram_jet_set
-          (I := I) g J hJ x₀ hsmooth subset_rfl 2 (by omega) a' b')
+          (I := I) g J x₀ hsmooth subset_rfl 2 a' b')
         (idx 2) (idx 0) (idx 1) l).mul ?_
     exact ((hsmooth x₀ (idx 3) l).continuousOn).mono
       (Set.prod_mono subset_rfl
@@ -774,14 +772,14 @@ theorem rm04Cont_interior_of_chartGram [I.Boundaryless]
     DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 4
       (Set.Ioo a b)
       (fun t x => DifferentialGeometry.Geometry.Curvature.metricRm04At (I := I) (g t) x) :=
-  rm04Cont_of_joint (I := I) g (Set.Ioo a b) isOpen_Ioo.uniqueDiffOn hsmooth
+  rm04Cont_of_joint (I := I) g (Set.Ioo a b) hsmooth
 
 omit [CompactSpace M] in
 omit [I.Boundaryless]
   [NeZero (Module.finrank ℝ E)]
   [SigmaCompactSpace M] in
 theorem scalarCont_of_joint [I.Boundaryless]
-    (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ) (hJ : UniqueDiffOn ℝ J)
+    (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ)
     (hsmooth : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ) ∞
         (fun p : ℝ × M =>
@@ -799,11 +797,11 @@ theorem scalarCont_of_joint [I.Boundaryless]
   have hcs := chartScalar_jointContinuousOn (I := I) g p.2
     (J ×ˢ chartLeviCivitaGoodSet (I := I) p.2) (fun q hq => hq.2)
     (fun a' b' => chartGram_jet_set
-      (I := I) g J hJ p.2 hsmooth subset_rfl 0 (by omega) a' b')
+      (I := I) g J p.2 hsmooth subset_rfl 0 a' b')
     (fun a' b' => chartGram_jet_set
-      (I := I) g J hJ p.2 hsmooth subset_rfl 1 (by omega) a' b')
+      (I := I) g J p.2 hsmooth subset_rfl 1 a' b')
     (fun a' b' => chartGram_jet_set
-      (I := I) g J hJ p.2 hsmooth subset_rfl 2 (by omega) a' b')
+      (I := I) g J p.2 hsmooth subset_rfl 2 a' b')
   refine hcs.mono ?_
   intro q hq
   exact ⟨hq.1.1, hq.2.2⟩
@@ -821,7 +819,7 @@ theorem scalarCont_interior_of_chartGram [I.Boundaryless]
         (Set.Ioo a b ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
     ContinuousOn (fun q : ℝ × M => metricScalarAt (I := I) (g q.1) q.2)
       (Set.Ioo a b ×ˢ (Set.univ : Set M)) :=
-  scalarCont_of_joint (I := I) g (Set.Ioo a b) isOpen_Ioo.uniqueDiffOn hsmooth
+  scalarCont_of_joint (I := I) g (Set.Ioo a b) hsmooth
 
 omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
@@ -936,18 +934,18 @@ theorem solutionOn_of_joint [I.Boundaryless]
     simpa [SolutionOn.family, SolutionFamily.connection,
       DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn.connectionAt]
       using leviCivitaConnectionOfMetric_contMDiffCovariantDerivative (I := I) (g (t : ℝ))
-  · exact (scalarCont_of_joint (I := I) g (Set.Ico a b) (uniqueDiffOn_Ico a b) hjoint).congr
+  · exact (scalarCont_of_joint (I := I) g (Set.Ico a b) hjoint).congr
       (fun _ _ => rfl)
   · intro K t ht hK x
     simpa [SolutionOn.scalar, SolutionFamily.scalar] using
       (scalarTime_of_joint (I := I) g (Set.Ico a b) (uniqueDiffOn_Ico a b) hjoint t
         (hK ht) x).mono hK
   · refine DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.congr
-      (ricciCont_of_joint (I := I) g (Set.Ico a b) (uniqueDiffOn_Ico a b) hjoint)
+      (ricciCont_of_joint (I := I) g (Set.Ico a b) hjoint)
       (fun t _ x => ?_)
     simp only [SolutionOn.ricci, SolutionFamily.ricci_apply, SolutionFamily.ricciAt]
   · refine DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.congr
-      (rm04Cont_of_joint (I := I) g (Set.Ico a b) (uniqueDiffOn_Ico a b) hjoint)
+      (rm04Cont_of_joint (I := I) g (Set.Ico a b) hjoint)
       (fun t _ x => ?_)
     simp only [SolutionFamily.rm04, metricRm04_apply]
   · intro t ht x

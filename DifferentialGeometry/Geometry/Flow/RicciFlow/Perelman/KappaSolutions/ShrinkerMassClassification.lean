@@ -101,11 +101,12 @@ private theorem round_three_shrinker_scalar_of_innerProductSpace
     rw [heinstein x v v, hscalarEq x]
     norm_num
 
+omit [I.Boundaryless] in
 private theorem curvatureOperatorNonnegative_of_pullbackCross
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
-    {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [J.Boundaryless]
+    {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
     {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
-    [T2Space N] [SigmaCompactSpace N]
+    [T2Space N]
     (g : SmoothRiemannianMetric I L.M) (Φ : N ≃ₘ⟮J, I⟯ L.M)
     (k : SmoothRiemannianMetric J N) (hpull : Diffeomorph.pullbackMetricCross g Φ = k)
     (hnco : ∀ x : L.M, ∀ (n : ℕ) (c : Fin n → ℝ) (v w : Fin n → TangentSpace I x),

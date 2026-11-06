@@ -22,7 +22,7 @@ theorem smallModel_radial_spec_back
     (radius : ℝ) (hradius : 0 < radius) (center : S.Carrier) (radial : S.Carrier → ℝ)
     (ε e lo hi : ℝ) (hlo : lo ≤ 1 / 10) (hhi : 10 ≤ hi)
     (hSpec :
-      letI _smallMetric := S.metricSpace.rescale radius⁻¹ (inv_pos.mpr hradius)
+      letI := S.metricSpace.rescale radius⁻¹ (inv_pos.mpr hradius)
       let gsR := scaleMetric (radius⁻¹ ^ 2) (pow_pos (inv_pos.mpr hradius) 2) (S.metric g)
     LipschitzWith (Real.toNNReal (1 + ε)) radial ∧
       (∃ O : Set S.Carrier, IsOpen O ∧
@@ -54,7 +54,7 @@ theorem smallModel_radial_spec_back
           (gradFun gsR (fun x => annularCutoff cutoffProfile (radial x)) q)) ≤ L * (1 + ε)) :
     let p := S.diffeo center
     let f := smallModel_backFunction S radial
-    letI _sourceRescaled := mM.rescale radius⁻¹ (inv_pos.mpr hradius)
+    letI := mM.rescale radius⁻¹ (inv_pos.mpr hradius)
     let gR := scaleMetric (radius⁻¹ ^ 2) (pow_pos (inv_pos.mpr hradius) 2) g
     LipschitzWith (Real.toNNReal (1 + ε)) f ∧
       (∃ O : Set M, IsOpen O ∧ {x : M | lo ≤ dist x p ∧ dist x p ≤ hi} ⊆ O ∧
@@ -243,10 +243,10 @@ theorem smallModel_zeroRadial_back
     (o : ∀ b, C b) (δ ε e : ℝ)
     (Z : letI _smallMetric := S.metricSpace
       ZeroModelBall I3 S.Carrier (S.metric g) N C o δ ε e) :
-    letI _smallMetric := S.metricSpace
+    letI := S.metricSpace
     let p := S.diffeo Z.center
     let f := smallModel_backFunction S Z.radial
-    letI _sourceRescaled := mM.rescale Z.radius⁻¹ (inv_pos.mpr Z.radius_pos)
+    letI := mM.rescale Z.radius⁻¹ (inv_pos.mpr Z.radius_pos)
     let gR := scaleMetric (Z.radius⁻¹ ^ 2) (pow_pos (inv_pos.mpr Z.radius_pos) 2) g
     LipschitzWith (Real.toNNReal (1 + ε)) f ∧
       (∃ O : Set M, IsOpen O ∧ {x : M | 3 / 40 ≤ dist x p ∧ dist x p ≤ 11} ⊆ O ∧

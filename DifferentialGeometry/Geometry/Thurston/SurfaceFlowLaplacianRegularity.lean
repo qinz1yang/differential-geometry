@@ -26,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-theorem laplacian_family_contMDiffOn [SigmaCompactSpace M] {D : RealTimeInterval}
+theorem laplacian_family_contMDiffOn {D : RealTimeInterval}
     {g : ℝ → SmoothRiemannianMetric I M} (hg : MetricFamilySmoothOn D g) {J : Set ℝ}
     (hJ : IsOpen J) (hJreg : J ⊆ D.regular) {u : ℝ → M → ℝ}
     (hu : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × M => u p.1 p.2) (J ×ˢ univ)) :

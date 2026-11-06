@@ -238,7 +238,6 @@ private theorem laplacianAt_time_contDiffAt_on
 
 theorem heat_solution_one_point_harnack_of_nonnegative_ricci_on
     [CompactSpace M]
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)
@@ -362,7 +361,6 @@ theorem heat_solution_one_point_harnack_of_nonnegative_ricci_on
 
 theorem heat_solution_one_point_harnack_of_nonnegative_ricci
     [CompactSpace M]
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)

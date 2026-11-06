@@ -26,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 theorem surfaceFlow_tracelessHess_normSq_contMDiffOn [NeZero (Module.finrank ℝ E)]
-    [CompactSpace M] {T : ℝ} {hT : 0 < T} (hdim : Module.finrank ℝ E = 2)
+    {T : ℝ} {hT : 0 < T} (hdim : Module.finrank ℝ E = 2)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
     (f : ℝ → C^∞⟮I, M; ℝ⟯)
     (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2) (Ioo 0 T ×ˢ univ))

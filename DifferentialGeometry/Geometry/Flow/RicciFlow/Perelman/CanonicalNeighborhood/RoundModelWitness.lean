@@ -26,7 +26,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 private theorem secLower_zero_of_shrinkingSphericalSpaceFormFlow
     (P : PointedFlowData.{u, 0, 0} ThreeSpaceModel ancientTimeInterval)
-    [IsManifold ThreeSpaceModel 1 P.M]
     (hround : IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) P) :
     SecLower (P.S.base.metric 0) 0 Set.univ := by
   obtain ⟨T, hT, Dq, e, hmetric⟩ := hround

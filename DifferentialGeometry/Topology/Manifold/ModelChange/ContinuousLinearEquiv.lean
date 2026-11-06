@@ -23,9 +23,9 @@ variable {E F E₀ H H' H₀ M N : Type*}
 
 include hc in
 theorem isSmoothEmbedding_chartedSpaceTransHomeomorph_target_iff {n : ℕ∞ω} {f : M → N} :
-    let _chartedModelChange := chartedSpaceTransHomeomorph (M := N) e
+    let := chartedSpaceTransHomeomorph (M := N) e
     IsSmoothEmbedding I₀ J n f ↔ IsSmoothEmbedding I₀ I n f := by
-  let _chartedModelChange := chartedSpaceTransHomeomorph (M := N) e
+  let := chartedSpaceTransHomeomorph (M := N) e
   constructor
   · intro hf
     refine ⟨?_, hf.isEmbedding⟩

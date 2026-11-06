@@ -197,7 +197,7 @@ theorem contMDiffOn_collarInv (i : Fin T.count) :
   change (0 : ℝ) ≤ b - cuspHeight T i p.val
   linarith
 
-include hclosed hb in
+omit hclosed hb in
 theorem isOpen_collarTarget (i : Fin T.count) : IsOpen (collarTarget (b := b) T i) := by
   have h1 : IsOpen (cuspW T i ∩ cuspHeight T i ⁻¹' Ioi (b - 1)) :=
     (contMDiffOn_cuspHeight T i).continuousOn.isOpen_inter_preimage
@@ -212,13 +212,13 @@ def deepCollar (i : Fin T.count) :
   source := halfCollarSource
   target := collarTarget T i
   map_source' := fun q hq => collarPoint_mem_target T hb i (hq : q.2.val 0 < 1)
-  map_target' := fun p hp => collarInv_mem_source T hb i hp
-  left_inv' := fun q hq => collarInv_collarPoint T hb i hq
-  right_inv' := fun p hp => collarPoint_collarInv T hb i hp
+  map_target' := fun _ hp => collarInv_mem_source T hb i hp
+  left_inv' := fun _ hq => collarInv_collarPoint T hb i hq
+  right_inv' := fun _ hp => collarPoint_collarInv T hb i hp
   open_source := isOpen_lt
     ((EuclideanSpace.proj 0).continuous.comp (continuous_subtype_val.comp continuous_snd))
     continuous_const
-  open_target := isOpen_collarTarget T hclosed hb i
+  open_target := isOpen_collarTarget T i
   contMDiffOn_toFun := contMDiffOn_collarPoint T hclosed hb i
   contMDiffOn_invFun := contMDiffOn_collarInv T hclosed hb i
 

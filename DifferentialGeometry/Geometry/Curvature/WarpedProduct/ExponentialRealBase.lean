@@ -184,7 +184,7 @@ private theorem leviCivita_exponential_realBaseField (b : ℝ)
   let : FiberBundle E (TangentSpace I : M → Type _) := inferInstance
   let : TopologicalSpace (TotalSpace E (TangentSpace I : M → Type _)) := inferInstance
   let : ContMDiffVectorBundle (⊤ : ℕ∞) E (TangentSpace I : M → Type _) I := inferInstance
-  apply SmoothRiemannianMetric.eq_of_inner_eq G
+  apply SmoothRiemannianMetric.eq_of_inner_eq (x := p) G
   intro w
   obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := TangentSpace I) (n := (⊤ : ℕ∞)) p.2 v.2
@@ -365,7 +365,7 @@ private theorem covDerivDiff_exponential (a b c : ℝ)
   change C _ p _ - _ - _ = _
   rw [hd, hsum, hsum', hDA, hDZ, hDY]
   simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply,
-    mvfderiv_const, ContinuousLinearMap.zero_apply, zero_smul, add_zero]
+    mvfderiv_const, zero_apply, zero_smul, add_zero]
   rw [hFval]
   simp only [C, A, Y₀, Z₀, covApply, leviCivita_product_realBaseField,
     connectionDifference_exponentialRealBase G h hG, realBaseField_apply]
@@ -437,7 +437,7 @@ theorem metricRm04StandardAt_of_exponentialRealBase_inner
       hv, hw]
   rw [hGop, hBop, hcovVWW, hcovWVW] at hr
   simp only [diffSec, B, connectionDifference_exponentialRealBase G h hG,
-    realBaseField_apply, hX, hY, hv, hw] at hr
+    hv, hw] at hr
   set R : E := (riemannOp (LeviCivita h) p.2) v.2 w.2 w.2 with hR
   have hB : riemannOp (LeviCivita ((euclideanMetric (E := ℝ)).prod h)) p v w w = (0, R) := by
     rw [riemannOp_productMetric, riemannOp_line_eq_zero]

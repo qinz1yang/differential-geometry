@@ -78,6 +78,7 @@ variable (M : ConnectedClosedOrientedManifold.{u} 3)
 
 set_option backward.isDefEq.respectTransparency false in
 include h3 hι hr hΓ hb hbij hO in
+omit hbij in
 theorem exists_boundedPlugMarkedRestoration
     (G : RawGraphPresentation (NoCuts.carrier M)) :
     let S := E.boundedPlugMarkedSideCarrier h hlin d hs hI heq hc hn hρ hρ1 havρ t
@@ -121,7 +122,7 @@ theorem exists_boundedPlugMarkedRestoration
     rw [markedSolidBoundary_collar, ψ.symm_apply_apply]
     cases εs <;> exact hgs p hp
   obtain ⟨ε, hrev, Q, q, e, he, hG, hq, hl, hr, hm⟩ :=
-    exists_modelMarkedRegularFibreRestoration K S hK rfl Γ g ψ M φ h3 ι hι hr hΓ hb hbij hO G
+    exists_modelMarkedRegularFibreRestoration K S hK rfl Γ g ψ M φ h3 ι hι hr hΓ hb hO G
   refine ⟨εs, g, hg, σ, hσ, hσ1, heqσ, ε, hrev, Q, q, e, he, hG, hq, hl, hr, ?_⟩
   intro θ
   rw [hm θ]

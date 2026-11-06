@@ -235,22 +235,6 @@ theorem contMDiff_jacobiCurvOp_section (g : SmoothRiemannianMetric I M)
         (jacobiCurvOp (I := I) g γ t (X t))) := by
   classical
   have hvel := contMDiff_velocity_section (I := I) γ hγ
-  let _i1 : NormedAddCommGroup (E →L[ℝ] E) := ContinuousLinearMap.toNormedAddCommGroup
-  let _i2 : NormedSpace ℝ (E →L[ℝ] E) := ContinuousLinearMap.toNormedSpace
-  let _i3 : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E) :=
-    ContinuousLinearMap.toNormedAddCommGroup
-  let _i4 : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E) := ContinuousLinearMap.toNormedSpace
-  let _i5 : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] E →L[ℝ] E) :=
-    ContinuousLinearMap.toNormedAddCommGroup
-  let _i6 : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] E →L[ℝ] E) :=
-    ContinuousLinearMap.toNormedSpace
-  let _i7 : NormedAddCommGroup (E × (E →L[ℝ] E)) := Prod.normedAddCommGroup
-  let _i8 : NormedSpace ℝ (E × (E →L[ℝ] E)) := Prod.normedSpace
-  let _i9 : NormedAddCommGroup (E × (E →L[ℝ] E →L[ℝ] E)) := Prod.normedAddCommGroup
-  let _i10 : NormedSpace ℝ (E × (E →L[ℝ] E →L[ℝ] E)) := Prod.normedSpace
-  let _i11 : NormedAddCommGroup (E × (E →L[ℝ] E →L[ℝ] E →L[ℝ] E)) :=
-    Prod.normedAddCommGroup
-  let _i12 : NormedSpace ℝ (E × (E →L[ℝ] E →L[ℝ] E →L[ℝ] E)) := Prod.normedSpace
   have hR0 := (riemannOp_section_contMDiff (I := I) (M := M) g).comp hγ
   have hR1 :=
     ContMDiff.clm_bundle_apply

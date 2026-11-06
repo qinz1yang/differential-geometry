@@ -823,12 +823,6 @@ theorem exists_diagInv_convergence
     exact (hdiag n).2.2.1.mono fun z hz ↦ by
       rw [(hdiag n).1]
       exact hclosureQ (subset_closure hz)
-  have htarget : ∀ n,
-      Metric.closedBall (0 : E × E) (min delta deltaInf) ⊆
-        (e n).target := by
-    intro n
-    exact (_root_.Metric.closedBall_subset_closedBall
-      (min_le_left delta deltaInf)).trans (hdiag n).2.2.2.1
   have htargetInf : Metric.closedBall (0 : E × E)
       (min delta deltaInf) ⊆ eInf.target :=
     (_root_.Metric.closedBall_subset_closedBall
@@ -855,7 +849,7 @@ theorem exists_diagInv_convergence
   refine ⟨hforward, ?_⟩
   exact Analysis.OpenPartialHomeomorph.exists_symm_convergenceOn_ball
     Metric.isOpen_ball hforward hsource hstage_cd
-    (lt_min hdelta hdeltaInf) htarget htargetInf
+    (lt_min hdelta hdeltaInf) htargetInf
     hInf_cd' hInf_symm_cd' hbase
 
 theorem exists_diagPair_at

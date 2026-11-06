@@ -704,7 +704,7 @@ theorem band_common_ascent :
   obtain ⟨w, hw1, hw2, hw3⟩ := hmain μ hμ y hyI (hy2.trans (min_le_left _ _)) hab
   exact ⟨w, hw1, hw2, hw3⟩
 
-theorem band_glue_deriv {η β μ : ℝ} (hβ : 0 < β) {y : Fin n → ℝ} (hyR : morseNorm n y < c.dp.R)
+theorem band_glue_deriv {η β μ : ℝ} {y : Fin n → ℝ} (hyR : morseNorm n y < c.dp.R)
     (hyT : c.dp.χ y ∈ c.qTube) (hq : c.qArc (c.qExtendedChart (c.dp.χ y)) ^ 2 < c.sqSum)
     (w : Fin n → ℝ) :
     mfderiv I 𝓘(ℝ, ℝ) (fun x => c.blendedQuadraticFunction η β x + μ * c.blendedArcCoordinate β x) (c.dp.χ y)
@@ -719,7 +719,6 @@ theorem band_glue_deriv {η β μ : ℝ} (hβ : 0 < β) {y : Fin n → ℝ} (hyR
           ((c.qQuad η (c.qExtendedChart (c.dp.χ y)) + μ * c.qHeightProfile (c.qArc (c.qExtendedChart (c.dp.χ y)))) -
             (c.pQuad η y + μ * c.pArc y)) := by
   classical
-  have _hβ : 0 < β := hβ
   set nf : (Fin n → ℝ) → ℝ := morseNormalForm c.dp.hk (f p) with hnf_def
   set Gp : (Fin n → ℝ) → ℝ := fun z => c.pQuad η z + μ * c.pArc z with hGp_def
   set Gq : (Fin n → ℝ) → ℝ := fun z => c.qQuad η (c.qExtendedChart (c.dp.χ z)) +
@@ -843,9 +842,9 @@ theorem band_glue_deriv {η β μ : ℝ} (hβ : 0 < β) {y : Fin n → ℝ} (hyR
   rw [hGpy, hGqy]
   ring
 
-theorem band_dfV {η β : ℝ} (hβ : 0 < β) {y : Fin n → ℝ} (hy₀ : c.dp.r₀ < morseNorm n y)
+theorem band_dfV {η β : ℝ} {y : Fin n → ℝ} (hy₀ : c.dp.r₀ < morseNorm n y)
     (hy₁ : morseNorm n y < c.D.rm p (mem_pair_left p q))
-    (hlev : |morseNormalForm c.dp.hk (f p) y - c.fb| ≤ 3 * c.βmax) (hyT : c.dp.χ y ∈ c.qTube)
+    (hyT : c.dp.χ y ∈ c.qTube)
     (hq₀ : 0 < c.qArc (c.qExtendedChart (c.dp.χ y))) (hq : c.qArc (c.qExtendedChart (c.dp.χ y)) ^ 2 < c.sqSum) :
     dfV I (c.blendedQuadraticFunction η β) c.D.V (c.dp.χ y) =
         (1 - c.κ β (morseNormalForm c.dp.hk (f p) y)) * (ModelField.theta c.dp.r₀ y *
@@ -864,7 +863,6 @@ theorem band_dfV {η β : ℝ} (hβ : 0 < β) {y : Fin n → ℝ} (hy₀ : c.dp.
               (deriv c.qHeightProfile (c.qArc (c.qExtendedChart (c.dp.χ y))) * c.qArc (c.qExtendedChart (c.dp.χ y)))) +
           deriv (c.κ β) (morseNormalForm c.dp.hk (f p) y) *
             (c.pArc y - c.qHeightProfile (c.qArc (c.qExtendedChart (c.dp.χ y)))) := by
-  have _hlev := hlev
   have hyR : morseNorm n y < c.dp.R := hy₁.trans_le (c.D.hrm p (mem_pair_left p q)).2
   have hyball : y ∈ Metric.ball (0 : Fin n → ℝ) c.dp.R' :=
     mem_ball_of_morseNorm_lt (hy₁.trans (c.D.rm_lt_R' p (mem_pair_left p q)))
@@ -932,7 +930,7 @@ theorem band_dfV {η β : ℝ} (hβ : 0 < β) {y : Fin n → ℝ} (hy₀ : c.dp.
       c.fderiv_qHeightProfile_qArc_modelField hρ hq]
   have hfp1 := c.fderiv_pQuad_modelField η y
   have hfp2 := c.fderiv_pArc_modelField y
-  have h0 := c.band_glue_deriv (η := η) (μ := 0) hβ hyR hyT hq
+  have h0 := c.band_glue_deriv (η := η) (β := β) (μ := 0) hyR hyT hq
     (ModelField.modelField c.dp.k c.dp.r₀ y)
   simp only [zero_mul, add_zero] at h0
   have hL0eq : (fun x => c.blendedQuadraticFunction η β x + 0 * c.blendedArcCoordinate β x) = c.blendedQuadraticFunction η β := funext fun x => by ring
@@ -957,7 +955,7 @@ theorem band_dfV {η β : ℝ} (hβ : 0 < β) {y : Fin n → ℝ} (hy₀ : c.dp.
     have e2 : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun x => c.qHeightProfile (c.qArc (c.qExtendedChart x))) (c.dp.χ y) :=
       hHq.comp_mdifferentiableAt hΨm
     exact ((mdifferentiableAt_const.sub hκm).mul e1).add (hκm.mul e2)
-  have h1 := c.band_glue_deriv (η := η) (μ := 1) hβ hyR hyT hq
+  have h1 := c.band_glue_deriv (η := η) (β := β) (μ := 1) hyR hyT hq
     (ModelField.modelField c.dp.k c.dp.r₀ y)
   simp only [one_mul] at h1
   have hadd : mfderiv I 𝓘(ℝ, ℝ) (fun x => c.blendedQuadraticFunction η β x + 1 * c.blendedArcCoordinate β x) (c.dp.χ y)
@@ -1943,7 +1941,7 @@ theorem exists_band_piece :
   · rintro x ⟨y, hy, rfl⟩
     obtain ⟨hyW, hlev, hdist⟩ := hSW y hy
     obtain ⟨hy₀, hy₁, hT, hq₀, hq⟩ := hWprop y hyW
-    rw [(c.band_dfV (η := η) hβ hy₀ hy₁ (hlev.trans (mul_le_mul_of_nonneg_left hβm (by norm_num))) hT hq₀ hq).1]
+    rw [(c.band_dfV (η := η) (β := β) hy₀ hy₁ hT hq₀ hq).1]
     have hQ := (hquad η ⟨hη, hηle₂⟩ y (hlev.trans (mul_le_mul_of_nonneg_left hβle₂ (by norm_num))) (hdist.trans hr₂')).2
     have hθp := ModelField.theta_pos c.dp.hr₀ y
     have hθq := ModelField.theta_pos c.dq.hr₀ (c.qExtendedChart (c.dp.χ y))
@@ -1960,7 +1958,7 @@ theorem exists_band_piece :
     left
     obtain ⟨hyW, hlev, hdist⟩ := hSW y hy
     obtain ⟨hy₀, hy₁, hT, hq₀, hq⟩ := hWprop y hyW
-    rw [(c.band_dfV (η := η) hβ hy₀ hy₁ (hlev.trans (mul_le_mul_of_nonneg_left hβm (by norm_num))) hT hq₀ hq).1]
+    rw [(c.band_dfV (η := η) (β := β) hy₀ hy₁ hT hq₀ hq).1]
     have hQ := (hquad η ⟨hη, hηle₂⟩ y (hlev.trans (mul_le_mul_of_nonneg_left hβle₂ (by norm_num))) (hdist.trans hr₂')).2
     have hθp := ModelField.theta_pos c.dp.hr₀ y
     have hθq := ModelField.theta_pos c.dq.hr₀ (c.qExtendedChart (c.dp.χ y))
@@ -2061,7 +2059,7 @@ theorem exists_band_piece :
         unfold dfV
         rw [hzero]
         rfl
-      obtain ⟨hL, hA⟩ := c.band_dfV (η := η) hβ hy₀ hy₁ (hlev.trans (mul_le_mul_of_nonneg_left hβm (by norm_num))) hT hq₀ hq
+      obtain ⟨hL, hA⟩ := c.band_dfV (η := η) (β := β) hy₀ hy₁ hT hq₀ hq
       have hlev' := abs_le.1 hlev
       rw [hfb] at hlev'
       obtain ⟨t, htdef⟩ : ∃ t, t = Real.sqrt (2 * (morseNormalForm c.dp.hk (f p) y - f p)) :=
@@ -2150,7 +2148,7 @@ theorem exists_band_piece :
         ((zero_add _).symm.trans h0)
     · obtain ⟨w, hw0, hwp, hwq⟩ := hasc' μ ⟨hμ, hμle⟩ y (hlev.trans (mul_le_mul_of_nonneg_left hβle₃ (by norm_num)))
         (hdist.trans hr₃') hray0
-      have hg := c.band_glue_deriv (η := η) (μ := μ) hβ (hy₁.trans_le hrmR) hT hq w
+      have hg := c.band_glue_deriv (η := η) (β := β) (μ := μ) (hy₁.trans_le hrmR) hT hq w
       rw [hzero, hw0] at hg
       simp only [zero_apply, mul_zero, zero_mul, add_zero] at hg
       change (0 : ℝ) = _ at hg

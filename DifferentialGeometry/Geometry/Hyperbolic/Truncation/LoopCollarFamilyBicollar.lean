@@ -22,6 +22,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fi
   (T : ∀ i, HyperbolicTruncation (H i)) (D : ∀ i, Set (H i).Carrier)
   (f : ∀ i, (H i).Carrier → M)
 
+omit [T2Space M] in
 theorem isOpen_familyRegion_compl (hcont : ∀ i, ContinuousOn (f i) (D i))
     (hinj : ∀ i, InjOn (f i) (D i)) (hr : ∀ i, range (T i).inclusion ⊆ D i) :
     IsClosed (familyRegion T f) := by
@@ -71,7 +72,7 @@ theorem exists_family_bicollar [Finite I] [Nonempty (TorusIdx T)]
       familyRegion T f \ range (fun x : TorusIdx T × Torus => σ (x, 0)) ⊆
         interior (familyRegion T f) := by
   obtain ⟨c, hc0, hc1, hcD⟩ := exists_uniform_scale T D hDo hr
-  haveI : Nonempty ((TorusIdx T × Torus) × ℝ) := ⟨((Classical.arbitrary _, (1, 1)), 0)⟩
+  have : Nonempty ((TorusIdx T × Torus) × ℝ) := ⟨((Classical.arbitrary _, (1, 1)), 0)⟩
   let σ : OpenPartialHomeomorph ((TorusIdx T × Torus) × ℝ) M :=
     ofInjOnSigma (sigmaFun T f c) (sigmaSource T) (isOpen_sigmaSource T)
       (continuousOn_sigmaFun hcont hc0 hc1 hcD)
@@ -97,8 +98,7 @@ theorem exists_family_bicollar [Finite I] [Nonempty (TorusIdx T)]
       have hcs : (z, c * s).2 < 0 := by change c * s < 0; nlinarith
       obtain ⟨y, hy, hyeq⟩ := bicollar_neg_mem (T i) q hsrc hcs
       exact hmem (mem_iUnion.mpr ⟨i, ⟨_, ⟨y, hy, rfl⟩, by rw [hyeq]⟩⟩)
-    · intro hs
-      rintro hmem
+    · intro hs hmem
       obtain ⟨i', ⟨_, ⟨y, hy, rfl⟩, h⟩⟩ := mem_iUnion.mp hmem
       have hyD : (T i').inclusion y ∈ D i' := hr i' ⟨y, rfl⟩
       by_cases hii : i' = i

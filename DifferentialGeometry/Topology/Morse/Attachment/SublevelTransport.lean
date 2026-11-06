@@ -133,7 +133,7 @@ theorem exists_morseRoundedSublevel_diffeomorph_upperSublevel_of_morseChart
     (isCompact_morseSublevelIsotopyFamily_strip hk c ε r δ R₀ R₁ R₁' a data hf ε₀
       hε hR hR0 hR₁₂ hR₁₂R hR₁₂R' haε hcompact)
     (fun q hq hs => no_critical_morseSublevelIsotopyFamily_strip hk c ε r δ R₀ R₁ R₁' a ε₀ data
-      hε hδ hδr hR hR0 hbig hδR hε₀le hR₁₂ hR₁₂R hR₁₂R' hf haε hunique q.2 hs (x := q.1) hq)
+      hε hδ hR hR0 hbig hδR hε₀le hR₁₂ hR₁₂R hR₁₂R' hf haε hunique q.2 hs (x := q.1) hq)
     D hDcl hDsep hDsign with
     ⟨Φ, Ψ, hΦsm, hΨsm, hDfix, hsub_fwd, hsub_back, hbnd_fwd, hbnd_back,
       hstrict_fwd, hstrict_back, hinv_fwd, hinv_back⟩

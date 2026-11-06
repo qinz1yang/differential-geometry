@@ -168,7 +168,7 @@ private theorem boundary_apply_eq_pair_aux
         y * (simplexBoundaryCoefficient r u.1 t.1 : k)) hcs hcu
 
 private theorem coefficient_ne_zero
-    {E k : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [Field k]
+    {E k : Type} [Field k]
     (r : LinearOrder E) {s t : Finset E} (hts : t ⊆ s) (hcard : t.card + 1 = s.card) :
     (simplexBoundaryCoefficient r s t : k) ≠ 0 := by
   rcases simplexBoundaryCoefficient_eq_one_or_neg_one r hts hcard with h | h

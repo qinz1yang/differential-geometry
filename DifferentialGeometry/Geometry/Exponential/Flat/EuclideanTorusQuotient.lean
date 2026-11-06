@@ -30,7 +30,7 @@ theorem exists_euclidean_finiteTorusQuotient (P : ConnectedClosedOrientedManifol
       ∃ hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G,
       ∃ hf : Finite (G ⧸ affineTranslationKernel G),
       ∃ hfree : ∀ γ : G, γ ≠ 1 → ∀ x : E3, (γ : E3 ≃ᵃⁱ[ℝ] E3) x ≠ x,
-      letI _instCharts := finiteTorusDeckCharts G b hb hf hfree
+      letI := finiteTorusDeckCharts G b hb hf hfree
       ∃ e : P.Carrier ≃ₘ⟮𝓡 3, addTripleModel⟯ finiteTorusDeckQuotient G b hb,
         (∀ x, e (p x) = Quotient.mk'' (periodicTriple b x)) ∧
         ∀ γ : G, 0 < LinearMap.det

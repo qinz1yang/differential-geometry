@@ -103,11 +103,11 @@ theorem exists_exp_lattice_torusT (g : SmoothRiemannianMetric torusModel TorusT)
     rw [zero_smul] at h
     rw [intrinsicGeodesic_zero] at h
     exact h
-  · show ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ (fun s : ℝ => expMapIntrinsic (I := torusModel) g hEg p
+  · change ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ (fun s : ℝ => expMapIntrinsic (I := torusModel) g hEg p
       (show TangentSpace torusModel p from s • v₁))
     rw [hfun]
     exact intrinsicGeodesic_contMDiff (I := torusModel) g hEg p _
-  · show Geodesic.IsGeodesic (I := torusModel) g (fun s : ℝ => expMapIntrinsic
+  · change Geodesic.IsGeodesic (I := torusModel) g (fun s : ℝ => expMapIntrinsic
       (I := torusModel) g hEg p (show TangentSpace torusModel p from s • v₁))
     rw [hfun]
     exact intrinsicGeodesic_isGeodesic (I := torusModel) g hEg p _

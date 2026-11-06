@@ -34,7 +34,7 @@ namespace IsCoveringMap
 theorem exists_isometryEquiv_eq_lift
     {X Y A B : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
     [PseudoEMetricSpace A] [PseudoEMetricSpace B]
-    [SimplyConnectedSpace X] [LocallyPathConnectedSpace X]
+    [SimplyConnectedSpace X]
     [SimplyConnectedSpace Y] [LocallyPathConnectedSpace Y]
     (hthroughX : ∀ x y : X, x ≠ y → ∃ c : ℝ → X, Isometry c ∧ c 0 = x ∧ c (dist x y) = y)
     (hthroughY : ∀ x y : Y, x ≠ y → ∃ c : ℝ → Y, Isometry c ∧ c 0 = x ∧ c (dist x y) = y)

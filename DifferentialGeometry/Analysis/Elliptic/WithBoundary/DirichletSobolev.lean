@@ -92,7 +92,7 @@ private theorem exists_smooth_approximation_H1ComplDirichletToLp
           hwcauchy) α
     have hzmeasure := DifferentialGeometry.Analysis.Sobolev.WithBoundary.chartPushed_tendstoInMeasure
       (n := n) (M := M) h2 h2ne
-      α hzmem hzlim
+      α hzlim
     have humeasure :=
       DifferentialGeometry.Analysis.Sobolev.WithBoundary.EquivalenceReverse.tendstoInMeasure_chartPushed_of_tendsto_eLpNorm
         (n := n) (M := M) g α h2 h2ne

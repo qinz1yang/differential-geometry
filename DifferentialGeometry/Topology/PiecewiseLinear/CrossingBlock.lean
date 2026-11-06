@@ -9,7 +9,7 @@ open Set Topology
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 theorem exists_stable_crossing_block_of_transverse_sheets
-    {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    {M : Type*} [TopologicalSpace M]
     {S : Set (EuclideanSpace ℝ (Fin 2))} {g : EuclideanSpace ℝ (Fin 2) → M} {y : M}
     (e : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin 3))) (hy : y ∈ e.source)
     (h : HasPLDoubleCrossingAt (e ∘ g) (S ∩ g ⁻¹' e.source) (e y))

@@ -144,7 +144,7 @@ private theorem affineMap_apply_sum_smul_comp_aux {ι : Type*} (A : F →ᵃ[ℝ
 
 open Classical in
 theorem exists_isPLHomeomorphOn_image_of_collisionComplexity_eq
-    [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [FiniteDimensional ℝ G]
+    [FiniteDimensional ℝ F] [FiniteDimensional ℝ G]
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
     (L : Geometry.SimplicialComplex ℝ F) [Finite L.faces]
     (M : Geometry.SimplicialComplex ℝ G)

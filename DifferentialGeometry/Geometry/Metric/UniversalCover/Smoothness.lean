@@ -121,8 +121,6 @@ theorem uc_tangentBundleCore_coordChange_agree
     simpa using this.symm
   have hprojz_Fa : proj z ∈ Fa.source := by
     rw [Set.mem_preimage, hLSa_z] at hzLSa_chart; exact hzLSa_chart
-  have _hprojz_Fb : proj z ∈ (chartAt H (proj b)).source := by
-    rw [Set.mem_preimage, hLSb_z] at hzLSb_chart; exact hzLSb_chart
   have hprojz_LSa_target : proj z ∈ (localSection a).target := by
     have := (localSection a).map_source hzLSa_source
     rwa [hLSa_z] at this

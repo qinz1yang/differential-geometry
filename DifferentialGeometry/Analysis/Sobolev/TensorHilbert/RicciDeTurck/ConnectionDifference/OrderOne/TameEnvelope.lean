@@ -271,6 +271,7 @@ private lemma fourTrace_quarter_four_le {p A B C S : ℝ}
     (1 / 4 : ℝ) * C ≤ 22 * S := by
   linarith only [hA, hB, hC, hp, hS]
 
+omit [NeZero (Module.finrank ℝ E)] in
 private lemma fourTrace_norm_iterated_reindex (g : SmoothRiemannianMetric I M)
     (w : SmoothCcTensor g 4 2) (ρ : Equiv.Perm (Fin 4)) (q : ℕ) :
     ‖iteratedCovGrad (I := I) g 4 2 q
@@ -280,6 +281,7 @@ private lemma fourTrace_norm_iterated_reindex (g : SmoothRiemannianMetric I M)
   exact norm_reindexCoefficientInputSlots_eq (I := I) (M := M) g 4 (2 + q)
     (iteratedCovGrad (I := I) g 4 2 q w) ρ
 
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private lemma fourTrace_fiberNormSq_reindex (g : SmoothRiemannianMetric I M)
     (w : SmoothCcTensor g 4 2) (ρ : Equiv.Perm (Fin 4)) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 4 2 x

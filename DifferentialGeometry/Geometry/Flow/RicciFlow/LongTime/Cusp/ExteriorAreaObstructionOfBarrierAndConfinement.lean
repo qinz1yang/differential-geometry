@@ -20,8 +20,7 @@ universe u
 
 theorem hasAttainedExteriorAreaObstructionAfter_of_barrier_and_compact_confinement
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
-    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (K : ℕ) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
     (hbarW : ∀ M : PrescribedCuspMeridianTop L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
@@ -119,13 +118,12 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_barrier_and_compact_confineme
               C(U, (postStage F.observation s).Carrier)).comp q) ⊆ K₀) :
     hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C) := by
   exact hasAttainedExteriorAreaObstructionAfter_of_barrier_and_left_event_transport
-    (P := P) (g := g) (F := F) (slices := slices) K hK δ H hdec L j hj C hbarW
+    (P := P) (g := g) (F := F) (slices := slices) K δ H L j hj C hbarW
     (fun M => ht_left_at_event (P := P) (g := g) (F := F) (K := K + 4) (cores := L.cores) M (hpkt M))
 
 theorem hasExteriorAreaObstructionAfter_of_barrier_and_compact_confinement
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
-    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (K : ℕ) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
     (hbarW : ∀ M : PrescribedCuspMeridianTop L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
@@ -222,7 +220,7 @@ theorem hasExteriorAreaObstructionAfter_of_barrier_and_compact_confinement
             range ((⟨Subtype.val, continuous_subtype_val⟩ :
               C(U, (postStage F.observation s).Carrier)).comp q) ⊆ K₀) :
     hasExteriorAreaObstructionAfter F (L.decomposition j C) :=
-  (hasAttainedExteriorAreaObstructionAfter_of_barrier_and_compact_confinement K hK δ H hdec L j hj C hbarW
+  (hasAttainedExteriorAreaObstructionAfter_of_barrier_and_compact_confinement K δ H L j hj C hbarW
     hpkt).toObstruction
 
 end DifferentialGeometry.RicciFlow.LongTime

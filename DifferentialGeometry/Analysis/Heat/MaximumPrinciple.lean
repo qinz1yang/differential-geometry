@@ -43,7 +43,7 @@ private lemma sndFDeriv_apply_self_nonpos_of_isLocalMax
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem laplacian_nonpos_at_max
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+    [I.Boundaryless] [T2Space M]
     (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     {x_max : M} (h_max : ∀ x : M, f x ≤ f x_max) :

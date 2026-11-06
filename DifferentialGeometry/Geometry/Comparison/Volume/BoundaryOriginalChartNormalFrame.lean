@@ -69,8 +69,8 @@ theorem originalCorner_extension_normal_frame
     (hx₀O : δ 0 ∈ O) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
       (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-    let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-    let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
     let F := fun z : U => extChartAt I p (z : M)
     let S := {z : U | (z : M) ∈
@@ -101,8 +101,8 @@ theorem originalCorner_extension_normal_frame
           (curveVelocity (I := 𝓘(ℝ, E)) (fun r => Φ.symm (δ r)) s) = 1) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
     (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-  let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g
   let F := fun z : U => extChartAt I p (z : M)
   let S := {z : U | (z : M) ∈

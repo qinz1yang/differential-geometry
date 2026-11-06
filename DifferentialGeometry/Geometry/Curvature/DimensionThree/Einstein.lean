@@ -119,7 +119,7 @@ private theorem ricciEnd_diagVec_fin3 {x : M}
 theorem ricci_eq_smul_metric_of_traceFreeRicciNormSq_eq_zero
     {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     {g : SmoothRiemannianMetric I M} {x : M}
     (Ric : Tensor02At (I := I) (M := M) x)
     {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
@@ -244,7 +244,7 @@ theorem constantPositiveSectionalCurvatureMetric_of_einstein_of_pos_scalar
 namespace DimensionThree
 
 theorem scalarDerivative_eq_zero_of_einstein {V : Type*}
-    [NormedAddCommGroup V] [InnerProductSpace Real V] [FiniteDimensional Real V]
+    [NormedAddCommGroup V] [InnerProductSpace Real V]
     (basis : Module.Basis (Fin 3) Real V) (gInv : Fin 3 -> Fin 3 -> Real)
     (nablaRic : V -> V -> V -> Real) (dScalar : V →ₗ[Real] Real)
     (hBianchi : forall X : V,

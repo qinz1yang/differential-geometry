@@ -81,7 +81,7 @@ private theorem equation_through_initial (τ : ℝ) (hτ : 0 < τ)
       ContinuousOn (fun t => (g t).inner x v w) (Ico 0 τ) := by
     exact (tensor0SEvalCLM (I := 𝓡 3) (vec2 v w)).continuous.comp_continuousOn
       (metricCovDeriv_contDiffOn_time g (Ico 0 τ) hjoint metric 0 x).continuousOn
-  have hRicField := ricciCont_of_joint g (Ico 0 τ) (uniqueDiffOn_Ico 0 τ) hjoint
+  have hRicField := ricciCont_of_joint g (Ico 0 τ) hjoint
   have hRic (x : StandardInitialExistence.E3) (v w : TangentSpace (𝓡 3) x) :
       ContinuousOn (fun t => ricciTensor (g t) x v w) (Ico 0 τ) := by
     rw [continuousOn_iff_continuous_domRestrict]

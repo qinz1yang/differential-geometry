@@ -93,7 +93,7 @@ private theorem modelHaar_image_linearMap (f : E →ₗ[ℝ] E) (X : Set E) :
 end HaarAux
 
 theorem exists_linearMap_eq_inner_mul_haar {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    [FiniteDimensional ℝ E] [MeasurableSpace E]
     (G : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (hGsym : ∀ v w, G v w = G w v)
     (hG : ∀ v, v ≠ 0 → 0 < G v v) :
     ∃ L : E →ₗ[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)),

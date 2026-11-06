@@ -22,8 +22,7 @@ universe u
 
 theorem exists_primitive_meridian_of_compressible_seam_of_profile_disk_regularity
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (hadm : hasAnalyticAdmissibility F δ)
-    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (K : ℕ)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
     (s : Fin (L.decomposition j C).boundary.count) (x : Torus)
@@ -68,7 +67,7 @@ theorem exists_primitive_meridian_of_compressible_seam_of_profile_disk_regularit
             ∀ z ∈ Metric.closedBall (0 : ℂ) 1,
               Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z)) :
     Nonempty (PrescribedCuspMeridian L.cores) :=
-  exists_primitive_meridian_of_compressible_seam_via_restart K hK δ hadm hdec L j hj C s x
+  exists_primitive_meridian_of_compressible_seam_via_restart K L j hj C s x
     hcomp (exists_eventual_exteriorSpanningDisk_of_profile_disk_regularity hMY)
 
 end DifferentialGeometry.RicciFlow.LongTime

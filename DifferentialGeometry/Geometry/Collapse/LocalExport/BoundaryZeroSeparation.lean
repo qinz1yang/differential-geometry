@@ -187,7 +187,7 @@ theorem BoundaryCollarWithProductOrSeparation.zeroModelFamily_disjoint_collar_bl
     (hsmall : ∀ i, ∀ q ∈ cuspDomain, q.2.val 0 ≤ 98 →
       ρ ((P.cusp.collar i).toFun q) ≤ βs 1 ^ 3 / (2000 * (1 + L)))
     (hV : 0 ≤ V) (hn : 300 * V < n) :
-    letI _metricW := inducedMetricSpace g
+    letI := inducedMetricSpace g
     ∀ F : ZeroModelFamily W.model W.Carrier g ρ hρ βs N C o δ εr e T V,
     (∀ z ∈ F.centres, ENNReal.ofReal (n * ρ z) < curvatureRadius g z) →
     (∀ z ∈ F.centres, ENNReal.ofReal 10 < distanceToBoundary W g z) →
@@ -196,7 +196,7 @@ theorem BoundaryCollarWithProductOrSeparation.zeroModelFamily_disjoint_collar_bl
     ∀ z (hz : z ∈ F.centres),
       Disjoint (tsupport (fun x => annularCutoff cutoffProfile ((F.zero z hz).radial x)))
         (⋃ i, tsupport (P.toBoundaryCollar.block i)) := by
-  let _metricW := inducedMetricSpace g
+  let := inducedMetricSpace g
   intro F hscale hz
   have hmeets (l : F.centres) : ∃ y ∈ riemannianBallOf g l.val (F.zero l.val l.property).radius,
       @scaledSplittingRank.{0, 0} W.Carrier (inducedMetricSpace g) ρ hρ βs y = 0 := by

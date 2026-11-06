@@ -14,14 +14,14 @@ noncomputable section
 
 namespace DifferentialGeometry.Topology.Homeomorph
 
-private theorem extend_eq_self_of_notMem_range {X Y : Type*} [TopologicalSpace X]
-    [TopologicalSpace Y] {ι : X → Y} {e : X → X} {y : Y} (hy : y ∉ range ι) :
+private theorem extend_eq_self_of_notMem_range {X Y : Type*}
+    {ι : X → Y} {e : X → X} {y : Y} (hy : y ∉ range ι) :
     Function.extend ι (ι ∘ e) id y = y := by
   rw [Function.extend_apply' _ _ _ (by simpa using hy)]
   rfl
 
-private theorem extend_eq_self_of_notMem_image {X Y : Type*} [TopologicalSpace X]
-    [TopologicalSpace Y] {ι : X → Y} (hι : Function.Injective ι) {C : Set X}
+private theorem extend_eq_self_of_notMem_image {X Y : Type*}
+    {ι : X → Y} (hι : Function.Injective ι) {C : Set X}
     {e : X → X} (hsupp : ∀ x, x ∉ C → e x = x) {y : Y} (hy : y ∉ ι '' C) :
     Function.extend ι (ι ∘ e) id y = y := by
   by_cases hr : y ∈ range ι

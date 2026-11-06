@@ -67,7 +67,7 @@ lemma singSub_iInf {ι : Sort*} (A : ι → Set X) :
   rw [mem_singSub_iff, Subfunctor.iInf_obj, Set.mem_iInter, Set.subset_iInter_iff]
   simp only [mem_singSub_iff]
 
-lemma singSub_empty [Nonempty X] : singSub X ∅ = ⊥ := by
+lemma singSub_empty : singSub X ∅ = ⊥ := by
   ext n σ
   rw [mem_singSub_iff]
   simp only [Set.subset_empty_iff, Set.range_eq_empty_iff, Subfunctor.bot_obj,

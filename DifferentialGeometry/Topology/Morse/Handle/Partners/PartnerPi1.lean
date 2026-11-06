@@ -253,7 +253,7 @@ theorem exists_level_nullhomotopy (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
       rw [hVeq] at this
       exact this.1
   have hT₁ := Morse.isThin_forall_flow_ne_level hf D hcrit hc hcU (kdn := 2) hdn
-  have hT₂ := Morse.isThin_forall_flow_ne_level_of_index_ge hf D hcrit hc hcU (kup := 3) hup
+  have hT₂ := Morse.isThin_forall_flow_ne_level_of_index_ge hf D hc hcU (kup := 3) hup
   have hT₁₂ := isThin_union_of_le (d := n - 3) (by omega) le_rfl hT₁ hT₂
   have hTthin : isThin I (n - 3) T := by
     obtain ⟨ι, hι, Us, g, hUs, hg, hcov⟩ := hT₁₂

@@ -128,11 +128,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 private theorem gradientFun_smul_ne
-    (g : SmoothRiemannianMetric I M) (a : Real) (ha : a ≠ 0)
+    (g : SmoothRiemannianMetric I M) (a : Real)
     (f : M → Real) (x : M) :
     gradientFun (I := I) g (a • f) x =
       a • gradientFun (I := I) g f x := by
-  have _ha : a ≠ 0 := ha
   exact gradientFun_smul (I := I) g a f x
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -171,7 +170,7 @@ theorem lRegularizedAccel_parabolic
         (R⁻¹ * R⁻¹) •
           gradientFun (I := I) g (S.scalar (T - s ^ 2)) x := by
     rw [hscalar, hgR, gradientFun_scale]
-    rw [gradientFun_smul_ne (I := I) g R⁻¹ (inv_ne_zero (ne_of_gt hR))]
+    rw [gradientFun_smul_ne (I := I) g R⁻¹]
     simp only [smul_smul]
   have hric :
       SR.ricciAt (TR - (Real.sqrt R * s) ^ 2) x

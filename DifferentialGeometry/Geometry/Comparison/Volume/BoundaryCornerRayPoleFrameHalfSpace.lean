@@ -45,8 +45,8 @@ private abbrev halfV_OX124 : EuclideanSpace ℝ (Fin 3) :=
   HasSmoothBoundary.inwardCoordE (𝓡∂ 3)
 
 theorem halfSpace_corner_ray_pole_frame :
-    let _interiorCharts := Manifold.interiorChartedSpace (𝓡∂ 3) ∞ (M := halfInterior_OX124)
-    let _interiorSmooth := Manifold.interiorIsManifold (𝓡∂ 3) ∞ (M := halfInterior_OX124)
+    let := Manifold.interiorChartedSpace (𝓡∂ 3) ∞ (M := halfInterior_OX124)
+    let := Manifold.interiorIsManifold (𝓡∂ 3) ∞ (M := halfInterior_OX124)
     let k := boundaryInteriorAtlasMetric halfMetric_OX124
     ∃ a L : ℝ, 0 < a ∧ a < L ∧
     ∃ σ : EuclideanSpace ℝ (Fin 3) → TangentBundle (𝓡 3) halfInterior_OX124,
@@ -61,8 +61,8 @@ theorem halfSpace_corner_ray_pole_frame :
       (∀ r, r ∈ Ioo (-a) (L - a) → ∀ i,
         k.inner (boundaryPhasePoint k σ v r) (F i r)
           (curveVelocity (I := 𝓡 3) (fun q => boundaryPhasePoint k σ v q) r) = 0) := by
-  let _interiorCharts := Manifold.interiorChartedSpace (𝓡∂ 3) ∞ (M := halfInterior_OX124)
-  let _interiorSmooth := Manifold.interiorIsManifold (𝓡∂ 3) ∞ (M := halfInterior_OX124)
+  let := Manifold.interiorChartedSpace (𝓡∂ 3) ∞ (M := halfInterior_OX124)
+  let := Manifold.interiorIsManifold (𝓡∂ 3) ∞ (M := halfInterior_OX124)
   let k := boundaryInteriorAtlasMetric halfMetric_OX124
   dsimp only
   have hp : (𝓡∂ 3).IsBoundaryPoint (0 : EuclideanHalfSpace 3) := by

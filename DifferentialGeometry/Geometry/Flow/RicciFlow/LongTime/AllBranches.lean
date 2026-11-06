@@ -21,12 +21,11 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem late_derivative_tests_of_flow_allBranches {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
-    (hnonempty : ∀ j : ℕ, Nonempty (slices j).stage.Carrier)
     (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
     (hLTF03 : ∀ H : AnalyticSurgeryProfile F δ, ∀ hn : EventuallyNegativeScalar F,
       ∀ (S : LatePointSequence F) (a v Lr : ℝ),
@@ -44,11 +43,11 @@ theorem late_derivative_tests_of_flow_allBranches {P : OrientedThreeStage.{u}} {
     L.hasEventualDerivativeBounds := by
   classical
   by_cases hn : EventuallyNegativeScalar F
-  · exact hasEventualDerivativeBounds_of_normalized_curvature_derivative_bound F K hK δ hadm hdec slices htimes hnonempty L
+  · exact hasEventualDerivativeBounds_of_normalized_curvature_derivative_bound F K δ hadm hdec slices htimes L
       hn (fun H => hLTF03 H hn) hW1
   · obtain ⟨H⟩ := hadm
     have hvol := normalizedVolumeVanishes_of_not_eventuallyNegative H hn
-    exact late_derivative_tests_of_flow F K hK δ ⟨H⟩ hdec slices htimes hnonempty L
+    exact late_derivative_tests_of_flow F K slices htimes L
       (LateCutFamily.largeVolumeTrigger_vanishes_of_volumeVanishes F K slices htimes L hvol) hW1
 
 end DifferentialGeometry.RicciFlow.LongTime

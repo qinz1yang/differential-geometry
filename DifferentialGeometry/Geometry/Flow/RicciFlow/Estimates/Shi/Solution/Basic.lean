@@ -76,8 +76,6 @@ theorem bernsteinShi_solution_estimate
     w m t x <=
       (towerConst (2 * (Fintype.card Idx : Real) ^ (6 + m)) α m) ^ 2 * K ^ 2 / t ^ m := by
   classical
-  have _mkCongr : _ :=
-    (BernsteinTower.mk.congr_simp (E := E) (H := H) (I := I) (M := M) (G := G))
   let c : Real := 2 * (Fintype.card Idx : Real) ^ (6 + m)
   have hc_nonneg : 0 ≤ c := by
     dsimp only [c]

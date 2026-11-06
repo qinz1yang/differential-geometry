@@ -103,7 +103,7 @@ theorem DiskRegularity.morrey_branched_coordinate_with_normalized_height_hessian
     rw [hesource]
     exact mem_ball_self hρ
   refine _root_.DiskRegularity.morrey_normalized_height_hessian_bound_of_root_coordinate
-    hu ha hm hB hBne hfactor hN e hae hea heC1 heiC1
+    hu ha hm hB hBne hfactor hN e hae hea heiC1
     (heSmooth.of_le (by norm_num)) (heiSmooth.of_le (by norm_num)) he ?_
   dsimp only
   intro z hz

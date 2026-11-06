@@ -52,7 +52,7 @@ theorem kernel_portLoop_const {L : LateCutFamily F K slices}
       exact this.comp (continuous_id.prodMk continuous_const)⟩
   have hdom : ∀ τ (hτ : E.start ≤ τ) (y : Torus), ι y ∈ L.cores.domain i τ := by
     intro τ hτ y
-    show (E.truncation i).cuspMap q (y, halfZero) ∈ _
+    change (E.truncation i).cuspMap q (y, halfZero) ∈ _
     rw [(E.truncation i).cusp_zero q y]
     exact L.cores.advertised_ball i τ (E.after_cores.trans hτ) (E.in_ball i τ hτ ⟨_, rfl⟩)
   refine kernel_const_Ici_pointwise (F := F) (T₀ := E.start) (α := L.cores.accuracy)

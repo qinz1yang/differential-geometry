@@ -112,12 +112,10 @@ theorem modelLift_spec {c₀ s : ℝ} (hs : s < c₀) {y : Fin n → ℝ} (hu : 
     rw [← hAdef, ← hBdef, hLA, div_self hA.ne', one_smul, one_smul]
     exact DifferentialGeometry.Topology.Morse.CellAttachment.recombine_decompose hk y
 
-theorem modelLift_congr {c₀ s : ℝ} {y y' : Fin n → ℝ} (hu : negPart hk y ≠ 0)
-    (hu' : negPart hk y' ≠ 0)
+theorem modelLift_congr {c₀ s : ℝ} {y y' : Fin n → ℝ}
     (hdir : ‖negPart hk y‖⁻¹ • negPart hk y = ‖negPart hk y'‖⁻¹ • negPart hk y')
     (hprod : ‖negPart hk y‖ • posPart hk y = ‖negPart hk y'‖ • posPart hk y') :
     modelLift hk c₀ s y = modelLift hk c₀ s y' := by
-  have _hne : negPart hk y ≠ 0 ∧ negPart hk y' ≠ 0 := ⟨hu, hu'⟩
   have hA : ‖negPart hk y‖ ^ 2 * ‖posPart hk y‖ ^ 2 =
       ‖negPart hk y'‖ ^ 2 * ‖posPart hk y'‖ ^ 2 := by
     have h1 := congrArg (fun w => ‖w‖ ^ 2) hprod
@@ -794,7 +792,8 @@ theorem qExtendedChart_eq_of_mem_qTube {x : M} (hx : x ∈ c.qTube) :
   have hzne : negPart c.dq.hk (c.dq.χ.symm (c.D.π c.cq x)) ≠ 0 := by rw [hzeq]; exact hz0
   have hune : negPart c.dq.hk y ≠ 0 := by
     intro h; apply hzne; rw [hneg_c, h, smul_zero]
-  have hcong := modelLift_congr c.dq.hk (c₀ := f q) (s := f x) hzne hune
+  have hcong := modelLift_congr c.dq.hk (c₀ := f q) (s := f x)
+    (y := c.dq.χ.symm (c.D.π c.cq x)) (y' := y)
     (by rw [hneg_c, norm_smul, Real.norm_of_nonneg hl0.le, mul_inv, smul_smul]
         congr 1; field_simp)
     (by rw [hneg_c, hpos_c, norm_smul, Real.norm_of_nonneg hl0.le, smul_smul]
@@ -1081,7 +1080,8 @@ theorem surjective_mfderiv_qExtendedChart {x : M} (hx : x ∈ c.qDom) :
         have hn : ‖negPart c.dq.hk y‖ ≠ 0 := norm_ne_zero_iff.mpr hy2
         exact hy2 ((smul_eq_zero.mp hdir.symm).resolve_left (inv_ne_zero hn))
       refine ⟨hne, ?_⟩
-      rw [modelLift_congr c.dq.hk hne hy2 hdir hprod]
+      rw [modelLift_congr c.dq.hk (y := modelLift c.dq.hk (f q) (f x') y) (y' := y)
+        hdir hprod]
       have h := (modelLift_spec c.dq.hk hcqlt hy2).2.2.2 (by rw [hynf]; exact hcqlt)
       rwa [hynf] at h
     set G : (Fin n → ℝ) → M := fun y' => c.D.flow (c.cq - morseNormalForm c.dq.hk (f q) y')

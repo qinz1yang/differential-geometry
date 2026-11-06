@@ -167,7 +167,7 @@ theorem cylinderCover_ball_volume_le
     isOpen_lt (continuous_riemannianEDist (I := I) gLift p') continuous_const
   have himage : (UniversalCover.proj : UniversalCover M → M) ''
       riemannianBallOf gLift p' r = riemannianBallOf g p r :=
-    universalCover_image_ball_liftedMetric g p' r hr
+    universalCover_image_ball_liftedMetric g p' r
   have hcover := Comparison.Volume.universalCover_volume_image_le_geometry g (riemannianBallOf gLift p' r) hopen
   rw [himage] at hcover
   have hcross := riemannianBallOf_volume_pullbackMetricCross gLift Psi u r

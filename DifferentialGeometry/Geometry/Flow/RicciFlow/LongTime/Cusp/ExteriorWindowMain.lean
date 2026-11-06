@@ -150,7 +150,7 @@ theorem exists_regionHomeo_of_window {L : LateCutFamily F K slices}
     simp only [ιt]
     have := hcast' i t htJ (E.after_cores.trans ht) _ (hSU i ⟨c, rfl⟩) (jj s hsJ) hseq.symm hj0.1 hj0.2
     change (T.history N).backwardSurvivorMap Fs Ls hFL (jj s hsJ) hj0.1 hj0.2 _ = _ at this
-    show _ = (carrierHomeo ht_eq).symm ((T.history N).backwardSurvivorMap Fs Ls hFL (jj s hsJ)
+    change _ = (carrierHomeo ht_eq).symm ((T.history N).backwardSurvivorMap Fs Ls hFL (jj s hsJ)
       hj0.1 hj0.2 _)
     rw [this]
     simp

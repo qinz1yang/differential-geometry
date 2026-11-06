@@ -219,11 +219,11 @@ theorem isThin_union_of_le {d₁ d₂ d : ℕ} (h₁ : d₁ ≤ d) (h₂ : d₂ 
     · obtain ⟨i, hi⟩ := mem_iUnion.mp (hT₂U hx)
       exact mem_iUnion.mpr ⟨Sum.inr i, hi⟩
 
+omit [T2Space M] in
 theorem isPathConnected_level_diff_thin (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {c : ℝ}
     (hreg : ∀ x, f x = c → ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) (hconn : IsConnected (f ⁻¹' {c}))
-    {Z : Set M} (hZc : IsClosed Z) {d : ℕ} (hZ : isThin I d Z) (hd : d + 3 ≤ n) :
+    {Z : Set M} {d : ℕ} (hZ : isThin I d Z) (hd : d + 3 ≤ n) :
     IsPathConnected (f ⁻¹' {c} \ Z) := by
-  have _hZc : IsClosed Z := hZc
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   have hdm : d + 2 ≤ m := by omega
   obtain ⟨ι, hι, U, g, hUo, hg, hZU⟩ := hZ
@@ -906,6 +906,7 @@ theorem exists_smooth_level_family (hf : MorseStrip I f a b)
   · intro θ s
     exact (hmem θ s).2
 
+omit [T2Space M] in
 theorem exists_avoid_cell_step {G : ℝ × ℝ → M} (hG : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ G)
     (hper : ∀ z : ℝ × ℝ, G (z + ((1 : ℝ), (0 : ℝ))) = G z) {T : Set M} {d : ℕ}
     (hT : isThin I d T) (hd : d + 2 < n) {C N : Set (ℝ × ℝ)} (hC : IsCompact C)
@@ -920,7 +921,6 @@ theorem exists_avoid_cell_step {G : ℝ × ℝ → M} (hG : ContMDiff 𝓘(ℝ, 
       (∀ z, (∀ k : ℤ, z + ((k : ℝ), (0 : ℝ)) ∉ N) → G' z = G z) ∧
       (∀ z, (z, G' z) ∈ 𝒪) ∧ ∀ z ∈ C, G' z ∉ T := by
   classical
-  have _hT2 : T2Space M := inferInstance
   set φ := extChartAt I x₀ with hφ
   have hτk : ∀ k : ℤ, k • ((1 : ℝ), (0 : ℝ)) = ((k : ℝ), (0 : ℝ)) := by
     intro k; ext <;> simp
@@ -1131,6 +1131,7 @@ theorem exists_avoid_cell_step {G : ℝ × ℝ → M} (hG : ContMDiff 𝓘(ℝ, 
     change φ (g i u) - φ (G z) = v
     rw [hφg]; abel
 
+omit [T2Space M] in
 theorem exists_avoid_thin {G : ℝ → ℝ → M} (hG : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ (uncurry G))
     (hper : ∀ θ s, G (θ + 1) s = G θ s) {T : Set M} (hTc : IsClosed T) {d : ℕ}
     (hT : isThin I d T) (hd : d + 2 < n) {P : Set (ℝ × ℝ)} (hP : IsClosed P)

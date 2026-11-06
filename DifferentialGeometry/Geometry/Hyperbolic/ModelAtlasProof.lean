@@ -67,6 +67,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
+omit [SigmaCompactSpace M] in
 private theorem riemannOp_eq_of_metric_eqOn_of_sectionalCurvature_eq
     (g g' : SmoothRiemannianMetric I M) {W : Set M} (hW : IsOpen W)
     (heq : ∀ q ∈ W, g'.inner q = g.inner q) (κ : ℝ)

@@ -18,6 +18,7 @@ variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpac
   [ChartedSpace H M]
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Space M] [I.Boundaryless]
 
+omit [T2Space M] in
 theorem morseIndex_eq_sigNeg_chartHessian {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g)
     (ψ : OpenPartialHomeomorph (Fin n → ℝ) M) (hψ : ContMDiffOn 𝓘(ℝ, Fin n → ℝ) I ∞ ψ ψ.source)
     (hψs : ContMDiffOn I 𝓘(ℝ, Fin n → ℝ) ∞ ψ.symm ψ.target) {y₀ : Fin n → ℝ}
@@ -28,7 +29,6 @@ theorem morseIndex_eq_sigNeg_chartHessian {g : M → ℝ} (hg : ContMDiff I 𝓘
           (QuadraticMap.associated (R := ℝ) (DifferentialGeometry.Topology.Morse.chartHessianAt (g ∘ ψ) y₀)).SeparatingLeft) ∧
         morseIndex I g (ψ y₀) = sigNeg (DifferentialGeometry.Topology.Morse.chartHessianAt (g ∘ ψ) y₀)) := by
   classical
-  have _hT2 : T2Space M := inferInstance
   set p : M := ψ y₀ with hpdef
   set e := extChartAt I p with hedef
   have hψt : p ∈ ψ.target := ψ.map_source hy₀

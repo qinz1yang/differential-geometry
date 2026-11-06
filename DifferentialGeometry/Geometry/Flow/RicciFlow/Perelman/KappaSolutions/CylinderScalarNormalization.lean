@@ -109,6 +109,7 @@ theorem cylinder_parameter_eq_one_of_scalar_base_one
   have h := (eq_div_iff (by positivity : (2 * T) ≠ 0)).mp heq
   linarith
 
+omit [FiniteDimensional ℝ E] [CompleteSpace E] [I.Boundaryless] [T2Space M] in
 private theorem scalarCylinderTranslation_inner
     (g : SmoothRiemannianMetric I M) (d : Cylinder ≃ₘ⟮CylinderI, I⟯ M)
     (c : ℝ) (x : SphereTwo) (s : ℝ)

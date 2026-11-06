@@ -142,7 +142,7 @@ private theorem deTurckLieConnectionDifferenceDerivativeCovGrad_toModel_repr
       exact (tangentSpaceModelContinuousLinearEquiv (I := I) x).apply_symm_apply _] at hb
   exact hb.trans (cotangentToDual_apply (I := I) (x := x) om _).symm
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] in
 private theorem deTurckLieConnectionDifferenceDerivativeLoweredCc_raise_toModel_repr
     (g₀ g₁ g_bg : SmoothRiemannianMetric I M) (x : M)
     (om : Tensor0SSpace 1 I x) (w : Fin 3 → E) :

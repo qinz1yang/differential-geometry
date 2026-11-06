@@ -207,10 +207,10 @@ theorem exists_globalFlow_of_chartLocalFlows
     fun x => let ⟨α, _, h⟩ := hΨreprU x; ⟨α, h⟩
   refine ⟨Φ, hΦ0, hΦrepr, ?_, ?_⟩
   · have hΦsmooth : ∀ t, 0 < t → t < T → ContMDiff I I ∞ (Φ t) :=
-      time_dependent_vf_flow_smooth_in_space T hT Φ
+      time_dependent_vf_flow_smooth_in_space T Φ
         (hLocalFwd Φ T hT hΦreprU)
     have hΨsmooth : ∀ t, 0 < t → t < T → ContMDiff I I ∞ (Ψ t) :=
-      time_dependent_vf_flow_smooth_in_space T hT Ψ
+      time_dependent_vf_flow_smooth_in_space T Ψ
         (hLocalRev Ψ T hT hΨreprU)
     have hbij := (chart_cover_flow_bijective_two_sided_uniform_horizon (I := I) X hper hperNeg
       Φ Ψ

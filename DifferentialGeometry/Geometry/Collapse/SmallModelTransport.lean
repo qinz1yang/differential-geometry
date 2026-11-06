@@ -50,14 +50,13 @@ theorem smallModel_scale_contMDiff_lipschitz :
     simpa only [mul_one, Function.comp_def, Diffeomorph.apply_symm_apply] using ht
 
 theorem smallModel_zero_cutoff_contMDiff_gradient_bound :
-    letI _modelMetrics := P.instMetricN
-    letI _modelCharts := P.instChartedN
-    letI _coneMetrics := P.instMetricC
+    letI := P.instMetricN
+    letI := P.instChartedN
+    letI := P.instMetricC
     ∀ c (hc : c ∈ P.zero.centres),
     let Z := P.zero.zero c hc
     let radial := smallModel_backFunction S Z.radial
     let gR := scaleMetric (Z.radius⁻¹ ^ 2) (pow_pos (inv_pos.mpr Z.radius_pos) 2) g
-    letI _sourceRescaled := mM.rescale Z.radius⁻¹ (inv_pos.mpr Z.radius_pos)
     ∃ L : ℝ, 0 ≤ L ∧
       ContMDiff I3 𝓘(ℝ, ℝ) ∞ (fun x => annularCutoff cutoffProfile (radial x)) ∧
       ∀ q, Real.sqrt (gR.inner q

@@ -21,12 +21,11 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem hasEventualDerivativeBounds_of_normalized_curvature_derivative_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
-    (hnonempty : ∀ j : ℕ, Nonempty (slices j).stage.Carrier)
     (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
     (hneg : EventuallyNegativeScalar F)
     (hLTF03 : ∀ H : AnalyticSurgeryProfile F δ, ∀ (S : LatePointSequence F) (a v Lr : ℝ),
@@ -43,7 +42,7 @@ theorem hasEventualDerivativeBounds_of_normalized_curvature_derivative_bound {P 
           curvatureDerivativeNorm s.normalizedMetric k q ≤ C w * (r ^ (k + 2))⁻¹) :
     L.hasEventualDerivativeBounds := by
   obtain ⟨H⟩ := hadm
-  exact late_derivative_tests_of_flow F K hK δ ⟨H⟩ hdec slices htimes hnonempty L
+  exact late_derivative_tests_of_flow F K slices htimes L
     (LateCutFamily.largeVolumeTrigger_vanishes_of_seedHyperbolic F K δ hdec H hneg slices htimes L (hLTF03 H)) hW1
 
 end DifferentialGeometry.RicciFlow.LongTime

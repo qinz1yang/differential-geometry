@@ -323,9 +323,7 @@ theorem exists_uniform_parabolic_ball_or_volume_lower_of_spatial_rm_bound
   obtain ⟨α,hα,hα1,hαθ,hball⟩ :=
     exists_uniform_parabolically_controlled_ball_or_recent_cap_of_spatial_rm_bound hPhi hθ hθsmall
   refine ⟨α,hα,hα1,hαθ,?_⟩
-  intro H first last hle s G L x r q hr hr1 Q
-  intro hinit hcompact hq hqQ hderiv hfinal hpinch hpinchFinal hRm hcrossTime parameters records hcap
-    hmargin hm haccuracy hcanonical hδ a₀ hfixed hlower hscalePremises hroom hbudget
+  intro H first last hle s G L x r q hr hr1 Q hinit hcompact hq hqQ hderiv hfinal hpinch hpinchFinal hRm hcrossTime parameters records hcap hmargin hm haccuracy hcanonical hδ a₀ hfixed hlower hscalePremises hroom hbudget
   rcases hball H first last hle G L x hr hr1 hinit hcompact hq hqQ
     hderiv (fun y _ => hfinal y.val) hpinch hpinchFinal hRm hcrossTime parameters records hcap
     hroom hbudget with htested | hrecent

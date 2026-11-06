@@ -89,8 +89,8 @@ theorem boundaryInteriorAtlas_ricci (g : SmoothRiemannianMetric I M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
       (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
     let Φ := DifferentialGeometry.Manifold.interiorAtlasDiffeomorph I ∞ (M := U)
-    let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-    let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    letI := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    letI := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     ∀ (x : U) (v w : TangentSpace 𝓘(ℝ, E) x),
       ricciTensor (boundaryInteriorAtlasMetric g) x v w =
         ricciTensor (g.restrictOpen U) (Φ.symm x)
@@ -98,8 +98,8 @@ theorem boundaryInteriorAtlas_ricci (g : SmoothRiemannianMetric I M) :
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
     (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
   let Φ := DifferentialGeometry.Manifold.interiorAtlasDiffeomorph I ∞ (M := U)
-  let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   dsimp only
   intro x v w
   have hRic := boundaryInterior_ricci_localPull (g.restrictOpen U) Φ.symm
@@ -110,8 +110,8 @@ theorem boundaryInteriorAtlas_ricci (g : SmoothRiemannianMetric I M) :
 theorem boundaryInteriorAtlas_ricci_lower (g : SmoothRiemannianMetric I M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
       (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-    let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-    let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    letI := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    letI := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     ∀ κ : ℝ, (∀ (x : U) (v : TangentSpace I x),
       -2 * κ ^ 2 * (g.restrictOpen U).inner x v v ≤ ricciTensor (g.restrictOpen U) x v v) →
       ∀ (x : U) (v : TangentSpace 𝓘(ℝ, E) x),
@@ -120,8 +120,8 @@ theorem boundaryInteriorAtlas_ricci_lower (g : SmoothRiemannianMetric I M) :
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
     (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
   let Φ := DifferentialGeometry.Manifold.interiorAtlasDiffeomorph I ∞ (M := U)
-  let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   dsimp only
   intro κ hRic x v
   have hcurve := boundaryInteriorAtlas_ricci g x v v

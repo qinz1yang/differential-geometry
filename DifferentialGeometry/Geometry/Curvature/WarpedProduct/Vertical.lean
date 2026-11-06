@@ -73,6 +73,7 @@ private theorem vertical_horizontal
   erw [zero_add, zero_add]
   rfl
 
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [FiniteDimensional ℝ F] [IsManifold J ∞ N] [T2Space N] in
 private theorem mvfderiv_vertical_scalar_product
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (k : N → ℝ) (hk : ContMDiff J 𝓘(ℝ) ∞ k)

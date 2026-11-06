@@ -53,7 +53,6 @@ namespace HalfLineMetricConvergenceData
 
 theorem eventually_continuousOn_poleEndpoint_redLength_on_compact_time_interval
     (Phi : PointedCGHMaps Y P phi) (R : SmoothRiemannianMetric I P.M)
-    (hR : RiemannianMetricComplete R)
     {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
     (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
@@ -63,7 +62,6 @@ theorem eventually_continuousOn_poleEndpoint_redLength_on_compact_time_interval
     ∀ᶠ k in atTop, ContinuousOn
       (fun z : P.M × ℝ => redLength ((U).term (phi (co.φ k))).S 0 p
         (Phi.map (co.φ k) z.1) z.2) (J ×ˢ Icc a c) := by
-  have _hcomplete := hR
   obtain ⟨m, hm⟩ := Phi.source_subset hJ
   refine (hbase.and
     (co.strictMono.tendsto_atTop.eventually (eventually_ge_atTop m))).mono ?_

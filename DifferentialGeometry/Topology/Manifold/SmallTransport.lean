@@ -32,7 +32,6 @@ structure SmallManifoldModel where
   secondCountable : @SecondCountableTopology Carrier topology
   hausdorff : @T2Space Carrier topology
   diffeo : letI _sourceTopology := topology
-    letI _sourceCharts := charts
     Carrier ≃ₘ⟮I, I⟯ M
 
 attribute [instance] SmallManifoldModel.topology SmallManifoldModel.charts
@@ -102,16 +101,15 @@ variable {E H : Type} [i10 : NormedAddCommGroup E] [i11 : NormedSpace ℝ E]
   S.diffeo.toHomeomorph.isEmbedding.comapMetricSpace S.diffeo
 
 def SmallManifoldModel.isometryEquiv :
-    letI _smallMetric := S.metricSpace
+    letI := S.metricSpace
     S.Carrier ≃ᵢ M := by
-  letI _smallMetric := S.metricSpace
+  letI := S.metricSpace
   exact ⟨S.diffeo.toEquiv, fun x y => rfl⟩
 
 theorem SmallManifoldModel.metric_aligned (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ x y : M, riemannianEDistOf g x y = ENNReal.ofReal (dist x y)) :
-    letI _smallMetric := S.metricSpace
+    letI := S.metricSpace
     ∀ x y : S.Carrier, riemannianEDistOf (S.metric g) x y = ENNReal.ofReal (dist x y) := by
-  let _smallMetric := S.metricSpace
   intro x y
   rw [S.metric_edist g, hmetric]
   rfl

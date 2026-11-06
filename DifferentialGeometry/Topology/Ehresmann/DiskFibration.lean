@@ -105,13 +105,13 @@ theorem sigmaCompactSpace_of_isProperMap {X Y : Type*} [TopologicalSpace X] [Top
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H}
 
-theorem contMDiff_diskPreimageMap [FiniteDimensional ℝ F] [ChartedSpace H M] {W : Set M} (hW : IsOpen W) {η : M → F}
+theorem contMDiff_diskPreimageMap [ChartedSpace H M] {W : Set M} (hW : IsOpen W) {η : M → F}
     (hη : ContMDiffOn I 𝓘(ℝ, F) ∞ η W) (r : ℝ) :
     ContMDiff I 𝓘(ℝ, F) ∞ (diskPreimageMap W hW η hη.continuousOn r) := by
   apply (ContMDiff.subtypeVal_comp_iff (normedBallOpens (F := F) r) _).mp
   exact hη.comp_contMDiff contMDiff_subtype_val (fun x => x.2.1)
 
-theorem mfderiv_diskPreimageMap [FiniteDimensional ℝ F] {W : Set M} [ChartedSpace H M]
+theorem mfderiv_diskPreimageMap {W : Set M} [ChartedSpace H M]
     (hW : IsOpen W) {η : M → F} (hη : ContMDiffOn I 𝓘(ℝ, F) ∞ η W) (r : ℝ)
     (x : diskPreimageOpens W hW η hη.continuousOn r) :
     mfderiv I 𝓘(ℝ, F) (diskPreimageMap W hW η hη.continuousOn r) x =
@@ -134,7 +134,7 @@ theorem mfderiv_diskPreimageMap [FiniteDimensional ℝ F] {W : Set M} [ChartedSp
   ext v
   exact congrArg (fun L : E →L[ℝ] F => L v) this
 
-theorem surjective_mfderiv_diskPreimageMap [FiniteDimensional ℝ F] {W : Set M}
+theorem surjective_mfderiv_diskPreimageMap {W : Set M}
     [ChartedSpace H M] (hW : IsOpen W) {η : M → F}
     (hη : ContMDiffOn I 𝓘(ℝ, F) ∞ η W)
     (hreg : ∀ x ∈ W, Surjective (mfderiv I 𝓘(ℝ, F) η x)) (r : ℝ)

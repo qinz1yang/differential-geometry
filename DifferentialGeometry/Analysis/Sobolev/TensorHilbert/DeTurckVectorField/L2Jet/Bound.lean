@@ -2080,6 +2080,7 @@ lemma sum_antidiagonal_mul_le_triangular_sum
         sum_shift_le (fun i => A i * ∑ l ∈ Finset.range (n + 1 - i), B l)
           (fun i => mul_nonneg (hA i) (Finset.sum_nonneg fun l _ => hB l)) n 1
 
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma riemannianFiberNormSq_toSection_add_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
     (S T : SmoothCcTensor g r s) :

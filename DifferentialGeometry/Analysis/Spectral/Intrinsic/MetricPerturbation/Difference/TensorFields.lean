@@ -442,7 +442,7 @@ def metricDifference02CovIterateModelFun (g₀ g₁ g₂ : SmoothRiemannianMetri
     (quadFormToModel (TangentSpace I x) (metricDifference02CovIterate (I := I) g₀ g₁ g₂ x))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-omit [T2Space M] [SigmaCompactSpace M] in
+omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] in
 private theorem tensor04_toModel_ofModel_apply
     (x : M)
     (S : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ]

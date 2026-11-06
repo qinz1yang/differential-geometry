@@ -54,8 +54,8 @@ theorem surfaceFactor_of_exactSplitting_noncompact [connectedN : ConnectedSpace 
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x v v)))
     (hsec : ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, E3) x), 0 ≤ G.sectionalCurvature x v w)
     (e : N ≃ᵢ WithLp 2 (ℝ × W)) :
-    letI _factorCharts := splittingFactorChartedSpace G hr hnorm e
-    letI _factorManifold := splittingFactor_isManifold_one G hr hnorm e
+    letI := splittingFactorChartedSpace G hr hnorm e
+    letI := splittingFactor_isManifold_one G hr hnorm e
     Module.finrank ℝ E3 - Module.finrank ℝ ℝ = 2 ∧
     ConnectedSpace {x : N // (e x).fst = 0} ∧
     (𝓘(ℝ, P)).Boundaryless ∧
@@ -95,8 +95,8 @@ theorem compactSurfaceFactor_from_noncompact [connectedN : ConnectedSpace N]
       ‖v‖ₑ = ENNReal.ofReal (Real.sqrt (G.inner x v v)))
     (hsec : ∀ (x : N) (v w : TangentSpace 𝓘(ℝ, E3) x), 0 ≤ G.sectionalCurvature x v w)
     {D : ℝ} (hD : ∀ a b : W, dist a b ≤ D) (e : N ≃ᵢ WithLp 2 (ℝ × W)) :
-    letI _factorCharts := splittingFactorChartedSpace G hr hnorm e
-    letI _factorManifold := splittingFactor_isManifold_one G hr hnorm e
+    letI := splittingFactorChartedSpace G hr hnorm e
+    letI := splittingFactor_isManifold_one G hr hnorm e
     Module.finrank ℝ E3 - Module.finrank ℝ ℝ = 2 ∧
     CompactSpace {x : N // (e x).fst = 0} ∧
     ConnectedSpace {x : N // (e x).fst = 0} ∧
@@ -153,8 +153,8 @@ theorem surfaceFactor_of_finite_limit_noncompact [properN : ProperSpace N]
     let G' := finiteMetricReindex K hK G
     let hr' := DifferentialGeometry.Geometry.ExactSplitting.two_le_finiteOrderReindex K hK
     let hnorm' := finiteMetricReindex_enorm K hK G
-    letI _factorCharts := splittingFactorChartedSpace G' hr' hnorm' e
-    letI _factorManifold := splittingFactor_isManifold_one G' hr' hnorm' e
+    letI := splittingFactorChartedSpace G' hr' hnorm' e
+    letI := splittingFactor_isManifold_one G' hr' hnorm' e
     Module.finrank ℝ E3 - Module.finrank ℝ ℝ = 2 ∧
     ConnectedSpace {x : N // (e x).fst = 0} ∧
     (𝓘(ℝ, P)).Boundaryless ∧

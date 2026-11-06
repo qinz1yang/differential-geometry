@@ -72,7 +72,6 @@ theorem chartLeadingPlaneProjection_normalized_conductivity_structure
         (L (![1, Complex.I] j) + R w (![1, Complex.I] j) • N)
     let A : ℂ → Matrix (Fin 2) (Fin 2) ℝ := fun w =>
       Analysis.planarConductivity (G w 0 0) (G w 1 1) (G w 0 1)
-    let _Aop : ℂ → ℂ →L[ℝ] ℂ := fun w => complexPlaneMatrixOperator (A w)
     let K : ℂ → Matrix (Fin 2) (Fin 2) ℝ := fun w => if w = 0 then 1 else
       Analysis.planarComplexMulMatrix (w ^ m)⁻¹ * A w *
         Analysis.planarComplexMulMatrix (w ^ m)
@@ -83,7 +82,7 @@ theorem chartLeadingPlaneProjection_normalized_conductivity_structure
       (K w).IsSymm ∧ (K w).det = 1 ∧
       ∀ v : ℂ, (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ ⟪v, Kop w v⟫_ℝ ∧
         ⟪v, Kop w v⟫_ℝ ≤ (3 / 2 : ℝ) * ‖v‖ ^ 2 := by
-  intro R P Y G A _Aop K Kop
+  intro R P Y G A K Kop
   obtain ⟨_hA0, _hconj, hK0, _hK, _hDK, C, _hC, _hAb, hKb, hdomain⟩ :=
     chartLeadingPlaneProjection_normalized_conductivity
       g hsrc hb hnull hN hunit L hL c hm hH hH0 hDH hHess

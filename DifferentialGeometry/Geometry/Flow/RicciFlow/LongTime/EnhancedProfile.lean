@@ -109,12 +109,10 @@ theorem hW1_of_enhanced (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P
   exact ⟨b, T, A, hb, hbound⟩
 
 theorem hasEventualDerivativeBounds_of_enhancedProfile (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
-    (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
-    (hadm : hasAnalyticAdmissibility F δ)
+    (δ : ℝ → ℝ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
-    (hnonempty : ∀ j : ℕ, Nonempty (slices j).stage.Carrier)
     (L : LateCutFamily F K slices)
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hP1 : hasLinkedCanonicalWindows Hp) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (hP3 : hasAllOrderCanonicalCollarWitnesses Hp) (hP4 : hasExplicitConeToleranceBound Hp)
@@ -140,7 +138,7 @@ theorem hasEventualDerivativeBounds_of_enhancedProfile (F : DifferentialGeometry
     L.hasEventualDerivativeBounds := by
   obtain ⟨b, T, A, hb, hphys⟩ :=
     hW1_of_enhanced F K δ Hp hdec hP1 Ctime hP2 hP3 hP4 hW3 hMicro
-  exact hasEventualDerivativeBounds_of_thinEstimates F K hK δ hadm hdec slices htimes hnonempty L
+  exact hasEventualDerivativeBounds_of_thinEstimates F K slices htimes L
     hT1 (LateCutFamily.normalized_interior_scale L hG2) hT3
     (exists_normalized_bound_of_physical F K b T A hb hphys)
 

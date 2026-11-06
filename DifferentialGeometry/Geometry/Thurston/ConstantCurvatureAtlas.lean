@@ -1207,7 +1207,7 @@ variable {H : Type*} [TopologicalSpace H]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 private theorem riemannOp_eq_of_metric_eqOn_of_sectionalCurvature_eq
-    [T2Space M] [SigmaCompactSpace M]
+    [T2Space M]
     (g g' : SmoothRiemannianMetric I M) {W : Set M} (hW : IsOpen W)
     (heq : ∀ q ∈ W, g'.inner q = g.inner q) (κ : ℝ)
     (hsec : ∀ q ∈ W, ∀ v w : TangentSpace I q,

@@ -243,7 +243,7 @@ theorem centre_scale
       (fun j hjS hxt => hjS ((mem_tcpListedTags (i := i)).mpr ⟨x, hxt, hx⟩))
       (fun k hkS hxt => hkS ((mem_tcpListedTags (i := i)).mpr ⟨x, hxt, hx⟩))
     · have hcardA := tcpModelActive_card_le P.toLocalChartFamily P.zero S Se hcount
-      have hlt := budget_lt heg hθ0' hθ hΔ hΛ hΔΛ (Nat.cast_nonneg _) hcardA
+      have hlt := budget_lt heg hθ0' hθ hΔ hΛ hΔΛ hcardA
       refine ⟨hpt.1.trans_lt hlt, fun w => (hpt.2 w).trans ?_⟩
       rw [← mul_assoc]
       exact mul_le_mul_of_nonneg_right hlt.le (Real.sqrt_nonneg _)

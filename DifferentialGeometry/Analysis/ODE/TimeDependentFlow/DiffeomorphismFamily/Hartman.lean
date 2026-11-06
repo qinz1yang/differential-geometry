@@ -153,11 +153,11 @@ theorem time_dependent_vf_flow_diffeomorph_on_closed_manifold
     intro x; obtain ⟨α, _, hrepr⟩ := hΨ_repr' x; exact ⟨α, hrepr⟩
   have hLocalFwd_data := hLocalFwd Φ T_fwd hT_fwd_pos hΦ_repr'
   have hΦ_smooth : ∀ t : ℝ, 0 < t → t < T_fwd → ContMDiff I I ∞ (Φ t) :=
-    time_dependent_vf_flow_smooth_in_space T_fwd hT_fwd_pos Φ hLocalFwd_data
+    time_dependent_vf_flow_smooth_in_space T_fwd Φ hLocalFwd_data
   have hLocalRev_data := hLocalRev Ψ T_rev hT_rev_pos hΨ_repr'
   have hΨ_smooth : ∀ t : ℝ, 0 < t → t < T_rev → ContMDiff I I ∞ (Ψ t) :=
     time_dependent_vf_flow_smooth_in_space
-      T_rev hT_rev_pos Ψ hLocalRev_data
+      T_rev Ψ hLocalRev_data
   have hBij := hBijPerChart Φ Ψ hΦ_initial hΨ_initial hΦ_repr_simple hΨ_repr_simple
   obtain ⟨T_bij, hT_bij_pos, hΨΦ_eq, hΦΨ_eq⟩ :=
     chart_cover_flow_bijective_two_sided_uniform_horizon

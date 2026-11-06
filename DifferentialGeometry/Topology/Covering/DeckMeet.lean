@@ -14,7 +14,7 @@ open Set
 
 namespace DifferentialGeometry.Topology
 
-theorem exists_meet_of_isConnected_preimage {M M' D : Type*} [TopologicalSpace M]
+theorem exists_meet_of_isConnected_preimage {M M' D : Type*}
     [TopologicalSpace M'] [TopologicalSpace D] [T2Space M'] [CompactSpace D] [ConnectedSpace D]
     (p : M' → M) (f : D → M) (f' : D → M') (hf' : Continuous f')
     (hlift : ∀ z, p (f' z) = f z)

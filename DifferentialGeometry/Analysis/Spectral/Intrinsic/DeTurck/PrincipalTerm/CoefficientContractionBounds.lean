@@ -106,7 +106,7 @@ private lemma jet_fibreNormSq_sup_le (g₀ : SmoothRiemannianMetric I M) (r s : 
 
 lemma coeffContract_iteratedCovGrad_jet_bound
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (ha : 4 * Module.finrank ℝ E + 10 ≤ a) {R₀ : ℝ} (hR₀ : 0 ≤ R₀)
+    (ha : 4 * Module.finrank ℝ E + 10 ≤ a) {R₀ : ℝ}
     (b₀ s₀ dc dd : ℕ) (hdc : dc ≤ 2) (hdd : dd ≤ 3)
     (Kc : ℕ → ℝ) (hKc_nn : ∀ i, 0 ≤ Kc i)
     (Kw : ℕ → ℝ) (hKw_nn : ∀ l, 0 ≤ Kw l) :
@@ -403,7 +403,7 @@ lemma coeffContract_iteratedCovGrad_jet_bound
 
 lemma coeffContract_Hs_bound
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (ha : 4 * Module.finrank ℝ E + 10 ≤ a) {R₀ : ℝ} (hR₀ : 0 ≤ R₀)
+    (ha : 4 * Module.finrank ℝ E + 10 ≤ a) {R₀ : ℝ}
     (b₀ dc dd : ℕ) (hdc : dc ≤ 2) (hdd : dd ≤ 3)
     (Kc : ℕ → ℝ) (hKc_nn : ∀ i, 0 ≤ Kc i)
     (Kw : ℕ → ℝ) (hKw_nn : ∀ l, 0 ≤ Kw l) :
@@ -424,7 +424,7 @@ lemma coeffContract_Hs_bound
             (oneMinusConnLapSmoothIter (I := I) g₀ 0 2 p T₀)‖ := by
   classical
   obtain ⟨Cm, hCm_nn, hCm⟩ :=
-    coeffContract_iteratedCovGrad_jet_bound (I := I) (M := M) g₀ a ha hR₀ b₀ 2 dc dd hdc hdd Kc
+    coeffContract_iteratedCovGrad_jet_bound (I := I) (M := M) g₀ a ha (R₀ := R₀) b₀ 2 dc dd hdc hdd Kc
       hKc_nn Kw hKw_nn
   have hstep : ∀ j, ∃ c, 0 ≤ c ∧ ∀ (p : ℕ) (T₀ : SmoothCcTensor g₀ 0 2)
       (hball : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀‖ ≤ R₀)

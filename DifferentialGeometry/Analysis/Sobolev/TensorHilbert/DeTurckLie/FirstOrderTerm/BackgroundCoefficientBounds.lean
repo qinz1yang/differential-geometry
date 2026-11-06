@@ -711,6 +711,7 @@ private theorem lieFirstOrder_operatorFieldApplication12_normSq_le (g₀ : Smoot
   have e2 := mul_le_mul_of_nonneg_left hFW hΛΦ
   exact add_le_add e1 e2
 
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private lemma lieFirstOrder_riemannianFiberNormSq_pbLow_le
     (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     (gA gB : SmoothRiemannianMetric I M) (Ψc : SmoothCcTensor g₀ 1 2)

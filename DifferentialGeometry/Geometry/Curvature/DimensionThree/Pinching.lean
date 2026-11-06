@@ -13,7 +13,7 @@ noncomputable section
 namespace DifferentialGeometry.Geometry.Curvature
 
 theorem pinching_of_posDef_of_scalar_bound
-    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    {V : Type*}
     {B Q : V → V → ℝ} {c R C : ℝ}
     (hQ : ∀ v, 0 ≤ Q v v)
     (hB : ∀ v, c * Q v v ≤ B v v)

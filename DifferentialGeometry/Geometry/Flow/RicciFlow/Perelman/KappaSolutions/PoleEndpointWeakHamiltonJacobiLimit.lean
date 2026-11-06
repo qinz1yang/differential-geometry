@@ -170,7 +170,7 @@ theorem poleEndpoint_redLength_limit_weak_hamilton_jacobi
     simpa only [smul_apply, smul_eq_mul] using he
   have hzeroInt : ∀ᶠ k in atTop, IntegrableOn (fun z => V z * f k z) C ν :=
     hrho.eventually (eventually_integrableOn_poleEndpoint_redLength_chart
-      F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hF p hJ ha'pos hbase
+      F hcar hreg b hbmem tau q hsigma Phi R co kappa hF p hJ ha'pos hbase
       x hK hKt hKJ V hV)
   have hscalarInt : ∀ᶠ k in atTop, IntegrableOn (fun z => ψ z * S k z) C ν := by
     have hc := PointedCGHMaps.eventually_continuousOn_poleEndpoint_scalar_in_chart

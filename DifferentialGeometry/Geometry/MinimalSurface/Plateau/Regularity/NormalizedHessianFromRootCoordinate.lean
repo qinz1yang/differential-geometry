@@ -31,7 +31,6 @@ theorem DiskRegularity.morrey_normalized_height_hessian_bound_of_root_coordinate
     (hN : chartLeadingPlaneProjection g (diskExtension u a) (diskExtension u a)
       (B a) N = 0)
     (e : OpenPartialHomeomorph ℂ ℂ) (hae : a ∈ e.source) (hea : e a = 0)
-    (he1 : ContDiffOn ℝ 1 (e : ℂ → ℂ) e.source)
     (hei1 : ContDiffOn ℝ 1 (e.symm : ℂ → ℂ) e.target)
     (he2 : ContDiffOn ℝ 2 (e : ℂ → ℂ) (e.source \ {a}))
     (hei2 : ContDiffOn ℝ 2 (e.symm : ℂ → ℂ) (e.target \ {(0 : ℂ)}))
@@ -68,6 +67,6 @@ theorem DiskRegularity.morrey_normalized_height_hessian_bound_of_root_coordinate
       (self_mem_nhdsWithin : ∀ᶠ z in 𝓝[≠] a, z ≠ a)] with z hz hza
     exact (hbound z hz hza).2
   have hinverse := DifferentialGeometry.Analysis.exists_eventually_norm_second_fderiv_symm_le
-    e hae hea he1 hei1 he2 hei2 hforward
+    e hae hea hei1 he2 hei2 hforward
   exact _root_.DiskRegularity.morrey_normalized_height_hessian_bound
     hu ha hm hB hBne hfactor hN e hae hea hei1 hei2 hinverse hepower

@@ -53,7 +53,7 @@ theorem hdist_of_static {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCu
     exact Subtype.ext (collarCurve_val_of_mem S.delta hδ y hzδ' ht)
   have h0mem : (0 : ℝ) ∈ Icc 0 z' := ⟨le_rfl, hz0'⟩
   have hzmem : z' ∈ Icc 0 z' := ⟨hz0', le_rfl⟩
-  have hlen := collar_length_le S.neck y hz0' hzδ'
+  have hlen := collar_length_le S.neck y hzδ'
   have hfin : riemannianCurveLength E.terminal.metric (fun t => S.neck.chart (γ t).1) 0 z' ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top hlen
   have hcont : ContinuousOn γ (Icc 0 z') :=

@@ -47,6 +47,7 @@ theorem exists_diffeo_onto_open (f : H.Carrier → N) (U : Opens H.Carrier)
     exact ⟨x, rfl⟩
   exact ⟨V, hf'.diffeomorphOfSurjective hsurj, fun x => rfl⟩
 
+omit [IsManifold (𝓡 3) ∞ N] in
 theorem injective_mfderiv_of_embedding (f : H.Carrier → N) (U : Opens H.Carrier)
     (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hemb : Manifold.IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x)) :

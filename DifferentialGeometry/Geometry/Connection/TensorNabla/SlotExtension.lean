@@ -51,7 +51,7 @@ omit [CompleteSpace E] [T2Space M] in
   rfl
 
 omit [CompleteSpace E] [T2Space M] in
-@[simp] theorem tensor0SCurry_tensorRSSlotExtend (r s : ℕ) (x : M)
+theorem tensor0SCurry_tensorRSSlotExtend (r s : ℕ) (x : M)
     (A : TensorRSSpace r s I x) (D : Tensor0SSpace (r + 1) I x) :
     tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x (tensorRSSlotExtend r s x A D) =
       A.comp (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) r x D) := by

@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Analysis
 theorem exists_smooth_curve_of_injective_partial_mfderiv
     {E H M D : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
+    [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [TopologicalSpace D] [ChartedSpace H D] [IsManifold I ∞ D]
     (Θ : ℝ × M → D) (U : Opens (ℝ × M)) (hΘ : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ Θ U)
     {σ1 : ℝ} {x1 : M} (hx : (σ1, x1) ∈ U)

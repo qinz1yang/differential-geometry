@@ -756,7 +756,7 @@ theorem dichotomy (x : M) (hx : f x ∈ Icc a' b') (hxΓ : x ∉ c.arc) :
     rw [hyx, GradientLikeStrip.flow_flow]
     have := hback (t + s) (by linarith)
     rwa [show -t + -s = -(t + s) by ring]
-  have hv := CrossField.posPart_eq_zero_of_backward c.D hfs hq hy' hlevb
+  have hv := CrossField.posPart_eq_zero_of_backward c.D hq hy' hlevb
   have hu : negPart (c.D.chart r' hq).hk y ≠ 0 := by
     intro hu0
     have h0 := hlevb 0 le_rfl

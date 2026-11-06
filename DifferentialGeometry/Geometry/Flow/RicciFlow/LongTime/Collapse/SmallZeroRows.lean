@@ -42,9 +42,9 @@ theorem exists_small_model_sublevel_types
     ∃ S : ∀ i, SmallManifoldModel (I := I3) (X i),
     let Y := fun i => (S i).Carrier
     let mY := fun i => (S i).metricSpace
-    letI _smallMetrics := mY
-    letI _smallCharts := fun i => (S i).charts
-    letI _smallSmooth := fun i => (S i).smooth
+    letI := mY
+    letI := fun i => (S i).charts
+    letI := fun i => (S i).smooth
     ∃ oY : ∀ i, ManifoldOrientation I3 (Y i) 3,
       (∀ i, (S i).diffeo.symm.preservesOrientation (oX i) (oY i)) ∧
     let gY := fun i => (S i).metric (g i)

@@ -66,10 +66,10 @@ theorem eventually_nonempty_localChartPacketsR_smallSources
       ∃ S : ∀ i, SmallManifoldModel (I := I3) (X i),
       let Y := fun i => (S i).Carrier
       let mY := fun i => (S i).metricSpace
-      letI _smallMetrics := mY
-      letI _smallCharts := fun i => (S i).charts
-      letI _smallSmooth := fun i => (S i).smooth
-      letI _smallCompact : ∀ i, CompactSpace (Y i) :=
+      letI := mY
+      letI := fun i => (S i).charts
+      letI := fun i => (S i).smooth
+      letI : ∀ i, CompactSpace (Y i) :=
         fun i => (S i).diffeo.toHomeomorph.symm.compactSpace
       ∃ oY : ∀ i, ManifoldOrientation I3 (Y i) 3,
         (∀ i, (S i).diffeo.symm.preservesOrientation (oX i) (oY i)) ∧

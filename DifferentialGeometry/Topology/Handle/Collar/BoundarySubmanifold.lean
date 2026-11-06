@@ -22,7 +22,7 @@ theorem exists_collar_of_isSmoothEmbedding_boundary
     [TopologicalSpace H] {J : ModelWithCorners ℝ E H} [J.Boundaryless]
     [Fact (Module.finrank ℝ E = n)]
     [TopologicalSpace N] [ChartedSpace H N]
-    [IsManifold J ∞ N] [T2Space N] [Nonempty N]
+    [IsManifold J ∞ N] [Nonempty N]
     (f : N → M)
     (hf : IsSmoothEmbedding J (𝓡∂ (n + 1)) ∞ f)
     (hfr : range f ⊆ (𝓡∂ (n + 1)).boundary M) :

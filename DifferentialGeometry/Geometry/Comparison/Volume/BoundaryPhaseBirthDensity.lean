@@ -33,8 +33,8 @@ theorem boundaryPhase_birth_density_limit
         g p y w z) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
       (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-    let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-    let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    letI := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    letI := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
     ∀ V : Opens (E × ℝ), ∀ ρ : E × ℝ → U,
       ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ)) 𝓘(ℝ, E) ∞ ρ V →
@@ -56,8 +56,8 @@ theorem boundaryPhase_birth_density_limit
             (𝓝[>] (0 : ℝ)) (𝓝 (1 : ℝ)) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
     (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-  let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g
   dsimp only
   intro V ρ hρ hall hgeo v δ a σ W hv ha hbirth hseed

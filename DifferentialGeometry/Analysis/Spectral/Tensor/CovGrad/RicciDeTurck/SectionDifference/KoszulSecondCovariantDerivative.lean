@@ -696,7 +696,7 @@ private def trilinearSectionEvalFn (V : Π b : M, Tensor0SSpace 3 I b)
   fun b => Tensor0SSpace.eval (V b) (Fin.cons (A b) (Fin.cons (B b) ![C b]))
 
 omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma curriedSectionEval_eq_consEval
     (s : ℕ) (W : Π b : M, Tensor0SSpace (s + 1) I b)
     (x : M) (v : TangentSpace I x) (m : Fin s → TangentSpace I x) :
@@ -707,7 +707,7 @@ private lemma curriedSectionEval_eq_consEval
     (T := W x) (v0 := v) (vs := m)
 
 omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private lemma trilinearScalarFn_eq_evalFn
     (V : Π b : M, Tensor0SSpace 3 I b)
     (A B C : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :

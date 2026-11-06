@@ -281,8 +281,7 @@ theorem exists_distinct_pole_half_clock_support_with_event_local_cap_exclusion_r
   have hgradient := hFData.2.2.2.2.2.2.1
   have hclockJet := hFData.2.2.2.2.2.2.2.1
   have hlap := hFData.2.2.2.2.2.2.2.2.1
-  have _hphysical := hFData.2.2.2.2.2.2.2.2.2
-  clear hSupports _hphysical
+  clear hSupports
   have hqU' : (q, v) ∈ U := by
     have h := hqU
     rw [hend] at h

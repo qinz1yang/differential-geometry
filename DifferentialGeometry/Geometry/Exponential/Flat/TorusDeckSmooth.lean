@@ -23,7 +23,7 @@ variable (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)) (b : Module.Basis (Fin 3) ℝ E3)
     (hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G)
 
 theorem finiteTorusDeckSmooth :
-    letI _instAction := finiteTorusDeckAction G b hb
+    letI := finiteTorusDeckAction G b hb
     ContMDiffConstSMul addTripleModel ∞ (G ⧸ affineTranslationKernel G) T3 := by
   let instAction := finiteTorusDeckAction G b hb
   constructor
@@ -39,14 +39,13 @@ variable (hf : Finite (G ⧸ affineTranslationKernel G))
 
 @[instance_reducible] def finiteTorusDeckCharts :
     ChartedSpace H3 (finiteTorusDeckQuotient G b hb) :=
-  letI _instAction := finiteTorusDeckAction G b hb
-  letI _instFinite := hf
-  letI _instContinuous := finiteTorusDeckContinuousConstSMul G b hb
-  letI _instCancel := finiteTorusDeckIsCancelSMul G b hb hfree
+  letI := finiteTorusDeckAction G b hb
+  letI := finiteTorusDeckContinuousConstSMul G b hb
+  letI := finiteTorusDeckIsCancelSMul G b hb hfree
   MulAction.instChartedSpaceQuotient
 
 theorem finiteTorusDeck_quotient_localDiffeomorph :
-    letI _instCharts := finiteTorusDeckCharts G b hb hf hfree
+    letI := finiteTorusDeckCharts G b hb hf hfree
     IsLocalDiffeomorph addTripleModel addTripleModel ∞
       (fun z : T3 => (Quotient.mk'' z : finiteTorusDeckQuotient G b hb)) := by
   let instAction := finiteTorusDeckAction G b hb
@@ -62,7 +61,7 @@ theorem exists_finiteTorusDeckDiffeomorph (p : E3 → Y)
     (hp : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p)
     (hc : IsCoveringMap p) (hs : Surjective p)
     (hrel : ∀ x y, p x = p y ↔ ∃ g : G, (g : E3 ≃ᵃⁱ[ℝ] E3) x = y) :
-    letI _instCharts := finiteTorusDeckCharts G b hb hf hfree
+    letI := finiteTorusDeckCharts G b hb hf hfree
     ∃ e : Y ≃ₘ⟮𝓡 3, addTripleModel⟯ finiteTorusDeckQuotient G b hb,
       ∀ x, e (p x) = Quotient.mk'' (periodicTriple b x) := by
   let instCharts := finiteTorusDeckCharts G b hb hf hfree

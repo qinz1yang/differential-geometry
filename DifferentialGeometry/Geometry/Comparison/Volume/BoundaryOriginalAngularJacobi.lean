@@ -30,8 +30,8 @@ theorem boundary_original_phase_angular_jacobi (g : SmoothRiemannianMetric I M)
     (v₀ : E) (a : ℝ) (hva : (v₀, a) ∈ V) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
       (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-    let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-    let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    letI := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    letI := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
     ∃ seed : TangentBundle 𝓘(ℝ, E) U, ∃ ε : ℝ, 0 < ε ∧
       ∀ w : E, ∃ ζ : ℝ → TangentBundle 𝓘(ℝ, E) U,
@@ -50,8 +50,8 @@ theorem boundary_original_phase_angular_jacobi (g : SmoothRiemannianMetric I M)
             boundaryFlowJacobiField k ζ s⟩ : TangentBundle 𝓘(ℝ, E) U)) t := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
     (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-  let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+  let interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g
   dsimp only
   obtain ⟨σ, W, ε, hW, hε, hσ, _hbase, hmatch⟩ :=

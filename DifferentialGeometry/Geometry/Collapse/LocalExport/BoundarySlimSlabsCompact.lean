@@ -68,8 +68,8 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 theorem BoundarySupplyCore.isCompact_slimSlabs (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ
     b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz W g δn n B oM) (hΔ : 0 < Δ) :
     IsCompact S.slimSlabs := by
-  let _m := inducedMetricSpace S.completion.metric
-  let _c := S.completion.complete
+  let := inducedMetricSpace S.completion.metric
+  let := S.completion.complete
   have hfin := S.family.slim.finite_centres
   have heq : S.slimSlabs = ⋃ j ∈ S.family.slim.centres,
       {x | x ∈ ball j (1000000 * Δ * S.rho j) ∧ |S.slimEta j x| ≤ 350000 * Δ} := by

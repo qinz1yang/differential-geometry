@@ -511,7 +511,7 @@ theorem eventually_isInjImmersionOn {m : ℕ} {P : Type*} [NormedAddCommGroup P]
   exact (hw (y, y') ⟨hy, hy'⟩).2 heq
 
 omit [IsManifold I ∞ M] [T2Space M] [I.Boundaryless] in
-theorem exists_whitney_perturbation_family (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {c : ℝ}
+theorem exists_whitney_perturbation_family {c : ℝ}
     {W : Set (Fin 2 → ℝ)} (hW : IsOpen W) {h : (Fin 2 → ℝ) → M}
     (hsm : ContMDiffOn 𝓘(ℝ, Fin 2 → ℝ) I ∞ h W) (hlev : ∀ y ∈ W, f (h y) = c)
     (ψ : OpenPartialHomeomorph (Fin n → ℝ) M) (i₀ : Fin n)
@@ -534,7 +534,6 @@ theorem exists_whitney_perturbation_family (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ 
         ψ.symm (Hf y w) = ψ.symm (h y) + β y • levelProj i₀ (w.1 + ∑ k, y k • w.2 k)) ∧
       ContDiff ℝ ∞ β ∧ IsOpen A ∧ C ⊆ A ∧ A ⊆ N ∧ EqOn β 1 A ∧ (∀ y, y ∉ N → β y = 0) := by
   classical
-  have _hf := hf
   obtain ⟨B, hBo, hCB, hBN⟩ := normal_exists_closure_subset hC.isClosed hN hCN
   obtain ⟨A, hAo, hCA, hAB⟩ := normal_exists_closure_subset hC.isClosed hBo hCB
   obtain ⟨β, hβ, -, hβ0, hβ1⟩ := exists_contDiff_zero_iff_one_iff_of_isClosed (n := (⊤ : ℕ∞))
@@ -700,7 +699,7 @@ theorem exists_whitney_perturbation_family (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ 
       exact ⟨hyt, by rw [hβN y hyN, zero_smul, add_zero]⟩
 
 omit [I.Boundaryless] in
-theorem exists_whitney_cell_step (h6 : 6 ≤ n) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {c : ℝ}
+theorem exists_whitney_cell_step (h6 : 6 ≤ n) {c : ℝ}
     {W : Set (Fin 2 → ℝ)} (hW : IsOpen W) {h : (Fin 2 → ℝ) → M}
     (hsm : ContMDiffOn 𝓘(ℝ, Fin 2 → ℝ) I ∞ h W) (hlev : ∀ y ∈ W, f (h y) = c)
     {Q : Set (Fin 2 → ℝ)} (hQ : IsCompact Q) (hQW : Q ⊆ W) (hemb : isInjImmersionOn I h Q)
@@ -718,7 +717,7 @@ theorem exists_whitney_cell_step (h6 : 6 ≤ n) (hf : ContMDiff I 𝓘(ℝ, ℝ)
       isInjImmersionOn I h' (Q ∪ C) ∧ ∀ y ∈ C, h' y ∉ T := by
   classical
   obtain ⟨Hf, β, A, r, hr, hH, hH0, hHlev, hHoff, hH𝒪, hHψ, hβ, hA, hCA, hAN, hβA, -⟩ :=
-    exists_whitney_perturbation_family hf hW hsm hlev ψ i₀ hψ hψs hψf hC hN hCN hNc hNW hNψ h𝒪
+    exists_whitney_perturbation_family hW hsm hlev ψ i₀ hψ hψs hψf hC hN hCN hNc hNW hNψ h𝒪
       hgraph
   have hemb0 : isInjImmersionOn I (fun y => Hf y 0) Q := by
     have hfun : (fun y => Hf y 0) = h := funext hH0
@@ -825,7 +824,7 @@ theorem exists_whitney_cell_step (h6 : 6 ≤ n) (hf : ContMDiff I 𝓘(ℝ, ℝ)
     rw [← hφ, hgu]
 
 omit [I.Boundaryless] in
-theorem exists_whitney_cells (h6 : 6 ≤ n) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {c : ℝ}
+theorem exists_whitney_cells (h6 : 6 ≤ n) {c : ℝ}
     {T : Set M} (hTc : IsClosed T) {d : ℕ} (hT : IndexOnePartner.isThin I d T) (hd : d + 3 < n)
     {W : Set (Fin 2 → ℝ)} (hW : IsOpen W) {m : ℕ} (C N : Fin m → Set (Fin 2 → ℝ))
     (ψ : Fin m → OpenPartialHomeomorph (Fin n → ℝ) M) (i₀ : Fin m → Fin n)
@@ -854,7 +853,7 @@ theorem exists_whitney_cells (h6 : 6 ≤ n) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞
     have hNψ0 : ∀ y ∈ closure (N 0), h y ∈ (ψ 0).target := fun y hy =>
       h𝒪ψ 0 (y, h y) (hgraph y (hNW 0 hy)) hy
     obtain ⟨h₁, hsm₁, hlev₁, hout₁, hgraph₁, hemb₁, havoid₁⟩ :=
-      exists_whitney_cell_step h6 hf hW hsm hlev hQ hQW hemb (ψ 0) (i₀ 0) (hψ 0) (hψs 0)
+      exists_whitney_cell_step h6 hW hsm hlev hQ hQW hemb (ψ 0) (i₀ 0) (hψ 0) (hψs 0)
         (hψf 0) (hC 0) (hN 0) (hCN 0) (hNc 0) (hNW 0) hNψ0 hT hd h𝒪 hgraph
     have hC0W : C 0 ⊆ W := (hCN 0).trans (subset_closure.trans (hNW 0))
     set 𝒪' : Set ((Fin 2 → ℝ) × M) :=
@@ -967,7 +966,7 @@ theorem exists_whitney_generic_position (h6 : 6 ≤ n) (hf : ContMDiff I 𝓘(�
     intro j p hp hp1
     exact (mem_iInter.1 hp.2 j) hp1
   obtain ⟨h', hsm', hlev', hfix, hgr', hemb', havoid⟩ :=
-    exists_whitney_cells h6 hf hTc hT hd hW C N (fun j => ψf (x j) (hxU j))
+    exists_whitney_cells h6 hTc hT hd hW C N (fun j => ψf (x j) (hxU j))
       (fun j => i₀f (x j) (hxU j)) (fun j => hψf (x j) (hxU j)) (fun j => hψfs (x j) (hxU j))
       (fun j => hψff (x j) (hxU j)) hC hN hCN hNc (fun j => (hNU j).trans hUW) hsm hlev hQ hQW
       hemb h𝒪' hgraph' h𝒪ψ

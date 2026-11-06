@@ -766,7 +766,7 @@ theorem exists_whitney_embedding (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gr
     (hkq : (D.chart q hq).k = ℓ + 1) (h6 : 6 ≤ n) (hℓ : 2 ≤ ℓ) (hℓn : ℓ + 3 ≤ n)
     {ε c : ℝ} (hv : D.sardValid ε p hq hp) (hc₁ : f p + ε < c) (hc₂ : c < f q - ε)
     {x₁ x₂ : M} {r : ℝ} (hr : 0 < r) (hr4 : r < 1 / 4)
-    {N : Set (Fin 2 → ℝ)} {ψ₀ : (Fin 2 → ℝ) → M} (hN : whitneyBand r ⊆ N)
+    {N : Set (Fin 2 → ℝ)} {ψ₀ : (Fin 2 → ℝ) → M}
     (hcol : D.IsWhitneyCollar c hp hq ε x₁ x₂ N ψ₀) {W₁ N' : Set (Fin 2 → ℝ)}
     {ψ₁ : (Fin 2 → ℝ) → M} (hW₁ : IsOpen W₁) (hHW₁ : whitneyHalf ⊆ W₁)
     (hψ₁ : ContMDiffOn 𝓘(ℝ, Fin 2 → ℝ) I ∞ ψ₁ W₁) (hψ₁c : ∀ y ∈ W₁, f (ψ₁ y) = c)
@@ -784,7 +784,6 @@ theorem exists_whitney_embedding (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gr
       ∀ y ∈ whitneyHalf, y ∉ whitneyBand (r / 8) →
         ψ y ∉ D.leftSphere q hq ε c ∧ ψ y ∉ D.rightSphere p hp ε c := by
   classical
-  have _hNr : whitneyBand r ⊆ N := hN
   have hε : 0 < ε := hv.1
   have hRq : 2 * ε < (D.chart q hq).R ^ 2 := by
     have h1 := (D.hrm q hq).2
@@ -1014,12 +1013,12 @@ theorem exists_whitney_embedding (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gr
         · have h' : ℓ = 2 := by omega
           exact hnS₂ (Or.inr (by simpa [h'] using hR))
 
-theorem whitneyDisc_of_embedding (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
-    {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) {ε c : ℝ} (hv : D.sardValid ε p hq hp)
+theorem whitneyDisc_of_embedding (D : GradientLikeStrip I f a b crit)
+    {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) {ε c : ℝ}
     {x₁ x₂ : M} {r : ℝ} (hr : 0 < r) (hr4 : r < 1 / 4) {N : Set (Fin 2 → ℝ)}
-    {ψ₀ : (Fin 2 → ℝ) → M} (hN : whitneyBand r ⊆ N)
+    {ψ₀ : (Fin 2 → ℝ) → M}
     (hcol : D.IsWhitneyCollar c hp hq ε x₁ x₂ N ψ₀) {W₂ N'' : Set (Fin 2 → ℝ)}
-    {ψ : (Fin 2 → ℝ) → M} (hW₂ : IsOpen W₂) (hHW₂ : whitneyHalf ⊆ W₂)
+    {ψ : (Fin 2 → ℝ) → M} (hHW₂ : whitneyHalf ⊆ W₂)
     (hψ : ContMDiffOn 𝓘(ℝ, Fin 2 → ℝ) I ∞ ψ W₂) (hψc : ∀ y ∈ W₂, f (ψ y) = c)
     (hN''o : IsOpen N'') (hN'' : whitneyBand (r / 8) ⊆ N'') (hN''N : N'' ⊆ N ∩ W₂)
     (hψψ₀ : ∀ y ∈ N'', ψ y = ψ₀ y)
@@ -1029,10 +1028,6 @@ theorem whitneyDisc_of_embedding (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gr
       ψ y ∉ D.leftSphere q hq ε c ∧ ψ y ∉ D.rightSphere p hp ε c) :
     Nonempty (D.WhitneyDisc c hp hq ε x₁ x₂) := by
   classical
-  have _hf := hf
-  have _hv := hv
-  have _hN := hN
-  have _hW₂ := hW₂
   set K : Set (Fin 2 → ℝ) := whitneyHalf \ N'' with hKdef
   have hHc : IsCompact whitneyHalf := by
     apply Metric.isCompact_of_isClosed_isBounded

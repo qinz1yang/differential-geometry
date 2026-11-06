@@ -40,9 +40,9 @@ theorem manifold_contMDiffAt_of_chart_smooth_flow
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [I.Boundaryless]
-    (α : M) (T : ℝ) (hT : 0 < T) (r' : ℝ) (hr' : 0 < r')
+    (α : M) (T : ℝ)
     (flow : E → ℝ → E)
-    (ρ : ℝ) (hρ : 0 < ρ) (hρ_le : ρ ≤ r')
+    (ρ : ℝ)
     (hflow_smooth : ContDiffOn ℝ ∞ (Function.uncurry flow)
       ((Metric.ball (I ((chartAt H α) α)) ρ) ×ˢ Set.Ioo (0 : ℝ) T))
     (Φ : ℝ → M → M)
@@ -57,10 +57,6 @@ theorem manifold_contMDiffAt_of_chart_smooth_flow
     (hflow_in_target :
       I.symm (flow (I ((chartAt H α) x)) t) ∈ (chartAt H α).target) :
     ContMDiffAt I I ∞ (Φ t) x := by
-  have _hT := hT
-  have _hr' := hr'
-  have _hρ := hρ
-  have _hρ_le := hρ_le
   let Ψ : M → M := fun y => (chartAt H α).symm
     (I.symm (flow (I ((chartAt H α) y)) t))
   let U : Set M := (chartAt H α).source ∩

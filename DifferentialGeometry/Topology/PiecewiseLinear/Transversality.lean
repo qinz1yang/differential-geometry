@@ -298,7 +298,7 @@ theorem exists_small_transverse_ball_of_local_surface
 
 
 theorem IsOpenTopologicalCell.exists_local_chart
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {E : Type*} [NormedAddCommGroup E]
     {A W : Set E} (hcell : IsOpenTopologicalCell 2 A) (hW : IsOpen W) :
     ∃ V : Set (EuclideanSpace ℝ (Fin 2)), IsOpen V ∧
       Nonempty (↥(W ∩ A) ≃ₜ V) := by

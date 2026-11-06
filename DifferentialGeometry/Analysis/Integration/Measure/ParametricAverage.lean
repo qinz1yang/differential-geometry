@@ -13,7 +13,7 @@ open MeasureTheory
 namespace DifferentialGeometry.Analysis.Integration.Measure
 
 theorem hasDerivAt_weighted_average_centered
-    {α : Type*} [MeasurableSpace α] (μ : Measure α) [IsFiniteMeasure μ]
+    {α : Type*} [MeasurableSpace α] (μ : Measure α)
     (w : α → ℝ) (u : ℝ → α → ℝ) (h : ℝ → α → ℝ)
     (M N : ℝ → ℝ) (t : ℝ)
     (hM : HasDerivAt M (∫ x, w x * h t x ∂μ) t)

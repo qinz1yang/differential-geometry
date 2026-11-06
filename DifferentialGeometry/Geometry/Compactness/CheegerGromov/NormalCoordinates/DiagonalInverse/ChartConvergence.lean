@@ -223,8 +223,7 @@ theorem exists_chart_diagonal_inverse_convergence_of_metric_convergence
       (fun k z hz t ht => (hstage k).2.2.2.2.2.2.2.2.2.2.1 z (hqSubset hz) t ht)
       (fun z hz t ht => hstayInf z (hqInfSubset hz) t ht)
       (fun k => (hstage k).2.1) heInf (fun k => (hstage k).1) hsourceInf hzeroInf
-      (fun k => (hstage k).2.2.2.2.1) hInfC hInvC
-      (fun k => (hstage k).2.2.2.1) htargetInf
+      (fun k => (hstage k).2.2.2.2.1) hInfC hInvC htargetInf
   exact ⟨q, δ, η, Φ, e, qInf, δInf, etaInf, eInf, hq, hqWide, hδ, hη, hstage,
     hqInf, hqInfLt, hδInf, hEtaInf, hsourceInf, htargetInf, hInfC, hInvC,
     hdiagInf, happroxInf, hforward, ε, hε, hεlt, hInfMap, hstageMap, hinvConv⟩

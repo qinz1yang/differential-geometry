@@ -400,7 +400,6 @@ theorem spatialCutoffBetween_gradient_le
     {outerLevel middleLevel innerLevel B : ℝ}
     (houterMiddle : outerLevel < middleLevel)
     (hmiddleInner : middleLevel < innerLevel)
-    (hB : 0 ≤ B)
     (hrho : ∀ x : M,
       g.inner x
           (gradFun (I := I) g rho.toFun x)
@@ -413,7 +412,6 @@ theorem spatialCutoffBetween_gradient_le
           (spatialCutoffBetween rho middleLevel innerLevel).toFun x) ≤
       (CutoffProfile.derivBound ^ 2 * B / (innerLevel - middleLevel) ^ 2) *
         (spatialCutoffBetween rho outerLevel middleLevel).toFun x ^ 2 := by
-  have _hB : 0 ≤ B := hB
   let level : ℕ → ℝ
     | 0 => outerLevel
     | 1 => middleLevel

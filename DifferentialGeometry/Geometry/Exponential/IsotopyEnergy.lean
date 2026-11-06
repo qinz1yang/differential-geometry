@@ -61,6 +61,7 @@ variable [FiniteDimensional ℝ V] [I.Boundaryless]
   [IsContinuousRiemannianBundle V (fun x : M ↦ TangentSpace I x)] [LocallyCompactSpace M]
 variable (hEnorm : IsMetricNorm h)
 
+omit [LocallyCompactSpace M] in
 theorem isotopy_energy (X : ∀ p : M, TangentSpace I p)
     (E : ℝ × M → M) (hE : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ E)
     {D : Set M} (heq : ∀ μ ∈ Icc (0 : ℝ) 1, ∀ p ∈ D,

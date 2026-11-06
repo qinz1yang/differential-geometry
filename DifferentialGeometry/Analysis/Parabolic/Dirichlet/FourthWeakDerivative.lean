@@ -29,7 +29,7 @@ local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private theorem ae_eq_weakPartialLp_of_restrict
-    {d : ℕ} {μ ν : Measure ℝ} [SFinite μ] [SFinite ν]
+    {d : ℕ} {μ ν : Measure ℝ}
     {U V : Set (EuclideanSpace ℝ (Fin d))}
     (hU : IsOpen U) (hUV : U ⊆ V) (hνμ : ν ≤ μ) (i : Fin d)
     (F : Lp ℝ 2 (μ.prod (volume.restrict V)))

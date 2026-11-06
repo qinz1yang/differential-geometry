@@ -36,7 +36,7 @@ variable {M : Type u} [mM : MetricSpace M] [cM : ChartedSpace E3 M]
 
 omit sM in
 theorem smallModel_infDist_preimage (E : Set M) (x : S.Carrier) :
-    letI _smallMetric := S.metricSpace
+    letI := S.metricSpace
     Metric.infDist x (S.diffeo ⁻¹' E) = Metric.infDist (S.diffeo x) E := by
   let smallMetric := S.metricSpace
   have hset : S.diffeo '' (S.diffeo ⁻¹' E) = E :=

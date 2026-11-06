@@ -86,7 +86,7 @@ theorem dihedralInterior_nativeCharts : (∀ (ε : ℝ) (hε : 0 < ε) (L s : �
   Filter.Tendsto s Filter.atTop Filter.atTop →
   Filter.Tendsto (fun i => L i - s i) Filter.atTop Filter.atTop →
   ∀ A : ℕ → EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3),
-  let _modelMetric : MetricSpace sphereCylinderRechart :=
+  let : MetricSpace sphereCylinderRechart :=
     inducedMetricSpace (dihedralRechartedMetric ε (1 / 2) hε (by norm_num))
   ∃ jm : ∀ _i, PartialDiffeomorph (𝓡 3) (𝓡 3) sphereCylinderRechart
     (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier ∞,
@@ -108,7 +108,7 @@ theorem dihedralInterior_nativeCharts : (∀ (ε : ℝ) (hε : 0 < ε) (L s : �
       ((dihedralRechartedMetric ε (1 / 2) hε (by norm_num)).restrictOpen _)
       ((dihedralRechartedMetric ε (1 / 2) hε (by norm_num)).restrictOpen _)) := by
   intro ε hε L s hL hs hsL hst hLst A
-  let _modelMetric : MetricSpace sphereCylinderRechart :=
+  let : MetricSpace sphereCylinderRechart :=
     inducedMetricSpace (dihedralRechartedMetric ε (1 / 2) hε (by norm_num))
   let jm (i : ℕ) := dihedralInteriorPartial.{u} ε (L i) hε (hL i) (s i) (hs i) (hsL i) (A i)
   let n := sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0)
@@ -355,7 +355,7 @@ def dihedralNativeCharts {N : Type v} [TopologicalSpace N]
     (ε : ℝ) (hε : 0 < ε) (L : ℕ → ℝ) (hL : ∀ i, 0 < L i)
     (z : ℕ → (connectedSum projectiveThreeSpaceLift.{u}
       projectiveThreeSpaceLift.{u}).Carrier) : Prop :=
-  let _modelMetric : MetricSpace N := inducedMetricSpace gN
+  let : MetricSpace N := inducedMetricSpace gN
   ∃ jm : ∀ _i, PartialDiffeomorph (𝓡 3) (𝓡 3) N
     (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier ∞,
     (∀ i, jm i n = z i) ∧ ∀ r : ℝ, 0 < r → ∃ i0 : ℕ,
@@ -522,7 +522,7 @@ theorem dihedralModelCone :
         (modelMetric.rescale R⁻¹ (inv_pos.mpr hR)) mC (dihedralModelBase b) o τ) := by
   intro ε hε b
   let modelMetric : MetricSpace (dihedralModelCarrier b) := dihedralModelMetricSpace ε hε b
-  let _modelComplete : CompleteSpace (dihedralModelCarrier b) := dihedralModelCompleteSpace ε hε b
+  let : CompleteSpace (dihedralModelCarrier b) := dihedralModelCompleteSpace ε hε b
   obtain ⟨C, mC, o, hcone, hproper, _hcomplete, _hsegment, _hfour, _hdim, hKL⟩ :=
     exists_cone_at_infinity_package_of_sectional_nonneg (dihedralModelMetric ε hε b)
       (inducedMetricSpace_hmetric _) (dihedralModelSectional ε hε b) (dihedralModelBase b)

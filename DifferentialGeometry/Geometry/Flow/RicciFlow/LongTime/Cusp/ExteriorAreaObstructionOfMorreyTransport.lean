@@ -159,8 +159,7 @@ section Main
 
 theorem hasAttainedExteriorAreaObstructionAfter_of_routeW
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
-    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (K : ℕ) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
     (hcmp : ∀ (t₀ : ℝ)
@@ -237,13 +236,12 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW
     hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C) :=
   hasAttainedExteriorAreaObstructionAfter_of_injective F (L.decomposition j C) fun s x => by
     by_contra hcomp
-    obtain ⟨M⟩ := exists_primitive_meridian_top K hK δ ⟨H⟩ hdec L j hj C s x hcomp
+    obtain ⟨M⟩ := exists_primitive_meridian_top K L j hj C s x hcomp
     exact false_of_top_routeW H M hcmp (hwin M) (hbar M) (hrightE M) (hleftE M)
 
 theorem hasExteriorAreaObstructionAfter_of_routeW
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
-    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (K : ℕ) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
     (hcmp : ∀ (t₀ : ℝ)
@@ -318,7 +316,7 @@ theorem hasExteriorAreaObstructionAfter_of_routeW
                 (mfderiv (𝓡 3) (𝓡 3) φ p w) ≤
               Real.exp ε * (postMetric F.observation s).inner p w w) :
     hasExteriorAreaObstructionAfter F (L.decomposition j C) :=
-  (hasAttainedExteriorAreaObstructionAfter_of_routeW K hK δ H hdec L j hj C hcmp hwin hbar
+  (hasAttainedExteriorAreaObstructionAfter_of_routeW K δ H L j hj C hcmp hwin hbar
     hrightE hleftE).toObstruction
 
 end Main

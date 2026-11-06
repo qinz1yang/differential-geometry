@@ -68,6 +68,7 @@ private theorem fderiv_fst_contDiffOn {F : Type u} [NormedAddCommGroup F] [Norme
   · fun_prop
   · exact le_refl _
 
+omit [FiniteDimensional ℝ H] in
 private theorem contDiffAt_param_aux :
     ∀ (n : ℕ) {F : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F]
       (G : H × ℝ → F) (U : Set H) (_hU : IsOpen U) (a b : ℝ) (S : Set ℝ) (_hS : IsOpen S)
@@ -75,10 +76,10 @@ private theorem contDiffAt_param_aux :
       (_hG : ContDiffOn ℝ ∞ G (U ×ˢ S)),
     ContDiffAt ℝ (n : WithTop ℕ∞) (fun y => ∫ t in a..b, G (y, t)) y₀ := by
   intro n F _ _ G U hU a b S hS hSI y₀ hy₀ hG
-  have _hproper : ProperSpace H := FiniteDimensional.proper ℝ H
   exact (DifferentialGeometry.Analysis.contDiffOn_intervalIntegral hU hS hSI hG).contDiffAt
     (hU.mem_nhds hy₀) |>.of_le (by simp)
 
+omit [FiniteDimensional ℝ H] in
 private theorem contDiffAt_param {F : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (G : H × ℝ → F) (U : Set H) (hU : IsOpen U)
     (a b : ℝ) (S : Set ℝ) (hS : IsOpen S) (hSI : Set.uIcc a b ⊆ S) (y₀ : H) (hy₀ : y₀ ∈ U)
@@ -98,8 +99,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
-    [SigmaCompactSpace M] in
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
+    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private theorem contMDiffAt_manifold_param {F : Type u} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (g : M × ℝ → F) (a b : ℝ) (S : Set ℝ) (hS : IsOpen S)
     (hSI : Set.uIcc a b ⊆ S) (V : Set M) (hV : IsOpen V) (x₀ : M) (hx₀ : x₀ ∈ V)

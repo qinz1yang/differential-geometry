@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Analysis
 
 theorem norm_sq_integral_le_integral_norm_sq {α H : Type*} [MeasurableSpace α]
     {μ : Measure α} [IsProbabilityMeasure μ] [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H] [BorelSpace H]
+    [InnerProductSpace ℝ H]
     {f : α → H} (hf : Integrable f μ)
     (hfsq : Integrable (fun x => ‖f x‖ ^ 2) μ) :
     ‖∫ x, f x ∂μ‖ ^ 2 ≤ ∫ x, ‖f x‖ ^ 2 ∂μ := by

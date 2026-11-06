@@ -110,7 +110,7 @@ theorem traceNormalizedCurvatureEndomorphism_pullback_continuousOn
     (fun q => CurvatureOperatorRegularity.riemann_pullback_isAlgCurvForm S q.1 q.2 (ι q.1 q.2))
     (hTpull p hp)).continuousWithinAt
 
-omit [I.Boundaryless] [IsContMDiffRiemannianBundle I ∞ F V] in
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [FiniteDimensional ℝ F] [I.Boundaryless] [IsContMDiffRiemannianBundle I ∞ F V] in
 private theorem exists_symmetric_endomorphism_sections_of_slices
     (R : ℝ → ∀ x, V x →L[ℝ] V x)
     {J K : Set ℝ} (hKJ : K ⊆ J)

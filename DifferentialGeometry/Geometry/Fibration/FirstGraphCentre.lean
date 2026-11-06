@@ -105,7 +105,7 @@ section Budget
 
 theorem budget_lt {eg θ Δ Λ c : ℝ} (heg : 0 < eg) (hθ0 : 0 ≤ θ)
     (hθ : θ ≤ eg / (100 * tcpGraphConst ^ 2)) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
-    (hΔΛ : 1000 * tcpGraphConst * Δ * Λ < eg) (hc0 : 0 ≤ c) (hc : c ≤ activeSupportBound + 3) :
+    (hΔΛ : 1000 * tcpGraphConst * Δ * Λ < eg) (hc : c ≤ activeSupportBound + 3) :
     Real.sqrt c * tcpTagBudget θ Δ Λ < eg := by
   have hB := one_le_tcpBlockBound
   have hN := one_le_activeSupportBound
@@ -393,7 +393,7 @@ theorem firstGraph_centre
       (fun j hjS hxt => hjS ((mem_tcpListedTags (i := i)).mpr ⟨x, hxt, hx⟩))
       (fun k hkS hxt => hkS ((mem_tcpListedTags (i := i)).mpr ⟨x, hxt, hx⟩))
     · have hcardA := tcpModelActive_card_le P.toLocalChartFamily P.zero S Se hcount
-      have hlt := budget_lt heg hθ0' hθ hΔ hΛ hΔΛ (Nat.cast_nonneg _) hcardA
+      have hlt := budget_lt heg hθ0' hθ hΔ hΛ hΔΛ hcardA
       refine ⟨hpt.1.trans_lt hlt, fun w => (hpt.2 w).trans ?_⟩
       rw [← mul_assoc]
       exact mul_le_mul_of_nonneg_right hlt.le (Real.sqrt_nonneg _)

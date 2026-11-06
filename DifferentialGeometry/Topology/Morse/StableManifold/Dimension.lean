@@ -108,7 +108,7 @@ theorem isThin_forall_flow_ne_level (hf : MorseStrip I f a b) (D : GradientLikeS
     exact mem_iUnion.2 ⟨(e ⟨r, hr⟩, m), w, h1, h2⟩
 
 theorem isThin_forall_flow_ne_level_of_index_ge (hf : MorseStrip I f a b) (D : GradientLikeStrip I f a b crit)
-    (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {c : ℝ} (hc : c ∈ Ioo a b)
+    {c : ℝ} (hc : c ∈ Ioo a b)
     (hcU : ∀ x hx, ∀ y ∈ D.closedSmallBall x hx, f y ≠ c)
     {kup : ℕ} (hup : ∀ x hx, c < f x → kup ≤ (D.chart x hx).k) :
     isThin I (n - kup) {x | f x ∈ Icc c b ∧ ∀ t, f (D.flow t x) ≠ c} := by
@@ -150,7 +150,7 @@ theorem isThin_forall_flow_ne_level_of_index_ge (hf : MorseStrip I f a b) (D : G
         ⟨hlt.le, by rw [D.flow_zero]; exact hx.1⟩
       obtain ⟨s, -, hs⟩ := intermediate_value_Icc' ht hcont.continuousOn hcmem
       exact hnever s hs
-    obtain ⟨r, hr, hcr, T, hT, hmem⟩ := exists_mem_unstable_cell_of_forall_flow_ge hf D hcrit hc.1 hx.2 hbd
+    obtain ⟨r, hr, hcr, T, hT, hmem⟩ := exists_mem_unstable_cell_of_forall_flow_ge hf D hc.1 hx.2 hbd
     have hfr : f r ≠ c := by
       refine hcU r hr r ⟨0, ?_, (D.chart r hr).hχ0⟩
       change morseNorm n 0 ≤ (D.chart r hr).r₀

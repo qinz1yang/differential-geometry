@@ -158,6 +158,7 @@ theorem riemannianEDistOf_le_within_speed_bound
       rw [setLIntegral_const, Real.volume_Icc]
       simp
 
+omit [IsManifold I ∞ Q] in
 private theorem smooth_disk_segment_mfderiv
     (u : SmoothDisk (I := I) (Q := Q)) (z w : Disk)
     (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :

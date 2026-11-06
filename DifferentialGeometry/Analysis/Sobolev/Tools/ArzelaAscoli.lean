@@ -39,7 +39,7 @@ theorem tendsto_subseq_of_uniformly_lipschitz_uniformly_bounded
     {K : Set E} (hK_compact : IsCompact K)
     {f : ℕ → E → ℝ}
     (hf_cont : ∀ n, Continuous (f n))
-    {C : ℝ} (hC_pos : 0 < C) (hf_bdd : ∀ n, ∀ x, |f n x| ≤ C)
+    {C : ℝ} (hf_bdd : ∀ n, ∀ x, |f n x| ≤ C)
     {L : ℝ} (hL_pos : 0 ≤ L)
     (hf_lip : ∀ n, LipschitzWith ⟨L, hL_pos⟩ (f n)) :
     ∃ (φ : ℕ → ℕ), StrictMono φ ∧
@@ -47,7 +47,6 @@ theorem tendsto_subseq_of_uniformly_lipschitz_uniformly_bounded
         Continuous fInf ∧
         TendstoUniformlyOn (fun k => f (φ k)) fInf Filter.atTop K := by
   classical
-  have _hC_le : (0 : ℝ) ≤ C := hC_pos.le
   by_cases hK_empty : K = ∅
   · subst hK_empty
     refine ⟨id, strictMono_id, fun _ => 0, continuous_const, ?_⟩

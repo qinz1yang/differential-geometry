@@ -528,8 +528,7 @@ theorem exists_finiteMetricCutCapEvent_cap_scalar_lower (fixed : StaticCapScaffo
     exists_canonicalStaticInsertionWitness_cap_scalar_lower_bound fixed.collarLength
       fixed.collar_pos
   refine ⟨δ₀, hδ₀, hhalf, ?_⟩
-  intro M _ _ _ _ _ ι _ precision hδ hδ1 f hf hdisj hs R o hnontrivial t₀ t₁ D ε m
-  intro Bidx Q Ret Disc
+  intro M _ _ _ _ _ ι _ precision hδ hδ1 f hf hdisj hs R o hnontrivial t₀ t₁ D ε m Bidx Q Ret Disc
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected ThreeModel
     finrank_threeSpace_eq_three
   let : ChartedSpace ThreeSpace Q := finiteCapChartedSpace ThreeModel

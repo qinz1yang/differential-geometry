@@ -1260,7 +1260,7 @@ private lemma innerReprPoly_centre (g : SmoothRiemannianMetric I M) (x₀ : M)
   classical
   unfold innerReprPoly
   rw [sub_self, hP0]
-  simp only [map_zero, Finsupp.zero_apply, Pi.zero_apply, mul_zero, zero_mul,
+  simp only [map_zero, Finsupp.zero_apply, mul_zero, zero_mul,
     zero_smul, Finset.sum_const_zero, add_zero]
 
 omit [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in

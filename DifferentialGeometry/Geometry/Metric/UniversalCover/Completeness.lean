@@ -164,7 +164,7 @@ open _root_.Manifold MeasureTheory in
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [InnerProductSpace ℝ E] [I.Boundaryless] [PseudoEMetricSpace M] [SecondCountableTopology M] in
+omit [InnerProductSpace ℝ E] [I.Boundaryless] [PseudoEMetricSpace M] [SecondCountableTopology M] [ConnectedSpace M] in
 theorem tail_in_single_sheet
     [RegularSpace (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)]
     (g : SmoothRiemannianMetric I M)
@@ -195,8 +195,6 @@ theorem tail_in_single_sheet
         (∀ z ∈ e.source, proj (X := M) z = e z) ∧
         (∀ᶠ n in Filter.atTop, x' n ∈ e.source) := by
   classical
-  have _hpc : PathConnectedSpace M :=
-    (pathConnectedSpace_iff_connectedSpace).mpr inferInstance
   let hRB : RiemannianBundle
       (fun (x : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) ↦
         TangentSpace I x) :=
@@ -432,7 +430,7 @@ theorem sheet_homeomorph (y : M) :
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [InnerProductSpace ℝ E] [I.Boundaryless] [PseudoEMetricSpace M] [SecondCountableTopology M] in
+omit [InnerProductSpace ℝ E] [I.Boundaryless] [PseudoEMetricSpace M] [SecondCountableTopology M] [ConnectedSpace M] in
 theorem lift_the_limit
     [RegularSpace (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)]
     (g : SmoothRiemannianMetric I M)
@@ -482,7 +480,7 @@ theorem lift_the_limit
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] in
-omit [InnerProductSpace ℝ E] [I.Boundaryless] [SecondCountableTopology M] in
+omit [InnerProductSpace ℝ E] [I.Boundaryless] [SecondCountableTopology M] [ConnectedSpace M] in
 theorem completeSpace_of_complete [CompleteSpace M]
     [RegularSpace (DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M)]
     (g : SmoothRiemannianMetric I M)

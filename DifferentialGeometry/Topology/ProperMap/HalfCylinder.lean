@@ -172,7 +172,7 @@ theorem injective_prodNNReal_of_injOn_halfCylinder (f : N × ℝ → M)
   exact Prod.ext h1 h2
 
 theorem image_prod_Ioi_eq_connectedComponentIn_compl_image_prod_zero
-    [CompactSpace N] [PreconnectedSpace N] {M : Type*} [TopologicalSpace M]
+    [PreconnectedSpace N] {M : Type*} [TopologicalSpace M]
     (f : N × ℝ≥0 → M) (hproper : IsProperMap f) (hinj : Function.Injective f)
     (hopen : IsOpen (f '' (univ ×ˢ Ioi (0 : ℝ≥0)))) (x : N) {t : ℝ≥0} (ht : 0 < t) :
     f '' (univ ×ˢ Ioi (0 : ℝ≥0)) =

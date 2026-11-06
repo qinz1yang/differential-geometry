@@ -31,7 +31,7 @@ theorem exists_pushOff_chart {m : ℕ} {F : (Fin m → ℝ) → M} (hF : Continu
     (G : ∀ i, (Fin (d i) → ℝ) → M) (Ω K : ∀ i, Set (Fin (d i) → ℝ))
     (hΩ : ∀ i ∈ s, IsOpen (Ω i)) (hK : ∀ i ∈ s, IsCompact (K i) ∧ K i ⊆ Ω i)
     (hG : ∀ i ∈ s, ContMDiffOn 𝓘(ℝ, Fin (d i) → ℝ) I 1 (G i) (Ω i)) (hdim : ∀ i ∈ s, d i + m < n)
-    (hAC : ∀ y ∈ A ∩ Icc 0 1, ∀ i ∈ s, F y ∉ G i '' K i) {U : Set M} (hU : IsOpen U)
+    (hAC : ∀ y ∈ A ∩ Icc 0 1, ∀ i ∈ s, F y ∉ G i '' K i) {U : Set M}
     (hFU : MapsTo F (Icc 0 1) U) (x₀ : M) {r : ℝ} (hr : 0 < r)
     (hball : Metric.closedBall (extChartAt I x₀ x₀) (2 * r) ⊆ (extChartAt I x₀).target)
     (hballU : (extChartAt I x₀).symm '' Metric.closedBall (extChartAt I x₀ x₀) (2 * r) ⊆ U)
@@ -45,7 +45,6 @@ theorem exists_pushOff_chart {m : ℕ} {F : (Fin m → ℝ) → M} (hF : Continu
       ∀ y ∈ Icc (0 : Fin m → ℝ) 1, (y ∈ L ∨ (F y ∈ (extChartAt I x₀).source ∧
         dist (extChartAt I x₀ (F y)) (extChartAt I x₀ x₀) ≤ r)) → ∀ i ∈ s, Hm 1 y ∉ G i '' K i := by
   classical
-  have _hUopen : IsOpen U := hU
   set e := extChartAt I x₀ with he
   set z₀ : Fin n → ℝ := e x₀ with hz₀
   have hsrc : IsOpen e.source := isOpen_extChartAt_source x₀
@@ -467,7 +466,7 @@ theorem exists_pushOff {m : ℕ} {F : (Fin m → ℝ) → M} (hF : ContinuousOn 
         · exact hHav y hy i hi ⟨k, ⟨hk.1, Or.inl hkS⟩, hkF⟩
         · exact hHav y hy i hi ⟨k, ⟨hk.1, Or.inr hkW⟩, hkF⟩
       obtain ⟨Hm', hH'c, hH'0, hH'A, -, hH'U, hH'av⟩ :=
-        exists_pushOff_chart hF₁c hA s d G Ω (Tg (insert p S)) hΩ (hTgK _ hS) hG hdim hF₁A hU
+        exists_pushOff_chart hF₁c hA s d G Ω (Tg (insert p S)) hΩ (hTgK _ hS) hG hdim hF₁A
           hF₁U p (hρpos p hpU) (hρball p hpU) (hρU p hpU) hLc hLav
       refine ⟨fun t y => if t ≤ 1 / 2 then Hm (2 * t) y else Hm' (2 * t - 1) y, ?_, ?_, ?_, ?_, ?_⟩
       · have e1 : ContinuousOn (fun q : ℝ × (Fin m → ℝ) => Hm (2 * q.1) q.2)

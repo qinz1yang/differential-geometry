@@ -11,7 +11,7 @@ open DifferentialGeometry.Topology.PiecewiseLinear
 namespace DifferentialGeometry.Topology
 
 theorem exists_preconnected_local_interior_of_injOn_stdSimplex {n : ℕ} {F : Type*}
-    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [NormedAddCommGroup F]
     {g : (Fin (n + 2) → ℝ) → F}
     (hg : ContinuousOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))))
     (hgi : InjOn g (Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2))))

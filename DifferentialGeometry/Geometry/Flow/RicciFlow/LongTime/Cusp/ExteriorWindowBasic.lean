@@ -48,8 +48,8 @@ theorem mfderiv_survivorMap_injective (H : ObservedHistory.{u})
     (by decide) x
 
 theorem mfderiv_injective_of_subtype {M N : Type*} [TopologicalSpace M]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
-    [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
     (D : TopologicalSpace.Opens M) (f : M → N) (y : D)
     (hf : MDifferentiableAt (𝓡 3) (𝓡 3) f y.1)
     (h : Function.Injective (mfderiv (𝓡 3) (𝓡 3) (fun x : D => f x.1) y)) :
@@ -70,7 +70,7 @@ theorem mfderiv_injective_of_subtype {M N : Type*} [TopologicalSpace M]
 
 theorem mfderiv_injective_carrierHomeo {A B : OrientedThreeStage.{u}} (h : A = B)
     {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
-    [IsManifold (𝓡 3) ∞ X] (f : X → A.Carrier) (x : X) :
+    (f : X → A.Carrier) (x : X) :
     Function.Injective (mfderiv (𝓡 3) (𝓡 3) (fun y => carrierHomeo h (f y)) x) ↔
       Function.Injective (mfderiv (𝓡 3) (𝓡 3) f x) := by
   subst h

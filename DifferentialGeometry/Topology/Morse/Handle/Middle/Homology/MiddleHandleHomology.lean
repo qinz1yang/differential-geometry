@@ -561,14 +561,12 @@ variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Sp
 
 theorem isHomotopyEquivInclusion_slab (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (D : GradientLikeStrip I f a b crit)
-    (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {ε : ℝ} (hε : 0 < ε)
+    {ε : ℝ} (hε : 0 < ε)
     (hεr : ∀ x hx, (D.chart x hx).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm x hx ^ 2) {t τ t' : ℝ}
     (ht : a ≤ t) (htτ : t < τ - ε) (hτt' : τ + ε < t') (ht' : t' ≤ b)
     (hslab : ∀ x ∈ crit, f x ∈ Icc t t' → f x = τ) :
     isHomotopyEquivInclusion (f ⁻¹' Icc a t) (f ⁻¹' Icc a t' \ D.slabCap τ) := by
   classical
-  have _hcrit := hcrit
-  clear _hcrit hcrit
   have hcap_ge : ∀ (r : M) (hr : r ∈ crit) (y : M), y ∈ D.captured r hr → f r ≤ f y := by
     intro r hr y hy
     obtain ⟨T, z, ⟨hz1, hz2⟩, hzx⟩ := hy
@@ -685,7 +683,7 @@ theorem isHomotopyEquivInclusion_slab (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     exact hT0 y (by simpa using hy.2)
 
 theorem isIso_inclPair_slab (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
-    (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {ε : ℝ} (hε : 0 < ε)
+    {ε : ℝ} (hε : 0 < ε)
     (hεr : ∀ x hx, (D.chart x hx).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm x hx ^ 2) {t τ t' : ℝ}
     (ht : a ≤ t) (htτ : t < τ - ε) (hτt' : τ + ε < t') (ht' : t' ≤ b)
     (hslab : ∀ x ∈ crit, f x ∈ Icc t t' → f x = τ) :
@@ -704,7 +702,7 @@ theorem isIso_inclPair_slab (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
   refine ⟨h, fun j => ?_⟩
   have hB : isHomotopyEquivInclusion (f ⁻¹' Icc a t') (f ⁻¹' Icc a t') :=
     ⟨ContinuousMap.HomotopyEquiv.refl _, fun _ => rfl⟩
-  have hA := isHomotopyEquivInclusion_slab hf D hcrit hε hεr ht htτ hτt' ht' hslab
+  have hA := isHomotopyEquivInclusion_slab hf D hε hεr ht htτ hτt' ht' hslab
   exact SingularPair.isIso_relativeHomologyMap_inclOfLE_of_homotopyEquiv SingularPair.integerCoefficients
     (fun y hy => (h hy).1) sdiff_subset (subset_refl _) h hB hA j
 
@@ -727,9 +725,9 @@ theorem isOpen_tube (D : GradientLikeStrip I f a b crit) {x : M} (hx : x ∈ cri
   exact isOpen_biUnion fun s _ => hO.preimage (D.continuous_flow s)
 
 theorem isIso_excise_tubes (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
-    (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {ε : ℝ} (hε : 0 < ε)
+    {ε : ℝ} (hε : 0 < ε)
     (hεr : ∀ x hx, (D.chart x hx).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm x hx ^ 2) {t τ t' : ℝ}
-    (ht : a ≤ t) (htτ : t < τ - ε) (hτt' : τ + ε < t') (ht' : t' ≤ b)
+    (htτ : t < τ - ε) (ht' : t' ≤ b)
     (hslab : ∀ x ∈ crit, f x ∈ Icc t t' → f x = τ) {δ : ℝ} (hδ : 0 < δ) (j : ℕ) :
     CategoryTheory.IsIso (Handle.inclPair
       (inter_subset_left : f ⁻¹' Icc a t' ∩ (⋃ (x : M) (hx : x ∈ crit) (_ : f x = τ),
@@ -738,8 +736,6 @@ theorem isIso_excise_tubes (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradient
         (f ⁻¹' Icc a t' ∩ (⋃ (x : M) (hx : x ∈ crit) (_ : f x = τ), D.tube x hx δ)) \
           D.slabCap τ ⊆ f ⁻¹' Icc a t' \ D.slabCap τ) j) := by
   classical
-  have _unused := And.intro hcrit (And.intro ht hτt')
-  clear _unused
   have hBB : f ⁻¹' Icc a t' ∩ (⋃ (x : M) (hx : x ∈ crit) (_ : f x = τ), D.tube x hx δ) ⊆
       f ⁻¹' Icc a t' := inter_subset_left
   have hTopen : IsOpen (⋃ (x : M) (hx : x ∈ crit) (_ : f x = τ), D.tube x hx δ) :=
@@ -2777,11 +2773,9 @@ theorem discClass_tube_local (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
 
 theorem discClass_leftDisc_eq_smallDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (D : GradientLikeStrip I f a b crit)
-    (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {ε : ℝ} (hε : 0 < ε)
+    {ε : ℝ} (hε : 0 < ε)
     (hεr : ∀ x hx, (D.chart x hx).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm x hx ^ 2) {t τ t' : ℝ}
-    (ht : a ≤ t) (htτ : t < τ - ε) (hτt' : τ + ε < t') (ht' : t' ≤ b)
-    (hslab : ∀ x ∈ crit, f x ∈ Icc t t' → f x = τ)
-    (hU : ∀ y, f y ∈ Icc t (τ - ε) → ∀ w hw, y ∉ D.smallBall w hw)
+    (ht : a ≤ t) (htτ : t < τ - ε) (hτt' : τ + ε < t')
     {x : M} (hx : x ∈ crit) (hxτ : f x = τ) {μ : ℕ} (hμ : (D.chart x hx).k = μ) {ρ₁ : ℝ}
     (hρ₁ : 0 < ρ₁) (hρ₁R : ρ₁ < D.rm x hx)
     (g : SingularPair.relativeHomology SingularPair.integerCoefficients (TopCat.of (ULift (Disk μ)))
@@ -2789,8 +2783,6 @@ theorem discClass_leftDisc_eq_smallDisc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     Handle.discClass (f ⁻¹' Icc a t') (f ⁻¹' Icc a t' \ D.slabCap τ) (D.leftDiscMap x μ ε t) g =
       Handle.discClass (f ⁻¹' Icc a t') (f ⁻¹' Icc a t' \ D.slabCap τ) (D.smallDiscMap x μ ρ₁) g := by
   classical
-  have _unused := And.intro hcrit (And.intro ht' (And.intro hslab hU))
-  clear _unused hcrit ht' hslab hU
   subst hμ
   have hk := (D.chart x hx).hk
   have hre : ∀ y : EuclideanSpace ℝ (Fin (D.chart x hx).k),
@@ -3253,7 +3245,7 @@ theorem slab_hpair_vanishes (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
     (hj : ∀ x (hx : x ∈ crit), f x = τ → (D.chart x hx).k ≠ j) :
     CategoryTheory.Limits.IsZero (Handle.relativeHomologyPair (f ⁻¹' Icc a t') (f ⁻¹' Icc a t) j) := by
   classical
-  obtain ⟨hsub, hiso⟩ := isIso_inclPair_slab hf D hcrit hε hεr ht htτ hτt' ht' hslab
+  obtain ⟨hsub, hiso⟩ := isIso_inclPair_slab hf D hε hεr ht htτ hτt' ht' hslab
   have := hiso j
   refine CategoryTheory.Limits.IsZero.of_iso ?_
     (CategoryTheory.asIso (Handle.inclPair (subset_refl (f ⁻¹' Icc a t')) hsub j))
@@ -3261,7 +3253,7 @@ theorem slab_hpair_vanishes (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradien
     (fun y hy w hw => hU y (Or.inr hy) w hw) hk1
   have hδ : 0 < δ₀ / 2 := half_pos hδ₀
   obtain ⟨hdisj, hloc⟩ := hT (δ₀ / 2) hδ (half_lt_self hδ₀)
-  have := isIso_excise_tubes hf D hcrit hε hεr ht htτ hτt' ht' hslab hδ j
+  have := isIso_excise_tubes hf D hε hεr htτ ht' hslab hδ j
   refine CategoryTheory.Limits.IsZero.of_iso ?_ (CategoryTheory.asIso (Handle.inclPair
       (inter_subset_left : f ⁻¹' Icc a t' ∩ (⋃ (x : M) (hx : x ∈ crit) (_ : f x = τ),
         D.tube x hx (δ₀ / 2)) ⊆ f ⁻¹' Icc a t')
@@ -3328,7 +3320,7 @@ theorem slab_discClass_basis (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
     fun y hy => hU y (Or.inl hy)
   have hk1 : ∀ x (hx : x ∈ crit), f x = τ → 1 ≤ (D.chart x hx).k :=
     fun x hx hxτ => (hμ x hx hxτ) ▸ hμ1
-  obtain ⟨hsub, hφ⟩ := D.isIso_inclPair_slab hf hcrit hε hεr ht htτ hτt' ht' hslab
+  obtain ⟨hsub, hφ⟩ := D.isIso_inclPair_slab hf hε hεr ht htτ hτt' ht' hslab
   have := hφ μ
   have hφbij := CategoryTheory.ConcreteCategory.bijective_of_isIso
     (Handle.inclPair (subset_refl (f ⁻¹' Icc a t')) hsub μ)
@@ -3419,7 +3411,7 @@ theorem slab_discClass_basis (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
   have hEWc : (f ⁻¹' Icc a t' ∩ (⋃ (x : M) (hx : x ∈ crit) (_ : f x = τ), D.tube x hx δ)) \
       D.slabCap τ ⊆ f ⁻¹' Icc a t' \ D.slabCap τ := sdiff_subset_sdiff_left inter_subset_left
   have hψ : CategoryTheory.IsIso (Handle.inclPair hEW hEWc μ) :=
-    D.isIso_excise_tubes hf hcrit hε hεr ht htτ hτt' ht' hslab hδ μ
+    D.isIso_excise_tubes hf hε hεr htτ ht' hslab hδ μ
   have hψbij := CategoryTheory.ConcreteCategory.bijective_of_isIso (Handle.inclPair hEW hEWc μ)
   have hsmall : ∀ i (hic : i ∈ crit), f i = τ →
       ContinuousOn (D.smallDiscMap i μ (δ / 2)) (Metric.closedBall 0 1) ∧
@@ -3456,8 +3448,8 @@ theorem slab_discClass_basis (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : Gradie
           D.slabCap τ) :=
       fun z hz => ⟨⟨(hsA hz).1.1, hmemU _ (hsA hz).1.2⟩, (hsA hz).2⟩
     have hψe := Handle.inclPair_discClass hEW hEWc _ hsc hsE hsEA g
-    have hsmallW := (D.discClass_leftDisc_eq_smallDisc hf hcrit hε hεr ht htτ hτt' ht' hslab
-      hUlo hic hiτ (hμ i hic hiτ) (half_pos hδ) (lt_of_lt_of_le hδρ (hρrm i hic)) g).symm
+    have hsmallW := (D.discClass_leftDisc_eq_smallDisc hf hε hεr ht htτ hτt'
+      hic hiτ (hμ i hic hiτ) (half_pos hδ) (lt_of_lt_of_le hδρ (hρrm i hic)) g).symm
     have heT : Handle.discClass
         (f ⁻¹' Icc a t' ∩ (⋃ (x : M) (hx : x ∈ crit) (_ : f x = τ), D.tube x hx δ))
         ((f ⁻¹' Icc a t' ∩ (⋃ (x : M) (hx : x ∈ crit) (_ : f x = τ), D.tube x hx δ)) \
@@ -5182,8 +5174,8 @@ theorem discClass_zero_eq_sign (hf : MorseStrip I f a b) (B : BlockConfig I f a 
   have hρ₁R : B.D.rm p hpc / 2 < B.D.rm p hpc := half_lt_self (B.D.rm_pos p hpc)
   have h1 := hloc r hr hrr _ hρ₁ hρ₁R
   rw [hFeq, hsign] at h1
-  rw [GradientLikeStrip.discClass_leftDisc_eq_smallDisc hsm B.D B.hcrit hε hεr (le_refl a) haα hαc
-    hcb hslab hUlow hpc hpα hkp hρ₁ hρ₁R gD]
+  rw [GradientLikeStrip.discClass_leftDisc_eq_smallDisc hsm B.D hε hεr (le_refl a) haα hαc
+    hpc hpα hkp hρ₁ hρ₁R gD]
   exact h1
 
 theorem count_eq_sum_bigDisc (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ) {p q : M}
@@ -5712,7 +5704,7 @@ theorem sphereClass_eq_sum (hf : MorseStrip I f a b) (B : BlockConfig I f a b �
       · linarith [B.hhigh x hx h']
       · linarith [B.hQ x hx (by omega)]
     · exact le_antisymm h (B.hmin x hx)
-  have hex := GradientLikeStrip.isIso_inclPair_slab hf.smooth B.D B.hcrit B.hε hεr le_rfl haα
+  have hex := GradientLikeStrip.isIso_inclPair_slab hf.smooth B.D B.hε hεr le_rfl haα
     B.hαc hcb hslab
   rw [Set.Icc_self] at hex
   obtain ⟨hsub, hiso⟩ := hex

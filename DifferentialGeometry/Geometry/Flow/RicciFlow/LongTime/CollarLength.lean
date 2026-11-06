@@ -60,7 +60,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem collar_length_le {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M]
     {h : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ} (N : NormalizedNeck h δ k)
-    (y : Sphere 2) {z : ℝ} (hz0 : 0 ≤ z) (hzδ : z < δ⁻¹) :
+    (y : Sphere 2) {z : ℝ} (hzδ : z < δ⁻¹) :
     riemannianCurveLength h
       (fun t => N.chart (collarCurve δ N.delta_pos y z hzδ t).1) 0 z ≤
       ENNReal.ofReal (Real.sqrt (2 / N.scale) * z) := by

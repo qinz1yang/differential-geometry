@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 theorem mem_coneComplex_of_delete_free_tetrahedron
     (K L : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))) [Finite K.faces]
-    [Finite L.faces] [dE : DecidableEq (EuclideanSpace ℝ (Fin 3))]
+    [dE : DecidableEq (EuclideanSpace ℝ (Fin 3))]
     {p : EuclideanSpace ℝ (Fin 3)} (hp : IsConeBase p K)
     (hK : IsPLBall 2 K.space) (hLK : L.faces ⊆ K.faces) {t : Finset (EuclideanSpace ℝ (Fin 3))}
     (ht : t ∈ K.faces) (_htcard : t.card = 3)

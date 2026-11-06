@@ -12,7 +12,7 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 namespace DifferentialGeometry.Analysis
 
 theorem exists_timeL2_clm_apply_of_uniform_bound
-    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     {T : ℝ} (A : ℝ → H →L[ℝ] H)
     (hA : ∀ v, AEStronglyMeasurable (fun t => A t v) (timeMeasure T))
     {C : ℝ} (hC : ∀ t ∈ Icc 0 T, ‖A t‖ ≤ C)

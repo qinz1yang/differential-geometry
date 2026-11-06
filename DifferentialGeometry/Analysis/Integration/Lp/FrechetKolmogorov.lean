@@ -116,7 +116,7 @@ private theorem tendsto_subseq_of_uniformly_lipschitz_uniformly_bounded
     {K : Set E} (hK_compact : IsCompact K)
     {f : ℕ → E → ℝ}
     (hf_cont : ∀ n, Continuous (f n))
-    {C : ℝ} (hC_pos : 0 < C) (hf_bdd : ∀ n, ∀ x, |f n x| ≤ C)
+    {C : ℝ} (hf_bdd : ∀ n, ∀ x, |f n x| ≤ C)
     {L : ℝ} (hL_pos : 0 ≤ L)
     (hf_lip : ∀ n, LipschitzWith ⟨L, hL_pos⟩ (f n)) :
     ∃ (φ : ℕ → ℕ), StrictMono φ ∧
@@ -124,7 +124,6 @@ private theorem tendsto_subseq_of_uniformly_lipschitz_uniformly_bounded
         Continuous fInf ∧
         TendstoUniformlyOn (fun k => f (φ k)) fInf Filter.atTop K := by
   classical
-  have _hC_le : (0 : ℝ) ≤ C := hC_pos.le
   by_cases hK_empty : K = ∅
   · subst hK_empty
     refine ⟨id, strictMono_id, fun _ => 0, continuous_const, ?_⟩
@@ -1018,7 +1017,7 @@ theorem exists_strictMono_tendsto_eLpNorm_of_uniform_translation
     rcases h_fConvergence_lip_uniform k with ⟨L_k, hL_k_nn, hL_k_lip⟩
     rcases tendsto_subseq_of_uniformly_lipschitz_uniformly_bounded
       hK'_compact (f := fun j => fConvergence k (σ j))
-      (fun j => hfConvergence_cont k (σ j)) hC_k_pos
+      (fun j => hfConvergence_cont k (σ j))
       (fun j x => hC_k_bd (σ j) x) hL_k_nn (fun j => hL_k_lip (σ j)) with
       ⟨τ, hτ_mono, v_k, hv_k_cont, hv_k_uniform⟩
     exact ⟨τ, hτ_mono, v_k, hv_k_cont, hv_k_uniform⟩

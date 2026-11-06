@@ -187,9 +187,6 @@ theorem chartPushed_tendstoInMeasure
     {f : ℕ → WkpChart (n := n) (M := M) k p hp}
     (α : M)
     {v_α : EuclideanSpace ℝ (Fin n) → ℝ}
-    (h_v_mem : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkpHalfSpace
-      (d := n) k p v_α
-      (chartTargetEuclid (n := n) (M := M) α))
     (h_v : Tendsto
       (fun N =>
         DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
@@ -252,9 +249,6 @@ theorem exists_subseq_chartPushed_ae_tendsto
     {f : ℕ → WkpChart (n := n) (M := M) k p hp}
     (α : M)
     {v_α : EuclideanSpace ℝ (Fin n) → ℝ}
-    (h_v_mem : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkpHalfSpace
-      (d := n) k p v_α
-      (chartTargetEuclid (n := n) (M := M) α))
     (h_v : Tendsto
       (fun N =>
         DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
@@ -276,7 +270,7 @@ theorem exists_subseq_chartPushed_ae_tendsto
             (wkpChartFun (f (ns i))) y)
           atTop (𝓝 (v_α y)) := by
   have h_meas := chartPushed_tendstoInMeasure (n := n) (M := M)
-    (hp := hp) hp_one hp_top α h_v_mem h_v
+    (hp := hp) hp_one hp_top α h_v
   exact h_meas.exists_seq_tendsto_ae
 
 end WithBoundary

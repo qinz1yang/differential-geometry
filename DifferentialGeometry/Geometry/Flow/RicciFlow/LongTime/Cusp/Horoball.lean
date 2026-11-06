@@ -54,7 +54,7 @@ theorem torus_injective {Hm : FiniteVolumeHyperbolicModel.{u}} (C : HyperbolicCu
     have this : Γ = (ℓ.map ψ0.continuous).toContinuousMap := by
       refine ContinuousMap.ext fun s => ?_
       rw [hΓ s]
-      show ψ (cov (L s), halfZero) = ψ0 (ℓ s)
+      change ψ (cov (L s), halfZero) = ψ0 (ℓ s)
       rw [hψ0 (ℓ s), ← hLp s]
     have h5 : (ℓ.map ψ0.continuous).toContinuousMap.HomotopicRel
         (Path.refl (ψ0 (cov x0))).toContinuousMap {0, 1} := hnull
@@ -78,6 +78,6 @@ theorem hperi {P : OrientedThreeStage.{u}} {g : P.Metric}
     (L : LateCutFamily F K slices) (j : ℕ) :
     ∀ (i : Fin L.cores.count) (q : Fin (L.truncation j i).count) (y : Topology.Torus),
       Function.Injective (FundamentalGroup.map ((L.truncation j i).boundary.boundaryMap q) y) :=
-  hperi_of_ambient L j fun i q y => peripheral_injective_ambient _ _ q y
+  hperi_of_ambient L j fun _ q y => peripheral_injective_ambient _ _ q y
 
 end DifferentialGeometry.RicciFlow.LongTime

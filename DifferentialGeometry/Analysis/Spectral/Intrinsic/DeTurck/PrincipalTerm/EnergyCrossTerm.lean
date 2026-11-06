@@ -109,28 +109,28 @@ private theorem term_commutator_Hs_family_tame
     · exact norm_nonneg _
     · exact le_refl 0
   obtain ⟨Cm4in, hCm4in_nn, hCm4in⟩ :=
-    coeffContract_iteratedCovGrad_jet_bound (I := I) (M := M) g₀ a ha_super hR₀ 4 4 2 2 (Nat.le_refl 2)
+    coeffContract_iteratedCovGrad_jet_bound (I := I) (M := M) g₀ a ha_super (R₀ := R₀) 4 4 2 2 (Nat.le_refl 2)
       (by decide)
       (fun i => Ktame (i + 2)) (fun i => hKtame_nn _) (fun l => Cbr (l + 2)) (fun l => hCbr_nn _)
   obtain ⟨Cm56in, hCm56in_nn, hCm56in⟩ :=
-    coeffContract_iteratedCovGrad_jet_bound (I := I) (M := M) g₀ a ha_super hR₀ 5 4 1 3 (by decide)
+    coeffContract_iteratedCovGrad_jet_bound (I := I) (M := M) g₀ a ha_super (R₀ := R₀) 5 4 1 3 (by decide)
       (Nat.le_refl 3)
       (fun i => Real.sqrt (Module.finrank ℝ E) * Ktame (i + 1))
       (fun i => mul_nonneg (Real.sqrt_nonneg _) (hKtame_nn _)) (fun l => Cbr (l + 3))
       (fun l => hCbr_nn _)
   obtain ⟨CE2, hCE2_nn, hCE2⟩ :=
-    coeffContract_Hs_bound (I := I) (M := M) g₀ a ha_super hR₀ 4 0 2 (Nat.zero_le 2) (by decide)
+    coeffContract_Hs_bound (I := I) (M := M) g₀ a ha_super (R₀ := R₀) 4 0 2 (Nat.zero_le 2) (by decide)
       Ktame hKtame_nn (fun l => Kptc2 (1 + l) * Cbr (l + 2))
       (fun l => mul_nonneg (hKptc2_nn _) (hCbr_nn _))
   obtain ⟨CE3, hCE3_nn, hCE3⟩ :=
-    coeffContract_Hs_bound (I := I) (M := M) g₀ a ha_super hR₀ 4 0 2 (Nat.zero_le 2) (by decide)
+    coeffContract_Hs_bound (I := I) (M := M) g₀ a ha_super (R₀ := R₀) 4 0 2 (Nat.zero_le 2) (by decide)
       Ktame hKtame_nn (fun l => Kptc3 l * Cbr (l + 2))
       (fun l => mul_nonneg (hKptc3_nn _) (hCbr_nn _))
   obtain ⟨CE4, hCE4_nn, hCE4⟩ :=
-    coeffContract_Hs_bound (I := I) (M := M) g₀ a ha_super hR₀ 4 0 3 (Nat.zero_le 2) (Nat.le_refl 3)
+    coeffContract_Hs_bound (I := I) (M := M) g₀ a ha_super (R₀ := R₀) 4 0 3 (Nat.zero_le 2) (Nat.le_refl 3)
       KcDT hKcDT_nn Cm4in hCm4in_nn
   obtain ⟨CE56, hCE56_nn, hCE56⟩ :=
-    coeffContract_Hs_bound (I := I) (M := M) g₀ a ha_super hR₀ 4 0 3 (Nat.zero_le 2) (Nat.le_refl 3)
+    coeffContract_Hs_bound (I := I) (M := M) g₀ a ha_super (R₀ := R₀) 4 0 3 (Nat.zero_le 2) (Nat.le_refl 3)
       KcDT hKcDT_nn Cm56in hCm56in_nn
   refine ⟨fun j => CE2 j + CE3 j + CE4 j + CE56 j + CE56 j,
     fun j => add_nonneg (add_nonneg (add_nonneg (add_nonneg

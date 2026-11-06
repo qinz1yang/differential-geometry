@@ -428,11 +428,11 @@ theorem exists_whitneyDisc (h6 : 6 ≤ n) (hf : MorseStrip I f a b) (B : BlockCo
   obtain ⟨W₁, N', ψ₁, hW₁, hHW₁, hψ₁, hψ₁c, hN'o, hN', hN'N, hψ₁ψ₀, hψ₁O⟩ :=
     GradientLikeStrip.exists_whitney_smoothing hfs B.D hκ hcκ hU hr hcol.isOpen_N hN
       hcol.smooth hcol.level hF hFc hFψ hO hFO
-  obtain ⟨W₂, N'', ψ, hW₂, hHW₂, hψ, hψc, hN''o, hN'', hN''N, hψψ₀, himm, hinj, havoid⟩ :=
+  obtain ⟨W₂, N'', ψ, _, hHW₂, hψ, hψc, hN''o, hN'', hN''N, hψψ₀, himm, hinj, havoid⟩ :=
     GradientLikeStrip.exists_whitney_embedding hfs B.D hpc hqc hkp hkq h6 hℓ hℓn hv hc₁ hc₂
-      hr hr4 hN hcol hW₁ hHW₁ hψ₁ hψ₁c hN'o hN' hN'N hψ₁ψ₀
+      hr hr4 hcol hW₁ hHW₁ hψ₁ hψ₁c hN'o hN' hN'N hψ₁ψ₀
       (fun h3 y hy hy4 => (hψ₁O y hy hy4).2 h3) (fun h2 y hy hy4 => (hψ₁O y hy hy4).1 h2)
-  exact GradientLikeStrip.whitneyDisc_of_embedding hfs B.D hpc hqc hv hr hr4 hN hcol hW₂ hHW₂ hψ
+  exact GradientLikeStrip.whitneyDisc_of_embedding B.D hpc hqc hr hr4 hcol hHW₂ hψ
     hψc hN''o hN'' hN''N hψψ₀ himm hinj havoid
 
 theorem exists_whitneyChart (h6 : 6 ≤ n) (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)

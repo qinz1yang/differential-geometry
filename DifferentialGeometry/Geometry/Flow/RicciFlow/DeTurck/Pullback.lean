@@ -131,13 +131,7 @@ omit [SigmaCompactSpace M] in
 theorem hamilton_deturck_pullback_solves_ricci_flow
     (g_bg : SmoothRiemannianMetric I M)
     (g_DT : ℝ → SmoothRiemannianMetric I M) (T : ℝ)
-    (hDT_deriv : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
-      HasDerivWithinAt (fun s : ℝ => (g_DT s).inner x v w)
-        (deTurckRicciRHS (I := I) g_bg (g_DT t) x v w) (Set.Ici 0) t)
     (Φ_fam : ℝ → M ≃ₘ⟮I, I⟯ M)
-    (hv_raw : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ x : M, ∀ v : TangentSpace I x,
-      RawVariationalIdentity (I := I) (g_DT t)
-        (deTurckVF (I := I) (g_DT t) g_bg) Φ_fam t x v)
     (h_total_eval : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivWithinAt
         (fun s : ℝ => (g_DT s).inner (Φ_fam s x)
@@ -159,10 +153,6 @@ theorem hamilton_deturck_pullback_solves_ricci_flow
       (fun s : ℝ => (Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)).inner x v w)
       ((-2 : ℝ) * ricciTensor (I := I)
         (Diffeomorph.pullbackMetric (g_DT t) (Φ_fam t)) x v w) (Set.Ici 0) t := by
-  have _h_metric := deTurck_metric_slot_hasDerivWithinAt (I := I)
-    g_bg g_DT T hDT_deriv Φ_fam t ht x v w
-  have _h_push := deTurck_pushforward_slot_hasDerivWithinAt (I := I)
-    g_bg g_DT Φ_fam t x v w (hv_raw t ht x v) (hv_raw t ht x w)
   exact deTurck_pullback_eval_value_hasDerivWithinAt (I := I)
     g_bg g_DT Φ_fam t x v w (h_total_eval t ht x v w)
 
@@ -170,13 +160,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem hamiltonDeTurck_pullback_ricciFlow_family
     (g_bg : SmoothRiemannianMetric I M)
     (g_DT : ℝ → SmoothRiemannianMetric I M) (T : ℝ)
-    (hDT_deriv : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
-      HasDerivWithinAt (fun s : ℝ => (g_DT s).inner x v w)
-        (deTurckRicciRHS (I := I) g_bg (g_DT t) x v w) (Set.Ici 0) t)
     (Φ_fam : ℝ → M ≃ₘ⟮I, I⟯ M)
-    (hv_raw : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ x : M, ∀ v : TangentSpace I x,
-      RawVariationalIdentity (I := I) (g_DT t)
-        (deTurckVF (I := I) (g_DT t) g_bg) Φ_fam t x v)
     (h_total_eval : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivWithinAt
         (fun s : ℝ => (g_DT s).inner (Φ_fam s x)
@@ -201,7 +185,7 @@ theorem hamiltonDeTurck_pullback_ricciFlow_family
   refine ⟨fun s => Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s), fun _ => rfl, ?_⟩
   intro t ht x v w
   exact hamilton_deturck_pullback_solves_ricci_flow (I := I)
-    g_bg g_DT T hDT_deriv Φ_fam hv_raw h_total_eval t ht x v w
+    g_bg g_DT T Φ_fam h_total_eval t ht x v w
 
 end RicciFlow
 end DifferentialGeometry

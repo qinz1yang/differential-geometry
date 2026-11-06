@@ -10,7 +10,7 @@ namespace DifferentialGeometry.Analysis.Spectral
 
 theorem nonlinear_secondOrder_remainder_h1_bound
     {X Y : Type*}
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup Y]
     (R : X → Y) (R0 : Y) (A2 A1 : X → Y)
     (n3 n2 : X → ℝ)
     (hdecomp : ∀ T, R T - R0 = A2 T + A1 T)
@@ -24,7 +24,7 @@ theorem nonlinear_secondOrder_remainder_h1_bound
 
 theorem nonlinear_secondOrder_remainder_h1_bound_at
     {X Y : Type*}
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup Y]
     (R : X → Y) (R0 : Y) (A2 A1 : X → Y)
     (n3 n2 : X → ℝ) (T : X)
     (hdecomp : R T - R0 = A2 T + A1 T)

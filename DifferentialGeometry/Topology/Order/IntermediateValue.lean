@@ -79,7 +79,7 @@ theorem ContinuousOn.exists_first_level_of_compact
   exact (not_lt_of_ge (hmin hsK)) hs.2
 
 theorem IsPreconnected.exists_eq_of_mem_closure
-    {X α : Type*} [TopologicalSpace X] [ConditionallyCompleteLinearOrder α] [DenselyOrdered α]
+    {X α : Type*} [TopologicalSpace X] [ConditionallyCompleteLinearOrder α]
     [TopologicalSpace α] [OrderTopology α] {U : Set X} (hU : IsPreconnected U) {f : X → α}
     (hf : ContinuousOn f (closure U)) {a b : X} (ha : a ∈ closure U) (hb : b ∈ U)
     {c : α} (hac : f a < c) (hbc : c ≤ f b) : ∃ z ∈ U, f z = c := by

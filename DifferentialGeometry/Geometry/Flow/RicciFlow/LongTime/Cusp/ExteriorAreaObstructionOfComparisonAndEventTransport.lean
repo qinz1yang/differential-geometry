@@ -203,8 +203,7 @@ section Main
 
 theorem hasAttainedExteriorAreaObstructionAfter_of_comparison_and_eventTransport
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
-    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (K : ℕ) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
     (hcmp : ∀ (t₀ : ℝ)
@@ -315,13 +314,12 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_comparison_and_eventTransport
     hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C) :=
   hasAttainedExteriorAreaObstructionAfter_of_injective F (L.decomposition j C) fun s x => by
     by_contra hcomp
-    obtain ⟨M⟩ := exists_primitive_meridian_top K hK δ ⟨H⟩ hdec L j hj C s x hcomp
+    obtain ⟨M⟩ := exists_primitive_meridian_top K L j hj C s x hcomp
     exact no_prescribedCuspMeridianTop_of_comparison_and_eventTransport H M hcmp (hbarW M) (hrightE M) (hleftE M)
 
 theorem hasExteriorAreaObstructionAfter_of_comparison_and_eventTransport
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
-    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (K : ℕ) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
     (hcmp : ∀ (t₀ : ℝ)
@@ -430,7 +428,7 @@ theorem hasExteriorAreaObstructionAfter_of_comparison_and_eventTransport
                 (mfderiv (𝓡 3) (𝓡 3) φ p w) ≤
               Real.exp ε * (postMetric F.observation s).inner p w w) :
     hasExteriorAreaObstructionAfter F (L.decomposition j C) :=
-  (hasAttainedExteriorAreaObstructionAfter_of_comparison_and_eventTransport K hK δ H hdec L j hj C hcmp hbarW
+  (hasAttainedExteriorAreaObstructionAfter_of_comparison_and_eventTransport K δ H L j hj C hcmp hbarW
     hrightE hleftE).toObstruction
 
 end Main

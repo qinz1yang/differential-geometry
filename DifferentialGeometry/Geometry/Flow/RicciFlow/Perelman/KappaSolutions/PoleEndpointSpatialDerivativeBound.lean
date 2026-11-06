@@ -141,6 +141,7 @@ theorem eventually_memLp_fderiv_poleEndpoint_redLength_chart
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
+omit [I.Boundaryless] in
 private theorem memLp_fderiv_chart_of_spatial_bound
     (R : SmoothRiemannianMetric I P.M) {J : Set P.M} {a c C : ℝ}
     (ell : P.M × ℝ → ℝ) (hC : 0 ≤ C)
@@ -155,7 +156,6 @@ private theorem memLp_fderiv_chart_of_spatial_bound
     MemLp (fun z : E × ℝ =>
       (fderiv ℝ (fun v : E × ℝ => ell ((extChartAt I x).symm v.1, v.2)) z).comp
         (ContinuousLinearMap.inl ℝ E ℝ)) pExp (μ.restrict (K ×ˢ Icc a c)) := by
-  have _boundaryless : I.Boundaryless := inferInstance
   let _ : TopologicalSpace.MetrizableSpace P.M := Manifold.metrizableSpace I P.M
   let _ : RiemannianBundle (TangentSpace I : P.M → Type _) := ⟨R.toRiemannianMetric⟩
   let _ : IsContinuousRiemannianBundle E (TangentSpace I : P.M → Type _) :=

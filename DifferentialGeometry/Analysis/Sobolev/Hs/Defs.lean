@@ -313,6 +313,7 @@ def toWeightedL2 (T : ScalarHs (I := I) (M := M) g σ) :
         scalarSobolevWeight (I := I) (M := M) (g := g) i σ) :=
   ⟨T.coeff, T.weighted_summable⟩
 
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 @[simp] lemma toWeightedL2_coeff (T : ScalarHs (I := I) (M := M) g σ) :
     (toWeightedL2 T).coeff = T.coeff := rfl
 
@@ -323,6 +324,7 @@ def ofWeightedL2
     ScalarHs (I := I) (M := M) g σ :=
   ⟨T.coeff, T.weighted_summable⟩
 
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 @[simp] lemma ofWeightedL2_coeff
     (T : _root_.DifferentialGeometry.Analysis.WeightedL2
       (fun i : EigenIdx (I := I) (M := M) g =>
@@ -448,6 +450,7 @@ noncomputable def weightedL2IsometryEquiv :
     rw [_root_.DifferentialGeometry.Analysis.WeightedL2.inner_def, inner_def]
     rfl)
 
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 @[simp] lemma weightedL2IsometryEquiv_apply
     (T : ScalarHs (I := I) (M := M) g σ) :
     weightedL2IsometryEquiv (g := g) (σ := σ) T =
@@ -657,6 +660,7 @@ omit [NeZero (Module.finrank ℝ E)] in
       (fun i => Real.sqrt (scalarSobolevWeight (I := I) (M := M) i σ) *
         T.coeff i) := rfl
 
+omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem rescaleEquivL2_eq_equivLp :
     rescaleEquivL2 (I := I) (M := M) (g := g) (σ := σ) =
       (weightedL2IsometryEquiv (g := g) (σ := σ)).trans

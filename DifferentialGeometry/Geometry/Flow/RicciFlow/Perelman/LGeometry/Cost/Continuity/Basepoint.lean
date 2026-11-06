@@ -319,7 +319,7 @@ private theorem lCost_lt_of_joined_head
         (by simpa only [b] using hend)))
       (by simpa only [b] using hreg)) hk
 
-omit [NeZero (Module.finrank Real E)] in
+omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M] [CompactSpace M] in
 private theorem chart_rampDown_head
     (c : Real) (hc : 0 < c) (x q r : M) (u₀ : timeH1 E c)
     (hu₀c1 : ContDiffOn Real 1 u₀.toFun (Icc (0 : Real) c))

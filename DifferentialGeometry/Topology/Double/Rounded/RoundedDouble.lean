@@ -8,8 +8,6 @@ public import Mathlib.Topology.Order.Compact
 
 namespace DifferentialGeometry.Topology
 
-set_option linter.unusedSectionVars false
-
 open Set _root_.Topology unitInterval
 open scoped ContinuousMap
 
@@ -23,6 +21,7 @@ def filling (g : X → ℝ) : Set (X × ℝ) := {p | g p.1 + p.2 ^ 2 ≤ 0}
 
 def boundary (g : X → ℝ) : Set (X × ℝ) := {p | g p.1 + p.2 ^ 2 = 0}
 
+omit [TopologicalSpace X] in
 theorem fst_mem_base {g : X → ℝ} {p : X × ℝ} (hp : p ∈ filling g) :
     p.1 ∈ base g := by
   have := sq_nonneg p.2
@@ -30,9 +29,11 @@ theorem fst_mem_base {g : X → ℝ} {p : X × ℝ} (hp : p ∈ filling g) :
   dsimp [base]
   linarith
 
+omit [TopologicalSpace X] in
 theorem boundary_subset_filling (g : X → ℝ) : boundary g ⊆ filling g :=
   fun _ hp => le_of_eq hp
 
+omit [TopologicalSpace X] in
 theorem scale_mem_filling {g : X → ℝ} (p : filling g) (s : I) :
     (p.1.1, (s : ℝ) * p.1.2) ∈ filling g := by
   have hs : (s : ℝ) ^ 2 ≤ 1 := by nlinarith [s.2.1, s.2.2]
@@ -82,14 +83,17 @@ theorem continuous_lower {g : X → ℝ} (hg : Continuous g) : Continuous (lower
   exact (continuous_subtype_val.prodMk
     (Real.continuous_sqrt.comp (hg.comp continuous_subtype_val).neg).neg).subtype_mk _
 
+omit [TopologicalSpace X] in
 theorem upper_injective (g : X → ℝ) : Function.Injective (upper g) := by
   intro x y h
   exact Subtype.ext (congrArg (fun p : boundary g => p.1.1) h)
 
+omit [TopologicalSpace X] in
 theorem lower_injective (g : X → ℝ) : Function.Injective (lower g) := by
   intro x y h
   exact Subtype.ext (congrArg (fun p : boundary g => p.1.1) h)
 
+omit [TopologicalSpace X] in
 theorem mem_range_upper {g : X → ℝ} (p : boundary g) :
     p ∈ range (upper g) ↔ 0 ≤ p.1.2 := by
   constructor
@@ -103,6 +107,7 @@ theorem mem_range_upper {g : X → ℝ} (p : boundary g) :
     have heq : -g p.1.1 = p.1.2 ^ 2 := by have := p.2; dsimp [boundary] at this; linarith
     rw [heq, Real.sqrt_sq hp]
 
+omit [TopologicalSpace X] in
 theorem mem_range_lower {g : X → ℝ} (p : boundary g) :
     p ∈ range (lower g) ↔ p.1.2 ≤ 0 := by
   constructor
@@ -119,18 +124,21 @@ theorem mem_range_lower {g : X → ℝ} (p : boundary g) :
       nlinarith
     rw [heq, Real.sqrt_sq (neg_nonneg.mpr hp), neg_neg]
 
+omit [TopologicalSpace X] in
 theorem range_upper_union_range_lower (g : X → ℝ) :
     range (upper g) ∪ range (lower g) = univ := by
   ext p
   simp only [mem_union, mem_range_upper, mem_range_lower, mem_univ, iff_true]
   exact le_total _ _
 
+omit [TopologicalSpace X] in
 theorem range_upper_inter_range_lower (g : X → ℝ) :
     range (upper g) ∩ range (lower g) = {p : boundary g | p.1.2 = 0} := by
   ext p
   simp only [mem_inter_iff, mem_range_upper, mem_range_lower, mem_ofPred]
   exact ⟨fun h => le_antisymm h.2 h.1, fun h => ⟨h.ge, h.le⟩⟩
 
+omit [TopologicalSpace X] in
 theorem upper_eq_lower_iff {g : X → ℝ} (x y : base g) :
     upper g x = lower g y ↔ x = y ∧ g x = 0 := by
   constructor

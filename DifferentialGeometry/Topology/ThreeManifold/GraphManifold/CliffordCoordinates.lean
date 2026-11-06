@@ -247,11 +247,11 @@ def sphereSwap : SphereCarrier.{u} ≃ₘ⟮𝓡 3, 𝓡 3⟯ SphereCarrier.{u} 
 
 theorem sphereSwap_apply (p : SphereCarrier.{u}) : sphereSwap p = sphereSwapMap p := rfl
 
-@[simp] theorem sphereFirst_sphereSwap (p : SphereCarrier.{u}) :
+theorem sphereFirst_sphereSwap (p : SphereCarrier.{u}) :
     sphereFirst (sphereSwap p) = sphereSecond p :=
   sphereFirst_sphereSwapMap p
 
-@[simp] theorem sphereSecond_sphereSwap (p : SphereCarrier.{u}) :
+theorem sphereSecond_sphereSwap (p : SphereCarrier.{u}) :
     sphereSecond (sphereSwap p) = sphereFirst p :=
   sphereSecond_sphereSwapMap p
 

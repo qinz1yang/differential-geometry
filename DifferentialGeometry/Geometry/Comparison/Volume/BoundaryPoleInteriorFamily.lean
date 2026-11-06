@@ -31,8 +31,8 @@ theorem exists_boundary_pole_interior_family (g : SmoothRiemannianMetric I M) (p
       v = fderiv ℝ (modelBoundaryParam I) b w + c • modelBoundary.inwardCoordE) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
       (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-    let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-    let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    letI := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    letI := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
     ∃ G : SmoothRiemannianMetric 𝓘(ℝ, E) E, RiemannianMetricComplete G ∧
       ∃ O : Opens E, extChartAt I p p ∈ O ∧
@@ -52,8 +52,8 @@ theorem exists_boundary_pole_interior_family (g : SmoothRiemannianMetric I M) (p
               HasGeodesicEquationAt k (fun t => ρ (q.1, t)) q.2 := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
     (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-  let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+  let interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g
   dsimp only
   obtain ⟨G, hcomplete, O, hpO, hG, ε, hε, V, hcenter, hall, hsmooth⟩ :=

@@ -209,6 +209,7 @@ private theorem dimH_affine_zeros_lt {E P F : Type*} [NormedAddCommGroup E] [Nor
     _ ≤ (m : ENNReal) := hTm
     _ < (Module.finrank ℝ P : ENNReal) := by exact_mod_cast hmp
 
+omit [IsManifold I ∞ M] [T2Space M] [I.Boundaryless] in
 theorem exists_openPartialHomeomorph_of_inverse {Ψ : (Fin n → ℝ) → M} {Φ : M → (Fin n → ℝ)}
     {S : Set (Fin n → ℝ)} {T : Set M} (hS : IsOpen S) (hT : IsOpen T) (hΨS : MapsTo Ψ S T)
     (hΦT : MapsTo Φ T S) (hΦΨ : ∀ y ∈ S, Φ (Ψ y) = y) (hΨΦ : ∀ x ∈ T, Ψ (Φ x) = x)
@@ -230,11 +231,9 @@ theorem exists_openPartialHomeomorph_of_inverse {Ψ : (Fin n → ℝ) → M} {Φ
       open_target := hT
       continuousOn_toFun := hΨ.continuousOn
       continuousOn_invFun := hΦ.continuousOn }
-  have _hman : IsManifold I ∞ M := inferInstance
-  have _hT2 : T2Space M := inferInstance
-  have _hbd : I.Boundaryless := inferInstance
   exact ⟨e, rfl, rfl, fun _ _ => rfl, fun _ _ => rfl, hΨ, hΦ⟩
 
+omit [T2Space M] in
 theorem exists_levelChart (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {x₀ : M}
     (hx₀ : ¬ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x₀) :
     ∃ (ψ : OpenPartialHomeomorph (Fin n → ℝ) M) (i₀ : Fin n) (r : ℝ), 0 < r ∧
@@ -497,6 +496,7 @@ private theorem exists_periodic_closed_nhds {P U : Set (ℝ × ℝ)} (hP : IsClo
     rintro ⟨a, b⟩ ⟨⟨-, -, hb⟩, ha, -⟩
     exact ⟨ha, hb⟩
 
+omit [T2Space M] [I.Boundaryless] in
 private theorem eventually_locallyInjective {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {Hf : ℝ × ℝ → P → M}
     (hH : ContMDiff 𝓘(ℝ, (ℝ × ℝ) × P) I ∞ (fun q : (ℝ × ℝ) × P => Hf q.1 q.2))
@@ -508,8 +508,6 @@ private theorem eventually_locallyInjective {P : Type*} [NormedAddCommGroup P] [
       mfderiv 𝓘(ℝ, ℝ) I (fun θ => Hf (θ, z.2) w) z.1 (1 : ℝ) ≠ 0 ∧
       ∀ θ', |θ' - z.1| < δ → Hf (θ', z.2) w = Hf z w → θ' = z.1 := by
   classical
-  have _hB : I.Boundaryless := inferInstance
-  have _hT : T2Space M := inferInstance
   have hgd : ∀ (s : ℝ) (w : P) (θ : ℝ),
       MDifferentiableAt 𝓘(ℝ, ℝ) I (fun θ => Hf (θ, s) w) θ := by
     intro s w θ
@@ -681,6 +679,7 @@ private theorem eventually_locallyInjective {P : Type*} [NormedAddCommGroup P] [
       exact heq)
     linarith
 
+omit [I.Boundaryless] in
 private theorem eventually_isEmbeddedOn {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {Hf : ℝ × ℝ → P → M}
     (hH : ContMDiff 𝓘(ℝ, (ℝ × ℝ) × P) I ∞ (fun q : (ℝ × ℝ) × P => Hf q.1 q.2))
@@ -781,7 +780,8 @@ private theorem eventually_isEmbeddedOn {P : Type*} [NormedAddCommGroup P] [Norm
   apply hw ((θ₀, s), d) ⟨⟨⟨hQ₀, ⟨hθ₀0, hθ₀1.le⟩, mem_univ _⟩, ⟨hsmall, hbig⟩⟩, hQ₀'⟩
   exact heq₀
 
-private theorem exists_level_perturbation_family (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {c : ℝ}
+omit [IsManifold I ∞ M] [T2Space M] [I.Boundaryless] in
+private theorem exists_level_perturbation_family {c : ℝ}
     {h : ℝ → ℝ → M} (hsm : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ (uncurry h))
     (hper : ∀ θ s, h (θ + 1) s = h θ s) (hlev : ∀ θ s, f (h θ s) = c)
     (ψ : OpenPartialHomeomorph (Fin n → ℝ) M) (i₀ : Fin n)
@@ -813,10 +813,6 @@ private theorem exists_level_perturbation_family (hf : ContMDiff I 𝓘(ℝ, ℝ
       (∀ z ∈ A, deriv (fun θ => τ (θ, z.2)) z.1 ≠ 0) ∧
       (∀ z ∈ A, ∀ z' : ℝ × ℝ, β z' = 1 → τ z' = τ z → ∃ k : ℤ, z'.1 = z.1 + k) := by
   classical
-  have _hf := hf
-  have _i₁ : IsManifold I ∞ M := inferInstance
-  have _i₂ : T2Space M := inferInstance
-  have _i₃ : I.Boundaryless := inferInstance
   have hshift : ∀ P : ℝ × ℝ → Prop, (∀ z, P z ↔ P (z + ((1 : ℝ), (0 : ℝ)))) →
       ∀ (k : ℤ) (z : ℝ × ℝ), P z ↔ P (z + ((k : ℝ), (0 : ℝ))) := by
     intro P hP k
@@ -1429,7 +1425,8 @@ theorem dimH_bad_params_lt (h5 : 5 ≤ n) (i₀ : Fin n) {Y A : Set (ℝ × ℝ)
     rw [hβA hz, Pi.one_apply, one_smul] at heq
     linear_combination (norm := module) heq
 
-theorem exists_embedded_cell_step (h5 : 5 ≤ n) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {c : ℝ}
+omit [I.Boundaryless] in
+theorem exists_embedded_cell_step (h5 : 5 ≤ n) {c : ℝ}
     {h : ℝ → ℝ → M} (hsm : ContMDiff 𝓘(ℝ, ℝ × ℝ) I ∞ (uncurry h))
     (hper : ∀ θ s, h (θ + 1) s = h θ s) (hlev : ∀ θ s, f (h θ s) = c)
     {Q : Set (ℝ × ℝ)} (hQ : IsClosed Q) (hQper : ∀ θ s, (θ, s) ∈ Q ↔ (θ + 1, s) ∈ Q)
@@ -1451,7 +1448,7 @@ theorem exists_embedded_cell_step (h5 : 5 ≤ n) (hf : ContMDiff I 𝓘(ℝ, ℝ
       (∀ z : ℝ × ℝ, (z, h' z.1 z.2) ∈ 𝒪) ∧
       isEmbeddedOn I h' (Q ∪ {z | ∃ k : ℤ, z + ((k : ℝ), (0 : ℝ)) ∈ C}) := by
   obtain ⟨Hf, β, τ, A, r, hr, hHsm, hHper, hH0, hHlev, hHoff, hH𝒪, hHch, hβ, hτ, hA, hCA, hAN,
-    hβA, hτA, hτinj⟩ := exists_level_perturbation_family hf hsm hper hlev ψ i₀ hψ hψs hψf hC hN
+    hβA, hτA, hτinj⟩ := exists_level_perturbation_family hsm hper hlev ψ i₀ hψ hψs hψf hC hN
       hCN hNc hNθ hNψ h𝒪 h𝒪per hgraph
   have hperZ : ∀ (k : ℤ) (θ s : ℝ), h (θ + k) s = h θ s := by
     intro k θ s
@@ -1769,7 +1766,7 @@ theorem exists_embedded_level_slices (h5 : 5 ≤ n) (hf : ContMDiff I 𝓘(ℝ, 
         rw [Prod.fst_sub, Real.norm_eq_abs] at h2
         linarith
       obtain ⟨h'', hsm'', hper'', hlev'', hoff'', hgr'', hemb''⟩ :=
-        exists_embedded_cell_step h5 hf hsmj hperj hlevj hQc hQper hQb hembj
+        exists_embedded_cell_step h5 hsmj hperj hlevj hQc hQper hQb hembj
           (ψ (x i) (hxlev i)) (i₀ (x i) (hxlev i)) (hψ (x i) (hxlev i)) (hψs (x i) (hxlev i))
           (hψf (x i) (hxlev i)) (hCc i) (hNo i) (hCN i) (hNc i) hNθ hNψ h𝒪₀ h𝒪₀per hgrj
       refine ⟨h'', Q ∪ T i, hsm'', hper'', hlev'', ?_, hgr'', hQc.union (hTc i), ?_, ?_,

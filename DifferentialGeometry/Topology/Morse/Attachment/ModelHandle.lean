@@ -3459,7 +3459,7 @@ theorem modelSublevelFamily_value_split {n k : ℕ} (hk : k ≤ n) (c ε r δ R�
   ring
 
 theorem modelSublevelFamily_notCritical_of_strip {n k : ℕ} (hk : k ≤ n)
-    (c ε r δ R₀ R₁ ε₀ : ℝ) (hε : 0 < ε) (hδ : 0 < δ) (hδr : δ < r ^ 2)
+    (c ε r δ R₀ R₁ ε₀ : ℝ) (hε : 0 < ε) (hδ : 0 < δ)
     (hR : R₀ < R₁) (hR0 : 0 ≤ R₀) (hbig : 2 * (r ^ 2 + 2 * ε + δ) ≤ R₀ ^ 2)
     (hδR : 40 * δ < R₁ ^ 2 - R₀ ^ 2)
     (hε₀le : 2 * ε₀ < min (min ε (r ^ 2 / 2)) ((r ^ 2 - δ) / 2))
@@ -3596,7 +3596,7 @@ theorem fderiv_modelSublevelFamily_ne_zero_of_eq_zero {n k : ℕ} (hk : k ≤ n)
   have hr2 : 0 < r ^ 2 := lt_trans hδ hδr
   have hmin : 0 < min (min ε (r ^ 2 / 2)) ((r ^ 2 - δ) / 2) :=
     lt_min (lt_min hε (half_pos hr2)) (half_pos (sub_pos.mpr hδr))
-  apply modelSublevelFamily_notCritical_of_strip hk c ε r δ R₀ R₁ 0 hε hδ hδr hR hR0
+  apply modelSublevelFamily_notCritical_of_strip hk c ε r δ R₀ R₁ 0 hε hδ hR hR0
     hbig hδR (by simpa using hmin) s hs y
   norm_num [hy]
 
@@ -4894,7 +4894,7 @@ theorem modelSublevelFamilyCutoff_notCritical_of_affine_ratio {n k : ℕ} (hk : 
 
 theorem modelSublevelFamilyCutoff_notCritical_of_ratio_neg {n k : ℕ} (hk : k ≤ n)
     (c ε r δ R₀ R₁ ε₀ a ε' w η₁ : ℝ)
-    (hε : 0 < ε) (hδ : 0 < δ) (hδr : δ < r ^ 2)
+    (hε : 0 < ε) (hδ : 0 < δ)
     (hR : R₀ < R₁) (hR0 : 0 ≤ R₀) (hbig : 2 * (r ^ 2 + 2 * ε + δ) ≤ R₀ ^ 2)
     (hδR : 40 * δ < R₁ ^ 2 - R₀ ^ 2)
     (hε₀ : 2 * ε₀ < min (min ε (r ^ 2 / 2)) ((r ^ 2 - δ) / 2))
@@ -4946,7 +4946,7 @@ theorem modelSublevelFamilyCutoff_notCritical_of_ratio_neg {n k : ℕ} (hk : k �
       hloc.self_of_nhds
     rw [← hmain]
     exact hy
-  have hne0 := modelSublevelFamily_notCritical_of_strip hk c ε r δ R₀ R₁ ε₀ hε hδ hδr hR hR0
+  have hne0 := modelSublevelFamily_notCritical_of_strip hk c ε r δ R₀ R₁ ε₀ hε hδ hR hR0
     hbig hδR hε₀ (0 : ℝ) (by norm_num) y hy0
   have hder : fderiv ℝ (fun z => modelSublevelFamilyCutoff hk c ε r δ R₀ R₁ ε₀
       (cutoffFunction a ε' w η₁) s z) y =
@@ -4957,7 +4957,7 @@ theorem modelSublevelFamilyCutoff_notCritical_of_ratio_neg {n k : ℕ} (hk : k �
 
 theorem modelSublevelFamilyCutoff_notCritical_of_ratio_top {n k : ℕ} (hk : k ≤ n)
     (c ε r δ R₀ R₁ ε₀ a ε' w η₁ : ℝ)
-    (hε : 0 < ε) (hδ : 0 < δ) (hδr : δ < r ^ 2)
+    (hε : 0 < ε) (hδ : 0 < δ)
     (hR : R₀ < R₁) (hR0 : 0 ≤ R₀) (hbig : 2 * (r ^ 2 + 2 * ε + δ) ≤ R₀ ^ 2)
     (hδR : 40 * δ < R₁ ^ 2 - R₀ ^ 2)
     (hε₀ : 2 * ε₀ < min (min ε (r ^ 2 / 2)) ((r ^ 2 - δ) / 2))
@@ -5013,7 +5013,7 @@ theorem modelSublevelFamilyCutoff_notCritical_of_ratio_top {n k : ℕ} (hk : k �
       hloc.self_of_nhds
     rw [← hmain]
     exact hy
-  have hne0 := modelSublevelFamily_notCritical_of_strip hk c ε r δ R₀ R₁ ε₀ hε hδ hδr hR hR0
+  have hne0 := modelSublevelFamily_notCritical_of_strip hk c ε r δ R₀ R₁ ε₀ hε hδ hR hR0
     hbig hδR hε₀ s hs y hy0
   have hder : fderiv ℝ (fun z => modelSublevelFamilyCutoff hk c ε r δ R₀ R₁ ε₀
       (cutoffFunction a ε' w η₁) s z) y =

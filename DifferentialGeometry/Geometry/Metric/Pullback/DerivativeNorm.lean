@@ -35,6 +35,7 @@ def rawPullbackError (g : SmoothRiemannianMetric J N) (G : SmoothRiemannianMetri
   ((continuousMultilinearCurryFin1 ℝ (TangentSpace I y) ℝ).symm.toContinuousLinearMap.comp
     (localPullInner g Fm y - G.inner y)).uncurryLeft
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F'] [IsManifold I ∞ M] [T2Space M] [IsManifold J ∞ N] in
 theorem mfderiv_comp_val (Fm : M → N) (U : Opens M) (hF : ContMDiffOn I J ∞ Fm U) (x : U)
     (v : TangentSpace I x) :
     mfderiv I J (fun z : U => Fm z) x v = mfderiv I J Fm (x : M) v := by
@@ -48,6 +49,7 @@ theorem mfderiv_comp_val (Fm : M → N) (U : Opens M) (hF : ContMDiffOn I J ∞ 
   simp only [ContinuousLinearMap.comp_apply]
   rw [DifferentialGeometry.mfderiv_subtype_val_apply (I := I) U x v]
 
+omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F'] [IsManifold I ∞ M] [T2Space M] [IsManifold J ∞ N] in
 theorem contMDiff_restrict (Fm : M → N) (U : Opens M) (hF : ContMDiffOn I J ∞ Fm U) :
     ContMDiff I J ∞ (fun z : U => Fm z) := by
   intro x
@@ -233,6 +235,7 @@ theorem _root_.DifferentialGeometry.CheegerGromovCompactness.rawPullbackError_no
   rw [hz]
   rfl
 
+omit [FiniteDimensional ℝ F'] in
 theorem rawNorm_eq_metricDerivNorm (g : SmoothRiemannianMetric J N)
     (G : SmoothRiemannianMetric I M) (Fm : M → N) (U : Opens M)
     (hF : ContMDiffOn I J ∞ Fm U)

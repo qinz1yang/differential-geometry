@@ -45,8 +45,8 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 theorem smallModel_edgeManifold (g : SmoothRiemannianMetric I3 M)
     (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) :
-    letI _smallMetric := S.metricSpace
-    letI _smallBundle := smallModel_edgeBundle S g
+    letI := S.metricSpace
+    letI := smallModel_edgeBundle S g
     IsRiemannianManifold I3 S.Carrier := by
   let smallMetric := S.metricSpace
   let smallBundle := smallModel_edgeBundle S g

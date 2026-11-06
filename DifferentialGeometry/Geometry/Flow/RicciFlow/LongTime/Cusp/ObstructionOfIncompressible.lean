@@ -58,8 +58,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_morrey_chain
 
 theorem hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_top
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (hadm : hasAnalyticAdmissibility F δ)
-    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (K : ℕ)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
     (hmorrey : PrescribedCuspMeridianTop L.cores →
@@ -69,7 +68,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_top
           (3 * A t / (4 * (t + c)) - Real.pi))) :
     hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C) :=
   hasAttainedExteriorAreaObstructionAfter_of_morrey_chain L j C fun s x hcomp => by
-    obtain ⟨M₀⟩ := exists_primitive_meridian_top K hK δ hadm hdec L j hj C s x hcomp
+    obtain ⟨M₀⟩ := exists_primitive_meridian_top K L j hj C s x hcomp
     exact hmorrey M₀
 
 theorem hasLateSequenceTests_of_thick_thin_and_morrey_chain
@@ -84,20 +83,19 @@ theorem hasLateSequenceTests_of_thick_thin_and_morrey_chain
         (∀ t ∈ Ici T, hasLocalSmoothUpperBarrier A (Ici T) t
           (3 * A t / (4 * (t + c)) - Real.pi))) :
     hasLateSequenceTests F K := by
-  have hadm : hasAnalyticAdmissibility F δ := LongTime.hasAnalyticAdmissibility_of_full henh
   intro slices htimes hnonempty
   obtain ⟨L⟩ := LongTime.exists_late_cut_family_of_enhanced F K hK δ henh hdec slices htimes
     hnonempty
   obtain ⟨A, hA, htests⟩ := L.exists_late_tests_of_derivative_bounds
-    (LongTime.late_derivative_tests_of_flow_of_enhanced F K hK δ henh hdec slices htimes
-      hnonempty L)
+    (LongTime.late_derivative_tests_of_flow_of_enhanced F K δ henh hdec slices htimes
+      L)
   refine ⟨A, hA, ?_⟩
   intro w hw hc
   obtain ⟨N, hn⟩ := htests w hw hc
   refine ⟨max N L.first, ?_⟩
   intro j hj C
   exact ⟨L.decomposition j C, hn j ((le_max_left _ _).trans hj) C,
-    hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_top K hK δ hadm hdec L j
+    hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_top K L j
       ((le_max_right _ _).trans hj) C (hmorrey L)⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

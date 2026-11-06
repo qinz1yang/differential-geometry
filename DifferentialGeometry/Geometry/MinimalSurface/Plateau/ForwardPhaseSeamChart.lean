@@ -208,7 +208,7 @@ end RankHelpers
 
 private theorem forward_sheet_injective_mfderivWithin
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
+    [TopologicalSpace M] [ChartedSpace E M]
     {Q : ℂ → M} {ψ : ℂ → ℂ} {z : ℂ}
     (hz : z ∈ closedHalfDisk 0 (1 / 4))
     (hdQ : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q (ψ z))

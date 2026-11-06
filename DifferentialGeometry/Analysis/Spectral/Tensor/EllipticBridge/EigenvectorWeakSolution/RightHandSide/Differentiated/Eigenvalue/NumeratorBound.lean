@@ -83,7 +83,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-omit [CompleteSpace E] in
+omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 lemma sharp_wkpNorm_coef_mul_factor_le_uniform
     (α : M) (K : ℕ)
     {coef : EuclN → ℝ}
@@ -104,7 +104,6 @@ lemma sharp_wkpNorm_coef_mul_factor_le_uniform
           ≤ ENNReal.ofReal C *
             iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 factor
               (chartTargetEuclid (I := I) (M := M) α) := by
-  have _hd : 0 < Module.finrank ℝ E := NeZero.pos _
   exact exists_wkpNorm_mul_le_of_contDiffOn_of_ae_zero_off_compact
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
     (chartPouKernel_isCompact (I := I) (M := M) α)

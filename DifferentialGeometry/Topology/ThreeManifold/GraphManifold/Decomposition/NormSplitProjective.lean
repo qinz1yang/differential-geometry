@@ -120,7 +120,7 @@ theorem boundaryImage_eq_sphereLevel_of_puncturedRP3
       (P.shellPiece hf c.closedBall_subset_source hr hη hη4).sphereLevel
         (P.shellPieceDiffeo hf c.closedBall_subset_source hr hη hη4) iccZero := by
   rw [boundaryImage_eq_of_puncturedRP3 hv,
-    P.image_boundary_eq_shellMap_zero hf c.closedBall_subset_source hr hη hη4]
+    P.image_boundary_eq_shellMap_zero hf c.closedBall_subset_source hr]
   rfl
 
 theorem face_eq_sphereLevel_of_puncturedRP3

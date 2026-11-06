@@ -305,7 +305,6 @@ theorem exists_symm_convergenceOn_ball
       (fun n : Nat ↦ closure Q ⊆ (e n).source) Filter.atTop)
     (hstage_cd : ∀ n, ContDiffOn Real ∞ (e n : X → X) Q)
     (hdelta : 0 < delta)
-    (htarget : ∀ n, Metric.closedBall 0 delta ⊆ (e n).target)
     (htargetInf : Metric.closedBall 0 delta ⊆ eInf.target)
     (hInf_cd : ContDiffOn Real ∞ eInf (interior eInf.source))
     (hInf_symm_cd : ContDiffOn Real ∞ eInf.symm (Metric.ball 0 delta))
@@ -319,7 +318,6 @@ theorem exists_symm_convergenceOn_ball
       MapCInfConvergenceOnCompacts (Metric.ball 0 delta₀)
         (fun n ↦ ((e n).symm : X → X)) eInf.symm := by
   let Q' : Set X := Q ∩ interior eInf.source
-  have _htarget := htarget
   have hQ' : IsOpen Q' := hQ.inter isOpen_interior
   have hzeroClosed : (0 : X) ∈ Metric.closedBall (0 : X) delta := by
     simp only [Metric.mem_closedBall, dist_self, hdelta.le]

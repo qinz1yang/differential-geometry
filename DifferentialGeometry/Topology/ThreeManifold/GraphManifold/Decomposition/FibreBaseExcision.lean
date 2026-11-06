@@ -659,7 +659,7 @@ private theorem baseSwap_zero (v : BaseE2) : baseSwap v 0 = v 1 := by
   simp [baseSwap, LinearIsometryEquiv.piLpCongrLeft_apply, Equiv.piCongrLeft']
 
 private theorem punctureEmbedding_half
-    {M N : Type u} [TopologicalSpace M] [ChartedSpace BaseE2 M] [IsManifold (𝓡 2) ∞ M]
+    {M N : Type u} [TopologicalSpace M] [ChartedSpace BaseE2 M]
     [TopologicalSpace N] [ChartedSpace (EuclideanHalfSpace 2) N]
     [IsManifold (𝓡∂ 2) ∞ N] {K : Set M}
     (A : SmoothBoundaryAtlas (𝓡 2) 2 K) (D : M ≃ₘ⟮𝓡 2, 𝓡∂ 2⟯ N) :

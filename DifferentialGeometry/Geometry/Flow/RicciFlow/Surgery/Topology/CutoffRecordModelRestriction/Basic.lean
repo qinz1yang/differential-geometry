@@ -119,7 +119,7 @@ variable (R : GeometricCutoffRecord H i p)
     ((R.restrictModelWindow hR hD hDp hm hε).static b).witness.collapse =
       (R.static b).witness.collapse := rfl
 
-@[simp] theorem restrictModelWindow_static_window
+theorem restrictModelWindow_static_window
     (b : (H.event i).RetainedBoundaryIndex) (x : standardCapWindow D) :
     ((R.restrictModelWindow hR hD hDp hm hε).static b).window x =
       (R.static b).window

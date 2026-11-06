@@ -472,7 +472,6 @@ theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank �
     exists_openBand_levelChart (Φ := fun t x => Φ t x) hdim hη hW hηW (a := 1 / 8) (b := 3)
       (by norm_num) (by norm_num)
       (by norm_num) hK hKW hregη hΦc hΦadd hΦ0' hval hne
-  let _cs := cs
   have := hcsm
   have : CompactSpace ↥({x : M | η x = 1} : Set M) :=
     isCompact_iff_compactSpace.mp (hK.of_isClosed_subset (isClosed_eq hη continuous_const)

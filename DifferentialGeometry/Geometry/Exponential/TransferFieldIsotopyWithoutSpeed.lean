@@ -92,6 +92,7 @@ theorem psi_zero_right (X : ∀ y : M, TangentSpace I y) (G : ℝ → M → M) (
     exp_flow_of_inverse g hEnorm X G μ 0 p = G μ p := by
   simp only [exp_flow_of_inverse, clamp_zero, scaledExp_zero g hEnorm]
 
+omit [LocallyCompactSpace M] in
 theorem psi_displacement (X : ∀ y : M, TangentSpace I y) (G : ℝ → M → M)
     (hG2 : ∀ μ y, scaledExp g hEnorm X (clamp μ) (G μ y) = y) {ε : ℝ}
     (htan : ∀ p, tanLen g (secBundle X p) < ε) {μ : ℝ} (hμ : μ ∈ Icc (0 : ℝ) 1) (p : M) :

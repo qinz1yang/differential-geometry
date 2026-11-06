@@ -543,6 +543,7 @@ private theorem restorationRetained_orientation (x : K.Carrier) :
 
 set_option backward.isDefEq.respectTransparency false in
 include hι hr hΓ hb hbij hO in
+omit hbij in
 private theorem restoration_complete :
     ∃ O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3,
     let V := regularFibreRestorationSolid O
@@ -706,7 +707,7 @@ private theorem restoration_complete :
     hsmooth, fun x => heq (Sum.inl x), fun x => heq (Sum.inr x)⟩
 
 include hι hr hΓ hb hbij hO in
-omit [Nonempty K.Carrier] in
+omit [Nonempty K.Carrier] hbij in
 theorem exists_regularFibreRestoration :
     letI : Nonempty K.Carrier := ⟨Γ.collar 0 (torusBase, halfZero)⟩
     ∃ O : ManifoldOrientation (𝓡∂ 3) solidSet.{u} 3,
@@ -726,7 +727,7 @@ theorem exists_regularFibreRestoration :
         regularFibreRestorationFill M φ x) ∧
       (∀ x : K.Carrier, e (ρ (P.quotientMap (Sum.inr x))) = ι x) := by
   let : Nonempty K.Carrier := ⟨Γ.collar 0 (torusBase, halfZero)⟩
-  obtain ⟨O, hrev, hwhole⟩ := restoration_complete M φ h3 K ι Γ hK hι hr hΓ hb hbij hO
+  obtain ⟨O, hrev, hwhole⟩ := restoration_complete M φ h3 K ι Γ hK hι hr hΓ hb hO
   exact ⟨O, hrev, hwhole.2⟩
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

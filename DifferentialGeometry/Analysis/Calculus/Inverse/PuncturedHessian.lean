@@ -22,7 +22,6 @@ namespace DifferentialGeometry.Analysis
 theorem exists_eventually_norm_second_fderiv_symm_le
     (e : OpenPartialHomeomorph ℂ ℂ) {a : ℂ}
     (ha : a ∈ e.source) (hea : e a = 0)
-    (he : ContDiffOn ℝ 1 (e : ℂ → ℂ) e.source)
     (hi : ContDiffOn ℝ 1 (e.symm : ℂ → ℂ) e.target)
     (he2 : ContDiffOn ℝ 2 (e : ℂ → ℂ) (e.source \ {a}))
     (hi2 : ContDiffOn ℝ 2 (e.symm : ℂ → ℂ) (e.target \ {0}))
@@ -30,7 +29,6 @@ theorem exists_eventually_norm_second_fderiv_symm_le
       ‖fderiv ℝ (fderiv ℝ (e : ℂ → ℂ)) z‖ ≤ C) :
     ∃ K > 0, ∀ᶠ w in 𝓝[≠] (0 : ℂ),
       ‖fderiv ℝ (fderiv ℝ (e.symm : ℂ → ℂ)) w‖ ≤ K := by
-  have _he_source : ContDiffOn ℝ 1 (e : ℂ → ℂ) e.source := he
   obtain ⟨C, hC, hCb⟩ := hbound
   have h0 : (0 : ℂ) ∈ e.target := hea ▸ e.map_source ha
   have hi0 : e.symm 0 = a := by rw [← hea]; exact e.left_inv ha

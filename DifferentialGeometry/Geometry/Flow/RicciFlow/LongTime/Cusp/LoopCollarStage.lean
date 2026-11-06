@@ -24,7 +24,7 @@ theorem region_eq_familyRegion (E : PersistentCuspExterior cores) (t : ℝ)
     (ht : E.start ≤ t) :
     E.region t = familyRegion E.truncation (fun i => cores.map i t (E.after_cores.trans ht)) := by
   unfold PersistentCuspExterior.region familyRegion
-  rw [dif_pos ht]
+  rw [dite_eq_left ht]
 
 theorem range_truncation_inclusion_subset_domain (E : PersistentCuspExterior cores) (t : ℝ)
     (ht : E.start ≤ t) (i : Fin cores.count) :

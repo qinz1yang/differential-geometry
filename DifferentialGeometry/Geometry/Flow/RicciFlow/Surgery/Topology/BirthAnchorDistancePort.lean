@@ -75,7 +75,7 @@ private theorem eventually_incoming_scalar_le_at_normalized_distance_before_birt
   obtain ⟨RP, -, m₀, -, ζ₁, δ₀, hζ₁, hδ₀, hP1'⟩ :=
     hP1 Dcap D₂ η₃ hDcap0 (by dsimp [D₂]; linarith) hη₃
   obtain ⟨a₀, -, hHI, hev⟩ := RetainedCoreHistory.exists_birth_persistence_inputs_eventually
-    (ρb := ρb) hinit (fun n => (hq n).1) hpar hscale
+    hinit (fun n => (hq n).1) hpar hscale
   have hRlim : Tendsto R atTop atTop := tendsto_atTop_mono
     (fun n => ((hq n).1.trans_lt (hq n).2).le)
     (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)

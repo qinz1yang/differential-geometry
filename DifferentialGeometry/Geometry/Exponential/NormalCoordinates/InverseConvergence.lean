@@ -43,7 +43,6 @@ theorem exists_metricSpray_diagonal_inverse_convergence
     (hsmooth : ∀ n, ContDiffOn ℝ ∞ (e n : E × E → E × E) (e n).source)
     (hInfSmooth : ContDiffOn ℝ ∞ (eInf : E × E → E × E) eInf.source)
     (hInfSymmSmooth : ContDiffOn ℝ ∞ eInf.symm eInf.target)
-    (htarget : ∀ n, Metric.closedBall (0 : E × E) δStage ⊆ (e n).target)
     (hInfTarget : Metric.closedBall (0 : E × E) δInf ⊆ eInf.target) :
     MapCInfConvergenceOnCompacts (Metric.ball (0 : E × E) qInf)
         (fun n => (e n : E × E → E × E)) eInf ∧
@@ -70,8 +69,6 @@ theorem exists_metricSpray_diagonal_inverse_convergence
     apply (hsmooth n).mono
     rw [hsource n]
     exact Metric.ball_subset_ball hq.le
-  have htargetMin : ∀ n, Metric.closedBall (0 : E × E) (min δStage δInf) ⊆ (e n).target :=
-    fun n => (Metric.closedBall_subset_closedBall (min_le_left _ _)).trans (htarget n)
   have hInfTargetMin : Metric.closedBall (0 : E × E) (min δStage δInf) ⊆ eInf.target :=
     (Metric.closedBall_subset_closedBall (min_le_right _ _)).trans hInfTarget
   have hzeroSource : (0 : E × E) ∈ eInf.source := by
@@ -84,7 +81,7 @@ theorem exists_metricSpray_diagonal_inverse_convergence
     simpa only [Metric.mem_ball, dist_self] using hqInf
   refine ⟨hforward, ?_⟩
   exact Analysis.OpenPartialHomeomorph.exists_symm_convergenceOn_ball Metric.isOpen_ball
-    hforward hstage hstageSmooth (lt_min hδStage hδInf) htargetMin hInfTargetMin
+    hforward hstage hstageSmooth (lt_min hδStage hδInf) hInfTargetMin
     (hInfSmooth.mono interior_subset)
     (hInfSymmSmooth.mono (Metric.ball_subset_closedBall.trans hInfTargetMin)) hbase
 

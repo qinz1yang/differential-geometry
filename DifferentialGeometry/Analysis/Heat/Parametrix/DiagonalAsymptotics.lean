@@ -152,12 +152,12 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
+omit [T2Space (TangentBundle I M)] in
 theorem heatKernel_diagonal_sub_leading_tendsto_of_finrank_eq_two
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm g)
     (hn : Module.finrank ℝ E = 2) (p : M) :
     Tendsto (fun t => heatKernel g t p p - 1 / (4 * Real.pi * t)) (𝓝[>] 0)
       (𝓝 (Geometry.Curvature.metricScalarAt g p / (24 * Real.pi))) := by
-  have _hT2 : T2Space (TangentBundle I M) := inferInstance
   obtain ⟨_B, _hB⟩ := exists_exponentialInverseBranch_zero_mem g hEnorm p
   obtain ⟨U, _hU, hpU, C, _hC, hbound⟩ :=
     exists_heatKernel_diagonal_sub_leading_local_bound (I := I) (M := M) g hn 1 p

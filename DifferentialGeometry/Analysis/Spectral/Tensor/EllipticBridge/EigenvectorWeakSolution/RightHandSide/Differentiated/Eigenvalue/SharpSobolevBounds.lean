@@ -522,7 +522,6 @@ private lemma sharpDiff_recursion
           C_K e_K hC_K_nn hAtomD_bd
           C_K1 e_K1 hC_K1_nn hAtomE_bd
           h_prev_mem_succ h_prev_ae_zero
-      have _hd : 0 < Module.finrank ℝ E := NeZero.pos _
       obtain ⟨Cden, hCden_nn, hCden_bd⟩ :=
         exists_wkpNorm_mul_le_of_contDiffOn_of_ae_zero_off_compact
           (chartTargetEuclid_isOpen (I := I) (M := M) α)

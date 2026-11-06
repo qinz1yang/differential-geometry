@@ -128,8 +128,8 @@ end HilbertBasis
 
 namespace DifferentialGeometry.Analysis
 
-theorem exists_contractive_finiteRank_projection_tendsto {ι H : Type*} [Countable ι]
-    [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+theorem exists_contractive_finiteRank_projection_tendsto {ι H : Type*}
+    [NormedAddCommGroup H] [InnerProductSpace ℝ H]
     (b : HilbertBasis ι ℝ H) (S : ℕ → Finset ι) (hmono : Monotone S)
     (hcover : ∀ i, ∃ N, i ∈ S N) :
     ∃ P : ℕ → H →L[ℝ] H,

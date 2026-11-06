@@ -63,7 +63,7 @@ private theorem chartKin_param
           (chartGramOp (I := I) G p
             (tauLim r, vLim.toFun r) (vLim.deriv r))
           (vLim.deriv r))) := by
-  letI : CompleteSpace E := FiniteDimensional.complete Real E
+  let : CompleteSpace E := FiniteDimensional.complete Real E
   have hinit : Tendsto (fun n ↦ (v n).initial) atTop (nhds vLim.initial) := by
     have h0 := hv.tendsto_at ⟨0, ⟨le_rfl, hL⟩⟩
     simpa only [timeH1.toFun_zero] using h0
@@ -105,10 +105,10 @@ private theorem lScalar_param
       atTop
       (nhds (∫ s in a..b,
         2 * s ^ 2 * S.scalar (R - s ^ 2) (alphaLim s))) := by
-  letI : IsManifold I 1 M := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  letI : CompleteSpace E := FiniteDimensional.complete Real E
-  letI : ContinuousSMul Real E := inferInstance
-  letI : T2Space E := inferInstance
+  let : IsManifold I 1 M := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
+  let : CompleteSpace E := FiniteDimensional.complete Real E
+  let : ContinuousSMul Real E := inferInstance
+  let : T2Space E := inferInstance
   have hM : CompactSpace M := inferInstance
   have hMuniv : IsCompact (univ : Set M) := hM.isCompact_univ
   let P : Real × (Real × M) → Real := fun q ↦
@@ -200,7 +200,6 @@ private theorem lScalar_param
         mul_le_mul_of_nonneg_right (hbound s) (norm_nonneg _)
       _ < D * (eps / D) := mul_lt_mul_of_pos_left hns' hD
       _ = eps := by field_simp
-
   have hfg : TendstoUniformlyOn
       (fun n (q : Real × Unit) ↦
         2 * q.1 ^ 2 * S.scalar (Rn n - q.1 ^ 2) (alpha n q.1))
@@ -297,10 +296,10 @@ private theorem lAction_head_param
     (hJlim : ∀ s ∈ Icc a c, R - s ^ 2 ∈ J) :
     Tendsto (fun n ↦ lRegularizedAction S (Rn n) (alpha n) a c) atTop
       (nhds (lRegularizedAction S R gamma a c)) := by
-  letI : IsManifold I 1 M := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  letI : CompleteSpace E := FiniteDimensional.complete Real E
-  letI : ContinuousSMul Real E := inferInstance
-  letI : T2Space E := inferInstance
+  let : IsManifold I 1 M := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
+  let : CompleteSpace E := FiniteDimensional.complete Real E
+  let : ContinuousSMul Real E := inferInstance
+  let : T2Space E := inferInstance
   let tau : Nat → Real → Real := fun n r ↦ Rn n - (a + r) ^ 2
   let tauLim : Real → Real := fun r ↦ R - (a + r) ^ 2
   have hL : 0 ≤ c - a := sub_nonneg.mpr hac
@@ -458,8 +457,8 @@ theorem chart_head_T_lim
         (fun s ↦ (extChartAt I p).symm
           ((u₀ + timeH1.rampDown (c - a) (z n)).toFun (s - a))) a c)
       atTop (nhds (lRegularizedAction S R gamma a c)) := by
-  letI : IsManifold I 1 M := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  letI : CompleteSpace E := FiniteDimensional.complete Real E
+  let : IsManifold I 1 M := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
+  let : CompleteSpace E := FiniteDimensional.complete Real E
   let v : Nat → timeH1 E (c - a) := fun n ↦
     u₀ + timeH1.rampDown (c - a) (z n)
   let beta : Nat → Real → M := fun n s ↦
@@ -577,7 +576,7 @@ private theorem lCost_lt_of_head_tail_param
       lRegularizedAction S R alpha c (Real.sqrt tau) < A) :
     lCost S R x y tau < A := by
   classical
-  letI : IsManifold I 1 M := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
+  let : IsManifold I 1 M := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
   let b : Real := Real.sqrt tau
   have hb : 0 < b := Real.sqrt_pos.2 htau
   have hcb' : c < b := hcb
@@ -656,7 +655,7 @@ private theorem lCost_lt_of_head_tail_param
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-omit [NeZero (Module.finrank Real E)] in
+omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M] [CompactSpace M] in
 private theorem chart_rampDown_c1_param
     (p : M) {c : Real} (hc : 0 < c) (u₀ : timeH1 E c)
     (hu₀ : ContDiffOn Real 1 u₀.toFun (Icc (0 : Real) c))
@@ -666,9 +665,9 @@ private theorem chart_rampDown_c1_param
     ContMDiffOn (modelWithCornersSelf Real Real) I 1
       (fun s ↦ (extChartAt I p).symm
         ((u₀ + timeH1.rampDown c z).toFun s)) (Icc (0 : Real) c) := by
-  letI : IsManifold I 1 M := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  letI : IsScalarTower Real Real E := inferInstance
-  letI : CompleteSpace E := FiniteDimensional.complete Real E
+  let : IsManifold I 1 M := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
+  let : IsScalarTower Real Real E := inferInstance
+  let : CompleteSpace E := FiniteDimensional.complete Real E
   let w₀ : timeH1 E c := u₀ + timeH1.rampDown c z
   have hwC1 : ContDiffOn Real 1 w₀.toFun (Icc (0 : Real) c) := by
     have hrampC1 : ContDiffOn Real 1
@@ -706,10 +705,10 @@ theorem lCost_lt_param
     (q : Nat → M) (hq : Tendsto q atTop (nhds x)) :
     ∀ᶠ n in atTop, lCost S (Rn n) (q n) y tau < A := by
   classical
-  letI : IsManifold I 1 M := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
-  letI : CompleteSpace E := FiniteDimensional.complete Real E
-  letI : ContinuousSMul Real E := inferInstance
-  letI : T2Space E := inferInstance
+  let : IsManifold I 1 M := IsManifold.of_le (by decide : (1 : WithTop ℕ∞) ≤ ∞)
+  let : CompleteSpace E := FiniteDimensional.complete Real E
+  let : ContinuousSMul Real E := inferInstance
+  let : T2Space E := inferInstance
   let b : Real := Real.sqrt tau
   have hb : 0 < b := Real.sqrt_pos.2 htau
   have hxSource : alpha 0 ∈ (chartAt H x).source := by

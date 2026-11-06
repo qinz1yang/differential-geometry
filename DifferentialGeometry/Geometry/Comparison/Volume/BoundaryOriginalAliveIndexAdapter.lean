@@ -221,8 +221,6 @@ theorem boundaryOriginal_alive_noConj_of_index
       covDerivAlong (I := J) g γ (F i) t = 0)
     (hFON : ∀ t, 0 < t → ∀ i j,
       g.inner (γ t) (F i t) (F j t) = if i = j then 1 else 0)
-    (hFperp : ∀ t, 0 < t → ∀ i,
-      g.inner (γ t) (F i t) (curveVelocity (I := J) γ t) = 0)
     (hRmatch : ∀ t, 0 < t →
       R t = perpCurvOp (I := J) g γ F t)
     (hRcont : ContinuousOn R (Icc (0 : ℝ) 1))
@@ -237,7 +235,6 @@ theorem boundaryOriginal_alive_noConj_of_index
       0 ≤ indexForm (I := J) g γ a 1
         (perpFrameLift (I := J) F Z)
         (perpFrameLift (I := J) F Z)) : False := by
-  have _hFperp := hFperp
   have hnonneg : ∀ a ∈ Ioo (0 : ℝ) 1,
       ∀ Z : ℝ → EuclideanSpace ℝ ι, ContDiff ℝ ∞ Z → Z a = 0 → Z 1 = 0 →
         0 ≤ DifferentialGeometry.Analysis.ODE.indexForm R a 1
@@ -257,18 +254,8 @@ theorem boundaryOriginal_alive_noConj_of_shifted_minimizers
     [IsManifold J ∞ N] [T2Space N]
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (g : SmoothRiemannianMetric J N) (γ : ℝ → N)
-    (F : ι → ∀ t : ℝ, TangentSpace J (γ t))
     (R : ℝ → EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι)
     {y v : ℝ → EuclideanSpace ℝ ι} (c : ℝ)
-    (hFdiff : ∀ i t, 0 < t →
-      DifferentiableAt ℝ (chartRepAt (I := J) γ (F i) t) t)
-    (hFpar : ∀ i t, 0 < t →
-      covDerivAlong (I := J) g γ (F i) t = 0)
-    (hFON : ∀ t, 0 < t → ∀ i j,
-      g.inner (γ t) (F i t) (F j t) = if i = j then 1 else 0)
-    (hFperp : ∀ t, 0 < t → ∀ i,
-      g.inner (γ t) (F i t) (curveVelocity (I := J) γ t) = 0)
-    (hRmatch : ∀ t, 0 < t → R t = perpCurvOp (I := J) g γ F t)
     (hRcont : ContinuousOn R (Icc (0 : ℝ) 1))
     (hRsym : ∀ s, ∀ x x' : EuclideanSpace ℝ ι,
       ⟪R s x, x'⟫ = ⟪x, R s x'⟫)
@@ -300,11 +287,6 @@ theorem boundaryOriginal_alive_noConj_of_shifted_minimizers
             g.inner (Γ t) (F' i t) (mfderiv 𝓘(ℝ) J Γ t 1) = 0) ∧
           (∀ t, t ∈ Icc (0 : ℝ) (1 - a) →
             perpCurvOp (I := J) g Γ F' t = R (a + t))) : False := by
-  have _hFdiff := hFdiff
-  have _hFpar := hFpar
-  have _hFON := hFON
-  have _hFperp := hFperp
-  have _hRmatch := hRmatch
   have hnonneg : ∀ a ∈ Ioo (0 : ℝ) 1,
       ∀ Z : ℝ → EuclideanSpace ℝ ι, ContDiff ℝ ∞ Z → Z a = 0 → Z 1 = 0 →
         0 ≤ DifferentialGeometry.Analysis.ODE.indexForm R a 1
@@ -327,8 +309,10 @@ theorem boundaryOriginal_cornerPole_noConj_of_index
     (g : SmoothRiemannianMetric I M) (p : M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
       (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-    let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-    let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    let : ChartedSpace E U :=
+      DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    let : IsManifold 𝓘(ℝ, E) ∞ U :=
+      DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
     I.IsBoundaryPoint p →
     ∀ (γ : ℝ → U)
@@ -358,8 +342,10 @@ theorem boundaryOriginal_cornerPole_noConj_of_index
             (perpFrameLift (I := 𝓘(ℝ, E)) F Z)) → False := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
     (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-  let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+  let : ChartedSpace E U :=
+    DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let : IsManifold 𝓘(ℝ, E) ∞ U :=
+    DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g
   dsimp only
   intro hp γ F R y v c hPole hFdiff hFpar hFON hFperp hRmatch hRcont hRsym

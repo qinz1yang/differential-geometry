@@ -51,10 +51,12 @@ theorem chartExp_zero (c : M) (y : M) :
   simp only [chartExp, map_zero]
   exact expMapIntrinsic_zero g hEnorm y
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
 theorem baseSet_eq_source (c : M) :
     (trivializationAt E (TangentSpace I) c).baseSet = (extChartAt I c).source := by
   rw [TangentBundle.trivializationAt_baseSet, extChartAt_source]
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
 theorem chartLift_contMDiffOn (c : M) :
     ContMDiffOn 𝓘(ℝ, E × E) (I.prod 𝓘(ℝ, E)) ∞
       (fun z : E × E => ((extChartAt I c).symm z.1, z.2)) ((extChartAt I c).target ×ˢ univ) := by
@@ -64,6 +66,7 @@ theorem chartLift_contMDiffOn (c : M) :
       (fun z hz => hz.1)
   exact h1.prodMk (contDiff_snd.contMDiff.contMDiffOn)
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
 theorem chartLift_mapsTo (c : M) :
     MapsTo (fun z : E × E => ((extChartAt I c).symm z.1, z.2)) ((extChartAt I c).target ×ˢ univ)
       (trivializationAt E (TangentSpace I) c).target := by
@@ -81,7 +84,7 @@ theorem chartDom_isOpen (c : M) : IsOpen (chartDom g hEnorm (I := I) c) := by
     (isOpen_extChartAt_source (I := I) c)
   convert this using 1
   ext z
-  simp only [chartDom, mem_setOf_eq, mem_inter_iff, mem_prod, mem_univ, and_true, mem_preimage]
+  simp only [chartDom, mem_ofPred_eq, mem_inter_iff, mem_prod, mem_univ, and_true, mem_preimage]
 
 theorem chartPsi_contDiffOn (c : M) :
     ContDiffOn ℝ ∞ (chartPsi g hEnorm c) (chartDom g hEnorm (I := I) c) := by
@@ -118,6 +121,7 @@ def coordSec (c : M) (X : ∀ y : M, TangentSpace I y) : E → E := fun x =>
 def scaledExp (X : ∀ y : M, TangentSpace I y) (μ : ℝ) : M → M :=
   fun y => expMapIntrinsic g hEnorm y (μ • X y)
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] in
 theorem coordSec_contDiffOn (c : M) (X : ∀ y : M, TangentSpace I y)
     (hX : ContMDiff I I.tangent ∞ (secBundle X)) :
     ContDiffOn ℝ ∞ (coordSec c X) (extChartAt I c).target := by
@@ -157,6 +161,7 @@ theorem contMDiff_scaledExp_fam (X : ∀ y : M, TangentSpace I y)
     ContMDiff I I ∞ (scaledExp g hEnorm X μ) :=
   contMDiff_scaledExp g hEnorm (secBundle X) (fun _ => μ) hX contMDiff_const
 
+omit [NeZero (Module.finrank ℝ E)] in
 theorem fderiv_injective_of_close {L : E →L[ℝ] E}
     (hLb : ‖L - ContinuousLinearMap.id ℝ E‖ ≤ 1 / 2) : Function.Injective L := by
   have hnorm : ‖ContinuousLinearMap.id ℝ E - L‖ < 1 := by
@@ -234,6 +239,7 @@ def CkAtlas.U {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [C
 def CkAtlas.cover {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] (A : CkAtlas I M) : Set M := ⋃ i, A.U i
 
+omit [FiniteDimensional ℝ E] in
 theorem CkAtlas.isOpen_U {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] (A : CkAtlas I M) (i : Fin A.n) : IsOpen (A.U i) :=
   by
@@ -254,6 +260,7 @@ def CkSmall (A : CkAtlas I M) (X : ∀ y : M, TangentSpace I y) (k : ℕ) (ε : 
     tanLen g (secBundle X ((extChartAt I (A.ctr i)).symm x)) < ε ∧
     ∀ j ≤ k, ‖iteratedFDeriv ℝ j (coordSec (A.ctr i) X) x‖ < ε
 
+omit [LocallyCompactSpace M] in
 theorem edist_scaledExp_le (X : ∀ y : M, TangentSpace I y) (μ : ℝ) (p : M) :
     Manifold.riemannianEDist I p (scaledExp g hEnorm X μ p) ≤
       ENNReal.ofReal (|μ| * tanLen g (secBundle X p)) := by
@@ -266,6 +273,7 @@ theorem edist_scaledExp_le (X : ∀ y : M, TangentSpace I y) (μ : ℝ) (p : M) 
   refine h.trans (le_of_eq ?_)
   rw [← h2]; rfl
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M] [LocallyCompactSpace M] in
 theorem lebesgue_riemannian [RegularSpace M] {ι : Type*} {D : Set M} (hD : IsCompact D)
     {U : ι → Set M} (hU : ∀ i, IsOpen (U i)) (hDU : D ⊆ ⋃ i, U i) :
     ∃ δ : ℝ≥0∞, 0 < δ ∧ ∀ p ∈ D, ∀ q : M, Manifold.riemannianEDist I p q < δ →

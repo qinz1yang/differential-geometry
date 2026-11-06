@@ -2964,8 +2964,7 @@ theorem ricciCoordReact_eq
             SolutionFamily.ricci, b, frame, gInvAt, hbasis,
             DifferentialGeometry.Geometry.Curvature.raisedRicciComponentsInFrame,
             ricciTwoTensorField,
-            DifferentialGeometry.Geometry.Curvature.metricRicci_apply,
-            DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply]
+            DifferentialGeometry.Geometry.Curvature.metricRicci_apply]
   have hcomp_if :
       ∀ i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
         ricciReactAt (I := I) S t x
@@ -3104,8 +3103,7 @@ theorem pairReact_eq
             SolutionFamily.ricci, b, frame, gInvAt, hbasis,
             DifferentialGeometry.Geometry.Curvature.raisedRicciComponentsInFrame,
             ricciTwoTensorField,
-            DifferentialGeometry.Geometry.Curvature.metricRicci_apply,
-            DifferentialGeometry.Tensor.Coordinates.coordinateFrameAt_toBasis_apply]
+            DifferentialGeometry.Geometry.Curvature.metricRicci_apply]
   have hcomp_if :
       ∀ i j : DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E,
         ricciReactAt (I := I) S t x

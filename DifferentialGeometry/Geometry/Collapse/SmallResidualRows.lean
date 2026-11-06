@@ -42,9 +42,9 @@ variable (g : SmoothRiemannianMetric I3 M)
 
 theorem smallModel_circle_residual_original (j : S.Carrier) (hj : j ∈ P.circle.centres) :
     let c := P.circle.chart j hj
-    letI _smallRescaled := (smallMetricResidual (mM := mM) S).rescale ((ρ ∘ S.diffeo) j)⁻¹
+    letI := (smallMetricResidual (mM := mM) S).rescale ((ρ ∘ S.diffeo) j)⁻¹
       (inv_pos.mpr (hρ (S.diffeo j)))
-    letI _sourceRescaled := mM.rescale (ρ (S.diffeo j))⁻¹ (inv_pos.mpr (hρ (S.diffeo j)))
+    letI := mM.rescale (ρ (S.diffeo j))⁻¹ (inv_pos.mpr (hρ (S.diffeo j)))
     ∀ x ∈ Metric.ball (S.diffeo j) 200,
       ‖c.coord (S.diffeo.symm x)‖ ≤ 8 → x ∈ Metric.ball (S.diffeo j) 10 := by
   let c := P.circle.chart j hj
@@ -68,9 +68,9 @@ theorem smallModel_circle_residual_original (j : S.Carrier) (hj : j ∈ P.circle
   simpa only [Metric.mem_ball, hd] using hsmall
 
 theorem smallModel_zero_local_comparison_original :
-    letI _modelMetrics := P.instMetricN
-    letI _modelCharts := P.instChartedN
-    letI _coneMetrics := P.instMetricC
+    letI := P.instMetricN
+    letI := P.instChartedN
+    letI := P.instMetricC
     ∀ (c : S.Carrier) (hc : c ∈ P.zero.centres) (q : M),
       dist (S.diffeo c) q ≤ 10 * (P.zero.zero c hc).radius →
       T / 20 ≤ (P.zero.zero c hc).radius / ρ q := by

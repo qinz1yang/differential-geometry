@@ -189,7 +189,7 @@ private theorem trace_inv_gram_mul_eq_sum_orthonormal
   ring
 
 private theorem sum_apply_self_eq_of_orthonormal
-    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     (H : V →ₗ[ℝ] V →ₗ[ℝ] ℝ)
     (e : ι → V) (e' : κ → V)

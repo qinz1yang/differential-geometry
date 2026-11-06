@@ -29,7 +29,7 @@ theorem halfSegment_eq_image (b : ℝ) :
     rw [max_eq_left ht.1]
     exact ht.2
 
-theorem isCompact_halfSegment {b : ℝ} (hb : 0 ≤ b) : IsCompact (halfSegment b) := by
+theorem isCompact_halfSegment {b : ℝ} : IsCompact (halfSegment b) := by
   rw [halfSegment_eq_image b]
   exact isCompact_Icc.image_of_continuousOn
     (DifferentialGeometry.Topology.Manifold.contMDiffOn_halfSpaceOneLift.continuousOn.mono
@@ -48,9 +48,9 @@ def cuspCollar (i : Fin T.count) (b : ℝ) : Set H.Carrier :=
 
 def deepSet (b : ℝ) : Set H.Carrier := {p | deepHeight T b p ≤ 0}
 
-theorem isCompact_cuspCollar (i : Fin T.count) {b : ℝ} (hb : 0 ≤ b) :
+theorem isCompact_cuspCollar (i : Fin T.count) {b : ℝ} :
     IsCompact (cuspCollar T i b) :=
-  (isCompact_univ.prod (isCompact_halfSegment hb)).image
+  (isCompact_univ.prod isCompact_halfSegment).image
     (T.cuspEmbedding i).contMDiff.continuous
 
 theorem isConnected_cuspCollar (i : Fin T.count) {b : ℝ} (hb : 0 ≤ b) :
@@ -99,7 +99,7 @@ theorem deepSet_eq {b : ℝ} (hb : 1 ≤ b) :
 theorem isCompact_deepSet {b : ℝ} (hb : 1 ≤ b) : IsCompact (deepSet T b) := by
   rw [deepSet_eq T hb]
   refine (isCompact_range T.inclusion.continuous).union ?_
-  exact isCompact_iUnion fun i => isCompact_cuspCollar T i (by linarith)
+  exact isCompact_iUnion fun i => isCompact_cuspCollar T i
 
 theorem isConnected_deepSet {b : ℝ} (hb : 1 ≤ b) : IsConnected (deepSet T b) := by
   rw [deepSet_eq T hb]

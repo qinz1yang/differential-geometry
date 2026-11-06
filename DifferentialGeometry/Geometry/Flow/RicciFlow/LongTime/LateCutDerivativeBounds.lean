@@ -41,12 +41,11 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem lateCutFamily_hasEventualDerivativeBounds_of_supplies {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
-    (hnonempty : ∀ j : ℕ, Nonempty (slices j).stage.Carrier)
     (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
     (Hp : AnalyticSurgeryProfile F δ)
     (hP1 : hasLinkedCanonicalWindows Hp) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (hP3 : hasAllOrderCanonicalCollarWitnesses Hp) (hP4 : hasExplicitConeToleranceBound Hp)
@@ -172,7 +171,7 @@ theorem lateCutFamily_hasEventualDerivativeBounds_of_supplies {P : OrientedThree
       obtain ⟨B, T, hBT⟩ := h Dcap C0 hD hC0 K'
       exact ⟨B, T, fun s hs T₀ h1 h2 pp rec h3 h4 h5 h6 h7 h8 y ρ hρ hZ0' hcap k hk =>
         hBT s hs T₀ h1 h2 pp rec ⟨h3, h4, h5, h6, h7, h8⟩ y ρ hρ hZ0' hcap k hk⟩) hZT
-  exact late_derivative_tests_of_flow_of_supplies_K F K hK δ hadm hdec slices htimes hnonempty L
+  exact late_derivative_tests_of_flow_of_supplies_K F K δ hadm hdec slices htimes L
     Hp hP1 Ctime hP2 hP3 hP4 hP6 hG2
     (fun _ _ _ => microWholeBallK_of_pointwise Hp hpt K)
 

@@ -27,7 +27,7 @@ def frameParameter {d : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
   simp only [frameParameter, sum_apply,
     ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.proj_apply]
 
-@[simp] theorem frameParameter_single {d : ℕ} {E : Type*}
+theorem frameParameter_single {d : ℕ} {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] (Y : Fin d → E) (k : Fin d) :
     frameParameter Y (Pi.single k 1) = Y k := by
   classical

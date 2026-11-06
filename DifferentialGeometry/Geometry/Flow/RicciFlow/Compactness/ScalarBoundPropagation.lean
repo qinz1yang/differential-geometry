@@ -23,7 +23,7 @@ namespace DifferentialGeometry.PDE.RicciFlow
 
 theorem scalar_le_of_forward_ball_bound
     {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M]
+    [IsManifold ThreeModel ∞ M]
     (g : ℝ → SmoothRiemannianMetric ThreeModel M) (R : ℝ → M → ℝ)
     {v b e Rn A A' Dd D' C1 Q η : ℝ}
     (hRn : 1 ≤ Rn) (hA : A + 1 ≤ A')

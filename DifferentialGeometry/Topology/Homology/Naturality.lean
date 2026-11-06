@@ -23,7 +23,6 @@ abbrev singularHomologyMap {X Y : TopCat.{u}} (f : X ⟶ Y) (n : ℕ) : singular
 lemma singularHomologyMap_eq_homologyMap {X Y : TopCat.{u}} (f : X ⟶ Y) (n : ℕ) :
     singularHomologyMap R f n = homologyMap ((singularChainFunctor R).map f) n := rfl
 
-@[simp]
 lemma singularHomologyMap_id (X : TopCat.{u}) (n : ℕ) : singularHomologyMap R (𝟙 X) n = 𝟙 _ :=
   CategoryTheory.Functor.map_id _ _
 
@@ -196,7 +195,7 @@ abbrev reducedHomologyZeroInclusion (X : TopCat.{u}) : reducedHomologyZero R X �
 
 instance (X : TopCat.{u}) : Mono (reducedHomologyZeroInclusion R X) := inferInstance
 
-@[reassoc (attr := simp)]
+@[reassoc]
 lemma reducedHomologyZeroInclusion_ε (X : TopCat.{u}) : reducedHomologyZeroInclusion R X ≫ ε R X = 0 := kernel.condition _
 
 def reducedHomologyZeroMap {X Y : TopCat.{u}} (f : X ⟶ Y) : reducedHomologyZero R X ⟶ reducedHomologyZero R Y :=
@@ -467,7 +466,7 @@ lemma δred_comp_reducedHomologyZeroMap : δred R X A ≫ reducedHomologyZeroMap
   rw [← cancel_mono (reducedHomologyZeroInclusion R X), Category.assoc, reducedHomologyZeroMap_ι, δred_ι_assoc, zero_comp]
   exact (pair X A).homologyδ_comp R 1 0 rfl
 
-@[reassoc (attr := simp)]
+@[reassoc]
 lemma reducedHomologyZeroMap_comp_relπ : reducedHomologyZeroMap R (incl X A) ≫ (reducedHomologyZeroInclusion R X ≫ relπ R X A 0) = 0 := by
   rw [reducedHomologyZeroMap_ι_assoc]
   have h : singularHomologyMap R (incl X A) 0 ≫ relπ R X A 0 = 0 := (pair X A).homologyMap_hom_homologyπ R 0

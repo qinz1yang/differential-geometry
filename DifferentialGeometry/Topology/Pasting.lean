@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Topology
 
 variable {X Y : Type*}
 
-theorem isLocallyInjective_of_isClosed_union [TopologicalSpace X] [TopologicalSpace Y]
+theorem isLocallyInjective_of_isClosed_union [TopologicalSpace X]
     {P Q R : Set X} (hP : IsClosed P) (hPQ : P ∪ Q = R) {f : X → Y}
     (hP' : IsLocallyInjective (P.domRestrict f)) (hQ' : InjOn f Q)
     (hdisj : Disjoint (f '' P) (f '' (Q \ P))) : IsLocallyInjective (R.domRestrict f) := by

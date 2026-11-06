@@ -44,7 +44,7 @@ theorem IsLaplacianLEBarrierAt.to_viscosity
     (hx : I.IsInteriorPoint x) :
     IsLaplacianLEViscosityAt (I := I) g u c x := by
   intro ψ hψ hψx hψu
-  haveI : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+  have : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
   refine le_of_forall_pos_le_add fun ε hε => ?_
   obtain ⟨φ, hφ, hφx, hup, hlapφ⟩ := h ε hε
   have hmin : IsLocalMin (fun y : M => φ y - ψ y) x := by

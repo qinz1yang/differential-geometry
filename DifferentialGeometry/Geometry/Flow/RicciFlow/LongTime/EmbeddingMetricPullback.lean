@@ -29,7 +29,7 @@ universe u
 
 theorem isSmoothEmbedding_restrict_open {M N : Type u}
     [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
-    [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
+    [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
     (f : M → N) (U V : Opens M) (hVU : V ≤ U)
     (hf : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x)) :
     IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : V => f x) := by
@@ -48,9 +48,8 @@ theorem isSmoothEmbedding_restrict_open {M N : Type u}
   exact (IsSmoothEmbedding.comp (g := fun x : U => f x) (f := i) hf hiemb hn :)
 
 theorem injective_mfderiv_of_isSmoothEmbedding {M N : Type u}
-    [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
-    [T2Space M]
-    [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
+    [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
     (f : M → N) (U : Opens M) (hF : ContMDiffOn (𝓡 3) (𝓡 3) ∞ f U)
     (hemb : IsSmoothEmbedding (𝓡 3) (𝓡 3) ∞ (fun x : U => f x)) :
     ∀ y ∈ U, Function.Injective (mfderiv (𝓡 3) (𝓡 3) f y) := by

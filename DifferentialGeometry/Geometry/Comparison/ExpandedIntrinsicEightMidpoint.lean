@@ -82,11 +82,11 @@ theorem exists_cosh_midpoint_of_expanded_intrinsic_8_buffer
   have hsum : @dist U m.toDist (σ' t') z' + h < 10191 * R / 4040 := by
     have h := hsmall.trans_le ((min_le_right _ _).trans (min_le_right _ _))
     linarith
-  let _lcb := @IsOpen.locallyCompactSpace U m.toUniformSpace.toTopologicalSpace hlocally
+  let lcb := @IsOpen.locallyCompactSpace U m.toUniformSpace.toTopologicalSpace hlocally
       (@ball U m.toPseudoMetricSpace z' (129 * R / 20)) (@isOpen_ball U m.toPseudoMetricSpace _ _)
   obtain ⟨τ, hτ, hτ0, hτend, _⟩ :=
     @exists_isometric_segment_in_closedBall_of_half_perimeter_lt U m hcurvesU z'
-      (129 * R / 20) _lcb hc (σ' t') z' (by
+      (129 * R / 20) lcb hc (σ' t') z' (by
         rw [@dist_self U m.toPseudoMetricSpace]
         linarith)
   have hmid := @cosh_midpoint_le_of_endpoint_comparison U m κ A (10191 * R / 4040) t h

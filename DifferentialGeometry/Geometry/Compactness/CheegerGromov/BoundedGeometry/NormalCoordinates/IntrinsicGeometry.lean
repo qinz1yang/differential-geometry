@@ -752,9 +752,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 theorem exists_intr_branches
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
     (hcomplete : SeqMetricComplete (I := I) X)
-    (hconn : ∀ k : Nat,
-      letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
-      ConnectedSpace (X.obj k).M)
     (hgeom : SeqBoundedGeometry (I := I) X) :
     ∃ r₀ : Real, 0 < r₀ ∧ ∀ (k : Nat) (x : (X.obj k).M),
       letI : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -782,7 +779,6 @@ theorem exists_intr_branches
         (X.obj k).emetricSpace (I := I)
       letI : CompleteSpace (X.obj k).M :=
         MetricComplete.complete (I := I) (X.obj k) (hcomplete.complete k)
-      letI : ConnectedSpace (X.obj k).M := hconn k
       let hEnorm : ∀ (y : (X.obj k).M) (w : TangentSpace I y),
           ‖w‖ₑ =
             ENNReal.ofReal (Real.sqrt ((X.obj k).metric.inner y w w)) := by

@@ -25,8 +25,8 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
 theorem boundaryInterior_alive_prefix_minimum (g : SmoothRiemannianMetric I M) (p : M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
       (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-    let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-    let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    let _ := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    let _ := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
     ∀ (γ : ℝ → U) (T : ℝ), 0 < T →
       ContMDiffOn 𝓘(ℝ) 𝓘(ℝ, E) 1 γ (Ioc 0 T) →
@@ -45,8 +45,6 @@ theorem boundaryInterior_alive_prefix_minimum (g : SmoothRiemannianMetric I M) (
           η s = γ s → η t = γ t → arcLength k γ s t ≤ arcLength k η s t := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
     (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-  let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g
   dsimp only
   intro γ T hT hγ hunit hpole hminimum

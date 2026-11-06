@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem inner_mfderiv_transport {X : Type u} [TopologicalSpace X]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] [IsManifold (𝓡 3) ∞ X]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
     {A B : OrientedThreeStage.{u}} (h : A = B) (mA : A.Metric) (mB : B.Metric) (hm : HEq mA mB)
     (fA : X → A.Carrier) (fB : X → B.Carrier) (N : Set X) (hN : IsOpen N)
     (hf : ∀ x ∈ N, HEq (fA x) (fB x)) {x : X} (hx : x ∈ N) (u : TangentSpace (𝓡 3) x) :

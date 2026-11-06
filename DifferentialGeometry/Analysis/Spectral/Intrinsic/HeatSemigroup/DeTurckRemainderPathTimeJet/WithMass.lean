@@ -868,6 +868,7 @@ private theorem vec_iteratedPartialSnd_set_contMDiffOn_Icc
   rw [hcomm]
   exact (A.symm_apply_apply _).symm
 
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private theorem tensorRSSection_jointContMDiffOn_of_chartRepr
     {T : ℝ} (D : M → ℝ → Tensor0SBundle.TensorRSModel 0 2 ℝ E)
     (hChart : ∀ α : M, ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
@@ -950,6 +951,7 @@ private theorem tensorRSSection_jointContMDiffOn_of_chartRepr
       (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α) hsource).mpr
     ⟨contMDiffWithinAt_fst, hfib⟩)
 
+omit [BoundarylessManifold I M] in
 private theorem smoothCcTensor_timeJet_jointSmooth_section
     (g₀ : SmoothRiemannianMetric I M) {T : ℝ} (hT : 0 < T)
     (Rec : ℝ → SmoothCcTensor g₀ 0 2)

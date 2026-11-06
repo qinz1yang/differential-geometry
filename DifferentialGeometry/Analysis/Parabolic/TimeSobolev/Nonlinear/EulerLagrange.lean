@@ -214,7 +214,6 @@ theorem timeCoeff_euler
       IntervalIntegrable
         (fun t : Real ↦ coeffLineDeriv B DB u (scale v • v) 0 t) volume 0 T := by
     let w : timeH1 X T := scale v • v
-    have _hr : 0 < scale v := hscale v
     have hint : IntervalIntegrable (coeffLineLag B u w 0) volume 0 T := by
       refine hactInt.congr ?_
       intro t _

@@ -25,7 +25,6 @@ local notation "I3" => 𝓡 3
 namespace DifferentialGeometry.Geometry.Collapse
 def smallThreeModel (M : Type u) [i1 : MetricSpace M] [i2 : ChartedSpace E3 M]
     [i3 : IsManifold I3 ∞ M] [i4 : SigmaCompactSpace M] : SmallManifoldModel (I := I3) M := by
-  let _sourceSecondCountable := ChartedSpace.secondCountable_of_sigmaCompact E3 M
   exact smallManifoldModel
 theorem lfr49_finite_joint_zero_packet_smallSources
     (K : ℕ) (hK : 10 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) (A : ℝ → ℝ)
@@ -47,8 +46,7 @@ theorem lfr49_finite_joint_zero_packet_smallSources
     (he1 : e < 1 / 40) :
     ∃ k : ℕ → ℕ, StrictMono k ∧ ∃ R : ℝ, T ≤ R ∧ ∃ hR : 0 < R,
     ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace E3 N),
-      letI _limitMetric := mN
-      letI _limitCharts := cN
+      letI := cN
       ∃ (_modelSmooth : IsManifold I3 ∞ N)
         (G : ContMDiffRiemannianMetric I3 ((K - 1 : ℕ) : ℕ∞ω) E3 (TangentSpace I3 : N → Type _))
         (q : N),
@@ -170,7 +168,6 @@ theorem lfr49_finite_joint_zero_packet_smallSources
     · rw [smallModel_backPartial_target, htarget]
 def smallCompactThreeModel (M : Type u) [i5 : MetricSpace M] [i6 : ChartedSpace E3 M]
     [i7 : IsManifold I3 ∞ M] [i8 : CompactSpace M] : SmallManifoldModel (I := I3) M := by
-  let _sourceSecondCountable := ChartedSpace.secondCountable_of_sigmaCompact E3 M
   exact smallManifoldModel
 theorem lpa02_uniform_joint_zero_witnesses_smallSources
     {X : ℕ → Type u} [mX : ∀ i, MetricSpace (X i)] [cX : ∀ i, ChartedSpace E3 (X i)]
@@ -193,8 +190,7 @@ theorem lpa02_uniform_joint_zero_witnesses_smallSources
       r ≤ 2 * firstVolumeScale (g i) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)) →
       ∃ s ∈ Icc T V, ∃ hs : 0 < s,
       ∃ (N : Type) (mN : MetricSpace N) (cN : ChartedSpace E3 N),
-        letI _limitMetric := mN
-        letI _limitCharts := cN
+        letI := cN
         ∃ (_limitSmooth : IsManifold I3 ∞ N)
           (G : ContMDiffRiemannianMetric I3 ((K - 1 : ℕ) : ℕ∞ω) E3 (TangentSpace I3 : N → Type _))
           (q : N),

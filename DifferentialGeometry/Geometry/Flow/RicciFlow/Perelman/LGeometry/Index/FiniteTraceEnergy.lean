@@ -30,7 +30,7 @@ private theorem linearCutoff_trace_energy_normalize (m delta v r energy speedSq 
       (delta ^ 2 / v) * ((1 / 2 : ℝ) * speedSq + 2 * v ^ 2 * r)) /
         (2 * delta ^ 2) =
       m / delta - v * r - energy / (2 * delta ^ 2) + speedSq / (4 * v) := by
-  field_simp [hdelta, hv] <;> ring
+  field_simp [hdelta, hv]; ring
 
 private theorem sum_sub_of_fin_matching {n : ℕ} (f g : Fin (n + 1) → ℝ)
     (hmatch : ∀ i : Fin n, f i.castSucc = g i.succ) :
@@ -135,7 +135,7 @@ theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
           (lVelocity (I := I) (alpha (Fin.last n)) v)
           (lVelocity (I := I) (alpha (Fin.last n)) v) / (4 * v) := by
   classical
-  haveI : ∀ i, IsManifold I 1 (M i) :=
+  have : ∀ i, IsManifold I 1 (M i) :=
     fun i => IsManifold.of_le (n := ∞) (by decide)
   let a := s 0
   let v := s (Fin.last (n + 1))

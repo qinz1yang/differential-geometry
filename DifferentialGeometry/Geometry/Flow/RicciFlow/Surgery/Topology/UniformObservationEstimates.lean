@@ -28,7 +28,7 @@ theorem exists_uniform_observation_estimates :
     ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),
       p₀.modelAccuracy ≤ εcap → Dcap ≤ p₀.modelRadius → mcap ≤ p₀.modelOrder →
       δbound ≤ δmax → ρbound ≤ ρmax → p₀.recenterConstant * δbound ≤ 1 / 2 →
-    ∀ (K : RetainedCoreHistory.{u}) (I : InitialIdentification P g K.toHistory)
+    ∀ (K : RetainedCoreHistory.{u}) (_ : InitialIdentification P g K.toHistory)
       (p : CutoffParameters)
       (records : ∀ i : Fin K.eventCount, GeometricCutoffRecord K.toHistory i p),
       K.horizon ≤ B → K.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →

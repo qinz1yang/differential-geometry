@@ -25,8 +25,8 @@ theorem boundaryPhase_positive_physical_domain (g : SmoothRiemannianMetric I M)
     (p : M) (hp : I.IsBoundaryPoint p) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
       (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-    let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-    let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    let _ := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    let _ := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
     ∀ (σ : E → TangentBundle 𝓘(ℝ, E) U) (W : Opens E),
       ContMDiffOn 𝓘(ℝ, E) (𝓘(ℝ, E)).tangent ∞ σ W →
@@ -39,8 +39,8 @@ theorem boundaryPhase_positive_physical_domain (g : SmoothRiemannianMetric I M)
           (σ v, s - a) ∈ k.geodesicFlowDomain := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
     (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-  let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+  let _ := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let _ := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k := boundaryInteriorAtlasMetric g
   dsimp only
   intro σ W hσ v hv δ a hδ ha hbirth hpole

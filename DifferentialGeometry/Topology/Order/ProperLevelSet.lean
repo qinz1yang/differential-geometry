@@ -9,7 +9,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 namespace DifferentialGeometry.Topology
 
 theorem levelSet_nonempty_isCompact_of_isProper
-    {X : Type*} [TopologicalSpace X] [LocallyCompactSpace X] [T2Space X]
+    {X : Type*} [TopologicalSpace X]
     {f : X → ℝ} (hf : IsProperMap f) (hcont : Continuous f)
     {C : Set X} (hC : IsPreconnected C) (hclosed : IsClosed C)
     {y : X} (hy : y ∈ C) {A B : ℝ} (hyA : f y ≤ A) (hAB : A ≤ B)

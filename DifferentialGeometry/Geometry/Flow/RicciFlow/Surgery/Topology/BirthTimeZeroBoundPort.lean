@@ -55,7 +55,7 @@ theorem derivativeBound_inputs_at_birth (H : RetainedCoreHistory.{u})
 
 private theorem exists_birth_persistence_inputs_eventually
     {P₀ : OrientedThreeStage.{u}} {g₀ : P₀.Metric}
-    {D q : ℕ → ℝ} {p₀ p : ℕ → CutoffParameters} {δb ρb : ℕ → ℝ}
+    {D q : ℕ → ℝ} {p₀ p : ℕ → CutoffParameters} {δb : ℕ → ℝ}
     {H : ℕ → RetainedCoreHistory.{u}}
     {records : ∀ n i, GeometricCutoffRecord (H n).toHistory i (p n)}
     (hinit : ∀ n, Nonempty (InitialIdentification P₀ g₀ (H n).toHistory))
@@ -239,7 +239,7 @@ theorem exists_eventually_isTracedRegion_at_birth_of_scalar_le_on_ball
     dsimp [Dcap]
     linarith
   obtain ⟨Rrad, -, m₀, -, ζ₀, δ₀, hζ₀, -, hδ₀, hB⟩ := hB Dcap hDs
-  obtain ⟨a₀, -, hHI, hev⟩ := exists_birth_persistence_inputs_eventually (ρb := ρb)
+  obtain ⟨a₀, -, hHI, hev⟩ := exists_birth_persistence_inputs_eventually
     hinit (fun n => (hq n).1) hpar hscale
   have hθev : ∀ᶠ n : ℕ in atTop, θ₁ ≤ θcap n := by
     filter_upwards [eventually_one_div_nat_add_one_le (show 0 < 1 - θ₁ by linarith)] with n hn

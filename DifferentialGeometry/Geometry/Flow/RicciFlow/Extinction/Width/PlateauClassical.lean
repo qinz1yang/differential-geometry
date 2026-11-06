@@ -258,7 +258,7 @@ theorem finite_lipschitz_spanning_disk [I.Boundaryless] [T2Space Q] [CompactSpac
   exact ⟨v.1, v.2, v.1.integrable_jacobian g⟩
 
 theorem classical_plateau_boundary_regularity
-    [I.Boundaryless] [T2Space Q]
+    [I.Boundaryless]
     (g : SmoothRiemannianMetric I Q) (hdim : Module.finrank ℝ E = 3)
     (gamma : Width.RegularLoop I Q)
     (hsmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ (Width.loopLift gamma.toContinuousLoop))
@@ -266,11 +266,7 @@ theorem classical_plateau_boundary_regularity
     (himm : ∀ t, Width.loopVelocity (I := I) gamma.toContinuousLoop t ≠ 0)
     (u : InteriorSmoothDisk (I := I) (Q := Q))
     (hconf : u.IsConformal g) (hharm : u.IsHarmonic g)
-    (htrace : Width.IsSignedWeaklyMonotoneTrace u.map gamma.toContinuousLoop)
-    (hfinite : IntegrableOn (Width.diskJacobian g u.map) (Metric.closedBall (0 : ℂ) 1))
-    (hmin : ∀ w : Width.SmoothDisk (I := I) (Q := Q),
-      (∀ theta, w.map (Width.diskBoundary theta) = gamma theta) →
-      Width.diskArea g u.map ≤ Width.diskArea g w.map) :
+    (htrace : Width.IsSignedWeaklyMonotoneTrace u.map gamma.toContinuousLoop) :
     ∃ w : Width.SmoothDisk (I := I) (Q := Q),
       w.map = u.map ∧ w.IsConformal g ∧ w.IsHarmonic g := by
   let U := diskExtension u.map

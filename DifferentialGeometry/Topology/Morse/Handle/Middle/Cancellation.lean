@@ -100,7 +100,7 @@ theorem exists_transverse (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ
   exact htr p hp q hq
 
 theorem exists_lowered_stage (hf : MorseStrip I f a b) (B : BlockConfig I f a b ℓ)
-    (hℓ : 2 ≤ ℓ) (hℓn : ℓ + 3 ≤ n) {q₁ q₂ : M} (hq₁ : q₁ ∈ B.upperIndexCriticalPoints) (hq₂ : q₂ ∈ B.upperIndexCriticalPoints)
+    {q₁ q₂ : M} (hq₁ : q₁ ∈ B.upperIndexCriticalPoints) (hq₂ : q₂ ∈ B.upperIndexCriticalPoints)
     (hne : q₁ ≠ q₂) :
     ∃ g₁ : M → ℝ, ModifiedWithin f a b g₁ ∧ ModifiedWithin f B.c b g₁ ∧ MorseStrip I g₁ a b ∧
       sameCritIn I f g₁ a b ∧ (∀ x ∈ B.crit, x ≠ q₂ → g₁ x = f x) ∧
@@ -122,8 +122,6 @@ theorem exists_lowered_stage (hf : MorseStrip I f a b) (B : BlockConfig I f a b 
         ∀ y : EuclideanSpace ℝ (Fin (ℓ + 1)), y ≠ 0 →
           D₁.leftSphereMap q₂ (ℓ + 1) ε₁ B.c y = B.D.leftSphereMap q₂ (ℓ + 1) B.ε B.c y := by
   classical
-  have _hℓ := hℓ
-  have _hℓn := hℓn
   have hq₁c : q₁ ∈ B.crit := (B.mem_upperIndexCriticalPoints.1 hq₁).1
   have hq₂c : q₂ ∈ B.crit := (B.mem_upperIndexCriticalPoints.1 hq₂).1
   have hfq₁ : f q₁ = B.β := B.hQ q₁ hq₁c (B.mem_upperIndexCriticalPoints.1 hq₁).2
@@ -623,7 +621,7 @@ theorem exists_slide_classes (hf : MorseStrip I f a b) (B : BlockConfig I f a b 
   have hq₂c : q₂ ∈ B.crit := (B.mem_upperIndexCriticalPoints.1 hq₂).1
   obtain ⟨g₁, hmod₁, hmod₁c, hg₁, hsame₁, hlev₁, hcrit₁, D₁, ε₁, hε₁, hε₁B, hεr₁, hchart₁,
     hcq₂, hq₂q₁, hunit₁, hslab₁, hnoc₁, hrmgap₁, ⟨φ₁, hφ₁c, ⟨m₁, M₁, hm₁, hφ₁b⟩, hφ₁V⟩,
-    hsph₁, hsph₂⟩ := exists_lowered_stage hf B hℓ hℓn hq₁ hq₂ hne
+    hsph₁, hsph₂⟩ := exists_lowered_stage hf B hq₁ hq₂ hne
   have hfq₁ : f q₁ = B.β := B.hQ q₁ hq₁c (B.mem_upperIndexCriticalPoints.1 hq₁).2
   have hg₁q₁ : g₁ q₁ = B.β := by rw [hlev₁ q₁ hq₁c hne, hfq₁]
   have hidx₁ : ∀ x ∈ B.crit, morseIndex I g₁ x = morseIndex I f x := fun x hx =>

@@ -57,8 +57,7 @@ def PrescribedCuspMeridianTop.restartStrong (M₀ : PrescribedCuspMeridianTop co
 
 theorem exists_primitive_meridian_of_compressible_seam_via_restart
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (hadm : hasAnalyticAdmissibility F δ)
-    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (K : ℕ)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
     (s : Fin (L.decomposition j C).boundary.count) (x : Torus)
@@ -68,7 +67,7 @@ theorem exists_primitive_meridian_of_compressible_seam_via_restart
       ∀ t : ℝ, ∀ ht : T₀ ≤ t, ∃ u : C(closedDisk, (postStage F.observation t).Carrier),
         isExteriorSpanningDisk (M.exterior.region t) (M.transported t (h₀.trans ht)) u) :
     Nonempty (PrescribedCuspMeridian L.cores) := by
-  obtain ⟨M⟩ := exists_primitive_meridian_top K hK δ hadm hdec L j hj C s x hcomp
+  obtain ⟨M⟩ := exists_primitive_meridian_top K L j hj C s x hcomp
   obtain ⟨T₀, h₀, disks⟩ := hP2After M
   exact ⟨M.restartStrong T₀ h₀ disks⟩
 

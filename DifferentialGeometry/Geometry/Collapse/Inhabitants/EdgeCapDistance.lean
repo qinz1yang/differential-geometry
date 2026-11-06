@@ -95,14 +95,10 @@ theorem capProductAxis_closed : IsClosed capProductAxis :=
 
 theorem capProduct_axis_infDist (ε : ℝ) (hε : 0 < ε) (p : ℝ × E2) :
     let capMetric := inducedMetricSpace (capProductMetric ε hε)
-    let _capUniform := capMetric.toUniformSpace
-    let _capEMetric := capMetric.toPseudoEMetricSpace
-    let _capPseudo := capMetric.toPseudoMetricSpace
+    let _ := capMetric.toPseudoMetricSpace
     Metric.infDist p capProductAxis = ε * ‖p.2‖ := by
   let capMetric := inducedMetricSpace (capProductMetric ε hε)
-  let _capUniform := capMetric.toUniformSpace
-  let _capEMetric := capMetric.toPseudoEMetricSpace
-  let _capPseudo := capMetric.toPseudoMetricSpace
+  let _ := capMetric.toPseudoMetricSpace
   have hmetric := inducedMetricSpace_hmetric (capProductMetric ε hε)
   have hd : dist p (p.1, 0) = ε * ‖p.2‖ := by
     have he : riemannianEDistOf (capProductMetric ε hε) p (p.1, 0) =
@@ -142,9 +138,7 @@ private theorem capHeight_axis_error_scalar (ε r n : ℝ) (hε : 0 ≤ ε)
 
 theorem capHeight_axis_error (ε : ℝ) (hε : 0 < ε) (p : ℝ × E2) :
     let capMetric := inducedMetricSpace (capProductMetric ε hε)
-    let _capUniform := capMetric.toUniformSpace
-    let _capEMetric := capMetric.toPseudoEMetricSpace
-    let _capPseudo := capMetric.toPseudoMetricSpace
+    let _ := capMetric.toPseudoMetricSpace
     |capHeight ε p.2 - Metric.infDist p capProductAxis| ≤ ε := by
   exact (congrArg (fun d : ℝ => |capHeight ε p.2 - d| ≤ ε)
     (capProduct_axis_infDist ε hε p)).mpr
@@ -154,22 +148,14 @@ theorem capHeight_axis_error (ε : ℝ) (hε : 0 < ε) (p : ℝ × E2) :
 
 def capProduct_toThree_Isometry (ε : ℝ) (hε : 0 < ε) :
     let threeMetric := inducedMetricSpace (capThreeMetric ε hε)
-    let _threeUniform := threeMetric.toUniformSpace
-    let _threeEMetric := threeMetric.toPseudoEMetricSpace
-    let _threePseudo := threeMetric.toPseudoMetricSpace
+    let _ := threeMetric.toPseudoEMetricSpace
     let productMetric := inducedMetricSpace (capProductMetric ε hε)
-    let _productUniform := productMetric.toUniformSpace
-    let _productEMetric := productMetric.toPseudoEMetricSpace
-    let _productPseudo := productMetric.toPseudoMetricSpace
+    let _ := productMetric.toPseudoEMetricSpace
     (ℝ × E2) ≃ᵢ E3 := by
   let threeMetric := inducedMetricSpace (capThreeMetric ε hε)
-  let _threeUniform := threeMetric.toUniformSpace
-  let _threeEMetric := threeMetric.toPseudoEMetricSpace
-  let _threePseudo := threeMetric.toPseudoMetricSpace
+  let _ := threeMetric.toPseudoEMetricSpace
   let productMetric := inducedMetricSpace (capProductMetric ε hε)
-  let _productUniform := productMetric.toUniformSpace
-  let _productEMetric := productMetric.toPseudoEMetricSpace
-  let _productPseudo := productMetric.toPseudoMetricSpace
+  let _ := productMetric.toPseudoEMetricSpace
   refine ⟨capProductCoordinates.toEquiv, ?_⟩
   intro p q
   change riemannianEDistOf (capThreeMetric ε hε)
@@ -200,22 +186,14 @@ theorem capThreeAxis_image : capProductCoordinates '' capProductAxis = capThreeA
 
 theorem capThree_axis_infDist (ε : ℝ) (hε : 0 < ε) (x : E3) :
     let threeMetric := inducedMetricSpace (capThreeMetric ε hε)
-    let _threeUniform := threeMetric.toUniformSpace
-    let _threeEMetric := threeMetric.toPseudoEMetricSpace
-    let _threePseudo := threeMetric.toPseudoMetricSpace
-    let productMetric := inducedMetricSpace (capProductMetric ε hε)
-    let _productUniform := productMetric.toUniformSpace
-    let _productEMetric := productMetric.toPseudoEMetricSpace
-    let _productPseudo := productMetric.toPseudoMetricSpace
+    let _ := threeMetric.toPseudoMetricSpace
     Metric.infDist x capThreeAxis = ε * ‖(capProductCoordinates.symm x).2‖ := by
   let threeMetric := inducedMetricSpace (capThreeMetric ε hε)
-  let _threeUniform := threeMetric.toUniformSpace
-  let _threeEMetric := threeMetric.toPseudoEMetricSpace
-  let _threePseudo := threeMetric.toPseudoMetricSpace
+  let _ := threeMetric.toPseudoEMetricSpace
+  let _ := threeMetric.toPseudoMetricSpace
   let productMetric := inducedMetricSpace (capProductMetric ε hε)
-  let _productUniform := productMetric.toUniformSpace
-  let _productEMetric := productMetric.toPseudoEMetricSpace
-  let _productPseudo := productMetric.toPseudoMetricSpace
+  let _ := productMetric.toPseudoEMetricSpace
+  let _ := productMetric.toPseudoMetricSpace
   let e := capProduct_toThree_Isometry ε hε
   have h := Metric.infDist_image e.isometry
     (x := capProductCoordinates.symm x) (t := capProductAxis)
@@ -226,22 +204,10 @@ theorem capThree_axis_infDist (ε : ℝ) (hε : 0 < ε) (x : E3) :
 
 theorem capThreeHeight_axis_error (ε : ℝ) (hε : 0 < ε) (x : E3) :
     let threeMetric := inducedMetricSpace (capThreeMetric ε hε)
-    let _threeUniform := threeMetric.toUniformSpace
-    let _threeEMetric := threeMetric.toPseudoEMetricSpace
-    let _threePseudo := threeMetric.toPseudoMetricSpace
-    let productMetric := inducedMetricSpace (capProductMetric ε hε)
-    let _productUniform := productMetric.toUniformSpace
-    let _productEMetric := productMetric.toPseudoEMetricSpace
-    let _productPseudo := productMetric.toPseudoMetricSpace
+    let _ := threeMetric.toPseudoMetricSpace
     |capThreeHeight ε x - Metric.infDist x capThreeAxis| ≤ ε := by
   let threeMetric := inducedMetricSpace (capThreeMetric ε hε)
-  let _threeUniform := threeMetric.toUniformSpace
-  let _threeEMetric := threeMetric.toPseudoEMetricSpace
-  let _threePseudo := threeMetric.toPseudoMetricSpace
-  let productMetric := inducedMetricSpace (capProductMetric ε hε)
-  let _productUniform := productMetric.toUniformSpace
-  let _productEMetric := productMetric.toPseudoEMetricSpace
-  let _productPseudo := productMetric.toPseudoMetricSpace
+  let _ := threeMetric.toPseudoMetricSpace
   change |capThreeHeight ε x - Metric.infDist x capThreeAxis| ≤ ε
   have h := capThree_axis_infDist ε hε x
   change Metric.infDist x capThreeAxis = ε * ‖(capProductCoordinates.symm x).2‖ at h

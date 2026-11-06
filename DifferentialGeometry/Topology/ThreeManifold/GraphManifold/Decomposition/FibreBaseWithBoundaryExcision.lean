@@ -810,7 +810,7 @@ private def punctureEmbeddingShiftDiffeomorph (v : PunctureE2) (hv : v 0 = 0) :
 
 private theorem punctureLiftImmersion
     {M N P : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 2) M]
-    [IsManifold (𝓡∂ 2) ∞ M] [TopologicalSpace N]
+    [TopologicalSpace N]
     [ChartedSpace (EuclideanHalfSpace 2) N] [IsManifold (𝓡∂ 2) ∞ N]
     {H : Type} [TopologicalSpace H] (J : ModelWithCorners ℝ PunctureE2 H)
     [TopologicalSpace P] [ChartedSpace H P]

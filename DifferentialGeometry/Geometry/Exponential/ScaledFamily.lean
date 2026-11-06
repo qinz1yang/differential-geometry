@@ -23,6 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {HN : Type*} [TopologicalSpace HN] {J : ModelWithCorners ℝ EN HN}
   {N : Type*} [TopologicalSpace N] [ChartedSpace HN N]
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] in
 theorem contMDiffAt_smul_tangent (V : N → TangentBundle I M) (a : N → ℝ) {p₀ : N}
     (hV : ContMDiffAt J I.tangent ∞ V p₀) (ha : ContMDiffAt J 𝓘(ℝ, ℝ) ∞ a p₀) :
     ContMDiffAt J I.tangent ∞
@@ -32,6 +33,7 @@ theorem contMDiffAt_smul_tangent (V : N → TangentBundle I M) (a : N → ℝ) {
   exact (DifferentialGeometry.Geometry.Collapse.contMDiff_totalSpace_smul
     (IB := I) (F := E) (V := TangentSpace I) (a p₀, V p₀)).comp p₀ hpair
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] in
 theorem contMDiff_smul_tangent (V : N → TangentBundle I M) (a : N → ℝ)
     (hV : ContMDiff J I.tangent ∞ V) (ha : ContMDiff J 𝓘(ℝ, ℝ) ∞ a) :
     ContMDiff J I.tangent ∞ (fun p : N => (⟨(V p).proj, a p • (V p).snd⟩ : TangentBundle I M)) :=

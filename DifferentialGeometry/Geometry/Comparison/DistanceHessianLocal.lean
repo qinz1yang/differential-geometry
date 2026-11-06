@@ -100,20 +100,14 @@ theorem hessFun_apply_congr_metric (g g' : SmoothRiemannianMetric I M)
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [chartChristoffel_congr_metric (I := I) g g' hW heq hx i j k]
 
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
+omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem metricRm04StandardAt_congr_metric (g g' : SmoothRiemannianMetric I M)
     {W : Set M} (hW : IsOpen W) (heq : ∀ z ∈ W, g'.inner z = g.inner z)
     {x : M} (hx : x ∈ W) (X Y Z V : TangentSpace I x) :
     metricRm04StandardAt (I := I) (M := M) g' x X Y Z V =
       metricRm04StandardAt (I := I) (M := M) g x X Y Z V := by
   classical
-  have _hSCH : SecondCountableTopology H := I.secondCountableTopology
-  have _hSCM : SecondCountableTopology M :=
-    ChartedSpace.secondCountable_of_sigmaCompact H M
-  have _hLCM : LocallyCompactSpace M :=
-    Manifold.locallyCompact_of_finiteDimensional (M := M) I
   let U : TopologicalSpace.Opens M := ⟨W, hW⟩
-  have _hLCU : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
   let _ : IsManifold I 1 M :=
     IsManifold.of_le (I := I) (M := M) (n := (∞ : WithTop ℕ∞))
       (by decide : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
@@ -132,7 +126,7 @@ theorem metricRm04StandardAt_congr_metric (g g' : SmoothRiemannianMetric I M)
   simp only [mfderiv_subtype_val] at h3
   exact h3
 
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
+omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem sectionalBoundedBelowAt_congr_metric (g g' : SmoothRiemannianMetric I M)
     {W : Set M} (hW : IsOpen W) (heq : ∀ z ∈ W, g'.inner z = g.inner z)
     {y : M} (hy : y ∈ W) {K : Real} :

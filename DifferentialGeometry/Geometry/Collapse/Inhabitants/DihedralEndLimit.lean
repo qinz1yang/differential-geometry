@@ -174,14 +174,14 @@ theorem exists_dihedralEndPointedApprox (ε L R δ : ℝ) (hε : 0 < ε) (hL : 0
     (b : Bool) (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
     (p : dihedralEndCarrier) (hδ : 0 < δ) (hδR : δ < R)
     (hmargin : dihedralEndHeight p + 9 * R ≤ L / 2) :
-    let _modelMetric : MetricSpace dihedralEndCarrier := inducedMetricSpace (dihedralEndMetric ε hε)
+    let : MetricSpace dihedralEndCarrier := inducedMetricSpace (dihedralEndMetric ε hε)
     let _targetMetric : MetricSpace
         (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier :=
       inducedMetricSpace (dihedralMetric ε L hε hL)
     @Nonempty (DifferentialGeometry.MetricGeometry.PointedBallApprox (dihedralEndMap.{u} L hL b A p) p R δ) := by
   let gM := dihedralEndMetric ε hε
   let gQ := dihedralMetric.{u} ε L hε hL
-  let _modelMetric : MetricSpace dihedralEndCarrier := inducedMetricSpace gM
+  let : MetricSpace dihedralEndCarrier := inducedMetricSpace gM
   let _targetMetric : MetricSpace
       (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier :=
     inducedMetricSpace gQ
@@ -326,7 +326,7 @@ theorem exists_dihedralEnd_nativeCharts (ε : ℝ) (hε : 0 < ε) (L c : ℕ →
     (hLt : Filter.Tendsto L Filter.atTop Filter.atTop)
     (hc : Filter.Tendsto c Filter.atTop (nhds cInf))
     (A : ℕ → EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) :
-    let _modelMetric : MetricSpace dihedralEndCarrier := inducedMetricSpace (dihedralEndMetric ε hε)
+    let : MetricSpace dihedralEndCarrier := inducedMetricSpace (dihedralEndMetric ε hε)
     ∃ jm : ∀ _i, PartialDiffeomorph (𝓡 3) (𝓡 3) dihedralEndCarrier
         (connectedSum projectiveThreeSpaceLift.{u} projectiveThreeSpaceLift.{u}).Carrier ∞,
       (∀ i, jm i (dihedralEndProjection (sphereCylinderRechartDiffeomorph (σ, cInf))) =
@@ -346,10 +346,10 @@ theorem exists_dihedralEnd_nativeCharts (ε : ℝ) (hε : 0 < ε) (L c : ℕ →
               (dihedralMetric ε (L (l + i0)) hε (hL (l + i0))))
             ((dihedralEndMetric ε hε).restrictOpen _)
             ((dihedralEndMetric ε hε).restrictOpen _) := by
-  let _modelMetric : MetricSpace dihedralEndCarrier := inducedMetricSpace (dihedralEndMetric ε hε)
-  let _endProper : ProperSpace dihedralEndCarrier :=
+  let : MetricSpace dihedralEndCarrier := inducedMetricSpace (dihedralEndMetric ε hε)
+  let : ProperSpace dihedralEndCarrier :=
     inducedMetricSpace_properSpace_of_riemannianMetricComplete (dihedralEndMetric_complete ε hε)
-  let _endSecondCountable : SecondCountableTopology dihedralEndCarrier :=
+  let : SecondCountableTopology dihedralEndCarrier :=
     EMetric.secondCountable_of_sigmaCompact dihedralEndCarrier
   let p := dihedralEndProjection (sphereCylinderRechartDiffeomorph (σ, cInf))
   let s : ℕ → ℝ := fun i => c i - cInf
@@ -380,10 +380,10 @@ theorem exists_dihedralEnd_nativeCharts (ε : ℝ) (hε : 0 < ε) (L c : ℕ →
   refine ⟨jm, hanchor, ?_⟩
   intro r hr
   let U : TopologicalSpace.Opens dihedralEndCarrier := ⟨Metric.ball p r, Metric.isOpen_ball⟩
-  let _endLocalCompact : LocallyCompactSpace dihedralEndCarrier := inferInstance
-  let _openLocalCompact : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
-  let _openSecondCountable : SecondCountableTopology U := inferInstance
-  let _openSigma : SigmaCompactSpace U := sigmaCompactSpace_of_locallyCompact_secondCountable
+  let : LocallyCompactSpace dihedralEndCarrier := inferInstance
+  let : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
+  let : SecondCountableTopology U := inferInstance
+  let : SigmaCompactSpace U := sigmaCompactSpace_of_locallyCompact_secondCountable
   have hsmall : ∀ᶠ i in Filter.atTop, |s i| < 1 := by
     have h := (continuous_abs.tendsto (0 : ℝ)).comp hs
     exact h.eventually (by

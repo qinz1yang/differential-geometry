@@ -1571,6 +1571,7 @@ private lemma broken_minimizer_ofReal_length_bound
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
     [RiemannianBundle (fun x : M => TangentSpace I x)] in
+omit [IsManifold I ∞ M] in
 private lemma chartGlue_eq_of_notMem_tsupport
     (c : M) (ξ : ℝ → M) (ηf βf : ℝ → ℝ) (w : E) (W : Set ℝ)
     (hWsub : ∀ t ∈ W, ξ t ∈ (chartAt H c).source) (Fξ : ℝ → ℝ → M)

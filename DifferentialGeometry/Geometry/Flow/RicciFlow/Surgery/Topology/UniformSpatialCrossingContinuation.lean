@@ -102,9 +102,7 @@ theorem exists_uniform_spatialCrossingContinuation :
     hεbar.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
   obtain ⟨C, hC1, hX5⟩ := hX5 ε hε hε11 hεW
   refine ⟨C, hC1, ?_⟩
-  intro P₀ g₀
-  intro B hB C1 C2 τmin Ctime Cgrad hC1le hC2le hτle C1s C2s Cs hC1s hC2s hCs κ phi θ hκ hphi
-    hθ
+  intro P₀ g₀ B hB C1 C2 τmin Ctime Cgrad hC1le hC2le hτle C1s C2s Cs hC1s hC2s hCs κ phi θ hκ hphi hθ
   by_contra hneg
   push Not at hneg
   choose qcan hqcan hneg using fun n : ℕ =>

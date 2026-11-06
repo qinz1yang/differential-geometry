@@ -136,7 +136,7 @@ noncomputable def cofactorNormal {V : Type*} [NormedAddCommGroup V] [InnerProduc
           (stdOrthonormalBasis ℝ V).toBasis A))ᵀ
       ((stdOrthonormalBasis ℝ V).toBasis.equivFun x))
 
-@[simp] theorem cofactorNormal_repr {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+theorem cofactorNormal_repr {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] (A : V →ₗ[ℝ] V) (x : V) :
     (stdOrthonormalBasis ℝ V).toBasis.equivFun (cofactorNormal A x) =
       Matrix.mulVec

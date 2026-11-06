@@ -35,7 +35,7 @@ theorem exists_strictMono_forall_of_forall_subseq {ι : Type*} (T : Finset ι)
       · exact hsub i (Finset.mem_insert_of_mem hiT) φ σ hσ (hP i hiT)
 
 theorem exists_strictMono_forall_tendsto_of_forall_seqCompactSpace
-    {ι X : Type*} [Finite ι] [TopologicalSpace X]
+    {ι X : Type*} [Finite ι]
     {Y : ι → Type*} [∀ i, TopologicalSpace (Y i)] [∀ i, SeqCompactSpace (Y i)]
     (F : ℕ → X) (f : ∀ i, X → Y i) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∀ i, ∃ y : Y i,

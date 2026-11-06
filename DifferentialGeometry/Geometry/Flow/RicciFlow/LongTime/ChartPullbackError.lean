@@ -123,23 +123,12 @@ theorem ckErr_le_chart (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
       _ = _ := by rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_add, Nat.cast_one]
   exact hmodsum
 
-theorem hchart_of_model (H : FiniteVolumeHyperbolicModel.{u})
-    (hmodel : ∀ (c : H.Carrier) (K : Set (EuclideanSpace ℝ (Fin 3))) (k : ℕ), IsCompact K →
-      K ⊆ (extChartAt (𝓡 3) c).target → ∃ δ C : ℝ, 0 < δ ∧ 0 ≤ C ∧
-        ∀ (F : H.Carrier → H.Carrier) (O : Set H.Carrier), IsOpen O →
-          ContMDiffOn (𝓡 3) (𝓡 3) ∞ F O → ∀ x ∈ K, (extChartAt (𝓡 3) c).symm x ∈ O →
-          F ((extChartAt (𝓡 3) c).symm x) ∈ (extChartAt (𝓡 3) c).source →
-          (∀ l ≤ k + 1, ‖iteratedFDeriv ℝ l (chartDisplacement (I := 𝓡 3) c F) x‖ < δ) →
-          ∀ l ≤ k, ‖iteratedFDeriv ℝ l (tensor0SModelInChart (I := 𝓡 3) 2 c (fun q : H.Carrier =>
-            ((continuousMultilinearCurryFin1 ℝ (TangentSpace (𝓡 3) q) ℝ).symm.toContinuousLinearMap.comp
-              ((1 : ℝ) • localPullInner H.metric F q - H.metric.inner q)).uncurryLeft)) x‖ ≤
-            C * ∑ l' ∈ Finset.range (k + 2), ‖iteratedFDeriv ℝ l' (chartDisplacement (I := 𝓡 3) c F) x‖) :
+theorem hchart_of_model (H : FiniteVolumeHyperbolicModel.{u}) :
     ∀ (A : CkAtlas (𝓡 3) H.Carrier) (D : Set H.Carrier) (k : ℕ) (ε : ℝ),
       IsCompact D → D ⊆ A.cover → 0 < ε → ∃ δ : ℝ, 0 < δ ∧
         ∀ (F : H.Carrier → H.Carrier) (O : Set H.Carrier), IsOpen O → D ⊆ O →
           ContMDiffOn (𝓡 3) (𝓡 3) ∞ F O → CkCloseInAtlas A D (k + 1) δ F →
           ∀ j : ℕ, j ≤ k → ∀ q ∈ D, metricPullbackError H H.metric 1 F j q ≤ ε := by
-  have _hmodel := hmodel
   intro A D k ε hD hDA hε
   obtain ⟨δ, hδ, h⟩ := DifferentialGeometry.Geometry.Riemannian.exists_ck_err_lt_of_ck_close
     H.metric A hD hDA k ε hε

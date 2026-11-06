@@ -478,8 +478,7 @@ private theorem localDivergence_chart_invariance_pos [I.Boundaryless]
     have hμ_V₀_pos : 0 < chartLocalMeasure (I := I) g α V₀ :=
       chartLocalMeasure_open_pos_under_boundaryless (I := I) g α hV₀_open ⟨x, hxV₀⟩ hV₀_sub_α
     have hLC : LocallyCompactSpace M := by
-      have _hE : ProperSpace E := FiniteDimensional.proper ℝ E
-      have _hH : LocallyCompactSpace H := I.locallyCompactSpace
+      have : LocallyCompactSpace H := I.locallyCompactSpace
       exact ChartedSpace.locallyCompactSpace H M
     obtain ⟨K, hK_compact, hxK_int, hK_sub_V₀⟩ :=
       exists_compact_subset hV₀_open hxV₀

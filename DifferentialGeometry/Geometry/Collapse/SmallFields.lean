@@ -188,8 +188,8 @@ variable (p : S.Carrier) (c : ℝ) (hc : 0 < c)
 
 @[instance_reducible] def smallModel_rescaledIsometry :
     letI smallMetric := S.metricSpace
-    letI _smallRescaled := smallMetric.rescale c hc
-    letI _sourceRescaled := mM.rescale c hc
+    letI := smallMetric.rescale c hc
+    letI := mM.rescale c hc
     S.Carrier ≃ᵢ M := by
   letI smallMetric := S.metricSpace
   exact S.isometryEquiv.rescale c hc
@@ -197,7 +197,7 @@ variable (p : S.Carrier) (c : ℝ) (hc : 0 < c)
 def smallModel_backCone {q : N} {δ : ℝ}
     (P : letI _smallRescaled := S.metricSpace.rescale c hc
       DifferentialGeometry.MetricGeometry.KleinerLottApprox p q δ) :
-    letI _sourceRescaled := mM.rescale c hc
+    letI := mM.rescale c hc
     DifferentialGeometry.MetricGeometry.KleinerLottApprox (S.diffeo p) q δ := by
   exact @DifferentialGeometry.MetricGeometry.KleinerLottApprox.comapSourceIsometryAt
     S.Carrier N M (S.metricSpace.rescale c hc) mN (mM.rescale c hc) p q δ P
@@ -210,8 +210,8 @@ omit [IsManifold I3 ∞ M] [TopologicalSpace N] [ChartedSpace E3 N] in
 theorem smallModel_backCone_apply {q : N} {δ : ℝ}
     (P : letI _smallRescaled := S.metricSpace.rescale c hc
       DifferentialGeometry.MetricGeometry.KleinerLottApprox p q δ) (x : M) :
-    letI _smallRescaled := S.metricSpace.rescale c hc
-    letI _sourceRescaled := mM.rescale c hc
+    letI := S.metricSpace.rescale c hc
+    letI := mM.rescale c hc
     (smallModel_backCone (mM := mM) S p c hc P).toFun x = P.toFun (S.diffeo.symm x) := rfl
 
 end MetricFields

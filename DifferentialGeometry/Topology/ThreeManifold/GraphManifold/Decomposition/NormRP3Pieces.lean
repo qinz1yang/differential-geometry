@@ -651,6 +651,7 @@ theorem mem_range_shellMap_iff {x : W.Carrier} :
     rw [hpush, hfv, transfer_apply hf]
 
 include hf hc hr hη hη4 in
+omit hη hη4 in
 theorem image_boundary_eq_shellMap_zero :
     P.map '' (𝓡∂ 3).boundary P.Piece = range fun z => P.shellMap f c η (z, iccZero) := by
   have hc1 : Metric.closedBall (0 : EuclideanSpace ℝ (Fin 3)) 1 ⊆ c.source :=

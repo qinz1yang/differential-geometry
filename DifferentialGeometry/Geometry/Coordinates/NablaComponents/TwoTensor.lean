@@ -135,7 +135,7 @@ theorem tensor0S_two_eval_coordFrame_sum
           simp [b, pair]
 
 omit [IsManifold I 2 M] in
-omit h_mfd in
+omit h_mfd [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] in
 theorem tensor0S_two_symm_of_coordFrame
     {Idx : Type*}
     {x₀ : M}
@@ -148,8 +148,6 @@ theorem tensor0S_two_symm_of_coordFrame
       A (fun q : Fin 2 => if q = 0 then Y else Z) =
         A (fun q : Fin 2 => if q = 0 then Z else Y) := by
   classical
-  have _complete : CompleteSpace 𝕜 := inferInstance
-  have _finite : FiniteDimensional 𝕜 E := inferInstance
   have hupd0 : ∀ (Y Z W : TangentSpace I x₀),
       Function.update (fun q : Fin 2 => if q = 0 then Y else Z) 0 W =
         (fun q : Fin 2 => if q = 0 then W else Z) := by

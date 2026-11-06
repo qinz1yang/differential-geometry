@@ -1082,10 +1082,6 @@ theorem eigenvectorChartRHSDiffNumerator_eLpNorm_le_eigenIndexUniform
     (α : M) (P₀ : TensorCompIdx (E := E) r s) (m : ℕ)
     (l : Fin (m + 1) → Fin (Module.finrank ℝ E))
     (fChartEffectivePrev : TensorEigenIdx (I := I) (M := M) g r s → EuclN → ℝ)
-    (h_prev_aesm : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
-      AEStronglyMeasurable (fChartEffectivePrev i)
-        ((volume : Measure EuclN).restrict
-          (chartPouKernel (I := I) (M := M) α)))
     (CatomA : ℝ) (eAtomA : ℕ) (hCatomA_nn : 0 ≤ CatomA)
     (hAtomA_bd : ∀ (i : TensorEigenIdx (I := I) (M := M) g r s)
         (a : Fin (Module.finrank ℝ E)),

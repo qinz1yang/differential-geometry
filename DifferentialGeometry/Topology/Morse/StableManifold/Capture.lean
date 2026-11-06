@@ -20,6 +20,7 @@ variable {n : ℕ} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpac
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Space M] [I.Boundaryless]
   {f : M → ℝ} {a b : ℝ} {crit : Finset M}
 
+omit [I.Boundaryless] in
 theorem exists_shrinkAll_factor (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (D : GradientLikeStrip I f a b crit) {ρ : ℝ} (hρ : 0 < ρ)
     (hle : ∀ p hp, ρ ≤ (D.chart p hp).r₀) :
@@ -32,7 +33,6 @@ theorem exists_shrinkAll_factor (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
       ∃ φ : M → ℝ, Continuous φ ∧ (∃ m M₀, 0 < m ∧ ∀ x, m ≤ φ x ∧ φ x ≤ M₀) ∧
         ∀ x, E.V x = φ x • D.V x := by
   classical
-  have _hB : I.Boundaryless := inferInstance
   obtain ⟨E, hE1, hE2, hE3, hE4⟩ := GradientLikeStrip.exists_shrinkAll hf D hρ hle
   have hρ2 : (0 : ℝ) < ρ / 2 := by positivity
   set g : ∀ p ∈ crit, (Fin n → ℝ) → ℝ := fun p hp y =>
@@ -333,12 +333,11 @@ theorem exists_mem_stable_cell_of_forall_flow_le (hf : MorseStrip I f a b) (D : 
     exact hPshift x t ht0'.le (key _ _ (lt_of_eq_of_lt heq hft) hbd' rfl)
 
 theorem exists_mem_unstable_cell_of_forall_flow_ge (hf : MorseStrip I f a b) (D : GradientLikeStrip I f a b crit)
-    (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {c : ℝ} (hac : a < c) {x : M}
+    {c : ℝ} (hac : a < c) {x : M}
     (hx : f x ≤ b) (hbd : ∀ t, 0 ≤ t → c ≤ f (D.flow t x)) :
     ∃ r, ∃ hr : r ∈ crit, c ≤ f r ∧ ∃ T, 0 ≤ T ∧ D.flow T x ∈ (D.chart r hr).χ ''
       {y | morseNorm n y < D.rm r hr ∧ negPart (D.chart r hr).hk y = 0} := by
   classical
-  have _hcrit := hcrit
   have hsm : ContMDiff I 𝓘(ℝ, ℝ) ∞ f := hf.smooth
   set g : M → ℝ := fun p => if hp : p ∈ crit then min (D.chart p hp).r₀ (D.rm p hp / 2) else 1
     with hgdef

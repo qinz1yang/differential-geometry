@@ -18,7 +18,7 @@ open Set Topology Metric
 namespace DifferentialGeometry.Topology
 
 private theorem interior_affineSpan_finset_eq_empty {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E] {s : Finset E}
+    [NormedSpace ℝ E] {s : Finset E}
     (hs : s.card ≤ Module.finrank ℝ E) :
     interior (affineSpan ℝ (s : Set E) : Set E) = ∅ := by
   classical

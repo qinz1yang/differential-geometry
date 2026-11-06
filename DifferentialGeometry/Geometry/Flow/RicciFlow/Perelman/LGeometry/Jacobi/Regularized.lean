@@ -1399,7 +1399,7 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
-@[simp] theorem lRegularizedJacobiPair_zero
+theorem lRegularizedJacobiPair_zero
     (S : SolutionOn (I := I) (M := M) D) (T : Real)
     (alpha : Real → M) (Y : ∀ s, TangentSpace I (alpha s))
     (W : TangentSpace I (alpha 0)) :

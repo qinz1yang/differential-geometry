@@ -56,7 +56,7 @@ theorem SlimSurfaceFactor.zeroCarrier_val (P : SlimProductModel c K) (Q : SlimSu
 
 theorem SlimSurfaceFactor.zeroCarrier_contMDiff {P : SlimProductModel c K}
     (Q : SlimSurfaceFactor P) (hK : 4 ≤ K) :
-    letI _slimZeroCharts := splittingFactorChartedSpace P.G
+    letI := splittingFactorChartedSpace P.G
       (by exact_mod_cast (show 2 ≤ K - 2 by omega))
       P.enorm P.e
     ContMDiff (𝓡 2) 𝓘(ℝ, P2) 1 (Q.zeroCarrier P) := by
@@ -71,7 +71,7 @@ theorem SlimSurfaceFactor.zeroCarrier_contMDiff {P : SlimProductModel c K}
 
 theorem SlimSurfaceFactor.zeroCarrier_mfderiv_injective {P : SlimProductModel c K}
     (Q : SlimSurfaceFactor P) (hK : 4 ≤ K) :
-    letI _slimZeroCharts := splittingFactorChartedSpace P.G
+    letI := splittingFactorChartedSpace P.G
       (by exact_mod_cast (show 2 ≤ K - 2 by omega))
       P.enorm P.e
     ∀ s : Q.S, Injective (mfderiv (𝓡 2) 𝓘(ℝ, P2) (Q.zeroCarrier P) s) := by
@@ -103,9 +103,9 @@ theorem SlimSurfaceFactor.zeroCarrier_mfderiv_injective {P : SlimProductModel c 
 
 theorem SlimSurfaceFactor.product_eq_carrier {P : SlimProductModel c K}
     (Q : SlimSurfaceFactor P) (hK : 4 ≤ K) :
-    letI _slimZeroCharts := splittingFactorChartedSpace P.G
+    letI := splittingFactorChartedSpace P.G
       (by exact_mod_cast (show 2 ≤ K - 2 by omega)) P.enorm P.e
-    letI _slimZeroManifold := splittingFactor_isManifold_one P.G
+    letI := splittingFactor_isManifold_one P.G
       (by exact_mod_cast (show 2 ≤ K - 2 by omega)) P.enorm P.e
     (fun q : ℝ × Q.S => P.e.symm (toLp 2 (q.1, Q.ψ q.2))) =
       fun q : ℝ × Q.S => splittingProductDiffeomorph P.G
@@ -123,9 +123,9 @@ theorem SlimSurfaceFactor.product_eq_carrier {P : SlimProductModel c K}
 
 theorem SlimSurfaceFactor.product_mfderiv_carrier {P : SlimProductModel c K}
     (Q : SlimSurfaceFactor P) (hK : 4 ≤ K) (s : Q.S) (v : ℝ × E2) :
-    letI _slimZeroCharts := splittingFactorChartedSpace P.G
+    letI := splittingFactorChartedSpace P.G
       (by exact_mod_cast (show 2 ≤ K - 2 by omega)) P.enorm P.e
-    letI _slimZeroManifold := splittingFactor_isManifold_one P.G
+    letI := splittingFactor_isManifold_one P.G
       (by exact_mod_cast (show 2 ≤ K - 2 by omega)) P.enorm P.e
     mfderiv (𝓘(ℝ, ℝ).prod (𝓡 2)) (𝓡 3)
         (fun q : ℝ × Q.S => P.e.symm (toLp 2 (q.1, Q.ψ q.2))) (0, s) v =

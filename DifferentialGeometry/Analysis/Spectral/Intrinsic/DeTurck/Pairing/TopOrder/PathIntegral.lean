@@ -452,7 +452,7 @@ theorem ricciDeTurckTopOrderPairingCoefficient_joint_contDiff
             ((q i).trans (Equiv.swap (0 : Fin 4) 1)))))
   simpa only [Fin.sum_univ_three] using hall
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private theorem edgeTopPartner_combination_joint
     (g : SmoothRiemannianMetric I M) (S : Set Real)
     (C : Equiv.Perm (Fin 4) → Real → SmoothCcTensor g 0 4)

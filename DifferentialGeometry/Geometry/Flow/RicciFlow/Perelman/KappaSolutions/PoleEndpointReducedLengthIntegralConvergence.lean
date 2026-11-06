@@ -92,7 +92,7 @@ private theorem integrable_limit_and_integral_convergence
   have hcoordJ : MapsTo (fun z : E × ℝ => ((extChartAt I x).symm z.1, z.2))
       C (J ×ˢ Icc a c) := fun _ hz => ⟨hKJ hz.1, hz.2⟩
   have hcontinuous := eventually_continuousOn_poleEndpoint_redLength_on_compact_time_interval
-    F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ (c := c) ha hbase
+    F hcar hreg b hbmem tau q hsigma Phi R co kappa hancient p hJ (c := c) ha hbase
   have hmeas : ∀ᶠ k in atTop,
       AEStronglyMeasurable (fun z => w z * f k z) (ν.restrict C) := by
     filter_upwards [hrho.eventually hcontinuous] with k hk
@@ -195,7 +195,7 @@ theorem integrableOn_poleEndpoint_redLength_limit_chart
 
 theorem eventually_integrableOn_poleEndpoint_redLength_chart
     (Phi : PointedCGHMaps Y P phi)
-    (R : SmoothRiemannianMetric I P.M) (hR : RiemannianMetricComplete R)
+    (R : SmoothRiemannianMetric I P.M)
     {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
     (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
     (kappa : ℕ → ℝ) (hancient : ∀ i, IsAncientKappaSolution (kappa i) ((U).term i))
@@ -221,7 +221,7 @@ theorem eventually_integrableOn_poleEndpoint_redLength_chart
   have hcoordJ : MapsTo (fun z : E × ℝ => ((extChartAt I x).symm z.1, z.2))
       (K ×ˢ Icc a c) (J ×ˢ Icc a c) := fun _ hz => ⟨hKJ hz.1, hz.2⟩
   filter_upwards [eventually_continuousOn_poleEndpoint_redLength_on_compact_time_interval
-    F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ (c := c) ha hbase]
+    F hcar hreg b hbmem tau q hsigma Phi R co kappa hancient p hJ (c := c) ha hbase]
     with k hk
   exact (hw.mul (hk.comp hcoord hcoordJ)).integrableOn_compact (hK.prod isCompact_Icc)
 

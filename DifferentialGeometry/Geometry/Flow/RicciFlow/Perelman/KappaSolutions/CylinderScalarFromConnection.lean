@@ -44,9 +44,7 @@ private theorem cylinder_scalar_basis_inr {Idx : Type*} {x : SphereTwo}
     ((b.prod_apply_inr_snd (Module.Basis.singleton Unit ℝ) i).trans
       (Module.Basis.singleton_apply Unit ℝ i))
 
-private theorem cylinder_scalar_native_from_connection
-    [IsManifold (𝓡 2) ∞ SphereTwo]
-    [IsManifold SpatialNeckCylinderModel ∞ SpatialNeckCylinder] (p : SpatialNeckCylinder) :
+private theorem cylinder_scalar_native_from_connection (p : SpatialNeckCylinder) :
     metricScalarAt doubleSphereCylinderMetric p = 1 := by
   classical
   rcases p with ⟨x, s⟩

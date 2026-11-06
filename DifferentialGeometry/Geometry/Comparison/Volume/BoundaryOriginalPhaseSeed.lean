@@ -63,8 +63,8 @@ theorem boundary_original_phase_seed (V : Opens (E × ℝ)) (R : E × ℝ → M)
     (henter : ∀ q ∈ V, I.IsInteriorPoint (R q)) (v₀ : E) (a : ℝ) (hva : (v₀, a) ∈ V) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
       (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-    let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-    let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    letI := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    letI := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     ∃ ρ : E × ℝ → U, ∃ σ : E → TangentBundle 𝓘(ℝ, E) U,
       (∀ q ∈ V, (ρ q : M) = R q) ∧
       ContMDiffOn (𝓘(ℝ, E).prod 𝓘(ℝ)) 𝓘(ℝ, E) ∞ ρ V ∧
@@ -75,8 +75,8 @@ theorem boundary_original_phase_seed (V : Opens (E × ℝ)) (R : E × ℝ → M)
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
     (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
   let Φ := DifferentialGeometry.Manifold.interiorAtlasDiffeomorph I ∞ (M := U)
-  let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+  let interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   dsimp only
   let p : U := ⟨R (v₀, a), henter (v₀, a) hva⟩
   let ρ : E × ℝ → U := fun q => if hq : I.IsInteriorPoint (R q) then ⟨R q, hq⟩ else p

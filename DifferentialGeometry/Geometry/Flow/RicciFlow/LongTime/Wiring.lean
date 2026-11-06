@@ -22,12 +22,11 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
 theorem hasEventualDerivativeBounds_of_supplies {P : OrientedThreeStage.{u}} {g : P.Metric}
-    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
+    (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (slices : ℕ → RegularSlice F.observation)
     (htimes : ∀ j : ℕ, (j : ℝ) < (slices j).time)
-    (hnonempty : ∀ j : ℕ, Nonempty (slices j).stage.Carrier)
     (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
     (Hp : AnalyticSurgeryProfile F δ)
     (hP1 : hasLinkedCanonicalWindows Hp) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (hP3 : hasAllOrderCanonicalCollarWitnesses Hp) (hP4 : hasExplicitConeToleranceBound Hp)
@@ -64,7 +63,7 @@ theorem hasEventualDerivativeBounds_of_supplies {P : OrientedThreeStage.{u}} {g 
   obtain ⟨b, T, A, hb, hphys⟩ :=
     hW1_of_enhanced F K δ Hp hdec hP1 Ctime hP2 hP3 hP4
       (macro_whole_ball_of_g2 Hp hdec hG2) hMicro
-  exact late_derivative_tests_of_flow_allBranches F K hK δ hadm hdec slices htimes hnonempty L
+  exact late_derivative_tests_of_flow_allBranches F K δ hadm hdec slices htimes L
     (fun _ hn S a v Lr => seedHyperbolicOnFixedBallsSeq_of_canonicalNeighborhood_and_backwardSeed Hp hdec hn hP6 hG2 S a v Lr)
     (exists_normalized_bound_of_physical F K b T A hb hphys)
 

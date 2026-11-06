@@ -105,7 +105,6 @@ private theorem exists_local_section_eq_neg_one
 omit [FiniteDimensional ℝ F] in
 theorem exists_compactly_supported_section_eq_neg_one_of_local
     [IsManifold I (↑(⊤ : ℕ∞) : WithTop ℕ∞) M] [T2Space M] [SigmaCompactSpace M]
-    [ContMDiffVectorBundle (↑(⊤ : ℕ∞) : WithTop ℕ∞) F V I]
     (φ : ∀ x, V x →L[ℝ] ℝ)
     {K : Set M} (hK : IsCompact K)
     (hloc : ∀ x₀ ∈ K, ∃ U : Set M, x₀ ∈ U ∧ IsOpen U ∧ ∃ W : ∀ x, V x,

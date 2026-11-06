@@ -24,7 +24,7 @@ private theorem neck_recentering_self_band {R C : ℝ} (hR : 0 < R) (hC : 1 ≤ 
   simpa only [mul_comm] using hupper
 
 private theorem neck_recentering_fiber_bound {δ C R S : ℝ}
-    (hδsmall : δ < 1 / 20000) (hC : 1 ≤ C) (hR : 0 < R) (hS : 0 < S)
+    (hδsmall : δ < 1 / 20000) (hC : 1 ≤ C) (hS : 0 < S)
     (hband : R / (2 * C) < S) :
     Real.sqrt (1 + δ) * (1 / 2 : ℝ) * Real.sqrt R ≤ 2 * C * Real.sqrt S := by
   have hsqrt : Real.sqrt (1 + δ) ≤ 2 := by
@@ -110,7 +110,7 @@ theorem TerminalLimitMetric.exists_spatial_neck_near_high_point_of_canonical_nei
       apply hzv.trans (ENNReal.ofReal_le_ofReal ?_)
       norm_num
       apply (div_le_div_iff₀ hrootv hrootx).mpr
-      nlinarith only [neck_recentering_fiber_bound hδsmall hC2 hxpos hRv hRvband.1]
+      nlinarith only [neck_recentering_fiber_bound hδsmall hC2 hRv hRvband.1]
     refine ⟨v, nk, hRvband.1, hRvband.2, ?_⟩
     calc
       _ ≤ riemannianEDistOf L.metric x z + riemannianEDistOf L.metric z v :=

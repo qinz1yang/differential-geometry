@@ -88,6 +88,7 @@ private theorem compressedGerm_unscaled {S : CompactCarrier.{u}}
   simpa only [hid] using he
 
 include h3 hι hr hΓ hb hbij hO in
+omit hbij in
 theorem exists_canonicalRestoredPlugData :
     let S := E.plugComponentCapCarrier h hlin d hs hI heq hc hn hρ hρ1 havρ
       (fibrePlugCutSideEquiv.symm t)
@@ -138,7 +139,7 @@ theorem exists_canonicalRestoredPlugData :
     h hlin d hs heq hc hn (fibrePlugCutSideEquiv.symm t)
   obtain ⟨εs, g, _, σ, hσ, hσ1, hgc, _, ε, hr1, H, hleft, hright, hm⟩ :=
     E.exists_plugMarkedFactorRestoration h hlin d hs hI heq hc hn hρ hρ1 havρ t
-      M φ h3 K ι Γ hK hι hr hΓ hb hbij hO
+      M φ h3 K ι Γ hK hι hr hΓ hb hO
   let ψ := E.boundedPlugMeridionalMarking h hlin εs
   let f := markedRestorationMatching ψ ε
   have hr0 := (plugCoreCollarTransport_reversal_iff (E := E) (h := h) (hlin := hlin)

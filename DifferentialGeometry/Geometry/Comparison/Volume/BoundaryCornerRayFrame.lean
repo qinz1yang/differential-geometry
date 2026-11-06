@@ -35,13 +35,9 @@ theorem geodesicFlowDomain_univ_of_complete
     ⟨G.toRiemannianMetric⟩
   let _continuous : IsContinuousRiemannianBundle E (fun x : E => TangentSpace 𝓘(ℝ, E) x) :=
     ⟨⟨G.inner, G.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
-  let _metrizable : TopologicalSpace.MetrizableSpace E :=
-    Manifold.metrizableSpace (I := 𝓘(ℝ, E)) (M := E)
-  let _emetric : PseudoEMetricSpace E :=
-    (DifferentialGeometry.inducedEMetricSpace (I := 𝓘(ℝ, E)) G).toPseudoEMetricSpace
-  let _uniform : UniformSpace E := ‹PseudoEMetricSpace E›.toUniformSpace
+  let := (DifferentialGeometry.inducedEMetricSpace (I := 𝓘(ℝ, E)) G).toPseudoEMetricSpace
+  let := ‹PseudoEMetricSpace E›.toUniformSpace
   have hcompleteE : CompleteSpace E := hcomplete.complete
-  let _riemannian : IsRiemannianManifold 𝓘(ℝ, E) E := ⟨by intro x z; rfl⟩
   exact Bundle.ContMDiffRiemannianMetric.geodesicFlowDomain_eq_univ_of_isMetricNorm G
     (isMetricNorm_of_riemannianBundle (I := 𝓘(ℝ, E)) G)
 
@@ -143,8 +139,8 @@ theorem originalCorner_pole_frame_of_basis
     (heperp : ∀ i, G.inner (τ 0) (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) τ 0 1) (e i) = 0) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
       (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-    let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-    let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
     ∃ Φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) U E ∞,
     ∃ Z : ι → ∀ t : ℝ, TangentSpace 𝓘(ℝ, E) (τ t),
@@ -187,8 +183,8 @@ theorem originalCorner_pole_frame_of_basis
           (curveVelocity (I := 𝓘(ℝ, E)) (fun r => Φ.symm (τ (r + a))) s) = 1) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
     (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-  let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   dsimp only
   let J : Set ℝ := Ioo (-a) (L - a)
   have hL : 0 < L := lt_trans ha haL
@@ -346,8 +342,8 @@ theorem exists_boundary_corner_ray_pole_frame (g : SmoothRiemannianMetric I M) (
     (b : modelBoundary.boundaryE) (hb : extChartAt I p p = modelBoundaryParam I b) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
       (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-    let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-    let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     let k := boundaryInteriorAtlasMetric g
     ∃ G : SmoothRiemannianMetric 𝓘(ℝ, E) E, RiemannianMetricComplete G ∧
       ∃ O : Opens E, extChartAt I p p ∈ O ∧
@@ -468,8 +464,8 @@ theorem exists_boundary_corner_ray_pole_frame (g : SmoothRiemannianMetric I M) (
                         0)) := by
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
     (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-  let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   let k : SmoothRiemannianMetric 𝓘(ℝ, E) U := boundaryInteriorAtlasMetric g
   obtain ⟨G, hGdata⟩ := exists_boundary_common_pole_initial_frame g p b hb
   have hcomplete := hGdata.1
@@ -504,7 +500,6 @@ theorem exists_boundary_corner_ray_pole_frame (g : SmoothRiemannianMetric I M) (
   let y := extChartAt I p p
   have hy : y = extChartAt I p p := rfl
   have hcompleteFlow := boundaryPoleFlowFamily_complete G hcomplete y v
-  have _hmem := hcompleteFlow.1
   have hτ := hcompleteFlow.2.1
   have hgeo := hcompleteFlow.2.2.1
   have hτ0 := hcompleteFlow.2.2.2.1
@@ -568,7 +563,6 @@ theorem exists_boundary_corner_ray_pole_frame (g : SmoothRiemannianMetric I M) (
   have hFpar := hframe.2.2.2.2.2.2.2.2.2.1
   have hFON := hframe.2.2.2.2.2.2.2.2.2.2.1
   have hFperp := hframe.2.2.2.2.2.2.2.2.2.2.2.1
-  have _hFunit := hframe.2.2.2.2.2.2.2.2.2.2.2.2
   have htransfer := cornerRayBinding_transfer_frame k
     (fun q => Φ.symm (τ (q + a))) (fun q => boundaryPhasePoint k σ v q)
     (fun i q => mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Φ.symm : E → U)

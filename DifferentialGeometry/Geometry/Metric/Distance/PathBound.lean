@@ -23,7 +23,6 @@ theorem edist_le_mul_pathELength_of_enorm_mfderiv_le
     [TopologicalSpace N] [ChartedSpace G N]
     [∀ x : M, ENorm (TangentSpace I x)]
     [∀ y : N, ENorm (TangentSpace J y)]
-    [∀ x : M, ENormSMulClass ℝ (TangentSpace I x)]
     [∀ y : N, ENormSMulClass ℝ (TangentSpace J y)]
     {f : M → N} {U : Set M} (hU : IsOpen U) (hf : ContMDiffOn I J 1 f U)
     {γ : ℝ → M} {a b C : ℝ} (hC : 0 ≤ C) (hab : a ≤ b)

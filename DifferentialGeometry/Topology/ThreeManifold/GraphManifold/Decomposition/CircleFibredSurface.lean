@@ -701,7 +701,7 @@ section TorusParam
 open DifferentialGeometry.Topology.Ehresmann.CircleFibre
 
 private theorem contMDiff_cut_param {S : Type u} [TopologicalSpace S]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S] [IsManifold (𝓡 2) ∞ S]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S]
     (E : ℝ × AddCircle (1 : ℝ) → S)
     (hE : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ E)
     (hEper : ∀ θ ∈ Icc (-1 / 3 : ℝ) (1 / 3), ∀ z, E (θ + 1, z) = E (θ, z)) :
@@ -757,7 +757,7 @@ private theorem contMDiff_cut_param {S : Type u} [TopologicalSpace S]
       (((contMDiffAt_angleLift hy).comp (y, z) contMDiffAt_fst).prodMk contMDiffAt_snd)
 
 private theorem injective_mfderiv_cut_param {S : Type u} [TopologicalSpace S]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S] [IsManifold (𝓡 2) ∞ S]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S]
     (p : S → Circle) (hp : ContMDiff (𝓡 2) (𝓡 1) ∞ p)
     (Ψ : AddCircle (1 : ℝ) × ℝ → S)
     (hΨ : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) (𝓡 2) ∞ Ψ)

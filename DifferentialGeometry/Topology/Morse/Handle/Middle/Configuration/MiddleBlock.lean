@@ -27,13 +27,12 @@ namespace GradientLikeStrip
 variable {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Space M] [I.Boundaryless]
   {f : M → ℝ} {a b : ℝ} {crit : Finset M}
 
-theorem dimH_image_sardMap_lt (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
+theorem dimH_image_sardMap_lt (D : GradientLikeStrip I f a b crit)
     {p q : M} (hp : p ∈ crit) (hq : q ∈ crit) {ε c η : ℝ} (hε : 0 < ε)
     (hεR : 2 * ε ≤ (D.chart q hq).R ^ 2)
     (hle : (D.chart q hq).k ≤ (D.chart p hp).k) (hkp : 1 ≤ (D.chart p hp).k) :
     dimH (D.sardMap p hq ε c η hp '' D.sardDom p hq ε c η hp) < ((D.chart p hp).k : ENNReal) := by
   classical
-  have _hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f := hf
   have key : ∀ (k : ℕ) (S : (Fin k → ℝ) → EuclideanSpace ℝ (Fin (D.chart p hp).k))
       (U : Set (Fin k → ℝ)), (∀ w ∈ U, w ≠ 0) →
       (∀ w ∈ U, ∀ t : ℝ, 0 < t → t • w ∈ U ∧ S (t • w) = S w) →
@@ -239,7 +238,7 @@ theorem exists_twist_stage_index (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
   have hkp1 : 1 ≤ (D.chart p hp).k := by rw [hkp]; exact hμ
   have hdimq : ∀ q : {q // q ∈ Q}, dimH (D.sardMap p (hQ q.1 q.2) ε c η hp ''
       D.sardDom p (hQ q.1 q.2) ε c η hp) < ((D.chart p hp).k : ENNReal) := fun q =>
-    dimH_image_sardMap_lt hf D hp (hQ q.1 q.2) hε (hεR q.1 (hQ q.1 q.2))
+    dimH_image_sardMap_lt D hp (hQ q.1 q.2) hε (hεR q.1 (hQ q.1 q.2))
       (by rw [hkQ q.1 (hQ q.1 q.2) q.2, hkp]) hkp1
   have hdimF : dimH F < ((D.chart p hp).k : ENNReal) := by
     rw [hF, dimH_iUnion]

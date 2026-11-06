@@ -502,7 +502,7 @@ theorem localizedSpacetimeRpowMoment_gain_le_of_supersolution
       (fun x => by
         exact
           spatialCutoffBetween_gradient_le (I := I) g rho
-            hlevel₀₁ hlevel₁₂ hB hrho x)
+            hlevel₀₁ hlevel₁₂ hrho x)
       houterMass.le
   have hbridge := localizedSpacetimeRpowMoment_gain_le n rho u hu hpos
     haInner hlevel₁₂ hlevel₂₃ (q := q)

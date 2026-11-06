@@ -15,7 +15,7 @@ namespace DifferentialGeometry
 namespace Analysis
 
 theorem norm_l2_le_of_pointwise_convolution_bound {α V : Type*} [MeasurableSpace α]
-    [NormedAddCommGroup V] (μ : Measure α) [IsFiniteMeasure μ]
+    [NormedAddCommGroup V] (μ : Measure α)
     (Z : α → V) (C D : ℕ → α → V) (j : ℕ) (G R Λ : ℝ) (cC cCS cD cDS : ℕ → ℝ)
     (hG : 0 ≤ G) (_hR : 0 ≤ R) (hΛ : 0 ≤ Λ)
     (_hC_nn : ∀ i, 0 ≤ cC i) (_hCS_nn : ∀ i, 0 ≤ cCS i)

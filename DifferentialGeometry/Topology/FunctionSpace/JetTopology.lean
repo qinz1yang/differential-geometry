@@ -15,7 +15,7 @@ namespace DifferentialGeometry
 
 theorem continuous_of_continuous_iteratedDeriv
     {P X K : Type*} (F : ℕ → Type*) [TopologicalSpace P]
-    [∀ m, NormedAddCommGroup (F m)] [∀ m, NormedSpace ℝ (F m)]
+    [∀ m, NormedAddCommGroup (F m)]
     [TopologicalSpace K] (hK : IsCompact (Set.univ : Set K))
     (jet : (m : ℕ) → X → K → F m) (T : TopologicalSpace X)
     (hT : T = TopologicalSpace.generateFrom {U | ∃ m f0 ε, 0 < ε ∧

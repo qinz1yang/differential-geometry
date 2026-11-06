@@ -23,7 +23,7 @@ theorem portLoopMap_mem_region {L : LateCutFamily F K slices}
   have hs : E.start ≤ t := ht
   have hcore := E.after_cores.trans ht
   unfold PersistentCuspExterior.region
-  rw [dif_pos hs]
+  rw [dite_eq_left hs]
   intro hmem
   rw [mem_iUnion] at hmem
   obtain ⟨j, w, ⟨c, hc, rfl⟩, hw⟩ := hmem

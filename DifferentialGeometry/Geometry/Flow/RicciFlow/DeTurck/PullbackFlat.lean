@@ -31,29 +31,7 @@ omit [SigmaCompactSpace M] in
 theorem hamiltonDeTurck_pullback_isRicciFlow_flat
     (g_bg : SmoothRiemannianMetric I M)
     (g_DT : ℝ → SmoothRiemannianMetric I M) (T : ℝ)
-    (hDT_deriv : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
-      HasDerivWithinAt (fun s : ℝ => (g_DT s).inner x v w)
-        (deTurckRicciRHS (I := I) g_bg (g_DT t) x v w) (Set.Ici 0) t)
     (Φ_fam : ℝ → M ≃ₘ⟮I, I⟯ M)
-    (T' P' : ℝ → ∀ x : M, TangentSpace I x → (E →L[ℝ] E))
-    (hv_flat : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ x : M, ∀ v : TangentSpace I x,
-      RawVariationalIdentityFlat (I := I) Φ_fam t x v (T' t x v) (P' t x v))
-    (hcorr : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ x : M, ∀ v : TangentSpace I x,
-      (T' t x v) (mfderiv I I (Φ_fam t : M → M) x v) + (P' t x v) v
-        = negCovariantSlotValue (I := I) (g_DT t)
-            (deTurckVF (I := I) (g_DT t) g_bg) Φ_fam t x v
-          + christoffelCorrection (I := I) (g_DT t) (Φ_fam t x) (Φ_fam t x)
-              (chartESectionRepr (I := I) (Φ_fam t x)
-                (deTurckVF (I := I) (g_DT t) g_bg : ∀ y : M, TangentSpace I y)
-                (Φ_fam t x))
-              (mfderiv I I (Φ_fam t : M → M) x v))
-    (hbase : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
-      HasDerivWithinAt
-        (fun s : ℝ => (g_DT t).inner ((Φ_fam s : M → M) x)
-          (mfderiv I I (Φ_fam t : M → M) x v)
-          (mfderiv I I (Φ_fam t : M → M) x w))
-        (-metricTransportResidual (I := I) (g_DT t)
-            (deTurckVF (I := I) (g_DT t) g_bg) Φ_fam t x v w) (Set.Ici 0) t)
     (h_total_eval : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivWithinAt
         (fun s : ℝ => (g_DT s).inner (Φ_fam s x)
@@ -75,13 +53,6 @@ theorem hamiltonDeTurck_pullback_isRicciFlow_flat
       (fun s : ℝ => (Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s)).inner x v w)
       ((-2 : ℝ) * ricciTensor (I := I)
         (Diffeomorph.pullbackMetric (g_DT t) (Φ_fam t)) x v w) (Set.Ici 0) t := by
-  have _h_metric := deTurck_metric_slot_hasDerivWithinAt (I := I)
-    g_bg g_DT T hDT_deriv Φ_fam t ht x v w
-  have _h_base := hbase t ht x v w
-  have _h_push := variational_flow_flat_pairing_hasDerivWithinAt (I := I)
-    (g_DT t) (deTurckVF (I := I) (g_DT t) g_bg) Φ_fam t x v w
-    (T' t x v) (P' t x v) (T' t x w) (P' t x w)
-    (hv_flat t ht x v) (hv_flat t ht x w) (hcorr t ht x v) (hcorr t ht x w)
   exact deTurck_pullback_eval_value_hasDerivWithinAt (I := I)
     g_bg g_DT Φ_fam t x v w (h_total_eval t ht x v w)
 
@@ -89,29 +60,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem hamiltonDeTurck_pullback_ricciFlow_family_flat
     (g_bg : SmoothRiemannianMetric I M)
     (g_DT : ℝ → SmoothRiemannianMetric I M) (T : ℝ)
-    (hDT_deriv : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
-      HasDerivWithinAt (fun s : ℝ => (g_DT s).inner x v w)
-        (deTurckRicciRHS (I := I) g_bg (g_DT t) x v w) (Set.Ici 0) t)
     (Φ_fam : ℝ → M ≃ₘ⟮I, I⟯ M)
-    (T' P' : ℝ → ∀ x : M, TangentSpace I x → (E →L[ℝ] E))
-    (hv_flat : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ x : M, ∀ v : TangentSpace I x,
-      RawVariationalIdentityFlat (I := I) Φ_fam t x v (T' t x v) (P' t x v))
-    (hcorr : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ x : M, ∀ v : TangentSpace I x,
-      (T' t x v) (mfderiv I I (Φ_fam t : M → M) x v) + (P' t x v) v
-        = negCovariantSlotValue (I := I) (g_DT t)
-            (deTurckVF (I := I) (g_DT t) g_bg) Φ_fam t x v
-          + christoffelCorrection (I := I) (g_DT t) (Φ_fam t x) (Φ_fam t x)
-              (chartESectionRepr (I := I) (Φ_fam t x)
-                (deTurckVF (I := I) (g_DT t) g_bg : ∀ y : M, TangentSpace I y)
-                (Φ_fam t x))
-              (mfderiv I I (Φ_fam t : M → M) x v))
-    (hbase : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
-      HasDerivWithinAt
-        (fun s : ℝ => (g_DT t).inner ((Φ_fam s : M → M) x)
-          (mfderiv I I (Φ_fam t : M → M) x v)
-          (mfderiv I I (Φ_fam t : M → M) x w))
-        (-metricTransportResidual (I := I) (g_DT t)
-            (deTurckVF (I := I) (g_DT t) g_bg) Φ_fam t x v w) (Set.Ici 0) t)
     (h_total_eval : ∀ t ∈ Set.Ico (0 : ℝ) T, ∀ x : M, ∀ v w : TangentSpace I x,
       HasDerivWithinAt
         (fun s : ℝ => (g_DT s).inner (Φ_fam s x)
@@ -136,7 +85,7 @@ theorem hamiltonDeTurck_pullback_ricciFlow_family_flat
   refine ⟨fun s => Diffeomorph.pullbackMetric (g_DT s) (Φ_fam s), fun _ => rfl, ?_⟩
   intro t ht x v w
   exact hamiltonDeTurck_pullback_isRicciFlow_flat (I := I)
-    g_bg g_DT T hDT_deriv Φ_fam T' P' hv_flat hcorr hbase h_total_eval t ht x v w
+    g_bg g_DT T Φ_fam h_total_eval t ht x v w
 
 end RicciFlow
 end DifferentialGeometry

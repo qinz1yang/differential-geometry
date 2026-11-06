@@ -86,10 +86,12 @@ def annulusPoint : ThreeSpace → M :=
   Function.extend (Subtype.val : capSeamOpen → ThreeSpace)
     (N.chart ∘ N.annulusLift) (fun _ => N.center)
 
+omit [T2Space M] [SigmaCompactSpace M] in
 theorem annulusPoint_apply (x : capSeamOpen) :
     N.annulusPoint x.val = N.chart (N.annulusLift x) :=
   Subtype.val_injective.extend_apply _ _ x
 
+omit [T2Space M] [SigmaCompactSpace M] in
 theorem annulusPoint_boundary (y : Sphere 2) :
     N.annulusPoint (standardCapL • (y : ThreeSpace)) = N.boundaryPoint y := by
   have hL : 0 < standardCapL := by
@@ -107,6 +109,7 @@ theorem annulusPoint_boundary (y : Sphere 2) :
   simp only [sub_self] at h
   exact h
 
+omit [T2Space M] [SigmaCompactSpace M] in
 theorem annulusPoint_retained (x : neckRetainedCollar δ)
     (hx : (standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ capSeamOpen)
     (hbuffer : x.val ∈ neckBuffer δ) :
@@ -133,6 +136,7 @@ theorem annulusPoint_smooth :
   intro x hx
   exact ⟨⟨x, hx⟩, mem_univ _, rfl⟩
 
+omit [T2Space M] [SigmaCompactSpace M] in
 private theorem annulusLift_mfderiv (x : capSeamOpen) (v : ThreeSpace) :
     (mfderiv ThreeModel NeckCylinderModel N.annulusLift x v :
       EuclideanSpace ℝ (Fin 2) × ℝ) =
@@ -148,6 +152,7 @@ private theorem annulusLift_mfderiv (x : capSeamOpen) (v : ThreeSpace) :
   have heq := hsub.symm.trans hrestrict
   simpa only using! heq
 
+omit [T2Space M] [SigmaCompactSpace M] in
 private theorem annulusPoint_mfderiv (x : capSeamOpen) (v : ThreeSpace) :
     mfderiv ThreeModel ThreeModel N.annulusPoint x.val v =
       mfderiv NeckCylinderModel ThreeModel N.chart (N.annulusLift x)
@@ -165,15 +170,16 @@ def annulusDerivativeConstant : ℝ≥0 :=
     div_nonneg (mul_nonneg (Real.sqrt_nonneg _) capRadialDerivativeConstant.coe_nonneg)
       (Real.sqrt_nonneg _)⟩
 
+omit [T2Space M] [SigmaCompactSpace M] in
 theorem annulusPoint_speed_le (x : capSeamOpen) (v : ThreeSpace) :
     Real.sqrt (g.inner (N.annulusPoint x.val)
       (mfderiv ThreeModel ThreeModel N.annulusPoint x.val v)
       (mfderiv ThreeModel ThreeModel N.annulusPoint x.val v)) ≤
         N.annulusDerivativeConstant * ‖v‖ := by
-  letI : IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
-  letI : IsManifold NeckCylinderModel 1 (neckBuffer δ) :=
+  let : IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
+  let : IsManifold NeckCylinderModel 1 (neckBuffer δ) :=
     IsManifold.of_le (n := ∞) (by decide)
-  letI : IsManifold ThreeModel 1 M := IsManifold.of_le (n := ∞) (by decide)
+  let : IsManifold ThreeModel 1 M := IsManifold.of_le (n := ∞) (by decide)
   let V := mfderiv ThreeModel NeckCylinderModel N.annulusLift x v
   let W := mfderiv ThreeModel NeckCylinderModel capRadialCoordinates x.val v
   let Z := mfderiv ThreeModel ThreeModel N.annulusPoint x.val v
@@ -218,6 +224,7 @@ theorem annulusPoint_speed_le (x : capSeamOpen) (v : ThreeSpace) :
   exact (Real.sqrt_le_sqrt hupper).trans_eq
     (Real.sqrt_sq (mul_nonneg N.annulusDerivativeConstant.coe_nonneg (norm_nonneg v)))
 
+omit [T2Space M] [SigmaCompactSpace M] in
 theorem annulusPoint_edist_le {x₀ : ThreeSpace} (hx₀ : ‖x₀‖ = standardCapL)
     {x y : ThreeSpace} (hx : x ∈ Metric.ball x₀ capSeamWidth)
     (hy : y ∈ Metric.ball x₀ capSeamWidth) :

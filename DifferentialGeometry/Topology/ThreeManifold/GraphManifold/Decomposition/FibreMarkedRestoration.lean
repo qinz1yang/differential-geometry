@@ -189,6 +189,7 @@ private theorem markedRestorationFold_smooth (ε : Bool) :
 
 set_option backward.isDefEq.respectTransparency false in
 include hz h3 hι hr hΓ hb hbij hO in
+omit hbij in
 theorem exists_markedRegularFibreRestoration :
     ∃ ε : Bool,
     let f := markedRestorationMatching ψ ε
@@ -206,7 +207,7 @@ theorem exists_markedRegularFibreRestoration :
         regularFibreRestorationFill M φ ((markedRestorationSolidMap S g ε).symm y)) ∧
       ∀ θ : Circle, f (θ, 1) = ψ (θ, 1) := by
   obtain ⟨O0, hrev0, Q0, ρ0, e0, hmodel⟩ :=
-    exists_regularFibreRestoration M φ h3 K ι Γ hK hι hr hΓ hb hbij hO
+    exists_regularFibreRestoration M φ h3 K ι Γ hK hι hr hΓ hb hO
   obtain ⟨ε, hrev⟩ := exists_boundaryPortReversingMatching K S hK hS Γ E ψ ψ
   let f := markedRestorationMatching ψ ε
   let gε := markedRestorationSolidMap S g ε
@@ -258,6 +259,7 @@ theorem exists_markedRegularFibreRestoration :
 
 set_option backward.isDefEq.respectTransparency false in
 include hz h3 hι hr hΓ hb hbij hO in
+omit hbij in
 theorem exists_rawMarkedRegularFibreRestoration
     (G : RawGraphPresentation (NoCuts.carrier M)) :
     ∃ ε : Bool,
@@ -277,7 +279,7 @@ theorem exists_rawMarkedRegularFibreRestoration
         regularFibreRestorationFill M φ ((markedRestorationSolidMap S g ε).symm y)) ∧
       ∀ θ : Circle, f (θ, 1) = ψ (θ, 1) := by
   obtain ⟨ε, hrev, Q, ρ, e, he, hq, hl, hr, hm⟩ :=
-    exists_markedRegularFibreRestoration K S hK hS Γ E g ψ hz M φ h3 ι hι hr hΓ hb hbij hO
+    exists_markedRegularFibreRestoration K S hK hS Γ E g ψ hz M φ h3 ι hι hr hΓ hb hO
   exact ⟨ε, hrev, Q, ρ, e, he,
     ⟨G.transport e.symm (Diffeomorph.preservesOrientation_symm he)⟩, hq, hl, hr, hm⟩
 
@@ -298,6 +300,7 @@ theorem markedSolidBoundary_zero (t : Torus) :
 
 set_option backward.isDefEq.respectTransparency false in
 include h3 hι hr hΓ hb hbij hO in
+omit hbij in
 theorem exists_modelMarkedRegularFibreRestoration
     (G : RawGraphPresentation (NoCuts.carrier M)) :
     let E := markedSolidBoundary S g ψ
@@ -318,6 +321,6 @@ theorem exists_modelMarkedRegularFibreRestoration
         regularFibreRestorationFill M φ ((markedRestorationSolidMap S g ε).symm y)) ∧
       ∀ θ : Circle, f (θ, 1) = ψ (θ, 1) :=
   exists_rawMarkedRegularFibreRestoration K S hK hS Γ (markedSolidBoundary S g ψ) g ψ
-    (markedSolidBoundary_zero S g ψ) M φ h3 ι hι hr hΓ hb hbij hO G
+    (markedSolidBoundary_zero S g ψ) M φ h3 ι hι hr hΓ hb hO G
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

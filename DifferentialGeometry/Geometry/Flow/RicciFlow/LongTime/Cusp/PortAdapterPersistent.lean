@@ -72,7 +72,7 @@ theorem exists_persistentCuspExterior_compressible_port
           ((L.truncation j (L.port j hj ⟨C, s'⟩).1).boundary.boundaryMap
             (L.port j hj ⟨C, s'⟩).2) y)) →
       ∀ i, (G.pieceBoundaryTori i).incompressible) :
-    ∃ (E : PersistentCuspExterior L.cores) (hE : E = persistentExterior L j hj)
+    ∃ (E : PersistentCuspExterior L.cores) (_ : E = persistentExterior L j hj)
       (i : Fin L.cores.count) (q : Fin (E.truncation i).count) (y : Torus),
       ∃ φ : C(Torus, ↥(E.region E.start)),
         (∀ z, (φ z : (postStage F.observation E.start).Carrier) =

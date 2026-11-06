@@ -20,8 +20,7 @@ universe u
 
 theorem hasAttainedExteriorAreaObstructionAfter_of_survivor_confinement
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
-    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (K : ℕ) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
     (hconfW : ∀ M : PrescribedCuspMeridianTop L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
@@ -59,14 +58,13 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_survivor_confinement
                 C(U, (postStage F.observation s).Carrier)).comp q) ⊆
                 windowEmbed F.observation N Fs Ls hFL J hJh hst s hsJ '' interior KD) :
     hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C) :=
-  hasAttainedExteriorAreaObstructionAfter_of_window_and_survivor_confinement K hK δ H hdec L j hj C
+  hasAttainedExteriorAreaObstructionAfter_of_window_and_survivor_confinement K δ H L j hj C
     (fun M _ ht₀ hreg => window_data_flux_of_no_event L.cores M.exterior M.model M.port
       M.loop M.transported M.prescribed ht₀ hreg) hconfW
 
 theorem hasExteriorAreaObstructionAfter_of_survivor_confinement
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
-    (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
+    (K : ℕ) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices)
     (j : ℕ) (hj : L.first ≤ j) (C : ConnectedComponents (slices j).stage.Carrier)
     (hconfW : ∀ M : PrescribedCuspMeridianTop L.cores, ∃ T₁ : ℝ, M.exterior.start ≤ T₁ ∧
@@ -104,7 +102,7 @@ theorem hasExteriorAreaObstructionAfter_of_survivor_confinement
                 C(U, (postStage F.observation s).Carrier)).comp q) ⊆
                 windowEmbed F.observation N Fs Ls hFL J hJh hst s hsJ '' interior KD) :
     hasExteriorAreaObstructionAfter F (L.decomposition j C) :=
-  (hasAttainedExteriorAreaObstructionAfter_of_survivor_confinement K hK δ H hdec L j hj C
+  (hasAttainedExteriorAreaObstructionAfter_of_survivor_confinement K δ H L j hj C
     hconfW).toObstruction
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -28,7 +28,7 @@ def dihedralZeroConeBase (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ) : dihedral
   Classical.choose (Classical.choose_spec (Classical.choose_spec (dihedralModelCone ε hε b)))
 theorem dihedralZeroConeClauses (ε : ℝ) (hε : 0 < ε) (b : Unit ⊕ ℝ) :
     let modelMetric : MetricSpace (dihedralModelCarrier b) := dihedralModelMetricSpace ε hε b
-    let _coneMetric : MetricSpace (dihedralZeroConeCarrier ε hε b) := dihedralZeroConeMetric ε hε b
+    let : MetricSpace (dihedralZeroConeCarrier ε hε b) := dihedralZeroConeMetric ε hε b
     Nonempty (RadialConeData (dihedralZeroConeBase ε hε b)) ∧
       ProperSpace (dihedralZeroConeCarrier ε hε b) ∧ ∀ τ : ℝ, 0 < τ → τ < 1 → ∃ R0 : ℝ,
       ∀ R : ℝ, ∀ hR : 0 < R, R0 ≤ R →
@@ -123,22 +123,22 @@ theorem exists_dihedralZeroModelFamily :
       dihedralModelCarrier (dihedralZeroConeCarrier ε hε) (dihedralZeroConeBase ε hε)
       δ εsel (1 / 1000) T V) := by
   intro ε hε
-  let _modelMetrics : ∀ b : Unit ⊕ ℝ, MetricSpace (dihedralModelCarrier b) :=
+  let : ∀ b : Unit ⊕ ℝ, MetricSpace (dihedralModelCarrier b) :=
     fun b => dihedralModelMetricSpace ε hε b
-  let _coneMetrics : ∀ b : Unit ⊕ ℝ, MetricSpace (dihedralZeroConeCarrier ε hε b) :=
+  let : ∀ b : Unit ⊕ ℝ, MetricSpace (dihedralZeroConeCarrier ε hε b) :=
     fun b => dihedralZeroConeMetric ε hε b
   let _modelBundles : ∀ b : Unit ⊕ ℝ,
       RiemannianBundle (fun x : dihedralModelCarrier b => TangentSpace (𝓡 3) x) :=
     fun b => dihedralModelBundle ε hε b
-  let _modelRiemannian : ∀ b : Unit ⊕ ℝ, IsRiemannianManifold (𝓡 3) (dihedralModelCarrier b) :=
+  let : ∀ b : Unit ⊕ ℝ, IsRiemannianManifold (𝓡 3) (dihedralModelCarrier b) :=
     fun b => dihedralModelRiemannian ε hε b
   let _modelContinuous : ∀ b : Unit ⊕ ℝ,
       IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
         (fun x : dihedralModelCarrier b => TangentSpace (𝓡 3) x) :=
     fun b => dihedralModelContinuousBundle ε hε b
-  let _modelComplete : ∀ b : Unit ⊕ ℝ, CompleteSpace (dihedralModelCarrier b) :=
+  let : ∀ b : Unit ⊕ ℝ, CompleteSpace (dihedralModelCarrier b) :=
     fun b => dihedralModelCompleteSpace ε hε b
-  let _coneProper : ∀ b : Unit ⊕ ℝ, ProperSpace (dihedralZeroConeCarrier ε hε b) :=
+  let : ∀ b : Unit ⊕ ℝ, ProperSpace (dihedralZeroConeCarrier ε hε b) :=
     fun b => dihedralZeroConeProper ε hε b
   have hLt : Tendsto dihedralZeroLengths atTop atTop :=
     tendsto_atTop_add_const_right _ 201 tendsto_natCast_atTop_atTop
@@ -173,9 +173,9 @@ theorem exists_dihedralZeroModelFamily_twoCentres :
   obtain ⟨ε, hε, hTips⟩ := exists_dihedral_zeroRankTips_scale.{0, 0}
     (fun _k => (1 / 1000 : ℝ)) (by intro _k _hk _hk3; norm_num)
   refine ⟨ε, hε, ?_⟩
-  let _modelMetrics : ∀ b : Unit ⊕ ℝ, MetricSpace (dihedralModelCarrier b) :=
+  let : ∀ b : Unit ⊕ ℝ, MetricSpace (dihedralModelCarrier b) :=
     fun b => dihedralModelMetricSpace ε hε b
-  let _coneMetrics : ∀ b : Unit ⊕ ℝ, MetricSpace (dihedralZeroConeCarrier ε hε b) :=
+  let : ∀ b : Unit ⊕ ℝ, MetricSpace (dihedralZeroConeCarrier ε hε b) :=
     fun b => dihedralZeroConeMetric ε hε b
   obtain ⟨εsel, δ, T, V, hεsel, hεquarter, hδ, hT, hTV, α0, hFamily⟩ :=
     exists_dihedralZeroModelFamily ε hε

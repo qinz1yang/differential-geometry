@@ -124,6 +124,7 @@ theorem exists_finiteHorn_compact_complete_metric_depth :
   refine ⟨hdist.trans (edist_eq_ofReal_dist g H x y), hpointTrap x hx y hy, ?_⟩
   simpa only [H.edist_eq_ofReal_dist] using htrap x hx y hy
 
+omit [SigmaCompactSpace W] in
 theorem auxiliary_sectional_nonnegative_of_distance_add
     (g : SmoothRiemannianMetric ThreeSpaceModel W) (H : FiniteHorn g)
     (g' : SmoothRiemannianMetric ThreeSpaceModel W) {U : Set W}

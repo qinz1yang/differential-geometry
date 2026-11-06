@@ -293,8 +293,7 @@ theorem locallyCompactSpace_of_chartedSpace
     (H : Type*) [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
     (M : Type*) [TopologicalSpace M] [ChartedSpace H M] :
     LocallyCompactSpace M := by
-  have _hE : ProperSpace E := FiniteDimensional.proper ℝ E
-  have _hH : LocallyCompactSpace H := I.locallyCompactSpace
+  have : LocallyCompactSpace H := I.locallyCompactSpace
   exact ChartedSpace.locallyCompactSpace H M
 
 theorem riemannianMeasure_isLocallyFiniteMeasure

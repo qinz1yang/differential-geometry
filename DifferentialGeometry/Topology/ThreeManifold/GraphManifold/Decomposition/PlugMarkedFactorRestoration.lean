@@ -34,7 +34,6 @@ private theorem exists_markedRestorationHomeomorph
     (hΓ : ∀ p : Torus × EuclideanHalfSpace 1, p ∈ halfCollarSource →
       ι (Γ.collar 0 p) = φ (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2))
     (hb : K.model.boundary K.Carrier = Γ.image)
-    (hbij : ∀ x, Bijective (mfderiv K.model (𝓡 3) ι x))
     (hO : ∀ x, ∃ H : TangentSpace K.model x ≃L[ℝ] TangentSpace (𝓡 3) (ι x),
       H.toContinuousLinearMap = mfderiv K.model (𝓡 3) ι x ∧
       Orientation.map (Fin 3) H.toLinearEquiv (K.orientation.orientation x) =
@@ -53,7 +52,7 @@ private theorem exists_markedRestorationHomeomorph
   set_option backward.isDefEq.respectTransparency false in
   obtain ⟨ε, hrev, Q, q, e, he, hq, hleft, hright, hm⟩ :=
     exists_markedRegularFibreRestoration K S hK hS Γ F g ψ hz
-      M φ h3 ι hι hr hΓ hb hbij hO
+      M φ h3 ι hι hr hΓ hb hO
   exact ⟨ε, hrev, q.trans e.toHomeomorph, hleft, hright, hm⟩
 
 open SplitTube
@@ -95,6 +94,7 @@ local notation "Eₜ" => RelativeSphereCapping.retained
   (E.plugSideCapping h hlin d hs hI heq hc hn hρ hρ1 havρ (fibrePlugCutSideEquiv.symm t))
 
 include h3 hι hr hΓ hb hbij hO in
+omit hbij in
 theorem exists_plugMarkedFactorRestoration :
     let S := E.plugComponentCapCarrier h hlin d hs hI heq hc hn hρ hρ1 havρ
       (fibrePlugCutSideEquiv.symm t)
@@ -152,7 +152,7 @@ theorem exists_plugMarkedFactorRestoration :
     simpa only [halfSpaceScale_halfZero, BoundaryTori.torusMap] using hh
   obtain ⟨ε, hrev, H, hleft, hright, hm⟩ :=
     exists_markedRestorationHomeomorph K (Sₜ) hK rfl Γ (Eₜ) g ψ hz
-      M φ h3 ι hι hr hΓ hb hbij hO
+      M φ h3 ι hι hr hΓ hb hO
   refine ⟨εs, g, hg, σ, hσ, hσ1, hgc, hz, ε, hrev, H, hleft, hright, ?_⟩
   intro θ
   exact (hm θ).trans (E.boundedPlugMeridionalMarking_meridian h hlin εs θ)

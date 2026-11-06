@@ -297,6 +297,7 @@ private lemma sharpGradKoszul_grid_convolution_bound
         Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) :=
   Combinatorics.boundedFactorGridWindow_convolution_le b c1 c2 p q i hb hc1 hc2 hp hq hq_nn
 
+omit [SigmaCompactSpace M] in
 private lemma sharpGradKoszul_four_weight_norm_bound
     (g₀ : SmoothRiemannianMetric I M) (w : ℕ) (x : M)
     (Q1 Q2 Q3 Q4 : SmoothCcTensor g₀ 0 4) (c1 c2 c3 c4 W : ℝ)

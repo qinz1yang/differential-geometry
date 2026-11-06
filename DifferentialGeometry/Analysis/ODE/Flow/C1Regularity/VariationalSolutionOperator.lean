@@ -33,10 +33,9 @@ theorem exists_isVariationalSolutionOn_Icc_of_short
     (hA_bd : ∀ t ∈ Icc (t₀ - T) (t₀ + T), ‖fderiv ℝ (f t) (α t)‖ ≤ M)
     (δ : E) :
     ∃ y : ℝ → E, IsVariationalSolutionOn f α δ t₀ y (Icc (t₀ - T) (t₀ + T)) := by
-  have _hMT : M * T < 1 := hMT
-  obtain ⟨S, hS⟩ := DifferentialGeometry.Analysis.ODE.linearODE_solutionOperator
-    (A := fun t => fderiv ℝ (f t) (α t)) hT hM hA_cont hA_bd
-  exact ⟨S δ, hS.1 δ⟩
+  obtain ⟨S, hS₀, hS⟩ := exists_linearODE_solution_of_short
+    (A := fun t => fderiv ℝ (f t) (α t)) (h₀ := t₀) hT hM hMT hA_cont hA_bd δ
+  exact ⟨S, hS₀, hS⟩
 
 end UniformExistence
 

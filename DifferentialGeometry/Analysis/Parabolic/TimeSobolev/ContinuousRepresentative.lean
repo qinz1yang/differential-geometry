@@ -666,7 +666,6 @@ private lemma inner_spectralProjection_compLpL_eq_norm_sq
 
 omit [CompleteSpace H] [Countable ι] in
 private lemma norm_sq_spectralProjection_compLpL_sub
-    [CompleteSpace H]
     {t : ℝ} (e : HilbertBasis ι ℝ H) (s : Finset ι) (u : timeL2 H t) :
     ‖(spectralProjection e s).compLpL 2 (timeMeasure t) u - u‖ ^ 2 =
       ‖u‖ ^ 2 -
@@ -675,6 +674,7 @@ private lemma norm_sq_spectralProjection_compLpL_sub
     norm_sq_spectralProjection_compLpL]
   ring
 
+omit [CompleteSpace H] in
 private lemma tendsto_spectralProjection_compLpL
     {t : ℝ} (e : HilbertBasis ι ℝ H) (u : timeL2 H t) :
     Tendsto (fun s : Finset ι =>

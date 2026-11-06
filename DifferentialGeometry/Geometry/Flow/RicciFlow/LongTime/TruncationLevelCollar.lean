@@ -41,7 +41,7 @@ theorem levelCollar_embedding (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤
   set T' := truncationAtLevel T hS with hT'
   have hsub : ∀ i, levelCollar T hS i D ⊆ range (T'.cuspMap i) := fun i => image_subset_range _ _
   refine ⟨fun i => T'.cuspEmbedding i, fun i => ?_, fun i => ?_, fun i => ?_, fun i j hij => ?_⟩
-  · exact ((isCompact_univ).prod (isCompact_halfSegment hD)).image
+  · exact ((isCompact_univ).prod isCompact_halfSegment).image
       (T'.cuspEmbedding i).contMDiff.continuous
   · exact (T'.cuspEmbedding i).isEmbedding.comp _root_.Topology.IsEmbedding.subtypeVal
   · apply Subset.antisymm

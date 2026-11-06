@@ -34,11 +34,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 omit [ConnectedSpace M] in
 theorem universalCover_image_ball_liftedMetric
     (g : SmoothRiemannianMetric I M) (x : UniversalCover M)
-    (r : ℝ) (hr : 0 < r) :
+    (r : ℝ) :
     (UniversalCover.proj : UniversalCover M → M) ''
         riemannianBallOf (I := I) (UniversalCover.liftedMetric (I := I) g) x r =
       riemannianBallOf (I := I) g (UniversalCover.proj x) r := by
-  have _hr : 0 < r := hr
   let gL := UniversalCover.liftedMetric (I := I) g
   let _ : RiemannianBundle (fun z : M => TangentSpace I z) := ⟨g.toRiemannianMetric⟩
   let _ : RiemannianBundle (fun z : UniversalCover M => TangentSpace I z) :=
@@ -53,7 +52,7 @@ theorem universalCover_image_ball_liftedMetric
     ⟨⟨fun z => g.inner z, g.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
   have hcrbL : IsContinuousRiemannianBundle E (fun z : UniversalCover M => TangentSpace I z) :=
     ⟨⟨fun z => gL.inner z, gL.contMDiff.continuous, fun _ _ _ => rfl⟩⟩
-  have _hlcm : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional (M := M) I
+  have : LocallyCompactSpace M := Manifold.locallyCompact_of_finiteDimensional (M := M) I
   let _ : RegularSpace M := inferInstance
   let _ : RegularSpace (UniversalCover M) := UniversalCover.uc_regularSpace (M := M) I
   let _ : PseudoEMetricSpace M := PseudoEMetricSpace.ofRiemannianMetric I M

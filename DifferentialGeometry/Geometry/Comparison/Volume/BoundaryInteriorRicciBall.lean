@@ -23,8 +23,8 @@ variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
 theorem boundaryInteriorAtlas_ricci_ball_lower (g : SmoothRiemannianMetric I M) (p : M) :
     let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
       (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
-    let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-    let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+    letI := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+    letI := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
     ∀ κ L : ℝ,
       (∀ (x : U) (v : TangentSpace I x),
         DifferentialGeometry.riemannianEDistOf g p (x : M) < ENNReal.ofReal L →
@@ -37,8 +37,8 @@ theorem boundaryInteriorAtlas_ricci_ball_lower (g : SmoothRiemannianMetric I M) 
   let U := DifferentialGeometry.Manifold.intrinsicInterior I ∞
     (WithTop.coe_ne_zero.mpr ENat.top_ne_zero) (M := M)
   let Φ := DifferentialGeometry.Manifold.interiorAtlasDiffeomorph I ∞ (M := U)
-  let _interiorCharts := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
-  let _interiorSmooth := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorChartedSpace I ∞ (M := U)
+  let := DifferentialGeometry.Manifold.interiorIsManifold I ∞ (M := U)
   dsimp only
   intro κ L hRic x v hball
   have hcurve := boundaryInteriorAtlas_ricci g x v v

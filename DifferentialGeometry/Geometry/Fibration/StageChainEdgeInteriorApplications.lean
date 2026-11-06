@@ -142,6 +142,7 @@ theorem smaller_set_interior
           P.toLocalChartAtlas.zero (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ})) :=
   Ĉ.smallerSet_subset_interior_edgeBase k hball hη ht
 
+omit [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] in
 private theorem mem_relInterior_iff_of_interior_eq_fdc03
     {A B C : Set X} {x : X} (hx : x ∈ interior A) (hBC : interior B = C) :
     (x ∈ Subtype.val '' interior (Subtype.val ⁻¹' (A ∩ B) : Set A) ↔ x ∈ C) := by

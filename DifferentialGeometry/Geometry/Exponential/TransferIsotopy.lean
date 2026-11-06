@@ -27,6 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
 
+omit [LocallyCompactSpace M] in
 theorem exists_ambientIsotopy_of_smallDisplacement
     {X : ∀ y : M, TangentSpace I y}
     (hX : ContMDiff I I.tangent ∞ (secBundle X))
@@ -99,6 +100,7 @@ variable [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
 
 variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
 
+omit [LocallyCompactSpace M] in
 theorem scaledExp_eq_geodesic (X : ∀ y : M, TangentSpace I y) (μ : ℝ) (y : M) :
     scaledExp g hEnorm X μ y = intrinsicGeodesic g hEnorm y (X y) μ := by
   simp only [scaledExp, expMapIntrinsic_def, intrinsicGeodesic_smul]
@@ -127,6 +129,7 @@ theorem transfer_isotopy_of_field (A : CkAtlas I M) {D : Set M} (hD : IsCompact 
 def secOf (v : M → TangentBundle I M) : ∀ y : M, TangentSpace I y :=
   fun y => show TangentSpace I y from (v y).snd
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [LocallyCompactSpace M] in
 theorem secBundle_secOf (v : M → TangentBundle I M) {y : M} (h : (v y).proj = y) :
     secBundle (secOf v) y = v y := by
   have key : ∀ u : TangentBundle I M, u.proj = y → (⟨y, u.snd⟩ : TangentBundle I M) = u := by
@@ -191,7 +194,7 @@ theorem exists_transfer_field {D1 D2 : Set M} (hD1 : IsCompact D1) (hD2 : IsComp
     have h2 : tanLen g (⟨p, secOf v p⟩ : TangentBundle I M) = tanLen g (v p) := by
       rw [← secBundle_secOf v hproj]; rfl
     have hχ0 := hrange ⟨p, rfl⟩
-    show tanLen g (⟨p, χ p • secOf v p⟩ : TangentBundle I M) ≤ _
+    change tanLen g (⟨p, χ p • secOf v p⟩ : TangentBundle I M) ≤ _
     rw [h1, abs_of_nonneg hχ0.1, h2, ← hlen]
     have : 0 ≤ tanLen g (v p) := Real.sqrt_nonneg _
     nlinarith [hχ0.2]

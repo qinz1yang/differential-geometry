@@ -44,7 +44,7 @@ theorem ckErr_congr_open (H : FiniteVolumeHyperbolicModel.{u}) {M' : Type u}
 
 theorem injective_mfderiv_of_heq (H : FiniteVolumeHyperbolicModel.{u}) {A B : OrientedThreeStage.{u}}
     (e : A = B) (W : Opens H.Carrier) {N : Type u} [TopologicalSpace N]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
     (φ : H.Carrier → N) (ψ : N → B.Carrier) (hψ : ContMDiff (𝓡 3) (𝓡 3) ∞ ψ)
     (hφ : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ W) (f : H.Carrier → A.Carrier)
     (hheq : ∀ p ∈ W, HEq (ψ (φ p)) (f p))

@@ -458,8 +458,7 @@ private theorem localDivergenceWithin_chart_invariance_pos [T2Space M]
       chartLocalMeasure_open_pos_of_interior_mem (I := I) g α hV₀_open hxV₀ hV₀_sub_α
         hx_int
     have hLC : LocallyCompactSpace M := by
-      have _hE : ProperSpace E := FiniteDimensional.proper ℝ E
-      have _hH : LocallyCompactSpace H := I.locallyCompactSpace
+      have : LocallyCompactSpace H := I.locallyCompactSpace
       exact ChartedSpace.locallyCompactSpace H M
     obtain ⟨K, hK_compact, hxK_int, hK_sub_V₀⟩ :=
       exists_compact_subset hV₀_open hxV₀

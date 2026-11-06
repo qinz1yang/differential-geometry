@@ -14,7 +14,7 @@ universe u
 
 structure ConcatenationLayer
     (H : RetainedCoreHistory.{u}) (K : RetainedCoreHistory.{u})
-    (i : Fin (K.eventCount+1)) where
+    (i : Fin (K.eventCount + 1)) where
   history : RetainedCoreHistory.{u}
   isPrefix : H.toHistory.IsPrefixOf history.toHistory
   count_eq : history.eventCount = H.eventCount + i.val

@@ -464,15 +464,12 @@ private theorem slideSetup_eps_lt_rm_sq (D : GradientLikeStrip I f a b crit)
   have h1 := (hS.hεr x hx).2
   nlinarith
 
-theorem disjoint_spheres_of_noCommon (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    (D : GradientLikeStrip I f a b crit) {x y : M} (hx : x ∈ crit) (hy : y ∈ crit) {ε c r : ℝ}
+theorem disjoint_spheres_of_noCommon (D : GradientLikeStrip I f a b crit)
+    {x y : M} (hx : x ∈ crit) (hy : y ∈ crit) {ε c r : ℝ}
     (hε : 0 < ε) (hεr : ∀ z hz, (D.chart z hz).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm z hz ^ 2)
-    (hr : 0 < r) (hyc : f y + ε ≤ c) (hcx : c ≤ f x - ε) (hcb : a ≤ c ∧ c ≤ b)
-    (hU : ∀ z, f z ∈ Icc (f y + ε) (f x - ε) → ∀ w hw, z ∉ D.smallBall w hw)
+    (hr : 0 < r)
     (hnoc : D.noCommon x hx y hy r r) :
     Disjoint (D.leftSphere x hx ε c) (D.rightSphere y hy ε c) := by
-  have _hlev : _ ∧ _ ∧ _ ∧ _ ∧ _ := ⟨hf, hyc, hcx, hcb, hU⟩
-  clear _hlev hf hyc hcx hcb hU
   rw [Set.disjoint_left]
   intro z hzL hzR
   obtain ⟨p₀, ⟨w, hw, rfl⟩, hzp⟩ := hzL
@@ -721,6 +718,7 @@ theorem exists_level_path {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradien
   · intro x hx hxL hne t _
     exact hγL x hx hxL hne _
 
+omit [T2Space M] in
 private theorem exists_level_arc_segment {g : M → ℝ} {c₂ : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ g)
     (hregz : ∀ z, g z = c₂ → mfderiv I 𝓘(ℝ, ℝ) g z ≠ 0) :
@@ -2398,9 +2396,8 @@ theorem exists_arcFrame {g : M → ℝ} (hg : MorseStrip I g a b) (D : GradientL
 theorem slideChart_of_frame {g : M → ℝ} (hg : MorseStrip I g a b) (D : GradientLikeStrip I g a b crit)
     {q₁ q₂ : M} (hq₁ : q₁ ∈ crit) (hq₂ : q₂ ∈ crit) {ε : ℝ} {ℓ : ℕ} {c c₂ κ : ℝ}
     (hS : D.SlideSetup hq₁ hq₂ ε ℓ c c₂ κ) (L : Finset M)
-    (hL : ∀ x ∈ L, x ∈ crit ∧ c₂ + κ < g x - ε ∧ morseIndex I g x ≤ ℓ + 1)
     (γ : ℝ → M) (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) (hγlev : ∀ t ∈ Icc (0 : ℝ) 3, g (γ t) = c₂)
-    (hγinj : InjOn γ (Icc 0 3)) (hγimm : ∀ t ∈ Icc (0 : ℝ) 3, mfderiv 𝓘(ℝ, ℝ) I γ t 1 ≠ 0)
+    (hγinj : InjOn γ (Icc 0 3))
     (hγL : ∀ t ∈ Icc (0 : ℝ) 3, γ t ∈ D.leftSphere q₁ hq₁ ε c₂ ↔ t = 1)
     (hγR : ∀ t ∈ Icc (0 : ℝ) 3, γ t ∈ D.rightSphere q₂ hq₂ ε c₂ ↔ t = 2)
     (hγO : ∀ x (hx : x ∈ crit), x ∈ L → x ≠ q₁ → ∀ t ∈ Icc (0 : ℝ) 3,
@@ -2420,8 +2417,6 @@ theorem slideChart_of_frame {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradi
       ∀ x (hx : x ∈ crit), x ∈ L → x ≠ q₁ →
         Disjoint (D.leftSphere x hx ε c₂) (Ch.φ '' slideDom (n - 1) η) := by
   classical
-  have _hL := hL
-  have _hγimm := hγimm
   have hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ g := hg.smooth
   have hℓ2 : 2 ≤ ℓ := hS.hℓ
   have hℓn : ℓ + 3 ≤ n := hS.hℓn
@@ -3205,17 +3200,16 @@ theorem exists_slideChart {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradien
   obtain ⟨Ys, hframe, hA, hB⟩ :=
     exists_arcFrame hg D hq₁ hq₂ hS γ hγ hγlev hγinj hγimm hγ1 hγ2 ht1 ht2
   obtain ⟨η, hη, Ch, hCh, -, hdis⟩ :=
-    slideChart_of_frame hg D hq₁ hq₂ hS L hL γ hγ hγlev hγinj hγimm hγL hγR hγO Ys hframe hA hB
+    slideChart_of_frame hg D hq₁ hq₂ hS L γ hγ hγlev hγinj hγL hγR hγO Ys hframe hA hB
   exact ⟨η, hη, Ch, hCh, hdis⟩
 
-theorem CollarChart.exists_twist (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
+theorem CollarChart.exists_twist
     {D : GradientLikeStrip I f a b crit} {c₂ κ : ℝ} (Ch : D.CollarChart c₂ κ) {q₁ q₂ : M}
     {hq₁ : q₁ ∈ crit} {hq₂ : q₂ ∈ crit} {ε η : ℝ} {ℓ : ℕ} (hη : 0 < η) (hn : ℓ + 3 ≤ n)
     (hℓ : 1 ≤ ℓ) (hCh : D.isSlideChart Ch hq₁ hq₂ ε η ℓ) :
     ∃ Ch₂ : D.CollarChart c₂ κ, D.isSlideChart Ch₂ hq₁ hq₂ ε (η / 2) ℓ ∧
       ∀ y, Ch₂.φ y = Ch.φ (slideTwist (n - 1) y) := by
   classical
-  have _hf := hf
   have hm3 : 3 ≤ n - 1 := by omega
   let θ : (Fin (n - 1) → ℝ) → ℝ := fun y =>
     Real.pi * Real.smoothTransition (3 * coordN y 0 - 4)
@@ -4090,7 +4084,6 @@ theorem slideAnnulus_mapsTo {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradi
       exact ⟨hac.le, le_rfl⟩
 
 theorem slideAnnulus_crossing {g : M → ℝ} (hg : MorseStrip I g a b) (D : GradientLikeStrip I g a b crit)
-    (hcrit : ∀ x, x ∈ crit ↔ g x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I g x)
     {q₁ q₂ : M} (hq₁ : q₁ ∈ crit) (hq₂ : q₂ ∈ crit) {ε : ℝ} {ℓ : ℕ} {c c₂ κ : ℝ}
     (hS : D.SlideSetup hq₁ hq₂ ε ℓ c c₂ κ) (Ch : D.CollarChart c₂ κ) {η η' : ℝ} (hη' : η' ≤ η)
     (hCh : D.isSlideChart Ch hq₁ hq₂ ε η ℓ) {K : Set (Fin (n - 1) → ℝ)}
@@ -4101,7 +4094,6 @@ theorem slideAnnulus_crossing {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gra
       (∀ z ∈ Handle.annulus (ℓ + 1), D.slideAnnulus Ch Hs q₁ ℓ ε c z ∈ D.slabCap (g q₂) → z = z₀) ∧
       D.slideAnnulus Ch Hs q₁ ℓ ε c z₀ ∈ D.captured q₂ hq₂ := by
   classical
-  have _hcrit := hcrit
   have hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ g := hg.smooth
   obtain ⟨hK, hKdom, -, hbij, -, hsupp, -, -, -, -, t₀, ht₀, ht₀B, huniq, -⟩ := hfin
   have hε : 0 < ε := hS.hε
@@ -4420,8 +4412,6 @@ theorem slideAnnulus_det {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradient
       LinearMap.det (fderiv ℝ (D.tubeCoordE q₂ hq₂ ε (ℓ + 1) ∘ D.slideAnnulus Ch Hs q₁ ℓ ε c) z₀ :
         EuclideanSpace ℝ (Fin (ℓ + 1)) →ₗ[ℝ] EuclideanSpace ℝ (Fin (ℓ + 1))) ≠ 0 := by
   classical
-  have _instE : ContinuousSMul ℝ (EuclideanSpace ℝ (Fin (ℓ + 1))) := IsBoundedSMul.continuousSMul
-  have _hcrit := hcrit
   have hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ g := hg.smooth
   obtain ⟨hK, hKdom, hHsC, hbij, -, hsupp, -, -, hHscoord, -, t₀, ht₀, ht₀B, huniq, hderiv⟩ := hfin
   have hε : 0 < ε := hS.hε
@@ -5191,7 +5181,7 @@ theorem slideAnnulus_spec {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradien
           EuclideanSpace ℝ (Fin (ℓ + 1)) →ₗ[ℝ] EuclideanSpace ℝ (Fin (ℓ + 1))) ≠ 0 := by
   obtain ⟨hcont, hmaps, hbd⟩ := slideAnnulus_mapsTo hg D hcrit hq₁ hq₂ hS Ch hη' hCh hfin
   obtain ⟨z₀, hz₁, hz₂, hzA, hzB, huniq, hcap⟩ :=
-    slideAnnulus_crossing hg D hcrit hq₁ hq₂ hS Ch hη' hCh hfin
+    slideAnnulus_crossing hg D hq₁ hq₂ hS Ch hη' hCh hfin
   obtain ⟨hdiff, hdet⟩ :=
     slideAnnulus_det hg D hcrit hq₁ hq₂ hS Ch hη' hCh hfin ⟨hz₁, hz₂⟩ hzA hzB
   exact ⟨hcont, hmaps, hbd, z₀, by linarith, by linarith, huniq, hcap, hdiff, hdet⟩
@@ -6174,7 +6164,7 @@ theorem slide_class_change_pair {g : M → ℝ} (hg : MorseStrip I g a b)
     split_ifs at h1 <;> simp at h1 <;> linarith
   obtain ⟨Γ, s, hs, hΓ⟩ := Handle.exists_annulus_class ℓ hℓ1 (Handle.boundaryGen gD')
     (Handle.isGen_boundaryGen hℓ1 hgD') gD' hgD'
-  obtain ⟨hsub, hiso⟩ := D.isIso_inclPair_slab hf hcrit hε hεr hac hcτ hτt' ht'b hslab'
+  obtain ⟨hsub, hiso⟩ := D.isIso_inclPair_slab hf hε hεr hac hcτ hτt' ht'b hslab'
   have hinj := (CategoryTheory.ConcreteCategory.bijective_of_isIso
     (Handle.inclPair (subset_refl (g ⁻¹' Icc a (c₂ - κ))) hsub (ℓ + 1))).1
   have hsphc : MapsTo (D.leftDiscMap q₂ (ℓ + 1) ε c) (Metric.sphere 0 1) (g ⁻¹' Icc a c) := by
@@ -6300,7 +6290,7 @@ theorem slide_class_change_pair {g : M → ℝ} (hg : MorseStrip I g a b)
       linarith
     have hrm := D.rm_pos q₂ hq₂
     have hloc' := hloc r hr hrr₀ (D.rm q₂ hq₂ / 2) (half_pos hrm) (half_lt_self hrm)
-    have hsm := D.discClass_leftDisc_eq_smallDisc hf hcrit hε hεr hac hcτ hτt' ht'b hslab' hUlo
+    have hsm := D.discClass_leftDisc_eq_smallDisc hf hε hεr hac hcτ hτt'
       hq₂ rfl hS.hk₂ (half_pos hrm) (half_lt_self hrm) gD'
     have hL := hΓ.2 (g ⁻¹' Icc a (c₂ - κ)) (D.slabCap (g q₂)) (D.slideAnnulus C Hs q₁ ℓ ε c) z₀ r
       hr (hball r hrr₁) hcont hmaps huniq
@@ -6380,11 +6370,7 @@ theorem exists_slideSetup {g : M → ℝ} (hg : MorseStrip I g a b) (D : Gradien
         (D.rightSphere q₂ hq₂ ε ((g q₁ + g q₂) / 2 - ε / 2)) := by
     intro x hx hxq
     obtain ⟨r, hr, hnc⟩ := hnoc x hx hxq
-    refine disjoint_spheres_of_noCommon hg.smooth D hx hq₂ hε hεr hr (by linarith)
-      (by rw [hxq]; linarith) ⟨by linarith, by linarith⟩ ?_ hnc
-    intro z hz w hw
-    rw [hxq] at hz
-    exact hunit z (Or.inr hz) w hw
+    refine disjoint_spheres_of_noCommon D hx hq₂ hε hεr hr hnc
   refine ⟨?_, ?_, hLR⟩
   · refine
       { hε := hε
@@ -6461,7 +6447,7 @@ theorem exists_slide_realization {g : M → ℝ} (hg : MorseStrip I g a b)
       exact hLR x hx (Finset.mem_filter.1 hxL).2)
     hpc
   have hℓ1 : 1 ≤ ℓ := le_trans (by norm_num) hS.hℓ
-  obtain ⟨Ch₂, hCh₂, htw⟩ := CollarChart.exists_twist hf Ch hη hS.hℓn hℓ1 hCh
+  obtain ⟨Ch₂, hCh₂, htw⟩ := CollarChart.exists_twist Ch hη hS.hℓn hℓ1 hCh
   have hη2 : 0 < η / 2 := by linarith
   have hℓm : ℓ + 2 ≤ n - 1 := by have := hS.hℓn; omega
   obtain ⟨K, Hs, hfin⟩ := exists_finger_isotopy (n - 1) ℓ hℓ1 hℓm hη2

@@ -177,7 +177,7 @@ private theorem vertex_inter_residual_mem_closure_boundary_sdiff
 
 open Classical in
 private theorem inter_closure_aux_zero
-    {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (K A : Geometry.SimplicialComplex ℝ E) [Finite K.faces] [Finite A.faces]
     (hK : IsCombinatorialManifoldWithBoundary 0 K)
     (hA : IsCombinatorialManifoldWithBoundary 0 A) (_hAK : A.space ⊆ K.space) :

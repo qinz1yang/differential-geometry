@@ -30,6 +30,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsRiemannianManifold I M] [hM : CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
+omit [T2Space (TangentBundle I M)] in
 private theorem dist_intrinsicGeodesic_le_mul (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) (M := M) g) (p : M) (v : TangentSpace I p)
     {s t : ℝ} (hst : s ≤ t) :

@@ -299,13 +299,13 @@ private theorem dihedralEndUnitCover_surjective (z : Bundle.TotalSpace ℝ EndFi
     exact (congrArg cylinderDiagonalQuotientTautologicalTotalSpaceHomeomorph hquot).trans heq
 
 theorem dihedralEndMetric_one_end (ε : ℝ) (hε : 0 < ε) :
-    let _modelMetric : MetricSpace dihedralEndCarrier := inducedMetricSpace (dihedralEndMetric ε hε)
+    let : MetricSpace dihedralEndCarrier := inducedMetricSpace (dihedralEndMetric ε hε)
     ∀ K : Set dihedralEndCarrier, IsCompact K →
       (∃ a : dihedralEndCarrier, ¬ Bornology.IsBounded (connectedComponentIn Kᶜ a)) ∧
       ∀ a b : dihedralEndCarrier, ¬ Bornology.IsBounded (connectedComponentIn Kᶜ a) →
         ¬ Bornology.IsBounded (connectedComponentIn Kᶜ b) →
         connectedComponentIn Kᶜ a = connectedComponentIn Kᶜ b := by
-  let _modelMetric : MetricSpace dihedralEndCarrier := inducedMetricSpace (dihedralEndMetric ε hε)
+  let : MetricSpace dihedralEndCarrier := inducedMetricSpace (dihedralEndMetric ε hε)
   let modelProper : ProperSpace dihedralEndCarrier :=
     inducedMetricSpace_properSpace_of_riemannianMetricComplete (dihedralEndMetric_complete ε hε)
   exact ZeroModel.exactly_one_end_of_connected_unit_cover

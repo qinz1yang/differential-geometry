@@ -146,7 +146,7 @@ def lieFirstOrderTraceArg (g₁ : SmoothRiemannianMetric I M) (σ' : Equiv.Perm 
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
+omit [I.Boundaryless] [CompactSpace M] [T2Space M] in
 private theorem lieFirstOrderTrace_toModel (g₁ : SmoothRiemannianMetric I M)
     (σ' : Equiv.Perm (Fin 4)) (x : M) (U : Tensor0SSpace 4 I x)
     (m : Fin 2 → TangentSpace I x) :
@@ -166,7 +166,7 @@ private theorem lieFirstOrderTrace_toModel (g₁ : SmoothRiemannianMetric I M)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
+omit [I.Boundaryless] [CompactSpace M] [T2Space M] in
 private theorem lieFirstOrder_slotExtend_twice_toModel (x : M)
     (P : Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x)
     (K : TangentSpace I x → TangentSpace I x → TangentSpace I x)

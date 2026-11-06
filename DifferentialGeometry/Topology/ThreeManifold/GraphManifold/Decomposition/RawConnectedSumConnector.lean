@@ -73,12 +73,12 @@ theorem exists_rawConnectedSumIdentification
   obtain ⟨εs0, g0, ε0, σ0, hσ0, hσ01, hgc0, hrS0, hrC0, H0, c0, e0,
     hc0s, hc0x, hleft0, hright0, hcore0, hbound0, hrad0, hm0⟩ :=
     E.exists_canonicalRestoredPlugData h hlin d hs hI heq hc hn hρ hρ1 havρ true
-      M0 φ0 h30 K0 ι0 Γ0 hK0 hι0 hr0 hΓ0 hb0 hbij0 hO0
+      M0 φ0 h30 K0 ι0 Γ0 hK0 hι0 hr0 hΓ0 hb0 hO0
   clear hc0s hrad0 hm0
   obtain ⟨εs1, g1, ε1, σ1, hσ1, hσ11, hgc1, hrS1, hrC1, H1, c1, e1,
     hc1s, hc1x, hleft1, hright1, hcore1, hbound1, hrad1, hm1⟩ :=
     E.exists_canonicalRestoredPlugData h hlin d hs hI heq hc hn hρ hρ1 havρ false
-      M1 φ1 h31 K1 ι1 Γ1 hK1 hι1 hr1 hΓ1 hb1 hbij1 hO1
+      M1 φ1 h31 K1 ι1 Γ1 hK1 hι1 hr1 hΓ1 hb1 hO1
   clear hc1s hrad1 hm1
   let ψ0 := E.boundedPlugMeridionalMarking h hlin εs0
   let ψ1 := E.boundedPlugMeridionalMarking h hlin εs1

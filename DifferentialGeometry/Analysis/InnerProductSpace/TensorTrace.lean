@@ -131,7 +131,6 @@ lemma bilinearSharp_inner
   simp [bilinearSharp]
 
 theorem trace_comp_eq_sum_of_inner_eq
-    [FiniteDimensional ℝ V]
     (S : V →ₗ[ℝ] V) (T : V → V → ℝ)
     (hS : ∀ v w, ⟪S v, w⟫_ℝ = T v w)
     (hT : ∀ v w, T v w = T w v)

@@ -165,6 +165,7 @@ private lemma coordinateFrameCoeff_mdifferentiableAt_center
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
+omit [FiniteDimensional ℝ E] in
 private lemma covariantDerivative_sum_smul_at
     {ι : Type*} [Fintype ι]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -220,7 +221,7 @@ private lemma frameCoeff_sum_leibniz
       d k v + ∑ l, c (A l v) * f l := by
   have hd : (∑ l, d l v * c (frame l)) = d k v := by
     simp only [hc, mul_ite, mul_one, mul_zero]
-    rw [Finset.sum_ite_eq, if_pos (Finset.mem_univ k)]
+    rw [Finset.sum_ite_eq, ite_eq_left (Finset.mem_univ k)]
   rw [sum_apply, map_sum]
   simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply,
     map_add, map_smul, smul_eq_mul]

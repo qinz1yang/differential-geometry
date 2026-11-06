@@ -32,7 +32,7 @@ def finiteTorusDeckHom : G ⧸ affineTranslationKernel G →* (T3 ≃ₜ T3) :=
   MulAction.compHom T3 (finiteTorusDeckHom G b hb)
 
 abbrev finiteTorusDeckQuotient :=
-  letI _instAction := finiteTorusDeckAction G b hb
+  letI := finiteTorusDeckAction G b hb
   MulAction.orbitRel.Quotient (G ⧸ affineTranslationKernel G) T3
 
 theorem finiteTorusDeckHom_injective : Injective (finiteTorusDeckHom G b hb) :=
@@ -48,9 +48,9 @@ theorem finiteTorusDeckHom_apply (g : G) (x : E3) :
   affineTorusHom_apply G b hb g x
 
 theorem finiteTorusDeckContinuousConstSMul :
-    letI _instAction := finiteTorusDeckAction G b hb
+    letI := finiteTorusDeckAction G b hb
     ContinuousConstSMul (G ⧸ affineTranslationKernel G) T3 := by
-  let _instAction := finiteTorusDeckAction G b hb
+  let := finiteTorusDeckAction G b hb
   exact ⟨fun γ => (finiteTorusDeckHom G b hb γ).continuous⟩
 
 include hb in
@@ -91,9 +91,9 @@ theorem finiteTorusDeckHom_free
 
 theorem finiteTorusDeckIsCancelSMul
     (hfree : ∀ g : G, g ≠ 1 → ∀ x : E3, (g : E3 ≃ᵃⁱ[ℝ] E3) x ≠ x) :
-    letI _instAction := finiteTorusDeckAction G b hb
+    letI := finiteTorusDeckAction G b hb
     IsCancelSMul (G ⧸ affineTranslationKernel G) T3 := by
-  let _instAction := finiteTorusDeckAction G b hb
+  let := finiteTorusDeckAction G b hb
   apply isCancelSMul_iff_eq_one_of_smul_eq.mpr
   intro γ z hfix
   exact finiteTorusDeckHom_eq_one_of_fixed G b hb hfree γ z hfix
@@ -118,7 +118,6 @@ private theorem finiteTorus_quotient_fibres {p : E3 → Y}
     {x y : E3} :
     (Quotient.mk'' (periodicTriple b x) : finiteTorusDeckQuotient G b hb) =
       Quotient.mk'' (periodicTriple b y) ↔ p x = p y := by
-  let _instAction := finiteTorusDeckAction G b hb
   constructor
   · intro he
     obtain ⟨γ, hγ⟩ := Quotient.exact he.symm
@@ -142,7 +141,6 @@ theorem exists_finiteTorusDeckQuotientHomeomorph (p : E3 → Y)
     (hrel : ∀ x y, p x = p y ↔ ∃ g : G, (g : E3 ≃ᵃⁱ[ℝ] E3) x = y) :
     ∃ e : finiteTorusDeckQuotient G b hb ≃ₜ Y,
       ∀ x : E3, e (Quotient.mk'' (periodicTriple b x)) = p x := by
-  let _instAction := finiteTorusDeckAction G b hb
   let Q := finiteTorusDeckQuotient G b hb
   let q : E3 → Q := fun x => Quotient.mk'' (periodicTriple b x)
   have hqs : Surjective q := by

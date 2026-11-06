@@ -1006,7 +1006,7 @@ lemma exists_basis_eq_smoothOrthoFrame (g : SmoothRiemannianMetric I M) (x : M) 
   refine ⟨basisOfLinearIndependentOfCardEqFinrank he_li hcard, fun i => ?_⟩
   exact congrFun (coe_basisOfLinearIndependentOfCardEqFinrank he_li hcard) i
 
-omit [I.Boundaryless] [BoundarylessManifold I M] in
+omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [BoundarylessManifold I M] in
 theorem ricSwap_l2 (g : SmoothRiemannianMetric I M)
     (A B : SmoothCcTensor g 0 4) :
     tensorL2Inner (I := I) (M := M) g 0 4 A.toFun

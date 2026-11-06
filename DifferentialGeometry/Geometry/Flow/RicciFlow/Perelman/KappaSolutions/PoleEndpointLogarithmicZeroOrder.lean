@@ -113,7 +113,7 @@ theorem integrable_and_tendsto_integral_poleEndpoint_chartDensity_mul_sub_redLen
   have hf : ∀ᶠ k in atTop, ContinuousOn (f k) C := by
     filter_upwards [hrho.eventually
       (eventually_continuousOn_poleEndpoint_redLength_on_compact_time_interval
-        F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p hJ
+        F hcar hreg b hbmem tau q hsigma Phi R co kappa hancient p hJ
         (c := c) ha0 hbase)] with k hk
     simpa only [f, Function.comp_def] using hk.comp hcoord hcoordJ
   have hr (k : ℕ) : ContinuousOn (r k) C :=

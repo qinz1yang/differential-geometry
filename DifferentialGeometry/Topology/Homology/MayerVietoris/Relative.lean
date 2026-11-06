@@ -62,7 +62,7 @@ section Split
 
 variable {C : Type*} [Category* C] [Preadditive C] [HasBinaryBiproducts C] (X : C)
 
-@[reassoc (attr := simp)]
+@[reassoc]
 lemma split_lift_desc :
     biprod.lift (𝟙 X) (-𝟙 X) ≫ biprod.desc (𝟙 X) (𝟙 X) = 0 := by
   simp
@@ -166,7 +166,7 @@ abbrev r₂ : B.pair.chainComplex R ⟶ (A ⊔ B).pair.chainComplex R :=
 lemma q₁_r₁ : q₁ A B R ≫ r₁ A B R = q₂ A B R ≫ r₂ A B R := by
   simp only [q₁, r₁, q₂, r₂, quotMap_comp]
 
-@[reassoc (attr := simp)]
+@[reassoc]
 lemma quot_lift_desc :
     biprod.lift (q₁ A B R) (-(q₂ A B R)) ≫ biprod.desc (r₁ A B R) (r₂ A B R) = 0 := by
   simp [q₁_r₁]

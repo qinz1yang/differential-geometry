@@ -85,7 +85,7 @@ private theorem exists_eventually_isTracedRegion_at_birth_of_scalar_le_along_tra
     linarith
   obtain ⟨Rrad, -, m₀, -, ζ₀, δ₀, hζ₀, -, hδ₀, hB⟩ := hB Dcap hDs
   obtain ⟨a₀, -, hHI, hev⟩ := RetainedCoreHistory.exists_birth_persistence_inputs_eventually
-    (ρb := ρb) hinit (fun n => (hq n).1) hpar hscale
+    hinit (fun n => (hq n).1) hpar hscale
   have hθev : ∀ᶠ n : ℕ in atTop, θ₁ ≤ θcap n := by
     filter_upwards [RetainedCoreHistory.eventually_one_div_nat_add_one_le
       (show 0 < 1 - θ₁ by linarith)] with n hn

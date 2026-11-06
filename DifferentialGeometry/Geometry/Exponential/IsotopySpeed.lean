@@ -94,6 +94,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (hEnorm : IsMetricNorm g)
 
+omit [LocallyCompactSpace M] in
 theorem speed_bound (X : ∀ y : M, TangentSpace 𝓘(ℝ, E) y)
     (hX : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent ∞ (secBundle X)) (G : ℝ → M → M)
     (hGs : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) ∞ (fun q : ℝ × M => G q.1 q.2))

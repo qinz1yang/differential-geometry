@@ -2175,7 +2175,6 @@ private theorem liYau_barrier_limit
 omit [SigmaCompactSpace M] in
 theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
     [CompactSpace M]
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)
@@ -2304,7 +2303,6 @@ theorem liYau_estimate_of_nonnegative_ricci_on_of_metric_family
 omit [SigmaCompactSpace M] in
 theorem liYau_estimate_of_nonnegative_ricci_on
     [CompactSpace M]
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)
@@ -2328,7 +2326,6 @@ theorem liYau_estimate_of_nonnegative_ricci_on
 omit [SigmaCompactSpace M] in
 theorem liYau_estimate_of_nonnegative_ricci
     [CompactSpace M]
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)
@@ -2384,7 +2381,6 @@ theorem liYau_estimate_of_nonnegative_ricci
 omit [SigmaCompactSpace M] in
 theorem heat_solution_differential_harnack_of_nonnegative_ricci_on_of_metric_family
     [CompactSpace M]
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)
@@ -2439,7 +2435,6 @@ theorem heat_solution_differential_harnack_of_nonnegative_ricci_on_of_metric_fam
 omit [SigmaCompactSpace M] in
 theorem heat_solution_differential_harnack_of_nonnegative_ricci_on
     [CompactSpace M]
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)
@@ -2465,7 +2460,6 @@ theorem heat_solution_differential_harnack_of_nonnegative_ricci_on
 omit [SigmaCompactSpace M] in
 theorem heat_solution_differential_harnack_of_nonnegative_ricci
     [CompactSpace M]
-    [VectorBundle ℝ E (TangentSpace I : M → Type _)]
     [NeZero (Module.finrank ℝ E)]
     (g : SmoothRiemannianMetric I M)
     (hRic : ∀ x v, 0 ≤ ricciTensor (I := I) g x v v)

@@ -13,7 +13,7 @@ open scoped BigOperators RealInnerProductSpace
 namespace ContinuousMultilinearMap
 
 theorem abs_apply_le_sqrt_sum_sq_mul_prod_norm
-    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ V) {s : ℕ}
     (T : ContinuousMultilinearMap ℝ (fun _ : Fin s => V) ℝ) (v : Fin s → V) :
     |T v| ≤ Real.sqrt (∑ J : Fin s → ι, T (fun k => b (J k)) ^ 2) *

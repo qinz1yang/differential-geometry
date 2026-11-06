@@ -270,9 +270,9 @@ theorem isometry_of_comp_eq_of_localPullMetric
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M] [T2Space M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M]
     {g : SmoothRiemannianMetric J M} {h : SmoothRiemannianMetric I N}
     {pi : N → M} (hlocal : IsLocalDiffeomorph I J ∞ pi)
     (hpull : localPullMetric g pi hlocal = h)
@@ -301,9 +301,9 @@ theorem coveringDeckGroup_isometry
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M] [T2Space M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M]
     {g : SmoothRiemannianMetric J M} {h : SmoothRiemannianMetric I N}
     {pi : N → M} (_hpi : IsCoveringMap pi)
     (hlocal : IsLocalDiffeomorph I J ∞ pi)
@@ -320,9 +320,9 @@ theorem coveringDeckGroup_isometry_cross
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M] [T2Space M]
+    {M : Type*} [TopologicalSpace M] [ChartedSpace G M] [IsManifold J ∞ M]
     {g : SmoothRiemannianMetric J M} {h : SmoothRiemannianMetric I N}
     {pi : N → M} (hpi : IsCoveringMap pi)
     (hlocal : IsLocalDiffeomorph I J ∞ pi)

@@ -17,7 +17,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
   [T3Space M]
 
-theorem exists_smooth_spanning_disks_smooth_extension_tendsto_area [CompactSpace M]
+theorem exists_smooth_spanning_disks_smooth_extension_tendsto_area
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ : freeLoop M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (fun t : ℝ => γ (t : loopCircle)))
     {v : C(closedDisk, M)} (hv : v ∈ spanningDiskCompetitors g γ) :
@@ -26,7 +26,7 @@ theorem exists_smooth_spanning_disks_smooth_extension_tendsto_area [CompactSpace
       Tendsto (fun j => riemannianDiskArea g (vj j)) atTop (𝓝 (riemannianDiskArea g v)) := by
   exact exists_smooth_disk_approximation_preserving_trace_area (E := E) g hγ hv
 
-theorem exists_smooth_spanning_disks_tendsto_area [CompactSpace M]
+theorem exists_smooth_spanning_disks_tendsto_area
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ : freeLoop M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ (fun t : ℝ => γ (t : loopCircle)))
     {v : C(closedDisk, M)} (hv : v ∈ spanningDiskCompetitors g γ) :

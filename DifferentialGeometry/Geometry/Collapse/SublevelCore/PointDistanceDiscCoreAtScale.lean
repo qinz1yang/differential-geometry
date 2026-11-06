@@ -81,7 +81,7 @@ theorem exists_point_distance_discCore_at_every_scale
       mvfderiv (I := I) (fun y => ‖(e.symm y).2‖) x (V x) = 1)
     {k : ℕ} (hd : Module.finrank ℝ (EB × F) = k + 1) :
     ∃ Rstar : ℝ, 0 < Rstar ∧ ∀ R : ℝ, Rstar ≤ R → ∀ hR : 0 < R,
-      let _instScaledMetric := m.rescale R⁻¹ (inv_pos.mpr hR)
+      let _ := m.rescale R⁻¹ (inv_pos.mpr hR)
       let gR := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
       ∃ ζ : M → ℝ, (∀ x, |ζ x - dist p x| < 1 / 80) ∧
         LipschitzWith (Real.toNNReal (1 / 64)) (fun x => ζ x - dist p x) ∧
@@ -99,8 +99,8 @@ theorem exists_point_distance_discCore_at_every_scale
         ∃ T : ℝ, ∃ hT : 0 < T,
           ∃ e' : Diffeomorph (IB.prod 𝓘(ℝ, F)) I (TotalSpace F Vb) M ∞,
             {x | ζ x ≤ 1} = {x | ‖(e'.symm x).2‖ ≤ T} ∧
-            let _instUnit := normClosedDiscBundleChartedSpace (IB := IB) (V := Vb) hd 1 one_pos
-            let _instCore := discCoreChartedSpace e' hd T hT
+            let _ := normClosedDiscBundleChartedSpace (IB := IB) (V := Vb) hd 1 one_pos
+            let _ := discCoreChartedSpace e' hd T hT
             ∃ Ψ : Diffeomorph (morseModelWithCornersHalfSpace k)
                 (morseModelWithCornersHalfSpace k)
                 {z : TotalSpace F Vb // ‖z.2‖ ≤ 1} {x : M // ‖(e'.symm x).2‖ ≤ T} ∞,
@@ -142,13 +142,13 @@ theorem exists_point_distance_discCore_at_every_scale
     radialScaled_field_pairing_le g hEnorm hR p x (V x) (hVdir x hx)
   have hBzero' (x : M) (hx : u x ≤ Tzero) : dist x p < Bzero := by
     exact Metric.mem_ball.mp (hBzero hx)
-  let _instScaledMetric := m.rescale R⁻¹ hRi
-  let _instScaledBundle := radialScaledBundle g R⁻¹ hRi
-  let _instScaledContinuous : IsContinuousRiemannianBundle E
+  let _ := m.rescale R⁻¹ hRi
+  let _ := radialScaledBundle g R⁻¹ hRi
+  let _ : IsContinuousRiemannianBundle E
       (fun x : M => TangentSpace I x) := Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos hRi 2) g).toContinuousRiemannianMetric)
-  let _instScaledRiemannian : IsRiemannianManifold I M :=
+  let _ : IsRiemannianManifold I M :=
     radialScaledManifold (m := m) g hmetric R⁻¹ hRi
-  let _instScaledComplete : CompleteSpace M :=
+  let _ : CompleteSpace M :=
     (m.rescale_completeSpace_iff R⁻¹ hRi).mpr instComplete
   let gR := scaleMetric (R⁻¹ ^ 2) (pow_pos hRi 2) g
   have hnR : IsMetricNorm (I := I) (M := M) gR := isMetricNorm_of_riemannianBundle gR
@@ -199,8 +199,6 @@ theorem exists_point_distance_discCore_at_every_scale
     simpa only [div_one] using hcore
   refine ⟨ζ, hclose, hlip, ⟨W, hW, hcollar, hζ⟩, hcompact, hin, hout, hfront,
     hbound, hmargin, T, hT, e', hcore', ?_⟩
-  let _instUnit := normClosedDiscBundleChartedSpace (IB := IB) (V := Vb) hd 1 one_pos
-  let _instCore := discCoreChartedSpace e' hd T hT
   exact ⟨unitDiscCoreDiffeomorph e' hd T hT, unitDiscCoreDiffeomorph_apply e' hd T hT⟩
 
 variable [instMConnected : ConnectedSpace M] [instTangentT2 : T2Space (TangentBundle I M)]
@@ -221,15 +219,15 @@ theorem exists_normalFlow_point_distance_discCore_at_every_scale
       ∀ w ∈ inwardMinimizingDirections (I := I) g hEnorm p x, g.inner x (V x) w ≤ -(1 / 4)) :
     let hSlice := isEmbeddedSlice_of_relBoundary_eq_empty
       hEnorm hconv hB
-    let _instSlice := embeddedSliceChartedSpace hSlice
-    let _instSliceManifold := embeddedSlice_isManifold hSlice
+    let _ := embeddedSliceChartedSpace hSlice
+    let _ := embeddedSlice_isManifold hSlice
     let a := normalBundlePrebundle g hEnorm hconv hB
-    let _instNormalTopology := a.totalSpaceTopology
-    let _instNormalFibre := a.toFiberBundle
-    let _instNormalVector := a.toVectorBundle
-    let _instNormalSmooth := normalBundle_isContMDiff
+    let _ := a.totalSpaceTopology
+    let _ := a.toFiberBundle
+    let _ := a.toVectorBundle
+    let _ := normalBundle_isContMDiff
       g hEnorm hconv hB
-    let _instNormalRiemannian :=
+    let _ :=
       normalBundle_isContMDiffRiemannianBundle
         g hEnorm hconv hB
     ∀ e : TotalSpace (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ)
@@ -238,7 +236,7 @@ theorem exists_normalFlow_point_distance_discCore_at_every_scale
             𝓘(ℝ, Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ), I⟯ M,
       (∀ z, e z = normalFlowMap (I := I) g hEnorm S ϕ ℓ z) →
     ∃ Rstar : ℝ, 0 < Rstar ∧ ∀ R : ℝ, Rstar ≤ R → ∀ hR : 0 < R,
-      let _instScaledMetric := m.rescale R⁻¹ (inv_pos.mpr hR)
+      let _ := m.rescale R⁻¹ (inv_pos.mpr hR)
       let gR := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
       ∃ ζ : M → ℝ, (∀ x, |ζ x - dist p x| < 1 / 80) ∧
         LipschitzWith (Real.toNNReal (1 / 64)) (fun x => ζ x - dist p x) ∧
@@ -260,10 +258,10 @@ theorem exists_normalFlow_point_distance_discCore_at_every_scale
               (TotalSpace (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ)
                 (normalBundleFiber g S)) M ∞,
             {x | ζ x ≤ 1} = {x | ‖(e'.symm x).2‖ ≤ T} ∧
-            let _instUnit := normClosedDiscBundleChartedSpace
+            let _ := normClosedDiscBundleChartedSpace
               (IB := 𝓘(ℝ, Fin (maxSliceDim I S) → ℝ)) (V := normalBundleFiber g S)
               (normalBundle_totalSpace_finrank (I := I) S) 1 one_pos
-            let _instCore :=
+            let _ :=
               discCoreChartedSpace e' (normalBundle_totalSpace_finrank (I := I) S) T hT
             ∃ Ψ : Diffeomorph (morseModelWithCornersHalfSpace (Module.finrank ℝ E - 1))
                 (morseModelWithCornersHalfSpace (Module.finrank ℝ E - 1))
@@ -271,9 +269,8 @@ theorem exists_normalFlow_point_distance_discCore_at_every_scale
                   (normalBundleFiber g S) // ‖z.2‖ ≤ 1}
                 {x : M // ‖(e'.symm x).2‖ ≤ T} ∞,
               ∀ z, (Ψ z).val = e' ⟨z.val.proj, T • z.val.2⟩ := by
-  intro hSlice instSlice instSliceManifold a instNormalTopology instNormalFibre
-    instNormalVector instNormalSmooth instNormalRiemannian e he
-  let _instSoulCompact : CompactSpace S := isCompact_iff_compactSpace.mp hScomp
+  intro hSlice _ _ a _ _ _ _ _ e he
+  let _ : CompactSpace S := isCompact_iff_compactSpace.mp hScomp
   obtain ⟨-, -, -, hdu⟩ :=
     normalFlow_radius_core_data g hEnorm hconv hB hScomp V ϕ hℓ hIntegral e he
   exact exists_point_distance_discCore_at_every_scale g hEnorm hsec p Hc hcone V hVB hVdir
@@ -297,15 +294,15 @@ theorem exists_point_distance_normal_disc_core [instMNoncompact : NoncompactSpac
               g.inner x (V x) w ≤ -(1 / 4)) ∧
     let hSlice := isEmbeddedSlice_of_relBoundary_eq_empty
       hEnorm hconv hB
-    let _instSlice := embeddedSliceChartedSpace hSlice
-    let _instSliceManifold := embeddedSlice_isManifold hSlice
+    let _ := embeddedSliceChartedSpace hSlice
+    let _ := embeddedSlice_isManifold hSlice
     let a := normalBundlePrebundle g hEnorm hconv hB
-    let _instNormalTopology := a.totalSpaceTopology
-    let _instNormalFibre := a.toFiberBundle
-    let _instNormalVector := a.toVectorBundle
-    let _instNormalSmooth := normalBundle_isContMDiff
+    let _ := a.totalSpaceTopology
+    let _ := a.toFiberBundle
+    let _ := a.toVectorBundle
+    let _ := normalBundle_isContMDiff
       g hEnorm hconv hB
-    let _instNormalRiemannian :=
+    let _ :=
       normalBundle_isContMDiffRiemannianBundle
         g hEnorm hconv hB
     ∃ e : TotalSpace (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ)
@@ -314,7 +311,7 @@ theorem exists_point_distance_normal_disc_core [instMNoncompact : NoncompactSpac
             𝓘(ℝ, Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ), I⟯ M,
       (∀ z, e z = normalFlowMap (I := I) g hEnorm S ϕ ℓ z) ∧
     ∃ Rstar : ℝ, 0 < Rstar ∧ ∀ R : ℝ, Rstar ≤ R → ∀ hR : 0 < R,
-      let _instScaledMetric := m.rescale R⁻¹ (inv_pos.mpr hR)
+      let _ := m.rescale R⁻¹ (inv_pos.mpr hR)
       let gR := scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
       ∃ ζ : M → ℝ, (∀ x, |ζ x - dist p x| < 1 / 80) ∧
         LipschitzWith (Real.toNNReal (1 / 64)) (fun x => ζ x - dist p x) ∧
@@ -336,10 +333,10 @@ theorem exists_point_distance_normal_disc_core [instMNoncompact : NoncompactSpac
               (TotalSpace (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ)
                 (normalBundleFiber g S)) M ∞,
             {x | ζ x ≤ 1} = {x | ‖(e'.symm x).2‖ ≤ T} ∧
-            let _instUnit := normClosedDiscBundleChartedSpace
+            let _ := normClosedDiscBundleChartedSpace
               (IB := 𝓘(ℝ, Fin (maxSliceDim I S) → ℝ)) (V := normalBundleFiber g S)
               (normalBundle_totalSpace_finrank (I := I) S) 1 one_pos
-            let _instCore :=
+            let _ :=
               discCoreChartedSpace e' (normalBundle_totalSpace_finrank (I := I) S) T hT
             ∃ Ψ : Diffeomorph (morseModelWithCornersHalfSpace (Module.finrank ℝ E - 1))
                 (morseModelWithCornersHalfSpace (Module.finrank ℝ E - 1))
@@ -352,8 +349,7 @@ theorem exists_point_distance_normal_disc_core [instMNoncompact : NoncompactSpac
     exists_point_outward_normalFlow_radius g hEnorm
       (fun x => (sectionalBoundedBelowAt_zero_iff g x).mp (hsec x)) p
   refine ⟨S, hconv, hB, hSne, hScomp, V, ϕ, ℓ, hℓ, A, hA, hIntegral, hVB, hVdir, ?_⟩
-  intro hSlice instSlice instSliceManifold a instNormalTopology instNormalFibre
-    instNormalVector instNormalSmooth instNormalRiemannian
+  intro hSlice _ _ a _ _ _ _ _
   obtain ⟨e, he, -, -⟩ := hnormal
   exact ⟨e, he, exists_normalFlow_point_distance_discCore_at_every_scale g hEnorm hsec p Hc
     hcone hconv hB hScomp V ϕ hℓ.le hIntegral hVB hVdir e he⟩

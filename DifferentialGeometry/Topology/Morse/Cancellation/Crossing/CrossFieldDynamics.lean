@@ -54,11 +54,10 @@ theorem continuousOn_dfV {V : (x : M) → TangentSpace I x}
   rw [mfderivWithin_of_isOpen hW hx]
   rfl
 
+omit [I.Boundaryless] [T2Space M] in
 theorem isOpen_mfderiv_ne_zero {L : M → ℝ} {W : Set M} (hW : IsOpen W)
     (hL : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ L W) :
     IsOpen {x | x ∈ W ∧ mfderiv I 𝓘(ℝ, ℝ) L x ≠ 0} := by
-  have _hB : I.Boundaryless := inferInstance
-  have _hT : T2Space M := inferInstance
   rw [isOpen_iff_forall_mem_open]
   rintro x₀ ⟨hx₀W, hx₀⟩
   obtain ⟨v', hv'⟩ : ∃ v' : TangentSpace I x₀, mfderiv I 𝓘(ℝ, ℝ) L x₀ v' ≠ 0 := by
@@ -428,11 +427,10 @@ private theorem backward_model_scaling {k : ℕ} (hk : k ≤ n) {r₀ R t : ℝ}
   exact ⟨l, hl0, hl1 ht0, hlexp ht0, heq⟩
 
 theorem posPart_eq_zero_of_backward (D : GradientLikeStrip I f a b crit)
-    (hfs : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {r : M} (hr : r ∈ crit) {y : Fin n → ℝ}
+    {r : M} (hr : r ∈ crit) {y : Fin n → ℝ}
     (hy : 2 * morseNorm n y ^ 2 < D.rm r hr ^ 2)
     (hlev : ∀ t, 0 ≤ t → f (D.flow (-t) ((D.chart r hr).χ y)) < f r) :
     posPart (D.chart r hr).hk y = 0 := by
-  have _hf : Continuous f := hfs.continuous
   set d := D.chart r hr with hd
   set x := d.χ y with hx
   set R := D.rm r hr with hR

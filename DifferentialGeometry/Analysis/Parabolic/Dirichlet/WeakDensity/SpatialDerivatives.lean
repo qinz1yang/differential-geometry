@@ -112,7 +112,7 @@ private theorem integral_mul_mul_congr_ae
 
 omit [NeZero n] in
 private theorem ae_weak_partial_congr_of_ae_prod_eq
-    {μ : Measure ℝ} [SFinite μ] {Ω : Set EuStd}
+    {μ : Measure ℝ} {Ω : Set EuStd}
     {u v f g : ℝ × EuStd → ℝ} {i : Fin (Module.finrank ℝ EuN)}
     (h : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv i
       (fun x => f (t, x)) (fun x => u (t, x)) Ω)

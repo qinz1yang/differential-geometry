@@ -97,7 +97,7 @@ theorem exists_flatMetric_on_sameTorus
     (hg : g.model = .euclidean)
     (hf : Finite (G ⧸ affineTranslationKernel G))
     (hfree : ∀ a : G, a ≠ 1 → ∀ x : E3, (a : E3 ≃ᵃⁱ[ℝ] E3) x ≠ x) :
-    letI _instCharts := finiteTorusDeckCharts G b hb hf hfree
+    letI := finiteTorusDeckCharts G b hb hf hfree
     ∀ e : P.Carrier ≃ₘ⟮𝓡 3, addTripleModel⟯ finiteTorusDeckQuotient G b hb,
       let π : T3 → P.Carrier :=
         e.symm ∘ (fun z => (Quotient.mk'' z : finiteTorusDeckQuotient G b hb))

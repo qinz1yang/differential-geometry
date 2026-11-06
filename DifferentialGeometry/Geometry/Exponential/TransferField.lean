@@ -51,6 +51,7 @@ variable [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [LocallyCompactSpace M]
 
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [LocallyCompactSpace M] in
 theorem cutoff_section_smooth {O : Set M} (hO : IsOpen O)
     (χ : M → ℝ) (hχ : ContMDiff I 𝓘(ℝ, ℝ) ∞ χ) (hsupp : tsupport χ ⊆ O)
     (v : M → TangentBundle I M) (hv : ContMDiffOn I I.tangent ∞ v O)
@@ -71,7 +72,7 @@ theorem cutoff_section_smooth {O : Set M} (hO : IsOpen O)
     simp only [secBundle, hy, Pi.zero_apply, zero_smul]
     rfl
 
-omit [LocallyCompactSpace M] in
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] [RiemannianBundle (fun x : M ↦ TangentSpace I x)] [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)] [LocallyCompactSpace M] in
 theorem cutoff_coord_zero_germ (c : M) (χ : M → ℝ) (v : M → TangentBundle I M)
     {x : E} (hx : x ∈ (extChartAt I c).target)
     (hp : (extChartAt I c).symm x ∉ tsupport χ) :
@@ -91,6 +92,7 @@ theorem cutoff_coord_zero_germ (c : M) (χ : M → ℝ) (v : M → TangentBundle
 
 variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
 
+omit [LocallyCompactSpace M] in
 theorem cutoffLog_eq_section (c : M) (χ : M → ℝ) {Φ : M → M}
     {N : Set (M × M)}
     (huniq : ∀ z ∈ N, ∀ w : TangentSpace I z.1,

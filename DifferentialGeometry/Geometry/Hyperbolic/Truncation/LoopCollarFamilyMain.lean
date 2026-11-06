@@ -79,6 +79,7 @@ theorem continuousOn_sigmaFun : ContinuousOn (sigmaFun T f c) (sigmaSource T) :=
   rfl
 
 include hinj hdisj hc0 hc1 hcD in
+omit [TopologicalSpace M] in
 theorem injOn_sigmaFun : InjOn (sigmaFun T f c) (sigmaSource T) := by
   rintro ⟨⟨⟨i, q⟩, z⟩, s⟩ hp ⟨⟨⟨i', q'⟩, z'⟩, s'⟩ hp' h
   have ha := hcD ⟨i, q⟩ z (c * s) (abs_scaled_lt hc0 hp)
