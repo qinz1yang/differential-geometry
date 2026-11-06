@@ -37,7 +37,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-local instance FirstOrderFifthOrderBounds.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private lemma shifted_three_sq_le (a : ℕ → ℝ) :
     ∑ j ∈ Finset.range 3, a (1 + j) ^ 2 ≤

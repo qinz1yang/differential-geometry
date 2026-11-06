@@ -30,8 +30,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 section SlimProper
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

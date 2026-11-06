@@ -22,8 +22,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 section Kernel
 
 theorem abs_apply_le_of_form_saturation {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]

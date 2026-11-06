@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 
 @[expose] public section
 
+open scoped EuclideanSpace
+
 section
 set_option autoImplicit false
 noncomputable section

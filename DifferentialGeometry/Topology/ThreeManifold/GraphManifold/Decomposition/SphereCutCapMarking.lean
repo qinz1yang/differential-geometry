@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapGlobalOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCarrier
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -20,11 +21,6 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
-
-local instance sphereCutMarkingSpherePreconnected : PreconnectedSpace ClosureSphere.{u} := by
-  let spherePreconnected : PreconnectedSpace SphereTwo := Subtype.preconnectedSpace
-    (isPreconnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp)) 0 1)
-  infer_instance
 
 private def sphereCutMarkingNormalReflection :
     (ClosureSphere.{u} × ℝ) ≃ₘ⟮sphereSignedCollarModel, sphereSignedCollarModel⟯

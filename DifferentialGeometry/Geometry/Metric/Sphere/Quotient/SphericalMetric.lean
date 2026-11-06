@@ -5,6 +5,8 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.SpaceForm
 
 @[expose] public section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature

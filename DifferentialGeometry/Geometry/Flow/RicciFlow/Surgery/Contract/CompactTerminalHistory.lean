@@ -16,11 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
-local instance CompactTerminalHistory.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem compact_volume_of_terminal_heq
     {P Q : OrientedThreeStage.{u}} {a s : ℝ}

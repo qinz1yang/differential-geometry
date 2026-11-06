@@ -20,8 +20,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem register_lipschitz {Δ Λ s' : ℝ} (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hΛs : Λ < s' / (100000000 * Δ ^ 2)) (hs' : s' < 1 / (1000000 * Δ)) :
     1000000 * Δ * Λ < 1 / 100000 := by
@@ -77,7 +75,6 @@ theorem ec_value_edgeB {Δ : ℝ} (hΔ : 1 ≤ Δ) :
 section Carrier
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.strict_replacement {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧

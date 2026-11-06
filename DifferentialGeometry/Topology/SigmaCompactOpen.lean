@@ -1,13 +1,28 @@
 module
 
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
+public import Mathlib.Topology.Instances.Complex
 
 @[expose] public section
 
 noncomputable section
 
 open TopologicalSpace
+
+namespace TopologicalSpace.Opens
+
+instance instLocallyCompactSpace {M : Type*} [TopologicalSpace M] [LocallyCompactSpace M]
+    (U : Opens M) : LocallyCompactSpace U :=
+  U.isOpen.locallyCompactSpace
+
+instance instSigmaCompactSpaceComplex (U : Opens ℂ) : SigmaCompactSpace U := by
+  let : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
+  infer_instance
+
+end TopologicalSpace.Opens
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -26,3 +41,14 @@ theorem isSigmaCompact_of_isOpen
 
 end Geometry
 end DifferentialGeometry
+
+namespace TopologicalSpace.Opens
+
+scoped instance instSigmaCompactSpaceOpensChartedSpaceThreeSpace
+    {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace Real (Fin 3)) M]
+    [SigmaCompactSpace M] (U : Opens M) : SigmaCompactSpace U :=
+  isSigmaCompact_iff_sigmaCompactSpace.mp
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen
+      (modelWithCornersSelf Real (EuclideanSpace Real (Fin 3))) U.isOpen)
+
+end TopologicalSpace.Opens

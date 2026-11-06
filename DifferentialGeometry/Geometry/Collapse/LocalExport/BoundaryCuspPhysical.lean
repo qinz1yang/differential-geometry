@@ -20,8 +20,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 section Scale
 
 def cuspPhysicalScale (βd L H ϑ c₃ : ℝ) : ℝ :=
@@ -109,6 +107,5 @@ theorem cuspPhysicalScale_le_betaDeriv_cube (hβd : 0 < βd) (hL : 0 < L) (hH : 
 end Scale
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 end DifferentialGeometry.Geometry.Collapse

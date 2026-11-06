@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeBallChartDictionary
 public import DifferentialGeometry.Topology.Embedding.LinearEquiv
@@ -14,6 +15,7 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric Module
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -21,7 +23,6 @@ abbrev CapE3 := EuclideanSpace ℝ (Fin 3)
 abbrev CapE4 := EuclideanSpace ℝ (Fin 4)
 abbrev CapS3 := Metric.sphere (0 : CapE4) 1
 
-local instance instFactStandardNeckCapImmersion : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 

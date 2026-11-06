@@ -11,6 +11,7 @@ noncomputable section
 open Set Function Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -20,8 +21,6 @@ namespace MetricCutCapEvent.PresentedStaticCap
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
   {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
-
-local instance CanonicalCapWindows.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 def hasCanonicalWindow (S : E.PresentedStaticCap fixed D m ε b) : Prop :=
   ∃ (x₀ : E.incoming.terminalRegularOpen) (δ : ℝ) (k : ℕ)

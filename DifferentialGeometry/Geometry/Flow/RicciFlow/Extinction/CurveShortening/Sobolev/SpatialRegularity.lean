@@ -12,6 +12,7 @@ import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegu
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.ShiftedCoefficients
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.InitialState
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -44,7 +45,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
-local instance instNeZeroNatFinrankReal : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_coefficients_h2_norm_le_of_forcing_bound
     (c₀ : SmoothImmersion (I := I) (M := M))

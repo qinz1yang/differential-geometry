@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter _root_.Manifold Set _root_.MeasureTheory
@@ -218,9 +220,6 @@ theorem kLimHarnackCollapseInput_of_euclideanUnitBallVolume_lt {kappa : ℝ}
     (hvol : euclideanUnitBallVolume (Module.finrank ℝ E) < ENNReal.ofReal kappa) :
     KLimHarnackCollapseInput.{u, uE, uH} (I := I) kappa :=
   fun hrange => absurd hrange.2 (not_le.mpr hvol)
-
-instance roundSphereFourFact :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
 instance roundSphereThreeConnected :
     ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) := by

@@ -9,11 +9,10 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Filter
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-instance euclideanThreeFinrankFact :
-    Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) := ⟨by simp⟩
 private instance euclideanFourFinrankFact :
     Fact (Module.finrank Real (EuclideanSpace Real (Fin 4)) = 3 + 1) := ⟨by simp⟩
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]

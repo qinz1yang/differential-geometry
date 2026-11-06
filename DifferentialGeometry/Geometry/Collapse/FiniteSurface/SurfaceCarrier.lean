@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.LinearModelChange
 public import DifferentialGeometry.Topology.Manifold.SmoothCarrier.DerivativeOrders
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.ClosedSurfaceType
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -27,9 +28,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "P" => Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - Module.finrank ℝ ℝ) → ℝ
 
-local instance nezero_finrank_euclidean_three_carrier :
-    NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) :=
-  ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
+
 
 theorem finrank_splittingSurfaceModel_eq :
     Module.finrank ℝ P = Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) := by

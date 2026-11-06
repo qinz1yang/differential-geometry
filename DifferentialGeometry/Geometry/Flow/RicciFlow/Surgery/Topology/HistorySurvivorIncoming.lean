@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Pullback.LocalRestriction
 public import DifferentialGeometry.Geometry.Metric.PullbackScaling
 public import DifferentialGeometry.Topology.Manifold.OpenCoverLocalDiffeomorph
 public import DifferentialGeometry.Topology.Embedding.Open
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTower
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.Module.Defs
@@ -387,9 +388,15 @@ theorem backwardSurvivorIncomingMetric_restrict_footprint_terminal
   rw [← DifferentialGeometry.localPullMetric_subtype_val]
   exact DifferentialGeometry.localPullMetric_comp _ _ _ _ _ _
 
-private local instance (K : Set G.terminalRegularOpen) :
-    SigmaCompactSpace (H.backwardSurvivorIncomingFootprint first last hle G K) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
+instance instSigmaCompactSpaceBackwardSurvivorIncomingFootprint (K : Set G.terminalRegularOpen) :
+    SigmaCompactSpace (H.backwardSurvivorIncomingFootprint first last hle G K) := by
+  let : SigmaCompactSpace (H.backwardSurvivorDomain first last hle) :=
+    isSigmaCompact_iff_sigmaCompactSpace.mp
+      (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.backwardSurvivorDomain first last hle).isOpen)
+  let : SigmaCompactSpace (H.backwardSurvivorIncomingDomain first last hle G) :=
+    isSigmaCompact_iff_sigmaCompactSpace.mp
+      (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.backwardSurvivorIncomingDomain first last hle G).isOpen)
+  exact isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel
       (H.backwardSurvivorIncomingFootprint first last hle G K).isOpen)
 
@@ -1767,5 +1774,28 @@ theorem metric_eq_stage_pullback_of_backwardSurvivorIncoming
           (isLocalDiffeomorph_comp hp hv))
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
+
+universe u
+
+instance instSigmaCompactSpaceHistoryLastIncomingFootprint (H : RetainedCoreHistory.{u}) {s : ℝ}
+    (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
+    (first : Fin (H.eventCount + 1)) (K : Set G.terminalRegularOpen) :
+    SigmaCompactSpace (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
+      (Fin.le_last first) G K) := by
+  let _ : SigmaCompactSpace (H.toHistory.backwardSurvivorDomain first (Fin.last H.eventCount)
+      (Fin.le_last first)) := isSigmaCompact_iff_sigmaCompactSpace.mp
+    (Geometry.isSigmaCompact_of_isOpen ThreeModel
+      (H.toHistory.backwardSurvivorDomain first (Fin.last H.eventCount) (Fin.le_last first)).isOpen)
+  let _ : SigmaCompactSpace (H.toHistory.backwardSurvivorIncomingDomain first (Fin.last H.eventCount)
+      (Fin.le_last first) G) := isSigmaCompact_iff_sigmaCompactSpace.mp
+    (Geometry.isSigmaCompact_of_isOpen ThreeModel
+      (H.toHistory.backwardSurvivorIncomingDomain first (Fin.last H.eventCount) (Fin.le_last first) G).isOpen)
+  exact isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeModel
+    (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
+      (Fin.le_last first) G K).isOpen)
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 end

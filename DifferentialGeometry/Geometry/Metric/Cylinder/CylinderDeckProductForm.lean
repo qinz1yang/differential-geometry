@@ -49,6 +49,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
@@ -59,10 +61,6 @@ local notation "SphereAmbient" => EuclideanSpace ℝ (Fin 3)
 local notation "SphereTwo" => Metric.sphere (0 : SphereAmbient) 1
 abbrev CylinderDeckProductForm.CylinderI := (𝓡 2).prod (𝓘(ℝ, ℝ))
 local notation "sphereMetric" => roundMetric (E := SphereAmbient) (n := 2)
-
-local instance cylinderProductSphereDimension :
-    Fact (Module.finrank ℝ SphereAmbient = 2 + 1) :=
-  ⟨by norm_num [finrank_euclideanSpace_fin]⟩
 
 private local instance cylinderProductSpherePreconnected : PreconnectedSpace SphereTwo :=
   Subtype.preconnectedSpace (isPreconnected_sphere

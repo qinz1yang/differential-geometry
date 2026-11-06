@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SphereRechart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Neck.CompactClassification
 import all DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -16,9 +17,10 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geo
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-attribute [local instance] sphereDimension cylinderDimension sphereCompact sphereConnected
+attribute [local instance] sphereCompact sphereConnected
   intrinsicMetric intrinsicUniform intrinsicEMetric intrinsicPseudoMetric intrinsicBundle
   cylinderRiemannian cylinderContinuous cylinderComplete
 
@@ -55,8 +57,7 @@ local instance threeComplete : CompleteSpace C :=
     ((RiemannianMetricComplete.of_compact
       (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))).prod
         (euclideanMetric_complete (E := ℝ)))).complete
-local instance threeDimension : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) :=
-  ⟨by simp⟩
+
 
 local notation "M" => sphereCylinder
 local notation "IC" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)

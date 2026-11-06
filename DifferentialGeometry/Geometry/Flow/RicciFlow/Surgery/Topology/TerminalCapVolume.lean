@@ -14,10 +14,7 @@ open scoped Manifold ContDiff NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
-local instance TerminalCapVolume.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_uniform_canonical_cap_nearby_ball_volume_lower
     (D r eps R₁ : ℝ) (C : ℝ≥0)

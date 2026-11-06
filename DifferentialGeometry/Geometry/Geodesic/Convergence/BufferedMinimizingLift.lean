@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.RiemannianOutwardPoint
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.Defs
 public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding
 public import DifferentialGeometry.Geometry.Metric.Euclidean
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
 import all Mathlib.Algebra.Group.Semigroup
@@ -169,7 +170,6 @@ theorem intrinsicMinimizingGeodesic_buffered_inverse
     (congrArg (j.symm : M → N) heq.symm).trans (j.left_inv hxs)
   exact ⟨hleft.symm ▸ hx, hleft.symm ▸ hxs, (congrArg (j : N → M) hleft).trans heq⟩
 
-instance BufferedMinimizingLift.realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem isMetricNorm_euclideanMetric : IsMetricNorm (euclideanMetric (E := ℝ)) := by
   intro x v

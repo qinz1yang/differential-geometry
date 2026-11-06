@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionQuotient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.VolumeMargin
 public import DifferentialGeometry.Geometry.Neck.RetainedVolume
@@ -68,12 +69,8 @@ local instance FiniteVolumeDebit.instChartedSpaceInsertionQuotient {B : ℝ} {hB
 local instance FiniteVolumeDebit.instIsManifoldInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 private local instance : NeZero (Module.finrank ℝ FiniteVolumeDebit.CurvGE3) := ⟨by simp⟩
-local instance FiniteVolumeDebit.instT2SpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
-  radialCapAttachment_t2Space transitionEnd_pos hB
-local instance FiniteVolumeDebit.instSigmaCompactSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : SigmaCompactSpace (InsertionQuotient hB) := by
-  let : SecondCountableTopology (InsertionQuotient hB) := radialCapAttachment_secondCountableTopology transitionEnd_pos hB
-  let : LocallyCompactSpace (InsertionQuotient hB) := ChartedSpace.locallyCompactSpace FiniteVolumeDebit.CurvGE3 (InsertionQuotient hB)
-  infer_instance
+
+
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [Fact (Module.finrank ℝ E = 3)] [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]

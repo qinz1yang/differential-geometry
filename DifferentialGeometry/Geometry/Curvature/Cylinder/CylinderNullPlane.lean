@@ -11,6 +11,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Module
@@ -23,9 +25,6 @@ local notation "S" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "CI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "gS" => roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
 
-local instance cylinderNullSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -33,8 +32,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M]
   [Inhabited M]
 
-local instance cylinderNullC1 : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
+
 
 theorem cylinderCover_exists_null_plane
     (g : SmoothRiemannianMetric I M) (lambda : ℝ) (hlambda : 0 < lambda)

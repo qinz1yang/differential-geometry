@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapMarkedGraphBridge
 public import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationStepQuotient
 
@@ -19,7 +20,6 @@ universe u
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "Tube" => S2 × Set.Icc (-2 : ℝ) 2
 
-local instance instFactCutCapCoreTubeGluing : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 namespace SphericalTubeSystem
 

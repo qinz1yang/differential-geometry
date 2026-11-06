@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff ENNReal Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
@@ -19,10 +20,6 @@ open DifferentialGeometry.Tensor0SBundle
 open CanonicalNeighborhood
 
 universe u
-
-instance gQuotSphere4 :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨by norm_num [finrank_euclideanSpace_fin]⟩
 
 theorem gQuot_metricScalarAt_eq_six_mul
     (Dq : RoundSphereQuotient.{0, u} (EuclideanSpace ℝ (Fin 4)) 3)
@@ -71,8 +68,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-local instance roundClassC1 : IsManifold ThreeSpaceModel 1 F.M :=
-  IsManifold.of_le (I := ThreeSpaceModel) (M := F.M) (n := ∞) (by decide)
+
 
 private theorem connectedSpace_of_shrinkingSphericalSpaceFormFlow
     (hround : IsShrinkingSphericalSpaceFormFlow (I := ThreeSpaceModel) F) : ConnectedSpace F.M := by

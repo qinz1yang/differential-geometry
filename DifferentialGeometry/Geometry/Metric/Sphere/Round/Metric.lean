@@ -143,3 +143,13 @@ noncomputable def roundMetric : SmoothRiemannianMetric (𝓡 n) (sphere (0 : E) 
 
 end Geometry
 end DifferentialGeometry
+
+namespace Metric
+namespace sphere
+
+instance instNonemptySphereTwo :
+    Nonempty (Metric.sphere (0 : EuclideanSpace ℝ (Fin (2 + 1))) 1) :=
+  (NormedSpace.sphere_nonempty.mpr zero_le_one).to_subtype
+
+end sphere
+end Metric

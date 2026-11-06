@@ -35,10 +35,7 @@ private local instance universalCoverNoncollapseLiftMeasurable :
     MeasurableSpace (UniversalCover M) := borel (UniversalCover M)
 private local instance universalCoverNoncollapseLiftBorel :
     BorelSpace (UniversalCover M) := ⟨rfl⟩
-local instance universalCoverNoncollapseC1 : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
-local instance universalCoverNoncollapseLiftC1 :
-    IsManifold I 1 (UniversalCover M) := IsManifold.of_le (n := ∞) (by decide)
+
 
 omit [T2Space M] [ConnectedSpace M] [LocallyPathConnectedSpace M]
   [SemilocallySimplyConnectedSpace M] [Inhabited M] in

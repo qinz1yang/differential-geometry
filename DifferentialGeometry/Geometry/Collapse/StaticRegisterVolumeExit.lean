@@ -23,8 +23,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem ClosedStaticRegister.wPrime_pos {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
     (R : ClosedStaticRegister D T) : 0 < closedWPrime R.later.scale := by
   have hw := R.later.w_pos

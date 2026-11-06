@@ -12,6 +12,7 @@ noncomputable section
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 

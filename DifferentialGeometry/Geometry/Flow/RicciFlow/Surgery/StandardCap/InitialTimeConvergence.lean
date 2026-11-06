@@ -13,6 +13,7 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovC
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
@@ -117,8 +118,6 @@ theorem metric_cp_convergence_on_standard_cap_at_vanishing_age
   exact ⟨n₀, fun n hn => hn₀ n hn (age n) ⟨hage n, le_rfl⟩⟩
 
 universe u
-
-local instance InitialTimeConvergence.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 theorem metric_cp_convergence_on_insertion_window_on_vanishing_intervals
     (D r R : ℝ) (hrR : r < R) (hRD : R ≤ D) (N : ℕ)

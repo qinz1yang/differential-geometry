@@ -13,7 +13,6 @@ namespace DifferentialGeometry.VectorBundle
 variable {n : ℕ} {B F J : Type*} [TopologicalSpace B]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 attribute [local instance] orientationTopology
-local instance : DiscreteTopology (Orientation ℝ F (Fin n)) := ⟨rfl⟩
 
 def orientationDeck (Z : VectorBundleCore ℝ B F J) (hdim : Module.finrank ℝ F = n)
     (z : (orientationCore Z hdim).TotalSpace) : (orientationCore Z hdim).TotalSpace :=
@@ -51,7 +50,7 @@ theorem orientationDeck_continuous (Z : VectorBundleCore ℝ B F J)
   let t := (orientationCore Z hdim).localTrivAt z.proj
   have ht : ContinuousAt (fun w : (orientationCore Z hdim).TotalSpace => (t w).2) z :=
     (t.continuousAt (_root_.FiberBundle.mem_trivializationAt_proj_source)).snd
-  have hn : Continuous (fun o : Orientation ℝ F (Fin n) => -o) := continuous_of_discreteTopology
+  have hn : Continuous (fun o : Orientation ℝ F (Fin n) => -o) := continuous_bot
   convert hn.continuousAt.comp ht using 1
   ext w
   exact orientationDeck_chart Z hdim (Z.indexAt z.proj) w

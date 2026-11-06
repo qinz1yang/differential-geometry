@@ -22,8 +22,6 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem dist_toLp_fst (x : WithLp 2 (ℝ × ℝ)) :
     dist x (WithLp.toLp 2 (x.fst, (0 : ℝ))) = |x.snd| := by
   rw [WithLp.prod_dist_eq_of_L2]

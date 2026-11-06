@@ -57,8 +57,30 @@ local instance InsertionQuotient.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
 local instance InsertionQuotient.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-local instance quotientT2Space {B : ℝ} {hB : 0 < B} :
+instance InsertionQuotient.quotientT2Space {B : ℝ} {hB : 0 < B} :
     T2Space (InsertionQuotient hB) := radialCapAttachment_t2Space transitionEnd_pos hB
+instance InsertionQuotient.quotientLocallyCompact {B : ℝ} {hB : 0 < B} :
+    LocallyCompactSpace (InsertionQuotient hB) := by
+  let : LocallyCompactSpace {x : InsertionQuotient.E3 // ‖x‖ < transitionEnd + B} :=
+    (isOpen_lt continuous_norm continuous_const).locallyCompactSpace
+  exact (radialCapAttachmentHomeomorph transitionEnd_pos hB :
+    InsertionQuotient hB ≃ₜ insertionBall B).isClosedEmbedding.locallyCompactSpace
+
+instance InsertionQuotient.quotientSecondCountable {B : ℝ} {hB : 0 < B} :
+    SecondCountableTopology (InsertionQuotient hB) :=
+  radialCapAttachment_secondCountableTopology transitionEnd_pos hB
+
+namespace InsertionQuotient
+
+instance quotientSigmaCompact {B : Real} {hB : 0 < B} :
+    SigmaCompactSpace (InsertionQuotient hB) := by
+  let : SecondCountableTopology (InsertionQuotient hB) :=
+    radialCapAttachment_secondCountableTopology transitionEnd_pos hB
+  let : LocallyCompactSpace (InsertionQuotient hB) :=
+    ChartedSpace.locallyCompactSpace (EuclideanSpace Real (Fin 3)) (InsertionQuotient hB)
+  infer_instance
+
+end InsertionQuotient
 
 def insertedQuotientMetric {A B η : ℝ}
     (hA : 0 < A) (hAB : 2 * A < B) (hη : 0 < η)

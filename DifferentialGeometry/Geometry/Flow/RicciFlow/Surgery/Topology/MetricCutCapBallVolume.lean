@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricBallVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedMetricCutCapEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventProtectedBalls
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -14,11 +15,11 @@ open DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.To
 open DifferentialGeometry.Manifold DifferentialGeometry.RicciFlow.StandardCap
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-instance MetricCutCapBallVolume.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace ThreeSpace (InsertionQuotient hB) :=
   DifferentialGeometry.Topology.Manifold.Attachment.radialCapAttachmentChartedSpace transitionEnd_pos hB
@@ -29,9 +30,7 @@ private local instance {P Q : OrientedThreeStage.{u}} {a s : ℝ} (event : Metri
     MeasurableSpace event.incoming.terminalRegularOpen := borel event.incoming.terminalRegularOpen
 private local instance {P Q : OrientedThreeStage.{u}} {a s : ℝ} (event : MetricCutCapEvent P Q a s) :
     BorelSpace event.incoming.terminalRegularOpen := ⟨rfl⟩
-local instance {P Q : OrientedThreeStage.{u}} {a s : ℝ} (event : MetricCutCapEvent P Q a s) :
-    SigmaCompactSpace event.incoming.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel event.incoming.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_uniform_metricCutCapEvent_ball_volume_lower_or_terminal_volume :
     ∃ ν : ℝ, 0 < ν ∧

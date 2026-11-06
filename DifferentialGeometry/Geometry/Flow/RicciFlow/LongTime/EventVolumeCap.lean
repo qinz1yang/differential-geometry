@@ -206,11 +206,7 @@ theorem range_cap_subset_collapse_image (S : E.PresentedStaticCap fixed D m η b
     change S.witness.radial z • yS.1 = p.1
     simp only [yS, hz, smul_smul, mul_inv_cancel₀ hr.ne', one_smul]
 
-local instance sigmaCompactTRO2_S14 {a s : ℝ} (G : P.IncomingSlab a s) :
-    SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance secondCountableTRO_S14 {a s : ℝ} (G : P.IncomingSlab a s) :
     SecondCountableTopology G.terminalRegularOpen :=

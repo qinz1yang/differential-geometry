@@ -28,6 +28,7 @@ noncomputable section
 
 open Bundle Metric
 open scoped ContDiff Manifold
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -41,10 +42,6 @@ variable {H : Type uH} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
-
-instance simplyConnectedSpaceFormFinFact (n : ℕ) :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) :=
-  ⟨by rw [finrank_euclideanSpace_fin]⟩
 
 theorem exists_isometry_round_sphere_of_constant_positive_sectional_curvature
     [CompactSpace M] [SimplyConnectedSpace M] [I.Boundaryless]

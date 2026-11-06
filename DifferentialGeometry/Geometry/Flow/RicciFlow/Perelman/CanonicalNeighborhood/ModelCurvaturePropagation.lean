@@ -25,9 +25,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-local instance propagationC1 {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M] : IsManifold ThreeSpaceModel 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 theorem NormalizedSequence.carrier_mem_nhdsLE
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)

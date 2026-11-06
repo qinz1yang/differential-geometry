@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayContinuation
 public import DifferentialGeometry.Geometry.Metric.Euclidean
 public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
 
 @[expose] public section
 
@@ -21,10 +22,6 @@ open DifferentialGeometry.Geometry.Boundary
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison.BoundaryCornerRayContinuationHalfSpace
-
-instance halfT2C_OX124 : T2Space (EuclideanHalfSpace 3) := by
-  unfold EuclideanHalfSpace
-  infer_instance
 
 private instance halfDimensionC_OX124 :
     NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := ⟨by simp⟩

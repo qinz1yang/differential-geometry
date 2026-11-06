@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimLoopExitsOfDiffeo
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPieceExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainSlimLoopCircle
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
 
 @[expose] public section
 
@@ -26,16 +27,9 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
 
-local instance closureSphereConnected_RLE74 : ConnectedSpace ClosureSphere.{0} :=
-  have hS : ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
-    isConnected_iff_connectedSpace.mp (isConnected_sphere (by
-      rw [← Module.finrank_eq_rank]; simp) 0 zero_le_one)
-  Homeomorph.ulift.symm.surjective.connectedSpace Homeomorph.ulift.symm.continuous
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

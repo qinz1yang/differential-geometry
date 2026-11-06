@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
 public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
 public import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
 public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -26,7 +27,7 @@ local instance euclideanZero_modelMetric : (b : Unit) → MetricSpace (Function.
 local instance euclideanZero_modelChart : (b : Unit) → ChartedSpace E3 (Function.const Unit E3 b) :=
   fun _b => inferInstanceAs (ChartedSpace E3 E3)
 
-local instance euclideanZero_nonzero : NeZero (Module.finrank ℝ E3) := ⟨by simp⟩
+
 
 private def euclideanZeroConeMap {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) :
     @KleinerLottApprox E3 E3 ((inferInstance : MetricSpace E3).rescale (1 : ℝ)⁻¹

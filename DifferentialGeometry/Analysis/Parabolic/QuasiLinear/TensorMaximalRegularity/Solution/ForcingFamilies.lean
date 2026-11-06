@@ -8,6 +8,7 @@ import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegu
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleLinearizedLift
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients
 import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.RepresentativeDependence
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -25,7 +26,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
 
-local instance instNeZeroForcingFamilies : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 local instance ForcingFamilies.vectorTensorHsNormedSpace {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :

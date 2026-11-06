@@ -19,6 +19,7 @@ noncomputable section
 
 open Bundle Set Filter Function Module Metric
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Collapse.ZeroModel.Projective
 

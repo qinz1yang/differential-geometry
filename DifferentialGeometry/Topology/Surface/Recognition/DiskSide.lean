@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Topology.Connected.Basic
+public import DifferentialGeometry.Topology.Attachment.Basic
 public import DifferentialGeometry.Topology.Attachment.Defs
 
 @[expose] public section
@@ -14,14 +15,6 @@ namespace DifferentialGeometry.Topology.Surface
 
 open DifferentialGeometry.Topology
 
-instance compactSpace_closedCell (n : ℕ) : CompactSpace (ClosedCell n) := by
-  have hset : {x : EuclideanSpace ℝ (Fin n) | ‖x‖ ≤ 1} = Metric.closedBall 0 1 := by
-    ext x
-    simp
-  have h : IsCompact {x : EuclideanSpace ℝ (Fin n) | ‖x‖ ≤ 1} := by
-    rw [hset]
-    exact isCompact_closedBall _ _
-  exact isCompact_iff_compactSpace.mp h
 
 theorem isConnected_cellInteriorSet (n : ℕ) :
     IsConnected {x : ClosedCell n | ‖(x : EuclideanSpace ℝ (Fin n))‖ < 1} := by

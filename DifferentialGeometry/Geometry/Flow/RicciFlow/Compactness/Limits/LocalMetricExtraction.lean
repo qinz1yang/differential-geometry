@@ -59,7 +59,7 @@ universe u uE
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 
-local instance LocalMetricExtraction.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
+
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth

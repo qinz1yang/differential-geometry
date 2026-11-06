@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCurvatureDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCurvatureEscape
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTraceSequence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -91,10 +92,7 @@ private theorem exists_normalized_curvature_derivative_bounds_of_buffered_backwa
   rw [hmetric, curvDerivNorm_scaleMetric] at hbound
   exact (div_le_iff₀ (by positivity : 0 < A * Real.sqrt A ^ m)).mp hbound
 
-local instance TopologyTracedTerminalCompactness.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
@@ -1134,10 +1132,7 @@ open scoped Manifold ContDiff Topology NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-local instance TracedTerminalCompactness.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen_1 {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
-    SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
@@ -1298,10 +1293,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
-local instance TracedTerminalCompactness.instSigmaCompactSpaceSubtypeCarrierStageMemOpensTerminalRegularOpen {H : ObservedHistory.{u}} {last : Fin (H.eventCount + 1)} {s : ℝ}
-    (G : (H.stage last).IncomingSlab (H.time last) s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_eventually_incomingFootprintLift_of_pointed_convergence
     (H : ℕ → ObservedHistory.{u}) (last : ∀ i, Fin ((H i).eventCount + 1))

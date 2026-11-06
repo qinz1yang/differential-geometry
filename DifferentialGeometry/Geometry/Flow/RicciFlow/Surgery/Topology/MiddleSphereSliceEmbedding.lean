@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCollaredStarCover
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 
@@ -16,7 +17,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 def middleLevel : Icc (-2 : ℝ) 2 := ⟨0, by norm_num⟩
 

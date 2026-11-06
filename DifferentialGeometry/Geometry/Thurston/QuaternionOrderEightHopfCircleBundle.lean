@@ -40,15 +40,13 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Geometry.QuaternionAmbientHopf DifferentialGeometry.Geometry.QuaternionHopfBaseSign
 open DifferentialGeometry.Geometry.QuaternionProjective
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 attribute [local instance] uliftChartedSpace isManifold_ulift finrank_real_complex_fact'
 attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
-
-local instance projectivePlaneFinrank :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 local instance sphereCarrierCharts :
     ChartedSpace (EuclideanSpace ℝ (Fin 3)) SphereCarrier :=
@@ -57,8 +55,6 @@ local instance sphereCarrierCharts :
 local instance sphereCarrierSmooth : IsManifold (𝓡 3) ∞ SphereCarrier :=
   standardThreeSphereLift.smooth
 
-local instance projectivePlaneManifold :
-    IsManifold (𝓡 2) ∞ RealProjectivePlane := inferInstance
 
 local instance projectivePlaneSecondCountable :
     SecondCountableTopology RealProjectivePlane :=
@@ -491,7 +487,7 @@ noncomputable def quaternionEightHopfCircleFibration :
   letI : IsManifold (SurfaceModel.model realProjectivePlaneSurface.kind) ∞
       RealProjectivePlane := by
     change IsManifold (𝓡 2) ∞ RealProjectivePlane
-    exact projectivePlaneManifold
+    exact inferInstance
   letI : (SurfaceModel.model realProjectivePlaneSurface.kind).Boundaryless :=
     projectivePlaneSurfaceBoundaryless
   have hlocal : ∀ y : RealProjectivePlane,

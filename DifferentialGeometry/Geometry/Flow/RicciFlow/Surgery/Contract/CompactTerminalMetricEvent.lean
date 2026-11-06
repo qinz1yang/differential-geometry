@@ -19,6 +19,7 @@ open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Contract
 

@@ -34,7 +34,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M]
 
-local instance Subsequence.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 
 open Classical in
 structure IsConjGalerkinSubseq

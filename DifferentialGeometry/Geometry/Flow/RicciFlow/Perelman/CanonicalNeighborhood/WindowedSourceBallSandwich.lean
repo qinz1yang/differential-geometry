@@ -26,8 +26,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
-local instance sourceBallSandwichC1 : IsManifold ThreeSpaceModel 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 omit [SigmaCompactSpace M] in
 private theorem source_ball_sandwich_of_reserve

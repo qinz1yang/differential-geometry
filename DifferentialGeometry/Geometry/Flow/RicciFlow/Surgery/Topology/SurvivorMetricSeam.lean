@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Seam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurvivorLocalFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalClosedSolution
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 
 @[expose] public section
 
@@ -19,10 +20,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 universe u
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
 
-local instance instSigmaCompactSpaceSurvivorMetricSeam : SigmaCompactSpace E.incoming.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      E.incoming.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : IsManifold ThreeModel 1 E.incoming.terminalRegularOpen :=
   IsManifold.of_le (n := ∞) (by decide)

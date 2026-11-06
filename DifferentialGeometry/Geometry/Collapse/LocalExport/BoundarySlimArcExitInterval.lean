@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcEnds
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcProductEmbedding
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
 
 @[expose] public section
 
@@ -24,16 +25,8 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
-local instance closureSphereConnectedGlob : ConnectedSpace ClosureSphere.{0} :=
-  have hS : ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
-    isConnected_iff_connectedSpace.mp (isConnected_sphere (by
-      rw [← Module.finrank_eq_rank]; simp) 0 zero_le_one)
-  Homeomorph.ulift.symm.surjective.connectedSpace Homeomorph.ulift.symm.continuous
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}

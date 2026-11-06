@@ -86,8 +86,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-local instance backwardForwardC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
 local instance backwardForwardLimitC1 (L : PointedRiemannianManifold.{u, uE, uH} (I := I)) :
     IsManifold I 1 L.M := IsManifold.of_le (n := ∞) (by decide)
 

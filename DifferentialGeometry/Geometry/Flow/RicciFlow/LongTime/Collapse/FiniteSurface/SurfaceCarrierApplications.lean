@@ -22,8 +22,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-attribute [local instance] nezero_finrank_euclidean_three_surfaceCarrierApplications
-
 universe u
 
 theorem surfaceFactor_smoothCarrier_of_finite_limit {N W : Type u} [MetricSpace N]

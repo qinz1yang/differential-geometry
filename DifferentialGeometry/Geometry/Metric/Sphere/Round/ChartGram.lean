@@ -15,6 +15,7 @@ public import Mathlib.MeasureTheory.Function.ContinuousMapDense
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import Mathlib.RingTheory.Derivation.Lie
 public import Mathlib.Tactic.Cases
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivative
@@ -36,8 +37,7 @@ namespace Geometry
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {n : ℕ} [Fact (finrank ℝ E = n + 1)] [NeZero n]
 
-instance instNeZeroFinrankModel : NeZero (finrank ℝ (EuclideanSpace ℝ (Fin n))) := by
-  rw [finrank_euclideanSpace_fin]; infer_instance
+
 
 omit [NeZero n] in
 theorem extChartAt_symm_zero_sphere (x₀ : sphere (0 : E) 1) :

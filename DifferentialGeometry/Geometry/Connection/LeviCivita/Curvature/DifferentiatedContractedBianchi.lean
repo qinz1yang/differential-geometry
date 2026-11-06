@@ -28,7 +28,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (∞ : WithTop ℕ∞) M] [IsManifold I 1 M]
   [SigmaCompactSpace M] [T2Space M]
 
-local instance DifferentiatedContractedBianchi.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
+
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem levi_civita_contracted_bianchi_field

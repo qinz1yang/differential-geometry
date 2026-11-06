@@ -79,7 +79,6 @@ variable {E H M : Type*}
   [T2Space M] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)]
   {D : RealTimeInterval}
 
-local instance FixedBallScalarGradient.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] in
 private theorem curvature_norm_continuous_regular

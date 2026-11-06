@@ -55,6 +55,7 @@ import all Mathlib.Topology.Separation.Regular
 
 open scoped Manifold ContDiff Topology
 open Set Function Filter
+open scoped EuclideanSpace
 
 noncomputable section
 

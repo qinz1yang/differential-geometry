@@ -20,7 +20,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-local instance Lipschitz.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth

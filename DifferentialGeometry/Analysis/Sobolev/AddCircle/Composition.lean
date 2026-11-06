@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import DifferentialGeometry.Analysis.Sobolev.Nemytskii.Composition
@@ -92,7 +93,6 @@ private theorem parameterDerivativeCcTensor_sub
       parameterDerivativeCcTensor g S - parameterDerivativeCcTensor g T := by
   simp only [parameterDerivativeCcTensor, covGrad_sub, operatorFieldApplication_sub_right]
 
-local instance Composition.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem norm_parameterDerivativeCcTensor_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :

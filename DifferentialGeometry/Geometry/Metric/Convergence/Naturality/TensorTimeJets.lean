@@ -22,9 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-local instance TensorTimeJets.instCompleteSpace_differentialGeometry_1 : CompleteSpace F := FiniteDimensional.complete ℝ F
 private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-local instance TensorTimeJets.instIsManifoldRealOfNatWithTopENat_differentialGeometry_1 : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
 
 private def tensor02PullbackEquiv (Φ : M ≃ₘ⟮I, J⟯ N) (x : M) :
     Tensor0SSpace 2 J (Φ x) ≃L[ℝ] Tensor0SSpace 2 I x :=

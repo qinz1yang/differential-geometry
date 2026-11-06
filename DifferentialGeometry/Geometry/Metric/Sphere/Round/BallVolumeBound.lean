@@ -16,6 +16,7 @@ open Bundle Manifold Metric Set Module MeasureTheory
 open DifferentialGeometry.Integral.Measure (paramDensity paramGramMatrix paramGramMatrix_apply
   modelHaar riemannianVolumeMeasure)
 open scoped Manifold ContDiff RealInnerProductSpace ENNReal Topology Matrix
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
@@ -29,10 +30,6 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 end MatrixDet
 
 variable {n : ℕ}
-
-instance ballVolumeBoundFact (n : ℕ) :
-    Fact (finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) :=
-  ⟨by rw [finrank_euclideanSpace_fin]⟩
 
 private local instance ballVolumeBoundMeasurable (n : ℕ) :
     MeasurableSpace (EuclideanSpace ℝ (Fin n)) := borel _

@@ -54,7 +54,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-local instance : IsManifold (𝓡 2) ∞ RealProjectivePlane := inferInstance
 
 private theorem roundTwoSphereShrinkerMetric_eq_scaleMetric :
     roundTwoSphereShrinkerMetric =

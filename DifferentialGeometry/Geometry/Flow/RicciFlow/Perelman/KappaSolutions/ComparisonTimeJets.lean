@@ -63,10 +63,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {N : Type v} [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-local instance comparisonTimeSourceC1 : IsManifold ThreeSpaceModel 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
-local instance comparisonTimeLimitC1 : IsManifold J 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 private theorem comparisonMetric_time_contDiff
     {D : RealTimeInterval}

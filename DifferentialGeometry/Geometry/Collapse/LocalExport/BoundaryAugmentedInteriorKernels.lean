@@ -24,8 +24,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 section Slot
 
 variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*}
@@ -120,7 +118,6 @@ end Coordinates
 section Transport
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 variable {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]

@@ -10,6 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodH
 public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCylinder
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonGeneratedFromLoops
 public import DifferentialGeometry.Topology.SimplicialComplex.GeometricConnectivity
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 
 @[expose] public section
 
@@ -21,9 +22,7 @@ open DifferentialGeometry.Topology.Homotopy
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {K P : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [Finite P.faces] {n : ℕ}
 
-local instance finite_faceStarComplex_faces_derivedNeighborhoodPolygon
-    (M : Geometry.SimplicialComplex ℝ E) [Finite M.faces] (s : Finset E) :
-    Finite (faceStarComplex M s).faces := (faceStarComplex_faces_finite M s).to_subtype
+
 
 omit [FiniteDimensional ℝ E] [Finite K.faces] [Finite P.faces] in
 open Classical in

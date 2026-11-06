@@ -28,8 +28,6 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem coarseBorder_slab_dist_le {Y : Type*} [MetricSpace Y] {Q : Y → WithLp 2 (ℝ × ℝ)}
     {p : Y} {A : Set Y} {f F ρ : Y → ℝ} {Δ τ μ lam a : ℝ} (hΔ : 0 < Δ) (ha0 : 0 ≤ a)
     (ha : a ≤ 5) (hμ : μ ≤ 1 / 10 ^ 8) (hlam : lam ≤ 1 / 10 ^ 8) (hQp : Q p = 0)

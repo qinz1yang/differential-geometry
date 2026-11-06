@@ -213,7 +213,6 @@ theorem redDensity_lowerSemicontinuousWithinAt_of_rm_on_carrier
 variable [NeZero (Module.finrank ℝ E)] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M]
 
-local instance ReducedVolumeInitialUpperBound.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 

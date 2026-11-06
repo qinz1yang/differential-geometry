@@ -30,9 +30,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-local instance pointedUniformTimeC1 {D : RealTimeInterval}
-    (L : PointedFlowData.{u, uE, uH} (I := I) D) : IsManifold I 1 L.M :=
-  IsManifold.of_le (I := I) (M := L.M) (n := ∞) (by decide)
 
 theorem pointed_time_jets_uniform_on_closed_time
     {X : PointedFlowSeq.{u, uE, uH} (I := I)}

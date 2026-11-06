@@ -59,7 +59,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-local instance LocalAncientFlowCompactness.instCompleteSpace_differentialGeometry_2 : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 section
 

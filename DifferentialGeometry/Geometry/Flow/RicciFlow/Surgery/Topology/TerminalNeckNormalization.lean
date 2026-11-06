@@ -17,6 +17,7 @@ open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology BigOperators NNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -150,9 +151,6 @@ private local instance terminalOpenSigmaCompact
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
 
-local instance TerminalNeckNormalization.pullbackCompleteSpace {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E] : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
 
 theorem TerminalLimitMetric.eventually_moving_scalar_normalized_pullback_difference
     (L : G.TerminalLimitMetric) {τ : ℕ → ℝ}

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSurfaceEntropyLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyRigidity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceRoundScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceScalarPositive
@@ -33,7 +34,6 @@ local instance ancientRoundFlowC1 : IsManifold I 1 F.M :=
   IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
 local instance ancientRoundFlowT2 : T2Space F.M := F.t2
 local instance ancientRoundFlowSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance ancientRoundFlowNonempty : Nonempty F.M := ⟨F.basepoint⟩
 
 theorem ancientKappaSurface_entropy_minimum_and_scalar_constant
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)

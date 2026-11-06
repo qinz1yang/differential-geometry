@@ -19,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-local instance RawMetricDerivative.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
+
 
 omit [FiniteDimensional ℝ E] in
 private theorem mvfderiv_tangentConstInChart_eq_fderivWithin

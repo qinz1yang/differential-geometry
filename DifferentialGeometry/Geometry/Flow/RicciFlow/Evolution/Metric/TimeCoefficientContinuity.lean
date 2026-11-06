@@ -21,8 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-local instance timeCoefficientC1 : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
+
 
 theorem basisInvMetric_eq_matrix_inv {n : ℕ} {x : M}
     (g : SmoothRiemannianMetric I M)

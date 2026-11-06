@@ -20,8 +20,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem edge_value_of_split_of_centres_subset {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
@@ -93,7 +91,6 @@ theorem edge_value_of_split_of_centres_subset {θ ν Δ : ℝ} (hθ : 0 < θ) (h
     _ ≤ θ := by linarith only [hτθ, hμ, hθ]
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem exists_sign_raw_alignment {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1 / 1000000)
     (hΔ : 1 ≤ Δ) :

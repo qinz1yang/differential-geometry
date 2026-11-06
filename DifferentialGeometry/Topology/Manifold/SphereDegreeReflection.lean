@@ -10,6 +10,7 @@ noncomputable section
 
 open Set Function Manifold Module
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.Manifold
 

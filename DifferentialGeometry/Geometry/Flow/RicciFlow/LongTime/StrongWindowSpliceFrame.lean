@@ -16,15 +16,13 @@ noncomputable section
 
 open Set Filter
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
-
-local instance s16h_sphereDim4 : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) :=
-  ⟨by simp [ThreeSpace]⟩
 
 universe u
 

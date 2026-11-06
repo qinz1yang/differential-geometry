@@ -33,8 +33,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance timeTensorSourceC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-local instance timeTensorTargetC1 : IsManifold J 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 omit [CompleteSpace E] [CompleteSpace F] [T2Space M] [T2Space N] in
 theorem timeTensorJets_pullbackCross

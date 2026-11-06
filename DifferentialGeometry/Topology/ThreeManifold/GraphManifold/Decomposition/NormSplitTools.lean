@@ -38,6 +38,7 @@ variable {E F H H' S M : Type*}
   [TopologicalSpace S] [ChartedSpace H S] [IsManifold I ∞ S]
   [TopologicalSpace M] [ChartedSpace H' M] [IsManifold J ∞ M]
 
+omit [IsManifold I ∞ S] [IsManifold J ∞ M] in
 private theorem isLocalDiffeomorphAt_of_bijective_in_charts {f : S → M} {U : Set S}
     (hU : IsOpen U) (hf : ContMDiffOn I J ∞ f U) {x : S} (hxU : x ∈ U)
     (cS : PartialDiffeomorph I 𝓘(ℝ, E) S E ∞)

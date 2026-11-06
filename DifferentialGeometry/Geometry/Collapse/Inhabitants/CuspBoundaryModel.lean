@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspTruncation
 public import DifferentialGeometry.Geometry.Metric.Distance.CompactImage
 public import DifferentialGeometry.Geometry.Metric.Tensor.CompactBounds
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Topology.UniformSpace.Uniformizable
@@ -139,17 +140,6 @@ def cuspTruncationUpperCollar : CuspHalfSpace → (productSet.{u} 2) :=
 def cuspWindow : TopologicalSpace.Opens CuspHalfSpace :=
   ⟨{p | p.2.val 0 < 150}, isOpen_lt
     (contMDiff_halfSpaceOneCoordinate.continuous.comp continuous_snd) continuous_const⟩
-
-local instance boundaryCircleHausdorff : T2Space Circle := inferInstance
-
-local instance boundaryTorusHausdorff : T2Space Topology.Torus :=
-  inferInstanceAs (T2Space (Circle × Circle))
-
-local instance boundaryHalfSpaceHausdorff : T2Space (EuclideanHalfSpace 1) :=
-  inferInstanceAs (T2Space {x : EuclideanSpace ℝ (Fin 1) | 0 ≤ x 0})
-
-local instance cuspHalfSpaceHausdorff : T2Space CuspHalfSpace :=
-  inferInstanceAs (T2Space (Topology.Torus × EuclideanHalfSpace 1))
 
 local instance cuspWindowHausdorff : T2Space cuspWindow :=
   inferInstanceAs (T2Space {p : CuspHalfSpace | p.2.val 0 < 150})

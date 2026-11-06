@@ -11,6 +11,7 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
 private theorem componentMap_setCongr_injective {M : Type*} [TopologicalSpace M]
@@ -180,7 +181,6 @@ open DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 universe u
 private instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp [ThreeSpace]⟩
-instance NeckRotationCutCore.instFactEqNatFinrankRealThreeSpaceHAddOfNat : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] {ι : Type*}
   (U : Opens M) (g : SmoothRiemannianMetric ThreeModel U)

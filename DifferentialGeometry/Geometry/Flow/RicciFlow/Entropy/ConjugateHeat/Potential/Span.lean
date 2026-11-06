@@ -45,7 +45,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M]
 
-local instance PotentialSpan.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 
 omit [BoundarylessManifold I M] in
 theorem exists_conjugateHeatPotentialOperator_bound_on_interval

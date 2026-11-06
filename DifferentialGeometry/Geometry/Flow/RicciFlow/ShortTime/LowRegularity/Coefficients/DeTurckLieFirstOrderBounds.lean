@@ -45,7 +45,6 @@ variable
 
 open DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
-local instance DeTurckLieFirstOrderBounds.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private abbrev jet
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)

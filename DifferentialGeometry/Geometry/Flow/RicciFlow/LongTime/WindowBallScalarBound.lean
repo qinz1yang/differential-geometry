@@ -17,9 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.Inc
 
 universe u
 
-local instance instIsManifoldOneCXSP (P : OrientedThreeStage.{u}) :
-    IsManifold ThreeModel 1 P.Carrier :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 theorem scalar_le_eight_mul_on_window_ball
     {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s)

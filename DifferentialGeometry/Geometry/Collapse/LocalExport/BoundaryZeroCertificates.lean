@@ -26,8 +26,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 universe u v
 
 section Selection

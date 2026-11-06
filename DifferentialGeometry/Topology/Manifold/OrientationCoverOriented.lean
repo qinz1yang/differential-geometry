@@ -22,7 +22,6 @@ namespace DifferentialGeometry.Topology.Manifold
 variable {n : ℕ} {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 attribute [local instance] orientationTopology
-local instance : DiscreteTopology (Orientation ℝ E (Fin n)) := ⟨rfl⟩
 
 theorem tangentOrientationCanonical_chart (hdim : Module.finrank ℝ E = n) :
     letI := tangentOrientationChartedSpace (M := M) hdim

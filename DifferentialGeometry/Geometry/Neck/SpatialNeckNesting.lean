@@ -72,8 +72,6 @@ variable [I.Boundaryless] [ConnectedSpace N]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
-local instance nestingC1 : IsManifold I 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 theorem mem_lower_zero_of_busemann_le (hEnorm : IsMetricNorm (I := I) h)
     (hsmall : epsilon ≤ spatialNeckControlEpsilon)

@@ -14,6 +14,7 @@ open Set Filter Manifold MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology NNReal BigOperators
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 

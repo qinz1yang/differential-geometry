@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Boundary.Model.NonemptyBoundaryH
 public import DifferentialGeometry.Topology.Manifold.BoundaryFaceEmbedding
 public import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
 
@@ -18,8 +19,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-local instance boundaryNonempty_GSF : Nonempty (HasSmoothBoundary.boundaryH (𝓡∂ 3)) :=
-  show Nonempty (EuclideanSpace ℝ (Fin 2)) from inferInstance
 
 local instance boundaryCharts_GSF {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] :

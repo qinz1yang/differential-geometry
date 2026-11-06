@@ -47,8 +47,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-local instance scalarBoundFrontierC1 : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
 private local instance scalarBoundFrontierMeasurable : MeasurableSpace M := borel M
 private local instance scalarBoundFrontierBorel : BorelSpace M := ⟨rfl⟩
 

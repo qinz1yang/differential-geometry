@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Metric.RoundCylinder
 
 @[expose] public section
 
+open scoped EuclideanSpace
+
 section
 set_option autoImplicit false
 
@@ -20,9 +22,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 
 universe u
-
-local instance sphereTwoDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem doubleSphereCylinderMetric_eq_roundThreeCylinderShrinkerMetric :
     doubleSphereCylinderMetric = roundThreeCylinderShrinkerMetric := by

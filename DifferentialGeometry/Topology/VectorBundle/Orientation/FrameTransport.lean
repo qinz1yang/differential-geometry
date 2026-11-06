@@ -15,7 +15,6 @@ namespace DifferentialGeometry.VectorBundle
 variable {n : ℕ} {B E J X : Type*} [TopologicalSpace B] [TopologicalSpace X]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 attribute [local instance] orientationTopology
-local instance frameTransportDiscreteTopology : DiscreteTopology (Orientation ℝ E (Fin n)) := ⟨rfl⟩
 
 theorem isLocallyConstant_frame_orientation (Z : VectorBundleCore ℝ B E J)
     (hdim : Module.finrank ℝ E = n) (γ : X → B) (hγ : Continuous γ)
@@ -52,7 +51,9 @@ theorem isLocallyConstant_frame_orientation (Z : VectorBundleCore ℝ B E J)
     exact Trivialization.continuousLinearMapAt_apply_of_mem ℝ t z.property _
   have hcori := continuous_basis_orientation hdim c hc
   have hsame : ∀ᶠ y in 𝓝 xS, (c y).orientation = (c xS).orientation :=
-    hcori.continuousAt.eventually ((isOpen_discrete {(c xS).orientation}).mem_nhds rfl)
+    have hdisc : @DiscreteTopology (Orientation ℝ E (Fin n))
+      (orientationTopology (n := n) (V := E)) := discreteTopology_bot _
+    hcori.continuousAt.eventually ((@isOpen_discrete _ _ hdisc {(c xS).orientation}).mem_nhds rfl)
   have hnearU : ∀ᶠ y : S in 𝓝 xS, γ y ∈ U :=
     (hγ.comp continuous_subtype_val).continuousAt hUx
   have he (y : S) (hy : γ y ∈ U) :

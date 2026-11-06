@@ -38,8 +38,7 @@ private local instance flatMeasurableE : MeasurableSpace E := borel E
 private local instance flatBorelE : BorelSpace E := ⟨rfl⟩
 private local instance flatMeasurableM : MeasurableSpace M := borel M
 private local instance flatBorelM : BorelSpace M := ⟨rfl⟩
-local instance flatIsManifoldOne : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

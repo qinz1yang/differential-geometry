@@ -76,8 +76,6 @@ variable [I.Boundaryless] [ConnectedSpace N]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
-local instance outwardComparisonC1 : IsManifold I 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 private theorem exists_ray_of_neck [NoncompactSpace N]
     (W1 : SpatialNeckWitness h y1 p1 epsilon) (hEnorm : IsMetricNorm (I := I) h)

@@ -6,8 +6,6 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalR
 
 @[expose] public section
 
-attribute [local instance] AddCircle.AddCircleFirstJet.instNeZeroNatFinrankReal_differentialGeometry
-
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
 
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (fixedAmbientSobolev)

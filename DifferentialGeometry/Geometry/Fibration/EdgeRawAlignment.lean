@@ -22,8 +22,6 @@ local notation "E1" => EuclideanSpace ℝ (Fin 1)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 section Kernel
 
 theorem exists_sign_raw_alignment_real {τ ν H : ℝ} (hτ : 0 < τ) (hτ1 : τ < 1) (hν : 0 < ν)

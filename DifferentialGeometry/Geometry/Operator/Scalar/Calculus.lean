@@ -32,9 +32,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {Time : Type*}
 
-instance Calculus.tangentSpace_finiteDimensional (x : M) :
-    FiniteDimensional Real (TangentSpace I x) :=
-  inferInstanceAs (FiniteDimensional Real E)
+
 
 def metricFlatEquiv (g : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x ≃ₗ[Real] Module.Dual Real (TangentSpace I x) :=

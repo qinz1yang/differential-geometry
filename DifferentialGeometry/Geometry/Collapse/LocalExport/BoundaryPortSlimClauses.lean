@@ -24,8 +24,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 section SlimOn
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -58,7 +56,6 @@ theorem SlimCentreOn.Icc_subset_image_coord {β₁ Δ σs : ℝ} {K : ℕ} {j : 
 end SlimOn
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem stageDomain_two (Δ : ℝ) : boundaryStageDomain Δ 2 = 950000 * Δ :=
   rfl

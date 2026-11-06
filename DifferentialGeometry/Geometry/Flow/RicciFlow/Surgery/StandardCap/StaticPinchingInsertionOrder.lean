@@ -23,8 +23,7 @@ local instance StaticPinchingInsertionOrder.quotientChartedSpace {B : ℝ} {hB :
 local instance StaticPinchingInsertionOrder.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-local instance StaticPinchingInsertionOrder.quotientT2Space {B : ℝ} {hB : 0 < B} :
-    T2Space (InsertionQuotient hB) := radialCapAttachment_t2Space transitionEnd_pos hB
+
 
 theorem exists_uniform_positiveCoordinate_static_estimates_of_m_add_four_le :
     ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧ ∃ (A : ℝ) (hA : 0 < A), 2 * A < 1 / 2 ∧

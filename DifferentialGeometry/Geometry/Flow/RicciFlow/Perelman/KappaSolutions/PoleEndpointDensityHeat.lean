@@ -34,7 +34,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance PoleEndpointDensityHeat.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 local instance PoleEndpointDensityHeat.instTopologicalSpaceSource : TopologicalSpace F.M := F.topology

@@ -36,8 +36,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-local instance DeviationThirdOrderBounds.instCompleteSpaceE : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
 
 theorem phi_dev_h3_uniform
     (hDim : Module.finrank ℝ E = 3)

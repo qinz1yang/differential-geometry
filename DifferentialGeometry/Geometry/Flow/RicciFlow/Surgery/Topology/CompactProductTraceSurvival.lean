@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallChart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PreparedCapTraceExclusion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 
 @[expose] public section
 
@@ -11,15 +12,12 @@ open Set Filter Function Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology NNReal ENNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-local instance terminal_regular_sigmaCompact (H : ObservedHistory.{u}) (last : Fin (H.eventCount + 1))
-    {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) :
-    SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
@@ -228,8 +226,7 @@ end DifferentialGeometry.RicciFlow.Surgery.Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-attribute [local instance] terminal_regular_sigmaCompact
-  PointedRiemannianManifold.topology PointedRiemannianManifold.charted
+attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
 theorem exists_common_backward_trace_window_of_pointed_product_limit

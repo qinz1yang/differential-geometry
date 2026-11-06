@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcanBackward
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalBackward
 
@@ -26,15 +27,9 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-local instance KcanTree.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
-    SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-local instance pointedLimitRegular_O67b (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel) :
-    RegularSpace L.M := by
-  let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
-  infer_instance
+
 
 private theorem punctured_cone_compact_radius_kcan_O67 {c R d delta : ℝ}
     (hc : 0 < c) (hR : 2 ≤ R) (hd : 0 ≤ d) (hcd : c ≤ R * d ^ 2)

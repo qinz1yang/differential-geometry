@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.Realization.SmoothSection
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
 public import DifferentialGeometry.Geometry.TensorField.Alternating.Section
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Koszul.Formula
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -62,16 +63,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [T2Space M]
 
-noncomputable local instance twoFormModelFiniteDimensional :
-    FiniteDimensional Real (E [⋀^Fin 2]→L[Real] Real) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
-    (Module.finBasis Real E)).finiteDimensional_of_finite
 
-noncomputable local instance twoFormFiniteDimensionalSmoothness (x : M) :
-    FiniteDimensional Real
-      (TangentSpace I x [⋀^Fin 2]→L[Real] Real) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
-    (Module.finBasis Real (TangentSpace I x))).finiteDimensional_of_finite
 
 def curvatureOperatorInterleave : Fin 6 ≃ Fin 6 :=
   Equiv.ofBijective ![0, 2, 4, 5, 1, 3] (by decide)

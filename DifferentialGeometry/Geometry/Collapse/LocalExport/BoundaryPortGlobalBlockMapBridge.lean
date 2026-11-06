@@ -23,8 +23,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 section Generic
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -87,7 +85,6 @@ theorem row_family
 end Generic
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 namespace BoundarySupplyCore
 

@@ -27,10 +27,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem norm_kappa_lt_four_of_piece {H F : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {κ : H →L[ℝ] F} {v : H →L[ℝ] ℝ} {R ℓ ζ : ℝ}

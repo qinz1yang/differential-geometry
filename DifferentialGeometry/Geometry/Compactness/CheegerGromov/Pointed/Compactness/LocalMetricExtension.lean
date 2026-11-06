@@ -26,7 +26,6 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-local instance LocalMetricExtension.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem exists_finite_pointed_metric_convergence_of_local_metric_agreement
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.Product
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuous
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.ScalarComposition
@@ -22,7 +23,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
 
 local notation "I" => 𝓘(ℝ, ℝ)
 
-local instance LocalComposition.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem ccTensorToHs_sub
     (g : SmoothRiemannianMetric I M) (S T : SmoothCcTensor g 0 0) :
@@ -117,7 +117,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 variable {ι : Type*} [Fintype ι]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
-local instance LocalComposition.instNeZeroNatFinrankReal_differentialGeometry_1 : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 local instance LocalComposition.hsNorm (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) :
     NormedAddCommGroup (TensorHs g 0 0 1) := TensorHs.instNormedAddCommGroup

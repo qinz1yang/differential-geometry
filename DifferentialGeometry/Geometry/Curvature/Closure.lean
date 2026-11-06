@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-local instance Closure.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
+
 
 theorem metricRm04StdAt_eq_of_eqOn_closure
     (g h : SmoothRiemannianMetric I M) (U : Opens M)

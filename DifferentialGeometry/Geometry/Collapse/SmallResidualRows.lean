@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithScaleComparison
+public import DifferentialGeometry.Geometry.Collapse.SmallFields
 public import DifferentialGeometry.Topology.Manifold.SmallTransport
 
 @[expose] public section
@@ -29,8 +30,6 @@ variable {M : Type u} [mM : MetricSpace M] [cM : ChartedSpace E3 M]
   (S : SmallManifoldModel (I := I3) M)
 
 local instance smallMetricResidual : MetricSpace S.Carrier := S.metricSpace
-local instance smallCompactResidual : CompactSpace S.Carrier :=
-  S.diffeo.toHomeomorph.symm.compactSpace
 
 variable (g : SmoothRiemannianMetric I3 M)
   (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))

@@ -25,10 +25,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem whole_headline (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj)
     (hν : 0 < ν) (hν1 : ν < 1) :

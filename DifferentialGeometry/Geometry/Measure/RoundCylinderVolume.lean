@@ -12,6 +12,7 @@ noncomputable section
 open Set Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Measure
 

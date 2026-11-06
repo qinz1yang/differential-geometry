@@ -14,6 +14,7 @@ noncomputable section
 open Set Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 

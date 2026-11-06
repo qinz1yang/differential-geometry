@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import Mathlib.Topology.Connected.Clopen
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreRetraction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MiddleSphereSliceEmbedding
@@ -18,7 +19,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 namespace TubeSystem
 

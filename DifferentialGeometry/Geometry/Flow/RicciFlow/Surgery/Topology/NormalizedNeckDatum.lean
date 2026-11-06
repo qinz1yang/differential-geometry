@@ -55,10 +55,10 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geo
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff ENNReal
+open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 instance NormalizedNeckDatum.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨finrank_euclideanSpace_fin⟩
-instance NormalizedNeckDatum.instFactEqNatFinrankRealThreeSpaceHAddOfNat : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨finrank_euclideanSpace_fin⟩
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}

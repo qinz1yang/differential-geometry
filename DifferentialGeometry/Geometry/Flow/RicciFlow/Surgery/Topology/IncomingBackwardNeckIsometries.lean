@@ -16,6 +16,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -178,8 +179,6 @@ variable (B : IncomingBackwardNeck H i N r)
       pullbackTensor02FieldCross Φ (B.timeDifferenceJet b v) := rfl
 
 end PullbackProjections
-
-local instance IncomingBackwardNeckIsometries.instFactEqNatFinrankRealThreeSpaceHAddOfNat : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 
 open DifferentialGeometry.Geometry.Neck
 

@@ -21,8 +21,7 @@ universe u
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N]
 
-local instance comparisonScalarC1 : IsManifold ThreeSpaceModel 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 theorem MetricComparisonOn.scalar_sub_le_of_ricci_bound
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]

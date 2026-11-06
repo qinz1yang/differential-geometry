@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.WarpedProduct.ExponentialR
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
 public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.MetricAlgebra
+public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
 
 @[expose] public section
 
@@ -19,17 +20,6 @@ open DifferentialGeometry.Topology.ThreeManifold Bundle Manifold Set
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Hyperbolic
-
-local instance cuspWarpedCircleHausdorff : T2Space Circle := inferInstance
-
-local instance cuspWarpedTorusHausdorff : T2Space Topology.Torus :=
-  inferInstanceAs (T2Space (Circle × Circle))
-
-local instance cuspWarpedHalfSpaceHausdorff : T2Space (EuclideanHalfSpace 1) :=
-  inferInstanceAs (T2Space {x : EuclideanSpace ℝ (Fin 1) | 0 ≤ x 0})
-
-local instance cuspWarpedHalfSpaceProdHausdorff : T2Space CuspHalfSpace :=
-  inferInstanceAs (T2Space (Topology.Torus × EuclideanHalfSpace 1))
 
 private abbrev realBaseCuspModel := 𝓘(ℝ, ℝ).prod torusModel
 
@@ -75,7 +65,7 @@ private theorem mfderiv_positiveHeightDiffeomorph (p : CuspHalfSpace)
   rfl
 
 set_option backward.isDefEq.respectTransparency false in
-private theorem cusp_curvature_positiveHeight (H : HyperbolicCusp)
+theorem cusp_curvature_positiveHeight (H : HyperbolicCusp)
     (p : CuspHalfSpace) (hp : 0 < p.2.val 0)
     (v w : TangentSpace halfCollarModel p) :
     metricRm04StandardAt H.metric p v w w v =

@@ -10,6 +10,7 @@ set_option autoImplicit false
 noncomputable section
 
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

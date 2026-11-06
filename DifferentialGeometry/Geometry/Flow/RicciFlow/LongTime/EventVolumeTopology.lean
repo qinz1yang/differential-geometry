@@ -84,11 +84,7 @@ theorem offTubeRetained_subset_old :
   refine ⟨xx, E.old_contains_outside xx hxx fun α hα => hpU ?_, rfl⟩
   exact mem_iUnion.mpr ⟨α, hα.choose, by rw [hα.choose_spec.2]⟩
 
-local instance sigmaCompactTRO3_S14 {a s : ℝ} (G : P.IncomingSlab a s) :
-    SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem offTube_image [LocallyConnectedSpace P.Carrier] : ∃ T : Set Q.Carrier,
     riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric T ≤

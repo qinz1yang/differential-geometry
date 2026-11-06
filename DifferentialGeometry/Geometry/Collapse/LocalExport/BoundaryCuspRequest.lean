@@ -28,8 +28,6 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 section Tolerance
 
 def cuspTolerance (β₁ βd εN : ℝ) : ℝ :=
@@ -73,6 +71,5 @@ theorem exists_boundaryCollarWithProductOrSeparation_cusp_eq_of_cuspTolerance (B
 end Carrier
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 end DifferentialGeometry.Geometry.Collapse

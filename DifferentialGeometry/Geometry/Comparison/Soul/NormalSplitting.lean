@@ -25,8 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {S : Set M} {d : ℕ}
 
-instance tangentFinite (x : M) : FiniteDimensional ℝ (TangentSpace I x) :=
-  inferInstanceAs (FiniteDimensional ℝ E)
+
 
 theorem embeddedSlice_inclusion_mfderiv_injective
     (hS : IsEmbeddedSlice I d S) (p : S) :

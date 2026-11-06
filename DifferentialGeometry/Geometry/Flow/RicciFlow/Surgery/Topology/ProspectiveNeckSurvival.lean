@@ -22,6 +22,8 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
+open scoped EuclideanSpace
+
 set_option autoImplicit false
 
 section
@@ -2857,8 +2859,6 @@ private local instance (H : ObservedHistory.{u})
     SigmaCompactSpace G.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
-
-local instance instFactProspectiveNeckSurvival : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 theorem exists_selected_neck_traces_at_arbitrary_depth
     (D r eps a₀ : ℝ) (Ctime : ℝ≥0) (ha₀ : 0 < a₀)

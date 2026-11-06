@@ -13,6 +13,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalRestriction
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ModelAtlas
 public import DifferentialGeometry.Geometry.Hyperbolic.ModelChart
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -28,6 +29,7 @@ open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Variation
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
@@ -1325,9 +1327,7 @@ end HyperbolicCurvatureNegOne
 
 section Thurston
 
-local instance factFinrankEuclideanFourConstantCurvature : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
-instance instNeZeroConstantCurvatureAtlas : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := ⟨by simp⟩
 
 theorem sphericalModelMetric_hasConstantSectionalCurvature :
     HasConstantSectionalCurvature sphericalModelMetric 1 :=

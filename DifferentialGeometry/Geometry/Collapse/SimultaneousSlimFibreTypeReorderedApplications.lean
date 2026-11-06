@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticDat
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCoverFixedDerivativeBounds
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -185,7 +186,6 @@ theorem eventually_slim_cutoffs_on_covering_balls_reordered
 
 end Generic
 
-local instance nezero_finrank_euclideanThree_apps_F8LPA3 : NeZero (Module.finrank ℝ E3) :=
-  ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
+
 
 end DifferentialGeometry.Geometry.Collapse

@@ -35,8 +35,6 @@ universe u v
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem lt_of_sqrt_budget {ε τ : ℝ} (hε : 0 < ε) (hε1 : ε < 1 / 100) (hτ : 0 ≤ τ)
     (hθ : 140 * Real.sqrt τ < ε ^ 2 / 20) : τ < 1 / 10000 := by
   have hs0 : 0 ≤ Real.sqrt τ := Real.sqrt_nonneg τ

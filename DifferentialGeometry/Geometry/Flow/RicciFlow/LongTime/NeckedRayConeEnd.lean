@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckedMissingRay
 
 @[expose] public section
@@ -23,10 +24,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-local instance NeckedRayConeEnd.pointedLimitRegular_C11SP
-    (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel) : RegularSpace L.M := by
-  let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
-  infer_instance
+
 
 theorem coneEnd_of_operatorNonneg_neckedRay
     {M : Type u} [MetricSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]

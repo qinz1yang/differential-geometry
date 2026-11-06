@@ -10,6 +10,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Set Metric Module
@@ -21,8 +23,6 @@ open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace
 local notation "V" => EuclideanSpace ℝ (Fin 3)
 local notation "S" => Metric.sphere (0 : V) 1
 local notation "T" => EuclideanSpace ℝ (Fin 2)
-
-local instance halfTurnDimension : Fact (Module.finrank ℝ V = 2 + 1) := ⟨by simp⟩
 
 def axis (i : Fin 3) : V := EuclideanSpace.basisFun (Fin 3) ℝ i
 

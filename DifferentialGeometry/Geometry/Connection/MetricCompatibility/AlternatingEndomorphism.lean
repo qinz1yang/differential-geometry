@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Alternating
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
 
 @[expose] public section
 
@@ -64,10 +65,6 @@ theorem IsMetricCompatible.alternating_endomorphism_self_adjoint
   exact DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_isSymmetric
     (CovariantDerivative.alternating cov k) hcov' A hA' x X a b
 
-instance AlternatingEndomorphism.alternatingModelFiniteDimensional (k : ℕ) :
-    FiniteDimensional ℝ (F [⋀^Fin k]→L[ℝ] ℝ) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
-    (Module.finBasis ℝ F)).finiteDimensional_of_finite
 
 theorem IsMetricCompatible.alternating_endomorphism_hessian_self_adjoint
     {cov : CovariantDerivative I F V} [ContMDiffCovariantDerivative cov ∞]

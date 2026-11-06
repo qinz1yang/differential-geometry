@@ -25,10 +25,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 private theorem edgeClause_seven_le_eight {d x : ℝ} (hd : 0 < d) (hx : x ≤ 7 * d) :
     x ≤ 8 * d := by

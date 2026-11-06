@@ -13,6 +13,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle
@@ -29,9 +31,6 @@ local notation "OrthogonalThree" => SphereAmbient ≃ₗᵢ[ℝ] SphereAmbient
 local notation "LineIsometry" => ℝ ≃ᵃⁱ[ℝ] ℝ
 local notation "CylinderIsometry" => OrthogonalThree × LineIsometry
 local notation "sphereMetric" => roundMetric (E := SphereAmbient) (n := 2)
-
-local instance cylinderRepresentationSphereDimension :
-    Fact (Module.finrank ℝ SphereAmbient = 2 + 1) := ⟨by simp⟩
 
 private def cylinderRepresentationSpherePoint : SphereTwo :=
   ⟨EuclideanSpace.single (0 : Fin 3) (1 : ℝ), by

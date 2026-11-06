@@ -17,11 +17,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-local instance CommonScaffoldExtensionPort.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_common_scaffold_extension_with_raw_prefix_with_distance_scalars :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧

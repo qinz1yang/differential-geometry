@@ -20,8 +20,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem one_sub_two_mul_le_cfsRamp_of_one_sub_le {d s : ℝ} (hd : 0 ≤ d) (hs : 1 - d ≤ s) :
     1 - 2 * cgpProfileBound * d ≤ cfsRamp edgeTransition (1 / 2) 1 s := by
   have hP := cgpProfileBound_spec.1

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Nonnegative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.ConeExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.LocalEndComparison
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -59,11 +60,6 @@ universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
-
-local instance pointedLimitRegular (P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) :
-    RegularSpace P.M := by
-  let _ : LocallyCompactSpace P.M := ChartedSpace.locallyCompactSpace ThreeSpace P.M
-  infer_instance
 
 theorem pointed_local_flow_rescaled_cone_exclusion
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel}

@@ -9,6 +9,7 @@ noncomputable section
 open Filter Manifold Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Topology Manifold ContDiff ENNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -16,8 +17,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
-
-local instance instFactFiniteHornSectionOrder : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 private theorem height_map (T : GlobalNeckTube W) (p : Sphere 2)
     {q : ℝ} (hq : q ∈ Ioo (0 : ℝ) 1) : T.height (T.map (p, q)) = q := by

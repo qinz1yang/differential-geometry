@@ -1,7 +1,23 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowCoreSectionThreshold
-public import DifferentialGeometry.Geometry.Collapse.EdgeRowCoreSectionApplications
+public import DifferentialGeometry.Analysis.Analytic.CompactlySupportedLaplaceTransform
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Comparison.Distance.Continuity
+public import DifferentialGeometry.Geometry.Exponential.ChartFlow.Orbit.Basic
+public import DifferentialGeometry.Geometry.Metric.Approximation.BufferedImageContainment
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
+public import DifferentialGeometry.Geometry.Metric.L2Product
+public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Topology.Handle.Manifold
+public import DifferentialGeometry.Topology.Manifold.RegularLevel.Coordinates
+public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -32,8 +48,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
-
-attribute [local instance] nezero_finrank_euclidean_three_secapp_LFR28ROW2
 
 theorem edgeSourceSlab_core_section_Icc_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 1 ≤ Δ)
     (hσ : 0 < σ) (hσ1 : σ ≤ 1 / 10 ^ 10) (hε : 0 ≤ ε) (hε1 : ε ≤ 1 / 10 ^ 8) (hμ : 0 < μ)

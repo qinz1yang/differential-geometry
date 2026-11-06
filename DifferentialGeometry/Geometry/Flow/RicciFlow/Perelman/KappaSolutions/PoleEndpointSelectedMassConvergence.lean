@@ -28,7 +28,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance PoleEndpointSelectedMassConvergence.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
 local instance PoleEndpointSelectedMassConvergence.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
 local instance PoleEndpointSelectedMassConvergence.instChartedSpaceM : ChartedSpace H F.M := F.charted
 local instance PoleEndpointSelectedMassConvergence.instIsManifoldM : IsManifold I ∞ F.M := F.smooth

@@ -169,7 +169,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {Q : Type uQ} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
   [T2Space Q] [SigmaCompactSpace Q]
 
-local instance LocalTerminalConvergence.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth

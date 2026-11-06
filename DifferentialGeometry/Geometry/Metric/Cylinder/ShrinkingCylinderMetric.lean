@@ -7,14 +7,13 @@ public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderAxialNormali
 set_option autoImplicit false
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry
 open scoped Manifold ContDiff
-
-local instance shrinkingCylinderSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 def scalarOneShrinkingCylinderMetric (s : ℝ) (hs : s < 1) :
     SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder :=

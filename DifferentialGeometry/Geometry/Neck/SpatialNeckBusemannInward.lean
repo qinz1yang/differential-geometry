@@ -53,8 +53,6 @@ variable [I.Boundaryless]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
-local instance inwardBusemannC1 : IsManifold I 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 omit [I.Boundaryless] in
 private theorem central_dist_upper (W : SpatialNeckWitness h yStar p epsilon)

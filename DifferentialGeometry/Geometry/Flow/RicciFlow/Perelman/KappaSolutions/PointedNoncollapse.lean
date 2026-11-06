@@ -63,8 +63,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-local instance pointedNCCurvatureOne : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 theorem metricRmNorm_le_of_relative_two_jets
     (g h : SmoothRiemannianMetric I M) (x : M) {delta K : ℝ}

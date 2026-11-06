@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionQuotient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertionOrder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticPinchingInsertion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionVolume
@@ -55,6 +56,7 @@ open DifferentialGeometry.Integral.Measure MeasureTheory
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology ENNReal
+open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.StandardCap
 abbrev FixedStaticInsertion.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev FixedStaticInsertion.Cap := {x : FixedStaticInsertion.E3 // ‖x‖ ≤ transitionEnd}
@@ -70,15 +72,8 @@ local instance FixedStaticInsertion.instBorelSpaceE3 : BorelSpace FixedStaticIns
 private local instance FixedStaticInsertion.instMeasurableSpaceOpens (U : Opens FixedStaticInsertion.E3) : MeasurableSpace U := borel U
 private local instance FixedStaticInsertion.instBorelSpaceOpens (U : Opens FixedStaticInsertion.E3) : BorelSpace U := ⟨rfl⟩
 private local instance FixedStaticInsertion.instLocallyCompactSpaceOpens (U : Opens FixedStaticInsertion.E3) : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
-local instance FixedStaticInsertion.quotientT2Space {B : ℝ} {hB : 0 < B} :
-    T2Space (InsertionQuotient hB) := radialCapAttachment_t2Space transitionEnd_pos hB
-local instance FixedStaticInsertion.quotientSecondCountable {B : ℝ} {hB : 0 < B} :
-    SecondCountableTopology (InsertionQuotient hB) := radialCapAttachment_secondCountableTopology transitionEnd_pos hB
-local instance FixedStaticInsertion.quotientLocallyCompact {B : ℝ} {hB : 0 < B} :
-    LocallyCompactSpace (InsertionQuotient hB) := by
-  let : LocallyCompactSpace {x : FixedStaticInsertion.E3 // ‖x‖ < transitionEnd + B} :=
-    (isOpen_lt continuous_norm continuous_const).locallyCompactSpace
-  exact (radialCapAttachmentHomeomorph transitionEnd_pos hB : InsertionQuotient hB ≃ₜ insertionBall B).isClosedEmbedding.locallyCompactSpace
+
+
 local instance FixedStaticInsertion.quotientMeasurable {B : ℝ} {hB : 0 < B} :
     MeasurableSpace (InsertionQuotient hB) := borel (InsertionQuotient hB)
 local instance FixedStaticInsertion.quotientBorel {B : ℝ} {hB : 0 < B} :

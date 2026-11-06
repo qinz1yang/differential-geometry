@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotient
 
 @[expose] public section
 
+open scoped EuclideanSpace
+
 section
 set_option autoImplicit false
 

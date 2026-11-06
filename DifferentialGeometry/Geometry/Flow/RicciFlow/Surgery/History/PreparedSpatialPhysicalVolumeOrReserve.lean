@@ -20,9 +20,9 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
+open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
-local instance PreparedSpatialPhysicalVolumeOrReserve.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology (cast_point cast_point_heq ball_mem_iff_of_metric_heq ball_volume_eq_of_metric_heq lift_restricted_time restrict_trace restrict_trace_controlled restricted_controlled_ball)
 

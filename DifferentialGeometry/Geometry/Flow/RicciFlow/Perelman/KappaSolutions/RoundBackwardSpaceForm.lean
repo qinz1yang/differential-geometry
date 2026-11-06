@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.RoundMetric
 set_option autoImplicit false
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter Set
@@ -18,10 +20,6 @@ open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 universe u uE uH
-
-instance roundSpaceForm_sphere4 :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨by norm_num [finrank_euclideanSpace_fin]⟩
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]

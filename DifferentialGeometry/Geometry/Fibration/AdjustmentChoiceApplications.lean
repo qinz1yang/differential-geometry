@@ -22,8 +22,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem inputs (K : ℕ) (C : Fin 3 → ℝ) (hC : ∀ j, 0 < C j) {cadj : ℝ}
     (hcadj : 0 < cadj) :
     ∃ (c S : Fin 3 → ℝ) (t₂ t₃ : ℝ), c 2 < cadj ∧ 0 ≤ c 0 ∧ 0 ≤ c 1 ∧ 0 ≤ c 2 ∧

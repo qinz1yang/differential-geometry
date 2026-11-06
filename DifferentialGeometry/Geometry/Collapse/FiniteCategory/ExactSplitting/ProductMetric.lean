@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Collapse.FiniteCategory.ExactSplitting.ProductMap
 public import DifferentialGeometry.Geometry.Metric.Distance.FiniteProductDifferential
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
@@ -344,8 +345,6 @@ theorem splittingProductMap_metric
 
 end Actual
 
-local instance realProductMetricDimension : NeZero (Module.finrank ℝ ℝ) :=
-  ⟨by rw [Module.finrank_self]; decide⟩
 
 theorem real_splittingProductMap_metric :
     letI := splittingFactorChartedSpace (r := 2) realFrameMetric le_rfl

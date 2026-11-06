@@ -3552,3 +3552,15 @@ theorem HasPLBoundaryDoubleCrossingAt.congr_target {f : E → F} {P : Set E} {M 
     (Filter.Eventually.of_forall fun _ => Iff.rfl)
 
 end DifferentialGeometry.Topology.PiecewiseLinear
+
+namespace Geometry.SimplicialComplex
+
+open DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+instance instFiniteFaceStarComplexFaces
+    (M : Geometry.SimplicialComplex ℝ E) [Finite M.faces] (s : Finset E) :
+    Finite (faceStarComplex M s).faces := (faceStarComplex_faces_finite M s).to_subtype
+
+end Geometry.SimplicialComplex

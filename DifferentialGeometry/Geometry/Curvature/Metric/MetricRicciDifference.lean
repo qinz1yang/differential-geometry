@@ -26,10 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
-local instance metricRicciDifferenceConvergenceTopSucc :
-    IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
-  change IsManifold I ∞ M
-  infer_instance
 
 private theorem ricci_difference_le_two_jets
     (g h : SmoothRiemannianMetric I M) (x : M) {delta : ℝ}

@@ -19,6 +19,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geo
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology NNReal ENNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 

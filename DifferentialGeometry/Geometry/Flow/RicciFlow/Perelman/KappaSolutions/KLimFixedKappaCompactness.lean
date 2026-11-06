@@ -30,9 +30,7 @@ attribute [local instance] terminalTrichotomyInhabited
   terminalTrichotomyLocallyPathConnected
   terminalTrichotomySemilocallySimplyConnected
 
-local instance fixedKappaCompactnessC1 {D : RealTimeInterval}
-    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D) : IsManifold ThreeSpaceModel 1 F.M :=
-  IsManifold.of_le (I := ThreeSpaceModel) (M := F.M) (n := ∞) (by decide)
+
 
 theorem exists_fixed_kappa_compactness_of_rankOne
     (X : PointedFlowSeq.{u, 0, 0} (I := ThreeSpaceModel))

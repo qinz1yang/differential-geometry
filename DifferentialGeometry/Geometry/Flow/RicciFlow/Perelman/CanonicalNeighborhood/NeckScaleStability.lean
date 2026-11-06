@@ -21,8 +21,7 @@ universe u
 variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P]
   [IsManifold ThreeSpaceModel ∞ P] [T2Space P] [SigmaCompactSpace P]
 
-local instance neckScaleStabilityC1 : IsManifold ThreeSpaceModel 1 P :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 theorem StrongNeck.exists_rescaled_transport_tolerances_of_ancient
     {Sm : SolutionOn (I := ThreeSpaceModel) (M := P) ancientTimeInterval} (hSm : IsSolutionOn Sm)

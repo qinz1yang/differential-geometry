@@ -39,8 +39,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] {D : RealTimeInterval}
   {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
-local instance witnessRecenterC1 : IsManifold ThreeSpaceModel 1 M :=
-  IsManifold.of_le (I := ThreeSpaceModel) (M := M) (n := ∞) (by decide)
 
 theorem WindowedModelWitness.eventually_recentered_model
     {eps kappa : ℝ} {x : M} {t : ℝ} (W : WindowedModelWitness eps kappa S x t) :

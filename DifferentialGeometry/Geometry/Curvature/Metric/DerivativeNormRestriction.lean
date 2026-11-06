@@ -28,7 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-local instance DerivativeNormRestriction.instCompleteSpace_differentialGeometry_1 : CompleteSpace F := FiniteDimensional.complete ℝ F
 
 theorem curvatureDerivativeNorm_of_injective_local_isometry [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)

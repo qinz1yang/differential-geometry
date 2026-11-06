@@ -10,11 +10,10 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff ENNReal
+open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.StandardCap
 open Surgery.Topology
 universe u
-instance MarkedStaticPreparation.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp [ThreeSpace]⟩
-instance MarkedStaticPreparation.instFactEqNatFinrankRealThreeSpaceHAddOfNat : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 theorem exists_uniform_marked_recentered_static_preparation :
     ∃ c : ℝ, 4 ≤ c ∧ ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧

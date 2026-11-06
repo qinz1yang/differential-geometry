@@ -13,11 +13,9 @@ open Bundle Manifold Set
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open scoped Manifold ContDiff _root_.Topology RealInnerProductSpace
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-
-local instance shortSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

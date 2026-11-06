@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.PiLp
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleParameterNorm
 public import DifferentialGeometry.Topology.LoopSpace.Loops
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
@@ -54,7 +55,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {N : ℕ}
 
-local instance CompactLoopEmbedding.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 @[instance_reducible] def ambientJetTopology (D : Type*)
     (jet : D → ℝ → EuclideanSpace ℝ (Fin N)) : TopologicalSpace D :=

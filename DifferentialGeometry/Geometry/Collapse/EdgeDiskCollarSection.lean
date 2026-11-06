@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowCoreSectionThreshold
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -30,8 +31,7 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance nezero_finrank_euclidean_three_section : NeZero (Module.finrank ℝ E3) :=
-  ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
+
 
 theorem exists_edgeDiskCollar_section_threshold {Δ σ ε μ τ : ℝ} {Λ : ℝ≥0} (hΔ : 1 ≤ Δ)
     (hσ : 0 < σ) (hσ1 : σ ≤ 1 / 10 ^ 10) (hε : 0 ≤ ε) (hε1 : ε ≤ 1 / 10 ^ 8) (hμ : 0 < μ)

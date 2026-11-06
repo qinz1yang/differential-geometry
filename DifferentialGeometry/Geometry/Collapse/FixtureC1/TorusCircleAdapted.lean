@@ -24,8 +24,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] torusMetricSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 section Adapted
 
 def torusPlaneKleinerLottAtPoint (Λ : TorusPeriods) {R δ : ℝ} (hR : 0 < R) (hδ : 0 < δ) (hδ1 : δ < 1)

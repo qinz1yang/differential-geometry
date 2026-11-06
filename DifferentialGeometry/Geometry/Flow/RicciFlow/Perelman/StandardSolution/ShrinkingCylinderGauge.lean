@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.FiniteDimensional.OfFactFinrank
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ShrinkingCylinder
 public import DifferentialGeometry.Geometry.Metric.CylinderRotation
 public import DifferentialGeometry.Geometry.Curvature.AffineRicciFamily
@@ -21,8 +22,7 @@ open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Geometry.Curvatur
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2 + 1)]
 
-local instance ShrinkingCylinderGauge.instFiniteDimensionalReal_differentialGeometry : FiniteDimensional ℝ E :=
-  FiniteDimensional.of_fact_finrank_eq_succ 2
+open scoped FiniteDimensional
 
 private theorem shrinkingCylinderMetric_affine_eval {t : ℝ} (ht : t < 1)
     (x : Metric.sphere (0 : E) 1 × ℝ)

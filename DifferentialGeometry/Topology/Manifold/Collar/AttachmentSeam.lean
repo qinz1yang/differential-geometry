@@ -3,6 +3,7 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import DifferentialGeometry.Topology.Collar.AttachmentSeam
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 @[expose] public section
 
@@ -12,7 +13,6 @@ set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.Collar
 
-local instance : Fact ((-1 : ℝ) < 1) := ⟨by norm_num⟩
 
 theorem attachmentSeam_embedding_contMDiff
     {E H B : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

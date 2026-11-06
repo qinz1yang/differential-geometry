@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelComparisonThreshold
 import all DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelComparisonThreshold
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -30,9 +31,7 @@ attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instCha
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance nezero_finrank_euclidean_three_slimModelComparison :
-    NeZero (Module.finrank ℝ E3) :=
-  ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
+
 
 universe u w
 

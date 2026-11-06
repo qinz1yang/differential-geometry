@@ -25,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-local instance SurfaceEntropyContinuity.instIsManifoldRealOfNatWithTopENat_differentialGeometry : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+
 
 omit [CompleteSpace E] in
 theorem surfaceArea_pos [Nonempty M] (g : SmoothRiemannianMetric I M) :

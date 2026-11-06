@@ -51,6 +51,7 @@ noncomputable section
 
 open Set Manifold
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.Manifold
 
@@ -58,8 +59,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "IC" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "Cylinder" => S2 × ℝ
-
-instance CapCylinder.instFactEqNatFinrankRealEuclideanSpaceFinOfNatHAdd_differentialGeometry : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
 

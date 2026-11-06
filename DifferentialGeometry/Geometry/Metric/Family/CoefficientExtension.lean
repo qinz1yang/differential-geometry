@@ -17,7 +17,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-local instance instIsManifoldCoefficientExtension : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
 omit [I.Boundaryless] [T2Space M] in
 private theorem inner_eq_chartGram_sum

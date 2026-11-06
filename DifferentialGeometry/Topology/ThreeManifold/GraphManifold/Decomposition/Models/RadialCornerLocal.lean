@@ -17,8 +17,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
-local instance radialCorner_edgeEnd_isEmpty : IsEmpty radialCutRows.edge.EdgeEnd :=
-  radialCut_edgeEnd_isEmpty
+
 
 theorem radialCircleProj_isOpenMap : IsOpenMap radialCircleBundle.proj :=
   radialCircleBundle.isOpenMap_proj_JN74

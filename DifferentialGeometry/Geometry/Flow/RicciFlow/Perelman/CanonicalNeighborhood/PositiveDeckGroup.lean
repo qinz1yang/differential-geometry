@@ -8,6 +8,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff Topology
 open Metric
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.RoundSphereQuotient
 
@@ -51,9 +52,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHo
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology
-
-instance PositiveDeckGroup.roundSphereFourFact :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
 universe u
 

@@ -33,8 +33,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 private theorem chooseFamilyData_FAM {ι : Type*} {q : ι → Prop}
     {α : ∀ j, q j → Type*} {p : ∀ j hj, α j hj → Prop}
     (h : ∀ j hj, ∃ a, p j hj a) :

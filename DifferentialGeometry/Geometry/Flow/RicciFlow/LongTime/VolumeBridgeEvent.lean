@@ -17,11 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {P Q : OrientedThreeStage.{u}}
 
-local instance VolumeBridgeEvent.sigmaCompactTRO_S10 {a s : ℝ} (G : P.IncomingSlab a s) :
-    SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem solution_scalar_eq {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D) (t : ℝ) (x : P.Carrier) :

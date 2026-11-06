@@ -13,11 +13,9 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Set
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 namespace DifferentialGeometry.Geometry
 open Curvature Curvature.DimensionThree
-
-instance ClassificationNonnegative.euclideanThreeFinrankFact :
-    Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 private instance euclideanFourFinrankFact :
     Fact (Module.finrank Real (EuclideanSpace Real (Fin 4)) = 3 + 1) := ⟨by simp⟩

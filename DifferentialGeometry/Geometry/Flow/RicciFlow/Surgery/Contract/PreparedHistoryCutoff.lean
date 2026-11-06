@@ -10,6 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -65,9 +66,7 @@ open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-local instance PreparedHistoryCutoff.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
-    SigmaCompactSpace G.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem exists_selected_neck_of_event_heq
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
@@ -449,9 +448,7 @@ open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
-local instance PreparedHistoryCutoff.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen_1 {Q : OrientedThreeStage.{u}} {a s : ℝ} (G : Q.IncomingSlab a s) :
-    SigmaCompactSpace G.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_horn_cutoff_record_at_scale_of_initialIdentification
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
@@ -625,9 +622,7 @@ open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-local instance PreparedHistoryCutoff.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen_2 {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
-    SigmaCompactSpace G.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_horn_cutoff_with_uniform_volume_decrease_above_scale_of_core_radius_lower_bound
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
@@ -919,9 +914,7 @@ open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-local instance PreparedHistoryCutoff.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen_3 {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
-    SigmaCompactSpace G.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_horn_cutoff_with_uniform_volume_decrease_of_canonical_neighborhoods
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :

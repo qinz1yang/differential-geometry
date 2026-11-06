@@ -26,8 +26,7 @@ local instance QuotientCollapse.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
 local instance QuotientCollapse.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-local instance quotientT2Space {B : ℝ} {hB : 0 < B} :
-    T2Space (InsertionQuotient hB) := radialCapAttachment_t2Space transitionEnd_pos hB
+
 local instance quotientRegularSpace {B : ℝ} {hB : 0 < B} :
     RegularSpace (InsertionQuotient hB) :=
   (radialCapAttachmentHomeomorph transitionEnd_pos hB).isEmbedding.isInducing.regularSpace

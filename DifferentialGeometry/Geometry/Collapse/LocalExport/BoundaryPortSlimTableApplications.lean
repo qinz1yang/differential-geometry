@@ -23,10 +23,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 open Classical in
 theorem port_slim_interior_table_transfer {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hsg : 0 < sg)

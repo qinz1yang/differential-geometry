@@ -33,6 +33,7 @@ import all Mathlib.Topology.Metrizable.Basic
 set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 

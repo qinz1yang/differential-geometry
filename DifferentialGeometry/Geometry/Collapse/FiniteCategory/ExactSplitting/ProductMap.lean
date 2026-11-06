@@ -18,6 +18,7 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
 public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -174,8 +175,6 @@ def splittingProductInitialDiffeomorph
           contMDiff_toFun := contMDiff_splittingProductMap g hr hnorm e
           contMDiff_invFun := contMDiff_splittingProductEquiv_symm g hr hnorm e }
 
-local instance realProductDimension : NeZero (Module.finrank ℝ ℝ) :=
-  ⟨by rw [Module.finrank_self]; decide⟩
 
 def realProductInitialDiffeomorph :=
   splittingProductInitialDiffeomorph (r := 2) realFrameMetric le_rfl realFrameMetric_enorm

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
 public import DifferentialGeometry.Geometry.Measure.EmbeddedManifoldVolume
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Closed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRetainedMaps
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 
 @[expose] public section
 
@@ -20,12 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 universe u
 
-local instance incomingTerminalSigmaCompact
-    {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s) :
-    SigmaCompactSpace E.incoming.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      E.incoming.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem oldOutput_volume_eq_oldTerminal_volume
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s) :

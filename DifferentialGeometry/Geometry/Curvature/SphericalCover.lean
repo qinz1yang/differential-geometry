@@ -12,6 +12,7 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpace
 noncomputable section
 open Metric Manifold MeasureTheory Set
 open scoped ContDiff RealInnerProductSpace ENNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 

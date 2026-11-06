@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskOrientedIsotopy
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskBundleTorus
+public import DifferentialGeometry.Topology.Attachment.Defs
 
 @[expose] public section
 
@@ -28,8 +29,6 @@ local instance diskSmoothKernel : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
 
 attribute [local instance] finrank_real_complex_fact'
 
-local instance closedCellNonemptyKernel : Nonempty (ClosedCell 2) :=
-  ⟨closedCellCenter 2⟩
 
 theorem contMDiff_fibreReturnMap_of_comp_isSmoothEmbedding {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] {E' : Type*} [NormedAddCommGroup E']

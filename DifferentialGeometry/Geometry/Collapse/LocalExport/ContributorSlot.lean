@@ -24,10 +24,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 private theorem contributor_window_dist_bound_BGR {d d₁ d₂ a r₁ r₂ : ℝ}
     (ha : 0 ≤ a) (h₁ : d₁ ≤ 80 * a * r₁) (h₂ : d₂ ≤ 8 * a * r₂)

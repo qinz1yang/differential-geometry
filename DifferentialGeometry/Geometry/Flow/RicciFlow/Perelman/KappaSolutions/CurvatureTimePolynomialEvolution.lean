@@ -20,8 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [BoundarylessManifold I M]
 
-local instance timePolynomialC1 : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 omit [CompleteSpace E] [T2Space M] [BoundarylessManifold I M] in
 def curvatureTimePolynomialValues {n : ℕ} {x : M}

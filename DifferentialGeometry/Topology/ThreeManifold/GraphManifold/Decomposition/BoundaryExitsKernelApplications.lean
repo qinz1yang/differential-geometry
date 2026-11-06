@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BoundaryExitsKernel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereAndSlimLoopExits
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimOnlyCutGeometry
 
 @[expose] public section
 
@@ -27,19 +28,13 @@ local instance isEmpty_slimEmptyBaseB :
     IsEmpty (SlimSubmersion.empty zeroW).toSmoothSubmersion.Base :=
   inferInstanceAs (IsEmpty PEmpty.{1})
 
-local instance isEmpty_edgeEmptyBaseB :
-    IsEmpty (EdgeHeightSubmersion.empty zeroW).toSmoothSubmersion.Base :=
-  inferInstanceAs (IsEmpty PEmpty.{1})
 
-local instance isEmpty_circleEmptyBaseB : IsEmpty (SmoothSubmersion.empty zeroW 2).Base :=
-  inferInstanceAs (IsEmpty PEmpty.{1})
 
-local instance isEmpty_edgeEmptyBaseBL :
-    IsEmpty (EdgeHeightSubmersion.empty slimWc).toSmoothSubmersion.Base :=
-  inferInstanceAs (IsEmpty PEmpty.{1})
 
-local instance isEmpty_circleEmptyBaseBL : IsEmpty (SmoothSubmersion.empty slimWc 2).Base :=
-  inferInstanceAs (IsEmpty PEmpty.{1})
+
+
+
+
 
 def sphereBoundaryData : BoundaryExitsData zeroW PUnit.{1} 0 (Fin 1) where
   q0 := fun _ => PUnit.unit

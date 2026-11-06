@@ -230,7 +230,6 @@ variable {E H M : Type*}
   [UniformSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {D : RealTimeInterval}
 
-local instance CarrierKineticAction.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem lRegLag_integrable_chart_on_carrier
     (S : SolutionOn (I := I) (M := M) D)

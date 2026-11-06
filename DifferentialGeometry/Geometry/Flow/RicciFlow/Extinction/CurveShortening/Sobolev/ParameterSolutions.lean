@@ -15,8 +15,6 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShorteni
 
 @[expose] public section
 
-attribute [local instance] AddCircle.AddCircleFirstJet.instNeZeroNatFinrankReal_differentialGeometry
-
 open DifferentialGeometry.Analysis.Parabolic (circleFirstJet)
 
 
@@ -929,8 +927,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 variable {n : ℕ}
 
 private local instance : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
-
-attribute [local instance] DifferentialGeometry.Analysis.Sobolev.Immersion.instNeZeroNatFinrankReal_differentialGeometry
 
 def referenceCircleSymmetricCoefficientFacts
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

@@ -158,8 +158,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance ordinaryClosedMetricC1 : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
+
 
 omit [SigmaCompactSpace M] in
 private theorem ordinary_metric_time_jets_of_mixed_fields

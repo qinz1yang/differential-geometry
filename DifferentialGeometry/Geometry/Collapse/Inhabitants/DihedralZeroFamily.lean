@@ -14,7 +14,7 @@ open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeM
 open DifferentialGeometry.Geometry.Riemannian Bundle DifferentialGeometry.MetricGeometry
 open Filter Set
 open scoped Topology Manifold ContDiff
-attribute [local instance] sphereDimension cylinderDimension
+open scoped EuclideanSpace
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 namespace DifferentialGeometry.Geometry.Collapse

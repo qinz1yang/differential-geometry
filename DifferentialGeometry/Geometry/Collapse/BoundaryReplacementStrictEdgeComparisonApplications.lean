@@ -20,10 +20,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.strict_replacement_of_trivial_chain {β₂ Δ : ℝ} (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 100) (hΔβ : 100 / β₂ < Δ) :

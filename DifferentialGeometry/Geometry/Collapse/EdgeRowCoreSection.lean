@@ -8,6 +8,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -32,8 +33,7 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance nezero_finrank_euclidean_three_section_LFR28ROW2 : NeZero (Module.finrank ℝ E3) :=
-  ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
+
 
 theorem exists_continuous_inverse_of_strictMonoOn {g : ℝ → ℝ} {L c : ℝ} (hL : 0 ≤ L)
     (hg : ContinuousOn g (Icc (-L) L)) (hmono : StrictMonoOn g (Icc (-L) L))

@@ -24,8 +24,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] torusMetricSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem torWindowOne_of_numbers (Λ : TorusPeriods) {w w' : ℝ} (hw : 0 < w)
     (hwc : w < 4 * Real.pi / 3) (hw' : 0 < w') (hw'1 : w' < 729 / 1000)
     (hw'f : w' < Λ.L 2) (hN0 : 1 ≤ Λ.L 0) (hN1 : 1 ≤ Λ.L 1) (hvol : 4 * Λ.L 2 ≤ w)

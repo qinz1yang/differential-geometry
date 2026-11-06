@@ -195,22 +195,6 @@ theorem exists_historical_footprint_terminal_metric_limit
     rw [← hclosed n (a/8) ha8_pos.le ha8_lt]
     exact le_of_lt (show riemannianEDistOf (g' n) (p n) x < ENNReal.ofReal (a/8) from hx)
 
-local instance HistoricalTerminalCompactness.instSigmaCompactSpaceSubtypeCarrierStageToHistoryLastEventCountMemOpensBackwardSurvivorDomainBackwardSurvivorIncomingDomainBackwardSurvivorIncomingFootprint (H : RetainedCoreHistory.{u}) {s : ℝ}
-    (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (first : Fin (H.eventCount + 1)) (K : Set G.terminalRegularOpen) :
-    SigmaCompactSpace (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
-      (Fin.le_last first) G K) := by
-  let _ : SigmaCompactSpace (H.toHistory.backwardSurvivorDomain first (Fin.last H.eventCount)
-      (Fin.le_last first)) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (H.toHistory.backwardSurvivorDomain first (Fin.last H.eventCount) (Fin.le_last first)).isOpen)
-  let _ : SigmaCompactSpace (H.toHistory.backwardSurvivorIncomingDomain first (Fin.last H.eventCount)
-      (Fin.le_last first) G) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (H.toHistory.backwardSurvivorIncomingDomain first (Fin.last H.eventCount) (Fin.le_last first) G).isOpen)
-  exact isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeModel
-    (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
-      (Fin.le_last first) G K).isOpen)
 
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     SigmaCompactSpace G.terminalRegularOpen :=

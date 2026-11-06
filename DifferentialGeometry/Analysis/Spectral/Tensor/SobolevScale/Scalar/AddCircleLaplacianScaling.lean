@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Scalar.RankZeroRealization
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleDerivative
 public import DifferentialGeometry.Geometry.Operator.Laplacian.AddCircle
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Nat.Defs
@@ -52,7 +53,6 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 
-local instance AddCircleLaplacianScaling.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem laplacian_scaleMetric_flatMetric_eq_deriv
     (a : ℝ) (ha : 0 < a) {f : AddCircle (1 : ℝ) → ℝ}

@@ -32,10 +32,6 @@ variable {E : B → Type*} [∀ x, NormedAddCommGroup (E x)] [∀ x, NormedSpace
   [TopologicalSpace (TotalSpace F E)]
   [FiberBundle F E] [VectorBundle 𝕜 F E]
 
-local instance (r : ℕ) : FiniteDimensional 𝕜 (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F) 𝕜) :=
-  continuousMultilinearMap_finiteDimensional r
-local instance (s : ℕ) : FiniteDimensional 𝕜 (ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜) :=
-  continuousMultilinearMap_finiteDimensional s
 attribute [local instance] DifferentialGeometry.Tensor.Mixed.instFiniteDimensionalContinuousMultilinearMapFinContinuousLinearMapId_differentialGeometry
 
 local instance instNormedAddCommGroupContinuousMultilinearMapFinContinuousLinearMapIdDifferentialGeometry

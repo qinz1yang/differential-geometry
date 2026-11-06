@@ -10,12 +10,9 @@ noncomputable section
 
 open Manifold Metric Module
 open scoped Manifold ContDiff InnerProductSpace
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry
-
-instance sphereFinrankFact (n : ℕ) :
-    Fact (finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) :=
-  ⟨finrank_euclideanSpace_fin⟩
 
 def sphereOutwardDeterminant (n : ℕ)
     (x : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)

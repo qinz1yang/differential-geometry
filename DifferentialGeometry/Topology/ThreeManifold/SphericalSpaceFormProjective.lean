@@ -9,6 +9,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardClassi
 set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology
 

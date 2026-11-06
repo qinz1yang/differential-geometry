@@ -92,9 +92,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-local instance klimBridgeC1 {D : RealTimeInterval}
-    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D) : IsManifold ThreeSpaceModel 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 private local instance klimBridgeC2 {D : RealTimeInterval}
     (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D) : IsManifold ThreeSpaceModel 2 F.M :=
   IsManifold.of_le (n := ∞) (by decide)

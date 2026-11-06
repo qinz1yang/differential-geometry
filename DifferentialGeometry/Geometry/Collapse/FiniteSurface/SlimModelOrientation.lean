@@ -4,6 +4,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorExistence
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullbackOne
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -34,9 +35,7 @@ local notation "𝓘P2" => 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank
 local notation "𝓘P" =>
   ModelWithCorners.prod 𝓘(ℝ, ℝ) 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ)
 
-local instance nezero_finrank_euclideanThree_modelOrientation :
-    NeZero (Module.finrank ℝ E3) :=
-  ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
+
 
 theorem hasDerivAt_mul_arctan (c t : ℝ) :
     HasDerivAt (fun s : ℝ => c * Real.arctan s) (c * (1 / (1 + t ^ 2))) t :=

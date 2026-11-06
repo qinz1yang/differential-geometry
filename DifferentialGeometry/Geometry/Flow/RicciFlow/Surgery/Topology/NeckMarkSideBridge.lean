@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.E
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecenterAux
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
@@ -57,6 +58,7 @@ noncomputable section
 
 open Set Function
 open scoped Manifold ContDiff ENNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -67,8 +69,6 @@ open DifferentialGeometry.Geometry.Neck (bufferedCylinder referenceMetric normal
   spherePoint cylinderCenter)
 
 universe u
-
-local instance NeckMarkSideBridge.instFactEqNatFinrankRealThreeSpaceHAddOfNat : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -149,8 +149,6 @@ open DifferentialGeometry.RicciFlow.StandardCap
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
   (localDiffeomorphAt_isImmersionAtOfComplement)
 open DifferentialGeometry.CheegerGromovCompactness
-
-local instance NeckMarkSideBridge.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp [ThreeSpace]⟩
 
 theorem referenceMetric_eq_roundCylinderMetric_neckBuffer (δ : ℝ) :
     referenceMetric δ = roundCylinderMetric.restrictOpen (neckBuffer δ) := by
@@ -327,8 +325,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 variable {g : SmoothRiemannianMetric I M} {x₀ : M} {δ : ℝ} {k : ℕ}
 
-local instance instFactNeckMarkSideBridge : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3) :=
-  ⟨by simp⟩
 
 def normalizedDatum.withRetainedSide (d : normalizedDatum g x₀ δ k) (b : Bool) :
     normalizedDatum g x₀ δ k :=
@@ -373,8 +369,6 @@ open DifferentialGeometry.Topology.Manifold
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]
 variable {g : SmoothRiemannianMetric ThreeModel M} {x₀ : M} {δ : ℝ} {k : ℕ}
-
-local instance instFactNeckMarkSideBridge2 : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 def toNormalizedNeck (d : normalizedDatum g x₀ δ k) :
     NormalizedNeck g δ k := by

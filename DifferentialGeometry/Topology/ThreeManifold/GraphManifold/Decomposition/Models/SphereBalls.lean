@@ -14,6 +14,7 @@ noncomputable section
 open Set Function Manifold Metric DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff InnerProductSpace
+open scoped EuclideanSpace
 
 universe u
 
@@ -23,9 +24,6 @@ attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIs
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
 attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
-
-local instance sphereBallsConnected : ConnectedSpace (ClosedCell 3) :=
-  closedCell_three_connectedSpace
 
 local instance sphereBallsLiftConnected : ConnectedSpace (ULift.{u} (ClosedCell 3)) :=
   Homeomorph.ulift.symm.surjective.connectedSpace Homeomorph.ulift.symm.continuous

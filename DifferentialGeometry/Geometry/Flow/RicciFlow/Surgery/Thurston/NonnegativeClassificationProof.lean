@@ -25,6 +25,7 @@ open DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Geometry.SphericalProduct
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 

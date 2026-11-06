@@ -20,8 +20,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem norm_sub_sub_lt_of_affine {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup G] [NormedSpace ℝ G] (A : F →L[ℝ] G) {s E : ℝ} {a a' c : G} {u u' : F}
     (h : ‖s • a - A u - c‖ < E) (h' : ‖s • a' - A u' - c‖ < E) :

@@ -58,8 +58,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private local instance avrMeasurable : MeasurableSpace M := borel M
 private local instance avrBorel : BorelSpace M := ⟨rfl⟩
-local instance avrIsManifoldOne : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 def normalizedBallVolumeRatio (g : SmoothRiemannianMetric I M) (p : M)
     (r : ℝ) : ℝ≥0∞ :=

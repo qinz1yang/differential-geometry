@@ -19,8 +19,6 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 universe u
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
-local instance TerminalCurvatureContinuity.instIsManifoldRealThreeSpaceThreeModelOfNatWithTopENatSubtypeCarrierMemOpensTerminalRegularOpen : IsManifold ThreeModel 1 G.terminalRegularOpen :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 private theorem TerminalLimitMetric.closedSolution_riemannNorm
     (L : G.TerminalLimitMetric) {c : ℝ} (hcs : c ≤ s) (t : ℝ)

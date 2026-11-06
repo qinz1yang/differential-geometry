@@ -23,6 +23,7 @@ noncomputable section
 open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
@@ -571,8 +572,6 @@ open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v
-instance BaseHornMetricEvent.instFactEqNatFinrankRealThreeSpaceOfNat_1 : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
-instance instFactBaseHornMetricEvent : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 private local instance {D : OneStepIncoming.{u}} : SigmaCompactSpace D.slab.terminalRegularOpen :=
   isSigmaCompact_iff_sigmaCompactSpace.mp

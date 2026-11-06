@@ -25,8 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M]
 
-local instance comparisonConstructionC1 : IsManifold I 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 def metricComparisonOnOfGenuineTimeTowers
     (h : ℝ → SmoothRiemannianMetric I N) (g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M)

@@ -15,12 +15,11 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open Set
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-local instance NominalLinkedRecordSupply.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 theorem exists_rewindowed_linked_record_nominal {H K : RetainedCoreHistory.{u}}
     {j : Fin H.eventCount} {i : Fin K.eventCount} {c : ℝ} {q fp : CutoffParameters}

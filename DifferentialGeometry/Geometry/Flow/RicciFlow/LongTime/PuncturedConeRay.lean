@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckedRayConeEnd
 
@@ -26,10 +27,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-local instance pointedLimitRegular_FR_C11SP
-    (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel) : RegularSpace L.M := by
-  let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
-  infer_instance
+
 
 theorem cone_flow_exclusion_adm
     (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)

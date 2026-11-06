@@ -42,13 +42,11 @@ noncomputable section
 
 open Manifold Metric
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology
 
 universe u
-
-instance instFactStandardFactors : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨by simp⟩
 
 structure SphericalSpaceFormGroup where
   group : Subgroup (EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4))

@@ -9,6 +9,8 @@ public import DifferentialGeometry.Topology.StandardModel
 set_option autoImplicit false
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
@@ -110,10 +112,6 @@ theorem roundSphereQuotientOfUniversalCover_metric_eq
       ((UniversalCover.proj_contMDiff (I := 𝓡 n) (M := Q)).mdifferentiableAt (by simp))
       (d.contMDiff.mdifferentiableAt (by simp)), hp]
   exact hd x v w
-
-instance roundQuotientMetric_sphere4 :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨by norm_num [finrank_euclideanSpace_fin]⟩
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

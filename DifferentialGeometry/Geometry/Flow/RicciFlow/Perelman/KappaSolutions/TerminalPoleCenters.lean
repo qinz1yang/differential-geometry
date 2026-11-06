@@ -67,8 +67,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance terminalCenterComplete : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
 local instance terminalCenterTopology : TopologicalSpace F.M := F.topology
 local instance terminalCenterCharted : ChartedSpace H F.M := F.charted
 local instance terminalCenterSmooth : IsManifold I ∞ F.M := F.smooth

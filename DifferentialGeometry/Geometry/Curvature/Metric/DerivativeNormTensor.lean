@@ -21,7 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-local instance DerivativeNormTensor.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem iteratedCurvatureTensor_eq_iterCov (g : SmoothRiemannianMetric I M)
     (k : ℕ) :

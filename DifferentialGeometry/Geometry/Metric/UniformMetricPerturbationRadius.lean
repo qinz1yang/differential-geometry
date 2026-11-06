@@ -40,7 +40,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance UniformMetricPerturbationRadius.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem exists_uniform_metricPerturbationRadius_of_curvatureAction
     (hDim : Module.finrank ℝ E = 3)

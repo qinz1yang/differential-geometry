@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Traced
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionAncientLimitNeckAlternatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionAncientLimitTimeControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.AncientPointedFlowLimitShiftedTransfer
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -29,10 +30,7 @@ open Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness SpatialN
 
 universe u
 
-local instance TracedRegionAncientLimitScalarBound.instSigmaCompactSpaceSubtypeMemOpensOfChartedSpaceThreeSpace {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [SigmaCompactSpace M] (U : Opens M) : SigmaCompactSpace U :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+open scoped TopologicalSpace.Opens
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2

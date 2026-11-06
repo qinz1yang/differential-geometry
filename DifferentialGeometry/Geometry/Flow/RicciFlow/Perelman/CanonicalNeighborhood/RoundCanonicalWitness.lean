@@ -60,6 +60,7 @@ noncomputable section
 
 open scoped Manifold ContDiff ENNReal Topology
 open scoped Bundle
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -70,10 +71,6 @@ open Bundle
 open DifferentialGeometry.Integral.Measure DifferentialGeometry.Tensor0SBundle
 
 abbrev RoundSphereThree := Sphere 3
-
-instance roundSphereThreeFact :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨by norm_num [finrank_euclideanSpace_fin]⟩
 
 def roundSphereThreeMetric : SmoothRiemannianMetric ThreeSpaceModel RoundSphereThree :=
   scaleMetric (I := ThreeSpaceModel) 6 (by norm_num)

@@ -22,9 +22,9 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
+open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
-local instance PreparedSpatialPhysicalVolumeEvent.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 attribute [local instance 50] IsManifold.instOfNatWithTopENat_1
   IsManifold.instOfNatWithTopENat_2 IsManifold.instOfTopWithTopENat
 

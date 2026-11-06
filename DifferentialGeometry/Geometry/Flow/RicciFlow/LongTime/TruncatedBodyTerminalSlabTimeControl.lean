@@ -22,9 +22,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-local instance (priority := 2000) instStageCarrierManifoldOne_P6HBCFHT
-    (P : OrientedThreeStage.{u}) : IsManifold ThreeModel 1 P.Carrier :=
-  IsManifold.of_le (I := ThreeModel) (M := P.Carrier) (n := ∞) (by decide)
+
 
 theorem ObservedHistory.terminalSlabUniformVariationControl_of_guardedSelection {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg
     : ℝ}

@@ -3,6 +3,7 @@ module
 public import Mathlib.MeasureTheory.Function.Holder
 public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleIteratedMultiplication
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -14,7 +15,6 @@ open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-local instance AddCircleIteratedDerivativeSource.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 def iteratedParameterDerivativeSourceHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
@@ -88,7 +88,6 @@ open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-local instance AddCircleIteratedDerivativeSource.instNeZeroNatFinrankReal_differentialGeometry_1 : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem tensorHsInclusion_iteratedParameterDerivativeSourceHs
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
@@ -238,7 +237,6 @@ open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-local instance AddCircleIteratedDerivativeSource.instNeZeroNatFinrankReal_differentialGeometry_3 : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem tensorHsInclusion_iteratedParameterDerivativeSourceHs_ae_eq
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (k : ℕ)
@@ -327,7 +325,6 @@ open DifferentialGeometry
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
-local instance instNeZeroAddCircleIteratedDerivativeSource : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem exists_timeL2_tensorHsInclusion_eq_iteratedParameterDerivativeSource
     {ι : Type*} [Fintype ι]

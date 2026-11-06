@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.InsertionQuotient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.RecenteredStaticPreparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitnessVolume
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness
@@ -56,15 +57,8 @@ local instance StaticFamilyVolumePreparation.instChartedSpaceE3InsertionQuotient
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance StaticFamilyVolumePreparation.instIsManifoldInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-local instance StaticFamilyVolumePreparation.instT2SpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
-  radialCapAttachment_t2Space transitionEnd_pos hB
-local instance StaticFamilyVolumePreparation.instSecondCountableTopologyInsertionQuotient {B : ℝ} {hB : 0 < B} : SecondCountableTopology (InsertionQuotient hB) :=
-  radialCapAttachment_secondCountableTopology transitionEnd_pos hB
-local instance StaticFamilyVolumePreparation.instLocallyCompactSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : LocallyCompactSpace (InsertionQuotient hB) := by
-  let : LocallyCompactSpace {x : StaticFamilyVolumePreparation.E3 // ‖x‖ < transitionEnd + B} :=
-    (isOpen_lt continuous_norm continuous_const).locallyCompactSpace
-  exact (radialCapAttachmentHomeomorph transitionEnd_pos hB :
-    InsertionQuotient hB ≃ₜ insertionBall B).isClosedEmbedding.locallyCompactSpace
+
+
 local instance StaticFamilyVolumePreparation.instMeasurableSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : MeasurableSpace (InsertionQuotient hB) :=
   borel (InsertionQuotient hB)
 local instance StaticFamilyVolumePreparation.instBorelSpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : BorelSpace (InsertionQuotient hB) := ⟨rfl⟩

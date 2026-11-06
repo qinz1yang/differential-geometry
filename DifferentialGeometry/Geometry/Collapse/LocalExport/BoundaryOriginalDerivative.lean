@@ -26,8 +26,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 def boundaryProfileBound : ℝ :=
   Classical.choose exists_boundaryBlock_derivative_bounds
 
@@ -163,7 +161,6 @@ end Generic
 section Transport
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 variable {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
 
@@ -218,7 +215,6 @@ theorem four_lt_distanceToBoundary_of_transport
 end Transport
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 namespace BoundarySupplyCore
 

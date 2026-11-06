@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -25,10 +26,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (mem_Icc_of
 
 universe u
 
-local instance TracedKappaNoncollapse.instSigmaCompactSpaceSubtypeMemOpensOfChartedSpaceThreeSpace {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [SigmaCompactSpace M] (U : Opens M) : SigmaCompactSpace U :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+open scoped TopologicalSpace.Opens
 
 namespace ObservedHistory
 

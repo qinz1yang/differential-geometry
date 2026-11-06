@@ -7,6 +7,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrien
 @[expose] public section
 
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 noncomputable section
 

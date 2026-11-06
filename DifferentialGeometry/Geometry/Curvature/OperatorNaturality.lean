@@ -23,7 +23,6 @@ variable {E F H H' M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N] [T2Space N]
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-local instance OperatorNaturality.instCompleteSpace_differentialGeometry_1 : CompleteSpace F := FiniteDimensional.complete ℝ F
 
 theorem curvatureOperatorLowerBoundAt_iff_of_metricRm04StdAt_equiv
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)

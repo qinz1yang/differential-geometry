@@ -31,7 +31,6 @@ variable {E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
 
-local instance ComponentBallTransfer.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 local instance componentBallSigmaCompact (p : M) :

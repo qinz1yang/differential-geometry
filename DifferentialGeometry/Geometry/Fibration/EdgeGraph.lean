@@ -23,8 +23,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem edgeSlimListCountBound_pos : 0 < edgeSlimListCountBound := by
   have hV : ∀ K r : ℝ, K < 0 → 0 < r → 0 < modelVolume K 3 r := fun K r hK hr =>
     modelVolume_pos (by norm_num) hr ⟨hr.le, fun h => absurd h (not_lt.mpr hK.le)⟩

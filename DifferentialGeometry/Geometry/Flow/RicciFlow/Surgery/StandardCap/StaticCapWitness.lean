@@ -57,10 +57,10 @@ open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Topology.Manifold.Attachment
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff ENNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
-local instance StaticCapWitness.instFactEqNatFinrankRealThreeSpaceHAddOfNat : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 local instance StaticCapWitness.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace ThreeSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
@@ -69,8 +69,6 @@ private local instance StaticCapWitness.quotientIsManifold {B : ℝ} {hB : 0 < B
   radialCapAttachment_isManifold transitionEnd_pos hB
 private local instance StaticCapWitness.quotientT2Space {B : ℝ} {hB : 0 < B} :
     T2Space (InsertionQuotient hB) := radialCapAttachment_t2Space transitionEnd_pos hB
-
-attribute [local instance] StaticWitness.quotientT2Space
 
 universe u
 

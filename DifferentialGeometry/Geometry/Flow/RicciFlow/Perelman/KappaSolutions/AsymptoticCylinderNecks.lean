@@ -63,10 +63,6 @@ private local instance asymptoticCylinderSourceC1
     (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) : IsManifold ThreeSpaceModel 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-local instance asymptoticCylinderLimitC1
-    (L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)) : IsManifold ThreeSpaceModel 1 L.M :=
-  IsManifold.of_le (n := ∞) (by decide)
-
 private local instance asymptoticCylinderBufferSigma (epsilon : ℝ) :
     SigmaCompactSpace (spatialNeckBuffer epsilon) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Topology.Manifold.SphereCollarCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.CoreBoundaryCollar
 public import DifferentialGeometry.Topology.ThreeManifold.RadialTube
@@ -10,6 +11,7 @@ noncomputable section
 
 open Set Manifold
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.SphericalCapping
 
@@ -17,9 +19,6 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "Half" => Ico (0 : ℝ) (1 / 2)
-
-local instance instFactCapBoundaryExtension : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-local instance instFactCapBoundaryExtension2 : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T) (b : T.Boundary)

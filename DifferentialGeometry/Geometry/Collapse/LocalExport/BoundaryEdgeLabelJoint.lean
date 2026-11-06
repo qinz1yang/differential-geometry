@@ -25,10 +25,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem interior_iUnion_eq_of_disjoint {X : Type*} [TopologicalSpace X] {ι : Type*}
     [Finite ι] (P : ι → Set X) (hcl : ∀ i, IsClosed (P i)) (hd : Pairwise (Disjoint on P)) :

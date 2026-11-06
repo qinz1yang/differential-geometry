@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimOrientati
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NormalizedSequence
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabsReordered
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -49,8 +50,7 @@ attribute [local instance] SlimSurfaceFactor.instMetricS SlimSurfaceFactor.instC
 
 open _root_.Module WithLp DifferentialGeometry.Manifold
 
-local instance slimOrientationReorderedFinrank : NeZero (Module.finrank ℝ E3) :=
-  ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
+
 
 private theorem slimOrientation_normalized_bounds
     {X : Type u} [slimMetricX : MetricSpace X] [slimChartedX : ChartedSpace E3 X]

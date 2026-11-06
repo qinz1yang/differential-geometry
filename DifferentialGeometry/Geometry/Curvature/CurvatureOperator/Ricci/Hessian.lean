@@ -37,7 +37,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I (∞ : WithTop ℕ∞) M]
 variable [SigmaCompactSpace M] [T2Space M]
 
-local instance Hessian.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 
 omit [SigmaCompactSpace M] in
 theorem ricHess_eq_inner

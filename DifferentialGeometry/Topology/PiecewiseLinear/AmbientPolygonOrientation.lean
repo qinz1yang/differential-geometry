@@ -25,6 +25,7 @@ public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 public import Mathlib.Topology.Separation.Connected
 public import DifferentialGeometry.Topology.PiecewiseLinear.CocycleWalkLift
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexOrientationCocycle
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 
 @[expose] public section
 
@@ -58,9 +59,7 @@ theorem walkMonodromy_ofLe (ε : SimplicialBoolCocycle K) (hLK : L.faces ⊆ K.f
 
 variable [FiniteDimensional ℝ E] [Finite K.faces] [Finite L.faces] {n : ℕ}
 
-local instance finite_faceStarComplex_faces_ambientPolygon
-    (M : Geometry.SimplicialComplex ℝ E) [Finite M.faces] (s : Finset E) :
-    Finite (faceStarComplex M s).faces := (faceStarComplex_faces_finite M s).to_subtype
+
 
 open Classical in
 theorem isOrientable_of_ambient_nullHomotopic_polygon (hLK : L.faces ⊆ K.faces)

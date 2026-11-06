@@ -23,7 +23,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-local instance ReferenceChange.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem exists_open_metric_equivalence_iterCov_bound_of_isCompact
     {K : Set M} (hK : IsCompact K)
@@ -147,8 +146,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {J : ModelWithCorners ℝ F G} {P : Type*} [TopologicalSpace P] [ChartedSpace G P]
   [IsManifold J ∞ P] [T2Space P]
 
-local instance metricReferenceComplete : CompleteSpace F :=
-  FiniteDimensional.complete ℝ F
 
 theorem MetricCPConvergenceOn.change_reference
     {gSeq : ℕ → SmoothRiemannianMetric J P}

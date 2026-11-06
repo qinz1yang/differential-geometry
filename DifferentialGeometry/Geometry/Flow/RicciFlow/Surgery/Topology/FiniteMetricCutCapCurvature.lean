@@ -31,14 +31,13 @@ open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold
 open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
-
-instance FiniteMetricCutCapCurvature.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 private theorem output_curvature_of_metric_eq
     {P Q : OrientedThreeStage.{u}} {t₀ t₁ : ℝ}

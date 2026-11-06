@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckedRayConeEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConeFlowExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondBlowup
@@ -179,10 +180,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-local instance pointedLimitRegular_bdd_C11SP
-    (L : PointedRiemannianManifold.{u, 0, 0} ThreeModel) : RegularSpace L.M := by
-  let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
-  infer_instance
+
 
 theorem guard_regime_false_bdd
     (P : OrientedThreeStage.{u}) (g : P.Metric)

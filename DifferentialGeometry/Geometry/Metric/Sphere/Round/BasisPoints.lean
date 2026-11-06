@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 public import DifferentialGeometry.Geometry.TensorField.Defs
 
@@ -23,10 +24,7 @@ variable {n : ℕ} [Fact (Module.finrank ℝ A = n + 1)]
       (fun x : sphere (0 : A) 1 => TangentSpace (𝓡 n) x) :=
   ⟨(roundMetric (E := A) (n := n)).toRiemannianMetric⟩
 
-instance BasisPoints.sphereModel_neZero [NeZero n] :
-    NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) := by
-  rw [finrank_euclideanSpace_fin]
-  infer_instance
+
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

@@ -33,8 +33,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 universe u
 
 theorem eventually_nonempty_localChartFamily_with_weak_edge_density (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)

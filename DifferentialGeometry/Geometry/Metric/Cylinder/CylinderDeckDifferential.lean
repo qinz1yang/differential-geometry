@@ -11,6 +11,8 @@ set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle
@@ -20,10 +22,6 @@ open scoped Manifold ContDiff
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 abbrev CylinderDeckDifferential.CylinderI := (𝓡 2).prod (𝓘(ℝ, ℝ))
 local notation "sphereMetric" => roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
-
-local instance cylinderDeckDifferentialSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨by norm_num [finrank_euclideanSpace_fin]⟩
 
 private theorem cylinderDeck_two_coefficients {T t₀ t₁ S B L Q : ℝ}
     (hdifferent : t₀ ≠ t₁)

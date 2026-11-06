@@ -18,6 +18,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geometry DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Geometry.QuaternionProjective
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)

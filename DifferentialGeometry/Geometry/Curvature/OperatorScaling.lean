@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Geometry.Curvature
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-local instance OperatorScaling.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
+
 
 private theorem actual_curvature_quadratic_scale
     (g : SmoothRiemannianMetric I M) (c : ℝ) (hc : 0 < c) (x : M)

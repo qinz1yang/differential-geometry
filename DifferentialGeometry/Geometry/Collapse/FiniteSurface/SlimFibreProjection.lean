@@ -19,6 +19,7 @@ public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
 public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import DifferentialGeometry.Analysis.LinearAlgebra.Splitting
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -49,9 +50,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "P2" => Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - Module.finrank ℝ ℝ) → ℝ
 
-local instance nezero_finrank_euclidean_three_fibreProj :
-    NeZero (Module.finrank ℝ E3) :=
-  ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
+
 
 theorem mvfderiv_apply_eq_mfderiv_apply_euclidean {X : Type*} [TopologicalSpace X]
     [ChartedSpace E3 X] {f : X → ℝ} {x : X} {w : TangentSpace 𝓘(ℝ, E3) x} :

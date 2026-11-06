@@ -19,10 +19,11 @@ open Bundle Manifold Set Metric
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-attribute [local instance] sphereDimension cylinderDimension sphereCompact sphereConnected
+attribute [local instance] sphereCompact sphereConnected
   intrinsicMetric intrinsicUniform intrinsicEMetric intrinsicPseudoMetric intrinsicBundle
   cylinderRiemannian cylinderContinuous cylinderComplete
 

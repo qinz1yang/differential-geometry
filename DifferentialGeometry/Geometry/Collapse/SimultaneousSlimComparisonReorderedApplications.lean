@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alterna
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 public import DifferentialGeometry.Topology.Manifold.AddCircle
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -50,8 +51,7 @@ attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instCha
 attribute [local instance] SlimSurfaceFactor.instMetricS SlimSurfaceFactor.instChartedS
   SlimSurfaceFactor.instManifoldS SlimSurfaceFactor.instBundleS SlimSurfaceFactor.instRiemannianS
 
-local instance nezero_finrank_euclideanThree_apps_CH13CLOSE2 : NeZero (Module.finrank ℝ E3) :=
-  ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
+
 
 theorem slimCentre_zeroFibre_smooth_type_of_comparison {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) (K : ℕ)
     {εm Rm β₁ : ℝ} (X : Type u) [mX : MetricSpace X] [ChartedSpace E3 X]

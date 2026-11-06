@@ -30,7 +30,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 variable (W : CompactCarrier.{0}) (g : SmoothRiemannianMetric W.model W.Carrier)
 

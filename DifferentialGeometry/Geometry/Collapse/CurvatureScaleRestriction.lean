@@ -22,7 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-local instance instCompleteSpaceCurvatureScaleRestriction : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
 theorem sectionalBoundedBelowAt_restrictOpen_iff

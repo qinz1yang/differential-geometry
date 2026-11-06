@@ -12,12 +12,9 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
-
-local instance ConnectionMetrics.instFactEqNatFinrankRealEuclideanSpaceFinOfNatHAdd_differentialGeometry : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
-
-local instance ConnectionMetrics.instFactEqNatFinrankRealEuclideanSpaceFinOfNatHAdd_differentialGeometry_1 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
 structure BaseCoframe where
   xScale : ℝ → ℝ → ℝ

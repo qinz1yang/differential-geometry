@@ -9,6 +9,8 @@ public import DifferentialGeometry.Geometry.Thurston.ModelAtlas
 
 @[expose] public section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -17,8 +19,6 @@ set_option autoImplicit false
 noncomputable section
 
 abbrev RoundThree := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
-local instance instFactFinrankEuclideanSpaceFinFour :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
 attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
 
 def sphericalModelMetric : SmoothRiemannianMetric (𝓡 3) RoundThree := roundMetric

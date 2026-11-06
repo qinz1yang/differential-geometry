@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Capp
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalTransitionBridge
 public import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
+public import DifferentialGeometry.Geometry.Manifold.LocallyPathConnected
 
 @[expose] public section
 
@@ -73,8 +74,7 @@ variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace 
   (R : Set (ConnectedComponents (cutCore f)))
   (hnontrivial : Nonempty ι ∨ Nonempty (retainedCore f Rᶜ))
 
-local instance FiniteProtectedCoreEvent.instLocallyPathConnectedSpace_differentialGeometry : LocallyPathConnectedSpace M :=
-  originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
+open scoped LocallyPathConnectedSpace
 
 private theorem retained_image_of_buffered_finite_caps :
     (Subtype.val : (TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj).core → M) ''

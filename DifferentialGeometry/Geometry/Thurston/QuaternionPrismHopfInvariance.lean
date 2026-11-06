@@ -21,6 +21,7 @@ open DifferentialGeometry.Geometry.QuaternionPrismHopfRotate
 open DifferentialGeometry.Geometry.QuaternionProjective
 open DifferentialGeometry.Geometry.QuaternionAmbientHopf
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.QuaternionPrismHopfInvariance
 

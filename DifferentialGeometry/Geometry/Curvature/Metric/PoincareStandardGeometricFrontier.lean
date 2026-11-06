@@ -64,6 +64,7 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -72,10 +73,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology
 
 universe u v
-
-instance roundSphereFourFact :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨by norm_num [finrank_euclideanSpace_fin]⟩
 
 theorem constantPositiveSectionalCurvatureMetric_pullback
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]

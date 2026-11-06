@@ -21,6 +21,7 @@ import all Mathlib.Topology.Instances.ZMultiples
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Separation.GDelta
 import all Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -36,7 +37,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {N : ℕ}
 
-local instance Immersion.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 omit [IsManifold I ∞ M] in
 theorem continuous_ambientSobolev

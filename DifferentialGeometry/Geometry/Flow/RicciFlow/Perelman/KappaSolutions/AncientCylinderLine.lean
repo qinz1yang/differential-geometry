@@ -9,6 +9,8 @@ public import DifferentialGeometry.Geometry.Metric.Cylinder.Line
 set_option autoImplicit false
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle
@@ -23,8 +25,6 @@ local notation "Cylinder" => SphereTwo × ℝ
 local notation "CI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "gS" => roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
 
-local instance lineCylinderSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 private local instance lineCylinderSpherePathConnected : PathConnectedSpace SphereTwo := by
   exact isPathConnected_iff_pathConnectedSpace.mp
     (isPathConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp)) 0 (by norm_num))

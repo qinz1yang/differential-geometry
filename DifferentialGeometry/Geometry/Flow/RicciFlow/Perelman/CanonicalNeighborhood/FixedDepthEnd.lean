@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedRescaledLimit
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 
 @[expose] public section
 
@@ -144,11 +145,6 @@ theorem exists_terminal_rescaled_local_backward_limit_of_pos_depth_scale_lower_b
     fun n => hq1 (ell (j n)), ?_⟩
   exact ⟨hratio'.comp (hell.comp hj).tendsto_atTop, P, hpath, tau, htau, S, C, hS, hterminal,
     hsec, hscalar, hbase, r, hr, hK, hcapture, hdist⟩
-
-local instance FixedDepthEnd.pointedLimitRegular (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) :
-    RegularSpace L.M := by
-  let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
-  infer_instance
 
 theorem exists_local_backward_limit_on_end_of_pos_depth_scale_lower_bounds {kappa : ℝ} (hkappa : 0 < kappa) :
     ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →

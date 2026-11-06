@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Boundary.Model.NonemptyBoundaryH
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
@@ -32,8 +33,6 @@ local instance boundaryManifold_isManifold {M : Type*} [TopologicalSpace M]
     IsManifold (𝓡 2) ∞ (BoundaryManifold (𝓡∂ 3) M) :=
   BoundaryManifold.isManifold (I := 𝓡∂ 3)
 
-local instance boundaryH_nonempty : Nonempty (HasSmoothBoundary.boundaryH (𝓡∂ 3)) :=
-  show Nonempty (EuclideanSpace ℝ (Fin 2)) from inferInstance
 
 theorem isSmoothEmbedding_piece_comp {W : CompactCarrier.{u}} (P : PieceEmbedding W)
     {ES HS : Type*} [NormedAddCommGroup ES] [NormedSpace ℝ ES] [FiniteDimensional ℝ ES]

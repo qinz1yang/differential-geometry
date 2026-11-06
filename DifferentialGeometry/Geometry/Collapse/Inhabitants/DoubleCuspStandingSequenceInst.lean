@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspCurva
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspDerivativeUniform
 public import DifferentialGeometry.Geometry.Metric.WarpedProduct.FiberVolume
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspBoundaryInst
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
 @[expose] public section
 
@@ -20,12 +21,6 @@ open scoped ENNReal Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
-
-local instance standingCompact : CompactSpace (productSet.{u} 2) :=
-  annulusCircleCarrier.{u}.compact
-
-local instance standingSigma : SigmaCompactSpace (productSet.{u} 2) :=
-  CompactSpace.sigmaCompact
 
 theorem doubleCuspMetric_volume (a : ℝ) (ha : 0 < a) :
     Integral.Measure.riemannianVolumeMeasure (𝓡∂ 3) (productSet.{u} 2)

@@ -22,8 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] {D : RealTimeInterval}
 
-local instance terminalMetricLowerBoundC1 : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 theorem metric_inner_lower_bound_of_ricci_upper_interior
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)

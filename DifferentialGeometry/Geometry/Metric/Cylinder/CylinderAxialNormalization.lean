@@ -10,14 +10,13 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold
 open DifferentialGeometry.Geometry
 open scoped Manifold ContDiff _root_.Topology
-
-local instance cylinderAxialSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 def cylinderAxialScale (c : ℝ) (hc : c ≠ 0) :
     SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, SpatialNeckCylinderModel⟯

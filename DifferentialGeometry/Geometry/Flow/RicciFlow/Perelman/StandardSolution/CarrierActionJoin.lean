@@ -24,7 +24,6 @@ variable {E H M : Type*}
   [UniformSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {D : RealTimeInterval}
 
-local instance CarrierActionJoin.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private theorem integral_fin_partition
     {m : ℕ} (t : Fin (m + 1) → ℝ) (f : ℝ → ℝ)

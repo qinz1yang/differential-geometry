@@ -21,14 +21,12 @@ open Set Manifold
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff NNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-local instance instSigmaCompactSpaceTerminalRegularOpenPoincareHornCutoffRecordOfFineCutNecksDistance
-    {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
-    SigmaCompactSpace G.terminalRegularOpen := isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem exists_horn_cutoff_record_at_scale_of_prepared_history_of_fineCutNecks_with_distance_scalars :
     ∃ Cdist : ℝ≥0, 1 ≤ Cdist ∧

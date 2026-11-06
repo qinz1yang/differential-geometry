@@ -15,11 +15,9 @@ open Bundle Manifold Set
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open scoped Manifold ContDiff RealInnerProductSpace
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
-
-local instance chordSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

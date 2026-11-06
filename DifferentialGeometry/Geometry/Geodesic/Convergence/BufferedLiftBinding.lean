@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLiftFlow
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
 import all Mathlib.Algebra.Group.Semigroup
@@ -96,11 +97,8 @@ theorem bufferedReferenceLift_eq_geodesicFlow
   rw [hinit] at hflow
   exact hflow
 
-instance BufferedLiftBinding.realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-instance BufferedLiftBinding.realRiemannianContinuous :
-    IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
-  isMetricNorm_euclideanMetric.isContinuousRiemannianBundle
+
 
 theorem realReferenceLift_geodesicFlow (q : ℝ) (hq : q ∈ Metric.ball 0 3)
     (w : TangentSpace 𝓘(ℝ, ℝ) q)

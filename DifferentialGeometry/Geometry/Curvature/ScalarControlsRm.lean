@@ -24,7 +24,7 @@ variable {E H M : Type*}
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-local instance ScalarControlsRm.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
+
 
 private theorem scalarControlsRm_lower
     (g : SmoothRiemannianMetric I M) (x : M) :

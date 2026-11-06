@@ -15,10 +15,10 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.SphericalProduct
 open scoped Manifold ContDiff RealInnerProductSpace
+open scoped EuclideanSpace
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-attribute [local instance] sphereDimension cylinderDimension
-  dihedralEndSigma dihedralEndMetrizable dihedralEndRawConnected
+attribute [local instance] dihedralEndSigma dihedralEndMetrizable dihedralEndRawConnected
 universe u
 namespace DifferentialGeometry.Geometry.Collapse
 

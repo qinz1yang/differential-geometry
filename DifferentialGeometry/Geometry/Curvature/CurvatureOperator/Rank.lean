@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Endomorphism
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
@@ -24,10 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-local instance instFiniteDimensionalRank (x : M) :
-    FiniteDimensional ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
-    (Module.finBasis ℝ (TangentSpace I x))).finiteDimensional_of_finite
 
 theorem curvatureOperatorImageAt_finrank_eq_of_pos
     (g : SmoothRiemannianMetric I M) (x : M)

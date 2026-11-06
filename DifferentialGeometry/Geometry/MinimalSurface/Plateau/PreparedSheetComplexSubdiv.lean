@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFlat
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexTriangle
 
 @[expose] public section
@@ -37,9 +38,6 @@ theorem scaleEquiv_image (c : ℝ) (hc : c ≠ 0) (S : Set ℂ) :
 def famC : (triComplex.faces ⊕ (triBoundary.faces × Bool)) → Set ℂ
   | Sum.inl s => convexHull ℝ (s.1 : Set ℂ)
   | Sum.inr p => levelC p.2 • convexHull ℝ (p.1.1 : Set ℂ)
-
-instance finite_triComplex_faces' : Finite triComplex.faces :=
-  triComplex_faces_finite.to_subtype
 
 instance finite_triBoundary_faces : Finite triBoundary.faces :=
   (simplexBoundary_faces_finite triVerts triVerts_indep).to_subtype

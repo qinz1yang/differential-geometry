@@ -15,6 +15,7 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
 public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -34,9 +35,7 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance nezero_finrank_euclidean_three_surfaceFactorApplications :
-    NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) :=
-  ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
+
 
 variable {N W : Type*} [MetricSpace N] [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N]
   [MetricSpace W]

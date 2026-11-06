@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
 public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs
@@ -36,7 +37,6 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 local instance instMeasurableSpacePullbackOpen (U : Opens E) : MeasurableSpace U := borel U
 private local instance (U : Opens E) : BorelSpace U := ⟨rfl⟩
-local instance PullbackOpen.instLocallyCompactSpaceSubtypeMemOpens_differentialGeometry (U : Opens E) : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
 
 private def openParam (U : Opens E) (x : U) : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E U 1 where
   toPartialEquiv := (chartAt E x).symm.toPartialEquiv

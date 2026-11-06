@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ParabolicTerminalBallFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalBackwardFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalCapVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncoming
 
 @[expose] public section
 
@@ -16,20 +18,8 @@ universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
 
-local instance ParabolicTerminalBallAlternative.instSigmaCompactSpaceSubtypeCarrierStageMemOpensTerminalRegularOpen : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
-local instance ParabolicTerminalBallAlternative.instSigmaCompactSpaceSubtypeCarrierStageMemOpensBackwardSurvivorDomainBackwardSurvivorIncomingDomainBackwardSurvivorIncomingFootprint (K : Set G.terminalRegularOpen) :
-    SigmaCompactSpace (H.backwardSurvivorIncomingFootprint first last hle G K) := by
-  let : SigmaCompactSpace (H.backwardSurvivorDomain first last hle) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.backwardSurvivorDomain first last hle).isOpen)
-  let : SigmaCompactSpace (H.backwardSurvivorIncomingDomain first last hle G) :=
-    isSigmaCompact_iff_sigmaCompactSpace.mp
-      (Geometry.isSigmaCompact_of_isOpen ThreeModel (H.backwardSurvivorIncomingDomain first last hle G).isOpen)
-  exact isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (H.backwardSurvivorIncomingFootprint first last hle G K).isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
+
 
 theorem exists_uniform_parabolically_controlled_incoming_ball_or_recent_cap
     {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)

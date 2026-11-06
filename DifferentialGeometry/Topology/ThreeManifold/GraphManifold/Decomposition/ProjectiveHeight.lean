@@ -14,11 +14,9 @@ open Set Function Metric Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-
-local instance sphereFourDim : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨by simp⟩
 
 def rp3Cover (x : sphereW.Carrier) : projectiveThreeSpaceLift.{0}.Carrier :=
   ULift.up (SphericalSpaceFormGroup.antipodal.projection x.down)

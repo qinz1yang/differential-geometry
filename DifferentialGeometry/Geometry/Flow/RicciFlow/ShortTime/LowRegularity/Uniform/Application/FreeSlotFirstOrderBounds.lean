@@ -29,7 +29,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-local instance FreeSlotFirstOrderBounds.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private noncomputable def sfOneGridC (C₀ C₁ : ℝ) (i : ℕ) : ℝ :=
   if i = 0 then (3 : ℝ) ^ 4 * C₀ ^ 2

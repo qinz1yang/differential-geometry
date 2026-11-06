@@ -25,10 +25,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem memberRowReady_of_tailIndex {Θ : BoundaryParameterThresholds}
     (E : BoundaryEarlyOver Θ) {n₀ m : ℕ} (hn₀ : 32 * (1000000 * E.Δ) ≤ (n₀ : ℝ))

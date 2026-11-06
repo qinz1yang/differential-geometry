@@ -18,6 +18,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Set
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 

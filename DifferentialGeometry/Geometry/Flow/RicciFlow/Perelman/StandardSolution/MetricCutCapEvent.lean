@@ -22,7 +22,6 @@ abbrev IH := ModelProd E2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
-local instance MetricCutCapEvent.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 variable (a s : ℝ) (has : a < s)
   (incoming : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen a s has))
 variable (gTerminal : SmoothRiemannianMetric I (terminalRegularRegion incoming.base.metric a s))

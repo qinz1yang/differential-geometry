@@ -298,7 +298,6 @@ theorem ncard_disjoint_family_balls_le_proper (g : SmoothRiemannianMetric I M)
 end Proper
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem exists_support_cover_completion (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)

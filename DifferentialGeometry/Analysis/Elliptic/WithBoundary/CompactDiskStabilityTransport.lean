@@ -11,6 +11,7 @@ public import DifferentialGeometry.Topology.Attachment.Basic
 public import DifferentialGeometry.Topology.Handle.Manifold
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.FunctionExtension
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletEnergyTransport
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 
 @[expose] public section
 
@@ -35,7 +36,6 @@ private local instance : MeasurableSpace D := borel D
 private local instance : BorelSpace D := ⟨rfl⟩
 private local instance : LocallyCompactSpace D :=
   (D : TopologicalSpace.Opens ℂ).isOpen.locallyCompactSpace
-local instance CompactDiskStabilityTransport.instSigmaCompactSpaceSubtypeComplexMemOpensMkBallOfNatReal_differentialGeometry : SigmaCompactSpace D := by infer_instance
 
 namespace DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 

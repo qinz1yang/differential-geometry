@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedFiniteCapping
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapDecomposition
+public import DifferentialGeometry.Geometry.Manifold.LocallyPathConnected
 
 @[expose] public section
 
@@ -25,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M
 
 local notation "Q" => FiniteCapQuotient hL hδ f
   (fun i => _root_.Topology.IsEmbedding.injective (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
-local instance BufferedCutCapPresentation.instLocallyPathConnectedSpace_differentialGeometry : LocallyPathConnectedSpace M := originalModel_locallyPathConnected ThreeModel (by simp)
+open scoped LocallyPathConnectedSpace
 local notation "Ret" => finiteCapRetained hL hδ f hf hdisj R
 local notation "Disc" => finiteCapDiscarded hL hδ f hf hdisj R
 local notation "T" => TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj

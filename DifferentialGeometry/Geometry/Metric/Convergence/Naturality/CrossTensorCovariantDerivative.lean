@@ -58,8 +58,6 @@ private local instance tensorJetSourceC1 : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 private local instance tensorJetSourceC2 : IsManifold I 2 M :=
   IsManifold.of_le (n := ∞) (by decide)
-local instance tensorJetTargetC1 : IsManifold J 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
 private local instance tensorJetTargetC2 : IsManifold J 2 N :=
   IsManifold.of_le (n := ∞) (by decide)
 

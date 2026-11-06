@@ -21,8 +21,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 section Generic
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -178,7 +176,6 @@ end Generic
 section Carrier
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem tail_request {D ρq n Δ : ℝ} (hn : 1140 * Δ ≤ 35 * n) (hρq : 0 < ρq)
     (hD : 35 ≤ D) (hbcp : n * D / (D + 3) < D / ρq) : 10 * Δ * ρq < D / 3 := by

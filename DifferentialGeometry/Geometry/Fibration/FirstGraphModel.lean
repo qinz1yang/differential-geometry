@@ -123,8 +123,6 @@ theorem one_le_tcpGraphConst : 1 ≤ tcpGraphConst := by
 
 section Model
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -373,8 +371,6 @@ theorem tcp_network_block_bounds {ι : Type*} [Fintype ι] {Δ : ℝ} (hΔ : 1 �
 end BlockBounds
 
 section ModelFacts
-
-attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

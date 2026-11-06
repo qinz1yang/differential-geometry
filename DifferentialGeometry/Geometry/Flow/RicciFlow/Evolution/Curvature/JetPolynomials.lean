@@ -47,10 +47,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-local instance jetPolynomialC1 : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-local instance jetPolynomialC2 : IsManifold I 2 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
+
 
 def tensorOfPolynomialComponents {n r : ℕ} {σ : Type*} {x : M}
     (basis : Module.Basis (Fin n) ℝ (TangentSpace I x))

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SmallBoundaryCollars
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSpec
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
 @[expose] public section
 
@@ -168,10 +169,6 @@ theorem exists_band_root_not_front (b : Fin P.cusp.count) :
   linarith [hs.1]
 
 end BoundaryCollar
-
-local instance connectedSpace_annulusCircleCarrier :
-    ConnectedSpace annulusCircleCarrier.{u}.Carrier :=
-  connectedSpace_productSet (Or.inl rfl)
 
 theorem doubleCusp_boundaryGeometricOutput (K : ℕ) (hK : 2 ≤ K) :
     ∃ a : ℝ, ∃ ha : 0 < a, ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧

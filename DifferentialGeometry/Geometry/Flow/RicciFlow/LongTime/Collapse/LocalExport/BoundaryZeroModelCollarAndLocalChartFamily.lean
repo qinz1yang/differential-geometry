@@ -31,10 +31,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 private theorem nat_tail_bounds_BCG3 (n : ℕ) (hn7 : (7 : ℝ) ≤ n) :
     1 ≤ n ∧ (0 : ℝ) < n ∧ (3 : ℝ) ≤ n ∧ 1 ≤ 16 * (1 / 100 : ℝ) * n := by

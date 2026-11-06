@@ -22,8 +22,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 local instance instMetricNC14_RFC7 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -51,9 +49,7 @@ local instance instMetricCC14_RFC7 {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-local instance instContinuousSMulPlaneBlock_RFC :
-    ContinuousSMul ℝ (WithLp 2 (EuclideanSpace ℝ (Fin 2) × ℝ)) :=
-  IsBoundedSMul.continuousSMul
+
 
 theorem own_block_fderiv {κ : Type*} [Finite κ] (f : ℝ² → BlockSpace (fun _ : κ => ℝ²))
     (t : κ) (hown : ∀ u, f u t = WithLp.toLp 2 (u, (1 : ℝ))) (u₀ : ℝ²)

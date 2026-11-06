@@ -8,8 +8,6 @@ import all DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegu
 
 @[expose] public section
 
-attribute [local instance] AddCircle.AddCircleFirstJet.instNeZeroNatFinrankReal_differentialGeometry
-
 open DifferentialGeometry.Analysis.Parabolic (circleDerivativeH1 circleFirstJet circle_firstJetHs_normalized)
 
 

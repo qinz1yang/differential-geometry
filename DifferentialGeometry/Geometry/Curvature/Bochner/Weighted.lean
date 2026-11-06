@@ -74,7 +74,6 @@ variable [IsManifold I (∞ : WithTop ℕ∞) M]
 variable [IsManifold I 1 M]
 variable [T2Space M]
 
-local instance Weighted.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 local instance instMeasurableSpaceWeighted : MeasurableSpace M := borel M
 local instance instBorelSpaceWeighted : BorelSpace M := ⟨rfl⟩
 

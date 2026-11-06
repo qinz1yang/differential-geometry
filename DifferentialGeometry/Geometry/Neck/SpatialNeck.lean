@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 public import DifferentialGeometry.Geometry.Metric.Product.UnitCylinderMetric
 public import DifferentialGeometry.Geometry.Metric.Completeness
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
@@ -76,8 +77,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-local instance spatialNeckC1 : IsManifold I 1 N :=
-  IsManifold.of_le (I := I) (M := N) (n := ∞) (by decide)
+
 
 def spatialNeckScale (h : SmoothRiemannianMetric I N) (p : N) : ℝ :=
   Real.sqrt 2 / Real.sqrt (metricScalarAt (I := I) h p)
@@ -208,5 +208,17 @@ theorem metricDerivNorm_lt (a : ℕ) (ha : a ≤ Nat.ceil epsilon⁻¹)
 end SpatialNeckWitness
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+namespace DifferentialGeometry.Geometry.Neck
+
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+instance instSigmaCompactSpaceSpatialNeckBuffer (epsilon : ℝ) :
+    SigmaCompactSpace (spatialNeckBuffer epsilon) :=
+  isSigmaCompact_iff_sigmaCompactSpace.mp
+    (_root_.DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel
+      (spatialNeckBuffer epsilon).isOpen)
+
+end DifferentialGeometry.Geometry.Neck
 
 end

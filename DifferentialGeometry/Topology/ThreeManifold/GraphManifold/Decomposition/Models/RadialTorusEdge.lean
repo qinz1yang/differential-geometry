@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusCarrier
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusHeight
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
 
 @[expose] public section
 
@@ -17,9 +18,6 @@ open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
-
-local instance sphereSecondCountable : SecondCountableTopology SphereCarrier.{0} :=
-  secondCountableTopology_sphereCarrier
 
 local instance radialTorusEdgeCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier :=

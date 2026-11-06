@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeProductModel
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.BufferComparison
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -35,8 +36,7 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-local instance nezero_finrank_euclidean_three_cmp : NeZero (Module.finrank ℝ E3) :=
-  ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
+
 
 attribute [local instance] EdgeProductModel.instMetricN EdgeProductModel.instChartedN
   EdgeProductModel.instManifoldN EdgeProductModel.instProperN EdgeProductModel.instConnectedN

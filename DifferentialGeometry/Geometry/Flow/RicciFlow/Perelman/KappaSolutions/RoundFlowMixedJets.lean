@@ -8,6 +8,8 @@ import all Mathlib.Algebra.MonoidAlgebra.Defs
 set_option autoImplicit false
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set _root_.Bundle
@@ -142,13 +144,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-local instance roundMixedJetsFlowC1 {D : RealTimeInterval}
-    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D) : IsManifold ThreeSpaceModel 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
 
-instance roundMixedJetsSphere4 :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨by norm_num [finrank_euclideanSpace_fin]⟩
 
 private local instance roundThreeSpace_finrank_neZero :
     NeZero (Module.finrank ℝ ThreeSpace) :=

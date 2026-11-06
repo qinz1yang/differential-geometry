@@ -22,8 +22,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem kernel_forms {Δ τ b' s' s Λ b : ℝ} (hnum : edgeStripNumericBounds Δ τ b' s' s Λ b) :
     0 < b' ∧ 0 < s' ∧ b' < 1 / 10000 ∧ s' < 1 / 10000 ∧ Λ < 1 / (1000000 * Δ) ∧
       Λ < s' / (100000000 * Δ ^ 2) ∧ b' < 1 / (1000000 * Δ) ∧ s < b' / 100000 ∧

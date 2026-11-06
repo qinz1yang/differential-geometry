@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProductCertificateLayers
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialLoopLayer
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialSeamFaceLink
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialTorusCarrier
 
 @[expose] public section
 
@@ -13,7 +14,6 @@ open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold Differenti
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
-local instance carrierConnected : ConnectedSpace carrier.Carrier := carrier_connected
 
 def radialStrongCertificate : StrongCertificate carrier boundary :=
   strongCertificateOfLayersWithCorners radialPrepared radialSafe radialAdapted radialVertices

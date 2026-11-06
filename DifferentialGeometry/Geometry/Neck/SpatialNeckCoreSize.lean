@@ -37,8 +37,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
-local instance coreSizeC1 : IsManifold I 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 theorem SpatialNeckWitness.core_dist_le
     {h : SmoothRiemannianMetric I N} {mark : SpatialNeckSphere} {p : N} {epsilon : ℝ}

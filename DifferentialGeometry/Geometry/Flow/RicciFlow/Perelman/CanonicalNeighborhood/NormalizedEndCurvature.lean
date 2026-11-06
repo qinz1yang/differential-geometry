@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Comparison.MetricDistanceTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NormalizedCurvatureWindows
 public import DifferentialGeometry.Topology.MetricSpace.CompactBall
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 
 @[expose] public section
 
@@ -94,11 +95,6 @@ private theorem eventually_source_ball_capture_near_completion_endpoint
         rw [← ENNReal.ofReal_mul (by norm_num : 0 ≤ (2 : ℝ))]
         congr 1
         ring
-
-local instance NormalizedEndCurvature.pointedLimitRegular (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) :
-    RegularSpace L.M := by
-  let _ : EMetricSpace L.M := L.emetricSpace
-  infer_instance
 
 private theorem eventually_source_ball_capture_on_open_end
     (X : FlowSequence.{u}) (L : PointedRiemannianManifold.{u, 0, 0} ThreeSpaceModel) {f : ℕ → ℕ}

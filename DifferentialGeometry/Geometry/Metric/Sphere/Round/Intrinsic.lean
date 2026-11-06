@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.GreatCircle
 
@@ -22,10 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {n : ℕ} [Fact (finrank ℝ E = n + 1)] [NeZero n]
 
-instance Intrinsic.sphereModel_neZero :
-    NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) := by
-  rw [finrank_euclideanSpace_fin]
-  infer_instance
+
 
 omit [FiniteDimensional ℝ E] [NeZero n] in
 theorem dIncl_orth (p : sphere (0 : E) 1) (v : TangentSpace (𝓡 n) p) :

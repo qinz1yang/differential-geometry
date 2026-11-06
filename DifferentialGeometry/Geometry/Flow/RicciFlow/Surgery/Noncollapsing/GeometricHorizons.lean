@@ -15,11 +15,7 @@ set_option autoImplicit false
 noncomputable section
 universe u
 
-local instance instSigmaCompactSpaceTerminalRegularOpenGeometricHorizons {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def GeometricHorizonProduction (P : OrientedThreeStage.{u}) (g : P.Metric) : Prop :=
   ∀ B : ℝ, 0 < B → ∃ (p₀ : CutoffParameters) (v : ℝ) (Inv : RetainedCoreHistory.{u} → Prop),

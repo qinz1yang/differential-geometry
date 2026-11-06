@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.MicroGlueVolumeTest
 public import DifferentialGeometry.Geometry.Metric.Volume.RestrictOpenBall
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Geometry.Metric.Gluing
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 
 @[expose] public section
 
@@ -20,9 +21,7 @@ open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-local instance {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [SigmaCompactSpace M] (U : Opens M) : SigmaCompactSpace U :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
+open scoped TopologicalSpace.Opens
 
 private local instance {M : Type*} [TopologicalSpace M] (U : Opens M) : MeasurableSpace U := borel U
 private local instance {M : Type*} [TopologicalSpace M] (U : Opens M) : BorelSpace U := ⟨rfl⟩

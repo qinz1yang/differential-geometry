@@ -22,8 +22,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 section Generic
 
 theorem dist_block_scale {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {R : ℝ}

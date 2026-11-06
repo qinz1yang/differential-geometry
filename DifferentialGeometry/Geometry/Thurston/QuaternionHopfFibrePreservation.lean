@@ -15,6 +15,7 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Geo
 open DifferentialGeometry.Geometry.QuaternionProjective
 open DifferentialGeometry.Geometry.QuaternionAmbientHopf
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 local notation "E4" => EuclideanSpace ℝ (Fin 4)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)

@@ -14,6 +14,7 @@ set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff BigOperators
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

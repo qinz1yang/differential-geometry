@@ -15,6 +15,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation (s
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation (exists_common_deep_coordinates_after_rescaling scalar_le_on_rescaled_reparametrized_truncatedRegion)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_oriented_horn_neck_data_of_matching exists_finite_oriented_neck_data_of_chosen_family)
+open scoped EuclideanSpace
 
 set_option autoImplicit false
 

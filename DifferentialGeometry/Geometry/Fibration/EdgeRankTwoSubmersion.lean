@@ -23,8 +23,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem surjective_pair_of_comp {V B : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup B]
     [Module ℝ B] (hB : Module.finrank ℝ B = 1) (L₁ : V →ₗ[ℝ] B) (L₂ : V →ₗ[ℝ] ℝ)
     (u : B →ₗ[ℝ] ℝ) (h : ∀ r s : ℝ, ∃ v, u (L₁ v) = r ∧ L₂ v = s) :

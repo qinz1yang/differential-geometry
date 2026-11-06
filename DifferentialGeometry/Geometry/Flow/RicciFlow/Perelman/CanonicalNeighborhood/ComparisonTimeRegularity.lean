@@ -47,7 +47,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance comparisonTimeComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
+
 
 theorem MetricComparisonOn.jet_contDiffOn_of_solutions
     {D₁ D₂ : RealTimeInterval}

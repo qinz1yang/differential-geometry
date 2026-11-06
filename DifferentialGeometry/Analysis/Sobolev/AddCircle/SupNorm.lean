@@ -40,6 +40,7 @@ import all Mathlib.Topology.Instances.ZMultiples
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Separation.GDelta
 import all Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -56,7 +57,6 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
-local instance SupNorm.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem exists_norm_ccTensorToHs_add_two_le_parameter_derivatives
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :

@@ -37,7 +37,6 @@ variable {I : ModelWithCorners Real E H}
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [T2Space M]
 
-local instance Monotonicity.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 local instance instMeasurableSpaceMonotonicity : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 

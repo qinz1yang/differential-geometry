@@ -48,7 +48,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ F V]
 
-local instance TerminalEvolution.terminalModelComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
+
 
 theorem traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_terminal_of_solution
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)

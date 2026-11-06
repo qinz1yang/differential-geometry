@@ -16,9 +16,9 @@ open scoped Manifold ContDiff NNReal ENNReal
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-attribute [local instance] sphereDimension cylinderDimension
-  dihedralEndSigma dihedralEndMetrizable dihedralEndRawConnected
+attribute [local instance] dihedralEndSigma dihedralEndMetrizable dihedralEndRawConnected
 open private edistOf_localPullMetric_le from DifferentialGeometry.Geometry.Metric.DistancePullback
+open scoped EuclideanSpace
 universe u
 namespace DifferentialGeometry.Geometry.Collapse
 

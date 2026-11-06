@@ -26,15 +26,13 @@ noncomputable section
 
 open Bundle Manifold Metric Module
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry
 
 open DifferentialGeometry.Geometry
 
 universe u
-
-instance SphereIsometryOrientation.instFactEqNatFinrankRealEuclideanSpaceFinOfNatHAdd_differentialGeometry : Fact (finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨by rw [finrank_euclideanSpace_fin]⟩
 
 abbrev SphereIsometryOrientation.RoundSphereE4 := EuclideanSpace ℝ (Fin 4)
 abbrev SphereIsometryOrientation.RoundSphereS3 := sphere (0 : SphereIsometryOrientation.RoundSphereE4) 1

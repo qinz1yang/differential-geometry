@@ -61,6 +61,8 @@ import all Mathlib.Topology.Separation.Regular
 set_option autoImplicit false
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open MeasureTheory
@@ -207,9 +209,6 @@ theorem lintegral_exp_neg_sq_div_four :
   · exact (integrable_exp_neg_mul_sq (b := 1 / 4) (by norm_num)).congr
       (Filter.Eventually.of_forall (fun t => congrArg Real.exp (by ring)))
   · exact Filter.Eventually.of_forall (fun t => Real.exp_nonneg _)
-
-local instance rpTwoFact :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 private theorem encard_realProjectivePlaneQuotientMap_fiber (y : RealProjectivePlane) :
     {x : S2 | realProjectivePlaneQuotientMap x = y}.encard = (2 : ℕ∞) := by

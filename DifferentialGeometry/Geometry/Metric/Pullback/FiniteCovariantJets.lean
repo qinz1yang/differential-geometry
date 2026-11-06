@@ -29,7 +29,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-local instance instCompleteSpaceFiniteCovariantJets : CompleteSpace F := FiniteDimensional.complete ℝ F
 private local instance sourceC1 : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 private local instance targetC1 : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
 

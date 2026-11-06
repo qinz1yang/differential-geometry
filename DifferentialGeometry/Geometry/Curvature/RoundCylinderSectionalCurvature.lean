@@ -12,6 +12,7 @@ open scoped Manifold ContDiff RealInnerProductSpace
 open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Curvature
 
@@ -63,9 +64,6 @@ theorem metricScalarAt_roundCylinder_pos
   exact div_pos (mul_pos hpos (sub_pos.mpr hlt)) (by norm_num)
 
 section Countermodel
-
-local instance factFinrankEuclideanSpaceThree :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem metricScalarAt_roundCylinderModel_pos
     (x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :

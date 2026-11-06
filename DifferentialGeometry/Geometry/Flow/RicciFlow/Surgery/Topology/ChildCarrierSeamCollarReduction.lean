@@ -16,6 +16,7 @@ noncomputable section
 
 open Set Topology Manifold
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 

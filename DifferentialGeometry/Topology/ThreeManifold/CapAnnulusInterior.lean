@@ -11,6 +11,7 @@ noncomputable section
 
 open Set Metric Manifold Function
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.SphericalCapping
 
@@ -21,7 +22,6 @@ local notation "PI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local instance cellCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   Handle.closedCellChartedSpaceSucc 2
 private local instance cellSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) := Handle.closedCellIsManifold 2
-local instance sphereDimension : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T)

@@ -20,7 +20,6 @@ variable {V X : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 def orientationTopology : TopologicalSpace (Orientation ℝ V (Fin n)) := ⊥
 
 attribute [local instance] orientationTopology
-local instance : DiscreteTopology (Orientation ℝ V (Fin n)) := ⟨rfl⟩
 
 omit [FiniteDimensional ℝ V] in
 theorem isLocallyConstant_det_sign (A : X → V ≃L[ℝ] V)
@@ -49,7 +48,7 @@ theorem continuous_orientation_transport (hdim : Module.finrank ℝ V = n)
   rcases lt_or_gt_of_ne hne with hneg | hpos
   · have hn : ∀ᶠ w in 𝓝 z, (A w.1 : V →L[ℝ] V).det < 0 :=
       hdet.continuousAt.eventually_lt_const hneg
-    apply ((continuous_of_discreteTopology : Continuous (fun o : Orientation ℝ V (Fin n) => -o)).comp continuous_snd).continuousAt.congr_of_eventuallyEq
+    apply ((continuous_bot : Continuous (fun o : Orientation ℝ V (Fin n) => -o)).comp continuous_snd).continuousAt.congr_of_eventuallyEq
     exact hn.mono (fun w hw =>
       ((w.2).map_eq_neg_iff_det_neg (A w.1).toLinearEquiv (by simpa using hdim.symm)).mpr hw)
   · have hp : ∀ᶠ w in 𝓝 z, 0 < (A w.1 : V →L[ℝ] V).det :=

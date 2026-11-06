@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.Sequences
+public import DifferentialGeometry.Analysis.FiniteDimensional.OfFactFinrank
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.StandardSolution.ShrinkingCylinder
 
 @[expose] public section
@@ -25,8 +26,7 @@ section ShrinkingCylinder
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2 + 1)]
 
-local instance ShrinkingCylinder.instFiniteDimensionalReal_differentialGeometry : FiniteDimensional ℝ E :=
-  FiniteDimensional.of_fact_finrank_eq_succ 2
+open scoped FiniteDimensional
 
 theorem shrinkingCylinderMetric_eq_prod {t : ℝ} (ht : t < 1) :
     shrinkingCylinderMetric (E := E) t =

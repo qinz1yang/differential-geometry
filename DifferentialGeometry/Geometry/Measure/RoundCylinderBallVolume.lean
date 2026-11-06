@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.FiniteDimensional.OfFactFinrank
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.CompactBall
 public import DifferentialGeometry.Geometry.Curvature.RoundCylinder
 public import DifferentialGeometry.Geometry.Metric.CylinderRotation
@@ -168,7 +169,7 @@ open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2 + 1)]
 
-local instance instFiniteDimensionalRoundCylinderBallVolume : FiniteDimensional ℝ E := FiniteDimensional.of_fact_finrank_eq_succ 2
+open scoped FiniteDimensional
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

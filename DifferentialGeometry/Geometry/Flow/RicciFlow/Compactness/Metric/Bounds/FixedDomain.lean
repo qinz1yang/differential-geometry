@@ -32,8 +32,6 @@ section FixedDomain
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-local instance : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
-  simpa using (inferInstance : IsManifold I (∞ : WithTop ℕ∞) M)
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem gammaL2_le_of_christoffel
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] {u : Set M}

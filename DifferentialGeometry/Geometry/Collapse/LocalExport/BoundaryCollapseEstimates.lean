@@ -25,8 +25,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem boundaryCounterexampleRatio_le_of (δ₀ : ℝ) {c : ℝ} (hc : 0 < c) {n : ℕ}
     (hn1 : 1 ≤ n) (hnc : 1 ≤ 16 * c * n) : boundaryCounterexampleRatio δ₀ n ≤ c := by
   have hn : (1 : ℝ) ≤ n := by exact_mod_cast hn1
@@ -92,6 +90,5 @@ theorem ofReal_radius_add_five_le (W : CompactCarrier.{0})
   exact ENNReal.ofReal_le_ofReal (radius_add_five_le_of_distance_ratio hd (hρ z) hn hR h)
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 end DifferentialGeometry.Geometry.Collapse

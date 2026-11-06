@@ -17,6 +17,7 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.SphericalProduct
 
@@ -24,9 +25,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "CI" => SpatialNeckCylinderModel
 local notation "gS" => roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
-
-local instance sphericalProductIsometryDimension :
-    Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 private theorem gS_inner_zero_left (q : SpatialNeckSphere) (x : E2) :
     (gS).inner q (0 : E2) x = 0 := by

@@ -36,7 +36,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-local instance BackgroundDifferenceSecondDerivativePairingBounds.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem abs_add_sub_sub_sub_sub_le
     (a b c d e f : ℝ) :

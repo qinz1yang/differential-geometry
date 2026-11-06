@@ -16,12 +16,7 @@ open scoped Manifold ContDiff NNReal ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-local instance instSigmaCompactSpaceTerminalRegularOpenPreparedNativeCertificateDataPort
-    {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 def PreparedGeometricObservationExtensionWithNative
     (certificate : RetainedCoreHistory.{u} → Prop)

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.TruncationInterior
 public import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasProof
 public import DifferentialGeometry.Geometry.Hyperbolic.TruncationInterior
 
@@ -16,13 +17,6 @@ open ProjectiveOrthogonalGroup (PO)
 open DifferentialGeometry.Hyperbolic (HUpper)
 
 variable {H : FiniteVolumeHyperbolicModel} (Tr : HyperbolicTruncation H)
-
-local instance TruncationGeometryPort.instBoundarylessManifoldRealEuclideanSpaceFinOfNatNatSpaceKindCoreModelSubtypeCarrierMemOpensInterior : BoundarylessManifold Tr.core.model Tr.core.interior :=
-  DifferentialGeometry.Manifold.boundarylessManifold_intrinsicInterior Tr.core.model ∞ (by simp)
-
-local instance TruncationGeometryPort.instSigmaCompactSpaceSubtypeCarrierCoreMemOpensInterior : SigmaCompactSpace Tr.core.interior :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen Tr.core.model Tr.core.interior.isOpen)
 
 local instance TruncationGeometryPort.instMulActionSubtypePOOfNatNatMemSubgroupHUpper (Δ : Subgroup (PO 3 1)) : MulAction Δ (HUpper 3) :=
   EquivariantMap.subAction (Nat.le_add_left 1 2) Δ

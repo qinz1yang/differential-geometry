@@ -21,8 +21,6 @@ namespace DifferentialGeometry.Geometry.Collapse
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 section Scale
 
 variable {βd L H ϑ c₃ : ℝ}
@@ -30,7 +28,6 @@ variable {βd L H ϑ c₃ : ℝ}
 end Scale
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem cusp_physical_req
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)

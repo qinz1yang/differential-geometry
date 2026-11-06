@@ -25,8 +25,6 @@ local notation "ℝ¹" => EuclideanSpace ℝ (Fin 1)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem zero_gain (A : ℝ² →L[ℝ] ℝ¹)
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _) {ξ : ℝ²}
     (hAξ : A ξ = EuclideanSpace.single 0 1) {ay ax E₀ β : ℝ} {Wy Wx : ℝ²}

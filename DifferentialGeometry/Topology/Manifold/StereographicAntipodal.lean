@@ -14,6 +14,7 @@ set_option autoImplicit false
 noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff InnerProductSpace
+open scoped EuclideanSpace
 namespace DifferentialGeometry.Topology.Manifold
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)]
@@ -83,8 +84,6 @@ open scoped Manifold ContDiff
 
 local notation "V" => EuclideanSpace ℝ (Fin 3)
 local notation "S" => Metric.sphere (0 : V) 1
-
-local instance antipodalOrientationFact : Fact (Module.finrank ℝ V = 2 + 1) := ⟨by simp⟩
 
 private noncomputable abbrev antipodalDiffeomorph : S ≃ₘ⟮𝓡 2, 𝓡 2⟯ S :=
   Topology.Manifold.sphereAntipodalDiffeomorph (E := V) (n := 2)

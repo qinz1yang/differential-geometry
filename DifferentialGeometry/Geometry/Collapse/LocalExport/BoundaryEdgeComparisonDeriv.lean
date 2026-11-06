@@ -19,8 +19,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 section Pair
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X]
@@ -92,7 +90,6 @@ theorem edgeB_derivative_region {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ)
   exact ⟨a, ha, fun x hx w hw => (hEC x hx).2 w hw⟩
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem edgeB_derivative {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hθ : 0 < θ) (hθ1 : θ < 1) :

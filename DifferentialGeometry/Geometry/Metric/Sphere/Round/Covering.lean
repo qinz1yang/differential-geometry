@@ -12,16 +12,13 @@ noncomputable section
 
 open Bundle Manifold Set Filter
 open scoped Manifold ContDiff Topology ENNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry (SmoothRiemannianMetric)
 
 universe u
-
-local instance instFactCovering :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨finrank_euclideanSpace_fin⟩
 
 structure RoundCovering (Z : Type u) [TopologicalSpace Z] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Z]
     [IsManifold (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) ∞ Z] (k : SmoothRiemannianMetric (𝓘(ℝ, EuclideanSpace ℝ (Fin 3))) Z) where

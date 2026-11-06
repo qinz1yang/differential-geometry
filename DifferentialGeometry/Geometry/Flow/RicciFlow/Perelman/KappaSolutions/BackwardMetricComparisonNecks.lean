@@ -68,18 +68,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-local instance backwardComparisonNeckC1
-    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) : IsManifold ThreeSpaceModel 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
 
-local instance backwardComparisonNeckLimitC1
-    (L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)) : IsManifold ThreeSpaceModel 1 L.M :=
-  IsManifold.of_le (n := ∞) (by decide)
-
-local instance backwardComparisonNeckBufferSigma (epsilon : ℝ) :
-    SigmaCompactSpace (spatialNeckBuffer epsilon) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel (spatialNeckBuffer epsilon).isOpen)
 
 theorem backwardMetricComparisons_eventually_strongNeckWitness
     (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)

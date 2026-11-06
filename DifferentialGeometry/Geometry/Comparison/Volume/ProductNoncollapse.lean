@@ -35,10 +35,7 @@ private local instance productNoncollapseMeasurableN : MeasurableSpace N := bore
 private local instance productNoncollapseBorelN : BorelSpace N := ⟨rfl⟩
 private local instance productNoncollapseMeasurableM : MeasurableSpace M := borel M
 private local instance productNoncollapseBorelM : BorelSpace M := ⟨rfl⟩
-local instance productNoncollapseC1N : IsManifold I 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
-local instance productNoncollapseC1M : IsManifold (𝓡 2) 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 private local instance productNoncollapseC1Cover :
     IsManifold I 1 (UniversalCover N) := IsManifold.of_le (n := ∞) (by decide)
 

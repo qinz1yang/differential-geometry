@@ -55,12 +55,7 @@ noncomputable local instance tensorialityTangentDualNormedSpace (x : M) :
     NormedSpace ℝ (TangentSpace I x →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
-local instance tensorialityTangentDualSMulCommClass (x : M) :
-    SMulCommClass ℝ ℝ (TangentSpace I x →L[ℝ] ℝ) where
-  smul_comm a b f := by
-    ext v
-    change a * (b * f v) = b * (a * f v)
-    ring
+
 
 noncomputable local instance tensorialityTangentBilinearNormedAddCommGroup (x : M) :
     NormedAddCommGroup (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
@@ -71,7 +66,7 @@ noncomputable local instance tensorialityTangentBilinearNormedSpace (x : M) :
   @ContinuousLinearMap.toNormedSpace ℝ ℝ (TangentSpace I x)
     (TangentSpace I x →L[ℝ] ℝ) _ _ _ _ _ _ (RingHom.id ℝ) _ ℝ _
       (tensorialityTangentDualNormedSpace (I := I) x)
-        (tensorialityTangentDualSMulCommClass (I := I) x)
+        (inferInstance : SMulCommClass ℝ ℝ (TangentSpace I x →L[ℝ] ℝ))
 
 local instance tensorialityTangentBilinearSMulCommClass (x : M) :
     SMulCommClass ℝ ℝ

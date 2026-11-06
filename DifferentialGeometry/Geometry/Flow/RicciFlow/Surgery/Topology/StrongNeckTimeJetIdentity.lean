@@ -65,6 +65,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab
 
@@ -82,8 +83,7 @@ private local instance neckSigmaCompact (δ : ℝ) : SigmaCompactSpace (neckBuff
 
 private local instance strongNeckTimeJetNeckBufferManifoldTop (δ : ℝ) :
     IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
-private local instance StrongNeckTimeJetIdentity.strongNeckTimeJetNeckBufferManifoldOne (δ : ℝ) :
-    IsManifold NeckCylinderModel 1 (neckBuffer δ) := inferInstance
+
 private local instance strongNeckTimeJetSpatialNeckBufferManifoldTop (δ : ℝ) :
     IsManifold SpatialNeckCylinderModel ∞ (spatialNeckBuffer δ) := inferInstance
 
@@ -226,12 +226,8 @@ variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
 private local instance strongNeckTimeJetTailNeckBufferManifoldTop (δ : ℝ) :
     IsManifold NeckCylinderModel ∞ (neckBuffer δ) := inferInstance
-local instance strongNeckTimeJetTailNeckBufferManifoldOne (δ : ℝ) :
-    IsManifold NeckCylinderModel 1 (neckBuffer δ) := inferInstance
-local instance strongNeckTimeJetTerminalRegularOpenManifoldOne :
-    IsManifold ThreeModel 1 G.terminalRegularOpen := inferInstance
-local instance strongNeckTimeJetCarrierManifoldOne :
-    IsManifold ThreeModel 1 P.Carrier := inferInstance
+
+
 
 private theorem strongNeckBackground_zero_eq_round (δ : ℝ) :
     strongNeckBackgroundMetric δ 0 = roundCylinderMetric.restrictOpen (neckBuffer δ) := by

@@ -25,10 +25,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem edge_height_band_numbers {ρq P A s AF c₃ κ Δ : ℝ} (hρq : 0 < ρq)
     (hs : |s - ρq| ≤ κ * ρq) (hAerr : |A - AF| < c₃ * ρq) (hAP : AF ≤ P)

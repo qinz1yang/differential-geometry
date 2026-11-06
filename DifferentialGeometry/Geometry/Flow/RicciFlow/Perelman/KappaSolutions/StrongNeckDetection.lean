@@ -77,9 +77,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 private local instance strongDetectionSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-local instance strongDetectionC1 {D : RealTimeInterval}
-    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D) : IsManifold ThreeSpaceModel 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 private def cylindricalJet {D : RealTimeInterval}
     {L : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D}

@@ -24,8 +24,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 def scaleStrategy (D : ClosedEarlyData) : ClosedStaticThresholds D where
   Nb := fun _ => 0
   Nb_nonneg := fun _ => le_rfl

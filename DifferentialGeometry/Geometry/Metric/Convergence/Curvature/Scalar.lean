@@ -242,10 +242,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [BoundarylessManifold I M]
 
-local instance compactScalarConvergenceTopSucc :
-    IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
-  change IsManifold I ∞ M
-  infer_instance
 
 theorem sum_diagonalInvMetric_mul {Idx : Type*} [Fintype Idx]
     [DecidableEq Idx] (mu : Idx → ℝ) (i : Idx) (f : Idx → ℝ) :

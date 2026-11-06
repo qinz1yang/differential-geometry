@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterionInteriorTarget
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -37,8 +38,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 local notation "𝓘S" => 𝓘(ℝ, Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ)
 
-local instance nezero_finrank_euclideanThree_SSTD : NeZero (Module.finrank ℝ E3) :=
-  ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
+
 
 universe u
 

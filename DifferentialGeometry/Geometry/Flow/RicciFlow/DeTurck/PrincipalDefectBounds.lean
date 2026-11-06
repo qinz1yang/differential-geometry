@@ -39,8 +39,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-local instance PrincipalDefectBounds.instCompleteSpaceE : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
+
 
 private theorem exists_principalDefect_path_bound_h2
     (_hDim : Module.finrank ℝ E = 3)

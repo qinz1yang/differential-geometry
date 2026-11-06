@@ -31,9 +31,7 @@ private local instance stageSmoothInf_P6HS (H : ObservedHistory.{u}) (k : Fin (H
 private local instance stageSmoothOne_P6HS (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
     IsManifold ThreeModel 1 (H.stage k).Carrier := IsManifold.of_le (n := ∞) (by decide)
 
-local instance stageSmoothOneOfInf_P6HS {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 theorem hgradLStar_of_anchor {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {Cg : ℝ} (hCg4 : 4 ≤ Cg)

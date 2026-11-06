@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChain
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceInhabitants
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreApplications
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
 @[expose] public section
 
@@ -25,10 +26,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 universe u
 
@@ -50,10 +48,6 @@ theorem original_boundaryCuspCoreComponent (P : BoundaryCollar W g K A w₀ ε)
 end BoundaryCollar
 
 end Packet
-
-local instance connectedSpace_annulusCircleCarrier_row :
-    ConnectedSpace annulusCircleCarrier.{u}.Carrier :=
-  connectedSpace_productSet (Or.inl rfl)
 
 theorem doubleCusp_boundaryCuspCoreComponent (K : ℕ) (hK : 2 ≤ K) :
     ∃ a : ℝ, ∃ ha : 0 < a, ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧

@@ -33,8 +33,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N] [SigmaCompactSpace N]
   [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
-local instance WindowedWitnessTransport.localComparisonComplete : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
 
 theorem MetricComparisonOn.metricDerivNorm_of_local_metric
     {h : ℝ → SmoothRiemannianMetric J N} {g : ℝ → SmoothRiemannianMetric ThreeSpaceModel M}
@@ -87,8 +85,7 @@ variable {M N : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 private local instance transportSourceC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-local instance transportModelC1 : IsManifold ThreeSpaceModel 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 private local instance transportDimension : NeZero (Module.finrank ℝ ThreeSpace) :=
   ⟨by simp [ThreeSpace]⟩
 

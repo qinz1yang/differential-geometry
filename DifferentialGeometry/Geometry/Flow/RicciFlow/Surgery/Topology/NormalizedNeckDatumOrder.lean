@@ -14,13 +14,11 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.NormalizedNeck
 
 universe u v
-
-local instance instFactNormalizedNeckDatumOrder : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
-local instance NormalizedNeckDatumOrder.instFactEqNatFinrankRealThreeSpaceHAddOfNat : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M]

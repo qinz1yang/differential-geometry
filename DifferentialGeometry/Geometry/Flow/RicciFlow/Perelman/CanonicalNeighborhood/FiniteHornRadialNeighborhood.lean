@@ -9,6 +9,7 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Filter Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -17,8 +18,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
   [IsManifold ThreeSpaceModel ∞ W]
-
-local instance instFactFiniteHornRadialNeighborhood : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 omit [IsManifold ThreeSpaceModel ∞ W] in
 protected theorem GlobalNeckTube.isConnected_univ (T : GlobalNeckTube W) :

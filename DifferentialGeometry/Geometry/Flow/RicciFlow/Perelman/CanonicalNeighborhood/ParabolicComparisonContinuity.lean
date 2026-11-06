@@ -21,8 +21,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-local instance parabolicContinuityC1 : IsManifold ThreeSpaceModel 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 theorem eventually_rescaledMetric_comparison_on_compact
     {D : RealTimeInterval} (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (hS : IsSolutionOn S)

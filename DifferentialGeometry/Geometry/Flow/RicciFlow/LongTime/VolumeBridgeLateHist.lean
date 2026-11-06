@@ -13,11 +13,7 @@ open scoped ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-local instance sigmaCompactTRO_L {Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : Q.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem stageMetric_castSucc (H : ObservedHistory.{u}) (i : Fin H.eventCount) :
     H.stageMetric i.castSucc = (H.event i).incoming.flow.base.metric := by

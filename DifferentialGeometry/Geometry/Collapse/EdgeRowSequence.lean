@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDeriv
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDirectionLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowModelSurface
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointModel
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -39,8 +40,7 @@ local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-local instance nezero_finrank_euclidean_three_LFR28ROW2 : NeZero (Module.finrank ℝ E3) :=
-  ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
+
 
 def edgeRowHeight {X : Type*} (Δ : ℝ) (F ρ : X → ℝ) : X → ℝ :=
   fun y => Δ * edgeSublevelProfile (F y / ρ y / Δ)

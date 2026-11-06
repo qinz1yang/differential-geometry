@@ -33,8 +33,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 private lemma X140_div_mul_cancel (a b : ℝ) (hb : b ≠ 0) :
     (a * b / 1000000000) / (100 * b) = a / 100000000000 := by
   field_simp [hb]

@@ -28,7 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private local instance avrO9Measurable : MeasurableSpace M := borel M
 private local instance avrO9Borel : BorelSpace M := ⟨rfl⟩
-local instance avrO9C1 : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)] in

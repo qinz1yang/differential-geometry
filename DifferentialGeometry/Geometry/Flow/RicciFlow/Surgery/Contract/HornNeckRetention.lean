@@ -13,6 +13,7 @@ open Set Function Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
 
@@ -24,8 +25,6 @@ private local instance : Finite P.HornCutIndex := by
   let : Finite P.component := P.component_finite.to_subtype
   let (c : P.component) : Finite (P.hornIndex c.val) := P.hornIndex_finite c.val
   infer_instance
-
-local instance instFactHornNeckRetention : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 theorem cuttingSphereComponent_mem_of_central_horn_matching
     (δ : P.HornCutIndex → ℝ) (hδ : ∀ j, 0 < δ j) (hδ1 : ∀ j, δ j < 1)

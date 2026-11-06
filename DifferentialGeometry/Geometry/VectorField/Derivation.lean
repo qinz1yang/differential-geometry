@@ -516,7 +516,7 @@ section DerivationInjective
 
 variable [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M]
 
-local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
 private theorem mfderiv_extChartAt_ne_zero

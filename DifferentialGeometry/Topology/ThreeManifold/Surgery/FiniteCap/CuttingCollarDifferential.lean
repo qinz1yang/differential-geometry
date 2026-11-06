@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Topology.Manifold.HalfClosedInterval
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollar
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
@@ -78,7 +79,6 @@ theorem mfderiv_cuttingCollarCylinderMap {δ : ℝ} (hδ : 0 < δ) (b : Bool)
 
 open DifferentialGeometry.Topology.ThreeManifold.Surgery (originalTubularDomainMap)
 
-local instance CuttingCollarDifferential.instFactLtRealNegOfNat_differentialGeometry : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 theorem mfderiv_originalTubularMap
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

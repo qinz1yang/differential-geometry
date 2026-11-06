@@ -14,6 +14,7 @@ noncomputable section
 
 open Bundle Metric
 open scoped ContDiff Manifold
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry
 namespace Geometry
@@ -34,11 +35,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [ConnectedSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-
-instance SphericalSpaceForm.roundSphereFinFact (n : ℕ) :
-    Fact (Module.finrank ℝ
-      (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) :=
-  ⟨by rw [finrank_euclideanSpace_fin]⟩
 
 theorem exists_isometric_quotient_round_sphere_of_constant_positive_sectional_curvature
     {n : ℕ} [NeZero n] (hn : 1 < n)

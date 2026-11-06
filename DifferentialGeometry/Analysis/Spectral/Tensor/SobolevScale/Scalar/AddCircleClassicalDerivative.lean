@@ -42,6 +42,7 @@ import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Separation.GDelta
 import all Mathlib.Topology.Separation.Regular
 import all Mathlib.Topology.Sequences
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -56,7 +57,6 @@ open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 
-local instance AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 theorem hasDerivAt_scalarHsToContinuous
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

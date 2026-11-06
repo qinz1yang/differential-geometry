@@ -11,6 +11,8 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.Lo
 set_option autoImplicit false
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold Set Filter
@@ -37,9 +39,6 @@ private local instance cylinderOneNormedGroup : NormedAddCommGroup (CylinderChar
 private local instance cylinderOneNormedSpace : NormedSpace ℝ (CylinderChartMetric.CylinderModel →L[ℝ] ℝ) := inferInstance
 private local instance cylinderTwoNormedGroup : NormedAddCommGroup (CylinderChartMetric.CylinderModel →L[ℝ] CylinderChartMetric.CylinderModel →L[ℝ] ℝ) := inferInstance
 private local instance cylinderTwoNormedSpace : NormedSpace ℝ (CylinderChartMetric.CylinderModel →L[ℝ] CylinderChartMetric.CylinderModel →L[ℝ] ℝ) := inferInstance
-
-local instance cylinderChartSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 private theorem cylinder_chart_source (p x : SpatialNeckCylinder)
     (hx : x.1 ∈ (chartAt CylinderChartMetric.SphereModel p.1).source) :

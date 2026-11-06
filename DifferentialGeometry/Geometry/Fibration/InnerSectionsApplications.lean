@@ -34,8 +34,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem budgets {Δ Λ : ℝ} (hΔ : 1 ≤ Δ) (hΛ : 0 < Λ) (h : Δ * Λ * 2000000 ≤ 1 / 100) :
     Λ * 102 ≤ 1 / 4 ∧ Λ * (10 ^ 6 * Δ) ≤ 1 / 4 ∧ Λ * (10 * Δ) ≤ 1 / 4 := by
   have h1 : Λ ≤ Δ * Λ := by nlinarith

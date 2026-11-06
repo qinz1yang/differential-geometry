@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.Frame
 public import DifferentialGeometry.Geometry.Operator.Laplacian.Difference
 public import DifferentialGeometry.Geometry.Metric.Family.DualityDerivative
+public import DifferentialGeometry.Geometry.Curvature.MetricPairing
 
 @[expose] public section
 
@@ -56,10 +57,7 @@ private theorem metricField_slot0 (g : SmoothRiemannianMetric I M) (x : M)
   rw [Tensor0SSpace.eval_eq, metricTensorField_apply]
   simp
 
-instance TimeDerivative.instContMDiffMetricCov (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivative (metricCov (I := I) g) ∞ :=
-  CovariantDerivative.contMDiffCovariantDerivativeOn_univ_iff.mp
-    (metricCov_smooth (I := I) g isOpen_univ)
+
 
 def rmDiffVec (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     TangentSpace I x →L[Real] TangentSpace I x →L[Real] TangentSpace I x →L[Real]

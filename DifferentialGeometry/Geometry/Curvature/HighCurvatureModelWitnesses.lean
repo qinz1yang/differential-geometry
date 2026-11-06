@@ -9,6 +9,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 open DifferentialGeometry.Geometry
@@ -78,9 +80,6 @@ theorem ricciTensor_normalizedRoundSphere_eq (hn : 2 ≤ n) (x : Metric.sphere (
   rw [hcoef]
 
 section RoundCylinder
-
-local instance roundCylinderThreeSpace :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem roundCylinderModel_axis_inner
     (x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ)

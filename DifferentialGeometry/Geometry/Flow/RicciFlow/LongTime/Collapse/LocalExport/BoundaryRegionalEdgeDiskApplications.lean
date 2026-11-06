@@ -25,8 +25,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem exists_two_regional_edgeDiskFamilies {βc γc : ℝ} (hβc : 0 < βc)
     (hβγ : βc < γc / 1000) (hγc : 0 < γc) (hγc1 : γc < 1 / 100) (K : ℕ) (hK : 5 ≤ K) :
     ∃ σ₀ : ℝ, 0 < σ₀ ∧ ∃ Δ₀ : ℝ, 0 < Δ₀ ∧

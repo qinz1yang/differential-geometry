@@ -52,15 +52,6 @@ private local instance comparisonRestrictionSourceC1
     (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval) : IsManifold ThreeSpaceModel 1 F.M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-local instance comparisonRestrictionLimitC1
-    (L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)) : IsManifold ThreeSpaceModel 1 L.M :=
-  IsManifold.of_le (n := ∞) (by decide)
-
-local instance comparisonRestrictionBufferSigma (epsilon : ℝ) :
-    SigmaCompactSpace (spatialNeckBuffer epsilon) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel (spatialNeckBuffer epsilon).isOpen)
-
 def restrictedCylinderTensor
     {L : PointedRiemannianManifold.{u, 0, 0} (I := ThreeSpaceModel)}
     (e : SpatialNeckCylinder ≃ₘ⟮SpatialNeckCylinderModel, ThreeSpaceModel⟯ L.M)

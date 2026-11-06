@@ -26,8 +26,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 local instance instMetricN_BPEm {X : Type} [MetricSpace X] [ChartedSpace E3 X]
@@ -279,8 +277,6 @@ theorem edge_model_kernel_bounds
 end Model
 
 section Family
-
-attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -537,8 +533,6 @@ end Part2
 section Part3
 
 section Models
-
-attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

@@ -36,6 +36,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff Topology
 open Metric
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.RoundSphereQuotient
 
@@ -118,9 +119,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry (RealProjectiveThreeSpace)
 
 universe u
-
-instance PositiveComponentModels.roundSphereFourFact :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]

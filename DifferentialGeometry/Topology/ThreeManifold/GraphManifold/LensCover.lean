@@ -14,6 +14,7 @@ noncomputable section
 open Set Function Metric Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 

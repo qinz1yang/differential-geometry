@@ -22,11 +22,6 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
-local instance standardWindowCapSigmaCompact (D : ℝ) :
-    SigmaCompactSpace (standardCapWindow D) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
-
 theorem exists_window_cap_spatialCanonicalWitness_of_standard_close {ε Θ r : ℝ} (hε : 0 < ε)
     (hε' : ε < 1 / 11) (hΘ : Θ < 1) :
     ∃ Cw : ℝ, 1 ≤ Cw ∧ ∀ ρ : ℝ, ∃ (D : ℝ) (N : ℕ) (e : ℝ), r + ρ < D ∧ 0 < e ∧

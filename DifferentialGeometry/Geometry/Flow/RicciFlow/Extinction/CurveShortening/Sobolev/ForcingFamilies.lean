@@ -16,10 +16,6 @@ import all Mathlib.Order.Filter.Defs
 
 @[expose] public section
 
-attribute [local instance] AddCircle.AddCircleFirstJet.instNeZeroNatFinrankReal_differentialGeometry
-
-attribute [local instance] DifferentialGeometry.Analysis.Parabolic.instNeZeroForcingFamilies
-
 open DifferentialGeometry.Analysis.Parabolic (circleFirstJet)
 
 

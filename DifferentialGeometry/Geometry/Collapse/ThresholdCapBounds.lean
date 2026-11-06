@@ -25,8 +25,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem ClosedStaticRegister.side {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
     (R : ClosedStaticRegister D T) :
     3 * R.later.circle.βc ≤ R.β 2 ∧ R.β 2 < 1 ∧ 0 ≤ R.later.circle.γ ∧ 1 ≤ R.later.excl.Δ := by

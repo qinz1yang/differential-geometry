@@ -27,9 +27,6 @@ private local instance terminalOpenSigmaCompact
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
 
-local instance TerminalVaryingChartConvergence.pullbackCompleteSpace {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [FiniteDimensional ℝ E] : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
 
 private local instance terminalC1 : IsManifold ThreeModel 1 G.terminalRegularOpen :=
   IsManifold.of_le (n := ∞) (by decide)

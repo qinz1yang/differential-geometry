@@ -25,8 +25,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] torusMetricSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem multiplicity_ratio_nonneg (K r₁ r₂ : ℝ) (hK : K < 0) (h₁ : 0 < r₁)
     (h₂ : 0 < r₂) : 0 ≤ modelVolume K 3 r₁ / modelVolume K 3 r₂ :=
   div_nonneg (modelVolume_pos (by norm_num) h₁ ⟨h₁.le, fun h => absurd h (not_lt.mpr hK.le)⟩).le

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapRegionStructure
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MiddleSphereSliceSmoothEmbedding
@@ -139,7 +140,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
 
-local instance instFactCutCapCoreComponent : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 omit [IsManifold ThreeModel ∞ M] in
 theorem isSmoothEmbedding_boundarySphere (b : T.Boundary)

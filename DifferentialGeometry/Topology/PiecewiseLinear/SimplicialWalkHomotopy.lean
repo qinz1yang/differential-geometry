@@ -6,6 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonNeighborhoodOrientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 
 @[expose] public section
 
@@ -80,9 +81,7 @@ end SimplicialBoolCocycle
 
 variable [FiniteDimensional ℝ E] [Finite K.faces] {n : ℕ}
 
-local instance finite_faceStarComplex_faces_walkHomotopy
-    (L : Geometry.SimplicialComplex ℝ E) [Finite L.faces] (s : Finset E) :
-    Finite (faceStarComplex L s).faces := (faceStarComplex_faces_finite L s).to_subtype
+
 
 open Classical in
 theorem isOrientable_of_polygon_contraction

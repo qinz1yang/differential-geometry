@@ -22,11 +22,7 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
     MeasurableSpace G.terminalRegularOpen := borel G.terminalRegularOpen
 private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
     BorelSpace G.terminalRegularOpen := ⟨rfl⟩
-local instance HistoryEventVolumeBound.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
-    SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem ObservedHistory.eventCount_le_card_initial_add_volume_bound
     (H : ObservedHistory.{u}) {v K T : ℝ} (hv : 0 < v)

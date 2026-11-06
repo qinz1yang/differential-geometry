@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.Collar.AttachmentSeam
 public import DifferentialGeometry.Topology.Manifold.Diffeomorph.Preimage
 public import DifferentialGeometry.Topology.Manifold.Diffeomorph.Restriction
 public import DifferentialGeometry.Topology.Manifold.Homeomorph.Transport
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 @[expose] public section
 
@@ -14,7 +15,6 @@ set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.Collar
 
-local instance instFactSeamDiffeomorph : Fact ((-1 : ℝ) < 1) := ⟨by norm_num⟩
 
 private def seamParameterDiffeomorph
     {E H B : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

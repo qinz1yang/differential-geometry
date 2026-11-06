@@ -9,6 +9,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 set_option autoImplicit false
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Tensor.Coordinates
@@ -22,9 +24,6 @@ open scoped Manifold ContDiff _root_.Topology BigOperators
 abbrev CylinderCurvature.SphereModel := EuclideanSpace ℝ (Fin 2)
 abbrev CylinderCurvature.CylinderModel := CylinderCurvature.SphereModel × ℝ
 local notation "sphereMetric" => roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
-
-local instance cylinderCurvatureSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 private theorem cylinder_centeredChartTangentEquiv
     (p : SpatialNeckCylinder) (v : TangentSpace SpatialNeckCylinderModel p) :

@@ -23,8 +23,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 def klRawBufferC {X Y : Type*} {iX : MetricSpace X} {iY : MetricSpace Y}
     {p : X} {q : Y} {β : ℝ} (f : @KleinerLottApprox X Y iX iY p q β) (δ : ℝ) : Prop :=
   (∀ x ∈ ball p 5000, ∀ x' ∈ ball p 5000, |dist (f.toFun x) (f.toFun x') - dist x x'| < δ) ∧

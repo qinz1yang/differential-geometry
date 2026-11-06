@@ -11,6 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Sm
 public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.TensorField.Defs
 public import DifferentialGeometry.Topology.Order.Interval
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -32,11 +33,6 @@ open DifferentialGeometry.MetricGeometry
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-local notation "E3" => EuclideanSpace ℝ (Fin 3)
-
-local instance nezero_finrank_euclidean_three_slimModelEmbedding :
-    NeZero (Module.finrank ℝ E3) :=
-  ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 
 universe u w
 

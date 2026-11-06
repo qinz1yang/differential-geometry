@@ -15,11 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 variable {P Q : OrientedThreeStage.{u}}
 
-local instance VolumeBridgeLate.sigmaCompactTRO_S10 {a s : ℝ} (G : P.IncomingSlab a s) :
-    SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem event_step_gen {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c : ℝ} (hc : 0 < c)
     (a' : ℝ) (haa : a ≤ a') (has' : a' < s) (ha : 0 ≤ a)

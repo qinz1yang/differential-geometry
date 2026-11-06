@@ -7,6 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CoveringTriangulation
 public import DifferentialGeometry.Topology.PiecewiseLinear.OrientationCocycle
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Int.Defs
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -43,8 +44,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {X' : Type u} [TopologicalSpace X'] {p : X' → K.space}
   [Finite (coveringVertex K p)]
 
-local instance (L : Geometry.SimplicialComplex ℝ E) [Finite L.faces] (s : Finset E) :
-    Finite (faceStarComplex L s).faces := (faceStarComplex_faces_finite L s).to_subtype
+
 
 open Classical in
 noncomputable instance finite_coveringComplex_faces : Finite (coveringComplex K p).faces :=

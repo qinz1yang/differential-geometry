@@ -12,6 +12,7 @@ noncomputable section
 
 open Set Function Manifold
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.SphericalSpaceFormGroup
 

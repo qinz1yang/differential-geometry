@@ -9,12 +9,9 @@ noncomputable section
 
 open Metric Module
 open scoped Manifold
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology
-
-instance sphere_euclidean_finrank (n : ℕ) :
-    Fact (finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) :=
-  ⟨finrank_euclideanSpace_fin⟩
 
 private theorem sphere_outward_form_apply (n : ℕ)
     (x : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)

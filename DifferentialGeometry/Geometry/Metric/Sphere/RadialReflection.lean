@@ -75,6 +75,7 @@ noncomputable section
 
 open Set Function Metric
 open scoped Topology InnerProductSpace Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 

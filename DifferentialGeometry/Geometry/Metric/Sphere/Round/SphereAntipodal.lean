@@ -15,11 +15,9 @@ open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open scoped Manifold ContDiff _root_.Topology ENNReal RealInnerProductSpace
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
-
-local instance antipodalSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

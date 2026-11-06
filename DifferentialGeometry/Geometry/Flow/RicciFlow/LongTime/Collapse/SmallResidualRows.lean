@@ -172,7 +172,6 @@ variable {M : Type u} [mM : MetricSpace M] [cM : ChartedSpace E3 M]
   (S : SmallManifoldModel (I := I3) M)
 
 attribute [local instance] smallMetricResidual
-attribute [local instance] smallCompactResidual
 
 variable (g : SmoothRiemannianMetric I3 M)
   (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))

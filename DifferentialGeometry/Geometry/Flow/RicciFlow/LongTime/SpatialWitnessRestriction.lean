@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessProjection
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
@@ -216,10 +217,7 @@ section RestrictOpen
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance SpatialWitnessRestriction.instSigmaCompactSpaceSubtypeMemOpensOfChartedSpaceThreeSpace {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [SigmaCompactSpace M] (U : Opens M) : SigmaCompactSpace U :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
+open scoped TopologicalSpace.Opens
 
 omit [SigmaCompactSpace M] in
 theorem scaleMetric_restrictOpen_eq (g : SmoothRiemannianMetric ThreeSpaceModel M) (W : Opens M) {c : ℝ}
@@ -301,10 +299,7 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 
 universe u
 
-local instance SpatialWitnessRestriction.instSigmaCompactSpaceSubtypeMemOpensOfChartedSpaceThreeSpace {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [SigmaCompactSpace M] (U : Opens M) : SigmaCompactSpace U :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeSpaceModel U.isOpen)
+open scoped TopologicalSpace.Opens
 
 namespace MetricCutCapEvent
 

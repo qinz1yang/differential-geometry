@@ -32,7 +32,6 @@ variable [IsManifold I (∞ : WithTop ℕ∞) M]
 variable [IsManifold I 1 M]
 variable [T2Space M]
 
-local instance Drift.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 
 noncomputable def ricGradForm [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {f : M -> Real}

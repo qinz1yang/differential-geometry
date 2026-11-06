@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopOrbit
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -56,9 +57,6 @@ open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-
-local instance complementSphereSecond : SecondCountableTopology SphereCarrier.{0} :=
-  secondCountableTopology_sphereCarrier
 
 def complementBaseScale : (EuclideanSpace ℝ (Fin 2) × Circle)
     ≃ₘ⟮(𝓡 2).prod (𝓡 1), (𝓡 2).prod (𝓡 1)⟯ (EuclideanSpace ℝ (Fin 2) × Circle) :=

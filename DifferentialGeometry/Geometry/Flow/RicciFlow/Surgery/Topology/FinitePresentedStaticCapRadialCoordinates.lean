@@ -3,6 +3,7 @@ module
 public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalStaticCoordinates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FinitePresentedStaticCap
+public import DifferentialGeometry.Geometry.Manifold.LocallyPathConnected
 import all Mathlib.Algebra.Group.Action.Units
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -29,6 +30,8 @@ import all Mathlib.Tactic.NormNum.Result
 import all Mathlib.Topology.Algebra.Ring.Real
 
 @[expose] public section
+
+open scoped EuclideanSpace
 
 
 section
@@ -74,9 +77,7 @@ local notation "Q" => FiniteCapQuotient transitionEnd_pos hδ f
   (fun i => _root_.Topology.IsEmbedding.injective
     (_root_.Topology.IsOpenEmbedding.toIsEmbedding (hf i))) hdisj
 local notation "T" => TubeSystem.ofBufferedCharts hδ hδ1 f hf hdisj
-local instance FinitePresentedStaticCapRadialCoordinates.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
-local instance FinitePresentedStaticCapRadialCoordinates.instLocallyPathConnectedSpace_differentialGeometry : LocallyPathConnectedSpace M :=
-  originalModel_locallyPathConnected ThreeModel finrank_threeSpace_eq_three
+open scoped LocallyPathConnectedSpace
 local notation "Ret" => finiteCapRetained transitionEnd_pos hδ f hf hdisj R
 local notation "Disc" => finiteCapDiscarded transitionEnd_pos hδ f hf hdisj R
 local notation "Bidx" => {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}

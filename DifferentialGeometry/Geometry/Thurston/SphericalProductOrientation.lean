@@ -71,15 +71,13 @@ open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Top
 open DifferentialGeometry.Geometry
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.SphericalProduct
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "CI" => SpatialNeckCylinderModel
 local notation "U3" => puncturedSpace (EuclideanSpace ℝ (Fin 3))
-
-local instance orientationSphereDimension :
-    Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 def lineDiffeo (b : LineIsometry) : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ where
   toEquiv := b.toHomeomorph.toEquiv

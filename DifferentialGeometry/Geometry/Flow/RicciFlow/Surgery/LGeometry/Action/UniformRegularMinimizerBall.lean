@@ -29,9 +29,7 @@ universe u
 private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
   borel P.Carrier
 
-local instance isManifold_one_of_infty {X : Type*} [TopologicalSpace X]
-    [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] : IsManifold ThreeModel 1 X :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 private theorem strong_seed_traced_region
     (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)

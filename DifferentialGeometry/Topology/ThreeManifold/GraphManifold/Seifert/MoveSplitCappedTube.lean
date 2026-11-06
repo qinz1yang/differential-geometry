@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Topology.Manifold.ProductSectionEmbedding
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedModel
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorphImmersion
@@ -14,14 +15,12 @@ noncomputable section
 open Set Filter Function Metric
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
-
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 theorem circleExp_zpow (a : ℝ) (n : ℤ) : Circle.exp a ^ n = Circle.exp (n * a) := by
   apply Circle.ext

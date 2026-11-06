@@ -10,6 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff Topology InnerProductSpace
 open Function
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.SphereUnitFilling
 

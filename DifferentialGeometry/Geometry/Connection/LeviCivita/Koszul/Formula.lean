@@ -39,9 +39,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M]
 
-instance tangentSpace_finiteDimensional (x : M) :
-    FiniteDimensional Real (TangentSpace I x) :=
-  inferInstanceAs (FiniteDimensional Real E)
+
 
 def tangentConstAt (x : M) (v : TangentSpace I x) (p : M) :
     TangentSpace I p :=

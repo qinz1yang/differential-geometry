@@ -15,11 +15,10 @@ open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Geometry.Neck
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
-
-local instance PreparedSpatialBirthPhysicalRequestsPort.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_and_birth_pole_stage
     {pBase : CutoffParameters} {constants : ClosedBirthConstants}

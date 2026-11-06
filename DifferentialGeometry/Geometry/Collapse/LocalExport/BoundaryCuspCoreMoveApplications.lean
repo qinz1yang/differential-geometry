@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreApplications
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreMove
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
 @[expose] public section
 
@@ -83,10 +84,6 @@ theorem originalBoundaryU_V_cuspCore_relative_move (P : BoundaryCollar W g K A w
     (P.original (by norm_num) b)
 
 end BoundaryCollar
-
-local instance connectedSpace_annulusCircleCarrier_relative_move :
-    ConnectedSpace annulusCircleCarrier.{u}.Carrier :=
-  connectedSpace_productSet (Or.inl rfl)
 
 theorem doubleCusp_cuspCore_relative_move (K : ℕ) (hK : 2 ≤ K) :
     ∃ a : ℝ, ∃ ha : 0 < a, ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧

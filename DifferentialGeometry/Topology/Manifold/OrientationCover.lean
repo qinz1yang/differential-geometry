@@ -20,7 +20,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
 attribute [local instance] DifferentialGeometry.VectorBundle.orientationTopology
-local instance : DiscreteTopology (Orientation ℝ E (Fin n)) := ⟨rfl⟩
 
 abbrev tangentOrientationCover (hdim : Module.finrank ℝ E = n) :=
   (DifferentialGeometry.VectorBundle.orientationCore (tangentBundleCore 𝓘(ℝ, E) M) hdim).TotalSpace

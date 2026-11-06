@@ -33,8 +33,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem volume_constant_pos {Λ w : ℝ} (hΛ : 0 < Λ) (hw : 0 < w) :
     0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) := by
   have hden : 1 < 2 * (1 + 2 * Λ⁻¹) ^ 3 := by

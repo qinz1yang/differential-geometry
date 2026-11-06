@@ -20,8 +20,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem isClosed_of_finite_cover {X ι : Type*} [TopologicalSpace X] {I : Set ι}
     (hI : I.Finite) {M V P : Set X} {A : ι → Set X} (hM : IsClosed M) (hV : IsClosed V)
     (hA : ∀ i ∈ I, IsClosed (A i)) (hbase : ∀ x ∈ P, x ∈ M ∧ x ∈ V ∧ ∃ i ∈ I, x ∈ A i)
@@ -70,7 +68,6 @@ end Generic
 section Carrier
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.original_replacement {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧

@@ -8,6 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexOrientationCocycle
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusOfOrientableEulerCharZero
 public import DifferentialGeometry.Topology.SimplicialComplex.EdgeConnectivity
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 
 @[expose] public section
 
@@ -149,9 +150,7 @@ private theorem isCoboundary_of_barycentricSubdivision_union
 
 variable [FiniteDimensional ℝ E]
 
-local instance finite_faceStarComplex_faces_orientableGluing
-    (M : Geometry.SimplicialComplex ℝ E) [Finite M.faces] (s : Finset E) :
-    Finite (faceStarComplex M s).faces := (faceStarComplex_faces_finite M s).to_subtype
+
 
 open Classical in
 private theorem isCoboundary_ofLe_orientationCocycle {n : ℕ}

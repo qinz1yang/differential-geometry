@@ -22,7 +22,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
   {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
 
-local instance complete : CompleteSpace E := FiniteDimensional.complete ℝ E
+
 local instance flowTopology : TopologicalSpace F.M := F.topology
 local instance flowCharted : ChartedSpace H F.M := F.charted
 local instance AncientHalfTailCapture.flowSmooth : IsManifold I ∞ F.M := F.smooth

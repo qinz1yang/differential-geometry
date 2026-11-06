@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1ModelNormalForm
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRim
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
 import all DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRim
 
 @[expose] public section
@@ -19,12 +20,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
-
-local instance cycleInstanceBallConnected : ConnectedSpace (ClosedCell 3) :=
-  closedCell_three_connectedSpace
-
-local instance cycleInstanceSphereSecond : SecondCountableTopology SphereCarrier.{0} :=
-  secondCountableTopology_sphereCarrier
 
 def cycleInstanceModel : ModelCycleNormalForm.{0} 2 (1 / 16) :=
   modelCycleNormalForm (by norm_num) (by norm_num) (by norm_num)

@@ -25,9 +25,6 @@ local instance ballCharts : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :
 local instance ballSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-local instance ballConnected : ConnectedSpace (ClosedCell 3) :=
-  closedCell_three_connectedSpace
-
 abbrev sphereW : CompactCarrier.{0} :=
   NoCuts.carrier standardThreeSphereLift.{0}
 

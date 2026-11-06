@@ -12,6 +12,7 @@ set_option autoImplicit false
 
 open Set Metric Function
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 noncomputable section
 
@@ -66,9 +67,6 @@ theorem round_plane_disk_recognized :
   simp only [Homeomorph.refl_apply, image_id, Function.id_comp] at h
   exact exists_disk_of_jordan_frontier_plane_core h.1 h.2.1 unitPlaneCircle_data.1
     unitPlaneCircle_data.2.1 h.2.2
-
-instance sphereFinrank :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 def sphereRoundCap : Set SphereTwo :=
   (stereographic' 2 sphereTwoNorth).symm '' closedBall 0 1

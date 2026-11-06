@@ -41,13 +41,11 @@ noncomputable section
 
 open Bundle Manifold Metric Module
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry
 
 universe u
-
-instance SpaceFormGroup.instFactEqNatFinrankRealEuclideanSpaceFinOfNatHAdd_differentialGeometry : Fact (finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨by rw [finrank_euclideanSpace_fin]⟩
 
 abbrev SpaceFormGroup.RoundSphereE4 := EuclideanSpace ℝ (Fin 4)
 abbrev SpaceFormGroup.RoundSphereS3 := sphere (0 : SpaceFormGroup.RoundSphereE4) 1

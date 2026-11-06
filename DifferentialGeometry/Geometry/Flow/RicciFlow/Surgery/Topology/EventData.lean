@@ -9,6 +9,7 @@ public import DifferentialGeometry.Analysis.Calculus.ConformalCoordinate
 public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
 public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 public import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 @[expose] public section
@@ -205,6 +206,13 @@ def SingularEndpoint : Prop :=
 
 end IncomingSlab
 end OrientedThreeStage
+
+scoped instance instSigmaCompactSpaceTerminalRegularOpen
+    {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
+    SigmaCompactSpace G.terminalRegularOpen :=
+  isSigmaCompact_iff_sigmaCompactSpace.mp
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
+      G.terminalRegularOpen.isOpen)
 
 structure SmoothCutCapTransition (P Q D N : OrientedThreeStage.{u}) where
   trace : CutCapTopology P.Carrier Q.Carrier D.Carrier N.Carrier

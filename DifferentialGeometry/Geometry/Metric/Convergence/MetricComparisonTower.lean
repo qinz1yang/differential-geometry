@@ -102,8 +102,6 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance comparisonCompositionC1 : IsManifold J 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
 private local instance comparisonCompositionMidC1 : IsManifold ThreeSpaceModel 1 P :=
   IsManifold.of_le (n := ∞) (by decide)
 

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutConfiguration
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ConfigurationRowsLinks
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimLoopStageLink
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimOnlyCutGeometry
 
 @[expose] public section
 
@@ -41,12 +42,9 @@ def sphereExitsData : StageIdentData zeroW.Carrier PUnit.{1} where
   eO := ∅
   cO := ∅
 
-local instance isEmpty_edgeEmptyBase :
-    IsEmpty (EdgeHeightSubmersion.empty zeroW).toSmoothSubmersion.Base :=
-  inferInstanceAs (IsEmpty PEmpty.{1})
 
-local instance isEmpty_circleEmptyBase : IsEmpty (SmoothSubmersion.empty zeroW 2).Base :=
-  inferInstanceAs (IsEmpty PEmpty.{1})
+
+
 
 def sphereStageKernel : StageGeometryKernelU (Equiv.refl zeroW.Carrier) zeroDomains
     zeroCusps sphereExitsData where
@@ -127,12 +125,9 @@ def slimLoopExitsData : StageIdentData slimWc.Carrier Circle where
   eO := ∅
   cO := ∅
 
-local instance isEmpty_edgeEmptyBaseLoop :
-    IsEmpty (EdgeHeightSubmersion.empty slimWc).toSmoothSubmersion.Base :=
-  inferInstanceAs (IsEmpty PEmpty.{1})
 
-local instance isEmpty_circleEmptyBaseLoop : IsEmpty (SmoothSubmersion.empty slimWc 2).Base :=
-  inferInstanceAs (IsEmpty PEmpty.{1})
+
+
 
 def slimLoopStageKernel : StageGeometryKernelU (Equiv.refl slimWc.Carrier) slimZero
     slimCusps slimLoopExitsData where

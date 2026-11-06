@@ -29,8 +29,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem eventually_ratio_succ_le (δ₀ : ℝ) {c : ℝ} (hc : 0 < c) :
     ∀ᶠ n : ℕ in atTop, boundaryCounterexampleRatio δ₀ (n + 1) ≤ c := by
   have hnR : Tendsto (fun n : ℕ => (n : ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
@@ -41,7 +39,6 @@ theorem eventually_ratio_succ_le (δ₀ : ℝ) {c : ℝ} (hc : 0 < c) :
     boundaryCounterexampleRatio_le_of δ₀ hc hn1 (one_le_sixteen_mul_of_ge hc hn.2)
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 section ClauseConsumers
 

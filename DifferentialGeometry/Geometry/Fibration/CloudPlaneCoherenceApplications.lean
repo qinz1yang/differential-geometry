@@ -20,8 +20,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem smallness_of_ds {bb δc : ℝ} (hbb : 1 ≤ bb) (hδ : 0 < δc)
     (hds : δc ≤ min (1 / (8 * (5 / 3)))
       (min (1 / (4 * (128 * bb * (5 / 3) + 3))) (1 / (8 * (5 / 3 + 1))))) :

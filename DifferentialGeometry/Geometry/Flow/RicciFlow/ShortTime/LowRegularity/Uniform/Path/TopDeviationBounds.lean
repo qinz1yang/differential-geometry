@@ -35,8 +35,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-local instance TopDeviationBounds.instCompleteSpaceE : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
 
 theorem top_path_dev_uniform
     (hDim : Module.finrank ℝ E = 3)

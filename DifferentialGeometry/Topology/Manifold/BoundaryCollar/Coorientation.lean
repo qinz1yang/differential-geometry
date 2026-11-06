@@ -58,22 +58,5 @@ theorem proj_inwardCoordAt_pos
     exact zero_lt_one
   exact (mul_pos_iff_of_pos_left hc).mp hpos
 
-instance instHasOrientableBoundary : HasOrientableBoundary (I := 𝓡∂ n) M where
-  inwardCoord_chart_consistent := by
-    intro p q y hp hq
-    let v₀ : EuclideanSpace ℝ (Fin n) := inwardCoordAt p y
-    let v₁ : EuclideanSpace ℝ (Fin n) := inwardCoordAt q y
-    let L := EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin n)
-    have hp0 : 0 < L (inwardCoordAt p y) := proj_inwardCoordAt_pos p y hp
-    have hq0 : 0 < L (inwardCoordAt q y) := proj_inwardCoordAt_pos q y hq
-    let c : ℝ := L (inwardCoordAt p y) / L (inwardCoordAt q y)
-    refine ⟨c, div_pos hp0 hq0, ?_⟩
-    change inwardCoordAt p y - c • inwardCoordAt q y ∈ (boundaryInclusionMfderiv y).range
-    rw [range_boundaryInclusionMfderiv_eq_ker_proj]
-    change L (v₀ - c • v₁) = 0
-    rw [map_sub, map_smul]
-    change L (inwardCoordAt p y) -
-      (L (inwardCoordAt p y) / L (inwardCoordAt q y)) * L (inwardCoordAt q y) = 0
-    rw [div_mul_cancel₀ _ (ne_of_gt hq0), sub_self]
 
 end DifferentialGeometry.Manifold.BoundaryCollar

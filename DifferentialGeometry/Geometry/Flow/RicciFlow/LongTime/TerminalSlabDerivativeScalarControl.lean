@@ -26,9 +26,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (SpatialCanonicalWitness)
 
-local instance (priority := 2000) instStageCarrierManifoldOne_P6HBCF
-    (P : OrientedThreeStage.{u}) : IsManifold ThreeModel 1 P.Carrier :=
-  IsManifold.of_le (I := ThreeModel) (M := P.Carrier) (n := ∞) (by decide)
+
 
 namespace RetainedCoreHistory
 

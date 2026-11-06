@@ -31,7 +31,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-local instance SourceCurvatureDerivativeBounds.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem eventually_curvDerivNorm_gSeqExt_eq
     (Φ : PointedCGHMaps (I := I) X P subseq)

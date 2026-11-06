@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessOrientation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardWindowShiftConvergence
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 
 @[expose] public section
 
@@ -16,10 +17,7 @@ open scoped Manifold Topology ContDiff
 
 namespace DifferentialGeometry.RicciFlow
 
-local instance windowSigmaCompact (V : TopologicalSpace.Opens ThreeSpace) :
-    SigmaCompactSpace V :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) V.isOpen)
+open scoped TopologicalSpace.Opens
 
 section WitnessGeometry
 

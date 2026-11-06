@@ -11,6 +11,7 @@ noncomputable section
 
 open Set Function DifferentialGeometry.Topology
 open scoped InnerProductSpace
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.SphericalCyclic
 

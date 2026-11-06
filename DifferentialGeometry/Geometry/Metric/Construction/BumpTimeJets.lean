@@ -19,8 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-local instance BumpTimeJets.bumpMetricC1 : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 theorem exists_bump_metric_time_jets_of_tower
     (R : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M) [T2Space U] [SigmaCompactSpace U]

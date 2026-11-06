@@ -59,6 +59,7 @@ import all Mathlib.Topology.Order.OrderClosed
 noncomputable section
 open Set MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
@@ -67,7 +68,6 @@ open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCom
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
-local instance instFactBallVolume : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 theorem cylinder_metric_zero_eq_round (C : CylinderReference) :
     C.metric 0 = Geometry.Metric.roundCylinderMetric (E := ThreeSpace) (n := 2) := by

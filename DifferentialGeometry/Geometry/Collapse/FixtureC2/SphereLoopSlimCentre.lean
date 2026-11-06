@@ -14,14 +14,14 @@ open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Coll
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff ENNReal
+open scoped EuclideanSpace
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-attribute [local instance] sphereDimension cylinderDimension sphereCompact sphereConnected
+attribute [local instance] sphereCompact sphereConnected
   intrinsicMetric intrinsicUniform intrinsicEMetric intrinsicPseudoMetric intrinsicBundle
   cylinderRiemannian cylinderContinuous cylinderComplete
 attribute [local instance] loop
-attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 namespace DifferentialGeometry.Geometry.Collapse
 

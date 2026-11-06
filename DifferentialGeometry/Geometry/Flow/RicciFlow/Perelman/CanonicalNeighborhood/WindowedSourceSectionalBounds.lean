@@ -31,8 +31,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
   {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
 
-local instance sourceSectionalC1 : IsManifold ThreeSpaceModel 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 theorem WindowedModelWitness.source_closedBall_compact_secLower
     {eps kappa R r K : ℝ} {x : M} {t : ℝ}

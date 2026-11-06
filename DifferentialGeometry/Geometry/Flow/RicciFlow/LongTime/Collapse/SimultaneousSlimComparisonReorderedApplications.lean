@@ -44,8 +44,6 @@ attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instCha
 attribute [local instance] SlimSurfaceFactor.instMetricS SlimSurfaceFactor.instChartedS
   SlimSurfaceFactor.instManifoldS SlimSurfaceFactor.instBundleS SlimSurfaceFactor.instRiemannianS
 
-attribute [local instance] nezero_finrank_euclideanThree_apps_CH13CLOSE2
-
 theorem eventually_slim_zero_fibres_smooth_sphere_or_torus_reordered
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :

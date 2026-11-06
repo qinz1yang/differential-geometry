@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.WeakLength
 public import DifferentialGeometry.Geometry.Metric.Cylinder
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 
 @[expose] public section
 
@@ -167,6 +168,11 @@ theorem standardCap_edist_zero (x : ThreeSpace) :
 
 def standardCapWindow (D : ℝ) : TopologicalSpace.Opens ThreeSpace :=
   ⟨{x | ‖x‖ < D + 1}, isOpen_lt continuous_norm continuous_const⟩
+
+instance instSigmaCompactSpaceStandardCapWindow (D : ℝ) :
+    SigmaCompactSpace (standardCapWindow D) :=
+  isSigmaCompact_iff_sigmaCompactSpace.mp
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
 
 def staticCapGluingRel (δ : ℝ) (ζ : Sphere 2 ≃ₜ Sphere 2)
     (x y : neckRetainedCollar δ ⊕ ThreeBall) : Prop :=

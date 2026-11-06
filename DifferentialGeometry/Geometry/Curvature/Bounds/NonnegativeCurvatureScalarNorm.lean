@@ -28,8 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-local instance nonnegativeScalarNormC1 : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 theorem sqrt_metricRm_normSq_le_finrank_sq_mul_scalar
     (g : SmoothRiemannianMetric I M) (x : M)

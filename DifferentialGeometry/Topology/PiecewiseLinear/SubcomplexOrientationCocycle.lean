@@ -7,6 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CocycleMonodromy
 public import DifferentialGeometry.Topology.PiecewiseLinear.OrientationCocycle
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 
 @[expose] public section
 
@@ -30,9 +31,7 @@ theorem faceStarComplex_mono (hLK : L.faces ⊆ K.faces) (s : Finset E) :
 
 variable [FiniteDimensional ℝ E] [Finite K.faces] [Finite L.faces] {n : ℕ}
 
-local instance finite_faceStarComplex_faces_subcomplexCocycle
-    (M : Geometry.SimplicialComplex ℝ E) [Finite M.faces] (s : Finset E) :
-    Finite (faceStarComplex M s).faces := (faceStarComplex_faces_finite M s).to_subtype
+
 
 open Classical in
 noncomputable def orientationOfLe (hLK : L.faces ⊆ K.faces)

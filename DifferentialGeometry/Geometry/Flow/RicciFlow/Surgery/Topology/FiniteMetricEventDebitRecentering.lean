@@ -52,9 +52,9 @@ open DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.To
 open DifferentialGeometry.Manifold DifferentialGeometry.RicciFlow.StandardCap
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal Topology
+open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v
-instance FiniteMetricEventDebitRecentering.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 
 private local instance terminalRegularOpen_sigmaCompactSpace

@@ -21,12 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-local instance threePositivityC1 : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-local instance threePositivityC2 : IsManifold I 2 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-local instance threePositivityC3 : IsManifold I 3 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 omit [CompleteSpace E] in
 theorem three_bivector_quadratic_realized (g : SmoothRiemannianMetric I M) (x : M)

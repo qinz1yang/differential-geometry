@@ -68,6 +68,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.SphericalProduct
 
@@ -77,9 +78,6 @@ local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "S3" => Metric.sphere (0 : E4) 1
 
 private local instance dihedralChartFinrankThree : Fact (Module.finrank ℝ E3 = 2 + 1) :=
-  ⟨by simp⟩
-
-local instance dihedralChartFinrankFour : Fact (Module.finrank ℝ E4 = 3 + 1) :=
   ⟨by simp⟩
 
 universe u

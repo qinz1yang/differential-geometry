@@ -13,11 +13,9 @@ noncomputable section
 open Bundle Manifold Set
 open DifferentialGeometry.Geometry
 open scoped Manifold ContDiff RealInnerProductSpace
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-
-local instance chordSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

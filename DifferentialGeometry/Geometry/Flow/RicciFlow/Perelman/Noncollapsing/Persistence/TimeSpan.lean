@@ -33,7 +33,6 @@ variable [IsManifold I 1 M]
 variable [T3Space M] [SigmaCompactSpace M] [ConnectedSpace M] [CompactSpace M]
 variable [I.Boundaryless] [BoundarylessManifold I M]
 
-local instance TimeSpan.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 

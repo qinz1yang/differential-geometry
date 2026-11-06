@@ -12,6 +12,8 @@ import all Mathlib.Analysis.InnerProductSpace.ExteriorPower
 
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter _root_.Manifold Set
@@ -20,9 +22,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace
-
-instance roundSphereShrinkFlowFinrank :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
 abbrev RoundSphereShrinkSpace := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 

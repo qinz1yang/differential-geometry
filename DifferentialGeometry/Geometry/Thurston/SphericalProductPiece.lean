@@ -37,13 +37,14 @@ import all Mathlib.Topology.Separation.Regular
 
 @[expose] public section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.Geometry
 open DifferentialGeometry DifferentialGeometry.Geometry
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped _root_.Manifold ContDiff _root_.Topology
 set_option autoImplicit false
 noncomputable section
-local instance instFactSphericalProductPiece : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem flatCircle_model_atlas :
     ModelAtlas AddCircle.flatMetric (DifferentialGeometry.euclideanMetric (E := ℝ)) := by

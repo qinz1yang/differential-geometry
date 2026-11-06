@@ -15,11 +15,7 @@ open scoped ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-local instance sigmaCompactTRO_LM {Q : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : Q.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem vol_transport {A B : OrientedThreeStage.{u}} (h : A = B) {m1 : A.Metric}
     {m2 : B.Metric} (hm : HEq m1 m2) :

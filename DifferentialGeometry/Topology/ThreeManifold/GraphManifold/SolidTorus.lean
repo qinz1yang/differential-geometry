@@ -49,7 +49,8 @@ def CircleFibration.ofProductDiffeomorph {C : CompactCarrier.{u}}
 theorem secondCountableTopology_sphereCarrier : SecondCountableTopology SphereCarrier.{u} :=
   ChartedSpace.secondCountable_of_sigmaCompact (EuclideanSpace ℝ (Fin 3)) _
 
-attribute [local instance] secondCountableTopology_sphereCarrier
+instance sphereCarrierSecondCountable : SecondCountableTopology SphereCarrier.{u} :=
+  secondCountableTopology_sphereCarrier
 
 def solidTorusSet : Set SphereCarrier.{u} := {p | cliffordHeight p ≤ 0}
 

@@ -27,6 +27,7 @@ set_option autoImplicit false
 
 open Function Set Metric Manifold
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 noncomputable section
 
@@ -34,9 +35,6 @@ namespace DifferentialGeometry.Topology.SphereSeparation
 
 local notation "E³" => EuclideanThree
 local notation "S²" => sphere (0 : E³) 1
-
-instance instFactSmoothSchoenfliesBallFilling : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨by norm_num [Module.finrank_fin_fun]⟩
 
 theorem isSmoothEmbedding_coe_sphereThree :
     IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ (fun x : S² => (x : E³)) :=

@@ -17,8 +17,6 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShorteni
 
 @[expose] public section
 
-attribute [local instance] AddCircle.AddCircleFirstJet.instNeZeroNatFinrankReal_differentialGeometry
-
 open DifferentialGeometry.Analysis.Parabolic (circleFirstJet)
 
 
@@ -54,8 +52,6 @@ open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Curvature
-
-attribute [local instance] AddCircle.AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry
 
 theorem _root_.AddCircle.scalarH1PiToContinuous_mul_parameterSecondDerivative_add
     {n : ℕ} (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -317,8 +313,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Curvature
 
-attribute [local instance] AddCircle.AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry
-
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {n : ℕ}
@@ -443,8 +437,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] {n : ℕ}
 
-attribute [local instance] AddCircle.AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry
-
 omit [TopologicalSpace M] [T2Space M] in
 private theorem hasDerivWithinAt_displacement_of_chart_rhs
     {c : CurveMap M} {Jset : Set ℝ}
@@ -554,8 +546,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] {n : ℕ}
-
-attribute [local instance] AddCircle.AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_timeH1_displacement_of_parametric_equation
     (c₀ : SmoothImmersion (I := I) (M := M))
@@ -674,8 +664,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-
-attribute [local instance] AddCircle.AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry
 
 theorem _root_.DifferentialGeometry.Analysis.Parabolic.QuasiLinear.circle_strongPair_eq_of_coefficient_bounds
     {ι : Type*} [Fintype ι]
@@ -823,8 +811,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-
-attribute [local instance] AddCircle.AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry
 
 private theorem circle_physical_rhs_sub_laplacian_eq_shifted
     {ι : Type*} [Fintype ι]
@@ -1177,8 +1163,6 @@ open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-attribute [local instance] AddCircle.AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry
-
 private theorem circle_continuous_state_local_uniqueness_projected
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
@@ -1294,8 +1278,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Sobolev
-
-attribute [local instance] AddCircle.AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ScalarVectorTimeCoefficients.exists_initial_interval_eq
     {n : ℕ}
@@ -1485,8 +1467,6 @@ open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 
-attribute [local instance] AddCircle.AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry
-
 private theorem curve_eq_on_of_displacement_eq
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -1585,8 +1565,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] {n : ℕ}
-
-attribute [local instance] AddCircle.AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_initial_interval_eq_of_parametric_curve_and_sobolev_solution
     (c₀ : SmoothImmersion (I := I) (M := M))
@@ -1699,8 +1677,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] {n : ℕ}
-
-attribute [local instance] AddCircle.AddCircleClassicalDerivative.instNeZeroNatFinrankReal_differentialGeometry
 
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.exists_initial_interval_eq_of_parametric_curves_of_retraction
     (c₀ : SmoothImmersion (I := I) (M := M))

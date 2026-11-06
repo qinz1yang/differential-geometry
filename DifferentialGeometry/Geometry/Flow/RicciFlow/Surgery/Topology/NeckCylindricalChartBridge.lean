@@ -14,6 +14,7 @@ open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.RicciFlow.StandardCap
 open scoped Manifold ContDiff Topology ENNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 

@@ -70,7 +70,6 @@ variable {E H M : Type*}
   [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-local instance CompleteInitialCurvatureControl.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem initialControl_gram_continuous

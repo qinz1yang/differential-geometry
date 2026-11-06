@@ -8,12 +8,10 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverScalin
 set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 namespace DifferentialGeometry.Geometry
 
-instance ClassificationScaling.euclideanFourFinrankFact :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
-instance ClassificationScaling.euclideanThreeFinrankFact :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
+open scoped EuclideanSpace
 
 section Classification
 

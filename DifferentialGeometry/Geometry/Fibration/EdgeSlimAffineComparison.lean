@@ -21,8 +21,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem slim_value_arith {sj a ηj ηi uj ui c E vs m θ : ℝ} (hsj : 0 < sj)
     (hs2 : sj < 101 / 100) (ha : a = 1 ∨ a = -1) (hj : |ηj - uj| < vs) (hi : |ηi - ui| < m)
     (hRA : |sj * uj - a * ui - sj * c| < E) (hθ : 0 < θ) (hθ1 : θ < 1)

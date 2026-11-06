@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Boundary.ProductHalfSpace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCap
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
@@ -35,7 +36,6 @@ private theorem cylinderEmbedding_apply_tube (z : TubeDomain) :
     cylinderEmbedding (z.1, (z.2 : ℝ)) = standardNeckTubeFun z :=
   cylinderEmbedding_spec.2 z
 
-local instance StandardNeckTubeEmbedding.instFactLtRealNegOfNat_differentialGeometry_1 : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 private def neckTubeInclusion (z : TubeDomain) : Sphere 2 × ℝ :=
   (z.1, (z.2 : ℝ))

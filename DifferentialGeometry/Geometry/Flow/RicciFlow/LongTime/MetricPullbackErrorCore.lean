@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HStep
 public import DifferentialGeometry.Analysis.Calculus.LandauUniform
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -20,8 +21,7 @@ open scoped Manifold ContDiff Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-instance neZero_finrank_euclidean3 : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) :=
-  ⟨by simp⟩
+
 
 def wbEta (k : ℕ) (ℓ B ε : ℝ) : ℝ :=
   landauEta (stepConst (EuclideanSpace ℝ (Fin 3)) k ℓ) B (ε / 2) k

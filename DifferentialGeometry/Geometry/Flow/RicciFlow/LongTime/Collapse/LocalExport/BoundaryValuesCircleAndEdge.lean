@@ -28,10 +28,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 private theorem delta_ge_one_BCG4 {β₂ Δ : ℝ} (hβ₂ : 0 < β₂)
     (hβ₂small : β₂ < 1 / 100) (hΔ : 100 / β₂ < Δ) : 1 ≤ Δ := by

@@ -19,6 +19,7 @@ set_option autoImplicit false
 noncomputable section
 open DifferentialGeometry Bundle
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
@@ -427,8 +428,6 @@ theorem no_geometricStructure_puncturedModel (g : SmoothRiemannianMetric (𝓡 3
 section SphericalProduct
 
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-
-local instance instFactRegressions : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 def neckPole : SpatialNeckSphere := ⟨EuclideanSpace.single 0 1, by simp⟩
 

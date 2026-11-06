@@ -11,14 +11,12 @@ noncomputable section
 open Set Function Metric
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 local instance diskCharts_ASML1F : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
-
-local instance fact_finrank_three :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem northPole_val : ((northPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
     EuclideanSpace ℝ (Fin 3)) = EuclideanSpace.single 2 1 := rfl

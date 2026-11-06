@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorExistence
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -31,8 +32,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "P2" => Fin (Module.finrank ℝ E3 - Module.finrank ℝ ℝ) → ℝ
 
-local instance slimFactorOrientationFinrank : NeZero (Module.finrank ℝ E3) :=
-  ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
+
 
 variable {M : Type*} [instMetricM : MetricSpace M] [instChartedM : ChartedSpace E3 M]
   [instManifoldM : IsManifold 𝓘(ℝ, E3) ∞ M] [instSigmaM : SigmaCompactSpace M]

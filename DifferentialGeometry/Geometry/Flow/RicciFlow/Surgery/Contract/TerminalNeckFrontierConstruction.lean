@@ -17,6 +17,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Topology (SmoothTwoSidedCollar symmetricOpenInterval)
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.Surgery.Contract
 universe u
 variable {D : OneStepIncoming.{u}} {W : SmoothSphericalRegion D.stage} {ε : ℝ}

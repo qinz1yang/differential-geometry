@@ -18,7 +18,7 @@ open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Topology.ThreeM
 open DifferentialGeometry.Geometry.Riemannian Bundle
 open Filter Set
 open scoped Topology Manifold ContDiff
-attribute [local instance] sphereDimension cylinderDimension
+open scoped EuclideanSpace
 namespace DifferentialGeometry.Geometry.Collapse
 
 theorem dihedralSphereAlignment

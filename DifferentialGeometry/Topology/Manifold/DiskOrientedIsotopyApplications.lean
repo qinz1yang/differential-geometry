@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.DiskOrientedIsotopy
+public import DifferentialGeometry.Topology.Attachment.Basic
 
 @[expose] public section
 
@@ -19,9 +20,6 @@ local instance diskChartsOrientedApp : ChartedSpace (EuclideanHalfSpace 2) (Clos
 
 local instance diskSmoothOrientedApp : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
-
-local instance closedCellPreconnectedOrientedApp : PreconnectedSpace (ClosedCell 2) :=
-  closedCell_two_preconnectedSpace
 
 theorem preservesOrientation_iff_exists_diskIsotopy
     (o : ManifoldOrientation (𝓡∂ 2) (ClosedCell 2) 2)

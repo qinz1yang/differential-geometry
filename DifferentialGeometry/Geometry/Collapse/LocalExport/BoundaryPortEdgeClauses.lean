@@ -23,8 +23,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 section Section
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -58,7 +56,6 @@ theorem LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.edgeB_section_phys
 end Section
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem stageDomain_one (Δ : ℝ) : boundaryStageDomain Δ 1 = 20 * Δ :=
   rfl

@@ -21,8 +21,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem sign_row_comp_adjoint {a : ℝ} (ha : a = 1 ∨ a = -1) :
     (a • ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1))).comp
         (ContinuousLinearMap.adjoint (a • ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 1)))) =

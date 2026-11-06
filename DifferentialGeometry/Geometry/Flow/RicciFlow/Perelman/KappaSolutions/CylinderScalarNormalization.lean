@@ -12,6 +12,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle
@@ -26,8 +28,6 @@ local notation "Cylinder" => SphereTwo × ℝ
 local notation "CylinderI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "sphereMetric" => roundMetric (E := SphereAmbient) (n := 2)
 
-local instance scalarCylinderSphereDimension :
-    Fact (Module.finrank ℝ SphereAmbient = 2 + 1) := ⟨by simp⟩
 local instance scalarCylinderSphereC1 : IsManifold (𝓡 2) 1 SphereTwo :=
   IsManifold.of_le (n := ∞) (by decide)
 local instance scalarCylinderC1 : IsManifold CylinderI 1 Cylinder :=
@@ -81,8 +81,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-local instance scalarCylinderBaseC1 : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 theorem cylinder_parameter_eq_one_of_scalar_base_one
     (g : SmoothRiemannianMetric I M) (T : ℝ) (hT : 0 < T)

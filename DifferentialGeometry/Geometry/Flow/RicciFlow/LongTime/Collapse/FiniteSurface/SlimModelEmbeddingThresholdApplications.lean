@@ -26,8 +26,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [local instance] nezero_finrank_euclidean_three_slimModelEmbedding
-
 universe u w
 
 theorem exists_slimChart_with_productModel {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ)

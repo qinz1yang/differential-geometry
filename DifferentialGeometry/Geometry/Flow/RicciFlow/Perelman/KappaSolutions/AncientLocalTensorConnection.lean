@@ -45,8 +45,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
-local instance ancientLocalTensorC1 : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 private local instance ancientLocalTensorC2 : IsManifold I 2 M :=
   IsManifold.of_le (n := ∞) (by decide)

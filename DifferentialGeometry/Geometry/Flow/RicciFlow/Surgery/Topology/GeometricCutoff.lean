@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Metric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCap
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 
 @[expose] public section
 
@@ -49,15 +50,8 @@ def InFixedHamiltonIveyRegion {X : Type*} [TopologicalSpace X]
 
 variable (H : ObservedHistory.{u}) (i : Fin H.eventCount)
 
-local instance terminalSecondCountable : SecondCountableTopology
-    (H.event i).incoming.terminalRegularOpen := by
-  let : SecondCountableTopology (H.stage i.castSucc).Carrier :=
-    ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace (H.stage i.castSucc).Carrier
-  infer_instance
 
-local instance terminalLocallyCompact : LocallyCompactSpace
-    (H.event i).incoming.terminalRegularOpen :=
-  ChartedSpace.locallyCompactSpace ThreeSpace (H.event i).incoming.terminalRegularOpen
+
 
 structure IncomingBackwardNeck {δ : ℝ} {k : ℕ}
     (neck : NormalizedNeck (H.event i).terminal.metric δ k) (r : ℝ) where

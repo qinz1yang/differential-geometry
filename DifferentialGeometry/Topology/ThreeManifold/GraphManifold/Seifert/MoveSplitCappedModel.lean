@@ -126,12 +126,11 @@ open scoped Manifold ContDiff Topology
 
 open DifferentialGeometry.Topology.Manifold
   (isLocalDiffeomorphAt_of_contMDiffOn_of_hasMFDerivAt_equiv)
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert.SplitTube
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
-
-local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 abbrev PlaneModel := (𝓘(ℝ, ℝ)).prod (𝓘(ℝ, ℝ))
 

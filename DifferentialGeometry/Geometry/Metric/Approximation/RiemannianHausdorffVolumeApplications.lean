@@ -12,6 +12,7 @@ noncomputable section
 
 open Bundle Manifold Set Filter MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Metric
 
@@ -77,9 +78,6 @@ theorem lengthMetric_normalizedHausdorffMeasure_comparison_sixtyFour
   have hEnorm : IsMetricNorm (I := I) (M := M) g := isMetricNorm_of_riemannianBundle (I := I) g
   exact ⟨normalizedHausdorffMeasure_le_sixtyFour_riemannianVolumeMeasure' g hEnorm hdim s,
     riemannianVolumeMeasure_le_sixtyFour_normalizedHausdorffMeasure' g hEnorm hdim s⟩
-
-instance roundThreeSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
 
 theorem roundThreeSphere_normalizedHausdorffMeasure_comparison_sixtyFour
     (s : Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)) :

@@ -24,8 +24,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 def signClamp (a : ℝ) : ℝ := max (-1) (min 1 a)
 
 theorem abs_signClamp_le (a : ℝ) : |signClamp a| ≤ 1 := by

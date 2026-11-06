@@ -20,8 +20,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem opNorm_lt_of_pointwise {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) {R : ℝ} (hR : 0 < R)
     {x : X} {k : ℕ} (F : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] EuclideanSpace ℝ (Fin k)) {c θ : ℝ}

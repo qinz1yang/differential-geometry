@@ -32,11 +32,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
-local instance ancientCovariantC1 : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
 
-local instance ancientCovariantC2 : IsManifold I 2 M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
+
 
 theorem solution_connectionEndomorphism_continuousWithinAt
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

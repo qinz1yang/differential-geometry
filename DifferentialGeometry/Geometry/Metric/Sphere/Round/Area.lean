@@ -40,13 +40,13 @@ open Bundle Manifold Metric Set Module MeasureTheory
 open DifferentialGeometry.Integral.Measure (paramDensity paramGramMatrix paramGramMatrix_apply
   modelHaar riemannianVolumeMeasure)
 open scoped Manifold ContDiff RealInnerProductSpace ENNReal Topology Matrix
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-instance Area.instFactEqNatFinrankRealEuclideanSpaceFinOfNatHAdd_differentialGeometry : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 private instance : Fact (Module.finrank ℝ E2 = 1 + 1) := ⟨by simp⟩
 
 variable {v : E3}

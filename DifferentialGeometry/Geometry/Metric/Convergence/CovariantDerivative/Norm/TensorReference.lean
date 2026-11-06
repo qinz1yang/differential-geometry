@@ -18,8 +18,6 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-local instance TensorReference.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
-local instance TensorReference.instIsManifoldRealOfNatWithTopENat_differentialGeometry : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
 private theorem tensor02_norm_eq_iterCov
     (A : Tensor0SField (I := I) (M := M) ∞ 2)

@@ -14,6 +14,8 @@ public import DifferentialGeometry.Geometry.Operator.ModelChange
 set_option autoImplicit false
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle
@@ -254,9 +256,6 @@ theorem normalized_nonflat_three_shrinker_round_or_mass_of_noncompact_mass
       hnco f hsoliton hnormal hcompact
     exact Or.inl ⟨hcompact, hround.1, hround.2⟩
   · exact Or.inr (hnoncompactMass hcompact)
-
-instance euclideanThreeFinrankFact :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 omit [CompleteSpace E] [I.Boundaryless] in
 theorem normalizedShrinkerMass_pullbackMetricCross

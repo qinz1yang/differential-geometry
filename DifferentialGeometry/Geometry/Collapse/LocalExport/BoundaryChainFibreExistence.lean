@@ -22,10 +22,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem exists_chainE_with_boundaryFibres_and_cuspCores_of_empty (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
     ∃ (Ξ Γ Sg eg c cw : Fin 3 → ℝ), BoundaryChainChoiceValidity Ξ Γ Sg eg c cw cadj ∧

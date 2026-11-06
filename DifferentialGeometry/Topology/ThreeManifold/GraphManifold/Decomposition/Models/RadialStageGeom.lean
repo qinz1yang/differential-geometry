@@ -57,7 +57,7 @@ theorem radialCut_coverFacts : CutCoverFacts radialStage radialCut where
     linarith
   zero_cusp_disjoint i _ := Fin.elim0 i
 
-local instance radialStage_edgeEnd_isEmpty : IsEmpty radialCutRows.edge.EdgeEnd :=
+instance radialCutEdgeEndIsEmpty : IsEmpty radialCutRows.edge.EdgeEnd :=
   radialCut_edgeEnd_isEmpty
 
 theorem radialCut_horizontalDisks : radialCutRows.edge.horizontalDisks = ∅ :=

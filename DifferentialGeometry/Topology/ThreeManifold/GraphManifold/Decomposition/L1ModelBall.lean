@@ -12,11 +12,9 @@ noncomputable section
 open Set Function Metric
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold Manifold
 open scoped ContDiff Topology Manifold InnerProductSpace
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-
-local instance fact_finrank_three_ball :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 abbrev northVec : EuclideanSpace ℝ (Fin 3) := (northPole : EuclideanSpace ℝ (Fin 3))
 

@@ -26,8 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-local instance ascrIsManifoldOne : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 def scalarCurvatureDistanceTail (g : SmoothRiemannianMetric I M) (p : M)
     (rho : ℝ) : ℝ≥0∞ :=

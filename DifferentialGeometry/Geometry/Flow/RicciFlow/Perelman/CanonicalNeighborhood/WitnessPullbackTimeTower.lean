@@ -32,8 +32,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private local instance pullbackTimeSourceC1 : IsManifold I 1 N :=
   IsManifold.of_le (n := ∞) (by decide)
-local instance pullbackTimeTargetC1 : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 omit [T2Space M] in
 theorem exists_partial_pullback_time_tower

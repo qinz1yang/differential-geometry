@@ -69,11 +69,6 @@ private local instance backwardComparisonC1
 private local instance backwardComparisonSphereDimension :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-local instance backwardComparisonBufferSigma (epsilon : ℝ) :
-    SigmaCompactSpace (spatialNeckBuffer epsilon) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen SpatialNeckCylinderModel (spatialNeckBuffer epsilon).isOpen)
-
 private theorem ancientMetricTensor_contDiffOn
     (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) ancientTimeInterval)
     {a b : ℝ} (hab : a < b) (hb : b ≤ 0) (x : F.M) :

@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBi
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NormalizedSequence
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorBudget
 public import DifferentialGeometry.Geometry.Metric.MetricAgreement
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
 @[expose] public section
 
@@ -91,10 +92,6 @@ theorem volume_and_curvature_data_at_scale :
   exact mul_div_add_three_lt_distance_div_scale hD hRD h2nu hr hru
 
 attribute [local instance] interiorCharted interiorManifold
-
-local instance connectedSpace_interior (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier] :
-    ConnectedSpace (W.pieceInterior ⊤) :=
-  Seifert.connectedSpace_pieceInterior_top W
 
 variable (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
   (g : SmoothRiemannianMetric W.model W.Carrier)

@@ -11,6 +11,7 @@ noncomputable section
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 universe u
 
@@ -21,10 +22,6 @@ local instance ballChartsCapBallApp : ChartedSpace (EuclideanHalfSpace 3) (Close
 
 local instance ballSmoothCapBallApp : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
-
-local instance sphereDimFourCapBallApp :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨by simp⟩
 
 theorem SphereCutCapped.exists_capUnion_sphere {W : CompactCarrier.{u}} {S : SphereSeam W}
     {n : ℕ} {E : BoundaryTori W n} (X : SphereCutCapped W S E) (P : PieceEmbedding W) (j : Fin 2)

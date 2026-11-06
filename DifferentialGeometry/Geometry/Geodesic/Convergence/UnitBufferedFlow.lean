@@ -37,6 +37,7 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Separation.CompletelyRegular
 import all Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -138,11 +139,8 @@ theorem bufferedUnitLift_eq_geodesicFlow
   rw [hinit] at hflow
   exact hflow
 
-instance UnitBufferedFlow.realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-instance UnitBufferedFlow.realRiemannianContinuous :
-    IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
-  isMetricNorm_euclideanMetric.isContinuousRiemannianBundle
+
 
 theorem realUnitBufferedLift_geodesicFlow (q : ℝ) (hq : q ∈ Metric.ball 0 3)
     (w : TangentSpace 𝓘(ℝ, ℝ) q)

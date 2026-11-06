@@ -37,8 +37,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-local instance normalizedNormC1 : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 theorem weighted_error_covariant_norm_tendsto
     (g : ℝ → SmoothRiemannianMetric I M)

@@ -28,8 +28,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 private theorem register_chainEJA_scale_bounds {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
     (R : ClosedStaticRegister (earlyDataShared K) T) {W : CompactCarrier.{u}}

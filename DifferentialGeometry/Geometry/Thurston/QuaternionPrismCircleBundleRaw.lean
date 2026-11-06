@@ -47,10 +47,11 @@ open DifferentialGeometry.Geometry.QuaternionPrismQuotientAction
 open DifferentialGeometry.Geometry.QuaternionProjective
 open DifferentialGeometry.Geometry.QuaternionAmbientHopf
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 attribute [local instance] uliftChartedSpace isManifold_ulift finrank_real_complex_fact'
 
-attribute [local instance] projectivePlaneFinrank EuclideanSpace.instFactEqNatFinrankFin
+attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
 
 namespace DifferentialGeometry.Geometry.QuaternionPrismCircleBundleRaw
 
@@ -529,7 +530,7 @@ noncomputable def prismHopfCircleFibration (n : ℕ) [NeZero n] :
   letI : IsManifold (SurfaceModel.model realProjectivePlaneSurface.kind) ∞
       RealProjectivePlane := by
     change IsManifold (𝓡 2) ∞ RealProjectivePlane
-    exact projectivePlaneManifold
+    exact inferInstance
   letI : (SurfaceModel.model realProjectivePlaneSurface.kind).Boundaryless :=
     projectivePlaneSurfaceBoundaryless
   have hlocal : ∀ y : RealProjectivePlane,

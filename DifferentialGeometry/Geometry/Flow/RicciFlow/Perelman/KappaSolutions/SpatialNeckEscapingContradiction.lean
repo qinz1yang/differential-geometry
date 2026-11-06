@@ -29,8 +29,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
-local instance escapingNeckC1 : IsManifold I 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 theorem SpatialNeckSideData.exists_scalar_bounded_subsequence
     {h : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}

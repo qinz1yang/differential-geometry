@@ -64,3 +64,15 @@ theorem le_four_mul_of_inv_max_sub_le
     ((inv_le_inv₀ (by positivity : 0 < 4 * Q) (hq.trans_le (le_max_left q R))).mp hlower)
 
 end DifferentialGeometry.Analysis.Calculus
+
+namespace Real
+
+instance fact_neg_two_lt_two : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
+
+end Real
+
+namespace Real
+
+instance fact_neg_one_lt_one : Fact ((-1 : ℝ) < 1) := ⟨by norm_num⟩
+
+end Real

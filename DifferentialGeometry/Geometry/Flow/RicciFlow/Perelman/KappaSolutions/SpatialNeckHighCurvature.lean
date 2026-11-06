@@ -34,8 +34,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
-local instance highCurvatureNeckC1 : IsManifold I 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 theorem not_tendsto_scalar_spatialNeck_centers_of_nonnegative
     {h : SmoothRiemannianMetric I N} {marks : ℕ → SpatialNeckSphere}

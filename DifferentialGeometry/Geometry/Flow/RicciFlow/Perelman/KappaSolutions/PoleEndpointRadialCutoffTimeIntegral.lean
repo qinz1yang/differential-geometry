@@ -32,7 +32,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance PoleEndpointRadialCutoffTimeIntegral.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
 local instance PoleEndpointRadialCutoffTimeIntegral.instTopology : TopologicalSpace F.M := F.topology
 local instance PoleEndpointRadialCutoffTimeIntegral.instCharted : ChartedSpace H F.M := F.charted
 local instance PoleEndpointRadialCutoffTimeIntegral.instSmooth : IsManifold I ∞ F.M := F.smooth

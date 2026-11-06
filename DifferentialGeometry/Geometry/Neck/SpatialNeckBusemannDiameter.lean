@@ -34,8 +34,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsContinuousRiemannianBundle E (fun q : N => TangentSpace I q)]
   [IsRiemannianManifold I N]
 
-local instance neckDiameterC1 : IsManifold I 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 namespace SpatialNeckWitness
 

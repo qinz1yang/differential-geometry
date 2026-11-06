@@ -38,6 +38,7 @@ noncomputable section
 
 open Set Function Manifold DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 universe u
 

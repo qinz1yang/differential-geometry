@@ -34,8 +34,6 @@ end CForm
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 section Zero
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]

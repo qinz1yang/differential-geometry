@@ -62,14 +62,11 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff Topology NNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-local instance CylinderBackwardConvergence.instFactEqNatFinrankRealThreeSpaceHAddOfNat : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 
-local instance (priority := high) instNeckBufferManifoldOne (δ : ℝ) :
-    IsManifold NeckCylinderModel 1 (neckBuffer δ) :=
-  inferInstance
 
 local instance (priority := high) instNeckBufferSigmaCompact (δ : ℝ) : SigmaCompactSpace (neckBuffer δ) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -93,9 +90,6 @@ local instance (priority := high) instNeckModelNormedSpace :
     NormedSpace ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) :=
   inferInstance
 
-local instance (priority := high) instNeckModelFiniteDimensional :
-    FiniteDimensional ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) :=
-  inferInstance
 
 private theorem exists_nat_mul_bounds_of_pos {h a b : ℝ}
     (hh : 0 < h) (ha : 0 < a) (hab : a + 2 * h ≤ b) :

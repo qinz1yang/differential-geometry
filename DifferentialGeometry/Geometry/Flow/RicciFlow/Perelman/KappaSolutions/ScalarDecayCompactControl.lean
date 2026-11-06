@@ -41,8 +41,7 @@ variable [FiniteDimensional ℝ E] [CompleteSpace E]
   [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] [ConnectedSpace M]
 
-local instance scalarDecayIsManifoldOne : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 theorem exists_compact_exceptional_ball_of_scalar_decay
     (g : SmoothRiemannianMetric I M) (hcomplete : RiemannianMetricComplete g) (p : M)

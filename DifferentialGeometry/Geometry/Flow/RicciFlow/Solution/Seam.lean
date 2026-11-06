@@ -19,8 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-local instance SolutionSeam.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
-local instance SolutionSeam.instIsManifoldRealOfNatWithTopENat_differentialGeometry : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+
 
 private theorem metric_inner_hasDerivWithinAt_of_joint_ricciFlow
     (g : ℝ → SmoothRiemannianMetric I M) {a b t : ℝ} (hab : a < b)

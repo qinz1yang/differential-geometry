@@ -28,8 +28,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
-local instance UniformCovariantTensorNorm.uniformCovTensorC1 : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
+
 
 omit [BoundarylessManifold I M] in
 theorem uniform_tensor02_covariant_norm_on_compact_closedWindow {D : RealTimeInterval}

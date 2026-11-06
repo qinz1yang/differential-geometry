@@ -18,7 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [IsManifold I ∞ M]
   [TopologicalSpace N] [ChartedSpace H N] [T2Space N] [IsManifold I ∞ N]
 
-local instance instCompleteSpaceQuadraticBounds : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem isMetricApproximationOn.inner_sub_abs_le
     {Φ : PartialDiffeomorph I I M N ∞} {K : Set M} {p : ℕ} {ε : ℝ}

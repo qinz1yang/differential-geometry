@@ -37,13 +37,12 @@ set_option autoImplicit false
 noncomputable section
 
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Soliton
 open DifferentialGeometry.Geometry
 
 variable {k d : Nat}
-instance sphereFinrankFact :
-    Fact (Module.finrank Real (EuclideanSpace Real (Fin (k + 1))) = k + 1) := ⟨by simp⟩
 
 theorem canonicalMetric_roundCylinder (hk : 2 ≤ k)
     (x : Real) (hx : x < 1) :

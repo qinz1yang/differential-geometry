@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskNormalT
 public import Mathlib.Topology.VectorBundle.Hom
 public import DifferentialGeometry.Geometry.Submanifold.MeanCurvature
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskFirstVariation
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 
 @[expose] public section
 
@@ -28,7 +29,6 @@ private local instance : MeasurableSpace D := borel D
 private local instance : BorelSpace D := ⟨rfl⟩
 private local instance : LocallyCompactSpace D :=
   (D : TopologicalSpace.Opens ℂ).isOpen.locallyCompactSpace
-local instance instSigmaCompactSpaceNormalFirstIntegral : SigmaCompactSpace D := by infer_instance
 
 private theorem exists_disk_orthonormal_basis
     (gD : SmoothRiemannianMetric 𝓘(ℝ, ℂ) D) (q : D) :

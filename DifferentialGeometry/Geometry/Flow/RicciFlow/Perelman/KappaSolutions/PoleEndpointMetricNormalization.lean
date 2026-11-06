@@ -61,8 +61,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {D : RealTimeInterval} (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance backwardEndpointComplete : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
 local instance backwardEndpointTopology : TopologicalSpace F.M := F.topology
 local instance backwardEndpointCharted : ChartedSpace H F.M := F.charted
 local instance backwardEndpointSmooth : IsManifold I ∞ F.M := F.smooth
@@ -173,8 +171,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : RealTimeInterval}
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance normalizedEndpointComplete : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact

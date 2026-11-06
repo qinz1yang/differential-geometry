@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Metric.DeTurck.ConnectionDifference.
 set_option autoImplicit false
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open DifferentialGeometry.Tensor.Coordinates
@@ -22,9 +24,6 @@ open scoped Manifold ContDiff _root_.Topology BigOperators
 
 abbrev CylinderConnection.SphereModel := EuclideanSpace ℝ (Fin 2)
 abbrev CylinderConnection.CylinderModel := CylinderConnection.SphereModel × ℝ
-
-local instance cylinderConnectionSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem shrinkingCylinder_chartChristoffelContraction (s : ℝ) (hs : s < 1)
     (p : SpatialNeckCylinder) (y : CylinderConnection.CylinderModel)

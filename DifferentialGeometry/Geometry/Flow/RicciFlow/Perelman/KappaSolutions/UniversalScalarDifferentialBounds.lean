@@ -31,9 +31,7 @@ theorem threeSpace_finrank_cast_eq_three : ((Module.finrank ℝ ThreeSpace : ℕ
 private local instance threeSpace_finrank_neZero : NeZero (Module.finrank ℝ ThreeSpace) :=
   ⟨by rw [finrank_threeSpace_eq_three]; norm_num⟩
 
-local instance scalarDifferentialC1 {D : RealTimeInterval}
-    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D) : IsManifold ThreeSpaceModel 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 private local instance scalarDifferentialC2 {D : RealTimeInterval}
     (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D) : IsManifold ThreeSpaceModel 2 F.M :=

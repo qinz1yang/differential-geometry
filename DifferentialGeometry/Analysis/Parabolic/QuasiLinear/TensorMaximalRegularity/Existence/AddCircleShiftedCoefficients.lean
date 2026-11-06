@@ -20,6 +20,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.E
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleLaplacian
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.Multiplication
 public import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -911,7 +912,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
-local instance AddCircleShiftedCoefficients.instNeZeroNatFinrankReal_differentialGeometry_3 : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 local instance AddCircleShiftedCoefficients.scalarTensorHsNormedSpace
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :
     NormedSpace ℝ (TensorHs g 0 0 a) := inferInstance

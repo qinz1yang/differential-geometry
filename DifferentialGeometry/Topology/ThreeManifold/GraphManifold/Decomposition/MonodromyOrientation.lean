@@ -8,6 +8,7 @@ public import Mathlib.Analysis.Complex.RealDeriv
 public import DifferentialGeometry.Topology.FixedPoint.Brouwer
 public import DifferentialGeometry.Topology.Handle.Manifold
 public import DifferentialGeometry.Topology.Manifold.IsotopyOrientationModel
+public import DifferentialGeometry.Topology.Attachment.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -55,8 +56,6 @@ local instance diskSmoothMonodromy : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :
 
 attribute [local instance] finrank_real_complex_fact'
 
-local instance closedCellNonemptyMonodromy : Nonempty (ClosedCell 2) :=
-  ⟨closedCellCenter 2⟩
 
 theorem det_eq_det_of_invariant_of_fixed {V W G : Type*} [AddCommGroup V] [Module ℝ V]
     [FiniteDimensional ℝ V] [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W]

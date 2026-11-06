@@ -12,6 +12,7 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 

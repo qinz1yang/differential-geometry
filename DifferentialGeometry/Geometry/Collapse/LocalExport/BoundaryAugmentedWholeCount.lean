@@ -25,8 +25,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 def imageMeetingList {X M : Type*} (f : X → M) (J : Set X) (S : X → Set X) (D : Set M) :
     Set X :=
   {k | k ∈ J ∧ (f '' S k ∩ D).Nonempty}
@@ -155,7 +153,6 @@ end LocalChartFamilyWithEdgeFamilyOn
 end RowLists
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN LocalChartFamilyWithZeroModelsOn.instChartedN
   LocalChartFamilyWithZeroModelsOn.instMetricC

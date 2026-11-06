@@ -33,6 +33,8 @@ import all Mathlib.Topology.Metrizable.Basic
 set_option autoImplicit false
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open Set Filter _root_.Bundle
@@ -40,8 +42,6 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped _root_.Manifold ContDiff _root_.Topology
-
-local instance Cylindrical.instFactEqNatFinrankRealThreeSpaceHAddOfNat : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 
 variable {δ : ℕ → ℝ}
 

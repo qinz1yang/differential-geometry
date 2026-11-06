@@ -43,8 +43,7 @@ local instance instChartedSpaceFullMetricCurvature {B : ℝ} {hB : 0 < B} : Char
 local instance FullMetricCurvature.instIsManifoldRealEuclideanSpaceFinOfNatNatModelWithCornersSelfSomeENatTopInsertionQuotient {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
 private local instance : NeZero (Module.finrank ℝ FullMetricCurvature.CurvGE3) := ⟨by simp⟩
-local instance FullMetricCurvature.instT2SpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
-  radialCapAttachment_t2Space transitionEnd_pos hB
+
 private local instance {B : ℝ} {hB : 0 < B} : SigmaCompactSpace (InsertionQuotient hB) := by
   let : SecondCountableTopology (InsertionQuotient hB) := radialCapAttachment_secondCountableTopology transitionEnd_pos hB
   let : LocallyCompactSpace (InsertionQuotient hB) := ChartedSpace.locallyCompactSpace FullMetricCurvature.CurvGE3 (InsertionQuotient hB)

@@ -11,10 +11,9 @@ open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Geometry.Operator
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Neck
-
-instance Chart.instFactEqNatFinrankRealEuclideanSpaceFinOfNatHAdd_differentialGeometry : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 variable {F H M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace H] (J : ModelWithCorners ℝ F H)

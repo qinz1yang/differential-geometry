@@ -58,6 +58,7 @@ set_option autoImplicit false
 noncomputable section
 open Bundle
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace ContinuousAlternatingMap
 
@@ -108,9 +109,6 @@ private theorem ne_neg_of_continuous_ne_zero {f : X → Real}
 end
 
 namespace DifferentialGeometry.Geometry
-
-instance euclideanThreeFinrank :
-    Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 private theorem alternating_three_apply_neg
     (α : EuclideanSpace Real (Fin 3) [⋀^Fin 3]→L[Real] Real)

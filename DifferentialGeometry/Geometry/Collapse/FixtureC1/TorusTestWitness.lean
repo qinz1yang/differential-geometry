@@ -26,8 +26,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] torusMetricSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 def torusFirstAxisUnitVector : E3 := EuclideanSpace.single 0 1
 
 theorem norm_torusFirstAxisUnitVector : ‖torusFirstAxisUnitVector‖ = 1 := by

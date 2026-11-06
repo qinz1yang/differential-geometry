@@ -69,8 +69,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
 
-local instance ScalarDerivativeBounds.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
-local instance ScalarDerivativeBounds.instIsManifoldRealOfNatWithTopENat_differentialGeometry : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 private local instance : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
 
 theorem abs_deriv_scalar_le_of_curvature_jets

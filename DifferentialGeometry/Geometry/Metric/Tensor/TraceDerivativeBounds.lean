@@ -89,7 +89,6 @@ open TopologicalSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
-local instance instCompleteSpaceTraceDerivativeBounds : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem exists_iter_cov_metric_trace_first_two_bound_on_opens (r k : ℕ) :
     ∃ C > 0, ∀ (U : Opens E) (G : SmoothRiemannianMetric 𝓘(ℝ, E) U)

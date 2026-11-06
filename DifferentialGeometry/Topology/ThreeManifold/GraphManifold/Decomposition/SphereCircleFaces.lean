@@ -13,13 +13,12 @@ open Set Function Metric Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open DifferentialGeometry.Topology.Manifold Manifold
 open scoped Manifold ContDiff Topology InnerProductSpace
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
-
-local instance sphereCircleFacesDim : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 theorem stereo_neg_combination (u P : E3) {a : ℝ} (ha : 0 < a) :
     ((-(4 / a)) ^ 2 * a + 4)⁻¹ • (4 : ℝ) • (-(4 / a)) • u +

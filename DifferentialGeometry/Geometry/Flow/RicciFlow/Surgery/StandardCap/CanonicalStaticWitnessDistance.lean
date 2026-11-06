@@ -27,7 +27,7 @@ namespace DifferentialGeometry.RicciFlow.StandardCap
 
 abbrev CanonicalStaticWitnessDistance.E3 := EuclideanSpace ℝ (Fin 3)
 private local instance : Fact (Module.finrank ℝ CanonicalStaticWitnessDistance.E3 = 2 + 1) := ⟨by simp⟩
-attribute [local instance] quotientChartedSpace quotientIsManifold quotientT2Space
+attribute [local instance] quotientChartedSpace quotientIsManifold
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]

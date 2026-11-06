@@ -25,6 +25,7 @@ noncomputable section
 
 open Bundle Metric Module
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology
 

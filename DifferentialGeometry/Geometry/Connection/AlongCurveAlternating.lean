@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Connection.AlongCurve
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Alternating
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
 
 @[expose] public section
 
@@ -51,10 +52,6 @@ private theorem alternating_trivialization_symm_apply
   exact congrArg (fun b : F [⋀^Fin k]→L[ℝ] ℝ => b v)
     (ea.continuousLinearMapAt_symmL hxa a)
 
-instance AlongCurveAlternating.alternatingModelFiniteDimensional (k : ℕ) :
-    FiniteDimensional ℝ (F [⋀^Fin k]→L[ℝ] ℝ) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
-    (Module.finBasis ℝ F)).finiteDimensional_of_finite
 
 private theorem connectionForm_alternating_apply
     (cov : CovariantDerivative I F V) (k : ℕ)

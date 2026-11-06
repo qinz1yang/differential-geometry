@@ -77,6 +77,8 @@ import all Mathlib.Topology.Sequences
 
 @[expose] public section
 
+open scoped EuclideanSpace
+
 section
 noncomputable section
 

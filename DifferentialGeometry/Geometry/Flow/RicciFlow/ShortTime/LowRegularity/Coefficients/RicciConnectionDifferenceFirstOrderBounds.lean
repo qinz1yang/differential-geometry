@@ -42,7 +42,6 @@ variable
 
 open DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
-local instance RicciConnectionDifferenceFirstOrderBounds.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in

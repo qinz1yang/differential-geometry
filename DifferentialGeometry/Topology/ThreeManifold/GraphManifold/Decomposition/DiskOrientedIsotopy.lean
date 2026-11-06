@@ -7,6 +7,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskBoundaryDiffeomorphism
 public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
 public import DifferentialGeometry.Topology.Manifold.AddCircle.DiffeomorphLift
+public import DifferentialGeometry.Topology.Attachment.Basic
 
 @[expose] public section
 
@@ -31,9 +32,6 @@ attribute [local instance] finrank_real_complex_fact'
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
 local notation "𝔸" => Complex.orthonormalBasisOneI.repr
-
-local instance closedCellPreconnectedOriented : PreconnectedSpace (ClosedCell 2) :=
-  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.closedCell_two_preconnectedSpace
 
 theorem addCircle_diffeomorphCircle_neg (w : AddCircle (1 : ℝ)) :
     AddCircle.diffeomorphCircle (-w) = (AddCircle.diffeomorphCircle w)⁻¹ := by

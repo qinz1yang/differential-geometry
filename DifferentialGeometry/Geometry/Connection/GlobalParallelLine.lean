@@ -32,8 +32,6 @@ attribute [local instance] DifferentialGeometry.normedSpaceTangentSpace
 attribute [-instance] DifferentialGeometry.Geometry.Riemannian.Variation.tangentVectorBundle
 attribute [-instance] DifferentialGeometry.Geometry.Riemannian.Variation.tangentFiberBundle
 
-local instance unitLineTangentT2Space (x : M) : T2Space (TangentSpace I x) :=
-  FiberBundle.t2Space E (TangentSpace I) x
 
 local instance unitLineTangentFiberBundle :
     FiberBundle E (TangentSpace I : M → Type _) :=

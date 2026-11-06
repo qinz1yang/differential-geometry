@@ -22,10 +22,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem no_clopen_compact_base_part {X H : Type*} [TopologicalSpace X] [T2Space X]
     [ConnectedSpace X] [TopologicalSpace H] (f : X → H) (U : Set X) (Bs : Set H) (hU : IsOpen U)

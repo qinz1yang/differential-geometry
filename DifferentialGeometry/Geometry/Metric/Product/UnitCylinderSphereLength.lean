@@ -12,11 +12,9 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set
 open DifferentialGeometry.Geometry
 open scoped Manifold ContDiff _root_.Topology ENNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-
-local instance cylinderSphereLengthDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

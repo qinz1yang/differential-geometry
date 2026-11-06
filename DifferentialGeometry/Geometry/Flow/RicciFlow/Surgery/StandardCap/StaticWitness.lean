@@ -36,8 +36,7 @@ local instance StaticWitness.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace StaticWitness.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance StaticWitness.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
-local instance StaticWitness.quotientT2Space {B : ℝ} {hB : 0 < B} :
-    T2Space (InsertionQuotient hB) := radialCapAttachment_t2Space transitionEnd_pos hB
+
 private local instance quotientRegularSpace {B : ℝ} {hB : 0 < B} :
     RegularSpace (InsertionQuotient hB) :=
   (radialCapAttachmentHomeomorph transitionEnd_pos hB).isEmbedding.isInducing.regularSpace

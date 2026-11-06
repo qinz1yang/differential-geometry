@@ -23,10 +23,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem one_sub_cfsRamp_eq_edgeHeightProfile (u : ℝ) :
     1 - cfsRamp edgeTransition 8 9 u = edgeHeightProfile u := by

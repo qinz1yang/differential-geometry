@@ -17,6 +17,7 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
 public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -127,8 +128,6 @@ theorem splittingProductDiffeomorph_metric
   rw [hmap]
   exact splittingProductMap_metric g hr hnorm e
 
-local instance realProductRegularityDimension : NeZero (Module.finrank ℝ ℝ) :=
-  ⟨by rw [Module.finrank_self]; decide⟩
 
 def realProductDiffeomorph :=
   splittingProductDiffeomorph (r := 2) realFrameMetric le_rfl realFrameMetric_enorm

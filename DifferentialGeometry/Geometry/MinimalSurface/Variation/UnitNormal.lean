@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.StabilityConformal
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormalLinear
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.UnitNormalLocal
 public import DifferentialGeometry.Topology.Manifold.Orientation
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 
 @[expose] public section
 
@@ -198,7 +199,7 @@ private local instance (N : TopologicalSpace.Opens ℂ) : MeasurableSpace N := b
 private local instance (N : TopologicalSpace.Opens ℂ) : BorelSpace N := ⟨rfl⟩
 private local instance (N : TopologicalSpace.Opens ℂ) : LocallyCompactSpace N :=
   N.isOpen.locallyCompactSpace
-local instance UnitNormal.instSigmaCompactSpaceSubtypeComplexMemOpens_differentialGeometry (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N := by infer_instance
+
 
 variable [T3Space M]
 

@@ -11,6 +11,7 @@ public import Mathlib.Analysis.CStarAlgebra.Classes
 noncomputable section
 open Set Metric Filter Topology Manifold Module
 open scoped ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.Manifold
 

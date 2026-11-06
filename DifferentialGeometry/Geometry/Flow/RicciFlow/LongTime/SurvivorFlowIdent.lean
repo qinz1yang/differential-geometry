@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowBasic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNonnegativeHistory
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -18,11 +19,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-instance backwardSurvivorDomain_sigmaCompact (K : ObservedHistory.{u})
-    (first last : Fin (K.eventCount + 1)) (hle : first ≤ last) :
-    SigmaCompactSpace (K.backwardSurvivorDomain first last hle) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel (K.backwardSurvivorDomain first last hle).isOpen)
 
 theorem lt_time_succ_of_mem_stageDomain (K : ObservedHistory.{u}) (i : Fin K.eventCount)
     {ρ : ℝ} (hρ : ρ ∈ K.stageDomain i.castSucc) : ρ < K.time i.succ := by

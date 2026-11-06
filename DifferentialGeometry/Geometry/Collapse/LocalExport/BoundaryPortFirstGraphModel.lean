@@ -23,8 +23,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-local instance instContinuousSMulPlaneBlock_KA6_BAUGP : ContinuousSMul ℝ (WithLp 2 (ℝ² × ℝ)) :=
-  IsBoundedSMul.continuousSMul
+
 
 section Network
 
@@ -33,8 +32,6 @@ variable {ι : Type*} [Fintype ι]
 end Network
 
 section Model
-
-attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -136,8 +133,6 @@ private theorem tcp_zero_affine_block_bounds_KA6_BAUGP (R : ℝ) (hR : 1 ≤ R)
 end BlockBounds
 
 section ModelFacts
-
-attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

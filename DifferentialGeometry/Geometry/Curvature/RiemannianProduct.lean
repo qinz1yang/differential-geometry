@@ -23,8 +23,7 @@ section Curvature
 variable [CompleteSpace E]
 variable [I.Boundaryless] [T2Space M]
 
-local instance upstreamRiemannianProductC1 : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 set_option backward.isDefEq.respectTransparency false in
 theorem metricRm04At_product_real_of_inner_eq

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapCoreTubeGluing
 
 @[expose] public section
@@ -18,7 +19,6 @@ local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "Band" => S2 × Icc (-1 : ℝ) 1
 local notation "Tube" => S2 × Icc (-2 : ℝ) 2
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 variable {M : ClosedOrientedManifold.{u} 3} (T : SphericalTubeSystem M)
 

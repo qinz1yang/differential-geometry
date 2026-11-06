@@ -32,6 +32,7 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -48,7 +49,6 @@ private local instance {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :
   radialCapAttachment_t2Space transitionEnd_pos hB
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [T2Space M] [IsManifold ThreeModel ∞ M]
-local instance FiniteStaticCapInclusion.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 variable {ι : Type} [Finite ι] {precision : ι → ℝ}
 variable (hδ : ∀ i, 0 < precision i) (f : ∀ i : ι, bufferedCylinder (precision i) → M)
 variable (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))

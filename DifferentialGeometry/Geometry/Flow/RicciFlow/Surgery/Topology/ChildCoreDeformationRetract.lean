@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import Mathlib.Topology.Homotopy.Equiv
 public import Mathlib.Algebra.Order.Chebyshev
@@ -563,7 +564,6 @@ section Manifold
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 omit [IsManifold ThreeModel ∞ M] in
 theorem frontier_range_tube_subset {a : T.Index}

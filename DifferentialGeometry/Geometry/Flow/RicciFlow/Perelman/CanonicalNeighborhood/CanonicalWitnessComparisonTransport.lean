@@ -24,8 +24,7 @@ universe u
 variable {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
 
-local instance canonicalWitnessComparisonTransportC1 : IsManifold ThreeSpaceModel 1 P :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 private theorem StrongNeck.comparison_jet_differentiableWithinAt_of_buffer
     {D : RealTimeInterval} {S : SolutionOn (I := ThreeSpaceModel) (M := P) D} (hS : IsSolutionOn S)

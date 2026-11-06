@@ -38,8 +38,6 @@ private local instance instNeckModelNormedAddCommGroup :
     NormedAddCommGroup (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
 private local instance instNeckModelNormedSpace :
     NormedSpace ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
-local instance NeckC1Alignment.instNeckModelFiniteDimensional :
-    FiniteDimensional ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
 private local instance instNeckModelCompleteSpace :
     CompleteSpace (EuclideanSpace ℝ (Fin 2) × ℝ) := inferInstance
 private local instance instNeckThreeSpaceNormedSpace : NormedSpace ℝ ThreeSpace := inferInstance

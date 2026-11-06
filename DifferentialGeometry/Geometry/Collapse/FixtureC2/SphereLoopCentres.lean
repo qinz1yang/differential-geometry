@@ -14,10 +14,11 @@ open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Coll
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-attribute [local instance] sphereDimension cylinderDimension sphereCompact sphereConnected
+attribute [local instance] sphereCompact sphereConnected
   intrinsicMetric intrinsicUniform intrinsicEMetric intrinsicPseudoMetric intrinsicBundle
   cylinderRiemannian cylinderContinuous cylinderComplete
 attribute [local instance] loop

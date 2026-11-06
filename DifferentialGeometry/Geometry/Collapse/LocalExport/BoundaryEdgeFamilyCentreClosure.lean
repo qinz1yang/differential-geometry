@@ -27,8 +27,6 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 section Interior
 
 variable (W : CompactCarrier.{u})
@@ -74,6 +72,5 @@ theorem EdgeFamilyOn.mem_closure_weakEdge {g : SmoothRiemannianMetric 𝓘(ℝ, 
 end EdgeCentre
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 end DifferentialGeometry.Geometry.Collapse

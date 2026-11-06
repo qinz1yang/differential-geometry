@@ -35,8 +35,6 @@ local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] instMetricN_LPA06_LPA02b
 
 attribute [local instance] instChartedN_LPA06_LPA02b

@@ -8,6 +8,8 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle
@@ -17,10 +19,6 @@ open CanonicalNeighborhood
 open scoped _root_.Manifold ContDiff _root_.Topology
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
-
-local instance ancientSimplyConnectedSurfaceSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨by norm_num [finrank_euclideanSpace_fin]⟩
 
 private local instance ancientSimplyConnectedSurfaceSphereConnected :
     ConnectedSpace SphereTwo := by

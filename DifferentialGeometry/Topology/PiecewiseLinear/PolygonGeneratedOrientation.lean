@@ -8,6 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.AmbientPolygonOrientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplicialWalkHomotopy
 public import DifferentialGeometry.Topology.PiecewiseLinear.WalkMonodromyHomotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 
 @[expose] public section
 
@@ -55,9 +56,7 @@ end Simplicial
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {K L : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [Finite L.faces] {n : ℕ}
 
-local instance finite_faceStarComplex_faces_polygonGenerated
-    (M : Geometry.SimplicialComplex ℝ E) [Finite M.faces] (s : Finset E) :
-    Finite (faceStarComplex M s).faces := (faceStarComplex_faces_finite M s).to_subtype
+
 
 open Classical in
 def IsGeneratedByPolygon {v₀ : (barycentricSubdivision L).vertices}

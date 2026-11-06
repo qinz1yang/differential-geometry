@@ -60,9 +60,9 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geo
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Geometry.SphericalProduct
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-attribute [local instance] sphereDimension cylinderDimension
 namespace DifferentialGeometry.Geometry.Collapse
 
 theorem dihedralStandard_integer_normalForm {γ : CylinderIsometry}

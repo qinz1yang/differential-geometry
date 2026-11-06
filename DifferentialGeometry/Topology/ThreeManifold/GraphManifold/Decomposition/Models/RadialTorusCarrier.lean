@@ -93,6 +93,8 @@ theorem carrier_connected : ConnectedSpace carrier.Carrier := by
   let connectedDisc_X135 : ConnectedSpace UnitDisc.{0} := unitDiscSurface.connected
   exact solidTorusDiscCircle.toHomeomorph.connectedSpace_iff.mpr inferInstance
 
+instance carrierConnected : ConnectedSpace carrier.Carrier := carrier_connected
+
 theorem boundary_exhausted : carrier.model.boundary carrier.Carrier = boundary.image := by
   rw [show boundary.image = solidTorusBoundary.{0}.image from
     BoundaryTori.shrink_image _ _ _]

@@ -23,8 +23,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem eq_zero_of_mem_frontier_of_descended {Y B : Type*} [TopologicalSpace Y]
     [TopologicalSpace B] {pr : Y → B} (hpr : Continuous pr) {M₂ : Set Y} {N : Set B}
     (hN : IsOpen N) {hh : B → ℝ} (hhc : ContinuousOn hh N)

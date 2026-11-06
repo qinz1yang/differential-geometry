@@ -69,9 +69,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 private local instance potentialFamilyMeasurable : MeasurableSpace M := borel M
 private local instance potentialFamilyBorel : BorelSpace M := ⟨rfl⟩
-local instance potentialFamilyComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
-local instance potentialFamilyOne : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [ConnectedSpace M] in
 theorem ΔG_add_const_mul (g : SmoothRiemannianMetric I M) (u v : C^∞⟮I, M; ℝ⟯) (c : ℝ)

@@ -306,6 +306,11 @@ theorem finrank_continuousAlternatingMap :
 
 end ElementaryCovectorBasis
 
+instance instFiniteDimensional {K : Type*} [NontriviallyNormedField K]
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace K E] [FiniteDimensional K E]
+    [CompleteSpace K] (k : Nat) : FiniteDimensional K (E [⋀^Fin k]→L[K] K) :=
+  (elementaryCovectorBasis (k := k) (Module.finBasis K E)).finiteDimensional_of_finite
+
 end ContinuousAlternatingMap
 
 end

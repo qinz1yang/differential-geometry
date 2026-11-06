@@ -3,6 +3,7 @@ module
 public import Mathlib.Topology.Order.ProjIcc
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ScalarSmulJet
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.LocalComposition
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -16,7 +17,6 @@ open DifferentialGeometry.Integral.L2
 variable {ι : Type*}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ℝ M]
   [IsManifold 𝓘(ℝ, ℝ) ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
-local instance TimeComposition.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 @[simp] theorem scalarH1ToContinuous_one
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) M) :

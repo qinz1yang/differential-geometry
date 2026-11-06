@@ -23,11 +23,10 @@ open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_old_seed_and_endpoint_outside_retained_cap_windows_of_nonneg_clock)
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (traced_weighted_minimum_restarts_on_fixed_incoming_stage)
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
-
-local instance PreparedSpatialClosedEventRestart.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 private theorem closed_event_restart_weight_nonneg (A : ℝ) (hA : 1 ≤ A) :
     0 ≤ DifferentialGeometry.Analysis.SingularBarrier.bound

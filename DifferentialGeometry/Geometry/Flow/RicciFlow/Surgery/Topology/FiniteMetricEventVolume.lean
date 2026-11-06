@@ -46,9 +46,9 @@ open DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.To
 open DifferentialGeometry.Manifold DifferentialGeometry.RicciFlow.StandardCap
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal
+open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
-instance FiniteMetricEventVolume.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 theorem exists_uniform_metricCutCapEvent_volume_bound :
     ∃ (c : ℝ) (hc : 4 ≤ c), ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧

@@ -25,8 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance surfaceProductNoncollapseMeasurable : MeasurableSpace M := borel M
 private local instance surfaceProductNoncollapseBorel : BorelSpace M := ⟨rfl⟩
-local instance surfaceProductNoncollapseC1 : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 variable [I.Boundaryless]
 

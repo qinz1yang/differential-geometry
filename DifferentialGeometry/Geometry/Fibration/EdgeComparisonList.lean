@@ -25,8 +25,6 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 section Kernel
 
 theorem zero_support_shell_of_lipschitz {Y : Type*} [PseudoMetricSpace Y] {ρ : Y → ℝ}

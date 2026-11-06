@@ -14,12 +14,11 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck
 open Set
 open scoped Manifold ContDiff ENNReal NNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
-
-local instance EnhancedProfileHypotheses.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 def coneTolerance : ℝ :=
   min (neckModelTolerance (1 / 4000000 / 26000)) (1 / 4000000 / 26000 / 64) / (13000 * 13000)

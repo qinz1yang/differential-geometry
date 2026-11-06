@@ -13,6 +13,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle
@@ -28,9 +30,6 @@ local notation "SphereTwo" => Metric.sphere (0 : SphereAmbient) 1
 local notation "Cylinder" => SphereTwo × ℝ
 local notation "CylinderI" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
 local notation "sphereMetric" => roundMetric (E := SphereAmbient) (n := 2)
-
-local instance ancientCylinderModelsSphereDimension :
-    Fact (Module.finrank ℝ SphereAmbient = 2 + 1) := ⟨by simp⟩
 
 private theorem ancientCylinderModels_antipodal (x : SphereTwo) :
     sphereDiffeo (n := 2) (LinearIsometryEquiv.neg ℝ : SphereAmbient ≃ₗᵢ[ℝ] SphereAmbient)

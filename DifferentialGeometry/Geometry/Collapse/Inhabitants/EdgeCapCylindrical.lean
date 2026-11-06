@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.PolarCoordinates
 public import DifferentialGeometry.Topology.Diffeomorph.LinearIsometrySphere
 public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
 public import Mathlib.Topology.Algebra.ProperAction.Basic
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Action.Units
@@ -71,7 +72,7 @@ open scoped Manifold ContDiff InnerProductSpace
 namespace DifferentialGeometry.Geometry.Collapse.EdgeCapCylindrical
 
 local instance capPlaneDimensionFact : Fact (Module.finrank ℝ E2 = 1 + 1) := ⟨by simp⟩
-local instance capComplexDimensionFact : Fact (Module.finrank ℝ ℂ = 1 + 1) := ⟨by simp⟩
+
 
 def capAngle : AddCircle (1 : ℝ) ≃ₘ⟮𝓘(ℝ, ℝ), 𝓡 1⟯ Metric.sphere (0 : E2) 1 :=
   AddCircle.diffeomorphCircle.trans

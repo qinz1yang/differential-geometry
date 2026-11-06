@@ -8,8 +8,6 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShorteni
 
 @[expose] public section
 
-attribute [local instance] AddCircle.AddCircleFirstJet.instNeZeroNatFinrankReal_differentialGeometry
-
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (ambientCoordinate ambientSobolev tensorHsCongrL_ccTensorToHs)
 
 

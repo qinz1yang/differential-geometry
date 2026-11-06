@@ -14,6 +14,7 @@ noncomputable section
 
 open Set Filter
 open scoped Manifold ContDiff Topology BigOperators
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -21,9 +22,6 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0S
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Operator
-
-local instance s16h_sphereDim2 :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 private local instance s16h_bufferSigma2 (ε : ℝ) : SigmaCompactSpace (spatialNeckBuffer ε) :=
   isSigmaCompact_iff_sigmaCompactSpace.mp

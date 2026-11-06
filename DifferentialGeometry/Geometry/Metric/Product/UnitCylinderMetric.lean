@@ -45,6 +45,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Bundle Manifold
@@ -56,9 +58,6 @@ abbrev SpatialNeckSphere := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 abbrev SpatialNeckCylinder := SpatialNeckSphere × ℝ
 
 abbrev SpatialNeckCylinderModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
-
-local instance unitCylinderSphereDimension :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 abbrev SphereModelSpace := EuclideanSpace ℝ (Fin 2)
 abbrev CylinderModelSpace := SphereModelSpace × ℝ

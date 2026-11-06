@@ -29,7 +29,6 @@ variable {n : ℕ} {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M] [Inhabited M]
 
 attribute [local instance] orientationTopology
-local instance universalOrientationDiscreteTopology : DiscreteTopology (Orientation ℝ E (Fin n)) := ⟨rfl⟩
 
 omit [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M] in
 theorem universalCover_tangent_trivialization (x y : UniversalCover M)

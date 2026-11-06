@@ -26,8 +26,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-local instance endpointPerturbationFlowC1 : IsManifold ThreeSpaceModel 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 theorem WindowedModelWitness.eventually_strict_of_tendsto_flows_on_slab
     {S₀ : SolutionOn (I := ThreeSpaceModel) (M := M) D} (hS₀ : IsSolutionOn S₀)

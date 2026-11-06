@@ -39,9 +39,6 @@ theorem cuspInterior_subset {p : CuspHalfSpace} (hp : p ∈ cuspInterior) :
 instance sigmaCompact_halfSpace : SigmaCompactSpace (EuclideanHalfSpace 1) :=
   _root_.EuclideanHalfSpace.sigmaCompactSpace 1
 
-instance t2_halfSpace : T2Space (EuclideanHalfSpace 1) :=
-  _root_.EuclideanHalfSpace.t2Space 1
-
 instance sigmaCompact_cuspInterior : SigmaCompactSpace cuspInterior :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen halfCollarModel cuspInterior.isOpen)

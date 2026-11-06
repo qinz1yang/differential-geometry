@@ -21,10 +21,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-local instance KcanLocalLimit.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingSlab a s) :
-    SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
@@ -507,10 +504,7 @@ private theorem pointed_metric_upper_of_canonical_convergence_O23
   intro z hz v
   simpa only [add_sub_cancel] using (hi.2 z hz v).2
 
-local instance manifoldOne_of_infty_O23 {X : Type*} [TopologicalSpace X]
-    [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] :
-    IsManifold ThreeModel 1 X :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 local instance manifoldTwo_of_infty_O23 {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] :

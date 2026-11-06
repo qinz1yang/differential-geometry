@@ -8,6 +8,7 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Real
 public import Mathlib.LinearAlgebra.QuadraticForm.Signature
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.PushedCollarMargin
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -27,11 +28,8 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-instance realFinrankPos : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-instance realContinuousRiemannian :
-    IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
-  Geodesic.isMetricNorm_euclideanMetric.isContinuousRiemannianBundle
+
 
 theorem real_inwardMinimizingDirections_one {v : TangentSpace 𝓘(ℝ, ℝ) (1 : ℝ)}
     (hv : v ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ)) Geodesic.isMetricNorm_euclideanMetric 0 1) :

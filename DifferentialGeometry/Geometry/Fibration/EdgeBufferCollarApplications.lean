@@ -22,8 +22,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem preSplit_parameter_bounds (P : LocalChartFamilySplitParameters) :
     1 ≤ P.Δ ∧ P.μ ≤ 1 / 10 ^ 8 ∧ P.τ ≤ 1 / 10 ^ 8 ∧ 100 * P.Δ * P.Λ ≤ 1 / 10 ^ 8 ∧
       P.σc ≤ 1 / 1000 ∧ P.b * (1000 * P.Δ) ≤ 1 ∧ 0 < P.γc ∧ P.γc ≤ 1 / 100 ∧

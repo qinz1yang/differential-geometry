@@ -28,6 +28,7 @@ import all Mathlib.Topology.MetricSpace.ProperSpace
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Separation.CompletelyRegular
 import all Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -134,7 +135,6 @@ theorem intrinsicMinimizingGeodesic_buffered_isGeodesicAt
   exact intrinsicGeodesic_inverse_isGeodesicAt h g hNorm j hmetric (j q) w
     (heq ▸ j.map_source hxs)
 
-instance BufferedGeodesicEquation.realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 instance BufferedGeodesicEquation.realRiemannianContinuous :
     IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=

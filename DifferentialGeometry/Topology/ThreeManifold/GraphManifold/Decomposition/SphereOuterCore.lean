@@ -17,7 +17,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-attribute [local instance] GraphManifold.ballCharts GraphManifold.ballSmooth ballConnected
+attribute [local instance] GraphManifold.ballCharts GraphManifold.ballSmooth
 
 def sphereOuterSolid : SolidModel.{0, 0} (range (cycleBallPiece true).map) where
   Piece := ClosedCell 3

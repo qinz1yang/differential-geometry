@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.ManifoldEuclidean
 public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 public import Mathlib.Topology.Algebra.ProperAction.Basic
 public import DifferentialGeometry.Geometry.Curvature.Product
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 import all DifferentialGeometry.Geometry.Comparison.LineSplitting
 
 @[expose] public section
@@ -51,9 +52,6 @@ local instance edgePlaneCircleIntrinsicContinuous :
 local instance edgePlaneCircleIntrinsicComplete : CompleteSpace M :=
   ((euclideanMetric_complete (E := EuclideanSpace ℝ (Fin 2))).prod
     (RiemannianMetricComplete.of_compact smallFlatCircleMetric)).complete
-local instance edgePlaneCircleNativeDimension :
-    NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)) :=
-  ⟨by simp⟩
 
 theorem edgePlaneCircleMetricNorm : IsMetricNorm edgePlaneCircleMetric :=
   isMetricNorm_of_smoothRiemannianMetric edgePlaneCircleMetric

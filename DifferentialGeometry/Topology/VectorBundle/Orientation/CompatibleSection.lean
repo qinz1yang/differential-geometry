@@ -13,7 +13,6 @@ namespace DifferentialGeometry.VectorBundle
 variable {n : ℕ} {B E J : Type*} [TopologicalSpace B]
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 attribute [local instance] orientationTopology
-local instance compatibleSectionDiscreteTopology : DiscreteTopology (Orientation ℝ E (Fin n)) := ⟨rfl⟩
 
 theorem continuous_section_of_compatibleOrientation (Z : VectorBundleCore ℝ B E J)
     (hdim : Module.finrank ℝ E = n)

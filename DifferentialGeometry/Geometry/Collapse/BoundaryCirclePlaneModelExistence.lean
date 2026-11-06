@@ -23,10 +23,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem beta_cube_cap {x D : ℝ} (hx : 0 < x) (hD : 1200 ≤ D)
     (hxD : x ≤ 1 / (2 * (1000000 * D))) : x ^ 3 * (1000000 * D) < 1 := by

@@ -27,10 +27,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 private def BdrySeqTail_BSTG (K : ℕ) (A : ℝ → ℝ) (δStar : ℝ) (Rq : BoundaryRequestParameters)
     (P : LocalChartFamilyParameters) : Prop :=

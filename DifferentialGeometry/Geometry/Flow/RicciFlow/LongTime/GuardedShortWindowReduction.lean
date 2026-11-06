@@ -36,9 +36,7 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
 attribute [local instance] OrientedThreeStage.topology OrientedThreeStage.charts
   OrientedThreeStage.smooth OrientedThreeStage.hausdorff OrientedThreeStage.compact
 
-local instance manifoldOne_of_infty {M : Type u} [TopologicalSpace M]
-    [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] : IsManifold ThreeModel 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 private local instance opensTopology {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) : TopologicalSpace ↥U := inferInstance

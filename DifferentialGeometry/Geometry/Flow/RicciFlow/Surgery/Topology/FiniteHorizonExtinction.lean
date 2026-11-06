@@ -14,11 +14,7 @@ open DifferentialGeometry.RicciFlow.Extinction.Families
 open DifferentialGeometry.RicciFlow.Extinction.Width
 universe u
 
-local instance FiniteHorizonExtinction.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem ObservedHistory.isExtinctAtHorizon_of_initialScalarBarrier
     {P : OrientedThreeStage.{u}} [SimplyConnectedSpace P.Carrier]

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutCap
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapIncidence
 public import DifferentialGeometry.Topology.Attachment.CappingComponents
@@ -15,7 +16,6 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 local instance : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   Handle.closedCellChartedSpaceSucc 2
 local instance : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=

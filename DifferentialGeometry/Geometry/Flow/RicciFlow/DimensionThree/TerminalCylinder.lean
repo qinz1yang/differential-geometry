@@ -40,6 +40,8 @@ import all Mathlib.Topology.Metrizable.Basic
 
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow
 
 open Set
@@ -47,9 +49,6 @@ open Perelman.KappaSolutions
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff
-
-local instance sphereTwoDimensionRigidity :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem metric_eq_scalarOneShrinkingCylinderMetric_of_terminal_roundCylinderMetric
     {D : RealTimeInterval}

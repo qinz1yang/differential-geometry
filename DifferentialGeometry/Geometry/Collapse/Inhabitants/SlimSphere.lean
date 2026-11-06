@@ -22,6 +22,7 @@ public import Mathlib.Analysis.Normed.Lp.SmoothApprox
 public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
 public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 import all DifferentialGeometry.Geometry.Comparison.LineSplitting
 
 @[expose] public section
@@ -35,15 +36,12 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 open DifferentialGeometry.MetricGeometry
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "M" => S2 × ℝ
 local notation "IC" => ModelWithCorners.prod (𝓡 2) 𝓘(ℝ, ℝ)
-local instance sphereDimension : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨by simp⟩
-local instance cylinderDimension : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ)) :=
-  ⟨by simp⟩
 local instance sphereCompact : CompactSpace S2 :=
   isCompact_iff_compactSpace.mp (isCompact_sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
 local instance sphereConnected : ConnectedSpace S2 :=

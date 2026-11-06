@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSurfaceCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CompactEntropyConvergence
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.GlobalizedMetricConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Foundations.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SurfaceEntropyNaturality
 
@@ -34,7 +35,6 @@ local instance ancientEntropyLimitC1 : IsManifold I 1 F.M :=
   IsManifold.of_le (I := I) (M := F.M) (n := ∞) (by decide)
 local instance ancientEntropyLimitT2 : T2Space F.M := F.t2
 local instance ancientEntropyLimitSigma : SigmaCompactSpace F.M := F.sigmaCompact
-local instance ancientEntropyLimitNonempty : Nonempty F.M := ⟨F.basepoint⟩
 
 theorem ancientKappaSurface_exists_backward_entropy_minimum
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)

@@ -23,10 +23,7 @@ private local instance : MeasurableSpace P.Carrier := borel P.Carrier
 private local instance : BorelSpace P.Carrier := ⟨rfl⟩
 private local instance : MeasurableSpace G.terminalRegularOpen := borel G.terminalRegularOpen
 private local instance : BorelSpace G.terminalRegularOpen := ⟨rfl⟩
-local instance TerminalVolumeGrowth.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem volume_le_exp_mul_initial {K : ℝ}
     (hscalar : ∀ t ∈ Ico a s, ∀ x : P.Carrier,

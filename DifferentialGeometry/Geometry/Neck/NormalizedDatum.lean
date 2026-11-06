@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.RoundCylinder
 public import DifferentialGeometry.Geometry.Metric.DerivativeENorm
 public import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -13,12 +14,12 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff ENNReal
+open scoped EuclideanSpace
 namespace DifferentialGeometry.Geometry.Neck
 
 abbrev NormalizedDatum.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev NormalizedDatum.S2 := Metric.sphere (0 : NormalizedDatum.E3) 1
 abbrev NormalizedDatum.IC := (𝓡 2).prod 𝓘(ℝ)
-local instance NormalizedDatum.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ NormalizedDatum.E3 = 2 + 1) := ⟨by simp⟩
 
 def spherePoint : NormalizedDatum.S2 := ⟨EuclideanSpace.single 0 1, by simp⟩
 
@@ -100,10 +101,6 @@ end normalizedDatum
 end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.Geometry.Neck
-
-local instance NormalizedDatum.instFactEqNatFinrankRealE3HAddOfNat_1 : Fact (Module.finrank ℝ NormalizedDatum.E3 = 2 + 1) := ⟨by simp⟩
-local instance instFactNormalizedDatum : Fact
-    (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) = 3) := ⟨by simp⟩
 
 def roundCylinderDatum (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ < 1) (k : ℕ)
     (side : Bool) : normalizedDatum (roundCylinderMetric (E := NormalizedDatum.E3) (n := 2))

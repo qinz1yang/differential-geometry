@@ -27,10 +27,7 @@ private local instance : MeasurableSpace P.Carrier := borel P.Carrier
 private local instance : BorelSpace P.Carrier := ⟨rfl⟩
 private local instance : MeasurableSpace G.terminalRegularOpen := borel G.terminalRegularOpen
 private local instance : BorelSpace G.terminalRegularOpen := ⟨rfl⟩
-local instance TerminalVolume.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem TerminalLimitMetric.tendsto_riemannianVolumeMeasure_compact
     (L : G.TerminalLimitMetric) {K : Set G.terminalRegularOpen} (hK : IsCompact K) :
@@ -99,9 +96,7 @@ private local instance : MeasurableSpace P.Carrier := borel P.Carrier
 private local instance : BorelSpace P.Carrier := ⟨rfl⟩
 private local instance : MeasurableSpace G.terminalRegularOpen := borel G.terminalRegularOpen
 private local instance : BorelSpace G.terminalRegularOpen := ⟨rfl⟩
-local instance instSigmaCompactSpaceTerminalVolume : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem TerminalLimitMetric.eventually_ball_subset_compact_terminal_ball
     (L : G.TerminalLimitMetric) (p : G.terminalRegularOpen) {ρ R : ℝ}

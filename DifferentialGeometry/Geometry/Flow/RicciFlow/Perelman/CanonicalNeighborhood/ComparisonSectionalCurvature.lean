@@ -26,8 +26,6 @@ variable {M N : Type u}
 
 private local instance comparisonCurvatureSourceC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-local instance ComparisonSectionalCurvature.comparisonCurvatureModelC1 : IsManifold ThreeSpaceModel 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 omit [SigmaCompactSpace M] [SigmaCompactSpace N] in
 private theorem openPullbackMetric_rm04

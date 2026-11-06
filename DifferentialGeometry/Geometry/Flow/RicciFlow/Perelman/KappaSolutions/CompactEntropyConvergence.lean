@@ -26,10 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] [CompactSpace M]
 
-local instance compactEntropyConvergenceTopSucc :
-    IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
-  change IsManifold I ∞ M
-  infer_instance
 
 private local instance compactEntropyOnePointFirstCountable :
     FirstCountableTopology (OnePoint ℕ) where

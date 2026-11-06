@@ -31,10 +31,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {P : Type u} [TopologicalSpace P] [ChartedSpace ThreeSpace P] [IsManifold ThreeSpaceModel ∞ P]
   [T2Space P] [SigmaCompactSpace P]
 
-local instance partialJetSourceC1 : IsManifold J 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
-local instance partialJetTargetC1 : IsManifold ThreeSpaceModel 1 P :=
-  IsManifold.of_le (n := ∞) (by decide)
+
+
 
 omit [SigmaCompactSpace P] in
 theorem tensor02CovDerivNormWith_le_of_partial_pullback_comparison

@@ -1008,6 +1008,8 @@ theorem connectedSpace_pieceInterior_top (C : CompactCarrier.{u}) [ConnectedSpac
   rw [h]
   exact ⟨Manifold.dense_manifold_interior.nonempty, Manifold.isPreconnected_manifold_interior⟩
 
+attribute [instance] connectedSpace_pieceInterior_top
+
 def productCollarMap (k : ℕ) (hk : k = 2 ∨ k = 3) (j : Fin k)
     (p : Torus × EuclideanHalfSpace 1) : productSet.{u} k :=
   productDiffeomorph k (planarCollar k hk j (p.1.1, p.2), p.1.2)
@@ -1220,5 +1222,14 @@ def annulusCircleBlock : T2Interval annulusCircleCarrier.{u} where
 
 theorem annulusCircleBlock_isGoodBlock : annulusCircleBlock.{u}.IsGoodBlock :=
   t2Interval_isGoodBlock _
+
+instance productSetTwoCompact : CompactSpace (productSet.{u} 2) :=
+  annulusCircleCarrier.{u}.compact
+
+instance productSetTwoSigmaCompact : SigmaCompactSpace (productSet.{u} 2) :=
+  CompactSpace.sigmaCompact
+
+instance annulusCircleCarrierConnected : ConnectedSpace annulusCircleCarrier.{u}.Carrier :=
+  connectedSpace_productSet (Or.inl rfl)
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

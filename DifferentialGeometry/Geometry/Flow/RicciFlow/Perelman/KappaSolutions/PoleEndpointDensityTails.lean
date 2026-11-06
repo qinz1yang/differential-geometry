@@ -28,8 +28,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (b : ℝ) (hbmem : b ∈ D.carrier) (tau : ℕ → ℝ) (q : ℕ → F.M)
   (hsigma : ∀ i, 0 < tau i + b)
 
-local instance endpointTailComplete : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
+
 local instance endpointTailTopology : TopologicalSpace F.M := F.topology
 local instance endpointTailCharted : ChartedSpace H F.M := F.charted
 local instance endpointTailSmooth : IsManifold I ∞ F.M := F.smooth
@@ -100,8 +99,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance endpointSourceTailComplete : CompleteSpace E :=
-  FiniteDimensional.complete ℝ E
 local instance endpointSourceTailTopology : TopologicalSpace F.M := F.topology
 local instance endpointSourceTailCharted : ChartedSpace H F.M := F.charted
 local instance endpointSourceTailSmooth : IsManifold I ∞ F.M := F.smooth

@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.CompactSourceDerivative
 public import DifferentialGeometry.Topology.Manifold.SphereDirection
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.Topology.Separation.CompletelyRegular
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -59,9 +60,6 @@ open scoped Manifold ContDiff NNReal
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
-
-local instance instNonemptyCapAnnulusCoordinatesPort : Nonempty (Sphere 2) :=
-  (NormedSpace.sphere_nonempty.mpr zero_le_one).to_subtype
 
 private local instance : ChartedSpace (EuclideanSpace ℝ (Fin 2) × ℝ) NeckCylinder :=
   inferInstanceAs (ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) ℝ) NeckCylinder)

@@ -21,6 +21,7 @@ noncomputable section
 
 open Manifold Metric
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology
 

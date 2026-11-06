@@ -9,6 +9,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamOrien
 noncomputable section
 open Set Metric Manifold Module
 open scoped Manifold ContDiff Topology InnerProductSpace
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.Manifold
 

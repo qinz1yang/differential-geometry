@@ -59,6 +59,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geo
 open DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.SphericalProduct
 
@@ -71,9 +72,6 @@ def morseEquivThree : E3 ≃L[ℝ] MM3 := EuclideanSpace.equiv (Fin 3) ℝ
 
 abbrev morseModelThree : ModelWithCorners ℝ MM3 E3 :=
   (𝓡 3).transContinuousLinearEquiv morseEquivThree
-
-local instance developingSphereDimension :
-    Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 
 universe u
 

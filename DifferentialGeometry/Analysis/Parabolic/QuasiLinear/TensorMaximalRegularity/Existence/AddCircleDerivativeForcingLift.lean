@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleBaselineDependence
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleForcingContinuity
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Duhamel.AddCircleSourceContinuity
@@ -28,7 +29,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
 open AddCircle
 
-local instance AddCircleDerivativeForcingLift.instNeZeroNatFinrankReal_differentialGeometry : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 def scalarH0ToNatZeroPi
     {ι : Type*}
@@ -1221,7 +1221,6 @@ open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
 open AddCircle
-local instance AddCircleDerivativeForcingLift.instNeZeroNatFinrankReal_differentialGeometry_3 : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 attribute [local instance] LinearTimeDependentStability.vectorTensorHsNormedSpace
 
 section
@@ -1333,7 +1332,6 @@ namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
 
-local instance instNeZeroAddCircleDerivativeForcingLift : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 attribute [local instance] LinearTimeDependentStability.vectorTensorHsNormedSpace
 
 theorem heatVectorForcingResidualL_parameterDerivative_lift_eq

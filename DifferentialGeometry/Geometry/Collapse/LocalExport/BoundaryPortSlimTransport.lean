@@ -27,10 +27,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem blockRestrict_congr {κ : Type*} (i₁ i₂ : DecidableEq κ) {s₁ s₂ : Finset κ}
     (hs : s₁ = s₂) (x : BlockSpace (fun _ : κ => ℝ²)) :

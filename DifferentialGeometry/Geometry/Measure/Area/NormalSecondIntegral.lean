@@ -9,6 +9,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.SecondIntegralDerivativ
 public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskJacobiPotential
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedTangentialTrace
 public import DifferentialGeometry.Analysis.Integration.Measure.WithDensity
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 
 @[expose] public section
 
@@ -27,7 +28,6 @@ private local instance : MeasurableSpace D := borel D
 private local instance : BorelSpace D := ⟨rfl⟩
 private local instance : LocallyCompactSpace D :=
   (D : TopologicalSpace.Opens ℂ).isOpen.locallyCompactSpace
-local instance NormalSecondIntegral.instSigmaCompactSpaceSubtypeComplexMemOpensMkBallOfNatReal_differentialGeometry : SigmaCompactSpace D := by infer_instance
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]

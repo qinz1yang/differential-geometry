@@ -47,7 +47,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ F V]
 
-local instance TerminalSections.terminalModelComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
+
 
 theorem exists_nonnegative_curvatureOperator_sections_terminal_evolution
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

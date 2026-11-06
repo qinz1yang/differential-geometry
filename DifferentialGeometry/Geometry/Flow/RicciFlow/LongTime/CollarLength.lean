@@ -14,6 +14,7 @@ open Set Bundle Manifold MeasureTheory DifferentialGeometry DifferentialGeometry
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.CheegerGromovCompactness
 open scoped Manifold ContDiff ENNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 

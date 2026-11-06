@@ -29,8 +29,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private local instance avrReverseMeasurable : MeasurableSpace M := borel M
 private local instance avrReverseBorel : BorelSpace M := ⟨rfl⟩
-local instance avrReverseC1 : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 variable [ConnectedSpace M]
 

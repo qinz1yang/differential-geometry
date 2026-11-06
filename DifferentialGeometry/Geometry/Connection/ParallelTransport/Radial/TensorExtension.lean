@@ -664,8 +664,7 @@ theorem radialTransportSection_injective [I.Boundaryless]
 
 section TensorTransport
 
-local instance tangentSpaceFiniteDimensional (x : M) :
-    FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
+
 
 noncomputable def radialTransportLinearMapAt (g : SmoothRiemannianMetric I M) (p y : M) :
     TangentSpace I p →ₗ[ℝ] TangentSpace I y :=

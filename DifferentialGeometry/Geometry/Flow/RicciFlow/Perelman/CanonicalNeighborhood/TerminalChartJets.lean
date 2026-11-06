@@ -45,8 +45,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M]
 
-local instance terminalChartJetsC2 : IsManifold I 2 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
+
 
 theorem solution_chartGram_jets_tendsto_terminal
     [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]

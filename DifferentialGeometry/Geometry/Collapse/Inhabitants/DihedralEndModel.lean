@@ -17,9 +17,10 @@ noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.SphericalProduct
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-attribute [local instance] sphereDimension cylinderDimension sphereCompact sphereConnected
+attribute [local instance] sphereCompact sphereConnected
 namespace DifferentialGeometry.Geometry.Collapse
 
 private theorem dihedralEndRawMetric_invariant (ε : ℝ) (hε : 0 < ε) (γ : cylinderDiagonalGroup) :

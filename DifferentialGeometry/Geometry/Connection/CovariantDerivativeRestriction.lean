@@ -29,7 +29,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section Restriction
 
-local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 variable {U : TopologicalSpace.Opens M}
 

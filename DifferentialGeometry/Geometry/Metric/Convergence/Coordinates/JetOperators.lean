@@ -24,8 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-local instance coordinateJetC1 : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
+
 
 private theorem chartGramPi_smooth (g : SmoothRiemannianMetric I M) (p : M)
     {W : Set E} (hWt : W ⊆ (extChartAt I p).target) :

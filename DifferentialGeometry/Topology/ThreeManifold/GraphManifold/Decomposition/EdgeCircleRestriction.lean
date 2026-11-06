@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleL
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MonodromyOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.EdgeSublevelManifold
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
+public import DifferentialGeometry.Topology.Attachment.Defs
 
 @[expose] public section
 
@@ -24,8 +25,6 @@ local instance diskChartsClosedCellTwo : ChartedSpace (EuclideanHalfSpace 2) (Cl
 local instance diskSmoothClosedCellTwo : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-local instance closedCellTwoNonempty : Nonempty (ClosedCell 2) :=
-  ⟨closedCellCenter 2⟩
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 

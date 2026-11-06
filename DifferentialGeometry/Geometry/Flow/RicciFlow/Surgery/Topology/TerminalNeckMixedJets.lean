@@ -68,8 +68,6 @@ private local instance terminalSigmaCompact : SigmaCompactSpace G.terminalRegula
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
-local instance TerminalNeckMixedJets.terminalC1 : IsManifold ThreeModel 1 G.terminalRegularOpen :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 section TimeJetContinuity
 

@@ -39,8 +39,7 @@ variable {M N : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsMani
 private local instance sliceBridgeSourceC1 : IsManifold ThreeSpaceModel 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
 
-local instance sliceBridgeLimitC1 : IsManifold ThreeSpaceModel 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 omit [SigmaCompactSpace M] in
 theorem metricDerivNorm_zero_le_of_equiv_pointwise

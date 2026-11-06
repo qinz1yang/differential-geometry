@@ -99,7 +99,7 @@ variable [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 variable [T2Space N] [SigmaCompactSpace N] [BoundarylessManifold I N]
 
-local instance WitnessTransport.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
+
 
 def sourceOpen (F : PartialDiffeomorph I I N M (∞ : WithTop ℕ∞)) :
     TopologicalSpace.Opens N :=

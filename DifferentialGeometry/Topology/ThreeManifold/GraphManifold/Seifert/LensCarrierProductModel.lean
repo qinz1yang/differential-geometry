@@ -11,6 +11,7 @@ noncomputable section
 open Set Function Metric
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
@@ -60,9 +61,6 @@ theorem productSphereHeight_bounds (x : ProductSphere) :
   have he := productSphere_coordinates x
   have hp := sq_nonneg ‖productSpherePlane x‖
   constructor <;> nlinarith
-
-instance productSphere_fact : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) :=
-  ⟨finrank_euclideanSpace_fin⟩
 
 theorem productSpherePlane_smooth :
     ContMDiff (𝓡 2) 𝓘(ℝ, ℂ) ∞ productSpherePlane :=

@@ -28,6 +28,7 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 universe u
 

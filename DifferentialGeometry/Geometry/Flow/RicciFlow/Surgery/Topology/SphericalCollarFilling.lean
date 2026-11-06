@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ThreeBallChartDictionary
 public import DifferentialGeometry.Topology.Ehresmann.Interval
 public import DifferentialGeometry.Topology.ThreeManifold.MarkedBallRealization
@@ -22,7 +23,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-local instance instFactSphericalCollarFilling : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 local instance instFactSphericalCollarFilling2 : Fact ((0 : ℝ) < 1) := ⟨by norm_num⟩
 local instance closedCellChartedSpaceThree :
     ChartedSpace (EuclideanHalfSpace 3)

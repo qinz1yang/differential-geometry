@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Connection.AlongCurveAlternating
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.SubbundleInvariance
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
 
 @[expose] public section
 
@@ -35,8 +36,6 @@ theorem parallelTransportSectionOnIcc_derivAlongWithin
     BoundarylessManifold.isInteriorPoint]
   exact parallelTransportSectionOnIcc_covDerivAlong g γ hγ hL v₀ ht
 
-instance tangentT2Space (x : M) : T2Space (TangentSpace I x) :=
-  FiberBundle.t2Space E (TangentSpace I) x
 
 instance tangentFiberBundle : FiberBundle E (TangentSpace I : M → Type _) :=
   TangentSpace.fiberBundle (I := I) (M := M)
@@ -50,10 +49,6 @@ instance tangentSmoothVectorBundle :
   have : IsManifold I (∞ + 1) M := h
   exact TangentBundle.contMDiffVectorBundle (I := I) (M := M)
 
-instance Alternating.alternatingModelFiniteDimensional (k : ℕ) :
-    FiniteDimensional ℝ (E [⋀^Fin k]→L[ℝ] ℝ) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
-    (Module.finBasis ℝ E)).finiteDimensional_of_finite
 
 private def parallelTransportFamilyOnIcc
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)

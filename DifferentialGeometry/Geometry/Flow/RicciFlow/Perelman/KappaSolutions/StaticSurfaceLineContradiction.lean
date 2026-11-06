@@ -25,9 +25,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance staticSurfaceLineC1 {N : Type*} [TopologicalSpace N]
-    [ChartedSpace H N] [IsManifold I ∞ N] : IsManifold I 1 N :=
-  IsManifold.of_le (I := I) (M := N) (n := ∞) (by decide)
+
 
 section ScalarNormalization
 

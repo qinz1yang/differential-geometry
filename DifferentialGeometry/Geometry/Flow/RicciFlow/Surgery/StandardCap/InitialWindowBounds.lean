@@ -10,6 +10,7 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.Cycles
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBasis
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homology.ReducedZero
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 
 @[expose] public section
 
@@ -27,9 +28,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-local instance instSigmaCompactSpaceInitialWindowBounds (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpace V :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
+open scoped TopologicalSpace.Opens
 namespace CanonicalStaticInsertionWitness
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -288,9 +287,7 @@ local instance instIsManifoldInitialWindowBounds {B : ℝ} {hB : 0 < B} :
   radialCapAttachment_isManifold transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
   radialCapAttachment_t2Space transitionEnd_pos hB
-local instance instSigmaCompactSpaceInitialWindowBounds2 (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpace V :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
+open scoped TopologicalSpace.Opens
 
 theorem exists_uniform_window_scalar_bound :
     ∃ C : ℝ, 0 < C ∧
@@ -358,9 +355,7 @@ end DifferentialGeometry.RicciFlow.StandardCap
 open Manifold DifferentialGeometry.Geometry.Metric DifferentialGeometry.Topology.Manifold
 namespace DifferentialGeometry.RicciFlow.StandardCap
 private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
-local instance instSigmaCompactSpaceInitialWindowBounds3 (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpace V :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
+open scoped TopologicalSpace.Opens
 theorem metricScalarAt_eq_div_of_scaled_inner
     {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
     [IsManifold ThreeModel ∞ N] [T2Space N]

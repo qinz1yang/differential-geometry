@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.ScalarCurvatu
 set_option autoImplicit false
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle Filter Set

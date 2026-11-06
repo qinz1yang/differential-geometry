@@ -45,12 +45,11 @@ open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Top
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.SphericalProduct
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-attribute [local instance] DifferentialGeometry.Geometry.Collapse.sphereDimension
-  DifferentialGeometry.Geometry.Collapse.cylinderDimension
-  DifferentialGeometry.Geometry.Collapse.sphereCompact
+attribute [local instance] DifferentialGeometry.Geometry.Collapse.sphereCompact
 
 namespace DifferentialGeometry.Geometry.Collapse
 

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.TranslatedComposition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Sobolev.SpatialRegularity
@@ -34,7 +35,6 @@ variable {n : ℕ}
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Sobolev
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
-local instance instNeZeroReferenceSolutions : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 local instance ReferenceSolutions.vectorTensorHsNormedSpace {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :
     NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g 0 0 a)) := inferInstance
@@ -463,7 +463,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 variable {n : ℕ}
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation QuasiLinear
-local instance instNeZeroReferenceSolutions2 : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 def _root_.DifferentialGeometry.Analysis.Parabolic.circleCoefficientFacts
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     (f₀ : CircleHsPi g₀ (Fin n) (((1 : ℕ) : ℝ) + 2))
@@ -550,7 +549,6 @@ open DifferentialGeometry.Analysis.Sobolev
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
 variable {n : ℕ}
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
-local instance instNeZeroReferenceSolutions3 : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 private theorem circle_coefficient_threshold_pos
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
     let m := coordinateMultiplication (ι := Fin n) (scalarHsMul g₀ 1 (by norm_num))
@@ -570,7 +568,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 
 open TensorHeatEquation
 
-local instance instNeZeroReferenceSolutions4 : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem reference_jet_add_correction_eq
     {ι : Type*} [Fintype ι]
@@ -625,7 +622,6 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
-local instance instNeZeroReferenceSolutions5 : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem reference_diffusion_eq_principal
     (c₀ : SmoothImmersion (I := I) (M := M))
@@ -788,7 +784,6 @@ open DifferentialGeometry.Analysis.Sobolev
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
 variable {n : ℕ}
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
-local instance instNeZeroReferenceSolutions6 : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem reference_circle_uniform_solutions_le_of_coefficients
     (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -889,7 +884,6 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
-local instance instNeZeroReferenceSolutions7 : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem ambient_reference_uniform_solutions_le
     (c₀ : SmoothImmersion (I := I) (M := M))
@@ -976,7 +970,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TimeSobolev MaximalRegularity QuasiLinear
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
-local instance instNeZeroReferenceSolutions8 : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem reference_solution_exists_continuousOn_representative
     {n : ℕ}
@@ -1037,7 +1030,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
-local instance instNeZeroReferenceSolutions9 : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear (CircleHsPi circleHsPiInclusion)
 
@@ -1177,7 +1169,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
-local instance instNeZeroReferenceSolutions10 : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem eventually_coefficients_comp_eq_of_state_eq
     {A X Y Z Y' Z' : Type*} {l : Filter A} {s : Set A}
@@ -1472,7 +1463,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity QuasiLinear
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
-local instance instNeZeroReferenceSolutions11 : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 open DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion (parameterDerivativeOperatorBounds parameterDerivativeForcingFieldLift parameterDerivative_forcing_lift_of_contraction parameterDerivative_field_lift_of_forcing_lift)
 
@@ -1550,7 +1540,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
-local instance instNeZeroReferenceSolutions12 : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem reference_parameterDerivative_for_selected_solution
     (c₀ : SmoothImmersion (I := I) (M := M))
@@ -1622,7 +1611,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
-local instance instNeZeroReferenceSolutions13 : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem ambient_reference_uniform_solutions_with_parameterDerivative
     (c₀ : SmoothImmersion (I := I) (M := M))
@@ -1699,7 +1687,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-local instance instNeZeroReferenceSolutions14 : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private theorem continuous_toLp_ccTensorToHs_ambientCoordinate {N : ℕ}
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
@@ -1806,7 +1793,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {N : ℕ}
 
-local instance instNeZeroReferenceSolutions15 : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
 private def fixedAmbientSobolevFourth
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
@@ -1851,7 +1837,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
-local instance instNeZeroReferenceSolutions16 : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem reference_parameterDerivative_for_smooth_initial_solution
     (c₀ : SmoothImmersion (I := I) (M := M))
@@ -1918,7 +1903,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
-local instance instNeZeroReferenceSolutions17 : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem ambient_reference_uniform_solutions_on_smooth_neighborhood
     (c₀ : SmoothImmersion (I := I) (M := M))
@@ -2066,7 +2050,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
 attribute [local instance] DifferentialGeometry.Analysis.Parabolic.ReferenceSolutions.vectorTensorHsNormedSpace
-local instance instNeZeroReferenceSolutions18 : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem reference_coefficients_h2_norm_le_for_selected_solution
     (c₀ : SmoothImmersion (I := I) (M := M))
@@ -2196,7 +2179,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {n : ℕ}
-local instance instNeZeroReferenceSolutions19 : NeZero (Module.finrank ℝ ℝ) := ⟨by norm_num⟩
 
 private theorem reference_parameterDerivative_weakEquation_of_h2_coefficients
     {n : ℕ}

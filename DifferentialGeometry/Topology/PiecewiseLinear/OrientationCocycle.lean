@@ -9,6 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCarrier
 public import DifferentialGeometry.Topology.PiecewiseLinear.DoubleCoverComplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Int.Defs
 import all Mathlib.Algebra.Group.Semigroup
@@ -31,8 +32,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-local instance (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (s : Finset E) :
-    Finite (faceStarComplex K s).faces := (faceStarComplex_faces_finite K s).to_subtype
+
 
 open Classical in
 theorem faceStarComplex_antitone (K : Geometry.SimplicialComplex ℝ E)

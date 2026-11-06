@@ -58,8 +58,7 @@ local instance ModelWindow.quotientChartedSpace {B : ℝ} {hB : 0 < B} :
     ChartedSpace ModelWindow.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance ModelWindow.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
-local instance ModelWindow.quotientT2Space {B : ℝ} {hB : 0 < B} :
-    T2Space (InsertionQuotient hB) := radialCapAttachment_t2Space transitionEnd_pos hB
+
 
 def modelWindow (R : ℝ) : Opens ModelWindow.E3 :=
   ⟨{x | ‖x‖ < R}, isOpen_lt continuous_norm continuous_const⟩

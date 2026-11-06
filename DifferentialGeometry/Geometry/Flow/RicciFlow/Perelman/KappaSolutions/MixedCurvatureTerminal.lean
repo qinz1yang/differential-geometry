@@ -42,10 +42,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance mixedTerminalC1 : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-local instance mixedTerminalC2 : IsManifold I 2 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
+
+
 
 def mixedCurvatureTensor {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (p q : ℕ) (t : ℝ) (x : M) :

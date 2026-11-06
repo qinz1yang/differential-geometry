@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorKernel
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
 
 @[expose] public section
 
@@ -20,10 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-noncomputable local instance twoFormExteriorImageFiniteDimensional (x : M) :
-    FiniteDimensional ℝ (TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
-    (Module.finBasis ℝ (TangentSpace I x))).finiteDimensional_of_finite
 
 private theorem twoFormMetricData_inner_pullback_musical
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]

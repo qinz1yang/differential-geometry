@@ -28,7 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D : RealTimeInterval}
 
 private local instance : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-local instance instIsManifoldPullback : IsManifold J 1 N := IsManifold.of_le (n := ∞) (by decide)
 
 theorem FlowMetricBall.isSpatiallyKappaNoncollapsed_pullback
     (S : SolutionOn (I := J) (M := N) D) (Phi : M ≃ₘ⟮I, J⟯ N)

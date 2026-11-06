@@ -12,6 +12,7 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 attribute [local instance] uliftChartedSpace isManifold_ulift
 
@@ -34,9 +35,6 @@ def conjugateAmbient : E4 ≃ₗᵢ[ℝ] E4 :=
 def projectedHopf (x : Metric.sphere (0 : E4) 1) : RealProjectivePlane :=
   realProjectivePlaneQuotientMap (hopfMap (standardThreeSphereLiftDiffeomorph.{0}
     (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) conjugateAmbient x))).down
-
-local instance instFinrankThree :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem conjugateAmbient_quaternion (x : E4) :
     s3Quat (conjugateAmbient x) = star (s3Quat x) := by

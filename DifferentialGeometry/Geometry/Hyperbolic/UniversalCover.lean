@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.HyperbolicSpaceForm
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -19,7 +20,7 @@ open Riemannian.Exponential (hyperbolicComparison hyperbolicComparisonIsometryEq
 
 local notation "E₃" => EuclideanSpace ℝ (Fin 3)
 
-instance instNeZeroUniversalCover : NeZero (Module.finrank ℝ E₃) := ⟨by simp⟩
+
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E₃ H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]

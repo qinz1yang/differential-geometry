@@ -12,7 +12,6 @@ namespace DifferentialGeometry.VectorBundle
 variable {n : ℕ} {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace X]
 attribute [local instance] orientationTopology
-local instance basisContinuityDiscreteTopology : DiscreteTopology (Orientation ℝ E (Fin n)) := ⟨rfl⟩
 
 theorem continuous_basis_orientation (hdim : Module.finrank ℝ E = n)
     (b : X → Module.Basis (Fin n) ℝ E) (hb : ∀ i, Continuous (fun x => b x i)) :

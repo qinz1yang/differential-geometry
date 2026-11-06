@@ -22,8 +22,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 universe uX uV uY
 
 abbrev dihedralTinyMetric : SmoothRiemannianMetric 𝓘(ℝ, E3) dihedralZeroSource :=

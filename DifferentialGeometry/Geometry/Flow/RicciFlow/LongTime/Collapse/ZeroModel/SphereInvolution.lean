@@ -17,6 +17,7 @@ open Bundle Manifold Set Function Metric Module
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Morse
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.Collapse.ZeroModel
 

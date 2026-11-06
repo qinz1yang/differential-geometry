@@ -21,8 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-local instance ClosedEndExtension.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
-local instance ClosedEndExtension.instIsManifoldRealOfNatWithTopENat_differentialGeometry : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
 
 theorem exists_isSolutionOn_extension_past_right_endpoint [CompactSpace M] {a b : ℝ}
     (hab : a < b) (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed a b hab.le))

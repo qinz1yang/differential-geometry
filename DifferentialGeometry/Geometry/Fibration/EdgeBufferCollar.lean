@@ -22,8 +22,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem edgeRowHeight_eq_self {Y : Type*} {Δ : ℝ} (hΔ : 0 < Δ) {F ρ : Y → ℝ} {y : Y}
     (h : 2 * Δ ≤ F y / ρ y) : edgeRowHeight Δ F ρ y = F y / ρ y := by
   unfold edgeRowHeight

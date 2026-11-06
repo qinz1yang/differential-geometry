@@ -76,7 +76,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-local instance ReducedLengthHamiltonJacobi.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 local instance ReducedLengthHamiltonJacobi.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
 local instance ReducedLengthHamiltonJacobi.instChartedSpaceM : ChartedSpace H F.M := F.charted

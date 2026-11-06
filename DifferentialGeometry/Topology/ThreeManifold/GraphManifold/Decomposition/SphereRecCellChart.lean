@@ -55,6 +55,7 @@ noncomputable section
 open Set Function Manifold Metric Filter
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
@@ -69,10 +70,6 @@ local instance closedCellBallChartedSpaceSucc : ChartedSpace (EuclideanHalfSpace
 
 local instance ballSmoothSucc : IsManifold (𝓡∂ (2 + 1)) ∞ (ClosedCell (2 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
-
-local instance sphereDimFour :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
-  ⟨by simp⟩
 
 local instance halfCharts : ChartedSpace (EuclideanHalfSpace 1) (Ico (0 : ℝ) (1 / 2)) :=
   halfClosedIntervalChartedSpace (by norm_num : (0 : ℝ) < 1 / 2)

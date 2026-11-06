@@ -19,7 +19,6 @@ open scoped Manifold ContDiff BigOperators
 namespace DifferentialGeometry.Geometry.Curvature
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
-local instance ConnectionDifferenceBounds.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 private theorem jet_add_le (U : Opens E) (G : SmoothRiemannianMetric 𝓘(ℝ, E) U)
     {r : ℕ} (T V : Tensor0SField (I := 𝓘(ℝ, E)) (M := U) ∞ r) (j : ℕ) (x : U) :

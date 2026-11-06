@@ -23,7 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [BoundarylessManifold I M] [T2Space M]
 
-local instance MetricPerturbation.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem exists_pos_bound_intrinsic_curvature_derivative_of_metric_error
     (j : ℕ) (eps A : ℝ) (heps : eps < 1) :

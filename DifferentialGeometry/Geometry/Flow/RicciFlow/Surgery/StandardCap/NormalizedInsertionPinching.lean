@@ -225,9 +225,7 @@ local instance NormalizedInsertionPinching.quotientChartedSpace {B : ℝ} {hB : 
 local instance NormalizedInsertionPinching.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   DifferentialGeometry.Topology.Manifold.Attachment.radialCapAttachment_isManifold transitionEnd_pos hB
-local instance NormalizedInsertionPinching.quotientT2Space {B : ℝ} {hB : 0 < B} :
-    T2Space (InsertionQuotient hB) :=
-  DifferentialGeometry.Topology.Manifold.Attachment.radialCapAttachment_t2Space transitionEnd_pos hB
+
 
 section Quotient
 open DifferentialGeometry.Topology.Manifold.Attachment

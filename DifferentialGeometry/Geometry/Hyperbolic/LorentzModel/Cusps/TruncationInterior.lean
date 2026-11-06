@@ -46,6 +46,19 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff ENNReal
 
+namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
+
+instance instBoundarylessManifoldInterior {H : FiniteVolumeHyperbolicModel} (Tr : HyperbolicTruncation H) :
+    BoundarylessManifold Tr.core.model Tr.core.interior :=
+  DifferentialGeometry.Manifold.boundarylessManifold_intrinsicInterior Tr.core.model ∞ (by simp)
+
+instance instSigmaCompactSpaceInterior {H : FiniteVolumeHyperbolicModel} (Tr : HyperbolicTruncation H) :
+    SigmaCompactSpace Tr.core.interior :=
+  isSigmaCompact_iff_sigmaCompactSpace.mp
+    (Geometry.isSigmaCompact_of_isOpen Tr.core.model Tr.core.interior.isOpen)
+
+end DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
+
 namespace DifferentialGeometry.CuspTruncation.FiniteCuspTruncation
 
 open ProjectiveOrthogonalGroup (PO)
@@ -259,15 +272,6 @@ local instance instIsCancelSMulTruncationInterior (ξ : D.centers) :
 
 local instance TruncationInterior.instChartedSpaceForallFinOfNatNatRealElemQuotientHUpperHAddOrbitRelSubtypePOMemSubgroupEndStabilizerSingletonBoundaryHValSetCentersImageMkHorosphereLevel (ξ : D.centers) : ChartedSpace (Fin 2 → ℝ) (S ξ) :=
   D.horosphereQuotientChartedSpace hΓ ξ
-
-local instance instBoundarylessManifoldTruncationInterior {H : FiniteVolumeHyperbolicModel} (Tr : HyperbolicTruncation H) :
-    BoundarylessManifold Tr.core.model Tr.core.interior :=
-  DifferentialGeometry.Manifold.boundarylessManifold_intrinsicInterior Tr.core.model ∞ (by simp)
-
-local instance instSigmaCompactSpaceTruncationInterior {H : FiniteVolumeHyperbolicModel} (Tr : HyperbolicTruncation H) :
-    SigmaCompactSpace Tr.core.interior :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen Tr.core.model Tr.core.interior.isOpen)
 
 private theorem exists_diffeomorph_interior_retained_core
     (H : FiniteVolumeHyperbolicModel) (e : QΓ ≃ₜ H.Carrier)

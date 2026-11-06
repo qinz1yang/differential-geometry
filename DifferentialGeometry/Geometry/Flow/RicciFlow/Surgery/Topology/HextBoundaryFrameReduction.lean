@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SphericalCappingCompletion
 
 @[expose] public section
@@ -13,7 +14,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-local instance instFactHextBoundaryFrameReduction : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 variable {P Q D N : OrientedThreeStage.{u}}
 

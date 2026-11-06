@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MiddleSphereSliceEmbedding
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
@@ -41,7 +42,6 @@ noncomputable section
 open Set Topology Manifold Function Filter
 open scoped Manifold ContDiff
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 namespace Manifold
 

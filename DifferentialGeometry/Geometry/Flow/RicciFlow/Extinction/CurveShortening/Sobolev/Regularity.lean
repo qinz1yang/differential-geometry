@@ -14,10 +14,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 
 @[expose] public section
 
-attribute [local instance] AddCircle.AddCircleFirstJet.instNeZeroNatFinrankReal_differentialGeometry
-
-attribute [local instance] AddCircle.AddCircleSecondDerivativeSource.instNeZeroNatFinrankReal_differentialGeometry
-
 open DifferentialGeometry.Analysis.Parabolic (circleFirstJet circle_firstJetHs_normalized)
 
 

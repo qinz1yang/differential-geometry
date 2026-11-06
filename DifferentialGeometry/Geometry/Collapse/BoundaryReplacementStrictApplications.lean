@@ -19,8 +19,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 section Generic
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -57,7 +55,6 @@ end Generic
 section Carrier
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.strict_replacement_trivial (W : CompactCarrier.{0})
     [ConnectedSpace W.Carrier] (g : SmoothRiemannianMetric W.model W.Carrier)

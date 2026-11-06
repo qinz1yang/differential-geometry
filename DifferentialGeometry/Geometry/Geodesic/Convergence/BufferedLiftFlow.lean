@@ -35,6 +35,7 @@ import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Separation.CompletelyRegular
 import all Mathlib.Topology.Separation.Regular
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -191,11 +192,8 @@ theorem inverseIntrinsicGeodesic_velocityLift_zero
     congrArg (fun y : M => (mfderiv I I (j.symm : M → N) y : E →L[ℝ] E) w) hgamma
   exact hc.trans (hvel.trans hbase)
 
-instance BufferedLiftFlow.realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-instance BufferedLiftFlow.realRiemannianContinuous :
-    IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
-  isMetricNorm_euclideanMetric.isContinuousRiemannianBundle
+
 
 theorem realInverse_geodesicFlow_on_interval (q : ℝ) (w : TangentSpace 𝓘(ℝ, ℝ) q)
     {T : ℝ} (hT : 0 ≤ T) :

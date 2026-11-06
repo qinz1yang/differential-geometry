@@ -246,10 +246,7 @@ private theorem RetainedCoreHistory.eventually_incomingFootprint_ball_subset_and
       (normSq0S_nonneg _ _ _ _)).trans
         (hbound v ⟨hcv, hv.2.trans_lt ht.2⟩ z hz)
 
-local instance HistoryTerminalVolume.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem volume_ball_eq_of_activeStage_eq
     (A : ObservedHistory.{u}) (t : Icc (0 : ℝ) A.horizon)
@@ -569,22 +566,6 @@ theorem RetainedCoreHistory.exists_uniform_terminal_volume_lower_of_spatial_rm_b
     exact (mul_le_mul' (ENNReal.ofReal_le_ofReal (min_le_right κcap κtest)) le_rfl).trans hvol
   · exact (mul_le_mul' (ENNReal.ofReal_le_ofReal (min_le_left κcap κtest)) le_rfl).trans hcapvolume
 
-local instance HistoryTerminalVolume.instSigmaCompactSpaceSubtypeCarrierStageToHistoryLastEventCountMemOpensBackwardSurvivorDomainBackwardSurvivorIncomingDomainBackwardSurvivorIncomingFootprint (H : RetainedCoreHistory.{u}) {s : ℝ}
-    (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
-    (first : Fin (H.eventCount + 1)) (K : Set G.terminalRegularOpen) :
-    SigmaCompactSpace (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
-      (Fin.le_last first) G K) := by
-  let _ : SigmaCompactSpace (H.toHistory.backwardSurvivorDomain first (Fin.last H.eventCount)
-      (Fin.le_last first)) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (H.toHistory.backwardSurvivorDomain first (Fin.last H.eventCount) (Fin.le_last first)).isOpen)
-  let _ : SigmaCompactSpace (H.toHistory.backwardSurvivorIncomingDomain first (Fin.last H.eventCount)
-      (Fin.le_last first) G) := isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (H.toHistory.backwardSurvivorIncomingDomain first (Fin.last H.eventCount) (Fin.le_last first) G).isOpen)
-  exact isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeModel
-    (H.toHistory.backwardSurvivorIncomingFootprint first (Fin.last H.eventCount)
-      (Fin.le_last first) G K).isOpen)
 
 theorem RetainedCoreHistory.incomingFootprint_volume_ball_ge_of_tested_history_and_curvature_bound
     (H : RetainedCoreHistory.{u}) {s : ℝ}

@@ -37,8 +37,7 @@ local instance FixedRecenteredInsertion.instChartedSpaceInsertionQuotient {B : �
 local instance FixedRecenteredInsertion.instIsManifoldInsertionQuotient {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-local instance FixedRecenteredInsertion.instT2SpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
-  radialCapAttachment_t2Space transitionEnd_pos hB
+
 
 theorem exists_fixed_recentered_insertion :
     ∃ c : ℝ, 4 ≤ c ∧ ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧

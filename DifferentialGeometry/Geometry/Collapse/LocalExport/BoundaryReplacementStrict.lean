@@ -21,8 +21,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem replacement_constants {Δ : ℝ} (hΔ : 2 ≤ Δ) :
     Δ + 101 / 100 ≤ 2 * Δ ∧ 1001 / 1000 * (Δ + 101 / 100) + 31 / 1000 * Δ < 2 * Δ :=
   ⟨by linarith only [hΔ], by linarith only [hΔ]⟩
@@ -149,7 +147,6 @@ end Generic
 section Carrier
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.strict_replacement_of_comparison (W : CompactCarrier.{0})
     [ConnectedSpace W.Carrier] (g : SmoothRiemannianMetric W.model W.Carrier)

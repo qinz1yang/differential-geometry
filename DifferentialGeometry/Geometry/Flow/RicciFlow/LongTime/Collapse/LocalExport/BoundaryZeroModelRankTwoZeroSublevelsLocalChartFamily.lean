@@ -30,10 +30,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem eventually_nonempty_boundaryZeroModelRankTwoZeroSublevelsLocalChartFamily
     (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)

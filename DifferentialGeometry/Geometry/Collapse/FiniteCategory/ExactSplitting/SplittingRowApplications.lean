@@ -15,6 +15,7 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
 public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -66,8 +67,6 @@ end General
 
 section RealLine
 
-local instance realRowDimension : NeZero (Module.finrank ℝ ℝ) :=
-  ⟨by rw [Module.finrank_self]; decide⟩
 
 theorem realFrame_exactSplitting_regularity :
     letI := splittingFactorChartedSpace (r := 2) realFrameMetric le_rfl

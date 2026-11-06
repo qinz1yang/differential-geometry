@@ -12,6 +12,7 @@ noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology Metric
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 

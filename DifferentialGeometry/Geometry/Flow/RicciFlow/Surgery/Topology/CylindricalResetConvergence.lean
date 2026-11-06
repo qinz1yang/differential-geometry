@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 noncomputable section
 open Set Filter
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -19,7 +20,6 @@ universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
-local instance CylindricalResetConvergence.instFactEqNatFinrankRealThreeSpaceHAddOfNat : Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp [ThreeSpace]⟩
 
 theorem exists_pointed_convergence_of_cylindrical_local_pullbacks
     {X : PointedRiemannianSeq.{u, 0, 0} ThreeModel} (P : PointedRiemannianManifold.{u, 0, 0} ThreeModel)

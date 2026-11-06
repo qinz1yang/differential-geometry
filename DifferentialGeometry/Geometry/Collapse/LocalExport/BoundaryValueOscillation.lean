@@ -27,10 +27,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem value_oscillation_of_sign {Y : Type} {S : Set Y} {U u : Y → ℝ} {j : Y} {a θ : ℝ}
     (ha : a = 1 ∨ a = -1) (h : ∀ y ∈ S, |U y - a * (u y - u j)| < θ) :

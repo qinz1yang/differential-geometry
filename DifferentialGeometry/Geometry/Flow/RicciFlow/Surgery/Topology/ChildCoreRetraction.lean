@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Topology.Connected.TotallyDisconnected
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCoreDeformationRetract
@@ -24,7 +25,6 @@ section Retraction
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 def coreInclusion : C(↥T.core, ↥T.puncturedCore) where
   toFun x := ⟨x.1, T.core_subset_puncturedCore x.2⟩

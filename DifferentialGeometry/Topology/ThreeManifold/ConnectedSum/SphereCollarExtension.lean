@@ -12,6 +12,7 @@ noncomputable section
 
 open Set Metric Manifold Filter Topology
 open scoped ContDiff Manifold Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology
 

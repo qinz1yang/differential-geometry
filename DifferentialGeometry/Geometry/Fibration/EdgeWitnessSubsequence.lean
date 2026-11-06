@@ -19,8 +19,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem exists_strictMono_eq_of_mem_finite {ι : Type*} {S : Set ι} (hS : S.Finite)
     {w : ℕ → ι} (hw : ∀ n, w n ∈ S) : ∃ i ∈ S, ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ n, w (φ n) = i := by
   have hfreq : ∃ i ∈ S, ∃ᶠ n in atTop, w n = i := by

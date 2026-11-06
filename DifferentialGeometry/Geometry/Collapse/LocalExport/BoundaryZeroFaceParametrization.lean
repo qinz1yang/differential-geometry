@@ -25,8 +25,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 universe u
 
 theorem isImmersion_carrier_partialDiffeomorph_comp {W : CompactCarrier.{u}}
@@ -56,7 +54,6 @@ theorem not_compactSpace_pieceInterior_top {W : CompactCarrier.{u}}
   exact h
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}

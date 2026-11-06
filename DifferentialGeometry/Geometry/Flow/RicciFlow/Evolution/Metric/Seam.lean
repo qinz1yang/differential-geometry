@@ -23,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-local instance Seam.instIsManifoldRealOfNatWithTopENat_differentialGeometry : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
+
 private local instance : IsManifold I 2 M := IsManifold.of_le (n := ∞) (by decide)
 
 private theorem chartGramPi_hasDerivAt_of_metricPDE

@@ -35,7 +35,6 @@ variable {I : ModelWithCorners Real E H}
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M]
 
-local instance WSpan.instCompleteSpaceRicciFlowEntropyWSpan : CompleteSpace E := FiniteDimensional.complete Real E
 local instance instMeasurableSpaceSpan : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 

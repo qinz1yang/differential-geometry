@@ -10,6 +10,8 @@ set_option autoImplicit false
 
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle
@@ -29,9 +31,6 @@ local notation "CylinderIsometry" => OrthogonalThree × LineIsometry
 local notation "sphereMetric" => roundMetric (E := SphereAmbient) (n := 2)
 local notation "antipodal" => sphereDiffeo (n := 2)
   (LinearIsometryEquiv.neg ℝ : OrthogonalThree)
-
-local instance ancientDeckClassificationSphereDimension :
-    Fact (Module.finrank ℝ SphereAmbient = 2 + 1) := ⟨by simp⟩
 
 private theorem ancientDeck_identity_action (p : SphereTwo × ℝ) :
     (sphereDiffeo (n := 2) (1 : CylinderIsometry).1 p.1,

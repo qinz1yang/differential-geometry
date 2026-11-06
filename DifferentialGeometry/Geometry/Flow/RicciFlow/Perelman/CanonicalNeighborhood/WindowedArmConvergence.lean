@@ -54,8 +54,6 @@ universe u v
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
   [IsManifold ThreeSpaceModel ∞ N] [T2Space N] [SigmaCompactSpace N] [PreconnectedSpace N]
 
-local instance inverseComparisonC1 : IsManifold ThreeSpaceModel 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact

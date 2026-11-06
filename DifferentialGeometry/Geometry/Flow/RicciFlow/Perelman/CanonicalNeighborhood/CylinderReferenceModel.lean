@@ -16,6 +16,7 @@ noncomputable section
 
 open scoped Manifold ContDiff ENNReal Topology
 open scoped Bundle
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

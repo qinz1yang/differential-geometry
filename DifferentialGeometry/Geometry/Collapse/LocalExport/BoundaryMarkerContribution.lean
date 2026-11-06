@@ -24,10 +24,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 theorem window_dist_le {d ly lx a : ℝ} (ha0 : 0 ≤ a) (ha : a ≤ 1 / 10000) (hlx : 0 ≤ lx)
     (hd : d ≤ 80 * a * ly + 8 * a * lx) (hl : ly ≤ lx + d) : d ≤ lx / 100 := by
   have h1 : d ≤ 80 * a * (lx + d) + 8 * a * lx := by

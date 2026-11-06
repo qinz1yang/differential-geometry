@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BufferedTubeSystem
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarDifferential
 public import DifferentialGeometry.Topology.Manifold.Interval.Tangent
@@ -150,7 +151,6 @@ abbrev S2 := Metric.sphere (0 : BufferedBoundaryOrientation.E3) 1
 abbrev BufferedBoundaryOrientation.IR := (𝓡 2).prod (𝓡∂ 1)
 abbrev BufferedBoundaryOrientation.IC := (𝓡 2).prod 𝓘(ℝ)
 private local instance : Fact (Module.finrank ℝ BufferedBoundaryOrientation.E3 = 2 + 1) := ⟨by simp⟩
-local instance BufferedBoundaryOrientation.instFactLtRealNegOfNat_differentialGeometry : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace BufferedBoundaryOrientation.E3 M]
   [IsManifold (𝓡 3) ∞ M] {ι : Type} [Fintype ι] {δ : ι → ℝ}
@@ -256,7 +256,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance : Fact (Module.finrank ℝ BufferedBoundaryOrientation.E3 = 2 + 1) := ⟨by simp⟩
-local instance BufferedBoundaryOrientation.instFactLtRealNegOfNat_differentialGeometry_1 : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M] [ChartedSpace BufferedBoundaryOrientation.E3 M]
   [IsManifold (𝓡 3) ∞ M] {ι : Type} [Fintype ι] {δ : ι → ℝ}

@@ -23,8 +23,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem choose₂_spec {P : ℝ → ℝ → Prop} (h : ∃ a b, P a b) :
     P (Classical.choose h) (Classical.choose (Classical.choose_spec h)) :=
   Classical.choose_spec (Classical.choose_spec h)

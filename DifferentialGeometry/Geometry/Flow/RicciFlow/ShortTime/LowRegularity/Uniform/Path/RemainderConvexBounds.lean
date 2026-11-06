@@ -42,7 +42,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-local instance RemainderConvexBounds.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem ricciDeTurckRemainderZeroOrderCoefficient_h1_bound_of_uniform_component_bounds
     (hDim : Module.finrank ℝ E = 3)

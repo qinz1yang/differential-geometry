@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 public import DifferentialGeometry.Geometry.Metric.BundleAlternating
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
 
 @[expose] public section
 
@@ -14,10 +15,6 @@ namespace exteriorPower
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
-instance alternatingFiniteDimensional (k : ℕ) :
-    FiniteDimensional ℝ (E [⋀^Fin k]→L[ℝ] ℝ) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
-    (Module.finBasis ℝ E)).finiteDimensional_of_finite
 
 def evaluationLinearMap (k : ℕ) :
     (⋀[ℝ]^k E) →ₗ[ℝ] (E [⋀^Fin k]→L[ℝ] ℝ) →ₗ[ℝ] ℝ :=

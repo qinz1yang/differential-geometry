@@ -13,6 +13,7 @@ noncomputable section
 
 open Bundle Manifold Metric MeasureTheory
 open scoped ContDiff Manifold
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 

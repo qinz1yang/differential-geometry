@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingLocalDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreAmbientCoordinates
@@ -19,7 +20,6 @@ abbrev TubeS2 := Metric.sphere (0 : TubeE3) 1
 abbrev TubeIR := (𝓡 2).prod (𝓡∂ 1)
 abbrev TubeIC := (𝓡 2).prod 𝓘(ℝ)
 private local instance : Fact (Module.finrank ℝ TubeE3 = 2 + 1) := ⟨by simp⟩
-local instance OriginalTubularEmbedding.instFactLtRealNegOfNat_differentialGeometry : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 variable {M : Type*} [TopologicalSpace M] {δ : ℝ}
 
 def originalTubularDomainMap (hδ : 0 < δ) (hδ1 : δ < 1) :

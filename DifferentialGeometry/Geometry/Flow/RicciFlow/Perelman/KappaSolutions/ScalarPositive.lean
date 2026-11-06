@@ -28,7 +28,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {D : RealTimeInterval}
 variable (F : PointedFlowData.{u, uE, uH} (I := I) D)
 
-local instance ScalarPositive.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 
 local instance scalarPositiveTopology : TopologicalSpace F.M := F.topology
 local instance scalarPositiveCharted : ChartedSpace H F.M := F.charted

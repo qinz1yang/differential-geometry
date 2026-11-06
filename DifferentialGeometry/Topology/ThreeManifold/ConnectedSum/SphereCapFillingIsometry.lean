@@ -63,6 +63,7 @@ noncomputable section
 open scoped Manifold ContDiff Topology InnerProductSpace
 open Function Manifold
 open DifferentialGeometry.Topology.Manifold
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.SphereUnitFilling
 

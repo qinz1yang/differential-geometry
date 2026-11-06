@@ -31,7 +31,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance PoleEndpointHamiltonJacobiAE.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 local instance PoleEndpointHamiltonJacobiAE.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
 local instance PoleEndpointHamiltonJacobiAE.instChartedSpaceM_3 : ChartedSpace H F.M := F.charted

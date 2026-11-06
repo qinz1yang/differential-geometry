@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRecenteringFields
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 
 @[expose] public section
 
@@ -32,9 +33,7 @@ local instance frontierTerminalSecondCountable (H : ObservedHistory.{u}) (i : Fi
     ChartedSpace.secondCountable_of_sigmaCompact ThreeSpace (H.stage i.castSucc).Carrier
   infer_instance
 
-local instance frontierTerminalLocallyCompact (H : ObservedHistory.{u}) (i : Fin H.eventCount) :
-    LocallyCompactSpace (H.event i).incoming.terminalRegularOpen :=
-  ChartedSpace.locallyCompactSpace ThreeSpace (H.event i).incoming.terminalRegularOpen
+
 
 theorem tube_in_buffer_of_normalizedNeck
     {delta : (H.event i).transition.trace.tubes.Index → ℝ}

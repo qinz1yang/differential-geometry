@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreType
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFactorOrientation
 import all DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelComparisonThreshold
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -39,9 +40,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "P2" => Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - Module.finrank ℝ ℝ) → ℝ
 
-local instance slimOrientationThresholdFinrank :
-    NeZero (Module.finrank ℝ E3) :=
-  ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
+
 
 universe u w
 
@@ -119,9 +118,10 @@ theorem slimChart_oriented_zeroFibre_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (h
     g hEnorm oM p hvol hcurv hsec Y instMetricY y₀ α hD c
   obtain ⟨P, ⟨oN, hoN⟩, hsrc, hdist, hchart⟩ :=
     H β hβ hββ₀ M g hEnorm oM p hvol hcurv hsec Y y₀ α hD c
-  obtain ⟨Q, L, hL, hO⟩ := exists_slimSurfaceFactor_orientation (by omega) P oN
-  exact ⟨P, oN, hoN, hsrc, hdist, hchart, Q, L, hL, hO,
-    slimSurfaceFactor_zeroFibre_diffeomorph hK hΔ P Q⟩
+  exact Exists.elim (exists_slimSurfaceFactor_orientation (by omega) P oN)
+    (fun Q hQ => Exists.elim hQ (fun L hL =>
+      ⟨P, oN, hoN, hsrc, hdist, hchart, Q, L, hL.1, hL.2,
+        slimSurfaceFactor_zeroFibre_diffeomorph hK hΔ P Q⟩))
 
 theorem slimChart_oriented_zeroLevel_sphere_or_torus_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ)
     (hσ1 : σ ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)

@@ -10,13 +10,11 @@ set_option autoImplicit false
 noncomputable section
 
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
 open Curvature Curvature.DimensionThree
-
-instance CylinderClassification.euclideanThreeFinrankFact :
-    Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
   {H : Type} [TopologicalSpace H]

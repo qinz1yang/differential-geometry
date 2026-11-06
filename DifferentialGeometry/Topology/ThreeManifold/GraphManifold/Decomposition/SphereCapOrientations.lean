@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.ClosedCellOrientation
 public import DifferentialGeometry.Topology.Manifold.Orientation.TopForm
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapTransitions
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
@@ -300,11 +301,6 @@ private theorem exists_sphereCapPatchTargetSign
   rw [← hL]
   exact hmap ⟨p, hp⟩
 end PatchSigns
-
-local instance sphereCapOrientationSpherePreconnected : PreconnectedSpace ClosureSphere.{u} := by
-  let : PreconnectedSpace SphereTwo := Subtype.preconnectedSpace
-    (isPreconnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp)) 0 1)
-  infer_instance
 
 namespace MixedBoundaryCertificate
 

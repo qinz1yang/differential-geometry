@@ -37,7 +37,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-local instance Flow.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete Real E
 
 omit [SigmaCompactSpace M] in
 theorem revGram_smooth
@@ -102,7 +101,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-local instance instCompleteSpaceFlow : CompleteSpace E := FiniteDimensional.complete Real E
 
 omit [SigmaCompactSpace M] in
 theorem revTrace_eq
@@ -184,7 +182,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-local instance instCompleteSpaceFlow2 : CompleteSpace E := FiniteDimensional.complete Real E
 
 omit [SigmaCompactSpace M] in
 theorem revScalar_time

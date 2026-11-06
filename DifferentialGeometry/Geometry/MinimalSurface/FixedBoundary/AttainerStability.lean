@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskStation
 public import DifferentialGeometry.Geometry.MinimalSurface.Stability.EveryAreaMinimizer
 public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.JacobiPotential
 public import DifferentialGeometry.Geometry.Submanifold.NormalBundle
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 
 @[expose] public section
 
@@ -462,7 +463,6 @@ private local instance : MeasurableSpace D := borel D
 private local instance : BorelSpace D := ⟨rfl⟩
 private local instance : LocallyCompactSpace D :=
   (D : TopologicalSpace.Opens ℂ).isOpen.locallyCompactSpace
-local instance instSigmaCompactSpaceAttainerStability : SigmaCompactSpace D := by infer_instance
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
@@ -642,7 +642,6 @@ private local instance : MeasurableSpace D := borel D
 private local instance : BorelSpace D := ⟨rfl⟩
 private local instance : LocallyCompactSpace D :=
   (D : TopologicalSpace.Opens ℂ).isOpen.locallyCompactSpace
-local instance instSigmaCompactSpaceAttainerStability2 : SigmaCompactSpace D := by infer_instance
 
 variable {M : Type*} [TopologicalSpace M] [T2Space M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]

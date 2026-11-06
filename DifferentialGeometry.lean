@@ -1683,6 +1683,7 @@ public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 public import DifferentialGeometry.Analysis.FiniteDimensional.CompactNeighborhood
 public import DifferentialGeometry.Analysis.FiniteDimensional.LinearFunctional
 public import DifferentialGeometry.Analysis.FiniteDimensional.MeasurableCoefficient
+public import DifferentialGeometry.Analysis.FiniteDimensional.OfFactFinrank
 public import DifferentialGeometry.Analysis.FiniteDimensional.QuadraticNormBound
 public import DifferentialGeometry.Analysis.FiniteDimensional.Rank
 public import DifferentialGeometry.Analysis.FiniteSum.LipschitzBound
@@ -2486,6 +2487,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.Determinant
 public import DifferentialGeometry.Analysis.LinearAlgebra.Dimension.FiniteSup
 public import DifferentialGeometry.Analysis.LinearAlgebra.Eigenspace.FixedSubspace
 public import DifferentialGeometry.Analysis.LinearAlgebra.FiniteDimensional.RankContinuity
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankOne
 public import DifferentialGeometry.Analysis.LinearAlgebra.Finsupp.FiniteFibers
 public import DifferentialGeometry.Analysis.LinearAlgebra.Gram
@@ -5847,6 +5849,7 @@ public import DifferentialGeometry.Geometry.Boundary.Metric.GramMatrix
 public import DifferentialGeometry.Geometry.Boundary.Metric.Induced
 public import DifferentialGeometry.Geometry.Boundary.Model.Basic
 public import DifferentialGeometry.Geometry.Boundary.Model.EuclideanHalfSpace
+public import DifferentialGeometry.Geometry.Boundary.Model.NonemptyBoundaryH
 public import DifferentialGeometry.Geometry.Boundary.ModelCollarCoordinates
 public import DifferentialGeometry.Geometry.Boundary.ModelCollarInverse
 public import DifferentialGeometry.Geometry.Boundary.ModelCoordinates
@@ -6354,7 +6357,6 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartApplicati
 public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartRows
 public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartUniform
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowCoreSection
-public import DifferentialGeometry.Geometry.Collapse.EdgeRowCoreSectionApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowCoreSectionThreshold
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowModelChart
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowModelSurface
@@ -19186,6 +19188,7 @@ public import DifferentialGeometry.Geometry.Manifold.Embedding.Smoothness
 public import DifferentialGeometry.Geometry.Manifold.Immersion
 public import DifferentialGeometry.Geometry.Manifold.IntegralCurve.Connected
 public import DifferentialGeometry.Geometry.Manifold.LocalDiffeomorph
+public import DifferentialGeometry.Geometry.Manifold.LocallyPathConnected
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Contraction
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Fermat
 public import DifferentialGeometry.Geometry.Manifold.Orientation.OrientedChart

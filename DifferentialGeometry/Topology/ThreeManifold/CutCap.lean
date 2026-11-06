@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import Mathlib.Topology.Connected.TotallyDisconnected
@@ -20,7 +21,6 @@ universe u
 local notation "S²" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "Tube" => S² × Icc (-2 : ℝ) 2
 
-local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 local instance : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   Handle.closedCellChartedSpaceSucc 2
 local instance : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=

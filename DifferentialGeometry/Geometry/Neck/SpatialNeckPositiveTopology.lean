@@ -24,8 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N] [T2Space (TangentBundle I N)] [SigmaCompactSpace N]
   [ConnectedSpace N] [NoncompactSpace N]
 
-local instance spatialPositiveC1 : IsManifold I 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 namespace SpatialNeckWitness
 

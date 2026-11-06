@@ -403,7 +403,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-local instance TimeLipschitz.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
+
 
 theorem exists_metric_extension_time_lipschitz_constant_on_closed_interval
     {X : PointedFlowSeq (I := I)} {P : PointedRiemannianManifold (I := I)}

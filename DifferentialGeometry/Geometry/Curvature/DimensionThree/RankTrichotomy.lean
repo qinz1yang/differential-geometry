@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Matrix.Order
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ImageLine
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperatorRankRigidity
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
 
 @[expose] public section
 
@@ -49,16 +50,6 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Tensor0SBundle
 open scoped ContDiff _root_.Manifold
 
-noncomputable local instance rankTrichotomyTwoFormFiniteDimensional
-    {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
-    [FiniteDimensional Real E]
-    {H : Type uH} [TopologicalSpace H]
-    {I : ModelWithCorners Real E H}
-    {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
-    (x : M) :
-    FiniteDimensional Real (TangentSpace I x [⋀^Fin 2]→L[Real] Real) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
-    (Module.finBasis Real (TangentSpace I x))).finiteDimensional_of_finite
 
 private theorem inner_pos_of_isPositive_of_finrank_range_eq
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace Real V]

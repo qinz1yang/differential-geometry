@@ -24,8 +24,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem relaxed_constant : (2 * (5 / 3) * 165 : ℝ) = 550 := by norm_num
 
 theorem relaxed_radius : (80 * (5 / 3) + 31 : ℝ) < 165 := by norm_num

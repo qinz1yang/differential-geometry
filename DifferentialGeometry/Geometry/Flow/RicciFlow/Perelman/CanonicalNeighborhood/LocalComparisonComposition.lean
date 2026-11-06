@@ -39,7 +39,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space P] [SigmaCompactSpace P]
   {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
 
-local instance LocalComparisonComposition.localComparisonComplete : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 
 private theorem backgroundJetSmallness_eq (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]

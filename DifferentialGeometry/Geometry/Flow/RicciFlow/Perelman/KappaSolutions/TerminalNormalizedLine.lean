@@ -24,9 +24,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-local instance terminalNormalizedLineOne {N : Type*} [TopologicalSpace N]
-    [ChartedSpace H N] [IsManifold I ∞ N] : IsManifold I 1 N :=
-  IsManifold.of_le (I := I) (M := N) (n := ∞) (by decide)
+
 
 section ExactTransport
 

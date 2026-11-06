@@ -113,6 +113,4 @@ theorem exists_slimChart_at_centre_vs {Δ σs vs : ℝ} (hΔ : 1 ≤ Δ) (hσs :
   intro gR hnR
   exact h β hβ hββ₀ E H I M gR hnR A p a α hD hsecR
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 end DifferentialGeometry.Geometry.Collapse

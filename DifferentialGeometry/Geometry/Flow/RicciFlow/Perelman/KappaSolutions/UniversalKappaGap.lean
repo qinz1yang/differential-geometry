@@ -9,6 +9,8 @@ public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 set_option autoImplicit false
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set

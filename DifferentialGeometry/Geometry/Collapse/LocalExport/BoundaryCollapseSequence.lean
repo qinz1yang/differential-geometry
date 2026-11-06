@@ -27,8 +27,6 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem boundaryCounterexampleRatio_zero {δ₀ : ℝ} (hδ₀ : 0 < δ₀) :
     boundaryCounterexampleRatio δ₀ 0 = 0 := by
   have hω := euclideanThreeUnitBallVolume_pos
@@ -91,6 +89,5 @@ theorem exists_boundarySequence_succ_of_members (K : ℕ) (A : ℝ → ℝ) (δ�
   exact ⟨W, hW, g, B, fun n => (hg n).1, fun n => (hg n).2⟩
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 end DifferentialGeometry.Geometry.Collapse

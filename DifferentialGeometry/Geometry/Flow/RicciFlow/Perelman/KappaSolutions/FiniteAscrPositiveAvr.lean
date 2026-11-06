@@ -63,8 +63,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 private local instance finiteAscrMeasurable : MeasurableSpace M := borel M
 private local instance finiteAscrBorel : BorelSpace M := ⟨rfl⟩
-local instance finiteAscrC1 : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 section Distance
 

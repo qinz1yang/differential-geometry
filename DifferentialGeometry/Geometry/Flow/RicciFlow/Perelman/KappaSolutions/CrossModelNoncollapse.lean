@@ -35,8 +35,6 @@ private local instance crossModelNoncollapseMeasurableN : MeasurableSpace N := b
 private local instance crossModelNoncollapseBorelN : BorelSpace N := ⟨rfl⟩
 private local instance crossModelNoncollapseC1M : IsManifold I 1 M :=
   IsManifold.of_le (n := ∞) (by decide)
-local instance crossModelNoncollapseC1N : IsManifold J 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 theorem tensor_noncollapsed_pullbackMetricCross
     (g : SmoothRiemannianMetric J N) (Phi : M ≃ₘ⟮I, J⟯ N)

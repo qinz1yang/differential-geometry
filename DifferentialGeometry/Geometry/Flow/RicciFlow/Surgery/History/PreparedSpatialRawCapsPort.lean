@@ -14,10 +14,9 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 open scoped Manifold ContDiff NNReal ENNReal Topology
+open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
-
-local instance PreparedSpatialRawCapsPort.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 
 open DifferentialGeometry.RicciFlow.Surgery (TerminalStaticPresentation)
 open DifferentialGeometry.RicciFlow.Surgery.TerminalStaticPresentation (ofPresented toPresented Canonical delta order neck witness inclusion)

@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InnerBallVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitnessTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTerminalConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 
 @[expose] public section
 
@@ -21,11 +22,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-local instance ClosedSlabVolume.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpenRestrictIncoming {P : OrientedThreeStage.{u}} {b s : ℝ} (A : P.ClosedSlab b s) :
-    SigmaCompactSpace (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel
-      (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private theorem scaled_endpoint_restrict_CXSP {P : OrientedThreeStage.{u}} {b s : ℝ}
     (A : P.ClosedSlab b s) (Q : ℝ) (hQ : 0 < Q) :

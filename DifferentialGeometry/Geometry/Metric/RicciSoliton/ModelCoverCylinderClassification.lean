@@ -36,6 +36,7 @@ import all Mathlib.Topology.Metrizable.Basic
 set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
 
@@ -86,9 +87,6 @@ variable {G : Type*} [TopologicalSpace G]
 variable {J : ModelWithCorners Real E G} [J.Boundaryless]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
   [IsManifold J ∞ N] [SigmaCompactSpace N] [T2Space N]
-
-instance ModelCoverCylinderClassification.euclideanThreeFinrankFact :
-    Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem solitonModelCovering_roundThreeCylinder_target_isometry_trichotomy
     {g : SmoothRiemannianMetric J N} {f : C^∞⟮J, N; Real⟯}

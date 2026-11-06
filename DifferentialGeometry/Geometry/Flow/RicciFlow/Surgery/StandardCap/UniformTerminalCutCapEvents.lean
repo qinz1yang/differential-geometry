@@ -43,8 +43,6 @@ open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric Dif
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.StandardCap
 universe u v w z
-local instance instCompleteSpaceUniformTerminalCutCapEvents {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] :
-    CompleteSpace E := FiniteDimensional.complete ℝ E
 abbrev UniformTerminalCutCapEvents.UniformE3 := EuclideanSpace ℝ (Fin 3)
 abbrev UniformTerminalCutCapEvents.UniformIC := (𝓡 2).prod 𝓘(ℝ)
 local instance UniformTerminalCutCapEvents.instChartedSpaceUniformE3InsertionQuotient {B : ℝ} {hB : 0 < B} : ChartedSpace UniformTerminalCutCapEvents.UniformE3 (InsertionQuotient hB) :=

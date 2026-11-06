@@ -34,8 +34,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 universe u
 
 theorem exists_strong_edge_density_tail {Δ β₂ s Λ₀ : ℝ} (hβ₂ : 0 < β₂)

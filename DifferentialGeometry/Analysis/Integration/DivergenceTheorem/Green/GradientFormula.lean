@@ -54,9 +54,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 open DifferentialGeometry.Integral.Measure
 
-instance tangentSpace_finiteDimensional (x : M) :
-    FiniteDimensional ℝ (TangentSpace I x) :=
-  inferInstanceAs (FiniteDimensional ℝ E)
+
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private lemma hasMFDerivAt_rexp

@@ -156,8 +156,6 @@ section Restriction
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
 
-local instance parabolicRestrictionC1 : IsManifold ThreeSpaceModel 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 open _root_.MeasureTheory in
 theorem parabolicallyKappaNoncollapsedBelowScale_restrictOpen_of_isClosed

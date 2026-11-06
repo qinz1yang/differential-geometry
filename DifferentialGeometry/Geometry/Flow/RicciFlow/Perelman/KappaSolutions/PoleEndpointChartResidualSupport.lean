@@ -92,7 +92,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance PoleEndpointChartResidualSupport.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
 local instance instMeasurableSpacePoleEndpointChartResidualSupport : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth

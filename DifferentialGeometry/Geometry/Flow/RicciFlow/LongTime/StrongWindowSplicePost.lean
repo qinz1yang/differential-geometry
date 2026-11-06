@@ -14,15 +14,13 @@ noncomputable section
 
 open Set Function TopologicalSpace
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-
-local instance s16j_sphereDimA :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 private local instance s16j_cylOpensSigma (V : Opens SpatialNeckCylinder) : SigmaCompactSpace V :=
   isSigmaCompact_iff_sigmaCompactSpace.mp

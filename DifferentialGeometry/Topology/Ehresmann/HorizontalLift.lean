@@ -27,9 +27,7 @@ local instance (y : N) : T2Space (TangentSpace J y) := by
   change T2Space E'
   infer_instance
 
-local instance (y : N) : FiniteDimensional ℝ (TangentSpace J y) := by
-  change FiniteDimensional ℝ E'
-  infer_instance
+
 
 noncomputable def mfderivRightInverse
     (f : M → N) (x : M)

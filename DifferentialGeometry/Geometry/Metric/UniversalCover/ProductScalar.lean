@@ -24,11 +24,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N] [LocallyPathConnectedSpace N]
   [SemilocallySimplyConnectedSpace N] [Inhabited N]
 
-local instance terminalProductBaseC1 : IsManifold I 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
 
-local instance terminalProductCoverC1 : IsManifold I 1 (UniversalCover N) :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 theorem metricScalarAt_lifted_native
     (g : SmoothRiemannianMetric I N) (x' : UniversalCover N) :
@@ -61,8 +57,6 @@ section SurfaceProduct
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M]
   [IsManifold (𝓡 2) ∞ M] [T2Space M]
 
-local instance terminalProductSurfaceC1 : IsManifold (𝓡 2) 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
 
 theorem universalCover_product_scalar_eq
     (g : SmoothRiemannianMetric I N) (h : SmoothRiemannianMetric (𝓡 2) M)

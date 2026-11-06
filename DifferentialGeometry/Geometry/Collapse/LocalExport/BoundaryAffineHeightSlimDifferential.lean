@@ -23,8 +23,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 section SlimTest
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -285,7 +283,6 @@ theorem slim_differential_of_split {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 
       (fun x' hx' w hw ℓ hℓ hℓL => htay x' hx' w hw ℓ hℓ (by linarith only [hℓL])) x hxR
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem slim_differential {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
     (hν1 : ν < 1) (hΔ : 1 ≤ Δ) :

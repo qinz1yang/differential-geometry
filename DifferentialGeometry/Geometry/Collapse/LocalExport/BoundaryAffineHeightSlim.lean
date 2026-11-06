@@ -21,8 +21,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem slim_value_of_split {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1)
     (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
@@ -117,7 +115,6 @@ theorem slim_value_of_split {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1
     _ ≤ θ := by linarith
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem slim_value {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν) (hν1 : ν < 1)
     (hΔ : 1 ≤ Δ) :

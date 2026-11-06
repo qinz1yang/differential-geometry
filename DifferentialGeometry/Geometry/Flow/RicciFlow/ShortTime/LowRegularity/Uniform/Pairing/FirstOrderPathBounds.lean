@@ -37,7 +37,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-local instance FirstOrderPathBounds.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 lemma two_mul_le_eta_mul_sq_add_inv_mul_sq {η x y : ℝ} (hη : 0 < η) :
     2 * x * y ≤ η * x ^ 2 + η⁻¹ * y ^ 2 := by

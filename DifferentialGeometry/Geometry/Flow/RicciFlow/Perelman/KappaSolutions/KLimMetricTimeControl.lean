@@ -25,8 +25,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] {D : RealTimeInterval}
 
-local instance timeControlMetricC1 : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
+
 
 theorem metric_inner_time_difference_le_of_ricci_bound
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)

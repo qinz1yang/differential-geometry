@@ -21,8 +21,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 def circleRowThreeSigma (θ ν : ℝ) : ℝ :=
   if h : 0 < θ ∧ θ < 1 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (circle_zero_row_out h.1 h.2.1 h.2.2.1 h.2.2.2)

@@ -12,6 +12,7 @@ noncomputable section
 
 open DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped InnerProductSpace
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.SphericalCyclic
 

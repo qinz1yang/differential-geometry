@@ -32,6 +32,7 @@ import all Mathlib.Topology.Separation.Regular
 noncomputable section
 open Set Metric Manifold
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold
 

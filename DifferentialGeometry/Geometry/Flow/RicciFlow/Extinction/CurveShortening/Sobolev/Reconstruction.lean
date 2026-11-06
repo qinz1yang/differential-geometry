@@ -18,10 +18,6 @@ import all DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShorteni
 
 @[expose] public section
 
-attribute [local instance] AddCircle.AddCircleFirstJet.instNeZeroNatFinrankReal_differentialGeometry
-
-attribute [local instance] DifferentialGeometry.Analysis.Parabolic.QuasiLinear.PointwiseEquation.instNeZeroNatFinrankReal_differentialGeometry
-
 open DifferentialGeometry.Analysis.Parabolic (circleFirstJet reference_shifted_coefficients_continuousOn)
 
 

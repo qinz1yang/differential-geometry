@@ -134,11 +134,7 @@ theorem phiDeficit_le_iff (V c d t φ : ℝ) (hp : 0 < t + c) :
     have : phiDeficit V c d t * (t + c) ^ (3 / 2 : ℝ) ≤ φ * (t + c) ^ (3 / 2 : ℝ) := by linarith
     exact le_of_mul_le_mul_right this hq
 
-local instance sigmaCompactTRO_O7 {a s : ℝ} (G : P.IncomingSlab a s) :
-    SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
-      G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem event_step_deficit {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c d : ℝ} (hc : 0 < c)
     (ha : 0 ≤ a) (a' : ℝ) (haa : a ≤ a') (has' : a' < s)

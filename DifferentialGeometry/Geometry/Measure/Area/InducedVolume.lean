@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Bundle.TangentOpenRestriction
 public import DifferentialGeometry.Geometry.Measure.Area.ManifoldDensity
 public import DifferentialGeometry.Geometry.Measure.OpenSubtypeVolume
 public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 
 @[expose] public section
 
@@ -22,9 +23,7 @@ namespace DifferentialGeometry.Geometry
 
 local instance instMeasurableSpaceInducedVolume (N : Opens ℂ) : MeasurableSpace N := borel N
 private local instance (N : Opens ℂ) : BorelSpace N := ⟨rfl⟩
-local instance InducedVolume.instSigmaCompactSpaceSubtypeComplexMemOpens_differentialGeometry (N : Opens ℂ) : SigmaCompactSpace N := by
-  let : LocallyCompactSpace N := N.isOpen.locallyCompactSpace
-  infer_instance
+
 
 private theorem symmL_open_complex (N : Opens ℂ) (z₀ z : N) :
     (trivializationAt ℂ (TangentSpace 𝓘(ℝ, ℂ)) z₀).symmL ℝ z =

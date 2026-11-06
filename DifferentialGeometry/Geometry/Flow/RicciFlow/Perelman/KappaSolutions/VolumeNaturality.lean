@@ -31,8 +31,7 @@ local instance instMeasurableSpaceVolumeNaturality : MeasurableSpace M := borel 
 local instance instBorelSpaceVolumeNaturality : BorelSpace M := ⟨rfl⟩
 local instance instMeasurableSpaceVolumeNaturality2 : MeasurableSpace N := borel N
 local instance instBorelSpaceVolumeNaturality2 : BorelSpace N := ⟨rfl⟩
-local instance instIsManifoldVolumeNaturality : IsManifold I 1 M := IsManifold.of_le (n := ∞) (by decide)
-local instance instIsManifoldVolumeNaturality2 : IsManifold I 1 N := IsManifold.of_le (n := ∞) (by decide)
+
 
 omit [CompleteSpace E] in
 theorem volumeMeasurePreserving_pullbackMetric

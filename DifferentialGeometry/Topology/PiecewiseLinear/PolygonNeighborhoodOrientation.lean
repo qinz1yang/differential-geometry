@@ -8,6 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CocycleMonodromy
 public import DifferentialGeometry.Topology.PiecewiseLinear.OrientationCocycle
 public import DifferentialGeometry.Topology.SimplicialComplex.EdgeConnectivity
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 
 @[expose] public section
 
@@ -18,9 +19,7 @@ open SimpleGraph
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {K : Geometry.SimplicialComplex ℝ E} [Finite K.faces] {n : ℕ}
 
-local instance finite_faceStarComplex_faces_polygonNeighborhood
-    (L : Geometry.SimplicialComplex ℝ E) [Finite L.faces] (s : Finset E) :
-    Finite (faceStarComplex L s).faces := (faceStarComplex_faces_finite L s).to_subtype
+
 
 open Classical in
 omit [FiniteDimensional ℝ E] in

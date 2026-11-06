@@ -35,8 +35,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
-local instance TimeJetConvergence.ordinaryConvergenceC1 : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
+
 
 omit [BoundarylessManifold I M] in
 theorem mixed_curvature_components_contDiffOn_on_Ioc {D : RealTimeInterval}

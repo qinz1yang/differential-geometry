@@ -33,8 +33,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 def collarCircleWidthThreshold (p : LocalChartFamilyLipschitzParameters) : ℝ :=
   (eventually_collar_point_mem_two_stratum_and_near_circle_centre p.Λ_pos).choose
 

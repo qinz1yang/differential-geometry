@@ -50,8 +50,7 @@ local instance instChartedSpaceE3InsertionQuotientWideStaticRequests {B : ℝ} {
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance instIsManifoldRealEuclideanSpaceFin3InsertionQuotientWideStaticRequests {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
-local instance WideStaticRequests.instT2SpaceInsertionQuotient {B : ℝ} {hB : 0 < B} : T2Space (InsertionQuotient hB) :=
-  radialCapAttachment_t2Space transitionEnd_pos hB
+
 def WideStaticRequests.capTip : {x : WideStaticRequests.E3 // ‖x‖ ≤ transitionEnd} := ⟨0, by simpa using transitionEnd_pos.le⟩
 
 theorem exists_wideModel_request_threshold (A : ℝ) (hA : 0 < A) (P : StaticRequest) :

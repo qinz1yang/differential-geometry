@@ -111,6 +111,7 @@ public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.Sheaves.EtaleSpace
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.OfCompactT2
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
 @[expose] public section
 
@@ -273,12 +274,6 @@ theorem exists_doubleCuspRealMetric_derivative_bound (K : ℕ) :
   refine (hC k (doubleCuspScaleChart 1 (p.1, (a * s₁, a * s₂))) ⟨hp, mem_univ _⟩).trans ?_
   exact (le_max_right _ _).trans (Finset.single_le_sum (fun j _ => le_max_left 0 (C j))
     (Finset.mem_range.mpr (by omega)))
-
-local instance doubleCuspCompact : CompactSpace (productSet.{u} 2) :=
-  annulusCircleCarrier.{u}.compact
-
-local instance doubleCuspSigma : SigmaCompactSpace (productSet.{u} 2) :=
-  CompactSpace.sigmaCompact
 
 theorem doubleCuspInteriorCoordinate_derivative
     (x : doubleCuspInteriorDomain.{u}) (v : TangentSpace (𝓡∂ 3) x) :

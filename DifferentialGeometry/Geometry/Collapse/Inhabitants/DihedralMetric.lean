@@ -18,11 +18,10 @@ open Bundle Manifold Set Function
 open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.SphericalProduct
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-attribute [local instance] DifferentialGeometry.Geometry.Collapse.sphereDimension
-  DifferentialGeometry.Geometry.Collapse.cylinderDimension
 
 namespace DifferentialGeometry.Geometry.Collapse
 

@@ -32,7 +32,6 @@ variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M]
 variable [I.Boundaryless]
 
-local instance instCompleteSpaceParameterControl : CompleteSpace E := FiniteDimensional.complete Real E
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless] in
 private theorem paramDensity_cont

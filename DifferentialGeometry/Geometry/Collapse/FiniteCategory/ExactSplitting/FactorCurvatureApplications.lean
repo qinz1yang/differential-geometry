@@ -15,6 +15,7 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
 public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
@@ -107,8 +108,6 @@ end RankOne
 
 section RealLine
 
-local instance nezero_finrank_real : NeZero (Module.finrank ℝ ℝ) :=
-  ⟨by rw [Module.finrank_self]; decide⟩
 
 private theorem realFrameMetric_sectionalCurvature_eq_zero (x : ℝ)
     (v w : TangentSpace 𝓘(ℝ, ℝ) x) : realFrameMetric.sectionalCurvature x v w = 0 := by

@@ -35,10 +35,6 @@ private local instance coverNoncollapseLiftMeasurable :
     MeasurableSpace (UniversalCover M) := borel (UniversalCover M)
 private local instance coverNoncollapseLiftBorel :
     BorelSpace (UniversalCover M) := ⟨rfl⟩
-local instance coverNoncollapseC1 : IsManifold I 1 M :=
-  IsManifold.of_le (n := ∞) (by decide)
-local instance coverNoncollapseLiftC1 :
-    IsManifold I 1 (UniversalCover M) := IsManifold.of_le (n := ∞) (by decide)
 
 theorem universalCover_tensor_noncollapsed
     (g : SmoothRiemannianMetric I M) (kappa : ℝ)

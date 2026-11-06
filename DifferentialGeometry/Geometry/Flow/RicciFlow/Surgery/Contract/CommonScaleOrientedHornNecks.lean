@@ -13,6 +13,7 @@ open Set Function Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -31,7 +32,6 @@ private local instance {D : OneStepIncoming.{u}} {ε Λ : ℝ} (P : TerminalCore
   infer_instance
 
 private local instance : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
-local instance CommonScaleOrientedHornNecks.instFactEqNatFinrankRealThreeSpaceHAddOfNat : Fact (Module.finrank ℝ ThreeSpace = 2+1) := ⟨by simp⟩
 
 theorem exists_common_scale_oriented_horn_necks_tolerance :
     ∃ eta : ℝ, 0 < eta ∧

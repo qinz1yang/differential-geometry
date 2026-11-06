@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLengthConvergence
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLiftBinding
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLimitDomain
@@ -206,11 +207,8 @@ theorem exists_subseq_inward_direction_limit
   refine ⟨xInf, hxC, ⟨hunit, ?_⟩, psi, hpsi, hlimPsi⟩
   exact hambient.symm.trans (congrArg Subtype.val hlimitEndpoint)
 
-instance BufferedMinimizingLimit.realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by simp⟩
 
-instance BufferedMinimizingLimit.realRiemannianContinuous :
-    IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
-  isMetricNorm_euclideanMetric.isContinuousRiemannianBundle
+
 
 theorem realOpen_inward_direction_limit
     (w : TangentSpace 𝓘(ℝ, ℝ) (1 : ℝ))

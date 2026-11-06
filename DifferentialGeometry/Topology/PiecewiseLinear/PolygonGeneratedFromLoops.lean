@@ -8,6 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonCircleParametrization
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonGeneratedOrientation
 public import DifferentialGeometry.Topology.PiecewiseLinear.WalkPathConcatenation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 
 @[expose] public section
 
@@ -18,9 +19,7 @@ open SimpleGraph
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {K L : Geometry.SimplicialComplex ℝ E} [Finite K.faces] [Finite L.faces] {n : ℕ}
 
-local instance finite_faceStarComplex_faces_fromLoops
-    (M : Geometry.SimplicialComplex ℝ E) [Finite M.faces] (s : Finset E) :
-    Finite (faceStarComplex M s).faces := (faceStarComplex_faces_finite M s).to_subtype
+
 
 omit [FiniteDimensional ℝ E] [Finite L.faces] in
 open Classical in

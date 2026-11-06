@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormRP3Pieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereZero
 public import DifferentialGeometry.Topology.Connected.Products
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFibreLevel
 import all DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
@@ -24,11 +25,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local instance ballChartsSlim : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance closureSphereConnected : ConnectedSpace ClosureSphere.{0} :=
-  have hS : ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
-    isConnected_iff_connectedSpace.mp (isConnected_sphere (by
-      rw [← Module.finrank_eq_rank]; simp) 0 zero_le_one)
-  Homeomorph.ulift.symm.surjective.connectedSpace Homeomorph.ulift.symm.continuous
 
 def slimRadial (p : ClosureSphere.{0} × Icc (0 : ℝ) 1) : E3 :=
   (1 / 2 : ℝ) • pushShellRadial 1 (PieceEmbedding.sphereIccDown p)

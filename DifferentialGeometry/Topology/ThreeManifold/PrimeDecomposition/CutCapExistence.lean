@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import DifferentialGeometry.Topology.Manifold.Interval.Interior
@@ -124,7 +125,6 @@ private theorem stretch_mem {t : ℝ} (h₁ : -2 < t) (h₂ : t < 2) :
   · rw [← stretch_neg_two]; exact strictMono_stretch h₁
   · rw [← stretch_two]; exact strictMono_stretch h₂
 
-local instance instFactCutCapExistence : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 private def tubeStrip : TopologicalSpace.Opens (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ) :=
   ⟨{q | -2 < q.2 ∧ q.2 < 2},

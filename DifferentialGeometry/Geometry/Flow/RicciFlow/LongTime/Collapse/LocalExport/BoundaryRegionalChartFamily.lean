@@ -29,8 +29,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 private theorem regional_chartFamilyEABR_scale_bounds (Δ κ b β₁ β₂ : ℝ)
     (hΔ : 0 < Δ) (hκ : 0 < κ) (hb : 0 < b) (hβ₁ : 0 < β₁) (hβ₂ : 0 < β₂) :
     let L₀ := (3 * 2000000 + 2 / 3) + (3 * 2000000 + 2 / 3) * Δ +

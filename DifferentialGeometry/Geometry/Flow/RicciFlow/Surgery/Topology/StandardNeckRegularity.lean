@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Geometry.Boundary.ProductHalfSpace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCap
@@ -16,6 +17,7 @@ noncomputable section
 
 open Bundle Manifold Set
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -24,7 +26,6 @@ universe u
 private abbrev NeckE3 := EuclideanSpace ℝ (Fin 3)
 private abbrev NeckE4 := EuclideanSpace ℝ (Fin 4)
 
-local instance instFactStandardNeckRegularity : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 private theorem contMDiff_neckHeight :
     ContMDiff ((𝓡 2).prod (𝓡∂ 1)) 𝓘(ℝ, ℝ) ∞

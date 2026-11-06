@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.ClosedBall
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
 public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Closed
+public import DifferentialGeometry.Topology.Attachment.Defs
 
 @[expose] public section
 
@@ -29,7 +30,6 @@ local instance diskSmoothTorus : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
 attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
-local instance closedCellNonempty : Nonempty (ClosedCell 2) := ⟨closedCellCenter 2⟩
 
 def circleTurnAngle (z : Circle) : ℝ :=
   (AddCircle.equivIco (1 : ℝ) 0 (AddCircle.diffeomorphCircle.symm z) : ℝ)

@@ -8,6 +8,7 @@ noncomputable section
 
 open Set Metric Manifold Function
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.SphericalCapping
 
@@ -18,7 +19,6 @@ local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "A" => S2 × Icc (1 / 4 : ℝ) 1
 local notation "CI" => ModelWithCorners.prod (𝓡 2) (𝓡∂ 1)
 
-local instance : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
 local instance : Fact ((1 / 4 : ℝ) < 1) := ⟨by norm_num⟩
 local instance : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) := Handle.closedCellChartedSpaceSucc 2
 local instance : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) := Handle.closedCellIsManifold 2

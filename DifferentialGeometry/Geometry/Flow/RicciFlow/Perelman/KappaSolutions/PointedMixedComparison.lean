@@ -26,9 +26,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-local instance mixedComparisonC1 {D : RealTimeInterval}
-    (F : PointedFlowData.{u, 0, 0} (I := ThreeSpaceModel) D) : IsManifold ThreeSpaceModel 1 F.M :=
-  IsManifold.of_le (I := ThreeSpaceModel) (M := F.M) (n := ∞) (by decide)
+
 
 private theorem tensor02_covariant_norm_zero
     {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]

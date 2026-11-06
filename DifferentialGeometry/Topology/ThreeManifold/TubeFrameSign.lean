@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Topology.VectorBundle.Orientation.FrameTransport
 public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
 public import DifferentialGeometry.Topology.Manifold.Interval.TangentLift
@@ -26,7 +27,6 @@ local notation "Interval" => Icc (-2 : ℝ) 2
 local notation "Tube" => S2 × Interval
 local notation "CI" => ModelWithCorners.prod (𝓡 2) (𝓡∂ 1)
 
-local instance instFactTubeFrameSign : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 def intervalBasis (t : Interval) : Basis (Fin 1) ℝ (TangentSpace (𝓡∂ 1) t) :=
   (Basis.singleton (Fin 1) ℝ).map
@@ -61,7 +61,6 @@ end DifferentialGeometry.Topology.SphericalTubeSystem
 namespace DifferentialGeometry.Topology.SphericalTubeSystem
 universe u
 local notation "Interval" => Set.Icc (-2 : ℝ) 2
-local instance instFactTubeFrameSign3 : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 variable {M : ClosedOrientedManifold.{u} 3} (T : SphericalTubeSystem M)
 
 theorem continuous_intervalVector (r : ℝ) :
@@ -80,7 +79,6 @@ local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "Interval" => Set.Icc (-2 : ℝ) 2
 local notation "Tube" => S2 × Interval
 local notation "CI" => ModelWithCorners.prod (𝓡 2) (𝓡∂ 1)
-local instance instFactTubeFrameSign4 : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 variable {M : ClosedOrientedManifold.{u} 3} (T : SphericalTubeSystem M)
 
 theorem continuous_productVector (z : S2) (v : TangentSpace (𝓡 2) z) (r : ℝ) :

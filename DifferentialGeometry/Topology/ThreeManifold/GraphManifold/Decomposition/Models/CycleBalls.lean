@@ -14,15 +14,13 @@ noncomputable section
 open Set Function Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Manifold DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
 attribute [local instance] EuclideanSpace.instFactEqNatFinrankFin
-
-local instance cycleBallsConnected : ConnectedSpace (ClosedCell 3) :=
-  closedCell_three_connectedSpace
 
 def cycleBallPole : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 :=
   ⟨EuclideanSpace.single 0 1, by simp⟩

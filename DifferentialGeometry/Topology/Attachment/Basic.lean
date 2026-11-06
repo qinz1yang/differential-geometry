@@ -26,6 +26,17 @@ instance (n : ℕ) : CompactSpace (ClosedCell n) := by
     exact isCompact_closedBall (x := (0 : EuclideanSpace ℝ (Fin n))) (r := 1)
   exact isCompact_iff_compactSpace.mp h
 
+instance closedCellConnectedSpace (n : ℕ) : ConnectedSpace (ClosedCell n) := by
+  have hset : {x : EuclideanSpace Real (Fin n) | ‖x‖ ≤ 1} = Metric.closedBall 0 1 := by
+    ext x; simp
+  have hc : IsConnected {x : EuclideanSpace Real (Fin n) | ‖x‖ ≤ 1} := by
+    rw [hset]
+    exact (convex_closedBall 0 1).isConnected (Metric.nonempty_closedBall.mpr zero_le_one)
+  exact isConnected_iff_connectedSpace.mp hc
+
+instance closedCellPreconnectedSpace (n : ℕ) : PreconnectedSpace (ClosedCell n) :=
+  inferInstance
+
 instance (n : ℕ) : CompactSpace (CellBoundary n) := by
   have h : IsCompact ({x : EuclideanSpace ℝ (Fin n) | ‖x‖ = 1} : Set (EuclideanSpace ℝ (Fin n))) := by
     have heq : ({x : EuclideanSpace ℝ (Fin n) | ‖x‖ = 1} : Set _) =

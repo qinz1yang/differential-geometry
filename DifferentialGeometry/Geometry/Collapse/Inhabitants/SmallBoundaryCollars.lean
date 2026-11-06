@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.Inhabitants.BoundaryCompone
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarAlternative
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.CompactDerivativeControl
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInst
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
 @[expose] public section
 
@@ -19,13 +20,6 @@ open scoped ENNReal Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
-
-local instance smallBoundaryCompact : CompactSpace (productSet.{u} 2) :=
-  annulusCircleCarrier.{u}.compact
-local instance smallBoundaryConnected : ConnectedSpace annulusCircleCarrier.{u}.Carrier :=
-  connectedSpace_productSet (Or.inl rfl)
-local instance smallBoundarySigma : SigmaCompactSpace (productSet.{u} 2) :=
-  CompactSpace.sigmaCompact
 
 private theorem smallBoundary_scale (D V R w : ℝ) (hD : 0 ≤ D) (hV : 0 ≤ V)
     (hR : 0 < R) (hw : 0 < w) :

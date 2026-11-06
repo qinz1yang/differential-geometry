@@ -103,7 +103,6 @@ variable {I : ModelWithCorners ℝ E H}
 variable {M' : Type u} [TopologicalSpace M'] [ChartedSpace H M'] [IsManifold I ∞ M']
 variable [T2Space M'] [BoundarylessManifold I M']
 
-local instance ScalarComparison.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem metricScalarAt_eq_sum_ricciTensor
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -449,7 +448,6 @@ variable [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 variable {N : Type u} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 variable [T2Space N] [SigmaCompactSpace N] [BoundarylessManifold I N]
 
-local instance instCompleteSpaceScalarComparison : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [I.Boundaryless] [NeZero (Module.finrank ℝ E)] in
 theorem modelComparison_scalar_sub_le_of_ricciBound

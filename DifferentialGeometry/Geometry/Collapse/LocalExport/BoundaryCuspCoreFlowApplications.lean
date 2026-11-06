@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreApplications
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreFlowW
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 
 @[expose] public section
 
@@ -46,10 +47,6 @@ theorem originalBoundaryU_V_cuspCore_relative_flow (P : BoundaryCollar W g K A w
   exact ⟨K', Φ, hK', hK'N, hjoint, h0, hoff, hlev, hcore, hfront⟩
 
 end BoundaryCollar
-
-local instance connectedSpace_annulusCircleCarrier_relative_flow :
-    ConnectedSpace annulusCircleCarrier.{u}.Carrier :=
-  connectedSpace_productSet (Or.inl rfl)
 
 theorem doubleCusp_cuspCore_relative_flow (K : ℕ) (hK : 2 ≤ K) :
     ∃ a : ℝ, ∃ ha : 0 < a, ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧

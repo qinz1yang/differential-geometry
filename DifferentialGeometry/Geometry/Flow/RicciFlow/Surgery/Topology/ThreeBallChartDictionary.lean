@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCapInstance
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import DifferentialGeometry.Analysis.LinearAlgebra.Basis
@@ -12,12 +13,12 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold Set Metric Module
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-local instance instFactThreeBallChartDictionary : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 abbrev ChartE3 := EuclideanSpace ℝ (Fin 3)
 

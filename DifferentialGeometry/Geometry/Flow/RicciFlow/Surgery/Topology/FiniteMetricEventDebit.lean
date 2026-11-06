@@ -47,9 +47,9 @@ open DifferentialGeometry.Topology.ThreeManifold.Surgery DifferentialGeometry.To
 open DifferentialGeometry.Manifold DifferentialGeometry.RicciFlow.StandardCap
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal Topology
+open scoped EuclideanSpace
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u v
-instance FiniteMetricEventDebit.instFactEqNatFinrankRealThreeSpaceOfNat : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨by simp⟩
 attribute [local instance] threeBallChartedSpace threeBall_isManifold
 private theorem tube_system_eq_of_trace_heq
     {P Q D D' N N' : OrientedThreeStage.{u}}

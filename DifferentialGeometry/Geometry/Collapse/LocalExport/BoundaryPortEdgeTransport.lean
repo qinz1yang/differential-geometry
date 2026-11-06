@@ -26,10 +26,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem norm_le_mul_sqrt_of_unit {V F : Type*} [AddCommGroup V] [Module ℝ V]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (D : V → F) (q : V → ℝ)

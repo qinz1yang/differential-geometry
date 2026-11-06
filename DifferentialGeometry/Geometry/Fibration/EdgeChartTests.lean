@@ -66,8 +66,6 @@ theorem intrinsicGeodesic_radialScaled_swap (g : SmoothRiemannianMetric I M)
 
 end Swap
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 section Actual
 
 universe u

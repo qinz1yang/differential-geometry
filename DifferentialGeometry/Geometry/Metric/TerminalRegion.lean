@@ -16,7 +16,6 @@ namespace DifferentialGeometry.RicciFlow
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
-local instance TerminalRegion.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 def terminalRegularRegion (g : ℝ → SmoothRiemannianMetric I M) (a s : ℝ) : Opens M :=
   ⟨{x | ∃ U : Opens M, x ∈ U ∧ ∃ a' ∈ Ico a s, ∃ K : ℝ, 0 ≤ K ∧

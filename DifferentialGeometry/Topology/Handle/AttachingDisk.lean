@@ -38,15 +38,13 @@ import all Mathlib.Tactic.Ring.Common
 @[expose] public section
 
 open scoped ContDiff Manifold
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.Handle
 
 open Set Metric
 
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
-
-local instance AttachingDisk.instFactEqNatFinrankRealEuclideanSpaceFinHAddOfNat_differentialGeometry (k : ℕ) :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (k + 1))) = k + 1) := ⟨by simp⟩
 
 theorem exists_isotopy_image_closedCell_sphere_product_collar (m : ℕ)
     {r : ℝ} (hr : 0 < r)

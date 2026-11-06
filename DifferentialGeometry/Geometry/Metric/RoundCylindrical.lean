@@ -13,6 +13,7 @@ set_option autoImplicit false
 noncomputable section
 
 open scoped Manifold ContDiff Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry.RoundCylindrical
 
@@ -22,10 +23,6 @@ def positiveRay : TopologicalSpace.Opens ℝ := ⟨Set.Ioi 0, isOpen_Ioi⟩
 
 abbrev PolarSpace (n : ℕ) :=
   positiveRay × Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1
-
-local instance sphereDimension (n : ℕ) :
-    Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) :=
-  ⟨by simp⟩
 
 def rayMetric : SmoothRiemannianMetric 𝓘(ℝ, ℝ) positiveRay :=
   (flatModelMetric ℝ).restrictOpen positiveRay

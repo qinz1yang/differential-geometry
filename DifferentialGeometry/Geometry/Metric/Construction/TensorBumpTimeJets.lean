@@ -19,8 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-local instance bumpTimeC1 : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
 
 theorem exists_tensor_bump_time_tower (U : TopologicalSpace.Opens M) (r : ℕ)
     (A : ℕ → ℝ → Tensor0SField (I := I) (M := U) (n := ∞) r)

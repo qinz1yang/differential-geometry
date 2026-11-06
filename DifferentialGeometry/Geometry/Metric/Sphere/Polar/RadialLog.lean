@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
 public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
 public import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Basic
@@ -61,10 +62,7 @@ variable {n : ℕ} [Fact (finrank ℝ E = n + 1)] [NeZero n]
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-instance RadialLog.sphereModel_neZero :
-    NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))) := by
-  rw [finrank_euclideanSpace_fin]
-  infer_instance
+
 
 def roundLog
     (p x : sphere (0 : E) 1) : EuclideanSpace ℝ (Fin n) :=

@@ -28,9 +28,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-local instance DifferentiatedPalatini.instIsManifoldRealOfNatWithTopENat_differentialGeometry : IsManifold I 1 M :=
-  IsManifold.of_le (I := I) (M := M) (n := ∞)
-    (by decide : (1 : WithTop ℕ∞) ≤ ∞)
+
 private local instance : IsManifold I 2 M :=
   IsManifold.of_le (I := I) (M := M) (n := ∞)
     (by decide : (2 : WithTop ℕ∞) ≤ ∞)

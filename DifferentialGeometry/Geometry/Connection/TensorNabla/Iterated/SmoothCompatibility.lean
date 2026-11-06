@@ -51,7 +51,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-local instance SmoothCompatibility.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem metricDerivNorm_eq_iteratedMetricCovariantDerivative
     (g h G : SmoothRiemannianMetric I M) (k : ℕ) (x : M) :

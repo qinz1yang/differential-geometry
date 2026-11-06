@@ -3,6 +3,7 @@ module
 public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.AreaTransport
+public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 
 @[expose] public section
 
@@ -14,10 +15,6 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology
-
-local instance sphereTwoNonempty : Nonempty (Sphere 2) :=
-  (show (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1).Nonempty from
-    NormedSpace.sphere_nonempty.mpr (by norm_num)).coe_sort
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [finiteDimensionalE : FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H]

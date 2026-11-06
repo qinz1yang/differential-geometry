@@ -234,8 +234,7 @@ local instance NormalizedInsertionDerivativeBounds.quotientChartedSpace {B : ℝ
     ChartedSpace NormalizedInsertionDerivativeBounds.E3 (InsertionQuotient hB) := radialCapAttachmentChartedSpace transitionEnd_pos hB
 local instance NormalizedInsertionDerivativeBounds.quotientIsManifold {B : ℝ} {hB : 0 < B} :
     IsManifold (𝓡 3) ∞ (InsertionQuotient hB) := radialCapAttachment_isManifold transitionEnd_pos hB
-local instance NormalizedInsertionDerivativeBounds.quotientT2Space {B : ℝ} {hB : 0 < B} :
-    T2Space (InsertionQuotient hB) := radialCapAttachment_t2Space transitionEnd_pos hB
+
 
 theorem exists_normalizedDatum_positiveSideInsertionMetric_cap_derivative_bounds :
     ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧ ∀ (A : ℝ) (hA : 0 < A) (m : ℕ),

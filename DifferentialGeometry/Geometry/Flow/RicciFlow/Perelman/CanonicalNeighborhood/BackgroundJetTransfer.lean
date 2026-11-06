@@ -143,8 +143,6 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-local instance backgroundJetC1 : IsManifold J 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
 private local instance backgroundJetC2 : IsManifold J 2 N :=
   IsManifold.of_le (n := ∞) (by decide)
 
@@ -457,8 +455,6 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifold ThreeSpaceModel ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance dischargeC1 : IsManifold J 1 N :=
-  IsManifold.of_le (n := ∞) (by decide)
 private local instance dischargeMidC1 : IsManifold ThreeSpaceModel 1 P :=
   IsManifold.of_le (n := ∞) (by decide)
 

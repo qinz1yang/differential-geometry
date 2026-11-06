@@ -53,6 +53,7 @@ noncomputable section
 
 open Set MeasureTheory
 open scoped Manifold ContDiff ENNReal
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 

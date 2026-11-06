@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.Attachment
 public import DifferentialGeometry.Topology.Manifold.BoundaryCollar.ClosedStripDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.Collar.Attachment
 public import DifferentialGeometry.Topology.Manifold.Collar.SeamDiffeomorph
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 @[expose] public section
 
@@ -14,7 +15,6 @@ set_option autoImplicit false
 noncomputable section
 namespace DifferentialGeometry.Manifold.BoundaryCollar
 
-local instance : Fact ((-1 : ℝ) < 1) := ⟨by norm_num⟩
 
 theorem exists_boundaryAttachment_signed_seam
     {n : ℕ} {M : Type*} [TopologicalSpace M]

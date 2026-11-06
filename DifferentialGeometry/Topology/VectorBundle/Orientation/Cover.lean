@@ -17,7 +17,6 @@ variable {B F J : Type*} [TopologicalSpace B] [NormedAddCommGroup F] [NormedSpac
   [FiniteDimensional ℝ F]
 
 attribute [local instance] orientationTopology
-local instance : DiscreteTopology (Orientation ℝ F (Fin n)) := ⟨rfl⟩
 
 omit [FiniteDimensional ℝ F] in
 theorem map_orientation_trans (A B : F ≃ₗ[ℝ] F) (o : Orientation ℝ F (Fin n)) :
@@ -67,8 +66,9 @@ def orientationCore (Z : VectorBundleCore ℝ B F J) (hdim : Module.finrank ℝ 
     exact ContinuousLinearMap.ext (fun v => Z.localTriv_coordChange_eq i j hx v)
 
 theorem orientationCore_isCoveringMap (Z : VectorBundleCore ℝ B F J)
-    (hdim : Module.finrank ℝ F = n) : IsCoveringMap (orientationCore Z hdim).proj :=
-  FiberBundle.isCoveringMap
+    (hdim : Module.finrank ℝ F = n) : IsCoveringMap (orientationCore Z hdim).proj := by
+  have hdisc : DiscreteTopology (Orientation ℝ F (Fin n)) := discreteTopology_bot _
+  exact @FiberBundle.isCoveringMap _ _ _ _ _ hdisc _ _ _
 
 theorem orientationChange_locallyConstant (Z : VectorBundleCore ℝ B F J)
     (hdim : Module.finrank ℝ F = n) (i j : J) (o : Orientation ℝ F (Fin n)) :
@@ -79,7 +79,8 @@ theorem orientationChange_locallyConstant (Z : VectorBundleCore ℝ B F J)
     apply (Z.continuousOn_coordChange i j).congr
     intro x hx
     exact ContinuousLinearMap.ext (fun v => Z.localTriv_coordChange_eq i j hx v)
-  apply (IsLocallyConstant.iff_continuous _).mpr
+  have hdisc : DiscreteTopology (Orientation ℝ F (Fin n)) := discreteTopology_bot _
+  apply (@IsLocallyConstant.iff_continuous _ _ _ _ hdisc _).mpr
   have hA := continuousOn_iff_continuous_domRestrict.mp hAon
   convert (continuous_orientation_transport hdim
     (fun x : ↥(Z.baseSet i ∩ Z.baseSet j) => (Z.localTriv i).coordChangeL ℝ (Z.localTriv j) x)

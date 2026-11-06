@@ -11,6 +11,7 @@ set_option autoImplicit false
 noncomputable section
 open Bundle Manifold
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 namespace DifferentialGeometry.Geometry
 
 variable {A : Type*} [NormedAddCommGroup A] [InnerProductSpace ℝ A]
@@ -90,9 +91,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M]
-
-instance ModelCoverScaling.euclideanFourFinrankFact : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) := ⟨by simp⟩
-instance ModelCoverScaling.euclideanThreeFinrankFact : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 theorem solitonModelCovering_roundThreeSphere_unscaled_metric
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯}

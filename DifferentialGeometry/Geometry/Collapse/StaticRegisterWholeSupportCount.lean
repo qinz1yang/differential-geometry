@@ -24,8 +24,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 theorem support_bound_add_one_le_of_multiplicity_le {N : ℕ} (hN : gafMultiplicity ≤ N) :
     supportCountBound + 1 ≤ N := by
   rw [supportCountBound_add_one]

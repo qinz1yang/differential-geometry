@@ -10,6 +10,7 @@ set_option autoImplicit false
 noncomputable section
 open Set
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology
 

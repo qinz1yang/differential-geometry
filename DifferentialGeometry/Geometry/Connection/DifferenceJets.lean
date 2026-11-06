@@ -283,7 +283,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [BoundarylessManifold I M] [T2Space M]
 
-local instance DifferenceJets.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem exists_connection_difference_derivative_bound
     (j : ℕ) (ell B : ℝ) (hell : 0 < ell) (hB : 0 ≤ B) :
@@ -334,7 +333,7 @@ open TopologicalSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
-local instance DifferenceJets.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
+
 
 theorem exists_connection_difference_derivative_bound_on_opens
     (G : SmoothRiemannianMetric 𝓘(ℝ, E) E) (j : ℕ)

@@ -39,7 +39,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-local instance LowerScaleSecondOrderFibreBounds.instCompleteSpace_differentialGeometry : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem secondOrderCoefficient_fibre_bound_uniform
     (hDim : Module.finrank ℝ E = 3)

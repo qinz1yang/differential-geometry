@@ -43,6 +43,11 @@ def EdgeHeightSubmersion.empty (W : CompactCarrier.{u}) : EdgeHeightSubmersion W
   height_smooth x := (CircleRegion.false_of_bot W x).elim
   level := 0
 
+instance isEmptySmoothSubmersionEmptyBase (W : CompactCarrier) (k : ℕ) :
+    IsEmpty (SmoothSubmersion.empty W k).Base := inferInstanceAs (IsEmpty PEmpty)
+instance isEmptyEdgeHeightSubmersionEmptyBase (W : CompactCarrier) :
+    IsEmpty (EdgeHeightSubmersion.empty W).toSmoothSubmersion.Base := inferInstanceAs (IsEmpty PEmpty)
+
 def SmoothDecompositionGeometry.smoothGeometry (Z : ZeroDomains W) (C : CuspCores W E) (Sl : SlimSubmersion W) :
     SmoothDecompositionGeometry W E where
   zero := Z

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Boundary.Model.NonemptyBoundaryH
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlim
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GraphManifoldPieces
@@ -27,9 +28,6 @@ local instance ballChartsFaces : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell
 local instance ballSmoothFaces : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-local instance boundaryNonempty :
-    Nonempty (Integral.DivergenceTheorem.WithBoundary.HasSmoothBoundary.boundaryH (𝓡∂ 3)) :=
-  show Nonempty (EuclideanSpace ℝ (Fin 2)) from inferInstance
 
 local instance boundaryCharts {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] :

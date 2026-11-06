@@ -5,6 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.PullbackHom
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Alternating
 public import DifferentialGeometry.Geometry.TensorField.Alternating.BundleCompSmooth
 public import DifferentialGeometry.Geometry.Connection.HomBundle.Conjugation
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
 
 @[expose] public section
 
@@ -28,11 +29,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [∀ x, NormedAddCommGroup (V₂ x)] [∀ x, NormedSpace ℝ (V₂ x)]
   [FiberBundle F₂ V₂] [VectorBundle ℝ F₂ V₂] [ContMDiffVectorBundle ∞ F₂ V₂ I]
 
-instance alternatingModelFiniteDimensional
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-    (k : ℕ) : FiniteDimensional ℝ (F [⋀^Fin k]→L[ℝ] ℝ) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
-    (Module.finBasis ℝ F)).finiteDimensional_of_finite
 
 namespace CovariantDerivative
 

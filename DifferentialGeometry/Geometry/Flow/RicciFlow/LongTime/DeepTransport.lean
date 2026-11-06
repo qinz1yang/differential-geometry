@@ -16,6 +16,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
@@ -151,9 +152,6 @@ def IncomingBackwardNeckDeep.pullback (D : IncomingBackwardNeckDeep H i N r θ)
     rw [← hmodel ⟨v.1, v.2.2.trans_lt zero_lt_one⟩,
       tensor02CovDerivNormWith_pullbackTensor02FieldCross]
     exact hh
-
-local instance deepTransportFinrank_C12X :
-    Fact (Module.finrank ℝ ThreeSpace = 2 + 1) := ⟨by simp⟩
 
 open DifferentialGeometry.Geometry.Neck
 

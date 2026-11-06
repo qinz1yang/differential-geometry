@@ -123,7 +123,7 @@ theorem eventually_seed_trace_edist_le_add_drift_of_shi_estimate {P : OrientedTh
   have hth : t ≤ (F.tower.history n).horizon := by linarith
   have htb' : t < b := by linarith
   have : SigmaCompactSpace ((F.tower.history n).toHistory.backwardSurvivorDomain first last ordered) :=
-    backwardSurvivorDomain_sigmaCompact (F.tower.history n).toHistory first last ordered
+    sigmaCompact_survivorDomain (F.tower.history n).toHistory first last ordered
   let W : Opens H.Carrier := ballU H R
   have hmem : ∀ r ∈ Icc t (2 * t), r ∈ Ico a b ∧ r ∈ Icc (0 : ℝ) (F.tower.history n).horizon :=
     fun r hr => ⟨⟨hat.le.trans hr.1, by linarith [hr.2]⟩, ht0.le.trans hr.1, by linarith [hr.2]⟩

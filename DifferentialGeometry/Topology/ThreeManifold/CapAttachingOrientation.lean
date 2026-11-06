@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Topology.Manifold.SphereOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.TubeFrameSign
 import all Mathlib.Algebra.Group.Basic
@@ -27,6 +28,7 @@ noncomputable section
 
 open Manifold Module
 open scoped Manifold ContDiff
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.SphericalCapping
 
@@ -34,9 +36,6 @@ universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "S2" => Metric.sphere (0 : E3) 1
-
-local instance instFactCapAttachingOrientation : Fact (Module.finrank ℝ E3 = 2 + 1) := ⟨by simp⟩
-local instance instFactCapAttachingOrientation2 : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
 variable {M N : ClosedOrientedManifold.{u} 3} {T : SphericalTubeSystem M}
   (C : SphericalCapping M N T)

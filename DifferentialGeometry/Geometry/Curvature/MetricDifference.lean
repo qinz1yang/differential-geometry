@@ -28,9 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
-local instance metricCurvatureDifferenceTopSucc : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
-  change IsManifold I ∞ M
-  infer_instance
 
 private def metricVectorNorm (g : SmoothRiemannianMetric I M) (x : M)
     (v : TangentSpace I x) : ℝ := Real.sqrt (g.inner x v v)

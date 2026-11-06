@@ -36,7 +36,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space N]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-local instance DerivativeNormLocalPull.instCompleteSpace_differentialGeometry_1 : CompleteSpace F := FiniteDimensional.complete ℝ F
 
 theorem curvatureDerivativeNorm_localPullMetric
     (g : SmoothRiemannianMetric J N) (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f)

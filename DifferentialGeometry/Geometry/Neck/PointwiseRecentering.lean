@@ -12,12 +12,12 @@ open Set Function DifferentialGeometry DifferentialGeometry.CheegerGromovCompact
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Geometry.Metric
 open scoped ENNReal Manifold ContDiff
+open scoped EuclideanSpace
 universe u v w
 namespace DifferentialGeometry.Geometry.Neck
 abbrev PointwiseRecentering.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev S2 := Metric.sphere (0 : PointwiseRecentering.E3) 1
 abbrev PointwiseRecentering.IC := (𝓡 2).prod 𝓘(ℝ)
-local instance PointwiseRecentering.instFactEqNatFinrankRealE3HAddOfNat : Fact (Module.finrank ℝ PointwiseRecentering.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem scaled_error_lt_of_abs_sub_one_le {η c : ℝ} (hη : 0 < η)
     (hsmall : η ≤ 1 / 40000) (he : |c - 1| ≤ 4323 * η) :
@@ -116,8 +116,6 @@ theorem pointwiseNormalizedDatum_scalar_ratio :
 end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.Geometry.Neck
-
-local instance PointwiseRecentering.instFactEqNatFinrankRealE3HAddOfNat_1 : Fact (Module.finrank ℝ PointwiseRecentering.E3 = 2 + 1) := ⟨by simp⟩
 
 theorem exists_pointwise_recentering :
     ∃ c ηpt : ℝ, 4 ≤ c ∧ 0 < ηpt ∧

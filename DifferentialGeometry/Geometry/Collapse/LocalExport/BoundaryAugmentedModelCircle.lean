@@ -88,7 +88,6 @@ theorem norm_circleRow_le_one (Ab : ℝ² →L[ℝ] EuclideanSpace ℝ (Fin 1))
     _ = 1 := one_mul 1
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 theorem model_errors_row {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (W : CompactCarrier.{0}) (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ}

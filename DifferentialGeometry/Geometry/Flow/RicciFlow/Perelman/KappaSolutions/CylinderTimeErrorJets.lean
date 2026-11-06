@@ -15,6 +15,8 @@ public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpace
 set_option autoImplicit false
 noncomputable section
 
+open scoped EuclideanSpace
+
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open _root_.Bundle _root_.Manifold Set Filter

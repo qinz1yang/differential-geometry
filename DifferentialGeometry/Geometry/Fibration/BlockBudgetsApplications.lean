@@ -23,8 +23,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 section Arithmetic
 
 theorem slim_budget_le {P Δ σ : ℝ} (hP : 1 ≤ P) (hΔ : 1 ≤ Δ) (hσ0 : 0 ≤ σ) (hσ1 : σ ≤ 1) :

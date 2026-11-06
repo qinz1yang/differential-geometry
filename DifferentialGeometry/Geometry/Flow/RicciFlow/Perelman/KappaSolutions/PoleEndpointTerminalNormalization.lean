@@ -29,7 +29,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance PoleEndpointTerminalNormalization.instCompleteSpace_differentialGeometry_1 : CompleteSpace E := FiniteDimensional.complete ℝ E
 local instance PoleEndpointTerminalNormalization.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
 local instance instChartedSpacePoleEndpointTerminalNormalization : ChartedSpace H F.M := F.charted
 local instance instIsManifoldPoleEndpointTerminalNormalization : IsManifold I ∞ F.M := F.smooth

@@ -89,10 +89,7 @@ private theorem RetainedCoreHistory.eventually_incomingFootprint_ball_subset_and
       (normSq0S_nonneg _ _ _ _)).trans
         (hbound v ⟨hcv, hv.2.trans_lt ht.2⟩ z hz)
 
-local instance LocalHistoryTerminalVolume.instSigmaCompactSpaceSubtypeCarrierMemOpensTerminalRegularOpen {P : OrientedThreeStage.{u}} {a s : ℝ}
-    (G : P.IncomingSlab a s) : SigmaCompactSpace G.terminalRegularOpen :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
+open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incoming_footprint
     (H : RetainedCoreHistory.{u}) {s : ℝ}

@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Po
 public import DifferentialGeometry.Geometry.Connection.SourceSectionNaturality
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import DifferentialGeometry.Topology.SigmaCompactOpen
 
 @[expose] public section
 
@@ -36,7 +37,7 @@ private local instance (N : TopologicalSpace.Opens ℂ) : MeasurableSpace N := b
 private local instance (N : TopologicalSpace.Opens ℂ) : BorelSpace N := ⟨rfl⟩
 private local instance (N : TopologicalSpace.Opens ℂ) : LocallyCompactSpace N :=
   N.isOpen.locallyCompactSpace
-local instance ImmersedTangentialTrace.instSigmaCompactSpaceSubtypeComplexMemOpens_differentialGeometry (N : TopologicalSpace.Opens ℂ) : SigmaCompactSpace N := by infer_instance
+
 
 private def tangentialProjection
     (N : TopologicalSpace.Opens ℂ) (gN : SmoothRiemannianMetric 𝓘(ℝ, ℂ) N)

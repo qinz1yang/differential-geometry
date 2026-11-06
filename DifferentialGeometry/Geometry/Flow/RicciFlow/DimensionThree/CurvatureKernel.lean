@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Smoothne
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorKernel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureRank
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorParallel
+public import DifferentialGeometry.Analysis.Multilinear.Alternating.Coordinates.Basis
 import all DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Smoothness
 
 @[expose] public section
@@ -211,8 +212,6 @@ theorem exists_covariantly_invariant_curvatureOperatorKernelSubbundle_at_later_t
   rw [hfun]
   exact hinv
 
-instance twoFormModelFiniteDimensional : FiniteDimensional ℝ (E [⋀^Fin 2]→L[ℝ] ℝ) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2) (Module.finBasis ℝ E)).finiteDimensional_of_finite
 
 theorem exists_parallel_curvatureOperatorKernelSubbundle_at_later_time
     [ConnectedSpace M]

@@ -32,6 +32,14 @@ instance : ChartedSpace (EuclideanSpace ℝ (Fin 2)) ClosureSphere.{u} :=
 
 instance : IsManifold (𝓡 2) ∞ ClosureSphere.{u} := isManifold_ulift _ _
 
+namespace Decomposition.ClosureSphere
+
+instance instPreconnectedSpace : PreconnectedSpace ClosureSphere.{u} :=
+  ((Homeomorph.connectedSpace_iff (Homeomorph.ulift (X := SphereTwo))).mpr
+    (inferInstance : ConnectedSpace SphereTwo)).toPreconnectedSpace
+
+end Decomposition.ClosureSphere
+
 abbrev sphereHalfCollarModel := (𝓡 2).prod (𝓡∂ 1)
 
 abbrev sphereSignedCollarModel := (𝓡 2).prod 𝓘(ℝ)

@@ -11,10 +11,9 @@ set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff
 open Filter Topology
+open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Geometry
-
-local instance instFactCylinderQuotientDiffeomorph : Fact (Module.finrank Real (EuclideanSpace Real (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 noncomputable def cylinderAntipodalQuotientDiffeomorph :
     CylinderAntipodalQuotient ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real),

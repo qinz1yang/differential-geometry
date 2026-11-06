@@ -58,6 +58,10 @@ namespace PointedFlowData
 variable {I : ModelWithCorners Real E H}
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
+instance instNonemptyM (F : PointedFlowData.{u, uE, uH} (I := I) D) :
+    Nonempty F.M :=
+  ⟨F.basepoint⟩
+
 def atTime (F : PointedFlowData.{u, uE, uH} (I := I) D) (t : Real) :
     PointedRiemannianManifold.{u, uE, uH} (I := I) where
   M := F.M

@@ -25,8 +25,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] nezero_finrank_euclideanThree_LC87
-
 section BFRZ
 
 attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN LocalChartFamilyWithZeroModelsOn.instChartedN
@@ -183,7 +181,6 @@ theorem norm_mvfderiv_globalBlockMap_le_of_localChartAtlas
 end BFRZ
 
 attribute [local instance] interiorCharted interiorManifold
-  connectedSpace_interior
 
 namespace BoundarySupplyCore
 
