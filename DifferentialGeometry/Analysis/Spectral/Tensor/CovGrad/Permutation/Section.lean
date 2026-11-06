@@ -162,11 +162,4 @@ end Spectral
 end Analysis
 end DifferentialGeometry
 
-namespace DifferentialGeometry.Integral.Connection
-
-alias riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection_eq :=
-  DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongrSection_eq
-
-end DifferentialGeometry.Integral.Connection
-
 end

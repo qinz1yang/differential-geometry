@@ -278,24 +278,6 @@ lemma commute_ds_dt_intrinsic
   exact DifferentialGeometry.Geometry.Connection.covDerivAlong_mixed_eq_of_leviCivita (I := I) (F := f) g t
     hF2 hslice_u hslice_v htransverse_cont hcentral_cont
 
-omit [T2Space M] [SigmaCompactSpace M] in
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong in
-omit [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem covDerivAlong_commute_transverse_longitudinal_of_variation
-    (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M) (t : ℝ)
-    (hF2 : ContDiffAt ℝ 2 (fun p : ℝ × ℝ => extChartAt I (f 0 t) (f p.1 p.2)) (0, t))
-    (hslice_u : ∀ᶠ s in 𝓝 (0 : ℝ), ContMDiffAt 𝓘(ℝ, ℝ) I 2 (fun u : ℝ => f s u) t)
-    (hslice_v : ∀ᶠ v in 𝓝 t, ContMDiffAt 𝓘(ℝ, ℝ) I 2 (fun u : ℝ => f u v) 0)
-    (htransverse_cont : ContinuousAt (fun s : ℝ => f s t) 0)
-    (hcentral_cont : ContinuousAt (fun v : ℝ => f 0 v) t) :
-    covDerivAlong (I := I) g (fun s : ℝ => f s t)
-        (fun s : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f s u) t (1 : ℝ)) 0
-      = covDerivAlong (I := I) g (fun v : ℝ => f 0 v)
-        (fun v : ℝ => mfderiv (𝓘(ℝ, ℝ)) I (fun u : ℝ => f u v) 0 (1 : ℝ)) t := by
-  exact DifferentialGeometry.Geometry.Connection.covDerivAlong_mixed_eq_of_leviCivita (I := I) (F := f) g t
-    hF2 hslice_u hslice_v htransverse_cont hcentral_cont
-
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
 lemma chartPulled_contDiffAt_infty
@@ -678,7 +660,8 @@ theorem hasDerivAt_inner_velocity_variationField
           (fun s : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ (1 : ℝ)) 0
         = covDerivAlong (I := I) g (fun u : ℝ => F 0 u)
           (fun u : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun s : ℝ => F s u) 0 (1 : ℝ)) t₀ :=
-    covDerivAlong_commute_transverse_longitudinal_of_variation (I := I) g F t₀ hF2 hslice_u_ev
+    DifferentialGeometry.Geometry.Connection.covDerivAlong_mixed_eq_of_leviCivita
+      (I := I) (F := F) g t₀ hF2 hslice_u_ev
       hslice_v_ev
       htransverse_cont hcentral_cont
   set γ : ℝ → M := fun t : ℝ => F 0 t with hγ

@@ -106,15 +106,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem continuousAt_riemannianEDistOf_center
-    (g : ℝ → SmoothRiemannianMetric I M) {K : Set ℝ} {t : ℝ}
-    (ht : K ∈ 𝓝 t) (hquad : Continuous (metricTimeBundleQuad g K)) (O : M) :
-    ContinuousAt (fun p : ℝ × M => riemannianEDistOf (g p.1) O p.2) (t, O) := by
-  exact DifferentialGeometry.continuousAt_riemannianEDistOf_center_of_continuous_metric
-    g ht hquad O
-
 end DifferentialGeometry
 
 end
@@ -192,9 +183,9 @@ private theorem eventually_edist_lt_of_lt
     (g t) g (fun K hK B hB => eventually_metric_upper_on_compact hg ht K hK hB)
     x z hinner
   have hquad := metricTimeBundleQuad_cont_of_metricFamilySmoothOn g hg (subset_refl D.carrier)
-  have hcenterX := continuousAt_riemannianEDistOf_center g
+  have hcenterX := DifferentialGeometry.continuousAt_riemannianEDistOf_center_of_continuous_metric g
     (D.regular_mem_nhds ht) hquad x
-  have hcenterZ := continuousAt_riemannianEDistOf_center g
+  have hcenterZ := DifferentialGeometry.continuousAt_riemannianEDistOf_center_of_continuous_metric g
     (D.regular_mem_nhds ht) hquad z
   have hX : ∀ᶠ p : ℝ × M in 𝓝 (t,x),
       riemannianEDistOf (g p.1) x p.2 < ENNReal.ofReal e := by

@@ -284,11 +284,6 @@ def InitialSphericalFrontierReduction.ofRegionAndPresentation {τ : ℝ}
   barrier := h
   completion := terminalRegionCompletion_of_forall_presentation hp
 
-theorem exists_terminalRegion_of_hasInitialTerminalRegion {τ : ℝ}
-    (h : HasInitialTerminalRegion.{u} τ) (D : OneStepIncoming.{u}) (hD : τ ≤ D.endTime) :
-    Nonempty (InitialTerminalRegion D h.epsilon h.Lambda) :=
-  h.region D hD
-
 theorem hasInitialSphericalFrontier_of_hasInitialTerminalRegion {τ : ℝ}
     (h : HasInitialTerminalRegion.{u} τ)
     (hc : TerminalRegionCompletion.{u} h.epsilon h.Lambda) :

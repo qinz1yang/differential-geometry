@@ -35,20 +35,6 @@ theorem sum_inv_lt (h : σ.curv = .hyperbolic) : (1 / σ.p₁ + 1 / σ.p₂ + 1 
   · rw [h] at h'
     exact absurd h' (by decide)
 
-theorem θ_sum_lt (h : σ.curv = .hyperbolic) : σ.θ₁ + σ.θ₂ + σ.θ₃ < Real.pi := by
-  have hs := sum_inv_lt h
-  have e : σ.θ₁ + σ.θ₂ + σ.θ₃ = Real.pi * (1 / σ.p₁ + 1 / σ.p₂ + 1 / σ.p₃) := by
-    simp only [CompactShape.θ₁, CompactShape.θ₂, CompactShape.θ₃]
-    ring
-  rw [e]
-  nlinarith [Real.pi_pos]
-
-theorem sideTan_hyp (h : σ.curv = .hyperbolic) (a b c : ℝ) :
-    σ.sideTan a b c = Real.sqrt ((CompactShape.sideCos a b c - 1) /
-      (CompactShape.sideCos a b c + 1)) := by
-  unfold CompactShape.sideTan
-  rw [h]
-
 variable (σ)
 
 def sideOneThree : ℝ := σ.sideTan σ.θ₁ σ.θ₃ σ.θ₂
@@ -65,66 +51,66 @@ variable (h : σ.curv = .hyperbolic)
 include h
 
 theorem sideOneThree_eq : sideOneThree σ = hTan σ.θ₁ σ.θ₃ σ.θ₂ := by
-  rw [sideOneThree, sideTan_hyp h]
+  rw [sideOneThree, σ.sideTan_of_hyp h]
   exact sqrt_sideCos_eq (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ) (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ)
-    (by linarith [θ_sum_lt h])
+    (by linarith [σ.θ_sum_of_hyp h])
 
 theorem sideTwoThree_eq : sideTwoThree σ = hTan σ.θ₂ σ.θ₃ σ.θ₁ := by
-  rw [sideTwoThree, sideTan_hyp h]
+  rw [sideTwoThree, σ.sideTan_of_hyp h]
   exact sqrt_sideCos_eq (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)
-    (by linarith [θ_sum_lt h])
+    (by linarith [σ.θ_sum_of_hyp h])
 
 theorem sideOneTwo_eq : sideOneTwo σ = hTan σ.θ₁ σ.θ₂ σ.θ₃ := by
-  rw [sideOneTwo, sideTan_hyp h]
+  rw [sideOneTwo, σ.sideTan_of_hyp h]
   exact sqrt_sideCos_eq (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ)
-    (θ_sum_lt h)
+    (σ.θ_sum_of_hyp h)
 
 theorem sideOneThree_pos : 0 < sideOneThree σ := by
   rw [sideOneThree_eq h]
   exact hTan_pos (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ) (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ)
-    (by linarith [θ_sum_lt h])
+    (by linarith [σ.θ_sum_of_hyp h])
 
 theorem sideTwoThree_pos : 0 < sideTwoThree σ := by
   rw [sideTwoThree_eq h]
   exact hTan_pos (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)
-    (by linarith [θ_sum_lt h])
+    (by linarith [σ.θ_sum_of_hyp h])
 
 theorem sideOneTwo_pos : 0 < sideOneTwo σ := by
   rw [sideOneTwo_eq h]
-  exact hTan_pos (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ) (θ_sum_lt h)
+  exact hTan_pos (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ) (σ.θ_sum_of_hyp h)
 
 theorem sideOneThree_lt_one : sideOneThree σ < 1 := by
   rw [sideOneThree_eq h]
   exact hTan_lt_one (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ) (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ)
-    (by linarith [θ_sum_lt h])
+    (by linarith [σ.θ_sum_of_hyp h])
 
 theorem sideTwoThree_lt_one : sideTwoThree σ < 1 := by
   rw [sideTwoThree_eq h]
   exact hTan_lt_one (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)
-    (by linarith [θ_sum_lt h])
+    (by linarith [σ.θ_sum_of_hyp h])
 
 theorem sideOneTwo_lt_one : sideOneTwo σ < 1 := by
   rw [sideOneTwo_eq h]
   exact hTan_lt_one (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ)
-    (θ_sum_lt h)
+    (σ.θ_sum_of_hyp h)
 
 theorem oplus_three : sideOneTwo σ < oplus (sideOneThree σ) (sideTwoThree σ) := by
   rw [sideOneTwo_eq h, sideOneThree_eq h, sideTwoThree_eq h]
   exact hTan_lt_oplus (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ)
-    (θ_sum_lt h)
+    (σ.θ_sum_of_hyp h)
 
 theorem oplus_one : sideTwoThree σ < oplus (sideOneTwo σ) (sideOneThree σ) := by
   rw [sideOneTwo_eq h, sideOneThree_eq h, sideTwoThree_eq h,
     show hTan σ.θ₁ σ.θ₂ σ.θ₃ = hTan σ.θ₂ σ.θ₁ σ.θ₃ from (hTan_swap _ _ _).symm,
     show hTan σ.θ₁ σ.θ₃ σ.θ₂ = hTan σ.θ₃ σ.θ₁ σ.θ₂ from (hTan_swap _ _ _).symm]
   exact hTan_lt_oplus (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ)
-    (by linarith [θ_sum_lt h])
+    (by linarith [σ.θ_sum_of_hyp h])
 
 theorem oplus_two : sideOneThree σ < oplus (sideOneTwo σ) (sideTwoThree σ) := by
   rw [sideOneTwo_eq h, sideOneThree_eq h, sideTwoThree_eq h,
     show hTan σ.θ₂ σ.θ₃ σ.θ₁ = hTan σ.θ₃ σ.θ₂ σ.θ₁ from (hTan_swap _ _ _).symm]
   exact hTan_lt_oplus (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ) (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ)
-    (by linarith [θ_sum_lt h])
+    (by linarith [σ.θ_sum_of_hyp h])
 
 omit h in
 theorem vertexOne_eq : σ.vertexOne = (sideOneThree σ : ℂ) * exp ((σ.θ₃ : ℂ) * I) := rfl
@@ -151,7 +137,7 @@ theorem placement_two :
     σ.vertexOne - σ.vertexTwo = -((sideOneTwo σ : ℂ) * exp (-((σ.θ₂ : ℂ) * I))) *
       (1 - σ.vertexTwo * σ.vertexOne) := by
   have hp := hTan_placement (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ)
-    (by linarith [θ_sum_lt h])
+    (by linarith [σ.θ_sum_of_hyp h])
   rw [hTan_swap σ.θ₁ σ.θ₂, ← sideOneThree_eq h, ← sideTwoThree_eq h, ← sideOneTwo_eq h] at hp
   rw [vertexOne_eq, vertexTwo_eq]
   exact hp
@@ -160,7 +146,7 @@ theorem placement_one :
     σ.vertexTwo - σ.vertexOne = -((sideOneTwo σ : ℂ) * exp (((σ.θ₁ + σ.θ₃ : ℝ) : ℂ) * I)) *
       (1 - conj σ.vertexOne * σ.vertexTwo) := by
   have hp := hTan_placement (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) (CompactShape.θ₃_pos σ) (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ)
-    (θ_sum_lt h)
+    (σ.θ_sum_of_hyp h)
   rw [← sideOneThree_eq h, ← sideTwoThree_eq h, ← sideOneTwo_eq h] at hp
   have hc := congrArg (fun w => exp ((σ.θ₃ : ℂ) * I) * conj w) hp
   simp only [map_sub, map_mul, map_neg, map_one, Complex.conj_ofReal, ← Complex.exp_conj,

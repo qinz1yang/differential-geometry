@@ -28,9 +28,6 @@ open private slimSphere_factor_bound from DifferentialGeometry.Geometry.Collapse
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-local instance : SigmaCompactSpace sphereCylinderRechart :=
-  sphereCylinderRechartDiffeomorph.symm.toHomeomorph.isClosedEmbedding.sigmaCompactSpace
-
 universe u
 
 theorem dihedralFold_invariant {γ : CylinderIsometry} (hγ : γ ∈ dihedralGroup 0 (1 / 2)) :

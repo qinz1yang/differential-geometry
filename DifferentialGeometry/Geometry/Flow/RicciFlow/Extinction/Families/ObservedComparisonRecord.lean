@@ -212,14 +212,6 @@ theorem horizonExtend_eventJump_ereal {H : ℝ} (hH : 0 ≤ H) {f : Icc (0 : ℝ
   rw [EReal.coe_ennreal_ofReal, max_eq_left (hv0 e)] at hmono
   exact hmono
 
-theorem upperRightDiniLE_of_incrementBound {V W : ℝ → ℝ} {t m c : ℝ} (hc : 0 < c) (ht0 : 0 ≤ t)
-    (hVW : V =ᶠ[𝓝[>] t] W) (hVt : V t = W t) (hWt : 0 ≤ W t)
-    (hm : -3 / (4 * (t + c)) ≤ m)
-    (hbound : ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ,
-      (W (t + h) - W t) / h ≤ -2 * Real.pi - m * W t + ε) :
-    UpperRightDiniLE V t (-2 * Real.pi + 3 * V t / (4 * (t + c))) :=
-  DifferentialGeometry.Analysis.upperRightDiniLE_of_incrementBound hc ht0 hVW hVt hWt hm hbound
-
 theorem scalarLowerBarrier_three_neg_inv {c t : ℝ} (hc : c ≠ 0) (htc : t + c ≠ 0) :
     scalarLowerBarrier 3 (-3 / (2 * c)) t = -3 / (2 * (t + c)) := by
   unfold scalarLowerBarrier

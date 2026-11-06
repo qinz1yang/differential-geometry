@@ -82,7 +82,8 @@ theorem exists_meridian_deepCusp_of_class (H : HyperbolicCusp) (γ : freeLoop To
           let v := mfderiv 𝓘(ℝ, ℝ) torusModel (loopLift loop) s 1;
           (deepCusp H b).torusMetric.inner (loopLift loop s) v v ≤ L ^ 2 := by
   obtain ⟨loop, hemb, hsm, hgeo, hprim', hβ⟩ :=
-    exists_closed_geodesic_of_class H.torusMetric H.torus_flat γ hprim
+    DifferentialGeometry.Geometry.Riemannian.Exponential.exists_closed_geodesic_of_primitive_class
+      H.torusMetric H.torus_flat γ hprim
   obtain ⟨c₀, hc₀, hc⟩ := exists_scale_short_geodesic H.torusMetric loop hsm hgeo
   refine ⟨loop, hemb, hsm, hprim', hβ, -Real.log c₀, fun b hb => ?_⟩
   have hle : Real.exp (-b) ≤ c₀ := by

@@ -124,7 +124,7 @@ theorem lyapunov_pow_le (F : α → ℝ) (hF_nn : ∀ᵐ x ∂μ, 0 ≤ F x)
 
 end ScalarHolder
 
-namespace Connection
+namespace L2
 
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
@@ -321,17 +321,6 @@ theorem holder_integral_prod_riemannianFiberNormSq_natWeight_le_of_sup_bound
   rw [hsdiff]
   refine congrArg _ (Finset.prod_congr rfl fun m hm => ?_)
   rw [one_div_div]
-
-end Connection
-
-namespace L2
-
-alias holder_integral_prod_riemannianFiberNormSq_le :=
-  Connection.holder_integral_prod_riemannianFiberNormSq_le
-alias holder_integral_prod_riemannianFiberNormSq_le_of_sup_bound :=
-  Connection.holder_integral_prod_riemannianFiberNormSq_le_of_sup_bound
-alias holder_integral_prod_riemannianFiberNormSq_natWeight_le_of_sup_bound :=
-  Connection.holder_integral_prod_riemannianFiberNormSq_natWeight_le_of_sup_bound
 
 end L2
 end Integral

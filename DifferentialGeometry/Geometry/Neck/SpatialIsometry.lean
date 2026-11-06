@@ -19,7 +19,7 @@ variable {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N] [T2Space N]
 
-theorem SpatialNeck.pushforwardOfInjectiveLocalIsometry
+theorem SpatialNeck.exists_image_of_local_isometry
     {g : SmoothRiemannianMetric ThreeSpaceModel M} {h : SmoothRiemannianMetric ThreeSpaceModel N}
     {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
     (f : M → N) (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Injective f)
@@ -82,15 +82,5 @@ theorem SpatialNeck.pushforwardOfInjectiveLocalIsometry
     domain := fun z hz => hsrc.symm ▸ nk.domain hz
     comparison := cmp }, rfl, hΦ, hsrc⟩
   rw [hΦ, nk.center_eq]
-
-theorem SpatialNeck.exists_image_of_local_isometry
-    {g : SmoothRiemannianMetric ThreeSpaceModel M} {h : SmoothRiemannianMetric ThreeSpaceModel N}
-    {eps : ℝ} {p : M} (nk : SpatialNeck g eps p)
-    (f : M → N) (hf : IsLocalDiffeomorph ThreeSpaceModel ThreeSpaceModel ∞ f) (hinj : Injective f)
-    (hmetric : ∀ (x : M) (v w : TangentSpace ThreeSpaceModel x),
-      g.inner x v w = h.inner (f x) (mfderiv ThreeSpaceModel ThreeSpaceModel f x v) (mfderiv ThreeSpaceModel ThreeSpaceModel f x w)) :
-    ∃ out : SpatialNeck h eps (f p), out.center = nk.center ∧
-      (∀ z, out.map z = f (nk.map z)) ∧ out.map.source = nk.map.source := by
-  exact SpatialNeck.pushforwardOfInjectiveLocalIsometry nk f hf hinj hmetric
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

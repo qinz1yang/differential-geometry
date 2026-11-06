@@ -385,7 +385,7 @@ theorem RetainedCoreHistory.reducedVolume_ge_of_initial_regular_block
         H.toHistory.activeStage t := by
     rw [hact0]
     exact Fin.zero_le _
-  rw [RetainedCoreHistory.reducedVolume_eq_of_scalar_lower_bound_le hfloor _ p t
+  rw [RetainedCoreHistory.reducedVolume_eq_lintegral_of_scalar_lower_bound_le H hfloor _ p t
     (Real.sqrt t) le_rfl hle]
   generalize hf : H.toHistory.activeStage
     (projIcc 0 H.horizon H.horizon_nonneg ((t : ℝ) - Real.sqrt t ^ 2)) = f at hle ⊢

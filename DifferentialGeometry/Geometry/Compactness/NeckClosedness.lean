@@ -131,7 +131,7 @@ theorem nonempty_of_pointed_limit_blowup
       exact (show riemannianEDistOf (X.obj (f n)).metric (X.obj (f n)).basepoint (nk.map w) <
         ENNReal.ofReal r from hm).le)
     exact ⟨out⟩
-  apply exists_spatial_neck_at_limit_of_tendsto_centers L.metric hconv halphaSmall ?_ hfixed
+  apply DifferentialGeometry.Geometry.Neck.exists_neck_of_tendsto_centers L.metric hconv halphaSmall ?_ hfixed
   dsimp only [beta]
   linarith only [halpha, halphaSmall]
 

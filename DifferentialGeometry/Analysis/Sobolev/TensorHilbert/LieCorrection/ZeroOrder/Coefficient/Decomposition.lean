@@ -448,7 +448,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_reindexedCometricDoubleTrace_le (g
       (Module.finrank ℝ E : ℝ) *
         riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + m) x
           ((iteratedCovGrad (I := I) g₀ 3 1 m (cometricCastG0 (I := I) g₀ g₁)).toSection x) := by
-  rw [reindexedCometricDoubleTrace, riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq]
+  rw [reindexedCometricDoubleTrace, DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq]
   exact riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 3 1
     (cometricCastG0 (I := I) g₀ g₁) m x
 
@@ -1189,7 +1189,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_lieCorrectionZeroVectorBundleMetricC
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + m) x
           ((iteratedCovGrad (I := I) g₀ 0 3 m
             (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀)).toSection x) := by
-  rw [riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M) g₀ 1 4
+  rw [DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M) g₀ 1 4
     lieCorrectionZeroVectorBundleTracePermutation
     (slotExtend (I := I) (M := M) g₀ 0 3 (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀))
     (lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g₀ g₁) (toModel_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_eq_domDomCongr_slotExtend (I := I) (M := M) g₀ g₁) m x]

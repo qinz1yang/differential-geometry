@@ -100,7 +100,7 @@ def preservesGeodesics
     IsGeodesicAt (I := IN) gN gamma t →
       IsGeodesicAt (I := I) gM (iota ∘ gamma) t
 
-namespace preservesGeodesics
+namespace PreservesGeodesics
 
 theorem is_geodesic_on
     {gN : SmoothRiemannianMetric IN N}
@@ -113,7 +113,7 @@ theorem is_geodesic_on
   intro t ht
   exact (h gamma t (hgamma t ht)).hasGeodesicEquationAt gM
 
-end preservesGeodesics
+end PreservesGeodesics
 
 end ImmersionInterface
 
@@ -316,7 +316,7 @@ theorem exists_unit_speed_geodesic_germ_in_range
   refine ⟨iota ∘ eta, by simp [heta0], epsilon, hepsilon,
     hgeodesic eta 0 (hetaGeodesicAt 0 hzero),
     hisom.contMDiff.comp_contMDiffOn hsmooth,
-    hgeodesic.is_geodesic_on hetaGeodesicAt, ?_, ?_⟩
+    PreservesGeodesics.is_geodesic_on hgeodesic hetaGeodesicAt, ?_, ?_⟩
   · intro t ht
     have hetaDifferentiable : MDifferentiableAt 𝓘(ℝ, ℝ) IN eta t :=
       (hsmooth t ht).contMDiffAt (isOpen_Ioo.mem_nhds ht)
@@ -333,11 +333,6 @@ namespace DifferentialGeometry.Geometry
 
 @[reducible] alias PreservesGeodesics := DifferentialGeometry.Geometry.preservesGeodesics
 end DifferentialGeometry.Geometry
-
-namespace DifferentialGeometry.Geometry.PreservesGeodesics
-
-alias is_geodesic_on := DifferentialGeometry.Geometry.preservesGeodesics.is_geodesic_on
-end DifferentialGeometry.Geometry.PreservesGeodesics
 
 namespace DifferentialGeometry.Geometry
 

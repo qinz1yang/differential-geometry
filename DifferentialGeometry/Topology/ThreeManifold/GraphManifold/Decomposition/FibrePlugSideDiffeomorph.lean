@@ -285,7 +285,7 @@ theorem boundedPlugSolidReflection_negative :
       (Diffeomorph.preservesOrientation_refl
         (discAtlas.orientation (uliftOrientation 𝓘(ℝ, ℂ) ℂ planeOrientation)))
       DifferentialGeometry.Topology.ThreeManifold.Seifert.circleInvDiffeo_preservesOrientation
-    rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.productOrientation_opposite_right] at hh
+    rw [← DifferentialGeometry.productOrientation_right_opposite] at hh
     exact hh
   have : ConnectedSpace discSet.{u} := discSurface.{u}.connected
   rcases DifferentialGeometry.Topology.ThreeManifold.Seifert.preservesOrientation_or_opposite solidDiffeomorph.{u} P O with hS | hS

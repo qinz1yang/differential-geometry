@@ -20956,7 +20956,6 @@ public import DifferentialGeometry.Geometry.MinimalSurface.ConormalScaling
 public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskFullJacobiPotential
 public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskJacobiPotential
 public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskNormalTrace
-public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskNormalTraceContinuity
 public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskStationarity
 public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskTensionTrace
 public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.JacobiPotential

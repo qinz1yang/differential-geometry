@@ -50,11 +50,11 @@ theorem boundary_inter_disk_complement_eq
   have hSP : S ∩ P = {γ 0, γ 1} := by
     change S ∩ closure ((boundaryComplex 2 K).space \ A.space) = _
     rw [hdiffK]
-    exact hγ.inter_closure_circle_sdiff hKS inter_subset_right
+    exact IsPLSphere.inter_closure_sdiff_eq_pair_of_Icc hKS hγ inter_subset_right
   have hSQ : S ∩ Q = {γ 0, γ 1} := by
     change S ∩ closure ((boundaryComplex 2 A).space \ (boundaryComplex 2 K).space) = _
     rw [hdiffA]
-    exact hγ.inter_closure_circle_sdiff hAS hSA
+    exact IsPLSphere.inter_closure_sdiff_eq_pair_of_Icc hAS hγ hSA
   have hQsub : Q ⊆ A.space :=
     (closure_minimal sdiff_subset hAS.isPolyhedron.isClosed).trans
       (boundaryComplex_space_subset 2 A)

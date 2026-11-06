@@ -31,12 +31,6 @@ private theorem cylinder_height_edist_le (g : SmoothRiemannianMetric I M)
 
 variable [CompactSpace M]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem cylinder_complete_of_compact (g : SmoothRiemannianMetric I M) :
-    RiemannianMetricComplete (cylinderMetric g) :=
-  RiemannianMetricComplete.cylinderMetric_of_compact g
-
 end Completeness
 
 section ShrinkingCylinder

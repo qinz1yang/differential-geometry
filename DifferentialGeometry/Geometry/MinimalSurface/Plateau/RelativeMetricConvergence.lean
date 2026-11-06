@@ -44,20 +44,6 @@ theorem exists_pos_quadratic_lower (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
       (K := C') hC' hqc hqpos
   exact ⟨lam, hlam, fun y hy ξ => (hbounds y hy ξ).1⟩
 
-theorem relative_metric_tendsto_of_chart_tendsto [T2Space M]
-    {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    {B : Set M} (hB : IsCompact B)
-    (hGn : ∀ e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M, ∀ C' : Set E, IsCompact C' →
-      C' ⊆ e.target ∩ e.symm ⁻¹' B → ∀ (k : ℕ) (ξ η : E), TendstoUniformlyOn
-        (fun n => iteratedFDeriv ℝ k (fun y => (Gn n).inner (e.symm y)
-          (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y η)))
-        (iteratedFDeriv ℝ k (fun y => G.inner (e.symm y)
-          (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y η)))
-        atTop C')
-    {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ n in atTop, ∀ x ∈ B, ∀ v : TangentSpace 𝓘(ℝ, E) x,
-      |(Gn n).inner x v v - G.inner x v v| ≤ ε * G.inner x v v := by
-  exact Metric.relative_metric_tendsto_of_chart_tendsto hB hGn hε
 
 theorem area_tendsto_of_chart_metric_tendsto [T2Space M]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M}
@@ -72,7 +58,7 @@ theorem area_tendsto_of_chart_metric_tendsto [T2Space M]
     {q : C(closedDisk, M)} (hqB : range q ⊆ B)
     (hqint : IntegrableOn (riemannianAreaDensity G (diskExtension q)) (Metric.closedBall 0 1)) :
     Tendsto (fun n => riemannianDiskArea (Gn n) q) atTop (𝓝 (riemannianDiskArea G q)) :=
-  area_tendsto_of_metric_tendsto (fun _ hε => relative_metric_tendsto_of_chart_tendsto hB
+  area_tendsto_of_metric_tendsto (fun _ hε => Metric.relative_metric_tendsto_of_chart_tendsto hB
     hGn hε) hqB hqint
 
 theorem bilinear_expand (Φ : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (ξ : E) :
@@ -121,32 +107,7 @@ theorem chartMetricDiff_apply (H H' : SmoothRiemannianMetric 𝓘(ℝ, E) M)
       H'.inner (e.symm y) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ)
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y η) := rfl
 
-theorem chart_relative_estimate (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    (Gn : ℕ → SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M)
-    {C' : Set E} (hC' : IsCompact C') (hCt : C' ⊆ e.target)
-    (hconv : ∀ ξ η : E, TendstoUniformlyOn
-      (fun n y => (Gn n).inner (e.symm y) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ)
-        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y η))
-      (fun y => G.inner (e.symm y) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ)
-        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y η)) atTop C')
-    {ε : ℝ} (hε : 0 < ε) :
-    ∀ᶠ n in atTop, ∀ y ∈ C', ∀ ξ : E,
-      |(Gn n).inner (e.symm y) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ)
-          (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ) -
-        G.inner (e.symm y) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ)
-          (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ)| ≤
-      ε * G.inner (e.symm y) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ)
-        (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) e.symm y ξ) := by
-  exact chartRelativeEstimate G Gn he hC' hCt hconv hε
 
-omit [FiniteDimensional ℝ E] in
-theorem tendstoUniformlyOn_of_iteratedFDeriv_zero_gen {g : ℕ → E → ℝ} {g₀ : E → ℝ}
-    {S : Set E}
-    (h : TendstoUniformlyOn (fun n => iteratedFDeriv ℝ 0 (g n)) (iteratedFDeriv ℝ 0 g₀)
-      atTop S) :
-    TendstoUniformlyOn (fun n x => g n x) (fun x => g₀ x) atTop S := by
-  exact tendstoUniformlyOn_of_iteratedFDeriv_zero_real h
 
 
 end DifferentialGeometry.Geometry

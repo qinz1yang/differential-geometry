@@ -62,7 +62,7 @@ theorem minimizingDiagLog_eventually_eq_branch (g : SmoothRiemannianMetric I M)
     exact diagExpInv_center (I := I) g hg p
   have hN : ContinuousAt (fun y : M × M =>
       Real.sqrt (g.inner (B.inv y).proj (B.inv y).2 (B.inv y).2)) (p, p) :=
-    (metricQuad_cont g).sqrt.continuousAt.comp hBi
+    (DifferentialGeometry.Geometry.continuous_metric_quadraticForm g).sqrt.continuousAt.comp hBi
   have hsmallB : ∀ᶠ y in 𝓝 (p, p),
       Real.sqrt (g.inner (B.inv y).proj (B.inv y).2 (B.inv y).2) < ε := by
     apply hN.eventually (gt_mem_nhds ?_)

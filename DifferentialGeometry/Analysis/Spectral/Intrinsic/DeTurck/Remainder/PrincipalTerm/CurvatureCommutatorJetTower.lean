@@ -362,10 +362,10 @@ lemma exists_iteratedCovGrad_rawTensorConnLapSmooth_window_le (g : SmoothRiemann
     refine le_trans (hcG b (iteratedCovGrad (I := I) g r s b S)) ?_
     have h2 : ‖iteratedCovGrad (I := I) g r (s + b) 2 (iteratedCovGrad (I := I) g r s b S)‖ =
         ‖iteratedCovGrad (I := I) g r s (b + 2) S‖ :=
-      iteratedCovGrad_norm_comp (I := I) (M := M) g r s b 2 S
+      DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) (M := M) g (r := r) s b 2 S
     have h1 : ‖iteratedCovGrad (I := I) g r (s + b) 1 (iteratedCovGrad (I := I) g r s b S)‖ =
         ‖iteratedCovGrad (I := I) g r s (b + 1) S‖ :=
-      iteratedCovGrad_norm_comp (I := I) (M := M) g r s b 1 S
+      DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) (M := M) g (r := r) s b 1 S
     rw [h2, h1]
     have e2 : ‖iteratedCovGrad (I := I) g r s (b + 2) S‖ ≤ Sb := hsingle (b + 2) (by omega)
     have e1 : ‖iteratedCovGrad (I := I) g r s (b + 1) S‖ ≤ Sb := hsingle (b + 1) (by omega)
@@ -578,10 +578,10 @@ private lemma rawTensorConnLap_jets_bound (g : SmoothRiemannianMetric I M) (r s 
     refine le_trans (hcG b (iteratedCovGrad (I := I) g r s b S)) ?_
     have h2 : ‖iteratedCovGrad (I := I) g r (s + b) 2 (iteratedCovGrad (I := I) g r s b S)‖ =
         ‖iteratedCovGrad (I := I) g r s (b + 2) S‖ :=
-      iteratedCovGrad_norm_comp (I := I) (M := M) g r s b 2 S
+      DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) (M := M) g (r := r) s b 2 S
     have h1 : ‖iteratedCovGrad (I := I) g r (s + b) 1 (iteratedCovGrad (I := I) g r s b S)‖ =
         ‖iteratedCovGrad (I := I) g r s (b + 1) S‖ :=
-      iteratedCovGrad_norm_comp (I := I) (M := M) g r s b 1 S
+      DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) (M := M) g (r := r) s b 1 S
     rw [h2, h1]
     have e1 : ‖iteratedCovGrad (I := I) g r s (b + 1) S‖ ≤ Sb := hsingle (b + 1) (by omega)
     have e0 : ‖iteratedCovGrad (I := I) g r s b S‖ ≤ Sb := hsingle b (by omega)

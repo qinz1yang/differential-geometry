@@ -68,7 +68,7 @@ theorem band_axial_edist_lower (hsmall : epsilon ≤ spatialNeckControlEpsilon)
     ENNReal.ofReal (11 / 12 * spatialNeckScale h p * |y.val.2 - x.val.2|) ≤
       riemannianEDistOf (I := I) h (W.embedding x) (W.embedding y) := by
   obtain ⟨β, hβ, hβ0, hβ1, hcore, hlength⟩ := W.exists_minimizing_core_lift hsmall x y hx hy
-  have hlower := W.axial_displacement_le_pathELength hsmall zero_le_one hβ hcore
+  have hlower := DifferentialGeometry.Geometry.spatialNeck_axial_displacement_le_pathELength W hsmall zero_le_one hβ hcore
   rw [hβ0, hβ1, hlength] at hlower
   exact hlower
 
@@ -85,7 +85,7 @@ theorem band_antipodal_edist_lower (hsmall : epsilon ≤ spatialNeckControlEpsil
   have hscale := spatialNeckScale_pos h p W.scalar_pos
   have hlower := (mul_le_mul_of_nonneg_left hsphere
     (zero_le : 0 ≤ ENNReal.ofReal (11 / 12 * spatialNeckScale h p))).trans
-      (W.pathELength_bilipschitz hsmall hβ hcore).1
+      (DifferentialGeometry.Geometry.spatialNeck_pathLength_bilipschitz W hsmall hβ hcore).1
   rw [← ENNReal.ofReal_mul (by positivity : 0 ≤ 11 / 12 * spatialNeckScale h p),
     hlength] at hlower
   exact hlower

@@ -318,28 +318,12 @@ structure IsSmoothSolutionOn
 namespace IsSmoothSolutionOn
 
 omit [SigmaCompactSpace M] in
-theorem toIsSolutionOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S) :
-    IsSolutionOn (I := I) S :=
-  hS.isSolution
-
-omit [SigmaCompactSpace M] in
 theorem scalarCont
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
     (hS : IsSmoothSolutionOn (I := I) (M := M) S) :
     ScalarContinuousOn (I := I) (M := M) S :=
   hS.scalarContinuousOn
-
-omit [SigmaCompactSpace M] in
-theorem scalarRegularity
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
-    (hS : IsSmoothSolutionOn (I := I) (M := M) S) :
-    CanonicalScalarRegularOn (I := I) (M := M) S :=
-  hS.scalarRegular
 
 end IsSmoothSolutionOn
 

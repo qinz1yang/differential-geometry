@@ -73,15 +73,6 @@ theorem contDiffOn_boundaryPolarMap_of_contDiffOn {G : E → ℝ} {W : Set E} (h
 
 variable [FiniteDimensional ℝ E] [Nontrivial E]
 
-theorem exists_planePolarGerm {G : E → ℝ} {W : Set E} (hW : IsOpen W)
-    (hSW : sphere (0 : E) 1 ⊆ W) (hG : ContDiffOn ℝ ∞ G W) {c : ℝ}
-    (hGc : ∀ y : E, ‖y‖ = 1 → G y = c) (hle : ∀ y ∈ W, ‖y‖ ≤ 1 → G y ≤ c)
-    (hreg : ∀ y : E, ‖y‖ = 1 → fderiv ℝ G y ≠ 0) {κ : ℝ} (hκ : 0 < κ) :
-    ∃ F : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞, sphere (0 : E) 1 ⊆ F.source ∧
-      EqOn F id (sphere (0 : E) 1) ∧
-      (∀ w ∈ F.source, F w ∈ W ∧ G (F w) = c + κ * (‖w‖ - 1)) ∧
-      MapsTo F ((ball (0 : E) 1)ᶜ ∩ F.source) (ball (0 : E) 1)ᶜ := by
-  exact DifferentialGeometry.Analysis.Calculus.exists_polar_normal_form hW hSW hG hGc hle hreg hκ
 
 end Plane
 
@@ -138,7 +129,7 @@ theorem exists_diskDiffeomorph_polar_twoSided {m : ℕ} {N : Type*} [Topological
     simp only [ContinuousLinearMap.comp_apply, zero_apply] at h1
     rw [← he, ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply] at h1
     rw [h1, zero_apply]
-  obtain ⟨F, hSF, hFfix, hFval, hFmap⟩ := exists_planePolarGerm hW hSW hud hTc
+  obtain ⟨F, hSF, hFfix, hFval, hFmap⟩ := DifferentialGeometry.Analysis.Calculus.exists_polar_normal_form hW hSW hud hTc
     (fun y hy hy1 => hTle y hy1 hy.2) hureg hκ
   have hOo : IsOpen {x : EuclideanSpace ℝ (Fin (m + 1)) | 1 - η < ‖x‖} :=
     isOpen_lt continuous_const continuous_norm

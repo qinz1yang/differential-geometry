@@ -113,10 +113,6 @@ namespace BoundaryStageChain
 variable {D : BoundaryAugmentedData S S.emptySlots} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ}
   {bcut bder κ : ℝ} (C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ)
 
-theorem E_eq_boundaryOriginalMap_of_emptySlots : C.E = S.boundaryOriginalMap := by
-  rw [E_eq]
-  simp only [Ψ, BoundarySupply.emptySlots_adjust, Function.id_comp]
-
 theorem emptySlots_cuspCore_row_chain :
     ((∀ i, S.boundaryCollar.toBoundaryCollar.BoundaryCuspCoreComponent
         (chainBoundaryU C.E) (chainBoundaryV C.E) i) ∧
@@ -126,7 +122,7 @@ theorem emptySlots_cuspCore_row_chain :
       ∀ ZC : BoundaryInitialCoresSpec C,
         BoundaryCollar.BoundaryGeometricOutput S.boundaryCollar.toBoundaryCollar
           (chainBoundaryU C.E) (chainBoundaryV C.E) ZC.core := by
-  have hE := C.E_eq_boundaryOriginalMap_of_emptySlots
+  have hE := C.E_eq_of_emptySlots
   obtain ⟨eU, eV⟩ := S.toBoundarySupplyCore.chainBoundary_boundaryOriginalMap
   have hU : chainBoundaryU C.E = S.boundaryCollar.toBoundaryCollar.originalBoundaryU := by
     rw [hE]

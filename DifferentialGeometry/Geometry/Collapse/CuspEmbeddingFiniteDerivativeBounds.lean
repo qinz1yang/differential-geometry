@@ -59,14 +59,14 @@ private theorem cusp_reference_derivative_norm_le_one
             EuclideanSpace ℝ (Fin 1)) = 3
         simp
       exact curvatureDerivativeNorm_zero_le_one_of_constant_sectional_neg_quarter
-        H.metric p hdim (H.metricRm04StandardAt_eq_neg_quarter_gram p)
+        H.metric p hdim ((DifferentialGeometry.Geometry.Hyperbolic.cusp_constant_sectional_curvature H) p)
   | succ j =>
       have hzero (k : ℕ) : iterCov H.metric 4 (metricRm04 H.metric) (k + 1) = 0 := by
         induction k with
         | zero =>
             change covStep H.metric 4 (metricRm04 H.metric) = 0
             exact covStep_metricRm04_eq_zero_of_constant_sectional H.metric
-              (-(1 / 4 : ℝ)) H.metricRm04StandardAt_eq_neg_quarter_gram
+              (-(1 / 4 : ℝ)) (DifferentialGeometry.Geometry.Hyperbolic.cusp_constant_sectional_curvature H)
         | succ k ih => rw [iterCov_succ, ih, covStep_zero]
       have hz : iterCov H.metric 4 (metricRm04 H.metric) (j + 1) p = 0 := by
         rw [hzero j]

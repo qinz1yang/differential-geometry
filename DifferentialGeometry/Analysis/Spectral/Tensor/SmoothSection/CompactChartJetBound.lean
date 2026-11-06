@@ -122,27 +122,6 @@ lemma exists_christoffel_bound_valence_range_on_compact
     exact (hΓf p m Idx Jdx' q l hl y hy).trans
       (Finset.le_sup' Γf (Finset.mem_range.mpr (by omega)))
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
-lemma iteratedFDeriv_rawPullR_le_zeroContent_sum_on_compact
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (α : M) (P : ℕ)
-    {K : Set EuclN} (hK : IsCompact K)
-    (hK_sub : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    ∀ j : ℕ, j ≤ P → ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (T : SmoothCcTensor g r s)
-        (l : ℕ), l ≤ j → ∀ (p : ℕ), p + l ≤ P →
-        ∀ (Idx : Fin r → Fin (Module.finrank ℝ E))
-          (Jdx : Fin (s + p) → Fin (Module.finrank ℝ E)),
-          ∀ y ∈ K,
-            ‖iteratedFDeriv ℝ l
-                (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p)
-                  (iteratedCovGrad g r s p T) α Idx Jdx) y‖ ≤
-              C * ∑ i ∈ Finset.range (l + 1),
-                tensorComponentAbsSum (I := I) (M := M) g r (s + (p + i))
-                  (iteratedCovGrad g r s (p + i) T) α y := by
-  exact exists_chartJet_le_covariantJet (I := I) (M := M) g r s α P hK hK_sub
-
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -412,7 +391,7 @@ lemma rawPullR_jet_le
     have := (extChartAt I α).map_target hz'
     rwa [extChartAt_source (I := I)] at this
   obtain ⟨Cpeel, hCpeel_nn, hpeel⟩ :=
-    iteratedFDeriv_rawPullR_le_zeroContent_sum_on_compact
+    DifferentialGeometry.Geometry.Connection.exists_chartJet_le_covariantJet
       (I := I) (M := M) g r s α m hK hK_sub m (le_refl m)
   have hz_per : ∀ i : ℕ, ∃ Cz : ℝ, 0 ≤ Cz ∧
       ∀ (S : SmoothCcTensor g r s) {b : M}, b ∈ K_M →

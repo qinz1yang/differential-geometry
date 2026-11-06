@@ -475,7 +475,7 @@ theorem chartFrameTraceΓCorrection_eq_T₀_linear
     have hLowerEq : ∀ m, L m = ∑ I', ∑ J', B m I' J' * U I' J' := by
       intro m
       dsimp only [L, B, U]
-      rw [covDerivComponent_lowerOrder_eq_linearCombination
+      rw [covDerivLowerOrderTerm_def
         (I := I) (M := M) g r s T₀ α m Idx Jdx y]
       rw [← Finset.sum_product']
       refine Finset.sum_congr rfl (fun p _ => ?_)

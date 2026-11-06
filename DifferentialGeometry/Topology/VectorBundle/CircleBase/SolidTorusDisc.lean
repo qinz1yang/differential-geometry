@@ -66,7 +66,7 @@ theorem contMDiff_discCircleToSublevel :
       finrank_circle_plane 1 one_pos
   apply (contMDiff_sublevel_iff (bundleRadiusBoundaryModel (IB := 𝓘(ℝ, ℝ)) finrank_circle_plane)
     ((𝓡∂ 2).prod (𝓡 1)) (radiusSquared_smooth (V := Trivial S1 E2) finrank_circle_plane)
-    (fun z hz => mfderiv_fiberRadiusSquared_boundaryModel_ne_zero finrank_circle_plane one_pos z hz)
+    (fun z hz => DifferentialGeometry.Topology.VectorBundle.radiusSquared_regular finrank_circle_plane 1 one_pos z hz)
     le_rfl).mpr
   refine (bundleRadiusBoundaryEquiv finrank_circle_plane).contMDiff_transContinuousLinearEquiv_right.mpr ?_
   refine contMDiff_trivial_mk ?_ ?_
@@ -84,7 +84,7 @@ theorem contMDiff_sublevelToDiscCircle :
   have hval := contMDiff_sublevel_inclusion
     (bundleRadiusBoundaryModel (IB := 𝓘(ℝ, ℝ)) finrank_circle_plane)
     (radiusSquared_smooth (V := Trivial S1 E2) finrank_circle_plane)
-    (fun z hz => mfderiv_fiberRadiusSquared_boundaryModel_ne_zero finrank_circle_plane one_pos z hz)
+    (fun z hz => DifferentialGeometry.Topology.VectorBundle.radiusSquared_regular finrank_circle_plane 1 one_pos z hz)
     (a := 1 ^ 2)
   have hval' : ContMDiff (morseModelWithCornersHalfSpace 2) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, E2)) ∞
       (Subtype.val : {z : TotalSpace E2 (Trivial S1 E2) // fiberRadiusSquared z ≤ 1 ^ 2} → _) :=

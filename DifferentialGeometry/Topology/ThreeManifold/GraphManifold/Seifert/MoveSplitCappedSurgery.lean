@@ -102,7 +102,7 @@ theorem pieceChart_ne_cutMap {W : CompactCarrier.{u}} (T : TorusPresentation W)
     (hy : y ∈ T.components.piece k) : T.pieceChart i B Θ g q ≠ T.cutMap y := by
   intro he
   obtain ⟨hint, -⟩ := T.pieceChart_isInteriorPoint i B Θ g hg
-  have e := T.cutMap_eq_of_isInteriorPoint hint he
+  have e := T.eq_of_cutMap_eq_of_interior hint he
   have h1 := (Θ (g q.1, q.2)).property
   rw [e] at h1
   exact hk (TorusPresentation.eq_of_mem_piece' _ hy h1)

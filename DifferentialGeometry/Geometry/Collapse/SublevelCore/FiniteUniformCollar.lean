@@ -22,15 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {N : Type*} [MetricSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-theorem exists_subseq_tendsto_unit_finite {m : ℕ∞ω}
-    (G : ContMDiffRiemannianMetric I m E (TangentSpace I : N → Type _))
-    {C : Set N} (hC : IsCompact C) (x : ℕ → N) (hx : ∀ k, x k ∈ C)
-    (u : ∀ k, TangentSpace I (x k)) (hu : ∀ k, G.inner (x k) (u k) (u k) = 1) :
-    ∃ v : TangentBundle I N, v.proj ∈ C ∧ G.inner v.proj v.snd v.snd = 1 ∧
-      ∃ φ : ℕ → ℕ, StrictMono φ ∧
-        Tendsto (fun k => (⟨x (φ k), u (φ k)⟩ : TangentBundle I N)) atTop (𝓝 v) :=
-  DifferentialGeometry.Geometry.exists_subseq_tendsto_unit G hC x hx u hu
-
 variable [I.Boundaryless] [ProperSpace N]
   [RiemannianBundle (fun x : N => TangentSpace I x)] [IsRiemannianManifold I N]
 
@@ -76,7 +67,7 @@ theorem exists_uniform_collar_of_strict_point_directions_finite {r : ℕ∞} (hr
       (fun z hzK hz => ?_)
     · obtain ⟨α, hα, δ', hδ', hδ'δ, hm⟩ := hm
       exact ⟨α, hα, δ', hδ', hδ'δ, fun q hq v hv => hm ⟨q, v⟩ hv hq⟩
-    · obtain ⟨p, -, -, φ, hφ, hlim⟩ := exists_subseq_tendsto_unit_finite G hK
+    · obtain ⟨p, -, -, φ, hφ, hlim⟩ := DifferentialGeometry.Geometry.exists_subseq_tendsto_unit G hK
         (fun k => (z k).proj) hzK (fun k => (z k).snd) (fun k => (hz k).1)
       refine ⟨p, ?_, φ, hφ, hlim⟩
       exact Bundle.ContMDiffRiemannianMetric.mem_finiteMinimizingDirectionsTo_of_tendsto

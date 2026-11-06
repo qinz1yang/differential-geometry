@@ -16,12 +16,6 @@ namespace InnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-theorem exists_linearIsometryEquiv_anchor_alignment [FiniteDimensional ℝ E] {a δ : ℝ}
-    (ha : 0 < a) (hδ : 0 ≤ δ) (hδa : 20 * (finrank ℝ E : ℝ) * δ ≤ a) (f : E → E) (h0 : f 0 = 0)
-    (hdist : ∀ v w, ‖v‖ < 2 * a → ‖w‖ < 2 * a → |‖f v - f w‖ - ‖v - w‖| ≤ δ) :
-    ∃ Q : E ≃ₗᵢ[ℝ] E, ∀ v, ‖v‖ ≤ a → ‖f v - Q v‖ ≤ 24 * (finrank ℝ E : ℝ) * δ := by
-  exact exists_linearIsometryEquiv_close_of_distortion_le ha hδ hδa f h0 hdist
-
 theorem exists_linearIsometryEquiv_anchor_alignment_euclidean {n : ℕ} {a δ : ℝ} (ha : 0 < a)
     (hδ : 0 ≤ δ) (hδa : 20 * (n : ℝ) * δ ≤ a)
     (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)) (h0 : f 0 = 0)

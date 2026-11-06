@@ -3518,47 +3518,6 @@ theorem covariantJetNormSq_slotInsertEndoCc_symmRaiseEndo_le
   rw [h0] at hslot
   exact hslot
 
-theorem exists_sharpFlatEndoCc_covariantJetNormSq_two_bound
-    (g : SmoothRiemannianMetric I M)
-    {δ₀ : ℝ} (hδ₀0 : 0 ≤ δ₀) (hδ₀ : δ₀ < 1) :
-    ∃ K : ℝ, 0 ≤ K ∧
-      ∀ (gm : SmoothRiemannianMetric I M)
-        (P : SmoothCcTensor g 0 2)
-        (_hP : ∀ (x : M) (u v : TangentSpace I x),
-          ccTensorBilin (I := I) g P x u v =
-            ccTensorBilin (I := I) g P x v u)
-        (_htie : ∀ (x : M) (u v : TangentSpace I x),
-          gm.inner x u v =
-            g.inner x u v + ccTensorBilinSymm (I := I) g P x u v)
-        {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
-        (_hδ : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g P) δ),
-      covariantJetNormSq (I := I) (M := M) g 2
-          (sharpFlatEndoCc (I := I) g gm) ≤
-        K * (1 + covariantJetNormSq (I := I) (M := M) g 2 P) := by
-  classical
-  let Λ₀ : ℝ := (Module.finrank ℝ E : ℝ) * δ₀
-  have hΛ₀0 : 0 ≤ Λ₀ :=
-    mul_nonneg (Nat.cast_nonneg _) hδ₀0
-  obtain ⟨Λ, Flow, hΛ, hFlow0, hFlow⟩ :=
-    sharpFlatEndoCc_lowOrder_jetL2_radiusFree
-      (I := I) (M := M) g
-        (2 * Module.finrank ℝ E + 10) hδ₀ hΛ₀0
-  refine ⟨Flow 2, hFlow0 2, ?_⟩
-  intro gm P hP htie δ hδ_le hδ0 hδ
-  have hsymm : ccTensor02Symm (I := I) (M := M) g P = P :=
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self
-      (I := I) (M := M) g P hP
-  have hsup : ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g 0 2 x
-          (P.toSection x) ≤ Λ₀ ^ 2 := by
-    intro x
-    rw [← hsymm]
-    exact riemannianFiberNormSq_ccTensor02Symm_zero_le_fibreSmall
-      (I := I) (M := M) g hδ₀0 P hδ_le hδ0 hδ x
-  simpa only [covariantJetNormSq, Nat.reduceAdd] using
-    (hFlow gm P htie hδ_le hδ0 hδ hsup).2 2 (by omega)
-
 theorem exists_connectionDifferenceInsertionInnerActionCoefficient_covariantJetNormSq_two_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :

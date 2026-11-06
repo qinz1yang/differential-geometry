@@ -535,10 +535,6 @@ theorem vStar_pos (la : ClosedLater D T st) : 0 < closedVStar T la.scale := by
   unfold closedVStar
   positivity
 
-theorem scaleConstant_mul_lt (la : ClosedLater D T st) :
-    closedScaleConstant D T st * la.excl.Δ * la.scale.Λ < 1 / 10 ^ 6 :=
-  la.regScale_Cρ
-
 end ClosedLater
 
 theorem exists_closedRegister_edgeError_lt (D : ClosedEarlyData) (T : ClosedThresholds D) :

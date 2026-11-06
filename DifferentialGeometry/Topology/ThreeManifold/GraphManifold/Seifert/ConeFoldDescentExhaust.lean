@@ -250,8 +250,6 @@ namespace ConeShape.FoldData
 
 variable {σ : ConeShape} (D : σ.FoldData)
 
-theorem constK_pos' : 0 < σ.constK := σ.constK_pos
-
 theorem outerY₂_pos : 0 < D.outerY₂ := by linarith [D.outerY₁_pos, D.outerY₁_lt]
 
 def outerExhaust (r : ℝ) : ℝ :=

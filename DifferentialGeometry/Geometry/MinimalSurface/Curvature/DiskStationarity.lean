@@ -86,7 +86,7 @@ theorem SmoothDiskExtension.normal_scalar_trace_eq_zero_of_all_normal_flow_local
   let _ : IsLocallyFiniteMeasure μ := riemannianVolumeMeasure_isLocallyFiniteMeasure gD
   let _ : μ.IsOpenPosMeasure := riemannianVolumeMeasure_isOpenPosMeasure gD
   have hH : Continuous H :=
-    continuous_normal_scalar_secondFundamentalForm_disk_trace D g U hUD hiD ν hν hnormal
+    continuous_meanCurvature_of_continuous_unitNormal D g U hUD hiD ν hν hnormal
   have htest (φ : D → ℝ)
       (hφ : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ φ) (hφc : HasCompactSupport φ) :
       (∫ q : D, φ q * H q ∂μ) = 0 := by

@@ -68,12 +68,6 @@ namespace MetricCutCapEvent
 
 variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : MetricCutCapEvent P Q a s)
 
-theorem post_cover_event (hold : E.old = E.transition.trace.retainedCore) (q : Q.Carrier) :
-    (∃ (b : E.transition.trace.tubes.Boundary) (x : ThreeBall),
-        E.transition.trace.presentation (E.transition.trace.capping.cap b x) = Sum.inl q) ∨
-      ∃ p : P.Carrier, E.RegularCrossing p q :=
-  E.cap_image_or_regularCrossing hold q
-
 theorem retainedBoundary_of_cap {b : E.transition.trace.tubes.Boundary} {x : ThreeBall}
     {q : Q.Carrier}
     (h : E.transition.trace.presentation (E.transition.trace.capping.cap b x) = Sum.inl q) :

@@ -128,11 +128,6 @@ theorem lensUnitAction_sq {ε : Circle} (hε : ε ^ 4 = 1) (p : ℂ × ℂ) :
 def bundleQuartic (p : ℂ × ℂ) : ℝ :=
   ‖p.1 ^ 2 + p.2 ^ 2‖ ^ 2 - 4 * ‖p.1 ^ 2 - p.2 ^ 2‖ ^ 2
 
-theorem bundleQuartic_lensUnitAction {ε : Circle} (hε : ε ^ 4 = 1) (p : ℂ × ℂ) :
-    bundleQuartic (lensUnitAction ε p) = bundleQuartic p := by
-  obtain ⟨h1, h2⟩ := lensUnitAction_sq hε p
-  have hn : ‖(ε : ℂ) ^ 2‖ = 1 := by rw [norm_pow, Circle.norm_coe, one_pow]
-  simp only [bundleQuartic, h1, h2, ← mul_add, ← mul_sub, norm_mul, hn, one_mul]
 
 theorem contDiff_bundleQuartic : ContDiff ℝ ∞ bundleQuartic :=
   ((contDiff_norm_sq ℝ).comp ((contDiff_fst.pow 2).add (contDiff_snd.pow 2))).sub
@@ -316,7 +311,11 @@ instance mobiusLens_secondCountable : SecondCountableTopology mobiusLens.{u}.Car
 
 theorem bundleQuartic_invariant :
     ∀ ε : Circle, ε ^ 4 = 1 → ∀ p, bundleQuartic (lensUnitAction ε p) = bundleQuartic p :=
-  fun _ hε p => bundleQuartic_lensUnitAction hε p
+  by
+    intro ε hε p
+    obtain ⟨h1, h2⟩ := lensUnitAction_sq hε p
+    have hn : ‖(ε : ℂ) ^ 2‖ = 1 := by rw [norm_pow, Circle.norm_coe, one_pow]
+    simp only [bundleQuartic, h1, h2, ← mul_add, ← mul_sub, norm_mul, hn, one_mul]
 
 def lensUp (q : mobiusLensGroup.Orbit) : mobiusLens.{u}.Carrier :=
   ClosedOrientedManifold.uliftDiffeomorph.{0, u}
@@ -923,7 +922,7 @@ theorem projection_eq_iff_modelPoint (x y : sphere (0 : EuclideanSpace ℝ (Fin 
         simp only [lensUnitAction, norm_mul, Circle.norm_coe, one_mul]
         exact norm_sq_lensPair_sphere x
       have hq : bundleQuartic (lensUnitAction ε (lensPair x)) ≤ 0 := by
-        rwa [bundleQuartic_lensUnitAction hε]
+        rwa [bundleQuartic_invariant ε hε]
       rcases eq_or_eq_neg_of_modelPoint_eq hn (norm_sq_lensPair_sphere y)
           (sq_sub_sq_ne_zero_of_bundleQuartic_nonpos
             (fun h0 => lensPair_ne_zero x (by

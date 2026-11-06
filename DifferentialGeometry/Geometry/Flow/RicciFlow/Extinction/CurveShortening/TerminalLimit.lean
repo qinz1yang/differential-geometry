@@ -32,7 +32,7 @@ theorem exists_norm_mfderiv_curvatureVector_bound
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x t, t ∈ J →
       ‖(mfderiv I 𝓘(ℝ, F) f (c.lift x t) (c.curvatureVector g x t) : F)‖ ≤ C := by
   obtain ⟨A, hA, hbound⟩ :=
-    DifferentialGeometry.Geometry.exists_metric_mfderiv_bound_on_compact_time g hK hg hf
+    DifferentialGeometry.Geometry.exists_mfderiv_bound_of_compact_metricFamily g hK hg hf
   refine ⟨A * max B 0, mul_nonneg hA (le_max_right _ _), ?_⟩
   intro x t ht
   exact (hbound t (hJK ht) (c.lift x t) (c.curvatureVector g x t)).trans

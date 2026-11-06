@@ -38,10 +38,6 @@ theorem concaveCornerInv_eq_sectorPowerInv (w : ℂ) :
 theorem concaveQuadrant_eq_sectorDomain :
     ({z : ℂ | 0 ≤ z.re ∨ 0 ≤ z.im} : Set ℂ) = sectorDomain := rfl
 
-theorem exp_log_norm_add_arg (z : ℂ) (hz : z ≠ 0) (θ : ℝ) :
-    exp ((Real.log ‖z‖ : ℂ) + ((arg z + θ : ℝ) : ℂ) * I) = exp ((θ : ℂ) * I) * z :=
-  DifferentialGeometry.Analysis.Complex.exp_log_norm_add_arg z hz θ
-
 theorem arg_ge_of_mem_concaveQuadrant {z : ℂ} (hz : z ∈ concaveQuadrant) :
     -(π / 2) ≤ arg z :=
   arg_ge_of_mem_sectorDomain (by simpa [concaveQuadrant] using hz)
@@ -61,9 +57,6 @@ theorem concaveCornerMap_zero : concaveCornerMap 0 = 0 := by
 
 theorem concaveCornerInv_zero : concaveCornerInv 0 = 0 := by
   simpa [concaveCornerInv] using sectorPowerInv_zero
-
-theorem abs_arg_le_of_re_nonneg {w : ℂ} (hw : 0 ≤ w.re) : |arg w| ≤ π / 2 :=
-  DifferentialGeometry.Analysis.Complex.abs_arg_le_of_re_nonneg hw
 
 theorem concaveCornerInv_eq {w : ℂ} (hw0 : w ≠ 0) :
     concaveCornerInv w = exp (((3 / 2 * Real.log ‖w‖ : ℝ) : ℂ) +
@@ -92,9 +85,6 @@ theorem concaveCornerRot_mul_mem_slitPlane {z : ℂ} (hz : z ∈ concaveQuadrant
   simpa [concaveCornerRot] using
     sectorPowerRot_mul_mem_slitPlane (by simpa [concaveQuadrant] using hz) hz0
 
-theorem mem_slitPlane_of_re_nonneg {w : ℂ} (hw : 0 ≤ w.re) (hw0 : w ≠ 0) : w ∈ slitPlane :=
-  DifferentialGeometry.Analysis.Complex.mem_slitPlane_of_re_nonneg hw hw0
-
 theorem continuousOn_concaveCornerMap : ContinuousOn concaveCornerMap concaveQuadrant := by
   change ContinuousOn sectorPower sectorDomain
   exact continuousOn_sectorPower
@@ -102,10 +92,6 @@ theorem continuousOn_concaveCornerMap : ContinuousOn concaveCornerMap concaveQua
 theorem continuousOn_concaveCornerInv : ContinuousOn concaveCornerInv {w | 0 ≤ w.re} := by
   change ContinuousOn sectorPowerInv sectorTarget
   exact continuousOn_sectorPowerInv
-
-theorem contDiffAt_cpow_const_of_mem_slitPlane {a c : ℂ} (ha : a ∈ slitPlane) :
-    ContDiffAt ℝ ∞ (fun x : ℂ => x ^ c) a :=
-  DifferentialGeometry.Analysis.Complex.contDiffAt_cpow_const_of_mem_slitPlane ha
 
 theorem contDiffAt_concaveCornerMap {z : ℂ} (hz : z ∈ concaveQuadrant) (hz0 : z ≠ 0) :
     ContDiffAt ℝ ∞ concaveCornerMap z := by

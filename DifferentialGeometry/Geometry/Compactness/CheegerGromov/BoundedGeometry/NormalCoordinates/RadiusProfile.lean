@@ -259,7 +259,7 @@ theorem metricCoerciveRatio_scale_tail
   have hr : seqRadius hd D P (L.φ n) (γ : Nat) =
       dist c (X.obj (L.φ n)).basepoint := by
     unfold seqRadius
-    exact OrderedNet.netRadius_of_center _ _ _ (γ : Nat) hc
+    exact Metric.OrderedNet.netRadius_of_center _ _ _ (γ : Nat) hc
   have hx : hd.dist (L.φ n) c (X.obj (L.φ n)).basepoint ≤
       seqRadius hd D P (L.φ n) (γ : Nat) := by
     rw [← ProperMetricOn.dist_eq hd hre P (L.φ n), ← hr]
@@ -322,7 +322,7 @@ theorem half_metricCoerciveRatio_scale_tail
   have hr : seqRadius hd D P (L.φ n) (γ : Nat) =
       dist c (X.obj (L.φ n)).basepoint := by
     unfold seqRadius
-    exact OrderedNet.netRadius_of_center _ _ _ (γ : Nat) hc
+    exact Metric.OrderedNet.netRadius_of_center _ _ _ (γ : Nat) hc
   have hx : hd.dist (L.φ n) c (X.obj (L.φ n)).basepoint ≤
       seqRadius hd D P (L.φ n) (γ : Nat) := by
     rw [← ProperMetricOn.dist_eq hd hre P (L.φ n), ← hr]
@@ -367,7 +367,7 @@ theorem metric_scale_tail
   have hr : seqRadius hd D P (L.φ n) (γ : Nat) =
       dist c (X.obj (L.φ n)).basepoint := by
     unfold seqRadius
-    exact OrderedNet.netRadius_of_center _ _ _ (γ : Nat) hc
+    exact Metric.OrderedNet.netRadius_of_center _ _ _ (γ : Nat) hc
   have hx : hd.dist (L.φ n) c (X.obj (L.φ n)).basepoint ≤
       seqRadius hd D P (L.φ n) (γ : Nat) := by
     rw [← ProperMetricOn.dist_eq hd hre P (L.φ n), ← hr]
@@ -408,7 +408,7 @@ theorem radius_scale_tail
   have hr : seqRadius hd D P (L.φ n) (γ : Nat) =
       dist c (X.obj (L.φ n)).basepoint := by
     unfold seqRadius
-    exact OrderedNet.netRadius_of_center _ _ _ (γ : Nat) hc
+    exact Metric.OrderedNet.netRadius_of_center _ _ _ (γ : Nat) hc
   have hx : hd.dist (L.φ n) c (X.obj (L.φ n)).basepoint ≤
       seqRadius hd D P (L.φ n) (γ : Nat) := by
     rw [← ProperMetricOn.dist_eq hd hre P (L.φ n), ← hr]

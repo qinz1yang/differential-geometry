@@ -113,7 +113,7 @@ theorem trace_retag_eq
     operatorFieldComposition_toSection, cometricDoubleTraceField_toSection,
     slotExtend_toSection, sharpFlatEndoCc_toSection,
     ContinuousLinearMap.comp_apply]
-  exact trace_slot_flat (I := I) q h x D
+  exact DifferentialGeometry.TensorMetric.trace_change_metric (I := I) q h x D
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in

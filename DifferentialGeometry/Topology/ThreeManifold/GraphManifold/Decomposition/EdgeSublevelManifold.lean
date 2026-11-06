@@ -193,7 +193,7 @@ instance totalManifold : IsManifold (𝓡∂ 3) ∞ (P.Total hB hBk) :=
     P.contMDiff_sublevelFn P.sublevelFn_regular P.sublevelFn_interior
 
 instance totalCompact : CompactSpace (P.Total hB hBk) :=
-  compactSpace_carrierSublevel W (P.sublevelFn hB hBk) P.level
+  DifferentialGeometry.Topology.Manifold.compactSpace_regularSublevel W (P.sublevelFn hB hBk) P.level
     P.contMDiff_sublevelFn.continuous
 
 theorem contMDiff_total_val :
@@ -211,7 +211,7 @@ theorem contMDiff_total_iff {F' G' X : Type*} [NormedAddCommGroup F'] [NormedSpa
     {g : X → P.Total hB hBk} :
     ContMDiff J (𝓡∂ 3) ∞ g ↔ ContMDiff J W.model ∞ (Subtype.val ∘ g) :=
   DifferentialGeometry.Manifold.RegularLevel.slice_contMDiff_iff
-    (carrierSublevel_sliceCharts W (P.sublevelFn hB hBk) P.level P.contMDiff_sublevelFn
+    (DifferentialGeometry.Topology.Manifold.regularSublevel_sliceCharts W (P.sublevelFn hB hBk) P.level P.contMDiff_sublevelFn
       P.sublevelFn_regular P.sublevelFn_interior) le_rfl
 
 theorem total_mem_overOpen (x : P.Total hB hBk) : x.1 ∈ P.overOpen B hB :=

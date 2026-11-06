@@ -178,7 +178,7 @@ theorem noncollapsedBefore_restrict_C11RO (a : Icc (0 : ℝ) H.horizon) {κ ρ t
 theorem noncollapsedBefore_of_extension {H J : RetainedCoreHistory.{u}}
     (hp : H.toHistory.IsPrefixOf J.toHistory) {κ ρ t₀ : ℝ} (ht : H.horizon ≤ t₀)
     (hnc : J.NoncollapsedBefore κ ρ t₀) : H.NoncollapsedBefore κ ρ H.horizon :=
-  (noncollapsedBefore_iff_of_samePresentation_C11RO hp.presentation).mp
+  (noncollapsedBefore_iff_of_samePresentation hp.presentation κ ρ H.horizon).mp
     (J.noncollapsedBefore_restrict_C11RO ⟨H.horizon, H.horizon_nonneg, hp.horizon_le⟩ hnc ht)
 
 theorem noncollapsedBefore_iff_of_isPrefixOf {H J : RetainedCoreHistory.{u}}

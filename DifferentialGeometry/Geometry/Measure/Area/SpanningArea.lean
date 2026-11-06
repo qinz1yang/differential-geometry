@@ -621,7 +621,7 @@ private theorem continuous_inverseChart_metricQuad
   have hA' : Continuous (fun p : T × E =>
       (⟨A p, p.1.2⟩ : {z : TangentBundle 𝓘(ℝ, E) E | z.proj ∈ T})) :=
     hA.subtype_mk _
-  exact (metricQuad_cont g).comp (hr.domRestrict.comp hA')
+  exact (DifferentialGeometry.Geometry.continuous_metric_quadraticForm g).comp (hr.domRestrict.comp hA')
 
 private theorem aemeasurable_inverseChart_metricQuad
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]

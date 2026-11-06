@@ -280,7 +280,7 @@ theorem rm04SlabSup (gN gL gC : Real → SmoothRiemannianMetric I M)
   normSqSlabSup (I := I) gN
     (fun t x => CovariantDerivative.riemannCurvature04At (I := I) (gL t)
       (metricCov (I := I) (gC t)) (metricCov_smooth (I := I) (gC t)) x) hgramN
-    (fun x₀ K _ ht => rm04ChartJoint (I := I) gL gC x₀ (hgramL x₀) (hgramC x₀) K ht)
+    (fun x₀ K _ ht => DifferentialGeometry.Geometry.Curvature.riemann04_chart_jointContMDiffOn (I := I) gL gC x₀ (hgramL x₀) (hgramC x₀) K ht)
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
 theorem ricciSq_le_rm04 (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
@@ -338,7 +338,7 @@ theorem nablaRicSlabSup (gN gC : Real → SmoothRiemannianMetric I M)
         (CovariantDerivative.ricciSection (I := I)
           (metricCov (I := I) (gC t)) (metricCov_smooth (I := I) (gC t))) x)
     hgramN
-    (fun x₀ K _ ht => nablaRicChartJoint (I := I) gC x₀ (hgramC x₀) K ht)
+    (fun x₀ K _ ht => DifferentialGeometry.Geometry.Curvature.nablaRic_chart_jointContMDiffOn (I := I) gC x₀ (hgramC x₀) K ht)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem nablaKRmSlabSup (gN gC : Real → SmoothRiemannianMetric I M)

@@ -65,11 +65,11 @@ theorem exists_cornerFacts_nonNew (geom : BoundaryGeometricExportsSourceBuffered
   · rcases nbr with ⟨i, Fm⟩ | ⟨bc, Fm, hFm⟩
     · obtain ⟨b, U, heU, hb, hbreg, hCU, N', hN'o, hrim, hNeq⟩ :=
         C.hprim_zero P R geom cov hι F e i (by rw [hF]; rfl)
-      exact exists_cornerRankDescended_of_primitives R F G cov (C.neighbourSet_inter_slimSet_subset_relInt geom P) e d b U
+      exact CutRows.cornerRankDescended_of_primitive (R := R) (F := F) (G := G) cov (C.neighbourSet_inter_slimSet_subset_relInt geom P) e d b U
         heU hb hbreg hCU ⟨N', hN'o, hrim, hNeq⟩
     · obtain ⟨b, U, heU, hb, hbreg, hCU, N', hN'o, hrim, hNeq⟩ :=
         C.hprim_cusp P R geom cov hι F e bc (by rw [hF]; rfl) (by rw [hF]; rfl)
-      exact exists_cornerRankDescended_of_primitives R F G cov (C.neighbourSet_inter_slimSet_subset_relInt geom P) e d b U
+      exact CutRows.cornerRankDescended_of_primitive (R := R) (F := F) (G := G) cov (C.neighbourSet_inter_slimSet_subset_relInt geom P) e d b U
         heU hb hbreg hCU ⟨N', hN'o, hrim, hNeq⟩
   · exact absurd hF (hlab en)
 

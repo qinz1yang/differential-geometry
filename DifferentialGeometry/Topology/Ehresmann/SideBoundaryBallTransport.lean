@@ -52,8 +52,8 @@ theorem exists_sideBoundary_compactBase_margin {P : M → G} {B : M → ℝ} {K 
     · exact Or.inr hp
   obtain ⟨U, ho, hcontains, hclosure, hcompact⟩ :=
     exists_open_between_and_isCompact_closure hc (hR.inter (hS.union hpos)) hinside
-  obtain ⟨ε, hε, hband⟩ := exists_norm_margin_of_compact_level hcompact hB.continuous
-    (0 : ℝ) hS (by
+  obtain ⟨ε, hε, hband⟩ := IsCompact.exists_pos_forall_norm_sub_lt_imp_mem hcompact hB.continuous
+    (a := 0) hS (by
       intro x hx he
       rcases (hclosure hx).2 with hs | hp
       · exact hs

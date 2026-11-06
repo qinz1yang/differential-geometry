@@ -422,7 +422,7 @@ theorem spectralSmoothRealizesAsSmooth_holds :
         (spectralPartialSum (I := I) (M := M) g u n)) :=
     fun k => spectralPartialSum_toHs_cauchy (I := I) (M := M) g u hu (2 * k)
   obtain ⟨T, hT⟩ :=
-    smoothCcTensor_limit_of_allOrders_toHs_cauchy (I := I) (M := M) g 0 2 u
+    DifferentialGeometry.Analysis.Sobolev.exists_smooth_limit_of_allOrder_sobolev_cauchy (I := I) (M := M) g 0 2 u
       (fun n => spectralPartialSum (I := I) (M := M) g u n) hcauchy
       (spectralPartialSum_toL2_tendsto (I := I) (M := M) g u)
   exact ⟨T, hT⟩

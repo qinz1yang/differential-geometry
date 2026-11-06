@@ -22,11 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-omit [TopologicalSpace M] in
-theorem sublevel_bandDefiningFunction (f : M → ℝ) {a b : ℝ} (hab : a ≤ b) :
-    sublevel (fun x => (f x - a) * (f x - b)) 0 = f ⁻¹' Icc a b := by
-  exact DifferentialGeometry.Morse.sublevel_bandDefiningFunction f hab
-
 theorem bandDefiningFunction_regular {f : M → ℝ} {a b : ℝ} (hab : a < b) {x : M}
     (hfx : MDifferentiableAt I 𝓘(ℝ, ℝ) f x) (hx : (f x - a) * (f x - b) = 0)
     (hreg : ¬ IsCriticalPointAt I f x) :
@@ -76,7 +71,7 @@ private theorem flowBand_aux {m : ℕ} (hdim : Module.finrank ℝ E = m + 1) {f 
   set g : M → ℝ := fun x => (f x - a) * (f x - b) with hgdef
   have hgJ : ContMDiff J 𝓘(ℝ, ℝ) ∞ g := (hfJ.sub contMDiff_const).mul (hfJ.sub contMDiff_const)
   have hgband : ∀ x, g x ≤ 0 ↔ f x ∈ Icc a b := fun x => by
-    have h := congrArg (fun s : Set M => x ∈ s) (sublevel_bandDefiningFunction f hab.le)
+    have h := congrArg (fun s : Set M => x ∈ s) (DifferentialGeometry.Morse.sublevel_bandDefiningFunction f hab.le)
     exact iff_of_eq h
   have hregg : ∀ x, g x = 0 → ¬ IsCriticalPointAt J g x := fun x hx =>
     bandDefiningFunction_regular hab ((hfJ x).mdifferentiableAt (by simp)) hx
@@ -178,7 +173,7 @@ theorem exists_flowBand_diffeomorph {m : ℕ} (hdim : Module.finrank ℝ E = m +
         (∀ y, ((d.symm y).1 : M) = Φ (c - f y) y) ∧
         (∀ y, ((d.symm y).2 : ℝ) = f y) :=
   flowBand_aux hdim hf hab hc hreg hΦc hΦadd hΦ0 hval rfl
-    (sublevel_bandDefiningFunction f hab.le)
+    (DifferentialGeometry.Morse.sublevel_bandDefiningFunction f hab.le)
 
 end Kernel
 
@@ -239,7 +234,7 @@ theorem exists_flowBand_diffeomorph_of_contMDiffOn {m : ℕ} (hdim : Module.finr
     exact h
   have hL : {x | f x = c} = {x | η x = c} := Set.ext fun x => band_eq_iff hEq hKO hlo hhi hc
   have hKs : sublevel (fun x => (f x - a) * (f x - b)) 0 = η ⁻¹' Icc a b :=
-    (sublevel_bandDefiningFunction f hab.le).trans (Set.ext fun x => hband x)
+    (DifferentialGeometry.Morse.sublevel_bandDefiningFunction f hab.le).trans (Set.ext fun x => hband x)
   obtain ⟨cs₁, cs₂, hm₁, hm₂, hinc₁, hinc₂, hbdry, d, hd, hds₁, hds₂⟩ :=
     flowBand_aux hdim hf hab hc hreg hΦc hΦadd hΦ0 hvalf hL hKs
   refine ⟨cs₁, cs₂, hm₁, hm₂, hinc₁, hinc₂, fun y => ?_, d, hd, fun y => ?_, fun y => ?_⟩

@@ -321,7 +321,7 @@ theorem harmonicMapFlowSpectralDensity_contMDiff
           harmonicMapFlowAdd (I := I) (M := M) q
             (harmonicMapFlowSpectralInclusion (I := I) (M := M) q S p.1) p.2) := by
       funext p
-      exact harmonicMapFlowSpectralMap_apply (I := I) (M := M) q S p.2 p.1
+      exact DifferentialGeometry.RicciFlow.Pullback.harmonicMapFlowSpectralMap_def (I := I) (M := M) q S p.2 p.1
     rw [← hfun]
     exact hmap z hz
   have hfrozen := harmonicMapFlowSpectralFrozen_contMDiff (I := I) (M := M) q h S R hmap' p.2 p hp

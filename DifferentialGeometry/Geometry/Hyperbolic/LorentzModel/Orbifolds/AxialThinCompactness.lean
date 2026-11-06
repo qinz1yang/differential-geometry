@@ -24,13 +24,6 @@ open OrbifoldStrata ElementaryEnds OrbifoldThinRegions CuspCrossSections
 
 variable {n : ℕ}
 
-theorem exists_frontier_ge_of_eventually_notMem
-    {X : Type*} [TopologicalSpace X] {Z : Set X} (hZ : IsClosed Z)
-    {q : ℝ → X} (hq : Continuous q) {s : ℝ} (hs : q s ∈ Z)
-    (hexit : ∀ᶠ t : ℝ in atTop, q t ∉ Z) :
-    ∃ t : ℝ, s ≤ t ∧ q t ∈ frontier Z :=
-  DifferentialGeometry.Topology.exists_mem_frontier_of_eventually_notMem hZ hq hs hexit
-
 theorem pair_of_image_eq (hn : 1 ≤ n) (g : PO n 1) (ξ η : BoundaryH n)
     (he : (fun ζ : BoundaryH n => (poBoundaryMulAction hn).smul g ζ) '' {ξ, η} = {ξ, η}) :
     (poBoundaryMulAction hn).smul g ξ ∈ ({ξ, η} : Set (BoundaryH n)) ∧

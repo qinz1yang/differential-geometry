@@ -48,7 +48,7 @@ theorem traced_set_volume
   have hregion : H.isTracedRegion t p ρ ((t : ℝ) - a) K :=
     ⟨hρ, sub_pos.mpr hat, a, hat.le, by ring, htr⟩
   obtain ⟨a', hat', ha', U, hU, f, hf, hinj, hcross, hlast, S, hS, hmetric, _⟩ :=
-    H.exists_common_flow_of_isTracedRegion t p hregion
+    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.exists_common_flow_of_backwardTraces H t p hregion
   have haa : a' = a := Subtype.ext (by linarith)
   subst a'
   let : MeasurableSpace (H.stageAt t).Carrier := borel _

@@ -79,7 +79,7 @@ theorem app_hs_uniform
           C * ‖ccTensorToHs (I := I) (M := M) g b (n : ℝ) W‖ := by
   classical
   obtain ⟨D, hD_nn, hD⟩ :=
-    app_jet_of_bdd (I := I) (M := M) g b c Φ K B hB_nn hB
+    DifferentialGeometry.Analysis.Sobolev.exists_forall_iteratedCovGrad_operatorFieldApply_le_of_fiberNormSq_bounds (I := I) (M := M) g b c Φ K B hB_nn hB
   intro n
   obtain ⟨Cout, hCout_nn, hCout⟩ := hs_le_jet (I := I) (M := M) g c n
   obtain ⟨Cin, hCin_nn, hCin⟩ := hsJet_le (I := I) (M := M) g b n

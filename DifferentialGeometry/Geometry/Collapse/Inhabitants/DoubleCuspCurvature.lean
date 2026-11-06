@@ -433,7 +433,7 @@ theorem exists_doubleCuspRealMetric_sectionalBound :
   have hZ : 0 ≤ Z := DifferentialGeometry.metric_inner_self_nonneg
     standardCuspTorusMetric p.2 _
   have hT : 0 ≤ T := sub_nonneg.mpr
-    (gInner_sq_le_mul standardCuspTorusMetric p.2 v.2 w.2)
+    (DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq standardCuspTorusMetric p.2 v.2 w.2)
   have hb1 : P ^ 2 ≤ C := (hbound p.1).1
   have hb2 : Q + P ^ 2 ≤ C := (hbound p.1).2
   have h1 : f ^ 2 * (Q + P ^ 2) * Z ≤ f ^ 2 * C * Z :=

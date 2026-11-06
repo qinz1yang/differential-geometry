@@ -47,7 +47,7 @@ def carrierSublevelOpenPartDiffeomorph :
       contMDiff_invFun :=
         (DifferentialGeometry.Topology.contMDiff_subtypeVal_comp_iff
           (carrierSublevelOpenPart W f c hf.continuous) _).mp
-          ((slice_contMDiff_iff (d := 2) (carrierSublevel_sliceCharts W f c hf hreg hint)
+          ((slice_contMDiff_iff (d := 2) (DifferentialGeometry.Topology.Manifold.regularSublevel_sliceCharts W f c hf hreg hint)
             le_rfl).mpr contMDiff_subtype_val) }
 
 theorem isLocalDiffeomorphAt_carrierSublevel_val (y : {x : W.Carrier // f x ≤ c})
@@ -67,20 +67,5 @@ theorem carrierSublevelPiece_isLocalDiffeomorphAt
     W f c hf hreg hint i q hq
 
 end Local
-
-theorem exists_pieces_of_regular_sublevel_isLocalDiffeomorphAt (W : CompactCarrier.{u})
-    (f : W.Carrier → ℝ) (c : ℝ) (hf : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ f)
-    (hreg : ∀ x, f x = c → mfderiv W.model 𝓘(ℝ, ℝ) f x ≠ 0)
-    (hint : ∀ x, f x = c → x ∈ W.interior) :
-    ∃ (m : ℕ) (P : Fin m → PieceEmbedding W),
-      (⋃ k, range (P k).map) = {x | f x ≤ c} ∧
-      Pairwise (fun k k' => Disjoint (range (P k).map) (range (P k').map)) ∧
-      (∀ k q, (𝓡∂ 3).IsBoundaryPoint q ↔
-        (W.model.IsBoundaryPoint ((P k).map q) ∨ f ((P k).map q) = c)) ∧
-      (∀ k q, f ((P k).map q) < c → IsLocalDiffeomorphAt (𝓡∂ 3) W.model ∞ (P k).map q) ∧
-      ∀ k q, W.model.IsBoundaryPoint ((P k).map q) →
-        IsLocalDiffeomorphAt (𝓡∂ 3) W.model ∞ (P k).map q :=
-  DifferentialGeometry.Topology.Manifold.exists_pieces_of_regular_sublevel_isLocalDiffeomorphAt
-    W f c hf hreg hint
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

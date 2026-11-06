@@ -80,7 +80,7 @@ theorem eventually_open_ball_core_type_of_pulled_core {m : ℕ}
   have hn4 : n ∈ ball n 4 := mem_ball_self (by norm_num)
   have hb4 : ball n 4 ⊆ (j i).source := ball_subset_closedBall.trans hsrci
   have hb3 : closedBall n 3 ⊆ ball n 4 := closedBall_subset_ball (by norm_num)
-  obtain ⟨J, hJs, hJt, -⟩ := exists_open_distance_ball_diffeomorph hdim (gSeq i) (hSeqNorm i)
+  obtain ⟨J, hJs, hJt, -⟩ := DifferentialGeometry.Geometry.Metric.exists_open_distance_ball_diffeomorph hdim (gSeq i) (hSeqNorm i)
     (by linarith : (ε : ℝ) < 1 / 4) heη hclη hlipη hWi hCWi hηWi hgradη hρ
   set D : Set N := closedBall n 3 ∩ {x | η i (j i x) ≤ ρ} with hDdef
   have hDsrc : D ⊆ (j i).source := fun x hx => hb4 (hb3 hx.1)

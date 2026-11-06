@@ -324,7 +324,7 @@ theorem IsWeakEvolutionSolution.integral_euclidean_test
       ∫ z in Ω, ρ t z * (c (x z) * (U (x z) * ψ (t, z))) :=
     integral_mul_chartPullback_eq_integral_euclidean (G.metric t) α U
       (pull ψ hψ hψs t) (fun y => ψ (t, y)) (hvsrc ψ hψ hψs t) rfl hc
-  obtain ⟨w, hw, hwd, hwi, hwT⟩ := exists_timeH1_chartPullback q α hφ hφc hφi hT hφT
+  obtain ⟨w, hw, hwd, hwi, hwT⟩ := DifferentialGeometry.Analysis.Sobolev.Chart.exists_timeH1_chartPullback q α hφ hφc hφi hT hφT
   have hwv : ∀ᵐ t ∂timeMeasure T, H1ComplDirichletToLp q (w.toFun t) =ᵐ[
       riemannianVolumeMeasure (I := I_hs) (M := M) q] (v t).toFun := by
     filter_upwards [self_mem_ae_restrict measurableSet_Icc] with t ht

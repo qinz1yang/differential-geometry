@@ -128,19 +128,12 @@ theorem noncollapsedBefore_restrict (a : Icc (0 : ℝ) H.horizon) {κ ρ t₀ : 
 
 end RetainedCoreHistory
 
-theorem ObservedHistory.IsPrefixOf.restrict_right
-    {H J : ObservedHistory.{u}} (h : H.IsPrefixOf J)
-    (a : Icc (0 : ℝ) J.horizon) (ha : H.horizon ≤ (a : ℝ)) :
-    H.IsPrefixOf (J.restrict a) := by
-  refine ⟨ha, ?_⟩
-  exact (J.restrict_restrict a ⟨H.horizon, H.horizon_nonneg, ha⟩).trans h.presentation
-
 theorem InitialIdentification.IsPrefixOf.restrict_right
     {P : OrientedThreeStage.{u}} {g : P.Metric} {H J : ObservedHistory.{u}}
     {IH : InitialIdentification P g H} {IJ : InitialIdentification P g J}
     (h : IH.IsPrefixOf IJ) (a : Icc (0 : ℝ) J.horizon) (ha : H.horizon ≤ (a : ℝ)) :
     IH.IsPrefixOf (IJ.restrict a) :=
-  ⟨h.1.restrict_right a ha, h.2⟩
+  ⟨ObservedHistory.IsPrefixOf.restrict_prefix h.1 (t := a) ha, h.2⟩
 
 theorem RetainedCoreHistory.restrictRecords_preserves_old
     {H J : RetainedCoreHistory.{u}} {pH pJ : CutoffParameters}
@@ -162,7 +155,7 @@ theorem RetainedCoreHistory.restrictRecords_preserves_old
         HEq (J.restrictRecords a records (i.castLE hn')).neck (old i).neck ∧
         HEq (J.restrictRecords a records (i.castLE hn')).static (old i).static := by
   let L := (J.restrict a).toHistory
-  have hpL : H.toHistory.IsPrefixOf L := hp.restrict_right a ha
+  have hpL : H.toHistory.IsPrefixOf L := ObservedHistory.IsPrefixOf.restrict_prefix hp (t := a) ha
   have hn' : H.eventCount ≤ L.eventCount := by
     calc
       H.eventCount = (L.restrict ⟨H.horizon, H.horizon_nonneg, hpL.horizon_le⟩).eventCount :=

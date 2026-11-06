@@ -802,32 +802,6 @@ theorem HasAtomWeightLimOn.raw_weightDataOn
   · intro _z _hz _gamma _hweight
     exact Set.mem_univ _
 
-theorem HasAtomWeightLimOn.weightDataOn_of_innerCover
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {chart : NormalChartFamily (I := I) X}
-    {hd : InjectivityRadiusDecay (I := I) X} {D : Real} {hD : 0 < D}
-    {P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)}
-    {L : NetLimitData hd D P} {hre : hd.RealizesDistance}
-    {pb : hd.PackingBound D} {r : Real} {hr : 0 ≤ r}
-    {beta : ∀ k : Nat, (X.obj (L.φ k)).M} {U : Set E}
-    {aInf : Fin (pb.A r) → E → Real}
-    (hlim : HasAtomWeightLimOn (I := I) chart
-      hd hD P L hre pb r hr beta U aInf)
-    (hcoverU : ∀ᶠ k in Filter.atTop,
-      letI : TopologicalSpace (X.obj (L.φ k)).M := (X.obj (L.φ k)).topology
-      letI : ChartedSpace H (X.obj (L.φ k)).M := (X.obj (L.φ k)).charted
-      letI : IsManifold I ∞ (X.obj (L.φ k)).M := (X.obj (L.φ k)).smooth
-      letI : T2Space (TangentBundle I (X.obj (L.φ k)).M) :=
-        (X.obj (L.φ k)).t2TangentBundle
-      Set.MapsTo
-        (fun z => (chart (L.φ k) (beta k)).hom z)
-        U (⋃ gamma : Fin (pb.A r), L.innerBall hd D P pb r k gamma)) :
-    centerAverage.WeightDataOn U (fun _ : Fin (pb.A r) => Set.univ)
-      (fun z gamma => rawWeights
-        (cutRaw (aInf (baseIndex hd hre pb hr)) aInf
-          (baseIndex hd hre pb hr)) z gamma) := by
-  exact hlim.raw_weightDataOn hcoverU
-
 theorem HasAtomWeightLimOn.weightDataOn
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     {chart : NormalChartFamily (I := I) X}
@@ -873,7 +847,7 @@ theorem HasAtomWeightLimOn.weightDataOn
     intro z hz
     apply hcover
     simpa only [NetLimitData.hatSourceBall] using hmap hz
-  exact hlim.weightDataOn_of_innerCover hcoverU
+  exact hlim.raw_weightDataOn hcoverU
 
 theorem HasAtomWeightLimOn.binter_of_weight
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}

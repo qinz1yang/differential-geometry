@@ -162,15 +162,15 @@ theorem universalCover_product_inner_at_zero_of_negative_times
   have hcontA : ContinuousWithinAt (fun t : ℝ =>
       (UniversalCover.liftedMetric (I := I) (F.S.family.metric t)).inner (Phi (y, s))
         V W) (Set.Iic 0) 0 := by
-    have hc := DifferentialGeometry.Geometry.Curvature.metric_coeff_cont_of_metricFamilySmoothOn
-      (F.S.family.metric) F.isSolution.smoothMetric
+    have hc := DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn.coeff_cont
+      F.isSolution.smoothMetric
       (UniversalCover.proj (Phi (y, s))) V W
     simpa only [ancientTimeInterval_carrier, UniversalCover.liftedMetric_inner_eq] using
       hc.continuousWithinAt (by simp)
   have hcontB : ContinuousWithinAt (fun t : ℝ =>
       (G.S.family.metric t).inner y v w + a * c) (Set.Iic 0) 0 := by
-    have hc := DifferentialGeometry.Geometry.Curvature.metric_coeff_cont_of_metricFamilySmoothOn
-      (G.S.family.metric) G.isSolution.smoothMetric y v w
+    have hc := DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn.coeff_cont
+      G.isSolution.smoothMetric y v w
     have h1 : ContinuousWithinAt (fun t : ℝ => (G.S.family.metric t).inner y v w)
         (Set.Iic 0) 0 := by
       simpa only [ancientTimeInterval_carrier] using hc.continuousWithinAt (by simp)

@@ -116,7 +116,7 @@ theorem contMDiff_normClosedDisc_val {m : ℕ} (hd : finrank ℝ (EB × F) = m +
     (I := morseModelWithCornersHalfSpace m) (n := ∞) e₁
   have h := contMDiff_sublevel_inclusion (bundleRadiusBoundaryModel (IB := IB) hd)
     (radiusSquared_smooth (V := V) hd)
-    (fun z hz => mfderiv_fiberRadiusSquared_boundaryModel_ne_zero hd hR z hz)
+    (fun z hz => DifferentialGeometry.Topology.VectorBundle.radiusSquared_regular hd R hR z hz)
   have h2 := (bundleRadiusBoundaryEquiv hd).contMDiff_transContinuousLinearEquiv_right.mp h
   exact h2.comp D₁.contMDiff
 
@@ -139,7 +139,7 @@ theorem contMDiff_normClosedDisc_iff {m : ℕ} (hd : finrank ℝ (EB × F) = m +
   have h1 : ContMDiff JX (morseModelWithCornersHalfSpace m) ∞ (fun x => D₁ (g x)) := by
     apply (contMDiff_sublevel_iff (bundleRadiusBoundaryModel (IB := IB) hd) JX
       (radiusSquared_smooth (V := V) hd)
-      (fun z hz => mfderiv_fiberRadiusSquared_boundaryModel_ne_zero hd hR z hz) le_rfl).mpr
+      (fun z hz => DifferentialGeometry.Topology.VectorBundle.radiusSquared_regular hd R hR z hz) le_rfl).mpr
     exact (bundleRadiusBoundaryEquiv hd).contMDiff_transContinuousLinearEquiv_right.mpr hg
   have h2 := D₁.symm.contMDiff.comp h1
   refine h2.congr fun x => ?_

@@ -74,7 +74,7 @@ theorem exists_band_embedding_of_antipodal_unit_map
   have hr₁ : ∀ z : TotalSpace F V, fiberRadiusSquared z = 1 ^ 2 →
       mfderiv (bundleRadiusBoundaryModel (IB := 𝓡 2) hd) 𝓘(ℝ, ℝ)
         (fiberRadiusSquared (F := F) (V := V)) z ≠ 0 :=
-    fun z hz => mfderiv_fiberRadiusSquared_boundaryModel_ne_zero hd one_pos z hz
+    fun z hz => DifferentialGeometry.Topology.VectorBundle.radiusSquared_regular hd 1 one_pos z hz
   have hfwdOn : ContMDiffOn (bundleRadiusBoundaryModel (IB := 𝓡 2) hd) I' ∞ fwd univ :=
     ((bundleRadiusBoundaryEquiv hd).contMDiff_transContinuousLinearEquiv_left.mpr
       (e.contMDiff_transContinuousLinearEquiv_right.mpr hfwds)).contMDiffOn

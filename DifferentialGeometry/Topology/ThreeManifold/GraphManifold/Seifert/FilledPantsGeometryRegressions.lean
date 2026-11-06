@@ -239,7 +239,7 @@ def unfilledCoreInteriorGeometryOfCharts : W.InteriorGeometry ⊤ := by
       pullbackMetric_pants_smul]
     exact localPullMetric_subtype_val _ _
   exact GeometricStructure.ofFold ((coordinateModelMetric .hyperbolicProduct).restrictOpen ⊤)
-    ((coordinateModelMetric_hasThurstonAtlas .hyperbolicProduct).foldRestrictOpen ⊤) (by decide)
+    ((coordinateModelMetric_hasThurstonAtlas .hyperbolicProduct).restrictOpen ⊤) (by decide)
     (coreChartFold C hk hwall hbij) hFl hsurj hcompat
     (by
       rw [hmetric]

@@ -5,7 +5,8 @@ public import DifferentialGeometry.Geometry.Measure.Area.InducedVolume
 public import DifferentialGeometry.Geometry.Measure.Area.NormalFirstVariation
 public import DifferentialGeometry.Geometry.Metric.Family.Stationary
 public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskNormalTrace
-public import DifferentialGeometry.Geometry.MinimalSurface.Curvature.DiskNormalTraceContinuity
+public import Mathlib.Topology.VectorBundle.Hom
+public import DifferentialGeometry.Geometry.Submanifold.MeanCurvature
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.ImmersedDiskFirstVariation
 
 @[expose] public section
@@ -125,7 +126,7 @@ theorem SmoothDiskExtension.hasDerivAt_diskArea_normal_compactSupportFlow
   change ∀ (φ : D → ℝ), ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞ φ → HasCompactSupport φ →
     Integrable (fun q => φ q * H q) μ ∧ _
   have hH : Continuous H :=
-    continuous_normal_scalar_secondFundamentalForm_disk_trace
+    continuous_meanCurvature_of_continuous_unitNormal
       D g U hUD hiD ν hν hnormal
   let : IsLocallyFiniteMeasure μ := riemannianVolumeMeasure_isLocallyFiniteMeasure gD
   intro φ hφ hφc

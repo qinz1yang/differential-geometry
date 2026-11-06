@@ -52,14 +52,14 @@ theorem dist_stereographicComplex_boundaryHomeomorph
     positivity
   have hscale (u : {ξ : Metric.sphere (0 : E3) 1 // ξ ≠ sphereNorthPole}) :
       D (f u) = D u * T u * scale := by
-    have hh := dist_boundaryHomeomorph_sq e u.val sphereNorthPole
+    have hh := DifferentialGeometry.Geometry.Hyperbolic.dist_boundaryHomeomorph_sq e u.val sphereNorthPole
     rw [hn] at hh
     change dist (f u).val sphereNorthPole ^ 2 = dist u.val sphereNorthPole ^ 2 / (T u * scale) at hh
     rw [stereographicComplex_pole_dist_sq, stereographicComplex_pole_dist_sq] at hh
     change 16 / D (f u) = (16 / D u) / (T u * scale) at hh
     field_simp [(hD (f u)).ne', (hD u).ne', (hT u).ne', hscalePos.ne'] at hh
     nlinarith only [hh]
-  have hpair := dist_boundaryHomeomorph_sq e ξ.val η.val
+  have hpair := DifferentialGeometry.Geometry.Hyperbolic.dist_boundaryHomeomorph_sq e ξ.val η.val
   change dist (f ξ).val (f η).val ^ 2 = dist ξ.val η.val ^ 2 / (T ξ * T η) at hpair
   rw [stereographicComplex_pair_dist_sq, stereographicComplex_pair_dist_sq] at hpair
   change 16 * dist (stereographicComplex (f ξ)) (stereographicComplex (f η)) ^ 2 /

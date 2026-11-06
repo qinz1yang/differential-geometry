@@ -41,24 +41,6 @@ theorem clm_fderiv_of_left_inverse {E H : Type*} [NormedAddCommGroup E] [NormedS
     hchain.unique hleft
   exact congrArg (fun L : E →L[ℝ] E => L y) hEq
 
-theorem retained_coordinate_of_pp_rescaled {V H E : Type*} [AddCommGroup V] [Module ℝ V]
-    [TopologicalSpace V] [FiniteDimensional ℝ V] [NormedAddCommGroup H] [InnerProductSpace ℝ H]
-    [FiniteDimensional ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (A : V →L[ℝ] H) (Bf : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (hBpos : ∀ v, v ≠ 0 → 0 < Bf v v)
-    (L : Submodule ℝ H) {ci cj e Ω : ℝ} (hci : 0 < ci) (hcj : 0 < cj) (he : 0 ≤ e)
-    (hsurj : Surjective (L.orthogonalProjectionOnto.comp (ci⁻¹ • A)))
-    (hnorm : ∀ v, ‖ci⁻¹ • A v - (L.orthogonalProjectionOnto.comp (ci⁻¹ • A) v : H)‖ ≤
-      e * Real.sqrt (ci⁻¹ ^ 2 * Bf v v))
-    (hlow : ∀ v, (∀ k, L.orthogonalProjectionOnto.comp (ci⁻¹ • A) k = 0 → Bf v k = 0) →
-      1 / 2 * Real.sqrt (ci⁻¹ ^ 2 * Bf v v) ≤ ‖L.orthogonalProjectionOnto.comp (ci⁻¹ • A) v‖)
-    (pr : H →L[ℝ] E) (hpr : ‖pr‖ ≤ 1) (Tm : E →L[ℝ] H) (hprT : ∀ y, pr (Tm y) = y)
-    (hT : ∀ y, ‖Tm y‖ ≤ Ω * ‖y‖) (Aη : V →L[ℝ] E)
-    (hrough : ∀ w, ‖cj⁻¹ • A w - Tm (Aη w)‖ ≤ e * Real.sqrt (cj⁻¹ ^ 2 * Bf w w))
-    (hΩ : 1 ≤ Ω) (hsmall : 8 * e * (1 + Ω) ≤ 1) :
-    ∀ v ∈ L, ‖v‖ ≤ 2 * Ω * ‖pr v‖ :=
-  DifferentialGeometry.Analysis.retained_coordinate_of_pp_rescaled
-    (A := A) (Bf := Bf) hBpos L hci hcj he hsurj hnorm hlow pr hpr Tm hprT hT Aη hrough hΩ hsmall
-
 theorem exists_ball_extension {E Y : Type*} [NormedAddCommGroup E] [TopologicalSpace Y]
     {r : ℝ} (y₀ : Y) (sec : ball (0 : E) r → Y) (hsec : Continuous sec) :
     ∃ secE : E → Y, ContinuousOn secE (ball 0 r) ∧

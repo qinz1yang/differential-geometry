@@ -15,21 +15,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem mem_of_singleton_mem_faces_of_mem_convexHull
-    {K : Geometry.SimplicialComplex ℝ E} {v : E} (hv : ({v} : Finset E) ∈ K.faces)
-    {σ : Finset E} (hσ : σ ∈ K.faces) (hvσ : v ∈ convexHull ℝ (σ : Set E)) : v ∈ σ := by
-  classical
-  have h := K.inter_subset_convexHull hv hσ ⟨by simp, hvσ⟩
-  rw [← Finset.coe_inter] at h
-  by_contra hvn
-  have hempty : ({v} : Finset E) ∩ σ = ∅ := by
-    ext u
-    simp only [Finset.mem_inter, Finset.mem_singleton, Finset.notMem_empty, iff_false, not_and]
-    rintro rfl
-    exact hvn
-  rw [hempty, Finset.coe_empty, convexHull_empty] at h
-  exact h
-
 theorem IsSubdivision.exists_path_of_edge [DecidableEq E] {K K' : Geometry.SimplicialComplex ℝ E}
     (hsub : IsSubdivision K' K) (hK' : K'.faces.Finite) {x y : E} (hxy : x ≠ y)
     (hε : ({x, y} : Finset E) ∈ K.faces) :
@@ -202,9 +187,9 @@ theorem IsSubdivision.exists_path_of_edge [DecidableEq E] {K K' : Geometry.Simpl
     have htv' : c (i + 1) ≤ tv := by
       by_contra h
       exact hgap i hi tv htvΛ ⟨hm1.trans_le htvm, lt_of_not_ge h⟩
-    have hpi : L (c i) ∈ σ := mem_of_singleton_mem_faces_of_mem_convexHull
+    have hpi : L (c i) ∈ σ := mem_of_mem_convexHull_of_singleton_mem K'
       (hvert i hi.le) hσK (hbetween htu' (hci.le.trans htv') hu hv)
-    have hpi1 : L (c (i + 1)) ∈ σ := mem_of_singleton_mem_faces_of_mem_convexHull
+    have hpi1 : L (c (i + 1)) ∈ σ := mem_of_mem_convexHull_of_singleton_mem K'
       (hvert (i + 1) hi) hσK (hbetween (htu'.trans hci.le) htv' hu hv)
     refine K'.down_closed hσK ?_ (Finset.insert_nonempty _ _)
     intro z hz
@@ -236,7 +221,7 @@ theorem IsSubdivision.exists_path_of_edge [DecidableEq E] {K K' : Geometry.Simpl
         (by simp only [mem_Iic]; omega) (by omega)
       have h2' : c (i + 1) < c j := hmono (by simp only [mem_Iic]; omega)
         (by simp only [mem_Iic]; omega) hlt
-      have hmem := mem_of_singleton_mem_faces_of_mem_convexHull
+      have hmem := mem_of_mem_convexHull_of_singleton_mem K'
         (hvert (i + 1) (by omega)) hK (hbetween h1'.le h2'.le (by simp) (by simp))
       rcases Finset.mem_insert.mp hmem with h | h
       · exact absurd (hLinj h) h1'.ne'

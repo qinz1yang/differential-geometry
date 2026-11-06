@@ -19,9 +19,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] capExampleSigma capExampleMetricSpace capExampleEDist
   capExampleDist capExampleUniform capExampleEMetric capExamplePseudo capExampleBundle
   capExampleRiemannian capExampleComplete capExampleProper capExampleDimension
-local instance :
-    IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : E3 → Type _) :=
-  Bundle.instIsContinuousRiemannianBundle capExampleMetric.toContinuousRiemannianMetric
+attribute [local instance] DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier.instIsContinuousRiemannianBundleE3TangentSpaceRealEuclideanSpaceFinOfNatNatModelWithCornersSelf
 
 namespace DifferentialGeometry.Geometry.Collapse.EdgeCapSplitting
 
@@ -109,7 +107,5 @@ theorem capSurface_sectional (x : E2) :
     SectionalBoundedBelowAt (scaledCapMetric capExampleEpsilon capExampleEpsilon_pos) x 0 := by
   intro u v
   simpa only [zero_mul] using scaledCapRm capExampleEpsilon capExampleEpsilon_pos x u v
-
-theorem capSurface_orientation : Nonempty (ManifoldOrientation (𝓡 2) E2 2) := surfaceOrientation
 
 end DifferentialGeometry.Geometry.Collapse.EdgeCapSplitting

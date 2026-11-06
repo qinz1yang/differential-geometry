@@ -134,7 +134,8 @@ theorem Dx_X_comp_of_vanishingSecondFundamentalForm
     (x : ℝ) :
     CurveMap.Dx (I := I') (fun z τ => e (c z τ)) g' (CurveMap.X (I := I') (fun z τ => e (c z τ))) x t =
       mfderiv I I' e (c.lift x t) (c.Dx g c.X x t) := by
-  exact (hII t).covariantAcceleration_comp (fun y => c.lift y t) x hc
+  exact DifferentialGeometry.Geometry.HasVanishingSecondFundamentalFormAlongCurves.covariantAcceleration_comp
+    (hII t) (fun y => c.lift y t) x hc
 
 theorem velocity_eq_parametric_acceleration_of_comp
     {g : ℝ → SmoothRiemannianMetric I M} {g' : ℝ → SmoothRiemannianMetric I' N}

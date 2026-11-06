@@ -20,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open DifferentialGeometry.RicciFlow.Surgery (castPoint castPoint_heq ball_mem_iff_of_metric_heq traceIndexEquiv traceIndexEquiv_point_heq controlled_of_regular crossing_iff_of_translated_event)
-open DifferentialGeometry.RicciFlow.Surgery (normSq_eq_of_metric_heq)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (curvature_normSq_eq_of_metric_heq)
 open DifferentialGeometry.RicciFlow.Surgery (event_samePresentation_of_prefix)
 open DifferentialGeometry.RicciFlow.Surgery (own_threshold_native_tail_stageMetric)
 open DifferentialGeometry.RicciFlow.Surgery (regularCrossing_iff_of_samePresentation_heq)

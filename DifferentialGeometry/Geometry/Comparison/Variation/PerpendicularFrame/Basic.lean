@@ -298,33 +298,11 @@ theorem exists_cutoff_one_on_Icc_supported_Ioo {L δ : ℝ} (hδ : 0 < δ) :
   exact DifferentialGeometry.Analysis.exists_contDiff_eqOn_one_tsupport_subset_Ioo
     (a := 0) (b := L) (a' := -δ) (b' := L + δ) (by linarith) (by linarith)
 
-theorem exists_time_window_clip {a b lam : ℝ}
-    (ellipticity_pos : 0 < lam) (ha : -lam < a) (hb : b < lam) :
-    ∃ tau : ℝ → ℝ, ContDiff ℝ (∞ : WithTop ℕ∞) tau ∧
-      Set.EqOn tau id (Set.Icc a b) ∧ ∀ t, |tau t| ≤ lam := by
-  exact DifferentialGeometry.Analysis.exists_contDiff_eq_on_id_abs_le
-    (a := a) (b := b) (lam := lam) ellipticity_pos ha hb
-
 theorem exists_time_clip {L lam : ℝ} (hL : 0 ≤ L) (hlam : L < lam) :
     ∃ tau : ℝ → ℝ, ContDiff ℝ (∞ : WithTop ℕ∞) tau ∧
       Set.EqOn tau id (Set.Icc 0 L) ∧ ∀ t, |tau t| ≤ lam := by
   exact DifferentialGeometry.Analysis.exists_contDiff_eq_on_id_abs_le
     (a := 0) (b := L) (lam := lam) (by linarith) (by linarith) hlam
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem perp_to_velocity_preserved_on
-    (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
-    (hγ : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ) {L : ℝ}
-    (hgeo : IsGeodesicOn (I := I) g γ (Set.Icc 0 L))
-    (V : ∀ t, TangentSpace I (γ t))
-    (hVdiff : ∀ t ∈ Set.Icc (0 : ℝ) L,
-      DifferentiableAt ℝ (chartRepAt (I := I) γ V t) t)
-    (hVpar : ∀ t ∈ Set.Icc (0 : ℝ) L, covDerivAlong (I := I) g γ V t = 0)
-    (hPerp0 : g.inner (γ 0) (V 0) (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ) : E) = 0) :
-    ∀ t ∈ Set.Icc (0 : ℝ) L,
-      g.inner (γ t) (V t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ) : E) = 0 := by
-  exact inner_velocity_eq_zero_of_parallel_of_geodesic (I := I) g γ hγ hgeo
-    V hVdiff hVpar hPerp0
 
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem velocity_chartRepAt_differentiableAt
@@ -452,7 +430,7 @@ theorem exists_perp_par_pos
     have hχi : χ i t = 1 := by have := hχ_one i ht; simpa using this
     rw [hχi, one_smul]
     have hperp :=
-      perp_to_velocity_preserved_on (I := I) g γ hγ hgeo (Vfun i)
+      inner_velocity_eq_zero_of_parallel_of_geodesic (I := I) g γ hγ hgeo (Vfun i)
         (hVdiff i) (hVpar i)
         (by rw [hV0 i]; exact hseed_perp i)
         t ht

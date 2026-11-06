@@ -251,17 +251,9 @@ theorem cutCarrier_kind_eq_withBoundary_of_externalCount_pos (h : 0 < T.external
     T.cutCarrier.kind = .withBoundary :=
   T.cutCarrier_kind_eq_withBoundary_of_isBoundaryPoint (T.cutExternal.boundary_zero ⟨0, h⟩ 1)
 
-theorem cutCarrier_kind_eq_withBoundary_of_pairing_count_pos (h : 0 < T.pairing.count) :
-    T.cutCarrier.kind = .withBoundary := by
-  refine T.cutCarrier_kind_eq_withBoundary_of_isBoundaryPoint
-    (x := (T.pairing.leftParam ⟨0, h⟩ 1).val) ?_
-  change _ ∈ T.cutCarrier.model.boundary T.cutCarrier.Carrier
-  rw [T.cut_boundary_exhausted]
-  exact Or.inl (Set.mem_iUnion.mpr ⟨⟨0, h⟩, Or.inl (T.pairing.leftParam ⟨0, h⟩ 1).property⟩)
-
 theorem pairing_count_eq_zero_of_kind_ne (h : T.cutCarrier.kind ≠ .withBoundary) :
     T.pairing.count = 0 :=
-  Nat.eq_zero_of_not_pos fun hp => h (T.cutCarrier_kind_eq_withBoundary_of_pairing_count_pos hp)
+  Nat.eq_zero_of_not_pos fun hp => h (T.cutCarrier_kind_of_pos hp)
 
 theorem externalCount_eq_zero_of_kind_ne (h : T.cutCarrier.kind ≠ .withBoundary) :
     T.externalCount = 0 :=

@@ -266,7 +266,7 @@ theorem operatorFieldApplication_h2cov_uniform
             (slotExtend (I := I) (M := M) g 3 2 Φ)
             (covGrad (I := I) (M := M) g 0 3 W) by
       dsimp [Y]
-      exact covGrad_operatorFieldApplication_eq (I := I) (M := M) g 3 2 Φ W]
+      exact DifferentialGeometry.Analysis.Spectral.covGrad_operatorFieldApply_eq (I := I) (M := M) g 3 2 Φ W]
     calc
       _ ≤ ‖operatorFieldApply (I := I) (M := M) g 3 3
               (covGrad (I := I) (M := M) g 3 2 Φ) W‖ +
@@ -486,7 +486,7 @@ theorem operatorFieldApplication_h23_uniform
             (slotExtend (I := I) (M := M) g 4 2 Φ)
             (covGrad (I := I) (M := M) g 0 4 W) by
       dsimp [Y]
-      exact covGrad_operatorFieldApplication_eq (I := I) (M := M) g 4 2 Φ W]
+      exact DifferentialGeometry.Analysis.Spectral.covGrad_operatorFieldApply_eq (I := I) (M := M) g 4 2 Φ W]
     calc
       _ ≤ ‖operatorFieldApply (I := I) (M := M) g 4 3
               (covGrad (I := I) (M := M) g 4 2 Φ) W‖ +

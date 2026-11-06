@@ -529,18 +529,6 @@ theorem exists_arc (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
     exists_ascending_rightPt h5 hf D hcrit hp hkp hε hεp hpc hc₂ hcU hdn
   exact exists_arc_of_rightPt hf D hcrit hp hkp hε hεp hpc hc₂ harms hy₀ hasc
 
-theorem exists_loop_through_arc (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
-    (D : GradientLikeStrip I f a b crit)
-    (hcrit : ∀ x, x ∈ crit ↔ f x ∈ Ioo a b ∧ DifferentialGeometry.Topology.Morse.IsCriticalPointAt I f x) {c₂ : ℝ} (hc : c₂ ∈ Ioo a b)
-    (hcU : ∀ x hx, ∀ y ∈ D.closedSmallBall x hx, f y ≠ c₂)
-    (hdn : ∀ x hx, f x < c₂ → (D.chart x hx).k ≤ 2) (hV₀ : ConnectedSpace (f ⁻¹' {a}))
-    {A : ℝ → M} (hA : ContinuousOn A (Icc (-1) 1)) (hAc : ∀ s ∈ Icc (-1 : ℝ) 1, f (A s) = c₂)
-    (hA₁ : A 1 ∈ D.bottom) (hA₂ : A (-1) ∈ D.bottom) :
-    ∃ γ₀ : ℝ → M, Continuous γ₀ ∧ Periodic γ₀ 1 ∧ (∀ t, f (γ₀ t) = c₂) ∧
-      (∀ t ∈ Icc (-(1 / 8) : ℝ) (1 / 8), γ₀ t = A (8 * t)) ∧
-      ∀ t ∈ Icc (1 / 8 : ℝ) (7 / 8), γ₀ t ∈ D.bottom := by
-  exact Morse.exists_level_loop_through_arc h5 hf D hcrit hc hcU hdn hV₀ hA hAc hA₁ hA₂
-
 theorem meetsRightOnce_of_arc (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (D : GradientLikeStrip I f a b crit) {p : M} (hp : p ∈ crit) {ε c : ℝ} (hε : 0 < ε)
     (hεp : (D.chart p hp).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm p hp ^ 2) (hpc : f p + ε ≤ c)
@@ -756,7 +744,7 @@ theorem exists_level_arc_loop (h5 : 5 ≤ n) (hf : MorseStrip I f a b)
       rw [hχ]; exact hKc
     exact (D'.continuous_flow (-T)).comp_continuousOn this
   obtain ⟨γ₀, hγ₀, hper, hlev, harc, hbot⟩ :=
-    exists_loop_through_arc h5 hf D' hcrit hc hcU' hdn' hV₀ hA hAc
+    DifferentialGeometry.Topology.Morse.exists_level_loop_through_arc h5 hf D' hcrit hc hcU' hdn' hV₀ hA hAc
       (hbotflow 1 (right_mem_Icc.2 (by norm_num)) one_ne_zero)
       (hbotflow (-1) (left_mem_Icc.2 (by norm_num)) (by norm_num))
   refine ⟨D', fun x hx => ⟨(hch x hx).1, (hch x hx).2.1, (hch x hx).2.2.1, (hch x hx).2.2.2.1,

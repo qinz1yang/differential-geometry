@@ -48,7 +48,7 @@ theorem exists_relativeRawAmbientExcision (W : CompactCarrier.{u}) [ConnectedSpa
   have hI : φ.target ⊆ G.cutCarrier.interior := fun x hx => (htarget hx).2
   have hUi : φ.target ⊆ G.components.piece i := fun x hx => (htarget hx).1
   obtain ⟨K, ι, ΓK, O, hK⟩ :=
-    CircleFibration.exists_fibreExcisionWithBoundary G.cutCarrier φ h3
+    DifferentialGeometry.Topology.exists_compact_manifold_with_boundary_compl_image_tube_of_boundary G.cutCarrier φ h3
   obtain ⟨hι, hrange, hbij, hpositive, hΓKs, hΓKb, hΓK, hbK, hKrest⟩ := hK.2
   have hOs := hKrest.2.1
   have hO := hKrest.2.2.1

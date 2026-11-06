@@ -532,7 +532,7 @@ theorem topOrderBilinearPairingAdjoint_covariantDerivative_bound (g : SmoothRiem
   have hprod : covGrad (I := I) (M := M) g 0 4
       (fourTensorProductCoefficient (I := I) (M := M) g A V) = U + Q := by
     simpa only [fourTensorProductCoefficient, Phi, U, Q] using
-      covGrad_operatorFieldApplication_eq (I := I) (M := M) g 2 4 Phi A
+      DifferentialGeometry.Analysis.Spectral.covGrad_operatorFieldApply_eq (I := I) (M := M) g 2 4 Phi A
   have hout := riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
     (I := I) (M := M) g sigma.symm
     (fourTensorProductCoefficient (I := I) (M := M) g A V) 1 x

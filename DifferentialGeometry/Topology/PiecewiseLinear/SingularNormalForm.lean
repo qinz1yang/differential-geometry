@@ -296,13 +296,6 @@ theorem doublePointSet_mono {Q : Set (EuclideanSpace ℝ (Fin 2))}
   rintro y ⟨x, hx, z, hz, hxz, hxy, hzy⟩
   exact ⟨x, hQ hx, z, hQ hz, hxz, hxy, hzy⟩
 
-theorem exists_crossing_chart (h : IsNormalSingularCell D BdM B')
-    {y : M} (hy : y ∈ doublePointSet D D.domain) :
-    ∃ e ∈ atlas (EuclideanSpace ℝ (Fin 3)) M, y ∈ e.source ∧
-      HasPLNormalDoubleCrossingAt (e ∘ D) (D.domain ∩ D ⁻¹' e.source)
-        (e '' (e.source ∩ BdM)) (e y) :=
-  h.crossing y hy
-
 end IsNormalSingularCell
 
 end DifferentialGeometry.Topology.PiecewiseLinear

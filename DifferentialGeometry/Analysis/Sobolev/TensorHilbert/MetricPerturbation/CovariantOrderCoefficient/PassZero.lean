@@ -399,22 +399,6 @@ private lemma metricDiffCovDeriv_symm_right
   rw [metricCovDeriv_symm_right (I := I) g₁ (LeviCivita (I := I) g₀) X Y Z x,
     metricCovDeriv_symm_right (I := I) g₀ (LeviCivita (I := I) g₀) X Y Z x]
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [I.Boundaryless] [SigmaCompactSpace M] in
-theorem endoCovariantDerivative_metricComparisonDifferenceEndomorphismField_resolvent
-    (g₀ g₁ : SmoothRiemannianMetric I M)
-    (V W Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    g₁.inner x
-        (((endoCovariantDerivative (I := I) (M := M) g₀)
-          (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁) x (V x)) (W x)) (Z x) =
-      - metricDiffCovDeriv (I := I) g₁ g₀
-          (fun y : M => V y)
-          (fun y : M => metricComparisonEndomorphism (I := I) g₀ g₁ y (W y))
-          (fun y : M => Z y) x := by
-  exact DifferentialGeometry.Geometry.Metric.Perturbation.endoCovariantDerivative_metricComparisonDifferenceEndomorphism_resolvent
-    (I := I) (M := M) g₀ g₁ V W Z x
-
 end Sobolev
 end Analysis
 end DifferentialGeometry

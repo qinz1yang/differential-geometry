@@ -65,7 +65,7 @@ theorem dihedralTiny_active_empty_stages (Kj : ℕ) :
     fun st => C.zeroSet_eq_empty_of_centres_empty (dihedralTinyStd_stageCentres st),
     fun st => C.markedBase_eq_empty_of_centres_empty (dihedralTinyStd_stageCentres st),
     fun st => C.finalBase_eq_empty_of_centres_empty (dihedralTinyStd_stageCentres st),
-    fun st => plateau_eq_empty_of_centres_empty _ (dihedralTinyStd_stageCentres st),
+    fun st => StageChain.plateau_eq_empty_of_inactive (dihedralTinyStd_stageCentres st),
     fun st => domain5_eq_empty_of_centres_empty _ (dihedralTinyStd_stageCentres st),
     C.E_eq_globalMap_of_centres_empty dihedralTinyStd_stageCentres⟩
 

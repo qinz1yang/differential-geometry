@@ -1128,7 +1128,7 @@ private theorem outPerm_norm
         (ccOperatorFieldComp (I := I) (M := M) g 3 4 4
           (permCoeff (I := I) (M := M) g σ) Q)‖ =
       ‖iteratedCovGrad (I := I) g 3 4 q Q‖ := by
-  refine raisedKoszul_norm_eq_of_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
+  refine DifferentialGeometry.Analysis.Parabolic.TensorSpectral.eq_of_nonneg_of_sq_eq_sq (norm_nonneg _) (norm_nonneg _) ?_
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]

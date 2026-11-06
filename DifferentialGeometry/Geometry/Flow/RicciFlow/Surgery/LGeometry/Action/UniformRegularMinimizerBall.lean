@@ -20,7 +20,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal Topology BigOperators NNReal
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (abs_ricciTensor_le_finrank_mul_sqrt_normSq0S_mul_inner)
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_regularizedExtendedAction_eq_add)
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
@@ -81,7 +80,7 @@ private theorem capture_terminal_quarter
     have hnorm : Real.sqrt (normSq0S (S.base.metric s) z 4
         (metricRm04At (S.base.metric s) z)) ≤ (3 * r ^ 2)⁻¹ :=
       (Real.sqrt_le_iff).mpr ⟨by positivity, hRm s hs z⟩
-    have hraw := abs_ricciTensor_le_finrank_mul_sqrt_normSq0S_mul_inner (S.base.metric s) z w
+    have hraw := DifferentialGeometry.Geometry.Curvature.abs_ricciTensor_self_le_finrank_mul_sqrt_normSq (S.base.metric s) z w
     have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
     rw [hdim, Nat.cast_ofNat] at hraw
     have hcoef : (3 : ℝ) * (3 * r ^ 2)⁻¹ = (r ^ 2)⁻¹ := by
@@ -308,7 +307,7 @@ theorem exists_uniform_regular_endpoint_block_of_half_clock_action
   obtain ⟨_, _, _, _, alpha, hAlpha, hAlphaTail1⟩ := hActionHalf
   obtain ⟨hAlpha0, hAlphab, hAlphaNodes, hAlphaAction⟩ := hAlphaTail1
   obtain ⟨a0, ha0t, ha0, V, hV, f, hFlowTail1⟩ :=
-    H.exists_common_flow_of_isTracedRegion t p (strong_seed_traced_region H t p r hseed)
+    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.exists_common_flow_of_backwardTraces H t p (strong_seed_traced_region H t p r hseed)
   obtain ⟨hf, hinj, hcross, hlast, hFlowTail2⟩ := hFlowTail1
   obtain ⟨S, hS, hmetric, hRm⟩ := hFlowTail2
   have ha0eq : a0 = aSeed := Subtype.ext (ha0.trans hSeedClock.symm)

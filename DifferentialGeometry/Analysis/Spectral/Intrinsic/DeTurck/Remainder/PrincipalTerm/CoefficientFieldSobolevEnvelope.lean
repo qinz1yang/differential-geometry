@@ -362,7 +362,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_oneMinusConnLapSmoothIter_le_sq_tens
           (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 q C₀))‖ =
         ‖iteratedCovGrad (I := I) g₀ 2 2 (γ + t)
           (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 q C₀)‖ :=
-      iteratedCovGrad_norm_comp (I := I) (M := M) g₀ 2 2 γ t
+      DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) (M := M) g₀ (r := 2) 2 γ t
         (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 q C₀)
     rw [hcomp]
     have hb := hCC C₀ T₀ henv (γ + t) q
@@ -462,7 +462,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_rawTensorConnLapSmooth_le_sq_tensorH
           (rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀))‖ =
         ‖iteratedCovGrad (I := I) g₀ 0 2 (l + t)
           (rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀)‖ :=
-      iteratedCovGrad_norm_comp (I := I) (M := M) g₀ 0 2 l t
+      DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) (M := M) g₀ (r := 0) 2 l t
         (rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀)
     rw [hcomp]
     have hb := hCDL T₀ (l + t)
@@ -520,7 +520,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_le_sq_tensorHs (g₀ : SmoothRiemann
     have hcomp : ‖iteratedCovGrad (I := I) g₀ 0 (2 + β) t
         (iteratedCovGrad (I := I) g₀ 0 2 β T₀)‖ =
         ‖iteratedCovGrad (I := I) g₀ 0 2 (β + t) T₀‖ :=
-      iteratedCovGrad_norm_comp (I := I) (M := M) g₀ 0 2 β t T₀
+      DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) (M := M) g₀ (r := 0) 2 β t T₀
     rw [hcomp]
     have hb := hCJ (β + t) T₀
     have hmono : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((β + t : ℕ) : ℝ) T₀‖ ≤ fT := by

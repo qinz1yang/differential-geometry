@@ -39,15 +39,6 @@ theorem ball_subset_of_edist (g : SmoothRiemannianMetric ThreeModel M) {x y : M}
     _ = ENNReal.ofReal (a + r) := (ENNReal.ofReal_add ha hr).symm
     _ ≤ ENNReal.ofReal R := ENNReal.ofReal_le_ofReal (by linarith)
 
-theorem centre_volume (g : SmoothRiemannianMetric ThreeModel M) (hg : RiemannianMetricComplete g)
-    {p q : M} {ρ w ρ' : ℝ} (hρ : 0 < ρ)
-    (hsec : ∀ z ∈ riemannianBallOf g p (2 * ρ), SectionalBoundedBelowAt g z (-(ρ ^ 2)⁻¹))
-    (hvol : ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume g p ρ) (hq : q ∈ riemannianBallOf g p ρ)
-    (hρ' : 0 < ρ') (hρ'ρ : ρ' ≤ ρ) :
-    ENNReal.ofReal (w / (27 * Real.exp 5) * ρ' ^ 3) ≤ ballVolume g q ρ' :=
-  DifferentialGeometry.Geometry.Riemannian.VolumeComparison.centre_ball_volume_lower_bound
-    g hg hρ hsec hvol hq hρ' hρ'ρ
-
 end Abstract
 
 section Slice
@@ -78,7 +69,7 @@ theorem hFEvol (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProf
     subst hj
     intro p q hvol hR hq q' hq'
     cases hq'
-    refine centre_volume _ (RiemannianMetricComplete.of_compact _) hρ ?_ hvol hq hρ' hρ'ρ
+    refine DifferentialGeometry.Geometry.Riemannian.VolumeComparison.centre_ball_volume_lower_bound _ (RiemannianMetricComplete.of_compact _) hρ ?_ hvol hq hρ' hρ'ρ
     intro z hz
     exact hsec s (sliceTop s) z ρ hρ hρb (hR z hz)
   exact hgen (Fin.last _) s.history.activeStage_at_horizon p q hvol hR hq q' hq'

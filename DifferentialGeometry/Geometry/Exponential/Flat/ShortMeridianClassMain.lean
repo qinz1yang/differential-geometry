@@ -25,22 +25,4 @@ theorem cb_cast {X : Type*} [TopologicalSpace X] {p m z : X} (hz : z = p) (β₀
   induction c using Path.Homotopic.Quotient.ind with
   | mk p => rfl
 
-theorem exists_closed_geodesic_of_class (g : SmoothRiemannianMetric torusModel Torus)
-    (hflat : ∀ (x : Torus) (v w : TangentSpace torusModel x),
-      DifferentialGeometry.Geometry.Curvature.metricRm04StandardAt g x v w w v = 0)
-    (γ : freeLoop Torus)
-    (hprim : ∃ e : FundamentalGroup Torus (γ 0) ≃* Multiplicative ℤ × Multiplicative ℤ,
-      e (loopDegreeClass γ 1) = (Multiplicative.ofAdd 1, 1)) :
-    ∃ loop : freeLoop Torus,
-      _root_.Topology.IsEmbedding loop ∧
-      ContMDiff 𝓘(ℝ, ℝ) torusModel ∞ (loopLift loop) ∧
-      DifferentialGeometry.Geometry.Riemannian.Geodesic.IsGeodesic (I := torusModel) g
-        (loopLift loop) ∧
-      (∃ e : FundamentalGroup Torus (loop 0) ≃* Multiplicative ℤ × Multiplicative ℤ,
-        e (loopDegreeClass loop 1) = (Multiplicative.ofAdd 1, 1)) ∧
-      ∃ β : Path (loop 0) (γ 0),
-        fundamentalGroupChangeBasepoint β (loopDegreeClass γ 1) = loopDegreeClass loop 1 := by
-  exact DifferentialGeometry.Geometry.Riemannian.Exponential.exists_closed_geodesic_of_primitive_class
-    g hflat γ hprim
-
 end DifferentialGeometry.RicciFlow.LongTime

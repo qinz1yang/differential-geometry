@@ -51,17 +51,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_pos_le_fin {n : ℕ} (f : Fin n → ℝ) (hf : ∀ i, 0 < f i) :
-    ∃ a : ℝ, 0 < a ∧ ∀ i, a ≤ f i := by
-  obtain ⟨a, ha, hle⟩ := exists_pos_le_forall_le n
-    (fun j _ => if h : j < n then f ⟨j, h⟩ else 1)
-    (fun j _ => by
-      split_ifs
-      · exact hf _
-      · exact one_pos)
-  refine ⟨a, ha, fun i => ?_⟩
-  simpa [i.2] using hle i.1 i.2.le
-
 theorem near_isometry_rigidity :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier)
       (A : CkAtlas (𝓡 3) H.Carrier) (D2 : Set H.Carrier), IsCompact D2 → D2 ⊆ A.cover →
@@ -118,8 +107,8 @@ theorem near_isometry_rigidity :
     fun i x hx => hD2R hx.2
   choose δi hδi θi hθi Ni hNo hKN hNt hstep using fun i : Fin A.n =>
     chart_step H (A.ctr i) hW hW' hWW (hKc i) (hKct i) (hKW i) k hε
-  obtain ⟨δ, hδ, hδle⟩ := exists_pos_le_fin δi hδi
-  obtain ⟨θ₀, hθ₀, hθle⟩ := exists_pos_le_fin θi hθi
+  obtain ⟨δ, hδ, hδle⟩ := exists_pos_forall_le_fin A.n δi hδi
+  obtain ⟨θ₀, hθ₀, hθle⟩ := exists_pos_forall_le_fin A.n θi hθi
   refine ⟨R, min ρ θ₀, δ, hR, lt_min hρ hθ₀, hδ, k + 2,
     riemannianBallOf H.metric o R ∩ ⋃ i, ((extChartAt (𝓡 3) (A.ctr i)).source ∩
       extChartAt (𝓡 3) (A.ctr i) ⁻¹' Ni i),

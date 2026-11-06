@@ -104,21 +104,6 @@ private lemma real_split_pair_bound {S AB A B C : ℝ}
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma g1_inner_injective (g₁ : SmoothRiemannianMetric I M) (x : M)
-    {a b : TangentSpace I x} (hab : ∀ u : TangentSpace I x, g₁.inner x a u = g₁.inner x b u) :
-    a = b := by
-  by_contra hne
-  have hsub : a - b ≠ 0 := sub_ne_zero.mpr hne
-  have hpos := g₁.pos x (a - b) hsub
-  have hzero : g₁.inner x (a - b) (a - b) = 0 := by
-    have hsplit : g₁.inner x (a - b) (a - b)
-        = g₁.inner x (a - b) a - g₁.inner x (a - b) b := by rw [← map_sub]
-    rw [hsplit, g₁.symm x (a - b) a, g₁.symm x (a - b) b, hab (a - b)]
-    ring
-  exact absurd hzero (ne_of_gt hpos)
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
 lemma cometricLmodel_covectorOfCLM_inner_local (g₁ : SmoothRiemannianMetric I M) (y : M)
@@ -159,7 +144,7 @@ theorem cometricLmodel_sub_eq_metricComparisonDifferenceEndomorphism
     (cometricLmodel (I := I) g₁ x α) with hw₁
   apply (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm.injective
   simp only [map_sub, ContinuousLinearEquiv.symm_apply_apply]
-  apply g1_inner_injective (I := I) g₁ x
+  apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq (I := I) g₁
   intro u
   have hLHS : g₁.inner x (w₁ - w₀) u = g₁.inner x w₁ u - g₁.inner x w₀ u := by
     rw [map_sub (g₁.inner x), sub_apply]
@@ -432,7 +417,7 @@ lemma cometricLmodel_flatCovector_eq (g₀ : SmoothRiemannianMetric I M) (x : M)
       tangentSpaceModelContinuousLinearEquiv (I := I) x v := by
   apply (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm.injective
   rw [ContinuousLinearEquiv.symm_apply_apply]
-  apply g1_inner_injective (I := I) g₀ x
+  apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq (I := I) g₀
   intro u
   rw [cometricLmodel_covectorOfCLM_inner_local (I := I) g₀ x
     ((g₀.inner x v).comp

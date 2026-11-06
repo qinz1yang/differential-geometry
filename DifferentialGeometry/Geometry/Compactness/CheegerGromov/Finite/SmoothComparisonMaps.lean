@@ -80,7 +80,7 @@ theorem exists_smooth_comparison_maps_of_finite_limit {K : ℕ} (hK : 1 ≤ K)
     filter_upwards [hρ ⌈R⌉₊] with i hi
     exact hR.trans (_root_.Metric.closedBall_subset_closedBall ((Nat.le_ceil R).trans (by exact_mod_cast hi)))
   have hpack := fun i =>
-    Topology.Manifold.SmoothApproximation.exists_smooth_partialDiffeomorph_seq_near_isCompact
+    Topology.Manifold.SmoothApproximation.exists_smooth_partialDiffeomorph_seq_near_compact
       (I := 𝓘(ℝ, E)) (J := 𝓘(ℝ, E)) hK (j i) (isCompact_closedBall q (ρ i : ℝ)) (hρsrc i)
       (mem_closedBall_self (Nat.cast_nonneg (ρ i)))
   choose O hO hCO hOc hOj hs hsm hspt hsun hsconv hsev using hpack

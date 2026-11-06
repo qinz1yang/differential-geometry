@@ -1081,27 +1081,5 @@ private theorem punctureVal_embedding :
             (punctureNative B β true) p hp hm (FibreBaseWithBoundaryExcision.puncturePatch_apply B β hβ true)
           exact (d.right_inv hx) ▸ h
 
-include hβ in
-theorem exists_puncture_of_interiorChart_with_embedding :
-    ∃ B' : CompactSurface.{u}, ∃ b : C(B'.Carrier, B.Carrier),
-    ∃ γ : PartialDiffeomorph circleCollarModel (SurfaceModel.model B'.kind)
-      (Circle × EuclideanHalfSpace 1) B'.Carrier ∞,
-      B'.kind = .withBoundary ∧
-      ContMDiff (SurfaceModel.model B'.kind) (SurfaceModel.model B.kind) ∞ b ∧
-      IsSmoothEmbedding (SurfaceModel.model B'.kind) (SurfaceModel.model B.kind) ∞ b ∧
-      Injective b ∧
-      (∀ x, Bijective
-        (mfderiv (SurfaceModel.model B'.kind) (SurfaceModel.model B.kind) b x)) ∧
-      range b = (β '' {z : PlaneLift.{u} | ‖z.down‖ < 1})ᶜ ∧
-      γ.source = circleCollarSource ∧
-      (∀ p ∈ circleCollarSource,
-        b (γ p) = β (ULift.up ((1 + p.2.val 0 / 2 : ℝ) • (p.1 : ℂ)))) ∧
-      b '' (SurfaceModel.model B'.kind).boundary B'.Carrier =
-        (SurfaceModel.model B.kind).boundary B.Carrier ∪
-          β '' {z : PlaneLift.{u} | ‖z.down‖ = 1} ∧
-      Disjoint ((SurfaceModel.model B.kind).boundary B.Carrier)
-        (β '' {z : PlaneLift.{u} | ‖z.down‖ = 1}) := by
-  exact DifferentialGeometry.Topology.exists_compact_surface_with_boundary_compl_image_ball_of_partialDiffeomorph
-    B β hβ
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CompactSurface

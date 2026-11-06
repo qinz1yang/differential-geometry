@@ -430,7 +430,7 @@ private theorem connectionDifferenceLowOrderOperator_covariantJetGridOperator_bo
       riemannianFiberNormSq (I := I) (M := M) g₀ 3 (3 + (i + 1)) x
         ((iteratedCovGrad (I := I) g₀ 3 3 (i + 1)
           (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 3 E₁ τ)).toSection x) = q :=
-    fun τ => DifferentialGeometry.Integral.Connection.riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq
+    fun τ => DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq
       (I := I) (M := M) g₀ 3 3 E₁ τ (i + 1) x
   have hYq : riemannianFiberNormSq (I := I) (M := M) g₀ 3 (3 + (i + 1)) x
       ((iteratedCovGrad (I := I) g₀ 3 3 (i + 1) Y).toSection x) ≤ 3 * q := by
@@ -566,7 +566,7 @@ theorem connectionDifferenceLowOrderOperator_covariantJetGrid_bound
       riemannianFiberNormSq (I := I) (M := M) g₀ 3 (3 + (i + 1)) x
         ((iteratedCovGrad (I := I) g₀ 3 3 (i + 1)
           (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 3 E₁ ρ)).toSection x) = q :=
-    fun ρ => DifferentialGeometry.Integral.Connection.riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 3 3 E₁ ρ (i + 1) x
+    fun ρ => DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 3 3 E₁ ρ (i + 1) x
   have hYq : riemannianFiberNormSq (I := I) (M := M) g₀ 3 (3 + (i + 1)) x
       ((iteratedCovGrad (I := I) g₀ 3 3 (i + 1) Y).toSection x) ≤ 3 * q := by
     have hA := hre (Equiv.swap (0 : Fin 3) 2)

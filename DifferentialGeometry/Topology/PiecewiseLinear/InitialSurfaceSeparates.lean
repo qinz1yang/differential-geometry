@@ -19,15 +19,6 @@ section Transport
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-theorem separates_image_interior_of_isEmbedding {N M M' Y : Set E} {f : E → E}
-    (hf : IsEmbedding (N.domRestrict f)) (hMN : M ⊆ N) (hM : IsCompact M) (hM' : f '' M = M')
-    (hYN : Y ⊆ N) {a b : E} (ha : a ∈ N) (hb : b ∈ N)
-    (hsep : Separates (((↑) : interior M → E) ⁻¹' Y) (((↑) : interior M → E) ⁻¹' {a})
-      (((↑) : interior M → E) ⁻¹' {b})) :
-    Separates (((↑) : interior M' → E) ⁻¹' (f '' Y)) (((↑) : interior M' → E) ⁻¹' {f a})
-      (((↑) : interior M' → E) ⁻¹' {f b}) := by
-  exact Separates.image_interior_of_isEmbedding hf hMN hM hM' hYN ha hb hsep
-
 end Transport
 
 section Closedness
@@ -171,7 +162,7 @@ theorem separates_initialSurface (ht : IsTube K N C D Dbd h N') (hu : u ∈ K.ve
   have hDbdD : Dbd {u, v} ⊆ D {u, v} := by
     rw [← ht.splitProper _ he hcard]
     exact inter_subset_left
-  have hsep₀ := separates_image_interior_of_isEmbedding ht.isEmbedding (union_subset hCu hCv)
+  have hsep₀ := Separates.image_interior_of_isEmbedding ht.isEmbedding (union_subset hCu hCv)
     ((ht.dualBall u hu).isPolyhedron.isCompact.union (ht.dualBall v hv).isPolyhedron.isCompact)
     (image_union h (C u) (C v)) (sdiff_subset.trans hDN) (hCu (ht.mem_dualCell hu))
     (hCv (ht.mem_dualCell hv)) (ht.splitSeparates u hu v hv huv he)

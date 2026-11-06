@@ -171,14 +171,6 @@ theorem smoothTransition_deriv_pos {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
     positivity
   positivity
 
-theorem smoothTransition_half : Real.smoothTransition (1 / 2) = 1 / 2 := by
-  unfold Real.smoothTransition
-  have : (1 : ℝ) - 1 / 2 = 1 / 2 := by norm_num
-  rw [this]
-  have h := expNegInvGlue.pos_of_pos (show (0 : ℝ) < 1 / 2 by norm_num)
-  field_simp
-  ring
-
 noncomputable def diskProfile (R t : ℝ) : ℝ := Real.smoothTransition ((3 / 2 * R - t) / R)
 
 theorem diskProfile_contDiff (R : ℝ) : ContDiff ℝ ∞ (diskProfile R) :=
@@ -212,7 +204,7 @@ theorem diskProfile_lt_half_iff {R t : ℝ} (hR : 0 < R) : diskProfile R t < 1 /
   have hu0 : 0 ≤ (3 / 2 * R - t) / R := div_nonneg (by linarith) hR.le
   have hu1 : (3 / 2 * R - t) / R ≤ 1 := by rw [div_le_iff₀ hR]; linarith
   have key : diskProfile R t < 1 / 2 ↔ (3 / 2 * R - t) / R < 1 / 2 := by
-    conv_lhs => rw [← smoothTransition_half]
+    conv_lhs => rw [← DifferentialGeometry.Analysis.smoothTransition_half]
     exact Analysis.smoothTransition_strictMonoOn.lt_iff_lt ⟨hu0, hu1⟩ (by norm_num)
   rw [key, div_lt_iff₀ hR]
   constructor <;> intro h <;> linarith
@@ -232,7 +224,7 @@ theorem half_lt_diskProfile_iff {R t : ℝ} (hR : 0 < R) : 1 / 2 < diskProfile R
   have hu0 : 0 ≤ (3 / 2 * R - t) / R := div_nonneg (by linarith) hR.le
   have hu1 : (3 / 2 * R - t) / R ≤ 1 := by rw [div_le_iff₀ hR]; linarith
   have key : 1 / 2 < diskProfile R t ↔ 1 / 2 < (3 / 2 * R - t) / R := by
-    conv_lhs => rw [← smoothTransition_half]
+    conv_lhs => rw [← DifferentialGeometry.Analysis.smoothTransition_half]
     exact Analysis.smoothTransition_strictMonoOn.lt_iff_lt (by norm_num) ⟨hu0, hu1⟩
   rw [key, lt_div_iff₀ hR]
   constructor <;> intro h <;> linarith

@@ -73,7 +73,7 @@ def hasVanishingSecondFundamentalFormAlongCurves
     ContMDiff 𝓘(ℝ, ℝ) IN ∞ gamma →
       secondFundamentalFormDiagonalAlongCurve gN gM iota gamma t = 0
 
-namespace hasVanishingSecondFundamentalFormAlongCurves
+namespace HasVanishingSecondFundamentalFormAlongCurves
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)] in
 theorem covariantAcceleration_comp
@@ -106,7 +106,7 @@ theorem hasGeodesicEquationAt_comp
   apply (covDerivAlong_velocity_eq_zero_iff_hasGeodesicEquationAt
     (I := I) gM (fun s => iota (gamma s)) t htargetSmooth).1
   rw [← covariantAcceleration_def,
-    h.covariantAcceleration_comp gamma t hgamma, hsource, map_zero]
+    covariantAcceleration_comp h gamma t hgamma, hsource, map_zero]
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)] in
 theorem isGeodesic_comp
@@ -118,9 +118,9 @@ theorem isGeodesic_comp
     (hgeodesic : IsGeodesic (I := IN) gN gamma) :
     IsGeodesic (I := I) gM (iota ∘ gamma) := by
   change IsGeodesic (I := I) gM (fun s => iota (gamma s))
-  exact fun t => h.hasGeodesicEquationAt_comp hiota hgamma (hgeodesic t)
+  exact fun t => hasGeodesicEquationAt_comp h hiota hgamma (hgeodesic t)
 
-end hasVanishingSecondFundamentalFormAlongCurves
+end HasVanishingSecondFundamentalFormAlongCurves
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem hasVanishingSecondFundamentalFormAlongCurves_id
@@ -200,7 +200,7 @@ theorem exists_unit_speed_geodesic_germ_in_range_of_vanishingSecondFundamentalFo
     exact hisom.contMDiff.comp hgammaSmooth
   have hbetaGeodesic : IsGeodesic (I := I) gM beta := by
     change IsGeodesic (I := I) gM (iota ∘ gamma)
-    exact hII.isGeodesic_comp hisom.contMDiff hgammaSmooth hgammaGeodesic
+    exact HasVanishingSecondFundamentalFormAlongCurves.isGeodesic_comp hII hisom.contMDiff hgammaSmooth hgammaGeodesic
   have hbetaZero : beta 0 = iota y := by
     change iota (gamma 0) = iota y
     rw [hgammaZero]
@@ -261,10 +261,3 @@ namespace DifferentialGeometry.Geometry
 
 @[reducible] alias HasVanishingSecondFundamentalFormAlongCurves := DifferentialGeometry.Geometry.hasVanishingSecondFundamentalFormAlongCurves
 end DifferentialGeometry.Geometry
-
-namespace DifferentialGeometry.Geometry.HasVanishingSecondFundamentalFormAlongCurves
-
-alias covariantAcceleration_comp := DifferentialGeometry.Geometry.hasVanishingSecondFundamentalFormAlongCurves.covariantAcceleration_comp
-alias hasGeodesicEquationAt_comp := DifferentialGeometry.Geometry.hasVanishingSecondFundamentalFormAlongCurves.hasGeodesicEquationAt_comp
-alias isGeodesic_comp := DifferentialGeometry.Geometry.hasVanishingSecondFundamentalFormAlongCurves.isGeodesic_comp
-end DifferentialGeometry.Geometry.HasVanishingSecondFundamentalFormAlongCurves

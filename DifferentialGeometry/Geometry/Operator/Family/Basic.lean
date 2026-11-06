@@ -593,7 +593,7 @@ theorem laplacianAt_nonpos_at_spatial_max_of_isInteriorPoint
     exact (mdifferentiableAt_neg_section hgrad).congr_of_eventuallyEq htotal
   have hneg : 0 ≤ laplacianAt (I := I) G t (-f) x := by
     unfold laplacianAt
-    exact laplacian_nonneg_at_spatial_min_of_metricCompatible_of_isInteriorPoint
+    exact laplacian_nonneg_of_isLocalMin
       (I := I) (G.connection t) (G.metric t) (G.metricCompatible t)
       hmax.neg hx hf.neg (hf_near.mono (fun _y hy => hy.neg)) hneggrad
   have hlin := laplacianAt_smul_at (I := I) G t (-1 : Real) hf_near hgrad
@@ -616,7 +616,7 @@ theorem heatOperatorWithDrift_at_spatial_min_nonneg_of_isInteriorPoint
   unfold heatOperatorWithDrift
   rw [driftTerm_eq_zero_at_spatial_min_of_isInteriorPoint
     (I := I) G t X hmin hx hf, add_zero]
-  exact laplacian_nonneg_at_spatial_min_of_metricCompatible_of_isInteriorPoint
+  exact laplacian_nonneg_of_isLocalMin
     (I := I) (G.connection t) (G.metric t) (G.metricCompatible t)
       hmin hx hf hf_near hgrad
 

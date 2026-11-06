@@ -21,13 +21,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M]
 
-theorem exists_contMDiff_vectorField_eq (q : M) (v : TangentSpace I q) :
-    ∃ V : (x : M) → TangentSpace I x,
-      ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-        (fun x => TotalSpace.mk' E (E := fun y : M => TangentSpace I y) x (V x)) ∧
-      V q = v := by
-  exact _root_.DifferentialGeometry.exists_contMDiff_tangentField_eq (I := I) q v
-
 theorem exists_contMDiff_vectorFieldAlong_zero_endpoints
     (gamma : Real → M)
     (hgamma : ContMDiff 𝓘(Real, Real) I ∞ gamma)

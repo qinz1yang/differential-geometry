@@ -43,6 +43,4 @@ end DifferentialGeometry
 
 namespace DifferentialGeometry.Analysis
 
-alias second_derivative_nonneg_of_isLocalMin := DifferentialGeometry.second_derivative_nonneg_of_isLocalMin
-
 end DifferentialGeometry.Analysis

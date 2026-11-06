@@ -30,19 +30,6 @@ theorem childCore_nonempty (c : ConnectedComponents Q.Carrier) : Nonempty (E.Chi
   obtain ⟨x, hx⟩ := ConnectedComponents.surjective_coe (E.childCoreComponent c)
   exact ⟨⟨x, hx⟩⟩
 
-theorem childCore_compact (c : ConnectedComponents Q.Carrier) : CompactSpace (E.ChildCore c) := by
-  let := E.core_compact
-  apply isCompact_iff_compactSpace.mp
-  obtain ⟨x, hx⟩ := ConnectedComponents.surjective_coe (E.childCoreComponent c)
-  have he : {y : E.trace.tubes.core | ConnectedComponents.mk y = E.childCoreComponent c} =
-      connectedComponent x := by
-    ext y
-    rw [← hx]
-    exact ConnectedComponents.coe_eq_coe'
-  change IsCompact {y : E.trace.tubes.core | ConnectedComponents.mk y = E.childCoreComponent c}
-  rw [he]
-  exact isClosed_connectedComponent.isCompact
-
 theorem childCore_connected (c : ConnectedComponents Q.Carrier) : ConnectedSpace (E.ChildCore c) := by
   apply isConnected_iff_connectedSpace.mp
   obtain ⟨x, hx⟩ := ConnectedComponents.surjective_coe (E.childCoreComponent c)
@@ -121,7 +108,7 @@ theorem rfs_descendants (c : ConnectedComponents Q.Carrier) :
     Nonempty (E.ChildCore c) ∧ CompactSpace (E.ChildCore c) ∧ ConnectedSpace (E.ChildCore c) ∧
       IsManifold (𝓡∂ 3) ∞ (E.ChildCore c) ∧
       IsConnected ((𝓡∂ 3).interior (E.ChildCore c)) :=
-  ⟨E.childCore_nonempty c, E.childCore_compact c, E.childCore_connected c,
+  ⟨E.childCore_nonempty c, E.childCore_compactSpace c, E.childCore_connected c,
     E.childCore_isManifold c, E.childCore_interior_connected c⟩
 
 end SmoothCutCapTransition

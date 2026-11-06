@@ -44,15 +44,12 @@ theorem stageMap_eq_proj_E (st : Fin 3) (p : W.Carrier) :
     C.stageMap st p = (actualSlots S).stageProj st (C.E p) :=
   rfl
 
-theorem circle_stage_eq_E (p : W.Carrier) : C.stageMap 0 p = C.E p :=
-  C.stageMap_zero_eq_E p
-
 theorem data_eq_of_circle_eq {p q : W.Carrier}
     (h : C.stageMap 0 p = C.stageMap 0 q) :
     (∀ st : Fin 3, C.stageMap st p = C.stageMap st q) ∧
       C.heightRatio p = C.heightRatio q := by
   have hE : C.E p = C.E q := by
-    rw [← C.circle_stage_eq_E, ← C.circle_stage_eq_E]
+    rw [← C.stageMap_zero_eq_E, ← C.stageMap_zero_eq_E]
     exact h
   refine ⟨fun st => ?_, ?_⟩
   · rw [C.stageMap_eq_proj_E, C.stageMap_eq_proj_E, hE]

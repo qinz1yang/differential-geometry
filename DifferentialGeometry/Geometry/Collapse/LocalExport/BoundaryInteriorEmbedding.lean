@@ -26,7 +26,7 @@ variable (W : CompactCarrier.{0})
 theorem isInteriorPoint_val_interior (x : W.pieceInterior ⊤) :
     W.model.IsInteriorPoint (x.val : W.Carrier) := by
   have hx : x.val ∈ W.model.interior W.Carrier := by
-    rw [← coe_pieceInterior_top W]
+    rw [← DifferentialGeometry.Geometry.Boundary.coe_pieceInterior_top W]
     exact x.property
   exact hx
 

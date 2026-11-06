@@ -517,7 +517,7 @@ theorem RetainedCoreHistory.tested_kappaG_window_sameStage (K : RetainedCoreHist
     cast (congrArg (fun m => (K.stage m).Carrier) hσact.symm) z
   have hxz : HEq x z := cast_heq _ _
   have hx : x ∈ riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ) y Rad :=
-    K.mem_ball_incoming j hσact.symm σ Rad z yG x y hxz hyG (by rw [hσ]; exact hz)
+    K.mem_ball_of_incoming j hσact.symm σ Rad z yG x y hxz hyG (by rw [hσ]; exact hz)
   obtain ⟨tr, htr⟩ := DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.exists_trace_of_stage_eq K.toHistory (hτact.trans hσact.symm)
     (K.toHistory.activeStage_mono hvt) x
   have hθ' : (σ : ℝ) - θ ≤ τ := by rw [hσ]; exact haτ

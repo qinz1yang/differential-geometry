@@ -1045,38 +1045,6 @@ theorem branchHess_gradient_le_of_minimizing_of_sectional_lower_bound
   rw [hradial]
   exact h
 
-theorem branchHess_le_of_minimizing_of_sectional_lower_bound_zero
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) (M := M) g)
-    (p : M) (u : TangentSpace I p) (L : Real)
-    (B : ExponentialInverseBranch (I := I) g hEnorm p)
-    (hL : 0 < L)
-    (hu : g.inner p u u = 1)
-    (hsrc : tangentSpaceModelContinuousLinearEquiv (I := I) p (L • u) ∈
-      B.hom.source)
-    (hmin : ∀ η : Real → M,
-      ContMDiffOn 𝓘(Real, Real) I 1 η (Set.Icc 0 L) →
-      η 0 = p →
-      η L = intrinsicGeodesic (I := I) g hEnorm p u L →
-      arcLength (I := I) g
-          (intrinsicGeodesic (I := I) g hEnorm p u) 0 L ≤
-        arcLength (I := I) g η 0 L)
-    (hsec : ∀ t ∈ Set.Icc (0 : Real) L,
-      metricRm04At (I := I) g
-          (intrinsicGeodesic (I := I) g hEnorm p u t) ∈
-        DifferentialGeometry.tensor04SectionalNonnegativeCone
-          (I := I) (M := M))
-    (Y : TangentSpace I
-      (intrinsicGeodesic (I := I) g hEnorm p (L • u) 1)) :
-    hessFun (I := I) g (branchRadius (I := I) g B)
-        (intrinsicGeodesic (I := I) g hEnorm p (L • u) 1) Y Y ≤
-      g.inner (intrinsicGeodesic (I := I) g hEnorm p (L • u) 1) Y Y / L := by
-  have h := branchHess_le_of_minimizing_of_sectional_lower_bound
-    (I := I) g hEnorm p u L 0 B le_rfl hL hu hsrc hmin
-    (fun t ht => (sectionalBoundedBelowAt_zero_iff (I := I) g
-      (intrinsicGeodesic (I := I) g hEnorm p u t)).2 (hsec t ht)) Y
-  rwa [modelRadialLogDeriv_zero_curvature, one_div_mul_eq_div] at h
-
 end Radial
 
 end Riemannian

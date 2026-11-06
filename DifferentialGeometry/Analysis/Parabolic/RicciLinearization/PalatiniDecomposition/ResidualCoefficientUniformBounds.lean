@@ -95,7 +95,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_bdKRaw_le (g₀ : SmoothRiemannianMe
       (1 / 2 : ℝ) • ((iteratedCovGrad (I := I) g₀ 0 3 i DA).toSection x +
         (iteratedCovGrad (I := I) g₀ 0 3 i DB).toSection x -
         (iteratedCovGrad (I := I) g₀ 0 3 i DC).toSection x) := by
-    rw [hkos, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, hsub]
+    rw [hkos, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul, hsub]
     rw [show (((1 / 2 : ℝ) • (iteratedCovGrad (I := I) g₀ 0 3 i DA +
           iteratedCovGrad (I := I) g₀ 0 3 i DB -
           iteratedCovGrad (I := I) g₀ 0 3 i DC)).toSection x) =

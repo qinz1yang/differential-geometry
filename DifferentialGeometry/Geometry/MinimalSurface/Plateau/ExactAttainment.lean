@@ -31,7 +31,7 @@ theorem IsConformalMinimizingDisk.area_eq_leastSpanningArea
   apply le_antisymm
   · apply le_csInf (show (spanningDiskAreas g γ).Nonempty from ⟨_, v, hv, rfl⟩)
     rintro _ ⟨w, hw, rfl⟩
-    obtain ⟨wj, hwj, ht⟩ := exists_smooth_spanning_disks_tendsto_area g hγ hw
+    obtain ⟨wj, hwj, ht⟩ := exists_smoothDisk_tendsto_area g hγ hw
     exact ge_of_tendsto ht (Eventually.of_forall fun j =>
       h.minimizesSmooth (wj j) (hwj j).1 (hwj j).2)
   · exact harea ▸ leastSpanningArea_le_competitor g γ hv

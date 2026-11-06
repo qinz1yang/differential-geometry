@@ -230,10 +230,6 @@ theorem isInteriorPoint_pushOne (hbd : C.model.boundary C.Carrier = T.image) (p 
     C.model.IsInteriorPoint (pushOne T p) :=
   DifferentialGeometry.Topology.Manifold.isInteriorPoint_collarPushOne T hbd p
 
-theorem exists_inward_homotopy (hbd : C.model.boundary C.Carrier = T.image) :
-    ∃ r : C(C.Carrier, C.Carrier), (∀ p, C.model.IsInteriorPoint (r p)) ∧
-      Nonempty ((ContinuousMap.id C.Carrier).Homotopy r) :=
-  DifferentialGeometry.Topology.Manifold.exists_inward_homotopy T hbd
 
 end Push
 

@@ -1154,8 +1154,7 @@ private lemma diffQuotCoeff_cutoffSq_partial_diffQuotPartial_integrable_K_0
     (I := I) (M := M) g α i j (k := k) (h := h) hh_le h_thick
   have hη_sq_cont : Continuous (fun y : EuclN => (η y) ^ 2) :=
     hη.continuous.pow 2
-  have hwp_i_lp := weakPartial_memLp_volume_restrict_compact (I := I) (M := M) D i
-    hK_0_compact hK_0_in
+  have hwp_i_lp := D.weak_partial_locally_memLp i K_0 hK_0_compact hK_0_in
   have hdq_wp_j_lp := diffQuot_weakPartial_memLp_K_0 (I := I) (M := M) D j
     hK_0_compact k hh h_thick
   exact integrable_bdd_bdd_L2_L2 hK_0_compact h_dqw_cont hη_sq_cont
@@ -1192,8 +1191,7 @@ private lemma diffQuotCoeff_cutoffDeriv_partial_diffQuotUChart_integrable_K_0
       (2 : ℝ) * η y * (fderiv ℝ η y) (EuclideanSpace.single j 1)) :=
     (continuous_const.mul hη.continuous).mul
       ((hη.continuous_fderiv h_top_ne_zero).clm_apply continuous_const)
-  have hwp_i_lp := weakPartial_memLp_volume_restrict_compact (I := I) (M := M) D i
-    hK_0_compact hK_0_in
+  have hwp_i_lp := D.weak_partial_locally_memLp i K_0 hK_0_compact hK_0_in
   have hdq_u_lp := diffQuot_uChart_memLp_K_0 (I := I) (M := M) D
     hK_0_compact k hh h_thick
   have h_int := integrable_bdd_bdd_L2_L2 hK_0_compact h_dqw_cont hη_factor_cont

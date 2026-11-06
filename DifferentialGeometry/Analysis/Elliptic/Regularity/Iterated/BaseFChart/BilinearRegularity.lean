@@ -451,8 +451,11 @@ private lemma wkpNormChart_le_of_le
   classical
   unfold wkpNormChart
   refine ENNReal.tsum_le_tsum (fun α => ?_)
-  exact DifferentialGeometry.Analysis.Sobolev.Chart.EuclideanIterated.wkpNorm_mono_order
-    (d := Module.finrank ℝ E) (j := j) (k := k) hjk
+  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNorm_mono_order
+    (d := Module.finrank ℝ E) (k := j) (k' := k) hjk (p := p)
+    (u := chartPushed (I := I) (M := M)
+      (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u)
+    (Ω := chartTargetEuclid (I := I) (M := M) α)
 
 private lemma wkpNorm_chartPushedRaw_lapPiece_le
     (g : SmoothRiemannianMetric I M) (α : M) (m : ℕ) :

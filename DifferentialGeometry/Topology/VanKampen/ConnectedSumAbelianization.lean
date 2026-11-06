@@ -152,7 +152,7 @@ theorem abelianization_fundamentalGroup_connectedSum
   DifferentialGeometry.Algebra.Group.abelianizationMulEquivProdOfCoprod
     (FundamentalGroup M.Carrier (chosenPoint M))
     (FundamentalGroup N.Carrier (chosenPoint N))
-    (fundamentalGroup_connectedSum_freeProduct M N).some
+    (connectedSumBasedFreeProduct_of_orientedBallCharts M N).some
 
 theorem abelianization_fundamentalGroup_sphereTwoTimesCircleLift :
     Nonempty (Abelianization (FundamentalGroup sphereTwoTimesCircleLift.Carrier

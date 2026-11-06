@@ -36,11 +36,4 @@ theorem reduction_on_spaceForm_carrier (H : SphericalSpaceFormGroup) :
     (NoCuts.carrier H.manifold.ulift.{0, u}) (sphericalGroupLift_boundary.{u} H)
     (sphericalGroupLiftStructure.{u} H) (sphericalGroupLiftStructure_model.{u} H)
 
-theorem cyclicCarrier_raw_via_reduction (H : SphericalSpaceFormGroup)
-    (hcyc : IsCyclic H.group) :
-    Nonempty (RawGraphPresentation (NoCuts.carrier H.manifold.ulift.{0, u})) :=
-  nonempty_rawGraphPresentation_of_diffeomorph_spaceForm_known.{u}
-    (NoCuts.carrier H.manifold.ulift.{0, u}) H (Or.inl hcyc)
-    (uliftDiffeomorph.{0, u} (𝓡 3) H.manifold.Carrier).symm
-
 end DifferentialGeometry.Geometry.SphericalSpaceFormReductionApplications

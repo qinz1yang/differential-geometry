@@ -70,7 +70,7 @@ private theorem cross_2_pointwise_bound_nonsmooth
     by_cases hy : y ∈ tsupport η
     · have h_dq : |diffQuot k h (fun z => B.a z i j) y| ≤ M :=
         abs_diffQuot_a_le_of_bound_on_set (d := d)
-          (B.contDiff_a i j |>.of_le (by norm_cast)) k h
+          (B.smooth_a i j |>.of_le (by norm_cast)) k h
           (h_M i j) ((singleton_cthick_subset (d := d) η hh_support_in_Ω' (le_refl _) hy).trans
             subset_closure)
       dsimp only [A]
@@ -141,7 +141,7 @@ private lemma exists_bound_cross_2_coefficient
   classical
   have h_dq_a : Continuous (DifferentialGeometry.Analysis.Sobolev.diffQuot k h
       (fun y : E => B.a y i j)) :=
-    continuous_diffQuot_smooth (d := d) (B.contDiff_a i j) k hh
+    continuous_diffQuot_smooth (d := d) (B.smooth_a i j) k hh
   have hη_sq_cont : Continuous (fun x : E => (η x)^2) := hη.continuous.pow 2
   have hη_sq_support : HasCompactSupport (fun y : E => η y ^ 2) := by
     have heq : (fun y : E => η y ^ 2) = (fun y : E => η y * η y) := by
@@ -170,7 +170,7 @@ private lemma integrable_cross_2_summand_nonsmooth
   classical
   have h_dq_a : Continuous (DifferentialGeometry.Analysis.Sobolev.diffQuot k h
       (fun y : E => B.a y i j)) :=
-    continuous_diffQuot_smooth (d := d) (B.contDiff_a i j) k hh
+    continuous_diffQuot_smooth (d := d) (B.smooth_a i j) k hh
   have hη_sq_cont : Continuous (fun x : E => (η x)^2) := hη.continuous.pow 2
   have hη_sq_support : HasCompactSupport (fun y : E => η y ^ 2) := by
     have heq : (fun y : E => η y ^ 2) = (fun y : E => η y * η y) := by

@@ -40,7 +40,7 @@ theorem radialCutoff_testFunction
     HasCompactSupport φ ∧ tsupport φ ⊆ Ioo a' c' ×ˢ (univ : Set M)
   have hball : IsCompact (riemannianClosedBallOf g p R) := by
     by_cases hdim : Module.finrank ℝ E = 0
-    · let _ : Subsingleton M := subsingleton_of_preconnected_of_finrank_eq_zero I hdim
+    · let _ : Subsingleton M := DifferentialGeometry.subsingleton_of_preconnected_of_finrank_eq_zero I hdim
       exact (Set.toFinite _).isCompact
     · let _ : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
       exact hg.closedEBall_isCompact p R

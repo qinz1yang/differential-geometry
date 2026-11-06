@@ -32,28 +32,16 @@ theorem solidTorusShape_counts (d : SeifertData) (h : d.IsSolidTorus) :
   rcases h with ⟨hp, hc⟩
   omega
 
-theorem SeifertBlockCharts.productRegion_eq_wholeInterior
-    {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
-    (h : d.fillingCount = 0) : C.productRegion = W.pieceInterior ⊤ := by
-  apply TopologicalSpace.Opens.ext
-  ext x
-  constructor
-  · intro hx
-    exact ⟨trivial, C.productRegion_interior hx⟩
-  · intro hx
-    rcases C.covers x hx.2 with hp | ⟨m, hm⟩
-    · exact hp
-    · exact Fin.elim0 (Fin.cast h m)
 
 def SeifertBlockCharts.unfilledWholeInteriorDiffeomorph
     {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
     (h : d.fillingCount = 0) :
     W.pieceInterior ⊤ ≃ₘ⟮W.model, PlaneCircleModel⟯ planarOpen d.k × Circle where
   toFun x := C.product.symm ⟨x.val, by
-    rw [C.productRegion_eq_wholeInterior h]
+    rw [unfilled_productRegion_eq C h]
     exact x.property⟩
   invFun y := ⟨C.product y, by
-    rw [← C.productRegion_eq_wholeInterior h]
+    rw [← unfilled_productRegion_eq C h]
     exact (C.product y).property⟩
   left_inv x := by
     apply Subtype.ext

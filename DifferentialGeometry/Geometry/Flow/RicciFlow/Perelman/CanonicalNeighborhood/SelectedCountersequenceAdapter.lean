@@ -97,13 +97,6 @@ def WindowedModelWitness.ofTimeRestrict {S : SolutionOn (I := ThreeSpaceModel) (
   comparison := W.comparison
   source_capture := W.source_capture
 
-theorem parabolicTime_window_start {tau A s eps Q : ℝ} (hA : 0 < A) (heps : 0 < eps)
-    (hQ : 0 < Q) :
-    parabolicTime tau A (s - (eps * (A⁻¹ * Q))⁻¹) = parabolicTime tau A s - (eps * Q)⁻¹ := by
-  dsimp only [parabolicTime]
-  field_simp [hA.ne', heps.ne', hQ.ne']
-  ring
-
 def WindowedModelWitness.parabolic {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
     {eps kappa : ℝ} {x : M} {tau A : ℝ} (hA : 0 < A) (htau : tau ∈ D.carrier) {s : ℝ}
     (W : WindowedModelWitness eps kappa S x (parabolicTime tau A s)) :
@@ -141,7 +134,7 @@ def WindowedModelWitness.parabolic {S : SolutionOn (I := ThreeSpaceModel) (M := 
     apply W.window_mem
     have hmono : Monotone (parabolicTime tau A) := fun a b hab =>
       add_le_add_right (div_le_div_of_nonneg_right hab hA.le) tau
-    have hstart := parabolicTime_window_start (tau := tau) (s := s) hA W.eps_pos W.scalar_pos
+    have hstart := parabolicTime_modelWindow_start tau A s eps (S.scalar (parabolicTime tau A s) x) hA W.eps_pos W.scalar_pos
     rw [parabolicSolution_scalar] at hu
     exact ⟨hstart ▸ hmono hu.1, hmono hu.2⟩
   · let _ : TopologicalSpace W.model.M := W.model.topology
@@ -191,7 +184,7 @@ def WindowedModelWitness.ofParabolic {S : SolutionOn (I := ThreeSpaceModel) (M :
   · intro u hu
     have hmono : Monotone (parabolicBackward tau A) := fun a b hab =>
       mul_le_mul_of_nonneg_left (sub_le_sub_right hab tau) hA.le
-    have hstart := parabolicTime_window_start (tau := tau) (s := s) hA W.eps_pos hscalar
+    have hstart := parabolicTime_modelWindow_start tau A s eps (S.scalar (parabolicTime tau A s) x) hA W.eps_pos hscalar
     have hleft : parabolicBackward tau A
         (parabolicTime tau A s - (eps * S.scalar (parabolicTime tau A s) x)⁻¹) =
         s - (eps * (A⁻¹ * S.scalar (parabolicTime tau A s) x))⁻¹ := by

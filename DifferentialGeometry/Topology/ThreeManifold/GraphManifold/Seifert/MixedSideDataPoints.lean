@@ -341,9 +341,9 @@ theorem liftMap_injOn (t : Bool) :
   intro q hq q' hq' he
   rw [σ.liftMap_eq_cutMap, σ.liftMap_eq_cutMap] at he
   by_cases hi : σ.toTorus.cutCarrier.model.IsInteriorPoint (σ.liftPt h SD hlin t q)
-  · exact σ.liftPt_inj h SD hlin hq hq' (σ.toTorus.cutMap_eq_of_isInteriorPoint hi he)
+  · exact σ.liftPt_inj h SD hlin hq hq' (σ.toTorus.eq_of_cutMap_eq_of_interior hi he)
   by_cases hi' : σ.toTorus.cutCarrier.model.IsInteriorPoint (σ.liftPt h SD hlin t q')
-  · exact (σ.liftPt_inj h SD hlin hq' hq (σ.toTorus.cutMap_eq_of_isInteriorPoint hi' he.symm)).symm
+  · exact (σ.liftPt_inj h SD hlin hq' hq (σ.toTorus.eq_of_cutMap_eq_of_interior hi' he.symm)).symm
   rcases σ.liftPt_radius h SD hlin hq hi with h1 | h1 <;>
     rcases σ.liftPt_radius h SD hlin hq' hi' with h1' | h1'
   · rw [σ.liftPt_of_three_halves h SD hlin t h1, σ.liftPt_of_three_halves h SD hlin t h1'] at he

@@ -129,7 +129,7 @@ theorem exists_morseRoundedSublevel_diffeomorph_upperSublevel_of_morseChart
     intro x hx
     exact morseSublevelIsotopyFamily_sign_deep hk c ε r δ R₀ R₁ R₁' η data
       (le_of_lt hε) hδ hR₁₂ hR₁₂R hη hx
-  rcases exists_relDiffeomorph_sublevel_of_regularFamily (I := I) F hF ε₀ hε₀
+  rcases exists_relative_sublevel_isotopy_of_regular_homotopy (I := I) F hF ε₀ hε₀
     (isCompact_morseSublevelIsotopyFamily_strip hk c ε r δ R₀ R₁ R₁' a data hf ε₀
       hε hR hR0 hR₁₂ hR₁₂R hR₁₂R' haε hcompact)
     (fun q hq hs => no_critical_morseSublevelIsotopyFamily_strip hk c ε r δ R₀ R₁ R₁' a ε₀ data
@@ -460,7 +460,7 @@ private theorem regularFamily_f_sublevel_of_uniqueCritical
       exact le_of_lt h1
     · intro _
       exact le_of_lt h0
-  rcases exists_relDiffeomorph_sublevel_of_regularFamily (I := I) F hF ε₀ hε₀ hstrip hreg
+  rcases exists_relative_sublevel_isotopy_of_regular_homotopy (I := I) F hF ε₀ hε₀ hstrip hreg
     D hDcl hDsep hDsign with
     ⟨Φ, Ψ, hΦsm, hΨsm, hDfix, hsub_fwd, hsub_back, hbnd_fwd, hbnd_back,
       hstrict_fwd, hstrict_back, hinv_fwd, hinv_back⟩

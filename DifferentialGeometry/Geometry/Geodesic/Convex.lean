@@ -33,7 +33,7 @@ variable [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem isTotallyConvex.isPreconnected
+theorem IsTotallyConvex.isPreconnected
     {g : SmoothRiemannianMetric I M} (hcomplete : RiemannianMetricComplete (I := I) g)
     {A : Set M} (hA : isTotallyConvex g A) : IsPreconnected A := by
   let : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := (∞ : ℕ∞ω))
@@ -73,12 +73,6 @@ namespace DifferentialGeometry.Geometry
 
 @[reducible] alias IsTotallyConvex := DifferentialGeometry.Geometry.isTotallyConvex
 end DifferentialGeometry.Geometry
-
-namespace DifferentialGeometry.Geometry.IsTotallyConvex
-
-alias isPreconnected := DifferentialGeometry.Geometry.isTotallyConvex.isPreconnected
-
-end DifferentialGeometry.Geometry.IsTotallyConvex
 
 namespace DifferentialGeometry.Geometry.IsTotallyConvex
 

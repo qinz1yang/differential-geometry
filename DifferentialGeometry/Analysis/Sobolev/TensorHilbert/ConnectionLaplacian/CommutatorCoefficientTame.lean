@@ -118,7 +118,7 @@ private lemma jet_fibreNormSq_sup_le_sharp (g₀ : SmoothRiemannianMetric I M) (
     refine le_trans (hCsh (iteratedCovGrad (I := I) g₀ r s l Ψ) x) ?_
     refine mul_le_mul_of_nonneg_left ?_ (sq_nonneg Csh)
     refine le_of_eq (Finset.sum_congr rfl (fun m _ => ?_))
-    rw [iteratedCovGrad_norm_comp (I := I) g₀ r s l m Ψ]
+    rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g₀ (r := r) s l m Ψ]
   choose Cemb hCemb_nn hCemb using hstep
   exact ⟨Cemb, hCemb_nn, fun Ψ l x => hCemb l Ψ x⟩
 
@@ -283,7 +283,7 @@ private lemma master_operatorFieldApplication_jet_le_sharp
         (operatorFieldApply (I := I) (M := M) g₀ b₀ s₀ Φ W)).toSection x) ≤
         FW x := by
     intro x
-    refine le_trans (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le (I := I)
+    refine le_trans (DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le (I := I)
       (M := M) g₀ b₀ s₀ Φ W q x) ?_
     simp only [hFW]
     refine mul_le_mul_of_nonneg_left ?_ hG_nn
@@ -893,7 +893,7 @@ theorem exists_rawConnLap_coeffContraction_secondCovGrad_commutator_Hs_family_af
         (covGrad (I := I) (M := M) g₀ (2 + 2) (2 + 1)
           (covGrad (I := I) (M := M) g₀ (2 + 2) 2 C₂))‖ =
         ‖iteratedCovGrad (I := I) g₀ (2 + 2) 2 (2 + i) C₂‖ :=
-      iteratedCovGrad_norm_comp (I := I) g₀ (2 + 2) 2 2 i C₂
+      DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g₀ (r := (2 + 2)) 2 2 i C₂
     rw [hcomp, show (2 + i : ℕ) = (i + 2 : ℕ) from by omega]
     have h := hCtame (i + 2)
     rw [show ((i + 2 + 1 : ℕ) : ℝ) = ((i + 3 : ℕ) : ℝ) from by push_cast; ring] at h
@@ -907,7 +907,7 @@ theorem exists_rawConnLap_coeffContraction_secondCovGrad_commutator_Hs_family_af
     have hcomp : ‖iteratedCovGrad (I := I) g₀ (2 + 2) (2 + 1) i
         (covGrad (I := I) (M := M) g₀ (2 + 2) 2 C₂)‖ =
         ‖iteratedCovGrad (I := I) g₀ (2 + 2) 2 (1 + i) C₂‖ :=
-      iteratedCovGrad_norm_comp (I := I) g₀ (2 + 2) 2 1 i C₂
+      DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g₀ (r := (2 + 2)) 2 1 i C₂
     refine le_trans (iteratedCovGrad_slotExtend_norm_le (I := I) (M := M) g₀ (2 + 2) (2 + 1) i
       (covGrad (I := I) (M := M) g₀ (2 + 2) 2 C₂)) ?_
     rw [hcomp, mul_assoc]
@@ -928,7 +928,7 @@ theorem exists_rawConnLap_coeffContraction_secondCovGrad_commutator_Hs_family_af
           (slotExtend (I := I) (M := M) g₀ (2 + 2) 2 C₂))‖ =
         ‖iteratedCovGrad (I := I) g₀ (2 + 2 + 1) (2 + 1) (1 + i)
           (slotExtend (I := I) (M := M) g₀ (2 + 2) 2 C₂)‖ :=
-      iteratedCovGrad_norm_comp (I := I) g₀ (2 + 2 + 1) (2 + 1) 1 i
+      DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g₀ (r := (2 + 2 + 1)) (2 + 1) 1 i
         (slotExtend (I := I) (M := M) g₀ (2 + 2) 2 C₂)
     rw [hcomp]
     have hslot := iteratedCovGrad_slotExtend_norm_le (I := I) (M := M) g₀ (2 + 2) 2 (1 + i) C₂
@@ -953,7 +953,7 @@ theorem exists_rawConnLap_coeffContraction_secondCovGrad_commutator_Hs_family_af
     have heq : ‖iteratedCovGrad (I := I) g₀ 0 (2 + 2) l
         (iteratedCovGrad (I := I) g₀ 0 2 2 S)‖ =
         ‖iteratedCovGrad (I := I) g₀ 0 2 (2 + l) S‖ :=
-      iteratedCovGrad_norm_comp (I := I) g₀ 0 2 2 l S
+      DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g₀ (r := 0) 2 2 l S
     rw [heq, show (2 + l : ℕ) = (l + 2 : ℕ) from by omega]
     exact hSjet (l + 2)
   have hWdata3 : ∀ l, ‖iteratedCovGrad (I := I) g₀ 0 (2 + 2 + 1) l
@@ -963,7 +963,7 @@ theorem exists_rawConnLap_coeffContraction_secondCovGrad_commutator_Hs_family_af
     have heq : ‖iteratedCovGrad (I := I) g₀ 0 (2 + 2 + 1) l
         (covGrad (I := I) (M := M) g₀ 0 (2 + 2) (iteratedCovGrad (I := I) g₀ 0 2 2 S))‖ =
         ‖iteratedCovGrad (I := I) g₀ 0 2 (3 + l) S‖ :=
-      iteratedCovGrad_norm_comp (I := I) g₀ 0 2 3 l S
+      DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g₀ (r := 0) 2 3 l S
     rw [heq, show (3 + l : ℕ) = (l + 3 : ℕ) from by omega]
     exact hSjet (l + 3)
   have hW2 : ∀ l, ‖iteratedCovGrad (I := I) g₀ 0 (2 + 2) l
@@ -976,7 +976,7 @@ theorem exists_rawConnLap_coeffContraction_secondCovGrad_commutator_Hs_family_af
           (pointwiseTensorCurv (I := I) (M := M) g₀ 2 S))‖ =
         ‖iteratedCovGrad (I := I) g₀ 0 (2 + 1) (1 + l)
           (pointwiseTensorCurv (I := I) (M := M) g₀ 2 S)‖ :=
-      iteratedCovGrad_norm_comp (I := I) g₀ 0 (2 + 1) 1 l
+      DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g₀ (r := 0) (2 + 1) 1 l
         (pointwiseTensorCurv (I := I) (M := M) g₀ 2 S)
     rw [hcomp]
     refine le_trans (hKptc2 (1 + l) S) ?_
@@ -1003,7 +1003,7 @@ theorem exists_rawConnLap_coeffContraction_secondCovGrad_commutator_Hs_family_af
         have hac : ‖iteratedCovGrad (I := I) g₀ 0 (2 + 1) b
             (covGrad (I := I) (M := M) g₀ 0 2 S)‖ =
             ‖iteratedCovGrad (I := I) g₀ 0 2 (1 + b) S‖ :=
-          iteratedCovGrad_norm_comp (I := I) g₀ 0 2 1 b S
+          DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g₀ (r := 0) 2 1 b S
         rw [hac, show (1 + b : ℕ) = (b + 1 : ℕ) from by omega]
       rw [heq]
       have hsr := Finset.sum_range_succ' (fun k => ‖iteratedCovGrad (I := I) g₀ 0 2 k S‖) (l + 2)

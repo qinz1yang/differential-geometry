@@ -35,34 +35,6 @@ end ObservedHistory
 
 namespace ObservedHistory
 
-open TopologicalSpace in
-theorem exists_common_flow_of_isTracedRegion
-    (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
-    (p : (H.stageAt t).Carrier) {ρ τ K : ℝ} (h : H.isTracedRegion t p ρ τ K) :
-    ∃ (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t), a.val = t.val - τ ∧
-      ∃ U : Opens (H.stageAt t).Carrier,
-        (U : Set (H.stageAt t).Carrier) =
-          riemannianBallOf (H.stageMetric (H.activeStage t) t) p ρ ∧
-        ∃ f : (j : H.StageInterval (H.activeStage a) (H.activeStage t)) → U →
-            (H.stage j.val).Carrier,
-          ∃ hf : ∀ j, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (f j),
-            (∀ j, Function.Injective (f j)) ∧
-            (∀ (i : Fin H.eventCount) (hi : H.activeStage a ≤ i.castSucc)
-                (hl : i.succ ≤ H.activeStage t), ∀ x : U,
-              (H.event i).RegularCrossing
-                (f ⟨i.castSucc, hi, i.castSucc_lt_succ.le.trans hl⟩ x)
-                (f ⟨i.succ, hi.trans i.castSucc_lt_succ.le, hl⟩ x)) ∧
-            (∀ x : U, f ⟨H.activeStage t, H.activeStage_mono hat, le_rfl⟩ x = x.val) ∧
-            ∃ S : SolutionOn (I := ThreeModel) (M := U)
-                (RealTimeInterval.closed a.val t.val hat),
-              IsSolutionOn S ∧
-              (∀ j : H.StageInterval (H.activeStage a) (H.activeStage t),
-                ∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain j.val →
-                  S.base.metric v = localPullMetric (H.stageMetric j.val v) (f j) (hf j)) ∧
-              (∀ v ∈ Icc a.val t.val, ∀ x : U,
-                normSq0S (S.base.metric v) x 4 (S.base.rm04 v x) ≤ K ^ 2) := by
-  exact DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.exists_common_flow_of_backwardTraces H t p h
-
 end ObservedHistory
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -136,7 +108,7 @@ theorem exists_common_flow_with_compact_neighborhood_of_isTracedRegion
   classical
   have hρ : 0 < ρ := h.1
   obtain ⟨a, hat, ha, U, hU, f, hf, hinj, hcross, hlast, S, hS, hmetric, hRm⟩ :=
-    H.exists_common_flow_of_isTracedRegion t p h
+    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.exists_common_flow_of_backwardTraces H t p h
   have hcurrent : ∀ v ∈ Icc a.val t.val, v ∈ H.stageDomain (H.activeStage t) →
       S.base.metric v = (H.stageMetric (H.activeStage t) v).restrictOpen U := by
     intro v hv hvd

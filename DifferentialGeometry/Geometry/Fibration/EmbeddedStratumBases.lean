@@ -205,16 +205,13 @@ theorem stagePatchCoverings (B : StageBases C R) :
     fun st _ hw => B.exists_plateau_preimage st hw,
     fun _ _ _ hp hp' => B.stageQ_eq_iff_stageMap_eq hp hp', B.later.later_injOn⟩
 
-theorem kernels (B : StageBases C R) :
-    ∀ (st : Fin 3) (p : X) (hp : p ∈ C.carrier st), type_of% (B.ker_eq st hp) :=
-  fun st _ hp => B.ker_eq st hp
-
 theorem embedded_bases_row (B : StageBases C R) {cadj : ℝ} (hc : c 2 < cadj) :
     type_of% (C.map_close_to_original hc) ∧ type_of% B.bases_embedded ∧
       type_of% B.bases_manifolds ∧ type_of% B.submersions ∧
-      type_of% B.stagePatchCoverings ∧ type_of% B.kernels :=
+      type_of% B.stagePatchCoverings ∧
+      type_of% (fun (st : Fin 3) (p : X) (hp : p ∈ C.carrier st) => B.ker_eq st hp) :=
   ⟨C.map_close_to_original hc, B.bases_embedded, B.bases_manifolds,
-    B.submersions, B.stagePatchCoverings, B.kernels⟩
+    B.submersions, B.stagePatchCoverings, fun st p hp => B.ker_eq st (p := p) hp⟩
 
 end StageBases
 

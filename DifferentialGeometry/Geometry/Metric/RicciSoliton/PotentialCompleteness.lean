@@ -153,7 +153,7 @@ theorem gradientRicciSoliton_potential_gradient_linear_growth
   let K : NNReal := ⟨|sigma| / 2, div_nonneg (abs_nonneg _) (by norm_num)⟩
   have hu_lip : ∀ x y : M, edist (u x) (u y) ≤
       (K : ENNReal) * riemannianEDistOf (I := I) g x y := by
-    apply lip_of_grad_norm_le (I := I) g hcomplete hu_smooth
+    apply DifferentialGeometry.Geometry.lipschitzWith_of_norm_grad_le (I := I) g hcomplete hu_smooth
     intro x
     change Real.sqrt (g.inner x (gradFun (I := I) g u x)
       (gradFun (I := I) g u x)) ≤ |sigma| / 2

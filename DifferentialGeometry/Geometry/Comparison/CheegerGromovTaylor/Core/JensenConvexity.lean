@@ -41,11 +41,7 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-noncomputable local instance {R : Real} :
-    SigmaCompactSpace (intrinsicPullBall (E := E) R) :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (Geometry.isSigmaCompact_of_isOpen
-      𝓘(Real, E) (intrinsicPullBall (E := E) R).isOpen)
+attribute [local instance] DifferentialGeometry.Geometry.Riemannian.CheegerGromovTaylor.instSigmaCompactSpaceSubtypeMemOpensIntrinsicPullBall
 
 private theorem branchEnergy_inf
     {g : SmoothRiemannianMetric I M}

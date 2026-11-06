@@ -139,8 +139,8 @@ private lemma mvfderiv_chartBasisVecFiber_eq_euclidPartial
       extChartAt I α b ∈ interior ((extChartAt I α).target : Set E) := by
     rw [hphi_b, (isOpen_extChartAt_target (I := I) α).interior_eq]
     exact hy_pre
-  rw [mvfderiv_apply_scalar (I := I) (ζ : M → ℝ) b
-    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)]
+  rw [DifferentialGeometry.Analysis.Sobolev.Chart.mvfderiv_apply_scalar (I := I) (ζ : M → ℝ)
+    (x := b) (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b)]
   rw [mfderiv_chartBasisVecFiber_of_mdifferentiableAt (I := I) α
     (ζ.contMDiff.mdifferentiable (by norm_num)).mdifferentiableAt
     hb_chart hb_int m]

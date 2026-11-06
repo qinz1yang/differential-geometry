@@ -154,7 +154,7 @@ theorem secondFlow_rescale (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
   have hA₂' : ∀ n, 0 < A₂ n * lam⁻¹ := fun n => mul_pos (hA₂ n) hli
   have hmetA : ∀ n, scaleMetric (A₂ n * lam⁻¹) (hA₂' n) (Pl.metric.restrictOpen W) =
       scaleMetric lam⁻¹ hli (scaleMetric (A₂ n) (hA₂ n) (Pl.metric.restrictOpen W)) :=
-    fun n => scaleMetric_mul_eq _ hli (hA₂ n) (hA₂' n) (by ring)
+    fun n => DifferentialGeometry.RicciFlow.Surgery.Topology.scaleMetric_mul_eq _ hli (hA₂ n) (hA₂' n) (by ring)
   have hsq : 0 < Real.sqrt lam⁻¹ := Real.sqrt_pos.mpr hli
   refine ⟨j, hj, fun n => A₂ n * lam⁻¹, hA₂', ?_, P₂', V, hp, hpath, tau * lam⁻¹, htau', gV',
     ?_, hsol', ?_, ?_, C, hC, Real.sqrt lam⁻¹ * r, mul_pos hsq hr, ?_, ?_, ?_⟩
@@ -478,13 +478,13 @@ theorem secondBlowup_assemble_neck
   have hqc : ∀ m, 0 < qc m := fun m => mul_pos four_pos (hqo m)
   have hmeq1 : ∀ m, scaleMetric (R₁ m) (hR₁ m) (gS m) =
       scaleMetric (qo m) (hqo m) (scaleMetric (Q (iF m)) (hQ (iF m)) (gS m)) := fun m =>
-    scaleMetric_mul_eq (gS m) (hqo m) (hQ (iF m)) (hR₁ m) (hReq m)
+    DifferentialGeometry.RicciFlow.Surgery.Topology.scaleMetric_mul_eq (gS m) (hqo m) (hQ (iF m)) (hR₁ m) (hReq m)
   have hmeq2 : ∀ m, scaleMetric (R₂ m) (hR₂ m) (gS m) =
       scaleMetric 4 four_pos (scaleMetric (R₁ m) (hR₁ m) (gS m)) := fun m =>
-    scaleMetric_mul_eq (gS m) four_pos (hR₁ m) (hR₂ m) rfl
+    DifferentialGeometry.RicciFlow.Surgery.Topology.scaleMetric_mul_eq (gS m) four_pos (hR₁ m) (hR₂ m) rfl
   have hmeqW : ∀ m, scaleMetric (qc m) (hqc m) (Pl.metric.restrictOpen W) =
       scaleMetric 4 four_pos (scaleMetric (qo m) (hqo m) (Pl.metric.restrictOpen W)) := fun m =>
-    scaleMetric_mul_eq _ four_pos (hqo m) (hqc m) rfl
+    DifferentialGeometry.RicciFlow.Surgery.Topology.scaleMetric_mul_eq _ four_pos (hqo m) (hqc m) rfl
   have hQWN : Tendsto (fun m => metricScalarAt Pl.metric (xW (m + N) : Pl.M)) atTop atTop :=
     hQWlim.comp (tendsto_add_atTop_nat N)
   have hratio' : Tendsto (fun m => qo m / metricScalarAt Pl.metric (xW (m + N) : Pl.M))

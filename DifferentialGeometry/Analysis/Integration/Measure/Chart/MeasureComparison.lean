@@ -138,13 +138,6 @@ lemma chartPushedRaw_apply_of_notMem (α : M) (u : M → ℝ)
   classical
   unfold chartPushedRaw; simp [hy]
 
-omit [IsManifold I ∞ M] in
-lemma chartPushedRaw_eq_zero_off_chartTargetEuclid (α : M) (u : M → ℝ)
-    (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))
-    (hy : y ∉ chartTargetEuclid (I := I) (M := M) α) :
-    chartPushedRaw I α u y = 0 :=
-  chartPushedRaw_apply_of_notMem α u hy
-
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private lemma extChartAt_target_measurableSet (α : M) :
     MeasurableSet (extChartAt I α).target :=

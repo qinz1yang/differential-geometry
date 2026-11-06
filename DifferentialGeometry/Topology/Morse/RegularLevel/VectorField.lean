@@ -135,15 +135,6 @@ private theorem chartRep_contDiffOn (I : ModelWithCorners ℝ E H)
   rwa [← hrange]
 
 omit [FiniteDimensional ℝ E] in
-theorem tangentTrivializationAt_apply (I : ModelWithCorners ℝ E H)
-    [IsManifold I ∞ M] (x₀ x : M)
-    (hx : x ∈ (extChartAt I x₀).source) (v : TangentSpace I x) :
-    (trivializationAt E (TangentSpace I) x₀ ⟨x, v⟩).2 =
-      tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E))
-        (extChartAt I x₀ x) ((mfderiv I 𝓘(ℝ, E) (extChartAt I x₀) x) v) := by
-  exact DifferentialGeometry.Analysis.ODE.tangentTrivializationAt_apply (I := I) x₀ x hx v
-
-omit [FiniteDimensional ℝ E] in
 theorem localUnitSpeedVectorField_at_noncritical (I : ModelWithCorners ℝ E H)
     [I.Boundaryless] [IsManifold I ∞ M] (f : M → ℝ)
     (hf : ContMDiff I 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞) f)
@@ -357,7 +348,7 @@ theorem exists_open_unitSpeedVectorField_at_noncritical (I : ModelWithCorners �
             (fun y : M => -((fderiv ℝ (fun z : E => f ((extChartAt I x₀).symm z)) (extChartAt I x₀ y))
                 (v₀))⁻¹ • (v₀ : E)) := by
           exact Filter.eventuallyEq_of_mem (hUopen.mem_nhds hx) (fun y hy => by
-            rw [tangentTrivializationAt_apply I x₀ y hy.2 (W y)]
+            rw [DifferentialGeometry.Analysis.ODE.tangentTrivializationAt_apply (I := I) x₀ y hy.2 (W y)]
             exact (hW y hy.2 (by
               have hyV : y ∈ V := hy.1
               have hpy : p y ≠ 0 := hVsub hyV

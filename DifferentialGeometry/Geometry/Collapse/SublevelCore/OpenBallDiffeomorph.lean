@@ -268,21 +268,6 @@ theorem dist_flow_le_of_speed_bound (g : SmoothRiemannianMetric I M)
     rw [hΦ0, zero_sub] at this
     rwa [abs_of_nonpos h]
 
-theorem exists_open_distance_ball_diffeomorph {m : ℕ} (hdim : Module.finrank ℝ E = m + 1)
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g) {p : M}
-    {η : M → ℝ} {ε : ℝ≥0} {e : ℝ} (hε : (ε : ℝ) < 1 / 4) (he : e < 1 / 40)
-    (hclose : ∀ x, |η x - dist p x| < e) (hlip : LipschitzWith ε (fun x => η x - dist p x))
-    {W : Set M} (hW : IsOpen W) (hCW : ∀ x, 1 / 10 ≤ dist p x → dist p x ≤ 10 → x ∈ W)
-    (hηW : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ η W)
-    (hgrad : ∀ x, 1 / 10 ≤ dist p x → dist p x ≤ 10 →
-      (1 - (ε : ℝ)) ^ 2 ≤ g.inner x (gradientFun (I := I) g η x) (gradientFun (I := I) g η x))
-    {ρ : ℝ} (hρ : ρ ∈ Icc (1 / 5 : ℝ) 2) :
-    ∃ J : PartialDiffeomorph I I M M ∞, J.source = interior {x | η x ≤ ρ} ∧
-      J.target = Metric.ball p ρ ∧ (∀ x ∈ J.source, η x ≤ ρ - 2 * e → J x = x) ∧
-      (∀ x ∈ J.source, dist (J x) x < 3 * e / (1 - ε)) ∧ p ∈ J.source ∧ J p = p := by
-  exact DifferentialGeometry.Geometry.Metric.exists_open_distance_ball_diffeomorph hdim g hEnorm
-    hε he hclose hlip hW hCW hηW hgrad hρ
-
 end Riemannian
 
 end DifferentialGeometry.Geometry.Collapse

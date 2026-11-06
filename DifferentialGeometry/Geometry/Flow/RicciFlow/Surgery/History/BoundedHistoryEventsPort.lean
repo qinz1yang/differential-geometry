@@ -12,12 +12,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
-theorem event_index_lt_of_birth_le_prefix_horizon
-    {H J : ObservedHistory.{u}} (hprefix : H.IsPrefixOf J)
-    (j : Fin J.eventCount) (hj : J.time j.succ ≤ H.horizon) :
-    j.val < H.eventCount :=
-  DifferentialGeometry.RicciFlow.Surgery.Topology.event_index_lt_of_isPrefix hprefix j hj
-
 theorem event_index_lt_of_birth_le_prefix_horizon._proof_1_1
     {H J : ObservedHistory.{u}} (hprefix : H.IsPrefixOf J) (j : Fin J.eventCount)
     (hcount : (J.activeStage
@@ -34,7 +28,7 @@ theorem exists_unique_original_event_of_birth_le_prefix_horizon
     (j : Fin J.eventCount) (hj : J.time j.succ ≤ H.horizon) :
     ∃! i : Fin H.eventCount, i.castLE I.count_le = j := by
   let i : Fin H.eventCount :=
-    ⟨j.val, event_index_lt_of_birth_le_prefix_horizon hprefix j hj⟩
+    ⟨j.val, DifferentialGeometry.RicciFlow.Surgery.Topology.event_index_lt_of_isPrefix hprefix j hj⟩
   refine ⟨i, Fin.ext rfl, ?_⟩
   intro i' hi'
   apply Fin.ext

@@ -68,22 +68,6 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-theorem wkpTensor_limit
-    (r s k : ℕ)
-    {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ (⊤ : ℝ≥0∞))
-    (u : ℕ → WkpTensor (I := I) (M := M) r s k p hp)
-    (h_cauchy : ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ m n : ℕ,
-      N ≤ m → N ≤ n →
-      wkpTensorNorm (I := I) (M := M) k p
-        ((u m).1 - (u n).1) ≤ ENNReal.ofReal ε) :
-    ∃ v : WkpTensor (I := I) (M := M) r s k p hp,
-      Tendsto
-        (fun n => wkpTensorNorm (I := I) (M := M) k p
-          ((u n).1 - v.1))
-        atTop (nhds 0) := by
-  exact exists_tendsto_wkpTensorNorm_sub_of_cauchy
-    (I := I) (M := M) r s k hp hp_top u h_cauchy
-
 theorem wkpTensorQ_limit
     (r s k : ℕ)
     {p : ℝ≥0∞} (hp : 1 ≤ p) (hp_top : p ≠ (⊤ : ℝ≥0∞))

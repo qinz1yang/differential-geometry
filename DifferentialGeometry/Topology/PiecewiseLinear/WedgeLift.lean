@@ -597,7 +597,7 @@ theorem exists_bentDisk_wedgeSide {D A V₀ P V T : Set E3} {q : (Fin 3 → ℝ)
     rintro ⟨x, t⟩ ⟨hx, ht⟩
     refine ⟨hbm hx, ?_⟩
     rcases hσ with h | h <;> rw [h] <;> constructor <;> linarith [ht.1, ht.2]
-  obtain ⟨s₀, hs₀, hs₀1, hs₀O⟩ := exists_pos_forall_prod_Icc_mem_of_isCompact
+  obtain ⟨s₀, hs₀, hs₀1, hs₀O⟩ := DifferentialGeometry.Topology.exists_pos_forall_prod_Icc_mem_of_isCompact
     hE₁.isPolyhedron.isCompact hfc hOall fun x hx => by
       change prism (b x, σ * 0) ∈ Oall
       rw [mul_zero, hbβ x hx]
@@ -686,7 +686,7 @@ theorem exists_wedgeLift {D A V₀ P V T : Set E3} {q : (Fin 3 → ℝ) → E3}
       continuous_snd.continuousOn) ?_
     rintro ⟨x, t⟩ ⟨hx, ht⟩
     exact ⟨hbm hx, ht⟩
-  obtain ⟨η, hη, hη1, hηN⟩ := exists_pos_forall_prod_Icc_mem_of_isCompact hE₁c hfc
+  obtain ⟨η, hη, hη1, hηN⟩ := DifferentialGeometry.Topology.exists_pos_forall_prod_Icc_mem_of_isCompact hE₁c hfc
     isOpen_interior fun x hx => by
       change prism (b x, 0) ∈ interior N
       rw [hbβ x hx]

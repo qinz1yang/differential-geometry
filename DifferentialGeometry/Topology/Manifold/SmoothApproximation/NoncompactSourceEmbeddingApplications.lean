@@ -40,7 +40,7 @@ theorem exists_pointed_smooth_partialDiffeomorph_near_Icc
       ∀ᶠ n in atTop, ∃ d : PartialDiffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞,
         d.source = O ∧ (d : ℝ → ℝ) = fs n := by
   obtain ⟨O, hO, hCO, -, -, fs, -, hpt, hun, -, hev⟩ :=
-    exists_smooth_partialDiffeomorph_seq_near_isCompact (by norm_num) f.toPartialDiffeomorph
+    exists_smooth_partialDiffeomorph_seq_near_compact (by norm_num) f.toPartialDiffeomorph
       isCompact_Icc (fun x _ => mem_univ x) (left_mem_Icc.mpr zero_le_one)
   refine ⟨O, hO, hCO, fs, hpt, hun.mono subset_closure, ?_⟩
   filter_upwards [hev] with n hn

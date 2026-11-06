@@ -14,35 +14,6 @@ noncomputable section
 
 variable {m : ℕ} {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M] [ChartedSpace H M]
 
-theorem exists_relDiffeomorph_sublevel_of_regularFamily
-    (I : ModelWithCorners ℝ (MorseModel (m + 1)) H) [I.Boundaryless]
-    [IsManifold I (↑(⊤ : ℕ∞) : WithTop ℕ∞) M] [T2Space M] [SigmaCompactSpace M]
-    [CompleteSpace (MorseModel (m + 1))]
-    (F : M → ℝ → ℝ)
-    (hF : ContMDiff (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) (↑(⊤ : ℕ∞) : WithTop ℕ∞)
-      (fun q : M × ℝ => F q.1 q.2))
-    (ε₀ : ℝ) (hε₀ : 0 < ε₀)
-    (hstrip : IsCompact {q : M × ℝ | |F q.1 q.2| ≤ 2 * ε₀ ∧ q.2 ∈ Set.Icc 0 1})
-    (hreg : ∀ q : M × ℝ, |F q.1 q.2| ≤ 2 * ε₀ → q.2 ∈ Set.Icc 0 1 →
-      ¬ IsCriticalPointAt I (fun x : M => F x q.2) q.1)
-    (D : Set M) (hDcl : IsClosed D)
-    (hDsep : ∀ x : M, x ∈ D → ∀ s : ℝ, s ∈ Set.Icc 0 1 → 2 * ε₀ < |F x s|)
-    (hDsign : ∀ x : M, x ∈ D → (F x 0 ≤ 0 ↔ F x 1 ≤ 0)) :
-    ∃ (Φ Ψ : M → M),
-      ContMDiff I I (↑(⊤ : ℕ∞) : WithTop ℕ∞) Φ ∧
-      ContMDiff I I (↑(⊤ : ℕ∞) : WithTop ℕ∞) Ψ ∧
-      (∀ x : M, x ∈ D → Φ x = x ∧ Ψ x = x) ∧
-      (∀ x : M, F x 0 ≤ 0 → F (Φ x) 1 ≤ 0) ∧
-      (∀ y : M, F y 1 ≤ 0 → F (Ψ y) 0 ≤ 0) ∧
-      (∀ x : M, F x 0 = 0 → F (Φ x) 1 = 0) ∧
-      (∀ y : M, F y 1 = 0 → F (Ψ y) 0 = 0) ∧
-      (∀ x : M, F x 0 < 0 → F (Φ x) 1 < 0) ∧
-      (∀ y : M, F y 1 < 0 → F (Ψ y) 0 < 0) ∧
-      (∀ x : M, F x 0 ≤ 0 → Ψ (Φ x) = x) ∧
-      (∀ y : M, F y 1 ≤ 0 → Φ (Ψ y) = y) := by
-  exact exists_relative_sublevel_isotopy_of_regular_homotopy (I := I) F hF ε₀ hε₀ hstrip hreg
-    D hDcl hDsep hDsign
-
 theorem regularFamilySliceSmooth
     (I : ModelWithCorners ℝ (MorseModel (m + 1)) H)
     (F : M → ℝ → ℝ)
@@ -111,7 +82,7 @@ theorem exists_diffeomorph_sublevel_of_regularFamily
   classical
   let _ := hcs₁
   let _ := hcs₂
-  rcases exists_relDiffeomorph_sublevel_of_regularFamily (I := I) F hF ε₀ hε₀ hstrip hreg D hDcl
+  rcases exists_relative_sublevel_isotopy_of_regular_homotopy (I := I) F hF ε₀ hε₀ hstrip hreg D hDcl
     hDsep hDsign with
     ⟨Φ, Ψ, hΦsm, hΨsm, hDfix, hsub_fwd, hsub_back, hbnd_fwd, hbnd_back,
       hstrict_fwd, hstrict_back, hinv_fwd, hinv_back⟩

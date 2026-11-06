@@ -234,7 +234,7 @@ lemma exists_rclip_neighborhood
     have heps_pos : 0 < eps := by rw [heps_def]; norm_num
     have ellipticity_pos : 0 < lam := by rw [hlam_def]; norm_num
     obtain ⟨tau, htau_cd, htau_eq, htau_bound⟩ :=
-      DifferentialGeometry.Geometry.Riemannian.exists_time_window_clip
+      DifferentialGeometry.Analysis.exists_contDiff_eq_on_id_abs_le
         (a := -eps) (b := b + eps) (lam := lam) ellipticity_pos
         (by rw [hlam_def, heps_def]; norm_num)
         (by rw [hlam_def, heps_def]; linarith)
@@ -263,7 +263,7 @@ lemma exists_rclip_neighborhood
       rw [hprod_eq]
       linarith [show ‖x‖ < R by simpa [R] using hx]
     obtain ⟨tau, htau_cd, htau_eq, htau_bound⟩ :=
-      DifferentialGeometry.Geometry.Riemannian.exists_time_window_clip
+      DifferentialGeometry.Analysis.exists_contDiff_eq_on_id_abs_le
         (a := -eps) (b := b + eps) (lam := lam) ellipticity_pos
         (by linarith [heps_lt_lam]) hb_eps_lt
     refine ⟨eps, heps_pos, tau, htau_cd, htau_eq, ?_⟩

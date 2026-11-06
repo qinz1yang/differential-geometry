@@ -190,18 +190,6 @@ theorem vec_mk {G : Real -> SmoothRiemannianMetric I M} {K : Set Real}
 
 end MetricUnitTangentTimeSlab
 
-omit [FiniteDimensional ℝ E] in
-theorem metricQuad_cont
-    (g : SmoothRiemannianMetric I M) :
-    Continuous (fun p : TangentBundle I M => g.inner p.proj p.2 p.2) := by
-  exact DifferentialGeometry.Geometry.continuous_metric_quadraticForm (I := I) (M := M) g
-
-omit [FiniteDimensional ℝ E] in
-theorem metricUnit_closed
-    (g : SmoothRiemannianMetric I M) :
-    IsClosed {p : TangentBundle I M | g.inner p.proj p.2 p.2 = 1} := by
-  exact DifferentialGeometry.Geometry.isClosed_unitTangentBundle (I := I) (M := M) g
-
 theorem metricUnitOn_compact
     [T2Space M]
     (g : SmoothRiemannianMetric I M) {K : Set M} (hK : IsCompact K) :

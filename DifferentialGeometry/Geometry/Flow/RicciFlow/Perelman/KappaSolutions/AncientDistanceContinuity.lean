@@ -49,13 +49,13 @@ theorem continuousWithinAt_moving_distance_zero
     exact hb.comp hf
   let p := x 0
   have hx0 : Tendsto (fun t : ℝ => riemannianEDistOf (g t) p (x t)) (𝓝 0) (𝓝 0) := by
-    have hh := (continuousAt_riemannianEDistOf_center g (Filter.univ_mem) hquad p).tendsto.comp
+    have hh := (DifferentialGeometry.continuousAt_riemannianEDistOf_center_of_continuous_metric g (Filter.univ_mem) hquad p).tendsto.comp
       (continuousAt_id.prodMk hx).tendsto
     simpa only [p, Function.comp_def, id_eq, riemannianEDistOf_self] using hh
   have hy0 : Tendsto (fun t : ℝ => riemannianEDistOf (g t) p (y t)) (𝓝 0) (𝓝 0) := by
     have hpair : Tendsto (fun t : ℝ => (t, y t)) (𝓝 0) (𝓝 (0, p)) := by
       simpa only [id_eq, p, hxy] using (continuousAt_id.prodMk hy).tendsto
-    have hh := (continuousAt_riemannianEDistOf_center g (Filter.univ_mem) hquad p).tendsto.comp hpair
+    have hh := (DifferentialGeometry.continuousAt_riemannianEDistOf_center_of_continuous_metric g (Filter.univ_mem) hquad p).tendsto.comp hpair
     simpa only [Function.comp_def, riemannianEDistOf_self] using hh
   have hsum : Tendsto (fun t : ℝ => riemannianEDistOf (g t) p (x t) +
       riemannianEDistOf (g t) p (y t)) (𝓝 0) (𝓝 0) := by simpa using hx0.add hy0

@@ -49,25 +49,4 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [SigmaCompactSpace M] [T2Space M]
   {D : RealTimeInterval}
 
-theorem dist_le_of_ricci_inv_time [PreconnectedSpace M]
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
-    (hdim : Module.finrank ℝ E = 3) {a v0 v1 C : ℝ} (hC : 0 < C) (hav0 : a ≤ v0)
-    (hv01 : v0 ≤ v1) (hreg : Ioc v0 v1 ⊆ D.regular)
-    (hcomplete : ∀ v ∈ Ioc v0 v1, RiemannianMetricComplete (I := I) (S.base.metric v))
-    (x y : M)
-    (hcont : ContinuousOn
-      (fun v => (riemannianEDistOf (I := I) (S.base.metric v) x y).toReal) (Icc v0 v1))
-    (hRic : ∀ v ∈ Ioc v0 v1, ∀ z : M, ∀ w : TangentSpace I z,
-      (riemannianEDistOf (I := I) (S.base.metric v) x z <
-          ENNReal.ofReal (Real.sqrt (3 * (v - a) / C)) ∨
-        riemannianEDistOf (I := I) (S.base.metric v) y z <
-          ENNReal.ofReal (Real.sqrt (3 * (v - a) / C))) →
-      ricciTensor (S.base.metric v) z w w ≤ C / (v - a) * (S.base.metric v).inner z w w) :
-    (riemannianEDistOf (I := I) (S.base.metric v0) x y).toReal +
-        16 * Real.sqrt (C / 3) * Real.sqrt (v0 - a) ≤
-      (riemannianEDistOf (I := I) (S.base.metric v1) x y).toReal +
-        16 * Real.sqrt (C / 3) * Real.sqrt (v1 - a) :=
-  DifferentialGeometry.PDE.RicciFlow.dist_le_add_sqrt_of_ricci_le_inv_time
-    S hS hdim hC hav0 hv01 hreg hcomplete x y hcont hRic
-
 end DifferentialGeometry.RicciFlow.LongTime

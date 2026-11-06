@@ -41,7 +41,7 @@ theorem survivorFlow_eq_stage_pullback (K : ObservedHistory.{u})
     (hρ : ρ ∈ K.stageDomain j) (hρl : ρ ≤ K.time last) :
     G ρ = localPullMetric (K.stageMetric j ρ) (K.backwardSurvivorMap first last hle j hj hl)
       (K.backwardSurvivorMap_isLocalDiffeomorph first last hle j hj hl) := by
-  have hleft : K.time j ≤ ρ := stage_start_le K j hρ
+  have hleft : K.time j ≤ ρ := ObservedHistory.time_le_of_mem_stageDomain K (j := j) hρ
   by_cases hρj : ρ = K.time j
   · subst hρj
     rw [hinit j hj hl, K.stageMetric_initial]

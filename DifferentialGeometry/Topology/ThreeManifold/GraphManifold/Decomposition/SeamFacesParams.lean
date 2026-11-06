@@ -41,15 +41,6 @@ theorem isSmoothEmbedding_of_interior (W : CompactCarrier.{u}) {ES HS : Type*}
   DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_of_injective_mfderiv_of_interior
     (by simp) hg hemb hmf hint
 
-theorem isSmoothEmbedding_piece_comp {W : CompactCarrier.{u}} (P : PieceEmbedding W)
-    {ES HS : Type*} [NormedAddCommGroup ES] [NormedSpace ℝ ES] [FiniteDimensional ℝ ES]
-    [Nontrivial ES] [TopologicalSpace HS] {IS : ModelWithCorners ℝ ES HS} [IS.Boundaryless]
-    {S : Type*} [TopologicalSpace S] [ChartedSpace HS S] [IsManifold IS ∞ S]
-    {ζ : S → P.Piece} (hζ : IsSmoothEmbedding IS (𝓡∂ 3) ∞ ζ)
-    (hint : ∀ z, P.map (ζ z) ∈ W.interior) :
-    IsSmoothEmbedding IS W.model ∞ (P.map ∘ ζ) :=
-  DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_piece_comp P hζ hint
-
 theorem isSmoothEmbedding_coe_of_boundary_opens
     {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 3) M]
     [IsManifold (𝓡∂ 3) ∞ M] (U : TopologicalSpace.Opens (BoundaryManifold (𝓡∂ 3) M))
@@ -120,15 +111,6 @@ theorem range_boundaryFaceIncl : range (boundaryFaceIncl P m) = m.1 := by
 
 end BoundaryFace
 
-theorem exists_sideParam {W : CompactCarrier.{u}} (P : PieceEmbedding W)
-    (m : ModelBoundaryFace P) {S : Type*} [TopologicalSpace S]
-    [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S] [IsManifold (𝓡 2) ∞ S]
-    {param : S → W.Carrier} (hparam : IsSmoothEmbedding (𝓡 2) W.model ∞ param)
-    (hrange : range param = P.map '' m.1) (hint : range param ⊆ W.interior) :
-    ∃ ψ : S → P.Piece, IsSmoothEmbedding (𝓡 2) (𝓡∂ 3) ∞ ψ ∧ range ψ = m.1 ∧
-      ∀ z, P.map (ψ z) = param z := by
-  exact DifferentialGeometry.Topology.Manifold.exists_smoothEmbedding_factor_of_range_eq P m hparam hrange hint
-
 def torusModelLinearEquiv :
     (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
   ContinuousLinearEquiv.ofFinrankEq (by simp)
@@ -157,7 +139,7 @@ theorem exists_sideParam_torus {W : CompactCarrier.{u}} (P : PieceEmbedding W)
     (DifferentialGeometry.Manifold.isSmoothEmbedding_chartedSpaceTransHomeomorph_source_iff
       torusModel (𝓡 2) torusModelHomeomorph torusModelLinearEquiv
       torusModelHomeomorph_compat W.model).mpr hparam
-  obtain ⟨ψ, hψ, hψr, hψm⟩ := exists_sideParam P m hparam' hrange hint
+  obtain ⟨ψ, hψ, hψr, hψm⟩ := DifferentialGeometry.Topology.Manifold.exists_smoothEmbedding_factor_of_range_eq P m hparam' hrange hint
   refine ⟨ψ, ?_, hψr, hψm⟩
   exact (DifferentialGeometry.Manifold.isSmoothEmbedding_chartedSpaceTransHomeomorph_source_iff
     torusModel (𝓡 2) torusModelHomeomorph torusModelLinearEquiv

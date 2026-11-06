@@ -116,27 +116,6 @@ lemma weak_partial_isWeakPartial {g : SmoothRiemannianMetric I M} {r s : ℕ}
   D.toChartData.weak_partial_isWeakPartial i
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma variational_identity {g : SmoothRiemannianMetric I M} {r s : ℕ} {α : M}
-    {P₀ : TensorCompIdx (E := E) r s}
-    (D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀)
-    (ψ : EuclN → ℝ) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (hψ_cs : HasCompactSupport ψ)
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      (∑ i : Fin (Module.finrank ℝ E),
-        ∑ j : Fin (Module.finrank ℝ E),
-          weightedInvGramOnEuclid (I := I) g α i j y *
-            D.weakPartial i y *
-            (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
-      ∂(volume : Measure EuclN)) +
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densityOnEuclid (I := I) g α y * D.uChart y * ψ y
-      ∂(volume : Measure EuclN)) =
-    ∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densityOnEuclid (I := I) g α y * D.fChart y * ψ y
-      ∂(volume : Measure EuclN) :=
-  D.toChartData.variational_identity ψ hψ hψ_cs hψ_support
-
-omit [NeZero (Module.finrank ℝ E)] in
 lemma memLp_volume_restrict_u_chart {g : SmoothRiemannianMetric I M} {r s : ℕ}
     {α : M} {P₀ : TensorCompIdx (E := E) r s}
     (D : TensorChartBilinearH1ComplData (I := I) (M := M) g r s α P₀)
@@ -180,7 +159,7 @@ theorem tensor_chart_bilinear_identity_h1Compl
     ∫ y in chartTargetEuclid (I := I) (M := M) α,
       densityOnEuclid (I := I) g α y * D.fChart y * ψ y
       ∂(volume : Measure EuclN) :=
-  D.variational_identity ψ hψ hψ_cs hψ_support
+  chart_bilinear_identity_h1Compl (I := I) (M := M) D.toChartData (ψ := ψ) hψ hψ_cs hψ_support
 
 end TensorSpectral
 end Parabolic

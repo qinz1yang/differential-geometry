@@ -77,8 +77,8 @@ theorem ricci_directional_quotient_interval_integrable_of_solution
     rw [continuousOn_iff_continuous_domRestrict]
     have hev :=
       DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.eval_continuous
-      (hA := DifferentialGeometry.Geometry.Curvature.metricTensor_cont_of_metricFamilySmoothOn
-        S.family.metric hS.smoothMetric)
+      (hA := DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn.metricTensor_cont
+        hS.smoothMetric)
       (P := {s : Real // s ∈ Set.uIcc t0 t})
       (τ := Subtype.val) (b := fun _ => x) continuous_subtype_val
       (fun p => hsub p.2) continuous_const (v := fun _ _ => v) (fun _ => continuous_const)

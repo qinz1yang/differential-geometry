@@ -486,22 +486,6 @@ lemma sq_norm_le_const_mul_chartTensorInner_on_compact
   intro b hb T
   simpa [chartTensorInnerPointwiseRsModelCLM] using hbound b hb T
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma chartTensorInner_tensorTrivProj_eq_tensorInner
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (S : SmoothCcTensor g r s) {b : M}
-    (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet) :
-    chartTensorInnerPointwiseRsModel (I := I) (M := M) g r s α b
-        (tensorTrivProj (I := I) (M := M) g r s S α b)
-        (tensorTrivProj (I := I) (M := M) g r s S α b) =
-      tensorInnerPointwise (I := I) (M := M) g r s b
-        (S.toFun b) (S.toFun b) := by
-  rw [chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
-    (I := I) (M := M) g r s α hb _ _,
-    tensorTrivProj_eq_chartRSTwistInv_toFun (I := I) (M := M) g r s α S hb,
-    chartRSTwist_chartRSTwistInv (I := I) (M := M) α hb r s (S.toFun b)]
-
 omit [CompleteSpace E] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 lemma cutoffComponentScalar_sq_le_const_mul_tensorInner
@@ -567,7 +551,7 @@ lemma cutoffComponentScalar_sq_le_const_mul_tensorInner
         tensorInnerPointwise (I := I) (M := M) g r s b
           (S.toFun b) (S.toFun b) := by
       have h := h_norm b hb T
-      rwa [hT_def, chartTensorInner_tensorTrivProj_eq_tensorInner
+      rwa [hT_def, chartTensorInner_tensorTrivProj_eq_tensorInner_toFun
         (I := I) (M := M) g r s α S hb_base] at h
     have hC_proj_sq_nn : 0 ≤ C_proj ^ 2 := sq_nonneg _
     have h_chain_sq : (P_IJ T) ^ 2 ≤

@@ -103,12 +103,4 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
 
-theorem exists_spatial_neck_at_limit_of_tendsto_centers
-    (g : SmoothRiemannianMetric ThreeSpaceModel M) {ι : Type*} {l : Filter ι} [l.NeBot]
-    {x : ι → M} {p : M} (hx : Tendsto x l (𝓝 p))
-    {eps alpha : ℝ} (hsmall : alpha < 1 / 11) (hreserve : 13000 * eps ≤ alpha)
-    (hnecks : ∀ᶠ n in l, Nonempty (SpatialNeck g eps (x n))) :
-    Nonempty (SpatialNeck g alpha p) := by
-  exact DifferentialGeometry.Geometry.Neck.exists_neck_of_tendsto_centers g hx hsmall hreserve hnecks
-
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn

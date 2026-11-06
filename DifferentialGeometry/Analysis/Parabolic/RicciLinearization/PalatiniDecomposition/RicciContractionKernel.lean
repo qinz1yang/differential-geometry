@@ -73,20 +73,6 @@ theorem covariantJetJointSmoothness_const_local (g₀ : SmoothRiemannianMetric I
   rw [linearizedRicciCovariantJetJointSmoothness]
   exact (F.toSection.contMDiff.comp contMDiff_fst).contMDiffOn
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem covariantJetJointSmoothness_const_smul_local (g₀ : SmoothRiemannianMetric I M) {r : ℕ}
-    (c : ℝ) (A : ℝ → SmoothCcTensor g₀ r 2) {δ δ' : ℝ}
-    (hA : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ r A (δ := δ) (δ' := δ')) :
-    linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g₀ r
-      (fun s => c • A s) (δ := δ) (δ' := δ') := by
-  have hsm := jointTotalSpaceRS_const_smul (I := I) (M := M) (r := r) (s := 2)
-    (S := metricPerturbationPathDomain (δ := δ) (δ' := δ')) c
-    (fun p : M × ℝ => (A p.2).toSection p.1) hA
-  refine hsm.congr (fun p _ => ?_)
-  refine congrArg (fun t => TotalSpace.mk' (Tensor0SBundle.TensorRSModel r 2 ℝ E)
-    (E := fun z : M => Tensor0SBundle.TensorRSSpace r 2 I z) p.1 t) ?_
-  rw [SmoothCcTensor.toSection_smul, ContMDiffSection.coe_smul, Pi.smul_apply]
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 lemma norm_add_sq_le_local (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (A B : SmoothCcTensor g r s) :

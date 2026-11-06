@@ -25,12 +25,6 @@ universe u
 
 section Chain
 
-theorem chain_backward {f : ℝ → ℝ≥0∞} {τ₀ t h c : ℝ} (hh : 0 < h) (hc : 0 ≤ c)
-    (hstep : ∀ v ∈ Icc τ₀ t, ∀ s ∈ Icc τ₀ v, v - h ≤ s →
-      f s ≤ f v + ENNReal.ofReal (c * (v - s))) :
-    ∀ s ∈ Icc τ₀ t, f s ≤ f t + ENNReal.ofReal (c * (t - s)) := by
-  exact DifferentialGeometry.Analysis.ODE.le_add_mul_of_forall_near_le hh hc hstep
-
 end Chain
 
 section Numerics
@@ -192,7 +186,7 @@ theorem ObservedHistory.hdistL_large_single {eps C1' C2' : ℝ} {Ctime' : ℝ≥
         (seedTrace.point j.castSucc h1 h2) x + ENNReal.ofReal (8 / ℓ * (t - τ)) := by
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
   have hc8 : (0 : ℝ) ≤ 8 / ℓ := div_nonneg (by norm_num) hℓ.le
-  refine chain_backward (f := fun s => riemannianEDistOf
+  refine DifferentialGeometry.Analysis.ODE.le_add_mul_of_forall_near_le (f := fun s => riemannianEDistOf
     ((H.event j).incoming.flow.base.metric s) (seedTrace.point j.castSucc h1 h2) x) hh hc8 ?_
   intro v hv s hs hvs
   have hs1 : H.time j.castSucc < s := hτ1.trans_le hs.1

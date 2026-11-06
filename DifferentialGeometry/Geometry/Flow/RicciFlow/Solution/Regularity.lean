@@ -38,25 +38,6 @@ theorem scalarSmoothOfSolution
   exact metricScalar_smooth (I := I) (M := M) (S.family.metric t)
 
 omit [SigmaCompactSpace M] in
-theorem scalarContOfSolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) :
-    ContinuousOn (fun q : Real × M => S.scalar q.1 q.2)
-      (D.carrier ×ˢ (Set.univ : Set M)) := by
-  exact hS.scalarCont
-
-omit [SigmaCompactSpace M] in
-theorem scalarTimeOfSolution
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
-    {K : Set Real} {t : Real} (ht : t ∈ K) (hK : K ⊆ D.carrier)
-    (x : M) :
-    DifferentiableWithinAt Real (fun s : Real => S.scalar s x) K t := by
-  exact hS.scalarTime ht hK x
-
-omit [SigmaCompactSpace M] in
 theorem scalarRegularityOfSolution
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -75,9 +56,9 @@ theorem scalarRegularityOfSolution
       scalar_sq_div_grad := ?_
       scalar_grad_sub_const := ?_
       scalar_grad_const_mul_sub_const := ?_ }
-  · exact scalarContOfSolution (I := I) S hS
+  · exact hS.scalarCont
   · intro K t ht hK x
-    exact scalarTimeOfSolution (I := I) S hS ht hK x
+    exact hS.scalarTime ht hK x
   · intro t ht x
     exact ((scalarSmoothOfSolution (I := I) S t).contMDiffAt).mdifferentiableAt
       (by simp)

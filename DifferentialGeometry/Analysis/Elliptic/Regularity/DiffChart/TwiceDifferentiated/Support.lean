@@ -256,7 +256,7 @@ private lemma chosenThird_ae_zero_off_K_α
       (fun K hK hK_in =>
         chosenThirdMixedPartialChartPushedU_locally_memLp
           (I := I) (M := M) g α hu_h i l j hK hK_in)
-  refine DeGiorgi.HasWeakPartialDeriv.ae_eq_zero_on_open_of_ae_eq_zero
+  refine DeGiorgi.HasWeakPartialDeriv.ae_eq_zero_on_open
     hΩ_open hU_open hU_sub (i := j) h_isWeak hw_li ?_
   exact hf_ae
 
@@ -343,7 +343,7 @@ private lemma base_weak_partial_ae_zero_off_chart_image_pou_tsupport
     locallyIntegrableOn_of_locally_memLp_two_chart (I := I) (M := M) g α
       (fun K' hK' hK'_in => D.weak_partial_locally_memLp i K' hK' hK'_in)
   have hf_ae := base_u_chart_ae_zero_off_K_α (I := I) (M := M) g α hu_h
-  exact DeGiorgi.HasWeakPartialDeriv.ae_eq_zero_on_open_of_ae_eq_zero
+  exact DeGiorgi.HasWeakPartialDeriv.ae_eq_zero_on_open
     hΩ_open hU_open hU_sub (i := i) h_isWeak hw_li hf_ae
 
 private lemma base_f_chart_ae_zero_off_chart_image_pou_tsupport

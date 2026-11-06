@@ -316,7 +316,7 @@ theorem lieCorrectionZeroRiemann_h1_tame_bound
       _ = (B0 R) ^ 2 := by rfl
   rw [lieCorrectionZeroRiemann_eq_field (I := I) (M := M) g₀ g₁]
   simpa only [lieCorrectionZeroRiemannField, B1, zero_mul, add_zero,
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real,
+    DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul,
     norm_smul, Real.norm_eq_abs,
     abs_neg, abs_one, one_mul] using hAppJet
 

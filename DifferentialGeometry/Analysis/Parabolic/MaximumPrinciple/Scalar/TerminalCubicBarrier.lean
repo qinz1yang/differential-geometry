@@ -174,15 +174,6 @@ theorem exponential_cubic_cutoff_subsolution
         (mul_nonneg hε (Real.exp_pos _).le)
     _ = _ := by ring
 
-theorem exists_initial_cubic_barrier
-    {f u : M → ℝ} (K : Set M) (hK : IsCompact K) (hne : K.Nonempty)
-    (hf : ContinuousOn f K) (hu : ContinuousOn u K)
-    (hu_pos : ∀ x ∈ K, 0 < u x) (hu_out : ∀ x ∉ K, 0 ≤ u x)
-    (hf_out : ∀ x ∉ K, f x ≤ 0) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ x, ε * f x ^ 3 ≤ u x := by
-  exact DifferentialGeometry.Analysis.exists_pos_mul_cube_le_of_compact
-    hK hne hf hu hu_pos hu_out hf_out
-
 private def upperSupport_sub_subsolution
     (G : MetricConnectionFamily (I := I) (M := M) ℝ)
     (T : ℝ) (X : ℝ → (x : M) → TangentSpace I x)

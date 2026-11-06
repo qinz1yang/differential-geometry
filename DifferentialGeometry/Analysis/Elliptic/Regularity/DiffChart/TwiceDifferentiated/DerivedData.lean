@@ -533,7 +533,7 @@ private lemma chosenFirstPartial_chartPushed_ae_zero_off_chartImagePOUTsupport
   have h_chosen_memLp := chosenWeakPartialOrZero_memLp_of_mem h_w1p i
   have hw_li := locallyIntegrableOn_diff_chartImagePOUTsupport_of_memLp_two
     (I := I) (M := M) (α := α) (f := _) h_chosen_memLp
-  exact DeGiorgi.HasWeakPartialDeriv.ae_eq_zero_on_open_of_ae_eq_zero hΩ_open hU_open hU_sub (i := i)
+  exact DeGiorgi.HasWeakPartialDeriv.ae_eq_zero_on_open hΩ_open hU_open hU_sub (i := i)
     h_isWeak hw_li h_pushed_zero
 
 noncomputable def twiceDerived_u_chart

@@ -467,7 +467,7 @@ private lemma exists_const_rawComponentCutoffM_sq_le
         tensorInnerPointwise (I := I) (M := M) g r s b
           (S.toFun b) (S.toFun b) := by
       have h := h_norm b hb T
-      rwa [hT_def, chartTensorInner_tensorTrivProj_eq_tensorInner
+      rwa [hT_def, chartTensorInner_tensorTrivProj_eq_tensorInner_toFun
         (I := I) (M := M) g r s α S hb_base] at h
     calc (tensorChartComponentProjection (E := E) r s Idx Jdx T) ^ 2
         ≤ C_proj ^ 2 * ‖T‖ ^ 2 := h_proj_sq_le
@@ -572,7 +572,7 @@ private lemma exists_const_eLpNorm_rawComponentCutoffM_le
     with hStotal_def
   have hStotal_nn : 0 ≤ Stotal := mul_nonneg hC_nn h_inner_nn
   have h_eLp_le : eLpNorm f 2 μ ≤ ENNReal.ofReal (Real.sqrt Stotal) := by
-    have h_pow := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.le_sqrt_of_sq_le h_sq
+    have h_pow := DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean.le_sqrt_of_sq_le h_sq
     rw [Sobolev.NirenbergEuclidean.sqrt_ofReal_eq_ofReal_sqrt hStotal_nn] at h_pow
     exact h_pow
   have h_sqrt_factor : Real.sqrt Stotal = Real.sqrt C * ‖S‖ := by

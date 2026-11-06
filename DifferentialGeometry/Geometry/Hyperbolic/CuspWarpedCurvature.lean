@@ -108,45 +108,4 @@ private theorem cusp_curvature_positiveHeight (H : HyperbolicCusp)
     G H.torusMetric hG H.torus_flat]
   rw [← hmet q v v, ← hmet q w w, ← hmet q v w]
 
-theorem HyperbolicCusp.metricRm04StandardAt_eq_neg_quarter_gram (H : HyperbolicCusp)
-    (p : CuspHalfSpace) (v w : TangentSpace halfCollarModel p) :
-    metricRm04StandardAt H.metric p v w w v =
-      -(1 / 4 : ℝ) * (H.metric.inner p v v * H.metric.inner p w w -
-        H.metric.inner p v w ^ 2) := by
-  obtain ⟨V, hV⟩ := ContMDiffSection.exists_eq_at (I := halfCollarModel)
-    (F := (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) ×
-      EuclideanSpace ℝ (Fin 1)) (V := TangentSpace halfCollarModel)
-    (n := (⊤ : ℕ∞)) p v
-  obtain ⟨W, hW⟩ := ContMDiffSection.exists_eq_at (I := halfCollarModel)
-    (F := (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) ×
-      EuclideanSpace ℝ (Fin 1)) (V := TangentSpace halfCollarModel)
-    (n := (⊤ : ℕ∞)) p w
-  let R : CuspHalfSpace → ℝ := fun q =>
-    metricRm04StandardAt H.metric q (V q) (W q) (W q) (V q)
-  let Gram : CuspHalfSpace → ℝ := fun q =>
-    H.metric.inner q (V q) (V q) * H.metric.inner q (W q) (W q) -
-      H.metric.inner q (V q) (W q) ^ 2
-  have hR : Continuous R :=
-    DifferentialGeometry.Geometry.continuous_sectional_contraction H.metric id continuous_id
-      V W V.contMDiff.continuous W.contMDiff.continuous
-  have hGram : Continuous Gram :=
-    (((contMDiff_metric_inner H.metric V V).continuous.mul
-      (contMDiff_metric_inner H.metric W W).continuous).sub
-        ((contMDiff_metric_inner H.metric V W).continuous.pow 2))
-  have hinterior : EqOn R (fun q => -(1 / 4 : ℝ) * Gram q)
-      (halfCollarModel.interior CuspHalfSpace) := by
-    intro q hq
-    change q ∈ (torusModel.prod (𝓡∂ 1)).interior
-      (Topology.Torus × EuclideanHalfSpace 1) at hq
-    rw [ModelWithCorners.interior_prod] at hq
-    have ht : (𝓡∂ 1).IsInteriorPoint q.2 := hq.2
-    have hpos : 0 < q.2.val 0 := by
-      simpa only [ModelWithCorners.IsInteriorPoint, extChartAt_self_apply,
-        interior_range_modelWithCornersEuclideanHalfSpace, Set.mem_ofPred_eq,
-        modelWithCornersEuclideanHalfSpace_apply] using ht
-    exact cusp_curvature_positiveHeight H q hpos (V q) (W q)
-  have hlimit := hinterior.closure hR (continuous_const.mul hGram)
-    ((ModelWithCorners.dense_interior halfCollarModel) p)
-  simpa only [R, Gram, hV, hW] using hlimit
-
 end DifferentialGeometry.Geometry.Hyperbolic

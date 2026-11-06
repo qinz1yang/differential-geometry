@@ -76,8 +76,8 @@ theorem exists_isPLHomeomorphOn_disk_boundary_two_edge_deletion
     rw [hdiff]
     simpa only [Function.comp_apply, AffineMap.lineMap_apply_zero,
       AffineMap.lineMap_apply_one, hua, hub] using
-      hγ.inter_closure_circle_sdiff
-        (isPLSphere_boundaryComplex_space_of_isPLBall K hK) hsegsub
+      IsPLSphere.inter_closure_sdiff_eq_pair_of_Icc
+        (isPLSphere_boundaryComplex_space_of_isPLBall K hK) hγ hsegsub
   have hmeet : convexHull ℝ ({c, a, b} : Set E) ∩ R ⊆ {a, b} := by
     intro x hx
     exact hends.subset ⟨htrace.subset ⟨hRsub hx.2, hx.1⟩, hx.2⟩
@@ -123,8 +123,9 @@ theorem exists_isPLHomeomorphOn_disk_boundary_two_edge_deletion
   have hAends : segment ℝ a b ∩ (segment ℝ a c ∪ segment ℝ c b) = {a, b} := by
     rw [← hcomplement0]
     simpa only [AffineMap.lineMap_apply_zero, AffineMap.lineMap_apply_one] using
-      (isPLHomeomorphOn_lineMap_Icc_segment hab).inter_closure_circle_sdiff
-        (isPLSphere_boundaryComplex_space_of_isPLBall A hAball) hsegA
+      IsPLSphere.inter_closure_sdiff_eq_pair_of_Icc
+        (isPLSphere_boundaryComplex_space_of_isPLBall A hAball)
+        (isPLHomeomorphOn_lineMap_Icc_segment hab) hsegA
   have hAcovers : (boundaryComplex 2 A).space =
       segment ℝ a b ∪ (segment ℝ a c ∪ segment ℝ c b) := by
     rw [← hcomplement0]

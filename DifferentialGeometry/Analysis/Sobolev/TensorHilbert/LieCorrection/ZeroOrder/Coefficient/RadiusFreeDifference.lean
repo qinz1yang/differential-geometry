@@ -1658,7 +1658,7 @@ lemma metricPerturbationLoweringCoefficient_antidiagonalTupleGridWindow_bound (g
         (reindexCoefficientInputSlots (I := I) (M := M) g₀ 5 3
           (cometricDoubleTraceField (I := I) g₀ 3) σ)).toSection x) ≤ SΦ i' := by
     intro i'
-    rw [riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 5 3
+    rw [DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 5 3
       (cometricDoubleTraceField (I := I) g₀ 3) σ i' x]
     exact hSΦ i' x
   have hqsum : ∀ i' : ℕ, (∑ q ∈ Finset.range (l + 1 - i'),

@@ -1710,7 +1710,7 @@ private theorem short_geodesic_bigons_compact
   have hFcont : Continuous F := hFcd.continuous
   have hellCont : Continuous ell := by
     have hquad :=
-      (metricQuad_cont (I := 𝓘(Real, E)) gExt).comp hlift.continuous
+      (DifferentialGeometry.Geometry.continuous_metric_quadraticForm (I := 𝓘(Real, E)) gExt).comp hlift.continuous
     convert Real.continuous_sqrt.comp hquad using 1
     all_goals rfl
   have hdiag :
@@ -1766,7 +1766,7 @@ private theorem short_geodesic_bigons_compact
     exact pinned_inj_nhds F hFcd hinj
   let A : E → E →L[ℝ] E →L[ℝ] ℝ := fun x => gExt.inner x
   have hdiagCont (w : E) : Continuous (fun x : E => A x w w) := by
-    convert (metricQuad_cont (I := 𝓘(ℝ, E)) gExt).comp
+    convert (DifferentialGeometry.Geometry.continuous_metric_quadraticForm (I := 𝓘(ℝ, E)) gExt).comp
       (hlift.continuous.comp (continuous_id.prodMk continuous_const)) using 1
     all_goals rfl
   have hA : Continuous A := by

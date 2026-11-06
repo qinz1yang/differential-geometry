@@ -14,13 +14,6 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem exists_pos_forall_prod_Icc_mem_of_isCompact {X Y : Type*} [TopologicalSpace X]
-    [TopologicalSpace Y] {K : Set X} (hK : IsCompact K) {f : X × ℝ → Y}
-    (hf : ContinuousOn f (K ×ˢ Icc (-1 : ℝ) 1)) {O : Set Y} (hO : IsOpen O)
-    (h0 : ∀ x ∈ K, f (x, 0) ∈ O) :
-    ∃ s : ℝ, 0 < s ∧ s ≤ 1 ∧ ∀ x ∈ K, ∀ t ∈ Icc (-s) s, f (x, t) ∈ O :=
-  DifferentialGeometry.Topology.exists_pos_forall_prod_Icc_mem_of_isCompact hK hf hO h0
-
 theorem isPLBall_union_image_outerCollar {E C : Set (EuclideanSpace ℝ (Fin 2))}
     {ρ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2)} (hE : IsPLBall 2 E)
     (hρ : IsPLHomeomorphOn ρ (frontier E ×ˢ Icc (-1 : ℝ) 1) C)

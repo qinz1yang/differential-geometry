@@ -49,7 +49,7 @@ theorem contDiff_classicalApply
     intro i
     refine ContDiff.sum ?_
     intro j _
-    exact (B.contDiff_a i j).mul (h_partial j)
+    exact (B.smooth_a i j).mul (h_partial j)
   have h_outer_partial : ∀ i : Fin d, ContDiff ℝ (⊤ : ℕ∞)
       (fun x : E => (fderiv ℝ
           (fun y : E => ∑ j : Fin d, B.a y i j *
@@ -195,7 +195,7 @@ private lemma contDiff_innerSum
       (fun T : E →L[ℝ] ℝ => T (EuclideanSpace.single j 1)) :=
     (ContinuousLinearMap.apply ℝ ℝ
       (EuclideanSpace.single j (1 : ℝ))).contDiff
-  exact (B.contDiff_a i j).mul (h_apply_smooth.comp h_fderiv_smooth)
+  exact (B.smooth_a i j).mul (h_apply_smooth.comp h_fderiv_smooth)
 
 private lemma ibp_innerSum_against_test
     {Ω : Set E} (hΩ : IsOpen Ω) (B : SmoothEllipticBilinearForm d Ω)

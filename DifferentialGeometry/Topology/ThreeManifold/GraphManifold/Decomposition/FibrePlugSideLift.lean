@@ -354,10 +354,10 @@ theorem boundedPlugSideLiftMap_injOn (t : Bool) :
   rw [E.boundedPlugSideLiftMap_eq_cutMap, E.boundedPlugSideLiftMap_eq_cutMap] at he
   by_cases hi : E.toTorus.cutCarrier.model.IsInteriorPoint (E.boundedPlugSideLiftPoint h hlin t q)
   · exact E.boundedPlugSideLiftPoint_injective h hlin hq hq'
-      (E.toTorus.cutMap_eq_of_isInteriorPoint hi he)
+      (E.toTorus.eq_of_cutMap_eq_of_interior hi he)
   by_cases hi' : E.toTorus.cutCarrier.model.IsInteriorPoint (E.boundedPlugSideLiftPoint h hlin t q')
   · exact (E.boundedPlugSideLiftPoint_injective h hlin hq' hq
-      (E.toTorus.cutMap_eq_of_isInteriorPoint hi' he.symm)).symm
+      (E.toTorus.eq_of_cutMap_eq_of_interior hi' he.symm)).symm
   rcases E.boundedPlugSideLiftPoint_radius h hlin hq hi with h1 | h1 <;>
     rcases E.boundedPlugSideLiftPoint_radius h hlin hq' hi' with h1' | h1'
   · rw [E.boundedPlugSideLiftPoint_half h hlin t h1, E.boundedPlugSideLiftPoint_half h hlin t

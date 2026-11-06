@@ -949,7 +949,7 @@ theorem exists_axis_germ {Γ : ℝ → Plane} (hΓ : ContDiff ℝ ∞ Γ) (hinj 
     rw [← hφ ha, ← hφ hb]
     exact hab
   obtain ⟨N', hN'o, hKN', -, hN'inj⟩ :=
-    DifferentialGeometry.Topology.PiecewiseLinear.exists_isOpen_injOn_of_isCompact isOpen_univ
+    DifferentialGeometry.Topology.Compactness.exists_isOpen_injOn_of_isCompact_of_locallyInjOn isOpen_univ
       hT.continuous.continuousOn (isCompact_axisSegment R) (subset_univ _) hinjK hloc
   set Ndet : Set Plane := {x | LinearMap.det (fderiv ℝ T x : Plane →ₗ[ℝ] Plane) ≠ 0}
   have hNdet : IsOpen Ndet := by

@@ -84,7 +84,7 @@ theorem lieFirstOrder_cometric_collapse (g₁ : SmoothRiemannianMetric I M) (x :
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((Module.finBasis ℝ E) k)) •
           lieFirstOrderSharpModel (I := I) g₁ x k = w := by
   classical
-  refine g1_inner_injective (I := I) g₁ x (fun u => ?_)
+  refine DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq (I := I) g₁ (fun u => ?_)
   rw [show g₁.inner x (∑ k : Fin (Module.finrank ℝ E),
         g₁.inner x w
             ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm ((Module.finBasis ℝ E) k)) •

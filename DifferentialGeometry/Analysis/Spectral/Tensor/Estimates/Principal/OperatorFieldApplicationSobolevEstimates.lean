@@ -278,24 +278,6 @@ theorem operatorFieldApplication_grad_l2
   rw [mul_pow, mul_pow, Real.sq_sqrt (by positivity : 0 ≤ 2 * Cg)]
   simpa [mul_assoc] using hsq'
 
-theorem operatorFieldApplication_h2_h3_h1
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) (s c : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (Φ : SmoothCcTensor g (s + 2) c) (U : SmoothCcTensor g 0 s)
-        (A : ℝ),
-        0 ≤ A →
-        (∀ x : M,
-          riemannianFiberNormSq (I := I) (M := M) g (s + 2) c x
-              (Φ.toSection x) ≤ A ^ 2) →
-        (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g (s + 2) c j Φ‖ ^ 2) ≤ A ^ 2 →
-        ‖ccTensorToHs (I := I) (M := M) g c (1 : ℝ)
-            (operatorFieldApply (I := I) (M := M) g (s + 2) c Φ
-              (iteratedCovGrad (I := I) g 0 s 2 U))‖ ≤
-          C * A * ‖ccTensorToHs (I := I) (M := M) g s (3 : ℝ) U‖ := by
-  exact exists_sobolev_norm_apply_second_deriv_le_of_h2_h3 (I := I) (M := M) hDim g s c
-
 theorem operatorFieldApplication_c1_h2_h1
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (r c : ℕ) :
@@ -641,25 +623,6 @@ theorem operatorFieldApplication_h2_cov_h1
             add_le_add hY0 hY1
           _ = (Cin + (Ccr * Cu + sd * Cin)) * A * N := by ring) hCsp
     _ = (Csp * K) * A * N := by dsimp [K]; ring
-
-theorem operatorFieldApplication_h3_h1
-    (g : SmoothRiemannianMetric I M) (s c : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (Φ : SmoothCcTensor g (s + 2) c) (U : SmoothCcTensor g 0 s)
-        (B0 B1 : ℝ),
-        0 ≤ B0 → 0 ≤ B1 →
-        (∀ x : M,
-          riemannianFiberNormSq (I := I) (M := M) g (s + 2) c x
-              (Φ.toSection x) ≤ B0 ^ 2) →
-        (∀ x : M,
-          riemannianFiberNormSq (I := I) (M := M) g (s + 2) (c + 1) x
-              ((covGrad (I := I) (M := M) g (s + 2) c Φ).toSection x) ≤ B1 ^ 2) →
-        ‖ccTensorToHs (I := I) (M := M) g c (1 : ℝ)
-            (operatorFieldApply (I := I) (M := M) g (s + 2) c Φ
-              (iteratedCovGrad (I := I) g 0 s 2 U))‖ ≤
-          C * (B0 + B1) *
-            ‖ccTensorToHs (I := I) (M := M) g s (3 : ℝ) U‖ := by
-  exact exists_sobolev_norm_apply_second_deriv_le_of_h3_h1 (I := I) (M := M) g s c
 
 theorem operatorFieldApplication_h3_h1._proof_1_2 : ¬2 < 4 → False := by
   omega

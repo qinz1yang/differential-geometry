@@ -108,7 +108,7 @@ theorem crossRm1ChartJoint
     x₀ hgramD
   · intro L r hr
     simpa only [CovariantDerivative.rm04Section_apply] using
-      (rm04ChartJoint (I := I) gL gC x₀ hgramL hgramC L hr)
+      (DifferentialGeometry.Geometry.Curvature.riemann04_chart_jointContMDiffOn (I := I) gL gC x₀ hgramL hgramC L hr)
   · exact ht
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
@@ -178,7 +178,7 @@ theorem nablaKRmChartJoint
             (fun a : Fin 4 => chartBasisVecFiber (I := I) x₀ (K a) p.2))
         (J ×ˢ (Set.univ : Set M)) (t, x₀) := by
     intro K t ht
-    exact rm04ChartJoint (I := I) g g x₀ hgram hgram K ht
+    exact DifferentialGeometry.Geometry.Curvature.riemann04_chart_jointContMDiffOn (I := I) g g x₀ hgram hgram K ht
   have hmain : ∀ (k : ℕ) (K : Fin (4 + k) → Fin (Module.finrank Real E)) {t : Real},
       t ∈ J → ContMDiffWithinAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) ∞
         (fun p : Real × M =>

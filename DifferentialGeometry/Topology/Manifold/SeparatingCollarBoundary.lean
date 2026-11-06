@@ -232,7 +232,8 @@ def negativeBoundaryHomeomorph :
     (frontierBoundaryHomeomorph h.toTwoSidedCollar.negativeSide
       ((morseModelWithCornersHalfSpace m).boundary (closure h.toTwoSidedCollar.negativeSide))
       (fun x => by
-        rw [h.toTwoSidedCollar.frontier_closure_negativeSide hsep]
+        rw [DifferentialGeometry.Topology.Collar.TwoSidedCollar.frontier_closure_negativeSide
+          h.toTwoSidedCollar hsep]
         exact h.negativeClosureBoundary_iff hsep x))
 
 theorem negativeBoundaryHomeomorph_coe (s : S) :
@@ -248,7 +249,8 @@ def positiveBoundaryHomeomorph :
     (frontierBoundaryHomeomorph h.toTwoSidedCollar.positiveSide
       ((morseModelWithCornersHalfSpace m).boundary (closure h.toTwoSidedCollar.positiveSide))
       (fun x => by
-        rw [h.toTwoSidedCollar.frontier_closure_positiveSide hsep]
+        rw [DifferentialGeometry.Topology.Collar.TwoSidedCollar.frontier_closure_positiveSide
+          h.toTwoSidedCollar hsep]
         exact h.positiveClosureBoundary_iff hsep x))
 
 theorem positiveBoundaryHomeomorph_coe (s : S) :

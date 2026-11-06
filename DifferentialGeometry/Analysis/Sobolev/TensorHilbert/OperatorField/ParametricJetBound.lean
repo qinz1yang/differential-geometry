@@ -68,7 +68,7 @@ theorem app_jet_sq_le
             (operatorFieldApply (I := I) (M := M) g b c Φ W)).toSection x) ≤ F x := by
     intro x
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
+      (DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le
         (I := I) (M := M) g b c Φ W j x) ?_
     rw [hF_def]
     refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) j)
@@ -147,7 +147,7 @@ theorem app_jet_sq_head
             (operatorFieldApply (I := I) (M := M) g b c Φ W)).toSection x) ≤ F x := by
     intro x
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
+      (DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le
         (I := I) (M := M) g b c Φ W j x) ?_
     rw [hF_def]
     refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) j)

@@ -46,16 +46,6 @@ theorem stage_nonnegative_volume (H : ObservedHistory.{u})
         (fun t ht => ⟨ha.1.trans_lt ht.1, ht.2.trans_le hb.2⟩) hinit
     · exact ⟨hinit, le_rfl⟩
 
-theorem stage_start_le (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
-    {t : ℝ} (ht : t ∈ H.stageDomain j) : H.time j ≤ t := by
-  cases j using Fin.lastCases with
-  | last =>
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_last, mem_Icc] at ht
-    exact ht.1
-  | cast i =>
-    simp only [ObservedHistory.stageDomain, Fin.lastCases_castSucc, mem_Ico] at ht
-    exact ht.1
-
 theorem history_nonnegative_volume (H : ObservedHistory.{u})
     {parameters : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters)
@@ -112,7 +102,7 @@ theorem history_nonnegative_volume (H : ObservedHistory.{u})
     have hvnext := event_volume_le_of_eventually (records i) V (htail.mono fun _ h => h.2)
     rw [← H.stageMetric_initial i.succ] at hnext hvnext
     obtain ⟨hs, hv⟩ := stage_nonnegative_volume H i.succ (ObservedHistory.time_mem_stageDomain H _)
-      ht (stage_start_le H _ ht) hnext
+      ht (ObservedHistory.time_le_of_mem_stageDomain H ht) hnext
     exact ⟨hs, hv.trans hvnext⟩
 
 theorem nonnegative_volume_transport {A B : OrientedThreeStage.{u}}

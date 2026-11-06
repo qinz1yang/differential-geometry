@@ -18,18 +18,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-theorem abs_ricciTensor_le_finrank_mul_sqrt_normSq0S_mul_inner
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [T2Space M] [BoundarylessManifold I M]
-    (g : SmoothRiemannianMetric I M) (x : M) (w : TangentSpace I x) :
-    |ricciTensor g x w w| ≤
-      (Module.finrank ℝ E : ℝ) *
-        Real.sqrt (normSq0S g x 4 (metricRm04At g x)) * g.inner x w w := by
-  simpa only using
-    abs_ricciTensor_self_le_finrank_mul_sqrt_normSq (I := I) (M := M) (g := g) (x := x) w
-
 theorem sqrt_le_inv_sq_of_scale_bound {r X : ℝ}
     (hr : 0 < r) (hX : 0 ≤ X) (h : r ^ 4 * X ≤ 1) :
     Real.sqrt X ≤ 1 / r ^ 2 := by

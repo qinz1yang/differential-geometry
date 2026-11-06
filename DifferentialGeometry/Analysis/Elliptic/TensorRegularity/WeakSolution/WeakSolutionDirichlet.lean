@@ -155,7 +155,7 @@ theorem tensorComponent_chartBilinIdentity_of_dirichlet
       (fun y => euclidPartial (E := E) l
           (weightedGradCoeff (I := I) (M := M) g r s T α P₀ l) y * φ y) :=
     fun l => contDiff_mul_chartTest (I := I) (M := M) α
-      (euclidPartial_contDiffOn_chartTarget (I := I) (M := M) α l
+      (euclidPartial_contDiffOn_target (I := I) (M := M) α l
         (weightedGradCoeff_contDiffOn (I := I) (M := M) g r s T α P₀ l)) hφ'
       hφ_support
   have hP_principal : ContDiff ℝ ∞
@@ -172,7 +172,7 @@ theorem tensorComponent_chartBilinIdentity_of_dirichlet
                 g r s T α P₀) x) (EuclideanSpace.single i 1)) *
               ((fderiv ℝ φ x) (EuclideanSpace.single j 1))) :=
       ContDiff.sum (fun i _ => ContDiff.sum (fun j _ =>
-        (((tensorPrincipalForm (I := I) (M := M) g α hK hK_target).contDiff_a
+        (((tensorPrincipalForm (I := I) (M := M) g α hK hK_target).smooth_a
           i j).mul ((hu_cd.fderiv_right (m := ∞)
           (by rw [show (∞ : WithTop ℕ∞) + 1 = ∞ from rfl])).clm_apply
           contDiff_const)).mul ((hφ'.fderiv_right (m := ∞)

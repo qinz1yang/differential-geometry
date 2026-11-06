@@ -64,14 +64,6 @@ lemma tensorTrivProjPushedNormSq_apply_of_notMem
   unfold tensorTrivProjPushedNormSq
   simp [hy]
 
-lemma tensorTrivProjPushedNormSq_eq_zero_off_chartTargetEuclid
-    (r s : ℕ) (α : M)
-    (S : Π b : M, TensorRSSpace r s I b)
-    (y : EuclN)
-    (hy : y ∉ chartTargetEuclid (I := I) (M := M) α) :
-    tensorTrivProjPushedNormSq (I := I) (M := M) r s α S y = 0 :=
-  tensorTrivProjPushedNormSq_apply_of_notMem (I := I) (M := M) r s α S hy
-
 lemma tensorTrivProjPushedNormSq_nonneg
     (r s : ℕ) (α : M)
     (S : Π b : M, TensorRSSpace r s I b)

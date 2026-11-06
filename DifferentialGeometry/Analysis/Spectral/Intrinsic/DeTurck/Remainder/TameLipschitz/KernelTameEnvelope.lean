@@ -456,7 +456,7 @@ theorem exists_riemannPalatini_curvatureDecomposition_with_bounds
   by
     classical
     obtain ⟨Λid, hΛid_nn, Kid, hKid_nn, qA, qB, hqAB, hID⟩ :=
-      Analysis.Parabolic.TensorSpectral.exists_riemannPalatini_decomposition_identity_with_bounds
+      DifferentialGeometry.Analysis.Parabolic.exists_riemannPalatiniDecomposition
         (I := I) (M := M) g₀ a ha_super hR hδ₀
     obtain ⟨Λrm, hΛrm_nn, hRm⟩ :=
       exists_ricciOrderZeroRiemannCoeff_metricPerturbationPath_riemannianFiberNormSq_ballUniform_sq

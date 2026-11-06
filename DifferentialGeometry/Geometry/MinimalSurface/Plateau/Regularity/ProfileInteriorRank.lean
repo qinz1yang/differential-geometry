@@ -127,7 +127,7 @@ private theorem morrey_interior_rank_of_finite_restriction
   have hζpower : ζ ^ (m + 1) = 1 := hζprimitive.pow_eq_one
   have hζne : ζ ≠ 1 := hζprimitive.ne_one (by omega)
   have hζnorm : ‖ζ‖ = 1 := Complex.norm_eq_one_of_pow_eq_one hζpower (by omega)
-  have hnotzero := hq.not_branched_height_zero_germ_of_finite_restriction
+  have hnotzero := hq.not_eventually_eq_zero_of_branched_height_difference
     S hfinite hno m (B a) eRoot hae hea heSource hechart
     hreg hpower N (fun w => L w) hsplit ζ hζpower hζne
   obtain ⟨_hW2, hWsmooth, eIso, hIso0, hIsoSource, hIsozero, hIso, hIsoInv,

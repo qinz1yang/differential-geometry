@@ -171,14 +171,6 @@ theorem partialWithin_comp_homPD {F : ℂ → M} {H H' : Set ℂ} (c : ℝ) (hc 
   rw [hv, hv']
   exact map_smul (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F H (homPD c hc z)) c v
 
-theorem conormal_formula_smul
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M) (T N : TangentSpace 𝓘(ℝ, E) x) {c : ℝ}
-    (hc : 0 < c) :
-    (Real.sqrt (g.inner x (c • T) (c • T)) * tangentTwoJacobian g (c • T) (c • N))⁻¹ •
-        (g.inner x (c • T) (c • T) • (c • N) - g.inner x (c • T) (c • N) • (c • T)) =
-      (Real.sqrt (g.inner x T T) * tangentTwoJacobian g T N)⁻¹ •
-        (g.inner x T T • N - g.inner x T N • T) :=
-  conormal_scaling_formula g x T N hc
 
 theorem inwardConormalWithin_comp_homPD
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F : ℂ → M} {H H' : Set ℂ} {c : ℝ} (hc : 0 < c)
@@ -191,7 +183,7 @@ theorem inwardConormalWithin_comp_homPD
       (inwardConormalWithin g F H (homPD c hc.ne' z) : E) := by
   unfold inwardConormalWithin gramWithin densityWithin
   rw [h1, hI]
-  exact conormal_formula_smul g _ _ _ hc
+  exact conormal_scaling_formula g _ _ _ hc
 
 theorem inwardConormalWithin_comp_homPD_of_mdiff
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F : ℂ → M} {H H' : Set ℂ} {c : ℝ} (hc : 0 < c)

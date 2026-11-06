@@ -69,7 +69,7 @@ theorem exists_disk_energy_minimizer_of_homogeneously_regular
     rw [disk_energy_inf_eq_component g γ, riemannianDiskEnergy_restrictOpen g C q]
     exact hle
   obtain ⟨_, _, _, _, _, _, _, _, _, _, _, hgeC⟩ :=
-    exists_weakly_monotone_disks_tendsto_energy_of_contMDiffOn gC γC hγC q
+    DifferentialGeometry.Geometry.exists_weakly_monotone_disk_approximation gC γC hγC q
       (hq.of_le (by simp)) hEC τ hτ hτ0 hτ1 hτ2 htrace
   have heqC := le_antisymm hleC hgeC
   have hconfC := diskMapConformalAt_of_harmonic_energy_minimizer

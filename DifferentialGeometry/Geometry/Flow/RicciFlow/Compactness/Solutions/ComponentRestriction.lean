@@ -179,7 +179,7 @@ theorem eq_of_compRestrict
     (hcomp : ∀ p : M,
       compRestrict (I := I) g₁ p t = compRestrict (I := I) g₂ p t) :
     g₁ t = g₂ t := by
-  apply DeTurck.RicciLinearization.riemannianMetric_eq_of_inner (I := I)
+  apply DifferentialGeometry.SmoothRiemannianMetric.ext_inner (I := I)
   intro x v w
   have hx := congrArg
     (fun k : SmoothRiemannianMetric I (connectedComponentOpen (I := I) x) =>

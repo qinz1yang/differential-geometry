@@ -305,7 +305,7 @@ theorem core {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       (∀ j, Ξ j < 1 / (2 * gafGraphOmega)) ∧
       ∀ j, ∀ ν ≤ eg j, ν + eg j ≤ 1 / (48 * gafGraphOmega) :=
   ⟨fun p => ⟨(C.toChain.scale_pos p).2, (C.toChain.scale_pos p).1⟩, C.toChain.stage_error_lt.2.2,
-    fun j => (C.rough.eps_lt_margin j).1, fun j _ hν => C.rough.normal_add_rough_le j hν⟩
+    fun j => (C.rough.eps_lt_margin j).1, fun j _ hν => C.rough.rank_margin j _ hν⟩
 
 end StageChainWithPlanes
 

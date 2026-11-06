@@ -31,13 +31,13 @@ theorem exists_closedDisc_regularSublevelAtlas_diffeomorph {m : ℕ}
     letI := (DifferentialGeometry.Topology.SmoothBoundaryAtlas.regularSublevel
       (bundleRadiusBoundaryModel (IB := IB) hd) (n := m) finrank_morseModel
       (radiusSquared_smooth (V := V) hd) (R ^ 2)
-      (fun z hz => mfderiv_fiberRadiusSquared_boundaryModel_ne_zero hd hR z hz)).toChartedSpace
+      (fun z hz => DifferentialGeometry.Topology.VectorBundle.radiusSquared_regular hd R hR z hz)).toChartedSpace
     ∃ Φ : Diffeomorph (morseModelWithCornersHalfSpace m) (𝓡∂ (m + 1))
       {z : TotalSpace F V // fiberRadiusSquared z ≤ R ^ 2}
       ({z | fiberRadiusSquared z ≤ R ^ 2} : Set (TotalSpace F V)) ∞,
       ∀ z, (Φ z).val = z.val :=
   exists_sublevel_diffeomorph_regularSublevelAtlas (bundleRadiusBoundaryModel (IB := IB) hd)
     (radiusSquared_smooth hd)
-    (fun z hz => mfderiv_fiberRadiusSquared_boundaryModel_ne_zero hd hR z hz)
+    (fun z hz => DifferentialGeometry.Topology.VectorBundle.radiusSquared_regular hd R hR z hz)
 
 end DifferentialGeometry.Topology.VectorBundle

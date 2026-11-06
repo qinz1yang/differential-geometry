@@ -107,7 +107,7 @@ theorem exists_rawFibreAmbient
   let ψ := G.transportRegularFibreTube φ h3 hI
   obtain ⟨L, jL, Γ, O_L, hkind, hemb, hr, hbij, hpositive, hΓ, hzero, hradial,
     hboundary, hdisjoint, hOsource, hOidentity, hOtarget⟩ :=
-    CircleFibration.exists_fibreExcisionWithBoundary W ψ
+    DifferentialGeometry.Topology.exists_compact_manifold_with_boundary_compl_image_tube_of_boundary W ψ
       (G.transportRegularFibreTube_closedRadius φ h3 hI)
   refine ⟨L, jL, Γ, O_L, hkind, hemb, hr, hbij, hpositive, hΓ, hzero, hradial,
     hboundary, hdisjoint, hOsource, hOidentity, hOtarget, ?_⟩

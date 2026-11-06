@@ -346,7 +346,7 @@ theorem diskMapConformalAt_of_harmonic_energy_minimizer
     ∀ z ∈ Metric.ball (0 : ℂ) 1, DiskMapConformalAt g (diskExtension q) z := by
   have hhol := differentiableOn_hopfDifferentialCoefficient g Metric.isOpen_ball hq hharm
   obtain ⟨qn, τn, a, hqn, _, _, ha, halim, hcore, _, henergy, _⟩ :=
-    exists_weakly_monotone_disks_tendsto_energy_of_contMDiffOn
+    DifferentialGeometry.Geometry.exists_weakly_monotone_disk_approximation
       g γ hγ q (hq.of_le (by simp)) hE τ hτ hτ0 hτ1 hτ2 htrace
   apply diskMapConformalAt_of_holomorphic_hopf_of_radial_variations g q hhol
     (hE.mono_set Metric.ball_subset_closedBall)

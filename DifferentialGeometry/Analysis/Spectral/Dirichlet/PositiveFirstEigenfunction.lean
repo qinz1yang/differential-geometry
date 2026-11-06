@@ -483,7 +483,7 @@ private theorem exists_positive_first_eigenfunction_core [NeZero d]
   obtain ⟨u, hu0, hu, hN, hmin⟩ := exists_rayleigh_minimizer hΩ hΩb hne hρm hWm hc₀ hρ0 hρB hWB
   set μ : ℝ := (∫ x in Ω, ‖hu.weakGrad x‖ ^ 2) + ∫ x in Ω, W x * u x ^ 2 with hμ
   have hμ0 : 0 ≤ μ := nonneg_h01_of_smooth_stab hΩ hWm hB0 hWB hstab hu0 hu
-  obtain ⟨hab0, hab, habE⟩ := DeGiorgi.exists_abs_h01 hΩ hΩb hu0 hu
+  obtain ⟨hab0, hab, habE⟩ := exists_abs_memW01p hΩ hΩb hu0 hu
   have hNab : (∫ x in Ω, ρ x * |u x| ^ 2) = 1 := by simpa only [sq_abs] using hN
   have hQab : (∫ x in Ω, ‖hab.weakGrad x‖ ^ 2) + ∫ x in Ω, W x * |u x| ^ 2 = μ := by
     simp only [sq_abs, habE, hμ]

@@ -299,14 +299,9 @@ theorem nonempty_of_doublePointSet_eq_sdiff_branchCarrier
     Nonempty (NormalSingularSetTriangulation D' BdM) :=
   ⟨T.deletedBranchTriangulation c hD'⟩
 
-theorem isCompact_branchCarrier (T : NormalSingularSetTriangulation D BdM) (c : T.Branch) :
-    IsCompact (T.branchCarrier c) :=
-  (T.isCompact_branchComplex_space c).image_of_continuousOn
-    (T.piece.piece.continuousOn.mono (T.branchComplex_space_subset_piece c))
-
 theorem isClosed_branchCarrier [T2Space M] (T : NormalSingularSetTriangulation D BdM)
     (c : T.Branch) : IsClosed (T.branchCarrier c) :=
-  (T.isCompact_branchCarrier c).isClosed
+  (T.branchCarrier_isCompact c).isClosed
 
 theorem iUnion_branchCarrier_ne (T : NormalSingularSetTriangulation D BdM) (c : T.Branch) :
     ⋃ b : {b : T.Branch // b ≠ c}, T.branchCarrier b.1 =

@@ -203,7 +203,7 @@ theorem cap_area_multiplicity (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
         gcongr
         exact hα' x y
       _ = _ := by rw [ENNReal.coe_mul, mul_assoc]
-  have hmain := area_piecewise_affine_cells_multiplicity g hV hP s hs hsP hsdisj hcover
+  have hmain := riemannianArea_piecewise_affine_cells_multiplicity g hV hP s hs hsP hsdisj hcover
     Aff b hΛ (fun k => openFace (face k)) σ hmatch
   rw [show u ∘ α' ∘ Λ = (u ∘ α') ∘ Λ from rfl, hmain]
   refine Finset.sum_congr rfl fun k _ => ?_

@@ -30,11 +30,6 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-theorem plateau_eq_empty_of_centres_empty (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K
-    σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V) {st : Fin 3} (h : gafStageCentres P st = ∅) :
-    gafStagePlateau P st = ∅ :=
-  StageChain.plateau_eq_empty_of_inactive h
-
 theorem domain5_eq_empty_of_centres_empty (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K
     σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V) {st : Fin 3} (h : gafStageCentres P st = ∅) :
     gafStageDomain5 P st = ∅ := by
@@ -135,7 +130,7 @@ theorem finalBase_eq_empty_of_centres_empty (C : StageChain P Kj Ξ Γ S eg c cw
 theorem rfDomain_eq_empty_of_centres_empty (C : StageChain P Kj Ξ Γ S eg c cw)
     {st : Fin 3} (h : gafStageCentres P st = ∅) :
     gafStagePlateau P st ∩ C.stageMap st ⁻¹' C.markedBase st = ∅ := by
-  rw [plateau_eq_empty_of_centres_empty P h, Set.empty_inter]
+  rw [plateau_eq_empty_of_inactive h, Set.empty_inter]
 
 end StageChain
 

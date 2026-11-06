@@ -25,21 +25,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [IsManifold I 2 M]
 
-omit [FiniteDimensional ℝ E] [IsManifold I 1 M] [IsManifold I 2 M] in
-theorem tensorBarrier_first_null_of_failure
-    {G : Real -> SmoothRiemannianMetric I M}
-    {S : TwoTensorFamily (I := I) (M := M)}
-    {epsilon delta t0 : Real}
-    (hcompact : TensorFirstNullCompactnessOn (I := I) (M := M)
-      G S epsilon delta t0)
-    (hinit_pos : ∀ x, TwoTensorPositiveDefiniteAt (I := I) (M := M)
-      (tensorBarrierFamily (I := I) (M := M) G S epsilon delta t0 t0) x)
-    (hfail : ¬ TwoTensorFamilyNonnegativeOn (I := I) (M := M)
-      (tensorBarrierFamily (I := I) (M := M) G S epsilon delta t0)
-      (Set.Icc t0 (t0 + delta))) :
-    Nonempty (TensorFirstNullData (I := I) (M := M) G S epsilon delta t0) := by
-  exact hcompact.firstNull_of_failure hinit_pos hfail
-
 private theorem firstNullOrder
     {timeDeriv laplacian drift reaction : Real}
     (htime : timeDeriv ≤ 0)
@@ -161,7 +146,7 @@ theorem shortSlab_cert
       G S epsilon delta t0 :=
     hreg.firstNullCompactness epsilon delta t0 hepsilon.1 hdelta hsub
   obtain ⟨d⟩ :=
-    tensorBarrier_first_null_of_failure (I := I) (M := M)
+    DifferentialGeometry.RicciFlow.TensorFirstNullCompactnessOn.firstNull_of_failure (I := I) (M := M)
       (G := G) (S := S) (epsilon := epsilon) (delta := delta) (t0 := t0)
       hcompact hinit_pos hfail
   have hnull_slab : TensorNullEigenvectorCondition (I := I) (M := M) G

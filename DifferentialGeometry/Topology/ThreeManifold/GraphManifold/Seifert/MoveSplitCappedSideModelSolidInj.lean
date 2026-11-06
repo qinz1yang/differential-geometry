@@ -103,10 +103,10 @@ theorem liftMap_cross {t t' : Bool} {q q' : ℂ × Circle} (hq : E.sideDom h t q
   rw [E.liftMap_eq_cutMap, E.liftMap_eq_cutMap] at he
   by_cases hi : E.toTorus.cutCarrier.model.IsInteriorPoint (E.liftPt h hlin t q)
   · exact Or.inl (E.sideLevel_eq_of_liftPt_eq h hlin hq hq'
-      (E.toTorus.cutMap_eq_of_isInteriorPoint hi he))
+      (E.toTorus.eq_of_cutMap_eq_of_interior hi he))
   by_cases hi' : E.toTorus.cutCarrier.model.IsInteriorPoint (E.liftPt h hlin t' q')
   · exact Or.inl (E.sideLevel_eq_of_liftPt_eq h hlin hq' hq
-      (E.toTorus.cutMap_eq_of_isInteriorPoint hi' he.symm)).symm
+      (E.toTorus.eq_of_cutMap_eq_of_interior hi' he.symm)).symm
   rcases E.liftPt_radius h hlin hq hi with h1 | h1 <;>
     rcases E.liftPt_radius h hlin hq' hi' with h1' | h1'
   · left

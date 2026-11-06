@@ -31,7 +31,7 @@ theorem isOpen_familyRegion_compl (hcont : ∀ i, ContinuousOn (f i) (D i))
   refine isOpen_iUnion fun i => ?_
   have hsub : (T i).inclusion '' ((T i).core.interior : Set (T i).core.Carrier) ⊆ D i :=
     (image_subset_range _ _).trans (hr i)
-  exact isOpen_image_of_injOn (E₁ := EuclideanSpace ℝ (Fin 3)) (by simp)
+  exact DifferentialGeometry.Topology.Manifold.isOpen_image_of_injOn (E₁ := EuclideanSpace ℝ (Fin 3)) (by simp)
     (T i).interior_image ((hcont i).mono hsub) ((hinj i).mono hsub)
 
 omit [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] in

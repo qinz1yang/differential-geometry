@@ -25,15 +25,6 @@ variable (g : ℝ → SmoothRiemannianMetric I M) (J : Set ℝ)
       (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (g p.1) x₀ p.2 i j)
       (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
 
-omit [CompleteSpace E] [T2Space M] [I.Boundaryless] in
-include hgram in
-theorem metricFrameComponents_contMDiffOn (x₀ : M)
-    (idx : Fin 2 → CoordinateIdx (𝕜 := ℝ) E) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => frameComp0S (metricTensorField (g p.1))
-        (coordinateFrameAt (I := I) x₀) p.2 idx)
-      (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) := by
-  exact DifferentialGeometry.Geometry.Metric.contDiffOn_metricFrameComponents g J hgram x₀ idx
 
 include hgram in
 theorem referenceCovariantMetricComponents_contMDiffOn (gRef : SmoothRiemannianMetric I M)

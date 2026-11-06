@@ -173,7 +173,7 @@ theorem exists_reducedVolume_eq_lintegral :
             (H.toHistory.stageMetric _ (T - v ^ 2)) := by
   obtain ⟨b, -, hfloor⟩ := H.exists_stageMetric_scalar_lower_bound
   exact ⟨b, fun _ hB₀ k p T v hle =>
-    reducedVolume_eq_of_scalar_lower_bound_le hfloor k p T v hB₀ hle⟩
+    reducedVolume_eq_lintegral_of_scalar_lower_bound_le H hfloor k p T v hB₀ hle⟩
 
 theorem reducedVolume_lt_top (k : Fin (H.eventCount + 1)) (p : (H.stage k).Carrier) (T : ℝ)
     {v : ℝ} (hv : 0 < v) : H.reducedVolume k p T v < ⊤ := by

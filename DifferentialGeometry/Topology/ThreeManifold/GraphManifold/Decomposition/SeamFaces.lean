@@ -172,7 +172,7 @@ theorem exists_sSideParam (c : Fin Rw.sphereCount) (b : Bool) :
         ∀ z, (V.vertex (sideVertex Rw V vlink (Rw.sphereEquiv c).1 b)).piece.map (ψ z) =
           (sSeam Rw N hN (Rw.sphereEquiv c)).collar (z, 0) := by
   have hs := sSeam_spec Rw N hN (Rw.sphereEquiv c)
-  obtain ⟨ψ, h1, h2, h3⟩ := exists_sideParam _ (sideFace Rw V vlink _ b) hs.1
+  obtain ⟨ψ, h1, h2, h3⟩ := DifferentialGeometry.Topology.Manifold.exists_smoothEmbedding_factor_of_range_eq _ (sideFace Rw V vlink _ b) hs.1
     (hs.2.2.1.trans (sideFace_image Rw V vlink _ b).symm)
     (hs.2.2.1 ▸ Rw.sharedSet_subset_interior _)
   exact ⟨ψ, h1, h2, fun z => (h3 z).trans (hs.2.1 z).symm⟩

@@ -28,57 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)
 
-theorem exists_transfer_section_sub {K U : Set M} (hK : IsCompact K) (hU : IsOpen U)
-    (hKU : K ⊆ U) :
-    ∃ O : Set M, IsOpen O ∧ K ⊆ O ∧ O ⊆ U ∧ ∃ ρ : ℝ, 0 < ρ ∧
-      ∀ Φ : M → M, ContMDiffOn I I ∞ Φ O →
-        (∀ p ∈ O, Manifold.riemannianEDist I p (Φ p) < ENNReal.ofReal ρ) →
-        ∃ v : M → TangentBundle I M, ContMDiffOn I I.tangent ∞ v O ∧
-          ∀ p ∈ O, (v p).proj = p ∧ expMapIntrinsic g hEnorm p (v p).snd = Φ p ∧
-            tanLen g (v p) = (Manifold.riemannianEDist I p (Φ p)).toReal := by
-  exact DifferentialGeometry.Geometry.Riemannian.Isotopy.exists_transfer_section_sub g hEnorm hK hU hKU
-
-
-theorem exists_CkSmall_transfer_field_sub (A : CkAtlas I M)
-    {D1 D2 U : Set M} (hD1 : IsCompact D1) (hD2 : IsCompact D2)
-    (hD12 : D1 ⊆ interior D2) (hU : IsOpen U) (hD2U : D2 ⊆ U) (k : ℕ) :
-    ∃ O : Set M, IsOpen O ∧ D2 ⊆ O ∧ O ⊆ U ∧ ∃ ρ : ℝ, 0 < ρ ∧ ∃ χ : M → ℝ,
-      ContMDiff I 𝓘(ℝ, ℝ) ∞ χ ∧ (∀ p ∈ D1, χ p = 1) ∧
-      (∀ p, χ p ∈ Icc (0 : ℝ) 1) ∧ tsupport χ ⊆ interior D2 ∧
-      ∀ ε : ℝ, 0 < ε → ∃ ε' : ℝ, 0 < ε' ∧
-        ∀ Φ : M → M, ContMDiffOn I I ∞ Φ O →
-          (∀ p ∈ O, riemannianEDistOf g p (Φ p) < ENNReal.ofReal ρ) →
-          CkCloseInAtlas A D2 k ε' Φ →
-          ∃ v : M → TangentBundle I M,
-            ContMDiff I I.tangent ∞ (secBundle (fun p => χ p • secOf v p)) ∧
-            (∀ p ∈ D1, expMapIntrinsic g hEnorm p (χ p • secOf v p) = Φ p) ∧
-            (∀ p, p ∉ D2 → χ p • secOf v p = 0) ∧
-            CkSmall g A (fun p => χ p • secOf v p) k ε := by
-  exact DifferentialGeometry.Geometry.Riemannian.Isotopy.exists_CkSmall_transfer_field_sub
-    g hEnorm A hD1 hD2 hD12 hU hD2U k
-
-
-theorem exists_compactly_supported_generator_of_ck_close_in_open [ConnectedSpace M] (A : CkAtlas I M)
-    {D1 D2 V : Set M} (hD1 : IsCompact D1) (hD2 : IsCompact D2) (hD12 : D1 ⊆ interior D2)
-    (hD2A : D2 ⊆ A.cover) (hV : IsOpen V) (hD2V : D2 ⊆ V) (k : ℕ) (hk : 1 ≤ k)
-    (ε₁ : ℝ) (hε₁ : 0 < ε₁) :
-    ∃ O : Set M, IsOpen O ∧ D2 ⊆ O ∧ O ⊆ V ∧ ∃ ρ : ℝ, 0 < ρ ∧
-      ∀ ε : ℝ, 0 < ε → ∃ ε' : ℝ, 0 < ε' ∧
-        ∀ Φ : M → M, ContMDiffOn I I ∞ Φ O →
-          (∀ p ∈ O, riemannianEDistOf g p (Φ p) < ENNReal.ofReal ρ) →
-          CkCloseInAtlas A D2 k ε' Φ →
-          ∃ (X : ∀ p : M, TangentSpace I p) (G : ℝ → M → M),
-            ContMDiff I I.tangent ∞ (secBundle X) ∧ CkSmall g A X k ε ∧
-            CkSmall g A X 1 ε₁ ∧
-            (∀ p, p ∉ D2 → X p = 0) ∧ (∀ p ∈ D1, expMapIntrinsic g hEnorm p (X p) = Φ p) ∧
-            ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun q : ℝ × M => G q.1 q.2) ∧
-            (∀ μ x, G μ (scaledExp g hEnorm X (clamp μ) x) = x) ∧
-            (∀ μ y, scaledExp g hEnorm X (clamp μ) (G μ y) = y) ∧
-            (∀ t ∈ Icc (0 : ℝ) 1, CkCloseInAtlas A D2 k ε (scaledExp g hEnorm X t)) := by
-  exact DifferentialGeometry.Geometry.Riemannian.Isotopy.exists_compactly_supported_generator_of_ck_close_in_open
-    g hEnorm A hD1 hD2 hD12 hD2A hV hD2V k hk ε₁ hε₁
-
-
 end Generic1
 
 section Generic2

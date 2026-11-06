@@ -58,7 +58,7 @@ theorem exists_rawFibreExcision
   have hI : φ.target ⊆ G.cutCarrier.interior := fun x hx => (htarget hx).2
   have hUi : φ.target ⊆ G.components.piece i := fun x hx => (htarget hx).1
   obtain ⟨K, ι, ΓK, O, hK⟩ :=
-    CircleFibration.exists_fibreExcisionWithBoundary G.cutCarrier φ h3
+    DifferentialGeometry.Topology.exists_compact_manifold_with_boundary_compl_image_tube_of_boundary G.cutCarrier φ h3
   obtain ⟨hι, hrange, hbij, hpositive, hΓKs, hΓKb, hΓK, hbK, hKrest⟩ := hK.2
   obtain ⟨_, hOs, hO, hOt⟩ := hKrest
   have ho := orientation_map_differentialEquivOfBijective_eq ι hbij hpositive

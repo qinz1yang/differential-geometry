@@ -41,11 +41,6 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 section RaisedKoszulSuccHelpers
 
-lemma raisedKoszul_norm_eq_of_sq_eq {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
-    (h : a ^ 2 = b ^ 2) : a = b := by
-  have hsqrt := congrArg Real.sqrt h
-  rwa [Real.sqrt_sq_eq_abs, Real.sqrt_sq_eq_abs, abs_of_nonneg ha, abs_of_nonneg hb] at hsqrt
-
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral in

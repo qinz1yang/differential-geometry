@@ -80,7 +80,7 @@ theorem interior_dyadic_decay [T3Space M] {G : SmoothRiemannianMetric 𝓘(ℝ, 
       ∀ (b : ℂ) (R : ℝ), 0 < R → ‖b‖ + R < 1 → ∀ k : ℕ,
         (∫ z in closedBall b (R / 2 ^ (N + k)), diskMapEnergyDensity G (diskExtension u) z) ≤
           θ ^ k * ε₀ := by
-  obtain ⟨ε₀, K, hε₀, hK, hhole⟩ := interior_hole_filling W Ghat hHR hOW hagree
+  obtain ⟨ε₀, K, hε₀, hK, hhole⟩ := exists_uniform_hole_filling_energy G W Ghat hHR hOW hagree
   obtain ⟨N, hN⟩ := dyadic_decay_of_hole_filling hε₀ hK hΛ
   refine ⟨N, K / (1 + K), ε₀, by positivity, by rw [div_lt_one (by linarith)]; linarith, hε₀,
     ?_⟩

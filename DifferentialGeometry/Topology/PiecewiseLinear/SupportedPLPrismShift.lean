@@ -26,7 +26,7 @@ theorem PLPieceIn.exists_supported_prism_shift {E : Type*} [NormedAddCommGroup E
       (∀ x ∈ P, ∀ t ∈ Icc (-1 : ℝ) 1, φ (T.map (x, t)) = T.map (x, β t)) ∧
       EqOn φ id Wᶜ := by
   have hcont : ContinuousOn T.map (P ×ˢ Icc (-1 : ℝ) 1) := hTP ▸ T.continuousOn
-  obtain ⟨a, ha, ha1, hslab⟩ := exists_pos_forall_prod_Icc_mem_of_isCompact
+  obtain ⟨a, ha, ha1, hslab⟩ := DifferentialGeometry.Topology.exists_pos_forall_prod_Icc_mem_of_isCompact
     hP.isCompact hcont isOpen_interior hzero
   let g : E → ℝ := fun _ => a / 4
   let τ := piercingHeightMove g a

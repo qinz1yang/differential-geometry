@@ -92,9 +92,6 @@ theorem arcFace_nonempty (j : Fin D.arcFaceCount) : (D.arcFace j).Nonempty := by
   rw [← D.arcAnnulus_range j]
   exact ⟨_, ⟨(⟨v, hv⟩, iccEnd false), rfl⟩⟩
 
-theorem endDisk_subset_face (h : Fin D.handleCount) (b : Bool) :
-    (D.handle h).endDisk b ⊆ D.face (D.handleFace h b) :=
-  D.handleEnd_face h b
 
 theorem arcFace_subset_face (j : Fin D.arcFaceCount) : D.arcFace j ⊆ D.face (D.arcOwner j) := by
   rw [← D.face_partition _ (D.arcOwner_kind j)]
@@ -219,7 +216,7 @@ theorem exists_disk_param (f : Fin D.faceCount) (i : D.FaceEnd f) :
       g '' diskSphere 2 = D.faceDisk f i ∩ D.faceStratumSet f (D.faceSide f i) := by
   obtain ⟨⟨h, b⟩, hhb⟩ := i
   have hmem : ∀ x : ClosedCell 2, (D.handle h).map (x, iccEnd b) ∈ D.face f := fun x =>
-    hhb ▸ D.endDisk_subset_face h b ⟨x, rfl⟩
+    hhb ▸ D.handleEnd_face h b ⟨x, rfl⟩
   refine ⟨fun x => ⟨(D.handle h).map (diskToCell x, iccEnd b), hmem _⟩,
     (((D.handle h).continuous_endMap b).comp continuous_diskToCell).subtype_mk _, ?_, ?_, ?_⟩
   · intro x x' hxx'

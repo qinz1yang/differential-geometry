@@ -146,7 +146,7 @@ theorem eventually_nonempty_boundaryLocalChartFamily_successor
   refine ⟨1 / 8, δ', Λ', by norm_num, by norm_num, hδ', hΛ', fun T hT hTΛ e he he1 Lmax _ δ₀
     hδ₀ hδ₀S W _ g B hcoll hder => ?_⟩
   obtain ⟨L₀, hL₀, hbind⟩ := hbind β hβ2 hβ1 hβ1b hβ3 Lmax
-  have hT1 := fun n => exists_interior_completion_cut (W n) (g n) (a := 4) (by norm_num)
+  have hT1 := fun n => DifferentialGeometry.Geometry.Boundary.exists_complete_metric_eqOn_ge_of_isCompact (W n) (g n) (a := 4) (by norm_num)
   choose ĝ O hcomp hO hKO heqO hle using hT1
   have heq4 : ∀ n (x : (W n).pieceInterior ⊤),
       ENNReal.ofReal 4 ≤ distanceToBoundary (W n) (g n) x →

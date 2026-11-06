@@ -624,14 +624,6 @@ theorem monotone_and_cover_of_riemannianBallOf_eq {P : PointedRiemannianManifold
     push_cast
     linarith
 
-theorem exists_mem_connectedComponent_of_monotone_cover {Y : Type*} [TopologicalSpace Y]
-    [PathConnectedSpace Y] {V : ℕ → Opens Y} (hmono : Monotone V) (hcover : ∀ x : Y, ∃ k, x ∈ V k)
-    (x y : Y) (k₀ : ℕ) :
-    ∃ k, k₀ ≤ k ∧ ∃ (hx : x ∈ V k) (hy : y ∈ V k),
-      (⟨y, hy⟩ : V k) ∈ connectedComponent (⟨x, hx⟩ : V k) := by
-  exact DifferentialGeometry.Topology.exists_mem_connectedComponent_of_monotone_cover
-    hmono hcover x y k₀
-
 theorem metricCInfConvergenceOnCompacts_localPull_of_local_flow_limit
     {X : PointedRiemannianSeq.{w, 0, 0} ThreeSpaceModel} {P : PointedRiemannianManifold.{w, 0, 0} ThreeSpaceModel}
     {W : ∀ (_ : ℕ) (n : ℕ), Opens (X.obj n).M}
@@ -1007,7 +999,7 @@ theorem neck_alternatives_of_local_flow_limit {alpha : ℝ} (halpha : 0 < alpha)
         ChartedSpace.locallyPathConnectedSpace ThreeSpace P.M
       exact pathConnectedSpace_iff_connectedSpace.mpr hconn
     obtain ⟨k, hk, hxk, hyk, hcomp⟩ :=
-      exists_mem_connectedComponent_of_monotone_cover hVmono hVcover x y k₀
+      DifferentialGeometry.Topology.exists_mem_connectedComponent_of_monotone_cover hVmono hVcover x y k₀
     have hle : metricScalarAt (G s) y ≤ C2' * a := by
       refine le_of_tendsto_of_tendsto (hlimpt k hk ⟨y, hyk⟩)
         ((hlimpt k hk ⟨x, hxk⟩).const_mul C2') ?_

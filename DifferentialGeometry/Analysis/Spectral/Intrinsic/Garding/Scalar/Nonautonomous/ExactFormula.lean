@@ -33,19 +33,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-theorem lapHs_norm_on
-    {D : RealTimeInterval}
-    (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
-    (T : D.RegularTime) {tau : ℝ}
-    (hreg : ∀ s ∈ Set.Icc (0 : ℝ) tau, (T : ℝ) - s ∈ D.regular) :
-    ∀ m : ℕ, ∃ C : ℝ, 0 ≤ C ∧
-      ∀ s ∈ Set.Icc (0 : ℝ) tau,
-        ‖lapDiffHs (I := I) (M := M) (g_fam (T : ℝ))
-          (g_fam ((T : ℝ) - s)) m‖ ≤ C := by
-  exact DifferentialGeometry.Analysis.Elliptic.exists_bound_norm_lapDiffHs_on_Icc
-    (I := I) (M := M) g_fam hG T hreg
-
 theorem lapDiffHs_apply_eq_lapDiff
     {D : RealTimeInterval}
     (g_fam : ℝ → SmoothRiemannianMetric I M)

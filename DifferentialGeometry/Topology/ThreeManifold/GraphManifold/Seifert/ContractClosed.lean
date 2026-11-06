@@ -22,9 +22,6 @@ theorem hext_of_externalCount_eq_zero (h : T.externalCount = 0) :
   intro i
   exact Fin.elim0 (i.cast h)
 
-theorem kind_eq_withBoundary_of_pairing_count_pos (h : 0 < T.pairing.count) :
-    T.cutCarrier.kind = .withBoundary := T.cutCarrier_kind_of_pos h
-
 def SeamAdjacent (a b : Fin T.components.count) : Prop :=
   a ∈ S ∧ b ∈ S ∧ ∃ k,
     (T.leftPiece k = a ∧ T.rightPiece k = b) ∨
@@ -122,20 +119,20 @@ theorem isConnected_of_seamConnected (hS : T.SeamConnected S) :
 def contractOfSeamConnected (h0 : T.externalCount = 0) (hp : 0 < T.pairing.count)
     (hS : T.SeamConnected S) : TorusPresentation W :=
   T.contract S (T.hext_of_externalCount_eq_zero S h0)
-    (T.kind_eq_withBoundary_of_pairing_count_pos hp) (T.isConnected_of_seamConnected S hS)
+    (T.cutCarrier_kind_of_pos hp) (T.isConnected_of_seamConnected S hS)
 
 theorem contractOfSeamConnected_components_count (h0 : T.externalCount = 0)
     (hp : 0 < T.pairing.count) (hS : T.SeamConnected S) :
     (T.contractOfSeamConnected S h0 hp hS).components.count =
       T.components.count - S.card + 1 :=
   T.contract_components_count S (T.hext_of_externalCount_eq_zero S h0)
-    (T.kind_eq_withBoundary_of_pairing_count_pos hp) (T.isConnected_of_seamConnected S hS)
+    (T.cutCarrier_kind_of_pos hp) (T.isConnected_of_seamConnected S hS)
 
 theorem contractOfSeamConnected_pairing_count (h0 : T.externalCount = 0)
     (hp : 0 < T.pairing.count) (hS : T.SeamConnected S) :
     (T.contractOfSeamConnected S h0 hp hS).pairing.count = T.pairing.count -
       (Finset.univ.filter fun k => T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S).card :=
   T.contract_pairing_count S (T.hext_of_externalCount_eq_zero S h0)
-    (T.kind_eq_withBoundary_of_pairing_count_pos hp) (T.isConnected_of_seamConnected S hS)
+    (T.cutCarrier_kind_of_pos hp) (T.isConnected_of_seamConnected S hS)
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation

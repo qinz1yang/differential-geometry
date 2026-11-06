@@ -177,7 +177,8 @@ theorem chart_transfer (G : SmoothRiemannianMetric 𝓘(ℝ, E) M)
     have hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ F z := hF.contMDiffAt (hs.mem_nhds hzs)
     have hXz : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ (e ∘ F) z :=
       (contMDiffAt_of_mem_maximalAtlas he (hFs z hzs)).comp z hU
-    have hF3 := laplacian_chart_eq_christoffelBilin G he (chartModelBasis E) hU
+    have hF3 := DifferentialGeometry.Geometry.HarmonicMap.laplacian_chart_eq_christoffelBilin
+      G he (chartModelBasis E) hU
       (hFs z hzs) (hharm z hzs)
     set p : E := (e ∘ F) z with hp
     have hY : extChartAt 𝓘(ℝ, E) p ∘ (e ∘ F) = e ∘ F := by

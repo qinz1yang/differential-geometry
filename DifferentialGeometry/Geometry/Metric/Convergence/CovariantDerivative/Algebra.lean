@@ -488,9 +488,9 @@ theorem diffStep_eval
                 (leviCivitaConnectionOfMetric (I := I) g₂) x) (slots a)) v)) := by
   classical
   obtain ⟨Xf, hXsm, hXv⟩ :=
-    Geometry.Riemannian.exists_contMDiff_vectorField_eq (I := I) x v
+    DifferentialGeometry.exists_contMDiff_tangentField_eq (I := I) x v
   choose Vf hVsm hVv using fun a : Fin s =>
-    Geometry.Riemannian.exists_contMDiff_vectorField_eq (I := I) x (slots a)
+    DifferentialGeometry.exists_contMDiff_tangentField_eq (I := I) x (slots a)
   have key := diffStep_apply (I := I) g₁ g₂ s S
     (ContMDiffSection.mk Xf hXsm)
     (fun a : Fin s => ContMDiffSection.mk (Vf a) (hVsm a)) x

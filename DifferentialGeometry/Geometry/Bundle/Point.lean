@@ -67,9 +67,6 @@ end DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry
 
-alias contMDiff_fiberInclusion := DifferentialGeometry.contMDiff_fiberInclusion
 @[reducible] alias vectorBundleFiberDiffeomorph := DifferentialGeometry.vectorBundleFiberDiffeomorph
-alias vectorBundleFiberDiffeomorph_apply := DifferentialGeometry.vectorBundleFiberDiffeomorph_apply
-alias vectorBundleFiberDiffeomorph_symm_mk := DifferentialGeometry.vectorBundleFiberDiffeomorph_symm_mk
 
 end DifferentialGeometry.Geometry

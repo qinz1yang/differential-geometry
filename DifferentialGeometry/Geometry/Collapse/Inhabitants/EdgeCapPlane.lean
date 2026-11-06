@@ -29,9 +29,7 @@ attribute [local instance] capExampleSigma capExampleMetricSpace capExampleEDist
   capSurfaceSigma capSurfaceMetricSpace capSurfaceEDist capSurfaceDist
   capSurfaceUniform capSurfaceEMetric capSurfacePseudo
 
-local instance :
-    IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : E3 → Type _) :=
-  Bundle.instIsContinuousRiemannianBundle capExampleMetric.toContinuousRiemannianMetric
+attribute [local instance] DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier.instIsContinuousRiemannianBundleE3TangentSpaceRealEuclideanSpaceFinOfNatNatModelWithCornersSelf
 
 open DifferentialGeometry.RicciFlow.StandardCap
 namespace DifferentialGeometry.Geometry.Collapse.EdgeCapPlane

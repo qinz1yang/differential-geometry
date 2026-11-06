@@ -51,7 +51,7 @@ theorem pos_at_right_of_nonneg_of_parabolicUpperSupport
     apply continuousOn_univ.mp
     exact hu.comp (continuous_const.prodMk continuous_id).continuousOn
       (fun y _ => ⟨⟨le_rfl, hT.le⟩, mem_univ y⟩)
-  obtain ⟨ε, hε, hinit⟩ := exists_initial_cubic_barrier K hK ⟨x, hxK⟩
+  obtain ⟨ε, hε, hinit⟩ := DifferentialGeometry.Analysis.exists_pos_mul_cube_le_of_compact hK ⟨x, hxK⟩
     hf.continuous.continuousOn hu0.continuousOn hu0K' 
     (fun y _ => hnonneg 0 ⟨le_rfl, hT.le⟩ y) hfout
   have hutime : ContinuousOn (fun s => u s x) (Icc 0 T) :=

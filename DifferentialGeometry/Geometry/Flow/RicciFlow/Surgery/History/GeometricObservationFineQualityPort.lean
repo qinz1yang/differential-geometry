@@ -40,7 +40,7 @@ private theorem splice_event_bounds
   intro q j
   by_cases hj : J.time j.succ ≤ H.horizon
   · let i : Fin H.eventCount :=
-      ⟨j.val, event_index_lt_of_birth_le_prefix_horizon hp j hj⟩
+      ⟨j.val, DifferentialGeometry.RicciFlow.Surgery.Topology.event_index_lt_of_isPrefix hp j hj⟩
     have hi : i.castLE I.count_le = j := Fin.ext rfl
     have htime : J.time j.succ = H.time i.succ := by
       rw [← hi]

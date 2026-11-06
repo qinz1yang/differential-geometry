@@ -197,7 +197,7 @@ theorem eventually_nonempty_boundaryZeroModelLocalChartFamily
   refine z2.elim fun Λ' z3 => ?_
   refine ⟨εr, δ', Λ', z3.1, z3.2.1, z3.2.2.1, z3.2.2.2.1, z3.2.2.2.2.1, fun T hT hTΛ e he he1 δ₀
     hδ₀ hδ₀S W _ g B hcoll hder => ?_⟩
-  have hT1 := fun n => exists_interior_completion_cut (W n) (g n) (a := 4) (by norm_num)
+  have hT1 := fun n => DifferentialGeometry.Geometry.Boundary.exists_complete_metric_eqOn_ge_of_isCompact (W n) (g n) (a := 4) (by norm_num)
   let ĝ := fun n => Classical.choose (hT1 n)
   let O := fun n => Classical.choose (Classical.choose_spec (hT1 n))
   have hcompletion := fun n => Classical.choose_spec (Classical.choose_spec (hT1 n))

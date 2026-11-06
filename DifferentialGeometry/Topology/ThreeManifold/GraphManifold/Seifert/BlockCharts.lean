@@ -1543,16 +1543,6 @@ theorem chartTubeMap_local {y : ℂ × Circle} (hδ : 0 < δ)
       linarith
     exact B.chartTubeMap_seamLocal m C Θ δ hg (by linarith) (by linarith) hy
 
-theorem rightPiece_eq : B.presentation.rightPiece (B.seam m) = B.piece none := by
-  have h := (B.product.port (B.port (.inr m))).property
-  rw [B.filled_port] at h
-  exact h
-
-theorem leftPiece_eq : B.presentation.leftPiece (B.seam m) = B.piece (some m) := by
-  have h := ((B.solid m).port 0).property
-  rw [B.solid_port] at h
-  exact h
-
 theorem cutMap_injective_solid :
     Function.Injective (fun x : B.presentation.components.piece (B.piece (some m)) =>
       B.presentation.cutMap x.val) := by
@@ -1562,7 +1552,7 @@ theorem cutMap_injective_solid :
   · exact he
   · have hr : B.presentation.rightPiece k = B.piece none := by
       obtain ⟨n, rfl⟩ := B.seam.surjective k
-      exact B.rightPiece_eq n
+      exact B.rightPiece_seam n
     rcases hk with ⟨hl, hr'⟩ | ⟨hr', hl⟩
     · have hp := B.presentation.right_owned k hr'
       rw [hr] at hp
@@ -1951,7 +1941,7 @@ theorem SeifertBlock.chartCoreMap_cross {W : CompactCarrier.{u}} {d : SeifertDat
     exact hmn (Option.some.inj (B.piece.injective hi))
   · have hr : B.presentation.rightPiece k = B.piece none := by
       obtain ⟨a, rfl⟩ := B.seam.surjective k
-      exact B.rightPiece_eq a
+      exact B.rightPiece_seam a
     rcases hk with ⟨hl, hr'⟩ | ⟨hr', hl⟩
     · have hp := B.presentation.right_owned k hr'
       rw [hr] at hp
@@ -2061,7 +2051,7 @@ theorem SeifertBlock.chartCoreCover {W : CompactCarrier.{u}} {d : SeifertData}
         rw [ht] at hp
         obtain ⟨m, rfl⟩ := B.seam.surjective k
         change z ∈ B.presentation.components.piece (B.presentation.leftPiece (B.seam m)) at hp
-        rw [B.leftPiece_eq] at hp
+        rw [B.leftPiece_seam] at hp
         exact False.elim (Option.some_ne_none m
           (B.piece.injective (B.presentation.piece_eq_of_mem hi hp)).symm)
       · obtain ⟨m, rfl⟩ := B.seam.surjective k
@@ -2069,7 +2059,7 @@ theorem SeifertBlock.chartCoreCover {W : CompactCarrier.{u}} {d : SeifertData}
           ((B.presentation.pairing.matching (B.seam m)).symm t)
         have hv : v.val ∈ B.presentation.components.piece (B.piece (some m)) := by
           have hp := B.presentation.left_owned (B.seam m) v.property
-          rwa [B.leftPiece_eq] at hp
+          rwa [B.leftPiece_seam] at hp
         right
         obtain ⟨y, hy, he⟩ := B.chartCoreMap_surjective m (Θ m) ⟨v.val, hv⟩
         refine ⟨m, y, hy, he.trans ?_⟩

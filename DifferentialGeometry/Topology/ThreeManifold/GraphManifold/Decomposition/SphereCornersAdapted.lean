@@ -22,18 +22,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-theorem CircleBundle.tube_disjoint {W : CompactCarrier.{u}} {R : CircleBundle W}
-    {V V' : Set R.Base} (h : Disjoint V V') : Disjoint (R.tube V) (R.tube V') := by
-  refine Set.disjoint_left.2 ?_
-  rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hyx⟩
-  have hxy : y = x := Subtype.ext hyx
-  subst hxy
-  exact Set.disjoint_left.1 h hx hy
-
-theorem CircleBundle.tube_mono {W : CompactCarrier.{u}} {R : CircleBundle W}
-    {V V' : Set R.Base} (h : V ⊆ V') : R.tube V ⊆ R.tube V' :=
-  image_mono (preimage_mono h)
-
 theorem circPlaneTargetW_disjoint {σ₁ σ₁' σ₂ σ₂' : Bool} (h : (σ₁, σ₁') ≠ (σ₂, σ₂')) :
     Disjoint (circPlaneTargetW σ₁ σ₁') (circPlaneTargetW σ₂ σ₂') := by
   refine Set.disjoint_left.2 fun u hu hu' => ?_
@@ -240,7 +228,7 @@ theorem circWideMap_square_subset_tubeW (e : sphereEdgeBundle.EdgeEnd) :
   have h := tube_circCornerChartW_image (circEndSide e) (circEndEnd e)
     (circClosedSquare_subset (show (9 / 4 : ℝ) < 5 / 2 by norm_num))
   rw [← h]
-  refine CircleBundle.tube_mono ?_
+  refine sphereCircleBundle.tube_mono_GSAFE ?_
   rintro _ ⟨v, hv, rfl⟩
   exact (circCornerChartW (circEndSide e) (circEndEnd e)).map_source
     (by rw [circCornerChartW_source]; exact circClosedSquare_subset (by norm_num) hv)
@@ -249,7 +237,7 @@ theorem circSafe_closure_disjoint : Pairwise fun e e' : sphereEdgeBundle.EdgeEnd
     Disjoint (closure (sphereCircleBundle.tube (circSafeBase e : Set sphereCircleBaseOpens)))
       (closure (sphereCircleBundle.tube (circSafeBase e' : Set sphereCircleBaseOpens))) := by
   intro e e' hne
-  exact ((CircleBundle.tube_disjoint (circTubeBaseW_disjoint hne)).mono
+  exact ((sphereCircleBundle.tube_disjoint_GSAFE (circTubeBaseW_disjoint hne)).mono
     ((closure_tube_circSafeBase e).trans (circWideMap_square_subset_tubeW e))
     ((closure_tube_circSafeBase e').trans (circWideMap_square_subset_tubeW e')))
 

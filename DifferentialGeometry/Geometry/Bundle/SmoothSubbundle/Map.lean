@@ -44,7 +44,7 @@ def map
   fiber x := Submodule.map (e x).toLinearMap (S.fiber x)
   rank := S.rank
   exists_isSubbundleFrameOn x := by
-    obtain ⟨U, s, hU, hxU, hs⟩ := S.exists_frame x
+    obtain ⟨U, s, hU, hxU, hs⟩ := S.exists_isSubbundleFrameOn x
     refine ⟨U, fun i y => e y (s i y), hU, hxU, ?_⟩
     refine ⟨?_, ?_, ?_⟩
     · intro y hy

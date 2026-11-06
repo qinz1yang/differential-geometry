@@ -169,32 +169,6 @@ private lemma indicator_scalarOnE_raw_sq_le_const_mul_tensorInner
     rw [hzero_sq]
     exact h_RHS_nn
 
-lemma le_sqrt_of_sq_le {x y : ℝ≥0∞} (h : x ^ 2 ≤ y) :
-    x ≤ y ^ ((1 : ℝ) / 2) := by
-  have h_xpow : x = (x ^ 2) ^ ((1 : ℝ) / 2) := by
-    rw [← ENNReal.rpow_natCast x 2, ← ENNReal.rpow_mul]
-    norm_num
-  conv_lhs => rw [h_xpow]
-  exact ENNReal.rpow_le_rpow h (by norm_num)
-
-lemma sqrt_ofReal_eq_ofReal_sqrt {S : ℝ} (hS : 0 ≤ S) :
-    (ENNReal.ofReal S) ^ ((1 : ℝ) / 2) = ENNReal.ofReal (Real.sqrt S) := by
-  rw [show S = Real.sqrt S * Real.sqrt S from (Real.mul_self_sqrt hS).symm,
-    ENNReal.ofReal_mul (Real.sqrt_nonneg _),
-    show (ENNReal.ofReal (Real.sqrt S)) * (ENNReal.ofReal (Real.sqrt S)) =
-      (ENNReal.ofReal (Real.sqrt S)) ^ 2 from by ring,
-    ← ENNReal.rpow_natCast _ 2, ← ENNReal.rpow_mul]
-  norm_num
-
-lemma eLpNorm_two_le_ofReal_sqrt
-    {α : Type*} [MeasurableSpace α] {μ : Measure α} {f : α → ℝ}
-    {S : ℝ} (hS : 0 ≤ S)
-    (h_sq : (eLpNorm f 2 μ) ^ 2 ≤ ENNReal.ofReal S) :
-    eLpNorm f 2 μ ≤ ENNReal.ofReal (Real.sqrt S) := by
-  have h_pow := le_sqrt_of_sq_le h_sq
-  rw [sqrt_ofReal_eq_ofReal_sqrt hS] at h_pow
-  exact h_pow
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma sq_eLpNorm_indicator_raw_le_const_mul_tensorL2Inner
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
@@ -329,7 +303,8 @@ private theorem indicator_eLpNorm_raw_le_const_mul_tensorL2Norm
     tensorL2Inner (I := I) (M := M) g r s S.toFun S.toFun with hS_total_def
   have hS_total_nn : 0 ≤ S_total := mul_nonneg hC_nn h_inner_nn
   have h_eLpNorm_le :=
-    eLpNorm_two_le_ofReal_sqrt hS_total_nn (h_sq S Idx Jdx)
+    DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean.eLpNorm_two_le_ofReal_sqrt
+      hS_total_nn (h_sq S Idx Jdx)
   have h_sqrt_factor :
       Real.sqrt S_total = Real.sqrt C *
         tensorL2Norm (I := I) (M := M) g r s S.toFun := by
@@ -777,7 +752,9 @@ theorem exists_eLpNorm_sq_pou_mul_sqrt_sum_christoffel_correction_le_const_mul_h
           ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left h_int_le hC_nn)
   set Tval : ℝ := C * ‖S‖ ^ 2 with hT_def
   have hT_nn : 0 ≤ Tval := mul_nonneg hC_nn (sq_nonneg _)
-  have h_eLpNorm_le := eLpNorm_two_le_ofReal_sqrt hT_nn h_sq
+  have h_eLpNorm_le :=
+    DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean.eLpNorm_two_le_ofReal_sqrt
+      hT_nn h_sq
   have hS_nn : 0 ≤ ‖S‖ := norm_nonneg _
   have h_sqrt_factor :
       Real.sqrt Tval = Real.sqrt C * ‖S‖ := by

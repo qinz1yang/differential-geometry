@@ -62,7 +62,7 @@ theorem volume_ball_ge_along_trace_of_isTracedRegion
         (riemannianBallOf (H.stageMetric (H.activeStage v) v)
           (A.point (H.activeStage v) le_rfl (H.activeStage_mono hvt)) r) := by
   obtain ⟨a, hat, ha, U, hU, f, hf, hinj, hcross, hlast, S, hS, hmetric, hRm⟩ :=
-    H.exists_common_flow_of_isTracedRegion t p h
+    DifferentialGeometry.PDE.RicciFlow.Surgery.Topology.exists_common_flow_of_backwardTraces H t p h
   let : SigmaCompactSpace U := isSigmaCompact_iff_sigmaCompactSpace.mp
     (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)
   have hav : a ≤ v := by change a.val ≤ v.val; rwa [ha]

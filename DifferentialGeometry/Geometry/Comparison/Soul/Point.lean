@@ -40,7 +40,7 @@ theorem subsingleton_of_compact_connected_geodesic_preserving_isometric_immersio
     (hgeodesic : preservesGeodesics gN gM iota) :
     Subsingleton N := by
   rcases Nat.eq_zero_or_pos (Module.finrank ℝ EN) with hdimN | hdimN
-  · exact subsingleton_of_preconnected_of_finrank_eq_zero IN hdimN
+  · exact DifferentialGeometry.subsingleton_of_preconnected_of_finrank_eq_zero IN hdimN
   · exfalso
     exact no_compact_positive_dimensional_geodesic_preserving_isometric_immersion
       gN gM hcomplete hsec hdimM iota hisom hgeodesic hdimN
@@ -58,7 +58,7 @@ theorem subsingleton_of_compact_connected_vanishingSecondFundamentalForm_isometr
     (hII : hisom.hasVanishingSecondFundamentalForm) :
     Subsingleton N := by
   rcases Nat.eq_zero_or_pos (Module.finrank ℝ EN) with hdimN | hdimN
-  · exact subsingleton_of_preconnected_of_finrank_eq_zero IN hdimN
+  · exact DifferentialGeometry.subsingleton_of_preconnected_of_finrank_eq_zero IN hdimN
   · exfalso
     exact
       no_compact_positive_dimensional_vanishingSecondFundamentalForm_isometric_immersion
@@ -153,12 +153,8 @@ end DifferentialGeometry.Geometry
 
 namespace DifferentialGeometry.Geometry.GeodesicPreservingSoulData
 
-alias subsingleton := DifferentialGeometry.Geometry.GeodesicPreservingSoul.subsingleton
-alias range_eq_singleton := DifferentialGeometry.Geometry.GeodesicPreservingSoul.range_eq_singleton
 end DifferentialGeometry.Geometry.GeodesicPreservingSoulData
 
 namespace DifferentialGeometry.Geometry.VanishingSecondFundamentalFormSoulData
 
-alias subsingleton := DifferentialGeometry.Geometry.Soul.subsingleton
-alias range_eq_singleton := DifferentialGeometry.Geometry.Soul.range_eq_singleton
 end DifferentialGeometry.Geometry.VanishingSecondFundamentalFormSoulData

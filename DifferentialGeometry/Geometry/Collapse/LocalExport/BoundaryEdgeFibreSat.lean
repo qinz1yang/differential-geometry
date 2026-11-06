@@ -33,15 +33,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem exists_open_nbhd_image_of_chart {E Q Wt H : Type*} [TopologicalSpace E]
-    [TopologicalSpace Q] [TopologicalSpace Wt] [TopologicalSpace H] {X : Set Wt} {f : Wt → H}
-    {Bs : Set H} (σ : E → H) (φ : E × Q → Wt) (O : Set H) (x₀ : E) (hσ : IsEmbedding σ)
-    (hO : IsOpen O) (hσr : range σ = Bs ∩ O) (hφc : Continuous φ)
-    (hφr : range φ = X ∩ f ⁻¹' range σ) (hφf : ∀ x z, f (φ (x, z)) = σ x)
-    {U' : Set Wt} (hU' : IsOpen U') {q : Wt} (hqX : q ∈ X) (hqy : f q = σ x₀) (hqU : q ∈ U') :
-    ∃ V : Set H, IsOpen V ∧ f q ∈ V ∧ V ∩ Bs ⊆ f '' (X ∩ U') := by
-  exact exists_open_image_of_product_chart σ φ O x₀ hσ hO hσr hφc hφr hφf hU' hqX hqy hqU
-
 namespace BoundaryStageChainWithBounds
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}

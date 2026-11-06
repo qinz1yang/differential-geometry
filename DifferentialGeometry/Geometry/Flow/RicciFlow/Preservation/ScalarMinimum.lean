@@ -49,7 +49,7 @@ theorem scalar_lower_bound_of_compact
     simpa [w, S'] using sub_nonneg.mpr (hinit x)
   have htime (t : ℝ) (ht : t ∈ Ioo 0 T) (x : M) :
       DifferentiableWithinAt ℝ (fun s => S'.scalar s x) (Icc 0 T) t :=
-    scalarTimeOfSolution S' hS' (K := Icc 0 T) ⟨ht.1.le, ht.2.le⟩ hslab' x
+    hS'.scalarTime (K := Icc 0 T) ⟨ht.1.le, ht.2.le⟩ hslab' x
   have hspace (t : ℝ) (x : M) :
       MDifferentiableAt I 𝓘(ℝ, ℝ) (S'.scalar t) x :=
     (scalarSmoothOfSolution S' t).mdifferentiableAt (by simp)

@@ -12,16 +12,9 @@ open scoped _root_.Topology ContinuousMap
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-omit [FiniteDimensional ℝ E] in
-theorem subcomplex_space_subset (K D : SimplicialComplex ℝ E) (hDK : D.faces ⊆ K.faces) :
-    D.space ⊆ K.space := by
-  intro x hx
-  obtain ⟨s, hs, hxs⟩ := SimplicialComplex.mem_space_iff.mp hx
-  exact K.convexHull_subset_space (hDK hs) hxs
-
 def subcomplexInclusion (K D : SimplicialComplex ℝ E) (hDK : D.faces ⊆ K.faces) :
     C(D.space, K.space) :=
-  ⟨fun x => ⟨x.1, subcomplex_space_subset K D hDK x.2⟩,
+  ⟨fun x => ⟨x.1, DifferentialGeometry.Topology.PiecewiseLinear.space_mono_of_faces_subset (K := K) (L := D) hDK x.2⟩,
     continuous_subtype_val.subtype_mk _⟩
 
 omit [FiniteDimensional ℝ E] in

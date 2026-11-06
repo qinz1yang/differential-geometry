@@ -213,25 +213,6 @@ theorem rawTensorConnLap_neg
   simp only [neg_smul, one_smul, neg_smul] at h
   exact h
 
-omit [NeZero (Module.finrank ℝ E)] in
-theorem rawTensorConnLap_frame_trace
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (T : Π b : M, TensorRSSpace r s I b) (x : M) :
-    rawTensorConnLap (I := I) g r s T x =
-      ∑ i : Fin (Module.finrank ℝ E),
-        ((TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g)).toFun
-            (covApply (TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g))
-              (smoothOrthoFrame (I := I) g x i) T) x
-            (smoothOrthoFrame (I := I) g x i x) -
-          (TensorRSNabla.tensorRSCovariantDerivative I M r s
-              (LeviCivita (I := I) g)).toFun
-            T x
-            ((LeviCivita (I := I) g).toFun
-              (smoothOrthoFrame (I := I) g x i) x
-              (smoothOrthoFrame (I := I) g x i x))) := rfl
-
 section CompactSupport
 
 variable [CompleteSpace E]

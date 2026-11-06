@@ -306,12 +306,6 @@ theorem continuous_heightRatio : Continuous C.toChain.heightRatio := by
   have hs : Continuous C.toChain.scale := (S.scaleMarker.continuous).comp hE
   exact hh.div hs fun p => (C.scale_pos p).2.2.ne'
 
-include C in
-theorem norm_mvfderiv_boundaryOriginalMap_le :
-    ∀ (p : W.Carrier) (v : TangentSpace W.model p),
-      ‖mvfderiv W.model S.boundaryOriginalMap p v‖ ≤ bder * Real.sqrt (g.inner p v v) :=
-  C.deriv_bound
-
 end BoundaryStageChainWithBounds
 
 end DifferentialGeometry.Geometry.Collapse

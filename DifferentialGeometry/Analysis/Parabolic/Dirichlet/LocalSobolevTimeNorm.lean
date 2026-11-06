@@ -110,7 +110,7 @@ theorem ae_memWkp_two_and_memLp_wkpNorm_chartInverse_of_weak_second_partials
     (m := 0) q α hΩ hΩc hΩs hΩ₀ hsub hv (fun i j p => H i j p) hH
   · intro i j
     exact ((Lp.memLp (H i j)).prodMk_left (by norm_num)).mono
-      (fun _ ht => MemWkp.zero_iff_memLp.mpr ht)
+      (fun _ ht => (MemWkp_zero _ _ _).mpr ht)
   · intro i j
     simpa only [wkpNorm_zero] using (Lp.memLp (H i j)).eLpNorm_toReal (by norm_num)
 

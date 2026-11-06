@@ -38,32 +38,6 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 
 section Coordinate
 
-theorem EdgeFamilyOn.coord_lipschitz_max
-    (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {j : X} (hj : j ∈
-        F.centres)
-    (y z : X) : |F.coord j y - F.coord j z| ≤ max (1 + σc) 0 / ρ j * dist y z := by
-  have hrj := hρ j
-  have he : ((Real.toNNReal (1 + σc) : NNReal) : ℝ) * ((ρ j)⁻¹ * dist y z) =
-      max (1 + σc) 0 / ρ j * dist y z := by
-    rw [Real.coe_toNNReal']
-    field_simp
-  unfold Collapse.EdgeFamilyOn.coord Collapse.EdgeFamilyOn.coordOfMem
-  rw [dite_eq_left hj]
-  let C := F.chart j hj
-  let hMc : CompleteSpace X := ‹CompleteSpace X›
-  let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let bR := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let cR : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    Bundle.instIsContinuousRiemannianBundle ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).toContinuousRiemannianMetric)
-  let iR : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-    radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr (hρ j))
-  let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
-  have h := C.lipschitz.dist_le_mul y z
-  change |C.coord y - C.coord z| ≤
-    ((Real.toNNReal (1 + σc) : NNReal) : ℝ) * ((ρ j)⁻¹ * @dist X mX.toDist y z) at h
-  change |C.coord y - C.coord z| ≤ max (1 + σc) 0 / ρ j * @dist X mX.toDist y z
-  linarith
-
 theorem EdgeFamilyOn.abs_deriv_le_max
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {i : X} (hi : i ∈
         F.centres)
@@ -75,7 +49,7 @@ theorem EdgeFamilyOn.abs_deriv_le_max
     ((F.contMDiffOn_coord hi).contMDiffAt (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by
         simp)
   have h := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hud
-    (fun y _ z _ => F.coord_lipschitz_max hi y z) w
+    (fun y _ z _ => F.coord_lipschitz hi y z) w
   have hg : g.inner x w w = ρ i ^ 2 := by
     have h2 : (ρ i)⁻¹ ^ 2 * ρ i ^ 2 = 1 := by
       rw [← mul_pow, inv_mul_cancel₀ hri.ne', one_pow]

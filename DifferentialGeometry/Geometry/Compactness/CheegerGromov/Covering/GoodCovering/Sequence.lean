@@ -38,7 +38,7 @@ noncomputable def seqCenter (hd : InjectivityRadiusDecay (I := I) X) (D : Real)
     seqCenter hd D P k 0 = some (X.obj k).basepoint := by
   let : MetricSpace (X.obj k).M := (P k).ms
   have : ProperSpace (X.obj k).M := (P k).proper
-  exact OrderedNet.netCenter_zero _ _ _
+  exact Metric.OrderedNet.netCenter_zero _ _ _
 
 theorem seqCenter_dist_ge (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
     (P : ∀ k : Nat, ProperMetricOn (I := I) (X.obj k)) (k : Nat) {α : Nat}
@@ -50,13 +50,13 @@ theorem seqCenter_dist_ge (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (h
   have hc' : Metric.OrderedNet.netCenter (X.obj k).basepoint (hd.lambda D)
       (hd.lambda_continuous D) α = some c := hc
   have hcO : c ≠ (X.obj k).basepoint :=
-    OrderedNet.netCenter_ne (X.obj k).basepoint (hd.lambda_continuous D)
+    Metric.OrderedNet.netCenter_ne (X.obj k).basepoint (hd.lambda_continuous D)
       (fun s => hd.lambda_pos hD s) hα hc'
-      (OrderedNet.netCenter_zero (X.obj k).basepoint (hd.lambda D)
+      (Metric.OrderedNet.netCenter_zero (X.obj k).basepoint (hd.lambda D)
         (hd.lambda_continuous D))
-  exact OrderedNet.netList_dist_ge (X.obj k).basepoint (hd.lambda_continuous D)
+  exact Metric.OrderedNet.netList_dist_ge (X.obj k).basepoint (hd.lambda_continuous D)
     (hd.lambda_antitone hD) (fun s => hd.lambda_pos hD s) α
-    (OrderedNet.netCenter_mem (X.obj k).basepoint (hd.lambda D)
+    (Metric.OrderedNet.netCenter_mem (X.obj k).basepoint (hd.lambda D)
       (hd.lambda_continuous D) α hc') hcO
 
 theorem seqCenter_edist_ge (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 0 < D)
@@ -81,7 +81,7 @@ theorem seqRadius_mem (hd : InjectivityRadiusDecay (I := I) X) {D : Real} (hD : 
   unfold seqRadius
   let : MetricSpace (X.obj k).M := (P k).ms
   have : ProperSpace (X.obj k).M := (P k).proper
-  exact OrderedNet.netRadius_mem (X.obj k).basepoint (hd.lambda_continuous D)
+  exact Metric.OrderedNet.netRadius_mem (X.obj k).basepoint (hd.lambda_continuous D)
     (hd.lambda_antitone hD) (fun s => hd.lambda_pos hD s)
       (P k).exists_dist_to_basepoint_eq α
 
@@ -98,7 +98,7 @@ theorem seqCenter_mu_hasInj (hd : InjectivityRadiusDecay (I := I) X)
   rw [← ProperMetricOn.dist_eq hd hre P k]
   have hr : seqRadius hd D P k α = dist c (X.obj k).basepoint := by
     unfold seqRadius
-    exact OrderedNet.netRadius_of_center _ _ _ α hc
+    exact Metric.OrderedNet.netRadius_of_center _ _ _ α hc
   rw [← hr]
   exact (seqRadius_mem hd hD P k α).2
 
@@ -201,14 +201,14 @@ theorem NetLimitData.tilde_disjoint (hd : InjectivityRadiusDecay (I := I) X) {D 
       (hd.lambda_continuous D) α = some x := hx
   have hy' : Metric.OrderedNet.netCenter (X.obj (L.φ k)).basepoint (hd.lambda D)
       (hd.lambda_continuous D) β = some y := hy
-  have hdisj := OrderedNet.netCenter_disjoint (X.obj (L.φ k)).basepoint
+  have hdisj := Metric.OrderedNet.netCenter_disjoint (X.obj (L.φ k)).basepoint
     (hd.lambda_continuous D) (fun s => hd.lambda_pos hD s) hαβ hx' hy'
   have hrx : seqRadius hd D P (L.φ k) α = dist x (X.obj (L.φ k)).basepoint := by
     unfold seqRadius
-    exact OrderedNet.netRadius_of_center _ _ _ α hx'
+    exact Metric.OrderedNet.netRadius_of_center _ _ _ α hx'
   have hry : seqRadius hd D P (L.φ k) β = dist y (X.obj (L.φ k)).basepoint := by
     unfold seqRadius
-    exact OrderedNet.netRadius_of_center _ _ _ β hy'
+    exact Metric.OrderedNet.netRadius_of_center _ _ _ β hy'
   have h1 : L.lamInf α / 2 ≤ hd.lambda D (dist x (X.obj (L.φ k)).basepoint) := by
     have h := hkα.1
     rw [hrx] at h
@@ -245,7 +245,7 @@ theorem NetLimitData.scaled_cover (hd : InjectivityRadiusDecay (I := I) X) {D : 
   let : MetricSpace (X.obj (L.φ k)).M := (P (L.φ k)).ms
   have : ProperSpace (X.obj (L.φ k)).M := (P (L.φ k)).proper
   have hpack := packingBound_pack hd hre pb P (L.φ k)
-  obtain ⟨m, hm⟩ := OrderedNet.netList_passes (X.obj (L.φ k)).basepoint
+  obtain ⟨m, hm⟩ := Metric.OrderedNet.netList_passes (X.obj (L.φ k)).basepoint
     (hd.lambda_continuous D) (hd.lambda_antitone hD) (fun s => hd.lambda_pos hD s)
     hpack r
   have hpast : Metric.OrderedNet.availSet (X.obj (L.φ k)).basepoint (hd.lambda D)
@@ -258,22 +258,22 @@ theorem NetLimitData.scaled_cover (hd : InjectivityRadiusDecay (I := I) X) {D : 
     rcases hm with hm | ⟨c, hc, hcr⟩
     · exact Or.inl hm
     · exact Or.inr ⟨c, hc, lt_of_le_of_lt hp hcr⟩
-  obtain ⟨c, hcmem, hcd, hcb⟩ := OrderedNet.netList_cover (X.obj (L.φ k)).basepoint
+  obtain ⟨c, hcmem, hcd, hcb⟩ := Metric.OrderedNet.netList_cover (X.obj (L.φ k)).basepoint
     (hd.lambda_continuous D) (hd.lambda_antitone hD) p m hpast
   obtain ⟨γ, hγlen, hγc⟩ := List.mem_iff_getElem.mp hcmem
   have hγm : γ ≤ m := Nat.lt_succ_iff.mp (hγlen.trans_le
-    (OrderedNet.netList_length_le (X.obj (L.φ k)).basepoint (hd.lambda D)
+    (Metric.OrderedNet.netList_length_le (X.obj (L.φ k)).basepoint (hd.lambda D)
       (hd.lambda_continuous D) m))
   have hcenter : Metric.OrderedNet.netCenter (X.obj (L.φ k)).basepoint (hd.lambda D)
       (hd.lambda_continuous D) γ = some c := by
-    rw [OrderedNet.netCenter_of_stage (X.obj (L.φ k)).basepoint (hd.lambda D)
+    rw [Metric.OrderedNet.netCenter_of_stage (X.obj (L.φ k)).basepoint (hd.lambda D)
       (hd.lambda_continuous D) hγm hγlen, List.getElem?_eq_getElem hγlen, hγc]
-  have hγA : γ < pb.A r := OrderedNet.netCenter_index_lt (X.obj (L.φ k)).basepoint
+  have hγA : γ < pb.A r := Metric.OrderedNet.netCenter_index_lt (X.obj (L.φ k)).basepoint
     (hd.lambda_continuous D) (hd.lambda_antitone hD) (fun s => hd.lambda_pos hD s)
     hpack γ hcenter (hcd.trans hp)
   have hrad : seqRadius hd D P (L.φ k) γ = dist c (X.obj (L.φ k)).basepoint := by
     unfold seqRadius
-    exact OrderedNet.netRadius_of_center _ _ _ γ hcenter
+    exact Metric.OrderedNet.netRadius_of_center _ _ _ γ hcenter
   have hwγ := hk γ (Finset.mem_range.mpr hγA)
   rw [hrad] at hwγ
   refine ⟨γ, hγA, c, hcenter, ?_⟩
@@ -414,10 +414,10 @@ theorem NetLimitData.rInf_close (hd : InjectivityRadiusDecay (I := I) X) {D : Re
         (hd.lambda_continuous D) β = some y := hy
     have hrx : seqRadius hd D P (L.φ k) α = dist x (X.obj (L.φ k)).basepoint := by
       unfold seqRadius
-      exact OrderedNet.netRadius_of_center _ _ _ α hx'
+      exact Metric.OrderedNet.netRadius_of_center _ _ _ α hx'
     have hry : seqRadius hd D P (L.φ k) β = dist y (X.obj (L.φ k)).basepoint := by
       unfold seqRadius
-      exact OrderedNet.netRadius_of_center _ _ _ β hy'
+      exact Metric.OrderedNet.netRadius_of_center _ _ _ β hy'
     rw [hrx, hry]
     have h1 := dist_triangle y x (X.obj (L.φ k)).basepoint
     have h2 := dist_triangle y w x
@@ -584,7 +584,7 @@ theorem NetLimitData.inter_count (hd : InjectivityRadiusDecay (I := I) X) {D : R
       _ = 10 * lam0 := by ring
   have hrxα : seqRadius hd D P (L.φ k) α = dist xα (X.obj (L.φ k)).basepoint := by
     unfold seqRadius
-    exact OrderedNet.netRadius_of_center _ _ _ α hxα'
+    exact Metric.OrderedNet.netRadius_of_center _ _ _ α hxα'
   have hrkα : dist xα (X.obj (L.φ k)).basepoint ≤ 2 * lam0 * (α : Real) := by
     have h := (seqRadius_mem hd hD P (L.φ k) α).2
     rw [hrxα] at h
@@ -600,7 +600,7 @@ theorem NetLimitData.inter_count (hd : InjectivityRadiusDecay (I := I) X) {D : R
             dist (yf β) xα + dist xα (X.obj (L.φ k)).basepoint := dist_triangle _ _ _
         _ ≤ 10 * lam0 + 2 * lam0 * (α : Real) := add_le_add (hyd0 β hβ) hrkα
         _ = 2 * lam0 * (α : Real) + 10 * lam0 := add_comm _ _
-    exact OrderedNet.netCenter_index_lt (X.obj (L.φ k)).basepoint
+    exact Metric.OrderedNet.netCenter_index_lt (X.obj (L.φ k)).basepoint
       (hd.lambda_continuous D) (hd.lambda_antitone hD) (fun s => hd.lambda_pos hD s)
       hpack β hyβ' hdyO
   have hsep : ∀ b c : {β // β ∈ J}, b ≠ c →
@@ -612,16 +612,16 @@ theorem NetLimitData.inter_count (hd : InjectivityRadiusDecay (I := I) X) {D : R
         (hd.lambda_continuous D) (b : Nat) = some (yf b) := hyf b b.2
     have hyc : Metric.OrderedNet.netCenter (X.obj (L.φ k)).basepoint (hd.lambda D)
         (hd.lambda_continuous D) (c : Nat) = some (yf c) := hyf c c.2
-    have hne := OrderedNet.netCenter_ne (X.obj (L.φ k)).basepoint
+    have hne := Metric.OrderedNet.netCenter_ne (X.obj (L.φ k)).basepoint
       (hd.lambda_continuous D) (fun s => hd.lambda_pos hD s) hidx hyb hyc
     have hmb : yf b ∈ Metric.OrderedNet.netList (X.obj (L.φ k)).basepoint (hd.lambda D)
         (hd.lambda_continuous D) (max (b : Nat) (c : Nat)) :=
-      (OrderedNet.netList_prefix _ _ _ (le_max_left _ _)).subset
-        (OrderedNet.netCenter_mem _ _ _ _ hyb)
+      (Metric.OrderedNet.netList_prefix _ _ _ (le_max_left _ _)).subset
+        (Metric.OrderedNet.netCenter_mem _ _ _ _ hyb)
     have hmc : yf c ∈ Metric.OrderedNet.netList (X.obj (L.φ k)).basepoint (hd.lambda D)
         (hd.lambda_continuous D) (max (b : Nat) (c : Nat)) :=
-      (OrderedNet.netList_prefix _ _ _ (le_max_right _ _)).subset
-        (OrderedNet.netCenter_mem _ _ _ _ hyc)
+      (Metric.OrderedNet.netList_prefix _ _ _ (le_max_right _ _)).subset
+        (Metric.OrderedNet.netCenter_mem _ _ _ _ hyc)
     have hdyO : dist (yf b) (X.obj (L.φ k)).basepoint ≤
         dist xα (X.obj (L.φ k)).basepoint + 10 * lam0 := by
       calc
@@ -630,7 +630,7 @@ theorem NetLimitData.inter_count (hd : InjectivityRadiusDecay (I := I) X) {D : R
         _ ≤ 10 * lam0 + dist xα (X.obj (L.φ k)).basepoint :=
           add_le_add (hyd0 b b.2) le_rfl
         _ = dist xα (X.obj (L.φ k)).basepoint + 10 * lam0 := add_comm _ _
-    exact OrderedNet.netList_separated (X.obj (L.φ k)).basepoint
+    exact Metric.OrderedNet.netList_separated (X.obj (L.φ k)).basepoint
       (hd.lambda_continuous D) (hd.lambda_antitone hD) (fun s => hd.lambda_pos hD s)
       (max (b : Nat) (c : Nat)) hmb hmc hne hdyO
   have hcont : ∀ b : {β // β ∈ J},
@@ -643,7 +643,7 @@ theorem NetLimitData.inter_count (hd : InjectivityRadiusDecay (I := I) X) {D : R
     have hrβ : seqRadius hd D P (L.φ k) (b : Nat) =
         dist (yf b) (X.obj (L.φ k)).basepoint := by
       unfold seqRadius
-      exact OrderedNet.netRadius_of_center _ _ _ _ hyβ'
+      exact Metric.OrderedNet.netRadius_of_center _ _ _ _ hyβ'
     have hwβ := hkall (b : Nat) (Finset.mem_range.mpr (hcap (b : Nat) hβJ))
     rw [hrβ] at hwβ
     have hwα := hkα

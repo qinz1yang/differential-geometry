@@ -44,24 +44,6 @@ section Barrier
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace Real X]
 
-theorem upper_deriv_eq
-    {f F G : X → Real} {x : X}
-    (hf : DifferentiableAt Real f x)
-    (hF : DifferentiableAt Real F x) (hG : DifferentiableAt Real G x)
-    (hFup : f ≤ᶠ[nhds x] F) (hGup : f ≤ᶠ[nhds x] G)
-    (hFx : F x = f x) (hGx : G x = f x) :
-    fderiv Real F x = fderiv Real G x := by
-  exact DifferentialGeometry.Analysis.fderiv_eq_of_upper_barriers hf hF hG hFup hGup hFx hGx
-
-theorem not_diff_two_upper
-    {f F G : X → Real} {x : X}
-    (hF : DifferentiableAt Real F x) (hG : DifferentiableAt Real G x)
-    (hFup : f ≤ᶠ[nhds x] F) (hGup : f ≤ᶠ[nhds x] G)
-    (hFx : F x = f x) (hGx : G x = f x)
-    (hne : fderiv Real F x ≠ fderiv Real G x) :
-    ¬ DifferentiableAt Real f x := by
-  exact DifferentialGeometry.Analysis.not_differentiableAt_of_upper_barriers hF hG hFup hGup hFx hGx hne
-
 end Barrier
 
 omit [SigmaCompactSpace M] in

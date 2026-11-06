@@ -254,7 +254,7 @@ theorem observedHistoryWidthValue_upperRightDiniLE_of_slabIncrementBounds
           hc hscalar i hdomain htE
       have hmul := mul_le_mul_of_nonneg_right hhalf hWt
       linarith
-    exact upperRightDiniLE_of_incrementBound hc htm.1 hVW hVt hWt le_rfl hbound
+    exact DifferentialGeometry.Analysis.upperRightDiniLE_of_incrementBound hc htm.1 hVW hVt hWt le_rfl hbound
   · have hdomain : t ∈ Icc (H.time (Fin.last H.eventCount)) H.horizon := by
       have hm := historyStageAt_mem H T
       rw [hi] at hm
@@ -323,7 +323,7 @@ theorem observedHistoryWidthValue_upperRightDiniLE_of_slabIncrementBounds
           hc hscalar hfin hdomain htE
       have hmul := mul_le_mul_of_nonneg_right hhalf hWt
       linarith
-    exact upperRightDiniLE_of_incrementBound hc htm.1 hVW hVt hWt le_rfl hbound
+    exact DifferentialGeometry.Analysis.upperRightDiniLE_of_incrementBound hc htm.1 hVW hVt hWt le_rfl hbound
 
 theorem observedHistoryWidthValue_upperRightDiniLE_of_historyIncoming
     (H : ObservedHistory.{u})

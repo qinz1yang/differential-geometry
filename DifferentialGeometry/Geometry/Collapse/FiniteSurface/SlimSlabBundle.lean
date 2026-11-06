@@ -116,7 +116,7 @@ theorem exists_trivial_proper_slab_of_enclosure [FiniteDimensional ℝ E] [I.Bou
   have hprop : IsProperMap f := isProperMap_realSlabMap hW hη.continuousOn hK hKW hencl
   have : LocallyCompactSpace (lineBallOpens r) := (lineBallOpens r).isOpen.locallyCompactSpace
   have : SigmaCompactSpace (realSlabOpens W hW η hη.continuousOn r) :=
-    sigmaCompactSpace_of_isProperMap hprop
+    DifferentialGeometry.Topology.Ehresmann.sigmaCompactSpace_of_isProperMap hprop
   exact ⟨hf, hsub, hprop, fun R hR hRr =>
     exists_trivialization_over_lineBall_of_proper f hf hprop hsub hR hRr⟩
 

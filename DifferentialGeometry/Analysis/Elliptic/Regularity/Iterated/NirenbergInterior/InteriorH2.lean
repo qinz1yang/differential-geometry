@@ -270,7 +270,7 @@ lemma chosenMthMixedPartialChartPushedU_ae_zero_off_chartImagePOUTsupport
       have hw_li := locallyIntegrableOn_diff_chartImagePOUTsupport_of_memLp_two
         (I := I) (M := M) (α := α) (f := _) h_chosen_memLp
       rw [chosenMthMixedPartialChartPushedU_succ]
-      exact DeGiorgi.HasWeakPartialDeriv.ae_eq_zero_on_open_of_ae_eq_zero hΩ_open hU_open hU_sub
+      exact DeGiorgi.HasWeakPartialDeriv.ae_eq_zero_on_open hΩ_open hU_open hU_sub
         (i := dirs (Fin.last m)) h_isWeak hw_li h_ih_zero
 
 omit [NeZero (Module.finrank ℝ E)] in

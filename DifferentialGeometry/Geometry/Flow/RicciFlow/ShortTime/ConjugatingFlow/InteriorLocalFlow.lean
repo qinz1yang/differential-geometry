@@ -55,33 +55,6 @@ theorem interior_local_flow_existence
               (Set.Icc (0 : ℝ) T) t) :=
   time_dependent_vf_chart_local_picard_with_lipschitz (I := I) X_DT α hCont hLip
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-theorem chartCover_orbit_hasMFDerivWithinAt
-    (X : ℝ → ∀ x : M, TangentSpace I x)
-    (T : ℝ) (Φcc : ℝ → M → M)
-    (hper : ∀ α : M, ChartLocalPicardData (I := I) X α)
-    (hTle : ∀ α : M, T ≤ (hper α).T)
-    (hrepr : ∀ x : M, ∃ α : M, x ∈ (hper α).U ∧ ∀ s : ℝ, Φcc s x =
-      (chartAt H α).symm (I.symm ((hper α).flow (I ((chartAt H α) x)) s)))
-    (hconf : ∀ x : M, ∀ α : M, x ∈ (hper α).U →
-      ∀ t : ℝ, 0 < t → t < T →
-        ((hper α).flow (I ((chartAt H α) x))) ⁻¹' (Set.range I) ∈
-          𝓝[Set.Icc (0 : ℝ) (hper α).T] t)
-    (htgt : ∀ x : M, ∀ α : M, x ∈ (hper α).U →
-      ∀ t : ℝ, 0 < t → t < T →
-        (hper α).flow (I ((chartAt H α) x)) t ∈ (extChartAt I α).target) :
-    ∀ t : ℝ, 0 < t → t < T → ∀ x : M, ∃ α : M, x ∈ (hper α).U ∧
-      (∀ s : ℝ, Φcc s x =
-        (chartAt H α).symm (I.symm ((hper α).flow (I ((chartAt H α) x)) s))) ∧
-      HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun s : ℝ => Φcc s x)
-        (Set.Icc (0 : ℝ) (hper α).T) t
-        ((mfderivWithin 𝓘(ℝ, E) I (extChartAt I α).symm (Set.range I)
-            ((hper α).flow (I ((chartAt H α) x)) t)) ∘L
-          ((ContinuousLinearMap.id ℝ ℝ).smulRight (X t (Φcc t x)))) := by
-  exact DifferentialGeometry.Analysis.ODE.chartCover_orbit_hasMFDerivWithinAt (I := I)
-    X T Φcc hper hTle hrepr hconf htgt
-
 structure ChartFlowEngineInputs
     (X : ℝ → ∀ x : M, TangentSpace I x)
     (hper : ∀ α : M, ChartLocalPicardData (I := I) X α)

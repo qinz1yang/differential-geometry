@@ -253,7 +253,7 @@ theorem nirenberg_principal_decomposition
   have h_diffQuot_a_cont : ∀ i j : Fin d,
       Continuous (DifferentialGeometry.Analysis.Sobolev.diffQuot k h
         (fun y : E => B.a y i j)) :=
-    fun i j => continuous_diffQuot_of_contDiff (d := d) (B.contDiff_a i j) k h
+    fun i j => continuous_diffQuot_of_contDiff (d := d) (B.smooth_a i j) k h
   have h_diffQuot_u_cont :
       Continuous (DifferentialGeometry.Analysis.Sobolev.diffQuot k h u) :=
     continuous_diffQuot_of_contDiff (d := d) hu k h

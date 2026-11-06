@@ -503,9 +503,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] capExampleSigma capExampleMetricSpace capExampleEDist
   capExampleDist capExampleUniform capExampleEMetric capExamplePseudo capExampleBundle
   capExampleRiemannian capExampleComplete capExampleProper capExampleDimension
-local instance :
-    IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : E3 → Type _) :=
-  Bundle.instIsContinuousRiemannianBundle capExampleMetric.toContinuousRiemannianMetric
+attribute [local instance] DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier.instIsContinuousRiemannianBundleE3TangentSpaceRealEuclideanSpaceFinOfNatNatModelWithCornersSelf
 
 theorem sourceSlab_subset_ball :
     (sourceSlab : Set E3) ⊆ ball (capExampleAxis 0) (20 * capExampleDelta) := by

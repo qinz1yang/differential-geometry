@@ -30,7 +30,7 @@ theorem modelHaar_frontier_range_eq_zero [HasSmoothBoundary E H I] :
     modelHaar (E := E) (frontier (Set.range I)) = 0 := by
   let μ : Measure E := (Module.finBasis ℝ E).addHaar
   have hμ : μ (frontier (Set.range I)) = 0 := by
-    exact HasSmoothBoundary.range_frontier_basisAddHaar_volume_zero I
+    exact (inferInstance : HasSmoothBoundary E H I).range_frontier_basis_addHaar_zero
   have hac : modelHaar (E := E) ≪ μ :=
     Measure.absolutelyContinuous_isAddHaarMeasure (modelHaar (E := E)) μ
   exact hac hμ

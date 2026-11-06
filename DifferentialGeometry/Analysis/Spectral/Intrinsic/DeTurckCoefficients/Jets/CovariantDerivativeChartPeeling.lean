@@ -71,22 +71,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [BoundarylessManifold I M] in
-lemma norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJetNormSum_uniform
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) (P : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (X : SmoothCcTensor g r s) (p l : ℕ), l + p ≤ P →
-        ∀ (Idx : Fin r → Fin (Module.finrank ℝ E))
-          (Jdx : Fin (s + p) → Fin (Module.finrank ℝ E)),
-          ∀ y ∈ chartImagePOUTsupport (I := I) (M := M) α,
-            ‖iteratedFDeriv ℝ l
-                (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p)
-                  (iteratedCovGrad (I := I) g r s p X) α Idx Jdx) y‖ ≤
-              C * euclideanChartComponentJetNormSum (I := I) (M := M) g r s X α (l + p) y := by
-  simpa using
-    DifferentialGeometry.Analysis.Sobolev.norm_iteratedFDeriv_iteratedCovGrad_le_chartJetNorm
-      (I := I) (M := M) g r s α P
-
-omit [BoundarylessManifold I M] in
 lemma norm_iteratedFDeriv_iteratedCovGradComponent_le_euclideanChartComponentJetNormSum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (X : SmoothCcTensor g r s) (α : M) (P : ℕ) :

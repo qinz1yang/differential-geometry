@@ -2445,7 +2445,7 @@ theorem CollarChart.exists_boxField (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
           (hopen Ω inter_subset_left hΩ).mem_nhds (mem_image_of_mem _ hp₀Ω)
         filter_upwards [hU] with x hx
         obtain ⟨p, hp, rfl⟩ := hx
-        rw [DifferentialGeometry.Topology.Morse.tangentTrivializationAt_apply I (box p₀) (box p)
+        rw [DifferentialGeometry.Analysis.ODE.tangentTrivializationAt_apply (I := I) (box p₀) (box p)
           hp.2 _, hZbox p hp.1, hinvl p hp.1]
         have hext : MDifferentiableAt I 𝓘(ℝ, Fin n → ℝ) (extChartAt I (box p₀)) (box p) := by
           refine (contMDiffAt_extChartAt' (I := I) (n := ∞) (x := box p₀) ?_).mdifferentiableAt
@@ -4022,7 +4022,7 @@ theorem exists_adaptedFields {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) �
     have hfib : (fun y : M => (trivializationAt (Fin n → ℝ) (TangentSpace I) z₀
         ⟨y, Yf i y⟩).2) =ᶠ[𝓝 x] (fun y => Yt i (e y)) := by
       filter_upwards [hWo.mem_nhds hx] with y hy
-      rw [DifferentialGeometry.Topology.Morse.tangentTrivializationAt_apply I z₀ y hy.1 (Yf i y)]
+      rw [DifferentialGeometry.Analysis.ODE.tangentTrivializationAt_apply (I := I) z₀ y hy.1 (Yf i y)]
       exact hYe i y hy.1
     have hc : ContMDiffAt I 𝓘(ℝ, Fin n → ℝ) ∞ (fun y => Yt i (e y)) x := by
       have h1 : ContMDiffAt 𝓘(ℝ, Fin n → ℝ) 𝓘(ℝ, Fin n → ℝ) ∞ (Yt i) (e x) :=

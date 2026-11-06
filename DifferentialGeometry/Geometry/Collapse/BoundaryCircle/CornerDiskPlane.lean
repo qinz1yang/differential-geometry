@@ -69,21 +69,21 @@ theorem exists_edgeDiskPlane {Bs : Bases C.toChain}
     exact ⟨hmem.1, by rw [mem_preimage, mem_singleton_iff, hf, hf]⟩
   refine ⟨DifferentialGeometry.Geometry.Submanifold.slicePlane
     (IF := 𝓡∂ 2) (I := W.model) φ 0 w₀, ?_, ?_, ?_⟩
-  · rw [finrank_slicePlane hφ]
+  · rw [DifferentialGeometry.Geometry.Submanifold.finrank_slicePlane hφ]
     exact finrank_euclideanSpace_fin
   · intro v hv
     have hf₂ : MDifferentiableAt W.model
         𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
         (C.toChain.stageMap 1) (φ (0, w₀)) :=
       (C.stageMap_contMDiff 1 _).mdifferentiableAt (by simp)
-    have h := mfderiv_eq_zero_of_mem_slicePlane hφd hf₂ (fun w => by rw [hf, hf]) v hv
+    have h := DifferentialGeometry.Geometry.Submanifold.mfderiv_eq_zero_of_mem_slicePlane hφd hf₂ (fun w => by rw [hf, hf]) v hv
     have h' : mvfderiv W.model (C.toChain.stageMap 1) (φ (0, w₀)) v =
         mfderiv W.model 𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
           (C.toChain.stageMap 1) (φ (0, w₀)) v := rfl
     rw [h', h]
     rfl
   · intro G hG hconst v hv
-    have h := mfderiv_eq_zero_of_mem_slicePlane hφd hG
+    have h := DifferentialGeometry.Geometry.Submanifold.mfderiv_eq_zero_of_mem_slicePlane hφd hG
       (fun w => hconst _ (hslice w)) v hv
     have h' : mvfderiv W.model G (φ (0, w₀)) v = mfderiv W.model 𝓘(ℝ, ℝ) G (φ (0, w₀)) v := rfl
     rw [h', h]

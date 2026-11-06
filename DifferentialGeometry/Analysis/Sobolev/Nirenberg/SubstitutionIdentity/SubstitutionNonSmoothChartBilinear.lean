@@ -98,17 +98,6 @@ lemma fChart_memLp_volume_restrict
     hK_0_compact.isClosed.measurableSet hK_0_in
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma weakPartial_memLp_volume_restrict_compact
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
-    {g : SmoothRiemannianMetric I M} {α : M}
-    (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
-    (i : Fin (Module.finrank ℝ E))
-    {K : Set EuclN} (hK_compact : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    MemLp (D.weakPartial i) 2 ((volume : Measure EuclN).restrict K) :=
-  D.weak_partial_locally_memLp i K hK_compact hK_in
-
-omit [NeZero (Module.finrank ℝ E)] in
 lemma weakPartial_memLp_volume_restrict_cthickening
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
@@ -385,8 +374,7 @@ lemma weakPartial_aestronglyMeasurable_restrict
     (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
     AEStronglyMeasurable (D.weakPartial i)
       ((volume : Measure EuclN).restrict K) :=
-  (weakPartial_memLp_volume_restrict_compact (I := I) (M := M) D i
-    hK_compact hK_in).aestronglyMeasurable
+  (D.weak_partial_locally_memLp i K hK_compact hK_in).aestronglyMeasurable
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma uChart_aestronglyMeasurable_restrict

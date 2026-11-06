@@ -22,10 +22,6 @@ theorem cos_comparisonAngle {a b c : ℝ} (ha : 0 < a) (hb : 0 < b)
     Real.cos (comparisonAngle a b c) = comparisonCosine a b c :=
   Geometry.Comparison.Toponogov.cos_comparisonAngle ha hb hca hac
 
-theorem comparisonAngle_scale {a b c scale : ℝ} (hscale : 0 < scale) :
-    comparisonAngle (scale * a) (scale * b) (scale * c) = comparisonAngle a b c :=
-  Geometry.Comparison.Toponogov.comparisonAngle_scale a b c hscale
-
 theorem comparisonSideInequalities_limit {a b c : ℕ → ℝ} {a₀ b₀ c₀ : ℝ}
     (ha : Tendsto a atTop (nhds a₀)) (hb : Tendsto b atTop (nhds b₀))
     (hc : Tendsto c atTop (nhds c₀)) (hca : ∀ j, |a j - b j| ≤ c j)

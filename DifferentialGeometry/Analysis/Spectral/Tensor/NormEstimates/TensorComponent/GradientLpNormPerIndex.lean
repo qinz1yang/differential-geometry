@@ -51,28 +51,13 @@ private local instance tensorRSRiemannianNormedAddCommGroup
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-lemma sqrt_add_le_sqrt_add_sqrt {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    Real.sqrt (a + b) ≤ Real.sqrt a + Real.sqrt b := by
-  have h_sum_nn : 0 ≤ a + b := add_nonneg ha hb
-  have h_sa_nn : 0 ≤ Real.sqrt a := Real.sqrt_nonneg _
-  have h_sb_nn : 0 ≤ Real.sqrt b := Real.sqrt_nonneg _
-  have h_sum_sq_nn : 0 ≤ Real.sqrt a + Real.sqrt b := add_nonneg h_sa_nn h_sb_nn
-  have h_lhs_sq : Real.sqrt (a + b) ^ 2 = a + b := Real.sq_sqrt h_sum_nn
-  have h_rhs_sq : (Real.sqrt a + Real.sqrt b) ^ 2 =
-      a + b + 2 * (Real.sqrt a * Real.sqrt b) := by
-    rw [add_pow_two, Real.sq_sqrt ha, Real.sq_sqrt hb]; ring
-  have h_cross_nn : 0 ≤ 2 * (Real.sqrt a * Real.sqrt b) := by positivity
-  have h_sq_le : Real.sqrt (a + b) ^ 2 ≤ (Real.sqrt a + Real.sqrt b) ^ 2 := by
-    rw [h_lhs_sq, h_rhs_sq]; linarith
-  exact (abs_le_of_sq_le_sq' h_sq_le h_sum_sq_nn).2
-
 lemma sqrt_add3_le_sum {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
     Real.sqrt (a + b + c) ≤ Real.sqrt a + Real.sqrt b + Real.sqrt c := by
   have h_ab_nn : 0 ≤ a + b := add_nonneg ha hb
   have h_step1 : Real.sqrt (a + b + c) ≤ Real.sqrt (a + b) + Real.sqrt c :=
-    sqrt_add_le_sqrt_add_sqrt h_ab_nn hc
+    DifferentialGeometry.Analysis.sqrt_add_le_add_sqrt (a + b) c h_ab_nn hc
   have h_step2 : Real.sqrt (a + b) ≤ Real.sqrt a + Real.sqrt b :=
-    sqrt_add_le_sqrt_add_sqrt ha hb
+    DifferentialGeometry.Analysis.sqrt_add_le_add_sqrt a b ha hb
   linarith
 
 lemma coe_nnnorm_eq_ofReal_norm {X : Type*} [SeminormedAddCommGroup X]
@@ -122,7 +107,7 @@ lemma sqrt_sum_le_sum_sqrt_fin {n : ℕ} (a : Fin n → ℝ)
       have h_sum_nn : 0 ≤ ∑ k ∈ s', a k :=
         Finset.sum_nonneg (fun k _ => ha k)
       have h_sqrt_add :=
-        sqrt_add_le_sqrt_add_sqrt h_a_nn h_sum_nn
+        DifferentialGeometry.Analysis.sqrt_add_le_add_sqrt (a k₀) (∑ k ∈ s', a k) h_a_nn h_sum_nn
       have h_sqrt_ind : Real.sqrt (∑ k ∈ s', a k) ≤ ∑ k ∈ s', Real.sqrt (a k) := ih
       linarith
 
@@ -660,7 +645,7 @@ theorem exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_
       (Sobolev.Equivalence.continuous_g_norm_gradFun g
         (tensorChartComponentScalar_contMDiff g r s S.toCcTensor α Idx Jdx)).aestronglyMeasurable
       h_G4_S h_G2_S h_TIP_int hTIP_nn h_int_TIP_le h_pt3
-  have h_eLpNorm_le := eLpNorm_two_le_ofReal_sqrt
+  have h_eLpNorm_le := DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean.eLpNorm_two_le_ofReal_sqrt
     (μ := μ) (f := TinnerSqrt) (mul_nonneg hC_sq_nn (sq_nonneg _)) h_sq_bound
   refine h_eLpNorm_le.trans ?_
   have hS_nn : 0 ≤ ‖S‖ := norm_nonneg _

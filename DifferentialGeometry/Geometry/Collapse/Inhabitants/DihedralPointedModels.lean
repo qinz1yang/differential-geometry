@@ -35,11 +35,6 @@ theorem dihedralSphereAlignment
   have hy : ‖(y : EuclideanSpace ℝ (Fin 3))‖ = 1 := by
     simpa only [Metric.mem_sphere, dist_zero_right] using y.property
   exact hx.trans hy.symm
-theorem dihedralNonnegativeSubsequence (f : ℕ → ℝ) (hf : ∀ i, 0 ≤ f i) :
-    ∃ k : ℕ → ℕ, StrictMono k ∧
-      (Tendsto (fun i => f (k i)) atTop atTop ∨
-        ∃ c : ℝ, 0 ≤ c ∧ Tendsto (fun i => f (k i)) atTop (nhds c)) :=
-  DifferentialGeometry.Topology.exists_strictMono_extraction_tendsto_atTop_or_tendsto_nhds hf
 universe u
 def dihedralInteriorPartial (ε L : ℝ) (hε : 0 < ε) (hL : 0 < L)
     (s : ℝ) (hs : 0 < s) (hsL : s < L)
@@ -161,7 +156,7 @@ theorem dihedralMarginSubsequence (L : ℕ → ℝ) (hL : ∀ i, 0 < L i)
     intro i
     obtain ⟨h0, h1⟩ := dihedralAxisRange (L i) (hL i) (z i)
     exact le_min h0 (sub_nonneg.mpr h1)
-  obtain ⟨k, hk, hd | hf⟩ := dihedralNonnegativeSubsequence m hm
+  obtain ⟨k, hk, hd | hf⟩ := DifferentialGeometry.Topology.exists_strictMono_extraction_tendsto_atTop_or_tendsto_nhds (f := m) hm
   · refine ⟨k, hk, Or.inl ⟨?_, ?_⟩⟩
     · exact tendsto_atTop_mono (fun i => min_le_left _ _) hd
     · exact tendsto_atTop_mono (fun i => min_le_right _ _) hd

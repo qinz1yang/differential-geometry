@@ -55,28 +55,6 @@ variable {g₀ g_bg : SmoothRiemannianMetric I M} {K : LowRegularityBoundParamet
   {gforce : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T}
   {Rcap : ℝ}
 
-theorem threshold_lt_one :
-    K.threshold < 1 :=
-  K.threshold_lt
-
-theorem top_nonneg
-    :
-    0 ≤ K.top :=
-  K.top_nonneg
-
-theorem slope_nonneg
-    :
-    0 ≤ K.slope :=
-  K.slope_nonneg
-
-theorem outer_pos :
-    0 < K.outer :=
-  K.outer_pos
-
-theorem realize_pos :
-    0 < K.realize :=
-  K.realize_pos
-
 theorem metric_realization
     (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT hT1 u gforce Rcap) :
     ∀ S : SmoothCcTensor g₀ 0 2,
@@ -103,11 +81,6 @@ theorem smoothCore_continuous
         (Ctop := K.top) (B1 := K.slope) (ρ := K.outer)
         K.realize_pos.le h.metric_realization)) :=
   h.bounds.smoothCore_continuous
-
-theorem base_nonneg
-    :
-    0 ≤ K.base :=
-  K.base_nonneg
 
 theorem remainder_continuous
     (h : IsBackgroundLowRegularitySolutionAt (I := I) (M := M) g₀ g_bg K hT hT1 u gforce Rcap) :

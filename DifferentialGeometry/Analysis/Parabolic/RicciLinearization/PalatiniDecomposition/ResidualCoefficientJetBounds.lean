@@ -103,7 +103,7 @@ theorem exists_ricciOrderZeroConnectionDifferenceCommutatorCoefficientField_metr
   have hb1 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 1) x
       ((iteratedCovGrad (I := I) g₀ 0 2 1
         (convexPerturbation (I := I) g₀ T 0 s)).toSection x) ≤ (Csob * R) ^ 2 := by
-    rw [hcP, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real]
+    rw [hcP, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul]
     rw [show ((s • iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x) =
         s • ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x) from by
       rw [SmoothCcTensor.toSection_smul]
@@ -195,7 +195,7 @@ theorem exists_ricciOrderZeroConnectionDifferenceCommutatorCoefficientField_metr
       refine Finset.prod_le_prod₀
         (fun m _ => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + e m) x _)
         (fun m _ => ?_)
-      rw [hcP, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real]
+      rw [hcP, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul]
       rw [show ((s • iteratedCovGrad (I := I) g₀ 0 2 (e m) T).toSection x) =
           s • ((iteratedCovGrad (I := I) g₀ 0 2 (e m) T).toSection x) from by
         rw [SmoothCcTensor.toSection_smul]
@@ -287,7 +287,7 @@ theorem ricci_background_curvature_difference_l2_jet_bound_on_metric_path
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x) := by
       intro l x
-      rw [hcP, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real]
+      rw [hcP, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul]
       rw [show ((s • iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x) =
           s • ((iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x) from by
         rw [SmoothCcTensor.toSection_smul]
@@ -1006,7 +1006,7 @@ theorem exists_ricciCovariantTermSharpGradKoszulResidualField_metricPerturbation
           sharpGradKoszulWeightedTerm (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) sharpGradKoszulPermutationFour T T))))]
       rw [smul_smul]
-    rw [hfield, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs, mul_pow]
+    rw [hfield, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul, norm_smul, Real.norm_eq_abs, mul_pow]
     have hss : 0 ≤ s * s := mul_nonneg hs0 hs0
     have hs2 : s * s ≤ 1 := by nlinarith only [hs0, hs1]
     have habs2 : |(2 : ℝ) * (s * s)| ^ 2 ≤ 4 := by
@@ -1037,7 +1037,7 @@ theorem exists_ricciCovariantTermSharpGradKoszulResidualField_metricPerturbation
       refine hpt (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) (convexPerturbation (I := I) g₀ T 0 s) T
         htie0 hδ_le' hδ0 hδP i x
         (fun l' => ?_)
-      rw [hcP, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real]
+      rw [hcP, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul]
       rw [show ((s • iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection x) =
           s • ((iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection x) from by
         rw [SmoothCcTensor.toSection_smul]
@@ -1639,7 +1639,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_l2JetWindow
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x) := by
       intro l x
-      rw [hcP, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real]
+      rw [hcP, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul]
       rw [show ((s • iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x) =
           s • ((iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x) from by
         rw [SmoothCcTensor.toSection_smul]
@@ -1667,7 +1667,7 @@ theorem exists_ricciContractionRemainderField_metricPerturbationPath_l2JetWindow
             (palatiniRicciContractionWeightA (I := I) (M := M) g₀ T +
               palatiniRicciContractionWeightB (I := I) (M := M) g₀ T)))]
       rw [smul_smul]
-    rw [hfield, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs, mul_pow]
+    rw [hfield, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul, norm_smul, Real.norm_eq_abs, mul_pow]
     have habs2 : |(-(1 / 2) : ℝ) * s| ^ 2 ≤ 1 := by
       rw [abs_mul]
       have h1 : |(-(1 / 2) : ℝ)| = 1 / 2 := by norm_num

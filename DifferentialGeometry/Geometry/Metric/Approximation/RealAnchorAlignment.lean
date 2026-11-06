@@ -16,11 +16,6 @@ open scoped InnerProductSpace
 
 namespace DifferentialGeometry.MetricGeometry
 
-theorem exists_sign_of_real_anchor_alignment {f : ℝ → ℝ} {a δ : ℝ} (ha : 0 < a)
-    (h0 : f 0 = 0)
-    (hdist : ∀ v w : ℝ, |v| < 2 * a → |w| < 2 * a → |(|f v - f w| - |v - w|)| ≤ δ) :
-    ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ ∀ v : ℝ, |v| ≤ a → |f v - σ * v| ≤ 4 * δ := by
-  exact DifferentialGeometry.Analysis.Calculus.exists_sign_of_distortion_le ha h0 hdist
 
 theorem norm_euclideanSpace_fin_one (v : EuclideanSpace ℝ (Fin 1)) : ‖v‖ = |v 0| := by
   rw [EuclideanSpace.norm_eq, Fin.sum_univ_one, Real.norm_eq_abs, sq_abs, Real.sqrt_sq_eq_abs]

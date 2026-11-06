@@ -106,7 +106,7 @@ theorem exists_global_local_saturation [FiniteDimensional ℝ E]
     hD₀dim, hR₀D₀, hP₀D₀, -, hR₀space, hP₀space, hP₀dim⟩ :=
     exists_local_saturated_protected_complex C H (hK.subset hCK) f hf hinj B T hB hT
       (fun s hs => hd s (hCK hs)) hHd hTd hqp
-  have hG₀K : G₀.space ⊆ K.space := hG₀space.subset.trans (subcomplex_space_subset K C hCK)
+  have hG₀K : G₀.space ⊆ K.space := hG₀space.subset.trans (DifferentialGeometry.Topology.PiecewiseLinear.space_mono_of_faces_subset (K := K) (L := C) hCK)
   obtain ⟨G, J, hG, hGspace, hGref, hGdim, -, hJG, hJspace, hJref⟩ :=
     exists_subdivision_containing_complex K G₀ hK hG₀ hG₀K hd
   let L' := complexRestriction G L

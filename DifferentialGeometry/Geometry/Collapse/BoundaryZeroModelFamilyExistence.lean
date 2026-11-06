@@ -239,7 +239,7 @@ theorem eventually_zeroModelFamilyOn_certified_boundary :
     (hrV p).trans (mul_le_mul_of_nonneg_left (hmax (mem_univ p.val)) (hT.trans_le hTV).le)
   have instP_BZ1 : ProperSpace ((W n).pieceInterior ⊤) :=
     inducedMetricSpace_properSpace_of_riemannianMetricComplete (hcomp n)
-  have hKc := isCompact_le_distanceToBoundary (W n) (g n) (by norm_num : (0 : ℝ) < 10)
+  have hKc := DifferentialGeometry.Geometry.Boundary.isCompact_le_distanceToBoundary (W n) (g n) (by norm_num : (0 : ℝ) < 10)
   have hS : TotallyBounded (cthickening (V * ρ pmax)
       {x : (W n).pieceInterior ⊤ | ENNReal.ofReal 10 ≤ distanceToBoundary (W n) (g n) x}) :=
     hKc.cthickening.totallyBounded

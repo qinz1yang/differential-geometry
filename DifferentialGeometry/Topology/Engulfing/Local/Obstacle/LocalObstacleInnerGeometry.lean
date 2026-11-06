@@ -32,7 +32,7 @@ def innerGeometry
     NewmanInnerGeometry m.source (S.pullbackFixed m) (S.pullbackMap m) X
       S.approximation.totalRawMap Y.space p := by
   have hZ : Z ⊆ m.source.space :=
-    hYspace.symm.subset.trans (subcomplex_space_subset m.source Y hYK)
+    hYspace.symm.subset.trans (DifferentialGeometry.Topology.PiecewiseLinear.space_mono_of_faces_subset (K := m.source) (L := Y) hYK)
   have hraw : S.approximation.totalRawMap '' Y.space ⊆
       closedBall b.center (S.radius + 2 * S.gap) := by
     rw [hYspace]

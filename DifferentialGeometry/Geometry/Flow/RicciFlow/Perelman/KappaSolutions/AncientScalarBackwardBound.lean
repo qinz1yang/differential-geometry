@@ -20,14 +20,6 @@ open scoped _root_.DifferentialGeometry.Manifold ContDiff
 
 universe u uE uH
 
-theorem le_one_of_time_zero_le_one_of_scale_comparison {R : ℝ → ℝ} {eta : ℝ} (heta : 0 < eta)
-    (hpos : ∀ t ≤ 0, 0 < R t)
-    (hstep : ∀ t ≤ 0, ∀ s ∈ Set.Icc (t - (2 * eta * R t)⁻¹) t, R s ≤ R t)
-    (hzero : R 0 ≤ 1) :
-    ∀ t ≤ 0, R t ≤ 1 :=
-  DifferentialGeometry.Analysis.ODE.le_one_of_time_zero_le_one_of_retrograde_scale_comparison
-    heta hpos hstep hzero
-
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
@@ -50,7 +42,7 @@ theorem ancientKappa_scalar_bounded_of_time_zero_le_one {kappa : ℝ}
   intro t ht x
   have ht0 : t ≤ 0 := by simpa only [hanc.carrier_eq, Set.mem_Iic] using ht
   refine ⟨ancientKappa_scalar_nonneg (I := I) F hanc ht0 x, ?_⟩
-  refine le_one_of_time_zero_le_one_of_scale_comparison (R := fun s => F.S.scalar s x) heta
+  refine DifferentialGeometry.Analysis.ODE.le_one_of_time_zero_le_one_of_retrograde_scale_comparison (R := fun s => F.S.scalar s x) heta
     (fun s hs => ancientKappa_scalar_pos (I := I) F hanc hs x)
     (fun s hs s' hs' =>
       (ancientKappa_temporal_scale_comparison (I := I) F hanc heta
@@ -87,7 +79,7 @@ theorem scale_comparison_hypotheses_satisfiable :
   ⟨fun _ _ => one_pos,
     fun _ _ _ _ => le_refl 1,
     le_refl 1,
-    fun t ht => (le_one_of_time_zero_le_one_of_scale_comparison (R := fun _ : ℝ => (1 : ℝ))
+    fun t ht => (DifferentialGeometry.Analysis.ODE.le_one_of_time_zero_le_one_of_retrograde_scale_comparison (R := fun _ : ℝ => (1 : ℝ))
       (eta := 1 / 2) (by norm_num) (fun _ _ => one_pos) (fun _ _ _ _ => le_refl 1)
       (le_refl 1)) t ht⟩
 

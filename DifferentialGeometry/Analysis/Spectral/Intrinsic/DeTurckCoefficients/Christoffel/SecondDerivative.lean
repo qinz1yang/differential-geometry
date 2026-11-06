@@ -26,35 +26,6 @@ variable
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem chartChristoffelBracketSecondDeriv_abs_le
-    (g : SmoothRiemannianMetric I M) (α : M) (y : E) {Q : ℝ}
-    (hQ : ∀ d m c a b, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) c (chartGramOnE (I := I) g α a b))) y| ≤ Q)
-    (d m i j l : Fin (Module.finrank ℝ E)) :
-    |chartChristoffelBracketSecondDeriv (I := I) g α d m i j l y| ≤ 3 * Q := by
-  exact DifferentialGeometry.Geometry.Connection.chartChristoffelBracketSecondDeriv_abs_le
-    (I := I) (M := M) g α y hQ d m i j l
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem chartChristoffelBracketSecondDeriv_sub_abs_le
-    (g₁ g₂ : SmoothRiemannianMetric I M) (α : M) (y : E)
-    (d m i j l : Fin (Module.finrank ℝ E)) :
-    |chartChristoffelBracketSecondDeriv (I := I) g₁ α d m i j l y -
-        chartChristoffelBracketSecondDeriv (I := I) g₂ α d m i j l y| ≤
-      3 * DifferentialGeometry.Tensor.Coordinates.chartGramPartial3DiffSum (I := I) (M := M) g₁ g₂ α y := by
-  exact DifferentialGeometry.Geometry.Connection.chartChristoffelBracketSecondDeriv_sub_abs_le
-    (I := I) (M := M) g₁ g₂ α y d m i j l
-
-lemma abs_mul_sub_mul_le
-    {a₁ a₂ b₁ b₂ A B Cₐ Cb J : ℝ}
-    (hA_nn : 0 ≤ A) (hCa_nn : 0 ≤ Cₐ) (hJ_nn : 0 ≤ J)
-    (ha₂ : |a₂| ≤ A) (hb₁ : |b₁| ≤ B)
-    (ha : |a₁ - a₂| ≤ Cₐ * J) (hb : |b₁ - b₂| ≤ Cb * J) :
-    |a₁ * b₁ - a₂ * b₂| ≤ (Cₐ * B + A * Cb) * J := by
-  exact DifferentialGeometry.Analysis.Calculus.abs_mul_sub_mul_le hA_nn hCa_nn hJ_nn ha₂ hb₁ ha hb
-
-omit [NeZero (Module.finrank ℝ E)] in
 private lemma invD_diffAt
     (g : SmoothRiemannianMetric I M) (α : M)
     (m a b : Fin (Module.finrank ℝ E)) {y : E}
@@ -107,98 +78,6 @@ private lemma bracketD_diffAt
   exact ((gramD2_diffAt (I := I) g α m i l j hy).add
     (gramD2_diffAt (I := I) g α m j l i hy)).sub
       (gramD2_diffAt (I := I) g α m l i j hy)
-
-omit [NeZero (Module.finrank ℝ E)] in
-lemma partial_chartChristoffelBracketDeriv
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (d m i j l : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartChristoffelBracketDeriv (I := I) g α m i j l) y =
-      chartChristoffelBracketSecondDeriv (I := I) g α d m i j l y := by
-  exact DifferentialGeometry.Geometry.Connection.partial_chartChristoffelBracketDeriv
-    (I := I) (M := M) g α d m i j l hy
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem partial2_christ_eq
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (d m i j k : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g α i j k)) y =
-      (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-              (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α k l)) y *
-            chartChristoffelBracket (I := I) g α i j l y +
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α k l) y *
-            chartChristoffelBracketDeriv (I := I) g α d i j l y +
-          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartInvGramOnE (I := I) g α k l) y *
-            chartChristoffelBracketDeriv (I := I) g α m i j l y +
-          chartInvGramOnE (I := I) g α k l y *
-            chartChristoffelBracketSecondDeriv (I := I) g α d m i j l y) := by
-  exact DifferentialGeometry.Geometry.Connection.partialDeriv2_chartChristoffel_eq
-    (I := I) (M := M) g α d m i j k hy
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem christD2_sub_le
-    (g₁ g₂ : SmoothRiemannianMetric I M) (α : M) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target)
-    (d m i j k : Fin (Module.finrank ℝ E))
-    {M_b D T Q₁ Q₂ Q₃ Cinv CD CT : ℝ}
-    (hMb_nn : 0 ≤ M_b) (hD_nn : 0 ≤ D) (hT_nn : 0 ≤ T)
-    (hCinv_nn : 0 ≤ Cinv) (hCD_nn : 0 ≤ CD) (hCT_nn : 0 ≤ CT)
-    (hMb₂ : ∀ a c, |chartInvGramOnE (I := I) g₂ α a c y| ≤ M_b)
-    (hD₂ : ∀ e a c, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-      (chartInvGramOnE (I := I) g₂ α a c) y| ≤ D)
-    (hT₂ : ∀ e r a c, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r (chartInvGramOnE (I := I) g₂ α a c)) y| ≤ T)
-    (hQ₁ : ∀ e a c, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-      (chartGramOnE (I := I) g₁ α a c) y| ≤ Q₁)
-    (hQ₂ : ∀ e r a c, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r (chartGramOnE (I := I) g₁ α a c)) y| ≤ Q₂)
-    (hQ₃ : ∀ e r s a c, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) s (chartGramOnE (I := I) g₁ α a c))) y| ≤ Q₃)
-    (hInv : ∀ a c, |chartInvGramOnE (I := I) g₁ α a c y -
-      chartInvGramOnE (I := I) g₂ α a c y| ≤
-        Cinv * DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ α y)
-    (hInvD : ∀ e a c, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-        (chartInvGramOnE (I := I) g₁ α a c) y -
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e (chartInvGramOnE (I := I) g₂ α a c) y| ≤
-        CD * DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ α y)
-    (hInvD2 : ∀ e r a c, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r (chartInvGramOnE (I := I) g₁ α a c)) y -
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r (chartInvGramOnE (I := I) g₂ α a c)) y| ≤
-        CT * DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ α y) :
-    |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₁ α i j k)) y -
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₂ α i j k)) y| ≤
-      (1 / 2 : ℝ) * (Module.finrank ℝ E : ℝ) *
-        ((CT * (3 * Q₁) + 3 * T) + 2 * (CD * (3 * Q₂) + 3 * D) +
-          (Cinv * (3 * Q₃) + 3 * M_b)) *
-        DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum (I := I) (M := M) g₁ g₂ α y := by
-  exact chartChristoffel_second_derivative_sub_abs_le (I := I) (M := M) g₁ g₂ α hy d m i j k hMb_nn hD_nn hT_nn hCinv_nn hCD_nn hCT_nn hMb₂ hD₂ hT₂ hQ₁ hQ₂ hQ₃ hInv hInvD hInvD2
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem christD2_abs_le
-    (g : SmoothRiemannianMetric I M) (α : M) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target)
-    (d m i j k : Fin (Module.finrank ℝ E))
-    {M_b D T P R U : ℝ} (hMb_nn : 0 ≤ M_b) (hD_nn : 0 ≤ D) (hT_nn : 0 ≤ T)
-    (hMb : ∀ l, |chartInvGramOnE (I := I) g α k l y| ≤ M_b)
-    (hD : ∀ e l, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-      (chartInvGramOnE (I := I) g α k l) y| ≤ D)
-    (hT : ∀ e r l, |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) e
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r (chartInvGramOnE (I := I) g α k l)) y| ≤ T)
-    (hP : ∀ l, |chartChristoffelBracket (I := I) g α i j l y| ≤ P)
-    (hR : ∀ e l, |chartChristoffelBracketDeriv (I := I) g α e i j l y| ≤ R)
-    (hU : ∀ e r l, |chartChristoffelBracketSecondDeriv (I := I) g α e r i j l y| ≤ U) :
-    |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g α i j k)) y| ≤
-        (1 / 2 : ℝ) * (Module.finrank ℝ E : ℝ) *
-          (T * P + 2 * D * R + M_b * U) := by
-  exact chartChristoffel_second_derivative_abs_le (I := I) (M := M) g α hy d m i j k hMb_nn hD_nn hT_nn hMb hD hT hP hR hU
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem christD2_pou_bnd
@@ -299,9 +178,9 @@ theorem christD2_pou_bnd
   have hUOnE : ∀ e r a,
       |chartChristoffelBracketSecondDeriv (I := I) (gSeq k) α e r i j a (extChartAt I α b)| ≤ U := by
     intro e r a
-    exact chartChristoffelBracketSecondDeriv_abs_le (I := I) (M := M) (gSeq k) α (extChartAt I α b)
+    exact DifferentialGeometry.Geometry.Connection.chartChristoffelBracketSecondDeriv_abs_le (I := I) (M := M) (gSeq k) α (extChartAt I α b)
       (hQ₃ α hα k b hb) e r i j a
-  exact christD2_abs_le (I := I) (M := M) (gSeq k) α hy d m i j l hM_b.le hD_nn hT_nn
+  exact DifferentialGeometry.Geometry.Connection.chartChristoffel_second_derivative_abs_le (I := I) (M := M) (gSeq k) α hy d m i j l hM_b.le hD_nn hT_nn
     (fun a => hMbOnE l a) (fun e a => hDOnE e l a) (fun e r a => hTOnE e r l a)
     hPOnE hROnE hUOnE
 
@@ -433,7 +312,7 @@ theorem christD2_pou_lip
       (mul_le_mul_of_nonneg_left
         (DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum_le_chartMetricJet2DiffSum (I := I) (M := M)
           (gSeq k₁) (gSeq k₂) α (extChartAt I α b)) hCD.le)
-  have hpoint := christD2_sub_le
+  have hpoint := DifferentialGeometry.Geometry.Connection.chartChristoffel_second_derivative_sub_abs_le
     (I := I) (M := M) (gSeq k₁) (gSeq k₂) α hy d m i j l
       hM_b.le hD_nn hT_nn hCinv.le hCD.le hCT.le hMb₂ hD₂ hT₂
       (hQ₁ α hα k₁ b hb) (hQ₂ α hα k₁ b hb) (hQ₃ α hα k₁ b hb)

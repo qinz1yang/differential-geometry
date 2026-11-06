@@ -55,14 +55,6 @@ theorem nonempty_section34CarrierSupport {Ea : Type*} [NormedAddCommGroup Ea] [N
     (Set.mem_biUnion (show t ∈ {s : Finset Ea | s ∈ 𝒦.complex.faces ∧ w ∈ s} from ⟨ht, hw⟩)
       (Set.mem_image_of_mem 𝒦.map (subset_convexHull ℝ _ (Finset.mem_coe.mpr hw))))⟩
 
-theorem exists_section34ControlNeighborhood {M₁ M₂ : Type*} [TopologicalSpace M₁]
-    [MetricSpace M₂] {U : Set M₁} (hU : IsOpen U) {h : M₁ → M₂} (hinj : InjOn h U)
-    (himOpen : ∀ V : Set M₁, V ⊆ U → IsOpen V → IsOpen (h '' V)) (η : M₁ → ℝ)
-    (hηc : ContinuousOn η U) (hηpos : ∀ x ∈ U, 0 < η x) :
-    ∃ N : M₂ → Set M₂, ∀ y ∈ h '' U, N y ∈ 𝓝 y ∧
-      ∀ w ∈ N y, ∀ z ∈ N y, ∀ x ∈ U, h x ∈ N y → dist w z < η x := by
-  exact exists_control_neighborhood hU hinj himOpen hηc hηpos
-
 theorem exists_section34CarrierControl_of_cellCover {Ea : Type} [NormedAddCommGroup Ea]
     [NormedSpace ℝ Ea] {M₁ M₂ : Type u} [TopologicalSpace M₁]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁] [MetricSpace M₂]
@@ -156,7 +148,7 @@ theorem section34Control : ControlStatement.{u} := by
   have himOpen : ∀ V : Set M₁, V ⊆ U → IsOpen V → IsOpen (h '' V) := fun V hVU hV =>
     isOpen_image_of_continuousOn_injOn (E := EuclideanSpace ℝ (Fin 3)) hV (hcont.mono hVU)
       (hinj.mono hVU)
-  obtain ⟨Nb, hNb⟩ := exists_section34ControlNeighborhood hU hinj himOpen η hηc hηpos
+  obtain ⟨Nb, hNb⟩ := exists_control_neighborhood hU hinj himOpen (η := η) hηc hηpos
   obtain ⟨ι, C, G, hCcell, hGopen, hGC, hCU, hCN, hCchart, hcover, hClf⟩ :=
     exists_isPLCellOn_locallyFinite_cover_of_isOpen (himOpen U subset_rfl hU) Nb
       fun y hy => (hNb y hy).1

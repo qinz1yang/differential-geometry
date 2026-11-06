@@ -222,7 +222,7 @@ theorem dltcAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ�
   refine ⟨Kp, hKp_nn, ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ σ l x
   rw [dltcEqPure (I := I) (M := M) g₀ g₁ σ,
-    riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 4 2
+    DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 4 2
       (cometricDoubleTraceCoefficient (I := I) (M := M) g₀ g₁) σ l x]
   exact hp g₁ P htie hδ_le hδ0 hδ l x
 
@@ -568,7 +568,7 @@ theorem pieceAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {δ
         (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 2 (deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ')
           (slotExtend (I := I) (M := M) g₀ 2 3 (slotExtend (I := I) (M := M) g₀ 1 2 Ψ)))
         ρ := rfl
-  rw [hdef, riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 3 2 _ ρ n x]
+  rw [hdef, DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 3 2 _ ρ n x]
   exact hfold
 
 private lemma l1SixTermBound {α : Type*} [Add α] [Sub α]

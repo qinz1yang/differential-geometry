@@ -154,7 +154,7 @@ theorem ofReal_le_distanceToBoundary_of_image_ball
   rw [← hball] at hq
   obtain ⟨y, -, hy⟩ := hq
   have hyI : (y : W.Carrier) ∈ W.model.interior W.Carrier := by
-    rw [← coe_pieceInterior_top]
+    rw [← DifferentialGeometry.Geometry.Boundary.coe_pieceInterior_top]
     exact y.2
   rw [hy, ← W.model.compl_boundary] at hyI
   exact hyI q.2

@@ -53,19 +53,6 @@ theorem le_of_arclength_lipschitz_integral_bound {u v : ℝ → ℝ} {x₀ K ell
     (u := u) (v := v) (a := x₀) (b := x₀ + 1) (K := K) (ell := ell) (lam := lam)
     (by linarith) hK hell hucont hvcont hvnn hunonneg hslope' hmass hL
 
-omit [CompleteSpace E] [SigmaCompactSpace Q] hT2 hCompact hConnected hBoundary in
-theorem rfs_ramp_small_angle (g : SmoothRiemannianMetric I Q)
-    (c : ProductCurve Q) (lambda t ell K : ℝ) (hlambda : 0 < lambda)
-    (hell : 0 < ell) (hK : 0 < K) (hdegree : c.degree = 1)
-    (hsmooth : c.SmoothOn (I := I) {t})
-    (hramp : c.IsRampOn (fun _ => g) lambda {t})
-    (hlength : ell ≤ c.length (fun _ => g) lambda t)
-    (hcurvature : ∀ x, c.curvature (fun _ => g) lambda x t ≤ K) :
-    ∀ x, c.angle (fun _ => g) lambda x t ≤ 2 * lambda / ell + 2 * Real.sqrt (K * lambda) := by
-  exact DifferentialGeometry.Geometry.CurveShortening.angle_le_of_curvature_le
-    (g := g) (c := c) (lam := lambda) (t := t) (ell := ell) (K := K)
-    hlambda hell hK hdegree hsmooth hramp hlength hcurvature
-
 def localRegularityDelta (B : RicciBackground (I := I) (M := Q) D a b) (L₀ Theta₀ : ℝ)
     (K : CurveShorteningRegularityInput B L₀ Theta₀) : ℝ :=
   K.delta

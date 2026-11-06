@@ -225,18 +225,6 @@ variable {H} {b : ℝ}
     ∀ x : (H.stage j).Carrier, -b ≤ metricScalarAt (H.toHistory.stageMetric j t) x)
 include hfloor
 
-theorem reducedVolume_eq_of_scalar_lower_bound_le (k : Fin (H.eventCount + 1))
-    (p : (H.stage k).Carrier) (T v : ℝ) {B₀ : ℝ} (hB₀ : b ≤ B₀)
-    (hle : H.toHistory.activeStage (projIcc 0 H.horizon H.horizon_nonneg (T - v ^ 2)) ≤ k) :
-    H.reducedVolume k p T v =
-      ∫⁻ q in H.toHistory.regularMinimizerEndpoints _ k hle T B₀ v p,
-        H.toHistory.regularizedDensity _ k hle T B₀ v p q
-        ∂riemannianVolumeMeasure ThreeModel
-          (H.stage (H.toHistory.activeStage
-            (projIcc 0 H.horizon H.horizon_nonneg (T - v ^ 2)))).Carrier
-          (H.toHistory.stageMetric _ (T - v ^ 2)) :=
-  reducedVolume_eq_lintegral_of_scalar_lower_bound_le H hfloor k p T v hB₀ hle
-
 theorem reducedVolume_le_of_scalar_lower_bound (k : Fin (H.eventCount + 1))
     (p : (H.stage k).Carrier) (T : ℝ) {v : ℝ} (hv : 0 < v) :
     H.reducedVolume k p T v ≤
@@ -247,7 +235,7 @@ theorem reducedVolume_le_of_scalar_lower_bound (k : Fin (H.eventCount + 1))
           (projIcc 0 H.horizon H.horizon_nonneg (T - v ^ 2)))).Carrier
         (H.toHistory.stageMetric _ (T - v ^ 2)) univ := by
   by_cases hle : H.toHistory.activeStage (projIcc 0 H.horizon H.horizon_nonneg (T - v ^ 2)) ≤ k
-  · rw [H.reducedVolume_eq_of_scalar_lower_bound_le hfloor k p T v le_rfl hle]
+  · rw [H.reducedVolume_eq_lintegral_of_scalar_lower_bound_le hfloor k p T v le_rfl hle]
     refine (lintegral_mono fun q =>
       H.toHistory.regularizedDensity_le_exp _ k hle T b hv p q).trans ?_
     rw [setLIntegral_const]
@@ -276,7 +264,7 @@ theorem exists_reducedVolume_eq_lintegral_of_inCutoffClass {g₀ : P₀.Metric} 
               (projIcc 0 H.horizon H.horizon_nonneg (T - v ^ 2)))).Carrier
             (H.toHistory.stageMetric _ (T - v ^ 2)) := by
   obtain ⟨b, -, hfloor⟩ := H.exists_stageMetric_scalar_lower_bound_of_inCutoffClass (P₀ := P₀) hH
-  exact ⟨b, fun k p T v hle => reducedVolume_eq_of_scalar_lower_bound_le hfloor k p T v le_rfl hle⟩
+  exact ⟨b, fun k p T v hle => reducedVolume_eq_lintegral_of_scalar_lower_bound_le H hfloor k p T v le_rfl hle⟩
 
 omit hfloor in
 theorem reducedVolume_lt_top_of_inCutoffClass {g₀ : P₀.Metric} {B : ℝ}

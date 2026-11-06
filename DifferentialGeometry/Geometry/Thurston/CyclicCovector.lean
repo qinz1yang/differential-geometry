@@ -79,19 +79,6 @@ private theorem affine_power_coordinate (ell : V →L[ℝ] ℝ) (γ : V ≃ᵃ�
     rw [affineIsometry_apply, map_add, hγ, ih, Nat.cast_add, Nat.cast_one]
     ring
 
-theorem exists_cyclicAffine_integerCovector
-    (G : Subgroup (V ≃ᵃⁱ[ℝ] V)) (b : Basis ι ℝ V)
-    (hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G)
-    (g : G) (hfree : ∀ x : V, g.val x ≠ x) (p : ℕ) (hp : 0 < p)
-    (horder : g.val.linearIsometryEquiv ^ p = 1)
-    (hcyclic : ∀ γ : G, ∃ k : ℤ,
-      γ.val.linearIsometryEquiv = g.val.linearIsometryEquiv ^ k) :
-    ∃ ell : V →L[ℝ] ℝ, Surjective ell ∧
-      (∀ γ : G, ∀ v : V, ell (γ.val.linearIsometryEquiv v) = ell v) ∧
-      (∀ γ : G, ∃ m : ℤ, ell (γ.val 0) = m) ∧
-      ∀ v ∈ affineTranslationModule G, ∃ m : ℤ, ell v = m := by
-  exact DifferentialGeometry.Topology.Covering.exists_invariant_integer_covector G b hb g hfree p hp horder hcyclic
-
 end DifferentialGeometry.Geometry.FlatSurface
 
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold

@@ -1808,16 +1808,6 @@ theorem globalLimitSection_toL2_eq
     (globalLimitSection (I := I) (M := M) g r s F hF_cauchy : TensorL2 r s g) = u :=
   globalLimitSection_toL2_eq_of_allOrder_sobolev_cauchy (I := I) (M := M) g r s u F hF_cauchy hF_L2
 
-omit [BoundarylessManifold I M] in
-theorem smoothCcTensor_limit_of_allOrders_toHs_cauchy
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : TensorL2 r s g)
-    (F : ℕ → SmoothCcTensor g r s)
-    (hF_cauchy : ∀ k : ℕ,
-      CauchySeq (fun n => SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) (F n)))
-    (hF_L2 : Tendsto (fun n => (F n : TensorL2 r s g)) atTop (𝓝 u)) :
-    ∃ T : SmoothCcTensor g r s, (T : TensorL2 r s g) = u :=
-  DifferentialGeometry.Analysis.Sobolev.exists_smooth_limit_of_allOrder_sobolev_cauchy (I := I) (M := M) g r s u F hF_cauchy hF_L2
-
 end TensorSpectral
 end Parabolic
 

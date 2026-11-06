@@ -138,40 +138,6 @@ theorem exists_extend_of_isCompact (U : TopologicalSpace.Opens M) (Ψ : U ≃ₘ
 
 end Extend
 
-theorem isConnected_normAnnulus {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (hrank : 1 < Module.rank ℝ E) {a b : ℝ} (ha : 0 < a) (hab : a < b) :
-    IsConnected (ball (0 : E) b \ closedBall (0 : E) a) := by
-  have hsphere : IsConnected (sphere (0 : E) 1) :=
-    (isPathConnected_sphere hrank 0 zero_le_one).isConnected
-  have hIoo : IsConnected (Ioo a b) := isConnected_Ioo hab
-  have heq : (fun p : E × ℝ => p.2 • p.1) '' (sphere (0 : E) 1 ×ˢ Ioo a b) =
-      ball (0 : E) b \ closedBall (0 : E) a := by
-    ext y
-    constructor
-    · rintro ⟨⟨v, t⟩, ⟨hv, ht⟩, rfl⟩
-      have hv1 : ‖v‖ = 1 := by simpa [mem_sphere_iff_norm] using hv
-      have ht0 : 0 < t := lt_trans ha ht.1
-      refine ⟨?_, ?_⟩
-      · rw [mem_ball, dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos ht0, hv1, mul_one]
-        exact ht.2
-      · rw [mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_pos ht0, hv1,
-          mul_one]
-        exact not_le.mpr ht.1
-    · intro hy
-      have hd1 : dist y 0 < b := mem_ball.mp hy.1
-      have hd2 : a < dist y 0 := by
-        have := hy.2
-        rw [mem_closedBall] at this
-        exact not_le.mp this
-      rw [dist_zero_right] at hd1 hd2
-      have hpos : 0 < ‖y‖ := lt_trans ha hd2
-      refine ⟨(‖y‖⁻¹ • y, ‖y‖), ⟨?_, ⟨hd2, hd1⟩⟩, ?_⟩
-      · rw [mem_sphere_iff_norm]
-        simp only [sub_zero, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hpos),
-          inv_mul_cancel₀ hpos.ne']
-      · simp only [smul_smul, mul_inv_cancel₀ hpos.ne', one_smul]
-  rw [← heq]
-  exact (hsphere.prod hIoo).image _ (by fun_prop)
 
 section Complement
 

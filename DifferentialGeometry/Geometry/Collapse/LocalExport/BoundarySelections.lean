@@ -325,7 +325,7 @@ theorem exists_support_cover_completion (W : CompactCarrier.{0}) [ConnectedSpace
   obtain ⟨hRM, hEnorm, hcont⟩ := inducedMetricSpace_riemannian ĝ
   have instP_BDRY3 : ProperSpace (W.pieceInterior ⊤) :=
     inducedMetricSpace_properSpace_of_riemannianMetricComplete hcomp
-  have hK := isCompact_le_distanceToBoundary W g (by norm_num : (0 : ℝ) < 10)
+  have hK := DifferentialGeometry.Geometry.Boundary.isCompact_le_distanceToBoundary W g (by norm_num : (0 : ℝ) < 10)
   exact exists_simultaneous_support_cover_proper ĝ hEnorm finrank_euclideanSpace_fin hK S
     (fun x hx => show ENNReal.ofReal 10 ≤ distanceToBoundary W g x from (hS hx).le) hr hrpos
     hsmall hsec

@@ -366,10 +366,6 @@ def ofTrivialization (F : CircleFibration C U) (b : F.base.Carrier) :
     FibreCoordinate F (F.neighborhood b) :=
   ⟨F.trivialization b, F.projection_trivialization b⟩
 
-theorem mem_neighborhood (F : CircleFibration C U) (b : F.base.Carrier) :
-    b ∈ F.neighborhood b :=
-  F.mem_neighborhood b
-
 def restrict (τ : FibreCoordinate F V) (hWV : W ≤ V) : FibreCoordinate F W :=
   ⟨CircleFibration.restrictChart F hWV τ.toDiffeo τ.fst_eq,
     CircleFibration.restrictChart_fst F hWV τ.toDiffeo τ.fst_eq⟩
@@ -421,28 +417,6 @@ theorem productTangentBasis_orientation_neg_right {E E' H H' M N : Type*}
     Module.Basis.orientation_reindex, Module.Basis.orientation_reindex,
     Module.Basis.orientation_neg_single, Orientation.reindex_neg]
   rfl
-
-theorem productOrientation_opposite_right {E E' H H' M N : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H]
-    [TopologicalSpace H'] {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ E' H'}
-    [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
-    [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
-    [IsManifold I ∞ M] [IsManifold J ∞ N] {m n : ℕ} (hm : 1 ≤ m) (hn : 1 ≤ n)
-    (oM : ManifoldOrientation I M m) (oN : ManifoldOrientation J N n) :
-    (DifferentialGeometry.productOrientation I J hm hn oM oN).opposite
-      = DifferentialGeometry.productOrientation I J hm hn oM oN.opposite := by
-  refine productOrientation_unique I J hm hn oM oN.opposite
-    (DifferentialGeometry.productOrientation I J hm hn oM oN).opposite ?_
-  intro x y b c hb hc
-  have hc1 : (c.unitsSMul (Function.update 1 (⟨0, hn⟩ : Fin n) (-1))).orientation
-      = oN.orientation y := by
-    rw [Module.Basis.orientation_neg_single, hc, ManifoldOrientation.opposite_orientation]
-    exact neg_neg (oN.orientation y)
-  have hchar := productOrientation_characterization I J hm hn oM oN x y b
-    (c.unitsSMul (Function.update 1 (⟨0, hn⟩ : Fin n) (-1))) hb hc1
-  rw [ManifoldOrientation.opposite_orientation, ← hchar,
-    productTangentBasis_orientation_neg_right b c ⟨0, hn⟩]
-  exact (neg_neg ((productTangentBasis I J b c).orientation)).symm
 
 theorem mfderiv_circleInv_apply (v : EuclideanSpace ℝ (Fin 1)) :
     mfderiv (𝓡 1) (𝓡 1) (fun z : Circle => z⁻¹) 1 v = -v := by
@@ -554,7 +528,7 @@ theorem conjMap_preservesOrientation
     (Diffeomorph.refl (SurfaceModel.model F.base.kind) V ∞) circleInvDiffeo
     (Diffeomorph.preservesOrientation_refl o) circleInvDiffeo_preservesOrientation
   unfold CircleFibration.productOrientation
-  rw [productOrientation_opposite_right]
+  rw [DifferentialGeometry.productOrientation_right_opposite]
   exact h
 
 theorem connectedSpace_comap [ConnectedSpace V] (τ : FibreCoordinate F V) :
@@ -1600,7 +1574,7 @@ theorem orientation_map_fibrewise_lift
         (DifferentialGeometry.productOrientation (SurfaceModel.model F.base.kind) (𝓡 1)
           (by norm_num) le_rfl o circleOrientation.opposite).orientation (b, cexp (Gs t₀)) =
             -(CircleFibration.baseProductOrientation F o).orientation (b, cexp (Gs t₀)) := by
-      rw [← productOrientation_opposite_right, ManifoldOrientation.opposite_orientation]
+      rw [← DifferentialGeometry.productOrientation_right_opposite, ManifoldOrientation.opposite_orientation]
       rfl
     exact htransport.trans (hM.trans hop)
 

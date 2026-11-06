@@ -56,7 +56,7 @@ theorem curvatureRadius_lt_top_of_not_sectionalBoundedBelowAt_zero
   rw [zero_mul] at hvw
   set G := g.inner y v v * g.inner y w w - g.inner y v w ^ 2 with hG
   set K := Curvature.metricRm04StandardAt g y v w w v with hK
-  have hG0 : 0 ≤ G := sub_nonneg.mpr (gInner_sq_le_mul g y v w)
+  have hG0 : 0 ≤ G := sub_nonneg.mpr (DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g y v w)
   set R := dist p y + 1 + (G + 1) / (-K) with hR
   have hKpos : 0 < -K := neg_pos.mpr hvw
   have hR1 : 1 ≤ R := by

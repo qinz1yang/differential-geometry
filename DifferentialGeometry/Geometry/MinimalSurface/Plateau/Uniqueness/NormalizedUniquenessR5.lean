@@ -37,10 +37,6 @@ theorem norm_diskMobius {a c z : ℂ} (ha : ‖a‖ < 1) (hc : ‖c‖ = 1) (hz 
   rw [norm_div, norm_mul, hc, one_mul, norm_one_sub_conj_mul hz]
   exact div_self hza
 
-theorem quadratic_coeff_eq_zero_of_three_roots {α β γ : ℂ} {z : Fin 3 → ℂ}
-    (hz : Injective z) (h : ∀ j, α * z j ^ 2 + β * z j + γ = 0) :
-    α = 0 ∧ β = 0 ∧ γ = 0 :=
-  Complex.quadratic_coeff_eq_zero_of_three_roots hz h
 
 theorem diskMobius_fixed_quadratic {a c z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ = 1)
     (hfix : diskMobius a c z = z) :

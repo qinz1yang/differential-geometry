@@ -123,7 +123,7 @@ theorem app_jet_sq_split
             (operatorFieldApply (I := I) (M := M) g b c Φ W)).toSection x) ≤ F x := by
     intro x
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
+      (DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le
         (I := I) (M := M) g b c Φ W j x) ?_
     rw [hF_def]
     refine mul_le_mul_of_nonneg_left ?_ (operatorFieldApplicationGdiag_nonneg (E := E) j)
@@ -189,43 +189,6 @@ theorem app_jet_sq_split
     rw [SmoothCcTensor.norm_def,
       tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
         (I := I) (M := M) g b (c + i)]
-
-theorem app_jet_of_bdd
-    (g : SmoothRiemannianMetric I M) (b c : ℕ) {α : Type*}
-    (Φ : α → SmoothCcTensor g b c) (K : Set α) (B : ℕ → ℝ)
-    (hB_nn : ∀ i, 0 ≤ B i)
-    (hB : ∀ i t, t ∈ K → ∀ x : M,
-      riemannianFiberNormSq (I := I) (M := M) g b (c + i) x
-        ((iteratedCovGrad (I := I) g b c i (Φ t)).toSection x) ≤ B i) :
-    ∃ C : ℕ → ℝ, (∀ j, 0 ≤ C j) ∧
-      ∀ t, t ∈ K → ∀ (W : SmoothCcTensor g 0 b) (j : ℕ),
-        ‖iteratedCovGrad (I := I) g 0 c j
-            (operatorFieldApply (I := I) (M := M) g b c (Φ t) W)‖ ≤
-          C j * ∑ l ∈ Finset.range (j + 1),
-            ‖iteratedCovGrad (I := I) g 0 b l W‖ := by
-  exact exists_forall_iteratedCovGrad_operatorFieldApply_le_of_fiberNormSq_bounds
-    (I := I) (M := M) g b c Φ K B hB_nn hB
-
-theorem param_app_jet
-    (g : SmoothRiemannianMetric I M) (b c : ℕ)
-    (Φ : ℝ → SmoothCcTensor g b c) {S K : Set ℝ}
-    (hK : IsCompact K) (hKS : K ⊆ S)
-    (hjoint : ContMDiffOn (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, TensorRSModel b c ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel b c ℝ E)
-        (E := fun z : M => TensorRSSpace b c I z) p.1
-        ((Φ p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
-    ∃ C : ℕ → ℝ, (∀ j, 0 ≤ C j) ∧
-      ∀ t, t ∈ K → ∀ (W : SmoothCcTensor g 0 b) (j : ℕ),
-        ‖iteratedCovGrad (I := I) g 0 c j
-            (operatorFieldApply (I := I) (M := M) g b c (Φ t) W)‖ ≤
-          C j * ∑ l ∈ Finset.range (j + 1),
-            ‖iteratedCovGrad (I := I) g 0 b l W‖ := by
-  obtain ⟨C, hC, hbound⟩ :=
-    exists_forall_iteratedCovGrad_operatorFieldApply_le
-      (I := I) (M := M) g b c Φ hK hKS hjoint
-  exact ⟨C, hC, hbound⟩
 
 end Sobolev
 end Analysis

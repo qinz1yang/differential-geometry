@@ -432,7 +432,7 @@ theorem wall_mem_wallSetZero {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     have := σ.core_lt_of_strip_zero (by rw [hw, abs_zero]; exact hδ)
     unfold coreMargin at *
     linarith [σ.inradius_pos]
-  refine ⟨by rw [him, abs_zero]; exact hδ, σ.norm_pos_add_re hz h0, σ.mem_goodSet hz h0 hc, ?_,
+  refine ⟨by rw [him, abs_zero]; exact hδ, σ.cof_pos_zero_three_left hz h0, σ.mem_goodSet hz h0 hc, ?_,
     σ.foldBlend_lt_of_wallZero hz h0 hw, ?_⟩
   · rcases lt_or_ge ‖z - σ.vertexTwo‖ σ.blendStart with h | h
     · exact Or.inl h
@@ -569,7 +569,7 @@ theorem wall_mem_wallSetOne {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     unfold coreMargin at *
     linarith [σ.inradius_pos]
   have ht : discAngle z = σ.θ₃ := (σ.discAngle_mem hz h0).2.2.2.2.2 hw
-  refine ⟨by rw [hw, abs_zero]; exact hδ, σ.norm_pos_add_re hz h0, σ.mem_goodSet hz h0 hc, ?_,
+  refine ⟨by rw [hw, abs_zero]; exact hδ, σ.cof_pos_zero_three_left hz h0, σ.mem_goodSet hz h0 hc, ?_,
     σ.foldBlend_gt_of_wallOne hz h0 hw, ?_, ?_⟩
   · rcases lt_or_ge ‖z - σ.vertexOne‖ σ.blendStart with h | h
     · exact Or.inl h

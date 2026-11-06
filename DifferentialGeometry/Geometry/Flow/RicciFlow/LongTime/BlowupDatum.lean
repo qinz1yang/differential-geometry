@@ -128,7 +128,7 @@ theorem blowup_datum_R (N : ℝ) (hN : 1 ≤ N) :
         (3 * r0 / 8),
       metricScalarAt (H.stageMetric (H.activeStage v) v) q ≤ N * (r0 ^ 2)⁻¹ + N * ((v : ℝ) - s)⁻¹
   have hη : 0 < N / (2 * Rmax) := by positivity
-  obtain ⟨a', ha'a, ha'top, hbad', hgood⟩ := exists_late_bad_start good hη
+  obtain ⟨a', ha'a, ha'top, hbad', hgood⟩ := DifferentialGeometry.Analysis.ParameterSelection.exists_bad_start_of_monotone (good := good) hη
     (show (a : ℝ) ≤ top from hat)
     (fun s s' hss hs => window_claim_mono H top a hat X hN0.le hss hs)
     (fun v _ hvt hlt => absurd hvt (not_le.mpr hlt))

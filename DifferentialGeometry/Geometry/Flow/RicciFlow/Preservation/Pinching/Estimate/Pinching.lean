@@ -482,7 +482,7 @@ private theorem ricciComp_coordCont
             x0).contMDiffOn j).continuousOn
       exact hlocal.comp_continuous
         (continuous_snd.comp continuous_subtype_val) (fun q => q.2.2)
-    have hA := hS.ricciRegular.ricciTensorFamilyContinuousOnSet
+    have hA := hS.ricciRegular.ricci_cont
     have heval :=
       DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet.eval_continuous
       (I := I) (M := M) (s := 2) (K := K)

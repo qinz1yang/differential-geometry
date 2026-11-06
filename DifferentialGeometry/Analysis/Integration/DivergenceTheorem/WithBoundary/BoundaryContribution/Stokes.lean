@@ -181,7 +181,7 @@ lemma chartLocalMeasure_chart_boundary_zero
     have : BorelSpace E := ⟨rfl⟩
     have h_fb : ((Module.finBasis ℝ E).addHaar : MeasureTheory.Measure E)
         (frontier (Set.range I)) = 0 :=
-      HasSmoothBoundary.range_frontier_basisAddHaar_volume_zero (I := I)
+      hI.range_frontier_basis_addHaar_zero
     have h_eq :=
       (modelHaar (E := E)).isAddLeftInvariant_eq_smul
         ((Module.finBasis ℝ E).addHaar : MeasureTheory.Measure E)

@@ -48,43 +48,8 @@ section JointInvGram
 
 variable (g : ℝ → SmoothRiemannianMetric I M)
 
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-theorem chartGramDet_jointContMDiffOn {J : Set ℝ} (x₀ : M)
-    (hgram : ∀ i j : Fin (Module.finrank ℝ E),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
-        (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2).det)
-      (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
-  exact DifferentialGeometry.Geometry.Curvature.chartGram_det_jointContMDiffOn
-    (I := I) g x₀ hgram
 
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-theorem chartGramAdj_jointContMDiffOn {J : Set ℝ} (x₀ : M)
-    (hgram : ∀ i j : Fin (Module.finrank ℝ E),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
-        (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (i j : Fin (Module.finrank ℝ E)) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2).adjugate i j)
-      (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
-  exact DifferentialGeometry.Geometry.Curvature.chartGram_adjugate_jointContMDiffOn
-    (I := I) g x₀ hgram i j
 
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] [I.Boundaryless] in
-theorem chartInvGram_jointContMDiffOn {J : Set ℝ} (x₀ : M)
-    (hgram : ∀ i j : Fin (Module.finrank ℝ E),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
-        (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (i j : Fin (Module.finrank ℝ E)) :
-    ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => chartInvGramMatrix (I := I) (g p.1) x₀ p.2 i j)
-      (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) := by
-  exact DifferentialGeometry.Geometry.Curvature.chartGram_inverse_jointContMDiffOn
-    (I := I) g x₀ hgram i j
 
 end JointInvGram
 
@@ -140,7 +105,7 @@ theorem normSq0S_jointContMDiffOn {J : Set ℝ} {s : ℕ}
         ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
           (fun p : ℝ × M => chartInvGramMatrix (I := I) (g p.1) x₀ p.2 k l)
           (J ×ˢ (Set.univ : Set M)) ((t, x₀) : ℝ × M) :=
-      fun k l => (chartInvGram_jointContMDiffOn (I := I) g x₀ (hgram x₀) k l
+      fun k l => (DifferentialGeometry.Geometry.Curvature.chartGram_inverse_jointContMDiffOn (I := I) g x₀ (hgram x₀) k l
         ((t, x₀) : ℝ × M) ⟨htJ, hqbase⟩).mono_of_mem_nhdsWithin hnhd
     have hAAt : ∀ N : Fin s → Fin (Module.finrank ℝ E),
         ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
@@ -325,61 +290,8 @@ private theorem good_nhdsWithin (x₀ : M) (J : Set ℝ) (t : ℝ) :
   prodOpen_nhdsWithin (chartLeviCivitaGoodSet_isOpen (I := I) x₀)
     (self_mem_chartLeviCivitaGoodSet (I := I) x₀) J t
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-theorem connChartJoint (g₁ g₂ : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ}
-    (x₀ : M)
-    (hgram₁ : ∀ i j : Fin (Module.finrank ℝ E),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
-        (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (hgram₂ : ∀ i j : Fin (Module.finrank ℝ E),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
-        (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (K : Fin 3 → Fin (Module.finrank ℝ E)) {t : ℝ} (ht : t ∈ J) :
-    ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => connectionDifferenceLowAt (I := I) (g₁ p.1) (g₂ p.1) p.2
-        (fun a : Fin 3 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (K a) p.2))
-      (J ×ˢ (Set.univ : Set M)) (t, x₀) := by
-  exact DifferentialGeometry.Geometry.Curvature.connectionDifference_chart_jointContMDiffOn
-    (I := I) g₁ g₂ x₀ hgram₁ hgram₂ K ht
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-theorem rmChartJoint (g₁ g₂ : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ}
-    (x₀ : M)
-    (hgram₁ : ∀ i j : Fin (Module.finrank ℝ E),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
-        (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (hgram₂ : ∀ i j : Fin (Module.finrank ℝ E),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
-        (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (K : Fin 4 → Fin (Module.finrank ℝ E)) {t : ℝ} (ht : t ∈ J) :
-    ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => rmDiffLowAt (I := I) (g₁ p.1) (g₂ p.1) p.2
-        (fun a : Fin 4 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (K a) p.2))
-      (J ×ˢ (Set.univ : Set M)) (t, x₀) := by
-  exact DifferentialGeometry.Geometry.Curvature.riemannDifference_chart_jointContMDiffOn
-    (I := I) g₁ g₂ x₀ hgram₁ hgram₂ K ht
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-theorem nablaRicChartJoint (g : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ}
-    (x₀ : M)
-    (hgram : ∀ i j : Fin (Module.finrank ℝ E),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g p.1) x₀ p.2 i j)
-        (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (K : Fin 3 → Fin (Module.finrank ℝ E)) {t : ℝ} (ht : t ∈ J) :
-    ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M =>
-        metricNabla0S (I := I) (g p.1)
-          (CovariantDerivative.ricciSection (I := I)
-            (metricCov (I := I) (g p.1)) (metricCov_smooth (I := I) (g p.1))) p.2
-          (fun a : Fin 3 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (K a) p.2))
-      (J ×ˢ (Set.univ : Set M)) (t, x₀) := by
-  exact DifferentialGeometry.Geometry.Curvature.nablaRic_chart_jointContMDiffOn
-    (I := I) g x₀ hgram K ht
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M] in
 theorem metricChartJoint (g : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ} (x₀ : M)
@@ -403,26 +315,6 @@ theorem metricChartJoint (g : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ} 
     (prodOpen_nhdsWithin (trivializationAt E (TangentSpace I) x₀).open_baseSet
       (FiberBundle.mem_baseSet_trivializationAt' x₀) J t)
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-theorem rm04ChartJoint (g₁ g₂ : ℝ → SmoothRiemannianMetric I M) {J : Set ℝ}
-    (x₀ : M)
-    (hgram₁ : ∀ i j : Fin (Module.finrank ℝ E),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₁ p.1) x₀ p.2 i j)
-        (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (hgram₂ : ∀ i j : Fin (Module.finrank ℝ E),
-      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g₂ p.1) x₀ p.2 i j)
-        (J ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet))
-    (K : Fin 4 → Fin (Module.finrank ℝ E)) {t : ℝ} (ht : t ∈ J) :
-    ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M =>
-        CovariantDerivative.riemannCurvature04At (I := I) (g₁ p.1) (metricCov (I := I) (g₂ p.1))
-          (metricCov_smooth (I := I) (g₂ p.1)) p.2
-          (fun a : Fin 4 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (K a) p.2))
-      (J ×ˢ (Set.univ : Set M)) (t, x₀) := by
-  exact DifferentialGeometry.Geometry.Curvature.riemann04_chart_jointContMDiffOn
-    (I := I) g₁ g₂ x₀ hgram₁ hgram₂ K ht
 
 end JointChart
 
@@ -447,7 +339,7 @@ theorem connectionDifferenceSq_jointContMDiffOn {J : Set ℝ}
   refine normSq0S_jointContMDiffOn (I := I) g₁
     (fun t x => connectionDifferenceLowAt (I := I) (g₁ t) (g₂ t) x) hgram₁ ?_
   intro x₀ K t ht
-  exact connChartJoint (I := I) g₁ g₂ x₀ (hgram₁ x₀) (hgram₂ x₀) K ht
+  exact DifferentialGeometry.Geometry.Curvature.connectionDifference_chart_jointContMDiffOn (I := I) g₁ g₂ x₀ (hgram₁ x₀) (hgram₂ x₀) K ht
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem rmDiffSq_jointContMDiffOn {J : Set ℝ}
@@ -466,7 +358,7 @@ theorem rmDiffSq_jointContMDiffOn {J : Set ℝ}
   refine normSq0S_jointContMDiffOn (I := I) g₁
     (fun t x => rmDiffLowAt (I := I) (g₁ t) (g₂ t) x) hgram₁ ?_
   intro x₀ K t ht
-  exact rmChartJoint (I := I) g₁ g₂ x₀ (hgram₁ x₀) (hgram₂ x₀) K ht
+  exact DifferentialGeometry.Geometry.Curvature.riemannDifference_chart_jointContMDiffOn (I := I) g₁ g₂ x₀ (hgram₁ x₀) (hgram₂ x₀) K ht
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem dens_jointContMDiffOn {J : Set ℝ}

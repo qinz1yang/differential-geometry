@@ -37,15 +37,6 @@ theorem sqrt_le_half_div_add {Y t : Real} (hY : 0 ≤ Y) (ht : 0 < t) :
   rw [hexp]
   positivity
 
-theorem shi_higher_bernstein_absorption {a b C F Y t T L : Real}
-    (ha : 0 < a) (hab : a ≤ b) (hY : 0 ≤ Y) (hC : 0 ≤ C)
-    (ht : 0 < t) (htT : t ≤ T)
-    (hlow : a * Y ≤ F) (hhigh : F ≤ b * Y)
-    (hL : L ≤ -(2 / 5) * Y ^ 2 / t + C * (Y / t) + C * t) :
-    L ≤ -(1 / (5 * b ^ 2) / t) * F ^ 2 +
-      (5 * b ^ 2 / 4 * (C / a) ^ 2 + C * T ^ 2) / t := by
-  exact bernstein_absorption ha hab hY hC ht htT hlow hhigh hL
-
 theorem shi_higher_product_le
     {a b Xm X Y Zt sig P um1 p q t T CY CX LY LX cr LF mm : Real}
     (hY0 : 0 ≤ Y) (hZ0 : 0 ≤ Zt) (hsig0 : 0 ≤ sig)

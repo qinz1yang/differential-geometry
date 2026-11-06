@@ -24,11 +24,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-theorem relInt_inter {Y : Type*} [TopologicalSpace Y] {Bs : Set Y} (K C : Set Y) :
-    Subtype.val '' interior (Subtype.val ⁻¹' (K ∩ C) : Set Bs) =
-      Subtype.val '' interior (Subtype.val ⁻¹' K : Set Bs) ∩
-        Subtype.val '' interior (Subtype.val ⁻¹' C : Set Bs) := by
-  rw [preimage_inter, interior_inter, image_inter Subtype.val_injective]
 
 theorem relInt_subset {Y : Type*} [TopologicalSpace Y] {Bs : Set Y} (K : Set Y) :
     Subtype.val '' interior (Subtype.val ⁻¹' K : Set Bs) ⊆ K := by
@@ -62,7 +57,7 @@ private theorem relInt_inter_boundary_OCL {Y : Type*} [TopologicalSpace Y]
       ((K \ Subtype.val '' interior (Subtype.val ⁻¹' K : Set Bs)) ∩
         Subtype.val '' interior (Subtype.val ⁻¹' C : Set Bs)) ∪
       (Subtype.val '' interior (Subtype.val ⁻¹' K : Set Bs) ∩ F) := by
-  rw [relInt_inter]
+  rw [DifferentialGeometry.Topology.relInterior_inter]
   ext y
   constructor
   · rintro ⟨⟨hyK, hyC⟩, hn⟩

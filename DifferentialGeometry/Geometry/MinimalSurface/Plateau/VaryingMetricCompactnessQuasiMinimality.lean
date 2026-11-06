@@ -35,13 +35,6 @@ theorem riemannianEDistOf_val_le_two_mul (W : Opens M)
   have hsqrt : Real.sqrt 4 = (2 : ℝ) := by norm_num
   simpa [hsqrt] using h
 
-theorem riemannianAreaDensity_val_le [T2Space M] (W : Opens M)
-    (Ghat : SmoothRiemannianMetric 𝓘(ℝ, E) W) (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
-    {c : ℝ} (hc : 0 < c)
-    (hle : ∀ (x : W) (v : TangentSpace 𝓘(ℝ, E) x), g.inner x v v ≤ c * Ghat.inner x v v)
-    (w : ℂ → W) (z : ℂ) :
-    riemannianAreaDensity g (Subtype.val ∘ w) z ≤ c * riemannianAreaDensity Ghat w z := by
-  exact riemannianAreaDensity_le_of_inner_le W Ghat g hc hle w z
 
 theorem local_quasi_minimality [T3Space M]
     {G g : SmoothRiemannianMetric 𝓘(ℝ, E) M} (W : Opens M)

@@ -27,17 +27,6 @@ section Cut
 
 variable (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
 
-theorem exists_interior_completion_cut {a : ℝ} (ha : 0 < a) :
-    ∃ ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤), ∃ O : Set (W.pieceInterior ⊤),
-      RiemannianMetricComplete (I := 𝓡 3) ĝ ∧ IsOpen O ∧
-      {x : W.pieceInterior ⊤ | ENNReal.ofReal a ≤ distanceToBoundary W g x} ⊆ O ∧
-      (∀ x ∈ O, ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x) ∧
-      ∀ (x : W.pieceInterior ⊤) (v : TangentSpace (𝓡 3) x),
-        (pieceInteriorMetric W g ⊤).inner x v v ≤ ĝ.inner x v v := by
-  obtain ⟨ĝ, hcomplete, -, ⟨O, hO, hKO, heq⟩, hle, -⟩ :=
-    DifferentialGeometry.Geometry.Boundary.exists_complete_metric_eqOn_ge_distanceToBoundary W g ha
-  exact ⟨ĝ, O, hcomplete, hO, hKO, heq, hle⟩
-
 def regionCut (a : ℝ) : TopologicalSpace.Opens W.Carrier :=
   ⟨{x | ENNReal.ofReal a < distanceToBoundary W g x}, isOpen_lt_distanceToBoundary W g a⟩
 

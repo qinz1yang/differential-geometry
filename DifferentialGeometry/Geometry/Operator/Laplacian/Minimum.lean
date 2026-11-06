@@ -71,19 +71,6 @@ theorem laplacian_eq_laplacian_of_gradient_eq_zero
     laplacian (I := I) cov g f x = laplacian (I := I) cov' g f x := by
   exact divergence_eq_of_section_eq_zero (I := I) cov cov' hgradSec hgrad
 
-theorem laplacian_nonneg_at_spatial_min_of_metricCompatible_of_isInteriorPoint
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (g : SmoothRiemannianMetric I M)
-    (hmc : DifferentialGeometry.Geometry.Connection.IsMetricCompatible (I := I) cov g)
-    {f : M -> Real} {x : M}
-    (hmin : IsLocalMin f x)
-    (hx : I.IsInteriorPoint x)
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
-    (hf_near : ∀ᶠ y in nhds x, MDifferentiableAt I 𝓘(Real, Real) f y)
-    (hgrad : MDiffAt (T% fun y : M => gradientFun (I := I) g f y) x) :
-  0 <= laplacian (I := I) cov g f x := by
-  exact laplacian_nonneg_of_isLocalMin (I := I) cov g hmc hmin hx hf hf_near hgrad
-
 theorem laplacian_nonneg_at_spatial_min_of_metricCompatible
     [I.Boundaryless]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -95,7 +82,7 @@ theorem laplacian_nonneg_at_spatial_min_of_metricCompatible
     (hf_near : ∀ᶠ y in nhds x, MDifferentiableAt I 𝓘(Real, Real) f y)
     (hgrad : MDiffAt (T% fun y : M => gradientFun (I := I) g f y) x) :
   0 <= laplacian (I := I) cov g f x :=
-  laplacian_nonneg_at_spatial_min_of_metricCompatible_of_isInteriorPoint
+  laplacian_nonneg_of_isLocalMin
     (I := I) cov g hmc hmin BoundarylessManifold.isInteriorPoint hf hf_near hgrad
 
 theorem laplacianNonnegativeAtSpatialMin_of_metricCompatible

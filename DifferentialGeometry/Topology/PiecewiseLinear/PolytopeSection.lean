@@ -138,7 +138,7 @@ private theorem exists_mem_intrinsicInterior_fiber_of_convex
     · change r < f (s (e.symm ⟨y, hyA⟩))
       rw [hsV, e.apply_symm_apply]
       exact hyr
-  obtain ⟨v, hvint, hvr⟩ := exists_mem_interior_fiber_of_convex hCV ⟨_, hzVint⟩
+  obtain ⟨v, hvint, hvr⟩ := Convex.exists_mem_interior_eq_of_exists_lt_of_lt hCV ⟨_, hzVint⟩
     (hf.comp s.continuous_of_finiteDimensional) hbelowV haboveV
   refine ⟨s v, ?_, hvr⟩
   rw [mem_intrinsicInterior]
@@ -295,7 +295,7 @@ theorem IsHPolytope.isPLBall_inter_slab_of_le_of_le {C : Set E} (hC : IsHPolytop
     IsPLBall (Module.finrank ℝ E) (C ∩ {x | r ≤ a x ∧ a x ≤ s}) := by
   obtain ⟨x, hx, hxr⟩ := hbelow
   obtain ⟨y, hy, hsy⟩ := habove
-  obtain ⟨z, hz, hzm⟩ := Topology.exists_mem_interior_fiber_of_convex hC.convex hinter
+  obtain ⟨z, hz, hzm⟩ := Convex.exists_mem_interior_eq_of_exists_lt_of_lt hC.convex hinter
     a.continuous_of_finiteDimensional
     (r := (r + s) / 2) ⟨x, hx, by linarith⟩ ⟨y, hy, by linarith⟩
   exact hC.isPLBall_inter_slab a ⟨z, hz, by rw [hzm]; linarith, by rw [hzm]; linarith⟩

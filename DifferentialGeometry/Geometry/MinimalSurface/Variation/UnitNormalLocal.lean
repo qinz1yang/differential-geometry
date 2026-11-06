@@ -16,9 +16,6 @@ open scoped ContDiff Manifold _root_.Topology
 
 namespace DifferentialGeometry.Geometry
 
-theorem cross_not_mem_span {a b : Fin 3 → ℝ} (hab : LinearIndependent ℝ ![a, b]) (x y : ℝ) :
-    crossProduct a b ≠ x • a + y • b :=
-  crossProduct_not_mem_span hab x y
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
@@ -127,7 +124,7 @@ theorem exists_local_transverse (hdim : Module.finrank ℝ E = 3) {U : ℂ → M
         hLinj (by rw [h2, map_zero])
       exact ⟨by simpa [Complex.real_smul] using congrArg Complex.re h3,
         by simpa [Complex.real_smul] using congrArg Complex.im h3⟩
-    exact cross_not_mem_span hindep v.re v.im hcz
+    exact crossProduct_not_mem_span hindep v.re v.im hcz
 
 theorem exists_local_unit_normal (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {U : ℂ → M} {s : Set ℂ}

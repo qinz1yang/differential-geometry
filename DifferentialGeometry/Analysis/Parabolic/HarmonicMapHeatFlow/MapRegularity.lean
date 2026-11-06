@@ -45,15 +45,7 @@ theorem harmonicMapFlowSpectralMap_eq
   funext z
   rw [harmonicMapFlowSpectralMap_def]
 
-omit [BoundarylessManifold I M] [ConnectedSpace M] in
-@[simp] theorem harmonicMapFlowSpectralMap_apply
-    (q : SmoothRiemannianMetric I M)
-    (S : Finset (TensorEigenIdx (I := I) (M := M) q 0 1))
-    (x : M) (z : EuclideanSpace ℝ {i // i ∈ S}) :
-    harmonicMapFlowSpectralMap (I := I) (M := M) q S x z =
-      harmonicMapFlowAdd (I := I) (M := M) q
-        (harmonicMapFlowSpectralInclusion (I := I) (M := M) q S z) x := by
-  rw [harmonicMapFlowSpectralMap_eq]
+attribute [simp] DifferentialGeometry.RicciFlow.Pullback.harmonicMapFlowSpectralMap_def
 
 omit [BoundarylessManifold I M] [ConnectedSpace M] in
 theorem harmonicMapFlowSpectralMap_contMDiff
@@ -132,7 +124,7 @@ theorem harmonicMapFlowSpectralSlice_contMDiff
         harmonicMapFlowAdd (I := I) (M := M) q
           (harmonicMapFlowSpectralInclusion (I := I) (M := M) q S u) := by
     funext y
-    exact harmonicMapFlowSpectralMap_apply (I := I) (M := M) q S y u
+    exact DifferentialGeometry.RicciFlow.Pullback.harmonicMapFlowSpectralMap_def (I := I) (M := M) q S y u
   rw [hfun] at hc
   exact hc
 

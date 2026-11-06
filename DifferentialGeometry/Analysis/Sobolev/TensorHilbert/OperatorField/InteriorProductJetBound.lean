@@ -373,7 +373,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_ipLow_le (g : SmoothRiemannianMetr
             (cometricDoubleTraceField (I := I) g 1)).toSection x) := by
     intro i
     rw [hCarm_def]
-    exact riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g 3 1
+    exact DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g 3 1
       (cometricDoubleTraceField (I := I) g 1) ipTracePerm i x
   have hP_jets : ∀ m : ℕ,
       riemannianFiberNormSq (I := I) (M := M) g 2 (3 + m) x

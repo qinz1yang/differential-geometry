@@ -323,23 +323,4 @@ theorem fundamental_group_finite_connected_sum_free_product
         FundamentalGroup (L.get i).Carrier (x i))) :=
   ⟨fundamentalGroupFiniteConnectedSumFreeProduct x y⟩
 
-theorem connectedSumBasedFreeProduct_of_finite_connected_sum
-    (M N : ConnectedClosedOrientedManifold.{u} 3) :
-    connectedSumBasedFreeProduct M N := by
-  let x : (i : Fin (M :: [N]).length) → ((M :: [N]).get i).Carrier := fun i =>
-    Fin.cases (chosenPoint M)
-      (fun j => cast (by
-        have hj : j = (0 : Fin 1) := Fin.ext (by simp)
-        rw [List.get_cons_succ', hj, List.get_cons_zero])
-        (chosenPoint N)) i
-  let G : Fin 2 → Type u := fun i =>
-    FundamentalGroup ((M :: [N]).get i).Carrier (x i)
-  refine ⟨((fundamental_group_finite_connected_sum_free_product
-    (L := [M, N]) x (chosenPoint (connectedSum M N))).some).trans ?_⟩
-  exact (DifferentialGeometry.Algebra.Group.coprodIFinConsEquivCoprod
-      (G := G)).trans
-    ((MulEquiv.refl (G 0)).coprodCongr
-      (DifferentialGeometry.Algebra.Group.coprodIFinOneEquiv
-        (H := fun i : Fin 1 => G i.succ)))
-
 end DifferentialGeometry.Topology

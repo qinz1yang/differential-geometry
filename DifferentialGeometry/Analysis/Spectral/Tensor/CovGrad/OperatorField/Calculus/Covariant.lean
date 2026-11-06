@@ -664,9 +664,6 @@ lemma slotExtendFib_apply_eval (r s : ℕ) (x : M)
   rw [hcurry]
   rfl
 
-alias covGrad_operatorFieldApplication_eq :=
-  DifferentialGeometry.Analysis.Spectral.covGrad_operatorFieldApply_eq
-
 end DifferentialGeometry.Integral.Connection
 
 end

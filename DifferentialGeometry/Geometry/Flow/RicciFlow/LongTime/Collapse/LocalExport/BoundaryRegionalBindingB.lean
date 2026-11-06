@@ -278,7 +278,7 @@ theorem exists_interior_chartFamily_withCircleAdaptedCentresAndEdgeFamily (K : �
     {x | ENNReal.ofReal 10 < distanceToBoundary W g x}
     {x | ENNReal.ofReal 20 ≤ distanceToBoundary W g x}
     {x | ENNReal.ofReal 10 ≤ distanceToBoundary W g x}
-    (isCompact_le_distanceToBoundary W g (by norm_num))
+    (DifferentialGeometry.Geometry.Boundary.isCompact_le_distanceToBoundary W g (by norm_num))
     (fun x (hx : ENNReal.ofReal 10 < distanceToBoundary W g x) => show
       ENNReal.ofReal 10 ≤ distanceToBoundary W g x from le_of_lt hx)
     (fun x (hx : ENNReal.ofReal 20 ≤ distanceToBoundary W g x) => show

@@ -45,8 +45,8 @@ theorem exists_covariantDerivative_pointwise_bound_of_jet_bounds
       ‖iteratedCovGrad (I := I) g₀ 0 (2 + 1) j
           (iteratedCovGrad (I := I) g₀ 0 2 1 T)‖ ^ 2 ≤ R₀ ^ 2 := by
     intro j hj
-    rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_norm_comp
-      (I := I) (M := M) g₀ 0 2 1 j T]
+    rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs
+      (I := I) (M := M) g₀ (r := 0) 2 1 j T]
     have hjw : j < w := Finset.mem_range.mp hj
     have hle : ‖iteratedCovGrad (I := I) g₀ 0 2 (1 + j) T‖ ≤ R₀ :=
       hjet (1 + j) (by rw [hw] at hjw; omega)

@@ -154,7 +154,7 @@ theorem face_partition_part1 {Bs : Bases C.toChain}
     intro p hp
     by_cases hpX : p ∈ Bs.source 1
     · exact Or.inl ⟨hp, hpX⟩
-    · exact Or.inr ⟨hp, hBdM hp, fun hr => hpX (relInterior_subset hr).2⟩
+    · exact Or.inr ⟨hp, hBdM hp, fun hr => hpX (DifferentialGeometry.Geometry.Collapse.relInterior_subset_right Kc.M₂ Kc.edgePiece hr).2⟩
   have hrim : ∀ p ∈ frontier Kc.M₂ ∩ Bs.source 1, p ∈ Kc.remainder ↔
       C.toChain.heightRatio p = 4 * Δ := by
     intro p hp

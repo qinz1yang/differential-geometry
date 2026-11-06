@@ -53,7 +53,8 @@ theorem le_exp_mul_of_right_slope_bound (F : ℝ → ℝ) {s t k : ℝ} (hst : s
     obtain ⟨δ, hδpos, hδ⟩ := hslope v hv ε hε
     exact ⟨δ, hδpos, fun h hh hb => by
       simpa only [neg_neg, add_zero] using hδ h hh hb⟩
-  have hmain := rfs_csf_area_comparison_ode F (fun _ : ℝ => -k) (fun _ : ℝ => 0) s t hst
+  have hmain := DifferentialGeometry.Analysis.ODE.area_comparison_ode F
+    (fun _ : ℝ => -k) (fun _ : ℝ => 0) s t hst
     hcont continuousOn_const continuousOn_const ∅ hDini
   have hInt : (∫ w in s..t, (-k : ℝ)) = -k * (t - s) := by
     rw [intervalIntegral.integral_const, smul_eq_mul]
@@ -68,19 +69,6 @@ theorem le_exp_mul_of_right_slope_bound (F : ℝ → ℝ) {s t k : ℝ} (hst : s
     _ = Real.exp (k * (t - s)) * (Real.exp (-k * (t - s)) * F t) := by ring
     _ ≤ Real.exp (k * (t - s)) * F s :=
         mul_le_mul_of_nonneg_left hmain (Real.exp_nonneg _)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
-  [CompactSpace M] [Nonempty M] [I.Boundaryless] in
-theorem le_exp_mul_of_exp_integral_bound (A J : ℝ → ℝ) {s b k : ℝ} (hk : 0 ≤ k)
-    (hJnn : ∀ v ∈ Icc s b, 0 ≤ J v)
-    (hJcont : ContinuousOn J (Icc s b))
-    (hint : ∀ s' ∈ Icc s b, ∀ u ∈ Icc s' b,
-      A u ≤ Real.exp (k * (u - s')) * (A s' + ∫ v in s'..u, J v))
-    {t : ℝ} (ht : t ∈ Ico s b) {ε : ℝ} (hε : 0 < ε) :
-    ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
-      (A (t + h) - A t) / h ≤ k * A t + J t + ε :=
-  DifferentialGeometry.Analysis.right_slope_le_of_exp_integral_bound
-    A J hk hJnn hJcont hint ht hε
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
   [CompactSpace M] [Nonempty M] [I.Boundaryless] in

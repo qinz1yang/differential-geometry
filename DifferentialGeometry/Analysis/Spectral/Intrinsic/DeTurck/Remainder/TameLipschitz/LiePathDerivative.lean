@@ -92,8 +92,7 @@ private theorem realizedDeTurckLiePathValue_one
           (le_max_left 0 (min (1 : ℝ) 1))
           (max_le zero_le_one (min_le_right (1 : ℝ) 1)) =
         tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ := by
-    refine DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.riemannianMetric_eq_of_inner
-      _ _ (fun b u z => ?_)
+    refine DifferentialGeometry.SmoothRiemannianMetric.ext_inner (fun b u z => ?_)
     rw [DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.realizedMetricPath_inner,
       tensorSectionRealizeMetric_inner,
       DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.ccTensorBilinSymm_convexPerturbation]
@@ -125,8 +124,7 @@ private theorem realizedDeTurckLiePathValue_zero
           (le_max_left 0 (min (0 : ℝ) 1))
           (max_le zero_le_one (min_le_right (0 : ℝ) 1)) =
         tensorSectionRealizeMetric (I := I) g₀ T' hδ'_lt hδ' := by
-    refine DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.riemannianMetric_eq_of_inner
-      _ _ (fun b u z => ?_)
+    refine DifferentialGeometry.SmoothRiemannianMetric.ext_inner (fun b u z => ?_)
     rw [DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.realizedMetricPath_inner,
       tensorSectionRealizeMetric_inner,
       DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.ccTensorBilinSymm_convexPerturbation]
@@ -220,8 +218,7 @@ private theorem realizedDeTurckLiePathValue_eq_chartSum_on_Icc
           (max_le zero_le_one (min_le_right s 1)) =
         DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath
           (I := I) g₀ T T' hδ hδ' s := by
-    refine DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.riemannianMetric_eq_of_inner
-      _ _ (fun b u z => ?_)
+    refine DifferentialGeometry.SmoothRiemannianMetric.ext_inner (fun b u z => ?_)
     rw [DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.realizedMetricPath_inner,
       DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.metricPerturbationPath_inner_of_mem
         (I := I) g₀ T T' hδ hδ' hmem, hclamp]

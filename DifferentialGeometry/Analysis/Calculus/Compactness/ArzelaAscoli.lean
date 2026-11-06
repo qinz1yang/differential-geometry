@@ -151,9 +151,6 @@ theorem arzela_subseq_compact
 alias arzela_ascoli_isCompact_closure :=
   CheegerGromovCompactness.arzelaAscoli_isCompact_closure
 
-alias arzela_ascoli_subseq_tendsto_locally_uniformly :=
-  CheegerGromovCompactness.arzelaAscoli_subseq_vec
-
 end DifferentialGeometry.Analysis
 
 namespace ArzelaAscoli

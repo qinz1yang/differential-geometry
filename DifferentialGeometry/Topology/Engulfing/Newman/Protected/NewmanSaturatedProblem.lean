@@ -62,7 +62,7 @@ theorem exists_newman_problem_of_local_saturation
       F' x ∈ b.chart.source ∧ b.chart (F' x) = a x.1 := hcoords (e x) hx
   have hC_range : C.space ⊆ range (Subtype.val : G.space → E) := by
     intro x hx
-    exact ⟨⟨x, hspace.symm ▸ subcomplex_space_subset K C hCK hx⟩, rfl⟩
+    exact ⟨⟨x, hspace.symm ▸ DifferentialGeometry.Topology.PiecewiseLinear.space_mono_of_faces_subset (K := K) (L := C) hCK hx⟩, rfl⟩
   have hDset : D.space = localProtectedSet a C.space H.space B.space T.space := hDspace
   have hRset : R.space = localCoveredSet a C.space H.space B.space := hRspace
   have hcovers (x : G.space) (hx : F' x ∈ b.chart.source)

@@ -785,24 +785,6 @@ theorem exists_fibreBaseExcision_data (F : CircleFibration C ⊤)
     DifferentialGeometry.Topology.exists_fibreBaseExcision_of_closedBase F hc β hβ
   exact ⟨B, b, γ, hk, hr, hse.contMDiff, hse.isEmbedding, hbij, hγs, hγ, hb⟩
 
-theorem exists_fibreBaseExcision_of_source (F : CircleFibration C ⊤) (hc : C.kind = .closed)
-    (β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
-      PlaneLift.{u} F.base.Carrier ∞)
-    (hβ : {z : PlaneLift.{u} | ‖z.down‖ ≤ 3} ⊆ β.source) :
-    ∃ B : CompactSurface.{u}, ∃ b : C(B.Carrier, F.base.Carrier),
-      ∃ γ : PartialDiffeomorph circleCollarModel (SurfaceModel.model B.kind)
-        (Circle × EuclideanHalfSpace 1) B.Carrier ∞,
-      B.kind = .withBoundary ∧
-      range b = (β '' {z : PlaneLift.{u} | ‖z.down‖ < 1})ᶜ ∧
-      IsSmoothEmbedding (SurfaceModel.model B.kind) (SurfaceModel.model F.base.kind) ∞ b ∧
-      (∀ x : B.Carrier, Bijective (mfderiv (SurfaceModel.model B.kind)
-        (SurfaceModel.model F.base.kind) b x)) ∧
-      γ.source = circleCollarSource ∧
-      (∀ p ∈ circleCollarSource,
-        b (γ p) = β (ULift.up ((1 + p.2.val 0 / 2 : ℝ) • (p.1 : ℂ)))) ∧
-      (SurfaceModel.model B.kind).boundary B.Carrier =
-        range (fun t : Circle => γ (t, halfZero)) := by
-  exact DifferentialGeometry.Topology.exists_fibreBaseExcision_of_closedBase F hc β hβ
 
 theorem exists_fibreBaseExcision (F : CircleFibration C ⊤) (hc : C.kind = .closed)
     (β : PartialDiffeomorph 𝓘(ℝ, ℂ) (SurfaceModel.model F.base.kind)
@@ -822,7 +804,7 @@ theorem exists_fibreBaseExcision (F : CircleFibration C ⊤) (hc : C.kind = .clo
         b (γ p) = β (ULift.up ((1 + p.2.val 0 / 2 : ℝ) • (p.1 : ℂ)))) ∧
       (SurfaceModel.model B.kind).boundary B.Carrier =
         range (fun t : Circle => γ (t, halfZero)) := by
-  exact (And.intro hβI (exists_fibreBaseExcision_of_source F hc β hβ)).2
+  exact (And.intro hβI (DifferentialGeometry.Topology.exists_fibreBaseExcision_of_closedBase F hc β hβ)).2
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
 

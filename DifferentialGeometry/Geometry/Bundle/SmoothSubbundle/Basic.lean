@@ -46,15 +46,9 @@ namespace ContMDiffVectorSubbundle
 
 variable [VectorBundle 𝕜 F V] [ContMDiffVectorBundle n F V I]
 
-theorem exists_frame (S : ContMDiffVectorSubbundle (I := I) (F := F) (V := V) (n := n))
-    (x : M) :
-    ∃ (U : Set M) (s : Fin S.rank → (y : M) → V y),
-      IsOpen U ∧ x ∈ U ∧ IsSubbundleFrameOn (I := I) (F := F) (n := n) S.fiber s U :=
-  S.exists_isSubbundleFrameOn x
-
 theorem finrank_fiber (S : ContMDiffVectorSubbundle (I := I) (F := F) (V := V) (n := n))
     (x : M) : Module.finrank 𝕜 (S.fiber x) = S.rank := by
-  obtain ⟨U, s, hU, hx, hs⟩ := S.exists_frame x
+  obtain ⟨U, s, hU, hx, hs⟩ := S.exists_isSubbundleFrameOn x
   let t : Fin S.rank → S.fiber x := fun i => ⟨s i x, hs.mem_fiber hx i⟩
   have htli : LinearIndependent 𝕜 t := by
     apply LinearIndependent.of_comp (S.fiber x).subtype

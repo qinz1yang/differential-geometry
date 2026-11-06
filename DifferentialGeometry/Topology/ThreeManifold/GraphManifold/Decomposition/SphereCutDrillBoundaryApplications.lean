@@ -33,7 +33,7 @@ theorem exists_drilledCarrier_boundaryTori (C : CompactCarrier.{u}) {n : ℕ}
       ∀ p, p ∈ halfCollarSource →
         ι (EK.collar (Fin.last n) p) = φ (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2) := by
   obtain ⟨K, ι, Γ, O, -, hι, hrange, -, -, hΓs, hΓb, hΓ, hbK, -, hOs, hO, -⟩ :=
-    CircleFibration.exists_fibreExcisionWithBoundary C φ h3
+    DifferentialGeometry.Topology.exists_compact_manifold_with_boundary_compl_image_tube_of_boundary C φ h3
   let T := φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 2}
   have hTI : T ⊆ C.interior := by
     rintro x ⟨p, hp, rfl⟩

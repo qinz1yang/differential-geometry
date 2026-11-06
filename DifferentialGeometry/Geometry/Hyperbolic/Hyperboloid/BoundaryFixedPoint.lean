@@ -34,7 +34,7 @@ theorem boundary_time_mul_eq_one_of_fixed
     (f : Hyperboloid E ≃ᵢ Hyperboloid E) (ξ η : Metric.sphere (0 : E) 1)
     (hξ : boundaryHomeomorph f ξ = ξ) (hη : boundaryHomeomorph f η = η) (hne : ξ ≠ η) :
     (lorentzExtension f (1, (ξ : E))).1 * (lorentzExtension f (1, (η : E))).1 = 1 := by
-  have h := dist_boundaryHomeomorph_sq f ξ η
+  have h := DifferentialGeometry.Geometry.Hyperbolic.dist_boundaryHomeomorph_sq f ξ η
   rw [hξ, hη] at h
   have hp : 0 < (lorentzExtension f (1, (ξ : E))).1 *
       (lorentzExtension f (1, (η : E))).1 :=
@@ -152,7 +152,7 @@ theorem exists_fixedPoint_of_boundary_swap
   have ha : 0 < a := lorentzExtension_sphere_time_pos f ξ
   have hb : 0 < b := lorentzExtension_sphere_time_pos f η
   have hab : a * b = 1 := by
-    have h := dist_boundaryHomeomorph_sq f ξ η
+    have h := DifferentialGeometry.Geometry.Hyperbolic.dist_boundaryHomeomorph_sq f ξ η
     rw [hξη, hηξ, dist_comm η ξ] at h
     have hd : dist ξ η ^ 2 ≠ 0 := pow_ne_zero 2 (dist_ne_zero.mpr hne)
     have he := (eq_div_iff (mul_pos ha hb).ne').mp h

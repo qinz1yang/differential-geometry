@@ -593,7 +593,7 @@ theorem ccTensorContract_topOrder_l2_twoTerm_mixed_le
         ((iteratedCovGrad (I := I) g₀ 0 s₀ q P).toSection x) ≤ Gk * grid x := by
     intro x
     rw [hGk, hgrid, hP]
-    exact riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le (I := I) g₀ b₀ s₀ Φ W q
+    exact DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le (I := I) g₀ b₀ s₀ Φ W q
       x
   have hgrid_cont : Continuous grid := by
     rw [hgrid]

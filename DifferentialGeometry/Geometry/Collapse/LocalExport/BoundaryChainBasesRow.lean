@@ -91,7 +91,7 @@ theorem chain_row :
     ⟨C.scale_pos, C.scaleBlend_bounds⟩,
     ⟨fun st a z t ht => adjust_keeps_block S st a z t ht,
       fun st z => C.keeps_orthogonal_coordinates st z⟩,
-    ⟨C.continuous_heightRatio, C.norm_mvfderiv_boundaryOriginalMap_le⟩⟩
+    ⟨C.continuous_heightRatio, C.deriv_bound⟩⟩
 
 theorem bases_row {Bs : Bases C.toChain}
     (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) :

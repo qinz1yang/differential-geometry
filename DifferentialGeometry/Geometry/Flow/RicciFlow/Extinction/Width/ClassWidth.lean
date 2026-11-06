@@ -268,7 +268,7 @@ theorem eventually_uniform_relative_metric_bound
   let : CompactSpace U := isCompact_univ_iff.mp (metricUnit_compact (g t₀))
   let F : D.carrier → C(U, ℝ) := fun t =>
     ⟨fun p => (g t).inner p.1.proj p.1.2 p.1.2,
-      (metricQuad_cont (g t)).comp continuous_subtype_val⟩
+      (DifferentialGeometry.Geometry.continuous_metric_quadraticForm (g t)).comp continuous_subtype_val⟩
   have hF : Continuous F := by
     apply ContinuousMap.continuous_of_continuous_uncurry
     change Continuous (fun p : D.carrier × U =>

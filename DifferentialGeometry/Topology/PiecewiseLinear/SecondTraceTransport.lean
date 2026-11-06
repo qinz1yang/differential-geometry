@@ -13,19 +13,6 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem IsPLHomeomorphInto.invFunOn_second_trace_family
-    {M ι : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
-    {P : Set (EuclideanSpace ℝ (Fin 3))} {u : EuclideanSpace ℝ (Fin 3) → M}
-    (hu : IsPLHomeomorphInto 3 u P) {A B : Set M} (hAP : A ⊆ u '' P)
-    {Γ : ι → Set M} (hΓ : ∀ i, IsPolyhedralSphere (n := 3) 1 (Γ i))
-    (hdis : Pairwise fun i j => Disjoint (Γ i) (Γ j)) (hfull : A ∩ B = ⋃ i, Γ i) :
-    (∀ i, IsPLSphere 1 (Function.invFunOn u P '' Γ i)) ∧
-      (Pairwise fun i j => Disjoint (Function.invFunOn u P '' Γ i)
-        (Function.invFunOn u P '' Γ j)) ∧
-      (P ∩ u ⁻¹' B) ∩ (Function.invFunOn u P '' A) =
-        ⋃ i, Function.invFunOn u P '' Γ i := by
-  exact invFunOn_image_polyhedralSpheres hu hAP hΓ hdis hfull
-
 theorem IsPLHomeomorphInto.exists_second_trace_motion_of_model_motion
     {M ι : Type*} [TopologicalSpace M] [T2Space M]
     [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]

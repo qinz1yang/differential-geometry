@@ -43,7 +43,7 @@ theorem injective_pieceMap (hext : G.externalCount = 0)
     (hports : ∀ i, (G.pieceBoundaryTori i).incompressible) (i : Fin G.components.count)
     (x : G.components.piece i) :
     Function.Injective (FundamentalGroup.map (pieceMap G i) x) := by
-  obtain ⟨r, hr, ⟨H⟩⟩ := exists_inward_homotopy (G.pieceBoundaryTori i)
+  obtain ⟨r, hr, ⟨H⟩⟩ := DifferentialGeometry.Topology.Manifold.exists_inward_homotopy (G.pieceBoundaryTori i)
     (G.pieceBoundaryTori_image i)
   have hr' : ∀ p, (r p).val ∈ G.cutCarrier.interior := fun p =>
     (G.cutCarrier.model.isInteriorPoint_iff_isInteriorPoint_val (u := G.components.piece i)).mp

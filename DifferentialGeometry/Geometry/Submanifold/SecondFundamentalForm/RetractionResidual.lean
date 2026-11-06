@@ -100,7 +100,7 @@ theorem retraction_christoffel_residual_eq_zero_open
     Function.iterate_zero_apply, iteratedFDeriv_two_apply, hPc] at hsecond
   have hacc : (covariantAcceleration G c 0 : F) =
       (mfderiv I 𝓘(ℝ, F) e (γ 0) (covariantAcceleration g γ 0) : F) :=
-    hgeo.covariantAcceleration_comp γ 0 hγ
+    HasVanishingSecondFundamentalFormAlongCurves.covariantAcceleration_comp hgeo γ 0 hγ
   have hfix : fderiv ℝ P (cVal 0) (covariantAcceleration G c 0) =
       covariantAcceleration G c 0 := by
     rw [hacc]

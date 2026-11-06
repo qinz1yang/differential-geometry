@@ -130,16 +130,6 @@ theorem pz_ne_zero_apex {ε : ℝ} (hε : ε ≠ 0) : pzCLM (mk3 0 0 ε) ≠ 0 :
 def coneKflat (ε : ℝ) (hε : ε ≠ 0) : Geometry.SimplicialComplex ℝ Euclidean3 :=
   coneComplex (isConeBase_Kflat (pz_ne_zero_apex hε))
 
-theorem mem_hull_filter {E : Type*} [AddCommGroup E] [Module ℝ E]
-    (lam : E →ₗ[ℝ] ℝ) {s : Finset E} (hs : ∀ v ∈ s, 0 ≤ lam v) {p : E}
-    (hp : p ∈ convexHull ℝ (s : Set E)) (hlam : lam p = 0) :
-    p ∈ convexHull ℝ ((s.filter (fun v => lam v = 0) : Finset E) : Set E) :=
-  DifferentialGeometry.Analysis.Convex.convexHull_filter_eq_zero_of_linear_nonneg lam hs hp hlam
-
-theorem lam_nonneg_of_mem_hull {E : Type*} [AddCommGroup E] [Module ℝ E]
-    (lam : E →ₗ[ℝ] ℝ) {s : Finset E} (hs : ∀ v ∈ s, 0 ≤ lam v) {p : E}
-    (hp : p ∈ convexHull ℝ (s : Set E)) : 0 ≤ lam p :=
-  DifferentialGeometry.Analysis.Convex.linear_nonneg_of_mem_convexHull lam hs hp
 
 theorem coneKflat_face {ε : ℝ} (hε : ε ≠ 0) {s : Finset Euclidean3}
     (hs : s ∈ (coneKflat ε hε).faces) :
@@ -194,13 +184,13 @@ theorem cone_cross_compat :
     · rw [ContinuousLinearMap.coe_coe, neg_apply, h]; norm_num
     · rw [ContinuousLinearMap.coe_coe, neg_apply, pz_mk3]; norm_num
   have hp0 : pzCLM p = 0 := by
-    have h1 := lam_nonneg_of_mem_hull _ hsn hps
-    have h2 := lam_nonneg_of_mem_hull _ htn hpt
+    have h1 := DifferentialGeometry.Analysis.Convex.linear_nonneg_of_mem_convexHull _ hsn hps
+    have h2 := DifferentialGeometry.Analysis.Convex.linear_nonneg_of_mem_convexHull _ htn hpt
     rw [ContinuousLinearMap.coe_coe] at h1
     rw [ContinuousLinearMap.coe_coe, neg_apply] at h2
     linarith
-  have h1 := mem_hull_filter _ hsn hps (by rw [ContinuousLinearMap.coe_coe]; exact hp0)
-  have h2 := mem_hull_filter _ htn hpt (by
+  have h1 := DifferentialGeometry.Analysis.Convex.convexHull_filter_eq_zero_of_linear_nonneg _ hsn hps (by rw [ContinuousLinearMap.coe_coe]; exact hp0)
+  have h2 := DifferentialGeometry.Analysis.Convex.convexHull_filter_eq_zero_of_linear_nonneg _ htn hpt (by
     rw [ContinuousLinearMap.coe_coe, neg_apply, hp0, neg_zero])
   have e1 : s.filter (fun v => pzCLM.toLinearMap v = 0) = s.filter (fun v => pzCLM v = 0) :=
     Finset.filter_congr fun v _ => by rw [ContinuousLinearMap.coe_coe]

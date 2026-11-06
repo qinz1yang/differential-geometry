@@ -60,7 +60,7 @@ theorem firstVolumeScale_cut_eq {a : ℝ} (ha : 0 ≤ a)
     (hq : ENNReal.ofReal (firstVolumeScale g q.val w + a) ≤ distanceToBoundary W g q) :
     firstVolumeScale ĝ q w = firstVolumeScale g q.val w := by
   have hint : q.val ∈ W.model.interior W.Carrier := by
-    rw [← coe_pieceInterior_top W]
+    rw [← DifferentialGeometry.Geometry.Boundary.coe_pieceInterior_top W]
     exact q.property
   obtain ⟨hpos, hhit, -⟩ := firstVolumeScale_spec_of_distanceToBoundary_pos W g q.val
     (distanceToBoundary_pos_of_mem_interior W g hint) hw hwc

@@ -75,7 +75,7 @@ theorem circle_retained_coordinate (C : StageChain P.toLocalChartAtlas Kj Ξ Γ 
       gafGraphOmega * ‖y‖ := fun y =>
     ((fderiv ℝ Φ _).le_opNorm y).trans (mul_le_mul_of_nonneg_right
       ((hΦbd _).1.trans tcpGraphConst_le_gafGraphOmega) (norm_nonneg y))
-  exact retained_coordinate_of_pp_rescaled (V := TangentSpace 𝓘(ℝ, E3) q)
+  exact DifferentialGeometry.Analysis.retained_coordinate_of_pp_rescaled (V := TangentSpace 𝓘(ℝ, E3) q)
     (H := BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) (E := ℝ²)
     (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero) q)
     (ContinuousLinearMap.toLinearMap₁₂ (g.inner q)) (fun w hw => by simpa using g.pos q w hw)

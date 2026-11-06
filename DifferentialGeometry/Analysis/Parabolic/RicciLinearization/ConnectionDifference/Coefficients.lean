@@ -1967,7 +1967,7 @@ private lemma lichnerowiczFib_toModel_eq_fourTrace (g₀ : SmoothRiemannianMetri
       ricciDeTurckPrincipalCoefficientAtPoint (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x P from
         rfl]
   rw [ricciDeTurckPrincipalCoefficientFiber_toModel,
-    ricciPrincipalCoefficientDoubleTraceModel_apply (E := E)
+    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.combinedTrace42Model_apply (E := E)
       (cometricLmodel (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x)]
   rw [show (show Tensor0SBundle.Tensor0SSpace 4 I x →L[ℝ]
         Tensor0SBundle.Tensor0SSpace 2 I x from

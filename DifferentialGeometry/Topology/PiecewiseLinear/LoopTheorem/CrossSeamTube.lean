@@ -29,15 +29,6 @@ theorem doublePointSet_comp_of_bijOn {X Y Z : Type*} {e : X → Y} {f : Y → Z}
     {Q : Set Y} (he : BijOn e P Q) : doublePointSet (f ∘ e) P = doublePointSet f Q := by
   exact DoublePointSet.doublePointSet_comp_of_bijOn he
 
-theorem image_doublePointSet_of_injOn {X Y Z : Type*} {f : X → Y} {g : Y → Z} {P : Set X}
-    (hg : InjOn g (f '' P)) : doublePointSet (g ∘ f) P = g '' doublePointSet f P := by
-  apply Subset.antisymm
-  · rintro y ⟨x, hx, z, hz, hxz, hfx, hfz⟩
-    have h : f x = f z := hg ⟨x, hx, rfl⟩ ⟨z, hz, rfl⟩ (hfx.trans hfz.symm)
-    exact ⟨f x, ⟨x, hx, z, hz, hxz, rfl, h.symm⟩, hfx⟩
-  · rintro _ ⟨w, ⟨x, hx, z, hz, hxz, hfx, hfz⟩, rfl⟩
-    exact ⟨x, hx, z, hz, hxz, congrArg g hfx, congrArg g hfz⟩
-
 theorem spliceCore_subset_spliceCylinder : spliceCore ⊆ spliceCylinder := by
   intro p hp
   refine ⟨?_, hp.2⟩
@@ -446,7 +437,8 @@ theorem doublePointSet_reglued_tube (R : CrossSeamRegluedData T G) :
         (G.domain ∩ ⇑G ⁻¹' (T.chart '' spliceCylinder)) :=
     doublePointSet_congr R.reglued_eq
   rw [hcongr, doublePointSet_comp_of_bijOn R.bijOn_coord,
-    image_doublePointSet_of_injOn hinj, doublePointSet_crossSeamInclude,
+    doublePointSet_comp_of_injOn crossSeamInclude T.chart bentSource hinj,
+    doublePointSet_crossSeamInclude,
     T.isTube.image_spliceCore]
 
 theorem cell_notMem_tube (R : CrossSeamRegluedData T G) {x : EuclideanSpace ℝ (Fin 2)}

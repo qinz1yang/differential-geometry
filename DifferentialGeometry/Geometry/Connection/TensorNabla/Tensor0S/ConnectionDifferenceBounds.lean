@@ -46,9 +46,9 @@ theorem lapDiffFlux_eval (g₁ g₂ : SmoothRiemannianMetric I M)
   have _ : ContMDiffVectorBundle 1 E (TangentSpace I : M -> Type _) I :=
     TangentBundle.contMDiffVectorBundle (I := I) (M := M) (n := 1)
   obtain ⟨Xf, hXsm, hXv⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_contMDiff_vectorField_eq (I := I) x v
+    DifferentialGeometry.exists_contMDiff_tangentField_eq (I := I) x v
   choose Vf hVsm hVv using fun a : Fin s =>
-    DifferentialGeometry.Geometry.Riemannian.exists_contMDiff_vectorField_eq (I := I) x (slots a)
+    DifferentialGeometry.exists_contMDiff_tangentField_eq (I := I) x (slots a)
   set X : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=
     ContMDiffSection.mk Xf hXsm with hX
   set V : Fin s -> ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _) :=

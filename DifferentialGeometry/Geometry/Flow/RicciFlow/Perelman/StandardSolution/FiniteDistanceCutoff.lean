@@ -214,7 +214,7 @@ private theorem profile_of_scaled_support
       have hr : 0 < (riemannianEDistOf (I := I) (S.base.metric t) O x).toReal := by
         have hp := lt_of_lt_of_le zero_lt_one hactive
         exact (mul_pos_iff_of_pos_left (mul_pos ha (Real.exp_pos _))).mp hp
-      have hh := cutoff_par_bound alpha U (n-1) (Real.sqrt ((n-1)*Lambda))
+      have hh := @DifferentialGeometry.Analysis.Parabolic.cutoff_profile_operator_bound alpha U (n-1) (Real.sqrt ((n-1)*Lambda))
         DifferentialGeometry.Analysis.CutoffProfile.derivBound
         (Real.exp (Lambda*t)) _ _
         (deriv DifferentialGeometry.Analysis.CutoffProfile.value (u t x))

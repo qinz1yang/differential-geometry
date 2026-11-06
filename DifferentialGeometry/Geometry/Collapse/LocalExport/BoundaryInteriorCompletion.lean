@@ -28,11 +28,6 @@ variable (W : CompactCarrier.{u})
 
 attribute [local instance] interiorCharted interiorManifold
 
-theorem coe_pieceInterior_top :
-    ((W.pieceInterior ⊤ : TopologicalSpace.Opens W.Carrier) : Set W.Carrier) =
-      W.model.interior W.Carrier :=
-  DifferentialGeometry.Geometry.Boundary.coe_pieceInterior_top W
-
 variable (g : SmoothRiemannianMetric W.model W.Carrier)
 
 section Inclusion
@@ -50,10 +45,6 @@ theorem mem_interior_of_distanceToBoundary_pos {y : W.Carrier}
   change W.model.IsInteriorPoint y
   exact (DifferentialGeometry.Geometry.Boundary.upperSemicontinuous_distanceToBoundary W g).2.1
     y hy
-
-theorem isCompact_le_distanceToBoundary {c : ℝ} (hc : 0 < c) :
-    IsCompact {x : W.pieceInterior ⊤ | ENNReal.ofReal c ≤ distanceToBoundary W g x} :=
-  (DifferentialGeometry.Geometry.Boundary.upperSemicontinuous_distanceToBoundary W g).2.2.1 c hc
 
 theorem exists_interior_completion :
     ∃ ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤),

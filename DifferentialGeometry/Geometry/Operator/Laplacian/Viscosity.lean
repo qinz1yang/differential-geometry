@@ -68,7 +68,7 @@ theorem IsLaplacianLEBarrierAt.to_viscosity
     simpa only [LeviCivita] using
       (leviCivitaConnectionOfMetric_isMetricCompatible (I := I) g)
   have hlap_sub :=
-    laplacian_nonneg_at_spatial_min_of_metricCompatible_of_isInteriorPoint
+    laplacian_nonneg_of_isLocalMin
       (I := I) (LeviCivita (I := I) g) g hmc hmin hx hsub_diff
         hsub_diff_near hgrad
   rw [laplacian_sub_at_of_contMDiffAt (I := I) (LeviCivita (I := I) g) g hφ hψ] at hlap_sub

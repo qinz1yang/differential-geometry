@@ -17,29 +17,6 @@ open Function
 
 namespace DifferentialGeometry.Analysis
 
-theorem exists_bounded_preimage {V F : Type*} [AddCommGroup V] [Module ℝ V]
-    [FiniteDimensional ℝ V] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
-    (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) (hBpos : ∀ v, v ≠ 0 → 0 < B v v) (P : V →ₗ[ℝ] F)
-    (hP : Surjective P) (N : V → ℝ) (hlow : ∀ v, (∀ k, P k = 0 → B v k = 0) → N v ≤ 2 * ‖P v‖) :
-    ∀ y, ∃ w, P w = y ∧ N w ≤ 2 * ‖y‖ := by
-  let Φ : V →ₗ[ℝ] Module.Dual ℝ (LinearMap.ker P) :=
-    { toFun := fun v => (B v).domRestrict (LinearMap.ker P)
-      map_add' := fun v w => by ext k; simp
-      map_smul' := fun c v => by ext k; simp }
-  set W : Submodule ℝ V := LinearMap.ker Φ with hW
-  have h1 := Φ.finrank_range_add_finrank_ker
-  have h2 := P.finrank_range_add_finrank_ker
-  have h3 : Module.finrank ℝ (LinearMap.range Φ) ≤ Module.finrank ℝ (LinearMap.ker P) :=
-    (Submodule.finrank_le _).trans (Subspace.dual_finrank_eq).le
-  have hrange : LinearMap.range P = ⊤ := LinearMap.range_eq_top.mpr hP
-  have h4 : Module.finrank ℝ (LinearMap.range P) = Module.finrank ℝ F := by
-    rw [hrange, finrank_top]
-  have hWdim : Module.finrank ℝ F ≤ Module.finrank ℝ W := by
-    change Module.finrank ℝ F ≤ Module.finrank ℝ (LinearMap.ker Φ)
-    omega
-  clear hWdim
-  exact exists_bounded_preimage_of_pairing_bound B hBpos P hP N hlow
-
 theorem retained_coordinate_lower_bound_of_pp {V H E : Type*} [AddCommGroup V] [Module ℝ V]
     [NormedAddCommGroup H] [NormedSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E]
     (N : V → ℝ) (π : H →L[ℝ] E) (hπ : ‖π‖ ≤ 1) (T : E →L[ℝ] H) (hπT : ∀ y, π (T y) = y)
@@ -156,7 +133,7 @@ theorem retained_coordinate_of_pp_rescaled {V H E : Type*} [AddCommGroup V] [Mod
     (hrough : ∀ w, ‖cj⁻¹ • A w - Tm (Aη w)‖ ≤ e * Real.sqrt (cj⁻¹ ^ 2 * Bf w w))
     (hΩ : 1 ≤ Ω) (hsmall : 8 * e * (1 + Ω) ≤ 1) :
     ∀ v ∈ L, ‖v‖ ≤ 2 * Ω * ‖pr v‖ := by
-  have hbp := exists_bounded_preimage Bf hBpos
+  have hbp := exists_bounded_preimage_of_pairing_bound Bf hBpos
     ((L.orthogonalProjectionOnto.comp (ci⁻¹ • A) : V →L[ℝ] L) : V →ₗ[ℝ] L) hsurj
     (fun w => Real.sqrt (ci⁻¹ ^ 2 * Bf w w)) (fun w hw => by
       have h := hlow w hw

@@ -28,16 +28,6 @@ private theorem castPoint_heq {P Q : OrientedThreeStage.{u}} (h : P = Q)
   cases h
   exact HEq.rfl
 
-theorem normSq_eq_of_metric_heq {P Q : OrientedThreeStage.{u}}
-    (h : P = Q) {g : P.Metric} {g' : Q.Metric} (hg : HEq g g')
-    {x : P.Carrier} {y : Q.Carrier} (hx : HEq x y) :
-    normSq0S g x 4 (metricRm04At g x) =
-      normSq0S g' y 4 (metricRm04At g' y) := by
-  cases h
-  cases eq_of_heq hg
-  cases eq_of_heq hx
-  rfl
-
 private theorem ball_mem_iff_of_metric_heq {P Q : OrientedThreeStage.{u}}
     (h : P = Q) {g : P.Metric} {g' : Q.Metric} (hg : HEq g g')
     {x p : P.Carrier} {y q : Q.Carrier} (hx : HEq x y) (hp : HEq p q) (r : ℝ) :
@@ -392,9 +382,10 @@ private theorem controlled_of_regular {H : ObservedHistory.{u}}
         (B.point i.succ (hf.trans i.castSucc_lt_succ.le) hl) 4
         (metricRm04At (H.stageMetric i.succ v)
           (B.point i.succ (hf.trans i.castSucc_lt_succ.le) hl)) :=
-    normSq_eq_of_metric_heq (congrArg H.stage hav)
-      (congr_arg_heq (fun j => H.stageMetric j (v : ℝ)) hav)
-      (backwardPointTrace_point_heq_of_index_eq B hav _ _ _ _)
+    DifferentialGeometry.RicciFlow.Surgery.Topology.curvature_normSq_eq_of_metric_heq
+      (hP := congrArg H.stage hav)
+      (hg := congr_arg_heq (fun j => H.stageMetric j (v : ℝ)) hav)
+      (hx := backwardPointTrace_point_heq_of_index_eq B hav _ _ _ _)
   rw [heq] at hb
   have hx := MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.event i)
     (p := ⟨B.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl),
@@ -453,8 +444,10 @@ private theorem timeTraceEquiv_controlled_iff (hhor : J.horizon = K.horizon + c)
     have hsA := (A.shiftTime_le_iff hhor a s).mpr has
     have hsT := (A.shiftTime_le_iff hhor s t).mpr hst
     have hb := hB.1 (A.shiftTime hhor s) hsA hsT
-    rw [normSq_eq_of_metric_heq (A.stageAt_shift_eq hhor s)
-      (A.sliceMetric_shift_heq hhor hfinal s) (A.timeTraceEquiv_point_heq hhor B s has hst)] at hb
+    rw [DifferentialGeometry.RicciFlow.Surgery.Topology.curvature_normSq_eq_of_metric_heq
+      (hP := A.stageAt_shift_eq hhor s)
+      (hg := A.sliceMetric_shift_heq hhor hfinal s)
+      (hx := A.timeTraceEquiv_point_heq hhor B s has hst)] at hb
     exact hb
   · intro hB
     apply controlled_of_regular _ r
@@ -475,9 +468,10 @@ private theorem timeTraceEquiv_controlled_iff (hhor : J.horizon = K.horizon + c)
       change (s : ℝ) - c ≤ (t : ℝ)
       change (s : ℝ) ≤ (t : ℝ) + c at hst
       linarith
-    have hn := normSq_eq_of_metric_heq (A.stageAt_shift_eq hhor v)
-      (A.sliceMetric_shift_heq hhor hfinal v)
-      (A.timeTraceEquiv_point_heq (hat := hat) hhor B v hav hvt)
+    have hn := DifferentialGeometry.RicciFlow.Surgery.Topology.curvature_normSq_eq_of_metric_heq
+      (hP := A.stageAt_shift_eq hhor v)
+      (hg := A.sliceMetric_shift_heq hhor hfinal v)
+      (hx := A.timeTraceEquiv_point_heq (hat := hat) hhor B v hav hvt)
     have hb := hB.1 v hav hvt
     rw [← hn] at hb
     clear_value v

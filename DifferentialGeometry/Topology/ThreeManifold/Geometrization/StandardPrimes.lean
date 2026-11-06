@@ -23,7 +23,7 @@ theorem isPrime_of_freelyIndecomposable (P : ConnectedClosedOrientedManifold.{u}
     p (d p) rfl).trans
     ((FundamentalGroup.fundamentalGroupMulEquivOfPathConnected
       (d p) (chosenPoint (connectedSum A B))).trans
-        (fundamentalGroup_connectedSum_freeProduct A B).some)
+        (connectedSumBasedFreeProduct_of_orientedBallCharts A B).some)
   rcases hp _ _ ⟨e⟩ with hA | hB
   · let : SimplyConnectedSpace A.Carrier :=
       (VanKampen.simplyConnectedSpace_iff_fundamentalGroup_subsingleton

@@ -168,7 +168,7 @@ private lemma domDomCongrSection_ccTensor02Symm (g₀ : SmoothRiemannianMetric I
       (Equiv.swap (0 : Fin 2) 1) T,
     show (Equiv.swap (0 : Fin 2) 1).trans (Equiv.swap (0 : Fin 2) 1) =
       Equiv.refl (Fin 2) from by decide,
-    CurvatureCoefficientDifferenceJetTower.domDomCongrSection_refl (I := I) (M := M) g₀ T,
+    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.domDomCongrSection_refl_rk (I := I) (M := M) g₀ 2 T,
     ccTensor02Symm_eq_half (I := I) (M := M) g₀ T]
   abel
 
@@ -353,7 +353,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_koszulCovecCc_le_iteratedCovGrad_s
       (Equiv.swap (0 : Fin 3) 1) B]
     rw [show (Equiv.swap (0 : Fin 3) 1).trans (Equiv.swap (0 : Fin 3) 1) =
       Equiv.refl (Fin 3) from by decide]
-    rw [CurvatureCoefficientDifferenceJetTower.domDomCongrSection_refl (I := I) (M := M) g₀ B]
+    rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.domDomCongrSection_refl_rk (I := I) (M := M) g₀ 3 B]
   have hac_sec : domDomCongrSection (I := I) g₀ (Equiv.swap (1 : Fin 3) 2)
       (B + domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 3) 1) B) =
       B + domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 3) 2) B := by
@@ -1173,7 +1173,7 @@ private lemma cometric_frame_sum_eq_inverseMetricSharp (g₀ g₁ : SmoothRieman
         (DifferentialGeometry.Analysis.Sobolev.TensorHilbert.g0FlatCLM (I := I) g₀ x b) := by
   classical
   let eX := tangentSpaceModelContinuousLinearEquiv (I := I) x
-  apply g1_inner_injective (I := I) g₁ x
+  apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq (I := I) g₁
   intro w
   have hcoord : ∀ k : Fin (Module.finrank ℝ E),
       (Module.finBasis ℝ E).cDualBasis k (eX w) =

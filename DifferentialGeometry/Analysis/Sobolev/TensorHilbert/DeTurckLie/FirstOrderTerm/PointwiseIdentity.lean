@@ -335,7 +335,7 @@ private lemma lieFirstOrder_deTurckVF_cometric_trace (g₁ gB : SmoothRiemannian
       (RicciFlow.DeTurck.deTurckVF (I := I) g₁ gB :
         Π y : M, TangentSpace I y) x := by
   classical
-  refine g1_inner_injective (I := I) g₁ x (fun u => ?_)
+  refine DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq (I := I) g₁ (fun u => ?_)
   let CD : E →L[ℝ] E →L[ℝ] E :=
     (RicciFlow.DeTurck.connectionDifference (I := I) g₁ gB x :
       TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x)

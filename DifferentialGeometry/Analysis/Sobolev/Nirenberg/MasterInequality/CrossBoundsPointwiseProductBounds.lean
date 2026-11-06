@@ -401,7 +401,7 @@ theorem diffQuot_coeff_cutoff_squared_pointwise_bound
   classical
   by_cases hx : x ∈ tsupport η
   · have h_dq_a_bound : |diffQuot k h (fun y => B.a y i j) x| ≤ M :=
-      abs_diffQuot_a_le_of_bound_on_set (d := d) (B.contDiff_a i j |>.of_le (by norm_cast)) k h
+      abs_diffQuot_a_le_of_bound_on_set (d := d) (B.smooth_a i j |>.of_le (by norm_cast)) k h
         (h_M i j) ((singleton_cthick_subset (d := d) η hh_support_in_Ω' (le_refl _) hx).trans
           subset_closure)
     have h_η_in : η x ∈ Set.Icc (0 : ℝ) 1 := hη_range ⟨x, rfl⟩
@@ -538,7 +538,7 @@ theorem diffQuot_coeff_cutoff_gradient_pointwise_bound
   by_cases hx : x ∈ tsupport η
   · have h_dq_a_bound : |diffQuot k h (fun y => B.a y i j) x| ≤ M := by
       have hCD : ContDiff ℝ 1 (fun y : E => B.a y i j) :=
-        (B.contDiff_a i j).of_le (by norm_cast)
+        (B.smooth_a i j).of_le (by norm_cast)
       exact abs_diffQuot_a_le_of_bound_on_set (d := d) hCD k h
         (h_M i j) ((singleton_cthick_subset (d := d) η hh_support_in_Ω' (le_refl _) hx).trans
           subset_closure)

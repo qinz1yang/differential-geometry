@@ -102,9 +102,7 @@ theorem capCollarHeight_le_radius (ε : ℝ) (hε : 0 ≤ ε) (x : E2) :
 attribute [local instance] capExampleSigma capExampleMetricSpace capExampleEDist
   capExampleDist capExampleUniform capExampleEMetric capExamplePseudo capExampleBundle
   capExampleRiemannian capExampleComplete capExampleProper capExampleDimension
-local instance :
-    IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : E3 → Type _) :=
-  Bundle.instIsContinuousRiemannianBundle capExampleMetric.toContinuousRiemannianMetric
+attribute [local instance] DifferentialGeometry.Geometry.Collapse.EdgeCapCarrier.instIsContinuousRiemannianBundleE3TangentSpaceRealEuclideanSpaceFinOfNatNatModelWithCornersSelf
 
 def capExampleF (x : E3) : ℝ :=
   capCollarHeight capExampleEpsilon (capProductCoordinates.symm x).2

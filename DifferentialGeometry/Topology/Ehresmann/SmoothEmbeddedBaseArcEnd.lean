@@ -29,7 +29,7 @@ theorem exists_end_defining_function_of_smoothEmbeddedBaseArc
   have hTB : γ.toFun '' Icc 0 1 ⊆ Bs := fun z ⟨t, hmem, hz⟩ => hz ▸ γ.mapsTo hmem
   rcases ht with rfl | rfl
   · obtain ⟨U, h, a, hUo, hfU, hUB, -, hh, hsurj, hlev, hside, ha, hha⟩ :=
-      exists_end_defining_function_descent P γ.smooth.continuousOn γ.injOn
+      exists_end_defining_function_factorization P γ.smooth.continuousOn γ.injOn
         (T := γ.toFun '' Icc 0 1) subset_rfl hTB ⟨univ, isOpen_univ, trivial, fun _ h => h.1⟩
         (E' := ∅) isClosed_empty (notMem_empty _)
     exact ⟨U, h, a, hUo, hfU, hUB, hh, hsurj, hlev, hside, ha, hha⟩
@@ -49,7 +49,7 @@ theorem exists_end_defining_function_of_smoothEmbeddedBaseArc
         ⟨by linarith [ht.2], by linarith [ht.1]⟩ hst
       linarith
     obtain ⟨U, h, a, hUo, hfU, hUB, -, hh, hsurj, hlev, hside, ha, hha⟩ :=
-      exists_end_defining_function_descent P hcont hinj (T := γ.toFun '' Icc 0 1)
+      exists_end_defining_function_factorization P hcont hinj (T := γ.toFun '' Icc 0 1)
         (by rw [hrev]) hTB ⟨univ, isOpen_univ, trivial, fun _ h => hrev ▸ h.1⟩
         (E' := ∅) isClosed_empty (notMem_empty _)
     refine ⟨U, h, a, hUo, ?_, hUB, hh, hsurj, ?_, hside, ha, hha⟩

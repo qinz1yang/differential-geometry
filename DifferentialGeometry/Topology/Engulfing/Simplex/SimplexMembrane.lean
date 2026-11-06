@@ -347,16 +347,6 @@ theorem SimplexSplit.isCompact_lowerRoof (s : SimplexSplit ι) (v : ι → E) :
     IsCompact (s.lowerRoof v) :=
   s.right.finite_toSet.isCompact_biUnion (fun i _ => isCompact_simplexFacet v i)
 
-theorem exists_continuousMap_compact_union {X M : Type*}
-    [TopologicalSpace X] [T2Space X] [TopologicalSpace M]
-    {A B : Set X} (hA : IsCompact A) (hB : IsCompact B)
-    (f : C(A, M)) (g : C(B, M))
-    (hfg : ∀ (x : X) (hxA : x ∈ A) (hxB : x ∈ B), f ⟨x, hxA⟩ = g ⟨x, hxB⟩) :
-    ∃ F : C(↥(A ∪ B), M),
-      (∀ x : A, F ⟨x.1, Or.inl x.2⟩ = f x) ∧
-      (∀ x : B, F ⟨x.1, Or.inr x.2⟩ = g x) := by
-  exact DifferentialGeometry.Topology.exists_continuousMap_union hA hB f g hfg
-
 theorem exists_affine_cone_membrane {q : ℕ} {M : Type*} [TopologicalSpace M]
     (v : Fin (q + 3) → E) (hv : AffineIndependent ℝ v) (a : Fin (q + 3))
     (U : Set M) (f : C(simplexFacet v a, M))

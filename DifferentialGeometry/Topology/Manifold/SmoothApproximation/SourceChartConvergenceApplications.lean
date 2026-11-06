@@ -44,7 +44,7 @@ theorem exists_pointed_smooth_seq_symm_comp_tendsto_id_near_Icc
       (∀ n, ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fs n) O) ∧ (∀ n, fs n 0 = f 0) ∧
       MapCPConvergenceOn (Icc 0 1) 2 (fun n y => f.symm (fs n y)) id := by
   obtain ⟨O, hO, hCO, -, hOj, fs, hsm, hpt, -, hconv, -⟩ :=
-    exists_smooth_partialDiffeomorph_seq_near_isCompact (by norm_num) f.toPartialDiffeomorph
+    exists_smooth_partialDiffeomorph_seq_near_compact (by norm_num) f.toPartialDiffeomorph
       isCompact_Icc (fun x _ => mem_univ x) (left_mem_Icc.mpr zero_le_one)
   have h := (eventually_mapsTo_and_mapCPConvergenceOn_chart_symm_comp
     (I := 𝓘(ℝ, ℝ)) (J := 𝓘(ℝ, ℝ)) (E := ℝ) (E' := ℝ) (H := ℝ) (H' := ℝ)

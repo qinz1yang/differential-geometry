@@ -558,7 +558,7 @@ theorem christoffelTrace_correction_eq_T₀_linear
           ∑ J' : Fin s → Fin (Module.finrank ℝ E), c m I' J' * u I' J' := by
       intro m
       dsimp only [q]
-      rw [covDerivComponent_lowerOrder_eq_linearCombination
+      rw [covDerivLowerOrderTerm_def
         (I := I) (M := M) g r s T₀ α m Idx Jdx y]
       rw [← Finset.sum_product']
       refine Finset.sum_congr rfl (fun a _ => ?_)

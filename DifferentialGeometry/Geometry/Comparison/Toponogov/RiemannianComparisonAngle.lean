@@ -51,6 +51,6 @@ theorem riemannianComparisonAngle_scale_sq
   rw [riemannianDistance_scale_sq (I := I) g hscale o x,
     riemannianDistance_scale_sq (I := I) g hscale o y,
     riemannianDistance_scale_sq (I := I) g hscale x y]
-  exact comparisonAngle_scale hscale
+  exact DifferentialGeometry.Geometry.Comparison.Toponogov.comparisonAngle_scale _ _ _ hscale
 
 end DifferentialGeometry.Toponogov

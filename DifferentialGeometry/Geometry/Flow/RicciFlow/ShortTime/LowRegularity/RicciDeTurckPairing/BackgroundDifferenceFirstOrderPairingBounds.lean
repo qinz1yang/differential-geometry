@@ -1136,7 +1136,7 @@ private theorem deTurckLieBackgroundDifferencePairTrace_sub
       deTurckLieBackgroundDifferencePairTrace (I := I) (M := M) g A -
         deTurckLieBackgroundDifferencePairTrace (I := I) (M := M) g B := by
   unfold deTurckLieBackgroundDifferencePairTrace
-  rw [slotExtendIter_two_sub, Analysis.Sobolev.rsDomDomCongrSection_sub]
+  rw [slotExtendIter_two_sub, Analysis.Sobolev.rsDomDomCongr_sub]
 
 private theorem covariantJetNormSq_one_deTurckLieBackgroundDifferencePairTrace_le
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 4) :
@@ -1577,7 +1577,7 @@ private theorem endomorphismInsertionPair_sub
   unfold endomorphismInsertionPair
   dsimp only
   rw [slotInsertEndoCc_sub]
-  rw [Analysis.Sobolev.rsDomDomCongrSection_sub, reindexCoefficientInputSlots_sub]
+  rw [Analysis.Sobolev.rsDomDomCongr_sub, reindexCoefficientInputSlots_sub]
   module
 
 private noncomputable def deTurckInsertionCorrectionEndomorphism

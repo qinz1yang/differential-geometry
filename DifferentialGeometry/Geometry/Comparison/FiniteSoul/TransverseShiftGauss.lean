@@ -154,7 +154,7 @@ theorem hasDerivAt_gauss_pairing_curve (hr : 2 ≤ r) {c : ℝ → TangentBundle
     rw [← hread _ hs]
     rw [g.inner_geodesicFlow_eq hr1 _ _ (hmem _)]
     exact hs1
-  have hker := DifferentialGeometry.MetricKoszul.hasDerivAt_gauss_chart hZ hflow hB
+  have hker := DifferentialGeometry.MetricSpray.hasDerivAt_inner_velocity_variation hZ hflow hB
     (g.isCoercive_chartInner q₀.proj htarget) (fun a b => g.chartInner_symm q₀.proj _ a b)
     hspeedZ (hasDerivAt_const (0 : ℝ) (1 : ℝ))
   rw [zero_div] at hker

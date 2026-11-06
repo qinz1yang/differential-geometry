@@ -36,9 +36,7 @@ local instance (r : ℕ) : FiniteDimensional 𝕜 (ContinuousMultilinearMap 𝕜
   continuousMultilinearMap_finiteDimensional r
 local instance (s : ℕ) : FiniteDimensional 𝕜 (ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F) 𝕜) :=
   continuousMultilinearMap_finiteDimensional s
-local instance (r : ℕ) : FiniteDimensional 𝕜
-    (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜) :=
-  continuousMultilinearMap_finiteDimensional r
+attribute [local instance] DifferentialGeometry.Tensor.Mixed.instFiniteDimensionalContinuousMultilinearMapFinContinuousLinearMapId_differentialGeometry
 
 local instance instNormedAddCommGroupContinuousMultilinearMapFinContinuousLinearMapIdDifferentialGeometry
     (r : ℕ) : NormedAddCommGroup

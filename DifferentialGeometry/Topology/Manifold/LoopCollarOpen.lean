@@ -63,14 +63,6 @@ instance instChartedTorusLine : ChartedSpace TorusLineModel (Torus × ℝ) :=
   inferInstanceAs (ChartedSpace (ModelProd (ModelProd (EuclideanSpace ℝ (Fin 1))
     (EuclideanSpace ℝ (Fin 1))) ℝ) (Torus × ℝ))
 
-theorem isOpen_image_of_injOn {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
-    [FiniteDimensional ℝ E₁] (hdim : Module.finrank ℝ E₁ = 3)
-    {X M : Type*} [TopologicalSpace X] [ChartedSpace E₁ X]
-    [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
-    {U : Set X} (hU : IsOpen U) {f : X → M} (hf : ContinuousOn f U) (hinj : InjOn f U) :
-    IsOpen (f '' U) :=
-  DifferentialGeometry.Topology.Manifold.isOpen_image_of_injOn hdim hU hf hinj
-
 def ofInjOn {X M : Type*} [TopologicalSpace X] [TopologicalSpace M] [Nonempty X]
     (f : X → M) (U : Set X) (hU : IsOpen U) (hf : ContinuousOn f U) (hinj : InjOn f U)
     (hopen : ∀ V, V ⊆ U → IsOpen V → IsOpen (f '' V)) : OpenPartialHomeomorph X M :=
@@ -101,7 +93,7 @@ def ofInjOnTorusLine {M : Type*} [TopologicalSpace M]
     (hinj : InjOn f U) : OpenPartialHomeomorph (Torus × ℝ) M :=
   haveI : Nonempty (Torus × ℝ) := ⟨((1, 1), 0)⟩
   ofInjOn f U hU hf hinj (fun V hVU hV =>
-    isOpen_image_of_injOn (E₁ := TorusLineModel) (by simp) hV
+    DifferentialGeometry.Topology.Manifold.isOpen_image_of_injOn (E₁ := TorusLineModel) (by simp) hV
       (hf.mono hVU) (hinj.mono hVU))
 
 def ofInjOnSigma {ι : Type*} [TopologicalSpace ι] {M : Type*} [TopologicalSpace M]
@@ -123,7 +115,7 @@ def ofInjOnSigma {ι : Type*} [TopologicalSpace ι] {M : Type*} [TopologicalSpac
     refine isOpen_iUnion fun j => ?_
     let emb : Torus × ℝ → (ι × Torus) × ℝ := fun p => ((j, p.1), p.2)
     have hemb : Continuous emb := by fun_prop
-    refine isOpen_image_of_injOn (E₁ := TorusLineModel) (by simp)
+    refine DifferentialGeometry.Topology.Manifold.isOpen_image_of_injOn (E₁ := TorusLineModel) (by simp)
       (hV.preimage hemb) (f := fun p => f (emb p)) ?_ ?_
     · exact (hf.mono hVU).comp hemb.continuousOn (fun p hp => hp)
     · intro p hp p' hp' h

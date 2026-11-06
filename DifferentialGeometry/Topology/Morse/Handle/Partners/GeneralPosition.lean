@@ -39,16 +39,6 @@ theorem exists_small_cells {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
       (∀ j, x j ∈ F '' (K ∩ C j)) ∧ K ⊆ ⋃ j, interior (C j) :=
   IsCompact.exists_finite_cover_compact_closure_subset hK hF G hG hW hKW hδ
 
-theorem exists_smooth_rel_euclid {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {g : E → F} (hg : Continuous g) {U : Set E} (hU : IsOpen U) (hgU : ContDiffOn ℝ ∞ g U)
-    {P C N : Set E} (hP : IsClosed P) (hPU : P ⊆ U) (hC : IsCompact C) (hN : IsOpen N)
-    (hCN : C ⊆ N) {η : ℝ} (hη : 0 < η) :
-    ∃ g' : E → F, Continuous g' ∧
-      (∃ W : Set E, IsOpen W ∧ C ⊆ W ∧ ContDiffOn ℝ ∞ g' (U ∪ W)) ∧
-      (∀ z ∈ P, g' z = g z) ∧ (∀ z, z ∉ N → g' z = g z) ∧ ∀ z, ‖g' z - g z‖ < η :=
-  DifferentialGeometry.Analysis.exists_contDiff_approx_eqOn_of_isClosed_of_isCompact hg hU hgU hP hPU hC hN hCN hη
-
 theorem exists_shrink_free (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (D : GradientLikeStrip I f a b crit)
     {Kdn Kup : Set M} (hKdn : IsCompact Kdn) (hKup : IsCompact Kup) {Tdn Tup : ℝ}
     (hTdn : 0 ≤ Tdn) (hTup : 0 ≤ Tup)

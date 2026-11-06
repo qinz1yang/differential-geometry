@@ -30,13 +30,6 @@ theorem isOpen_spatial_surjective_mfderiv
     IsOpen {x : Y × ℝ | Surjective (mfderiv I 𝓘(ℝ, F) (fun y => h (y, x.2)) x.1)} :=
   DifferentialGeometry.Geometry.isOpen_setOf_surjective_mfderiv_slice h hh
 
-theorem exists_norm_margin_of_compact_level
-    {X V : Type*} [TopologicalSpace X] [NormedAddCommGroup V]
-    {K : Set X} (hK : IsCompact K) {f : X → V} (hf : Continuous f)
-    (a : V) {U : Set X} (hU : IsOpen U) (hlevel : ∀ x ∈ K, f x = a → x ∈ U) :
-    ∃ ε > 0, ∀ x ∈ K, ‖f x - a‖ < ε → x ∈ U :=
-  IsCompact.exists_pos_forall_norm_sub_lt_imp_mem (a := a) (U := U) hK hf hU hlevel
-
 omit [FiniteDimensional ℝ E] in
 theorem exists_band_margin_of_level_surjective
     (h : Y × ℝ → F) (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h) (a : F)
@@ -45,8 +38,9 @@ theorem exists_band_margin_of_level_surjective
     {Q : Set Y} (hQ : IsCompact Q) :
     ∃ ε > 0, ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y ∈ Q, ‖h (y, τ) - a‖ < ε →
       Surjective (mfderiv I 𝓘(ℝ, F) (fun z => h (z, τ)) y) := by
-  obtain ⟨ε, hε, hm⟩ := exists_norm_margin_of_compact_level
-    (hQ.prod isCompact_Icc) hh.continuous a (isOpen_spatial_surjective_mfderiv h hh)
+  obtain ⟨ε, hε, hm⟩ := IsCompact.exists_pos_forall_norm_sub_lt_imp_mem
+    (hQ.prod isCompact_Icc) hh.continuous (a := a)
+    (isOpen_spatial_surjective_mfderiv h hh)
     (fun x hx heq => hreg x.2 hx.2 x.1 heq)
   exact ⟨ε, hε, fun τ hτ y hy => hm (y, τ) ⟨hy, hτ⟩⟩
 

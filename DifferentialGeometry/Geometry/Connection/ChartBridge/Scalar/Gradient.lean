@@ -36,11 +36,6 @@ theorem metricFlatMap_gradFun
   rw [metricFlatMap_apply]
   exact inner_gradFun (I := I) g f x v
 
-lemma gradFun_eq_metricSharp_mfderiv
-    (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x : M) :
-    gradFun (I := I) g f x =
-      metricSharp (I := I) g x (mfderiv I 𝓘(ℝ, ℝ) f x).toLinearMap := rfl
-
 theorem gradFun_unique
     (g : SmoothRiemannianMetric I M) (f : M → ℝ) {x : M}
     {w : TangentSpace I x}

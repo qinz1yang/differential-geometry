@@ -53,11 +53,5 @@ theorem contractAlong_retained_external_collar (r : Fin T.externalCount)
   exact (T.alongGeometryFinite_map_collar S K hK hext hk hc
     (T.alongLedgerSideSum K (.inr r)) hp).trans (T.marked_collar r p hp)
 
-theorem contractAlong_retained_reconstruction (x : T.cutCarrier.Carrier) :
-    (T.contractAlong S K hK hext hk hconn).reconstruction
-      ((T.contractAlong S K hK hext hk hconn).pairing.quotientMap
-        (T.contractAlongMap S K hK hext hk hconn x)) =
-      T.reconstruction (T.pairing.quotientMap x) :=
-  T.contractAlong_reconstruction_eq S K hK hext hk hconn x
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert.TorusPresentation

@@ -105,8 +105,6 @@ variable {k}
 
 theorem δ''_pos (hk : k.Good) : 0 < hk.δ'' := k.δ'_pos.trans hk.hδ'δ''
 
-theorem δ'_lt_δ'' (hk : k.Good) : k.δ' < hk.δ'' := hk.hδ'δ''
-
 theorem uB_sq_add_two_ν_sq_lt (hk : k.Good) : c.uB ^ 2 + 2 * k.ν ^ 2 < 3 * c.ε := by
   rw [k.ν_sq]; have := hk.hδq; nlinarith
 

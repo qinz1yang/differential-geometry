@@ -40,7 +40,7 @@ omit [DecidableEq E] in
 theorem subset (h : isSubcomplexSpace K C) : C ⊆ K.space := by
   classical
   obtain ⟨R, hR, rfl⟩ := h
-  exact subcomplex_space_subset K R hR
+  exact DifferentialGeometry.Topology.PiecewiseLinear.space_mono_of_faces_subset (K := K) (L := R) hR
 
 omit [DecidableEq E] in
 theorem union (hC : isSubcomplexSpace K C) (hD : isSubcomplexSpace K D) :

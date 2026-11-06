@@ -20,25 +20,6 @@ theorem centroid_sub_eq_inv_smul_sum (s : Finset ι) (hs : s.Nonempty) (v : ι �
   DifferentialGeometry.Analysis.Convex.centroid_sub_eq_inv_smul_sum s hs v y
 
 omit [DecidableEq ι] in
-theorem dist_centroid_le (s : Finset ι) (hs : s.Nonempty) (v : ι → E) (y : E) {D : ℝ}
-    (hD : ∀ i ∈ s, dist (v i) y ≤ D) : dist (s.centroid ℝ v) y ≤ D :=
-  DifferentialGeometry.Analysis.Convex.dist_centroid_le s hs v y hD
-
-omit [DecidableEq ι] in
-theorem dist_centroids_le_of_subset {s t : Finset ι} (hs : s.Nonempty) (hst : s ⊆ t)
-    (v : ι → E) {D : ℝ} (hD : ∀ i ∈ t, ∀ j ∈ t, dist (v i) (v j) ≤ D) :
-    dist (s.centroid ℝ v) (t.centroid ℝ v) ≤
-      (((t.card : ℝ) - (s.card : ℝ)) / (t.card : ℝ)) * D :=
-  DifferentialGeometry.Analysis.Convex.dist_centroids_le_of_subset hs hst v hD
-
-omit [DecidableEq ι] in
-theorem dist_centroids_le_meshFactor {s t : Finset ι} (hs : s.Nonempty) (hst : s ⊆ t)
-    (v : ι → E) {D : ℝ} (hD : ∀ i ∈ t, ∀ j ∈ t, dist (v i) (v j) ≤ D)
-    {d : ℕ} (hd : t.card ≤ d + 1) :
-    dist (s.centroid ℝ v) (t.centroid ℝ v) ≤ (d : ℝ) / (d + 1) * D :=
-  DifferentialGeometry.Analysis.Convex.dist_centroids_le_mesh_factor hs hst v hD hd
-
-omit [DecidableEq ι] in
 theorem isFaceChain.dist_centroids_le {C : Finset (Finset ι)} (hC : isFaceChain C)
     (v : ι → E) {T : Finset ι} {d : ℕ} (hd : T.card ≤ d + 1)
     (hT : ∀ s ∈ C, s ⊆ T) {D : ℝ}

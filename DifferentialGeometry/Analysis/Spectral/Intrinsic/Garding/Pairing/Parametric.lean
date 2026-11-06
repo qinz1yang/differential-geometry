@@ -67,7 +67,7 @@ theorem iterL_pair_uniform (g : SmoothRiemannianMetric I M) (s n : ℕ)
           (∑ j ∈ Finset.range (n + 2),
             ‖iteratedCovGrad (I := I) g 0 s j U‖)) := by
   obtain ⟨CG, hCG_nn, hCG⟩ :=
-    param_app_jet (I := I) (M := M) g (s + 1) s Φ hK hKS hjoint
+    DifferentialGeometry.Analysis.Sobolev.exists_forall_iteratedCovGrad_operatorFieldApply_le (I := I) (M := M) g (s + 1) s Φ hK hKS hjoint
   exact iterL_pair_jet_of (I := I) (M := M) g s n Φ K CG hCG_nn hCG
 
 theorem iterL_smul_uniform (g : SmoothRiemannianMetric I M) (n : ℕ)

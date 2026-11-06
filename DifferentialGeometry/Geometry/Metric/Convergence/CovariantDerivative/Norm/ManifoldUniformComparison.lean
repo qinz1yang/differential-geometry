@@ -27,33 +27,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [CompleteSpace E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 
-theorem exists_manifold_uniform_iterated_covariant_derivative_norm_comparison
-    (q₂ p : ℕ) {C B : ℝ} (hC : 1 ≤ C) (hB : 0 ≤ B) :
-    ∃ Cc : ℝ, 0 ≤ Cc ∧ ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
-      [IsManifold I ∞ M] [T2Space M] (u : Set M), IsOpen u →
-      ∀ (g gRef : SmoothRiemannianMetric I M),
-      (∀ x ∈ u, ∀ v : TangentSpace I x,
-        C⁻¹ * gRef.inner x v v ≤ g.inner x v v ∧
-          g.inner x v v ≤ C * gRef.inner x v v) →
-      (∀ x ∈ u, ∀ j : ℕ, 1 ≤ j → j ≤ p →
-        Real.sqrt (normSq0S g x (2 + j)
-          (iterCov gRef 2 (metricTensorField g) j x)) ≤ B) →
-      ∀ T : Tensor0SField (I := I) (M := M) ∞ q₂,
-      ∀ x ∈ u, ∀ r : ℕ, 0 < r → r ≤ p →
-        Real.sqrt (normSq0S g x (q₂ + r) (iterCov g q₂ T r x)) ≤
-          Real.sqrt (C ^ (q₂ + r)) *
-            (Real.sqrt (normSq0S gRef x (q₂ + r) (iterCov gRef q₂ T r x)) +
-              Cc * ∑ k ∈ Finset.range r,
-                Real.sqrt (normSq0S gRef x (q₂ + k) (iterCov gRef q₂ T k x))) := by
-  obtain ⟨Cc, hCc, h⟩ :=
-    exists_uniform_iterated_covariant_derivative_norm_comparison_of_metric_bound
-      (I := I) q₂ p hC hB
-  refine ⟨Cc, hCc, ?_⟩
-  intro M _ _ _ _ u hu g gRef hequiv hgK T x hx r hr0 hrp
-  have hdummy : ∀ j : ℕ, j ≤ p → 2 + j ≤ 2 + p := by
-    intro j hjp
-    omega
-  exact h (M := M) u hu g gRef hequiv hgK T x hx r hr0 hrp
 
 theorem metricDerivNorm_eq_sqrt_normSq_iterCov {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -82,7 +55,7 @@ theorem exists_manifold_uniform_metric_deriv_norm_reference_bound
           D * ∑ k ∈ Finset.range (p + 1), metricDerivNorm k A B gRef x := by
   classical
   obtain ⟨Cc, hCc, hcomp⟩ :=
-    exists_manifold_uniform_iterated_covariant_derivative_norm_comparison.{u} (I := I)
+    exists_uniform_iterated_covariant_derivative_norm_comparison_of_metric_bound.{u} (I := I)
       2 p hC hB
   let F := Real.sqrt (C ^ (2 + p))
   have hF : 0 ≤ F := Real.sqrt_nonneg _

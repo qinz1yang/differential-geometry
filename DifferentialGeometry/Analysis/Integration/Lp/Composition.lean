@@ -264,11 +264,6 @@ theorem sub_compLpL_apply [Fact (1 ≤ p)] (L₁ L₂ : E →L[ℝ] F)
   rw [sub_compLpL]
   rfl
 
-theorem compLpL_injective [Fact (1 ≤ p)] {L : E →L[ℝ] F}
-    (hL : Function.Injective L) :
-    Function.Injective (L.compLpL p μ) :=
-  MeasureTheory.Lp.compLpL_injective hL
-
 end ContinuousLinearMap
 
 namespace MeasureTheory

@@ -35,7 +35,7 @@ theorem eventual_internal_nets_of_growing_local_geometry
   filter_upwards [hκzero.eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < 1)),
     hρ.eventually (eventually_gt_atTop (256 * R))] with i hki hri
   have hsub : ball (p i) (256 * R) ⊆ ball (p i) (ρ i) := ball_subset_ball hri.le
-  exact exists_closedBall_net_of_bounded_local_curvature_and_dimH (hcurves i) (p i)
+  exact exists_closedBall_net_of_local_curvature_comparison_and_dimH (hcurves i) (p i)
     (hκ i) hki.le hR hε hn ((dimH_mono hsub).trans (hdim i))
     (fun z hz => hlocal i z (hsub hz))
 

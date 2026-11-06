@@ -758,7 +758,7 @@ private lemma norm_iteratedCovGrad_connectionDifferenceLoweredCc_eq_connectionDi
     (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)‖ =
       ‖iteratedCovGrad (I := I) g₀ 1 2 n (connectionDifferenceSection (I := I) g₁ g₀)‖ := by
-  refine raisedKoszul_norm_eq_of_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
+  refine DifferentialGeometry.Analysis.Parabolic.TensorSpectral.eq_of_nonneg_of_sq_eq_sq (norm_nonneg _) (norm_nonneg _) ?_
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
@@ -1079,7 +1079,7 @@ private theorem connectionDifferenceVariationTrace_lowOrder_jetL2_succ
   refine ⟨?_, ?_⟩
   · intro n hn x
     rw [hform]
-    refine le_trans (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le (I := I)
+    refine le_trans (DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le (I := I)
       (M := M) g₀ 3 1
       (cometricDoubleTraceCastG0 (I := I) g₀ g₁)
         (connectionDifferenceLoweredCcDiff (I := I) (M := M) g₀ g₁ g_bg) n x) ?_
@@ -1143,7 +1143,7 @@ private theorem connectionDifferenceVariationTrace_lowOrder_jetL2_succ
                     ((iteratedCovGrad (I := I) g₀ 0 3 l
                       (connectionDifferenceLoweredCcDiff (I := I) (M := M) g₀ g₁ g_bg)).toSection x))
         (hgrid_int.const_mul (diagonalGridGrowthFactor (E := E) q))
-        (fun x => riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le (I := I)
+        (fun x => DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le (I := I)
           (M := M) g₀ 3 1
           (cometricDoubleTraceCastG0 (I := I) g₀ g₁)
             (connectionDifferenceLoweredCcDiff (I := I) (M := M) g₀ g₁ g_bg) q x)
@@ -1198,7 +1198,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma norm_iteratedCovGrad_connectionDifferenceRaisedEndomorphism_eq_connectionDifferenceSection (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 1 2 n (connectionDifferenceRaisedSwapSlot0 (I := I) (M := M) g₀ g₁)‖ =
       ‖iteratedCovGrad (I := I) g₀ 1 2 n (connectionDifferenceSection (I := I) g₁ g₀)‖ := by
-  refine raisedKoszul_norm_eq_of_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
+  refine DifferentialGeometry.Analysis.Parabolic.TensorSpectral.eq_of_nonneg_of_sq_eq_sq (norm_nonneg _) (norm_nonneg _) ?_
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
@@ -1240,7 +1240,7 @@ private lemma deTurckVectorFieldCovariantDerivativeEndomorphismBilinCovGradTerm_
     ‖iteratedCovGrad (I := I) g₀ 0 2 i
       (deTurckVectorFieldCovariantDerivativeEndomorphismBilinCovGradTerm (I := I) (M := M) g₀ g₁ g_bg)‖ =
       ‖iteratedCovGrad (I := I) g₀ 0 1 (i + 1) (deTurckVFFlat (I := I) (M := M) g₀ g₁ g_bg)‖ := by
-  refine raisedKoszul_norm_eq_of_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
+  refine DifferentialGeometry.Analysis.Parabolic.TensorSpectral.eq_of_nonneg_of_sq_eq_sq (norm_nonneg _) (norm_nonneg _) ?_
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
@@ -1338,7 +1338,7 @@ private theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsertLowered_o
         ((deTurckVectorFieldCovariantDerivativeEndomorphismBilinConnectionDifferenceTerm (I := I) (M := M) g₀ g₁ g_bg).toSection x) ≤
       diagonalGridGrowthFactor (E := E) 0 * (ΛCd 0 * ΛO 0) := by
     intro x
-    have hg := riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le (I := I) (M := M)
+    have hg := DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le (I := I) (M := M)
       g₀ 1 2
       (connectionDifferenceRaisedSwapSlot0 (I := I) (M := M) g₀ g₁) (deTurckVFFlat (I := I) (M := M) g₀ g₁ g_bg)
         0 x
@@ -1403,7 +1403,7 @@ private theorem deTurckVectorFieldCovariantDerivativeEndomorphismInsertLowered_o
                   ((iteratedCovGrad (I := I) g₀ 0 1 l
                     (deTurckVFFlat (I := I) (M := M) g₀ g₁ g_bg)).toSection x))
       (hgrid_int.const_mul (diagonalGridGrowthFactor (E := E) i))
-      (fun x => riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le (I := I) (M := M)
+      (fun x => DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le (I := I) (M := M)
         g₀ 1 2
         (connectionDifferenceRaisedSwapSlot0 (I := I) (M := M) g₀ g₁)
           (deTurckVFFlat (I := I) (M := M) g₀ g₁ g_bg) i x)
@@ -1498,7 +1498,7 @@ private lemma deTurckVectorFieldCovariantDerivativeEndomorphismInsert_iteratedCo
     ‖iteratedCovGrad (I := I) g₀ 1 1 i
         (deTurckVectorFieldCovariantDerivativeEndomorphismInsert (I := I) (M := M) g₀ g₁ g_bg)‖ =
       ‖iteratedCovGrad (I := I) g₀ 0 2 i (deTurckVectorFieldCovariantDerivativeEndomorphismBilin (I := I) (M := M) g₀ g₁ g_bg)‖ := by
-  refine raisedKoszul_norm_eq_of_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
+  refine DifferentialGeometry.Analysis.Parabolic.TensorSpectral.eq_of_nonneg_of_sq_eq_sq (norm_nonneg _) (norm_nonneg _) ?_
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
@@ -2423,7 +2423,7 @@ private theorem wAlpha_L2_topsep
                   ((iteratedCovGrad (I := I) g₀ 0 1 l
                     (deTurckVFFlat (I := I) (M := M) g₀ g₁ g_bg)).toSection x))
       (hgrid_int.const_mul (diagonalGridGrowthFactor (E := E) i))
-      (fun x => riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le (I := I)
+      (fun x => DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le (I := I)
         (M := M) g₀ 1 2
         (connectionDifferenceRaisedSwapSlot0 (I := I) (M := M) g₀ g₁) (deTurckVFFlat (I := I)
           (M := M) g₀ g₁ g_bg) i x)

@@ -184,22 +184,6 @@ theorem covariantJetNormSq_rsDomDomCongrSection
   exact iteratedCovGrad_rsDomDomCongrSection_norm_sq
     (I := I) (M := M) g σ S i
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-    [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem rsDomDomCongrSection_sub
-    (g : SmoothRiemannianMetric I M) {r s : ℕ}
-    (σ : Equiv.Perm (Fin s)) (A B : SmoothCcTensor g r s) :
-    rsDomDomCongrSection (I := I) (M := M) g r s σ (A - B) =
-      rsDomDomCongrSection (I := I) (M := M) g r s σ A -
-        rsDomDomCongrSection (I := I) (M := M) g r s σ B := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  change rsDomDomCongr σ ((A - B).toSection x) =
-    rsDomDomCongr σ (A.toSection x) - rsDomDomCongr σ (B.toSection x)
-  rw [SmoothCcTensor.toSection_sub]
-  rfl
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem covariantJetNormSq_domDomCongrSection
     (g : SmoothRiemannianMetric I M) {s m : ℕ}

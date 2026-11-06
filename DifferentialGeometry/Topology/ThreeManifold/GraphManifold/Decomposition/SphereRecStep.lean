@@ -24,18 +24,6 @@ namespace DecompositionCertificate
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : DecompositionCertificate W E)
 
-theorem sphereSide_model (c : Fin D.sphereSeamCount) (b : Bool) :
-    (D.vertex (D.sphereSide c b)).IsBall ∨
-    (∃ (P : PieceEmbedding W)
-      (c' : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold)
-      (f : P.Piece → projectiveThreeSpaceLift.{u}.Carrier)
-      (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
-      (hrange : range f = {x | x ∉ c'.chart '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1}),
-      D.vertex (D.sphereSide c b) = .zero P (.puncturedRP3 c' f hf hrange)) ∨
-    (∃ (P : PieceEmbedding W)
-      (e : (ClosureSphere.{u} × Icc (0 : ℝ) 1) ≃ₘ⟮(𝓡 2).prod (𝓡∂ 1), 𝓡∂ 3⟯ P.Piece),
-      D.vertex (D.sphereSide c b) = .slim P (.sphereInterval e)) :=
-  D.sphereSide_cases c b
 
 theorem exists_sphereRecursionStep [ConnectedSpace W.Carrier]
     (hnz : ∀ k C, D.vertex k ≠ .closedZero C) (c : Fin D.sphereSeamCount) :
@@ -68,7 +56,7 @@ theorem exists_sphereRecursionStep [ConnectedSpace W.Carrier]
     subst hb
     exact Or.inr (Or.inl (D.componentCarrier_projective_of_puncturedProjectiveThreeSpace c X b hv DQ))
   · refine Or.inr (Or.inr (D.exists_cappedComponentCertificate hnz c X DQ i fun b hb => ?_))
-    rcases D.sphereSide_model c b with h | h | h
+    rcases D.sphereSide_cases c b with h | h | h
     · exact (hball ⟨b, hb, h⟩).elim
     · exact (hrp ⟨b, hb, h⟩).elim
     · exact h

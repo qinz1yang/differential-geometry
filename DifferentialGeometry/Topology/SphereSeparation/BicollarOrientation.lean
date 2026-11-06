@@ -105,7 +105,7 @@ theorem bicollar_halves_opposite_at
         Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) =
           Module.finrank ℝ EuclideanThree := by
       norm_num [Module.finrank_prod, Module.finrank_fin_fun, EuclideanThree]
-    exact Manifold.isOpen_range_of_isSmoothEmbedding
+    exact _root_.Manifold.isOpen_range_of_isSmoothEmbedding
       (I := ((𝓘(ℝ, EuclideanSpace ℝ (Fin 2))).prod 𝓘(ℝ)))
       (J := 𝓘(ℝ, EuclideanThree)) hrank hΦ
   have hsliceNonempty : (sliceImage Φ c).Nonempty := by
@@ -188,7 +188,7 @@ private theorem positive_slice_oriented
         Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) =
           Module.finrank ℝ EuclideanThree := by
       norm_num [Module.finrank_prod, Module.finrank_fin_fun, EuclideanThree]
-    exact Manifold.isOpen_range_of_isSmoothEmbedding
+    exact _root_.Manifold.isOpen_range_of_isSmoothEmbedding
       (I := ((𝓘(ℝ, EuclideanSpace ℝ (Fin 2))).prod 𝓘(ℝ)))
       (J := 𝓘(ℝ, EuclideanThree)) hrank hΦ
   let hΦopen : IsOpenEmbedding Φ := ⟨hΦ.isEmbedding, hopenRange⟩
@@ -298,7 +298,7 @@ private theorem negative_slice_oriented
         Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) =
           Module.finrank ℝ EuclideanThree := by
       norm_num [Module.finrank_prod, Module.finrank_fin_fun, EuclideanThree]
-    exact Manifold.isOpen_range_of_isSmoothEmbedding
+    exact _root_.Manifold.isOpen_range_of_isSmoothEmbedding
       (I := ((𝓘(ℝ, EuclideanSpace ℝ (Fin 2))).prod 𝓘(ℝ)))
       (J := 𝓘(ℝ, EuclideanThree)) hrank hΦ
   let hΦopen : IsOpenEmbedding Φ := ⟨hΦ.isEmbedding, hopenRange⟩
@@ -434,7 +434,7 @@ theorem bicollar_order_of_atZero
               Module.finrank ℝ EuclideanThree := by
           norm_num [Module.finrank_prod, Module.finrank_fin_fun,
             EuclideanThree]
-        exact Manifold.isOpen_range_of_isSmoothEmbedding
+        exact _root_.Manifold.isOpen_range_of_isSmoothEmbedding
           (I := ((𝓘(ℝ, EuclideanSpace ℝ (Fin 2))).prod 𝓘(ℝ)))
           (J := 𝓘(ℝ, EuclideanThree)) hrank hΦ⟩ hst,
     o.compl_closedSlab_eq_union_and_disjoint
@@ -444,7 +444,7 @@ theorem bicollar_order_of_atZero
               Module.finrank ℝ EuclideanThree := by
           norm_num [Module.finrank_prod, Module.finrank_fin_fun,
             EuclideanThree]
-        exact Manifold.isOpen_range_of_isSmoothEmbedding
+        exact _root_.Manifold.isOpen_range_of_isSmoothEmbedding
           (I := ((𝓘(ℝ, EuclideanSpace ℝ (Fin 2))).prod 𝓘(ℝ)))
           (J := 𝓘(ℝ, EuclideanThree)) hrank hΦ⟩ hst,
     o.compactClosure_ssubset_later_compact hst,

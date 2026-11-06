@@ -84,7 +84,8 @@ theorem galerkinVelocity_lift_on
         ∀ t, w t = galerkinLimVelocityCan hτ.le hlim m (t : Real) := by
   classical
   have hnorm :=
-    lapHs_norm_on (I := I) (M := M) S.family.metric hS.smoothMetric T hreg
+    DifferentialGeometry.Analysis.Elliptic.exists_bound_norm_lapDiffHs_on_Icc
+      (I := I) (M := M) S.family.metric hS.smoothMetric T hreg
   have hEq :=
     lapDiffHs_apply_eq_lapDiff (I := I) (M := M) S.family.metric T hcore
   let q : SmoothRiemannianMetric I M := S.family.metric (T : Real)

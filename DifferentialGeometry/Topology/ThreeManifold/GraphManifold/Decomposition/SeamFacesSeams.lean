@@ -21,15 +21,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem isSmoothEmbedding_endSlice (P : PieceEmbedding W) {ES HS : Type*}
-    [NormedAddCommGroup ES] [NormedSpace ℝ ES] [FiniteDimensional ℝ ES] [Nontrivial ES]
-    [TopologicalSpace HS] {IS : ModelWithCorners ℝ ES HS} [IS.Boundaryless] {S : Type*}
-    [TopologicalSpace S] [ChartedSpace HS S] [IsManifold IS ∞ S] [CompactSpace S]
-    (e : (S × Icc (0 : ℝ) 1) ≃ₘ⟮IS.prod (𝓡∂ 1), 𝓡∂ 3⟯ P.Piece) (b : Bool)
-    (hint : ∀ z, P.map (e (z, iccEnd b)) ∈ W.interior) :
-    IsSmoothEmbedding IS W.model ∞ (fun z => P.map (e (z, iccEnd b))) := by
-  exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_endSlice P e b hint
-
 theorem exists_endSliceParam_sphere (P : PieceEmbedding W) (m : SlimModel P) (b : Bool)
     (hm : slimModelIsInterval m) (hshape : slimModelEndShape m = .sphere)
     (hsub : P.map '' slimModelEnd m b ⊆ W.interior) :
@@ -42,7 +33,7 @@ theorem exists_endSliceParam_sphere (P : PieceEmbedding W) (m : SlimModel P) (b 
       change _ = P.map '' range fun z => e (z, iccEnd b)
       rw [← range_comp]
       rfl
-    refine ⟨_, isSmoothEmbedding_endSlice P e b fun z => hsub ?_, hrange⟩
+    refine ⟨_, DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_endSlice P e b fun z => hsub ?_, hrange⟩
     rw [← hrange]
     exact ⟨z, rfl⟩
   | torusInterval e => cases hshape
@@ -61,7 +52,7 @@ theorem exists_endSliceParam_torus (P : PieceEmbedding W) (m : SlimModel P) (b :
       change _ = P.map '' range fun t => e (t, iccEnd b)
       rw [← range_comp]
       rfl
-    refine ⟨_, isSmoothEmbedding_endSlice P e b fun z => hsub ?_, hrange⟩
+    refine ⟨_, DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_endSlice P e b fun z => hsub ?_, hrange⟩
     rw [← hrange]
     exact ⟨z, rfl⟩
   | overCircle p hp hsub' fib hcl => cases hshape

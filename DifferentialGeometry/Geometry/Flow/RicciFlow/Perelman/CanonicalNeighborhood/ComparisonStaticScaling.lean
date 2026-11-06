@@ -90,7 +90,7 @@ def MetricComparisonOn.rescaleStatic
       | succ a => rw [covNorm_self_succ]; exact Real.sqrt_nonneg _
     have hsum : tensor02CovDerivNormWith a A h h y ≤
         d * eps + |d - c| * Real.sqrt (Module.finrank ℝ E) := by
-      apply (tensor02CovDerivNormWith_add_le a (d • C.jet 0 t)
+      apply (DifferentialGeometry.Geometry.Metric.tensor02CovDerivNormWith_add_le a (d • C.jet 0 t)
         ((d - c) • metricTensorField h) h h y).trans
       rw [tensor02CovDerivNormWith_smul, tensor02CovDerivNormWith_smul, abs_of_pos hd]
       exact add_le_add (mul_le_mul_of_nonneg_left (C.close a 0 (by omega) t ht y hy) hd.le)

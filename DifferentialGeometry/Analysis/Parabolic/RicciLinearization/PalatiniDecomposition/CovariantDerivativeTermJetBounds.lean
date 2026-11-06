@@ -111,7 +111,7 @@ theorem exists_sobolev_pointwise_bound_zero_order (g₀ : SmoothRiemannianMetric
       ‖iteratedCovGrad (I := I) g₀ 0 2 j (0 : SmoothCcTensor g₀ 0 2)‖ ≤ R := by
     intro j hj
     rw [show (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • T from (zero_smul ℝ T).symm,
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs, abs_zero, zero_mul]
+      DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul, norm_smul, Real.norm_eq_abs, abs_zero, zero_mul]
     exact hR
   have hsum := hCsob T 0 hR hball hball0 1 ⟨by norm_num, le_refl 1⟩ x
   have hterms : ∀ k ∈ Finset.range 3, 0 ≤
@@ -162,7 +162,7 @@ theorem exists_sobolev_pointwise_bound_first_order (g₀ : SmoothRiemannianMetri
       ‖iteratedCovGrad (I := I) g₀ 0 2 j (0 : SmoothCcTensor g₀ 0 2)‖ ≤ R := by
     intro j hj
     rw [show (0 : SmoothCcTensor g₀ 0 2) = (0 : ℝ) • T from (zero_smul ℝ T).symm,
-      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs, abs_zero, zero_mul]
+      DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul, norm_smul, Real.norm_eq_abs, abs_zero, zero_mul]
     exact hR
   have hsum := hCsob T 0 hR hball hball0 1 ⟨by norm_num, le_refl 1⟩ x
   have hterms : ∀ k ∈ Finset.range 3, 0 ≤
@@ -772,7 +772,7 @@ private theorem riemannCurvatureRemainderGridWindow (g₀ : SmoothRiemannianMetr
       ((iteratedCovGrad (I := I) g₀ 0 2 l'
         (convexPerturbation (I := I) g₀ T 0 s)).toSection x) ≤ b l' := by
     intro l'
-    rw [hcP, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real]
+    rw [hcP, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul]
     rw [show ((s • iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection x) =
         s • ((iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection x) from by
       rw [SmoothCcTensor.toSection_smul]
@@ -795,7 +795,7 @@ private theorem riemannCurvatureRemainderGridWindow (g₀ : SmoothRiemannianMetr
       ((iteratedCovGrad (I := I) g₀ 0 4 w
         ((-(s / 2) : ℝ) • riemannCurvatureCoefficientField (I := I) (M := M) g₀ T)).toSection x) ≤
       CF w * W := by
-    rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real]
+    rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul]
     rw [show (((-(s / 2) : ℝ) • iteratedCovGrad (I := I) g₀ 0 4 w
         (riemannCurvatureCoefficientField (I := I) (M := M) g₀ T)).toSection x) =
         (-(s / 2) : ℝ) • ((iteratedCovGrad (I := I) g₀ 0 4 w
@@ -914,7 +914,7 @@ theorem deTurckLieCovariantDerivativeTermDifferenceGridWindow (g₀ : SmoothRiem
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l') y
         ((iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection y) := by
     intro l' y
-    rw [hcP, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real]
+    rw [hcP, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul]
     rw [show ((s • iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection y) =
         s • ((iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection y) from by
       rw [SmoothCcTensor.toSection_smul]
@@ -938,7 +938,7 @@ theorem deTurckLieCovariantDerivativeTermDifferenceGridWindow (g₀ : SmoothRiem
           (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 A F)).toSection x) := by
     rw [lrTerm_sub_family_eq_pairTrace (I := I) (M := M) g₀ T hδ_lt hδ hδZ hTsymm
       ⟨hs0, hs1⟩]
-    rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real]
+    rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul]
     rw [show (((-1 : ℝ) • iteratedCovGrad (I := I) g₀ 2 2 i
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 2 A F)).toSection x) =
         (-1 : ℝ) • ((iteratedCovGrad (I := I) g₀ 2 2 i

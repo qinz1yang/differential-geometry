@@ -780,7 +780,7 @@ theorem normalizedGradientRicciSoliton_potential_le_sq_distance
     let K : NNReal := 1
     have hu_lip : ∀ y z : M, edist (u y) (u z) ≤
         (K : ENNReal) * riemannianEDistOf (I := I) g y z := by
-      apply lip_of_grad_norm_le (I := I) g h.1 hu_smooth
+      apply DifferentialGeometry.Geometry.lipschitzWith_of_norm_grad_le (I := I) g h.1 hu_smooth
       intro y
       simpa only [K, NNReal.coe_one] using hgrad_u_bound y
     have hfin : riemannianEDistOf (I := I) g p x ≠ (∞ : ENNReal) :=

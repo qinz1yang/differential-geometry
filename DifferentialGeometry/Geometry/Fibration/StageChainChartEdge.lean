@@ -23,25 +23,6 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem retained_coordinate_of_unit_pp {H E : Type*} [NormedAddCommGroup H]
-    [InnerProductSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E] (L : Submodule ℝ H)
-    [L.HasOrthogonalProjection] (hL : Module.finrank ℝ L = 1) (pr : H →L[ℝ] E) (hpr : ‖pr‖ ≤ 1)
-    (Tm : E →L[ℝ] H) (hprT : ∀ y, pr (Tm y) = y) {e Ω : ℝ} (hT : ∀ y, ‖Tm y‖ ≤ Ω * ‖y‖)
-    (d0 : H) (y0 : E) (hv : 1 / 2 ≤ ‖L.starProjection d0‖)
-    (hclose : ‖d0 - L.starProjection d0‖ < e) (hrough : ‖d0 - Tm y0‖ < e) (hΩ : 1 ≤ Ω)
-    (hsmall : 8 * e * (1 + Ω) ≤ 1) :
-    ∀ v ∈ L, ‖v‖ ≤ 2 * Ω * ‖pr v‖ :=
-  DifferentialGeometry.Analysis.retained_coordinate_of_pp_line L hL pr hpr Tm hprT hT d0 y0 hv
-    hclose hrough hΩ hsmall
-
-theorem exists_bounded_preimage_line {V H : Type*} [AddCommGroup V] [Module ℝ V]
-    [NormedAddCommGroup H] [NormedSpace ℝ H] (L : Submodule ℝ H) (hL : Module.finrank ℝ L = 1)
-    (Pm D : V →ₗ[ℝ] H) (hPL : ∀ w, Pm w ∈ L) (N : V → ℝ) (hN : ∀ (t : ℝ) w, N (t • w) = |t| * N w)
-    {e : ℝ} (w₀ : V) (hN₀ : N w₀ = 1) (hP₀ : 1 / 2 ≤ ‖Pm w₀‖) (hD₀ : ‖D w₀ - Pm w₀‖ ≤ e) :
-    ∀ v ∈ L, ∃ w, Pm w = v ∧ N w ≤ 2 * ‖v‖ ∧ ‖D w - Pm w‖ ≤ e * N w :=
-  DifferentialGeometry.Analysis.exists_bounded_preimage_line (e := e) L hL Pm D hPL N hN w₀ hN₀
-    hP₀ hD₀
-
 theorem nine_twenty_le {Sg ρj ρq ρs : ℝ} (hS : 0 ≤ Sg) (h1 : 3 / 5 * ρq ≤ ρs)
     (h2 : 3 / 4 * ρj ≤ ρq) : 9 / 20 * Sg * ρj ≤ Sg * ρs := by
   have h : 9 / 20 * ρj ≤ ρs := by linarith
@@ -231,7 +212,7 @@ theorem edge_of_graph (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
       nlinarith only [h1, h2, norm_nonneg axisCoordCLM, norm_nonneg (blockVectorCLM
         (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inr (.inl j)) : GlobalBlockIndex P.toLocalChartFamily P.zero))])
-  exact retained_coordinate_of_unit_pp (C.plane 1 x) hL _ hpr _
+  exact DifferentialGeometry.Analysis.retained_coordinate_of_pp_line (C.plane 1 x) hL _ hpr _
     (clm_fderiv_of_left_inverse _ ((hΦs.differentiable (by simp)) _) hown)
     (fun y => ((fderiv ℝ _ _).le_opNorm y).trans (mul_le_mul_of_nonneg_right
       ((hΦbd _).1.trans egpGraphConst_le_gafGraphOmega) (norm_nonneg y)))

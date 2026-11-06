@@ -91,20 +91,6 @@ def ofNormalCoordMetricBounds
       exact h.metric_deriv j p x
 
 omit [NeZero (Module.finrank Real E)] in
-theorem metric_deriv_le
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    (h : SeqBallNormalCoordMetricBounds (I := I) X)
-    {n p j : Nat} (hnj : n + p <= j) {x : (X.obj j).M}
-    (hx : (letI : TopologicalSpace (X.obj j).M := (X.obj j).topology
-      letI : ChartedSpace H (X.obj j).M := (X.obj j).charted
-      letI : IsManifold I ∞ (X.obj j).M := (X.obj j).smooth
-      riemannianEDistOf (I := I) (X.obj j).metric (X.obj j).basepoint x <=
-        ENNReal.ofReal (n : Real))) :
-    NormalCoordMetricDerivBound (I := I) (X.obj j) x
-      (Metric.ball (0 : E) (h.radius j x)) p (h.metricC n p) :=
-  h.metric_deriv n p j hnj x hx
-
-omit [NeZero (Module.finrank Real E)] in
 theorem metric_deriv_basepoint
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (h : SeqBallNormalCoordMetricBounds (I := I) X)
@@ -141,7 +127,7 @@ theorem c2RadiusNormalBallChart_metricDerivBound
   let : ChartedSpace H (X.obj j).M := (X.obj j).charted
   let : IsManifold I ∞ (X.obj j).M := (X.obj j).smooth
   let : T2Space (TangentBundle I (X.obj j).M) := (X.obj j).t2TangentBundle
-  have h0 := h.metric_deriv_le (I := I) hnj hx
+  have h0 := h.metric_deriv n p j hnj x hx
   simpa only [NormalCoordMetricDerivBound,
     Geometry.Riemannian.NormalCoordinates.NormalBallChart.MetricDerivBound,
     c2_radius_normal_ball_chart_metric] using h0

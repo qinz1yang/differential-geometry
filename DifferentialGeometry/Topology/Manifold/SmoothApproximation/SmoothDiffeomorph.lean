@@ -34,7 +34,7 @@ theorem exists_smooth_diffeomorph_seq_chart_tendsto
           MapCPConvergenceOn K k (fun j y => extChartAt J q (Φ j ((extChartAt I p).symm y)))
             (fun y => extChartAt J q (h ((extChartAt I p).symm y))) := by
   have : T2Space B := h.toHomeomorph.symm.isEmbedding.t2Space
-  obtain ⟨hs, hsm, hconv⟩ := exists_smooth_seq_chart_tendsto k h.contMDiff
+  obtain ⟨hs, hsm, hconv⟩ := exists_smooth_seq_chart_tendsto_noncompact k h.contMDiff
   have hev := eventually_exists_diffeomorph_of_chart_tendsto (n := (k : ℕ∞ω))
     (by exact_mod_cast hk) h (r := ⊤) le_top hk hsm hconv
   obtain ⟨j₀, hj₀⟩ := eventually_atTop.mp hev

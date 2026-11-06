@@ -198,7 +198,7 @@ private theorem term_commutator_Hs_family_tame
     intro i
     have hcomp : ‖iteratedCovGrad (I := I) g₀ 4 4 i Φ4‖ = ‖iteratedCovGrad (I := I) g₀ 4 2 (2 + i)
       C‖ := by
-      rw [hΦ4def]; exact iteratedCovGrad_norm_comp (I := I) g₀ 4 2 2 i C
+      rw [hΦ4def]; exact DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g₀ (r := 4) 2 2 i C
     rw [hcomp, Nat.add_comm 2 i]
     exact hCtame (i + 2)
   have hΦslot : ∀ (i : ℕ) (Ψ : SmoothCcTensor g₀ 5 4)
@@ -221,7 +221,7 @@ private theorem term_commutator_Hs_family_tame
     refine le_trans (iteratedCovGrad_slotExtend_norm_le (I := I) g₀ 4 3 i
       (covGrad (I := I) (M := M) g₀ 4 2 C)) (le_of_eq ?_)
     have heq : ‖iteratedCovGrad (I := I) g₀ 4 3 i (covGrad (I := I) (M := M) g₀ 4 2 C)‖ =
-        ‖iteratedCovGrad (I := I) g₀ 4 2 (1 + i) C‖ := iteratedCovGrad_norm_comp (I := I) g₀ 4 2 1 i
+        ‖iteratedCovGrad (I := I) g₀ 4 2 (1 + i) C‖ := DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g₀ (r := 4) 2 1 i
           C
     rw [heq]
   have hΦ6jet : ∀ i, ‖iteratedCovGrad (I := I) g₀ 5 4 i Φ6‖ ≤
@@ -231,7 +231,7 @@ private theorem term_commutator_Hs_family_tame
     refine hΦslot i Φ6 ?_
     have heq : ‖iteratedCovGrad (I := I) g₀ 5 4 i Φ6‖ =
         ‖iteratedCovGrad (I := I) g₀ 5 3 (1 + i) (slotExtend (I := I) (M := M) g₀ 4 2 C)‖ := by
-      rw [hΦ6def]; exact iteratedCovGrad_norm_comp (I := I) g₀ 5 3 1 i
+      rw [hΦ6def]; exact DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g₀ (r := 5) 3 1 i
         (slotExtend (I := I) (M := M) g₀ 4 2 C)
     rw [heq]
     exact iteratedCovGrad_slotExtend_norm_le (I := I) g₀ 4 2 (1 + i) C
@@ -246,14 +246,14 @@ private theorem term_commutator_Hs_family_tame
     intro l
     have heq : ‖iteratedCovGrad (I := I) g₀ 0 4 l Wdata‖ =
         ‖iteratedCovGrad (I := I) g₀ 0 2 (2 + l) S‖ := by
-      rw [hWdatadef]; exact iteratedCovGrad_norm_comp (I := I) g₀ 0 2 2 l S
+      rw [hWdatadef]; exact DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g₀ (r := 0) 2 2 l S
     rw [heq, Nat.add_comm 2 l]
     exact hSjet (l + 2)
   have hWdata3 : ∀ l, ‖iteratedCovGrad (I := I) g₀ 0 5 l Wdata3‖ ≤
       Cbr (l + 3) * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((l + 3 : ℕ) : ℝ) S‖ := by
     intro l
     have heq : ‖iteratedCovGrad (I := I) g₀ 0 5 l Wdata3‖ =
-        ‖iteratedCovGrad (I := I) g₀ 0 2 (3 + l) S‖ := iteratedCovGrad_norm_comp (I := I) g₀ 0 2 3 l
+        ‖iteratedCovGrad (I := I) g₀ 0 2 (3 + l) S‖ := DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g₀ (r := 0) 2 3 l
           S
     rw [heq, Nat.add_comm 3 l]
     exact hSjet (l + 3)
@@ -265,7 +265,7 @@ private theorem term_commutator_Hs_family_tame
         ‖iteratedCovGrad (I := I) g₀ 0 3 (1 + l)
           (pointwiseTensorCurv (I := I) (M := M) g₀ 2 S)‖ := by
       rw [hW2def]
-      exact iteratedCovGrad_norm_comp (I := I) g₀ 0 3 1 l
+      exact DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g₀ (r := 0) 3 1 l
         (pointwiseTensorCurv (I := I) (M := M) g₀ 2 S)
     rw [hcomp]
     refine le_trans (hKptc2 (1 + l) S) ?_
@@ -288,7 +288,7 @@ private theorem term_commutator_Hs_family_tame
           ∑ a ∈ Finset.range (l + 2), ‖iteratedCovGrad (I := I) g₀ 0 2 (a + 1) S‖ := by
         refine Finset.sum_congr rfl (fun a _ => ?_)
         have hac : ‖iteratedCovGrad (I := I) g₀ 0 3 a (covGrad (I := I) (M := M) g₀ 0 2 S)‖ =
-            ‖iteratedCovGrad (I := I) g₀ 0 2 (1 + a) S‖ := iteratedCovGrad_norm_comp (I := I) g₀ 0 2
+            ‖iteratedCovGrad (I := I) g₀ 0 2 (1 + a) S‖ := DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g₀ (r := 0) 2
               1 a S
         rw [hac, Nat.add_comm 1 a]
       rw [heq]

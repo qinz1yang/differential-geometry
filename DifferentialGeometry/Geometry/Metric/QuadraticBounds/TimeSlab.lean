@@ -695,7 +695,7 @@ theorem metric_lower_icc
             (MetricUnitTangentTimeSlab.vec (I := I) (M := M) p)|) := by
     change Continuous (fun p : MetricUnitTangentTimeSlab (I := I) (M := M) G K =>
       |gRef.inner p.val.2.proj p.val.2.2 p.val.2.2|)
-    exact ((metricQuad_cont (I := I) (M := M) gRef).comp
+    exact ((DifferentialGeometry.Geometry.continuous_metric_quadraticForm (I := I) (M := M) gRef).comp
       (continuous_snd.comp continuous_subtype_val)).abs
   obtain ⟨C, hC, hbound⟩ :=
     compactUnitTimeSlab_absBound (I := I) (M := M) G

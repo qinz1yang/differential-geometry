@@ -46,13 +46,6 @@ structure MetricsTwoSidedCloseOn
       forall x : M, x ∈ K ->
         metricCovDerivNorm (I := I) a g h x <= eps
 
-omit [SigmaCompactSpace M] in
-theorem MetricsTwoSidedCloseOn.metrics_close_on
-    {K : Set M} {eps : Real} {p : Nat}
-    {g h : SmoothRiemannianMetric I M}
-    (Happrox : MetricsTwoSidedCloseOn (I := I) K eps p g h) :
-    MetricsCloseOn (I := I) K eps p g h :=
-  Happrox.forward
 
 end FixedDomain
 

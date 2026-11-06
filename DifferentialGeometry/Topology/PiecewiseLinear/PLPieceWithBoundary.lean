@@ -43,13 +43,6 @@ theorem boundary_image_subset_source {E : Type*} [NormedAddCommGroup E] [NormedS
   rw [T.boundary_image]
   exact T.boundary_subset_source
 
-theorem boundary_faces_subset_source_faces {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {n : ℕ} {X : Type u} [TopologicalSpace X]
-    [ChartedSpace (EuclideanSpace ℝ (Fin n)) X] {S Bd : Set X}
-    (T : PLPieceWithBoundary E n X S Bd) :
-    T.boundaryComplex.faces ⊆ T.piece.complex.faces :=
-  T.boundary_faces
-
 end PLPieceWithBoundary
 
 end DifferentialGeometry.Topology.PiecewiseLinear

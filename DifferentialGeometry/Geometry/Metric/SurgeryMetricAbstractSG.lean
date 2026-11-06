@@ -18,15 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M]
 
-omit [IsManifold I 1 M] in
-theorem exists_near_id_quadratic (h : SmoothRiemannianMetric I M) (f : ℝ × M → M)
-    (hf : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ f) (σ₀ : ℝ) (hid : ∀ x, f (σ₀, x) = x)
-    {K : Set M} (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
-    ∃ δ > 0, ∀ σ, |σ - σ₀| < δ → ∀ x ∈ K, ∀ u : TangentSpace I x,
-      h.inner (f (σ, x)) (mfderiv I I (fun y => f (σ, y)) x u)
-          (mfderiv I I (fun y => f (σ, y)) x u) ≤ Real.exp ε * h.inner x u u := by
-  exact DifferentialGeometry.Geometry.Metric.exists_eventually_quadratic_le_of_eq_id
-    h f hf σ₀ hid hK hε
 
 theorem exists_quadratic_close (G : ℝ → SmoothRiemannianMetric I M) (A : Set ℝ) (τ₀ : ℝ)
     (hτ : τ₀ ∈ A)

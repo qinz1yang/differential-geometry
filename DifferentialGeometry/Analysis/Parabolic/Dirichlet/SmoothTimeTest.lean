@@ -26,77 +26,11 @@ variable {M : Type*} [TopologicalSpace M]
 
 local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 
-
-theorem contDiffOn_one_smoothToH1ComplDirichlet
-    (q : SmoothRiemannianMetric I_hs M) (v v' : ℝ → SmoothScalarDirichlet q)
-    {J : Set ℝ} (hJ : IsOpen J)
-    (hv : ContMDiffOn (𝓘(ℝ, ℝ).prod I_hs) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => (v p.1).toFun p.2) (J ×ˢ univ))
-    (hv' : ContMDiffOn (𝓘(ℝ, ℝ).prod I_hs) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => (v' p.1).toFun p.2) (J ×ˢ univ))
-    (hd : ∀ t ∈ J, ∀ x, HasDerivAt (fun s => (v s).toFun x) ((v' t).toFun x) t)
-    {K : Set M} (hK : IsClosed K) (hKi : K ⊆ (I_hs).interior M)
-    (hv'K : ∀ t ∈ J, tsupport (v' t).toFun ⊆ K) :
-    ContDiffOn ℝ 1 (fun t => smoothToH1ComplDirichlet q (v t)) J :=
-  DifferentialGeometry.Analysis.Sobolev.Chart.contDiffOn_one_smoothToH1ComplDirichlet
-    q v v' hJ hv hv' hd hK hKi hv'K
-
-theorem hasDerivAt_smoothToH1ComplDirichlet
-    (q : SmoothRiemannianMetric I_hs M) (v v' : ℝ → SmoothScalarDirichlet q)
-    {J : Set ℝ} (hJ : IsOpen J)
-    (hv : ContMDiffOn (𝓘(ℝ, ℝ).prod I_hs) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => (v p.1).toFun p.2) (J ×ˢ univ))
-    (hv' : ContMDiffOn (𝓘(ℝ, ℝ).prod I_hs) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => (v' p.1).toFun p.2) (J ×ˢ univ))
-    (hd : ∀ t ∈ J, ∀ x, HasDerivAt (fun s => (v s).toFun x) ((v' t).toFun x) t)
-    {K : Set M} (hK : IsClosed K) (hKi : K ⊆ (I_hs).interior M)
-    (hv'K : ∀ t ∈ J, tsupport (v' t).toFun ⊆ K)
-    {t : ℝ} (ht : t ∈ J) :
-    HasDerivAt (fun s => smoothToH1ComplDirichlet q (v s))
-      (smoothToH1ComplDirichlet q (v' t)) t :=
-  DifferentialGeometry.Analysis.Sobolev.Chart.hasDerivAt_smoothToH1ComplDirichlet
-    q v v' hJ hv hv' hd hK hKi hv'K ht
-
-theorem exists_timeH1_smoothToH1ComplDirichlet
-    (q : SmoothRiemannianMetric I_hs M) (v v' : ℝ → SmoothScalarDirichlet q)
-    {J : Set ℝ} (hJ : IsOpen J)
-    (hv : ContMDiffOn (𝓘(ℝ, ℝ).prod I_hs) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => (v p.1).toFun p.2) (J ×ˢ univ))
-    (hv' : ContMDiffOn (𝓘(ℝ, ℝ).prod I_hs) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => (v' p.1).toFun p.2) (J ×ˢ univ))
-    (hd : ∀ t ∈ J, ∀ x, HasDerivAt (fun s => (v s).toFun x) ((v' t).toFun x) t)
-    {K : Set M} (hK : IsClosed K) (hKi : K ⊆ (I_hs).interior M)
-    (hv'K : ∀ t ∈ J, tsupport (v' t).toFun ⊆ K)
-    {T : ℝ} (hT : 0 ≤ T) (hTJ : Icc (0 : ℝ) T ⊆ J) (hvT : v T = 0) :
-    ∃ w : timeH1 (H1ComplDirichlet q) T,
-      EqOn w.toFun (fun t => smoothToH1ComplDirichlet q (v t)) (Icc (0 : ℝ) T) ∧
-      w.deriv =ᵐ[timeMeasure T] (fun t => smoothToH1ComplDirichlet q (v' t)) ∧
-      w.initial = smoothToH1ComplDirichlet q (v 0) ∧ w.toFun T = 0 := by
-  exact DifferentialGeometry.Analysis.Sobolev.Chart.exists_timeH1_smoothToH1ComplDirichlet
-    q v v' hJ hv hv' hd hK hKi hv'K hT hTJ hvT
-
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Laplacian.WithBoundary
 
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
-
-theorem exists_timeH1_chartPullback
-    (q : SmoothRiemannianMetric I_hs M) (α : M) {φ : ℝ × EuStd → ℝ}
-    (hφ : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ)
-    (hφi : tsupport φ ⊆ univ ×ˢ
-      (toEuclidean (E := EuN) '' interior (extChartAt I_hs α).target))
-    {T : ℝ} (hT : 0 ≤ T) (hφT : ∀ y, φ (T, y) = 0) :
-    let μ := riemannianVolumeMeasure (I := I_hs) (M := M) q
-    ∃ w : timeH1 (H1ComplDirichlet q) T,
-      (∀ t ∈ Icc (0 : ℝ) T, H1ComplDirichletToLp q (w.toFun t) =ᵐ[μ]
-        chartPullback I_hs α (fun y => φ (t, y))) ∧
-      (∀ᵐ t ∂timeMeasure T, H1ComplDirichletToLp q (w.deriv t) =ᵐ[μ]
-        chartPullback I_hs α (fun y => fderiv ℝ φ (t, y) (1, 0))) ∧
-      (H1ComplDirichletToLp q w.initial =ᵐ[μ]
-        chartPullback I_hs α (fun y => φ (0, y))) ∧ w.toFun T = 0 := by
-  exact DifferentialGeometry.Analysis.Sobolev.Chart.exists_timeH1_chartPullback
-    q α hφ hφc hφi hT hφT
 
 theorem exists_timeH1_chartPullback_of_tsupport_subset
     (q : SmoothRiemannianMetric I_hs M) (α : M) {φ : ℝ × EuStd → ℝ}
@@ -112,7 +46,7 @@ theorem exists_timeH1_chartPullback_of_tsupport_subset
         chartPullback I_hs α (fun y => fderiv ℝ φ (t, y) (1, 0))) ∧
       (H1ComplDirichletToLp q w.initial =ᵐ[μ]
         chartPullback I_hs α (fun y => φ (0, y))) ∧ w.toFun T = 0 := by
-  apply exists_timeH1_chartPullback q α hφ hφc
+  apply DifferentialGeometry.Analysis.Sobolev.Chart.exists_timeH1_chartPullback q α hφ hφc
     (hφi.trans (Set.prod_mono (subset_univ _) Subset.rfl)) hT
   intro y
   by_contra hne
@@ -169,7 +103,7 @@ private theorem exists_smooth_dirichlet_time_test
   have hvT : v T = 0 := by
     ext x
     exact hφT x
-  obtain ⟨w, hw, hwd, _, hwT⟩ := exists_timeH1_smoothToH1ComplDirichlet q v v'
+  obtain ⟨w, hw, hwd, _, hwT⟩ := DifferentialGeometry.Analysis.Sobolev.Chart.exists_timeH1_smoothToH1ComplDirichlet q v v'
     isOpen_univ hφ.contMDiffOn hψ.contMDiffOn hd hK.isClosed hKi
     (fun t _ => hψK t) hT (subset_univ _) hvT
   exact ⟨v, v', w, fun _ _ => rfl, fun _ _ => rfl, hw, hwd, hwT⟩

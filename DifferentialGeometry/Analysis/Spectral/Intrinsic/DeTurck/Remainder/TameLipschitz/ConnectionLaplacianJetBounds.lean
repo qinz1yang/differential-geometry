@@ -476,8 +476,7 @@ theorem tensorSectionRealizeMetric_ccTensor02Symm_eq
       (ccTensorBilinSymm (I := I) g₀ (ccTensor02Symm (I := I) g₀ T)) δ₁) :
     tensorSectionRealizeMetric (I := I) g₀ (ccTensor02Symm (I := I) g₀ T) hδ₁_lt hδ₁ =
       tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ := by
-  refine DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.riemannianMetric_eq_of_inner
-    _ _ (fun b u z => ?_)
+  refine DifferentialGeometry.SmoothRiemannianMetric.ext_inner (fun b u z => ?_)
   rw [tensorSectionRealizeMetric_inner, tensorSectionRealizeMetric_inner,
     ccTensorBilinSymm_ccTensor02Symm (I := I) g₀ T b u z]
 

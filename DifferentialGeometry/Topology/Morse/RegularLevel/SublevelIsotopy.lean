@@ -1652,7 +1652,7 @@ theorem localUnitSpeedFamilyVectorField_at_noncritical
         ⟨q.1, W q.1 q.2⟩).2 = -(a q)⁻¹ • (Pi.single i (1 : ℝ) : MorseModel (m + 1)) := by
       intro q hq
       have hqsrc : q.1 ∈ (extChartAt I x₀).source := hq.1.2.1
-      rw [tangentTrivializationAt_apply I x₀ q.1 hqsrc (W q.1 q.2)]
+      rw [DifferentialGeometry.Analysis.ODE.tangentTrivializationAt_apply (I := I) x₀ q.1 hqsrc (W q.1 q.2)]
       dsimp [W, a]
       have hid := mfderiv_extChartAt_comp_mfderivWithin_extChartAt_symm (I := I) (x := x₀)
         (y := (extChartAt I x₀) q.1) (by

@@ -94,7 +94,7 @@ theorem secondOrderAction_sobolev_extension_bounds
   obtain ⟨Ch, hCh, hhigh⟩ :=
     secondCovariantDerivativeApplication_norm (I := I) (M := M) hDim g 2 2
   obtain ⟨Cl, hCl, hlow⟩ :=
-    operatorFieldApplication_h2_h3_h1 (I := I) (M := M) hDim g 2 2
+    DifferentialGeometry.Analysis.Sobolev.exists_sobolev_norm_apply_second_deriv_le_of_h2_h3 (I := I) (M := M) hDim g 2 2
   let C : ℝ := Ch + Cl
   refine ⟨C, add_nonneg hCh hCl, ?_⟩
   intro A B hB hsup hjet

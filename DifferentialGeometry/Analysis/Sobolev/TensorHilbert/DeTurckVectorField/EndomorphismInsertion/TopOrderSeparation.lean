@@ -122,7 +122,7 @@ lemma norm_iteratedCovGrad_cometricRaiseSlot0Field_eq (g₀ : SmoothRiemannianMe
     ‖iteratedCovGrad (I := I) g₀ 1 (s + 1) i
         (cometricRaiseSlot0Field (I := I) (M := M) g₀ s W)‖ =
       ‖iteratedCovGrad (I := I) g₀ 0 (s + 2) i W‖ := by
-  refine raisedKoszul_norm_eq_of_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
+  refine DifferentialGeometry.Analysis.Parabolic.TensorSpectral.eq_of_nonneg_of_sq_eq_sq (norm_nonneg _) (norm_nonneg _) ?_
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]

@@ -210,7 +210,7 @@ theorem exists_cornerCutFacts (geom : BoundaryGeometricExportsSourceBufferedFive
   have hrank : ∀ e : R.edge.EdgeEnd, ∃ K : CornerRank F G e, Nonempty (CornerDescended K) := by
     intro e
     obtain ⟨b, U, heU, hb, hbreg, hCU, hNeq⟩ := C.hprim_all P R geom cov hι hnew F e
-    exact exists_cornerRankDescended_of_primitives R F G cov (C.neighbourSet_inter_slimSet_subset_relInt geom P) e
+    exact CutRows.cornerRankDescended_of_primitive (R := R) (F := F) (G := G) cov (C.neighbourSet_inter_slimSet_subset_relInt geom P) e
       (hdesc e).some b U heU hb hbreg hCU hNeq
   exact ⟨{ descent := fun e => (hdesc e).some
            rank := fun e => (hrank e).choose

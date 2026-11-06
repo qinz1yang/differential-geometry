@@ -104,7 +104,7 @@ private theorem cusp_metricRm04_lt_neg_one_eighth_of_small_errors
     dsimp only [G]
     rw [metricRm04StandardAt_restrictOpen]
     simp only [mfderiv_subtype_val_apply, SmoothRiemannianMetric.restrictOpen_inner]
-    exact H.metricRm04StandardAt_eq_neg_quarter_gram p a b
+    exact DifferentialGeometry.Geometry.Hyperbolic.cusp_constant_sectional_curvature H p a b
   have hcurv : metricRm04StandardAt G pP u v v u ≤ -(1 / 4 : ℝ) := by
     refine (hreference u v).le.trans ?_
     rw [hunitU, hunitV, horth]

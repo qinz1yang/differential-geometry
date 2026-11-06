@@ -177,7 +177,7 @@ private theorem length_hasDerivWithinAt (B : RicciBackground (I := I) (M := M) D
     (CurveMap.pairingEvolution B hsu hwindow c hc)
   have hv := joint_continuousOn_speed B hwindow c hc
   have hq := CurveMap.q_continuousOn B hsu hwindow c hc
-  have hmain := DifferentialGeometry.Analysis.Calculus.hasDerivWithinAt_paramIntervalIntegral
+  have hmain := DifferentialGeometry.Analysis.Calculus.hasDerivWithinAt_unitIntervalIntegral
     hv (hq.neg.mul hv) (fun x τ hτ => hsp x τ hτ)
   have hfun : c.length B.family.metric =
       fun τ : ℝ => ∫ x in (0 : ℝ)..1, c.speed B.family.metric x τ := by

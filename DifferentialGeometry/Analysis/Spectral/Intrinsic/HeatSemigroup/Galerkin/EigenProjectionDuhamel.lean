@@ -131,16 +131,6 @@ theorem proj_derivModeCoeff {a T : ℝ} (hT : 0 ≤ T) (N : ℕ)
   · rw [ite_eq_left hi, ite_eq_left hi, derivModeCoeff]
   · rw [ite_eq_right hi, ite_eq_right hi, map_zero]
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma homModeCoeff_eq_exp_mul_coeff {a T : ℝ}
-    (u₀ : TensorHs (I := I) (M := M) g 0 2 (a + 2))
-    (i : TensorEigenIdx (I := I) (M := M) g 0 2) :
-    ⇑(homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ i) =ᵐ[timeMeasure T]
-      fun t => Real.exp (-(TensorEigenIdx.lambda (I := I) (M := M) i) * t) *
-        u₀.coeff i :=
-  homModeCoeff_coeFn (I := I) (M := M) (a := a) (T := T) u₀ i
-
 open scoped Classical in
 omit [BoundarylessManifold I M] in
 theorem proj_homModeCoeff {a T : ℝ} (N : ℕ)

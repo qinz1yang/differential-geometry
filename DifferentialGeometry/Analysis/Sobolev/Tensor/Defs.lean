@@ -50,18 +50,6 @@ theorem MemWtwokTwo_def
           (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
           (chartTargetEuclid (I := I) (M := M) α) := Iff.rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-theorem MemWtwokTwo_iff
-    (g : SmoothRiemannianMetric I M) {r s : ℕ}
-    (k : ℕ) (T : SmoothCcTensor g r s) :
-    MemWtwokTwo (I := I) (M := M) g k T ↔
-      ∀ (α : M)
-        (Idx : Fin r → Fin (Module.finrank ℝ E))
-        (Jdx : Fin s → Fin (Module.finrank ℝ E)),
-        MemWkp (d := Module.finrank ℝ E) (2 * k) 2
-          (tensorChartComp (I := I) (M := M) g r s T α Idx Jdx)
-          (chartTargetEuclid (I := I) (M := M) α) := Iff.rfl
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem MemWtwokTwo_zero
     (g : SmoothRiemannianMetric I M) {r s : ℕ}

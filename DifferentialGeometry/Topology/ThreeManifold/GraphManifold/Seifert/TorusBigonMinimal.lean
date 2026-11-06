@@ -240,10 +240,6 @@ theorem family_mem_region {ι : Type*} {Γ : ι → ℝ → ℝ × ℝ} {i₀ : 
         · exact hID (hmid u ⟨hlt, hlt'⟩))
   exact absurd hle (not_le.mpr (abs_sub_lt_of_mem_Ioo hq1 hp1))
 
-theorem disjoint_uIcc {x₁ x₂ y₁ y₂ : ℝ} (h₁ : y₁ ∉ uIcc x₁ x₂) (h₂ : y₂ ∉ uIcc x₁ x₂)
-    (h₃ : x₁ ∉ uIcc y₁ y₂) : Disjoint (uIcc x₁ x₂) (uIcc y₁ y₂) := by
-  exact DifferentialGeometry.Analysis.Order.disjoint_uIcc_of_not_mem h₁ h₂ h₃
-
 theorem disjoint_region {γ' : ℝ → ℝ × ℝ} {t₁' t₂' : ℝ} (h : IsUpperBigon γ c t₁ t₂)
     (h' : IsUpperBigon γ' c t₁' t₂')
     (hA : Disjoint (γ '' Icc t₁ t₂) (bigonRegion γ' t₁' t₂'))
@@ -273,7 +269,7 @@ theorem disjoint_region {γ' : ℝ → ℝ × ℝ} {t₁' t₂' : ℝ} (h : IsUp
       exact ⟨hm, hp⟩
     have hsD : segment ℝ (γ t₁) (γ t₂) ⊆ D := fun z hz => hJD (Or.inr hz)
     have hsD' : segment ℝ (γ' t₁') (γ' t₂') ⊆ D' := fun z hz => hJD' (Or.inr hz)
-    have hu := disjoint_uIcc
+    have hu := DifferentialGeometry.Analysis.Order.disjoint_uIcc_of_not_mem
       (hnot γ t₁ t₂ D (γ' t₁') h'.left h.left h.right
         (Set.disjoint_left.mp hA' ha₁') hsD)
       (hnot γ t₁ t₂ D (γ' t₂') h'.right h.left h.right

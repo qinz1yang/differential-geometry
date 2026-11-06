@@ -59,7 +59,7 @@ theorem exists_uniform_spatialNeck_canonicalWitness_with_margins (B K G : ℝ) :
   have hQQ : 1 ≤ Q * Real.sqrt Q := one_le_mul_of_one_le_of_one_le hQ1 hroot1
   have hsmall : (10 : ℝ) < eps⁻¹ := (lt_inv_comm₀ (by norm_num) nk.eps_pos).mpr
     (by linarith [nk.eps_small])
-  obtain ⟨dom, hdom, hxdom, hfront⟩ := nk.exists_compactDomain_region
+  obtain ⟨dom, hdom, hxdom, hfront⟩ := DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_compactDomain_eq_image_slab nk
   have hinner' : riemannianBallOf g x ((1 + 1 / 20) * (9 / Real.sqrt Q)) ⊆ dom.carrier := by
     have hbound : (1 + 1 / 20) * 9 ≤ 10 * Real.sqrt (1 - eps) := by
       have h : (189 / 200 : ℝ) ≤ Real.sqrt (1 - eps) := by

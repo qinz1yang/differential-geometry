@@ -125,7 +125,7 @@ theorem eventually_open_ball_bundle_type {m : ℕ} (hdim : Module.finrank ℝ E 
   filter_upwards [hM, hη] with i hi hηi ρ hρ
   obtain ⟨heη, hclη, hlipη, Wi, hWi, hCWi, hηWi, hgradη⟩ := hηi
   obtain ⟨Hs, -, hHs⟩ := hi ρ hρ
-  obtain ⟨J, hJs, hJt, -⟩ := exists_open_distance_ball_diffeomorph hdim (gSeq i) (hSeqNorm i)
+  obtain ⟨J, hJs, hJt, -⟩ := DifferentialGeometry.Geometry.Metric.exists_open_distance_ball_diffeomorph hdim (gSeq i) (hSeqNorm i)
     (by linarith only [hε] : (ε : ℝ) < 1 / 4) heη hclη hlipη hWi hCWi hηWi hgradη hρ
   let ι := openSubtypePartialDiffeomorph I U ⟨n⟩
   let Φ := ι.symm.trans (j i)

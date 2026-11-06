@@ -35,7 +35,7 @@ theorem fundamentalGroupRank_lt_of_connectedSum
     (chosenPoint M) (d (chosenPoint M)) rfl).trans
     ((FundamentalGroup.fundamentalGroupMulEquivOfPathConnected
       (d (chosenPoint M)) (chosenPoint (connectedSum A B))).trans
-        (fundamentalGroup_connectedSum_freeProduct A B).some)
+        (connectedSumBasedFreeProduct_of_orientedBallCharts A B).some)
   exact DifferentialGeometry.GroupTheory.rank_lt_of_nontrivial_split f
 
 end DifferentialGeometry.Topology

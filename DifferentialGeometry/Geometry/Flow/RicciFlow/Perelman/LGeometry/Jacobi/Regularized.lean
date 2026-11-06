@@ -508,8 +508,8 @@ private theorem lRegularized_var_comm
       ← chartedSpaceSelf_prod]
     exact hpull
   simpa only [lVelocity] using
-    covDerivAlong_commute_transverse_longitudinal_of_variation
-      (I := I) g f s hF2 hslice_u hslice_v htrans hcentral
+    DifferentialGeometry.Geometry.Connection.covDerivAlong_mixed_eq_of_leviCivita
+      (I := I) (F := f) g s hF2 hslice_u hslice_v htrans hcentral
 
 omit [InnerProductSpace Real E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

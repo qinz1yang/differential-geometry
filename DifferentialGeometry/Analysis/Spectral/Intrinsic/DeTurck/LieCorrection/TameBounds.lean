@@ -111,17 +111,6 @@ theorem lieCorrectionZero_covGrad_zero (g : SmoothRiemannianMetric I M) (r s : �
   rw [zero_smul, zero_smul] at h
   exact h
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-theorem lieCorrectionZero_riemannianFiberNormSq_smul (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
-    (c : ℝ) (v : TensorRSSpace r s I x) :
-    riemannianFiberNormSq (I := I) (M := M) g r s x (c • v) =
-      c ^ 2 * riemannianFiberNormSq (I := I) (M := M) g r s x v := by
-  rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x (c • v),
-    riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x v,
-    TensorRSSpace.toModel_smul, tensorInnerPointwise_smul_left, tensorInnerPointwise_smul_right]
-  ring
-
 theorem lieCorrectionZero_twoTerm_fn (g₀ : SmoothRiemannianMetric I M) (r₁ r₂ s₁ s₂ : ℕ) :
     ∃ C2 : ℕ → ℝ, (∀ k, 0 ≤ C2 k) ∧ ∀ k : ℕ,
       ∀ (S : SmoothCcTensor g₀ r₁ s₁) (T : SmoothCcTensor g₀ r₂ s₂)
@@ -4100,14 +4089,14 @@ lemma lieCorrectionZero_smul_bounds (g₀ : SmoothRiemannianMetric I M) (r s : �
   constructor
   · intro x
     rw [show (c • F).toSection x = c • (F.toSection x) from rfl]
-    rw [lieCorrectionZero_riemannianFiberNormSq_smul (I := I) (M := M) g₀ r s x c (F.toSection x)]
+    rw [DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower.riemannianFiberNormSq_smul_pt (I := I) (M := M) g₀ r s x c (F.toSection x)]
     exact mul_le_mul_of_nonneg_left (h0 x) hc2
   · intro i hi
     have hstep : ∀ q ∈ Finset.range (i + 1),
         ‖iteratedCovGrad (I := I) g₀ r s q (c • F)‖ ^ 2 =
         c ^ 2 * ‖iteratedCovGrad (I := I) g₀ r s q F‖ ^ 2 := by
       intro q _
-      rw [iteratedCovGrad_smul_real (I := I) (M := M) g₀ r s q c F, norm_smul, Real.norm_eq_abs,
+      rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul (I := I) (M := M) g₀ r s q c F, norm_smul, Real.norm_eq_abs,
         mul_pow, sq_abs]
     rw [Finset.sum_congr rfl hstep, ← Finset.mul_sum]
     exact mul_le_mul_of_nonneg_left (hF i hi) hc2

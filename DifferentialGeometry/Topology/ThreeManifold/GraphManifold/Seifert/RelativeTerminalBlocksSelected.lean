@@ -67,7 +67,7 @@ theorem relativeSelected_reconstruction (x : T.cutCarrier.Carrier) :
         (T.contractAlongMap G.set G.selected G.selected_internal hext hk
           (G.relativeSelected_interior_connected hext) x)) =
       T.reconstruction (T.pairing.quotientMap x) :=
-  T.contractAlong_retained_reconstruction G.set G.selected G.selected_internal hext hk
+  T.contractAlong_reconstruction_eq G.set G.selected G.selected_internal hext hk
     (G.relativeSelected_interior_connected hext) x
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert.SelectedStarGroup

@@ -66,14 +66,14 @@ theorem exists_band_diffeomorph_of_vertical_chart [Nonempty S] [CompactSpace S] 
   set g : M → ℝ := fun x => (f x - a) * (f x - b) with hgdef
   have hg : ContMDiff I 𝓘(ℝ, ℝ) ∞ g := (hf.sub contMDiff_const).mul (hf.sub contMDiff_const)
   have hgband : ∀ x, g x ≤ 0 ↔ f x ∈ Icc a b := fun x => by
-    have h := congrArg (fun s : Set M => x ∈ s) (sublevel_bandDefiningFunction f hab.le)
+    have h := congrArg (fun s : Set M => x ∈ s) (DifferentialGeometry.Morse.sublevel_bandDefiningFunction f hab.le)
     exact iff_of_eq h
   have hregg : ∀ x, g x = 0 → ¬ IsCriticalPointAt I g x := fun x hx =>
     bandDefiningFunction_regular hab ((hf x).mdifferentiableAt (by simp)) hx
       (hregband x ((hgband x).mp hx.le))
   obtain ⟨σ⟩ := nonempty_diffeomorph_levelSet_of_vertical_chart hdim hf hrega hk hj hjinj hjd
     hvert hcross hlevel
-  rw [← sublevel_bandDefiningFunction f hab.le]
+  rw [← DifferentialGeometry.Morse.sublevel_bandDefiningFunction f hab.le]
   let _ : ChartedSpace (MorseModel m) (LevelSetSpace f a) :=
     manifoldLevelSetChartedSpace I f a hf hrega
   have _ := manifoldLevelSetIsManifold I f a hf hrega

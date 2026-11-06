@@ -250,7 +250,7 @@ theorem preFold_regionThree {z : ℂ} (hz : z ∈ σ.regionThree) :
   by_cases h3 : ‖z‖ < σ.outerGermRadius
   · simp only [preFold, hc1, hc2, h3, ↓reduceIte, foldCornerThree]
     exact (σ.cornerThree_eq_outerGerm hp.2.2.2.2.2.2.2.2.1
-      (by linarith [hp.2.2.2.2.2.2.2.1]) (σ.norm_pos_add_re hT h0)).symm
+      (by linarith [hp.2.2.2.2.2.2.2.1]) (σ.cof_pos_zero_three_left hT h0)).symm
   · simp only [preFold, hc1, hc2, h3, hr1, hr2, hl, ↓reduceIte]
 
 theorem blendStart_nonneg : 0 ≤ σ.blendStart := by
@@ -1010,7 +1010,7 @@ theorem contAt_angleThree_of_mem {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 
   have d1 := σ.triangle_subset_domOne hz h0 h1
   have d0 := σ.triangle_subset_domZero hz h0 h2
   have hM := σ.modThree_pos d1.2.2
-  exact (σ.contDiffAt_angleCornerThree _ _ _ _ d1 d0 (σ.norm_pos_add_re hz h0)
+  exact (σ.contDiffAt_angleCornerThree _ _ _ _ d1 d0 (σ.cof_pos_zero_three_left hz h0)
     (by linarith [σ.re_bridgeOne_pos hz]) (by linarith [σ.re_bridgeZero_neg hz])).continuousAt
 
 theorem angleCornerThree_mem {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
@@ -1071,8 +1071,8 @@ theorem injOn_regionThree : InjOn σ.preFold σ.regionThree := by
     cornerThree, hr] at h
   have hΘ := eq_of_exp_eq_of_mem (mul_left_cancel₀ hS (add_left_cancel h))
     (σ.angleCornerThree_mem hT h0 h1 h2) (σ.angleCornerThree_mem hT' h0' h1' h2')
-  have pz := eq_arcThree (σ.norm_pos_add_re hT h0)
-  have pw := eq_arcThree (σ.norm_pos_add_re hT' h0')
+  have pz := eq_arcThree (σ.cof_pos_zero_three_left hT h0)
+  have pw := eq_arcThree (σ.cof_pos_zero_three_left hT' h0')
   rw [hr] at pw
   have ψz := σ.discAngle_mem hT h0
   have ψw := σ.discAngle_mem hT' h0'

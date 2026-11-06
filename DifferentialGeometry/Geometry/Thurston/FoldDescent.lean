@@ -154,11 +154,6 @@ variable {E H X M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] [T2Space X]
   [TopologicalSpace M] [ChartedSpace H M] [hM : IsManifold I ∞ M] [hT2M : T2Space M]
 
-theorem HasThurstonAtlas.foldRestrictOpen {g : SmoothRiemannianMetric I X}
-    {k : ThurstonModel} (hg : HasThurstonAtlas g k) (N : TopologicalSpace.Opens X) :
-    HasThurstonAtlas (g.restrictOpen N) k :=
-  hg.restrictOpen N
-
 omit hM hT2M in
 theorem metricFiberCompatible_of_foldPairs
     (g : SmoothRiemannianMetric I X)

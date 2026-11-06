@@ -577,7 +577,8 @@ theorem crossingProductCell_doublePointSet :
   change doublePointSet ((⇑spliceEmbedding ∘ crossingProductMap) ∘ ⇑seamWitnessPlane.symm)
       (⇑seamWitnessPlane '' seamSourceRect) = _
   rw [doublePointSet_comp_of_bijOn (bijOn_seamWitnessPlaneSymm seamSourceRect)]
-  rw [image_doublePointSet_of_injOn spliceEmbedding.injective.injOn,
+  rw [doublePointSet_comp_of_injOn crossingProductMap ⇑spliceEmbedding seamSourceRect
+      spliceEmbedding.injective.injOn,
     crossingProductMap_doublePointSet]
 
 theorem crossingProductMap_eq_or_eq_of_eq {p q r : ℝ × ℝ}

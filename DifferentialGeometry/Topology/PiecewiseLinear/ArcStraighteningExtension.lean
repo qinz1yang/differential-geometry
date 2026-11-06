@@ -284,7 +284,8 @@ theorem exists_arcStraightening_extension {S Z D W Bd : Set A} {γ : ℝ → A}
       linarith only [this, hr₁.2, hsrp]
     · exact hinj₃ (hKhigh p hp (not_le.mp hp2)).1 (hKhigh q hq (not_le.mp hq2)).1 hpq
   obtain ⟨N'', hN''o, hKN'', hN''sub, hinjN''⟩ :=
-    exists_isOpen_injOn_of_isCompact (hN₁o.union hN₃o) hΦ'cont (isCompact_coreSegment τ₁)
+    DifferentialGeometry.Topology.Compactness.exists_isOpen_injOn_of_isCompact_of_locallyInjOn
+      (hN₁o.union hN₃o) hΦ'cont (isCompact_coreSegment τ₁)
       hKN hinjK (fun p hp => by
         rcases hKN hp with h | h
         · exact ⟨N₁, hN₁o.mem_nhds h, hinj₁⟩

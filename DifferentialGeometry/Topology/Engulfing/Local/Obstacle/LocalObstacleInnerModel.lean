@@ -28,7 +28,7 @@ theorem LocalObstacleChartSetup.exists_innerModel
       X S.approximation.totalRawMap Y.space p) := by
   obtain ⟨cut, hcut, hcut_lower, hcut_upper⟩ := exists_finite_complex_between_balls b.center
     (show S.radius + 12 * S.gap < S.radius + 15 * S.gap by linarith [S.gap_pos])
-  have hZK : Z ⊆ m.source.space := hYspace ▸ subcomplex_space_subset m.source Y hYK
+  have hZK : Z ⊆ m.source.space := hYspace ▸ DifferentialGeometry.Topology.PiecewiseLinear.space_mono_of_faces_subset (K := m.source) (L := Y) hYK
   have hYD : Y.space ⊆ (S.pullbackRegion m).space := by
     rw [hYspace]
     exact S.active_subset_region m hZK

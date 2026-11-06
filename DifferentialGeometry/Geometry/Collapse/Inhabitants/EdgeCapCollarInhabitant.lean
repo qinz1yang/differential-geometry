@@ -966,7 +966,7 @@ noncomputable def capExampleEdgeProductModel :
     · have hsec := capExample_sectional x
       have hnum := hsec v w
       simpa only [zero_mul] using hnum
-    · have hcs := DifferentialGeometry.Geometry.Riemannian.gInner_sq_le_mul
+    · have hcs := DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq
         capExampleMetric x v w
       exact sub_nonneg.mpr hcs
   · exact EdgeCapSplitting.capSurfaceMetricNorm
@@ -977,7 +977,7 @@ noncomputable def capExampleEdgeProductModel :
       DifferentialGeometry.Geometry.Riemannian.sectionalCurvature_eq_metricRm04StandardAt_div]
     apply div_nonneg
     · exact EdgeCapProduct.scaledCapRm capExampleEpsilon capExampleEpsilon_pos x v w
-    · have hcs := DifferentialGeometry.Geometry.Riemannian.gInner_sq_le_mul
+    · have hcs := DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq
         (scaledCapMetric capExampleEpsilon capExampleEpsilon_pos) x v w
       exact sub_nonneg.mpr hcs
   · intro a b

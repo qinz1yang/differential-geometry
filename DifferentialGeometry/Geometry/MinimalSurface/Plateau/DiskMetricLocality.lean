@@ -36,24 +36,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem chartChristoffel_eq_of_metric_eventuallyEq
-    (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
-    (hmetric : ∀ᶠ y in 𝓝 x, ∀ v w : TangentSpace I y,
-      g₁.inner y v w = g₂.inner y v w)
-    (i j k : Fin (Module.finrank ℝ E)) :
-    chartChristoffel g₁ x i j k (extChartAt I x x) =
-      chartChristoffel g₂ x i j k (extChartAt I x x) :=
-  DifferentialGeometry.Geometry.Connection.chartChristoffel_eq_of_metric_eventuallyEq
-    g₁ g₂ x hmetric i j k
-
-theorem covDerivAlong_eq_of_metric_eventuallyEq
-    (g₁ g₂ : SmoothRiemannianMetric I M) (γ : ℝ → M)
-    (V : ∀ t, TangentSpace I (γ t)) (t : ℝ)
-    (hmetric : ∀ᶠ y in 𝓝 (γ t), ∀ v w : TangentSpace I y,
-      g₁.inner y v w = g₂.inner y v w) :
-    covDerivAlong g₁ γ V t = covDerivAlong g₂ γ V t :=
-  DifferentialGeometry.Geometry.Connection.covDerivAlong_eq_of_metric_eventuallyEq
-    g₁ g₂ γ V t hmetric
 
 end Christoffel
 
@@ -82,7 +64,7 @@ theorem diskMapTension_congr_of_metric_eventuallyEq
     have h' : ∀ᶠ y in 𝓝 ((fun t : ℝ => U (z + t • v)) 0), ∀ a b : TangentSpace 𝓘(ℝ, E) y,
         g₁.inner y a b = g₂.inner y a b := by
       simpa only [zero_smul, add_zero] using h
-    exact covDerivAlong_eq_of_metric_eventuallyEq g₁ g₂ _ _ 0 h'
+    exact DifferentialGeometry.Geometry.Connection.covDerivAlong_eq_of_metric_eventuallyEq g₁ g₂ _ _ 0 h'
   unfold diskMapTension
   rw [hcov 1 1, hcov Complex.I Complex.I]
 

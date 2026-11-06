@@ -72,19 +72,6 @@ theorem eps_lt_margin (R : RoughStratumCharts C) (j : Fin 3) :
     one_div_le_one_div_of_le (by positivity) (by linarith)
   exact ⟨hΞ.trans_le h1, by linarith⟩
 
-theorem normal_add_rough_le (R : RoughStratumCharts C) (j : Fin 3) {ν : ℝ} (hν : ν ≤ eg j) :
-    ν + eg j ≤ 1 / (48 * gafGraphOmega) := by
-  obtain ⟨-, -, h2⟩ := R.os j
-  linarith
-
-theorem one_sheet_budget (R : RoughStratumCharts C) (j : Fin 3) {Rr rx : ℝ} (hR : 0 < Rr)
-    (hrx : 9 / 20 * S j * Rr ≤ rx) :
-    (2 * eg j + 25 / 12 * (1 + gafGraphOmega) * Ξ j * S j) * Rr < S j * Rr / 100 ∧
-      S j * Rr / 100 < rx / 4 ∧ Ξ j < 1 / (2 * gafGraphOmega) := by
-  obtain ⟨hΞ, he, -⟩ := R.os j
-  exact one_sheet_proximity_budget one_le_gafGraphOmega (C.numbers.1 j).2.1 hR he.le
-    (C.numbers.1 j).1.le hΞ.le hrx
-
 end RoughStratumCharts
 
 end DifferentialGeometry.Geometry.Collapse

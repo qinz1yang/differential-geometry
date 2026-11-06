@@ -46,7 +46,7 @@ theorem initialRamp_length_le (g : SmoothRiemannianMetric I Q)
     (loopVelocity (I := I) γ.toContinuousLoop x) (loopVelocity (I := I) γ.toContinuousLoop x)
   have hq : ContinuousOn q (Icc (0 : ℝ) 1) :=
     continuousOn_iff_continuous_domRestrict.mpr
-      ((DifferentialGeometry.metricQuad_cont g).comp γ.continuous_firstJet)
+      ((DifferentialGeometry.Geometry.continuous_metric_quadraticForm g).comp γ.continuous_firstJet)
   have hr : ContinuousOn (fun x => (initialRamp γ).speed (fun _ => g) lambda x t)
       (Icc (0 : ℝ) 1) := by
     simp_rw [initialRamp_speed_eq]

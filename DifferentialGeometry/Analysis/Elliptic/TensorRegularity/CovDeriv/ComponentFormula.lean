@@ -495,23 +495,6 @@ theorem covDerivComponent_lowerOrder_contDiffOn
     (fun p y hy => (chartPushedRaw_apply_of_mem (I := I) (M := M) α
       (tensorChartComponentRaw (I := I) (M := M) g r s S α p.1 p.2) hy).symm)
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-theorem covDerivComponent_lowerOrder_eq_linearCombination
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (m : Fin (Module.finrank ℝ E))
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
-    covDerivLowerOrderTerm (I := I) (M := M) g r s S α m Idx Jdx y =
-      ∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
-            (Fin s → Fin (Module.finrank ℝ E)),
-        covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1 Jdx p.2 y *
-          tensorChartComponentRaw (I := I) (M := M) g r s S α p.1 p.2
-            ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) :=
-  covDerivLowerOrderTerm_def (I := I) (M := M) g r s S α m Idx Jdx y
-
 end TensorRegularity
 end Laplacian
 end Analysis

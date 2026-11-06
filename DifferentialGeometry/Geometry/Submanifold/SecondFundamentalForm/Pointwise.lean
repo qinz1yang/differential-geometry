@@ -717,7 +717,7 @@ theorem hasVanishingSecondFundamentalForm_iff
     exact hzero x u v
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)] in
-theorem hasVanishingSecondFundamentalForm.along_curves
+theorem HasVanishingSecondFundamentalForm.along_curves
     {gN : SmoothRiemannianMetric IN N}
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     {h : IsRiemannianIsometricImmersion gN gM iota}
@@ -728,7 +728,7 @@ theorem hasVanishingSecondFundamentalForm.along_curves
   rfl
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)] in
-theorem hasVanishingSecondFundamentalForm.hasGeodesicEquationAt_comp
+theorem HasVanishingSecondFundamentalForm.hasGeodesicEquationAt_comp
     {gN : SmoothRiemannianMetric IN N}
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     {h : IsRiemannianIsometricImmersion gN gM iota}
@@ -736,10 +736,11 @@ theorem hasVanishingSecondFundamentalForm.hasGeodesicEquationAt_comp
     {gamma : ℝ → N} (hgamma : ContMDiff 𝓘(ℝ, ℝ) IN ∞ gamma)
     {t : ℝ} (hgeodesic : HasGeodesicEquationAt (I := IN) gN gamma t) :
     HasGeodesicEquationAt (I := I) gM (iota ∘ gamma) t :=
-  hII.along_curves.hasGeodesicEquationAt_comp h.contMDiff hgamma hgeodesic
+  DifferentialGeometry.Geometry.HasVanishingSecondFundamentalFormAlongCurves.hasGeodesicEquationAt_comp
+    (HasVanishingSecondFundamentalForm.along_curves hII) h.contMDiff hgamma hgeodesic
 
 omit [NeZero (Module.finrank ℝ EN)] [NeZero (Module.finrank ℝ E)] in
-theorem hasVanishingSecondFundamentalForm.isGeodesic_comp
+theorem HasVanishingSecondFundamentalForm.isGeodesic_comp
     {gN : SmoothRiemannianMetric IN N}
     {gM : SmoothRiemannianMetric I M} {iota : N → M}
     {h : IsRiemannianIsometricImmersion gN gM iota}
@@ -747,7 +748,8 @@ theorem hasVanishingSecondFundamentalForm.isGeodesic_comp
     {gamma : ℝ → N} (hgamma : ContMDiff 𝓘(ℝ, ℝ) IN ∞ gamma)
     (hgeodesic : IsGeodesic (I := IN) gN gamma) :
     IsGeodesic (I := I) gM (iota ∘ gamma) :=
-  hII.along_curves.isGeodesic_comp h.contMDiff hgamma hgeodesic
+  DifferentialGeometry.Geometry.HasVanishingSecondFundamentalFormAlongCurves.isGeodesic_comp
+    (HasVanishingSecondFundamentalForm.along_curves hII) h.contMDiff hgamma hgeodesic
 
 end IsRiemannianIsometricImmersion
 
@@ -989,10 +991,3 @@ namespace DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion
 
 @[reducible] alias HasVanishingSecondFundamentalForm := DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion.hasVanishingSecondFundamentalForm
 end DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion
-
-namespace DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion.HasVanishingSecondFundamentalForm
-
-alias along_curves := DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion.hasVanishingSecondFundamentalForm.along_curves
-alias hasGeodesicEquationAt_comp := DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion.hasVanishingSecondFundamentalForm.hasGeodesicEquationAt_comp
-alias isGeodesic_comp := DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion.hasVanishingSecondFundamentalForm.isGeodesic_comp
-end DifferentialGeometry.Geometry.IsRiemannianIsometricImmersion.HasVanishingSecondFundamentalForm

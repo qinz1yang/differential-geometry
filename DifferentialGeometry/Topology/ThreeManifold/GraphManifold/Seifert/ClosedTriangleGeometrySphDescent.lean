@@ -232,7 +232,7 @@ def sphGeometry (G : ModelCoordinates → M)
       rw [sphMap_hopfParam hper, sphMap_hopfParam hper] at h
       exact hrel x x' hx hx' h)
   GeometricStructure.ofFold (sphericalModelMetric.restrictOpen (sphDomain Ω hΩ))
-    (hasThurstonAtlas_sphericalModelMetric.foldRestrictOpen (sphDomain Ω hΩ)) (by decide)
+    (hasThurstonAtlas_sphericalModelMetric.restrictOpen (sphDomain Ω hΩ)) (by decide)
     (fun p : sphDomain Ω hΩ => sphMap G p) hF hs hc
     (foldMetric_complete_of_compact _ _ hF hs hc)
 

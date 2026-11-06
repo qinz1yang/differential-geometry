@@ -30,13 +30,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem finrank_range_prod_eq_two {V H : Type*} [AddCommGroup V] [Module ℝ V]
-    [AddCommGroup H] [Module ℝ H] (L : V →ₗ[ℝ] H) (ℓ : V →ₗ[ℝ] ℝ) (μ' : H →ₗ[ℝ] ℝ)
-    (h1 : Module.finrank ℝ (LinearMap.range L) = 1)
-    (hs : Function.Surjective (fun v => (μ' (L v), ℓ v))) :
-    Module.finrank ℝ (LinearMap.range (L.prod ℓ)) = 2 := by
-  exact DifferentialGeometry.Analysis.finrank_range_prod_eq_two_of_surjective_comp L ℓ μ' h1 hs
-
 theorem mvfderiv_pair {E H' M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H'] {I : ModelWithCorners ℝ E H'} [TopologicalSpace M] [ChartedSpace H' M]
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : M → F} {T : M → ℝ} {x : M}

@@ -161,7 +161,9 @@ theorem no_compact_positive_dimensional_vanishingSecondFundamentalForm_isometric
     (hdimN : 0 < Module.finrank ℝ EN) :
     False :=
   no_compact_positive_dimensional_vanishingSecondFundamentalFormAlongCurves_isometric_immersion
-    gN gM hcomplete hsec hdimM iota hisom hII.along_curves hdimN
+    gN gM hcomplete hsec hdimM iota hisom
+      (IsRiemannianIsometricImmersion.HasVanishingSecondFundamentalForm.along_curves hII)
+      hdimN
 
 end Immersion
 

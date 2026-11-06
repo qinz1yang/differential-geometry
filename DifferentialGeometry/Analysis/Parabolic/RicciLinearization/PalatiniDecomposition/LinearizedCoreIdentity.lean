@@ -151,7 +151,7 @@ private lemma linearizedDecompositionMetricPerturbationPath_zero (g₀ : SmoothR
       (ccTensorBilinSymm (I := I) g₀ (0 : SmoothCcTensor g₀ 0 2)) δ) :
     metricPerturbationPath (I := I) g₀ T 0 hδ hδZ 0 = g₀ := by
   by_cases h : |1 - (0 : ℝ)| * δ + |(0 : ℝ)| * δ < 1
-  · refine riemannianMetric_eq_of_inner _ _ (fun b v w => ?_)
+  · refine DifferentialGeometry.SmoothRiemannianMetric.ext_inner (fun b v w => ?_)
     have hmem : (0 : ℝ) ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ) := h
     rw [metricPerturbationPath_inner_of_mem (I := I) g₀ T 0 hδ hδZ hmem b v w,
       convexPerturbation_zero]

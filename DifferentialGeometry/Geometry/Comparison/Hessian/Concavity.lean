@@ -54,7 +54,7 @@ theorem eq_of_hessFun_nonpos_of_bddBelow_of_complete
     (hH : ∀ x, ∀ v : TangentSpace I x, hessFun g f x v v ≤ 0)
     (hbounded : BddBelow (range f)) (p q : M) : f p = f q := by
   by_cases hdim : Module.finrank ℝ E = 0
-  · let : Subsingleton M := subsingleton_of_preconnected_of_finrank_eq_zero I hdim
+  · let : Subsingleton M := DifferentialGeometry.subsingleton_of_preconnected_of_finrank_eq_zero I hdim
     exact congrArg f (Subsingleton.elim p q)
   let : NeZero (Module.finrank ℝ E) := ⟨hdim⟩
   let : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞)

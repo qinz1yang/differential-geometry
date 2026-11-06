@@ -61,7 +61,7 @@ private theorem smoothMulH1ComplDirichlet_hasDerivAt_on_smooth
     exact (hd s hs x).mul_const (v.toFun x)
   have hwK : ∀ s ∈ J, tsupport (w' s).toFun ⊆ tsupport v.toFun :=
     fun _ _ => tsupport_mul_subset_right
-  have h := hasDerivAt_smoothToH1ComplDirichlet q w w' hJ hw hw' hwd
+  have h := DifferentialGeometry.Analysis.Sobolev.Chart.hasDerivAt_smoothToH1ComplDirichlet q w w' hJ hw hw' hwd
     (isClosed_tsupport v.toFun) v.interior_support hwK ht
   simpa only [w, w', smoothMulH1ComplDirichlet_smoothToH1ComplDirichlet] using h
 

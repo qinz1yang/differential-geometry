@@ -306,7 +306,7 @@ theorem cc_comm_uniform
         ((iteratedCovGrad (I := I) q 1 0 i (Φ s)).toSection x) ≤ D₀ i := by
     simpa only [Φ] using hD₀
   obtain ⟨CG, hCG_nn, hCG⟩ :=
-    app_jet_of_bdd (I := I) (M := M) q 1 0 Φ A D₀ hD₀_nn hΦ
+    DifferentialGeometry.Analysis.Sobolev.exists_forall_iteratedCovGrad_operatorFieldApply_le_of_fiberNormSq_bounds (I := I) (M := M) q 1 0 Φ A D₀ hD₀_nn hΦ
   refine ⟨tau, htau, htau_one, fun n => ?_⟩
   obtain ⟨Ct, hCt_nn, hCt⟩ :=
     slot_iterL_uniform (I := I) (M := M) q 0 n C₀ A B hB_nn hC₀
@@ -504,7 +504,7 @@ theorem cc_conn_uniform
     intro i s hs x
     simpa only [q, gm, Phi] using (hcoeff s hs).2.2 i x
   obtain ⟨CG, hCG_nn, hCG⟩ :=
-    app_jet_of_bdd (I := I) (M := M) q 1 0 Phi A B₁ hB₁_nn hPhi
+    DifferentialGeometry.Analysis.Sobolev.exists_forall_iteratedCovGrad_operatorFieldApply_le_of_fiberNormSq_bounds (I := I) (M := M) q 1 0 Phi A B₁ hB₁_nn hPhi
   refine ⟨tau, htau, htau_one, ?_, fun n => ?_⟩
   · intro s hs
     exact hreg s hs

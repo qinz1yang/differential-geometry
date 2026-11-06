@@ -40,17 +40,9 @@ namespace MetricPotentialVariationPath
 
 variable {g : SmoothRiemannianMetric I M} {potential : M -> Real}
 
-omit [FiniteDimensional ℝ E] in
-@[simp] theorem metric_base
-    (path : MetricPotentialVariationPath (I := I) g potential) :
-    path.connectionFamily.metric path.base = g :=
-  path.metricBase
+attribute [simp] DifferentialGeometry.Geometry.Connection.MetricPotentialVariationPath.metricBase
 
-omit [FiniteDimensional ℝ E] in
-@[simp] theorem potential_base
-    (path : MetricPotentialVariationPath (I := I) g potential) :
-    path.potentialPath path.base = potential :=
-  path.potentialBase
+attribute [simp] DifferentialGeometry.Geometry.Connection.MetricPotentialVariationPath.potentialBase
 
 end MetricPotentialVariationPath
 

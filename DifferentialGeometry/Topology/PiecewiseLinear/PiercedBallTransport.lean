@@ -48,7 +48,7 @@ theorem exists_crossing_pierced_cell_pair_in_prism {M : Type*} [TopologicalSpace
   let P := Metric.closedBall (0 : ℝ × ℝ) 1
   have hP : IsPLBall 2 P := isPLBall_square_closedBall zero_lt_one
   have hcont : ContinuousOn T.map (P ×ˢ Icc (-1 : ℝ) 1) := hT ▸ T.continuousOn
-  obtain ⟨a, ha, ha1, hslab⟩ := exists_pos_forall_prod_Icc_mem_of_isCompact
+  obtain ⟨a, ha, ha1, hslab⟩ := DifferentialGeometry.Topology.exists_pos_forall_prod_Icc_mem_of_isCompact
     hP.isPolyhedron.isCompact hcont hO (fun x hx => hDO (hTm.subset ⟨(x, 0), ⟨hx, rfl⟩, rfl⟩))
   obtain ⟨A, B, f₀, f₁, hA, hB, hhalf₀, hhalf₁, hself₀, hself₁, hfix₀, hfix₁,
     hnonempty, hcircle, hmid, hlens,

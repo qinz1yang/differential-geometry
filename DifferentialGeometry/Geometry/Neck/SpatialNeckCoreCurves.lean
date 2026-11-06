@@ -87,7 +87,7 @@ theorem exists_core_connector (hsmall : epsilon ≤ spatialNeckControlEpsilon)
   have hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc 0 1) :=
     (W.smooth_embedding.contMDiff.of_le (by decide)).comp_contMDiffOn hβ
   have hscale := spatialNeckScale_pos h p W.scalar_pos
-  have hl := (W.pathELength_bilipschitz hsmall hβ (fun t _ => hβcore t)).2
+  have hl := (DifferentialGeometry.Geometry.spatialNeck_pathLength_bilipschitz W hsmall hβ (fun t _ => hβcore t)).2
   have hbound := hl.trans (mul_le_mul_of_nonneg_left hβlength
     (zero_le : 0 ≤ ENNReal.ofReal (13 / 12 * spatialNeckScale h p)))
   rw [← ENNReal.ofReal_mul (by positivity : 0 ≤ 13 / 12 * spatialNeckScale h p)] at hbound

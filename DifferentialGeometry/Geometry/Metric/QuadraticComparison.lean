@@ -61,7 +61,7 @@ theorem exists_eventually_quadratic_le_of_eq_id (h : SmoothRiemannianMetric I M)
   have hΨ : Continuous (fun p : ℝ × TangentBundle I M =>
       h.inner (f (p.1, p.2.proj)) (mfderiv I I (fun x => f (p.1, x)) p.2.proj p.2.2)
         (mfderiv I I (fun x => f (p.1, x)) p.2.proj p.2.2)) :=
-    (metricQuad_cont h).comp (continuous_tangentMap_family f hf)
+    (DifferentialGeometry.Geometry.continuous_metric_quadraticForm h).comp (continuous_tangentMap_family f hf)
   let W : Set (ℝ × MetricUnitTangent (I := I) (M := M) h) :=
     {q | h.inner (f (q.1, q.2.1.proj)) (mfderiv I I (fun x => f (q.1, x)) q.2.1.proj q.2.1.2)
         (mfderiv I I (fun x => f (q.1, x)) q.2.1.proj q.2.1.2) < Real.exp epsilon}

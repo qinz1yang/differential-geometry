@@ -309,7 +309,7 @@ theorem contMDiff_push [T2Space M] {Y : (Fin n → ℝ) → Fin n → ℝ} (hY :
           (mem_image_of_mem _ hy₀Ω)
       filter_upwards [hU] with x hx
       obtain ⟨y, hy, rfl⟩ := hx
-      rw [DifferentialGeometry.Topology.Morse.tangentTrivializationAt_apply I (d.χ y₀) (d.χ y)
+      rw [DifferentialGeometry.Analysis.ODE.tangentTrivializationAt_apply (I := I) (d.χ y₀) (d.χ y)
         hy.2 _, push_apply_chart Y hy.1,
         d.χ.left_inv (d.hball hy.1)]
       have hext : MDifferentiableAt I 𝓘(ℝ, Fin n → ℝ) (extChartAt I (d.χ y₀)) (d.χ y) := by

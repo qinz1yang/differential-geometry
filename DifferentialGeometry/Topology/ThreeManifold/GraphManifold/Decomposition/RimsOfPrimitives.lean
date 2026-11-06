@@ -50,18 +50,4 @@ theorem exists_rims_of_primitives (R : CutRows A D) (F : JunctionFaceFacts A D R
      local_faces := R.localFaces_assemble_of_neighbourSet F cov hKR rimBase hrim hreg cov.edgeSet_subset_M₂
        hconstT hconstH hprim }⟩
 
-theorem exists_cornerRankDescended_of_primitives (R : CutRows A D)
-    (F : JunctionFaceFacts A D R) (G : JunctionRimFacts A D R) (cov : CutCoverFacts A D)
-    (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
-      relInt (zeroCuspComplement A.zero A.cusp) D.slimSet)
-    (e : R.edge.EdgeEnd) (d : CornerDescent F G e)
-    (b : R.edge.Base → ℝ) (U : TopologicalSpace.Opens R.edge.Base) (heU : e.1 ∈ U)
-    (hb : ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ b U) (hbreg : mfderiv (𝓡 1) 𝓘(ℝ, ℝ) b e.1 ≠ 0)
-    (hCU : R.edge.cbase ∩ U = {c | c ∈ U ∧ 0 ≤ b c})
-    (hNeq : ∃ N' : Set W.Carrier, IsOpen N' ∧ R.edge.rim e.1 ⊆ N' ∧ ∀ x ∈ N',
-      ∃ hx : x ∈ R.edge.source,
-        R.slimPieces.residualFn (F.horizontal e) x = b (R.edge.proj ⟨x, hx⟩)) :
-    ∃ K : CornerRank F G e, Nonempty (CornerDescended K) :=
-  CutRows.cornerRankDescended_of_primitive cov hKR e d b U heU hb hbreg hCU hNeq
-
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

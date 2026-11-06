@@ -204,7 +204,7 @@ theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.isCompact_edgePiece_locali
   obtain ⟨heq, hcl⟩ := isClosed_of_finite_cover F.edgeB.finite_centres hM hV
     (fun i hi => F.toLocalChartFamilyWithEdgeFamilyOn.isClosed_edgeOriginalDomain hi _ _) hbase hre
   refine ⟨heq, hcl, ?_⟩
-  have hK := isCompact_le_distanceToBoundary W g (by norm_num : (0 : ℝ) < 35)
+  have hK := DifferentialGeometry.Geometry.Boundary.isCompact_le_distanceToBoundary W g (by norm_num : (0 : ℝ) < 35)
   exact hK.of_isClosed_subset hcl fun x hx => (hM₂ x (hloc x hx).1).1
 
 end Carrier

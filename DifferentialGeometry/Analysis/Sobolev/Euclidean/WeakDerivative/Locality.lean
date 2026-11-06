@@ -181,14 +181,5 @@ theorem ae_eq_zero_on_open
   filter_upwards [h_target] with y hy hy_V
   exact hy hy_V
 
-theorem ae_eq_zero_on_open_of_ae_eq_zero
-    {Ω U : Set E} (hΩ : IsOpen Ω) (hU : IsOpen U) (hUΩ : U ⊆ Ω)
-    {f w : E → ℝ} (i : Fin d)
-    (hw : HasWeakPartialDeriv i w f Ω)
-    (hw_loc : LocallyIntegrableOn w U volume)
-    (hf : f =ᵐ[volume.restrict U] 0) :
-    w =ᵐ[volume.restrict U] 0 :=
-  ae_eq_zero_on_open (d := d) hΩ hU hUΩ (i := i) hw hw_loc hf
-
 end HasWeakPartialDeriv
 end DeGiorgi

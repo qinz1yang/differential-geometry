@@ -57,7 +57,7 @@ def wholeHomeomorph (Q : ConnectedClosedOrientedManifold.{0} 3) :
 
 instance wholeCompactSpace (Q : ConnectedClosedOrientedManifold.{0} 3) :
     CompactSpace (WholeCarrier Q) :=
-  compactSpace_carrierSublevel (NoCuts.carrier Q) (wholeFunction Q) 0 continuous_const
+  DifferentialGeometry.Topology.Manifold.compactSpace_regularSublevel (NoCuts.carrier Q) (wholeFunction Q) 0 continuous_const
 
 instance wholeConnectedSpace (Q : ConnectedClosedOrientedManifold.{0} 3) :
     ConnectedSpace (WholeCarrier Q) :=

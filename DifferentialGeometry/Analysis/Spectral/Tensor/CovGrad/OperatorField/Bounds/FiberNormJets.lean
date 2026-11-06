@@ -81,9 +81,6 @@ lemma exists_orthoFrame_basis (g : SmoothRiemannianMetric I M) (x : M) :
   refine ⟨e, basisOfLinearIndependentOfCardEqFinrank he_li hcard, fun i => ?_, horth⟩
   rw [coe_basisOfLinearIndependentOfCardEqFinrank]
 
-alias riemannianFiberNormSq_rs_eq_sum_componentSq_of_basis :=
-  DifferentialGeometry.TensorMetric.riemannianFiberNormSq_eq_sum_component_sq_of_basis
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
 lemma fiberNormSqComponent_slotExtendPointwise_eq
@@ -897,23 +894,6 @@ theorem riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalP
       have hGj_nn' : (0 : ℝ) ≤ Gj := hGj_nn
       nlinarith only [mul_le_mul_of_nonneg_left hstep (by positivity : (0:ℝ) ≤ 2 * Gj), hGj_nn',
         hstep]
-
-omit [SigmaCompactSpace M] [CompleteSpace E] in
-theorem riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
-    (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
-    (C : SmoothCcTensor g b₀ s₀) (W : SmoothCcTensor g 0 b₀) (j : ℕ) (x : M) :
-    riemannianFiberNormSq (I := I) (M := M) g 0 (s₀ + j) x
-        ((iteratedCovGrad (I := I) g 0 s₀ j
-          (operatorFieldApply (I := I) (M := M) g b₀ s₀ C W)).toSection x) ≤
-      diagonalGridGrowthFactor (E := E) j *
-        ∑ i ∈ Finset.range (j + 1),
-          riemannianFiberNormSq (I := I) (M := M) g b₀ (s₀ + i) x
-              ((iteratedCovGrad (I := I) g b₀ s₀ i C).toSection x) *
-            ∑ l ∈ Finset.range (j + 1 - i),
-              riemannianFiberNormSq (I := I) (M := M) g 0 (b₀ + l) x
-                ((iteratedCovGrad (I := I) g 0 b₀ l W).toSection x) := by
-  rw [← operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g b₀ s₀ C W]
-  exact riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_le (I := I) (M := M) g j b₀ s₀ C W x
 
 private lemma sum_finZeroFun_eq {N : ℕ} (f : (Fin 0 → Fin N) → ℝ) :
     ∑ K : Fin 0 → Fin N, f K = f (fun k : Fin 0 => k.elim0) := by
@@ -1794,8 +1774,22 @@ abbrev rsDomDomCongr {r s : ℕ} {x : M} (σ : Equiv.Perm (Fin s))
 
 abbrev operatorFieldApplicationGdiag (j : ℕ) : ℝ := diagonalGridGrowthFactor (E := E) j
 
-alias operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le :=
-  riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
+omit [SigmaCompactSpace M] [CompleteSpace E] in
+theorem operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le
+    (g : SmoothRiemannianMetric I M) (b₀ s₀ : ℕ)
+    (C : SmoothCcTensor g b₀ s₀) (W : SmoothCcTensor g 0 b₀) (j : ℕ) (x : M) :
+    riemannianFiberNormSq (I := I) (M := M) g 0 (s₀ + j) x
+        ((iteratedCovGrad (I := I) g 0 s₀ j
+          (operatorFieldApply (I := I) (M := M) g b₀ s₀ C W)).toSection x) ≤
+      diagonalGridGrowthFactor (E := E) j *
+        ∑ i ∈ Finset.range (j + 1),
+          riemannianFiberNormSq (I := I) (M := M) g b₀ (s₀ + i) x
+              ((iteratedCovGrad (I := I) g b₀ s₀ i C).toSection x) *
+            ∑ l ∈ Finset.range (j + 1 - i),
+              riemannianFiberNormSq (I := I) (M := M) g 0 (b₀ + l) x
+                ((iteratedCovGrad (I := I) g 0 b₀ l W).toSection x) := by
+  rw [← operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g b₀ s₀ C W]
+  exact riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_le (I := I) (M := M) g j b₀ s₀ C W x
 
 end Spectral
 end Analysis

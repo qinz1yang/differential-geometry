@@ -71,12 +71,6 @@ theorem surjective_of_comp_functional {V B : Type*} [AddCommGroup V] [Module ℝ
   rw [map_smul]
   exact ha
 
-theorem surjective_pair_comp_functional {V B : Type*} [AddCommGroup V] [Module ℝ V]
-    [AddCommGroup B] [Module ℝ B] (L₁ : V →ₗ[ℝ] B) (L₂ : V →ₗ[ℝ] ℝ)
-    (hL : Function.Surjective (fun v => (L₁ v, L₂ v))) (u : B →ₗ[ℝ] ℝ) (hu : u ≠ 0) :
-    Function.Surjective (fun v => (u (L₁ v), L₂ v)) := 
-  DifferentialGeometry.Analysis.surjective_prod_comp_of_surjective_prod L₁ L₂ hL u hu
-
 section Subtype
 
 variable {EX HX : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [TopologicalSpace HX]

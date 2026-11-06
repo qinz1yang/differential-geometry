@@ -40,7 +40,7 @@ omit [FiniteDimensional ℝ E] in
 theorem exists_unit_of_inner_neg (g : SmoothRiemannianMetric I M) (q : M)
     (W u₀ : TangentSpace I q) (hW : g.inner q W u₀ < 0) :
     ∃ c : ℝ, 0 < c ∧ g.inner q (c • W) (c • W) = 1 := by
-  have hCS := gInner_sq_le_mul g q W u₀
+  have hCS := DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g q W u₀
   have hWW : 0 < g.inner q W W := by
     by_contra hle
     push Not at hle

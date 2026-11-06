@@ -56,15 +56,6 @@ structure Refinement (k : CarrierModel) where
     Subtype.val ((system i).fold ((system i).sideCollar ((system i).externalSide l) p)) =
       T.sideCollar (port i l).val p
 
-theorem cutMap_injOn_interior {x y : T.cutCarrier.Carrier}
-    (hx : T.cutCarrier.model.IsInteriorPoint x) (h : T.cutMap x = T.cutMap y) : x = y := by
-  have hq : T.pairing.quotientMap x = T.pairing.quotientMap y := T.reconstruction.injective h
-  rcases (Quotient.exact hq : T.pairing.gluing.rel x y) with he | ⟨d, hd, -⟩
-  · exact he
-  · have hb : x ∈ T.cutCarrier.model.boundary T.cutCarrier.Carrier := by
-      rw [T.cut_boundary_exhausted]
-      exact Or.inl (mem_iUnion.2 ⟨d, hd⟩)
-    exact absurd hx ((ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint _).mp hb)
 
 theorem cutMap_eq_seam_of_mem_block {x : T.cutCarrier.Carrier} {d : Fin T.pairing.count}
     (hd : x ∈ T.pairing.gluing.block d) : ∃ t, T.cutMap x = T.seam d (t, 0) := by
@@ -178,7 +169,7 @@ theorem exists_newSeam (z : Σ i, Fin (R.system i).seamCount) :
     exact hs.comp W.model W.Carrier (hv.comp W.model W.Carrier
       (T.isLocalDiffeomorphAt_cutMap (hint y hy)))
   · intro y hy y' hy' h
-    have h1 := T.cutMap_injOn_interior (hint y hy) h
+    have h1 := T.eq_of_cutMap_eq_of_interior (hint y hy) h
     exact ((R.system z.1).seam z.2).toOpenPartialHomeomorph.injOn
       ((R.system z.1).seam_source z.2 ▸ hy) ((R.system z.1).seam_source z.2 ▸ hy')
       (Subtype.ext h1)

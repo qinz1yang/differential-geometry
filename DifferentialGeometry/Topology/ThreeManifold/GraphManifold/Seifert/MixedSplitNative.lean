@@ -29,7 +29,7 @@ abbrev capTorus : TorusPresentation (NoCuts.carrier Q) :=
   σ.fixedCapPresentation (capReparam D) hC.pos hC.le_one
 
 theorem capTorus_kind : (capTorus D hC).cutCarrier.kind = .withBoundary :=
-  TorusPresentation.kind_eq_withBoundary_of_pairing_count_pos _ (Fin.pos j)
+  TorusPresentation.cutCarrier_kind_of_pos _ (Fin.pos j)
 
 abbrev capCut : EmbeddedCutSystem (NoCuts.carrier Q) .withBoundary :=
   (capTorus D hC).cutSystemOfKind .withBoundary (capTorus_kind D hC)

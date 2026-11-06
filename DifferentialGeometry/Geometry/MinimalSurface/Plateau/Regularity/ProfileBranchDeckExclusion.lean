@@ -22,37 +22,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
 
-theorem IsMorreyDisk.not_branched_height_zero_germ_of_finite_restriction
-    {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
-    [IsManifold 𝓘(ℝ, E) ∞ M]
-    {g : SmoothRiemannianMetric 𝓘(ℝ, E) M}
-    {γ : freeLoop M} {q : C(closedDisk, M)}
-    (hq : IsMorreyDisk g γ q) (S : Set M)
-    (hfinite : (q ⁻¹' S).Finite)
-    (hno : coincidentGermPairs ((Sᶜ).restrictPreimage (q : closedDisk → M)) = ∅)
-    {a : ℂ} (m : ℕ) (b : Fin (Module.finrank ℝ E) → ℂ)
-    (e : OpenPartialHomeomorph ℂ ℂ)
-    (hae : a ∈ e.source) (hea : e a = 0)
-    (heinterior : e.source ⊆ Metric.ball (0 : ℂ) 1)
-    (hechart : ∀ z ∈ e.source,
-      diskExtension q z ∈ (chartAt E (diskExtension q a)).source) :
-    let U : ℂ → M := diskExtension q
-    let p := U a
-    let GramQ := chartGramBilin g p p
-    let P := chartLeadingPlaneProjection g p p b
-    let X : ℂ → E := fun z => extChartAt 𝓘(ℝ, E) p (U z)
-    let F : ℂ → ℂ := P ∘ X
-    (∀ z ∈ e.source, z ≠ a → (fderiv ℝ F z).IsInvertible) →
-    (∀ w ∈ e.target,
-      F (e.symm w) = F a + w ^ (m + 1) / ((m + 1 : ℕ) : ℂ)) →
-    ∀ (N : E) (lift : ℂ → E),
-      (∀ v : E, v = lift (P v) + (GramQ N v) • N) →
-      let H : ℂ → ℝ := fun w => GramQ N (X (e.symm w) - X a)
-      ∀ ζ : ℂ, ζ ^ (m + 1) = 1 → ζ ≠ 1 →
-        ¬ (∀ᶠ w in 𝓝 (0 : ℂ), H w - H (ζ * w) = 0) := by
-  exact IsMorreyDisk.not_eventually_eq_zero_of_branched_height_difference
-    hq S hfinite hno m b e hae hea heinterior hechart
 
 end DifferentialGeometry.Geometry
 

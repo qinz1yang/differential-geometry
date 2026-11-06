@@ -55,12 +55,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-lemma mvfderiv_apply_scalar (f : M → ℝ) (x : M) (v : TangentSpace I x) :
-    mvfderiv (I := I) f x v = mfderiv I 𝓘(ℝ, ℝ) f x v :=
-  DifferentialGeometry.Analysis.Sobolev.Chart.mvfderiv_apply_scalar (I := I) f v
-
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private lemma tensorCovDerivAt_zero_dir
@@ -109,7 +103,8 @@ private lemma gradFun_eq_gramInv_sum
   have hgrad_k : DifferentialGeometry.Geometry.Operator.metricFlatLinear (I := I) g x
       (gradFun (I := I) g (ζ : M → ℝ) x) (v k) = d k := by
     dsimp only [d]
-    rw [DifferentialGeometry.Geometry.Operator.metricFlatLinear_apply, mvfderiv_apply_scalar]
+    rw [DifferentialGeometry.Geometry.Operator.metricFlatLinear_apply,
+      DifferentialGeometry.Analysis.Sobolev.Chart.mvfderiv_apply_scalar]
     exact inner_gradFun (I := I) g (ζ : M → ℝ) x (v k)
   have hrhs_k : DifferentialGeometry.Geometry.Operator.metricFlatLinear (I := I) g x
       (∑ j, (∑ i, G⁻¹ i j * d i) • v j) (v k) =

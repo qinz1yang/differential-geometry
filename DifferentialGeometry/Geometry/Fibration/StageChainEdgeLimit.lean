@@ -32,7 +32,7 @@ attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChart
 theorem edgeTransition_half_eq_three_quarters : edgeTransition (1 / 2) = 3 / 4 := by
   rw [edgeTransition, CutoffProfile.value, CutoffProfile.stem,
     show (1 : ℝ) + 1 / 2 - 1 = 1 / 2 by norm_num,
-    DifferentialGeometry.Topology.smoothTransition_half]
+    DifferentialGeometry.Analysis.smoothTransition_half]
   norm_num
 
 theorem edgeSumRamp_ge {x : ℝ} (hx : 3 / 4 ≤ x) :

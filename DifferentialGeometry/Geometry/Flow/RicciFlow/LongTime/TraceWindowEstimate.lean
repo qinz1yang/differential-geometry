@@ -19,13 +19,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_late_bad_start (good : ℝ → Prop) {a top η : ℝ} (hη : 0 < η)
-    (hat : a ≤ top) (hmono : ∀ s s', s ≤ s' → good s → good s') (htop : good top)
-    (ha : ¬ good a) :
-    ∃ a', a ≤ a' ∧ a' < top ∧ ¬ good a' ∧ ∀ s, a' + η ≤ s → good s := by
-  exact DifferentialGeometry.Analysis.ParameterSelection.exists_bad_start_of_monotone
-    hη hat hmono htop ha
-
 def traceRestrict {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {hle : first ≤ last} {e : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle e)
     {first' : Fin (H.eventCount + 1)} (h : first ≤ first') (hle' : first' ≤ last) :

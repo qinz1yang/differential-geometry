@@ -22,12 +22,6 @@ namespace DifferentialGeometry.Topology.Manifold.SmoothApproximation
 
 open DifferentialGeometry.CheegerGromovCompactness
 
-theorem MapCPConvergenceOn.add_const_seq {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] {K : Set E} {p : ℕ} {Φ : ℕ → E → F}
-    {Φinf : E → F} (h : MapCPConvergenceOn K p Φ Φinf) (hΦ : ∀ j, ContDiff ℝ (p : ℕ∞) (Φ j))
-    (hΦinf : ContDiff ℝ (p : ℕ∞) Φinf) {c : ℕ → F} (hc : Tendsto c atTop (𝓝 0)) :
-    MapCPConvergenceOn K p (fun j y => Φ j y + c j) Φinf := by
-  exact MapCPConvergenceOn.add_const h hΦ hΦinf hc
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]

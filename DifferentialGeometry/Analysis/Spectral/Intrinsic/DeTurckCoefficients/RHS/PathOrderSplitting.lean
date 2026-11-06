@@ -124,7 +124,7 @@ theorem metricPerturbationPath_zero
     (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ') :
     metricPerturbationPath (I := I) g₀ T T' hδ hδ' 0 =
       tensorSectionRealizeMetric (I := I) g₀ T' hδ'_lt hδ' := by
-  refine riemannianMetric_eq_of_inner _ _ (fun x v w => ?_)
+  refine DifferentialGeometry.SmoothRiemannianMetric.ext_inner (fun x v w => ?_)
   rw [metricPerturbationPath_inner_of_mem (I := I) g₀ T T' hδ hδ'
       (Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt ⟨le_rfl, zero_le_one⟩),
     tensorSectionRealizeMetric_inner, convexPerturbation_zero]
@@ -139,7 +139,7 @@ theorem metricPerturbationPath_one
     (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ') :
     metricPerturbationPath (I := I) g₀ T T' hδ hδ' 1 =
       tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ := by
-  refine riemannianMetric_eq_of_inner _ _ (fun x v w => ?_)
+  refine DifferentialGeometry.SmoothRiemannianMetric.ext_inner (fun x v w => ?_)
   rw [metricPerturbationPath_inner_of_mem (I := I) g₀ T T' hδ hδ'
       (Icc_subset_metricPerturbationPathDomain hδ_lt hδ'_lt ⟨zero_le_one, le_rfl⟩),
     tensorSectionRealizeMetric_inner, convexPerturbation_one]

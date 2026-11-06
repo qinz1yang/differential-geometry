@@ -31,7 +31,7 @@ theorem local_diff_ae
     {f : E → F} {s : Set E} (hf : LocallyLipschitzOn s f) :
     ∀ᵐ x ∂(modelHaar (E := E)),
       x ∈ s → DifferentiableWithinAt ℝ f s x :=
-  locallyLipschitzOn_ae_differentiableWithinAt hf
+  LocallyLipschitzOn.ae_differentiableWithinAt_of_mem hf
 
 theorem chart_nondiff_null
     [T2Space M] [CompactSpace M]

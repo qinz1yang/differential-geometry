@@ -1000,7 +1000,7 @@ private lemma realizedRicciPathValue_eq_ricciTensor_metricPerturbationPath
           (le_max_left 0 (min s 1))
           (max_le (zero_le_one) (le_trans (min_le_right s 1) (le_refl 1))) =
         metricPerturbationPath (I := I) g₀ T T' hδ hδ' s := by
-    refine riemannianMetric_eq_of_inner _ _ (fun b' u' z' => ?_)
+    refine DifferentialGeometry.SmoothRiemannianMetric.ext_inner (fun b' u' z' => ?_)
     rw [realizedMetricPath_inner, metricPerturbationPath_inner_of_mem (I := I) g₀ T T' hδ hδ' hmem,
       hclamp]
   rw [hmetric]

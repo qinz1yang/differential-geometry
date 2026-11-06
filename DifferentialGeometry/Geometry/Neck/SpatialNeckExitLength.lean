@@ -133,7 +133,7 @@ theorem length_gt_of_leaves_core (hsmall : epsilon ≤ spatialNeckControlEpsilon
     let _ : RiemannianBundle (fun z : N => TangentSpace I z) := ⟨h.toRiemannianMetric⟩
     change Manifold.pathELength I _ 0 t = Manifold.pathELength I _ 0 t
     exact Manifold.pathELength_congr hright
-  have hlower := W.axial_displacement_le_pathELength hsmall ht.1.le hβ hβcore
+  have hlower := DifferentialGeometry.Geometry.spatialNeck_axial_displacement_le_pathELength W hsmall ht.1.le hβ hβcore
   rw [hlengthEq, hβ0] at hlower
   have hscale := spatialNeckScale_pos h p W.scalar_pos
   have hstrict : 11 * Real.pi * spatialNeckScale h p <

@@ -56,7 +56,7 @@ theorem bandProfile_side {c ε s₁ s₂ : ℝ} (hε : 0 < ε)
     · have : (s - c) / ε < 0 := div_neg_of_neg_of_pos (by linarith) hε
       linarith
     · rw [hs, sub_self, zero_div, zero_add]
-      exact DifferentialGeometry.Topology.smoothTransition_half
+      exact DifferentialGeometry.Analysis.smoothTransition_half
     · have : 0 < (s - c) / ε := div_pos (by linarith) hε
       linarith
   rcases lt_trichotomy s₁ c with h1 | h1 | h1 <;> rcases lt_trichotomy s₂ c with h2 | h2 | h2

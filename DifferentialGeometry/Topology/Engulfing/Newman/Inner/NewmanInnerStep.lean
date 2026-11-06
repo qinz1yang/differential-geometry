@@ -128,7 +128,7 @@ theorem NewmanInnerModel.exists_cell_step (d : NewmanInnerModel K L H F X raw Y 
   have hfixC : EqOn g' g (Subtype.val ⁻¹' d.localComplex.space) := by
     have hDpre := localProtectedSet_preimage (Subtype.val : K.space → E) raw
       (C := d.localComplex.space) (H := Q.space) (B := d.cut.space) (T := T.space)
-      (fun x hx => ⟨⟨x, subcomplex_space_subset K d.localComplex d.local_subcomplex hx⟩, rfl⟩)
+      (fun x hx => ⟨⟨x, DifferentialGeometry.Topology.PiecewiseLinear.space_mono_of_faces_subset (K := K) (L := d.localComplex) d.local_subcomplex hx⟩, rfl⟩)
     have hD' : EqOn g' g (localProtectedSet (raw ∘ Subtype.val)
         (Subtype.val ⁻¹' d.localComplex.space) (Subtype.val ⁻¹' Q.space) d.cut.space T.space) := by
       rw [hDpre]

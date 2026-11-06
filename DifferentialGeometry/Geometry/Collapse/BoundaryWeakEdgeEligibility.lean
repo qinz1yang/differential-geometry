@@ -109,7 +109,7 @@ theorem BoundaryLocalChartFamilyWithZeroSublevelTypes.weak_edge_eligible (W : Co
   intro _ F p hp10 hp hns q hq hq35 hqp
   obtain ⟨a, ha, hqa⟩ := F.weak_edge_density p hp10 hp hns q hq hqp
   have hint : a.val ∈ W.model.interior W.Carrier := by
-    rw [← coe_pieceInterior_top W]
+    rw [← DifferentialGeometry.Geometry.Boundary.coe_pieceInterior_top W]
     exact a.property
   have hD0 := distanceToBoundary_pos_of_mem_interior W g hint
   have hvz : riemannianEDistOf ĝ a q < ENNReal.ofReal (1 * ρ a) := by

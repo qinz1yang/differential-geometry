@@ -40,7 +40,7 @@ theorem DiskSmoothUpToBoundary.exists_within_speed_bound
       exact Metric.mem_ball_self (by norm_num)⟩
   have hcomplete : CompleteSpace E := FiniteDimensional.complete ℝ E
   have hquad : Continuous (metricTimeBundleQuad (fun _ : ℝ => g) ({0} : Set ℝ)) :=
-    (metricQuad_cont g).comp continuous_snd
+    (DifferentialGeometry.Geometry.continuous_metric_quadraticForm g).comp continuous_snd
   obtain ⟨L, hL, hbound⟩ := exists_sqrt_inner_mfderivWithin_le_of_isCompact
     (fun _ : ℝ => g) (isCompact_singleton (x := (0 : ℝ))) hquad
     (ψ := diskExtension u) (s := Metric.closedBall (0 : ℂ) 1)

@@ -25,26 +25,6 @@ variable [DecidableEq E]
 
 variable (K : Geometry.SimplicialComplex ℝ E) (m : Finset E → ℕ)
 
-theorem depthLimit_isSubdivision
-    (hK : LocallyFinite fun s : K.faces =>
-      (Subtype.val : K.space → E) ⁻¹' convexHull ℝ ((s : Finset E) : Set E)) :
-    IsSubdivision (depthLimit K m) K := by
-  exact isSubdivision_depthLimit K m hK
-
-theorem locallyFinite_depthLimit
-    (hK : LocallyFinite fun s : K.faces =>
-      (Subtype.val : K.space → E) ⁻¹' convexHull ℝ ((s : Finset E) : Set E)) :
-    LocallyFinite fun s : (depthLimit K m).faces =>
-      (Subtype.val : (depthLimit K m).space → E) ⁻¹' convexHull ℝ ((s : Finset E) : Set E) := by
-  exact locallyFinite_depthLimit_of_locallyFinite K m hK
-
-theorem diam_le_of_mem_depthLimit_faces {N : ℕ} (hN : ∀ s ∈ K.faces, s.card ≤ N + 1)
-    {f : Finset E} (hf : f ∈ (depthLimit K m).faces) {σ : Finset E} (hσ : σ ∈ K.faces)
-    (hfσ : convexHull ℝ (f : Set E) ⊆ convexHull ℝ (σ : Set E)) :
-    Metric.diam (convexHull ℝ (f : Set E)) ≤
-      ((N : ℝ) / (N + 1)) ^ m σ * Metric.diam (convexHull ℝ (σ : Set E)) := by
-  exact diam_le_of_mem_depthLimit_faces_of_card_le K m hN hf hσ hfσ
-
 end Depth
 
 def LocallyFinitePLPieceIn.subdivide {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

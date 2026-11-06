@@ -49,12 +49,6 @@ theorem eq_of_hasMFDerivAt_curve_transport {γ : ℝ → N} {s : ℝ} {v w : Tan
   change (1 : ℝ →L[ℝ] ℝ) 1 • v = (1 : ℝ →L[ℝ] ℝ) 1 • w at h1
   rwa [one_apply_eq_self, one_smul, one_smul] at h1
 
-theorem mk_snd_eq_of_proj_eq_transport (p : TangentBundle IN N) {y : N} (h : p.proj = y) :
-    (⟨y, p.snd⟩ : TangentBundle IN N) = p := by
-  obtain ⟨a, b⟩ := p
-  subst h
-  rfl
-
 end Curves
 
 theorem eq_expMap_of_segment [NeZero (Module.finrank ℝ E)]

@@ -157,7 +157,7 @@ theorem slim_of_graph (C : StageChain P.toLocalChartAtlas Kj Ξ Γ S eg c cw)
   obtain ⟨i, hPP⟩ := C.test2.2.2.1 x hx
   have hPPq := hPP q hq
   intro v hv
-  exact retained_coordinate_of_pp_rescaled (V := TangentSpace 𝓘(ℝ, E3) q)
+  exact DifferentialGeometry.Analysis.retained_coordinate_of_pp_rescaled (V := TangentSpace 𝓘(ℝ, E3) q)
     (H := BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) (E := ℝ)
     (ci := ρ i.1) (cj := ρ j.1) (e := eg 2) (Ω := gafGraphOmega)
     (mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero

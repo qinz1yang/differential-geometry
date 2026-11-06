@@ -77,7 +77,7 @@ private lemma jet_fibreNormSq_sup_le (g₀ : SmoothRiemannianMetric I M) (r s : 
       rw [hSum4K, show 2 * (2 * K) + 1 = 4 * K + 1 by rw [← mul_assoc]; rfl]
       refine Finset.sum_congr rfl (fun m _ => ?_)
       rw [← SmoothCcTensor.norm_def]
-      exact iteratedCovGrad_norm_comp (I := I) g₀ r s l m Ψ
+      exact DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g₀ (r := r) s l m Ψ
     have hrev := hCr (iteratedCovGrad (I := I) g₀ r s l Ψ)
     rw [hrevsum] at hrev
     have hemb := hCe (iteratedCovGrad (I := I) g₀ r s l Ψ) x
@@ -268,7 +268,7 @@ lemma coeffContract_iteratedCovGrad_jet_bound
       ((iteratedCovGrad (I := I) g₀ 0 s₀ q
         (operatorFieldApply (I := I) (M := M) g₀ b₀ s₀ Φ W)).toSection x) ≤ FW x := by
     intro x
-    refine le_trans (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le (I := I)
+    refine le_trans (DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le (I := I)
       (M := M) g₀ b₀ s₀ Φ W q x) ?_
     simp only [hFW]
     refine mul_le_mul_of_nonneg_left ?_ hG_nn

@@ -185,7 +185,7 @@ theorem half_le_norm_radialBandPush {a b : ℝ} {P Q : Plane → ℝ} (ha : 1 / 
     (hP : ∀ u, a < P u ∧ P u < b) (hQ : ∀ u, a < Q u ∧ Q u < b) {x : Plane}
     (hx : 1 / 2 ≤ ‖x‖) : 1 / 2 ≤ ‖DifferentialGeometry.Topology.radialBandPush a b P Q x‖ := by
   rcases le_or_gt ‖x‖ a with hxa | hxa
-  · rw [radialBandPush_of_norm_le (fun u => (hP u).1) hxa]
+  · rw [DifferentialGeometry.Topology.radialBandPush_of_norm_le (fun u => (hP u).1) hxa]
     exact hx
   · rw [norm_radialBandPush (by linarith) hP hQ hxa]
     have := lt_radialProfile (hP (DifferentialGeometry.Topology.radialBandDirection a x)).1 (hP (DifferentialGeometry.Topology.radialBandDirection a x)).2
@@ -251,7 +251,7 @@ theorem exists_isotopy_image_eq_closedBall
     have hxpos : 0 < ‖x‖ := ha.trans hx
     have hid : ‖x‖ - 1 = (1 - ‖x‖⁻¹) * ‖x‖ := by
       rw [sub_mul, one_mul, inv_mul_cancel₀ hxpos.ne']
-    rw [radialBandDirection_of_lt hx, dist_eq_norm,
+    rw [DifferentialGeometry.Topology.radialBandDirection_of_lt hx, dist_eq_norm,
       show x - ‖x‖⁻¹ • x = (1 - ‖x‖⁻¹) • x by rw [sub_smul, one_smul], norm_smul,
       Real.norm_eq_abs, hid, abs_mul, abs_of_pos hxpos]
   have key : ∀ L : List Plane, (∀ u ∈ L, ‖u‖ = 1) →
@@ -299,7 +299,7 @@ theorem exists_isotopy_image_eq_closedBall
         continuous_const.sub (continuous_const.mul ((hM'c.comp continuous_snd).max
           ((continuous_const.max (continuous_const.min continuous_fst)).mul
             ((hβc u).comp continuous_snd))))
-      obtain ⟨σ, hσc, hσci, hσeq⟩ := exists_radialBandPush_family ha hPc hQc hP hQ
+      obtain ⟨σ, hσc, hσci, hσeq⟩ := DifferentialGeometry.Topology.exists_radialBandPush_family ha hPc hQc hP hQ
       set C : Set Plane := closedBall u (δ / 2) with hCdef
       have hCs : C ⊆ (κ w).source := (closedBall_subset_ball (by linarith)).trans hw
       have hCc : IsCompact C := isCompact_closedBall _ _
@@ -310,11 +310,11 @@ theorem exists_isotopy_image_eq_closedBall
             DifferentialGeometry.Topology.radialBandPush a b (fun y => Q (t, y)) (fun y => P (t, y)) x = x := by
           intro x hx
           rcases le_or_gt ‖x‖ a with hxa | hxa
-          · exact ⟨radialBandPush_of_norm_le (fun y => (hP (t, y)).1) hxa,
-              radialBandPush_of_norm_le (fun y => (hQ (t, y)).1) hxa⟩
+          · exact ⟨DifferentialGeometry.Topology.radialBandPush_of_norm_le (fun y => (hP (t, y)).1) hxa,
+              DifferentialGeometry.Topology.radialBandPush_of_norm_le (fun y => (hQ (t, y)).1) hxa⟩
           rcases le_or_gt b ‖x‖ with hxb | hxb
-          · exact ⟨radialBandPush_of_le_norm (fun y => (hP (t, y)).2) hxb,
-              radialBandPush_of_le_norm (fun y => (hQ (t, y)).2) hxb⟩
+          · exact ⟨DifferentialGeometry.Topology.radialBandPush_of_le_norm (fun y => (hP (t, y)).2) hxb,
+              DifferentialGeometry.Topology.radialBandPush_of_le_norm (fun y => (hQ (t, y)).2) hxb⟩
           have hβ0 : β u (DifferentialGeometry.Topology.radialBandDirection a x) = 0 := by
             by_contra hne
             have hlt := hβpos u _ (lt_of_le_of_ne (hβ01 u _).1 (Ne.symm hne))
@@ -329,7 +329,7 @@ theorem exists_isotopy_image_eq_closedBall
             change 1 - c * M' (DifferentialGeometry.Topology.radialBandDirection a x) = 1 - c * max (M' (DifferentialGeometry.Topology.radialBandDirection a x))
               (max 0 (min 1 t) * β u (DifferentialGeometry.Topology.radialBandDirection a x))
             rw [hβ0, mul_zero, max_eq_left (hM'01 _).1]
-          exact ⟨radialBandPush_of_eq hPQ, radialBandPush_of_eq hPQ.symm⟩
+          exact ⟨DifferentialGeometry.Topology.radialBandPush_of_eq hPQ, DifferentialGeometry.Topology.radialBandPush_of_eq hPQ.symm⟩
         exact ⟨fun x hx => by rw [(hσeq t x).1]; exact (hpt x hx).1,
           fun x hx => by rw [(hσeq t x).2]; exact (hpt x hx).2⟩
       obtain ⟨J, hJc, hJci, hJeq, hJfix⟩ := (κ w).symm.exists_conjugate_homeomorph_family σ
@@ -342,7 +342,7 @@ theorem exists_isotopy_image_eq_closedBall
       have hσ0 : ∀ x, σ 0 x = x := by
         intro x
         rw [(hσeq 0 x).1]
-        apply radialBandPush_of_eq
+        apply DifferentialGeometry.Topology.radialBandPush_of_eq
         change 1 - c * M' _ = 1 - c * max (M' _) (max 0 (min 1 0) * β u _)
         rw [min_eq_right zero_le_one, max_self, zero_mul, max_eq_left (hM'01 _).1]
       have hG0 : G 0 = Homeomorph.refl S := by
@@ -385,7 +385,7 @@ theorem exists_isotopy_image_eq_closedBall
             (β u (DifferentialGeometry.Topology.radialBandDirection a v.val))]
         have hnorm : ‖σ 1 v.val‖ ≤ ‖v.val‖ := by
           rw [(hσeq 1 _).1]
-          exact norm_radialBandPush_le_norm ha (fun y => hP (1, y)) (fun y => hQ (1, y)) hle
+          exact DifferentialGeometry.Topology.norm_radialBandPush_le_norm ha (fun y => hP (1, y)) (fun y => hQ (1, y)) hle
         have hv1 : 1 / 2 ≤ ‖σ 1 v.val‖ ∧ ‖σ 1 v.val‖ ≤ 1 := by
           refine ⟨?_, hnorm.trans v.2.2⟩
           rw [(hσeq 1 _).1]
@@ -394,19 +394,19 @@ theorem exists_isotopy_image_eq_closedBall
         refine ⟨⟨σ 1 v.val, hv1⟩, ?_, (hJ1 v hv1).symm⟩
         change ‖σ 1 v.val‖ ≤ 1 - c * max (M' (DifferentialGeometry.Topology.radialBandDirection a (σ 1 v.val)))
           (β u (DifferentialGeometry.Topology.radialBandDirection a (σ 1 v.val)))
-        rw [(hσeq 1 _).1, radialBandDirection_radialBandPush ha (fun y => hP (1, y))
+        rw [(hσeq 1 _).1, DifferentialGeometry.Topology.radialBandDirection_radialBandPush ha (fun y => hP (1, y))
           (fun y => hQ (1, y)), ← hQ1]
-        exact norm_radialBandPush_le ha (fun y => hP (1, y)) (fun y => hQ (1, y)) hv
+        exact DifferentialGeometry.Topology.norm_radialBandPush_le ha (fun y => hP (1, y)) (fun y => hQ (1, y)) hv
       · rintro ⟨v', hv', rfl⟩
         have hv'Q : ‖v'.val‖ ≤ Q (1, DifferentialGeometry.Topology.radialBandDirection a v'.val) :=
           le_of_le_of_eq hv' (hQ1 _).symm
         have hxn : ‖(σ 1).symm v'.val‖ ≤ 1 - c * M' (DifferentialGeometry.Topology.radialBandDirection a v'.val) := by
           rw [(hσeq 1 _).2]
-          exact norm_radialBandPush_le ha (fun y => hQ (1, y)) (fun y => hP (1, y)) hv'Q
+          exact DifferentialGeometry.Topology.norm_radialBandPush_le ha (fun y => hQ (1, y)) (fun y => hP (1, y)) hv'Q
         have hxd : DifferentialGeometry.Topology.radialBandDirection a ((σ 1).symm v'.val) =
             DifferentialGeometry.Topology.radialBandDirection a v'.val := by
           rw [(hσeq 1 _).2]
-          exact radialBandDirection_radialBandPush ha (fun y => hQ (1, y)) (fun y => hP (1, y)) _
+          exact DifferentialGeometry.Topology.radialBandDirection_radialBandPush ha (fun y => hQ (1, y)) (fun y => hP (1, y)) _
         have hx1 : 1 / 2 ≤ ‖(σ 1).symm v'.val‖ ∧ ‖(σ 1).symm v'.val‖ ≤ 1 := by
           refine ⟨?_, hxn.trans (by nlinarith [hM'01 (DifferentialGeometry.Topology.radialBandDirection a v'.val)])⟩
           rw [(hσeq 1 _).2]
@@ -439,7 +439,7 @@ theorem exists_isotopy_image_eq_closedBall
     rcases le_or_gt ‖v.val‖ a with hva | hva
     · linarith
     · have hn1 : ‖DifferentialGeometry.Topology.radialBandDirection a v.val‖ = 1 := by
-        rw [radialBandDirection_of_lt hva, norm_smul, norm_inv, norm_norm,
+        rw [DifferentialGeometry.Topology.radialBandDirection_of_lt hva, norm_smul, norm_inv, norm_norm,
           inv_mul_cancel₀ (ha.trans hva).ne']
       obtain ⟨u, huT, hud⟩ := mem_iUnion₂.mp (hTcov (mem_sphere_zero_iff_norm.mpr hn1))
       have hM1 : M (DifferentialGeometry.Topology.radialBandDirection a v.val) = 1 := by

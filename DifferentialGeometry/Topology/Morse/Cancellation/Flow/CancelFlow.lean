@@ -26,12 +26,6 @@ section ClusterPt
 
 variable {X : Type*} [TopologicalSpace X]
 
-theorem frequently_of_clusterPt_within {C : Set X} {F : Filter X} {z : X} (hz : ClusterPt z F)
-    (hF : F ≤ 𝓟 C) {P : X → Prop} (hP : ∀ᶠ y in 𝓝[C] z, P y) : ∃ᶠ y in F, P y := by
-  have hne := hz.neBot
-  have h1 : 𝓝 z ⊓ F ≤ 𝓝[C] z := le_inf inf_le_left (inf_le_right.trans hF)
-  exact (Eventually.frequently (h1 hP)).filter_mono inf_le_right
-
 end ClusterPt
 
 theorem exists_pos_lt_of_hasDerivAt_pos {g : ℝ → ℝ} {r : ℝ} (hr : 0 < r)

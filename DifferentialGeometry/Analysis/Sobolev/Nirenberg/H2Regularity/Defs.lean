@@ -70,10 +70,6 @@ structure SmoothEllipticBilinearForm
 
 namespace SmoothEllipticBilinearForm
 
-theorem contDiff_a {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω) (i j : Fin d) :
-    ContDiff ℝ (⊤ : ℕ∞) (fun x : E => B.a x i j) :=
-  B.smooth_a i j
-
 theorem continuous_a {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω) (i j : Fin d) :
     Continuous (fun x : E => B.a x i j) :=
   (B.smooth_a i j).continuous
@@ -135,7 +131,7 @@ theorem bounded_fderiv_a_on_compact {Ω : Set E} (B : SmoothEllipticBilinearForm
     have hcont : Continuous
         (fun x : E => (fderiv ℝ (fun y : E => B.a y ij.1 ij.2) x)
           (EuclideanSpace.single k 1)) :=
-      ((B.contDiff_a ij.1 ij.2).continuous_fderiv (by simp)).clm_apply continuous_const
+      ((B.smooth_a ij.1 ij.2).continuous_fderiv (by simp)).clm_apply continuous_const
     rcases hK.bddAbove_image hcont.abs.continuousOn with ⟨Mij, hMij⟩
     refine ⟨max Mij 0, le_max_right _ _, fun x hx => ?_⟩
     have h := hMij (mem_image_of_mem _ hx)

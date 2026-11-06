@@ -115,9 +115,6 @@ end Estimates
 namespace Sobolev
 namespace Tensor
 
-alias weight_sum_bound := Estimates.weight_sum_bound
-alias weight_sum_pos := Estimates.weight_sum_pos
-
 end Tensor
 end Sobolev
 end Analysis

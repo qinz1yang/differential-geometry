@@ -33,7 +33,7 @@ theorem CuspEmbedding.one_le_curvatureRadius_of_pinching (e : CuspEmbedding W g 
   have hqd : q ∈ cuspDomain := lt_trans (show q.2.val 0 < 98 from hq) (by norm_num [cuspDepth])
   intro v w
   have h := hlow q hqd (le_of_lt hq) v w
-  have hcs := gInner_sq_le_mul g (e.toFun q) v w
+  have hcs := DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq g (e.toFun q) v w
   linarith
 
 theorem curvatureRadius_lt_three_of_sectional_le (g : SmoothRiemannianMetric W.model W.Carrier)

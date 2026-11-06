@@ -22,7 +22,7 @@ open DifferentialGeometry.Analysis.Sobolev
   (covariantJetNormSq covariantJetNormSq_add_le
     covariantJetNormSq_domDomCongrSection covariantJetNormSq_nonneg
     covariantJetNormSq_reindexCoefficientInputSlots covariantJetNormSq_rsDomDomCongrSection
-    covariantJetNormSq_smul domDomCongrSection_sub rsDomDomCongrSection_sub
+    covariantJetNormSq_smul domDomCongrSection_sub rsDomDomCongr_sub
     covariantJetNormSq_zero)
 open DifferentialGeometry.Analysis.Sobolev
   (deTurckLieConnectionDifferenceDerivCoeffField deTurckLieConnectionDifferenceDerivCoeffField_add_deTurckLieCovariantDerivativeInsertionField
@@ -1381,7 +1381,7 @@ private theorem deTurckLieConnectionDifferenceDerivativeBackgroundTransfer_sub
       deTurckLieConnectionDifferenceDerivativeBackgroundTransfer (I := I) (M := M) g A -
         deTurckLieConnectionDifferenceDerivativeBackgroundTransfer (I := I) (M := M) g B := by
   unfold deTurckLieConnectionDifferenceDerivativeBackgroundTransfer
-  rw [slotExtendIter_sub, rsDomDomCongrSection_sub]
+  rw [slotExtendIter_sub, rsDomDomCongr_sub]
 
 private theorem covariantJetNormSq_two_deTurckLieConnectionDifferenceDerivativeBackgroundTransfer_le
     (g : SmoothRiemannianMetric I M) (S : SmoothCcTensor g 0 4) :

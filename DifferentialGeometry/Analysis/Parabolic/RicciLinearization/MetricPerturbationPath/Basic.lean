@@ -221,17 +221,6 @@ theorem realizedMetricPath_inner (g₀ : SmoothRiemannianMetric I M)
         ccTensorBilinSymm (I := I) g₀ (convexPerturbation (I := I) g₀ T T' s) x v w := by
   rw [realizedMetricPath, tensorSectionRealizeMetric_inner]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [T2Space M] [SigmaCompactSpace M] in
-theorem riemannianMetric_eq_of_inner (g g' : SmoothRiemannianMetric I M)
-    (h : ∀ (b : M) (v w : TangentSpace I b), g.inner b v w = g'.inner b v w) :
-    g = g' := by
-  have hinner : g.inner = g'.inner := by
-    funext b
-    exact ContinuousLinearMap.ext fun v => ContinuousLinearMap.ext fun w => h b v w
-  cases g; cases g'
-  congr
-
 private lemma clamp_eq_of_mem_Icc {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1) :
     max 0 (min s 1) = s := by
   obtain ⟨hs0, hs1⟩ := hs
@@ -249,7 +238,7 @@ private lemma realizedMetricPath_eq_convexCombPathMetric (g₀ : SmoothRiemannia
       convexCombPathMetric (I := I) (M := M)
         (tensorSectionRealizeMetric (I := I) g₀ T' hδ'_lt hδ')
         (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ) s := by
-  refine riemannianMetric_eq_of_inner _ _ (fun x v w => ?_)
+  refine DifferentialGeometry.SmoothRiemannianMetric.ext_inner (fun x v w => ?_)
   rw [realizedMetricPath_inner, convexCombPathMetric, DifferentialGeometry.convexComb_inner,
     tensorSectionRealizeMetric_inner, tensorSectionRealizeMetric_inner,
     ccTensorBilinSymm_convexPerturbation]
@@ -289,7 +278,7 @@ theorem realizedRicciPathValue_one (g₀ : SmoothRiemannianMetric I M)
           (le_max_left 0 (min (1 : ℝ) 1))
           (max_le (zero_le_one) (le_trans (min_le_right (1 : ℝ) 1) (le_refl 1))) =
         tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ := by
-    refine riemannianMetric_eq_of_inner _ _ (fun b u z => ?_)
+    refine DifferentialGeometry.SmoothRiemannianMetric.ext_inner (fun b u z => ?_)
     rw [realizedMetricPath_inner, tensorSectionRealizeMetric_inner,
       ccTensorBilinSymm_convexPerturbation]
     have : max (0 : ℝ) (min 1 1) = 1 := by norm_num
@@ -314,7 +303,7 @@ theorem realizedRicciPathValue_zero (g₀ : SmoothRiemannianMetric I M)
           (le_max_left 0 (min (0 : ℝ) 1))
           (max_le (zero_le_one) (le_trans (min_le_right (0 : ℝ) 1) (le_refl 1))) =
         tensorSectionRealizeMetric (I := I) g₀ T' hδ'_lt hδ' := by
-    refine riemannianMetric_eq_of_inner _ _ (fun b u z => ?_)
+    refine DifferentialGeometry.SmoothRiemannianMetric.ext_inner (fun b u z => ?_)
     rw [realizedMetricPath_inner, tensorSectionRealizeMetric_inner,
       ccTensorBilinSymm_convexPerturbation]
     have : max (0 : ℝ) (min 0 1) = 0 := by norm_num
@@ -693,7 +682,7 @@ theorem realizedMetricPath_eq_metricPerturbationPath (g₀ : SmoothRiemannianMet
     (hmem : s ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :
     realizedMetricPath (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' hs0 hs1 =
       metricPerturbationPath (I := I) g₀ T T' hδ hδ' s := by
-  refine riemannianMetric_eq_of_inner _ _ (fun b u z => ?_)
+  refine DifferentialGeometry.SmoothRiemannianMetric.ext_inner (fun b u z => ?_)
   rw [realizedMetricPath_inner, metricPerturbationPath_inner_of_mem (I := I) g₀ T T' hδ hδ' hmem]
 
 def realizedRicciChartSum (g₀ : SmoothRiemannianMetric I M)
@@ -790,7 +779,7 @@ theorem realizedRicciPathValue_eq_chartSum_on_Icc (g₀ : SmoothRiemannianMetric
           (le_max_left 0 (min s 1))
           (max_le (zero_le_one) (le_trans (min_le_right s 1) (le_refl 1))) =
         metricPerturbationPath (I := I) g₀ T T' hδ hδ' s := by
-    refine riemannianMetric_eq_of_inner _ _ (fun b u z => ?_)
+    refine DifferentialGeometry.SmoothRiemannianMetric.ext_inner (fun b u z => ?_)
     rw [realizedMetricPath_inner, metricPerturbationPath_inner_of_mem (I := I) g₀ T T' hδ hδ' hmem,
       hclamp]
   rw [hmetric]

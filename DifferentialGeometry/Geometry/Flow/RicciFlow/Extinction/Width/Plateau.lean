@@ -573,7 +573,7 @@ theorem smooth_exact_disk_density (g : SmoothRiemannianMetric I Q)
       simpa only [v', fc, ContinuousMap.coe_mk, ContinuousMap.comp_apply,
         Diffeomorph.symm_apply_apply] using hL z w
   obtain ⟨vj, Uj, hdata, htend⟩ :=
-    Geometry.exists_smooth_spanning_disks_smooth_extension_tendsto_area g' hγ' hv'
+    Geometry.exists_smooth_disk_approximation_preserving_trace_area g' hγ' hv'
   let w : ℕ → SmoothDisk (I := I) (Q := Q) := fun j =>
     { map := ⟨fun z => c.equiv.symm (vj j z), c.equiv.symm.continuous.comp (vj j).continuous⟩
       smooth z := by

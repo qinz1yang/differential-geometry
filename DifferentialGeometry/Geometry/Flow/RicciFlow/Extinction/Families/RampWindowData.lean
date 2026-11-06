@@ -109,8 +109,10 @@ theorem rfs_ramp_window_data_of_length_evolution
           hR] using h
       have hlen' : Real.exp (-(B.B₀ * (b - a))) * ell ≤
           c.length (fun _ => B.family.metric t) lambda t := hlenlower t htIcc
-      have hb := rfs_ramp_small_angle (B.family.metric t) c lambda t
-        (Real.exp (-(B.B₀ * (b - a))) * ell) Kang hlambda (mul_pos (Real.exp_pos _) hell) hKangpos
+      have hb := DifferentialGeometry.Geometry.CurveShortening.angle_le_of_curvature_le
+        (g := B.family.metric t) (c := c) (lam := lambda) (t := t)
+        (ell := Real.exp (-(B.B₀ * (b - a))) * ell) (K := Kang)
+        hlambda (mul_pos (Real.exp_pos _) hell) hKangpos
         hdeg hsmooth hramp' hlen' hcurv' x
       exact le_trans hb (hsmall lambda hlambda hle)
   · refine ⟨∅, ?_, ?_, ?_⟩

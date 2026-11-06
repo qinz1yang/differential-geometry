@@ -97,6 +97,6 @@ theorem chainE_core_dihedralTiny (Kj : ℕ) :
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, -, -, -, -, -⟩ :=
     exists_dihedralTiny_chainWithPlanes Kj
   exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, C.core.1, C.core.2.2.1,
-    fun j _ _ hR hrx => (C.rough.one_sheet_budget j hR hrx).2.1⟩
+    fun j _ _ hR hrx => (C.rough.one_sheet j _ _ hR hrx).2.1⟩
 
 end DifferentialGeometry.Geometry.Collapse

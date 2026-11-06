@@ -48,10 +48,6 @@ theorem hasDerivAt_radialPushProfile (η r : ℝ) :
       (1 - η * (deriv Real.smoothTransition (2 * (r - 1)) * 2)) r :=
   DifferentialGeometry.Topology.Manifold.hasDerivAt_radialPushProfile η r
 
-theorem half_le_deriv_radialPushProfile {B η : ℝ} (hB : ∀ x, |deriv Real.smoothTransition x| ≤ B)
-    (hη : 0 ≤ η) (hηB : η * B ≤ 1 / 4) (r : ℝ) :
-    1 / 2 ≤ 1 - η * (deriv Real.smoothTransition (2 * (r - 1)) * 2) :=
-  DifferentialGeometry.Topology.Manifold.half_le_deriv_radialPushProfile hB hη hηB r
 
 theorem strictMono_radialPushProfile {B η : ℝ}
     (hB : ∀ x, |deriv Real.smoothTransition x| ≤ B) (hη : 0 ≤ η) (hηB : η * B ≤ 1 / 4) :

@@ -19,24 +19,6 @@ variable {n : ℕ} [NeZero n]
 
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 
-theorem wkpNormHalfSpace_eq_wkpNorm_interiorHalfSpace
-    (k : ℕ) (p : ℝ≥0∞) (u : EuN → ℝ) (Ω : Set EuN) :
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
-      (d := n) k p u Ω =
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-      (d := n) k p u
-      (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace Ω) :=
-  rfl
-
-theorem memWkpHalfSpace_iff_memWkp_interiorHalfSpace
-    (k : ℕ) (p : ℝ≥0∞) (u : EuN → ℝ) (Ω : Set EuN) :
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkpHalfSpace
-        (d := n) k p u Ω ↔
-      DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
-        (d := n) k p u
-        (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace Ω) :=
-  Iff.rfl
-
 theorem eLpNorm_p_star_le_const_mul_wkpNormHalfSpace_of_memWkpHalfSpace
     {p : ℝ} (hp_one : 1 ≤ p) (hp_dim : p < (n : ℝ)) {Ω : Set EuN}
     (hΩ : DifferentialGeometry.Analysis.Sobolev.Euclidean.IsHalfSpaceRelOpen

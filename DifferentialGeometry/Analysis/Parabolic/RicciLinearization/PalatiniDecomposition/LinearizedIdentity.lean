@@ -621,7 +621,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_decomposition_identity_with_bou
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg
         - deTurckLieCovariantDerivativeTermField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀), ?_, ?_, ?_, ?_⟩
-  · exact covariantJetJointSmoothness_add_local (I := I) (M := M) g₀ _ _ hjv
+  · exact linearizedRicciCovariantJetJointSmoothness_add (I := I) (M := M) g₀ _ _ _ hjv
       (covariantJetJointSmoothness_sub_local (I := I) (M := M) g₀ _ _
         (covariantDerivativeTermField_metricPerturbationPath_covariantJetJointSmoothness (I := I) (M := M) g₀ T hδ hδZ g_bg)
         (covariantDerivativeTermField_metricPerturbationPath_covariantJetJointSmoothness (I := I) (M := M) g₀ T hδ hδZ g₀))

@@ -183,7 +183,7 @@ theorem ofReal_le_distanceToBoundary_of_image_ball_BDFB
   rw [← hball] at hq
   obtain ⟨y, -, hy⟩ := hq
   have hyI : (y : W.Carrier) ∈ W.model.interior W.Carrier := by
-    rw [← coe_pieceInterior_top]
+    rw [← DifferentialGeometry.Geometry.Boundary.coe_pieceInterior_top]
     exact y.2
   rw [hy, ← W.model.compl_boundary] at hyI
   exact hyI q.2
@@ -395,7 +395,7 @@ theorem norm_mvfderiv_interiorMapW_le_of_four_le (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     lt_of_lt_of_le (ENNReal.ofReal_pos.mpr (by norm_num)) hp
   have hint := mem_interior_of_distanceToBoundary_pos W g hpos
   have hmem : p ∈ W.pieceInterior ⊤ := by
-    rw [← SetLike.mem_coe, coe_pieceInterior_top]
+    rw [← SetLike.mem_coe, DifferentialGeometry.Geometry.Boundary.coe_pieceInterior_top]
     exact hint
   obtain ⟨x, rfl⟩ : ∃ x : W.pieceInterior ⊤, x.val = p := ⟨⟨p, hmem⟩, rfl⟩
   obtain ⟨u, rfl⟩ := ((isLocalDiffeomorph_pieceInterior_val W ⊤).mfderivToContinuousLinearEquiv

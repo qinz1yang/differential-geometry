@@ -150,7 +150,7 @@ instance roundedTotal_isManifold : IsManifold (𝓡∂ 3) ∞ R.RoundedTotal :=
     R.roundedExtension_regular R.roundedExtension_interior
 
 instance roundedTotal_compactSpace : CompactSpace R.RoundedTotal :=
-  compactSpace_carrierSublevel W R.roundedExtension 0 R.contMDiff_roundedExtension.continuous
+  DifferentialGeometry.Topology.Manifold.compactSpace_regularSublevel W R.roundedExtension 0 R.contMDiff_roundedExtension.continuous
 
 theorem contMDiff_roundedTotal_val :
     ContMDiff (𝓡∂ 3) W.model ∞ (Subtype.val : R.RoundedTotal → W.Carrier) :=
@@ -168,7 +168,7 @@ theorem contMDiff_roundedTotal_iff {F G X : Type*} [NormedAddCommGroup F] [Norme
     {g : X → R.RoundedTotal} :
     ContMDiff J (𝓡∂ 3) ∞ g ↔ ContMDiff J W.model ∞ (Subtype.val ∘ g) :=
   DifferentialGeometry.Manifold.RegularLevel.slice_contMDiff_iff
-    (carrierSublevel_sliceCharts W R.roundedExtension 0 R.contMDiff_roundedExtension
+    (DifferentialGeometry.Topology.Manifold.regularSublevel_sliceCharts W R.roundedExtension 0 R.contMDiff_roundedExtension
       R.roundedExtension_regular R.roundedExtension_interior) le_rfl
 
 variable {R} in

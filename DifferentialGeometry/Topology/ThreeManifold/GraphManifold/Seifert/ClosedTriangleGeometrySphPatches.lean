@@ -132,8 +132,6 @@ theorem ev_wedge {g g' : ℂ → ℂ} {z : ℂ} {r a : ℝ} (ha : a ≤ Real.pi)
   · filter_upwards [hg'.tendsto.eventually ((isOpen_wedgeSet ha).mem_nhds h)] with y hy
     exact Or.inr hy
 
-theorem half_le_pi {θ : ℝ} (h0 : 0 < θ) (h : θ ≤ Real.pi / 2) : θ / 2 ≤ Real.pi := by
-  linarith only [h, h0, Real.pi_pos]
 
 theorem continuousAt_reOne {z : ℂ} :
     ContinuousAt (fun y => (1 + conj K.σ.vertexOne * y).re) z :=
@@ -161,9 +159,9 @@ theorem ev_goodZero {z : ℂ} (hU : z ∈ K.D.U) (hz : goodZero K z) :
         ((EuclidShape.ev_lt (continuousAt_reTwo K) h4).and
           ((EuclidShape.ev_gt hf h5).and
             ((EuclidShape.ev_gt hi h6).and
-              ((ev_wedge (half_le_pi K.σ.θ₂_pos K.σ.θ₂_le) hr
+              ((ev_wedge (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi K.σ.θ₂ K.σ.θ₂_pos K.σ.θ₂_le) hr
                   (continuousAt_const.mul hr) h7).and
-                (ev_wedge (half_le_pi K.σ.θ₃_pos K.σ.θ₃_le) continuousAt_id
+                (ev_wedge (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi K.σ.θ₃ K.σ.θ₃_pos K.σ.θ₃_le) continuousAt_id
                   continuousAt_id h8)))))))
 
 theorem ev_goodOne {z : ℂ} (hU : z ∈ K.D.U) (hz : goodOne K z) :
@@ -177,8 +175,8 @@ theorem ev_goodOne {z : ℂ} (hU : z ∈ K.D.U) (hz : goodOne K z) :
       ((EuclidShape.ev_lt (continuousAt_reOne K) h3).and
         ((EuclidShape.ev_lt (continuousAt_reTwo K) h4).and
           ((EuclidShape.ev_lt hf h5).and
-            ((ev_wedge (half_le_pi K.σ.θ₁_pos K.σ.θ₁_le) hr hr h6).and
-              (ev_wedge (half_le_pi K.σ.θ₃_pos K.σ.θ₃_le) continuousAt_id
+            ((ev_wedge (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi K.σ.θ₁ K.σ.θ₁_pos K.σ.θ₁_le) hr hr h6).and
+              (ev_wedge (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi K.σ.θ₃ K.σ.θ₃_pos K.σ.θ₃_le) continuousAt_id
                 (continuousAt_const.mul continuousAt_id) h7))))))
 
 theorem ev_goodTwo {z : ℂ} (hU : z ∈ K.D.U) (hz : goodTwo K z) :
@@ -197,9 +195,9 @@ theorem ev_goodTwo {z : ℂ} (hU : z ∈ K.D.U) (hz : goodTwo K z) :
           ((EuclidShape.ev_lt hf h5).and
             ((EuclidShape.ev_gt hf h6).and
               ((EuclidShape.ev_gt hn h7).and
-                ((ev_wedge (half_le_pi K.σ.θ₁_pos K.σ.θ₁_le) hr1
+                ((ev_wedge (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi K.σ.θ₁ K.σ.θ₁_pos K.σ.θ₁_le) hr1
                     (continuousAt_const.mul hr1) h8).and
-                  (ev_wedge (half_le_pi K.σ.θ₂_pos K.σ.θ₂_le) hr2 hr2 h9))))))))
+                  (ev_wedge (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.θ_div_two_le_pi K.σ.θ₂ K.σ.θ₂_pos K.σ.θ₂_le) hr2 hr2 h9))))))))
 
 theorem refl_zero_mem_V {z : ℂ} (hV : z ∈ K.D.V 0) : conj z ∈ K.D.V 0 := by
   have := K.D.refl_mapsTo_V 0 hV

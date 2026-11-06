@@ -604,7 +604,7 @@ private theorem nonempty_lowerSupport_center
       (fun p : ℝ × M => riemannianEDistOf (S.base.metric p.1) B.center p.2)
       (t, B.center) := by
     obtain ⟨a, b, htab, hsub⟩ := D.exists_Icc_regular hregt
-    exact DifferentialGeometry.continuousAt_riemannianEDistOf_center
+    exact DifferentialGeometry.continuousAt_riemannianEDistOf_center_of_continuous_metric
       S.base.metric (Icc_mem_nhds htab.1 htab.2)
       (metricTimeBundleQuad_cont_of_metricFamilySmoothOn
         S.family.metric hS.smoothMetric (hsub.trans D.regular_subset)) B.center

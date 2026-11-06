@@ -388,7 +388,7 @@ theorem hasMarkedGridWindow_reindex (g₀ : SmoothRiemannianMetric I M) (P : Smo
     HasMarkedGridWindow (I := I) (M := M) g₀ P
       (reindexCoefficientInputSlots (I := I) (M := M) g₀ r c X ρ) u K := by
   intro i x
-  rw [riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ r c X ρ i x]
+  rw [DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ r c X ρ i x]
   exact hX i x
 
 omit [SigmaCompactSpace M] in
@@ -398,7 +398,7 @@ theorem hasMarkedGridWindow_domainReindex (g₀ : SmoothRiemannianMetric I M) (P
     HasMarkedGridWindow (I := I) (M := M) g₀ P
       (rsDomDomCongrSection (I := I) (M := M) g₀ r c σ X) u K := by
   intro i x
-  rw [riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M) g₀ r c σ X
+  rw [DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M) g₀ r c σ X
     (rsDomDomCongrSection (I := I) (M := M) g₀ r c σ X)
     (fun y d => by rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) i x]
   exact hX i x

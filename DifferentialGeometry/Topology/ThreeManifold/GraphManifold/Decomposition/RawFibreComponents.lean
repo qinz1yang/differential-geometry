@@ -328,7 +328,7 @@ private theorem selected_fibration :
     Nonempty (CircleFibration K (G.rawFibrePreimagePiece K ι hι i)) ∧
       ConnectedSpace (G.rawFibrePreimagePiece K ι hι i) := by
   obtain ⟨B, b, γ, hBk, hbsm, hb, hbinj, hbij, hbrange, hγs, hγ, hbd, hdisj⟩ :=
-    (G.fibration i).base.exists_puncture_of_interiorChart_with_embedding β hβ
+    DifferentialGeometry.Topology.exists_compact_surface_with_boundary_compl_image_ball_of_partialDiffeomorph (G.fibration i).base β hβ
   let F := G.fibration i
   let R := F.fibreRestrictionCarrier B b hb.isEmbedding.injective hb.contMDiff hbij
   let e := G.rawFibreSelectedComparison (i := i) (β := β) (φ := φ) (hopen := hopen)

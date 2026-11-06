@@ -353,7 +353,7 @@ theorem harmonicMapFlowSpectralMass_state
   filter_upwards with x
   rw [harmonicMapFlowSpectralVariation_state (I := I) (M := M) q S u v x (hmd x),
     harmonicMapFlowSpectralVariation_state (I := I) (M := M) q S u w x (hmd x),
-    harmonicMapFlowSpectralMap_apply]
+    DifferentialGeometry.RicciFlow.Pullback.harmonicMapFlowSpectralMap_def]
 
 end DifferentialGeometry.RicciFlow.Pullback
 

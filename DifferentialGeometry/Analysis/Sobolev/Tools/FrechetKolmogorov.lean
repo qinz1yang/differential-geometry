@@ -31,14 +31,6 @@ lemma eLpNorm_translate_eq
     exact hMP_neg
   exact eLpNorm_comp_measurePreserving hf hMP
 
-theorem lintegral_pow_le_pow_lintegral_prob
-    {α : Type*} [MeasurableSpace α] {ν : Measure α} [IsProbabilityMeasure ν]
-    {pr : ℝ} (hpr_ge_one : 1 ≤ pr)
-    {g : α → ℝ≥0∞} (hg : AEMeasurable g ν) :
-    (∫⁻ s, g s ∂ν) ^ pr ≤ ∫⁻ s, (g s) ^ pr ∂ν := by
-  exact DifferentialGeometry.Analysis.lintegral_rpow_le_lintegral_rpow_of_isProbabilityMeasure
-    hpr_ge_one hg
-
 omit [NeZero d] in
 private lemma convolution_sub_eq_integral
     {η u : E → ℝ}
@@ -200,7 +192,7 @@ theorem lintegral_rpow_convolution_sub_le_translationAverage
       (∫⁻ s, (‖u (x - s) - u x‖ₑ : ℝ≥0∞) ∂ν) ^ pr ≤
         ∫⁻ s, ((‖u (x - s) - u x‖ₑ : ℝ≥0∞) ^ pr) ∂ν :=
     fun x =>
-      lintegral_pow_le_pow_lintegral_prob (ν := ν) hpr_ge_one (hG_meas x)
+      DifferentialGeometry.Analysis.lintegral_rpow_le_lintegral_rpow_of_isProbabilityMeasure (ν := ν) hpr_ge_one (hG_meas x)
   have hPt_ν_to_vol : ∀ x : E,
       ∫⁻ s, ((‖u (x - s) - u x‖ₑ : ℝ≥0∞) ^ pr) ∂ν =
         ∫⁻ s, ρ s * ((‖u (x - s) - u x‖ₑ : ℝ≥0∞) ^ pr) ∂volume := by

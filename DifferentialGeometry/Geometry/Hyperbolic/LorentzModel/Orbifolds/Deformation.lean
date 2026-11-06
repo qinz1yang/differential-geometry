@@ -195,15 +195,6 @@ theorem not_isOpen_of_horospherical_extremal (hn : 1 ≤ n)
   exact not_isOpen_of_horospherical_exit hn Γ hΓ ε hx ξ hD
     (fun _ hs => rayTo_neg_notMem_of_extremal (locusSpan σ) hext hξ hs)
 
-theorem cosh_displacement_geodFromTo_sub_one (hn : 1 ≤ n) (g : PO n 1)
-    (p y : HUpper n) (hpy : p ≠ y)
-    (hfix : (poMulAction hn).smul g p = p) (t : ℝ) :
-    Real.cosh (dist ((poMulAction hn).smul g (geodFromTo p y hpy t))
-      (geodFromTo p y hpy t)) - 1 =
-        (Real.sinh t / Real.sinh (dist p y)) ^ 2 *
-          (Real.cosh (dist ((poMulAction hn).smul g y) y) - 1) :=
-  DifferentialGeometry.Geometry.Hyperbolic.cosh_dist_smul_geodFromTo_sub_one hn g p y hpy hfix t
-
 theorem displacement_le_geodFromTo (hn : 1 ≤ n) (g : PO n 1)
     (p y : HUpper n) (hpy : p ≠ y)
     (hfix : (poMulAction hn).smul g p = p) {t : ℝ} (ht : dist p y ≤ t) :

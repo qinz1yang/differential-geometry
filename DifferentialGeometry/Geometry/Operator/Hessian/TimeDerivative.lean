@@ -21,24 +21,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 variable [FiniteDimensional Real E] [IsManifold I ∞ M] [T2Space M]
 
-theorem hessianSec_hasDerivAt
-    [I.Boundaryless]
-    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
-      (∞ : WithTop ℕ∞))
-    (f : Real → M → Real) (hfs : ∀ r, ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) (f r))
-    (ft : M → Real) (hft : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) ft)
-    {t : Real}
-    (hf : ∀ y, ContMDiffAt (𝓘(Real, Real).prod I) 𝓘(Real, Real) (∞ : WithTop ℕ∞)
-      (fun p : Real × M => f p.1 p.2) (t, y))
-    (ht : ∀ y, HasDerivAt (fun r => f r y) (ft y) t)
-    (x : M) (v w : TangentSpace I x) :
-    HasDerivAt
-      (fun r => hessianSec (I := I) cov hcov (f r) (hfs r) x (vec2 (I := I) v w))
-      (hessianSec (I := I) cov hcov ft hft x (vec2 (I := I) v w)) t :=
-  DifferentialGeometry.Geometry.Connection.hasDerivAt_hessianSec
-    cov hcov f hfs ft hft hf ht x v w
-
 end DifferentialGeometry.Geometry.Operator
 
 end

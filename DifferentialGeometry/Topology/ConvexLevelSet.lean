@@ -13,13 +13,6 @@ namespace DifferentialGeometry.Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem exists_mem_interior_fiber_of_convex {C : Set E} (hC : Convex ℝ C)
-    (hinter : (interior C).Nonempty) {f : E → ℝ} (hf : Continuous f) {r : ℝ}
-    (hbelow : ∃ x ∈ C, f x < r) (habove : ∃ y ∈ C, r < f y) :
-    ∃ x ∈ interior C, f x = r := by
-  exact Convex.exists_mem_interior_eq_of_exists_lt_of_lt
-    hC hinter hf hbelow habove
-
 theorem exists_mem_interior_preimage_Ioo_of_convex {C : Set E} (hC : Convex ℝ C)
     (hinter : (interior C).Nonempty) {f : E → ℝ} (hf : Continuous f) {a b : ℝ} (hab : a < b)
     (hbelow : ∃ x ∈ C, f x < b) (habove : ∃ y ∈ C, a < f y) :

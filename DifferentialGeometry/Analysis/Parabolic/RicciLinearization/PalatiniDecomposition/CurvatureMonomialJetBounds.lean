@@ -648,7 +648,7 @@ theorem exists_curvatureDecompositionMonomialCoeffField_ccTensor02Symm_metricPer
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x) := by
       intro l x
-      rw [hcP, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real]
+      rw [hcP, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul]
       rw [show ((s • iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x) =
           s • ((iteratedCovGrad (I := I) g₀ 0 2 l T).toSection x) from by
         rw [SmoothCcTensor.toSection_smul]

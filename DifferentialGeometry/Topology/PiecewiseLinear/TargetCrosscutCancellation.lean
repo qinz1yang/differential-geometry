@@ -81,7 +81,7 @@ theorem IsPLHomeomorphInto.exists_second_trace_motion_of_two_interior_crossings
     rw [hYeq]
     exact pullback_trace hu.injOn hSP' hLS (hA.trans (image_comp u f _))
   obtain ⟨hmodelΓ, hmodelDis, hmodelFull⟩ :=
-    hu.invFunOn_second_trace_family hAP hΓ hΓdis hfull
+    invFunOn_image_polyhedralSpheres hu hAP hΓ hΓdis hfull
   obtain ⟨I, H, hlt, hH, hfix, hkeep, -, hmodelTrace⟩ :=
     exists_strict_square_cylindrical_cancellation_of_two_interior_crossings
       hN hγ hJN hJends hδ hLN hLends p hpN hpne htrace e ε hε hsource hcenter

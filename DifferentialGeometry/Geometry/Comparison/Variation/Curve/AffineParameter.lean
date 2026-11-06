@@ -255,8 +255,8 @@ theorem covDerivAlong_affine_variationField_at_fixed_start
       ← chartedSpaceSelf_prod]
     exact hpull
   have hcomm :=
-    covDerivAlong_commute_transverse_longitudinal_of_variation
-      (I := I) g F s0 hcoord hslice_u hslice_v htrans hcentral
+    DifferentialGeometry.Geometry.Connection.covDerivAlong_mixed_eq_of_leviCivita
+      (I := I) (F := F) g s0 hcoord hslice_u hslice_v htrans hcentral
   have hfixedEv : (fun u : ℝ ↦ F u s0) =ᶠ[nhds 0]
       (fun _ ↦ x) := by
     filter_upwards [hnear] with u hu

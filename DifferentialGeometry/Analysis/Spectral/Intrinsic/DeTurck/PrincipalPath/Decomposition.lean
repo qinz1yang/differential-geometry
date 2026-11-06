@@ -930,7 +930,7 @@ theorem top_path_h1
           Ctop * A * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (3 : ℝ) U‖ +
             Clow * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) U‖ := by
   obtain ⟨Ctop, hCtop, htop⟩ :=
-    operatorFieldApplication_h2_h3_h1 (I := I) (M := M) hDim g₀ 2 2
+    DifferentialGeometry.Analysis.Sobolev.exists_sobolev_norm_apply_second_deriv_le_of_h2_h3 (I := I) (M := M) hDim g₀ 2 2
   obtain ⟨Clow, hClow, hlow⟩ := fixed_curv_h1 (I := I) (M := M) hDim g₀
   refine ⟨Ctop, Clow, hCtop, hClow, ?_⟩
   intro T T' δ hδ_lt hδ δ' hδ'_lt hδ' U A hA hdevPt hdevJet

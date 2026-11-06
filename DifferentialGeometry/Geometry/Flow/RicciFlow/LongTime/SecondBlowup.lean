@@ -31,16 +31,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem scaleMetric_mul_eq {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
-    [IsManifold ThreeModel ∞ M] (g : SmoothRiemannianMetric ThreeModel M) {a b c : ℝ}
-    (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (habc : c = a * b) :
-    scaleMetric c hc g = scaleMetric a ha (scaleMetric b hb g) := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro z v w
-  simp only [scaleMetric_inner]
-  rw [habc]
-  ring
-
 theorem exists_strictMono_ge_prefix (N : ℕ → ℕ) :
     ∃ η : ℕ → ℕ, StrictMono η ∧ ∀ m n, m ≤ n → N m ≤ η n := by
   let η : ℕ → ℕ := fun n => n + ∑ m ∈ Finset.range (n + 1), N m
@@ -361,7 +351,7 @@ theorem secondBlowup_assemble
     scalar_scale_cancel_C11SP (gS m) (yF m) (Q (iF m)) (hQ (iF m))
   have hmeq : ∀ m, scaleMetric (R₂ m) (hR₂ m) (gS m) =
       scaleMetric (qc m) (hqc m) (scaleMetric (Q (iF m)) (hQ (iF m)) (gS m)) := fun m =>
-    scaleMetric_mul_eq (gS m) (hqc m) (hQ (iF m)) (hR₂ m) (hReq m)
+    DifferentialGeometry.RicciFlow.Surgery.Topology.scaleMetric_mul_eq (gS m) (hqc m) (hQ (iF m)) (hR₂ m) (hReq m)
   have hQWN := hQWlim.comp (tendsto_add_atTop_nat N)
   have hratio' := hratio
   have hqtop : Tendsto qc atTop atTop :=

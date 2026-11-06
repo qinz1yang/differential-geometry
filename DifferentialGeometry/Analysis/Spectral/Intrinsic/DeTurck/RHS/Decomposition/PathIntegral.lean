@@ -103,49 +103,6 @@ private theorem covariantJet_param_smul
       exact mem_baseSet_trivializationAt _ _ x)).map_smul
         p.2 ((A p.2).toSection p.1)
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem covariantJet_comp
-    (g : SmoothRiemannianMetric I M) (a b : Nat)
-    (A : Real -> SmoothCcTensor g b 2) (B : SmoothCcTensor g a b)
-    {delta delta' : Real}
-    (hA : linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g b A
-      (δ := delta) (δ' := delta')) :
-    linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g a
-      (fun t => ccOperatorFieldComp (I := I) (M := M) g a b 2 (A t) B)
-      (δ := delta) (δ' := delta') := by
-  rw [linearizedRicciCovariantJetJointSmoothness] at hA ⊢
-  apply contMDiffOn_clm_section_of_apply (I := I) (M := M)
-    (F₁ := Tensor0SModel a Real E)
-    (V₁ := fun x : M => Tensor0SSpace a I x)
-    (F₂ := Tensor0SModel 2 Real E)
-    (V₂ := fun x : M => Tensor0SSpace 2 I x)
-    (φ := fun p : M × Real =>
-      (show Tensor0SSpace a I p.1 →L[Real] Tensor0SSpace 2 I p.1 from
-        (ccOperatorFieldComp (I := I) (M := M) g a b 2 (A p.2) B).toSection p.1))
-    (S := metricPerturbationPathDomain (δ := delta) (δ' := delta'))
-  intro Y
-  have hBY0 : ContMDiff I (I.prod 𝓘(Real, Tensor0SModel b Real E)) ∞
-      (fun x : M => TotalSpace.mk' (Tensor0SModel b Real E)
-        (E := fun z : M => Tensor0SSpace b I z) x
-        ((show Tensor0SSpace a I x →L[Real] Tensor0SSpace b I x from
-          B.toSection x) (Y x))) :=
-    ContMDiff.clm_bundle_apply (b := id) B.toSection.contMDiff Y.contMDiff
-  have hBY : ContMDiffOn (I.prod 𝓘(Real, Real))
-      (I.prod 𝓘(Real, Tensor0SModel b Real E)) ∞
-      (fun p : M × Real => TotalSpace.mk' (Tensor0SModel b Real E)
-        (E := fun z : M => Tensor0SSpace b I z) p.1
-        ((show Tensor0SSpace a I p.1 →L[Real] Tensor0SSpace b I p.1 from
-          B.toSection p.1) (Y p.1)))
-      ((Set.univ : Set M) ×ˢ
-        metricPerturbationPathDomain (δ := delta) (δ' := delta')) :=
-    (hBY0.comp_contMDiffOn contMDiffOn_fst).mono (Set.subset_univ _)
-  have happ := ContMDiffOn.clm_bundle_apply (b := Prod.fst) hA hBY
-  refine happ.congr (fun p _ => ?_)
-  refine congrArg (fun t => TotalSpace.mk' (Tensor0SModel 2 Real E)
-    (E := fun z : M => Tensor0SSpace 2 I z) p.1 t) ?_
-  rw [operatorFieldComposition_toSection]
-  rfl
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem secondMetricPairTraceOperator_joint
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
@@ -208,7 +165,7 @@ theorem edgePairMono_joint
       (fun t => topOrderPairingCoefficient (I := I) (M := M) g
         (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t) G sigma)
       (δ := delta) (δ' := delta) := by
-  have h := covariantJet_comp (I := I) (M := M) g 2 6
+  have h := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covariantJetJoint_comp (I := I) (M := M) g (a := 2) (b := 6)
     (fun t => secondMetricPairTraceOperator (I := I) (M := M) g
       (metricPerturbationPath (I := I) g T 0 hdelta hdeltaZ t))
     (rsDomDomCongrSection (I := I) (M := M) g 2 6 ricciContractionRemainderSlotPerm
@@ -320,7 +277,7 @@ theorem linearizedRicciCovariantJetJointSmoothness_ricciDecomposition0
     (ricciOrderZeroBackgroundCurvatureCoeffField (I := I) (M := M) g g)
     (δ := delta) (δ' := delta)
   have hBackgroundDiff := covariantJetJoint_sub (I := I) (M := M) g _ _ hBackground hBackground0
-  have hSwap := covariantJet_comp (I := I) (M := M) g 2 2 _
+  have hSwap := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covariantJetJoint_comp (I := I) (M := M) g (a := 2) (b := 2) _
     (ccSlotSwapField (I := I) (M := M) g) hBackgroundDiff
   have hSharp :=
     ricciCovariantTermSharpGradKoszulResidualField_metricPerturbationPath_covariantJetJointSmoothness

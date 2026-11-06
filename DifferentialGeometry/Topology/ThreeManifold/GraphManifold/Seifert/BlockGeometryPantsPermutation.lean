@@ -785,9 +785,6 @@ local instance : ContMDiffMul 𝓘(ℝ, ℂ) ∞ ℂ where
 local instance : ContMDiffInv₀ 𝓘(ℝ, ℂ) ∞ ℂ where
   contMDiffAt_inv₀ _x hx := (contDiffAt_inv ℝ hx).contMDiffAt
 
-theorem contMDiff_circleMoebius (a η : ℂ) (ha : ‖a‖ < 1) (hη : ‖η‖ = 1) :
-    ContMDiff (𝓡 1) (𝓡 1) ∞ (Complex.diskAutomorphismCircle a η ha hη) :=
-  Complex.contMDiff_diskAutomorphismCircle a η ha hη
 
 def circleMoebiusDiffeomorph (a η : ℂ) (ha : ‖a‖ < 1) (hη : ‖η‖ = 1) :
     Circle ≃ₘ⟮𝓡 1, 𝓡 1⟯ Circle :=

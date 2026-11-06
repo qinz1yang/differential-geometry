@@ -18,23 +18,6 @@ section Complex
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-theorem IsCombinatorialManifoldWithBoundary.exists_piecewiseAffineOn_stage_inward_dist_lt
-    (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces]
-    (hK : IsCombinatorialManifoldWithBoundary 3 K) {A C U : Set E} (hA : IsCompact A)
-    (hAB : A ⊆ (@boundaryComplex E _ _ (Classical.decEq _) 3 K).space) (hC : IsCompact C)
-    (hCK : C ⊆ K.space)
-    (hCB : ∀ x ∈ C, x ∉ (@boundaryComplex E _ _ (Classical.decEq _) 3 K).space)
-    (hU : IsOpen U) (hAU : A ⊆ U) {Y : Type*} [MetricSpace Y] {h : E → Y}
-    (hh : ContinuousOn h K.space) {ε : ℝ} (hε : 0 < ε) :
-    ∃ f f' : E → E, ∃ S : Set E, IsCompact S ∧ S ⊆ K.space ∧ S ⊆ U ∧
-      IsPiecewiseAffineOn f K.space ∧ InjOn f K.space ∧ MapsTo f K.space K.space ∧
-      (∀ x ∈ K.space, f x ∈ (@boundaryComplex E _ _ (Classical.decEq _) 3 K).space → f x = x) ∧
-      (∀ x ∈ A, f x ∉ (@boundaryComplex E _ _ (Classical.decEq _) 3 K).space) ∧
-      EqOn f id C ∧ EqOn f id (K.space \ S) ∧ IsPiecewiseAffineOn f' K.space ∧
-      MapsTo f' K.space K.space ∧ EqOn f' id C ∧ EqOn f' id (K.space \ S) ∧
-      LeftInvOn f' f K.space ∧ ∀ x ∈ K.space, dist (h (f x)) (h x) < ε := by
-  exact IsCombinatorialManifoldWithBoundary.exists_piecewiseAffineOn_inwardPush_dist_lt
-    K hK hA hAB hC hCK hCB hU hAU hh hε
 end Complex
 
 section Manifold
@@ -98,7 +81,7 @@ theorem IsLocallyFinitePolyhedralManifoldWithBoundary.exists_isPLOn_stage_inward
     exists_pos_forall_le_of_continuousOn hPcompact (hδ.mono hPK) fun x hx => hδpos x (hPK hx)
   obtain ⟨f, f', S, hSc, hSK, hSU, hfpl, hfinj, hfmap, hfBfix, hfA, hfC, hfS, hf'pl, hf'map,
       hf'C, hf'S, hfinv, hfdist⟩ :=
-    IsCombinatorialManifoldWithBoundary.exists_piecewiseAffineOn_stage_inward_dist_lt
+    IsCombinatorialManifoldWithBoundary.exists_piecewiseAffineOn_inwardPush_dist_lt
       T.piece.complex hT hA'c hA'B hC'c inter_subset_left hC'B hUopen hA'U
       (hh.comp T.piece.continuousOn hmapK) hε
   have hSPc : IsCompact (T.piece.map '' S) :=

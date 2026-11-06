@@ -282,7 +282,7 @@ private theorem shift_win_of_bdd (g : SmoothRiemannianMetric I M)
     ∃ cc : ℕ → ℝ, (∀ p, 0 ≤ cc p) ∧ ∀ t, t ∈ A →
       ShiftWin (I := I) (M := M) g sigma m c (Phi t) cc := by
   obtain ⟨cc, hcc_nn, hcc⟩ :=
-    app_jet_of_bdd (I := I) (M := M) g (sigma + m) c Phi A B hB_nn hB
+    DifferentialGeometry.Analysis.Sobolev.exists_forall_iteratedCovGrad_operatorFieldApply_le_of_fiberNormSq_bounds (I := I) (M := M) g (sigma + m) c Phi A B hB_nn hB
   refine ⟨cc, hcc_nn, fun t ht V p => ?_⟩
   rw [operatorFieldComposition_zero_eq_operatorFieldApply (I := I) (M := M) g (sigma + m) c]
   refine le_trans (hcc t ht (iteratedCovGrad (I := I) g 0 sigma m V) p) ?_

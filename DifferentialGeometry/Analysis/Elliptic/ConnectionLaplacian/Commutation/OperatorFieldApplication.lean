@@ -372,7 +372,7 @@ theorem commutator_roughLaplacian_operatorFieldApply_norm_le
           (pointwiseTensorCurv (I := I) (M := M) g 2 S)‖ := by
       rw [show W2 = iteratedCovGrad (I := I) g 0 3 1
           (pointwiseTensorCurv (I := I) (M := M) g 2 S) from rfl]
-      exact iteratedCovGrad_norm_comp (I := I) g 0 3 1 l
+      exact DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g (r := 0) 3 1 l
         (pointwiseTensorCurv (I := I) (M := M) g 2 S)
     rw [hcomp]
     refine le_trans (hKptc2 (1 + l) S) ?_
@@ -399,7 +399,7 @@ theorem commutator_roughLaplacian_operatorFieldApply_norm_le
         have hac : ‖iteratedCovGrad (I := I) g 0 3 b
             (covGrad (I := I) (M := M) g 0 2 S)‖ =
             ‖iteratedCovGrad (I := I) g 0 2 (1 + b) S‖ :=
-          iteratedCovGrad_norm_comp (I := I) g 0 2 1 b S
+          DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g (r := 0) 2 1 b S
         rw [hac, show (1 + b : ℕ) = (b + 1 : ℕ) from by omega]
       rw [heq]
       have hsr := Finset.sum_range_succ' (fun k => ‖iteratedCovGrad (I := I) g 0 2 k S‖) (l + 2)
@@ -415,7 +415,7 @@ theorem commutator_roughLaplacian_operatorFieldApply_norm_le
     have heq : ‖iteratedCovGrad (I := I) g 0 4 l Wdata‖ =
         ‖iteratedCovGrad (I := I) g 0 2 (2 + l) S‖ := by
       rw [show Wdata = iteratedCovGrad (I := I) g 0 2 2 S from rfl]
-      exact iteratedCovGrad_norm_comp (I := I) g 0 2 2 l S
+      exact DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g (r := 0) 2 2 l S
     rw [heq, show (2 + l : ℕ) = (l + 2 : ℕ) from by omega]
     exact hSjet (l + 2)
   let Kwdata3 : ℕ → ℝ := fun l => Cbr (l + 3)
@@ -426,7 +426,7 @@ theorem commutator_roughLaplacian_operatorFieldApply_norm_le
     have heq : ‖iteratedCovGrad (I := I) g 0 5 l Wdata3‖ =
         ‖iteratedCovGrad (I := I) g 0 2 (3 + l) S‖ := by
       rw [show Wdata3 = iteratedCovGrad (I := I) g 0 2 3 S from rfl]
-      exact iteratedCovGrad_norm_comp (I := I) g 0 2 3 l S
+      exact DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g (r := 0) 2 3 l S
     rw [heq, show (3 + l : ℕ) = (l + 3 : ℕ) from by omega]
     exact hSjet (l + 3)
   let KcC : ℕ → ℝ := fun i => Kc i *
@@ -455,7 +455,7 @@ theorem commutator_roughLaplacian_operatorFieldApply_norm_le
     have hcomp : ‖iteratedCovGrad (I := I) g 4 4 i C4‖ =
         ‖iteratedCovGrad (I := I) g 4 2 (i + 2) C‖ := by
       rw [show C4 = iteratedCovGrad (I := I) g 4 2 2 C from rfl]
-      rw [iteratedCovGrad_norm_comp (I := I) g 4 2 2 i C]
+      rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g (r := 4) 2 2 i C]
       rw [Nat.add_comm 2 i]
     rw [hcomp]
     have hle1 : (1 : ℝ) ≤ 1 + ‖smoothCcToTensorHs (I := I) (M := M) g
@@ -494,7 +494,7 @@ theorem commutator_roughLaplacian_operatorFieldApply_norm_le
       change ‖iteratedCovGrad (I := I) g 4 (2 + 1) i
           (iteratedCovGrad (I := I) g 4 2 1 C)‖ =
         ‖iteratedCovGrad (I := I) g 4 2 (i + 1) C‖
-      rw [iteratedCovGrad_norm_comp (I := I) g 4 2 1 i C]
+      rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g (r := 4) 2 1 i C]
       rw [Nat.add_comm 1 i]
     rw [hcomp] at hslot
     calc
@@ -518,7 +518,7 @@ theorem commutator_roughLaplacian_operatorFieldApply_norm_le
           (slotExtend (I := I) (M := M) g 4 2 C)‖ := by
       rw [show C6 = iteratedCovGrad (I := I) g 5 3 1
           (slotExtend (I := I) (M := M) g 4 2 C) from rfl]
-      rw [iteratedCovGrad_norm_comp (I := I) g 5 3 1 i
+      rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) g (r := 5) 3 1 i
         (slotExtend (I := I) (M := M) g 4 2 C)]
       rw [Nat.add_comm 1 i]
     rw [hcomp]

@@ -70,9 +70,9 @@ theorem exists_seed_at_limit_point
       rw [le_inv_comm₀ hΛ1 hpos, ← one_div]
       exact ha2
     linarith
-  have hball := F.eventually_ball_subset_image_local C href x (A := a) (R := R0) (L := 2)
+  have hball := F.eventually_ball_subset_image_of_isCompact_closedBall C href x (A := a) (R := R0) (L := 2)
     one_lt_two (by linarith) hcpt0
-  have hedist := F.eventually_edist_map_le_local C href x (r := a / 4) (R := R0) (L := 2)
+  have hedist := F.eventually_edist_map_le_of_isCompact_closedBall C href x (r := a / 4) (R := R0) (L := 2)
     (by positivity) (by linarith) one_lt_two hcpt0
   let K1 := riemannianClosedBallOf P.metric x (a / 4)
   have hK1 : IsCompact K1 :=

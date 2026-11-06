@@ -461,7 +461,7 @@ lemma DeTurckRemainderPrincipalTerm.principal_block (g₀ : SmoothRiemannianMetr
       (show l + (Module.finrank ℝ E / 2 + 3) = l + (Module.finrank ℝ E / 2 + 2) + 1
         from by omega)]
     exact h
-  · exact riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le (I := I) (M := M) g₀ 2 2
+  · exact DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le (I := I) (M := M) g₀ 2 2
       (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 q C₀)
       (rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀) j x
 
@@ -494,7 +494,7 @@ lemma DeTurckRemainderPrincipalTerm.cometricDoubleTraceField_jet_bound (g₀ : S
   have hCDT_nn : 0 ≤ CDT :=
     mul_nonneg (sq_nonneg _) (Finset.sum_nonneg (fun t _ => sq_nonneg _))
   refine ⟨CDT, hCDT_nn, fun Y j x => ?_⟩
-  have hgrid := riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le (I := I) (M := M)
+  have hgrid := DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le (I := I) (M := M)
     g₀ (2 + 2) 2
     DT₂ Y j x
   refine le_trans hgrid ?_
@@ -514,7 +514,7 @@ lemma DeTurckRemainderPrincipalTerm.cometricDoubleTraceField_jet_bound (g₀ : S
       have hcomp : ‖iteratedCovGrad (I := I) g₀ (2 + 2) (2 + 0) t
           (iteratedCovGrad (I := I) g₀ (2 + 2) 2 0 DT₂)‖ =
           ‖iteratedCovGrad (I := I) g₀ (2 + 2) 2 (0 + t) DT₂‖ :=
-        iteratedCovGrad_norm_comp (I := I) (M := M) g₀ (2 + 2) 2 0 t DT₂
+        DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) (M := M) g₀ (r := (2 + 2)) 2 0 t DT₂
       rw [hcomp, show (0 + t : ℕ) = t from by omega]
     | (k + 1) =>
       rw [ite_eq_right (Nat.succ_ne_zero k)]
@@ -527,7 +527,7 @@ lemma DeTurckRemainderPrincipalTerm.cometricDoubleTraceField_jet_bound (g₀ : S
         have hcomp : ‖iteratedCovGrad (I := I) g₀ (2 + 2) (2 + (k + 1)) t
             (iteratedCovGrad (I := I) g₀ (2 + 2) 2 (k + 1) DT₂)‖ =
             ‖iteratedCovGrad (I := I) g₀ (2 + 2) 2 ((k + 1) + t) DT₂‖ :=
-          iteratedCovGrad_norm_comp (I := I) (M := M) g₀ (2 + 2) 2 (k + 1) t DT₂
+          DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_comp_norm_rs (I := I) (M := M) g₀ (r := (2 + 2)) 2 (k + 1) t DT₂
         rw [hcomp, hvanish ((k + 1) + t) (by omega)]
         norm_num
       rw [hz, mul_zero]
@@ -776,7 +776,7 @@ lemma DeTurckRemainderPrincipalTerm.mixed_blocks (g₀ : SmoothRiemannianMetric 
                 (covGrad (I := I) (M := M) g₀ 0 2 T₀))).toSection x) ≤
           diagonalGridGrowthFactor (E := E) j * (n : ℝ) * gridj := by
       intro l' hl'
-      have hgrid := riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le (I := I)
+      have hgrid := DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le (I := I)
         (M := M) g₀
         (2 + 1) (2 + 2) Cf' (covGrad (I := I) (M := M) g₀ 0 2 T₀) l' x
       refine le_trans hgrid ?_
@@ -3049,7 +3049,7 @@ theorem exists_coeffAction_iteratedCovGrad_l2_dataJetWindow_le
       refine le_trans (Finset.sum_le_sum hterm) (le_of_eq ?_)
       rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]; push_cast; ring
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le (I := I) (M := M) g₀
+      (DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le (I := I) (M := M) g₀
         (2 + m) 2 C
         (iteratedCovGrad (I := I) g₀ 0 2 m T₀) q x) ?_
     refine le_trans (mul_le_mul_of_nonneg_left hmono hG_nn) ?_
@@ -3083,19 +3083,6 @@ theorem exists_coeffAction_iteratedCovGrad_l2_dataJetWindow_le
   refine le_trans (mul_le_mul_of_nonneg_left hCS hCpk_nn) ?_
   rw [hCpk_def]
   apply le_of_eq; ring
-
-theorem exists_smoothCcToTensorHs_real_le_of_iteratedCovGrad_jet_window
-    (g₀ : SmoothRiemannianMetric I M) (a : ℕ) (ha : 1 ≤ a)
-    (Clow : ℕ → ℝ) (hClow_nn : ∀ q, 0 ≤ Clow q) :
-    ∃ Ctame : ℕ → ℝ, (∀ k, 0 ≤ Ctame k) ∧
-      ∀ (k : ℕ) (U V : SmoothCcTensor g₀ 0 2),
-        (∀ q : ℕ, ‖iteratedCovGrad (I := I) g₀ 0 2 q U‖ ≤
-          Clow q * Real.sqrt (∑ i ∈ Finset.range (q + 1 + 1),
-            ‖iteratedCovGrad (I := I) g₀ 0 2 i V‖ ^ 2)) →
-        ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + (k : ℝ) - 1) U‖ ≤
-          Ctame k * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + (k : ℝ)) V‖ := by
-  exact DifferentialGeometry.Analysis.Sobolev.exists_smoothCcToTensorHs_norm_le_of_iteratedCovGrad_jet_window
-    (I := I) (M := M) g₀ a ha Clow hClow_nn
 
 def deTurckPrincipalTermContractionThreshold (n : ℕ) : ℝ :=
   1 / (1 + 2 * (deTurckTermFibreConst n + deTurckTermFibreConst n ^ 3))
@@ -5378,7 +5365,7 @@ theorem exists_coeffAction_iteratedCovGrad_l2_coeffJetEnvelope_dataJetWindow_le_
           ((iteratedCovGrad (I := I) g₀ 0 (2 + m) l W).toSection x) := by
     intro x
     refine le_trans
-      (riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le (I := I) (M := M) g₀
+      (DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le (I := I) (M := M) g₀
         (2 + m) 2 C W q x) ?_
     rw [hCpt_sq]
     have hb_nn : 0 ≤ ∑ l ∈ Finset.range (q + 1),
@@ -5724,9 +5711,6 @@ theorem exists_coeffAction_iteratedCovGrad_l2_coeffJetEnvelope_dataJetWindow_le
       (show CmB q ≤ CmA q + CmB q by have := hCmA_nn q; linarith) hsqrt_nn
     linarith
 
-alias exists_operatorFieldApplication_iteratedCovGrad_l2_coeffJetEnvelope_dataJetWindow_le :=
-  exists_coeffAction_iteratedCovGrad_l2_coeffJetEnvelope_dataJetWindow_le
-
 theorem
     exists_deTurckSmoothRemainderDiff_sub_principalCometricTerm_smallThirdTerm_iteratedCovGrad_jet_le
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
@@ -5936,7 +5920,7 @@ theorem exists_smoothCcToTensorHs_coeffAction_fibreSmallCoeff_opNorm_le_zero
         εC ^ 2 * ∑ i ∈ Finset.range 1,
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 2) x (W₂.toSection x) := by
     intro x
-    have hgrid := riemannianFiberNormSq_iteratedCovGrad_comp_diagonalProductGrid_le
+    have hgrid := DifferentialGeometry.Analysis.Spectral.operatorFieldApplication_iteratedCovGrad_diagonalProductGrid_le
       (I := I) (M := M) g₀ (2 + 2) 2 C₂ W₂ 0 x
     rw [show Finset.range (0 + 1) = Finset.range 1 from rfl, Finset.sum_range_one] at hgrid
     rw [show Finset.range (0 + 1 - 0) = Finset.range 1 from rfl,

@@ -194,9 +194,6 @@ theorem mem_range_I_inclH_iff (y : E) :
     y ∈ Set.range (I ∘ hI.inclH) ↔ ∃ x : hI.boundaryH, I (hI.inclH x) = y := by
   rfl
 
-theorem isClosed_range_I_inclH : IsClosed (Set.range (I ∘ hI.inclH)) :=
-  hI.inclH_isClosed_image
-
 omit hI in
 theorem isClosed_frontier_range :
     IsClosed (frontier (Set.range I)) := isClosed_frontier
@@ -238,13 +235,6 @@ section NullSetDerived
 
 variable (I : ModelWithCorners ℝ E H) [hI : HasSmoothBoundary E H I]
 variable [FiniteDimensional ℝ E]
-
-theorem range_frontier_basisAddHaar_volume_zero :
-    letI : MeasurableSpace E := borel E
-    haveI : BorelSpace E := ⟨rfl⟩
-    ((Module.finBasis ℝ E).addHaar : MeasureTheory.Measure E)
-        (frontier (Set.range I)) = 0 := by
-  exact hI.range_frontier_basis_addHaar_zero
 
 theorem range_inclH_basisAddHaar_volume_zero :
     letI : MeasurableSpace E := borel E

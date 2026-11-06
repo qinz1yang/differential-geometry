@@ -115,7 +115,7 @@ theorem metricComparisonEndomorphism_pairing_balance
     Icc_subset_metricPerturbationPathDomain hdelta_lt (by norm_num) hs
   have hsdelta : s ∈ metricPerturbationPathDomain (δ := delta) (δ' := delta) :=
     Icc_subset_metricPerturbationPathDomain hdelta_lt hdelta_lt hs
-  apply riemannianMetric_eq_of_inner
+  apply DifferentialGeometry.SmoothRiemannianMetric.ext_inner
   intro x v w
   change
     (metricPerturbationPath (I := I) g W 0 hdelta
@@ -1241,7 +1241,7 @@ theorem exists_ricciDeTurck_top_order_pairing_decomposition
       (ccTensorBilinSymm (I := I) g (0 : SmoothCcTensor g 0 2)) delta :=
     metricPerturbation_zero_bound_at (I := I) (M := M) g hdelta_nn
   obtain ⟨LambdaR, hLambdaR, KR, hKR, qA, qB, hq, hRmain⟩ :=
-    exists_riemannPalatini_decomposition_identity_with_bounds (I := I) (M := M)
+    DifferentialGeometry.Analysis.Parabolic.exists_riemannPalatiniDecomposition (I := I) (M := M)
       g a ha hR hhalf_lt
   obtain ⟨LambdaD, hLambdaD, KD, hKD, q, epsilon, hepsilon, hDmain⟩ :=
     exists_deTurckLieCovariantDerivativeTerm_decomposition_identity_with_bounds (I := I) (M := M)

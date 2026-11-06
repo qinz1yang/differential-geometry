@@ -10,11 +10,6 @@ namespace DifferentialGeometry.Hyperboloid
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-theorem eq_of_boundaryHomeomorph_eq (hdim : 2 ≤ Module.rank ℝ E)
-    {f g : Hyperboloid E ≃ᵢ Hyperboloid F}
-    (hfg : boundaryHomeomorph f = boundaryHomeomorph g) : f = g :=
-  DifferentialGeometry.Geometry.Hyperbolic.eq_of_boundaryHomeomorph_eq hdim hfg
-
 variable {G K : Type*} [Group G] [Group K]
   [MulAction G (Hyperboloid E)] [IsIsometricSMul G (Hyperboloid E)]
   [MulAction K (Hyperboloid F)] [IsIsometricSMul K (Hyperboloid F)]
@@ -28,7 +23,7 @@ theorem isometryEquiv_smul_of_boundary_equivariant
   let a : Hyperboloid E ≃ᵢ Hyperboloid E := IsometryEquiv.constSMul γ
   let b : Hyperboloid F ≃ᵢ Hyperboloid F := IsometryEquiv.constSMul (φ γ)
   have hab : a.trans e = e.trans b := by
-    apply eq_of_boundaryHomeomorph_eq hdim
+    apply DifferentialGeometry.Geometry.Hyperbolic.eq_of_boundaryHomeomorph_eq hdim
     rw [boundaryHomeomorph_trans, boundaryHomeomorph_trans]
     apply Homeomorph.ext
     intro ξ

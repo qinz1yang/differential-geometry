@@ -278,7 +278,7 @@ theorem eventually_truncated_ball_power_bound [T3Space M] [SecondCountableTopolo
     ext v w
     exact SmoothRiemannianMetric.restrictOpen_inner G W x v w
   have hWB' : (W : Set M) ⊆ B := subset_closure.trans (hWB.trans interior_subset)
-  obtain ⟨εh, Kh, hεh, hKh, hhole⟩ := interior_hole_filling W Ghat hHR hOW hagree
+  obtain ⟨εh, Kh, hεh, hKh, hhole⟩ := exists_uniform_hole_filling_energy G W Ghat hHR hOW hagree
   obtain ⟨Ni, hNi⟩ := interior_decay_of_hole_filling_generic hεh hKh
     (show (0 : ℝ) ≤ 2 * Λ from mul_nonneg (by norm_num) hΛ0)
   obtain ⟨N₀, hN₀⟩ := eventually_atTop.mp (hbev.and (hrel (1 / 2) (by norm_num)))

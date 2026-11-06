@@ -97,28 +97,6 @@ theorem crossover_of_centered_exponential_bounds
           (Real.exp (p * c) * (∫ x, u x ^ (-p) ∂μminus)) := by ring
     _ ≤ Aplus * Aminus := hmul
 
-theorem crossover_of_centered_exponential_tails
-    (μplus μminus : Measure α)
-    [IsFiniteMeasure μplus] [IsFiniteMeasure μminus]
-    (u : α → ℝ) (hpos : ∀ x, 0 < u x)
-    {p c decay Bplus Bminus : ℝ}
-    (hp : 0 < p) (hpdecay : p < decay)
-    (hBplus : 0 ≤ Bplus) (hBminus : 0 ≤ Bminus)
-    (hmeasPlus : AEMeasurable (fun x => Real.log (u x) - c) μplus)
-    (hmeasMinus : AEMeasurable (fun x => Real.log (u x) - c) μminus)
-    (htailPlus : ∀ level : ℝ, 0 < level →
-      μplus {x | level < Real.log (u x) - c} ≤
-        ENNReal.ofReal (Bplus * Real.exp (-decay * level)))
-    (htailMinus : ∀ level : ℝ, 0 < level →
-      μminus {x | level < -(Real.log (u x) - c)} ≤
-        ENNReal.ofReal (Bminus * Real.exp (-decay * level))) :
-    (∫ x, u x ^ p ∂μplus) * (∫ x, u x ^ (-p) ∂μminus) ≤
-      (μplus.real Set.univ + Bplus * p / (decay - p)) *
-        (μminus.real Set.univ + Bminus * p / (decay - p)) := by
-  exact MeasureTheory.integral_rpow_mul_integral_rpow_neg_le_of_exponential_tails
-    μplus μminus u hpos hp hpdecay hBplus hBminus hmeasPlus hmeasMinus
-    htailPlus htailMinus
-
 theorem crossover_of_centered_level_set_decay
     (μplus μminus : Measure α)
     [IsFiniteMeasure μplus] [IsFiniteMeasure μminus]
@@ -176,7 +154,8 @@ theorem crossover_of_centered_level_set_decay
       ring
     rw [harg] at h
     exact h
-  exact crossover_of_centered_exponential_tails μplus μminus u hpos hp hpdecay
+  exact MeasureTheory.integral_rpow_mul_integral_rpow_neg_le_of_exponential_tails
+    μplus μminus u hpos hp hpdecay
     (mul_nonneg (by positivity) ENNReal.toReal_nonneg)
     (mul_nonneg (by positivity) ENNReal.toReal_nonneg)
     hmeasPlus hmeasMinus htailPlus htailMinus

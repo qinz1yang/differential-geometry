@@ -203,7 +203,7 @@ theorem remainder_subset_source (Z : BoundaryZeroDomains C Bs)
   have hpos : 0 < distanceToBoundary W g p :=
     lt_of_lt_of_le (ENNReal.ofReal_pos.mpr (by norm_num)) h35
   have hpi := mem_interior_of_distanceToBoundary_pos W g hpos
-  rw [← coe_pieceInterior_top W] at hpi
+  rw [← DifferentialGeometry.Geometry.Boundary.coe_pieceInterior_top W] at hpi
   let q : W.pieceInterior ⊤ := ⟨p, hpi⟩
   have hqM : q.val ∈ Kc.M₂ := hpM
   have hU : {x : W.pieceInterior ⊤ | ENNReal.ofReal 35 ≤ distanceToBoundary W g x} ⊆

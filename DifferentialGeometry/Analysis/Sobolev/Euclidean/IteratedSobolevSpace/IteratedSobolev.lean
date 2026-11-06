@@ -66,10 +66,6 @@ def MemWkp : ℕ → ℝ≥0∞ → (E → ℝ) → Set E → Prop
       DeGiorgi.MemW1p p u Ω ∧
         ∀ i : Fin d, MemWkp (d := d) k p (chosenWeakPartialOrZero p i u Ω) Ω := Iff.rfl
 
-theorem MemWkp.zero_iff_memLp
-    {p : ℝ≥0∞} {u : E → ℝ} {Ω : Set E} :
-    MemWkp (d := d) 0 p u Ω ↔ MemLp u p (volume.restrict Ω) := Iff.rfl
-
 theorem MemWkp.one_iff_memW1p
     {p : ℝ≥0∞} {u : E → ℝ} {Ω : Set E} :
     MemWkp (d := d) 1 p u Ω ↔ DeGiorgi.MemW1p p u Ω := by

@@ -111,7 +111,7 @@ private theorem affine_energy_compactness
       ((mul_le_mul_of_nonneg_left (hgrad i n) (Nat.cast_nonneg _)).trans
         (le_add_of_nonneg_left (mul_nonneg hP (hR i)))))
   obtain ⟨φ, v, hφ, hvLp, hv, hlim, _, hvK⟩ :=
-    Analysis.Sobolev.rellich_kondrachov_H01_sub_seq_euclidean_closed_image
+    Analysis.Sobolev.rellich_kondrachov_of_sub_memW01p
       hΩ hΩb u b (MemLp.of_eval_piLp fun i => (hb i).memLp) hu S hfun hsum hK huK
   have hcoord (i : ι) : Tendsto (fun n => eLpNorm
       (fun x => (u (φ n) x i - b x i) - (v x i - b x i)) 2

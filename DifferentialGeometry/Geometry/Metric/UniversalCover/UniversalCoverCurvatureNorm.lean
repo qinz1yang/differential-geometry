@@ -37,13 +37,6 @@ theorem metricRmNormSq_lifted_bound_on
   rw [UniversalCover.normSq0S_metricRm04At_liftedMetric]
   exact hbound t ht (UniversalCover.proj x')
 
-theorem metricRm04_lifted_mem_sectionalNonnegativeCone_iff
-    (g : SmoothRiemannianMetric I M) (x' : UniversalCover M) :
-    metricRm04At (I := I) (UniversalCover.liftedMetric (I := I) g) x' ∈
-        tensor04SectionalNonnegativeCone (I := I) ↔
-      metricRm04At (I := I) g (UniversalCover.proj x') ∈
-        tensor04SectionalNonnegativeCone (I := I) := by
-  exact UniversalCover.metricRm04_lifted_mem_sectionalNonnegativeCone_iff (I := I) g x'
 
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

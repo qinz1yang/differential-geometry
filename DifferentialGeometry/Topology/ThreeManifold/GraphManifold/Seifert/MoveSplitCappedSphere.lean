@@ -94,15 +94,6 @@ namespace TorusPresentation
 
 variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
 
-theorem cutMap_eq_of_isInteriorPoint {x y : T.cutCarrier.Carrier}
-    (hx : T.cutCarrier.model.IsInteriorPoint x) (h : T.cutMap x = T.cutMap y) : x = y := by
-  have hq : T.pairing.quotientMap x = T.pairing.quotientMap y := T.reconstruction.injective h
-  rcases (Quotient.exact hq : T.pairing.gluing.rel x y) with he | ⟨d, hd, -⟩
-  · exact he
-  · have hb : x ∈ T.cutCarrier.model.boundary T.cutCarrier.Carrier := by
-      rw [T.cut_boundary_exhausted]
-      exact Or.inl (mem_iUnion.2 ⟨d, hd⟩)
-    exact absurd hx ((ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint _).mp hb)
 
 theorem eq_of_mem_piece' {x : T.cutCarrier.Carrier} {i i' : Fin T.components.count}
     (hi : x ∈ T.components.piece i) (hi' : x ∈ T.components.piece i') : i = i' := by
@@ -141,7 +132,7 @@ theorem pieceChart_injOn {q q' : ℂ × Circle}
     (hgi : g q.1 = g q'.1 → q.1 = q'.1) (h : T.pieceChart i B Θ g q = T.pieceChart i B Θ g q') :
     q = q' := by
   obtain ⟨hint, -⟩ := T.pieceChart_isInteriorPoint i B Θ g hg
-  have e := Θ.injective (Subtype.ext (T.cutMap_eq_of_isInteriorPoint hint h))
+  have e := Θ.injective (Subtype.ext (T.eq_of_cutMap_eq_of_interior hint h))
   simp only [Prod.mk.injEq] at e
   exact Prod.ext (hgi e.1) e.2
 
@@ -152,7 +143,7 @@ theorem pieceChart_ne {i' : Fin T.components.count} (hii : i ≠ i') {k' : ℕ} 
     T.pieceChart i B Θ g q ≠ T.pieceChart i' B' Θ' g' q' := by
   intro h
   obtain ⟨hint, -⟩ := T.pieceChart_isInteriorPoint i B Θ g hg
-  have e := T.cutMap_eq_of_isInteriorPoint hint h
+  have e := T.eq_of_cutMap_eq_of_interior hint h
   have h1 := (Θ (g q.1, q.2)).property
   have h2 := (Θ' (g' q'.1, q'.2)).property
   rw [← e] at h2
@@ -164,7 +155,7 @@ theorem cutMap_ne_pieceChart {y : T.cutCarrier.Carrier}
     T.cutMap y ≠ T.pieceChart i B Θ g q := by
   intro h
   obtain ⟨hint, -⟩ := T.pieceChart_isInteriorPoint i B Θ g hg
-  have e := T.cutMap_eq_of_isInteriorPoint hint h.symm
+  have e := T.eq_of_cutMap_eq_of_interior hint h.symm
   rw [e] at hint
   exact (ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint _).mp hy hint
 

@@ -29,14 +29,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : ℕ → Type*} [∀ i, MetricSpace (M i)] [∀ i, ChartedSpace H (M i)]
   [∀ i, IsManifold I ∞ (M i)]
 
-theorem eq_of_expMap_smul_eq_on_Icc {r : ℕ∞} (hr : 1 ≤ r)
-    (G : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : N → Type _))
-    {x : N} {u u' : TangentSpace I x} {δ : ℝ} (hδ : 0 < δ)
-    (h : ∀ s ∈ Icc 0 δ, G.expMap (⟨x, s • u⟩ : TangentBundle I N) =
-      G.expMap (⟨x, s • u'⟩ : TangentBundle I N)) :
-    u = u' := by
-  exact DifferentialGeometry.Geometry.Riemannian.Exponential.expMap_injective_on_ray hr G hδ h
-
 section Shift
 
 variable {W : Type*} [MetricSpace W]
@@ -162,7 +154,7 @@ theorem eq_of_mem_finiteMinimizingDirectionsTo_vertical_shift [CompleteSpace N] 
     (hu' : u' ∈ G.finiteMinimizingDirectionsTo
       {Φ.symm (WithLp.toLp 2 ((Φ x).fst + ℓ, (Φ x).snd))} x) :
     u = u' :=
-  eq_of_expMap_smul_eq_on_Icc hr G hℓ fun s hs =>
+  DifferentialGeometry.Geometry.Riemannian.Exponential.expMap_injective_on_ray hr G hℓ fun s hs =>
     (expMap_smul_eq_vertical_of_mem hr G hGnorm Φ hℓ x hu s hs).trans
       (expMap_smul_eq_vertical_of_mem hr G hGnorm Φ hℓ x hu' s hs).symm
 

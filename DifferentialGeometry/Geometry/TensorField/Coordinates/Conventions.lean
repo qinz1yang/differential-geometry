@@ -148,19 +148,7 @@ end Components
 
 section Contractions
 
-@[simp]
-theorem model_contract_trace_first_upper_first_lower_apply
-    (r s : Nat) (T : TensorRSModel (1 + r) (s + 1) K E) :
-    modelContractTrace (𝕜 := K) (E := E) r s T =
-      ∑ i : Fin (Module.finrank K E),
-        (modelContractCovariantBilinear
-          (𝕜 := K) (E := E) r s
-          ((Module.finBasis K E) i))
-          ((modelContractContravariantFirstBilinear
-            (𝕜 := K) (E := E) r (s + 1)
-            (modelCovectorOfCLM (𝕜 := K) (E := E)
-              ((Module.finBasis K E).cDualBasis i))) T) := by
-  exact model_contract_trace_apply (𝕜 := K) (E := E) r s T
+attribute [simp] DifferentialGeometry.Tensor0SBundle.model_contract_trace_apply
 
 @[simp]
 theorem contract_contravariant_first_model_apply

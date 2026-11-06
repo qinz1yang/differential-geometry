@@ -466,7 +466,7 @@ theorem neck_alternatives_of_local_flow_limit_at_shifted_times {alpha : ℝ} (ha
         ChartedSpace.locallyPathConnectedSpace ThreeSpace P.M
       exact pathConnectedSpace_iff_connectedSpace.mpr hconn
     obtain ⟨k, hk, hxk, hyk, hcomp⟩ :=
-      exists_mem_connectedComponent_of_monotone_cover hVmono hVcover x y k₀
+      DifferentialGeometry.Topology.exists_mem_connectedComponent_of_monotone_cover hVmono hVcover x y k₀
     have hle : metricScalarAt (G s) y ≤ C2' * a := by
       refine le_of_tendsto_of_tendsto (hlimpt k hk ⟨y, hyk⟩)
         ((hlimpt k hk ⟨x, hxk⟩).const_mul C2') ?_

@@ -85,7 +85,7 @@ theorem seqCenterD_dist_le
       dist (seqCenterD (I := I) hd P L k gamma)
         (X.obj (L.φ k)).basepoint := by
     unfold seqRadius
-    exact OrderedNet.netRadius_of_center _ _ _ gamma hk
+    exact Metric.OrderedNet.netRadius_of_center _ _ _ gamma hk
   rw [← hr]
   exact (seqRadius_mem hd hD P (L.φ k) gamma).2
 

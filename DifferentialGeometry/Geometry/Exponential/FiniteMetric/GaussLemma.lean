@@ -158,7 +158,7 @@ theorem hasDerivAt_gauss_pairing (hr : 2 ≤ r) (x : M) (v w : E) {t₀ : ℝ}
       (g.inner x : E →L[ℝ] E →L[ℝ] ℝ).hasFDerivAt.comp_hasDerivAt 0 hu
     have h := hgu.clm_apply hu
     simpa only [zero_smul, add_zero] using h
-  have hker := DifferentialGeometry.MetricKoszul.hasDerivAt_gauss_chart hZ hflow hB
+  have hker := DifferentialGeometry.MetricSpray.hasDerivAt_inner_velocity_variation hZ hflow hB
     (g.isCoercive_chartInner q₀.proj htarget) (fun a b => g.chartInner_symm q₀.proj _ a b)
     hspeed hq
   have hval : (g.inner x w v + g.inner x v w) / 2 = g.inner x v w := by

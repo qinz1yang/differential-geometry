@@ -78,9 +78,6 @@ theorem hasDerivAt_foldStretch (a s₀ μ t : ℝ) :
       DifferentialGeometry.Analysis.smoothStep t * (μ - a))) t
   exact DifferentialGeometry.Analysis.hasDerivAt_smoothStretch a s₀ μ t
 
-theorem isLocalDiffeomorphAt_of_hasDerivAt {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ f) {t d : ℝ}
-    (hd : HasDerivAt f d t) (hd0 : d ≠ 0) : IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ f t := by
-  simpa using DifferentialGeometry.Analysis.isLocalDiffeomorphAt_of_hasDerivAt hf hd hd0
 
 variable {a s₀ μ : ℝ} (ha : 0 < a) (haμ : a ≤ μ) (hs₀ : 0 < s₀)
 include ha haμ hs₀

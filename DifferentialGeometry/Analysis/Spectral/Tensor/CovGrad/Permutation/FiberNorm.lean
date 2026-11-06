@@ -149,13 +149,6 @@ end DifferentialGeometry
 
 namespace DifferentialGeometry.Integral.Connection
 
-alias exists_iteratedCovGrad_rs_toModel_domDomCongr :=
-  DifferentialGeometry.Analysis.Spectral.exists_iteratedCovGrad_rs_toModel_domDomCongr
-alias riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr :=
-  DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr
-alias riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq :=
-  DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq
-
 end DifferentialGeometry.Integral.Connection
 
 end

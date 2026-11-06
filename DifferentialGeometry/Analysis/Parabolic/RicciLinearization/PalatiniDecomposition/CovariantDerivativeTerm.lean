@@ -2280,7 +2280,7 @@ private lemma palatiniCovDerivTerm_neg_one_normSq
         ((iteratedCovGrad (I := I) g r s j ((-1 : ℝ) • A)).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
         ((iteratedCovGrad (I := I) g r s j A).toSection x) := by
-  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real]
+  rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul]
   have hsec : (((-1 : ℝ) • iteratedCovGrad (I := I) g r s j A).toSection x) =
       (-1 : ℝ) • (iteratedCovGrad (I := I) g r s j A).toSection x := by
     rw [SmoothCcTensor.toSection_smul]
@@ -2822,7 +2822,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_backgroundDifference_l2JetWindo
   have hPball : ∀ j : ℕ, j ≤ a + 2 →
       ‖iteratedCovGrad (I := I) g₀ 0 2 j (convexPerturbation (I := I) g₀ T 0 s)‖ ≤ R := by
     intro j hj
-    rw [hcP, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs]
+    rw [hcP, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul, norm_smul, Real.norm_eq_abs]
     calc |s| * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤
         1 * ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ :=
           mul_le_mul_of_nonneg_right habs (norm_nonneg _)
@@ -2833,7 +2833,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_backgroundDifference_l2JetWindo
   refine mul_le_mul_of_nonneg_left ?_ (hK_nn i)
   refine add_le_add le_rfl ?_
   refine Finset.sum_le_sum (fun j _ => ?_)
-  rw [hcP, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, norm_smul, Real.norm_eq_abs, mul_pow]
+  rw [hcP, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul, norm_smul, Real.norm_eq_abs, mul_pow]
   have h1 : |s| ^ 2 ≤ 1 := by nlinarith [abs_nonneg s]
   nlinarith [sq_nonneg ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖, h1,
     norm_nonneg (iteratedCovGrad (I := I) g₀ 0 2 j T)]

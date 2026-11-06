@@ -45,7 +45,7 @@ theorem redVolume_ge_of_lowActionPatch (R : RetainedCoreHistory.{u}) {Bf : ℝ}
         (R.toHistory.activeStage t) hle t Bf 0 w x q ≤ ((2 * C * w : ℝ) : WithTop ℝ)) :
     ENNReal.ofReal (κ₀ * Real.exp (-C) * (4 * Real.pi) ^ (-(3 / 2 : ℝ))) ≤
       R.reducedVolume (R.toHistory.activeStage t) x t w := by
-  rw [RetainedCoreHistory.reducedVolume_eq_of_scalar_lower_bound_le hBf
+  rw [RetainedCoreHistory.reducedVolume_eq_lintegral_of_scalar_lower_bound_le R hBf
     (R.toHistory.activeStage t) x t w le_rfl hle]
   set densityLower := ENNReal.ofReal (Real.exp
     (-C - (3 / 2 : ℝ) * Real.log (w ^ 2) -

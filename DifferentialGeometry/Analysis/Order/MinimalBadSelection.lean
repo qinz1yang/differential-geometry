@@ -26,21 +26,4 @@ theorem time_radius_slack {t u r q ρ θ : ℝ}
   have hgap := mul_le_mul_of_nonneg_left hρ2 (by linarith : 0 ≤ 1 - θ ^ 2)
   nlinarith
 
-theorem exists_bad_without_smaller_predecessor
-    {ι : Type*} (time radius : ι → ℝ) (bad : Set ι)
-    (hne : bad.Nonempty) {ρ θ : ℝ} (hρ : 0 < ρ) (hθ : 0 ≤ θ) (hθ1 : θ < 1)
-    (htime : ∀ i ∈ bad, 0 ≤ time i) (hfloor : ∀ i ∈ bad, ρ ≤ radius i) :
-    ∃ i ∈ bad, ∀ j, time j ≤ time i → 0 ≤ radius j → radius j ≤ θ * radius i → j ∉ bad := by
-  exact DifferentialGeometry.Analysis.Order.exists_bad_without_smaller_predecessor
-    time radius bad hne hρ hθ hθ1 htime hfloor
-
-theorem depth_sup_ge_of_extension (S : Set ℝ) {τ c : ℝ}
-    (hbounded : BddAbove S) (hc : 0 < c)
-    (hτ : 0 ≤ sSup S)
-    (hextend : ∀ v : ℝ, 0 ≤ v → v < sSup S → v < τ → v + c ∈ S)
-    (hzero : 0 ∈ S → c ∈ S) (hzero_mem : sSup S = 0 → 0 ∈ S) :
-    τ ≤ sSup S := by
-  exact DifferentialGeometry.Analysis.Order.le_sSup_of_add_mem
-    S hbounded hc hτ hextend hzero hzero_mem
-
 end DifferentialGeometry.RicciFlow.LongTime

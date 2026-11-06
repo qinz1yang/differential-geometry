@@ -285,7 +285,9 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
       let zN := overlapCastPoint hstage z
       have hzN : HEq z zN := (overlapCastPoint_heq hstage z).symm
       have hmem := (closed_ball_iff hstage hmetric hpoint hzN).mp hz
-      exact (congrArg (fun q : ℝ => r ^ 4 * q) (normSq_eq_of_metric_heq hstage hmetric hzN)).le.trans
+      exact (congrArg (fun q : ℝ => r ^ 4 * q)
+          (DifferentialGeometry.RicciFlow.Surgery.Topology.curvature_normSq_eq_of_metric_heq
+            (hP := hstage) (hg := hmetric) (hx := hzN))).le.trans
         (hnearN zN hmem)
     have hcontact (z : (H.stageAt T).Carrier)
         (hz : r ^ 4 * normSq0S gT z 4 (metricRm04At gT z) = 1) :
@@ -294,7 +296,9 @@ theorem exists_test_volume_in_same_observation_of_large_reserve
       let zN := overlapCastPoint hstage z
       have hzN : HEq z zN := (overlapCastPoint_heq hstage z).symm
       have heq : r ^ 4 * normSq0S gN zN 4 (metricRm04At gN zN) = 1 :=
-        (congrArg (fun q : ℝ => r ^ 4 * q) (normSq_eq_of_metric_heq hstage hmetric hzN)).symm.trans hz
+        (congrArg (fun q : ℝ => r ^ 4 * q)
+          (DifferentialGeometry.RicciFlow.Surgery.Topology.curvature_normSq_eq_of_metric_heq
+            (hP := hstage) (hg := hmetric) (hx := hzN))).symm.trans hz
       obtain ⟨V, hV⟩ := hcontactN zN heq
       obtain ⟨V', hV', _⟩ := overlap_spatialWitness_transport
         hstage.symm hmetric.symm hzN.symm V hV

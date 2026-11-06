@@ -96,18 +96,13 @@ theorem wallSide_zero_eq_proj (z : ℂ) :
     Real.sin_neg]
   ring
 
-theorem norm_pos_add_re {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) : 0 < ‖z‖ + z.re := by
-  have := (σ.re_mem hz).1
-  have := norm_pos_iff.2 h0
-  linarith
-
 theorem discAngle_mem {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
     0 ≤ discAngle z ∧ discAngle z ≤ σ.θ₃ ∧ (0 < σ.wallSide 0 z → 0 < discAngle z) ∧
       (0 < σ.wallSide 1 z → discAngle z < σ.θ₃) ∧ (σ.wallSide 0 z = 0 → discAngle z = 0) ∧
       (σ.wallSide 1 z = 0 → discAngle z = σ.θ₃) := by
   have h1 := hz 1
   rw [wallSide_one_eq_rotThree] at h1 ⊢
-  exact discAngle_sector σ.θ₃_pos σ.θ₃_le (σ.norm_pos_add_re hz h0) (hz 0) h1
+  exact discAngle_sector σ.θ₃_pos σ.θ₃_le (σ.cof_pos_zero_three_left hz h0) (hz 0) h1
 
 theorem psiOne_mem {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : z ≠ σ.vertexOne) :
     0 ≤ σ.psiOne z ∧ σ.psiOne z ≤ σ.θ₁ := by
@@ -437,7 +432,7 @@ theorem mem_goodSet {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
   · have hn := σ.norm_ge_of_vertexOne z
     have h13 := σ.radOne_add_radThree
     refine Or.inl (Or.inr ⟨⟨by linarith, by linarith, hw, by linarith,
-      σ.foldBlend_gt_of_cornerOne hz h0 j1⟩, d1, σ.norm_pos_add_re hz h0,
+      σ.foldBlend_gt_of_cornerOne hz h0 j1⟩, d1, σ.cof_pos_zero_three_left hz h0,
       σ.three_halves_lt_re_bridgeOne hz (by linarith)⟩)
   by_cases j2 : ‖z - σ.vertexTwo‖ = σ.radTwo - σ.cornerShrink
   · have hn := σ.norm_ge_of_vertexTwo z

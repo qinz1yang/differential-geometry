@@ -229,13 +229,13 @@ theorem isInteriorPoint_of_mem_interior (x : W.pieceInterior ⊤) :
     W.model.IsInteriorPoint (x : W.Carrier) := by
   have h : (x : W.Carrier) ∈ ((W.pieceInterior ⊤ : TopologicalSpace.Opens W.Carrier) :
       Set W.Carrier) := x.2
-  rw [coe_pieceInterior_top] at h
+  rw [DifferentialGeometry.Geometry.Boundary.coe_pieceInterior_top] at h
   exact h
 
 theorem mem_pieceInterior_of_isInteriorPoint {y : W.Carrier}
     (hy : W.model.IsInteriorPoint y) :
     y ∈ ((W.pieceInterior ⊤ : TopologicalSpace.Opens W.Carrier) : Set W.Carrier) := by
-  rw [coe_pieceInterior_top]
+  rw [DifferentialGeometry.Geometry.Boundary.coe_pieceInterior_top]
   exact hy
 
 theorem mfderiv_comp_val_ne_zero {f : W.Carrier → ℝ}

@@ -108,13 +108,6 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
     [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-theorem gluedFamily_eq_left
-    (g_fam r : ℝ → SmoothRiemannianMetric I M) (omega : ℝ) :
-    ∀ s : ℝ, s < omega → gluedFamily (I := I) g_fam r omega s = g_fam s :=
-  fun _ hs => gluedFamily_of_lt (I := I) g_fam r omega hs
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem gluedFamily_at_endpoint
     (g_fam r : ℝ → SmoothRiemannianMetric I M) (omega : ℝ) :
     gluedFamily (I := I) g_fam r omega omega = r 0 := by
@@ -383,7 +376,7 @@ theorem ricci_flow_extends_construction
     gluedFamily_pde_cross_of_matching (I := I) g_fam r limit.limitMetric
       hαomega hr0 hleft hcont hderiv_lim
   refine ⟨ε, hε, gluedFamily (I := I) g_fam r omega, ?_, ?_, ?_, ?_⟩
-  · exact gluedFamily_eq_left (I := I) g_fam r omega
+  · exact fun s hs => gluedFamily_of_lt (I := I) g_fam r omega hs
   · exact hglue.gram_smooth
   · exact hglue.gram_cont
   · exact gluedFamily_pde (I := I) g_fam r hαomega hε hεT hleft hr_pde hcross

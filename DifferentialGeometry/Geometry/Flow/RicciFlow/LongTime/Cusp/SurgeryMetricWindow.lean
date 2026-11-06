@@ -88,7 +88,7 @@ theorem stageMetric_quad_continuousOn (H : ObservedHistory.{u})
         exact h
     · refine ⟨univ, subset_univ _, ?_⟩
       simp only [ObservedHistory.stageMetric, Fin.lastCases_last, hlt, ↓reduceDIte]
-      exact ((metricQuad_cont (H.initialMetric (Fin.last H.eventCount))).comp
+      exact ((DifferentialGeometry.Geometry.continuous_metric_quadraticForm (H.initialMetric (Fin.last H.eventCount))).comp
         continuous_snd).continuousOn
   | cast i =>
     refine ⟨Ico (H.time i.castSucc) (H.time i.succ), ?_, ?_⟩

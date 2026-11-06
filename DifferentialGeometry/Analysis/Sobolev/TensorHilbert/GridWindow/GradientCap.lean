@@ -253,7 +253,7 @@ theorem capReindex (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 
     HasCapWin (I := I) (M := M) g₀ P
       (reindexCoefficientInputSlots (I := I) (M := M) g₀ r c X ρ) K := by
   intro i x
-  rw [riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ r c X ρ i x]
+  rw [DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ r c X ρ i x]
   exact hX i x
 
 omit [SigmaCompactSpace M] in
@@ -263,7 +263,7 @@ theorem capDdc (g₀ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     HasCapWin (I := I) (M := M) g₀ P
       (rsDomDomCongrSection (I := I) (M := M) g₀ r c σ X) K := by
   intro i x
-  rw [riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M) g₀ r c σ X
+  rw [DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M) g₀ r c σ X
     (rsDomDomCongrSection (I := I) (M := M) g₀ r c σ X)
     (fun y d => by rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) i x]
   exact hX i x

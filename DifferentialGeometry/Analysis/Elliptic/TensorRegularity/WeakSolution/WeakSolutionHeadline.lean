@@ -228,22 +228,6 @@ lemma contDiff_mul_chartTest
   intro y hy
   rw [image_eq_zero_of_notMem_tsupport hy, mul_zero]
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma euclidPartial_contDiffOn_chartTarget
-    (α : M) (l : Fin (Module.finrank ℝ E))
-    {u : EuclN → ℝ}
-    (hu : ContDiffOn ℝ ∞ u (chartTargetEuclid (I := I) (M := M) α)) :
-    ContDiffOn ℝ ∞ (euclidPartial (E := E) l u)
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  have h := ContDiffOn.clm_fderiv (E := EuclN) hu
-    (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
-      (I := I) (M := M) α)
-    (ContinuousLinearMap.apply ℝ ℝ (EuclideanSpace.single l 1))
-  convert h using 1
-  funext z
-  rfl
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 lemma integrable_of_contDiff_hasCompactSupport
     {P : EuclN → ℝ} (hP : ContDiff ℝ ∞ P) (hP_cs : HasCompactSupport P) :
@@ -490,7 +474,7 @@ theorem tensorComponent_chartBilinIdentity
       (fun y => euclidPartial (E := E) l
           (weightedGradCoeff (I := I) (M := M) g r s T α P₀ l) y * φ y) :=
     fun l => contDiff_mul_chartTest (I := I) (M := M) α
-      (euclidPartial_contDiffOn_chartTarget (I := I) (M := M) α l
+      (euclidPartial_contDiffOn_target (I := I) (M := M) α l
         (weightedGradCoeff_contDiffOn (I := I) (M := M) g r s T α P₀ l)) hφ'
       hφ_support
   have hP_principal : ContDiff ℝ ∞
@@ -507,7 +491,7 @@ theorem tensorComponent_chartBilinIdentity
                 g r s T α P₀) x) (EuclideanSpace.single i 1)) *
               ((fderiv ℝ φ x) (EuclideanSpace.single j 1))) :=
       ContDiff.sum (fun i _ => ContDiff.sum (fun j _ =>
-        (((tensorPrincipalForm (I := I) (M := M) g α hK hK_target).contDiff_a
+        (((tensorPrincipalForm (I := I) (M := M) g α hK hK_target).smooth_a
           i j).mul ((hu_cd.fderiv_right (m := ∞)
           (by rw [show (∞ : WithTop ℕ∞) + 1 = ∞ from rfl])).clm_apply
           contDiff_const)).mul ((hφ'.fderiv_right (m := ∞)
@@ -906,7 +890,7 @@ theorem tensorComponent_chartBilinIdentity
           euclidPartial (E := E) l
             (weightedGradCoeff (I := I) (M := M) g r s T α P₀ l) y) * φ y) :=
       contDiff_mul_chartTest (I := I) (M := M) α
-        (ContDiffOn.sum (fun l _ => euclidPartial_contDiffOn_chartTarget
+        (ContDiffOn.sum (fun l _ => euclidPartial_contDiffOn_target
           (I := I) (M := M) α l
           (weightedGradCoeff_contDiffOn (I := I) (M := M) g r s T α P₀ l)))
         hφ' hφ_support

@@ -20,16 +20,12 @@ namespace DifferentialGeometry.Geometry.FiniteSoul
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-theorem isCompact_convexHull_of_isCompact {K : Set E} (hK : IsCompact K) :
-    IsCompact (convexHull ℝ K) :=
-  DifferentialGeometry.Analysis.Convex.isCompact_convexHull_of_isCompact hK
-
 theorem exists_neg_pairing_of_zero_notMem_convexHull (B : E →L[ℝ] E →L[ℝ] ℝ)
     (hsymm : ∀ u w, B u w = B w u) (hpos : ∀ u, u ≠ 0 → 0 < B u u) {K : Set E}
     (hKc : IsCompact K) (hKne : K.Nonempty) (h0 : (0 : E) ∉ convexHull ℝ K) :
     ∃ v : E, B v v = 1 ∧ ∀ u ∈ K, B v u < 0 := by
   set C := convexHull ℝ K with hC
-  have hCc : IsCompact C := isCompact_convexHull_of_isCompact hKc
+  have hCc : IsCompact C := DifferentialGeometry.Analysis.Convex.isCompact_convexHull_of_isCompact hKc
   have hCne : C.Nonempty := hKne.mono (subset_convexHull ℝ K)
   have hcont : Continuous (fun u : E => B u u) :=
     B.continuous₂.comp (continuous_id.prodMk continuous_id)

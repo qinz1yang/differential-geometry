@@ -72,8 +72,8 @@ theorem NewmanInnerModel.exists_engulfing (d : NewmanInnerModel K L H F X raw Y 
         (preimage_mono (union_subset_union_right C inter_subset_left)))).trans hnew
   have hHpoly : isSubcomplexSpace K H.space := .of_faces_subset hHK
   have hHYK : H.space ∪ Y ⊆ K.space :=
-    union_subset (subcomplex_space_subset K H hHK)
-      (d.block_local.trans (subcomplex_space_subset K d.localComplex d.local_subcomplex))
+    union_subset (DifferentialGeometry.Topology.PiecewiseLinear.space_mono_of_faces_subset (K := K) (L := H) hHK)
+      (d.block_local.trans (DifferentialGeometry.Topology.PiecewiseLinear.space_mono_of_faces_subset (K := K) (L := d.localComplex) d.local_subcomplex))
   have hHsk : H.space ⊆ (skeleton K p).space := by
     intro x hx
     obtain ⟨s, hs, hxs⟩ := SimplicialComplex.mem_space_iff.mp hx

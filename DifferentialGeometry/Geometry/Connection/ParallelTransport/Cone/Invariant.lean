@@ -56,10 +56,7 @@ theorem ofBasepoint_transport_apply
     (ofBasepoint V x₀ e).transport x y v = e y ((e x).symm v) :=
   rfl
 
-@[simp]
-theorem transport_self (P : LinearIsometricTransport V) (x : X) :
-    P.transport x x = LinearIsometryEquiv.refl ℝ (V x) :=
-  P.transport_refl x
+attribute [simp] DifferentialGeometry.Geometry.Connection.LinearIsometricTransport.transport_refl
 
 @[simp]
 theorem transport_trans_apply (P : LinearIsometricTransport V) (x y z : X) (v : V x) :

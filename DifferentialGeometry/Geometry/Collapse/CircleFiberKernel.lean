@@ -103,12 +103,6 @@ theorem isProperMap_diskPreimageMap [T2Space M] {W : Set M} (hW : IsOpen W) {η 
   exact hK.of_isClosed_subset ((hη.mono hKW).preimage_isClosed_of_isClosed hK.isClosed
     hC'.isClosed) inter_subset_left
 
-theorem sigmaCompactSpace_of_isProperMap {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    [SigmaCompactSpace Y] {f : X → Y} (hf : IsProperMap f) : SigmaCompactSpace X :=
-  ⟨⟨fun n => f ⁻¹' compactCovering Y n,
-    fun n => hf.isCompact_preimage (isCompact_compactCovering Y n), by
-      rw [← preimage_iUnion, iUnion_compactCovering, preimage_univ]⟩⟩
-
 theorem exists_trivial_proper_submersion_of_enclosure [FiniteDimensional ℝ E] [I.Boundaryless]
     [IsManifold I ∞ M] [T2Space M]
     {W : Set M} (hW : IsOpen W) {η : M → ℝ²} (hη : ContMDiffOn I 𝓘(ℝ, ℝ²) ∞ η W)

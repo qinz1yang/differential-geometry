@@ -12,31 +12,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Analysis.ODE
 
-theorem exp_integral_comparison_iff_upper_slope_bound {A rho F : ℝ → ℝ} {s t : ℝ}
-    (hst : s ≤ t) (hA : ContinuousOn A (Icc s t)) (hrho : ContinuousOn rho (Icc s t))
-    (hF : ContinuousOn F (Icc s t)) (E : Finset ℝ)
-    (h : ∀ v ∈ Ico s t, v ∉ E → ∀ ε : ℝ, ε > 0 → ∃ δ > 0,
-      ∀ h' ∈ Ioo (0 : ℝ) δ, v + h' ≤ t →
-        (A (v + h') - A v) / h' ≤ -rho v * A v + F v + ε) :
-    Real.exp (∫ w in s..t, rho w) * A t ≤ A s +
-      ∫ v in s..t, Real.exp (∫ w in s..v, rho w) * F v := by
-  have hconvA : TendstoUniformlyOn (fun _ : ℕ => A) A atTop (Icc s t) := by
-    rw [Metric.tendstoUniformlyOn_iff]
-    intro ε hε
-    filter_upwards with n x hx
-    simpa using hε
-  have hconvF : TendstoUniformlyOn (fun _ : ℕ => F) F atTop (Icc s t) := by
-    rw [Metric.tendstoUniformlyOn_iff]
-    intro ε hε
-    filter_upwards with n x hx
-    simpa using hε
-  have hmain := integral_comparison_of_uniform_limit
-    (A := fun _ : ℕ => A) (F := fun _ : ℕ => F) (Ainf := A) (Finf := F)
-    (rho := rho) (a := s) (b := t) hconvA hconvF
-    (fun _ => hA) (fun _ => hF) hrho
-    (fun _ => ⟨E, fun v hv hvE ε hε => h v ⟨hv.1.le, hv.2⟩ hvE ε hε⟩)
-  exact hmain s t le_rfl hst le_rfl
-
 private theorem exists_integral_ratio_bounds {rho : ℝ → ℝ} {a b t : ℝ}
     (hrho : ContinuousOn rho (Icc a b)) (ht : t ∈ Ico a b) {η : ℝ} (hη : 0 < η) :
     ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →

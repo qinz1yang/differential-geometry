@@ -224,17 +224,12 @@ theorem exists_unique_exterior_of_notMem_region (P : OrientedThreeStage.{u})
     fun _ hd => exterior_branch_eq_of_mem P C E hd
       (Classical.choose_spec (exists_exterior_of_notMem_region P C E hx))⟩
 
-theorem sphereEmbedding_of_region (P : OrientedThreeStage.{u}) (C : SmoothSphericalRegion P)
-    (b : C.Boundary) :
-    IsSmoothEmbedding (𝓡 2) ThreeModel ∞ (fun y : Sphere 2 => (C.sphere b y).1) :=
-  C.sphere_smooth b
-
 theorem nonempty_smoothTwoSidedCollar_of_region (P : OrientedThreeStage.{u})
     (C : SmoothSphericalRegion P) (b : C.Boundary) :
     Nonempty (DifferentialGeometry.Topology.SmoothTwoSidedCollar
       (𝓡 2) ThreeModel (fun y : Sphere 2 => (C.sphere b y).1)) :=
   DifferentialGeometry.Topology.exists_smoothTwoSidedCollar_of_smoothSphereEmbedding
-    (fun y : Sphere 2 => (C.sphere b y).1) (sphereEmbedding_of_region P C b)
+    (fun y : Sphere 2 => (C.sphere b y).1) (C.sphere_smooth b)
 
 theorem interiorImage_subset_compl_sphere (P : OrientedThreeStage.{u})
     (C : SmoothSphericalRegion P) (b : C.Boundary) :

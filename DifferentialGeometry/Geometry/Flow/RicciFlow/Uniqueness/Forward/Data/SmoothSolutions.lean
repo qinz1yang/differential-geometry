@@ -708,7 +708,7 @@ private theorem forwardUniquenessFrozenJoint (g₁ g₂ : Real → SmoothRiemann
         (Ioo a b ×ˢ (trivializationAt E (TangentSpace I) y₀).baseSet) :=
       contMDiffOn_snd
     exact (chartGramMatrix_entry_contMDiffOn (I := I) g y₀ i j).comp hsnd fun p hp => hp.2
-  exact rmChartJoint (I := I) (fun _ => g₁ t₀) (fun _ => g₂ t₀) x₀
+  exact DifferentialGeometry.Geometry.Curvature.riemannDifference_chart_jointContMDiffOn (I := I) (fun _ => g₁ t₀) (fun _ => g₂ t₀) x₀
     (fun i j => hconst (g₁ t₀) x₀ i j) (fun i j => hconst (g₂ t₀) x₀ i j) K ht
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in

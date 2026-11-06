@@ -126,7 +126,7 @@ private lemma riemannianFiberNormSqTermEq (g₀ g₁ : SmoothRiemannianMetric I 
       riemannianFiberNormSq (I := I) (M := M) g₀ 3 (4 + l) x
         ((iteratedCovGrad (I := I) g₀ 3 4 l
           (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)).toSection x) :=
-  riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M) g₀ 3 4 σ
+  DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M) g₀ 3 4 σ
     (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)
     (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 σ
       (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁))
@@ -154,7 +154,7 @@ theorem insertAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) {�
     fun l => mul_nonneg hfr_nn (mul_nonneg hfr_nn (hCcd_nn l)), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ l x
   rw [connectionDifferenceContravariantInsertionField_eq_reindex_slotExtend_two (I := I) (M := M) g₀ g₁]
-  rw [riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 3 4
+  rw [DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 3 4
     (slotExtend (I := I) (M := M) g₀ 2 3
       (slotExtend (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)))
     connectionDifferenceContrInsertionReindexPerm l x]
@@ -229,7 +229,7 @@ theorem ricciKerAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) 
         (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 σ O) ρ) = F O := by
     intro σ ρ
     simp only [hF_def]
-    rw [riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 3 4
+    rw [DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 3 4
       (rsDomDomCongrSection (I := I) (M := M) g₀ 3 4 σ O) ρ l x]
     exact riemannianFiberNormSqTermEq (I := I) (M := M) g₀ g₁ σ l x
   have h0 : F A0 = F O := harm _ _

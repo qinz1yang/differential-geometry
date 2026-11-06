@@ -11,12 +11,6 @@ namespace DifferentialGeometry.Hyperboloid
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-theorem dist_boundaryHomeomorph_sq (e : Hyperboloid E ≃ᵢ Hyperboloid F)
-    (ξ η : Metric.sphere (0 : E) 1) :
-    dist (boundaryHomeomorph e ξ) (boundaryHomeomorph e η) ^ 2 = dist ξ η ^ 2 /
-      ((lorentzExtension e (1, (ξ : E))).1 * (lorentzExtension e (1, (η : E))).1) :=
-  DifferentialGeometry.Geometry.Hyperbolic.dist_boundaryHomeomorph_sq e ξ η
-
 theorem exp_neg_dist_origin_le_boundary_time
     (e : Hyperboloid E ≃ᵢ Hyperboloid F) (ξ : Metric.sphere (0 : E) 1) :
     Real.exp (-dist (origin : Hyperboloid F) (e origin)) ≤
@@ -64,7 +58,7 @@ theorem lipschitzWith_boundaryHomeomorph (e : Hyperboloid E ≃ᵢ Hyperboloid F
     calc
       _ = dist ξ η ^ 2 /
           ((lorentzExtension e (1, (ξ : E))).1 * (lorentzExtension e (1, (η : E))).1) :=
-        dist_boundaryHomeomorph_sq e ξ η
+        DifferentialGeometry.Geometry.Hyperbolic.dist_boundaryHomeomorph_sq e ξ η
       _ ≤ dist ξ η ^ 2 / Real.exp (-b) ^ 2 :=
         div_le_div_of_nonneg_left (sq_nonneg _) (pow_pos (Real.exp_pos _) 2) hprod
       _ = (Real.exp b * dist ξ η) ^ 2 := by

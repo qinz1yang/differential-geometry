@@ -73,7 +73,7 @@ def descentGeometry (hσ : σ.θ₂ = 0) : (descentCarrier.{u} c).InteriorGeomet
       (D.isProperMap_carrierExhaust c) hC hb
   exact GeometricStructure.ofFold
     ((coordinateModelMetric .hyperbolicProduct).restrictOpen (D.descentDomain c hθ))
-    ((coordinateModelMetric_hasThurstonAtlas .hyperbolicProduct).foldRestrictOpen
+    ((coordinateModelMetric_hasThurstonAtlas .hyperbolicProduct).restrictOpen
       (D.descentDomain c hθ)) (by decide) (D.foldMap.{u} c hθ hσ) hF hsurj hcompat hcomplete
 
 theorem descentGeometry_model (hσ : σ.θ₂ = 0) :

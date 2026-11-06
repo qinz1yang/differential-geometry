@@ -362,10 +362,12 @@ instance instNormWtwokTwo
   norm T := wtwokTwoNormReal (I := I) (M := M) g k (wtwokTwoFun T)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-@[simp] lemma norm_wtwokTwo_def
+theorem norm_wtwokTwo_eq
     {g : SmoothRiemannianMetric I M} {r s : ℕ} {k : ℕ}
     (T : WtwokTwo (I := I) (M := M) g r s k) :
     ‖T‖ = wtwokTwoNormReal (I := I) (M := M) g k (wtwokTwoFun T) := rfl
+
+attribute [simp] DifferentialGeometry.Analysis.Sobolev.Tensor.norm_wtwokTwo_eq
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma wtwokTwo_normedSpace_core
@@ -403,7 +405,7 @@ lemma wtwokTwo_normedSpace_core
         eq_zero_of_wtwokTwoNorm_zero (I := I) (M := M) g hnorm0
       exact Subtype.val_injective hfun0
     · intro hT
-      rw [hT, norm_wtwokTwo_def, wtwokTwoFun_zero]
+      rw [hT, norm_wtwokTwo_eq, wtwokTwoFun_zero]
       exact wtwokTwoNormReal_zero_section (I := I) (M := M) g k
 
 instance instNormedAddCommGroupWtwokTwo
@@ -415,12 +417,6 @@ instance instNormedSpaceRealWtwokTwo
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (k : ℕ) :
     NormedSpace ℝ (WtwokTwo (I := I) (M := M) g r s k) :=
   NormedSpace.ofCore (wtwokTwo_normedSpace_core (I := I) (M := M) g r s k)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-theorem norm_wtwokTwo_eq
-    {g : SmoothRiemannianMetric I M} {r s : ℕ} {k : ℕ}
-    (T : WtwokTwo (I := I) (M := M) g r s k) :
-    ‖T‖ = wtwokTwoNormReal (I := I) (M := M) g k (wtwokTwoFun T) := rfl
 
 end Tensor
 end Sobolev

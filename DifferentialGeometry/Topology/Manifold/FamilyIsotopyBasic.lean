@@ -40,11 +40,4 @@ theorem mfderiv_slice {F : ℝ × N → M} {t : ℝ} {x : N}
   rw [h1, mfderiv_comp x hF hmd, mfderiv_prod_right]
   rfl
 
-theorem isLocalDiffeomorphAt_graphMap {F : ℝ × N → M} {J : Set ℝ} {U : Set N}
-    (hJ : IsOpen J) (hU : IsOpen U)
-    (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ F (J ×ˢ U))
-    (himm : ∀ t ∈ J, ∀ x ∈ U, Function.Injective (mfderiv I I (fun y => F (t, y)) x))
-    {p : ℝ × N} (hp : p ∈ J ×ˢ U) :
-    IsLocalDiffeomorphAt (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞ (DifferentialGeometry.Topology.Manifold.Isotopy.graphMap F) p :=
-  DifferentialGeometry.Topology.Manifold.Isotopy.isLocalDiffeomorphAt_graphMap hJ hU hF himm hp
 end DifferentialGeometry.RicciFlow.LongTime

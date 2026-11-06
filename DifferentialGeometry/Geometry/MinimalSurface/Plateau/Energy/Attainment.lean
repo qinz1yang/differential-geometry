@@ -166,7 +166,7 @@ theorem riemannianDiskEnergy_eq_inf_of_minimizing_sequence
     g (hΦ.of_le (by simp)) hN (hr.of_le (by simp)) hΦN hleft
     u hu hmin w hs hw hrep hweak hae v hvc hvw hvK q hq
   obtain ⟨qn, τn, hqn, hτn, hqnTrace, hqnUniform, hτnUniform, hqnEnergy, hhi⟩ :=
-    exists_weakly_monotone_disks_tendsto_energy_of_weak_representative
+    DifferentialGeometry.Geometry.exists_weakly_monotone_disks_tendsto_energy_of_weak_disk_representative
       g hΦ hN hr hΦN hleft γ hΓ w hw v hvc hvw hvK q hq τ hτ hτ0 hτ1 hτ2 htrace
   exact le_antisymm hlo hhi
 

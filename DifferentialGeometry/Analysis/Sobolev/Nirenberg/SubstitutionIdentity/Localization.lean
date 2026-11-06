@@ -402,7 +402,7 @@ theorem nirenberg_substitution_identity_of_eqOn
   have hdq_B_cont : ∀ i j : Fin d,
       Continuous (diffQuot k h (fun x : E => B.a x i j)) := by
     intro i j
-    exact (contDiff_diffQuot_of_contDiff (d := d) (B.contDiff_a i j) k hh).continuous
+    exact (contDiff_diffQuot_of_contDiff (d := d) (B.smooth_a i j) k hh).continuous
   have heta_sq_cpt : HasCompactSupport (fun x : E => eta x ^ 2) := by
     simpa only [pow_two, Pi.mul_def] using heta_cpt.mul_right (f' := eta)
   have hP_int : ∀ i j : Fin d, Integrable (fun x =>

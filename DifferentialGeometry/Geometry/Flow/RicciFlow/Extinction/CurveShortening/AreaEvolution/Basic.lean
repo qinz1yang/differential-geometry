@@ -748,18 +748,6 @@ theorem rfs_csf_slope_le_of_window_comparison (B : RicciBackground (I := I) (M :
         (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε := by ring
   exact (hδ h hh hb).trans_eq h2
 
-omit hBoundary hT2 hCompact hNonempty in
-theorem rfs_csf_area_comparison_ode (A rho F : ℝ → ℝ) (s t : ℝ) (hst : s ≤ t)
-    (hA : ContinuousOn A (Icc s t)) (hrho : ContinuousOn rho (Icc s t))
-    (hF : ContinuousOn F (Icc s t)) (exceptional : Finset ℝ)
-    (hDini : ∀ v ∈ Ico s t, v ∉ exceptional → ∀ ε > 0, ∃ δ > 0,
-      ∀ h ∈ Ioo (0 : ℝ) δ, v + h ≤ t →
-        (A (v + h) - A v) / h ≤ -rho v * A v + F v + ε) :
-    Real.exp (∫ w in s..t, rho w) * A t ≤ A s +
-      ∫ v in s..t, Real.exp (∫ w in s..v, rho w) * F v :=
-  DifferentialGeometry.Analysis.ODE.exp_integral_comparison_iff_upper_slope_bound
-    hst hA hrho hF exceptional hDini
-
 omit hCompact hNonempty [SigmaCompactSpace M] in
 theorem continuousOn_loopFamily_areaError (B : RicciBackground (I := I) (M := M) D a b)
     (γ : ℝ → ContinuousFreeLoop M)
@@ -826,9 +814,10 @@ theorem rfs_csf_immersed_area_of_continuousOn_leastArea_of_slope
           (-2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v) + ε := by
       ring
     linarith [h1, h2.le, h2.ge]
-  have hmain := rfs_csf_area_comparison_ode (A := loopFamilyLeastArea B.family.metric γ)
-    (rho := fun v => scalarMinimum B.family v / 2)
-    (F := fun v => -2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)
+  have hmain := DifferentialGeometry.Analysis.ODE.area_comparison_ode
+    (loopFamilyLeastArea B.family.metric γ)
+    (fun v => scalarMinimum B.family v / 2)
+    (fun v => -2 * Real.pi + (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) v)
     s t hst hA' hrho hF' (∅ : Finset ℝ) hDini
   have hrho' : (fun w => scalarMinimum B.family w / 2) =
       fun w => (1 / 2 : ℝ) * scalarMinimum B.family w := by

@@ -440,29 +440,8 @@ structure MetricFamilySmoothOn
             (g_fam p.1).inner p.2 (frame i p.2) (frame j p.2))
           (D.regular ×ˢ u)
 
-theorem metric_smooth_coeff_of_metricFamilySmoothOn
-    {D : RealTimeInterval}
-    (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
-    (x : M) (X Y : TangentSpace I x) :
-    ContDiffOn Real ∞ (fun t : Real => (g_fam t).inner x X Y) D.regular :=
-  hG.coeff x X Y
 
-theorem metric_coeff_cont_of_metricFamilySmoothOn
-    {D : RealTimeInterval}
-    (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam)
-    (x : M) (X Y : TangentSpace I x) :
-    ContinuousOn (fun t : Real => (g_fam t).inner x X Y) D.carrier :=
-  hG.coeff_cont x X Y
 
-theorem metricTensor_cont_of_metricFamilySmoothOn
-    {D : RealTimeInterval}
-    (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (hG : MetricFamilySmoothOn (I := I) (M := M) D g_fam) :
-    tensor0SFamilyContinuousOnSet (I := I) (M := M) 2 D.carrier
-      (fun t x => metricTensorField (I := I) (g_fam t) x) :=
-  hG.metricTensor_cont
 
 theorem metricTensor_cont_restrict_of_metricFamilySmoothOn
     {D : RealTimeInterval} {K : Set Real}

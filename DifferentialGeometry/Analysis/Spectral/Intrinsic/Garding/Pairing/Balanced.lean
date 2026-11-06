@@ -67,79 +67,6 @@ private local instance balancedTensorRSFiberBundle (r s : ℕ) :
     FiberBundle (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x) :=
   Tensor0SBundle.tensorRSBundleFiber r s
 
-theorem iterL_jet_le (g : SmoothRiemannianMetric I M) (s a : ℕ) :
-    ∃ C : ℕ → ℝ, (∀ p, 0 ≤ C p) ∧ ∀ (p : ℕ) (v : SmoothCcTensor g 0 s),
-      ‖iteratedCovGrad (I := I) g 0 s p
-          (oneMinusConnLapSmoothIter (I := I) g 0 s a v)‖ ≤
-        C p * ∑ q ∈ Finset.range (p + 2 * a + 1),
-          ‖iteratedCovGrad (I := I) g 0 s q v‖ := by
-  classical
-  induction a with
-  | zero =>
-      refine ⟨fun _ => 1, fun _ => zero_le_one, fun p v => ?_⟩
-      rw [oneMinusConnLapSmoothIter_zero, one_mul]
-      refine Finset.single_le_sum
-        (f := fun q => ‖iteratedCovGrad (I := I) g 0 s q v‖)
-        (fun q _ => norm_nonneg _) ?_
-      rw [Finset.mem_range]
-      omega
-  | succ a ih =>
-      obtain ⟨C, hC_nn, hC⟩ := ih
-      obtain ⟨D, hD_nn, hD⟩ :=
-        exists_iteratedCovGrad_rawConnLapIter_l2Norm_le
-          (I := I) (M := M) g 1 s
-      refine ⟨fun p => C p + D p * ∑ b ∈ Finset.range (p + 3), C b,
-        fun p => add_nonneg (hC_nn p)
-          (mul_nonneg (hD_nn p) (Finset.sum_nonneg fun b _ => hC_nn b)),
-        fun p v => ?_⟩
-      set X : SmoothCcTensor g 0 s :=
-        oneMinusConnLapSmoothIter (I := I) g 0 s a v with hX
-      have hsucc : oneMinusConnLapSmoothIter (I := I) g 0 s (a + 1) v =
-          X - rawTensorConnLapSmooth (I := I) g 0 s X := by
-        rw [oneMinusConnLapSmoothIter_succ]
-        rfl
-      rw [hsucc, iteratedCovGrad_sub (I := I) (M := M) g 0 s p]
-      refine le_trans (norm_sub_le _ _) ?_
-      set J : ℝ := ∑ q ∈ Finset.range (p + 2 * (a + 1) + 1),
-        ‖iteratedCovGrad (I := I) g 0 s q v‖ with hJ
-      have hmono : ∀ {m : ℕ}, m ≤ p + 2 * (a + 1) + 1 →
-          ∑ q ∈ Finset.range m, ‖iteratedCovGrad (I := I) g 0 s q v‖ ≤ J := by
-        intro m hm
-        rw [hJ]
-        exact Finset.sum_le_sum_of_subset_of_nonneg
-          (Finset.range_subset_range.mpr hm) (fun q _ _ => norm_nonneg _)
-      have hXj : ∀ b ∈ Finset.range (p + 3),
-          ‖iteratedCovGrad (I := I) g 0 s b X‖ ≤ C b * J := by
-        intro b hb
-        rw [Finset.mem_range] at hb
-        refine le_trans (hC b v) ?_
-        exact mul_le_mul_of_nonneg_left (hmono (by omega)) (hC_nn b)
-      have hleft : ‖iteratedCovGrad (I := I) g 0 s p X‖ ≤ C p * J := by
-        refine le_trans (hC p v) ?_
-        exact mul_le_mul_of_nonneg_left (hmono (by omega)) (hC_nn p)
-      have hright :
-          ‖iteratedCovGrad (I := I) g 0 s p
-              (rawTensorConnLapSmooth (I := I) g 0 s X)‖ ≤
-            D p * ((∑ b ∈ Finset.range (p + 3), C b) * J) := by
-        have hraw :
-            ‖iteratedCovGrad (I := I) g 0 s p
-                (rawTensorConnLapSmooth (I := I) g 0 s X)‖ ≤
-              D p * ∑ b ∈ Finset.range (p + 3),
-                ‖iteratedCovGrad (I := I) g 0 s b X‖ := by
-          simpa only [rawTensorConnLapIter_one, show 2 * 1 + p + 1 = p + 3 by omega]
-            using hD p X
-        refine le_trans hraw ?_
-        refine mul_le_mul_of_nonneg_left ?_ (hD_nn p)
-        refine le_trans (Finset.sum_le_sum hXj) ?_
-        rw [← Finset.sum_mul]
-      calc
-        ‖iteratedCovGrad (I := I) g 0 s p X‖ +
-            ‖iteratedCovGrad (I := I) g 0 s p
-              (rawTensorConnLapSmooth (I := I) g 0 s X)‖
-            ≤ C p * J + D p * ((∑ b ∈ Finset.range (p + 3), C b) * J) :=
-              add_le_add hleft hright
-        _ = (C p + D p * ∑ b ∈ Finset.range (p + 3), C b) * J := by ring
-
 private theorem sum_window_le (P w : ℕ) (c A B : ℕ → ℝ)
     (hc : ∀ i, 0 ≤ c i) (hB : ∀ j, 0 ≤ B j)
     (h : ∀ i, i < P → A i ≤ c i * ∑ j ∈ Finset.range (i + w + 1), B j) :
@@ -161,7 +88,7 @@ private theorem iterL_norm_le (g : SmoothRiemannianMetric I M) (s a : ℕ) :
       ‖oneMinusConnLapSmoothIter (I := I) g 0 s a v‖ ≤
         C * ∑ q ∈ Finset.range (2 * a + 1),
           ‖iteratedCovGrad (I := I) g 0 s q v‖ := by
-  obtain ⟨C, hC_nn, hC⟩ := iterL_jet_le (I := I) (M := M) g s a
+  obtain ⟨C, hC_nn, hC⟩ := DifferentialGeometry.Analysis.Spectral.termJet_iteratedCovGrad_iterL_le (I := I) (M := M) g s a
   refine ⟨C 0, hC_nn 0, fun v => ?_⟩
   simpa only [Nat.zero_add, iteratedCovGrad_zero] using hC 0 v
 
@@ -315,8 +242,8 @@ theorem iterL_pair_jet_of (g : SmoothRiemannianMetric I M) (s n : ℕ)
   classical
   set a : ℕ := n / 2 with ha
   set b : ℕ := n - n / 2 with hb
-  obtain ⟨CL, hCL_nn, hCL⟩ := iterL_jet_le (I := I) (M := M) g s b
-  obtain ⟨CR, hCR_nn, hCR⟩ := iterL_jet_le (I := I) (M := M) g s a
+  obtain ⟨CL, hCL_nn, hCL⟩ := DifferentialGeometry.Analysis.Spectral.termJet_iteratedCovGrad_iterL_le (I := I) (M := M) g s b
+  obtain ⟨CR, hCR_nn, hCR⟩ := DifferentialGeometry.Analysis.Spectral.termJet_iteratedCovGrad_iterL_le (I := I) (M := M) g s a
   refine ⟨CL 0 * (CR 0 * ∑ q ∈ Finset.range (2 * a + 1), CG q),
     mul_nonneg (hCL_nn 0)
       (mul_nonneg (hCR_nn 0) (Finset.sum_nonneg fun q _ => hCG_nn q)),
@@ -429,7 +356,7 @@ theorem curv_iterL_pair_le (g : SmoothRiemannianMetric I M)
   · obtain ⟨Kp, hKp_nn, hKp⟩ :=
       exists_iteratedCovGrad_pointwiseTensorCurv_l2Norm_le
         (I := I) (M := M) g σ
-    obtain ⟨CQ, hCQ_nn, hCQ⟩ := iterL_jet_le (I := I) (M := M) g σ q
+    obtain ⟨CQ, hCQ_nn, hCQ⟩ := DifferentialGeometry.Analysis.Spectral.termJet_iteratedCovGrad_iterL_le (I := I) (M := M) g σ q
     obtain ⟨CL, hCL_nn, hCL⟩ :=
       iterL_norm_le (I := I) (M := M) g (σ + 1) (i - (i + q) / 2)
     obtain ⟨CR, hCR_nn, hCR⟩ :=
@@ -575,7 +502,7 @@ theorem curv_iterL_pair_le (g : SmoothRiemannianMetric I M)
   · obtain ⟨K, hK_nn, hK⟩ :=
       exists_iteratedCovGrad_rawConnLap_covDivergence_commutator_l2_le
         (I := I) (M := M) g σ
-    obtain ⟨CI, hCI_nn, hCI⟩ := iterL_jet_le (I := I) (M := M) g (σ + 1) i
+    obtain ⟨CI, hCI_nn, hCI⟩ := DifferentialGeometry.Analysis.Spectral.termJet_iteratedCovGrad_iterL_le (I := I) (M := M) g (σ + 1) i
     obtain ⟨CL, hCL_nn, hCL⟩ :=
       iterL_norm_le (I := I) (M := M) g σ (q - (q - i - 1) / 2)
     obtain ⟨CR, hCR_nn, hCR⟩ :=

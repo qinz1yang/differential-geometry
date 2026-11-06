@@ -80,7 +80,7 @@ theorem exists_ball_volume_lower_of_regular_endpoint_block
   refine ⟨c * θ ^ 3 / (16 * C₀), by positivity, ?_⟩
   intro H Bf hfloor t x ρ v hv hvT hρv hball a first last hle U hU hvol hblock
   have hRV : ENNReal.ofReal c ≤ H.reducedVolume last x t v := by
-    rw [RetainedCoreHistory.reducedVolume_eq_of_scalar_lower_bound_le hfloor
+    rw [RetainedCoreHistory.reducedVolume_eq_lintegral_of_scalar_lower_bound_le H hfloor
       last x t v le_rfl hle]
     let μ := riemannianVolumeMeasure ThreeModel (H.stage first).Carrier
       (H.toHistory.stageMetric first ((t : ℝ) - v ^ 2))

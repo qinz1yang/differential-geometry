@@ -206,7 +206,7 @@ private lemma chartPushedRaw_pou_mul_lowerOrderTerm_eq
         covDerivLowerOrderCoeff (I := I) (M := M) g r s α m Idx p.1 Jdx p.2 y *
           tensorChartComponent (I := I) (M := M) g r s S α p.1 p.2 y := by
   classical
-  rw [covDerivComponent_lowerOrder_eq_linearCombination
+  rw [covDerivLowerOrderTerm_def
     (I := I) (M := M) g r s S α m Idx Jdx y, Finset.mul_sum]
   refine Finset.sum_congr rfl (fun p _ => ?_)
   rw [← mul_assoc, mul_comm (chartPushedRaw (I := I) (M := M) α

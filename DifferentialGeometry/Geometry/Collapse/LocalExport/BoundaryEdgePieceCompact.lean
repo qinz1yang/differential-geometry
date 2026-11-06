@@ -204,7 +204,7 @@ theorem isCompact_edgePiece (Z : BoundaryZeroDomains C Bs)
       linarith only [hti, hΔ0]
   obtain ⟨-, hcl⟩ := isClosed_of_finite_cover S.family.edgeB.finite_centres hM hV
     (fun i hi => S.family.toLocalChartFamilyWithEdgeFamilyOn.isClosed_edgeOriginalDomain hi _ _) hbase hre
-  have hK := isCompact_le_distanceToBoundary W g (by norm_num : (0 : ℝ) < 35)
+  have hK := DifferentialGeometry.Geometry.Boundary.isCompact_le_distanceToBoundary W g (by norm_num : (0 : ℝ) < 35)
   have hPc : IsCompact (Subtype.val ⁻¹' Kc.edgePiece : Set (W.pieceInterior ⊤)) :=
     hK.of_isClosed_subset hcl fun x hx => Kc.M₂_subset hx.1
   have himg : Subtype.val '' (Subtype.val ⁻¹' Kc.edgePiece : Set (W.pieceInterior ⊤)) =
@@ -214,7 +214,7 @@ theorem isCompact_edgePiece (Z : BoundaryZeroDomains C Bs)
     have hpos : 0 < distanceToBoundary W g p :=
       lt_of_lt_of_le (ENNReal.ofReal_pos.mpr (by norm_num)) h35
     have hpi := mem_interior_of_distanceToBoundary_pos W g hpos
-    rw [← coe_pieceInterior_top W] at hpi
+    rw [← DifferentialGeometry.Geometry.Boundary.coe_pieceInterior_top W] at hpi
     exact ⟨⟨p, hpi⟩, hp, rfl⟩
   rw [← himg]
   exact hPc.image continuous_subtype_val

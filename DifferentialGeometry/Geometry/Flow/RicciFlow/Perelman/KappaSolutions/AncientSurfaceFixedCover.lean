@@ -23,16 +23,6 @@ open scoped _root_.Manifold ContDiff _root_.Topology
 
 local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-theorem roundSurfaceCover_deck_eq_self_or_antipodal
-    {M : Type*} [TopologicalSpace M] (pi : SphereTwo → M)
-    (hcover : IsCoveringMap pi)
-    (hfibres : Function.Injective pi ∨
-      ∀ x y : SphereTwo, pi x = pi y ↔ y = x ∨ y = -x)
-    (d : SphereTwo ≃ₜ SphereTwo) (hd : pi ∘ d = pi) :
-    d = Homeomorph.refl SphereTwo ∨ ∀ x : SphereTwo, d x = -x := by
-  exact DifferentialGeometry.Topology.eq_refl_or_forall_eq_neg_of_isCoveringMap_sphere
-    hcover hfibres (d := d) hd
-
 universe u uE uH
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -82,7 +72,7 @@ theorem ancientKappaSurface_fixed_round_cover
     complete_surface_constant_scalar_round_cover (F.S.family.metric 0) hdim
       (1 / T) (one_div_pos.mpr hTpos) hcomplete hscalar0
   refine ⟨hTpos, pi, hlocal, hcover, hsurj, ?_, ?_,
-    fun d hd => roundSurfaceCover_deck_eq_self_or_antipodal pi hcover hfibres d hd⟩
+    fun d hd => DifferentialGeometry.Topology.eq_refl_or_forall_eq_neg_of_isCoveringMap_sphere hcover hfibres (d := d) hd⟩
   · intro t ht x v w
     rw [hscale t ht, scaleMetric_inner, hmetric]
     have hfactor : (2 : ℝ) / (1 / T) = 2 * T := by

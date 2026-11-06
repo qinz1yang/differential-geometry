@@ -46,7 +46,7 @@ theorem exists_isPLHomeomorphOn_disk_boundary_triangle_deletion
       simp only [mem_sdiff, mem_inter_iff] at h ⊢
       tauto
     have hends : F ∩ closure ((boundaryComplex 2 K).space \ F) = {a, b} := by
-      simpa only [hγ0, hγ1] using hγ.inter_closure_circle_sdiff hS hFS
+      simpa only [hγ0, hγ1] using IsPLSphere.inter_closure_sdiff_eq_pair_of_Icc hS hγ hFS
     intro x hx
     apply htri ⟨hx.1, ?_⟩
     intro hxR

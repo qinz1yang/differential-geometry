@@ -26,20 +26,6 @@ open DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Geometry.Riemannian
 open scoped _root_.Manifold ContDiff _root_.Topology Bundle
 
-theorem cutoff_par_bound
-    (a U c Q Cη E r P ep epp G : Real)
-    (ha0 : 0 ≤ a)
-    (hU : 0 ≤ U) (hc : 0 ≤ c) (hQ : 0 ≤ Q) (hCη : 0 ≤ Cη)
-    (hE0 : 0 ≤ E) (hEU : E ≤ U) (hr : 0 < r)
-    (hactive : 1 ≤ a * E * r)
-    (hP : -E * (2 * c / r + Q) ≤ P)
-    (hep0 : ep ≤ 0) (hep : |ep| ≤ Cη) (hepp : |epp| ≤ Cη)
-    (hG0 : 0 ≤ G) (hG : G ≤ a ^ 2 * U ^ 2) :
-    ep * (a * P) - epp * G ≤
-      Cη * (2 * c * a ^ 2 * U ^ 2 + a * U * Q + a ^ 2 * U ^ 2) := by
-  exact DifferentialGeometry.Analysis.Parabolic.cutoff_profile_operator_bound
-    ha0 hU hc hQ hCη hE0 hEU hr hactive hP hep0 hep hepp hG0 hG
-
 section LowerSupport
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
@@ -345,7 +331,7 @@ def DistanceBarrier.ScaledDistanceSupport.cutoffLowerSupport
             deriv (deriv DifferentialGeometry.Analysis.CutoffProfile.value) (u t x) * G2 := by
           rw [hcomp, hpar_u]
         _ ≤ Cη * (2 * (d - 1) * a ^ 2 * U ^ 2 + a * U * Q + a ^ 2 * U ^ 2) := by
-          exact cutoff_par_bound a U (d - 1) Q Cη e r0 Pρ
+          exact @DifferentialGeometry.Analysis.Parabolic.cutoff_profile_operator_bound a U (d - 1) Q Cη e r0 Pρ
             (deriv DifferentialGeometry.Analysis.CutoffProfile.value (u t x))
             (deriv (deriv DifferentialGeometry.Analysis.CutoffProfile.value) (u t x)) G2
             ha hU hc hQ hCη (Real.exp_pos _).le heU hr0 hactive hparρ

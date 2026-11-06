@@ -936,9 +936,6 @@ lemma antidiagonalTupleGrid_eq_doubleSum (g₀ : SmoothRiemannianMetric I M)
 
 end CurvatureCoefficientDifferenceJetTower
 
-alias exists_iteratedCovGrad_fiberNormSq_bound :=
-  DifferentialGeometry.Analysis.Spectral.exists_riemannianFiberNormSq_iteratedCovGrad_bound
-
 section MixedSharpRicci
 
 def ricMixedSharpEndoFib (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :

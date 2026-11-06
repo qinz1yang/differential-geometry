@@ -693,7 +693,7 @@ theorem every_area_attaining_exterior_disk_smooth_full_jacobi_potential
   let gD := g.pullback (fun q : D => U q) hUD hiD
   let μ := riemannianVolumeMeasure (I := 𝓘(ℝ, ℂ)) (M := D) gD
   obtain ⟨VJ, hformula, hcoeff, hbound⟩ :=
-    exists_smooth_full_jacobi_potential_of_zero_mean_curvature
+    exists_smooth_full_jacobi_potential_of_zero_mean_curvature_complex
       D g (by simp) U hUD hiD ν hν hunit hnormal hmean
   have hex (q : D) :
       ∃ b : Module.Basis (Fin 2) ℝ (TangentSpace 𝓘(ℝ, ℂ) q),

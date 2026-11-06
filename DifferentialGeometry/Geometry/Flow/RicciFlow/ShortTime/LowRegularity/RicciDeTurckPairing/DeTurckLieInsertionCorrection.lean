@@ -27,7 +27,7 @@ open DifferentialGeometry.Analysis.Sobolev
     covariantJetNormSq_rsDomDomCongrSection deTurckLieCovariantDerivativeInsertionField
     domDomCongrSection_sub exists_covariantJetNormSq_three_operatorFieldComposition_tame_bound
     covariantJetNormSq_two_covGrad_le_three reindexCoefficientInputSlots_sub rsDomDomCongrSection
-    rsDomDomCongrSection_sub rsDomDomCongrSection_toSection symmetrizedSlotInsertion)
+    rsDomDomCongr_sub rsDomDomCongrSection_toSection symmetrizedSlotInsertion)
 open DifferentialGeometry.Analysis.Spectral
   (ccOperatorFieldComp operatorFieldComposition_sub_left covGrad_sub lieCorrectionZeroInsertion nEndo_diff
     rsDomDomCongr toModel_rsDomDomCongr_apply)
@@ -72,7 +72,7 @@ private theorem symmetrizedSlotInsertion_sub
         symmetrizedSlotInsertion (I := I) (M := M) g Γ := by
   unfold symmetrizedSlotInsertion
   dsimp only
-  rw [slotInsertEndoCc_sub, rsDomDomCongrSection_sub, reindexCoefficientInputSlots_sub]
+  rw [slotInsertEndoCc_sub, rsDomDomCongr_sub, reindexCoefficientInputSlots_sub]
   module
 
 private noncomputable def deTurckLieInsertionCorrectionEndomorphism

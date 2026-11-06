@@ -46,14 +46,6 @@ theorem im_polar_pos_sph {c S Θ : ℝ} (hS : 0 < S) (hΘ : 0 < Θ ∧ Θ < Real
   rw [im_real_add_polar]
   exact mul_pos hS (Real.sin_pos_of_pos_of_lt_pi hΘ.1 hΘ.2)
 
-theorem norm_polar_le_sph (c : ℝ) {S : ℝ} (Θ : ℝ) (hS : 0 ≤ S) :
-    ‖(c : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I)‖ ≤ |c| + S := by
-  calc ‖(c : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I)‖
-      ≤ ‖(c : ℂ)‖ + ‖(S : ℂ) * exp ((Θ : ℂ) * I)‖ := norm_add_le _ _
-    _ = |c| + S := by
-      rw [Complex.norm_real, Real.norm_eq_abs, norm_mul, Complex.norm_real, Real.norm_eq_abs,
-        abs_of_nonneg hS, _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
-
 theorem mul_mem_Ioo_sph {p : ℕ} (hp : 1 ≤ p) {θ ψ : ℝ} (hθ : θ * p = Real.pi) (h0 : 0 < ψ)
     (h1 : ψ < θ) : 0 < (p : ℝ) * ψ ∧ (p : ℝ) * ψ < Real.pi := by
   have hp' : (0 : ℝ) < p := by exact_mod_cast hp
@@ -518,7 +510,7 @@ theorem sphCornerOne_bounds (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle
   have hS0 := sphInnerRadial_pos (p := σ.p₁) (a := a) (b := b) (sphTau_pos hs 0).le
     (sphTau_lt_one hs 0) (norm_pos_iff.2 (rotOne_ne_zero_sph hs hv1 h1))
   have hΘ := sphAngleCornerOne_mem_Icc hs a b β β' hz h0 h1 h2
-  have hn := norm_polar_le_sph (3 / 2) (σ.sphAngleCornerOne a b β β' z) hS0.le
+  have hn := HypFold.norm_real_add_polar_le (3 / 2) _ (σ.sphAngleCornerOne a b β β' z) hS0.le
   rw [abs_of_pos (by norm_num1 : (0 : ℝ) < 3 / 2)] at hn
   rw [sphCornerOne]
   exact ⟨im_polar_nonneg_sph hS0.le hΘ, by linarith only [hn, hS2]⟩
@@ -541,7 +533,7 @@ theorem sphCornerTwo_bounds (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle
   have hS0 := sphInnerRadial_pos (p := σ.p₂) (a := a) (b := b) (sphTau_pos hs 1).le
     (sphTau_lt_one hs 1) (norm_pos_iff.2 (rotTwo_ne_zero_sph hs hv2 h2))
   have hΘ := sphAngleCornerTwo_mem_Icc hs a b β β' hz h0 h1 h2
-  have hn := norm_polar_le_sph (-(3 / 2)) (σ.sphAngleCornerTwo a b β β' z) hS0.le
+  have hn := HypFold.norm_real_add_polar_le (-(3 / 2)) _ (σ.sphAngleCornerTwo a b β β' z) hS0.le
   rw [abs_of_neg (by norm_num1 : (-(3 / 2) : ℝ) < 0)] at hn
   rw [sphCornerTwo]
   exact ⟨im_polar_nonneg_sph hS0.le hΘ, by linarith only [hn, hS2]⟩
@@ -564,7 +556,7 @@ theorem sphCornerThree_bounds {a b : ℝ} (hab : a < b) (hb : b ≤ 1 / 5) (w δ
   have hS7 := sphOuterRadial_lt_sph (p := σ.p₃) (a := a) (b := b) (sphTau_pos hs 2).le
     (sphTau_lt_one hs 2) (norm_pos_iff.2 h0)
   have hΘ := sphAngleCornerThree_mem_Icc hs a b w δ hz h0 h1 h2
-  have hn := norm_polar_le_sph 0 (σ.sphAngleCornerThree a b w δ z) hS0.le
+  have hn := HypFold.norm_real_add_polar_le 0 _ (σ.sphAngleCornerThree a b w δ z) hS0.le
   rw [abs_zero, zero_add] at hn
   rw [sphCornerThree]
   exact ⟨im_polar_nonneg_sph hS0.le hΘ, by linarith only [hn, hS7]⟩

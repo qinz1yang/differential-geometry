@@ -480,16 +480,6 @@ structure CanonicalRicciRegularOn
 namespace CanonicalRicciRegularOn
 
 omit [SigmaCompactSpace M] in
-theorem ricciTensorFamilyContinuousOnSet
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    {S : SolutionOn (I := I) (M := M) D}
-    (hreg : CanonicalRicciRegularOn (I := I) (M := M) S) :
-    DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
-      D.carrier
-      (fun t x => S.ricci t x) :=
-  hreg.ricci_cont
-
-omit [SigmaCompactSpace M] in
 theorem rm04FamilyContinuousOnSet
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {S : SolutionOn (I := I) (M := M) D}
@@ -723,22 +713,6 @@ theorem isMetricEvolutionOn
     DifferentialGeometry.RicciFlow.IsMetricEvolutionOn (I := I)
       S.solution.toMetricEvolutionData :=
   isMetricEvolutionOn_of_isSolutionOn S.isSolution
-
-theorem exists_curvature_bound
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : CompleteBoundedCurvatureSolutionOn (I := I) (M := M) (D := D))
-    (t : Real) (ht : t ∈ D.carrier) :
-    ∃ C : Real, 0 ≤ C ∧ ∀ x : M,
-      normSq0S (I := I) (S.solution.base.metric t) x 4
-        (metricRm04At (I := I) (M := M) (S.solution.base.metric t) x) ≤ C :=
-  S.curvatureBound t ht
-
-theorem complete_slice
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : CompleteBoundedCurvatureSolutionOn (I := I) (M := M) (D := D))
-    (t : Real) (ht : t ∈ D.carrier) :
-    DifferentialGeometry.RiemannianMetricComplete (I := I) (S.solution.base.metric t) :=
-  S.complete t ht
 
 end CompleteBoundedCurvatureSolutionOn
 

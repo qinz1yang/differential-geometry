@@ -202,7 +202,7 @@ theorem ricciDecomposition_app
   have hC2 := ricciDecomposition2_eq (I := I) (M := M) g T hT hδ hδZ s
   rw [ricciDecomposition0, hC2, operatorFieldApplication_add_left, operatorFieldApplication_smul_left,
     operatorFieldApplication_smul_left]
-  rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real,
+  rw [DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul,
     operatorFieldApplication_smul_right] at hprim
   have htwice :
       operatorFieldApply (I := I) (M := M) g 2 2

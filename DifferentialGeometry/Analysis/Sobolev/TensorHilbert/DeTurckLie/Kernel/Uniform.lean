@@ -152,7 +152,7 @@ private theorem kernel_grid_of_conn
       riemannianFiberNormSq (I := I) (M := M) g₀ 1 (3 + i) x
         ((iteratedCovGrad (I := I) g₀ 1 3 i A).toSection x) := by
     intro σ A
-    exact riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr
+    exact DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr
       (I := I) (M := M) g₀ 1 3 σ A
       (rsDomDomCongrSection (I := I) (M := M) g₀ 1 3 σ A)
       (fun y d => by rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) i x
@@ -520,7 +520,7 @@ private theorem pair_trace_grid_uniform
         C2 q * antidiagonalTupleGridPartialSum b (q + 1) := by
     intro q
     have h := hC2 g₀ g₁ T htie hδ_le hδ_nonneg hbound (Equiv.refl _) q x
-    rw [reindexedPureTrace, riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq
+    rw [reindexedPureTrace, DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq
       (I := I) (M := M) g₀ (2 + 2) 2
         (pureTrace (I := I) (M := M) g₀ g₁ 2) (Equiv.refl _) q x] at h
     simpa only [antidiagonalTupleGridPartialSum, b] using h
@@ -531,7 +531,7 @@ private theorem pair_trace_grid_uniform
         C4 q * antidiagonalTupleGridPartialSum b (q + 1) := by
     intro q
     have h := hC4 g₀ g₁ T htie hδ_le hδ_nonneg hbound (Equiv.refl _) q x
-    rw [reindexedPureTrace, riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq
+    rw [reindexedPureTrace, DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq
       (I := I) (M := M) g₀ (4 + 2) 4
         (pureTrace (I := I) (M := M) g₀ g₁ 4) (Equiv.refl _) q x] at h
     simpa only [antidiagonalTupleGridPartialSum, b] using h
@@ -611,7 +611,7 @@ theorem exists_deTurckLieConnectionDifferenceDerivativeKernel_gridBound_of_conne
     intro l hl
     calc
       N 2 6 l WX = N 2 6 l (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X) :=
-        riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr
+        DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr
           (I := I) (M := M) g₀ 2 6 deTurckLieConnectionDifferenceDerivativeSigma
           (slotExtendIter (I := I) (M := M) g₀ 0 4 2 X) WX
           (fun y d => by rw [rsDomDomCongrSection_toSection, toModel_rsDomDomCongr_apply]) l x

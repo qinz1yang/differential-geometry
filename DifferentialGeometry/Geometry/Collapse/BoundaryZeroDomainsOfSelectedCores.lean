@@ -51,11 +51,11 @@ variable {W}
 theorem diffeo_val_mem_interior (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier)
     (q : W.pieceInterior ⊤) : Ψ q.val ∈ W.interior := by
   have hq : q.val ∈ W.model.interior W.Carrier := by
-    rw [← coe_pieceInterior_top W]
+    rw [← DifferentialGeometry.Geometry.Boundary.coe_pieceInterior_top W]
     exact q.property
   have hΨ : Ψ q.val ∈ W.model.interior W.Carrier :=
     ((Ψ.isLocalDiffeomorph q.val).isInteriorPoint_iff (by simp)).mp hq
-  rw [← coe_pieceInterior_top W] at hΨ
+  rw [← DifferentialGeometry.Geometry.Boundary.coe_pieceInterior_top W] at hΨ
   exact hΨ.2
 
 end Inclusion

@@ -243,7 +243,7 @@ theorem cc_comm_span
         ((iteratedCovGrad (I := I) q 1 0 i (Φ s)).toSection x) ≤ D₀ i := by
     simpa only [Φ] using hD₀
   obtain ⟨CG, hCG_nn, hCG⟩ :=
-    app_jet_of_bdd (I := I) (M := M) q 1 0 Φ A D₀ hD₀_nn hΦ
+    DifferentialGeometry.Analysis.Sobolev.exists_forall_iteratedCovGrad_operatorFieldApply_le_of_fiberNormSq_bounds (I := I) (M := M) q 1 0 Φ A D₀ hD₀_nn hΦ
   intro n
   obtain ⟨Ct, hCt_nn, hCt⟩ :=
     slot_iterL_uniform (I := I) (M := M) q 0 n C₀ A B hB_nn hC₀
@@ -358,7 +358,7 @@ theorem cc_conn_span
       constructor <;> dsimp only [K, A] at hs ⊢ <;> linarith [hs.1, hs.2]
     simpa only [Φ] using hQ i ((T : ℝ) - s) htK x
   obtain ⟨CG, hCG_nn, hCG⟩ :=
-    app_jet_of_bdd (I := I) (M := M) q 1 0 Φ A B hB_nn hΦ
+    DifferentialGeometry.Analysis.Sobolev.exists_forall_iteratedCovGrad_operatorFieldApply_le_of_fiberNormSq_bounds (I := I) (M := M) q 1 0 Φ A B hB_nn hΦ
   refine ⟨?_, fun n ↦ ?_⟩
   · intro s hs
     exact hreg s hs

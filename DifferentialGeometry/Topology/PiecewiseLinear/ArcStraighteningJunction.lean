@@ -104,13 +104,6 @@ theorem IsPLHomeomorphOn.invFunOn_comp_of_inter {Φ ψ : E → A} {N V : Set E}
 
 end Restrict
 
-theorem exists_isOpen_injOn_of_isCompact {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-    [T2Space Y] {f : X → Y} {N K : Set X} (hN : IsOpen N) (hf : ContinuousOn f N)
-    (hK : IsCompact K) (hKN : K ⊆ N) (hinj : InjOn f K)
-    (hloc : ∀ x ∈ K, ∃ U ∈ 𝓝 x, InjOn f U) :
-    ∃ N' : Set X, IsOpen N' ∧ K ⊆ N' ∧ N' ⊆ N ∧ InjOn f N' :=
-  DifferentialGeometry.Topology.Compactness.exists_isOpen_injOn_of_isCompact_of_locallyInjOn hN hf hK hKN hinj hloc
-
 theorem dist_corePoint (s t : ℝ) :
     dist (((0 : ℝ), (0 : ℝ)), s) (((0 : ℝ), (0 : ℝ)), t) = |s - t| := by
   rw [Prod.dist_eq, dist_self, Real.dist_eq]

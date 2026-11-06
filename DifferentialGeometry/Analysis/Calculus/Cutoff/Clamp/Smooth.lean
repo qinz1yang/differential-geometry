@@ -427,6 +427,4 @@ end DifferentialGeometry
 
 namespace DifferentialGeometry.Analysis
 
-alias exists_smooth_bounded_eventuallyEq_id := DifferentialGeometry.exists_smooth_bounded_eventuallyEq_id
-
 end DifferentialGeometry.Analysis

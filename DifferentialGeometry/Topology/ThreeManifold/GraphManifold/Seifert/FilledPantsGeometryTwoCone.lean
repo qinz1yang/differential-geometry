@@ -148,7 +148,7 @@ def twoConeGeometryOfFold : W.InteriorGeometry ⊤ := by
       (isProperMap_twoConeExhaust C m₁ m₂ hk hj hp D hθ₁ hθ₂ hc₁ hc₂ hall) hK hb
   exact GeometricStructure.ofFold
     ((coordinateModelMetric .hyperbolicProduct).restrictOpen (foldDomain C m₁ m₂ D hθ₁ hθ₂))
-    ((coordinateModelMetric_hasThurstonAtlas .hyperbolicProduct).foldRestrictOpen
+    ((coordinateModelMetric_hasThurstonAtlas .hyperbolicProduct).restrictOpen
       (foldDomain C m₁ m₂ D hθ₁ hθ₂)) (by decide) (foldRestrict C m₁ m₂ hk D hθ₁ hθ₂) hF hsurj
     hcompat hcomplete
 

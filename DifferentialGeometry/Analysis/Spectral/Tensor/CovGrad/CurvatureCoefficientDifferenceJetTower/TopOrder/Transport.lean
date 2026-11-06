@@ -105,34 +105,6 @@ lemma exists_iteratedCovGrad_domDomCongrSection_eq (g₀ : SmoothRiemannianMetri
   intro x
   rw [hσ' x, domDomCongrSection_unitModel]
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-lemma exists_covGrad_domDomCongrSection_eq (g₀ : SmoothRiemannianMetric I M)
-    {s : ℕ} (σ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g₀ 0 s) :
-    ∃ σ' : Equiv.Perm (Fin (s + 1)),
-      covGrad (I := I) (M := M) g₀ 0 s (domDomCongrSection (I := I) g₀ σ S) =
-        domDomCongrSection (I := I) g₀ σ' (covGrad (I := I) (M := M) g₀ 0 s S) := by
-  obtain ⟨σ', hσ'⟩ := exists_iteratedCovGrad_domDomCongrSection_eq (I := I) (M := M) g₀ σ S 1
-  rw [show iteratedCovGrad (I := I) g₀ 0 s 1 (domDomCongrSection (I := I) g₀ σ S) =
-      covGrad (I := I) (M := M) g₀ 0 s (domDomCongrSection (I := I) g₀ σ S) from by
-    rw [iteratedCovGrad_succ, iteratedCovGrad_zero]; rfl] at hσ'
-  rw [show iteratedCovGrad (I := I) g₀ 0 s 1 S =
-      covGrad (I := I) (M := M) g₀ 0 s S from by
-    rw [iteratedCovGrad_succ, iteratedCovGrad_zero]; rfl] at hσ'
-  exact ⟨σ', hσ'⟩
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma domDomCongrSection_refl (g₀ : SmoothRiemannianMetric I M) {s : ℕ}
-    (S : SmoothCcTensor g₀ 0 s) :
-    domDomCongrSection (I := I) g₀ (Equiv.refl (Fin s)) S = S := by
-  apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g₀
-  intro x
-  rw [domDomCongrSection_unitModel]
-  apply ContinuousMultilinearMap.ext
-  intro v
-  rw [ContinuousMultilinearMap.domDomCongr_apply]
-  rfl
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 lemma domDomCongrSection_comp (g₀ : SmoothRiemannianMetric I M) {s : ℕ}
     (σ τ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g₀ 0 s) :
@@ -433,11 +405,11 @@ lemma exists_iteratedCovGrad_cometricRaiseSlot0Field_eq (g₀ : SmoothRiemannian
       refine ⟨Equiv.refl _, ?_⟩
       rw [iteratedCovGrad_zero, iteratedCovGrad_zero]
       rw [show (castCcTensorRank g₀ 0 (by omega : (s + 2) + 0 = (s + 0) + 2) W) = W from rfl]
-      rw [domDomCongrSection_refl (I := I) (M := M) g₀ W]
+      rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.domDomCongrSection_refl_rk (I := I) (M := M) g₀ (s + 2) W]
       rfl
   | succ i ih =>
       obtain ⟨σ, hσ⟩ := ih
-      obtain ⟨σ', hσ'⟩ := exists_covGrad_domDomCongrSection_eq (I := I) (M := M) g₀ σ
+      obtain ⟨σ', hσ'⟩ := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad_domDomCongrSection_eq (I := I) (M := M) g₀ (s + i + 2) σ
         (castCcTensorRank g₀ 0 (by omega : (s + 2) + i = (s + i) + 2)
           (iteratedCovGrad (I := I) g₀ 0 (s + 2) i W))
       refine ⟨σ'.trans (Equiv.swap (0 : Fin ((s + i) + 2 + 1)) 1), ?_⟩
@@ -1209,7 +1181,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweredBackgroundDifference
   have hCD4 : riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁ =
       domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
         (lowerContravariantSlot (I := I) (M := M) g₀ 2 PA) := by
-    rw [hswap, domDomCongrSection_comp, Equiv.swap_swap, domDomCongrSection_refl]
+    rw [hswap, domDomCongrSection_comp, Equiv.swap_swap, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.domDomCongrSection_refl_rk (I := I) (M := M) g₀ 4]
   set HeadCore : SmoothCcTensor g₀ 1 (2 + (i + 1)) :=
     ccOperatorFieldComp (I := I) (M := M) g₀ 1 1 (2 + (i + 1))
       (iteratedCovGrad (I := I) g₀ 1 2 (i + 1) (raisedKoszul (I := I) g₀ g₁))

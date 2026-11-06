@@ -67,7 +67,7 @@ theorem exists_ckCloseness_trans (m : ℕ) {ε : ℝ} (hε : 0 < ε) :
       (∀ x : M, ∀ j ≤ m, metricDerivNorm j g1 h h x < δ) →
       (∀ x : M, ∀ j ≤ m, metricDerivNorm j g1 k k x < δ) →
       ∀ x : M, ∀ j ≤ m, metricDerivNorm j k h h x < ε := by
-  obtain ⟨C, hC, hcomp⟩ := uniform_comparison (I := I) (M := M) m 2 1 (by norm_num)
+  obtain ⟨C, hC, hcomp⟩ := exists_uniform_tensor_jet_bound (I := I) (M := M) m 2 1 (by norm_num)
     (by norm_num)
   refine ⟨min (min (1 / 2) (1 / C)) (ε / (2 * (C ^ 2 + 1))), ?_, ?_⟩
   · refine lt_min (lt_min (by norm_num) (by positivity)) (by positivity)

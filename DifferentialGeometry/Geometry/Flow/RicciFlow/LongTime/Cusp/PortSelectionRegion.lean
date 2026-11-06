@@ -16,9 +16,6 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-theorem time_late (L : LateCutFamily F K slices) {j : ℕ} (hj : L.first ≤ j) :
-    L.cores.start ≤ (slices j).time := L.time_late j hj
-
 def coreInteriorImage (L : LateCutFamily F K slices) (j : ℕ) (hj : L.first ≤ j)
     (i : Fin L.cores.count) : Set (postStage F.observation (slices j).time).Carrier :=
   L.cores.map i (slices j).time (L.time_late j hj) ''

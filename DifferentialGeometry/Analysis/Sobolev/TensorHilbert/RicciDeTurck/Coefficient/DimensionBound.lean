@@ -154,7 +154,7 @@ theorem trace_riemannianFiberNormSq_le
           ((iteratedCovGrad (I := I) g₀ 2 2 j
             (inverseMetricDifferenceSlotCoefficient (I := I) g₀ g₁)).toSection x) := by
   rw [traceCoeff_sub_eq (I := I) (M := M) g₀ g₁,
-    riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 4 2
+    DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 4 2
       (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁)
       traceHessianSlotPerm i x]
   exact pcc_riemannianFiberNormSq_le (I := I) (M := M) g₀ g₁ i x

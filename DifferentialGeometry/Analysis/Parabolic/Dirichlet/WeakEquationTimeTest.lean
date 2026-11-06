@@ -251,7 +251,7 @@ theorem IsWeakEvolutionSolution.integral_smooth_time_test
       -(∫ x, f₀ x * (v 0).toFun x
         ∂(riemannianVolumeMeasure (I := I_hs) (M := M) (G.metric 0))) := by
   obtain ⟨w, hwv, hwd, hwi, hwT⟩ :=
-    exists_timeH1_smoothToH1ComplDirichlet q v v' hJ hv hv' hd hK hKi hv'K hT hTJ hvT
+    DifferentialGeometry.Analysis.Sobolev.Chart.exists_timeH1_smoothToH1ComplDirichlet q v v' hJ hv hv' hd hK hKi hv'K hT hTJ hvT
   apply hu.integral_timeH1_test_eq_integral hXcont hacont w v (fun t => (v' t).toFun)
     (hwT := hwT)
   · filter_upwards [self_mem_ae_restrict measurableSet_Icc] with t ht

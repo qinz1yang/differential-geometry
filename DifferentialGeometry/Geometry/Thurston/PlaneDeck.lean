@@ -116,7 +116,7 @@ theorem exists_cyclicAffine_planeCoordinate {ι : Type*} [instIndex : Finite ι]
       (∀ γ : G, ∃ m : ℤ, ell (γ.val 0) = m) ∧
       ∀ γ : G, ell (γ.val 0) = 0 → ∀ x, γ.val x = x + γ.val 0 := by
   obtain ⟨ell, hel, hlin, hint, _hlat⟩ :=
-    exists_cyclicAffine_integerCovector G b hb g (hfree g hg) p hp horder hcyclic
+    DifferentialGeometry.Topology.Covering.exists_invariant_integer_covector G b hb g (hfree g hg) p hp horder hcyclic
   refine ⟨ell, hel, hlin, hint, ?_⟩
   intro γ hzero x
   by_cases he : γ = 1

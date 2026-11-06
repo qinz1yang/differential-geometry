@@ -231,7 +231,7 @@ theorem MemWkpHalfSpace.zero_iff_memLp
     {p : ℝ≥0∞} {Ω : Set E} {u : E → ℝ} :
     MemWkpHalfSpace (d := d) 0 p u Ω ↔
       MemLp u p ((volume : Measure E).restrict (interiorHalfSpace Ω)) :=
-  MemWkp.zero_iff_memLp
+  MemWkp_zero p u (interiorHalfSpace Ω)
 
 omit [NeZero d] in
 theorem MemWkpHalfSpace.zero_iff_memLp_of_relOpen [NeZero d]

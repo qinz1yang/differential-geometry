@@ -67,17 +67,6 @@ open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 universe u
 
-theorem derivWithin_add_of_eq {f₁ f₂ : ℝ → ℝ} {T : Set ℝ} {s d₁ d₂ : ℝ}
-    (h₁ : derivWithin f₁ T s = d₁) (h₂ : derivWithin f₂ T s = d₂)
-    (hdiff : UniqueDiffWithinAt ℝ T s →
-      DifferentiableWithinAt ℝ f₁ T s ∧ DifferentiableWithinAt ℝ f₂ T s) :
-    derivWithin (fun a => f₁ a + f₂ a) T s = d₁ + d₂ := by
-  by_cases hu : UniqueDiffWithinAt ℝ T s
-  · obtain ⟨hf₁, hf₂⟩ := hdiff hu
-    rw [derivWithin_fun_add hf₁ hf₂, h₁, h₂]
-  · have e0 : ∀ f : ℝ → ℝ, derivWithin f T s = 0 := fun f =>
-      derivWithin_zero_of_not_uniqueDiffWithinAt (f := f) hu
-    rw [e0, ← h₁, ← h₂, e0, e0, add_zero]
 
 section TensorAlgebra
 
@@ -86,23 +75,7 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N] [T2Space N]
 
-theorem tensor02CovDeriv_add
-    (A B : Tensor0SField (I := J) (M := N) (n := ∞) 2)
-    (gRef : SmoothRiemannianMetric J N) (a : ℕ) :
-    tensor02CovDeriv (I := J) (A + B) gRef a =
-      tensor02CovDeriv (I := J) A gRef a + tensor02CovDeriv (I := J) B gRef a := by
-  rw [tensor02_cov_deriv_eq_cov_deriv_of_field, tensor02_cov_deriv_eq_cov_deriv_of_field, tensor02_cov_deriv_eq_cov_deriv_of_field, covDerivOfField_add]
 
-theorem tensor02CovDerivNormWith_add_le (a : ℕ)
-    (A B : Tensor0SField (I := J) (M := N) (n := ∞) 2)
-    (cov nrm : SmoothRiemannianMetric J N) (y : N) :
-    tensor02CovDerivNormWith (I := J) a (A + B) cov nrm y ≤
-      tensor02CovDerivNormWith (I := J) a A cov nrm y +
-        tensor02CovDerivNormWith (I := J) a B cov nrm y := by
-  unfold tensor02CovDerivNormWith
-  rw [tensor02CovDeriv_add (J := J) A B cov a]
-  exact _root_.DifferentialGeometry.Tensor0SBundle.sqrt_normSq0S_add_le (I := J) nrm y (a + 2)
-    (tensor02CovDeriv (I := J) A cov a y) (tensor02CovDeriv (I := J) B cov a y)
 
 end TensorAlgebra
 
@@ -267,7 +240,7 @@ protected def MetricComparisonOn.trans {h : ℝ → SmoothRiemannianMetric J N}
     intro b s hs y hy v
     change c₁.jet (b + 1) s y v + T.tower (b + 1) s y v =
       derivWithin (fun a => c₁.jet b a y v + T.tower b a y v) times s
-    exact (derivWithin_add_of_eq (c₁.jet_succ b s hs y hy v).symm
+    exact (DifferentialGeometry.Geometry.Metric.derivWithin_add_of_eq (c₁.jet_succ b s hs y hy v).symm
       (T.succ_eq b s hs y hy v).symm
       (fun hu => ⟨hc₁ b s hs hu y hy v, T.differentiableWithinAt b s hs hu y hy v⟩)).symm
   equivalence := by
@@ -280,12 +253,12 @@ protected def MetricComparisonOn.trans {h : ℝ → SmoothRiemannianMetric J N}
         c₁.pullback s y w + T.tower 0 s y w - (h s).inner y (w 0) (w 1)
       rw [c₁.jet_zero s y w]
       ring
-    · refine le_trans (tensor02CovDerivNormWith_add_le (J := J) 0 (c₁.jet 0 s)
+    · refine le_trans (DifferentialGeometry.Geometry.Metric.tensor02CovDerivNormWith_add_le (J := J) 0 (c₁.jet 0 s)
         (T.tower 0 s) (h s) (h s) y) ?_
       exact add_le_add (c₁.close 0 0 (by simp) s hs y hy) (T.close 0 0 (by simp) s hs y hy)
   close := by
     intro a b hab s hs y hy
-    refine le_trans (tensor02CovDerivNormWith_add_le (J := J) a (c₁.jet b s)
+    refine le_trans (DifferentialGeometry.Geometry.Metric.tensor02CovDerivNormWith_add_le (J := J) a (c₁.jet b s)
       (T.tower b s) (h s) (h s) y) ?_
     exact add_le_add (c₁.close a b hab s hs y hy) (T.close a b hab s hs y hy)
 

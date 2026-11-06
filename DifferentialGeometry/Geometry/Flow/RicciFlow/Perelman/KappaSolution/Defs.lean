@@ -71,24 +71,6 @@ theorem KappaSolution.curvatureOperator_nonnegative_at
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) :=
   hS.curvatureOperator_nonnegative t ht x
 
-theorem KappaSolution.has_curvature_bound
-    {T kappa : Real}
-    {S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ancient T)}
-    (hS : KappaSolution (I := I) (kappa := kappa) S)
-    {t : Real} (ht : t ∈ (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ancient T).carrier) :
-    ∃ C : Real, 0 ≤ C ∧ ∀ x : M, FlowMetricBall.rmNormSq S t x ≤ C := by
-  exact hS.bounded_curvature t ht
-
-theorem KappaSolution.has_global_curvature_bound
-    {T kappa : Real}
-    {S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ancient T)}
-    (hS : KappaSolution (I := I) (kappa := kappa) S) :
-    ∀ t ∈ (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ancient T).carrier,
-      ∃ C : Real, 0 ≤ C ∧ ∀ x : M, FlowMetricBall.rmNormSq S t x ≤ C :=
-  hS.bounded_curvature
-
 theorem KappaSolution.noncollapsed_below_scale
     {T kappa : Real}
     {S : SolutionOn (I := I) (M := M)

@@ -132,7 +132,7 @@ def liftTangentSubbundle
   fiber x := S.fiber (proj x)
   rank := S.rank
   exists_isSubbundleFrameOn x := by
-    obtain ⟨U, s, hU, hx, hs⟩ := S.exists_frame (proj x)
+    obtain ⟨U, s, hU, hx, hs⟩ := S.exists_isSubbundleFrameOn (proj x)
     refine ⟨proj ⁻¹' U, fun i y => s i (proj y),
       hU.preimage (proj_contMDiff (I := I) (M := M)).continuous, hx, ?_⟩
     refine ⟨?_, ?_, ?_⟩

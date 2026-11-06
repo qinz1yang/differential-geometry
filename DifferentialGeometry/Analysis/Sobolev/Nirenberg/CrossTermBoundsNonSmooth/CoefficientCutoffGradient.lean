@@ -75,7 +75,7 @@ private theorem diffQuot_coeff_cutoff_gradient_pointwise_bound_nonsmooth
     by_cases hy : y ∈ tsupport η
     · have h_dq : |diffQuot k h (fun z => B.a z i j) y| ≤ M :=
         abs_diffQuot_a_le_of_bound_on_set (d := d)
-          (B.contDiff_a i j |>.of_le (by norm_cast)) k h
+          (B.smooth_a i j |>.of_le (by norm_cast)) k h
           (h_M i j) ((singleton_cthick_subset (d := d) η hh_support_in_Ω' (le_refl _) hy).trans
             subset_closure)
       have hDη : |(fderiv ℝ η y) (EuclideanSpace.single j 1)| ≤ N := by
@@ -187,7 +187,7 @@ private lemma diffQuot_a_continuous
     Continuous (fun x : E =>
       DifferentialGeometry.Analysis.Sobolev.diffQuot k h
         (fun y : E => B.a y i j) x) :=
-  continuous_diffQuot_smooth (d := d) (B.contDiff_a i j) k hh
+  continuous_diffQuot_smooth (d := d) (B.smooth_a i j) k hh
 
 private lemma integrable_cross_3_summand_nonsmooth
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)

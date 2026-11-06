@@ -29,7 +29,7 @@ theorem sum_toReal_riemannianEDistOf_le_arcLength (g : SmoothRiemannianMetric I 
   let speed : ℝ → ℝ := fun t =>
     Real.sqrt (g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
       (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)))
-  have hs : Continuous speed := ((metricQuad_cont g).comp hv).sqrt
+  have hs : Continuous speed := ((DifferentialGeometry.Geometry.continuous_metric_quadraticForm g).comp hv).sqrt
   calc
     (∑ i ∈ Finset.range n, (riemannianEDistOf g (γ (a i)) (γ (a (i + 1)))).toReal)
         ≤ ∑ i ∈ Finset.range n, ∫ t in (a i)..(a (i + 1)), speed t := by

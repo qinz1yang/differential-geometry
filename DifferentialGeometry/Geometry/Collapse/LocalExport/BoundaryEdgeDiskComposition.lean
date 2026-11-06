@@ -53,72 +53,6 @@ variable {n : ℕ} [NeZero n]
   {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanHalfSpace n) N]
   [IsManifold I ∞ M] [IsManifold (𝓡∂ n) ∞ N]
 
-theorem isImmersionAtOfComplement_localDiffeomorph_comp_toHalfSpace
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (s₀ : E) (hs₀ : s₀ ≠ 0) (hs₀I : ∀ v, v + s₀ ∈ range I ↔ v ∈ range I)
-    {f : M → N₀} {g : N₀ → N} {x : M}
-    (hf : IsImmersionAtOfComplement F I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ f x)
-    (hg : IsLocalDiffeomorphAt 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡∂ n) ∞ g (f x)) :
-    IsImmersionAtOfComplement F I (𝓡∂ n) ∞ (g ∘ f) x := by
-  classical
-  obtain ⟨Φ, hΦx, hΦeq⟩ := hg
-  obtain ⟨s, hs, hsopen, hxs⟩ := mem_nhds_iff.mp
-    (hf.continuousAt.preimage_mem_nhds (Φ.open_source.mem_nhds hΦx))
-  let φ := hf.domChart.restr s
-  have hφsource : φ.source = hf.domChart.source ∩ s :=
-    hf.domChart.restr_source' s hsopen
-  have hxφ : x ∈ φ.source := by
-    rw [hφsource]
-    exact ⟨hf.mem_domChart_source, hxs⟩
-  let β := Φ.symm.trans (chartPartialDiffeomorph hf.codChart hf.codChart_mem_maximalAtlas)
-  have htarget : (φ.extend I).target ⊆ (hf.domChart.extend I).target := by
-    intro y hy
-    rw [OpenPartialHomeomorph.extend_target] at hy ⊢
-    exact ⟨hy.1.1, hy.2⟩
-  refine isImmersionAtOfComplement_halfSpace_of_affine s₀ hs₀ hs₀I φ
-    (restr_mem_maximalAtlas (contDiffGroupoid ∞ I) hf.domChart_mem_maximalAtlas hsopen) hxφ β
-    ?_ hf.equiv 0 ?_
-  · intro y hy
-    rw [hφsource] at hy
-    have hyΦ : f y ∈ Φ.source := hs hy.2
-    change g (f y) ∈ β.source
-    rw [hΦeq hyΦ]
-    refine ⟨Φ.map_source hyΦ, ?_⟩
-    change Φ.symm (Φ (f y)) ∈ hf.codChart.source
-    have hcancel : Φ.symm (Φ (f y)) = f y := Φ.left_inv hyΦ
-    rw [hcancel]
-    exact hf.source_subset_preimage_source hy.1
-  · intro u hu
-    have huφ := (φ.extend I).map_target hu
-    rw [OpenPartialHomeomorph.extend_source, hφsource] at huφ
-    have huΦ : f ((φ.extend I).symm u) ∈ Φ.source := hs huφ.2
-    change hf.codChart (Φ.symm (g (f ((φ.extend I).symm u)))) = hf.equiv (u, 0) + 0
-    have hcancel : Φ.symm (Φ (f ((φ.extend I).symm u))) = f ((φ.extend I).symm u) :=
-      Φ.left_inv huΦ
-    rw [hΦeq huΦ, hcancel, add_zero]
-    exact hf.writtenInCharts (htarget hu)
-
-theorem isImmersion_localDiffeomorph_comp_toHalfSpace
-    (s₀ : E) (hs₀ : s₀ ≠ 0) (hs₀I : ∀ v, v + s₀ ∈ range I ↔ v ∈ range I)
-    {f : M → N₀} {g : N₀ → N} (hf : IsImmersion I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ f)
-    (hg : IsLocalDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡∂ n) ∞ g) :
-    IsImmersion I (𝓡∂ n) ∞ (g ∘ f) := by
-  obtain ⟨F, hFg, hFs, hF⟩ := hf
-  let _ := hFg
-  let _ := hFs
-  exact IsImmersionOfComplement.isImmersion (F := F) (fun x =>
-    isImmersionAtOfComplement_localDiffeomorph_comp_toHalfSpace s₀ hs₀ hs₀I (hF x)
-      (hg (f x)))
-
-theorem isSmoothEmbedding_localDiffeomorph_comp_toHalfSpace
-    (s₀ : E) (hs₀ : s₀ ≠ 0) (hs₀I : ∀ v, v + s₀ ∈ range I ↔ v ∈ range I)
-    {f : M → N₀} {g : N₀ → N} (hf : IsSmoothEmbedding I 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ f)
-    (hg : IsLocalDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) (𝓡∂ n) ∞ g)
-    (hge : IsEmbedding g) :
-    IsSmoothEmbedding I (𝓡∂ n) ∞ (g ∘ f) :=
-  DifferentialGeometry.Topology.Manifold.IsSmoothEmbedding.comp_local_diffeomorph_to_half_space
-    s₀ hs₀ hs₀I hf hg hge
-
 end LocalDiffeomorph
 
 section DiskChart
@@ -142,7 +76,7 @@ theorem isSmoothEmbedding_comp_diskChart_toHalfSpace {n : ℕ} [NeZero n]
     (Φ : ℝ¹ × ClosedCell 2 → N₀)
     (hΦ : IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ Φ) :
     IsSmoothEmbedding ((𝓡 1).prod (𝓡∂ 2)) (𝓡∂ n) ∞ (ι ∘ Φ) :=
-  isSmoothEmbedding_localDiffeomorph_comp_toHalfSpace _ diskChart_shift_ne_zero
+  DifferentialGeometry.Topology.Manifold.IsSmoothEmbedding.comp_local_diffeomorph_to_half_space _ diskChart_shift_ne_zero
     (fun _ => diskChart_shift_range) hΦ hι hιe
 
 theorem isSmoothEmbedding_comp_diskChart_of_localDiffeomorph {F' G₀ G₁ : Type*}

@@ -64,7 +64,7 @@ theorem covariantJetNormSq_lieCorrectionZeroVectorBundleMetricConnectionDifferen
         covariantJetNormSq (I := I) (M := M) g 2
           (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gT g -
             metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gU g) := by
-  rw [vbmcd_perm_eq, vbmcd_perm_eq, ← Analysis.Sobolev.rsDomDomCongrSection_sub, ← slotExtend_sub, covariantJetNormSq_rsDomDomCongrSection]
+  rw [vbmcd_perm_eq, vbmcd_perm_eq, ← Analysis.Sobolev.rsDomDomCongr_sub, ← slotExtend_sub, covariantJetNormSq_rsDomDomCongrSection]
   exact covariantJetNormSq_slotExtend_le (I := I) (M := M) g 0 3 _
 
 lemma mul_mul_mul_mul_mul_comm (c v i p : ℝ) :
@@ -1716,7 +1716,7 @@ theorem exists_deTurckLieCovariantDerivativeRemainderPairTrace_covariantJetNormS
           (slotExtend (I := I) (M := M) g 0 4
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s -
               deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g U hδU hδZ s))) := by
-    rw [← Analysis.Sobolev.rsDomDomCongrSection_sub, slotExtend_sub, slotExtend_sub]
+    rw [← Analysis.Sobolev.rsDomDomCongr_sub, slotExtend_sub, slotExtend_sub]
     rfl
   have hbase := hr4p T U hT hU hδ_le hδ0 hδT hδU hδZ R A D3 hR hA hD3
     hT2 hU2 hT3 hU3 hTU3 hs

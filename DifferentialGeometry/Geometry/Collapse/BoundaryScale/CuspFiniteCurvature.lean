@@ -113,7 +113,7 @@ private theorem cuspCurv_hmodel (Hc : HyperbolicCusp) (P : Opens CuspHalfSpace) 
         (Hc.metric.restrictOpen P).inner x a' b' = Hc.metric.inner x a' b' := rfl
     have haa := hinner a a
     have hbb := hinner b b
-    have hcs := Riemannian.gInner_sq_le_mul Hc.metric (x : CuspHalfSpace) a b
+    have hcs := DifferentialGeometry.SmoothRiemannianMetric.metric_inner_cauchy_schwarz_sq Hc.metric (x : CuspHalfSpace) a b
     have hsq := sq_nonneg (Hc.metric.inner (x : CuspHalfSpace) a b)
     rw [abs_le, haa, hbb]
     constructor <;> linarith

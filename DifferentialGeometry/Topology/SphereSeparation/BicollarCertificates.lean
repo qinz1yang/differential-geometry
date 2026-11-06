@@ -139,7 +139,7 @@ theorem smoothBicollar_isOpenEmbedding
       Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × ℝ) =
         Module.finrank ℝ EuclideanThree := by
     norm_num [Module.finrank_prod, Module.finrank_fin_fun, EuclideanThree]
-  exact Manifold.isOpen_range_of_isSmoothEmbedding
+  exact _root_.Manifold.isOpen_range_of_isSmoothEmbedding
     (I := ((𝓘(ℝ, EuclideanSpace ℝ (Fin 2))).prod 𝓘(ℝ)))
     (J := 𝓘(ℝ, EuclideanThree)) hrank hΦ
 

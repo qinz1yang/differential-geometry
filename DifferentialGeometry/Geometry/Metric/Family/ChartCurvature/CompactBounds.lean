@@ -21,17 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem exists_chartGram_jet_bound_on_compact
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn D g) {J : Set ℝ}
-    (hJreg : J ⊆ D.regular) (hJc : IsCompact J)
-    {ι : Type*} [Finite ι] (α : ι → M) (K : ι → Set E)
-    (hK : ∀ i, IsCompact (K i)) (hKt : ∀ i, K i ⊆ interior (extChartAt I (α i)).target)
-    (k : ℕ) :
-    ∃ C : ℝ, 0 < C ∧ ∀ b i j t, t ∈ J → ∀ x ∈ K b,
-      ‖iteratedFDeriv ℝ k (chartGramOnE (g t) (α b) i j) x‖ ≤ C := by
-  exact DifferentialGeometry.Geometry.Tensor.exists_chartGram_jet_bound_of_metricFamily
-    hg hJreg hJc α K hK hKt k
 
 theorem exists_chartChristoffel_jet_bound_on_compact
     {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}

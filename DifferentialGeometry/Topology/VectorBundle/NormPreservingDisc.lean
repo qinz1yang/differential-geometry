@@ -34,17 +34,6 @@ variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [FiberBundle F' V'] [VectorBundle ℝ F' V'] [ContMDiffVectorBundle ∞ F' V' IB']
   [IsContMDiffRiemannianBundle IB' ∞ F' V']
 
-omit [IB.Boundaryless] [IsManifold IB ∞ B] [ContMDiffVectorBundle ∞ F V IB] in
-theorem mfderiv_fiberRadiusSquared_boundaryModel_ne_zero {m : ℕ}
-    (hd : Module.finrank ℝ (EB × F) = m + 1) {R : ℝ} (hR : 0 < R) (z : TotalSpace F V)
-    (hz : fiberRadiusSquared z = R ^ 2) :
-    mfderiv (bundleRadiusBoundaryModel (IB := IB) hd) 𝓘(ℝ, ℝ)
-      (fiberRadiusSquared (F := F) (V := V)) z ≠ 0 := by
-  intro hzero
-  apply mfderiv_fiberRadiusSquared_level_ne_zero (IB := IB) hR z hz
-  exact (isCriticalPointAt_transContinuousLinearEquiv_iff (IB.prod 𝓘(ℝ, F))
-    (bundleRadiusBoundaryEquiv hd) (fiberRadiusSquared (F := F) (V := V)) z).mp hzero
-
 theorem exists_closedDisc_diffeomorph_of_norm_eq {m : ℕ}
     (hd : Module.finrank ℝ (EB × F) = m + 1) (hd' : Module.finrank ℝ (EB' × F') = m + 1)
     (Φ : Diffeomorph (IB.prod 𝓘(ℝ, F)) (IB'.prod 𝓘(ℝ, F')) (TotalSpace F V)
@@ -72,9 +61,9 @@ theorem exists_closedDisc_diffeomorph_of_norm_eq {m : ℕ}
   exact exists_sublevel_diffeomorph_of_contMDiffOn
     (bundleRadiusBoundaryModel (IB := IB) hd) (bundleRadiusBoundaryModel (IB := IB') hd')
     (radiusSquared_smooth hd)
-    (fun z hz => mfderiv_fiberRadiusSquared_boundaryModel_ne_zero hd hR z hz)
+    (fun z hz => DifferentialGeometry.Topology.VectorBundle.radiusSquared_regular hd R hR z hz)
     (radiusSquared_smooth hd')
-    (fun z hz => mfderiv_fiberRadiusSquared_boundaryModel_ne_zero hd' hR z hz)
+    (fun z hz => DifferentialGeometry.Topology.VectorBundle.radiusSquared_regular hd' R hR z hz)
     isOpen_univ isOpen_univ (subset_univ _) (subset_univ _) hfwd.contMDiffOn hbwd.contMDiffOn
     (fun z hz => by rwa [hsq])
     (fun y hy => by rwa [← hsq, Φ.apply_symm_apply])

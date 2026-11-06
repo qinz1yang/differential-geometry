@@ -604,7 +604,7 @@ theorem exists_deTurckPrincipalCometricTerm_firstOrder_bound
     exists_deTurckPrincipalCometricCoefficient_secondOrder_bound
       (I := I) (M := M) hDim g₀
   obtain ⟨Capp, hCapp, happ⟩ :=
-    operatorFieldApplication_h2_h3_h1 (I := I) (M := M) hDim g₀ 2 2
+    DifferentialGeometry.Analysis.Sobolev.exists_sobolev_norm_apply_second_deriv_le_of_h2_h3 (I := I) (M := M) hDim g₀ 2 2
   refine ⟨ρ, Capp * Ccoeff, hρ, mul_nonneg hCapp hCcoeff, ?_⟩
   intro T g₁ U hT htie
   let N : ℝ := ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖

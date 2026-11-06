@@ -51,15 +51,6 @@ variable {V U G F : Type*}
   [NormedAddCommGroup G] [NormedSpace ℝ G]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-omit [NormedSpace ℝ U] in
-theorem fluxDiff_norm (A : U → G →L[ℝ] F)
-    (u₁ u₂ : U) (d₁ d₂ : G) {L K : ℝ}
-    (hA : ‖A u₁ - A u₂‖ ≤ L * ‖u₁ - u₂‖)
-    (hK : ‖A u₂‖ ≤ K) :
-    ‖A u₁ d₁ - A u₂ d₂‖ ≤
-      (L * ‖u₁ - u₂‖) * ‖d₁‖ + K * ‖d₁ - d₂‖ := by
-  exact DifferentialGeometry.Analysis.norm_apply_sub_apply_le A hA hK
-
 def coeffBoundedContinuousFunction (A : U → G →L[ℝ] F) (hA : Continuous A)
     (K : ℝ) (hK0 : 0 ≤ K) (u : V →ᵇ U) (d : V →ᵇ G)
     (hK : ∀ x, ‖A (u x)‖ ≤ K) : V →ᵇ F :=
@@ -225,17 +216,6 @@ variable {U G H F : Type*}
   [NormedAddCommGroup G] [NormedSpace ℝ G]
   [NormedAddCommGroup H] [NormedSpace ℝ H]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-omit [NormedSpace ℝ U] in
-theorem correctionDiff_norm (C : U → G →L[ℝ] H →L[ℝ] F)
-    (u₁ u₂ : U) (d₁ d₂ : G) (e₁ e₂ : H) {L K : ℝ}
-    (hC : ‖C u₁ - C u₂‖ ≤ L * ‖u₁ - u₂‖)
-    (hK : ‖C u₂‖ ≤ K) :
-    ‖C u₁ d₁ e₁ - C u₂ d₂ e₂‖ ≤
-      (L * ‖u₁ - u₂‖) * ‖d₁‖ * ‖e₁‖ +
-        (K * ‖d₁ - d₂‖) * ‖e₁‖ +
-        (K * ‖d₂‖) * ‖e₁ - e₂‖ := by
-  exact DifferentialGeometry.Analysis.norm_apply_apply_sub_apply_apply_le C hC hK
 
 end Correction
 

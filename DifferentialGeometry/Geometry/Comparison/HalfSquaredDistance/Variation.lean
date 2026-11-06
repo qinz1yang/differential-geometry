@@ -48,7 +48,7 @@ theorem exists_gradVariation
   have hγ_cont : Continuous γ := intrinsicGeodesic_continuous (I := I) g hEnorm q u
   have hγ_smooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ := isGeodesic_contMDiff (I := I) g hγ_geo hγ_cont
   have hγ0 : γ 0 = q := intrinsicGeodesic_zero (I := I) g hEnorm q u
-  obtain ⟨X, hXsm, hXq⟩ := exists_contMDiff_vectorField_eq (I := I) q w
+  obtain ⟨X, hXsm, hXq⟩ := DifferentialGeometry.exists_contMDiff_tangentField_eq (I := I) q w
   set V : ℝ → E := fun t => (1 - t / L) • (X (γ t) : E) with hV
   have hbase : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun t : ℝ => TotalSpace.mk' E (E := fun y : M => TangentSpace I y) (γ t) (X (γ t))) :=

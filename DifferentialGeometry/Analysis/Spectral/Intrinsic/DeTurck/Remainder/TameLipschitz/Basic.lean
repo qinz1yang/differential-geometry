@@ -1406,7 +1406,7 @@ private theorem lieDerivativeCorrectionPlusEndoTerm_l2JetWindow
     rw [hPc_def]
     rw [show convexPerturbation (I := I) g₀ T 0 s =
         (1 - s) • (0 : SmoothCcTensor g₀ 0 2) + s • T from rfl,
-      iteratedCovGrad_add, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, DifferentialGeometry.Analysis.Parabolic.TensorSpectral.iteratedCovGrad_smul_real, hzgrad, smul_zero, zero_add]
+      iteratedCovGrad_add, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul, hzgrad, smul_zero, zero_add]
   have hPball : ∀ j : ℕ, j ≤ a + 2 →
       ‖iteratedCovGrad (I := I) g₀ 0 2 j Pc‖ ≤ R := by
     intro j hj

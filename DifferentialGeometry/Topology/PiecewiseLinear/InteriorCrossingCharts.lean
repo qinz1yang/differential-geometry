@@ -11,20 +11,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-theorem HasPLCrossingAt.exists_full_plane_coordinate_chart_of_local_ball_charts
-    {A B : Set E} {x : E}
-    (hcross : HasPLCrossingAt A B x)
-    (hA : ∀ N ∈ 𝓝 x, ∃ (c : EuclideanSpace ℝ (Fin 2)) (r : ℝ)
-      (g : EuclideanSpace ℝ (Fin 2) → E), 0 < r ∧ ContinuousOn g (Metric.ball c r) ∧
-        InjOn g (Metric.ball c r) ∧ MapsTo g (Metric.ball c r) (A ∩ N) ∧ g c = x)
-    (hB : ∀ N ∈ 𝓝 x, ∃ (c : EuclideanSpace ℝ (Fin 2)) (r : ℝ)
-      (g : EuclideanSpace ℝ (Fin 2) → E), 0 < r ∧ ContinuousOn g (Metric.ball c r) ∧
-        InjOn g (Metric.ball c r) ∧ MapsTo g (Metric.ball c r) (B ∩ N) ∧ g c = x) :
-    ∃ (U : Set E) (φ : E → ℝ × ℝ × ℝ) (ρ : ℝ),
-      IsOpen U ∧ x ∈ U ∧ 0 < ρ ∧ IsPLHomeomorphOn φ U (Metric.ball 0 ρ) ∧ φ x = 0 ∧
-        ∀ y ∈ U, (y ∈ A ↔ (φ y).2.2 = 0) ∧ (y ∈ B ↔ (φ y).2.1 = 0) := by
-  exact hcross.exists_lineChart_of_local_disks hA hB
-
 theorem HasPLCrossingAt.exists_isolated_circle_chart_of_local_ball_charts {A B J N : Set E} {x : E}
     (hcross : HasPLCrossingAt A B x)
     (hA : ∀ N ∈ 𝓝 x, ∃ (c : EuclideanSpace ℝ (Fin 2)) (r : ℝ)
@@ -41,7 +27,7 @@ theorem HasPLCrossingAt.exists_isolated_circle_chart_of_local_ball_charts {A B J
         (∀ p ∈ V, ψ p ∈ A ∪ B ↔ p ∈ crossPlanes) ∧
         ∀ p ∈ V, ψ p ∈ J ↔ p.1 = 0 := by
   obtain ⟨U, φ, ρ, hU, hxU, -, hφ, -, hloc⟩ :=
-    hcross.exists_full_plane_coordinate_chart_of_local_ball_charts hA hB
+    hcross.exists_lineChart_of_local_disks hA hB
   let L : (ℝ × ℝ × ℝ) ≃ₗ[ℝ] ((ℝ × ℝ) × ℝ) :=
     LinearEquiv.prodComm ℝ ℝ (ℝ × ℝ)
   let χ : E → (ℝ × ℝ) × ℝ := L ∘ φ

@@ -86,12 +86,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M]
   {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps : ℝ} {x : M}
 
-theorem SpatialNeck.exists_compactDomain_region (nk : SpatialNeck g eps x) :
-    ∃ K : CompactDomain M, K.carrier = nk.map '' (univ ×ˢ Icc (-10 : ℝ) 10) ∧
-      x ∈ interior K.carrier ∧
-      frontier K.carrier = nk.map '' (univ ×ˢ ({-10, 10} : Set ℝ)) :=
-  DifferentialGeometry.Geometry.Neck.SpatialNeck.exists_compactDomain_eq_image_slab nk
-
 theorem exists_uniform_spatialNeck_canonicalWitness (B K G : ℝ) :
     ∃ C : ℝ, 1 ≤ C ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]

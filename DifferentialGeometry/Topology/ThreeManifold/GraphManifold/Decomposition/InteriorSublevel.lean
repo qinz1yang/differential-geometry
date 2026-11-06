@@ -98,7 +98,7 @@ theorem exists_pieces_of_interior_sublevel (W : CompactCarrier.{u})
       ∀ k q, (𝓡∂ 3).IsBoundaryPoint q ↔ f ((P k).map q) = c := by
   obtain ⟨F, hF, hFreg, hFint, hle, -, heq⟩ :=
     exists_regular_extension_of_interior_sublevel W U hU f c hf hreg hK
-  obtain ⟨m, P, hcov, hdisj, hbd⟩ := exists_pieces_of_regular_sublevel W F c hF hFreg hFint
+  obtain ⟨m, P, hcov, hdisj, hbd⟩ := DifferentialGeometry.Topology.Manifold.exists_pieces_of_regular_sublevel W F c hF hFreg hFint
   have hmem : ∀ k q, (P k).map q ∈ U ∧ f ((P k).map q) ≤ c := by
     intro k q
     have hq : (P k).map q ∈ ⋃ k, range (P k).map := mem_iUnion.mpr ⟨k, q, rfl⟩
@@ -144,7 +144,7 @@ theorem exists_pieces_of_interior_superlevel (W : CompactCarrier.{u})
         mfderiv W.model 𝓘(ℝ, ℝ) F x) = 0 := h.symm.trans h0
     exact neg_eq_zero.mp h'
   have hGint : ∀ x, G x = c → x ∈ W.interior := fun x hx => hFint x ((hGeq x).mp hx)
-  obtain ⟨m, P, hcov, hdisj, hbd⟩ := exists_pieces_of_regular_sublevel W G c hG hGreg hGint
+  obtain ⟨m, P, hcov, hdisj, hbd⟩ := DifferentialGeometry.Topology.Manifold.exists_pieces_of_regular_sublevel W G c hG hGreg hGint
   refine ⟨m, P, ?_, hdisj, ?_⟩
   · rw [hcov]
     ext x

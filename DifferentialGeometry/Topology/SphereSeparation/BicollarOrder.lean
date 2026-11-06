@@ -492,7 +492,7 @@ theorem orderedSlices_core_of_isSmoothEmbedding
         Module.finrank ℝ EuclideanThree := by
     norm_num [Module.finrank_prod, Module.finrank_fin_fun, EuclideanThree]
   have hopen : IsOpen (Set.range Φ) :=
-    Manifold.isOpen_range_of_isSmoothEmbedding
+    _root_.Manifold.isOpen_range_of_isSmoothEmbedding
       (I := ((𝓘(ℝ, EuclideanSpace ℝ (Fin 2))).prod 𝓘(ℝ)))
       (J := 𝓘(ℝ, EuclideanThree)) hrank hΦ
   exact o.orderedSlices_core ⟨hΦ.isEmbedding, hopen⟩ hst

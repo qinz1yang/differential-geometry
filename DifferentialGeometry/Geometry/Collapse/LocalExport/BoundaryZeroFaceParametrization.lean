@@ -47,12 +47,12 @@ theorem not_compactSpace_pieceInterior_top {W : CompactCarrier.{u}}
     [ConnectedSpace W.Carrier] (x₀ : W.pieceInterior ⊤) {y : W.Carrier}
     (hy : W.model.IsBoundaryPoint y) : ¬ CompactSpace (W.pieceInterior ⊤) := by
   have hx : x₀.1 ∈ W.model.interior W.Carrier := by
-    rw [← coe_pieceInterior_top]
+    rw [← DifferentialGeometry.Geometry.Boundary.coe_pieceInterior_top]
     exact x₀.2
   have h := not_compactSpace_interior_of_isBoundaryPoint (I := W.model) (M := W.Carrier)
     ⟨x₀.1, hx⟩ hy
   change ¬ CompactSpace ↥((W.pieceInterior ⊤ : TopologicalSpace.Opens W.Carrier) : Set W.Carrier)
-  rw [coe_pieceInterior_top]
+  rw [DifferentialGeometry.Geometry.Boundary.coe_pieceInterior_top]
   exact h
 
 attribute [local instance] interiorCharted interiorManifold

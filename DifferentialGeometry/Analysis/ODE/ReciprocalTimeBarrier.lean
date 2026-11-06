@@ -196,6 +196,4 @@ theorem reciprocalTimeBarrier_le_of_deriv_ge {n c T : ℝ} (hn : 0 < n) (hc : 0 
 
 end ODE
 
-alias false_of_area_upper_barriers := not_nonnegative_area_upper_barriers_shift
-
 end DifferentialGeometry.Analysis

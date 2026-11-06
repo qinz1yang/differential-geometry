@@ -174,7 +174,7 @@ private lemma contDiff_principal_summand
     ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
       B.a y i j * (fderiv ℝ u y) (EuclideanSpace.single i 1) *
         (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) := by
-  have h_a : ContDiff ℝ (⊤ : ℕ∞) (fun y : E => B.a y i j) := B.contDiff_a i j
+  have h_a : ContDiff ℝ (⊤ : ℕ∞) (fun y : E => B.a y i j) := B.smooth_a i j
   have h_du : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
       (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
     Euclidean.contDiff_partial_eta hu i
@@ -232,7 +232,7 @@ private lemma principal_summand_partial_decomp
           (fderiv ℝ (fun y : E =>
             (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) x)
             (EuclideanSpace.single l 1) := by
-  have h_a : ContDiff ℝ (⊤ : ℕ∞) (fun y : E => B.a y i j) := B.contDiff_a i j
+  have h_a : ContDiff ℝ (⊤ : ℕ∞) (fun y : E => B.a y i j) := B.smooth_a i j
   have h_du : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
       (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
     Euclidean.contDiff_partial_eta hu i
@@ -312,7 +312,7 @@ private lemma principal_summand_integral_zero
             (fderiv ℝ ψ x) (EuclideanSpace.single j 1)) := by
     have h_deTurckLieConnectionDifferenceDerivative : ContDiff ℝ (⊤ : ℕ∞) (fun x : E =>
         (fderiv ℝ (fun y : E => B.a y i j) x) (EuclideanSpace.single l 1)) :=
-      Euclidean.contDiff_partial_eta (B.contDiff_a i j) l
+      Euclidean.contDiff_partial_eta (B.smooth_a i j) l
     have h_du : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
         (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
       Euclidean.contDiff_partial_eta hu i
@@ -326,7 +326,7 @@ private lemma principal_summand_integral_zero
               (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
               (EuclideanSpace.single l 1) *
             (fderiv ℝ ψ x) (EuclideanSpace.single j 1)) := by
-    have h_a : ContDiff ℝ (⊤ : ℕ∞) (fun y : E => B.a y i j) := B.contDiff_a i j
+    have h_a : ContDiff ℝ (⊤ : ℕ∞) (fun y : E => B.a y i j) := B.smooth_a i j
     have h_dlu_du : ContDiff ℝ (⊤ : ℕ∞) (fun x : E =>
         (fderiv ℝ (fun y : E =>
           (fderiv ℝ u y) (EuclideanSpace.single i 1)) x)
@@ -342,7 +342,7 @@ private lemma principal_summand_integral_zero
             (fderiv ℝ (fun y : E =>
               (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) x)
               (EuclideanSpace.single l 1)) := by
-    have h_a : ContDiff ℝ (⊤ : ℕ∞) (fun y : E => B.a y i j) := B.contDiff_a i j
+    have h_a : ContDiff ℝ (⊤ : ℕ∞) (fun y : E => B.a y i j) := B.smooth_a i j
     have h_du : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
         (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
       Euclidean.contDiff_partial_eta hu i
@@ -572,7 +572,7 @@ private lemma contDiff_perturbedSource
   intro j _
   have h_deTurckLieConnectionDifferenceDerivative : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
       (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1)) :=
-    Euclidean.contDiff_partial_eta (B.contDiff_a i j) l
+    Euclidean.contDiff_partial_eta (B.smooth_a i j) l
   have h_diu : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
       (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
     Euclidean.contDiff_partial_eta hu i
@@ -594,7 +594,7 @@ private lemma ibp_principal_correction
             (EuclideanSpace.single j 1) * ψ x := by
   have h_deTurckLieConnectionDifferenceDerivative : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
       (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1)) :=
-    Euclidean.contDiff_partial_eta (B.contDiff_a i j) l
+    Euclidean.contDiff_partial_eta (B.smooth_a i j) l
   have h_diu : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
       (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
     Euclidean.contDiff_partial_eta hu i
@@ -788,7 +788,7 @@ private theorem bilin_partial_eq_integral_perturbed
   have hR_int : ∀ i j : Fin d, Integrable (R i j) (volume.restrict Ω) := by
     intro i j
     have hs : ContDiff ℝ (⊤ : ℕ∞) (R i j) :=
-      (Euclidean.contDiff_partial_eta ((Euclidean.contDiff_partial_eta (B.contDiff_a i j) l).mul
+      (Euclidean.contDiff_partial_eta ((Euclidean.contDiff_partial_eta (B.smooth_a i j) l).mul
         (Euclidean.contDiff_partial_eta hu i)) j).mul hψ
     exact (hs.continuous.integrable_of_hasCompactSupport hψ_support.mul_left).restrict
   have hR_sum_int : Integrable (fun x => ∑ i, ∑ j, R i j x) (volume.restrict Ω) :=

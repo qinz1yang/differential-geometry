@@ -136,22 +136,6 @@ private theorem lip_of_grad_norm_le_ne
       (L : ℝ≥0∞) * riemannianEDistOf (I := I) g x y := by
   exact lipschitzWith_of_norm_grad_le (I := I) g hg hu hgrad
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem lip_of_grad_norm_le
-    [I.Boundaryless] [T2Space M] [T2Space (TangentBundle I M)]
-    [SigmaCompactSpace M] [ConnectedSpace M]
-    (g : SmoothRiemannianMetric I M)
-    (hg : RiemannianMetricComplete (I := I) g)
-    {u : M → ℝ} {L : ℝ≥0}
-    (hu : ContMDiff I (modelWithCornersSelf ℝ ℝ)
-      (↑(⊤ : ℕ∞) : WithTop ℕ∞) u)
-    (hgrad : ∀ x : M,
-      Real.sqrt (g.inner x (gradFun (I := I) g u x)
-        (gradFun (I := I) g u x)) ≤ (L : ℝ)) :
-    ∀ x y : M, edist (u x) (u y) ≤
-      (L : ℝ≥0∞) * riemannianEDistOf (I := I) g x y := by
-  exact lipschitzWith_of_norm_grad_le (I := I) g hg hu hgrad
 
 open scoped ContDiff in
 theorem exists_lipschitz_constant_of_smooth_compact_support
@@ -161,7 +145,7 @@ theorem exists_lipschitz_constant_of_smooth_compact_support
   have hN : Continuous (fun x => Real.sqrt (normGradSqFun g f x)) :=
     Real.continuous_sqrt.comp (normGradSqFun_continuous g hf)
   obtain ⟨B, hB⟩ := hc.exists_bound_of_continuousOn hN.continuousOn
-  refine ⟨⟨max B 0, le_max_right B 0⟩, lip_of_grad_norm_le g hg hf ?_⟩
+  refine ⟨⟨max B 0, le_max_right B 0⟩, DifferentialGeometry.Geometry.lipschitzWith_of_norm_grad_le g hg hf ?_⟩
   intro x
   by_cases hx : x ∈ tsupport f
   · exact ((le_abs_self _).trans (hB x hx)).trans (le_max_left B 0)

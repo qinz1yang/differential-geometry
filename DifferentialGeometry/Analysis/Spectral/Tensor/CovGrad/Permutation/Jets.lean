@@ -188,7 +188,7 @@ theorem rspermSq (g : SmoothRiemannianMetric I M) {r s : ℕ}
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
   refine MeasureTheory.integral_congr_ae
     (Filter.Eventually.of_forall fun x => ?_)
-  exact riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr
+  exact DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr
     (I := I) (M := M) g r s σ A
       (rsDomDomCongrSection (I := I) (M := M) g r s σ A)
       (fun y d => by

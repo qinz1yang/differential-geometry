@@ -24,15 +24,6 @@ section FiniteMeasure
 variable {α : Type*} [TopologicalSpace α] [MeasurableSpace α]
 variable [OpensMeasurableSpace α] [CompactSpace α] [Nonempty α]
 
-theorem entropy_minimum_and_eq_iff_constant
-    (μ : Measure α) [IsFiniteMeasure μ] [μ.IsOpenPosMeasure]
-    {R : α → Real} (hRcont : Continuous R) (hRnonneg : ∀ x, 0 ≤ R x) :
-    let A := μ.real Set.univ
-    let C := ∫ x, R x ∂μ
-    let N := ∫ x, R x * Real.log (R x * A) ∂μ
-    C * Real.log C ≤ N ∧ (N = C * Real.log C ↔ ∃ c : Real, ∀ x, R x = c) := by
-  exact MeasureTheory.integral_mul_log_ge_mul_log_integral μ hRcont hRnonneg
-
 end FiniteMeasure
 
 section MetricScalar

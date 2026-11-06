@@ -21,18 +21,6 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 open DifferentialGeometry.Geometry.Riemannian.Geodesic DifferentialGeometry.Tensor.Coordinates
   DifferentialGeometry.Geometry.Operator _root_.InnerProductSpace in
-theorem laplacian_chart_eq_christoffelBilin {ι : Type*} [Fintype ι] [DecidableEq ι]
-    (G : SmoothRiemannianMetric 𝓘(ℝ, E) M) {e : OpenPartialHomeomorph M E}
-    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) (b : Module.Basis ι ℝ E) {U : ℂ → M}
-    {z : ℂ} (hU : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, E) ∞ U z) (hsrc : U z ∈ e.source)
-    (hτ : diskMapTension G U z = 0) :
-    Laplacian.laplacian (e ∘ U) z =
-      -(christoffelBilin G e b (e (U z)) (fderiv ℝ (e ∘ U) z 1) (fderiv ℝ (e ∘ U) z 1) +
-        christoffelBilin G e b (e (U z)) (fderiv ℝ (e ∘ U) z Complex.I)
-          (fderiv ℝ (e ∘ U) z Complex.I)) :=
-  DifferentialGeometry.Geometry.HarmonicMap.laplacian_chart_eq_christoffelBilin
-    G he b hU hsrc hτ
-
 open DifferentialGeometry.Topology in
 theorem laplacian_chart_eq_of_isMorreyDisk {ι : Type*} [Fintype ι] [DecidableEq ι]
     {G : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {u : C(closedDisk, M)}

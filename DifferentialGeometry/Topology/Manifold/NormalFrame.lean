@@ -50,10 +50,6 @@ theorem actualNormalChangeOperator_self (p : Z) :
     actualNormalChangeOperator (k := k) p p = ContinuousLinearMap.id ℝ H := by
   exact normalChangeOperator_self p
 
-theorem finrank_normal
-    (hemb : IsSmoothEmbedding 𝓘(ℝ, Fin k → ℝ) 𝓘(ℝ, H) ∞ (Subtype.val : Z → H)) (p : Z) :
-    Module.finrank ℝ (actualZeroSetTangentSpace k Z p)ᗮ = Module.finrank ℝ H - k := by
-  exact finrank_normal_orthogonal hemb p
 
 theorem actualNormalChangeOperator_normal (p x : Z)
     (n : (actualZeroSetTangentSpace k Z p)ᗮ) :

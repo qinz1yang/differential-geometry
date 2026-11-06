@@ -185,10 +185,6 @@ theorem continuous_rotOne : Continuous σ.rotOne := by
   unfold EuclidShape.rotOne
   fun_prop
 
-omit D in
-theorem continuous_rotTwo : Continuous σ.rotTwo := by
-  unfold EuclidShape.rotTwo
-  fun_prop
 
 theorem isOpen_preimage_f (i : Fin 3) {S : Set ℂ} (hS : IsOpen S) :
     IsOpen {z | z ∈ D.V i ∧ D.f z ∈ S} := by
@@ -231,8 +227,8 @@ theorem isOpen_patchZero : IsOpen (patchZero D) := by
     isOpen_lt continuous_const ((continuous_wallSide i).comp (continuous_refl 0))
   have hd2 : IsOpen {z : ℂ | radTwo D < ‖σ.rotTwo z‖ ∨
       exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)} :=
-    isOpen_disjWedge (continuous_rotTwo (σ := σ)) _ _ (θ_div_two_le_pi _ σ.θ₂_pos σ.θ₂_le)
-      (continuous_const.mul (continuous_rotTwo (σ := σ)))
+    isOpen_disjWedge (EuclidShape.continuous_rotTwo (σ := σ)) _ _ (θ_div_two_le_pi _ σ.θ₂_pos σ.θ₂_le)
+      (continuous_const.mul (EuclidShape.continuous_rotTwo (σ := σ)))
   have hd3 : IsOpen {z : ℂ | radThree D < ‖id z‖ ∨ id z ∈ wedgeSet (σ.θ₃ / 2)} :=
     isOpen_disjWedge continuous_id _ _ (θ_div_two_le_pi _ σ.θ₃_pos σ.θ₃_le) continuous_id
   have e : patchZero D = {z | z ∈ D.V 0 ∧ D.f z ∈ {u : ℂ | u.re < -(3 / 2)}} ∩
@@ -286,8 +282,8 @@ theorem isOpen_patchTwo : IsOpen (patchTwo D) := by
     isOpen_disjWedge (continuous_rotOne (σ := σ)) _ _ (θ_div_two_le_pi _ σ.θ₁_pos σ.θ₁_le)
       (continuous_const.mul (continuous_rotOne (σ := σ)))
   have hd2 : IsOpen {z : ℂ | radTwo D < ‖σ.rotTwo z‖ ∨ σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)} :=
-    isOpen_disjWedge (continuous_rotTwo (σ := σ)) _ _ (θ_div_two_le_pi _ σ.θ₂_pos σ.θ₂_le)
-      (continuous_rotTwo (σ := σ))
+    isOpen_disjWedge (EuclidShape.continuous_rotTwo (σ := σ)) _ _ (θ_div_two_le_pi _ σ.θ₂_pos σ.θ₂_le)
+      (EuclidShape.continuous_rotTwo (σ := σ))
   have e : patchTwo D = {z | z ∈ D.V 2 ∧ D.f z ∈
       {u : ℂ | -(3 / 2) < u.re ∧ u.re < 3 / 2 ∧ normSq u < 25 / 4}} ∩
       {z | kap D < σ.wallSide 0 z} ∩ {z | kap D < σ.wallSide 1 z} ∩

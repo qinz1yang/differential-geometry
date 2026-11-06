@@ -20,18 +20,6 @@ universe u
 
 namespace RetainedCoreHistory
 
-theorem mem_ball_incoming (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
-    {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v r : ℝ)
-    (z yG : (K.stage j.castSucc).Carrier) (x y : (K.stage m).Carrier) (hx : HEq x z)
-    (hy : HEq y yG)
-    (h : z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric v) yG r) :
-    x ∈ riemannianBallOf (K.toHistory.stageMetric m v) y r := by
-  subst hm
-  obtain rfl := eq_of_heq hx
-  obtain rfl := eq_of_heq hy
-  rw [ObservedHistory.stageMetric_castSucc_apply]
-  exact h
-
 theorem activeStage_eq_of_mem_slab_P6SB (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (τ : Icc (0 : ℝ) K.toHistory.horizon)
     (h1 : K.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < K.time j.succ) :
@@ -73,7 +61,7 @@ theorem tested_kappa_window_sameStage (K : RetainedCoreHistory.{u})
     cast (congrArg (fun m => (K.stage m).Carrier) hσact.symm) z
   have hxz : HEq x z := cast_heq _ _
   have hx : x ∈ riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage σ) σ) y Rad :=
-    mem_ball_incoming K j hσact.symm σ Rad z yG x y hxz hyG (by rw [hσ]; exact hz)
+    mem_ball_of_incoming K j hσact.symm σ Rad z yG x y hxz hyG (by rw [hσ]; exact hz)
   obtain ⟨tr, htr⟩ := _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory.exists_trace_of_stage_eq K.toHistory (hτact.trans hσact.symm)
     (K.toHistory.activeStage_mono hvt) x
   have hθ' : (σ : ℝ) - θ ≤ τ := by rw [hσ]; exact haτ

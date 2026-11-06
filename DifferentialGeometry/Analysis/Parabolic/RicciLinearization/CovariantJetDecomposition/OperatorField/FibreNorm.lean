@@ -129,7 +129,7 @@ private lemma cometric_sum_eq_invSharp (g₀ g₁ : SmoothRiemannianMetric I M) 
           cometricDualBasisTangent (I := I) g₁ x k =
       inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x b) := by
   classical
-  apply g1_inner_injective (I := I) g₁ x
+  apply DifferentialGeometry.Geometry.Connection.SmoothRiemannianMetric.eq_of_inner_eq (I := I) g₁
   intro w
   have hcoord : ∀ k : Fin (Module.finrank ℝ E),
       (Module.finBasis ℝ E).cDualBasis k
@@ -412,7 +412,7 @@ theorem ricciDeTurckPrincipalCoefficientFiber_fiberComponent_Ksum_sq_le
           (fun k => tangentModel (I := I) x (e (J k))) := by
       unfold fiberNormSqComponent coframeS; rfl
     rw [hread, ricciDeTurckPrincipalCoefficientFiber_toModel,
-      ricciPrincipalCoefficientDoubleTraceModel_apply (E := E) (cometricLmodel (I := I) g₁ x) _
+      DifferentialGeometry.Analysis.Parabolic.TensorSpectral.combinedTrace42Model_apply (E := E) (cometricLmodel (I := I) g₁ x) _
         (fun k => tangentModel (I := I) x (e (J k)))]
     have hev : ∀ (v : Fin 4 → E),
         Tensor0SBundle.Tensor0SSpace.toModel (coframeS (I := I) (M := M) g₀ x 4 e K) v =

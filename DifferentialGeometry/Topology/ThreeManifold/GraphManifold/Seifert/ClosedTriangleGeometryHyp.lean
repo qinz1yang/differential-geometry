@@ -53,7 +53,7 @@ def closedTriangleHypGeometry [CompactSpace (W.pieceInterior ⊤)] : W.InteriorG
   have hcompat := metricFiberCompatible_of_foldRel (𝒦).m.coneProfile.metric (hypDomain (𝒦))
     (hypMap C hc h3 (𝒦)) hF (fun _ _ hy hy' h => foldRel_of_hypMap_eq C hc h3 hχ D hy hy' h)
   exact GeometricStructure.ofFold ((𝒦).m.coneProfile.metric.restrictOpen (hypDomain (𝒦)))
-    ((ConnectionModel.hasThurstonAtlas_coneProfile (𝒦).m).foldRestrictOpen (hypDomain (𝒦)))
+    ((ConnectionModel.hasThurstonAtlas_coneProfile (𝒦).m).restrictOpen (hypDomain (𝒦)))
     (ConnectionModel.thurston_ne_hyperbolic _) (hypRestrict C hc h3 hχ D) hF hsurj hcompat
     (foldMetric_complete_of_compact _ _ hF hsurj hcompat)
 

@@ -51,7 +51,7 @@ theorem contMDiffWithinAt_hom_section_iff
       (φ := fun x => (S.fiber x).subtypeL) S.contMDiff_subtypeVal
     exact (hinc x₀).contMDiffWithinAt.clm_bundle_comp hA
   · intro hA
-    obtain ⟨O, s, hO, hx₀O, hs⟩ := S.exists_frame x₀
+    obtain ⟨O, s, hO, hx₀O, hs⟩ := S.exists_isSubbundleFrameOn x₀
     let e := trivializationAt G W x₀
     let q := trivializationAt F V x₀
     let f := S.frameTrivialization hs hO

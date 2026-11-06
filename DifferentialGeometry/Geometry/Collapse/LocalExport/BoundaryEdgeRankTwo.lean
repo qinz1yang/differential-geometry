@@ -29,13 +29,6 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem pair_surjective_of_rank_two {U X Y : Type*} [AddCommGroup U] [Module ℝ U]
-    [AddCommGroup X] [Module ℝ X] [FiniteDimensional ℝ X] [AddCommGroup Y] [Module ℝ Y]
-    (L₁ : U →ₗ[ℝ] X) (L₂ : U →ₗ[ℝ] ℝ) (M : X →ₗ[ℝ] Y) (hX : Module.finrank ℝ X = 1)
-    (h : Module.finrank ℝ (LinearMap.range (LinearMap.prod (M.comp L₁) L₂)) = 2) :
-    Surjective fun v => (L₁ v, L₂ v) := by
-  exact DifferentialGeometry.Analysis.surjective_prod_of_finrank_range_prod_eq_two L₁ L₂ M hX h
-
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
   {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}

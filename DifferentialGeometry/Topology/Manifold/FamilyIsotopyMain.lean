@@ -29,25 +29,4 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem exists_ambient_isotopy_of_smooth_family [T2Space M] [SigmaCompactSpace M]
-    {F : ℝ × N → M} {J : Set ℝ} {U : Set N} (hJ : IsOpen J) (hU : IsOpen U)
-    {K : Set N} (hK : IsCompact K) (hKU : K ⊆ U) {a b : ℝ} (hab : a ≤ b)
-    (hJab : Icc a b ⊆ J)
-    (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ F (J ×ˢ U))
-    (himm : ∀ t ∈ J, ∀ x ∈ U, Function.Injective (mfderiv I I (fun y => F (t, y)) x))
-    (hinj : ∀ t ∈ J, InjOn (fun y => F (t, y)) K) :
-    ∃ (Φ : ℝ → ℝ → M → M) (C : Set M), IsCompact C ∧
-      ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod I) I ∞
-        (fun q : (ℝ × ℝ) × M => Φ q.1.1 q.1.2 q.2) ∧
-      (∀ s y, Φ s s y = y) ∧ (∀ s t u y, Φ t u (Φ s t y) = Φ s u y) ∧
-      (∀ s t y, y ∉ C → Φ s t y = y) ∧
-      ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, ∀ x ∈ K, Φ s t (F (s, x)) = F (t, x) :=
-  DifferentialGeometry.Topology.Manifold.Isotopy.exists_ambient_isotopy_of_smooth_family hJ hU hK hKU hab hJab hF himm hinj
-
-@[simp] theorem isotopyHomeo_apply {M : Type*} [TopologicalSpace M] (Φ : ℝ → ℝ → M → M)
-    (hc : Continuous fun q : (ℝ × ℝ) × M => Φ q.1.1 q.1.2 q.2)
-    (hself : ∀ s y, Φ s s y = y) (hcoc : ∀ s t u y, Φ t u (Φ s t y) = Φ s u y) (s t : ℝ) (y : M) :
-    DifferentialGeometry.Topology.Manifold.Isotopy.isotopyHomeo Φ hc hself hcoc s t y = Φ s t y :=
-  DifferentialGeometry.Topology.Manifold.Isotopy.isotopyHomeo_apply Φ hc hself hcoc s t y
-
 end DifferentialGeometry.RicciFlow.LongTime

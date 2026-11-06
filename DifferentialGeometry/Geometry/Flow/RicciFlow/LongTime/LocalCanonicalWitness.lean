@@ -200,10 +200,6 @@ namespace ObservedHistory
 
 variable {H : ObservedHistory.{u}}
 
-theorem activeStage_eq_last (t : Icc (0 : ℝ) H.horizon)
-    (ht : H.time (Fin.last H.eventCount) ≤ (t : ℝ)) : H.activeStage t = Fin.last H.eventCount :=
-  le_antisymm (Fin.le_last _) (H.le_activeStage t _ ht)
-
 theorem exists_spatialCanonicalWitness_finalSlab_iff (h : H.time (Fin.last H.eventCount) < H.horizon)
     {k : Fin (H.eventCount + 1)} (e : k = Fin.last H.eventCount) {τ : ℝ}
     {z : (H.stage k).Carrier} {z₀ : (H.stage (Fin.last H.eventCount)).Carrier} (hz : HEq z z₀)
@@ -267,7 +263,7 @@ theorem hlocH_history (H : ObservedHistory.{u}) {ε C1 C2 : ℝ} {Ctime : ℝ≥
   have hσle : H.time (Fin.last H.eventCount) ≤ (σ : ℝ) := by
     rw [hσ]
     exact H.time_le_horizon
-  have hσj : H.activeStage σ = Fin.last H.eventCount := activeStage_eq_last σ hσle
+  have hσj : H.activeStage σ = Fin.last H.eventCount := DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.activeStage_eq_last_of_time_last_le H σ hσle
   obtain ⟨y₀, hy⟩ : ∃ y₀ : (H.stage (Fin.last H.eventCount)).Carrier, HEq y y₀ :=
     ⟨_, (cast_heq (congrArg (fun k => (H.stage k).Carrier) hσj) y).symm⟩
   obtain ⟨o₀, ho⟩ : ∃ o₀ : (H.stage (Fin.last H.eventCount)).Carrier,
@@ -324,7 +320,7 @@ theorem hlocH_history (H : ObservedHistory.{u}) {ε C1 C2 : ℝ} {Ctime : ℝ≥
   have hth : t ≤ H.horizon := (ht2'.trans_eq hσ).le
   obtain ⟨tt, htt⟩ : ∃ tt : Icc (0 : ℝ) H.horizon, (tt : ℝ) = t := ⟨⟨t, ht0, hth⟩, rfl⟩
   subst htt
-  have httj : H.activeStage tt = Fin.last H.eventCount := activeStage_eq_last tt htl.le
+  have httj : H.activeStage tt = Fin.last H.eventCount := DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.activeStage_eq_last_of_time_last_le H tt htl.le
   obtain ⟨z', hz⟩ : ∃ z' : (H.stageAt tt).Carrier, HEq z' z :=
     ⟨_, cast_heq (congrArg (fun k => (H.stage k).Carrier) httj.symm) z⟩
   have hcond : aSeed ≤ tt ∧ tt ≤ Tn := ⟨hta.le, (show tt ≤ σ from ht2'.le).trans hsT⟩

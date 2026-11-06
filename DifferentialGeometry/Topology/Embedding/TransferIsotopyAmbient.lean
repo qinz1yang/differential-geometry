@@ -32,7 +32,8 @@ theorem transfer_ambient_isotopy
       (∀ s t y, y ∉ C → Ψ s t y = y) ∧
       (∀ t ∈ Icc a b, ∀ x ∈ K, Ψ 0 t x = F (t, x)) := by
   obtain ⟨Ψ, C, hC, hsm, hself, hcoc, hsupp, hF'⟩ :=
-    exists_ambient_isotopy_of_smooth_family (I := I) hJ hU hK hKU hab hJab hF himm hinj
+    DifferentialGeometry.Topology.Manifold.Isotopy.exists_ambient_isotopy_of_smooth_family
+      (I := I) hJ hU hK hKU hab hJab hF himm hinj
   refine ⟨Ψ, C, hC, hsm, hself, hcoc, hsupp, fun t ht x hx => ?_⟩
   have := hF' 0 h0 t ht x hx
   rwa [hstart x hx] at this

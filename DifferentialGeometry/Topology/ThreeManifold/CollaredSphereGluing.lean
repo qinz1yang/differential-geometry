@@ -94,7 +94,7 @@ theorem freeProduct_collaredSphereGluing (M N : ConnectedClosedOrientedManifold.
       Monoid.Coprod (FundamentalGroup M.Carrier (chosenPoint M))
         (FundamentalGroup N.Carrier (chosenPoint N))) :=
   (orientedDiffeomorph_collaredSphereGluing_connectedSum M N c d).elim fun e =>
-    (fundamentalGroup_connectedSum_freeProduct M N).elim fun h =>
+    (connectedSumBasedFreeProduct_of_orientedBallCharts M N).elim fun h =>
       ⟨(fundamentalGroupMulEquivOfHomotopyEquiv e.1.toHomeomorph.toHomotopyEquiv
         (chosenPoint _) (e.1 (chosenPoint _)) rfl).trans
         ((FundamentalGroup.fundamentalGroupMulEquivOfPathConnected (e.1 (chosenPoint _))

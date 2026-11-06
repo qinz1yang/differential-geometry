@@ -186,7 +186,7 @@ theorem perturbedSource_memWkp_of_source_memWkp
   have h_dla_smooth : ∀ i j : Fin d, ContDiff ℝ (⊤ : ℕ∞)
       (fun y : EE =>
         (fderiv ℝ (fun z : EE => B.a z i j) y) (EuclideanSpace.single l 1)) :=
-    fun i j => contDiff_partial_eta (d := d) (B.contDiff_a i j) l
+    fun i j => contDiff_partial_eta (d := d) (B.smooth_a i j) l
   have h_pair_data : ∀ i j : Fin d, ∃ K' : ℝ, 0 ≤ K' ∧
       ∀ {w : EE → ℝ}, MemWkp (d := d) (m + 1) 2 w Ω →
         MemWkp (d := d) (m + 1) 2
@@ -426,7 +426,7 @@ theorem contDiff_perturbedSource
   have h_deTurckLieConnectionDifferenceDerivative : ContDiff ℝ (⊤ : ℕ∞)
       (fun y : EE =>
         (fderiv ℝ (fun z : EE => B.a z i j) y) (EuclideanSpace.single l 1)) :=
-    contDiff_partial_eta (d := d) (B.contDiff_a i j) l
+    contDiff_partial_eta (d := d) (B.smooth_a i j) l
   have h_diu : ContDiff ℝ (⊤ : ℕ∞)
       (fun y : EE => (fderiv ℝ u y) (EuclideanSpace.single i 1)) :=
     contDiff_partial_eta (d := d) hu i

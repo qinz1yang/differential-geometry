@@ -91,7 +91,7 @@ theorem exists_localField [T2Space M]
   have hSJU : S ⊆ J ×ˢ U := prod_mono hJcd hKU
   have hloc : IsLocalDiffeomorphOn (𝓘(ℝ, ℝ).prod I) (𝓘(ℝ, ℝ).prod I) ∞
       (DifferentialGeometry.Topology.Manifold.Isotopy.graphMap F) S := fun p =>
-    isLocalDiffeomorphAt_graphMap hJ hU hF himm (hSJU p.2)
+    DifferentialGeometry.Topology.Manifold.Isotopy.isLocalDiffeomorphAt_graphMap hJ hU hF himm (hSJU p.2)
   have hinjG : InjOn (DifferentialGeometry.Topology.Manifold.Isotopy.graphMap F) S := by
     rintro ⟨t, x⟩ ⟨ht, hx⟩ ⟨t', x'⟩ ⟨ht', hx'⟩ h
     have h1 : t = t' := (Prod.ext_iff.mp h).1
@@ -193,18 +193,4 @@ theorem exists_bumpSection [T2Space M] [SigmaCompactSpace M]
     change ρ (s, y) • X s y = X s y
     rw [h1, one_smul]
 
-theorem exists_field [T2Space M] [SigmaCompactSpace M]
-    {F : ℝ × N → M} {J : Set ℝ} {U : Set N} (hJ : IsOpen J) (hU : IsOpen U)
-    {K : Set N} (hK : IsCompact K) (hKU : K ⊆ U) {c d : ℝ}
-    (hJcd : Icc c d ⊆ J)
-    (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ F (J ×ˢ U))
-    (himm : ∀ t ∈ J, ∀ x ∈ U, Function.Injective (mfderiv I I (fun y => F (t, y)) x))
-    (hinj : ∀ t ∈ J, InjOn (fun y => F (t, y)) K) :
-    ∃ (W : ℝ → ∀ y : M, TangentSpace I y) (C : Set M), IsCompact C ∧
-      ContMDiff (𝓘(ℝ, ℝ).prod I) I.tangent ∞
-        (fun q : ℝ × M => (⟨q.2, W q.1 q.2⟩ : TangentBundle I M)) ∧
-      (∀ s y, y ∉ C → W s y = 0) ∧
-      ∀ s ∈ Icc c d, ∀ x ∈ K,
-        W s (F (s, x)) = mfderiv (𝓘(ℝ, ℝ).prod I) I F (s, x) ((1 : ℝ), (0 : E)) :=
-  DifferentialGeometry.Topology.Manifold.Isotopy.exists_velocityField hJ hU hK hKU hJcd hF himm hinj
 end DifferentialGeometry.RicciFlow.LongTime

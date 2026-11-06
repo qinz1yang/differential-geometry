@@ -113,31 +113,6 @@ theorem IsLGeodesic.mono
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
-theorem lFirst_var_zero
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
-    (T : Real) (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f)
-    (a b : Real)
-    (hgeo : IsLGeodesic S T (f 0) (Set.uIcc a b))
-    (hYa : lVelocity (I := I) (fun u : Real => f u a) 0 = 0)
-    (hYb : lVelocity (I := I) (fun u : Real => f u b) 0 = 0) :
-    HasDerivAt
-      (fun u : Real => lLength S T (fun tau : Real => f u tau) a b)
-      0 0 := by
-  exact firstVariation_zero_of_isLGeodesic S hS T f hf a b hgeo hYa hYb
-
-omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
-  [SigmaCompactSpace M] in
-theorem IsLGeodesic.critical
-    {S : SolutionOn (I := I) (M := M) D}
-    {T : Real} {gamma : Real → M} {a b : Real}
-    (hgeo : IsLGeodesic S T gamma (Set.uIcc a b))
-    (hS : IsSolutionOn (I := I) S)
-    (hgamma : ContMDiff 𝓘(Real, Real) I (8 : Nat) gamma) :
-    IsLCritical S T gamma a b := by
-  exact isLCritical_of_isLGeodesic_uIcc hgeo hS hgamma
-
-omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
-  [SigmaCompactSpace M] in
 theorem IsLCritical.isLGeo
     {S : SolutionOn (I := I) (M := M) D}
     {T : Real} {gamma : Real → M} {a b : Real}

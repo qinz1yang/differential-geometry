@@ -22,7 +22,7 @@ open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Sobolev (iteratedCovGrad)
 open DifferentialGeometry.Analysis.Spectral
-  (operatorFieldApplication_h2_h3_h1 ccTensorToHs ccTensorToHs_add deTurckSmoothRemainder
+  (ccTensorToHs ccTensorToHs_add deTurckSmoothRemainder
     hsJet_le hs_le_jet)
 
 variable
@@ -71,7 +71,7 @@ theorem n_diff_h1_rung
             C₀ * ‖ccTensorToHs (I := I) (M := M) g₀ 2 (2 : ℝ) T‖ := by
   classical
   obtain ⟨ρ2, Cc2, hρ2, hCc2, hc2⟩ := exists_lowerScaleSecondOrderCoefficient_smallPerturbation_secondOrder_bound (I := I) (M := M) hDim g₀
-  obtain ⟨Capp, hCapp, happ⟩ := operatorFieldApplication_h2_h3_h1 (I := I) (M := M) hDim g₀ 2 2
+  obtain ⟨Capp, hCapp, happ⟩ := DifferentialGeometry.Analysis.Sobolev.exists_sobolev_norm_apply_second_deriv_le_of_h2_h3 (I := I) (M := M) hDim g₀ 2 2
   obtain ⟨_, _, hsplit⟩ := lowData_split (I := I) (M := M) g₀ g₀
   obtain ⟨Ka1, hKa1, hcoef⟩ := exists_lowerScaleAction_coefficient_bound (I := I) (M := M) hDim g₀
   obtain ⟨Ca1, hCa1, ha1⟩ := exists_lowerScaleFirstOrderAction_secondToFirstOrder_bound (I := I) (M := M) hDim g₀

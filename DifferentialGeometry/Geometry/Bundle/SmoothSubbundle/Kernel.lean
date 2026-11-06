@@ -391,7 +391,7 @@ theorem exists_smooth_kernel_frame
       (∀ y ∈ U, Submodule.span 𝕜 (Set.range (s · y)) = S.fiber y) ∧
       (∀ i, ContMDiffOn I (I.prod 𝓘(𝕜, F₁)) n
         (fun y => TotalSpace.mk' F₁ y (s i y)) U) := by
-    obtain ⟨U, s, hU, hx, hframe⟩ := S.exists_frame x
+    obtain ⟨U, s, hU, hx, hframe⟩ := S.exists_isSubbundleFrameOn x
     refine ⟨U, s, hU, hx, ?_, ?_, ?_⟩
     · intro y hy
       exact hframe.linearIndependent hy

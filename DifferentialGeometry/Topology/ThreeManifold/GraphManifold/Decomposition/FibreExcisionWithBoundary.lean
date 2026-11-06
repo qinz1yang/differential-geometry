@@ -1047,35 +1047,4 @@ theorem fibreExcisionBoundary_old_disjoint :
   have hi := baseChart_interior C φ x (he ▸ φ.map_source hzsrc)
   exact (C.model.isInteriorPoint_iff_not_isBoundaryPoint x).mp hi hx
 
-theorem exists_fibreExcisionWithBoundary
-    (C : CompactCarrier.{u})
-    (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model
-      (PlaneLift.{u} × Circle) C.Carrier ∞)
-    (hφ : {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ φ.source) :
-    ∃ (K : CompactCarrier.{u}) (ι : K.Carrier → C.Carrier)
-      (Γ : PartialDiffeomorph halfCollarModel K.model
-        (Torus × EuclideanHalfSpace 1) K.Carrier ∞)
-      (O : PartialDiffeomorph C.model K.model C.Carrier K.Carrier ∞),
-      K.kind = .withBoundary ∧
-      IsSmoothEmbedding K.model C.model ∞ ι ∧
-      range ι = (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ < 1})ᶜ ∧
-      (∀ x, Function.Bijective (mfderiv K.model C.model ι x)) ∧
-      (∀ x, ∃ D : TangentSpace K.model x ≃L[ℝ] TangentSpace C.model (ι x),
-        D.toContinuousLinearMap = mfderiv K.model C.model ι x ∧
-        Orientation.map (Fin 3) D.toLinearEquiv (K.orientation.orientation x) =
-          C.orientation.orientation (ι x)) ∧
-      Γ.source = halfCollarSource ∧
-      (∀ t, K.model.IsBoundaryPoint (Γ (t, halfZero))) ∧
-      (∀ p, p ∈ halfCollarSource →
-        ι (Γ p) = φ (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2)) ∧
-      ι '' K.model.boundary K.Carrier = C.model.boundary C.Carrier ∪
-        range (fun t : Torus => φ (ULift.up (t.1 : ℂ), t.2)) ∧
-      Disjoint (C.model.boundary C.Carrier)
-        (range (fun t : Torus => φ (ULift.up (t.1 : ℂ), t.2))) ∧
-      O.source = (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1})ᶜ ∧
-      (∀ x, x ∈ O.source → ι (O x) = x) ∧
-      O.target = ι ⁻¹' (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1})ᶜ := by
-  exact DifferentialGeometry.Topology.exists_compact_manifold_with_boundary_compl_image_tube_of_boundary
-    C φ hφ
-
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration

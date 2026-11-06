@@ -33,10 +33,6 @@ theorem eq_connectedComponentIn_of_closed_split {H Q F : Set X} (hHc : IsClosed 
   · exact h
   · exact absurd (h hpF) (Set.disjoint_left.mp hHQ hp)
 
-theorem relInterior_subset {Y Z : Set X} : relInterior Y Z ⊆ Z := fun x hx => by
-  obtain ⟨hxY, O, -, hxO, hO⟩ := mem_relInterior_iff.mp hx
-  exact hO ⟨hxO, hxY⟩
-
 theorem isClosed_sdiff_relInterior {M : Set X} (hM : IsClosed M) (A : Set X) :
     IsClosed (M \ relInterior M A) := by
   have h : M \ relInterior M A = Subtype.val '' (interior (Subtype.val ⁻¹' A : Set M))ᶜ := by
@@ -65,7 +61,7 @@ theorem frontier_remainder_subset {M P : Set X} (hM : IsClosed M) (hP : IsClosed
   rw [mem_interior]
   refine ⟨interior M ∩ Pᶜ, ?_, isOpen_interior.inter hP.isOpen_compl, hxi, hxP⟩
   intro y hy
-  exact ⟨interior_subset hy.1, fun hr => hy.2 (relInterior_subset hr)⟩
+  exact ⟨interior_subset hy.1, fun hr => hy.2 (DifferentialGeometry.Geometry.Collapse.relInterior_subset_right M P hr)⟩
 
 end Generic
 
@@ -245,7 +241,7 @@ theorem cuspFront_component_frontier_remainder {Bs : Bases C.toChain}
   have hRc : IsClosed Kc.remainder := isClosed_sdiff_relInterior hM₂c Kc.edgePiece
   have hHM : C.toChain.cuspFront i ⊆ Kc.M₂ := fun x hx => hM₂c.frontier_subset (hHF hx)
   have hHR : C.toChain.cuspFront i ⊆ Kc.remainder := fun x hx =>
-    ⟨hHM hx, fun hxr => Set.disjoint_left.mp hdisk hx (relInterior_subset hxr)⟩
+    ⟨hHM hx, fun hxr => Set.disjoint_left.mp hdisk hx (DifferentialGeometry.Geometry.Collapse.relInterior_subset_right Kc.M₂ Kc.edgePiece hxr)⟩
   have hHFR : C.toChain.cuspFront i ⊆ frontier Kc.remainder := fun x hx =>
     ⟨subset_closure (hHR hx), fun hxi => (hHF hx).2 (interior_mono sdiff_subset hxi)⟩
   have hFR : frontier Kc.remainder ⊆ C.toChain.cuspFront i ∪ (Q ∪ Kc.edgePiece) := by

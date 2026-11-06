@@ -13,62 +13,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.TwoSidedCollar
 variable {S X : Type*} [TopologicalSpace S] [TopologicalSpace X]
   {e : S → X} (h : TwoSidedCollar e)
 
-theorem negative_component_ne_positive_of_disconnected
-    [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
-    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement) :
-    ConnectedComponents.mk h.negativePoint ≠ ConnectedComponents.mk h.positivePoint :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.negative_component_ne_positive_of_disconnected
-    h hsep
-
-theorem disjoint_negativeSide_positiveSide_of_disconnected
-    [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
-    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement) :
-    Disjoint h.negativeSide h.positiveSide :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.disjoint_negativeSide_positiveSide_of_disconnected
-    h hsep
-
-theorem compl_negativeSide_union_zeroSlice_of_disconnected
-    [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
-    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement) :
-    (h.negativeSide ∪ Set.range e)ᶜ = h.positiveSide :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.compl_negativeSide_union_zeroSlice_of_disconnected
-    h hsep
-
-theorem compl_positiveSide_union_zeroSlice_of_disconnected
-    [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
-    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement) :
-    (h.positiveSide ∪ Set.range e)ᶜ = h.negativeSide :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.compl_positiveSide_union_zeroSlice_of_disconnected
-    h hsep
-
-theorem closure_negativeSide_of_disconnected
-    [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
-    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement) :
-    closure h.negativeSide = h.negativeSide ∪ Set.range e :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.closure_negativeSide_of_disconnected
-    h hsep
-
-theorem closure_positiveSide_of_disconnected
-    [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
-    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement) :
-    closure h.positiveSide = h.positiveSide ∪ Set.range e :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.closure_positiveSide_of_disconnected
-    h hsep
-
-theorem frontier_negativeSide_of_disconnected
-    [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
-    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement) :
-    frontier h.negativeSide = Set.range e :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.frontier_negativeSide_of_disconnected
-    h hsep
-
-theorem frontier_positiveSide_of_disconnected
-    [CompactSpace S] [Nonempty S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
-    [LocallyPathConnectedSpace X] (hsep : ¬ IsConnected h.complement) :
-    frontier h.positiveSide = Set.range e :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.frontier_positiveSide_of_disconnected
-    h hsep
-
 theorem isConnected_negativeSide [Nonempty S] : IsConnected h.negativeSide :=
   isConnected_connectedComponent.image Subtype.val continuous_subtype_val.continuousOn
 
@@ -81,35 +25,16 @@ variable [CompactSpace S] [T2Space X] [ConnectedSpace S] [ConnectedSpace X]
 
 include hsep
 
-theorem toFun_mem_negativeSide_iff (s : S) (t : ℝ) :
-    h.toFun (s, t) ∈ h.negativeSide ↔ t < 0 :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.toFun_mem_negativeSide_iff
-    h hsep s t
-
-theorem toFun_mem_positiveSide_iff (s : S) (t : ℝ) :
-    h.toFun (s, t) ∈ h.positiveSide ↔ 0 < t :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.toFun_mem_positiveSide_iff
-    h hsep s t
-
-theorem toFun_mem_closure_negativeSide_iff (s : S) (t : ℝ) :
-    h.toFun (s, t) ∈ closure h.negativeSide ↔ t ≤ 0 :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.toFun_mem_closure_negativeSide_iff
-    h hsep s t
-
-theorem toFun_mem_closure_positiveSide_iff (s : S) (t : ℝ) :
-    h.toFun (s, t) ∈ closure h.positiveSide ↔ 0 ≤ t :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.toFun_mem_closure_positiveSide_iff
-    h hsep s t
-
 theorem closure_negativeSide_inter_closure_positiveSide :
     closure h.negativeSide ∩ closure h.positiveSide = Set.range e := by
-  rw [h.closure_negativeSide_of_disconnected hsep,
-    h.closure_positiveSide_of_disconnected hsep]
+  rw [DifferentialGeometry.Topology.Collar.TwoSidedCollar.closure_negativeSide_of_disconnected h hsep,
+    DifferentialGeometry.Topology.Collar.TwoSidedCollar.closure_positiveSide_of_disconnected h hsep]
   ext x
   constructor
   · rintro ⟨hn | hz, hp | hz'⟩
-    · exact (Set.disjoint_left.mp (h.disjoint_negativeSide_positiveSide_of_disconnected hsep)
-        hn hp).elim
+    · exact (Set.disjoint_left.mp
+        (DifferentialGeometry.Topology.Collar.TwoSidedCollar.disjoint_negativeSide_positiveSide_of_disconnected
+          h hsep) hn hp).elim
     · exact hz'
     · exact hz
     · exact hz
@@ -118,8 +43,8 @@ theorem closure_negativeSide_inter_closure_positiveSide :
 
 theorem closure_negativeSide_union_closure_positiveSide :
     closure h.negativeSide ∪ closure h.positiveSide = Set.univ := by
-  rw [h.closure_negativeSide_of_disconnected hsep,
-    h.closure_positiveSide_of_disconnected hsep]
+  rw [DifferentialGeometry.Topology.Collar.TwoSidedCollar.closure_negativeSide_of_disconnected h hsep,
+    DifferentialGeometry.Topology.Collar.TwoSidedCollar.closure_positiveSide_of_disconnected h hsep]
   have := h.complement_union_zeroSlice
   rw [h.complement_eq_negativeSide_union_positiveSide] at this
   convert this using 1
@@ -180,26 +105,6 @@ noncomputable def positiveHalfCollarHomeomorph :
 
 theorem positiveHalfCollar_zero (s : S) :
     (h.positiveHalfCollar hsep (s, ⟨0, by simp⟩) : X) = e s := h.zero_eq s
-
-theorem interior_closure_negativeSide :
-    interior (closure h.negativeSide) = h.negativeSide :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.interior_closure_negativeSide
-    h hsep
-
-theorem interior_closure_positiveSide :
-    interior (closure h.positiveSide) = h.positiveSide :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.interior_closure_positiveSide
-    h hsep
-
-theorem frontier_closure_negativeSide :
-    frontier (closure h.negativeSide) = Set.range e :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.frontier_closure_negativeSide
-    h hsep
-
-theorem frontier_closure_positiveSide :
-    frontier (closure h.positiveSide) = Set.range e :=
-  DifferentialGeometry.Topology.Collar.TwoSidedCollar.frontier_closure_positiveSide
-    h hsep
 
 noncomputable def negativeFrontierHomeomorph :
     S ≃ₜ frontier (closure h.negativeSide) :=

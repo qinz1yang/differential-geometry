@@ -300,7 +300,7 @@ theorem loopLength_nonneg (g : SmoothRiemannianMetric I Q) (γ : ContinuousFreeL
 
 theorem continuous_tangentMetricSpeed (g : SmoothRiemannianMetric I Q) :
     Continuous (fun v : TangentBundle I Q => Real.sqrt (g.inner v.proj v.2 v.2)) := by
-  exact (DifferentialGeometry.metricQuad_cont g).sqrt
+  exact (DifferentialGeometry.Geometry.continuous_metric_quadraticForm g).sqrt
 
 theorem RegularLoop.integrable_speed (g : SmoothRiemannianMetric I Q)
     (γ : RegularLoop I Q) :

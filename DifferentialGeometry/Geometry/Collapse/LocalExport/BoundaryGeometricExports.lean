@@ -55,7 +55,7 @@ theorem CompactSlimChoice.pieces_partial
   · intro hx
     by_cases hP : x ∈ Kc.edgePiece
     · exact Or.inl hP
-    · exact Or.inr ⟨hx, fun h => hP (relInterior_subset h)⟩
+    · exact Or.inr ⟨hx, fun h => hP (DifferentialGeometry.Geometry.Collapse.relInterior_subset_right Kc.M₂ Kc.edgePiece h)⟩
   · rintro (h | h)
     · exact h.1
     · exact h.1

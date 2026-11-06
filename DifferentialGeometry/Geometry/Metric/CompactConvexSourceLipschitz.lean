@@ -25,7 +25,7 @@ theorem exists_compact_convex_source_riemannian_lipschitz
     ∃ C : ℝ≥0, ∀ x ∈ S, ∀ y ∈ S,
       riemannianEDistOf g (f x) (f y) ≤ (C : ℝ≥0∞) * edist x y := by
   have hquad : Continuous (metricTimeBundleQuad (fun _ : ℝ => g) ({0} : Set ℝ)) :=
-    (metricQuad_cont g).comp continuous_snd
+    (DifferentialGeometry.Geometry.continuous_metric_quadraticForm g).comp continuous_snd
   obtain ⟨L, hL, hbound⟩ := exists_sqrt_inner_mfderivWithin_le_of_isCompact
     (fun _ : ℝ => g) (isCompact_singleton (x := (0 : ℝ))) hquad
     hf hs.uniqueDiffOn hSs hS

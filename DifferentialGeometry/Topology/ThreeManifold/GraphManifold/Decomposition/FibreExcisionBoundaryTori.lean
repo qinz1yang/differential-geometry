@@ -77,28 +77,6 @@ private theorem radialCollar_radiusTwo
   linarith
 
 include hφ in
-theorem exists_boundaryTori_of_fibreExcision {n : ℕ}
-    (hι : Injective ι) (hΓs : Γ.source = halfCollarSource)
-    (hΓb : ∀ t, K.model.IsBoundaryPoint (Γ (t, halfZero)))
-    (hΓ : ∀ p, p ∈ halfCollarSource →
-      ι (Γ p) = φ (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2))
-    (hb : ι '' K.model.boundary K.Carrier = C.model.boundary C.Carrier ∪
-      range (fun t : Torus => φ (ULift.up (t.1 : ℂ), t.2)))
-    (hOs : O.source = (φ '' {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 1})ᶜ)
-    (hO : ∀ x, x ∈ O.source → ι (O x) = x)
-    (E : BoundaryTori C n) (hE : C.model.boundary C.Carrier = E.image) :
-    ∃ (δ : ℝ) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (E' : BoundaryTori K (n + 1)),
-      K.model.boundary K.Carrier = E'.image ∧
-      (∀ i : Fin n, E'.collar i.castSucc = ((E.shrink hδ hδ1).collar i).trans O) ∧
-      E'.collar (Fin.last n) = Γ ∧
-      (∀ i : Fin n, ∀ p, p ∈ halfCollarSource →
-        ι (E'.collar i.castSucc p) = (E.shrink hδ hδ1).collar i p) ∧
-      (∀ p, p ∈ halfCollarSource →
-        ι (E'.collar (Fin.last n) p) =
-          φ (ULift.up ((1 + p.2.val 0 / 2) • (p.1.1 : ℂ)), p.1.2)) := by
-  exact exists_boundaryTori_of_collar_image C φ hφ K ι Γ O hι hΓs hΓb hΓ hb hOs hO E hE
-
-include hφ in
 theorem exists_fibreExcisionBoundaryTori {n : ℕ}
     (E : BoundaryTori C n) (hE : C.model.boundary C.Carrier = E.image) :
     ∃ (K : CompactCarrier.{u}) (ι : K.Carrier → C.Carrier)

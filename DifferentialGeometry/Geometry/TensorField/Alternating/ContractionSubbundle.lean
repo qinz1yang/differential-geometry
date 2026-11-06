@@ -101,7 +101,7 @@ theorem exists_smooth_contractionAnnihilator
   · intro x
     rw [K.finrank_fiber, hK]
   · intro x₀
-    obtain ⟨W, s, hW, hx₀W, hs⟩ := K.exists_frame x₀
+    obtain ⟨W, s, hW, hx₀W, hs⟩ := K.exists_isSubbundleFrameOn x₀
     let i₀ : Fin K.rank := ⟨0, by omega⟩
     refine ⟨W, fun x => s i₀ x, hW, hx₀W, ?_, ?_⟩
     · exact contMDiffOn_curryLeft (form := fun x => s i₀ x) (hs.contMDiffOn i₀)

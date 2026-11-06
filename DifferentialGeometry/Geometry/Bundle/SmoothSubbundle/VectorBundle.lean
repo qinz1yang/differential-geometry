@@ -184,12 +184,12 @@ namespace ContMDiffVectorSubbundle
 
 def vectorPrebundle (S : ContMDiffVectorSubbundle (I := I) (F := F) (V := V) (n := n)) :
     VectorPrebundle 𝕜 (Fin S.rank → 𝕜) (fun x => S.fiber x) := by
-  let U : M → Set M := fun x => (S.exists_frame x).choose
-  let s : M → Fin S.rank → (x : M) → V x := fun x => (S.exists_frame x).choose_spec.choose
-  have hU (x : M) : IsOpen (U x) := (S.exists_frame x).choose_spec.choose_spec.1
-  have hxU (x : M) : x ∈ U x := (S.exists_frame x).choose_spec.choose_spec.2.1
+  let U : M → Set M := fun x => (S.exists_isSubbundleFrameOn x).choose
+  let s : M → Fin S.rank → (x : M) → V x := fun x => (S.exists_isSubbundleFrameOn x).choose_spec.choose
+  have hU (x : M) : IsOpen (U x) := (S.exists_isSubbundleFrameOn x).choose_spec.choose_spec.1
+  have hxU (x : M) : x ∈ U x := (S.exists_isSubbundleFrameOn x).choose_spec.choose_spec.2.1
   have hs (x : M) : IsSubbundleFrameOn (I := I) (F := F) (n := n) S.fiber (s x) (U x) :=
-    (S.exists_frame x).choose_spec.choose_spec.2.2
+    (S.exists_isSubbundleFrameOn x).choose_spec.choose_spec.2.2
   exact
     { pretrivializationAtlas := {e | ∃ (W : Set M) (t : Fin S.rank → (x : M) → V x)
           (hW : IsOpen W) (ht : IsSubbundleFrameOn (I := I) (F := F) (n := n) S.fiber t W),
@@ -300,7 +300,7 @@ theorem contMDiff_subtypeVal
   let _ := S.vectorPrebundle.toVectorBundle
   let _ := S.contMDiffVectorBundle
   intro z
-  obtain ⟨W, s, hW, hzW, hs⟩ := S.exists_frame z.1
+  obtain ⟨W, s, hW, hzW, hs⟩ := S.exists_isSubbundleFrameOn z.1
   let e := S.frameTrivialization hs hW
   let q := trivializationAt F V z.1
   have hzq : z.1 ∈ q.baseSet := mem_baseSet_trivializationAt F V z.1
@@ -343,7 +343,7 @@ theorem contMDiffOn_section_iff
   · intro hσ
     exact S.contMDiff_subtypeVal.comp_contMDiffOn hσ
   · intro hσ x hx
-    obtain ⟨W, s, hW, hxW, hs⟩ := S.exists_frame x
+    obtain ⟨W, s, hW, hxW, hs⟩ := S.exists_isSubbundleFrameOn x
     let e := S.frameTrivialization hs hW
     have hc : ContMDiffOn I 𝓘(𝕜, Fin S.rank → 𝕜) n
         (fun y i => hs.coeff i y (σ y)) (U ∩ W) := by
@@ -422,7 +422,7 @@ theorem isEmbedding_subtypeVal
   have hfind : Topology.IsInducing f := by
     apply isInducing_of_local_leftInverse f hf
     intro z
-    obtain ⟨W, s, hW, hzW, hs⟩ := S.exists_frame z.1
+    obtain ⟨W, s, hW, hzW, hs⟩ := S.exists_isSubbundleFrameOn z.1
     obtain ⟨U, B, hU, hzU, hUW, hB, hcoeff⟩ :=
       hs.exists_contMDiffOn_coeff_extension hW hzW
     let e := S.frameTrivialization hs hW

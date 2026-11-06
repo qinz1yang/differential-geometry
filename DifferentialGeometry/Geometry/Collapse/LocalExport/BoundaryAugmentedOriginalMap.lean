@@ -207,7 +207,7 @@ theorem contMDiff_extend_zero_of_tsupport_subset_distanceToBoundary
   have hsub : {y : W.Carrier | ENNReal.ofReal c ≤ distanceToBoundary W g y} ⊆
       (W.pieceInterior ⊤ : Set W.Carrier) := by
     intro y hy
-    rw [coe_pieceInterior_top]
+    rw [DifferentialGeometry.Geometry.Boundary.coe_pieceInterior_top]
     exact mem_interior_of_distanceToBoundary_pos W g
       (lt_of_lt_of_le (ENNReal.ofReal_pos.mpr hc) hy)
   let _ := interiorCharted W

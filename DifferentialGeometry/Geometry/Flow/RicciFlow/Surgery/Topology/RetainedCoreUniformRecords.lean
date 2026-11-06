@@ -22,7 +22,7 @@ theorem upperRightDiniLE_of_slopeBound {W : ℝ → ℝ} {c t : ℝ} (hc : 0 < c
     (hWt : 0 ≤ W t) (h : UpperRightDiniSlopeBound W c t) :
     UpperRightDiniLE W t (-2 * Real.pi + 3 * W t / (4 * (t + c))) := by
   obtain ⟨m, hm, hbound⟩ := h
-  exact DifferentialGeometry.RicciFlow.Surgery.Topology.upperRightDiniLE_of_incrementBound
+  exact DifferentialGeometry.Analysis.upperRightDiniLE_of_incrementBound
     hc ht (Filter.EventuallyEq.refl (𝓝[>] t) W) rfl hWt hm hbound
 
 theorem upperRightDiniSlopeBound_linearWeight {H : ℝ} {c t : ℝ} (hc : 0 < c)

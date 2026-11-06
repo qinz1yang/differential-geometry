@@ -33,11 +33,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
-theorem exists_smaller_ball (g : SmoothRiemannianMetric I M) (c z : M) {ρ : ℝ}
-    (hz : z ∈ riemannianBallOf g c ρ) :
-    ∃ ρ' : ℝ, 0 < ρ' ∧ ρ' < ρ ∧ z ∈ riemannianBallOf g c ρ' := by
-  exact DifferentialGeometry.Geometry.Metric.exists_lt_radius_of_mem_riemannianBall g c z hz
-
 end helper
 
 theorem regEvent_of_outgoing {P Q : OrientedThreeStage.{u}} {s₀ s₁ : ℝ}
@@ -90,7 +85,7 @@ theorem regEvent_of_outgoing {P Q : OrientedThreeStage.{u}} {s₀ s₁ : ℝ}
     have h2 : F (F.symm y) = y := F.right_inv' hy
     exact (congrArg (fun w => E.RegularCrossing (F.symm y).val w) h2).mp hc
   refine ⟨p', hp'val, hball, fun ρ hρ hρr => ⟨fun w hw => ?_, fun y hy => ?_⟩, fun ρ hρ0 hρr => ?_⟩
-  · obtain ⟨ρ', hρ'0, hρ'ρ, hwρ'⟩ := exists_smaller_ball E.terminal.metric p' w hw
+  · obtain ⟨ρ', hρ'0, hρ'ρ, hwρ'⟩ := DifferentialGeometry.Geometry.Metric.exists_lt_radius_of_mem_riemannianBall E.terminal.metric p' w hw
     rw [← himage ρ' hρ'0 (hρ'ρ.trans_le hρr)] at hwρ'
     obtain ⟨y, hy, rfl⟩ := hwρ'
     have hyt : y ∈ F.target :=
@@ -98,7 +93,7 @@ theorem regEvent_of_outgoing {P Q : OrientedThreeStage.{u}} {s₀ s₁ : ℝ}
     have hws : F.symm y ∈ F.source := F.map_target hyt
     rw [hsource] at hws
     exact ⟨hws, y, DifferentialGeometry.riemannianBallOf_mono E.outputMetric q hρ'ρ.le hy, hcrossF y hyt⟩
-  · obtain ⟨ρ', hρ'0, hρ'ρ, hyρ'⟩ := exists_smaller_ball E.outputMetric q y hy
+  · obtain ⟨ρ', hρ'0, hρ'ρ, hyρ'⟩ := DifferentialGeometry.Geometry.Metric.exists_lt_radius_of_mem_riemannianBall E.outputMetric q y hy
     have hyt : y ∈ F.target :=
       htarget (DifferentialGeometry.riemannianBallOf_mono E.outputMetric q (hρ'ρ.trans_le hρr).le hyρ')
     have hmem : F.symm y ∈ riemannianBallOf E.terminal.metric p' ρ' := by

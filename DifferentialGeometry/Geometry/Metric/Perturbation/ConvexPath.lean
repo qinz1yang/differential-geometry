@@ -48,7 +48,7 @@ theorem convexPerturbation_jetBounds (g₀ : SmoothRiemannianMetric I M) (a : �
         (1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T' +
           s • iteratedCovGrad (I := I) g₀ 0 2 j T := by
       rw [show convexPerturbation (I := I) g₀ T T' s = (1 - s) • T' + s • T from rfl,
-        iteratedCovGrad_add, iteratedCovGrad_smul_real, iteratedCovGrad_smul_real]
+        iteratedCovGrad_add, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul, DifferentialGeometry.Analysis.Spectral.iteratedCovGrad_smul]
     rw [heq]
     calc
       ‖(1 - s) • iteratedCovGrad (I := I) g₀ 0 2 j T' +

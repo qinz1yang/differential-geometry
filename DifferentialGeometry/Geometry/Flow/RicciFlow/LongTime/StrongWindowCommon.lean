@@ -145,13 +145,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M] [IsManifo
   {N : Type v} [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeSpaceModel ∞ N]
   [T2Space N] [SigmaCompactSpace N]
 
-omit [T2Space M] [SigmaCompactSpace M] in
-theorem rescaledMetric_congr_scale_C12X {D : RealTimeInterval}
-    (S : SolutionOn (I := ThreeSpaceModel) (M := M) D) (t : ℝ) {Q Q' : ℝ} (hQ : 0 < Q) (hQ' : 0 < Q')
-    (h : Q = Q') : rescaledMetric S t Q hQ = rescaledMetric S t Q' hQ' := by
-  subst h
-  rfl
-
 def mapIsometryLift {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [FiniteDimensional ℝ E'] [CompleteSpace E'] {H' : Type*} [TopologicalSpace H']
     {J : ModelWithCorners ℝ E' H'} {Z : Type*} [TopologicalSpace Z] [ChartedSpace H' Z]
@@ -203,7 +196,7 @@ def strongNeck_ofLocalPullback {D : RealTimeInterval} {S : SolutionOn (I := Thre
       change rescaledMetric (S.localPullback ι hι) t
           ((S.localPullback ι hι).scalar t x) nk.Q_pos s =
         localPullMetric (rescaledMetric S t (S.scalar t (ι x)) hQpos s) ι hι
-      rw [rescaledMetric_congr_scale_C12X S t hQpos nk.Q_pos hQ]
+      rw [DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn.rescaledMetric_congr_scale S t hQpos nk.Q_pos hQ]
       simp only [rescaledMetric]
       rw [SolutionOn.localPullback_metric]
       exact (DifferentialGeometry.localPullMetric_scaleMetric

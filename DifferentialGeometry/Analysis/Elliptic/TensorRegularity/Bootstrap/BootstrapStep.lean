@@ -98,7 +98,7 @@ theorem tensorComponent_perturbedSource_contDiff
       (fderiv ℝ (fun z : EuclN => B.a z i j) y) (EuclideanSpace.single l 1)) := by
     have h_fderiv_smooth : ContDiff ℝ (⊤ : ℕ∞)
         (fderiv ℝ (fun z : EuclN => B.a z i j)) :=
-      (B.contDiff_a i j).fderiv_right (m := (⊤ : ℕ∞)) (by simp)
+      (B.smooth_a i j).fderiv_right (m := (⊤ : ℕ∞)) (by simp)
     exact (ContinuousLinearMap.apply ℝ ℝ
       (EuclideanSpace.single l (1 : ℝ))).contDiff.comp h_fderiv_smooth
   have h_diu : ContDiff ℝ (⊤ : ℕ∞) (fun y : EuclN =>
@@ -627,7 +627,7 @@ theorem smooth_cc_h2_local_memWkp_two
       rw [h_sq_eq]
       exact ENNReal.ofReal_le_ofReal h_int_le
     have h_le_rpow := Sobolev.NirenbergEuclidean.le_sqrt_of_sq_le h_sq_le
-    rwa [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.sqrt_ofReal_eq_ofReal_sqrt (by positivity)] at h_le_rpow
+    rwa [Sobolev.NirenbergEuclidean.sqrt_ofReal_eq_ofReal_sqrt (by positivity)] at h_le_rpow
   have h_wkp_le :
       iteratedWeakSobolevNorm (d := d) 2 2 u Ω'' ≤
         ∑ j ∈ Finset.range 3, ∑ _β : Fin j → Fin d,

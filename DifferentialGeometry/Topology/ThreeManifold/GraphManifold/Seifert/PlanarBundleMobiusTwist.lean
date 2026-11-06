@@ -363,7 +363,7 @@ theorem productOrientation_opposite_opposite {E E' H H' M N : Type*} [NormedAddC
     (oM : ManifoldOrientation I M m) (oN : ManifoldOrientation J N n) :
     DifferentialGeometry.productOrientation I J hm hn oM.opposite oN.opposite
       = DifferentialGeometry.productOrientation I J hm hn oM oN := by
-  rw [← productOrientation_opposite_right, ← productOrientation_opposite,
+  rw [← DifferentialGeometry.productOrientation_right_opposite, ← productOrientation_opposite,
     ManifoldOrientation.opposite_opposite]
 
 def sector : Set ℂ := {w | 0 < w.re + w.im ∧ 0 < w.im - w.re}
