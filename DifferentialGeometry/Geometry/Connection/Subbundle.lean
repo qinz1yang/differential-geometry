@@ -33,6 +33,21 @@ def IsCovariantlyInvariantSubmoduleFamily
     (∀ x ∈ U, s x ∈ S x) →
     ∀ x ∈ U, ∀ v : TangentSpace I x, cov s x v ∈ S x
 
+omit [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I] in
+theorem isCovariantlyInvariantSubmoduleFamily_congr
+    (D C : CovariantDerivative I F V)
+    (hDC : ∀ (σ : (y : M) → V y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) y → D σ y = C σ y)
+    (S : ∀ x, Submodule ℝ (V x)) :
+    IsCovariantlyInvariantSubmoduleFamily D S ↔ IsCovariantlyInvariantSubmoduleFamily C S := by
+  constructor
+  · intro h s U hU hs x hx v
+    rw [← hDC s x s.mdifferentiableAt]
+    exact h s U hU hs x hx v
+  · intro h s U hU hs x hx v
+    rw [hDC s x s.mdifferentiableAt]
+    exact h s U hU hs x hx v
+
 namespace IsCovariantlyInvariantSubmoduleFamily
 
 omit [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I] in

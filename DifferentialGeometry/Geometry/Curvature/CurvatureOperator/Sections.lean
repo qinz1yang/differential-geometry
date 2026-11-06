@@ -840,6 +840,38 @@ lemma riemannOp_swap
       riemannOp_apply_smooth (cov := cov) hY hX hZ,
       riemannSec_swap]
 
+omit [SigmaCompactSpace M] in
+theorem riemannOp_congr
+    (D C : CovariantDerivative I F V)
+    [CovariantDerivative.ContMDiffCovariantDerivative D ∞]
+    [CovariantDerivative.ContMDiffCovariantDerivative C ∞]
+    (hDC : ∀ (σ : (y : M) → V y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) y → D σ y = C σ y)
+    (x : M) : riemannOp D x = riemannOp C x := by
+  ext v w u
+  let X := smoothExtensionTangent (I := I) x v
+  let Y := smoothExtensionTangent (I := I) x w
+  let Z := smoothExtensionFiber (I := I) (F := F) (V := V) x u
+  have hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X) :=
+    smoothExtensionTangent_contMDiff x v
+  have hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y) :=
+    smoothExtensionTangent_contMDiff x w
+  have hZ : ContMDiff I (I.prod 𝓘(ℝ, F)) ((∞ : WithTop ℕ∞) + 1) (T% Z) := by
+    simpa using smoothExtensionFiber_contMDiff (I := I) (V := V) x u
+  have hZdiff : ∀ y, MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% Z) y :=
+    hZ.mdifferentiable (by simp)
+  have hcovX : covApply D X Z = covApply C X Z := by
+    funext y
+    exact covApply_congr D C (fun σ hσ => hDC σ y hσ) X (hZdiff y)
+  have hcovY : covApply D Y Z = covApply C Y Z := by
+    funext y
+    exact covApply_congr D C (fun σ hσ => hDC σ y hσ) Y (hZdiff y)
+  change riemannSec D X Y Z x = riemannSec C X Y Z x
+  unfold riemannSec
+  rw [hDC _ x (covApply_mdifferentiableAt (cov := D) hY hZ),
+    hDC _ x (covApply_mdifferentiableAt (cov := D) hX hZ),
+    hDC Z x (hZdiff x), hcovX, hcovY]
+
 end RiemannOpBundling
 
 end Curvature

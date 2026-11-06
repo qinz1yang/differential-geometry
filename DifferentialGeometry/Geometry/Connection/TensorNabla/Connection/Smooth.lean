@@ -32,6 +32,30 @@ def ContMDiffCovariantDerivativeLocally
     (k : WithTop ℕ∞) : Prop :=
   ∀ ⦃u : Set M⦄, IsOpen u → ContMDiffCovariantDerivativeOn E k cov.toFun u
 
+theorem contMDiffCovariantDerivativeLocally_congr
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y)
+    (k : WithTop ℕ∞) :
+    ContMDiffCovariantDerivativeLocally D k ↔ ContMDiffCovariantDerivativeLocally C k := by
+  have transfer (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+      (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+        MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y)
+      (hD : ContMDiffCovariantDerivativeLocally D k) :
+      ContMDiffCovariantDerivativeLocally C k := by
+    intro u hu
+    constructor
+    intro σ hσ
+    apply ((hD hu).contMDiff hσ).congr
+    intro y hy
+    congr 1
+    exact (hDC σ y ((hσ.mdifferentiableOn (by simp)).mdifferentiableAt
+      (hu.mem_nhds hy))).symm
+  exact ⟨transfer D C hDC, transfer C D (fun σ y hσ => (hDC σ y hσ).symm)⟩
+
 theorem ContMDiffCovariantDerivative.contMDiff_apply
     {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]

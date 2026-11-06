@@ -116,6 +116,67 @@ variable {𝒱 : M → Type*} [∀ x, AddCommGroup (𝒱 x)] [∀ x, Module ℝ 
   [∀ x, IsTopologicalAddGroup (𝒱 x)] [∀ x, ContinuousSMul ℝ (𝒱 x)]
   [FiberBundle F 𝒱] [VectorBundle ℝ F 𝒱] [ContMDiffVectorBundle ∞ F 𝒱 I]
 
+omit [CompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
+    [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F 𝒱 I] in
+theorem nablaTensorCurvSec_congr
+    (g : SmoothRiemannianMetric I M) (D C : CovariantDerivative I F 𝒱)
+    [ContMDiffCovariantDerivative D ∞] [ContMDiffCovariantDerivative C ∞]
+    (hDC : ∀ (σ : (y : M) → 𝒱 y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) y → D σ y = C σ y)
+    {X Y Z : Π b : M, TangentSpace I b} {V : Π b : M, 𝒱 b}
+    (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X))
+    (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
+    (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z))
+    (hV : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞ (T% V)) (x : M) :
+    nablaTensorCurvSec g D X Y Z V x = nablaTensorCurvSec g C X Y Z V x := by
+  have hXV : covApply D X V = covApply C X V := by
+    funext y
+    exact covApply_congr D C (fun σ hσ => hDC σ y hσ) X
+      ((hV y).mdifferentiableAt (by simp))
+  have hR : riemannSec D Y Z V = riemannSec C Y Z V := by
+    funext y
+    exact riemannSec_congr D C hDC hY hZ hV y
+  have hR_at := (riemannSec_contMDiff (cov := D) hY hZ hV x).mdifferentiableAt
+    (by simp)
+  unfold nablaTensorCurvSec
+  rw [hDC _ x hR_at, hR, hXV,
+    riemannSec_congr D C hDC
+      (covApply_contMDiff (cov := LeviCivita g) hX hY) hZ hV x,
+    riemannSec_congr D C hDC hY
+      (covApply_contMDiff (cov := LeviCivita g) hX hZ) hV x,
+    riemannSec_congr D C hDC hY hZ (covApply_contMDiff (cov := C) hX hV) x]
+
+omit [CompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)]
+    [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F 𝒱 I] in
+theorem secondOrderChristoffelResidual_congr
+    (g : SmoothRiemannianMetric I M) (D C : CovariantDerivative I F 𝒱)
+    [ContMDiffCovariantDerivative D ∞]
+    (hDC : ∀ (σ : (y : M) → 𝒱 y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) y → D σ y = C σ y)
+    {B w : Π b : M, TangentSpace I b} {V : Π b : M, 𝒱 b}
+    (hB : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% B))
+    (hw : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% w))
+    (hV : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞ (T% V)) (x : M) :
+    secondOrderChristoffelResidual g D B w V x =
+      secondOrderChristoffelResidual g C B w V x := by
+  have happly (A : Π b : M, TangentSpace I b) : covApply D A V = covApply C A V := by
+    funext y
+    exact covApply_congr D C (fun σ hσ => hDC σ y hσ) A
+      ((hV y).mdifferentiableAt (by simp))
+  have hbr := mlieBracket_contMDiff (I := I) hB hw
+  have hBw := covApply_contMDiff (cov := LeviCivita g) hB hw
+  have hBB := covApply_contMDiff (cov := LeviCivita g) hB hB
+  have hVB := (covApply_contMDiff (cov := D) hB hV x).mdifferentiableAt (by simp)
+  have hVbr := (covApply_contMDiff (cov := D) hbr hV x).mdifferentiableAt (by simp)
+  have hVBw := (covApply_contMDiff (cov := D) hBw hV x).mdifferentiableAt (by simp)
+  have hVw := (covApply_contMDiff (cov := D) hw hV x).mdifferentiableAt (by simp)
+  have hVBB := (covApply_contMDiff (cov := D) hBB hV x).mdifferentiableAt (by simp)
+  unfold secondOrderChristoffelResidual
+  rw [hDC _ x hVB, hDC _ x hVbr, hDC _ x hVBw, hDC _ x hVw, hDC _ x hVBB,
+    hDC V x ((hV x).mdifferentiableAt (by simp)),
+    happly B, happly (VectorField.mlieBracket I B w), happly (covApply (LeviCivita g) B w),
+    happly w, happly (covApply (LeviCivita g) B B)]
+
 omit [CompactSpace M] [I.Boundaryless] in
 omit [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F 𝒱 I] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in

@@ -77,6 +77,36 @@ lemma nablaCurvSec_def (cov : CovariantDerivative I E (TangentSpace I : M → Ty
         - riemannSec cov Y Z (covApply cov X W) x := rfl
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
+theorem nablaCurvSec_congr
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    [CovariantDerivative.ContMDiffCovariantDerivative D ∞]
+    [CovariantDerivative.ContMDiffCovariantDerivative C ∞]
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y)
+    {X Y Z W : Π b : M, TangentSpace I b}
+    (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X))
+    (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
+    (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z))
+    (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W)) (x : M) :
+    nablaCurvSec D X Y Z W x = nablaCurvSec C X Y Z W x := by
+  have happly (A : Π b : M, TangentSpace I b) {B : Π b : M, TangentSpace I b}
+      (hB : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% B)) :
+      covApply D A B = covApply C A B := by
+    funext y
+    exact covApply_congr D C (fun σ hσ => hDC σ y hσ) A
+      ((hB y).mdifferentiableAt (by simp))
+  have hR : riemannSec D Y Z W = riemannSec C Y Z W := by
+    funext y
+    exact riemannSec_congr D C hDC hY hZ hW y
+  have hR_at := (riemannSec_contMDiff (cov := D) hY hZ hW x).mdifferentiableAt
+    (by simp)
+  unfold nablaCurvSec
+  rw [hDC _ x hR_at, hR, happly X hY, happly X hZ, happly X hW,
+    riemannSec_congr D C hDC (covApply_contMDiff (cov := C) hX hY) hZ hW x,
+    riemannSec_congr D C hDC hY (covApply_contMDiff (cov := C) hX hZ) hW x,
+    riemannSec_congr D C hDC hY hZ (covApply_contMDiff (cov := C) hX hW) x]
+
+omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 lemma covApply_riemannSec_section_distrib
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     [hcov : CovariantDerivative.ContMDiffCovariantDerivative cov ∞]

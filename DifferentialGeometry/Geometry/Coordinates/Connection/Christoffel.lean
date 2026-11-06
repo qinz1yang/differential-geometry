@@ -62,6 +62,21 @@ omit [CompleteSpace 𝕜] in
   rfl
 
 omit [CompleteSpace 𝕜] in
+theorem christoffelSymbolInFrame_congr
+    [NormedSpace ℝ E] {I : ModelWithCorners ℝ E H} [IsManifold I 1 M]
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (frame : Idx → (y : M) → TangentSpace I y)
+    (hframe : IsLocalFrameOn I E 1 frame u)
+    (x : M) (i j k : Idx)
+    (hDC : ∀ σ : (y : M) → TangentSpace I y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) x → D σ x = C σ x)
+    (hj : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% (frame j)) x) :
+    christoffelSymbolInFrame D frame hframe x i j k =
+      christoffelSymbolInFrame C frame hframe x i j k := by
+  unfold christoffelSymbolInFrame
+  rw [hDC (frame j) hj]
+
+omit [CompleteSpace 𝕜] in
 theorem christoffelAlongInFrame_frame
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (frame : Idx -> (x : M) -> TangentSpace I x)

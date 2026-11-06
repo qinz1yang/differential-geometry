@@ -158,6 +158,21 @@ private theorem trivializationDerivative_symmL
   simp only [trivializationDerivative, mvfderiv, hd.mfderiv,
     ContinuousLinearMap.comp_zero]
 
+theorem connectionForm_congr
+    (D C : CovariantDerivative I F V) {x : M}
+    (hDC : ∀ σ : (y : M) → V y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) x → D σ x = C σ x)
+    (e : Trivialization F (TotalSpace.proj : TotalSpace F V → M))
+    [MemTrivializationAtlas e] :
+    D.connectionForm e x = C.connectionForm e x := by
+  by_cases hx : x ∈ e.baseSet
+  · ext X v
+    rw [connectionForm_apply D e hx, connectionForm_apply C e hx,
+      hDC (fun y => e.symmL ℝ y v)
+        ((contMDiffAt_trivialization_symmL (I := I) (n := 1) e v hx).mdifferentiableAt
+          (by simp))]
+  · simp only [connectionForm, dite_eq_right hx]
+
 theorem covariant_derivative_coord (cov : CovariantDerivative I F V)
     (e : Trivialization F (TotalSpace.proj : TotalSpace F V → M))
     [MemTrivializationAtlas e] {σ : ∀ x : M, V x} {x : M}

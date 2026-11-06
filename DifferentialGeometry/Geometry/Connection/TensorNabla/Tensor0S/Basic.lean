@@ -465,6 +465,33 @@ theorem tensor0SCovariantDerivative_eq_multilinear (s : ℕ)
     rw [tensor0SCovariantDerivative_succ_eq, ih]
     rfl
 
+omit [CompleteSpace E] [SigmaCompactSpace M] in
+theorem tensor0SCovariantDerivative_congr (s : ℕ)
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    [ContMDiffCovariantDerivative D ∞] [ContMDiffCovariantDerivative C ∞] {x : M}
+    (hDC : ∀ σ : (y : M) → TangentSpace I y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) x → D σ x = C σ x)
+    (T : (y : M) → Tensor0SSpace s I y)
+    (hT : MDifferentiableAt I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E))
+      (fun y => (⟨y, T y⟩ : TotalSpace (Tensor0SModel s ℝ E)
+        (fun z => Tensor0SSpace s I z))) x) :
+    tensor0SCovariantDerivative I M s D T x =
+      tensor0SCovariantDerivative I M s C T x := by
+  induction s with
+  | zero => rfl
+  | succ s ih =>
+    have hHom := HomConnection.homBundleCovariantDerivative_congr
+      I M E (TangentSpace I) (Tensor0SModel s ℝ E) (fun y : M => Tensor0SSpace s I y)
+      D C (tensor0SCovariantDerivative I M s D) (tensor0SCovariantDerivative I M s C)
+      hDC ih (curriedSection I M T)
+      ((mdifferentiableAt_curriedSection_iff_section I M T).mp hT)
+    rw [tensor0SCovariantDerivative_succ_eq, tensor0SCovariantDerivative_succ_eq]
+    apply ContinuousLinearMap.ext
+    intro v
+    rw [tensor0SCovariantDerivative_succ_apply, tensor0SCovariantDerivative_succ_apply]
+    apply congrArg (tensor0SCurry (I := I) (M := M) s x).symm
+    exact DFunLike.congr_fun hHom v
+
 end Tensor0SNabla
 
 end DifferentialGeometry

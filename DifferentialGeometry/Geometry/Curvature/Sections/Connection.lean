@@ -44,6 +44,38 @@ def rm04RealizesConnection
       g.inner x (W x) ((connectionRiemannCurvatureField (I := I) cov
         (fun p : M => X p) (fun p : M => Y p) (fun p : M => Z p)) x)
 
+theorem rm13RealizesConnection_congr
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    [CovariantDerivative.ContMDiffCovariantDerivative D ∞]
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y)
+    (Rm13 : Tensor13Section (I := I) (M := M)) :
+    rm13RealizesConnection D Rm13 ↔ rm13RealizesConnection C Rm13 := by
+  have hR (X Y Z : SmoothTangentSection (I := I) (M := M)) (x : M) :
+      connectionRiemannCurvatureField D (fun p => X p) (fun p => Y p) (fun p => Z p) x =
+        connectionRiemannCurvatureField C (fun p => X p) (fun p => Y p) (fun p => Z p) x :=
+    connectionRiemannCurvatureField_congr D C hDC
+      X.mdifferentiableAt Y.mdifferentiableAt Z.contMDiff
+  unfold rm13RealizesConnection
+  simp_rw [hR]
+
+theorem rm04RealizesConnection_congr
+    (g : SmoothRiemannianMetric I M)
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    [CovariantDerivative.ContMDiffCovariantDerivative D ∞]
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y)
+    (Rm04 : Tensor04Section (I := I) (M := M)) :
+    rm04RealizesConnection g D Rm04 ↔ rm04RealizesConnection g C Rm04 := by
+  have hR (X Y Z : SmoothTangentSection (I := I) (M := M)) (x : M) :
+      connectionRiemannCurvatureField D (fun p => X p) (fun p => Y p) (fun p => Z p) x =
+        connectionRiemannCurvatureField C (fun p => X p) (fun p => Y p) (fun p => Z p) x :=
+    connectionRiemannCurvatureField_congr D C hDC
+      X.mdifferentiableAt Y.mdifferentiableAt Z.contMDiff
+  unfold rm04RealizesConnection
+  simp_rw [hR]
+
+
 theorem eq_of_realizes [T2Space M]
     (g : SmoothRiemannianMetric I M)
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))

@@ -53,6 +53,52 @@ theorem hessian_apply (cov : CovariantDerivative I F V)
     DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
       I M E (TangentSpace I) F V base cov (cov σ) hDσ hW hY
 
+theorem hessian_congr
+    (D C : CovariantDerivative I F V)
+    (B A : CovariantDerivative I E (TangentSpace I : M → Type _)) {x : M}
+    (hDC : ∀ (σ : (y : M) → V y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) y → D σ y = C σ y)
+    (hBA : ∀ σ : (y : M) → TangentSpace I y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) x → B σ x = A σ x)
+    {σ : (y : M) → V y}
+    (hσ : ∀ᶠ y in 𝓝 x, MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) y) :
+    D.hessian B σ x = C.hessian A σ x := by
+  classical
+  have hEq : ∀ᶠ y in 𝓝 x, D σ y = C σ y := hσ.mono fun y hy => hDC σ y hy
+  have hTotal :
+      (fun y => (⟨y, D σ y⟩ : TotalSpace (E →L[ℝ] F)
+        (fun y => TangentSpace I y →L[ℝ] V y))) =ᶠ[𝓝 x]
+      (fun y => (⟨y, C σ y⟩ : TotalSpace (E →L[ℝ] F)
+        (fun y => TangentSpace I y →L[ℝ] V y))) :=
+    hEq.mono fun y hy => congrArg (fun L => TotalSpace.mk' (E →L[ℝ] F) y L) hy
+  by_cases hDσ : MDifferentiableAt I (I.prod 𝓘(ℝ, E →L[ℝ] F))
+      (fun y => (⟨y, D σ y⟩ : TotalSpace (E →L[ℝ] F)
+        (fun y => TangentSpace I y →L[ℝ] V y))) x
+  · have hCσ := hTotal.mdifferentiableAt_iff.mp hDσ
+    ext X Y
+    let Z := FiberBundle.extend E Y
+    have hZ : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% Z) x :=
+      FiberBundle.mdifferentiableAt_extend ..
+    have hZx : Z x = Y := by simp [Z]
+    rw [← hZx, hessian_apply D B hDσ hZ, hessian_apply C A hCσ hZ]
+    have hDZ := hDσ.clm_bundle_apply hZ
+    have hCZ := hCσ.clm_bundle_apply hZ
+    have hEqZ : ∀ᶠ y in 𝓝 x, D σ y (Z y) = C σ y (Z y) :=
+      hEq.mono fun y hy => congrArg (fun L => L (Z y)) hy
+    rw [hDC _ x hDZ,
+      C.isCovariantDerivativeOnUniv.congr_of_eventuallyEq hDZ hCZ Filter.univ_mem hEqZ,
+      hEq.self_of_nhds, hBA Z hZ]
+  · have hCσ : ¬ MDifferentiableAt I (I.prod 𝓘(ℝ, E →L[ℝ] F))
+        (fun y => (⟨y, C σ y⟩ : TotalSpace (E →L[ℝ] F)
+          (fun y => TangentSpace I y →L[ℝ] V y))) x :=
+      fun h => hDσ (hTotal.mdifferentiableAt_iff.mpr h)
+    change DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGenFun
+        I M E (TangentSpace I) F V B D (D σ) x =
+      DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGenFun
+        I M E (TangentSpace I) F V A C (C σ) x
+    simp only [DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGenFun,
+      DifferentialGeometry.HomConnectionGen.MDiffAtHom, hDσ, hCσ, dite_false]
+
 variable [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I]
 
 theorem hessian_apply_of_contMDiffAt (cov : CovariantDerivative I F V)

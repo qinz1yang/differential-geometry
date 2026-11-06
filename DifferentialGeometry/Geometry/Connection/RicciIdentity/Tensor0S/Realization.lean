@@ -61,6 +61,42 @@ def SecondNablaRealizesAt
         nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           (s + 1) cov X nablaAlpha x slots
 
+theorem nabla0SRealizesAt_congr
+    [IsManifold I 1 M] [IsManifold I 2 M]
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _)) {x : M}
+    (hDC : ∀ σ : (y : M) → TangentSpace I y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) x → D σ x = C σ x)
+    (s : ℕ) (alpha : Tensor0SSection (I := I) (M := M) s)
+    (nablaAlpha : (y : M) → Tensor0SSpace (𝕜 := ℝ) (I := I) (M := M) (s + 1) y) :
+    Nabla0SRealizesAt s D alpha nablaAlpha x ↔ Nabla0SRealizesAt s C alpha nablaAlpha x := by
+  unfold Nabla0SRealizesAt
+  simp_rw [nabla0SFun_congr s D C _ _ x hDC]
+
+theorem nabla0SSectionRealizes_congr
+    [IsManifold I 1 M] [IsManifold I 2 M]
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y)
+    (s : ℕ) (alpha : Tensor0SSection (I := I) (M := M) s)
+    (nablaAlpha : Tensor0SSection (I := I) (M := M) (s + 1)) :
+    Nabla0SSectionRealizes s D alpha nablaAlpha ↔ Nabla0SSectionRealizes s C alpha nablaAlpha := by
+  unfold Nabla0SSectionRealizes
+  exact forall_congr' fun x => nabla0SRealizesAt_congr D C (fun σ => hDC σ x) s alpha _
+
+theorem secondNablaRealizesAt_congr
+    [IsManifold I 1 M] [IsManifold I 2 M]
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y)
+    (s : ℕ) (alpha : Tensor0SSection (I := I) (M := M) s)
+    (nablaAlpha : Tensor0SSection (I := I) (M := M) (s + 1))
+    (x : M) (nabla2Alpha : Tensor0SSpace (𝕜 := ℝ) (I := I) (M := M) (s + 2) x) :
+    SecondNablaRealizesAt s D alpha nablaAlpha x nabla2Alpha ↔
+      SecondNablaRealizesAt s C alpha nablaAlpha x nabla2Alpha := by
+  unfold SecondNablaRealizesAt
+  rw [nabla0SSectionRealizes_congr D C hDC]
+  simp_rw [nabla0SFun_congr (s + 1) D C _ _ x (fun σ => hDC σ x)]
+
 theorem Nabla0SSectionRealizes.eval_smooth_slots
     [IsManifold I 1 M] [IsManifold I 2 M]
     {s : ℕ} {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}

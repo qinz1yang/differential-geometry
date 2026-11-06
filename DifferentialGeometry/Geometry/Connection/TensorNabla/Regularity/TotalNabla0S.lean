@@ -178,6 +178,115 @@ noncomputable def CanonicalSpatialDerivs0S.ofSmoothConnection {s : ℕ}
   · exact totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I)
       (M := M) (s + 1) cov nablaA hreg2
 
+
+
+theorem CanonicalSpatialDerivs0S.nablaA_congr {s : ℕ}
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hD : CovariantDerivative.ContMDiffCovariantDerivativeLocally D
+      (∞ : WithTop ℕ∞))
+    (hC : CovariantDerivative.ContMDiffCovariantDerivativeLocally C
+      (∞ : WithTop ℕ∞))
+    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s)
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
+    (CanonicalSpatialDerivs0S.ofSmoothConnection D hD A).nablaA =
+      (CanonicalSpatialDerivs0S.ofSmoothConnection C hC A).nablaA := by
+  exact CanonicalSpatialDerivs0S.nablaA_eq_of_agree D C A
+    (CanonicalSpatialDerivs0S.ofSmoothConnection D hD A)
+    (CanonicalSpatialDerivs0S.ofSmoothConnection C hC A) hDC
+
+theorem CanonicalSpatialDerivs0S.nabla2A_congr {s : ℕ}
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hD : CovariantDerivative.ContMDiffCovariantDerivativeLocally D
+      (∞ : WithTop ℕ∞))
+    (hC : CovariantDerivative.ContMDiffCovariantDerivativeLocally C
+      (∞ : WithTop ℕ∞))
+    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s)
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
+    (CanonicalSpatialDerivs0S.ofSmoothConnection D hD A).nabla2A =
+      (CanonicalSpatialDerivs0S.ofSmoothConnection C hC A).nabla2A := by
+  exact CanonicalSpatialDerivs0S.nabla2A_eq_of_agree D C A
+    (CanonicalSpatialDerivs0S.ofSmoothConnection D hD A)
+    (CanonicalSpatialDerivs0S.ofSmoothConnection C hC A) hDC
+
+theorem CanonicalSpatialDerivs0S.ofSmoothConnection_congr {s : ℕ}
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hD : CovariantDerivative.ContMDiffCovariantDerivativeLocally D
+      (∞ : WithTop ℕ∞))
+    (hC : CovariantDerivative.ContMDiffCovariantDerivativeLocally C
+      (∞ : WithTop ℕ∞))
+    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s)
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
+    (CanonicalSpatialDerivs0S.ofSmoothConnection D hD A).nablaA =
+        (CanonicalSpatialDerivs0S.ofSmoothConnection C hC A).nablaA ∧
+      (CanonicalSpatialDerivs0S.ofSmoothConnection D hD A).nabla2A =
+        (CanonicalSpatialDerivs0S.ofSmoothConnection C hC A).nabla2A := by
+  constructor
+  · exact CanonicalSpatialDerivs0S.nablaA_eq_of_agree D C A
+      (CanonicalSpatialDerivs0S.ofSmoothConnection D hD A)
+      (CanonicalSpatialDerivs0S.ofSmoothConnection C hC A) hDC
+  · exact CanonicalSpatialDerivs0S.nabla2A_eq_of_agree D C A
+      (CanonicalSpatialDerivs0S.ofSmoothConnection D hD A)
+      (CanonicalSpatialDerivs0S.ofSmoothConnection C hC A) hDC
+
+theorem CanonicalSpatialDerivs0S.ofSmoothConnection_congr_transport {s : ℕ}
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hD : CovariantDerivative.ContMDiffCovariantDerivativeLocally D
+      (∞ : WithTop ℕ∞))
+    (hC : CovariantDerivative.ContMDiffCovariantDerivativeLocally C
+      (∞ : WithTop ℕ∞))
+    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s)
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
+    (CanonicalSpatialDerivs0S.ofSmoothConnection D hD A).changeConnection C hDC =
+      CanonicalSpatialDerivs0S.ofSmoothConnection C hC A := by
+  apply CanonicalSpatialDerivs0S.ext
+  · exact CanonicalSpatialDerivs0S.nablaA_eq_of_agree D C A
+      (CanonicalSpatialDerivs0S.ofSmoothConnection D hD A)
+      (CanonicalSpatialDerivs0S.ofSmoothConnection C hC A) hDC
+  · exact CanonicalSpatialDerivs0S.nabla2A_eq_of_agree D C A
+      (CanonicalSpatialDerivs0S.ofSmoothConnection D hD A)
+      (CanonicalSpatialDerivs0S.ofSmoothConnection C hC A) hDC
+
+
+theorem CanonicalSpatialDerivs0S.ofSmoothConnection_nablaA_congr {s : ℕ}
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hD : CovariantDerivative.ContMDiffCovariantDerivativeLocally D
+      (∞ : WithTop ℕ∞))
+    (hC : CovariantDerivative.ContMDiffCovariantDerivativeLocally C
+      (∞ : WithTop ℕ∞))
+    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s)
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
+    (CanonicalSpatialDerivs0S.ofSmoothConnection D hD A).nablaA =
+      (CanonicalSpatialDerivs0S.ofSmoothConnection C hC A).nablaA := by
+  exact CanonicalSpatialDerivs0S.nablaA_eq_of_agree D C A
+    (CanonicalSpatialDerivs0S.ofSmoothConnection D hD A)
+    (CanonicalSpatialDerivs0S.ofSmoothConnection C hC A) hDC
+
+theorem CanonicalSpatialDerivs0S.ofSmoothConnection_nabla2A_congr {s : ℕ}
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hD : CovariantDerivative.ContMDiffCovariantDerivativeLocally D
+      (∞ : WithTop ℕ∞))
+    (hC : CovariantDerivative.ContMDiffCovariantDerivativeLocally C
+      (∞ : WithTop ℕ∞))
+    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s)
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
+    (CanonicalSpatialDerivs0S.ofSmoothConnection D hD A).nabla2A =
+      (CanonicalSpatialDerivs0S.ofSmoothConnection C hC A).nabla2A := by
+  exact CanonicalSpatialDerivs0S.nabla2A_eq_of_agree D C A
+    (CanonicalSpatialDerivs0S.ofSmoothConnection D hD A)
+    (CanonicalSpatialDerivs0S.ofSmoothConnection C hC A) hDC
+
 end
 
 end Tensor0SBundle

@@ -563,6 +563,66 @@ theorem riemannCurvatureAt_apply_const
         (tangentConstAt (I := I) x Z) x)
   rfl
 
+omit [FiniteDimensional ℝ E] [CompleteSpace E] in
+private theorem connectionRiemannCurvatureField_tangentConst_congr
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hD : CovariantDerivative.ContMDiffCovariantDerivativeLocally D ∞)
+    (hC : CovariantDerivative.ContMDiffCovariantDerivativeLocally C ∞)
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y)
+    (x : M) (X Y Z : TangentSpace I x) :
+    connectionRiemannCurvatureField D
+        (tangentConstAt (I := I) x X) (tangentConstAt (I := I) x Y)
+        (tangentConstAt (I := I) x Z) x =
+      connectionRiemannCurvatureField C
+        (tangentConstAt (I := I) x X) (tangentConstAt (I := I) x Y)
+        (tangentConstAt (I := I) x Z) x := by
+  have hZ : ∀ᶠ y in 𝓝 x,
+      D (tangentConstAt (I := I) x Z) y =
+        C (tangentConstAt (I := I) x Z) y := by
+    filter_upwards [(trivializationAt E (TangentSpace I) x).open_baseSet.mem_nhds
+      (mem_baseSet_trivializationAt E (TangentSpace I) x)] with y hy
+    apply hDC
+    unfold tangentConstAt
+    exact TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
+      (𝕜 := Real) (I := I) (x₀ := x) (p := y)
+      ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x Z) hy
+  have hinner (V : TangentSpace I x) :
+      D (fun y => D (tangentConstAt (I := I) x Z) y
+          (tangentConstAt (I := I) x V y)) x =
+        C (fun y => C (tangentConstAt (I := I) x Z) y
+          (tangentConstAt (I := I) x V y)) x := by
+    calc
+      _ = D (fun y => C (tangentConstAt (I := I) x Z) y
+          (tangentConstAt (I := I) x V y)) x := by
+        apply D.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
+          (cov_tangentConst_apply_mdiffAt_self D hD x Z V)
+          (cov_tangentConst_apply_mdiffAt_self C hC x Z V) (by simp)
+        filter_upwards [hZ] with y hy
+        rw [hy]
+      _ = _ := hDC _ x (cov_tangentConst_apply_mdiffAt_self C hC x Z V)
+  unfold connectionRiemannCurvatureField
+  rw [hinner Y, hinner X,
+    hDC _ x (mdifferentiableAt_tangentConstAt_self (I := I) x Z)]
+
+theorem riemannCurvatureAt_congr
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hD : CovariantDerivative.ContMDiffCovariantDerivativeLocally D ∞)
+    (hC : CovariantDerivative.ContMDiffCovariantDerivativeLocally C ∞)
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y)
+    (x : M) :
+    riemannCurvatureAt D hD x = riemannCurvatureAt C hC x := by
+  apply DFunLike.ext
+  intro α
+  apply tensor0SSpace_ext 3 x
+  intro v
+  have hv : v = vec3 (v 0) (v 1) (v 2) := by
+    funext i
+    fin_cases i <;> simp [vec3]
+  rw [hv, riemannCurvatureAt_apply_const, riemannCurvatureAt_apply_const,
+    connectionRiemannCurvatureField_tangentConst_congr D C hD hC hDC]
+
 noncomputable def tangentFlatCotangentModelCLM
     (g : SmoothRiemannianMetric I M) (x : M) :
     E →L[Real] ContinuousMultilinearMap Real (fun _ : Fin 1 => E) Real :=
@@ -669,6 +729,18 @@ theorem riemannCurvature04At_apply_const
           (tangentConstAt (I := I) x Z) x)
   rw [tangentFlatCotangentModelCLM_apply]
   rfl
+
+theorem riemannCurvature04At_congr
+    (g : SmoothRiemannianMetric I M)
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hD : CovariantDerivative.ContMDiffCovariantDerivativeLocally D ∞)
+    (hC : CovariantDerivative.ContMDiffCovariantDerivativeLocally C ∞)
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y)
+    (x : M) :
+    riemannCurvature04At g D hD x = riemannCurvature04At g C hC x := by
+  unfold riemannCurvature04At
+  rw [riemannCurvatureAt_congr D C hD hC hDC]
 
 noncomputable def ricciCurvatureAt
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))

@@ -46,6 +46,16 @@ def covApply (cov : CovariantDerivative I F V)
     (X : Π b : M, TangentSpace I b) (Z : Π b : M, V b) (b : M) :
     covApply cov X Z b = cov.toFun Z b (X b) := rfl
 
+theorem covApply_congr
+    (D C : CovariantDerivative I F V) {x : M}
+    (hDC : ∀ σ : (y : M) → V y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) x → D σ x = C σ x)
+    (X : Π b : M, TangentSpace I b) {Z : Π b : M, V b}
+    (hZ : MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% Z) x) :
+    covApply D X Z x = covApply C X Z x := by
+  unfold covApply
+  rw [hDC Z hZ]
+
 def riemannSec (cov : CovariantDerivative I F V)
     (X Y : Π b : M, TangentSpace I b) (Z : Π b : M, V b) (x : M) : V x :=
   cov.toFun (covApply cov Y Z) x (X x) - cov.toFun (covApply cov X Z) x (Y x)
@@ -215,6 +225,31 @@ lemma covApply_mdifferentiableAt
   have hAt : ContMDiffAt I (I.prod 𝓘(ℝ, F)) ∞ (T% (covApply cov X Z)) x :=
     (covApply_contMDiffOn hX hZ).contMDiffAt (Filter.univ_mem)
   exact hAt.mdifferentiableAt (by simp)
+
+theorem riemannSec_congr
+    (D C : CovariantDerivative I F V)
+    [CovariantDerivative.ContMDiffCovariantDerivative D ∞]
+    (hDC : ∀ (σ : (y : M) → V y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) y → D σ y = C σ y)
+    {X Y : Π b : M, TangentSpace I b} {Z : Π b : M, V b}
+    (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X))
+    (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
+    (hZ : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞ (T% Z)) (x : M) :
+    riemannSec D X Y Z x = riemannSec C X Y Z x := by
+  have hZ' : ContMDiff I (I.prod 𝓘(ℝ, F)) ((∞ : WithTop ℕ∞) + 1) (T% Z) := by
+    simpa using hZ
+  have hcovX : covApply D X Z = covApply C X Z := by
+    funext y
+    exact covApply_congr D C (fun σ hσ => hDC σ y hσ) X
+      ((hZ y).mdifferentiableAt (by simp))
+  have hcovY : covApply D Y Z = covApply C Y Z := by
+    funext y
+    exact covApply_congr D C (fun σ hσ => hDC σ y hσ) Y
+      ((hZ y).mdifferentiableAt (by simp))
+  unfold riemannSec
+  rw [hDC _ x (covApply_mdifferentiableAt (cov := D) hY hZ'),
+    hDC _ x (covApply_mdifferentiableAt (cov := D) hX hZ'),
+    hDC Z x ((hZ x).mdifferentiableAt (by simp)), hcovX, hcovY]
 
 end CovApplySmooth
 

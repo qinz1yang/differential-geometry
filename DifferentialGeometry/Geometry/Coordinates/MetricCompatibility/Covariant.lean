@@ -67,6 +67,23 @@ def inverseMetricCovDerivForMetricCompInFrame
     (∑ a : Idx,
       christoffelSymbolInFrame cov frame hframe x d a l * gInv x k a)
 
+omit [FiniteDimensional ℝ E] in
+theorem inverseMetricCovDerivForMetricCompInFrame_congr
+    (gInv : M → Idx → Idx → Real)
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (frame : Idx → (y : M) → TangentSpace I y)
+    (hframe : IsLocalFrameOn I E 1 frame u)
+    (x : M) (d k l : Idx)
+    (hDC : ∀ σ : (y : M) → TangentSpace I y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) x → D σ x = C σ x)
+    (hframe_diff : ∀ a : Idx,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% (frame a)) x) :
+    inverseMetricCovDerivForMetricCompInFrame (I := I) gInv D frame hframe x d k l =
+      inverseMetricCovDerivForMetricCompInFrame (I := I) gInv C frame hframe x d k l := by
+  unfold inverseMetricCovDerivForMetricCompInFrame
+  simp only [christoffelSymbolInFrame_congr D C frame hframe x d _ _ hDC
+    (hframe_diff _)]
+
 def inverseMetricCovDerivForMetricCompAlongInFrame
     (gInv : M -> Idx -> Idx -> Real)
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))

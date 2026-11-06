@@ -111,6 +111,25 @@ theorem totalNabla0SFun_congr (s : ℕ)
   cases hα
   rfl
 
+
+omit [IsManifold I ∞ M] in
+theorem totalNabla0SFun_congr_of_agree
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [IsManifold I 1 M] [IsManifold I 2 M]
+    (s : ℕ)
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (α : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s) (x : M)
+    (hDC : ∀ σ : (y : M) → TangentSpace I y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) x → D σ x = C σ x) :
+    totalNabla0SFun s D α x = totalNabla0SFun s C α x := by
+  have hΓ := connectionEndomorphismInChartL_congr D C x (extChartAt I x x)
+    (by rw [extChartAt_to_inv]; exact hDC)
+  unfold totalNabla0SFun
+  rw [hΓ]
+
 abbrev TotalNabla0SRegular (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
@@ -123,6 +142,25 @@ abbrev TotalNabla0SRegular (s : ℕ)
         s cov α x⟩ :
         TotalSpace (Tensor0SModel (s + 1) 𝕜 E)
           (fun x : M => Tensor0SSpace (s + 1) I x)))
+
+
+omit [IsManifold I ∞ M] in
+theorem totalNabla0SRegular_congr
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [IsManifold I 1 M] [IsManifold I 2 M]
+    (s : ℕ)
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (α : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s)
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
+    TotalNabla0SRegular s D α ↔ TotalNabla0SRegular s C α := by
+  have hfun : totalNabla0SFun s D α = totalNabla0SFun s C α :=
+    funext fun x => totalNabla0SFun_congr_of_agree s D C α x (fun σ => hDC σ x)
+  unfold TotalNabla0SRegular
+  rw [hfun]
 
 noncomputable def totalNabla0S (s : ℕ)
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -149,6 +187,24 @@ omit [IsManifold I ∞ M] in
         s cov α hreg x =
       totalNabla0SFun (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         s cov α x := rfl
+
+
+omit [IsManifold I ∞ M] in
+theorem totalNabla0S_congr
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [IsManifold I 1 M] [IsManifold I 2 M]
+    (s : ℕ)
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (α : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s)
+    (hD : TotalNabla0SRegular s D α) (hC : TotalNabla0SRegular s C α)
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
+    totalNabla0S s D α hD = totalNabla0S s C α hC := by
+  ext x : 1
+  exact totalNabla0SFun_congr_of_agree s D C α x (fun σ => hDC σ x)
 
 omit [IsManifold I ∞ M] in
 theorem totalNabla0SFun_apply_tangentConstInChart (s : ℕ)
@@ -391,6 +447,30 @@ theorem totalNabla0S_realizes (s : ℕ)
   exact totalNabla0SFun_apply_section
     (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M) s cov X α x slots
 
+
+omit [IsManifold I ∞ M] in
+theorem totalNabla0SRealizes_congr
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [IsManifold I 1 M] [IsManifold I 2 M]
+    (s : ℕ)
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (α : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s)
+    (nablaAlpha : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) (s + 1))
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
+    TotalNabla0SRealizes s D α nablaAlpha ↔
+      TotalNabla0SRealizes s C α nablaAlpha := by
+  unfold TotalNabla0SRealizes
+  constructor <;> intro h X x slots
+  · rw [← nabla0SFun_congr s D C X α x (fun σ => hDC σ x)]
+    exact h X x slots
+  · rw [nabla0SFun_congr s D C X α x (fun σ => hDC σ x)]
+    exact h X x slots
+
 structure CanonicalSpatialDerivs0S {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (A : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
@@ -403,6 +483,97 @@ structure CanonicalSpatialDerivs0S {s : ℕ}
     (M := M) s cov A nablaA
   second : TotalNabla0SRealizes (𝕜 := 𝕜) (E := E) (H := H) (I := I)
     (M := M) (s + 1) cov nablaA nabla2A
+
+
+theorem CanonicalSpatialDerivs0S.nablaA_eq_of_agree
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M] [T2Space M]
+    {s : ℕ}
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s)
+    (dD : CanonicalSpatialDerivs0S D A) (dC : CanonicalSpatialDerivs0S C A)
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
+    dD.nablaA = dC.nablaA := by
+  ext x : 1
+  ext slots
+  obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at
+    (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x (slots 0)
+  have hcons : Fin.cons (X x) (Fin.tail slots) = slots := by
+    rw [hX]
+    exact Fin.cons_self_tail slots
+  have hD := dD.first X x (Fin.tail slots)
+  have hC := dC.first X x (Fin.tail slots)
+  rw [hcons] at hD hC
+  exact hD.trans ((congrArg (fun T => T (Fin.tail slots))
+    (nabla0SFun_congr s D C X A x (fun σ => hDC σ x))).trans hC.symm)
+
+theorem CanonicalSpatialDerivs0S.nabla2A_eq_of_agree
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ∞ M] [T2Space M]
+    {s : ℕ}
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s)
+    (dD : CanonicalSpatialDerivs0S D A) (dC : CanonicalSpatialDerivs0S C A)
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
+    dD.nabla2A = dC.nabla2A := by
+  have hfirst := CanonicalSpatialDerivs0S.nablaA_eq_of_agree D C A dD dC hDC
+  ext x : 1
+  ext slots
+  obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at
+    (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x (slots 0)
+  have hcons : Fin.cons (X x) (Fin.tail slots) = slots := by
+    rw [hX]
+    exact Fin.cons_self_tail slots
+  have hD := dD.second X x (Fin.tail slots)
+  have hC := dC.second X x (Fin.tail slots)
+  rw [hcons] at hD hC
+  rw [hfirst] at hD
+  exact hD.trans ((congrArg (fun T => T (Fin.tail slots))
+    (nabla0SFun_congr (s + 1) D C X dC.nablaA x (fun σ => hDC σ x))).trans hC.symm)
+
+
+omit [IsManifold I ∞ M] in
+def CanonicalSpatialDerivs0S.changeConnection
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [IsManifold I 1 M] [IsManifold I 2 M]
+    {s : ℕ}
+    {D : CovariantDerivative I E (TangentSpace I : M → Type _)}
+    {A : Tensor0SField (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s}
+    (d : CanonicalSpatialDerivs0S D A)
+    (C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
+    CanonicalSpatialDerivs0S C A where
+  nablaA := d.nablaA
+  nabla2A := d.nabla2A
+  first := (totalNabla0SRealizes_congr s D C A d.nablaA hDC).mp d.first
+  second := (totalNabla0SRealizes_congr (s + 1) D C d.nablaA d.nabla2A hDC).mp d.second
+
+
+
+omit [IsManifold I ∞ M] in
+@[ext] theorem CanonicalSpatialDerivs0S.ext {s : ℕ}
+    {D : CovariantDerivative I E (TangentSpace I : M → Type _)}
+    {A : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+      (n := (∞ : WithTop ℕ∞)) s}
+    {d e : CanonicalSpatialDerivs0S D A}
+    (h₁ : d.nablaA = e.nablaA) (h₂ : d.nabla2A = e.nabla2A) : d = e := by
+  cases d
+  cases e
+  cases h₁
+  cases h₂
+  rfl
 
 theorem TotalNabla0SRealizes.eval_smooth_slots {s : ℕ}
     {cov : CovariantDerivative I E (TangentSpace I : M → Type _)}

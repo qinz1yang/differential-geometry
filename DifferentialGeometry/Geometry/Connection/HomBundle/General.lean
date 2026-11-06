@@ -374,6 +374,34 @@ theorem homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
   exact homBundleCovariantDerivativeGenFun_apply I M E_U U F V cov_U cov_V τ
     hτ hV hY
 
+omit [FiniteDimensional ℝ F] [CompleteSpace F] [ContMDiffVectorBundle ∞ F V I] in
+omit [CompleteSpace E] [SigmaCompactSpace M] [CompleteSpace E_U] in
+theorem homBundleCovariantDerivativeGen_congr
+    (D_U C_U : CovariantDerivative I E_U U)
+    (D_V C_V : CovariantDerivative I F V) {x : M}
+    (hDC_U : ∀ σ : (y : M) → U y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E_U)) (T% σ) x → D_U σ x = C_U σ x)
+    (hDC_V : ∀ σ : (y : M) → V y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) x → D_V σ x = C_V σ x)
+    (τ : (y : M) → U y →L[ℝ] V y)
+    (hτ : MDifferentiableAt I (I.prod 𝓘(ℝ, E_U →L[ℝ] F))
+      (fun y => (⟨y, τ y⟩ : TotalSpace (E_U →L[ℝ] F)
+        (fun z => U z →L[ℝ] V z))) x) :
+    homBundleCovariantDerivativeGen I M E_U U F V D_U D_V τ x =
+      homBundleCovariantDerivativeGen I M E_U U F V C_U C_V τ x := by
+  ext X v
+  obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E_U) (V := U)
+    (n := (⊤ : ℕ∞)) x v
+  obtain ⟨Z, hZ⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E) (V := TangentSpace I)
+    (n := (⊤ : ℕ∞)) x X
+  rw [← hY, ← hZ,
+    homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
+      I M E_U U F V D_U D_V τ hτ Z.mdifferentiableAt Y.mdifferentiableAt,
+    homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt
+      I M E_U U F V C_U C_V τ hτ Z.mdifferentiableAt Y.mdifferentiableAt,
+    hDC_U Y Y.mdifferentiableAt,
+    hDC_V (fun y => τ y (Y y)) (hτ.clm_bundle_apply Y.mdifferentiableAt)]
+
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
     [FiniteDimensional ℝ E_U] [CompleteSpace E_U] [∀ (x : M), IsTopologicalAddGroup (U x)]
     [∀ (x : M), ContinuousSMul ℝ (U x)] [ContMDiffVectorBundle ∞ E_U U I] [FiniteDimensional ℝ F]

@@ -568,6 +568,31 @@ lemma connectionEndomorphismInChart_apply_of_notMem
     else 0) = 0
   rw [ite_eq_right hy]
 
+
+omit [IsManifold I n M] in
+theorem connectionEndomorphismInChart_congr
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [IsManifold I 1 M] [IsManifold I 2 M]
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (X : (x : M) → TangentSpace I x) (x₀ : M) (y : E)
+    (hDC : ∀ σ : (p : M) → TangentSpace I p,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) ((extChartAt I x₀).symm y) →
+        D σ ((extChartAt I x₀).symm y) = C σ ((extChartAt I x₀).symm y)) :
+    connectionEndomorphismInChart (𝕜 := ℝ) (I := I) D X x₀ y =
+      connectionEndomorphismInChart (𝕜 := ℝ) (I := I) C X x₀ y := by
+  ext v
+  by_cases hy : y ∈ (extChartAt I x₀).target
+  · rw [connectionEndomorphismInChart_apply_of_mem D X x₀ hy,
+      connectionEndomorphismInChart_apply_of_mem C X x₀ hy]
+    rw [hDC (tangentConstInChart x₀ v)
+      (mdifferentiableAt_tangentConstInChart_of_mem v (by
+        simpa [TangentBundle.trivializationAt_baseSet, extChartAt_source] using
+          (extChartAt I x₀).map_target hy))]
+  · rw [connectionEndomorphismInChart_apply_of_notMem D X x₀ hy,
+      connectionEndomorphismInChart_apply_of_notMem C X x₀ hy]
+
 end ConnectionEndomorphism
 
 end TangentCovariantDerivative
@@ -912,6 +937,32 @@ omit [IsManifold I n M] [IsManifold I (n + 1) M] in
       TensorLieDeriv.mcovariantDerivTensor0SFromConnection
         (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
         (n := n) s cov X α x := rfl
+
+
+omit [IsManifold I n M] [IsManifold I (n + 1) M] in
+theorem nabla0SFun_congr (s : ℕ)
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (X : ContMDiffSection I E n (TangentSpace I : M → Type _))
+    (α : Tensor0SField (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)
+      (n := n) s) (x : M)
+    (hDC : ∀ σ : (y : M) → TangentSpace I y,
+      MDifferentiableAt I (I.prod 𝓘(𝕜, E)) (T% σ) x → D σ x = C σ x) :
+    nabla0SFun s D X α x = nabla0SFun s C X α x := by
+  have hΓ : connectionEndomorphismInChart D (fun y => X y) x (extChartAt I x x) =
+      connectionEndomorphismInChart C (fun y => X y) x (extChartAt I x x) := by
+    ext v
+    have hx : extChartAt I x x ∈ (extChartAt I x).target :=
+      (extChartAt I x).map_source (mem_extChartAt_source x)
+    rw [connectionEndomorphismInChart_apply_of_mem D (fun y => X y) x hx,
+      connectionEndomorphismInChart_apply_of_mem C (fun y => X y) x hx,
+      extChartAt_to_inv]
+    rw [hDC (tangentConstInChart x v)
+      (mdifferentiableAt_tangentConstInChart_of_mem v
+        (FiberBundle.mem_baseSet_trivializationAt' x))]
+  unfold nabla0SFun mcovariantDerivTensor0SFromConnection
+    mcovariantDerivTensor0SWithinFromConnection mcovariantDerivTensor0SWithin
+    covariantDerivTensor0SModelWithin
+  rw [hΓ]
 
 omit [IsManifold I n M] [IsManifold I (n + 1) M] in
 @[simp] theorem nablaRSFun_apply (r s : ℕ)

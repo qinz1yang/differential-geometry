@@ -217,6 +217,37 @@ theorem nablaDu_eq_hessian
       Hess x (vec2 (X x) Y) :=
   (hHess X Y).symm
 
+theorem hessianRealizesNablaDuAt_congr
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _)) {x : M}
+    (hDC : ∀ σ : (y : M) → TangentSpace I y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) x → D σ x = C σ x)
+    (du : Tensor0SField (𝕜 := ℝ) (I := I) (M := M) ∞ 1)
+    (Hess : (y : M) → Tensor0SSpace (𝕜 := ℝ) (I := I) 2 y) :
+    HessianRealizesNablaDuAt (I := I) D du Hess x ↔
+      HessianRealizesNablaDuAt (I := I) C du Hess x := by
+  have hNabla (X : ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) :
+      nablaDuAt (I := I) D X du x = nablaDuAt (I := I) C X du x := by
+    have hΓ : DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChart
+        (I := I) D X x (extChartAt I x x) =
+        DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChart
+          (I := I) C X x (extChartAt I x x) := by
+      ext v
+      rw [DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChart_apply_of_mem
+        D X x (mem_extChartAt_target x),
+        DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChart_apply_of_mem
+          C X x (mem_extChartAt_target x)]
+      rw [extChartAt_to_inv (I := I) x]
+      rw [hDC _ (DifferentialGeometry.TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
+        v (mem_baseSet_trivializationAt E (TangentSpace I) x))]
+    unfold nablaDuAt nabla0SFun
+      DifferentialGeometry.TensorLieDeriv.mcovariantDerivTensor0SFromConnection
+      DifferentialGeometry.TensorLieDeriv.mcovariantDerivTensor0SWithinFromConnection
+      DifferentialGeometry.TensorLieDeriv.mcovariantDerivTensor0SWithin
+      DifferentialGeometry.TensorLieDeriv.covariantDerivTensor0SModelWithin
+    rw [hΓ]
+  unfold HessianRealizesNablaDuAt
+  simp_rw [hNabla]
+
 theorem hess_of_nabla
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (du : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -275,6 +306,32 @@ theorem hessianSec_nabla
     fin_cases a <;> rfl
   rw [← hslots]
   simpa [hessianSec, nablaDuAt] using h
+
+theorem hessianSec_congr
+    [T2Space M]
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hD : CovariantDerivative.ContMDiffCovariantDerivativeLocally D ∞)
+    (hC : CovariantDerivative.ContMDiffCovariantDerivativeLocally C ∞) {x : M}
+    (hDC : ∀ σ : (y : M) → TangentSpace I y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) x → D σ x = C σ x)
+    (u : M → ℝ) (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) :
+    hessianSec (I := I) D hD u hu x = hessianSec (I := I) C hC u hu x := by
+  have hΓ : DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL
+      (I := I) D x (extChartAt I x x) =
+      DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL
+        (I := I) C x (extChartAt I x x) := by
+    ext X v
+    rw [DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL_apply_of_mem
+      D x (mem_extChartAt_target x),
+      DifferentialGeometry.TensorLieDeriv.connectionEndomorphismInChartL_apply_of_mem
+        C x (mem_extChartAt_target x)]
+    rw [extChartAt_to_inv (I := I) x]
+    rw [hDC _ (DifferentialGeometry.TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
+      v (mem_baseSet_trivializationAt E (TangentSpace I) x))]
+  change totalNabla0SFun 1 D (duSec (I := I) u hu) x =
+    totalNabla0SFun 1 C (duSec (I := I) u hu) x
+  unfold totalNabla0SFun
+  rw [hΓ]
 
 theorem hessSec_inner_cov
     [T2Space M]

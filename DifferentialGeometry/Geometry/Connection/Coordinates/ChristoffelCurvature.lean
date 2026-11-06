@@ -59,6 +59,52 @@ def christoffelCurvCoeffAt
       christoffelCoordAt (I := I) cov x₀ i j a *
         christoffelCoordAt (I := I) cov x₀ k a m)
 
+theorem christoffelCoordAt_congr
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (x₀ : M) (i j k : CoordinateIdx (𝕜 := Real) E)
+    (hDC : ∀ σ : (y : M) → TangentSpace I y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) x₀ → D σ x₀ = C σ x₀) :
+    christoffelCoordAt (I := I) D x₀ i j k =
+      christoffelCoordAt (I := I) C x₀ i j k := by
+  exact christoffelSymbolInFrame_congr D C _ _ x₀ i j k hDC
+    (coordinateFrameAt_mdifferentiableAt (I := I) x₀ j)
+
+theorem christoffelCoordFun_eventuallyEq
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (x₀ : M) (i j k : CoordinateIdx (𝕜 := Real) E)
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
+    christoffelCoordFun (I := I) D x₀ i j k =ᶠ[nhds x₀]
+      christoffelCoordFun (I := I) C x₀ i j k := by
+  filter_upwards [(coordinateFrameSet_open (I := I) x₀).mem_nhds
+    (coordinateFrameAt_mem (I := I) x₀)] with y hy
+  exact christoffelSymbolInFrame_congr D C _ _ y i j k (fun σ => hDC σ y)
+    (((coordinateFrameAt_isLocalFrame_one (I := I) x₀).contMDiffAt
+      (coordinateFrameSet_open (I := I) x₀) hy j).mdifferentiableAt one_ne_zero)
+
+theorem christoffelCoordDerivAt_congr
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (x₀ : M) (dir i j k : CoordinateIdx (𝕜 := Real) E)
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
+    christoffelCoordDerivAt (I := I) D x₀ dir i j k =
+      christoffelCoordDerivAt (I := I) C x₀ dir i j k := by
+  have h := christoffelCoordFun_eventuallyEq D C x₀ i j k hDC
+  unfold christoffelCoordDerivAt mvfderiv
+  rw [h.mfderiv_eq, h.eq_of_nhds]
+  rfl
+
+theorem christoffelCurvCoeffAt_congr
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (x₀ : M) (i k j m : CoordinateIdx (𝕜 := Real) E)
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
+    christoffelCurvCoeffAt (I := I) D x₀ i k j m =
+      christoffelCurvCoeffAt (I := I) C x₀ i k j m := by
+  unfold christoffelCurvCoeffAt
+  simp only [christoffelCoordDerivAt_congr D C x₀ _ _ _ _ hDC,
+    christoffelCoordAt_congr D C x₀ _ _ _ (fun σ => hDC σ x₀)]
+
 private theorem covariantDerivative_coordFrame_coeff
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (x₀ : M) (V : (x : M) -> TangentSpace I x)

@@ -145,6 +145,17 @@ theorem connection_curvature_coord_of_christoffel
   exact DifferentialGeometry.Geometry.Connection.connectionRiemannCurvatureField_coordFrame_eq_christoffel
     (I := I) cov hcov x₀ i k j
 
+omit [Fintype Idx] [DecidableEq Idx] in
+theorem connectionCurvatureCoordAt_congr
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hD : CovariantDerivative.ContMDiffCovariantDerivativeLocally D ∞)
+    (hC : CovariantDerivative.ContMDiffCovariantDerivativeLocally C ∞)
+    (_hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y)
+    (x₀ : M) : ConnectionCurvatureCoordAt D x₀ ↔ ConnectionCurvatureCoordAt C x₀ := by
+  exact iff_of_true (connection_curvature_coord_of_christoffel D hD x₀)
+    (connection_curvature_coord_of_christoffel C hC x₀)
+
 omit [FiniteDimensional ℝ E] in
 private theorem smoothSections_cov_apply_mdiffAt
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))

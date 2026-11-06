@@ -558,6 +558,20 @@ theorem rm04Section_apply_smooth
   rw [rm04Section_apply]
   exact riemannCurvature04At_apply_smooth (I := I) g cov hcov X Y Z W x
 
+theorem rm04Section_congr
+    (g : SmoothRiemannianMetric I M)
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hD : CovariantDerivative.ContMDiffCovariantDerivativeLocally D ∞)
+    (hC : CovariantDerivative.ContMDiffCovariantDerivativeLocally C ∞)
+    [T2Space M]
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
+    rm04Section g D hD = rm04Section g C hC := by
+  apply DFunLike.ext
+  intro x
+  rw [rm04Section_apply, rm04Section_apply]
+  exact riemannCurvature04At_congr g D C hD hC hDC x
+
 noncomputable def ricciSection
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov ∞)
@@ -597,6 +611,20 @@ theorem ricciSection_eq_trace
       ricciFromRm13At (I := I) (M := M)
         (rm13Section (I := I) (M := M) cov hcov x) := by
   rw [ricciSection_apply, rm13Section_apply, ricciCurvatureAt_eq_trace]
+
+theorem ricciSection_congr
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hD : CovariantDerivative.ContMDiffCovariantDerivativeLocally D ∞)
+    (hC : CovariantDerivative.ContMDiffCovariantDerivativeLocally C ∞)
+    [T2Space M]
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y) :
+    ricciSection D hD = ricciSection C hC := by
+  apply DFunLike.ext
+  intro x
+  rw [ricciSection_apply, ricciSection_apply]
+  unfold ricciCurvatureAt
+  rw [riemannCurvatureAt_congr D C hD hC hDC]
 
 end CovariantDerivative
 

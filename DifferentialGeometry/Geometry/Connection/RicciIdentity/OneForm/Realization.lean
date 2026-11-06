@@ -81,6 +81,29 @@ def Nabla2OneFormRealizesAt
         nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           2 cov X nablaAlpha x (vec2 Y Z)
 
+theorem nablaOneFormRealizesAt_congr
+    [IsManifold I 1 M] [IsManifold I 2 M]
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _)) {x : M}
+    (hDC : ∀ σ : (y : M) → TangentSpace I y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) x → D σ x = C σ x)
+    (alpha : OneFormSection (I := I) (M := M))
+    (nablaAlpha : (y : M) → Tensor0SSpace (𝕜 := ℝ) (I := I) (M := M) 2 y) :
+    NablaOneFormRealizesAt D alpha nablaAlpha x ↔
+      NablaOneFormRealizesAt C alpha nablaAlpha x := by
+  unfold NablaOneFormRealizesAt
+  simp_rw [nabla0SFun_congr 1 D C _ _ x hDC]
+
+theorem nablaOneFormRealizes_congr
+    [IsManifold I 1 M] [IsManifold I 2 M]
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (hDC : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D σ y = C σ y)
+    (alpha : OneFormSection (I := I) (M := M))
+    (nablaAlpha : TwoTensorSection (I := I) (M := M)) :
+    NablaOneFormRealizes D alpha nablaAlpha ↔ NablaOneFormRealizes C alpha nablaAlpha := by
+  unfold NablaOneFormRealizes
+  exact forall_congr' fun x => nablaOneFormRealizesAt_congr D C (fun σ => hDC σ x) alpha _
+
 theorem nabla2OneFormRealizesAt_first
     [IsManifold I 1 M] [IsManifold I 2 M]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))

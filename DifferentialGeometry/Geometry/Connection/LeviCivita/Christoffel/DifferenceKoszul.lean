@@ -37,6 +37,21 @@ theorem metricCovDeriv_self_eq_zero (g : SmoothRiemannianMetric I M)
   rw [directionalDeriv_eq, hmc]
   ring
 
+omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+    [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
+theorem metricCovDeriv_congr
+    (g : SmoothRiemannianMetric I M)
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (X Y Z : (y : M) → TangentSpace I y) (x : M)
+    (hDC : ∀ σ : (y : M) → TangentSpace I y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) x → D σ x = C σ x)
+    (hY : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% Y) x)
+    (hZ : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% Z) x) :
+    metricCovDeriv (I := I) g D X Y Z x =
+      metricCovDeriv (I := I) g C X Y Z x := by
+  unfold metricCovDeriv
+  rw [hDC Y hY, hDC Z hZ]
+
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
 theorem connectionDifference_koszul (g₁ g₀ : SmoothRiemannianMetric I M)

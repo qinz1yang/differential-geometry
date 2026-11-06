@@ -55,6 +55,37 @@ omit [T2Space M] [FiniteDimensional ℝ F] in
               (smoothOrthoFrame (I := I) g x i) x
               (smoothOrthoFrame (I := I) g x i x))) := rfl
 
+omit [FiniteDimensional ℝ F] in
+theorem rawBundleConnLap_congr_of_agree
+    [VectorBundle ℝ F V]
+    (g : SmoothRiemannianMetric I M) (D C : CovariantDerivative I F V)
+    [hD : ContMDiffCovariantDerivative D ∞]
+    (hDC : ∀ (σ : (y : M) → V y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) y → D σ y = C σ y)
+    {s : (x : M) → V x}
+    (hs : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞ (T% s)) (x : M) :
+    rawBundleConnLap g D s x = rawBundleConnLap g C s x := by
+  unfold rawBundleConnLap
+  apply Finset.sum_congr rfl
+  intro i _
+  let _ : NeZero (Module.finrank ℝ E) :=
+    ⟨Nat.ne_of_gt (lt_of_le_of_lt (Nat.zero_le i.val) i.isLt)⟩
+  have hDs : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
+      (fun y => (⟨y, D s y⟩ : TotalSpace (E →L[ℝ] F)
+        (fun y => TangentSpace I y →L[ℝ] V y))) := by
+    rw [← contMDiffOn_univ]
+    exact hD.contMDiff.contMDiff (by simpa using hs.contMDiffOn)
+  have hinner : covApply D (smoothOrthoFrame g x i) s =
+      covApply C (smoothOrthoFrame g x i) s := by
+    funext y
+    exact covApply_congr D C (fun σ hσ => hDC σ y hσ) _
+      ((hs y).mdifferentiableAt (by simp))
+  have hinner_at : MDifferentiableAt I (I.prod 𝓘(ℝ, F))
+      (T% (covApply D (smoothOrthoFrame g x i) s)) x :=
+    ((hDs x).mdifferentiableAt (by simp)).clm_bundle_apply
+      ((smoothOrthoFrame_smooth (I := I) g x i).mdifferentiableAt (by simp))
+  rw [hDC _ x hinner_at, hDC s x ((hs x).mdifferentiableAt (by simp)), hinner]
+
 end Raw
 
 section Smoothness

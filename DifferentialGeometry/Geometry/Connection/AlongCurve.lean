@@ -60,6 +60,14 @@ def derivAlongWithin (cov : CovariantDerivative I F V)
       (mfderivWithin 𝓘(ℝ, ℝ) I γ J t ((NormedSpace.fromTangentSpace t).symm 1))
         (e.continuousLinearMapAt ℝ (γ t) (Z t)))
 
+theorem derivAlongWithin_connection_congr
+    (D C : CovariantDerivative I F V)
+    (γ : ℝ → M) (Z : ∀ t : ℝ, V (γ t)) (J : Set ℝ) (t : ℝ)
+    (hDC : ∀ σ : (y : M) → V y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) (γ t) → D σ (γ t) = C σ (γ t)) :
+    D.derivAlongWithin γ Z J t = C.derivAlongWithin γ Z J t := by
+  simp only [derivAlongWithin, connectionForm_congr D C hDC]
+
 theorem derivAlongWithin_eq_zero_of_not_uniqueDiffWithinAt
     (cov : CovariantDerivative I F V)
     (γ : ℝ → M) (Z : ∀ t : ℝ, V (γ t)) {J : Set ℝ} {t : ℝ}

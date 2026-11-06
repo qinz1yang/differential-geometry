@@ -66,6 +66,23 @@ theorem diffSec_eq_sub (cov₀ cov₁ : CovariantDerivative I F V)
   simp only [diffSec, covApply]
   rw [diff_eval cov₀ cov₁ hZ]
 
+omit [CompleteSpace E] [FiniteDimensional ℝ E] [IsManifold I ∞ M] [BoundarylessManifold I M] in
+theorem diffSec_congr
+    (D₀ C₀ D₁ C₁ : CovariantDerivative I F V) {x : M}
+    (hDC₀ : ∀ σ : (y : M) → V y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) x → D₀ σ x = C₀ σ x)
+    (hDC₁ : ∀ σ : (y : M) → V y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) x → D₁ σ x = C₁ σ x)
+    (X : Π b : M, TangentSpace I b) (Z : Π b : M, V b) :
+    diffSec D₀ D₁ X Z x = diffSec C₀ C₁ X Z x := by
+  have hσ : MDifferentiableAt I (I.prod 𝓘(ℝ, F))
+      (T% (FiberBundle.extend F (Z x))) x := FiberBundle.mdifferentiableAt_extend I F (Z x)
+  have hD := diff_eval D₀ D₁ hσ (X x)
+  have hC := diff_eval C₀ C₁ hσ (X x)
+  simp only [FiberBundle.extend_apply_self] at hD hC
+  unfold diffSec
+  rw [hD, hC, hDC₀ _ hσ, hDC₁ _ hσ]
+
 omit [CompleteSpace E] [FiniteDimensional ℝ E] [BoundarylessManifold I M] in
 theorem diffSec_contMDiff (cov₀ cov₁ : CovariantDerivative I F V)
     [CovariantDerivative.ContMDiffCovariantDerivative cov₀ ∞]
@@ -208,6 +225,39 @@ def covDerivDiff (X Y Z : Π b : M, TangentSpace I b) (x : M) : TangentSpace I x
   cov₀.toFun (diffSec cov₀ cov₁ Y Z) x (X x)
     - CovariantDerivative.difference cov₁ cov₀ x (Z x) (covApply cov₀ X Y x)
     - CovariantDerivative.difference cov₁ cov₀ x (covApply cov₀ X Z x) (Y x)
+
+omit [CompleteSpace E] [BoundarylessManifold I M] in
+theorem covDerivDiff_congr
+    (D₀ C₀ D₁ C₁ : CovariantDerivative I E (TangentSpace I : M → Type _))
+    [CovariantDerivative.ContMDiffCovariantDerivative D₀ ∞]
+    [CovariantDerivative.ContMDiffCovariantDerivative D₁ ∞]
+    (hDC₀ : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D₀ σ y = C₀ σ y)
+    (hDC₁ : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → D₁ σ y = C₁ σ y)
+    (X Y Z : Π b : M, TangentSpace I b)
+    (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
+    (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z)) (x : M) :
+    covDerivDiff D₀ D₁ X Y Z x = covDerivDiff C₀ C₁ X Y Z x := by
+  have hdiff : diffSec D₀ D₁ Y Z = diffSec C₀ C₁ Y Z := by
+    funext y
+    exact diffSec_congr D₀ C₀ D₁ C₁ (fun σ hσ => hDC₀ σ y hσ)
+      (fun σ hσ => hDC₁ σ y hσ) Y Z
+  have hdiff_at : MDiffAt (T% (diffSec D₀ D₁ Y Z)) x := by
+    exact ((diffSec_contMDiff D₀ D₁ hY (by simpa using hZ)) x).mdifferentiableAt
+      (by simp)
+  have hXY := covApply_congr D₀ C₀ (fun σ hσ => hDC₀ σ x hσ) X
+    ((hY x).mdifferentiableAt (by simp))
+  have hXZ := covApply_congr D₀ C₀ (fun σ hσ => hDC₀ σ x hσ) X
+    ((hZ x).mdifferentiableAt (by simp))
+  have hA : CovariantDerivative.difference D₁ D₀ x =
+      CovariantDerivative.difference C₁ C₀ x := by
+    ext u v
+    simpa only [diffSec, FiberBundle.extend_apply_self] using
+      diffSec_congr D₀ C₀ D₁ C₁ (fun σ hσ => hDC₀ σ x hσ)
+        (fun σ hσ => hDC₁ σ x hσ) (FiberBundle.extend E v) (FiberBundle.extend E u)
+  unfold covDerivDiff
+  rw [hDC₀ _ x hdiff_at, hdiff, hA, hXY, hXZ]
 
 variable {X Y Z : Π b : M, TangentSpace I b}
   (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X))

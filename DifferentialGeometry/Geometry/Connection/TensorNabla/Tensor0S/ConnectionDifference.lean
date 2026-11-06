@@ -64,6 +64,39 @@ theorem connectionDifferenceTensorAt_apply_slots
   rw [connectionDifferenceTensorAt_apply]
   simp
 
+
+theorem connectionDifferenceTensorAt_congr
+    [VectorBundle Real E (TangentSpace I : M → Type _)]
+    [ContMDiffVectorBundle 1 E (TangentSpace I : M → Type _) I]
+    (D₁ C₁ D₂ C₂ : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (x : M)
+    (hDC₁ : ∀ σ : (y : M) → TangentSpace I y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) x → D₁ σ x = C₁ σ x)
+    (hDC₂ : ∀ σ : (y : M) → TangentSpace I y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) x → D₂ σ x = C₂ σ x) :
+    connectionDifferenceTensorAt D₁ D₂ x = connectionDifferenceTensorAt C₁ C₂ x := by
+  have hdiff : CovariantDerivative.difference D₁ D₂ x =
+      CovariantDerivative.difference C₁ C₂ x := by
+    apply ContinuousLinearMap.ext
+    intro v
+    let σ : (y : M) → TangentSpace I y := FiberBundle.extend E v
+    have hσ : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) x :=
+      FiberBundle.mdifferentiableAt_extend ..
+    have hσx : σ x = v := FiberBundle.extend_apply_self E v
+    rw [← hσx]
+    change D₁.isCovariantDerivativeOnUniv.difference D₂.isCovariantDerivativeOnUniv x
+        (σ x) =
+      C₁.isCovariantDerivativeOnUniv.difference C₂.isCovariantDerivativeOnUniv x (σ x)
+    rw [IsCovariantDerivativeOn.difference_apply
+        (hcov := D₁.isCovariantDerivativeOnUniv) (hcov' := D₂.isCovariantDerivativeOnUniv)
+        (σ := σ) (hx := by trivial) hσ,
+      IsCovariantDerivativeOn.difference_apply
+        (hcov := C₁.isCovariantDerivativeOnUniv) (hcov' := C₂.isCovariantDerivativeOnUniv)
+        (σ := σ) (hx := by trivial) hσ,
+      hDC₁ σ hσ, hDC₂ σ hσ]
+  unfold connectionDifferenceTensorAt
+  rw [hdiff]
+
 theorem componentRS_connectionDifferenceTensorAt
     [VectorBundle Real E (TangentSpace I : M -> Type _)]
     [ContMDiffVectorBundle 1 E (TangentSpace I : M -> Type _) I]

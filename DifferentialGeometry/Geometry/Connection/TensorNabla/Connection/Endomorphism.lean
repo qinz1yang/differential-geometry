@@ -310,6 +310,31 @@ lemma connectionEndomorphismInChartL_apply_center
       connectionEndomorphismInChartL (𝕜 := 𝕜) (I := I) cov x
         (extChartAt I x x) w v) hid).symm.trans h
 
+
+omit [IsManifold I n M] in
+theorem connectionEndomorphismInChartL_congr
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+    [IsManifold I 2 M]
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (x₀ : M) (y : E)
+    (hDC : ∀ σ : (p : M) → TangentSpace I p,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) ((extChartAt I x₀).symm y) →
+        D σ ((extChartAt I x₀).symm y) = C σ ((extChartAt I x₀).symm y)) :
+    connectionEndomorphismInChartL (𝕜 := ℝ) (I := I) D x₀ y =
+      connectionEndomorphismInChartL (𝕜 := ℝ) (I := I) C x₀ y := by
+  ext X v
+  by_cases hy : y ∈ (extChartAt I x₀).target
+  · rw [connectionEndomorphismInChartL_apply_of_mem D x₀ hy,
+      connectionEndomorphismInChartL_apply_of_mem C x₀ hy]
+    rw [hDC (tangentConstInChart x₀ v)
+      (mdifferentiableAt_tangentConstInChart_of_mem v (by
+        simpa [TangentBundle.trivializationAt_baseSet, extChartAt_source] using
+          (extChartAt I x₀).map_target hy))]
+  · rw [connectionEndomorphismInChartL_apply_of_notMem D x₀ hy,
+      connectionEndomorphismInChartL_apply_of_notMem C x₀ hy]
+
 theorem covariantDerivative_modelInChart_center_eq_sum
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     (X V : (x : M) → TangentSpace I x) (x₀ : M)

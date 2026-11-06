@@ -526,6 +526,17 @@ omit [FiniteDimensional ℝ E] in
       LinearMap.trace Real (TangentSpace I x) (cov X x).toLinearMap := by
   rfl
 
+omit [FiniteDimensional ℝ E] in
+theorem divergence_congr
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _)) {x : M}
+    (hDC : ∀ σ : (y : M) → TangentSpace I y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) x → D σ x = C σ x)
+    {X : (y : M) → TangentSpace I y}
+    (hX : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% X) x) :
+    divergence (I := I) D X x = divergence (I := I) C X x := by
+  unfold divergence
+  rw [hDC X hX]
+
 def laplacian
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (g : SmoothRiemannianMetric I M)
@@ -539,6 +550,16 @@ def laplacian
     laplacian (I := I) cov g f x =
       divergence (I := I) cov (gradientFun (I := I) g f) x := by
   rfl
+
+theorem laplacian_congr
+    (D C : CovariantDerivative I E (TangentSpace I : M → Type _)) {x : M}
+    (hDC : ∀ σ : (y : M) → TangentSpace I y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) x → D σ x = C σ x)
+    (g : SmoothRiemannianMetric I M) {f : M → ℝ}
+    (hf : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
+      (T% (gradientFun (I := I) g f)) x) :
+    laplacian (I := I) D g f x = laplacian (I := I) C g f x := by
+  exact divergence_congr D C hDC hf
 
 section AlgebraicRules
 

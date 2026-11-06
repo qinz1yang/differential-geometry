@@ -55,6 +55,45 @@ lemma nablaRiemannSec_def (covT : CovariantDerivative I E (TangentSpace I : M �
         - riemannSec covV Y (covApply covT X Z) A x
         - riemannSec covV Y Z (covApply covV X A) x := rfl
 
+omit [FiniteDimensional ℝ E] [T2Space M] [BoundarylessManifold I M] in
+theorem nablaRiemannSec_congr
+    (Dₜ Cₜ : CovariantDerivative I E (TangentSpace I : M → Type _))
+    (D C : CovariantDerivative I F V)
+    [ContMDiffCovariantDerivative Cₜ ∞]
+    [ContMDiffCovariantDerivative D ∞] [ContMDiffCovariantDerivative C ∞]
+    (hDCₜ : ∀ (σ : (y : M) → TangentSpace I y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% σ) y → Dₜ σ y = Cₜ σ y)
+    (hDC : ∀ (σ : (y : M) → V y) (y : M),
+      MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) y → D σ y = C σ y)
+    {X Y Z : Π b : M, TangentSpace I b} {A : Π b : M, V b}
+    (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% X))
+    (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Y))
+    (hZ : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% Z))
+    (hA : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞ (T% A)) (x : M) :
+    nablaRiemannSec Dₜ D X Y Z A x = nablaRiemannSec Cₜ C X Y Z A x := by
+  have hXY : covApply Dₜ X Y = covApply Cₜ X Y := by
+    funext y
+    exact covApply_congr Dₜ Cₜ (fun σ hσ => hDCₜ σ y hσ) X
+      ((hY y).mdifferentiableAt (by simp))
+  have hXZ : covApply Dₜ X Z = covApply Cₜ X Z := by
+    funext y
+    exact covApply_congr Dₜ Cₜ (fun σ hσ => hDCₜ σ y hσ) X
+      ((hZ y).mdifferentiableAt (by simp))
+  have hXA : covApply D X A = covApply C X A := by
+    funext y
+    exact covApply_congr D C (fun σ hσ => hDC σ y hσ) X
+      ((hA y).mdifferentiableAt (by simp))
+  have hR : riemannSec D Y Z A = riemannSec C Y Z A := by
+    funext y
+    exact riemannSec_congr D C hDC hY hZ hA y
+  have hR_at := (riemannSec_contMDiff (cov := D) hY hZ hA x).mdifferentiableAt
+    (by simp)
+  unfold nablaRiemannSec
+  rw [hDC _ x hR_at, hR, hXY, hXZ, hXA,
+    riemannSec_congr D C hDC (covApply_contMDiff (cov := Cₜ) hX hY) hZ hA x,
+    riemannSec_congr D C hDC hY (covApply_contMDiff (cov := Cₜ) hX hZ) hA x,
+    riemannSec_congr D C hDC hY hZ (covApply_contMDiff (cov := C) hX hA) x]
+
 end Generic
 
 section TangentCase

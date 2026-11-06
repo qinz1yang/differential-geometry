@@ -391,6 +391,24 @@ theorem homBundleCovariantDerivative_apply_of_mdifferentiableAt
   exact homBundleCovariantDerivativeFun_apply I M E_U U F V cov_U cov_V τ
     hτ hV hY
 
+omit [FiniteDimensional ℝ F] [CompleteSpace F] [ContMDiffVectorBundle ∞ F V I] in
+omit [CompleteSpace E] [SigmaCompactSpace M] [CompleteSpace E_U] in
+theorem homBundleCovariantDerivative_congr
+    (D_U C_U : CovariantDerivative I E_U U)
+    (D_V C_V : CovariantDerivative I F V) {x : M}
+    (hDC_U : ∀ σ : (y : M) → U y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, E_U)) (T% σ) x → D_U σ x = C_U σ x)
+    (hDC_V : ∀ σ : (y : M) → V y,
+      MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) x → D_V σ x = C_V σ x)
+    (τ : (y : M) → U y →L[ℝ] V y)
+    (hτ : MDifferentiableAt I (I.prod 𝓘(ℝ, E_U →L[ℝ] F))
+      (fun y => (⟨y, τ y⟩ : TotalSpace (E_U →L[ℝ] F)
+        (fun z => U z →L[ℝ] V z))) x) :
+    homBundleCovariantDerivative I M E_U U F V D_U D_V τ x =
+      homBundleCovariantDerivative I M E_U U F V C_U C_V τ x := by
+  exact HomConnectionGen.homBundleCovariantDerivativeGen_congr
+    I M E_U U F V D_U C_U D_V C_V hDC_U hDC_V τ hτ
+
 omit [FiniteDimensional ℝ F] [CompleteSpace F] in
 omit [CompleteSpace E] [SigmaCompactSpace M] [CompleteSpace E_U] in
 omit [ContMDiffVectorBundle ∞ F V I] in
